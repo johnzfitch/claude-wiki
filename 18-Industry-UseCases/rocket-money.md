@@ -2,7 +2,7 @@
 title: "Rocket Money Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/rocket-money"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-07T06:25:26Z"
+fetched_at: "2026-12-08T06:27:12Z"
 tags: ["agents", "case-studies"]
 ---
 

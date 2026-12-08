@@ -2,7 +2,7 @@
 title: "Get started with Claude in Chrome | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-07T06:24:22Z"
+fetched_at: "2026-12-08T06:26:25Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -39,7 +39,7 @@ This integration is especially useful for design verification (comparing Figma m
 
 When you start a chat, task, or session in Claude Cowork that touches a website, Claude can open the browser directly in Chrome and do the work, clicking, typing, and filling out forms the way a person would. You can let Claude handle work in the browser without switching windows.
 
-**Note:** Claude Cowork also has a browser built into the Claude Desktop app, with nothing to install. It's rolling out gradually this week. If you already use Claude in Chrome, it stays your preferred browser for Cowork; otherwise Cowork uses the built-in browser by default. Choose either one in **Settings \> Cowork \> Preferred browser**. Learn more in **[Use the built-in browser in Claude Cowork](use-the-built-in-browser-in-claude-cowork-claude-help-center.md)**.
+**Note:** Claude Cowork also has a browser built into the Claude Desktop app, with nothing to install. It's rolling out gradually this week. If you already use Claude in Chrome, it stays your preferred browser for Cowork; otherwise Cowork uses the built-in browser by default. Choose either one in **Settings \> Cowork \> Preferred browser**. Learn more in **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)**.
 
 Follow these steps to connect Claude in Chrome in your desktop app:
 
@@ -160,7 +160,7 @@ Claude has built-in knowledge of how to navigate popular platforms including Sla
 
 ### Sign in with 1Password
 
-When a task requires signing in, Claude can request the login from 1Password instead of stopping at the login page. You approve each request with biometrics, and 1Password fills the credential directly so Claude never sees your password or one-time code. 1Password for Claude is in beta on macOS. Learn more in **[Get started with 1Password for Claude](get-started-with-1password-for-claude-claude-help-center.md)**.
+When a task requires signing in, Claude can request the login from 1Password instead of stopping at the login page. You approve each request with biometrics, and 1Password fills the credential directly so Claude never sees your password or one-time code. 1Password for Claude is in beta on macOS. Learn more in **[Get started with 1Password for Claude](https://support.claude.com/en/articles/15936181)**.
 
 ### Background workflows
 

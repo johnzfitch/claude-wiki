@@ -2,7 +2,7 @@
 title: "Service Accounts - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/service_accounts"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-30T06:31:06Z"
+fetched_at: "2026-12-08T06:25:42Z"
 tags: ["api"]
 ---
 

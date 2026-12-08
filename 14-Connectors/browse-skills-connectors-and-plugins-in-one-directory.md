@@ -2,7 +2,7 @@
 title: "Browse skills, connectors, and plugins in one directory | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory"
 category: "14-Connectors"
-fetched_at: "2026-12-07T06:24:39Z"
+fetched_at: "2026-12-08T06:26:24Z"
 tags: ["connectors", "plugins", "skills"]
 ---
 

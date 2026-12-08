@@ -2,11 +2,13 @@
 title: "Use Claude Cowork on Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-07T06:24:27Z"
+fetched_at: "2026-12-08T06:26:20Z"
 tags: ["billing", "enterprise", "plugins", "security"]
 ---
 
 # Use Claude Cowork on Team and Enterprise plans
+
+Updated today
 
 
 This article explains important limitations and considerations for Team and Enterprise organizations using Claude Cowork.
@@ -21,11 +23,11 @@ Claude Cowork is available on paid plans (Pro, Max, Ultra, Team, and Enterprise)
 
 - **Claude in Chrome side panel:** All paid plans. On Enterprise plans, an owner needs to enable Claude in Chrome and Cowork in the cloud. See **[Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173)**.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. Organizations that haven't turned it on keep chat and Cowork as separate options, so this article still applies. Owners can learn more in the article that applies to your plan:
+The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. Organizations that don't have it on keep chat and Cowork as separate options, so this article still applies. Owners can learn more in the article that applies to your plan:
 
-- **[Set up and manage the new unified Claude experience for your Team organization](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization-claude.md)**
+- **[Set up and manage the new unified Claude experience for your Team organization](https://support.claude.com/en/articles/18342806)**
 
-- **[Set up and manage the new unified Claude experience for your Enterprise organization](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)**
+- **[Set up and manage the new unified Claude experience for your Enterprise organization](https://support.claude.com/en/articles/17444462)**
 
 ------------------------------------------------------------------------
 
@@ -39,7 +41,7 @@ On Team and Enterprise plans, Cowork sessions can run in two places:
 
 ## Admin controls
 
-Claude Cowork is on by default, but organization owners can manually disable it. In organizations that have enabled HIPAA, Cowork is off by default. An Owner can turn on Cowork in **[Organization settings \> Cowork](https://claude.ai/admin-settings/cowork)**.
+Claude Cowork is on by default, but organization owners can manually disable it. In organizations that have enabled HIPAA, Cowork is off by default. An owner can turn on Cowork in **[Organization settings \> Cowork](https://claude.ai/admin-settings/cowork)**.
 
 ### Enable or disable Cowork
 
@@ -67,13 +69,13 @@ For Team and Enterprise plans, there's a separate organization-wide toggle in **
 
 Claude can use the web in Cowork in two ways: a browser built into the Claude Desktop app, or your users' own Chrome browser through the Claude in Chrome extension. You can enable one, both, or neither.
 
-- **Built-in browser:** Controlled from **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. On Team plans, it's on by default. Team owners can turn it off anytime. On Enterprise plans, it's on by default unless you've turned it off. In organizations that have enabled HIPAA, the built-in browser stays off until an Owner turns it on in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. With the **[HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md)**, the built-in browser isn't available, and no setting turns it on. When it's off, users can't open the built-in browser and Claude can't use it.
+- **Built-in browser:** Controlled from **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. On Team plans, it's on by default. Team owners can turn it off anytime. On Enterprise plans, it's on by default unless you've turned it off. In organizations that have enabled HIPAA, the built-in browser stays off until an Owner turns it on in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. With the **[HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)](https://support.claude.com/en/articles/17318731)**, the built-in browser isn't available, and no setting turns it on. When it's off, users can't open the built-in browser and Claude can't use it.
 
-- **Claude in Chrome:** Controlled from **[Organization settings \> Claude in Chrome](https://claude.ai/admin-settings/browser-extension)**, and users' browsers still need the extension deployed or installed. See **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128)**.
+- **Claude in Chrome:** Controlled from **[Organization settings](https://claude.ai/admin-settings/browser-extension)**, and users' browsers still need the extension deployed or installed. See **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128)**.
 
 Both run the same safety layers: a blocklist for high-risk sites and safety checks on every action. Those automated checks can see the latest screenshot, and Anthropic can keep a copy of that screenshot in its record of the check. The built-in browser needs the Claude Desktop app open and online; Claude in Chrome needs the extension installed in the user's browser. Browser traffic comes from the user's machine, where the desktop app runs. To site operators it looks like traffic from that device, even when the session is steered from web or mobile.
 
-Learn more in **[Use the built-in browser in Claude Cowork](../15-Claude-AI-Features/use-the-built-in-browser-in-claude-cowork-claude-help-center.md)**.
+Learn more in **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)**.
 
 ### Computer use (beta)
 
@@ -147,7 +149,7 @@ Cowork now surfaces your organization's branding, including a redesigned home sc
 
 **Note:** For the most up-to-date and extensive guide see **[Cowork security best practices](https://trust.anthropic.com/resources?s=uukz8hyx7jmdmo80lys36s&name=claude-cowork-security-best-practices)**.
 
-**Important:** On a HIPAA-ready Enterprise plan, after the Primary Owner applies the HIPAA configuration to Claude Code (local mode) and Cowork (local mode), your Business Associate Agreement (BAA) covers Cowork sessions in Claude Desktop. Without that configuration, Cowork is available but not covered under your BAA. With that configuration applied, Cowork in the cloud isn't available. See **[Use Claude Code (local mode) and Cowork (local mode) on a HIPAA-ready Enterprise plan](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md)**.
+**Important:** On a HIPAA-ready Enterprise plan, after the Primary Owner applies the HIPAA configuration to Claude Code (local mode) and Cowork (local mode), your Business Associate Agreement (BAA) covers Cowork sessions in Claude Desktop. Without that configuration, Cowork is available but not covered under your BAA. With that configuration applied, Cowork in the cloud isn't available. See **[Use Claude Code (local mode) and Cowork (local mode) on a HIPAA-ready Enterprise plan](https://support.claude.com/en/articles/17318731)**.
 
 ### Monitoring
 
@@ -169,7 +171,7 @@ For setup, supported events, and security considerations, see **[Monitor Cowork 
 
 **Endpoint detection and response (EDR)**
 
-For local sessions, admins can run their organization's EDR sensor inside the VM on the user's computer, so activity in the VM reports to the console your security team already uses. This is in beta on macOS and Windows, and it doesn't cover sessions in the cloud. Learn more about **[running your EDR sensor in Claude Cowork](https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork)**.
+For local sessions, admins can run their organization's EDR sensor inside the VM on the user's computer, so activity in the VM reports to the console your security team already uses. This is in beta on macOS and Windows, and it doesn't cover sessions in the cloud. Learn more about **[running your EDR sensor in Claude Cowork](../15-Claude-AI-Features/run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork.md)**.
 
 ### Prompt injection risks
 
@@ -191,4 +193,4 @@ Cowork respects your organization's current network egress permissions. Before e
 
 Network settings are applied when a new Cowork session is created. If you change the network access mode or add domains to the allowlist during an active conversation, those changes won't take effect in that session. Start a new conversation for the updated settings to apply.
 
-Network egress permissions don't apply to the web fetch or **[web search](https://support.claude.com/en/articles/10684626-enabling-and-using-web-search)** tools, or to MCPs, including Claude in Chrome. Web fetch runs server-side and is limited to search results and URLs you've shared. Team and Enterprise owners can turn off web search for Cowork and Chat in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**, and Claude in Chrome in **[Organization settings \> Claude in Chrome](https://claude.ai/admin-settings/browser-extension)**.
+Network egress permissions don't apply to the web fetch or **[web search](https://support.claude.com/en/articles/10684626-enabling-and-using-web-search)** tools, or to MCPs, including Claude in Chrome. Web fetch runs server-side and is limited to search results and URLs you've shared. Team and Enterprise owners can turn off web search for Cowork and Chat in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. They can also turn off Claude in Chrome in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**.

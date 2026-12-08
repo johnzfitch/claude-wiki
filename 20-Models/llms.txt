@@ -1217,7 +1217,7 @@ Turn on [prompt caching](../04-API-Reference/Guides/build-with-claude-prompt-cac
 - Caching does not stop the resending, but each resend costs about a tenth as much (a twentieth on Claude Opus 5.5 and Claude Sonnet 5.5, a fortieth on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1) and processes faster.
 - The prefix is billed at the [cache-read rate](../04-API-Reference/Guides/build-with-claude-prompt-caching.md#pricing) instead of the input price, and each turn pays the 1.25x cache-write rate only for what is new.
 
-[Message threads](../04-API-Reference/Guides/build-with-claude-message-threads.md), in beta, stop the resending while a thread lasts, until 5 minutes after its last request. They lower time to first token, not cost: the model still reads the whole conversation, so keep `cache_control` on every request. Threads don’t support compaction or most context editing.
+[Message threads](../04-API-Reference/Guides/build-with-claude-message-threads.md), in beta, stop the resending while a thread lasts. They lower time to first token, not cost: the model still reads the whole conversation, so keep `cache_control` on every request. Threads don’t support compaction on demand or most context editing. On the Claude API, Claude Platform on AWS, and Claude in Microsoft Foundry, they accept one form of threshold compaction (see [Features that threads don’t support](../04-API-Reference/Guides/build-with-claude-message-threads.md#unsupported)).
 
 **What good looks like.**
 
@@ -1311,10 +1311,8 @@ cURL
 
 
 ```python
-# Within 4 minutes of the last request's start (time spent generating counts
-# against the cache's lifetime), re-send that request with max_tokens set to
-# 0, dropping stream (a max_tokens: 0 request cannot stream). Send the same
-# headers as the original request, including any anthropic-beta header.
+# Drop stream, because a max_tokens: 0 request cannot stream.
+# Send the same headers as the original request, including any anthropic-beta header.
 jq '.max_tokens = 0 | del(.stream)' last_request.json | \
   curl https://api.anthropic.com/v1/messages \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
@@ -1327,15 +1325,13 @@ jq '.max_tokens = 0 | del(.stream)' last_request.json | \
 
 Setup takes little work. [Automatic caching](../04-API-Reference/Guides/build-with-claude-prompt-caching.md#automatic-caching) places breakpoints for you; otherwise, the [Claude API skill](../04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md) that ships with Claude Code can add caching to an existing integration from one prompt:
 
-Claude Code
-
 Let Claude Code add caching for you
 
-Run in
+/claude-api add prompt caching to this integration
 
-`❯``/claude-api`` add prompt caching to this integration`
+claude.ai/codeWeb
 
-
+
 
 On the code that produced these measurements, the skill put one breakpoint on the system block and one on each of the two most recent user turns; [Explicit cache breakpoints](../04-API-Reference/Guides/build-with-claude-prompt-caching.md#explicit-cache-breakpoints) explains where to place them.
 
@@ -1424,15 +1420,13 @@ Audit prompts against the model you run now, and again whenever you change model
 
 The audit is one command. The [Claude API skill](../04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md) that ships with Claude Code has a `prompt-audit` command that reads a project’s prompts and request code and reports what was written for a different model:
 
-Claude Code
-
 Let Claude Code audit your prompts for you
 
-Run in
+/claude-api prompt-audit
 
-`❯``/claude-api`` prompt-audit`
+claude.ai/codeWeb
 
-
+
 
 This shortened excerpt shows the command run against a support-desk prompt and request code containing those patterns:
 
@@ -1787,27 +1781,23 @@ The following table lists the levers in the order to try them. The figures come 
 
 Run the [Claude API skill](../04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md)’s `cost-optimize` command before you search for savings. It profiles where your tokens go and applies the levers in order, caching first:
 
-Claude Code
-
 Let Claude Code find savings for you
 
-Run in
+/claude-api cost-optimize
 
-`❯``/claude-api`` cost-optimize`
+claude.ai/codeWeb
 
-
+
 
 Then run the `hillclimb` command in the directory that holds your evaluation:
 
-Claude Code
-
 Let Claude Code run the search for you
 
-Run in
+/claude-api hillclimb
 
-`❯``/claude-api`` hillclimb`
+claude.ai/codeWeb
 
-
+
 
 Anthropic measured the first lever of `cost-optimize` and two searches on tau2-bench retail^([24](#refs)), all on earlier models. The cache breakpoints that `cost-optimize` produced cut cost per task, and the pass rate fell by less than the spread of identical runs.
 
@@ -9752,6 +9742,9 @@ Claude API
 [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)  
 `anthropic.claude-haiku-5-5`
 
+[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)  
+`global.anthropic.claude-haiku-5-5`
+
 [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
 `claude-haiku-5-5`
 
@@ -9827,7 +9820,7 @@ Retirement
 Not sooner than October 7, 2027
 
 Platforms  
-Claude API[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
+Claude API[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
 
 ## Good to know
 
@@ -11168,19 +11161,17 @@ Switch to Claude Opus 5.5 from earlier Opus models or Claude Sonnet 5 with this 
 
 
 
+Migrate an existing projectMigrate
+
+/claude-api migrate this project to claude-opus-5-5
+
+claude.ai/codeWeb
+
+
+
 
 
 This guide covers migrating [Messages API](../04-API-Reference/Guides/build-with-claude-working-with-messages.md) code. If you use [Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md), you usually change only your agent’s `model` field. The [Migrating between model versions](../04-API-Reference/Other/managed-agents-migration.md#migrating-between-model-versions) section of the Managed Agents Migration page has the details.
-
-Claude Code
-
-Let Claude Code migrate your code for you
-
-Run in
-
-`❯``/claude-api`` migrate this project to claude-opus-5-5`
-
-
 
 This page lists the code changes for moving to Claude Opus 5.5 from [Claude Opus 5](#migrating-from-claude-opus-5), [Claude Opus 4.8](#migrating-from-claude-opus-4-8), [Claude Opus 4.7](#migrating-from-claude-opus-47), [Claude Opus 4.6 and earlier Opus models](#migrating-from-claude-opus-46), or [Claude Sonnet 5](#migrating-from-claude-sonnet-5). Every reader needs [What every request to Claude Opus 5.5 must satisfy](#request-requirements) and [Handle thinking in every response](#thinking-in-every-response). Then go to the section for your current model: its first sentence names the other sections that apply to you. The [migration checklist](#migration-checklist) lists every change by starting model.
 
@@ -11289,7 +11280,7 @@ Work down the groups and stop after the one that names your current model: every
 - Set `effort` explicitly: the default is `medium`, where Claude Opus 5’s is `high`.
 - Replace `tool_choice` types `any` and `tool` with `auto` plus strict tool use or structured outputs.
 - If you use an earlier computer use tool version, declare `computer_toolset_20260801` instead, drop that version’s beta header, and update your agent loop for the toolset. On Amazon Bedrock, `computer_20251124` also works. See the [computer use breaking change](#computer-use-toolset).
-- If a router or fallback can move a conversation off Claude Opus 5.5, expect the new model to run without Claude Opus 5.5’s thinking blocks. Claude Fable 5.1 and Claude Mythos 5.1 keep them on the Claude API. Claude Fable 5.2 and Claude Mythos 5.2 keep them on the Claude API and Claude Models on Google Cloud (Google managed). Claude Opus 5.5 itself reads thinking from Claude Opus 5 and from [earlier Claude Opus, Claude Sonnet, and Claude Haiku models](../04-API-Reference/Guides/build-with-claude-preserved-thinking.md#earlier-models). On the Claude API and Claude Models on Google Cloud (Google managed), it also reads thinking from Claude Sonnet 5.5 and Claude Haiku 5.5. It doesn’t read thinking from Claude Fable or Claude Mythos models.
+- If a router or fallback changes models, check [which model switches keep thinking blocks](models-opus-5-5-whats-new-opus-5-5.md#thinking-blocks-are-tied-to-the-model-that-produced-them). On the other switches, the API drops them without an error.
 - Read content blocks by `type`, and pass `thinking` blocks back unmodified in tool-use loops.
 - If your interface renders text between tool calls, set `display: "updates"` (in beta) or `"summarized"` and render the non-empty `thinking` blocks.
 - If your code edits earlier turns, the `system` prompt, or `tools` mid-conversation, follow [Preserved thinking](../04-API-Reference/Guides/build-with-claude-preserved-thinking.md).
@@ -11325,9 +11316,9 @@ Work down the groups and stop after the one that names your current model: every
 - Re-tune `max_tokens` to account for the updated tokenization, including compaction triggers.
 - Re-test any client-side token-count estimations.
 - If your application sends images, re-budget for [high-resolution image support](../04-API-Reference/Guides/build-with-claude-vision.md#high-resolution-image-support-on-claude-opus-4-7) (up to approximately 3x more image tokens per full-resolution image). Downsample before sending if you do not need the additional fidelity.
-- If you consume pointing or bounding-box coordinates from the model, remove any scale-factor conversion; coordinates are 1:1 with actual image pixels on Claude Opus 4.7 and later models.
+- If your code rescales point or bounding-box coordinates, [use Claude Opus 5.5’s long-edge and visual-token limits](../04-API-Reference/Guides/build-with-claude-vision-coordinates.md#rescale-coordinates-when-you-cannot-pre-resize).
 - Review the [behavior changes](#behavior-changes) that started in Claude Opus 4.7.
-- If your product does legitimate security work, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet) for access to lower restrictions on cyber content.
+- If your product does legitimate security work, apply to the [Cyber Verification Program](../21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md) for access to lower restrictions on cyber content.
 
 ### Claude Opus 4.5 or earlier
 
@@ -11335,7 +11326,7 @@ Work down the groups and stop after the one that names your current model: every
 - Verify tool call JSON parsing uses a standard JSON parser.
 - Move from `client.beta.messages.create()` to `client.messages.create()`: adaptive thinking and effort need no beta namespace.
 - Remove the `effort-2025-11-24` beta header (the effort parameter does not require it).
-- Remove the `fine-grained-tool-streaming-2025-05-14` beta header.
+- Replace the `fine-grained-tool-streaming-2025-05-14` beta header with `eager_input_streaming: true` on each user-defined tool that needs fine-grained streaming.
 - Remove the `interleaved-thinking-2025-05-14` beta header (adaptive thinking enables interleaved thinking automatically).
 - Migrate `output_format` to `output_config.format` (if applicable).
 
@@ -11534,7 +11525,7 @@ Every thinking block also records which model produced it. A router or fallback 
 
 Claude Opus 5.5 supports computer use through the `computer_toolset_20260801` toolset. On Amazon Bedrock, Claude Opus 5.5 also accepts the `computer_20251124` tool with the `computer-use-2025-11-24` beta header. Claude Opus 5.5 returns a 400 error for any computer use tool version it doesn’t accept, such as `computer_20251124` on the Claude API. It doesn’t accept `computer_20250124` on any platform. On the Claude API, the error message begins `'claude-opus-5-5' does not support tool types: computer_20251124.` and then lists the tool types the model accepts.
 
-Integrations that use the toolset need no change. To move a `computer_20251124` integration to the toolset, drop the beta header and send the `computer_toolset_20260801` entry with no `name` or display dimensions. In your agent loop, handle every member `tool_use` block in a turn and echo `toolset_name` on every result. Read the action from each block’s `name`, not from `input.action`. [Migrate from `computer_20251124`](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md#migrate-from-computer-20251124) lists the agent-loop changes.
+Integrations that use the toolset need no change. To move a `computer_20251124` integration to the toolset, drop the beta header and send the `computer_toolset_20260801` entry with no `name` or display dimensions. In your agent loop, handle every member `tool_use` block in a turn and echo its `toolset_name` on the matching result. Read the action from each block’s `name`, not from `input.action`. [Migrate from `computer_20251124`](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md#migrate-from-computer-20251124) lists every change.
 
 Before. Claude Opus 5 accepts this request, and Claude Opus 5.5 rejects it with a 400 error on the Claude API:
 
@@ -11613,7 +11604,9 @@ client.messages.create(
 
 ### Text between tool calls is returned in thinking blocks
 
-On Claude Opus 5, text the model writes between tool calls comes back as `text` blocks. On Claude Opus 5.5, as on Claude Fable 5.1, that narration comes back as [progress-update `thinking` blocks](../04-API-Reference/Guides/build-with-claude-thinking.md#progress-updates), at most one before each tool call. At the default `thinking.display` of `"omitted"`, their `thinking` field is empty. No request fails, but an application that streams that text to its users as progress updates goes quiet between tool calls. To restore the updates, read them from `thinking` blocks and set a `display` value that returns their text: `"updates"` (beta, `thinking-display-updates-2026-08-18` header) returns the progress updates while reasoning stays hidden, and `"summarized"` returns both, mixed together. Then render each non-empty `thinking` block ahead of the `tool_use` block it precedes, and pass the blocks back unchanged with the rest of the assistant turn. See [User-facing progress updates](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md#user-facing-progress-updates).
+On Claude Opus 5, text the model writes between tool calls comes back as `text` blocks. On Claude Opus 5.5, that narration comes back as [progress-update `thinking` blocks](../04-API-Reference/Guides/build-with-claude-thinking.md#progress-updates), at most one before each tool call. At the default `thinking.display` of `"omitted"`, their `thinking` field is empty. No request fails, but an application that streams that text to its users as progress updates stops showing it.
+
+To restore the updates, set a `display` value and read their summaries from `thinking` blocks. The value `"updates"` returns the summaries while reasoning stays hidden, and `"summarized"` returns both, mixed together. The `"updates"` value is in beta and needs the `thinking-display-updates-2026-08-18` beta header. Then, render each non-empty `thinking` block ahead of the `tool_use` block it precedes, and pass the blocks back unchanged with the rest of the assistant turn. See [User-facing progress updates](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md#user-facing-progress-updates).
 
 ### Safety classifiers and fallback
 
@@ -11759,14 +11752,14 @@ Claude Opus 4.7 introduced behavioral differences from Claude Opus 4.6 that are 
 
 1.  **Built-in progress updates in agentic traces:** Claude Opus 4.7 provides more regular, higher-quality updates to the user throughout long agentic traces. If you’ve added scaffolding to force interim status messages (“After every 3 tool calls, summarize progress”), try removing it. On Claude Opus 5.5 these updates arrive in `thinking` blocks, which are empty at the default `thinking.display`. To receive them, see [Text between tool calls is returned in thinking blocks](#text-between-tool-calls). To shape their length and contents, see [User-facing progress updates](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md#user-facing-progress-updates).
 
-2.  **Real-time cybersecurity safeguards:** These safeguards are new in Claude Opus 4.7: requests that involve prohibited or high-risk topics might lead to refusals. For legitimate security work such as penetration testing, vulnerability research, or red-teaming, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet) to request reduced restrictions. The application route depends on how you access Claude.
+2.  **Real-time cybersecurity safeguards:** These safeguards are new in Claude Opus 4.7: requests that involve prohibited or high-risk topics might lead to refusals. For legitimate security work such as penetration testing, vulnerability research, or red-teaming, apply to the [Cyber Verification Program](../21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md) to request reduced restrictions. The application route depends on how you access Claude.
 
 3.  **High-resolution image support:** Claude Opus 4.7 is the first Claude model with high-resolution image support. Maximum image resolution is 2,576 pixels on the long edge, up from 1,568 pixels on prior models. This unlocks gains on vision-heavy workloads and is particularly valuable for computer use, screenshot understanding, and document analysis.
 
     High-resolution support is automatic. Plan for two things:
 
-    - Full-resolution images can use up to approximately 3x more image tokens than on prior models (up to 4,784 tokens for each image, compared to the previous cap of roughly 1,600 tokens). Re-budget `max_tokens` and cost expectations for image-heavy workloads, or downsample before sending if you do not need the additional fidelity.
-    - Pointing and bounding-box coordinates returned by the model are 1:1 with actual image pixels on Claude Opus 4.7, so no scale-factor conversion is required.
+    - Full-resolution images can use up to approximately 3x more image tokens than on prior models (up to 4,784 tokens for each image, compared to the previous cap of roughly 1,600 tokens). Revisit cost estimates for image-heavy workloads, or downsample before sending if you do not need the additional fidelity.
+    - Coordinates map directly onto your image only when Claude doesn’t downscale it. If your code rescales point or bounding-box coordinates, [use Claude Opus 5.5’s long-edge and visual-token limits](../04-API-Reference/Guides/build-with-claude-vision-coordinates.md#rescale-coordinates-when-you-cannot-pre-resize). Other limits can make the coordinates wrong with no error.
 
     See [High-resolution image support on Claude Opus 4.7](../04-API-Reference/Guides/build-with-claude-vision.md#high-resolution-image-support-on-claude-opus-4-7) for details.
 
@@ -11794,7 +11787,7 @@ The first item is required on Claude Opus 5.5; the rest are recommended.
 
 2.  **Remove effort beta header:** The effort parameter does not require a beta header. Remove the `effort-2025-11-24` beta from your requests.
 
-3.  **Remove fine-grained tool streaming beta header:** Fine-grained tool streaming does not require a beta header. Remove the `fine-grained-tool-streaming-2025-05-14` beta from your requests.
+3.  **Replace fine-grained tool streaming beta header:** Set `eager_input_streaming: true` on each user-defined tool that needs fine-grained streaming, and remove the `fine-grained-tool-streaming-2025-05-14` beta from your requests.
 
 4.  **Remove interleaved thinking beta header:** With adaptive thinking, interleaved thinking is automatic on every model that supports adaptive thinking. Remove the `interleaved-thinking-2025-05-14` beta from your requests.
 
@@ -11975,6 +11968,9 @@ Claude API
 [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)  
 `anthropic.claude-opus-5-5`
 
+[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)  
+`global.anthropic.claude-opus-5-5`
+
 [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
 `claude-opus-5-5`
 
@@ -12050,7 +12046,7 @@ Retirement
 Not sooner than September 22, 2027
 
 Platforms  
-Claude API[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
+Claude API[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
 
 ## Good to know
 
@@ -13982,21 +13978,19 @@ Switch to Claude Sonnet 5.5 from earlier Sonnet models or Claude Haiku 4.5 with 
 
 
 
-This guide lists the code changes for moving to Claude Sonnet 5.5 from Claude Sonnet 5, Claude Sonnet 4.6, Claude Sonnet 4.5, Claude Sonnet 4, Claude 3.7 Sonnet, or Claude Haiku 4.5. Read the first two sections, then read down to the section for your current model. The [migration checklist](#migration-checklist) lists every change by starting model.
+This guide lists the code changes for moving to Claude Sonnet 5.5 from Claude Sonnet 5, Claude Sonnet 4.6, Claude Sonnet 4.5, Claude Sonnet 4, Claude Sonnet 3.7, or Claude Haiku 4.5. Read the first two sections, then read down to the section for your current model. The [migration checklist](#migration-checklist) lists every change by starting model.
+
+Migrate an existing projectMigrate
+
+/claude-api migrate this project to claude-sonnet-5-5
+
+claude.ai/codeWeb
+
+
 
 
 
 This guide covers migrating [Messages API](../04-API-Reference/Guides/build-with-claude-working-with-messages.md) code. If you use [Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md), you usually change only your agent’s `model` field. The [Migrating between model versions](../04-API-Reference/Other/managed-agents-migration.md#migrating-between-model-versions) section of the Managed Agents Migration page has the details.
-
-Claude Code
-
-Let Claude Code migrate your code for you
-
-Run in
-
-`❯``/claude-api`` migrate this project to claude-sonnet-5-5`
-
-
 
 Claude Sonnet 5.5 has the same prices as Claude Sonnet 5, except for prompt cache reads, which cost \$0.10 USD per million tokens, half the Claude Sonnet 5 rate. See [Pricing](../17-Billing-Plans/about-claude-pricing.md). For its context window and output limits, see the [Claude Sonnet 5.5](models-sonnet-5-5-overview.md) model page. For features and prompting, see [What’s new in Claude Sonnet 5.5](models-sonnet-5-5-whats-new-sonnet-5-5.md#feature-support) and [Prompting Claude Sonnet 5.5](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-sonnet-5-5.md).
 
@@ -14064,13 +14058,13 @@ Code that ran without thinking needs all three items. Code from Claude Sonnet 5 
 
 - **Read content blocks by `type`.** A response can start with `thinking` blocks, so code that reads `content[0].text` breaks.
 - **Pass `thinking` blocks back unchanged** in tool-use loops, including empty ones. See [Preserving thinking blocks](../04-API-Reference/Guides/build-with-claude-thinking.md#preserving-thinking-blocks).
-- **Revisit `max_tokens`.** It covers thinking plus text, and thinking tokens are billed as output tokens. See [Cost control](../04-API-Reference/Guides/build-with-claude-thinking-steering-and-cost.md#cost-control).
+- **Revisit `max_tokens`.** It covers thinking plus text, so a response can stop with [`stop_reason: "max_tokens"`](../04-API-Reference/Guides/build-with-claude-thinking-troubleshooting.md#stopped-at-max-tokens) before any text. Thinking tokens are billed as output tokens. See [Cost control](../04-API-Reference/Guides/build-with-claude-thinking-steering-and-cost.md#cost-control).
 
-Thinking text is omitted by default. `thinking` blocks arrive with an empty `thinking` field and a `signature`. To get readable summaries, set `display: "summarized"`, the default on Claude Sonnet 4.6 and earlier models and on Claude Haiku 4.5. See [Controlling thinking display](../04-API-Reference/Guides/build-with-claude-thinking.md#controlling-thinking-display).
+The API omits thinking text by default. `thinking` blocks arrive with an empty `thinking` field and a `signature`. To get readable summaries, send `thinking: {"type": "adaptive", "display": "summarized"}`. See [Controlling thinking display](../04-API-Reference/Guides/build-with-claude-thinking.md#controlling-thinking-display).
 
 ### Turn off up-front thinking
 
-To turn off up-front thinking on Claude Sonnet 5.5, send `thinking: {"type": "between_tools"}`. It’s the lowest thinking setting. Its progress updates between tool calls still come back as `thinking` blocks with their summary text. Without tools, the response contains only text. Claude Sonnet 5 turns thinking off with `thinking: {"type": "disabled"}` instead, and earlier models run without thinking by default. On Claude Sonnet 5.5, `disabled` returns a 400 `invalid_request_error`:
+To turn off up-front thinking on Claude Sonnet 5.5, send `thinking: {"type": "between_tools"}`. It’s the lowest thinking setting. Progress updates between tool calls still come back as `thinking` blocks, with their summaries. Claude Sonnet 5 turns thinking off with `thinking: {"type": "disabled"}` instead, and earlier models run without thinking by default. On Claude Sonnet 5.5, `disabled` returns a 400 `invalid_request_error`:
 
 ```
 To turn thinking off on this model, send "thinking": {"type": "between_tools"} instead of {"type": "disabled"}. The model does not think before responding. The short updates it writes between tool calls come back as thinking blocks.
@@ -14152,28 +14146,30 @@ client.messages.create(
 
 ## Migration checklist by starting model
 
-Work down the groups and stop after the one that names your model. On Claude Haiku 4.5, apply every group except “Claude Sonnet 4 or earlier,” ending with “Claude Haiku 4.5 only.”
+Work down the groups and stop after the one that names your model. If you are on Claude Sonnet 5, the first group is the whole list. On Claude Haiku 4.5, apply every group except “Claude Sonnet 4 or earlier,” ending with “Claude Haiku 4.5 only.”
 
 ### Every starting model
 
 - Change the model ID to `claude-sonnet-5-5`.
 - [Read content blocks by `type`](#thinking-in-responses), and pass `thinking` blocks back unchanged.
 - To keep running without up-front thinking, send the [lowest thinking setting](#turn-off-up-front-thinking) at `high` effort or below.
+- If your code ran without thinking, [revisit `max_tokens`](#thinking-in-responses).
 - Replace [forced tool use](#forced-tool-use) with `auto` and strict tools.
 - Keep conversations [append-only](#thinking-blocks).
-- Move computer use to the [toolset](#computer-use-toolset), without the `fine-grained-tool-streaming-2025-05-14` beta header. On Amazon Bedrock, `computer_20251124` also works.
+- Move to the [computer use toolset](#computer-use-toolset) and replace any `fine-grained-tool-streaming-2025-05-14` beta header with `eager_input_streaming: true` on each user-defined tool that needs it. On Amazon Bedrock, `computer_20251124` also works.
 - [Pair the advisor tool](#advisor-tool) with a supported advisor, and expect encrypted advice.
-- Read [text between tool calls](#text-between-tool-calls) from `thinking` blocks.
+- If you show [text between tool calls](#text-between-tool-calls), set `display` unless you send `between_tools`, and read the longer notes’ summaries from `thinking` blocks.
 - [Handle refusals](#safety-classifiers-and-fallback), and configure fallback.
 - [Re-run your effort sweep](#recommended-changes), and re-baseline cost.
 
 ### Claude Sonnet 4.6 or earlier
 
-- Expect [thinking on requests with no `thinking` field](#thinking-on-by-default), and revisit `max_tokens`.
+- [Revisit `max_tokens`](#thinking-in-responses), because [thinking runs by default](#thinking-on-by-default) and counts toward it.
 - Replace [thinking budgets](#sonnet-46-breaking-changes) with an effort level.
 - Remove `temperature`, `top_p`, and `top_k`.
 - If you [show thinking text](#thinking-in-responses), set `display: "summarized"`.
 - [Recount tokens](#other-changes-from-claude-sonnet-4-6), and re-budget image tokens.
+- If your code rescales point or bounding-box coordinates, [use Claude Sonnet 5.5’s long-edge and visual-token limits](../04-API-Reference/Guides/build-with-claude-vision-coordinates.md#rescale-coordinates-when-you-cannot-pre-resize). Other limits can make the coordinates wrong with no error.
 
 ### Claude Sonnet 4.5 or earlier
 
@@ -14181,7 +14177,7 @@ Work down the groups and stop after the one that names your model. On Claude Hai
 - Parse tool call input with a standard JSON parser.
 - Set `output_config.effort` explicitly.
 - Remove any context-window beta header.
-- Remove `interleaved-thinking-2025-05-14`, and replace `fine-grained-tool-streaming-2025-05-14` with `eager_input_streaming`.
+- Remove `interleaved-thinking-2025-05-14`, and replace `fine-grained-tool-streaming-2025-05-14` with `eager_input_streaming: true` on each user-defined tool that needs it.
 - Move `output_format` to `output_config.format`.
 
 ### Claude Sonnet 4 or earlier
@@ -14310,7 +14306,7 @@ Claude Sonnet 5.5 supports computer use through the `computer_toolset_20260801` 
 
 Integrations that use the toolset need no change. To move to the toolset, replace `computer_20251124` or `computer_20250124` with `computer_toolset_20260801`, and drop that version’s beta header. For the request and agent-loop changes, see [Migrate from `computer_20251124`](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md#migrate-from-computer-20251124).
 
-If you send the `fine-grained-tool-streaming-2025-05-14` beta header, remove it when you move to the toolset. Alongside a toolset entry, it returns a 400 error. Set `eager_input_streaming: true` on each tool that needs it instead.
+If you send the `fine-grained-tool-streaming-2025-05-14` beta header, remove it when you move to the toolset. A request that sends it with a toolset entry returns a 400 error. Set `eager_input_streaming: true` on each user-defined tool that needs it instead.
 
 ### The advisor tool accepts fewer advisors
 
@@ -14320,7 +14316,7 @@ With the [advisor tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-u
 
 On Claude Sonnet 5.5, notes longer than a sentence or two that the model writes between tool calls come back as [progress-update `thinking` blocks](../04-API-Reference/Guides/build-with-claude-thinking.md#progress-updates), empty at the default `display`. Shorter remarks stay `text`. On Claude Sonnet 5 and earlier models, all text between tool calls comes back as `text` blocks. No request fails, but an interface that shows those notes stops showing them.
 
-With adaptive thinking, set `display` to `"updates"` (beta, `thinking-display-updates-2026-08-18` header) to get the updates alone, or to `"summarized"` to get them mixed with reasoning. Render each non-empty `thinking` block before the `tool_use` block that follows it. With [`between_tools`](#turn-off-up-front-thinking), the text comes back without `display`. See [User-facing progress updates](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-sonnet-5-5.md#user-facing-progress-updates).
+With adaptive thinking, set `display` to `"updates"` to get the updates’ summaries alone or to `"summarized"` to get them mixed with reasoning. The `"updates"` value is in beta and needs the `thinking-display-updates-2026-08-18` beta header. Render each non-empty `thinking` block before the `tool_use` block that follows it. With [`between_tools`](#turn-off-up-front-thinking), you get the summaries without `display`. See [User-facing progress updates](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-sonnet-5-5.md#user-facing-progress-updates).
 
 ### Safety classifiers and fallback
 
@@ -14334,7 +14330,7 @@ Claude Sonnet 5.5 declines in more categories than Claude Sonnet 5. A decline re
 
 [Server-side fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#server-side-fallback) (`fallbacks: "default"`), in beta on the Claude API and on [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), retries `"cyber"` and `"frontier_llm"` declines on Claude Sonnet 5. It doesn’t retry `"bio"`, `"reasoning_extraction"`, or `"general_harms"` declines. See [Refusals and fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md) and [How refusals are billed](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#how-refusals-are-billed).
 
-Real-time cyber safeguards are new for code from Claude Sonnet 4.6, Claude Sonnet 4.5, and Claude Haiku 4.5. For legitimate security work, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet).
+Real-time cyber safeguards are new for code from Claude Sonnet 4.6, Claude Sonnet 4.5, and Claude Haiku 4.5. For legitimate security work, apply to the [Cyber Verification Program](../21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md).
 
 ### Other changes
 
@@ -14442,7 +14438,7 @@ client.messages.create(
 
 ### Migrating from Claude Sonnet 4.5 or earlier
 
-On Claude Sonnet 4.5, Claude Sonnet 4, or Claude 3.7 Sonnet, first apply every preceding section, then these changes.
+On Claude Sonnet 4.5, Claude Sonnet 4, or Claude Sonnet 3.7, first apply every preceding section, then these changes.
 
 **Prefill returns an error.** Claude Sonnet 5.5 rejects a prefilled last assistant turn with a 400 error, as Claude Sonnet 4.6 and Claude Sonnet 5 do. Claude Sonnet 4.5, Claude Haiku 4.5, and older models accept one. The error reads:
 
@@ -14460,6 +14456,8 @@ Replace each prefill according to what it was for:
 - **Continuations:** move them to the user message, for example “Your previous response was interrupted and ended with `[previous_response]`. Continue from where you left off.”
 - **Context reminders:** put them in the user turn.
 
+**Thinking runs by default on Claude Sonnet 5.5.** It counts toward `max_tokens`, so revisit your limit. See [Handle thinking in responses](#thinking-in-responses) and [Turn off up-front thinking](#turn-off-up-front-thinking).
+
 **Tool input escaping.** Escaping in tool call arguments can differ. Parse `input` with a standard JSON parser.
 
 **Computer use.** Claude Sonnet 5.5 doesn’t accept `computer_20250124`. See [Some computer use tool versions are not supported](#computer-use-toolset).
@@ -14468,13 +14466,13 @@ Replace each prefill according to what it was for:
 
 **Context and output.** Claude Sonnet 5.5 has a larger context window and a higher output limit. See the [Claude Sonnet 5.5](models-sonnet-5-5-overview.md) model page. Remove any context-window beta header.
 
-**Beta headers.** Remove `interleaved-thinking-2025-05-14`, because adaptive thinking interleaves automatically. Replace `fine-grained-tool-streaming-2025-05-14` with `eager_input_streaming: true` on each tool that needs it. That header returns a 400 error alongside a computer use or browser use toolset entry. See [Fine-grained tool streaming](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-fine-grained-tool-streaming.md).
+**Beta headers.** Remove `interleaved-thinking-2025-05-14`, because adaptive thinking interleaves automatically. Replace `fine-grained-tool-streaming-2025-05-14` with `eager_input_streaming: true` on each user-defined tool that needs it. A request that sends that header with a computer use or browser use toolset entry returns a 400 error. See [Fine-grained tool streaming](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-fine-grained-tool-streaming.md).
 
-**Structured outputs.** The `output_format` parameter is deprecated. To use it anyway, add the `structured-outputs-2025-11-13` beta header. Without it, the API returns a 400 error. Use `output_config.format` instead.
+**Structured outputs.** Move `output_format` to [`output_config.format`](../04-API-Reference/Guides/build-with-claude-structured-outputs.md#migrating-from-the-beta). The `output_format` parameter is deprecated. A request that sends it without the `structured-outputs-2025-11-13` beta header returns a 400 error.
 
 ### Migrating from Claude Sonnet 4 or earlier
 
-Claude Sonnet 4 is retired on the Claude API but available on Claude Models on Google Cloud (Google managed) and Amazon Bedrock. Claude 3.7 Sonnet is retired. From either model, first apply every preceding section, then these changes:
+First, apply every preceding section. Then, make these changes:
 
 - **Tool versions:** Use `text_editor_20250728`, with the tool name `str_replace_based_edit_tool` and no `undo_edit` command. Use `code_execution_20260521`. See the [text editor tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-text-editor-tool.md) and the [code execution tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md#upgrade-to-latest-tool-version).
 - **Stop reasons:** Handle `refusal`. Claude 4.5 and later models also stop with `model_context_window_exceeded` at the context window limit. See [Stop reasons and fallback](../04-API-Reference/Guides/build-with-claude-handling-stop-reasons.md).
@@ -14546,6 +14544,9 @@ Claude API
 
 [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)  
 `anthropic.claude-sonnet-5-5`
+
+[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)  
+`global.anthropic.claude-sonnet-5-5`
 
 [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
 `claude-sonnet-5-5`
@@ -14622,7 +14623,7 @@ Retirement
 Not sooner than September 28, 2027
 
 Platforms  
-Claude API[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
+Claude API[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
 
 ## Good to know
 
@@ -14707,7 +14708,7 @@ Claude Sonnet 5.5 offers the best combination of speed and intelligence. Five br
 - [Some computer use tool versions are not supported](#computer-20251124-is-not-supported).
 - [The advisor tool rejects four models as advisors](#advisor-tool-pairings): Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5, and Claude Haiku 5.5.
 
-One more change alters the response shape without failing any request: [text between tool calls comes back in `thinking` blocks](#text-between-tool-calls). An application that streams that text to its users goes quiet between tool calls until it sets a `display` value that returns the text, or turns off up-front thinking with `between_tools`.
+One more change alters the response shape without failing any request: the model’s longer notes between tool calls [come back in `thinking` blocks](#text-between-tool-calls). An application that reads only `text` blocks stops showing those notes.
 
 ## New model
 
@@ -14723,7 +14724,7 @@ For all current models, see [Models overview](about-claude-models-overview.md).
 
 ### Turn off up-front thinking with `between_tools`
 
-To turn off up-front thinking on Claude Sonnet 5.5, send `thinking: {"type": "between_tools"}` instead of `"disabled"`. It’s the lowest thinking setting on this model. It’s available on every platform that offers Claude Sonnet 5.5. The short [progress updates](../04-API-Reference/Guides/build-with-claude-thinking.md#progress-updates) the model writes between tool calls still come back as `thinking` blocks with their summary text. Pass those blocks back unchanged with the rest of the assistant turn. A progress-update block you send back gives the model the full note it wrote, not the summary. If your requests don’t use tools, the response contains only text, as with `disabled` on Claude Sonnet 5.
+To turn off up-front thinking on Claude Sonnet 5.5, send `thinking: {"type": "between_tools"}` instead of `"disabled"`. It’s the lowest thinking setting on this model. It’s available on every platform that offers Claude Sonnet 5.5. The [progress updates](../04-API-Reference/Guides/build-with-claude-thinking.md#progress-updates) the model writes between tool calls still come back as `thinking` blocks, with their summaries. Pass those blocks back unchanged with the rest of the assistant turn.
 
 On Claude Sonnet 5.5, a request that sends `thinking: {"type": "disabled"}` returns a 400 `invalid_request_error` whose message points to `between_tools`.
 
@@ -14824,7 +14825,7 @@ On the Claude API and Claude Models on Google Cloud (Google managed), you can se
 For guidance on each of the following, see [Prompting Claude Sonnet 5.5](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-sonnet-5-5.md). Claude Sonnet 5.5 differs from Claude Sonnet 5 in these ways, which show up without any code change:
 
 - **Effort levels are recalibrated.** An [effort](../04-API-Reference/Guides/build-with-claude-effort.md) level doesn’t produce the same amount of thinking as it did on Claude Sonnet 5. Re-run your effort sweep rather than carrying a setting over. Start at `high` unless your workload is agentic or latency-sensitive. For agentic coding and multistep tool use, start at `medium` for well-specified tasks and move to `high` for harder or longer ones. For chat and other latency-sensitive work, start at `medium` or `low`.
-- **Text between tool calls comes back in thinking blocks.** Between tool calls, notes longer than a sentence or two come back as [progress-update `thinking` blocks](../04-API-Reference/Guides/build-with-claude-thinking.md#progress-updates). Shorter remarks stay `text`. At the default `display: "omitted"`, the progress-update blocks’ text is empty, so an application that streams those notes to its users goes quiet between tool calls, with no error. If you [turn off up-front thinking with `between_tools`](#turn-off-up-front-thinking), the text comes back. To receive it, see [Text between tool calls is returned in thinking blocks](models-sonnet-5-5-migration-guide.md#text-between-tool-calls) in the migration guide.
+- **Text between tool calls comes back in thinking blocks.** Between tool calls, notes longer than a sentence or two come back as [progress-update `thinking` blocks](../04-API-Reference/Guides/build-with-claude-thinking.md#progress-updates). Shorter remarks stay `text`. At the default `display: "omitted"`, the progress-update blocks’ text is empty. An application that streams those notes to its users stops showing them with no error. To receive summaries of those notes, see [Text between tool calls is returned in thinking blocks](models-sonnet-5-5-migration-guide.md#text-between-tool-calls) in the migration guide.
 - **Safeguard categories.** The model’s safeguards can decline a request in five [`stop_details` categories](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#refusal-response). `"cyber"` means the request could enable cyber harm. `"bio"` means it could enable biological harm. `"frontier_llm"` means it could help with the development of competing AI models. `"reasoning_extraction"` means it asks the model to reproduce its internal reasoning in the response text. `"general_harms"` means it falls under another usage-policy area. See [Refusals, fallback, and billing](#refusals-fallback-and-billing).
 
 ## Refusals, fallback, and billing
@@ -14844,7 +14845,10 @@ Claude Sonnet 5.5 has the same prices as Claude Sonnet 5, except for prompt cach
 Claude Sonnet 5.5 is available on:
 
 - **Claude API:** all customers, as `claude-sonnet-5-5`
-- **AWS:** [Claude in Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md), as `anthropic.claude-sonnet-5-5`, and [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md), as `claude-sonnet-5-5`
+- **AWS:**
+  - [Claude on Amazon Bedrock (`bedrock-runtime`)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md), as `global.anthropic.claude-sonnet-5-5` or with a [regional prefix](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md#api-model-ids)
+  - [Claude in Amazon Bedrock (`bedrock-mantle`)](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md), as `anthropic.claude-sonnet-5-5` in the regions that [AWS’s model card for Claude Sonnet 5.5](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-5.html) lists for that endpoint
+  - [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md), as `claude-sonnet-5-5`
 - **Google Cloud:** [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), as `claude-sonnet-5-5`, and [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md), as `claude-sonnet-5-5`
 - **Microsoft Foundry:** [Claude in Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md), as `claude-sonnet-5-5`
 
@@ -14875,16 +14879,7 @@ model = "claude-sonnet-5"  # Before
 model = "claude-sonnet-5-5"  # After
 ```
 
-Then check six things:
-
-1.  If your code turns thinking off with `disabled`, send `between_tools` instead, at `high` effort or below.
-2.  Replace `tool_choice` types `any` and `tool` with `auto` plus [strict tool use](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-strict-tool-use.md).
-3.  Keep conversations append-only. A request that replays a Claude Sonnet 5.5 thinking block after an edit to earlier history can return a 400 error. See [Thinking blocks are tied to the model and the conversation](#thinking-blocks-are-tied-to-the-model-that-produced-them).
-4.  If you use computer use through `computer_20251124`, [move to the toolset](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md#migrate-from-computer-20251124). On Amazon Bedrock, `computer_20251124` also works.
-5.  If you use the advisor tool with a Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5, or Claude Haiku 5.5 advisor, [switch to an advisor that Claude Sonnet 5.5 accepts](#advisor-tool-pairings).
-6.  If your interface shows the text between tool calls, set `thinking.display` when you use adaptive thinking. With `between_tools`, the text comes back without it. See [Text between tool calls is returned in thinking blocks](models-sonnet-5-5-migration-guide.md#text-between-tool-calls).
-
-The [Claude Sonnet 5.5 migration guide](models-sonnet-5-5-migration-guide.md) has step-by-step instructions from Claude Sonnet 5 and earlier models, and the full checklist.
+Then, make the changes under [Every starting model](models-sonnet-5-5-migration-guide.md#migration-checklist-from-claude-sonnet-5) in the migration guide’s checklist.
 
 ## Next steps
 
@@ -16903,9 +16898,9 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 - [Inference hooks](../04-API-Reference/Other/manage-claude-inference-hooks.md) are out of beta for Claude Enterprise organizations.
 - We’ve launched [user profiles](../04-API-Reference/Other/manage-claude-user-profiles.md), so you can tell Anthropic which of your end customers each API request is for. If you operate a platform or gateway, or resell API access, a safety enforcement action can then apply to one end customer instead of your whole organization. The SDK and the `ant` CLI support the new [`/v1/user_profiles` endpoints](../04-API-Reference/Endpoints/user-profiles.md).
 - We’ve added [organization webhooks](../04-API-Reference/Other/manage-claude-organization-webhooks.md) to the [Admin API](../04-API-Reference/Other/manage-claude-admin-api.md), in beta with the `webhooks-2026-10-07` beta header. Its [`/v1/organizations/webhooks` endpoints](../04-API-Reference/Admin/beta-organization-webhooks.md) register webhook endpoints for two event types: one for when Anthropic restricts or bans one of your organization’s user profiles, and one for when the restriction or ban ends. To request access, contact your Anthropic account team.
-- Organization admins can now turn off web fetch for their organization on the [**Capabilities**](../04-API-Reference/Other/playground.md) page of the Claude Console. With web fetch off, a Messages API request that includes the web fetch tool fails with a 400 error. In a Claude Managed Agents session, `web_fetch` calls return an error result to the agent instead. With web fetch on, admins can also set allowed or blocked domains for web fetch on the same page. See [How to use web fetch](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md#how-to-use-web-fetch) and [Domain filtering](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-server-tools.md#domain-filtering).
-- In Claude Managed Agents, the [`web_fetch` tool](../04-API-Reference/Other/managed-agents-tools.md#available-tools) now follows your organization’s web fetch domain restrictions set on the [**Capabilities**](../04-API-Reference/Other/playground.md) page of the Claude Console. A URL, including one reached by a redirect, must pass both the organization’s list and the `allowed_domains` or `blocked_domains` list on the agent’s `web_fetch` tool. See [Restrict web search and web fetch domains](../04-API-Reference/Other/managed-agents-tools-web-restrictions.md).
-- In Claude Managed Agents, sessions follow your organization’s web search settings on the [**Capabilities**](../04-API-Reference/Other/playground.md) page of the Claude Console: the **Allow web search** setting since October 6, and its web search domain restrictions since October 14. The agent receives only the search results that both the organization’s domain restrictions and the `allowed_domains` or `blocked_domains` list on the agent’s [`web_search` tool](../04-API-Reference/Other/managed-agents-tools.md#available-tools) allow. See [Restrict web search and web fetch domains](../04-API-Reference/Other/managed-agents-tools-web-restrictions.md).
+- Organization admins can now turn off web fetch for their organization on the [**Capabilities**](../04-API-Reference/Other/settings-capabilities.md) page of the Claude Console. With web fetch off, a Messages API request that includes the web fetch tool fails with a 400 error. In a Claude Managed Agents session, `web_fetch` calls return an error result to the agent instead. With web fetch on, admins can also set allowed or blocked domains for web fetch on the same page. See [How to use web fetch](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md#how-to-use-web-fetch) and [Domain filtering](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-server-tools.md#domain-filtering).
+- In Claude Managed Agents, the [`web_fetch` tool](../04-API-Reference/Other/managed-agents-tools.md#available-tools) now follows your organization’s web fetch domain restrictions set on the [**Capabilities**](../04-API-Reference/Other/settings-capabilities.md) page of the Claude Console. A URL, including one reached by a redirect, must pass both the organization’s list and the `allowed_domains` or `blocked_domains` list on the agent’s `web_fetch` tool. See [Restrict web search and web fetch domains](../04-API-Reference/Other/managed-agents-tools-web-restrictions.md).
+- In Claude Managed Agents, sessions follow your organization’s web search settings on the [**Capabilities**](../04-API-Reference/Other/settings-capabilities.md) page of the Claude Console: the **Allow web search** setting since October 6, and its web search domain restrictions since October 14. The agent receives only the search results that both the organization’s domain restrictions and the `allowed_domains` or `blocked_domains` list on the agent’s [`web_search` tool](../04-API-Reference/Other/managed-agents-tools.md#available-tools) allow. See [Restrict web search and web fetch domains](../04-API-Reference/Other/managed-agents-tools-web-restrictions.md).
 
 ### October 15, 2026
 
@@ -27525,7 +27520,7 @@ Path: 20-Models/why-claude-switched-models-in-your-conversation-with-sonnet-5-5.
 
 # Why Claude switched models in your conversation with Sonnet 5.5
 
-September 28, 2026
+Updated today
 
 
 This article explains why a request might fall back to another model or be blocked on Claude Sonnet 5.5, what happens when your chat switches models, and how to manage automatic switching.
@@ -27583,8 +27578,6 @@ After the switch, the model picker stays on Sonnet 5 for the rest of the chat. Y
 Sonnet 5 has its own safety systems. If your request is also blocked on Sonnet 5, you can edit your message and retry.
 
 For biology, if your organization does legitimate life sciences research and is affected by these safeguards, you can apply for the Life Sciences Verification Program (LSVP) for expanded capabilities. On Sonnet 5.5, LSVP relaxes biology safeguards only through the High-risk Use add-on. Learn more in our blog: **[Introducing the Life Sciences Verification Program](../21-Account-Support/what-is-the-life-sciences-verification-program-claude-help-center.md)**.
-
-Sonnet 5.5 isn't available in the Cyber Verification Program at launch. Soon, cyberdefenders will be able to apply to our expanded Cyber Verification Program for tiered access to more advanced capabilities on Sonnet 5.5.
 
 **Note:** Claude Sonnet 5.5 is compatible with Zero Data Retention (ZDR).
 

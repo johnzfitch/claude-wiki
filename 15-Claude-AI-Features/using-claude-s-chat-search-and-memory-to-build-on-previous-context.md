@@ -2,7 +2,7 @@
 title: "Use Claude’s chat search and memory to build on previous context | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-07T06:24:16Z"
+fetched_at: "2026-12-08T06:26:10Z"
 tags: ["claude-ai", "enterprise", "search"]
 ---
 
@@ -255,7 +255,7 @@ The new memory experience isn’t available to organizations with HIPAA or publi
 
 - **Memory entries** are stored with encryption at rest. When a conversation is deleted, including under a retention period, memory entries generated from it aren’t removed, but members can delete individual memories while memory is on.
 
-- If your organization has a custom data retention period that covers chats, it also applies to current members’ memory, except project memory, while the new unified Claude experience is on for your organization. Project memory is deleted when the project is deleted, including under a data retention period that covers projects. For what custom data retention doesn’t cover, see “Data retention and deletion” in **[Set up and manage the new unified Claude experience](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization#h_aeff3368a6)**.
+- If your organization has a custom data retention period that covers chats, it also applies to current members’ memory, except project memory, while the new unified Claude experience is on for your organization. Project memory is deleted when the project is deleted, including under a data retention period that covers projects. For what custom data retention doesn’t cover, see “Data retention and deletion” in **[Set up and manage the new unified Claude experience](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md#h_aeff3368a6)**.
 
 - **Incognito chats** don't contribute to memory and aren't visible in members' chat histories, but they remain available to owners through data export and are subject to your data retention policies (retained for at least 30 days for safety purposes).
 

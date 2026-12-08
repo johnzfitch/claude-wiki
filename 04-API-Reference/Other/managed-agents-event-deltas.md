@@ -2,7 +2,7 @@
 title: "Preview responses with event deltas - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/event-deltas"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-30T06:31:27Z"
+fetched_at: "2026-12-08T06:26:00Z"
 tags: ["api"]
 ---
 
@@ -30,6 +30,7 @@ Feature of
 
 [Cloud platforms](#feature-availability)  
 - Claude API
+- Amazon Bedrock
 - Claude Platform on AWS
 - Claude Models on Google CloudAnthropic managed
 
@@ -340,6 +341,22 @@ managed-agents-2026-04-01
 Models  
 - All models
 
+Amazon Bedrock
+
+Status  
+Beta
+
+API  
+- Managed Agents
+
+Beta header  
+Requires
+
+managed-agents-2026-04-01
+
+Models  
+- All models
+
 Claude Platform on AWS
 
 Status  
@@ -384,7 +401,7 @@ Applicable endpoints
 
 Zero data retentionNot eligible
 
-Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
 HIPAANot eligible
 

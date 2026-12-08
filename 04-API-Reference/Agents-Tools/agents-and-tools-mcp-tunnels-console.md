@@ -2,7 +2,7 @@
 title: "Manage tunnels in the Claude Console - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/console"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-30T06:30:29Z"
+fetched_at: "2026-12-08T06:25:35Z"
 tags: ["agents", "api"]
 ---
 
@@ -38,7 +38,7 @@ This page covers the Console side of an MCP tunnels deployment: creating a tunne
 
     ### Open the MCP tunnels page
 
-    In the Claude Console, go to the [MCP tunnels](https://platform.claude.com/settings/workspaces/default/mcp-tunnels) page (`platform.claude.com/settings/workspaces/default/mcp-tunnels`). Tunnels are workspace-scoped; the new tunnel belongs to the workspace currently selected in the Console. Select the workspace you want in the workspace picker in the sidebar.
+    In the Claude Console, go to the [MCP tunnels](https://platform.claude.com/workspaces/default/resources/mcp-tunnels) page (`platform.claude.com/workspaces/default/resources/mcp-tunnels`). Tunnels are workspace-scoped; the new tunnel belongs to the workspace currently selected in the Console. Select the workspace you want in the workspace picker in the sidebar.
 
 2.  2
 
@@ -54,7 +54,7 @@ This page covers the Console side of an MCP tunnels deployment: creating a tunne
 
     Programmatic access relies on [Workload Identity Federation](../Other/manage-claude-workload-identity-federation.md); read that page first if federation issuers, rules, and service accounts are unfamiliar. To turn the toggle on you need:
 
-    1.  **A registered OIDC issuer** for the identity provider your stack presents tokens from (such as a Kubernetes cluster, AWS IAM, Google Cloud, or GitHub Actions). Register one on the **Issuers** tab of the [Workload identity](https://platform.claude.com/settings/workload-identity-federation) page (`platform.claude.com/settings/workload-identity-federation`) in the Claude Console if your organization doesn’t have one.
+    1.  **A registered OIDC issuer** for the identity provider your stack presents tokens from (such as a Kubernetes cluster, AWS IAM, Google Cloud, or GitHub Actions). Register one on the **Issuers** tab of the [Workload identity](https://platform.claude.com/keys/workload-identity) page (`platform.claude.com/keys/workload-identity`) in the Claude Console if your organization doesn’t have one.
     2.  **A federation rule with the `workspace:manage_tunnels` scope.** Turning on the toggle reveals a **Federation rule** picker. Select an existing rule with that scope, or click **Create federation rule** to create one inline.
     3.  **The rule’s service account added to this workspace.** The Tunnels API authorizes against the service account’s workspace memberships. If you’re creating the tunnel in a workspace other than the organization’s default, [add the service account to that workspace](../Other/manage-claude-workspaces.md#role-inheritance) and pass the workspace ID at deploy time (`api.wif.workspaceId` for Helm, `ANTHROPIC_WORKSPACE_ID` for Compose).
 
@@ -79,7 +79,7 @@ This page covers the Console side of an MCP tunnels deployment: creating a tunne
 
     | With programmatic access | Without programmatic access |
     |----|----|
-    | The **federation rule ID** (`fdrl_...`) of the rule you selected. The rule is org-level, not stored on the tunnel; find it on the **Rules** tab of the [Workload identity](https://platform.claude.com/settings/workload-identity-federation?tab=rules) page (`platform.claude.com/settings/workload-identity-federation?tab=rules`) in the Claude Console. | The **tunnel token**, revealed with the eye icon next to **Token** on the detail page. Treat it as a secret. See [Get the connection details](#get-the-connection-details). |
+    | The **federation rule ID** (`fdrl_...`) of the rule you selected. The rule is org-level, not stored on the tunnel; find it on the **Rules** tab of the [Workload identity](https://platform.claude.com/keys/workload-identity?tab=rules) page (`platform.claude.com/keys/workload-identity?tab=rules`) in the Claude Console. | The **tunnel token**, revealed with the eye icon next to **Token** on the detail page. Treat it as a secret. See [Get the connection details](#get-the-connection-details). |
     | The **organization ID** (a UUID), shown on the [Organization](../Other/playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console. | A **CA certificate** that you generate and [register on the tunnel](#add-a-ca-certificate). |
 
     With programmatic access, your stack fetches the tunnel token through the Tunnels API, generates the CA and server certificate locally (the private key never leaves your environment), and registers only the CA’s public certificate with Anthropic. You’re still responsible for securing the private keys and renewing the server certificate before it expires.
@@ -147,7 +147,7 @@ Once your stack is running, add a tunneled MCP server to an agent when you creat
 
     ### Open the Create session dialog box
 
-    In the Claude Console, go to the [Sessions](../Other/playground.md) page (`platform.claude.com/sessions`). In the workspace picker in the sidebar, select the workspace that holds the tunnel. Click **Create session**.
+    In the Claude Console, go to the [Sessions](../Other/settings-capabilities.md) page (`platform.claude.com/sessions`). In the workspace picker in the sidebar, select the workspace that holds the tunnel. Click **Create session**.
 
 2.  2
 
@@ -195,7 +195,7 @@ Once your stack is running, add a tunneled MCP server to an agent when you creat
 
 Archiving immediately stops the tunnel from accepting connections and is permanent.
 
-In the Claude Console, go to the [MCP tunnels](https://platform.claude.com/settings/workspaces/default/mcp-tunnels) page (`platform.claude.com/settings/workspaces/default/mcp-tunnels`). In the workspace picker in the sidebar, select the workspace that holds the tunnel. Open the row menu for the tunnel and select **Archive**. Archived tunnels remain visible when you filter the list by **Archived** or **All**.
+In the Claude Console, go to the [MCP tunnels](https://platform.claude.com/workspaces/default/resources/mcp-tunnels) page (`platform.claude.com/workspaces/default/resources/mcp-tunnels`). In the workspace picker in the sidebar, select the workspace that holds the tunnel. Open the row menu for the tunnel and select **Archive**. Archived tunnels remain visible when you filter the list by **Archived** or **All**.
 
 ## Next steps
 

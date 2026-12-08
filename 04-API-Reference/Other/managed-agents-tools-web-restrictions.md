@@ -2,7 +2,7 @@
 title: "Restrict web search and web fetch domains - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-30T06:30:52Z"
+fetched_at: "2026-12-08T06:25:48Z"
 tags: ["agents", "api", "search"]
 ---
 
@@ -29,8 +29,10 @@ Web domain restrictions
 
 [Cloud platforms](#feature-availability)  
 - Claude API
-- Claude Platform on AWS[\* Beta](#availability-beta-on-claude-platform-aws)
+- Claude Platform on AWS
 - Claude Models on Google CloudAnthropic managed
+- Claude Models on Google CloudGoogle managed
+- Microsoft Foundry
 
 Usage differs by product
 
@@ -53,7 +55,7 @@ Each tool carries its own list, so `web_search` and `web_fetch` can have differe
 
 `web_search` and `web_fetch` run on Anthropic’s servers, not in the sandbox. A cloud environment with `limited` [networking](managed-agents-environments.md#networking) also applies its `allowed_hosts` to them; see [Set domain lists on an agent](#set-domain-lists-on-an-agent). `unrestricted` networking and self-hosted environments do not limit them. The per-tool lists restrict these tools further.
 
-Your organization’s web search settings on the [**Capabilities**](playground.md) page of the Claude Console also apply to `web_search` in a session. If an administrator disables web search, `web_search` calls return an error result to the agent, and the session continues. If the organization restricts web search domains, the agent receives only the search results that both the organization’s domain restrictions and the agent’s per-tool lists allow.
+Your organization’s web search settings on the [**Capabilities**](settings-capabilities.md) page of the Claude Console also apply to `web_search` in a session. If an administrator disables web search, `web_search` calls return an error result to the agent, and the session continues. If the organization restricts web search domains, the agent receives only the search results that both the organization’s domain restrictions and the agent’s per-tool lists allow.
 
 Your organization’s web fetch settings on the same page also apply to `web_fetch` in a session. If an administrator turns off web fetch, `web_fetch` calls return an error result to the agent, and the session continues. If the organization sets allowed or blocked domains for web fetch, a URL must pass the organization’s list and the agent’s per-tool lists, and so must any URL a redirect leads to. A `web_fetch` call for a URL that any of them excludes also returns an error result to the agent.
 
@@ -78,6 +80,8 @@ Java
 PHP
 
 Ruby
+
+Terraform
 
 CLI
 
@@ -296,16 +300,13 @@ Models
 
 Claude Platform on AWS
 
-Status  
-Beta
-
-API  
-- Managed Agents
-
-Beta header  
-Requires
-
-managed-agents-2026-04-01
+APIs  
+- Messages API
+- 
+  Managed Agents
+  Beta
+  requires
+  managed-agents-2026-04-01
 
 Models  
 - All models
@@ -319,6 +320,22 @@ APIs
   Beta
   requires
   managed-agents-2026-04-01
+
+Models  
+- All models
+
+Claude Models on Google Cloud (Google managed)
+
+API  
+- Messages API
+
+Models  
+- All models
+
+Microsoft Foundry
+
+API  
+- Messages API
 
 Models  
 - All models

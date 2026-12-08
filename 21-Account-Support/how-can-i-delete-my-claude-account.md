@@ -2,7 +2,7 @@
 title: "Delete your Claude account | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9028421-how-can-i-delete-my-claude-account"
 category: "21-Account-Support"
-fetched_at: "2026-12-07T06:24:41Z"
+fetched_at: "2026-12-08T06:26:48Z"
 tags: ["account"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["account"]
 
 This article shows you how to permanently delete your account on the web and in the Claude mobile apps, and explains what happens to your data when you do.
 
-**Important:** Deleting your account is permanent. You'll lose access to your conversations, projects, and other saved data, and you can't recover the account afterward. If you want to keep your data, export it on web or desktop before you delete. Exports list artifacts as links, so save a separate copy of any artifact you want to keep. Learn more about **[exporting your Claude data](../22-Safety-Policy/how-can-i-export-my-claude-data.md)**.
+**Important:** Deleting your account is permanent. You'll lose access to your conversations, projects, and other saved data, and you can't recover the account afterward. If you want to keep your data, export it on web or desktop before you delete. Exports list artifacts as links, so save a separate copy of any artifact you want to keep. Learn more about **[exporting your Claude data](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data)**.
 
 ## Before you delete a paid account
 

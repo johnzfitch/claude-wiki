@@ -125,7 +125,7 @@ To turn on Enterprise Frontier Safeguards, create a workspace. Then, select the 
 
     ### Create a workspace
 
-    Create a new workspace for EFS on the [Workspaces](playground.md) page, even if you already have workspaces. The Default Workspace can’t use EFS.
+    Create a new workspace for EFS on the [Workspaces](settings-capabilities.md) page, even if you already have workspaces. The Default Workspace can’t use EFS.
 
     - **If you can select an Enterprise Frontier Safeguards card:** You can turn on EFS as you create the workspace. First, read the rest of this part. Then, select the card, your bucket under both storage settings, and your key if you use one. Create the workspace and go to [Check your setup](#check-your-setup).
     - **Otherwise, if your organization has a Legacy Zero Data Retention (ZDR) arrangement:** Don’t create the workspace. Check that your bucket passed **Test setup**. If it did, contact your Anthropic account team.
@@ -181,7 +181,7 @@ Send test requests to the workspace. Use the [new workspace’s ID](../Guides/bu
 
 Send nothing but test requests until 10 minutes after the first new object arrives under `safeguards-data/slab/` in your organization’s folder of the bucket. Keep your traffic on your existing workspaces until then. If another workspace already sends data to this bucket, new objects don’t show that this change took effect. In that case, ask your Anthropic account team before you send real traffic.
 
-On the [Workspaces](playground.md) page, select the workspace and check that **Cases, transcripts** under **Data retention** shows your bucket. If it’s missing or shows anything else, contact your Anthropic account team before you send real traffic.
+On the [Workspaces](settings-capabilities.md) page, select the workspace and check that **Cases, transcripts** under **Data retention** shows your bucket. If it’s missing or shows anything else, contact your Anthropic account team before you send real traffic.
 
 ## Next steps
 

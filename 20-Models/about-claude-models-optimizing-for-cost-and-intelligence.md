@@ -2,7 +2,7 @@
 title: "Optimizing for cost and intelligence - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"
 category: "20-Models"
-fetched_at: "2026-11-30T06:30:22Z"
+fetched_at: "2026-12-08T06:25:38Z"
 tags: ["models"]
 ---
 
@@ -67,7 +67,7 @@ Turn on [prompt caching](../04-API-Reference/Guides/build-with-claude-prompt-cac
 - Caching does not stop the resending, but each resend costs about a tenth as much (a twentieth on Claude Opus 5.5 and Claude Sonnet 5.5, a fortieth on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1) and processes faster.
 - The prefix is billed at the [cache-read rate](../04-API-Reference/Guides/build-with-claude-prompt-caching.md#pricing) instead of the input price, and each turn pays the 1.25x cache-write rate only for what is new.
 
-[Message threads](../04-API-Reference/Guides/build-with-claude-message-threads.md), in beta, stop the resending while a thread lasts, until 5 minutes after its last request. They lower time to first token, not cost: the model still reads the whole conversation, so keep `cache_control` on every request. Threads don’t support compaction or most context editing.
+[Message threads](../04-API-Reference/Guides/build-with-claude-message-threads.md), in beta, stop the resending while a thread lasts. They lower time to first token, not cost: the model still reads the whole conversation, so keep `cache_control` on every request. Threads don’t support compaction on demand or most context editing. On the Claude API, Claude Platform on AWS, and Claude in Microsoft Foundry, they accept one form of threshold compaction (see [Features that threads don’t support](../04-API-Reference/Guides/build-with-claude-message-threads.md#unsupported)).
 
 **What good looks like.**
 
@@ -161,10 +161,8 @@ cURL
 
 
 ```python
-# Within 4 minutes of the last request's start (time spent generating counts
-# against the cache's lifetime), re-send that request with max_tokens set to
-# 0, dropping stream (a max_tokens: 0 request cannot stream). Send the same
-# headers as the original request, including any anthropic-beta header.
+# Drop stream, because a max_tokens: 0 request cannot stream.
+# Send the same headers as the original request, including any anthropic-beta header.
 jq '.max_tokens = 0 | del(.stream)' last_request.json | \
   curl https://api.anthropic.com/v1/messages \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
@@ -177,15 +175,13 @@ jq '.max_tokens = 0 | del(.stream)' last_request.json | \
 
 Setup takes little work. [Automatic caching](../04-API-Reference/Guides/build-with-claude-prompt-caching.md#automatic-caching) places breakpoints for you; otherwise, the [Claude API skill](../04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md) that ships with Claude Code can add caching to an existing integration from one prompt:
 
-Claude Code
-
 Let Claude Code add caching for you
 
-Run in
+/claude-api add prompt caching to this integration
 
-`❯``/claude-api`` add prompt caching to this integration`
+claude.ai/codeWeb
 
-
+
 
 On the code that produced these measurements, the skill put one breakpoint on the system block and one on each of the two most recent user turns; [Explicit cache breakpoints](../04-API-Reference/Guides/build-with-claude-prompt-caching.md#explicit-cache-breakpoints) explains where to place them.
 
@@ -274,15 +270,13 @@ Audit prompts against the model you run now, and again whenever you change model
 
 The audit is one command. The [Claude API skill](../04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md) that ships with Claude Code has a `prompt-audit` command that reads a project’s prompts and request code and reports what was written for a different model:
 
-Claude Code
-
 Let Claude Code audit your prompts for you
 
-Run in
+/claude-api prompt-audit
 
-`❯``/claude-api`` prompt-audit`
+claude.ai/codeWeb
 
-
+
 
 This shortened excerpt shows the command run against a support-desk prompt and request code containing those patterns:
 
@@ -637,27 +631,23 @@ The following table lists the levers in the order to try them. The figures come 
 
 Run the [Claude API skill](../04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md)’s `cost-optimize` command before you search for savings. It profiles where your tokens go and applies the levers in order, caching first:
 
-Claude Code
-
 Let Claude Code find savings for you
 
-Run in
+/claude-api cost-optimize
 
-`❯``/claude-api`` cost-optimize`
+claude.ai/codeWeb
 
-
+
 
 Then run the `hillclimb` command in the directory that holds your evaluation:
 
-Claude Code
-
 Let Claude Code run the search for you
 
-Run in
+/claude-api hillclimb
 
-`❯``/claude-api`` hillclimb`
+claude.ai/codeWeb
 
-
+
 
 Anthropic measured the first lever of `cost-optimize` and two searches on tau2-bench retail^([24](#refs)), all on earlier models. The cache breakpoints that `cost-optimize` produced cut cost per task, and the pass rate fell by less than the spread of identical runs.
 

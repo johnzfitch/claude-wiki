@@ -2,7 +2,7 @@
 title: "Workspaces - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/workspaces"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-30T06:30:28Z"
+fetched_at: "2026-12-08T06:25:49Z"
 tags: ["api"]
 ---
 
@@ -618,7 +618,7 @@ One of the following:
 
 
 
-"human_review_on_with_external_storage"⁠HTTP status 400
+HTTP status 400error_code: "human_review_on_with_external_storage"
 
 
 
@@ -636,7 +636,7 @@ error_code: "human_review_on_with_external_storage"
 
 
 
-"transcripts_storage_required"⁠HTTP status 400
+HTTP status 400error_code: "transcripts_storage_required"
 
 
 
@@ -654,7 +654,7 @@ error_code: "transcripts_storage_required"
 
 
 
-"workspace_changed_concurrently"⁠HTTP status 409
+HTTP status 409error_code: "workspace_changed_concurrently"
 
 
 

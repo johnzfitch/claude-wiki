@@ -2,7 +2,7 @@
 title: "Rising Academies Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/rising-academies"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-07T06:25:21Z"
+fetched_at: "2026-12-08T06:27:01Z"
 tags: ["api", "case-studies", "mobile"]
 ---
 
@@ -84,21 +84,6 @@ Rising Academies is expanding Rori to more countries while developing open-ended
 Future innovations aim to break down barriers. Voice interfaces will eliminate reading constraints. Support for indigenous languages and visual classroom analysis (uploading photos of classroom activity) will bring expert teaching guidance to remote areas. “The teacher could speak in their native language but receive answers in English,” explains Henkel, creating more linguistically inclusive educational experiences.
 
 By leveraging the simple smartphones already in people’s hands, Rising Academies is proving that transformative education doesn’t require expensive infrastructure or cutting-edge devices on the front-end. Their success across Sub-Saharan Africa demonstrates a powerful truth: when innovation meets accessibility, we can build educational bridges that reach every learner, no matter where they are. With each student who masters a new concept through Rori, and each teacher who gains confidence through Tari, Rising Academies is turning this vision of inclusive, quality education from an aspiration into reality.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

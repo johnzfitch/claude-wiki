@@ -2,7 +2,7 @@
 title: "Coding | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/coding"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-07T06:24:13Z"
+fetched_at: "2026-12-08T06:24:59Z"
 tags: ["case-studies"]
 ---
 

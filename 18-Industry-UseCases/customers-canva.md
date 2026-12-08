@@ -2,13 +2,13 @@
 title: "Canva Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/canva"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-07T06:25:04Z"
+fetched_at: "2026-12-08T06:26:46Z"
 tags: ["case-studies", "enterprise"]
 ---
 
 # Canva empowers employees across teams with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -78,21 +78,6 @@ Looking ahead, the company is shifting from “AI everywhere” to “AI impact,
 Canva’s AI journey represents a shift in technology adoption within organizations. Garrett reflects, “Never before have we seen new technologies adopted so quickly and integrated so meaningfully as part of the day-to-day.”
 
 In this evolving landscape, Canva employees value Claude’s enterprise capabilities, user-friendly interface, and high-quality outputs. Garrett concludes, “It’s key to encourage teams to experiment and learn as they go in a space that’s changing so quickly. Rather than waiting for all the answers, giving people the space to test ideas and adapt helps us grow with the technology—and shape where it goes next, together.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,8 +2,8 @@
 title: "Get a pull request ready with /ship and /steward - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/ship-command"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:30:12Z"
-last_modified: "Thu, 03 Dec 2026 06:26:44 GMT"
+fetched_at: "2026-12-08T06:25:32Z"
+last_modified: "Tue, 08 Dec 2026 04:37:50 GMT"
 tags: ["claude-code"]
 ---
 
@@ -81,6 +81,7 @@ Install or update these tools:
 - Claude Code v2.1.330 or later. If `/ship` is missing, see [/ship isn’t available in your session](ship-command-troubleshooting.md#%2Fship-isn%E2%80%99t-available-in-your-session)
 - For a repository on GitHub, the [GitHub CLI](https://cli.github.com) 2.63 or later, signed in with `gh auth login`. With an older version, no watch starts. Before v2.1.331, a watch starts and Claude can’t push fixes
 - git 2.38 or later, to merge new commits into your branch. With an older git, Claude leaves those merges to you, and no watch starts [on another host](#watch-a-branch-on-another-host)
+- For a watch on native Windows, [Git for Windows](../01-Getting-Started/setup.md#install-on-native-windows) and Claude Code v2.1.339 or later
 
 Then get your change and your session ready:
 
@@ -90,7 +91,7 @@ Then get your change and your session ready:
 - **An open pull request on GitHub, for `/steward`**: it has to be your own, with its branch checked out in your local clone. On a host other than GitHub, see [Watch a branch on another host](#watch-a-branch-on-another-host)
 - **Permission mode**: choose [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode) if you want Claude to work on the pull request unattended. In [Manual mode and `acceptEdits` mode](permission-modes.md#available-modes), Claude waits at each prompt. In `bypassPermissions` mode, no watch starts. With v2.1.331 or later, `/ship` doesn’t start in plan mode
 
-On native Windows, [no watch starts](ship-command-troubleshooting.md#cases-where-no-watch-can-start). In a [background session](../09-Agents-Patterns/agent-view.md), [no watch starts](ship-command-troubleshooting.md#a-session-setting-blocks-a-watch) either. Before v2.1.331, one can start there.
+In a [background session](../09-Agents-Patterns/agent-view.md), [no watch starts](ship-command-troubleshooting.md#a-session-setting-blocks-a-watch). Before v2.1.331, one can start there.
 
 Run a watch only where you trust everyone who can merge to the base branch or push to your branch. Any of them can run programs on your computer with your credentials.
 
@@ -261,13 +262,13 @@ Cases such as these can lead to a merge:
 
 ### [](#permission-rules-and-hooks-that-apply-to-/ship-and-/steward)Permission rules and hooks that apply to /ship and /steward
 
-Claude Code runs `/ship`’s own commit, push, and pull request commands itself, [outside the sandbox](sandboxing.md#what-runs-outside-the-sandbox). During a watch, when Claude acts without a message from you, it writes its git fetches, merges, commits, and pushes in the form `git -c core.hooksPath=/dev/null push`. Rules and hooks apply this way, whether they’re in your own settings or in managed settings:
+Claude Code runs `/ship`’s own commit, push, and pull request commands itself, [outside the sandbox](sandboxing.md#what-runs-outside-the-sandbox). During a watch, when Claude acts without a message from you, it writes its git fetches, merges, commits, and pushes in the form `git -c core.hooksPath=/dev/null push`. On native Windows, the form is `git -c core.hooksPath=//./NUL push`. Rules and hooks apply this way, whether they’re in your own settings or in managed settings:
 
 | Setting | For `/ship`’s own commit and push | During a watch |
 |:---|:---|:---|
 | A [deny rule](permissions.md#manage-permissions) such as `Bash(git push *)` | `/ship` leaves those steps to you | No watch starts |
-| A rule that asks on `Bash(git push *)` | Claude Code doesn’t consult it | It [doesn’t match](permissions.md#bash-rule-limits) that form, so it adds no prompt |
-| A rule that asks on `Bash(git *)` | Claude Code doesn’t consult it | It matches, and the watch waits at each prompt, including in auto mode |
+| A rule that asks on `Bash(git push *)` | Claude Code doesn’t consult it | The rule also applies to `git -c core.hooksPath=/dev/null push`, including in auto mode. Claude Code checks for the rule at the start of each turn. When the rule prompts you, the watch waits for your answer. Requires Claude Code v2.1.333 or later |
+| A rule that asks on `Bash(git *)` | Claude Code doesn’t consult it | The rule applies, including in auto mode. When the rule prompts you, the watch waits for your answer |
 | Auto mode’s check, and tool hooks such as `PreToolUse` | They don’t run | They don’t apply to the `gh` and `git` commands that Claude Code runs itself, outside the sandbox, for example to read the pull request |
 | Git hooks in the repository’s hooks folder | They run | They don’t run for Claude’s fetches, merges, commits, and pushes on those turns |
 

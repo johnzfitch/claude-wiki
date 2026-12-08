@@ -2,7 +2,7 @@
 title: "How do I sign up for the Max plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11049752-how-do-i-sign-up-for-the-max-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-07T06:24:14Z"
+fetched_at: "2026-12-08T06:26:07Z"
 tags: ["billing"]
 ---
 

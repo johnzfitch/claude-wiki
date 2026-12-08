@@ -2,8 +2,8 @@
 title: "Use Claude for Excel - Claude.ai Documentation"
 source_url: "https://support.claude.com/en/articles/12650343-claude-in-excel"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-07T06:24:31Z"
-last_modified: "Sun, 06 Dec 2026 15:57:48 GMT"
+fetched_at: "2026-12-08T06:26:16Z"
+last_modified: "Tue, 08 Dec 2026 04:29:33 GMT"
 tags: ["claude-ai", "connectors", "prompting", "skills"]
 ---
 

@@ -2,11 +2,13 @@
 title: "Install Claude Desktop | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10065433-installing-claude-desktop"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-07T06:24:19Z"
+fetched_at: "2026-12-08T06:26:07Z"
 tags: ["desktop"]
 ---
 
 # Install Claude Desktop
+
+Updated today
 
 
 The Claude desktop apps bring Claude's capabilities directly to your computer, allowing for seamless integration with your workflow.
@@ -161,6 +163,8 @@ Claude Cowork is available for all paid plans (Pro, Max, Ultra, Team, Enterprise
 
 Users on paid Claude plans can access Cowork in Claude Desktop. Cowork brings Claude Code's agentic capabilities to a visual interface, allowing you to hand off complex, multi-step tasks without using a terminal.
 
+**Note:** If your message box doesn’t show "Chat" and "Cowork" options, you have the new Claude experience. What Cowork does is available from any conversation, and tasks run in the cloud. Tasks that use files or apps on your computer need Claude Desktop open. Learn more in **[Claude Cowork and chat are one Claude](../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)**.
+
 With Cowork, Claude can:
 
 - Access your local files directly without manual uploads.
@@ -171,22 +175,24 @@ With Cowork, Claude can:
 
 - Deliver professional outputs like spreadsheets with working formulas and formatted presentations.
 
-Cowork runs code in an isolated virtual machine on your computer. File reads and writes are limited to folders you connect, and network access follows your egress settings.
+When Cowork runs code on your computer, it uses an isolated virtual machine. File reads and writes are limited to folders you connect, and network access follows your egress settings.
 
 To learn more, see **[Get started with Cowork](../15-Claude-AI-Features/get-started-with-cowork.md)**.
 
-**Setup requirements for Claude Cowork on Linux**
+**Setup requirements for Claude Cowork and Unified Claude on Linux**
 
-Cowork on Linux has its own setup requirements. Cowork runs your tasks in a virtual machine on your computer. Before it can start, your machine needs:
-
-- **Hardware virtualization (KVM).** Most computers support this, but it's sometimes turned off in firmware. If Cowork says virtualization isn't available, enable it in your BIOS or UEFI settings and restart.
-
-- **Permission to use virtualization.** Add yourself to the KVM group, then log out and back in: `sudo usermod -aG kvm $USER`
-
-- **QEMU and supporting packages.** Installing Claude with `apt install` pulls these in automatically.
-
-  - If you installed the .deb file directly on x64, run `sudo apt install qemu-system-x86 ovmf virtiofsd`
-
-  - On arm64, run `qemu-system-arm qemu-efi-aarch64 virtiofsd` instead.
+Cowork and Unified Claude on Linux has its own setup requirements. Before it can start, your machine needs:
 
 - **About 25 GB of free disk space for the workspace image, and at least 8 GB of RAM.** The workspace uses 4 GB while it's running.
+
+- **Virtualization (optional)**. With unified Claude, tasks run in the cloud, so virtualization isn't mandatory. It's only needed for Claude to run commands on your computer. To understand what runs on the local virtual machine, see this Trust Center article: **[Claude Cowork desktop security architecture overview](https://trust.anthropic.com/resources?s=2a7bbzo1lyymvdt551q7kl&name=claude-cowork-desktop-security-architecture-overview)**.
+
+  - **Hardware virtualization (KVM).** Most computers support this, but it's sometimes turned off in firmware. If Cowork says virtualization isn't available, enable it in your BIOS or UEFI settings and restart.
+
+  - **Permission to use virtualization.** Add yourself to the KVM group, then log out and back in: `sudo usermod -aG kvm $USER`
+
+  - **QEMU and supporting packages.** Installing Claude with apt install pulls these in automatically.
+
+    - If you installed the .deb file directly on x64, run `sudo apt install qemu-system-x86 ovmf virtiofsd`
+
+    - On arm64, run `qemu-system-arm qemu-efi-aarch64 virtiofsd` instead

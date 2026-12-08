@@ -2,7 +2,7 @@
 title: "Aura Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/aura"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-07T06:25:05Z"
+fetched_at: "2026-12-08T06:26:56Z"
 tags: ["api", "bedrock", "case-studies"]
 ---
 

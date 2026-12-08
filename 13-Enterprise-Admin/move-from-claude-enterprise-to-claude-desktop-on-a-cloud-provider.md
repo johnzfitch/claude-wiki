@@ -2,7 +2,7 @@
 title: "Move from Claude Enterprise to Claude Desktop on a cloud provider | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18426225-move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-07T06:24:37Z"
+fetched_at: "2026-12-08T06:26:32Z"
 tags: ["desktop", "enterprise"]
 ---
 
@@ -56,7 +56,7 @@ The import is a one-time copy. It doesn't stay in sync with claude.ai, but you c
 
 [TABLE]
 
-**Note:** Primary Owners **[don't see the personal "Export data" button](https://support.claude.com/en/articles/9450526-export-your-claude-data)**. Use your pilot to test how the Primary Owner's own history will move.
+**Note:** Primary Owners **[don't see the personal "Export data" button](../22-Safety-Policy/export-your-claude-data.md)**. Use your pilot to test how the Primary Owner's own history will move.
 
 **Important:** Content that a user has deleted, or that your retention settings have removed, **[isn't included in any export](export-your-organization-s-data.md)**. Check your retention period before you set your timeline.
 
@@ -176,11 +176,11 @@ To learn how we approach prompt injection, see **[Mitigating the risk of prompt 
 
 Read these if they apply to you:
 
-- **[Move Claude Code CLI users](https://support.claude.com/en/articles/18466061):** For organizations whose developers use the Claude Code CLI. It covers how policy reaches each device, what carries over, and a checklist for developers.
+- **[Move Claude Code CLI users](../02-Claude-Code-CLI/move-claude-code-cli-users-claude-help-center.md):** For organizations whose developers use the Claude Code CLI. It covers how policy reaches each device, what carries over, and a checklist for developers.
 
 - **[Plan identity and sign-in](https://support.claude.com/en/articles/18466091):** Every sign-in your users will see, and what to do if you're also changing identity providers (IdPs).
 
-- **[Plan for restricted models and access programs](https://support.claude.com/en/articles/18466097):** For organizations in the Cyber Verification Program or another access program, or that use custom roles to limit models.
+- **[Plan for restricted models and access programs](../17-Billing-Plans/plan-for-restricted-models-and-access-programs-claude-help-center.md):** For organizations in the Cyber Verification Program or another access program, or that use custom roles to limit models.
 
 - **[Compare cloud providers](https://support.claude.com/en/articles/18466110):** How Amazon Bedrock, Google Cloud, and Microsoft Foundry differ on data handling, sign-in, web search, and public sector needs.
 
@@ -232,7 +232,7 @@ We recommend moving in **waves**, one set of users at a time, with an **overlap 
 
 - List every sign-in your users will see, and note any IdP change planned for the same period. See **[Plan identity and sign-in](https://support.claude.com/en/articles/18466091)**.
 
-- List the access programs, restricted models, and custom roles you use today. See **[Plan for restricted models and access programs](https://support.claude.com/en/articles/18466097)**.
+- List the access programs, restricted models, and custom roles you use today. See **[Plan for restricted models and access programs](../17-Billing-Plans/plan-for-restricted-models-and-access-programs-claude-help-center.md)**.
 
 ### Phase 2: Set up the new environment
 
@@ -258,7 +258,7 @@ We recommend moving in **waves**, one set of users at a time, with an **overlap 
 
 - Set budget alerts with your provider, and turn on cost attribution before the first user signs in.
 
-- For CLI users, deploy Claude Code managed settings with the provider variables, pinned models, model limits, and `allowedProviders`. See **[Move Claude Code CLI users](https://support.claude.com/en/articles/18466061)**.
+- For CLI users, deploy Claude Code managed settings with the provider variables, pinned models, model limits, and `allowedProviders`. See **[Move Claude Code CLI users](../02-Claude-Code-CLI/move-claude-code-cli-users-claude-help-center.md)**.
 
 - If you hold an access program grant, link the cloud account in the Verification Portal and turn on access. Allow for the lead time.
 
@@ -344,7 +344,7 @@ After the move, contact your cloud provider about the inference service, and con
 
 - **[Switching to a different Identity Provider (IdP)](../15-Claude-AI-Features/switching-to-a-different-identity-provider-idp.md)**
 
-- **[Cyber Verification Program](../21-Account-Support/cyber-verification-program.md)**
+- **[Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program)**
 
 - **[Covered Models](../15-Claude-AI-Features/covered-models.md)**
 

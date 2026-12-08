@@ -2,7 +2,7 @@
 title: "Set up JIT or SCIM provisioning | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-07T06:24:27Z"
+fetched_at: "2026-12-08T06:26:30Z"
 tags: ["enterprise"]
 ---
 
@@ -104,7 +104,7 @@ Once your IdP is connected, continue to Step 3.
 
 4.  Once you’ve confirmed all users are assigned in your IdP, choose one:
 
-    1.  Click “Save changes” to complete the setup and trigger the initial provisioning. Where it’s available, the admin console shows a preview of what the sync will change before it applies, including how many users will be removed. Review it before you confirm, and cancel if the removal count is higher than you expect. Learn more about **[how SCIM sync works](how-scim-sync-works-for-enterprise-organizations.md)**.
+    1.  Click “Save changes” to complete the setup and trigger the initial provisioning. Where it’s available, the admin console shows a preview of what the sync will change before it applies, including how many users will be removed. Review it before you confirm, and cancel if the removal count is higher than you expect. Learn more about **[how SCIM sync works](https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations)**.
 
     2.  Turn on **Enable group mappings** and move to Step 4. If you’re on an Enterprise plan and plan to map any IdP group to the “Custom” role with SCIM, follow the steps in the next section first.
 
@@ -194,7 +194,7 @@ To fix this, do one of the following:
 
 1.  Add the affected users to the appropriate groups manually in **[Organization settings \> Groups](https://claude.ai/admin-settings/groups)**. Learn more about **[managing groups on Enterprise plans](../17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans-claude-help-center.md)**.
 
-2.  Switch your provisioning mode to SCIM directory sync, which syncs groups and their memberships from your IdP. Learn more about **[how SCIM sync works](https://support.claude.com/en/articles/14499648)**.
+2.  Switch your provisioning mode to SCIM directory sync, which syncs groups and their memberships from your IdP. Learn more about **[how SCIM sync works](how-scim-sync-works-for-enterprise-organizations-claude-help-center.md)**.
 
 ### I lost Admin/Owner access after enabling group mappings
 
@@ -206,7 +206,7 @@ To fix this, do one of the following:
 
 1.  Contact another Admin or Owner of your organization.
 
-2.  Ask them to navigate to **[Organization settings \> Organization](https://claude.ai/admin-settings/organization)** (for Claude) or **[Settings \> Members](../04-API-Reference/Other/playground.md)** (for Console).
+2.  Ask them to navigate to **[Organization settings \> Organization](https://claude.ai/admin-settings/organization)** (for Claude) or **[Settings \> Members](../04-API-Reference/Other/settings-capabilities.md)** (for Console).
 
 3.  Have them change your role back to Admin or Owner.
 

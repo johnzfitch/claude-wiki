@@ -1,25 +1,27 @@
 ---
 title: "Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center"
-source_url: "https://support.claude.com/en/articles/17444462"
+source_url: "https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-07T06:24:41Z"
+fetched_at: "2026-12-08T06:26:42Z"
 tags: ["enterprise"]
 ---
 
 # Set up and manage the new unified Claude experience for your Enterprise organization
 
+Updated today
 
-The new unified Claude experience brings chat and Cowork together on web, desktop, and mobile. Members no longer choose between chat and Cowork before they start. Every conversation starts as a chat, and when a task needs to run code or work with files, Claude continues the same conversation in an isolated cloud sandbox managed by Anthropic, then returns the finished work for review.
+
+The new unified Claude experience brings chat and Cowork together on web, desktop, and mobile. Members no longer choose between chat and Cowork before they start. Every conversation starts as a chat, and when a task needs to run code or work with files, Claude continues the same conversation in an isolated cloud sandbox managed by Anthropic, then returns the finished work for review. When unified Claude is on, agentic capabilities are available from chat, even if Cowork is turned off for your organization or a member’s role.
 
 This article explains how admins turn on the new unified Claude experience, which settings apply to it, and how it fits your security, compliance, and data retention setup.
 
-The new unified Claude experience is available on Enterprise plans, where it appears in admin settings as **Chat and Cowork unified**. It's off by default in existing organizations and turns on by default on November 16, 2026.
+The new unified Claude experience is available on Enterprise plans, where it appears in admin settings as **Chat and Cowork unified**. It's on by default for new Enterprise organizations. For eligible existing organizations, it turned on by default on November 16, 2026, if no admin had turned it on or off.
 
 ------------------------------------------------------------------------
 
 ## How the new unified Claude experience works
 
-1.  **One conversation, two modes.** The new unified Claude experience starts as a chat and moves into a Cowork cloud session when a task needs agentic work. Members aren't asked to switch modes.
+1.  **One conversation, two modes.** The new unified Claude experience starts as a chat and moves into a Cowork cloud session when a task needs agentic work. Members aren't asked to switch modes and agentic capabilities are made available to chat users.
 
 2.  **Longer tasks run in an isolated cloud environment.** Each conversation that needs one gets its own virtual machine, managed by Anthropic. After a few minutes idle, the virtual machine is stopped and its disk is saved as an encrypted snapshot. The sandbox environment expires 30 days after it was created.
 
@@ -40,6 +42,8 @@ The new unified Claude experience requires two capabilities to be on for your or
 2.  **Cloud code execution and file creation**, since agentic work runs remotely.
 
 It doesn't require Cowork or Cowork in the cloud to be on. It is meant to replace both over time.
+
+**Important:** Chat and Cowork unified and Cowork are separate settings. Turning Cowork off doesn't turn off unified Claude. If Cowork is off and Chat and Cowork unified is on, members still get agentic capabilities in chat, such as running code and working with files.
 
 If members have earlier Cowork tasks that ran on their computers, keep **Cowork** on for their roles and your organization while they still need those tasks. These tasks don't need **Cowork in the cloud**. When Cowork is off for a member's role or your organization, those tasks open read-only, and scheduled tasks on that member's computer stop. Before you turn Cowork off, ask members to type /export in each task they want to keep. This saves the task's transcript as a zip file for reference only. It can't be reopened as a task.
 
@@ -67,15 +71,15 @@ The new unified Claude experience isn't available yet for organizations that use
 
 This turns on the new unified Claude experience for members with the User, Admin, Owner or Primary Owner role. Members on a custom role get it only if their role also includes Chat and Cowork unified.
 
-Scheduled tasks and session history will continue working after the change. You don’t need to update or recreate anything. Scheduled tasks in the cloud may wait for approval or finish without tools on Needs approval. Scheduled tasks on a member's computer, other than Claude Code routines, do the same once Claude Desktop is up to date. Turning off **Cowork** for a role or your organization is a separate change that affects tasks on members' computers. See **[Before you begin](#h_9d88aaf702)** above.
+Scheduled tasks in the cloud may wait for approval or finish without tools on Always ask (previously Needs approval). Scheduled tasks on a member's computer, other than Claude Code routines, do the same once Claude Desktop is up to date. Turning off **Cowork** for a role or your organization is a separate change that affects tasks on members' computers. See **[Before you begin](#h_9d88aaf702)** above.
 
 ### If you haven't changed this setting
 
-On November 16, 2026, **Chat and Cowork unified** turns on by default if no admin has turned it on or off for your organization. Owners and Primary Owners can turn it off at any time in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. If the setting was already turned on or off, that choice stays.
+On November 16, 2026, **Chat and Cowork unified** turned on by default if no admin had turned it on or off for your organization. Owners and Primary Owners can turn it off in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)** until your organization's deprecation date. If the setting was already turned on or off, that choice stayed.
 
-If **Chat** or **Cloud code execution and file creation** is off, nothing turns on. After November 16, the new experience turns on as soon as both are on.
+If **Chat** or **Cloud code execution and file creation** was off, nothing turned on. The new experience turns on as soon as both are on.
 
-**Custom roles on December 8, 2026:** If your organization is still on by default, the new unified Claude experience turns on for custom roles that have both Chat and code execution selected, even if an admin turned it off for that role. Admins can turn it off again by role after that. If an admin has turned it on or off for your organization, this change doesn’t apply.
+**Custom roles on December 8, 2026:** If your organization is still on by default, the new unified Claude experience turns on for custom roles that have both Chat and code execution selected, even if an admin turned it off for that role. Admins can turn it off again by role after that, until your organization's deprecation date. If an admin has turned it on or off for your organization, this change doesn’t apply.
 
 ### For specific members, using roles
 
@@ -93,7 +97,7 @@ If your organization uses custom roles, you can grant the new unified Claude exp
 
 4.  Assign the role to the members who should have access. You can sync role membership through SCIM to add members in waves.
 
-Access is checked on every request. If you remove a member's role or turn the setting off, they lose access to the new unified Claude experience.
+Access is checked on every request. If you remove a member's role or turn the setting off, they lose access to the new unified Claude experience. If your organization has a deprecation date, this changes after that date. Learn more in **[Manage custom roles on Enterprise plans](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)**.
 
 To learn how to create a role, see **[Set up role-based permissions on Enterprise plans](https://support.claude.com/en/articles/13930458)**.
 
@@ -103,11 +107,11 @@ To learn how to create a role, see **[Set up role-based permissions on Enterpris
 
 2.  Complete your security review. Most teams review two components they already know: Claude chat and Cowork in the cloud. If a review of Cowork in the cloud is already underway, it carries over.
 
-3.  Start in your sandbox organization, if you have one, or with a pilot group through a role. If you pilot through a role, clear every other role you can in the list when you turn on the organization setting. Built-in roles and roles on "All capabilities" or "All generally available" can’t be cleared, so users with those roles get it too unless you move them first.
+3.  Pilot with a subset of users through a custom role. If you pilot through a role, clear every other role you can in the list when you turn on the organization setting. Built-in roles and roles on "All capabilities" or "All generally available" can’t be cleared, so users with those roles get it too unless you move them first.
 
 4.  Review your network egress, connector, sharing, and Computer access settings before you turn the experience on.
 
-5.  Monitor usage and gather feedback for two to four weeks, then expand in waves.
+5.  Monitor usage and spend, and gather feedback for two weeks. Then, migrate the rest of your users in waves.
 
 ------------------------------------------------------------------------
 
@@ -135,7 +139,7 @@ For recommended Security settings and architecture, see **[Unified Claude and Co
 
 6.  **Not deleted with a conversation.** Custom data retention doesn’t cover:
 
-    1.  Cowork cloud sessions a member starts directly, including in a project. These are kept until the member deletes them.
+    1.  Cowork cloud sessions a member starts directly, including in a project. These are kept until the member deletes them. Deleting a conversation that continued one can also delete it.
 
     2.  Scheduled tasks and their runs, including tasks created from a conversation. These keep running after that conversation is deleted. To stop them from running, turn off Scheduled tasks.
 

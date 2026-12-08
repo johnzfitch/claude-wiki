@@ -2,8 +2,8 @@
 title: "Add components to a plugin - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/components"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-01T06:25:48Z"
-last_modified: "Tue, 01 Dec 2026 04:42:26 GMT"
+fetched_at: "2026-12-08T06:25:31Z"
+last_modified: "Tue, 08 Dec 2026 04:37:54 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -27,6 +27,7 @@ Back to top
   - [Server names, tool names, and reloads](#server-names-tool-names-and-reloads)
   - [Include a packaged MCPB server](#include-a-packaged-mcpb-server)
   - [LSP servers](#lsp-servers)
+  - [Configure a slow language server](#configure-a-slow-language-server)
   - [Executables](#executables)
   - [Themes and output styles](#themes-and-output-styles)
   - [Channels](#channels)
@@ -289,6 +290,13 @@ The file maps each server name directly to its configuration, with no wrapper ob
 - **Extension conflicts**: when two enabled servers claim the same extension, the first registered handles those files and the other isn’t used for them, whether the servers come from one plugin or two. The `/plugin` **Errors** tab shows the warning `LSP server "<name>" is not used for <ext> files`
 
 The `lspServers` manifest key takes the same map inline, a path to a JSON file, or an array of those, and its servers add to the ones in `.lsp.json`. When a manifest server has the same name as one in `.lsp.json`, the manifest server replaces it. For `transport`, timeouts, restarts, and the other fields, see [`lspServers`](plugins-reference.md#lspservers). Send log output to stderr, not stdout. Claude Code reads a server’s stdout as protocol messages only, and accepts message headers up to 64 KiB and a message body up to 32 MiB. Claude Code disconnects a server that exceeds either limit or writes non-protocol output to stdout, and counts the disconnect as a crash for `restartOnCrash` and `maxRestarts`. When you run with `--debug`, Claude Code writes an error naming the cause to the debug log.
+
+#### [](#configure-a-slow-language-server)Configure a slow language server
+
+If your language server starts slowly, omit `startupTimeout` from the server’s [`.lsp.json` or `lspServers` entry](plugins-reference.md#lspservers) and set `requestTimeout` higher than the time it takes to answer the initialize request. If you don’t set `requestTimeout`, requests time out after `60000` milliseconds. The result of a slow startup depends on whether you set `startupTimeout`:
+
+- **Unset**: requests wait for the server. If it takes longer than `requestTimeout` to start, Claude’s [LSP tool](../02-Claude-Code-CLI/tools-reference.md#lsp-tool-behavior) calls return an `is still starting` error right away until it’s ready.
+- **Set**: if the server doesn’t start within `startupTimeout`, the waiting request fails and Claude Code stops the server. Claude Code restarts it on the next request, up to `maxRestarts` times, which is three by default. If the last restart also times out, or if you set `restartOnCrash` to `false`, the server stays stopped until you run `/reload-plugins`.
 
 ### [](#executables)Executables
 

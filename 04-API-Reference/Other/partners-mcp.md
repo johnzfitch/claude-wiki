@@ -2,8 +2,8 @@
 title: "Connectors and plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/mcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-07T06:25:34Z"
-last_modified: "Mon, 07 Dec 2026 06:15:25 GMT"
+fetched_at: "2026-12-08T06:27:19Z"
+last_modified: "Tue, 08 Dec 2026 06:14:45 GMT"
 tags: ["api", "connectors", "plugins"]
 ---
 
@@ -62,7 +62,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Top connectors
 
-Show all 1289
+Show all 1290
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -174,7 +174,7 @@ Add Linear in Claude (opens in new tab)
 
 ## Top plugins
 
-[Show all 649](https://www.claude.com/marketplace/plugins)
+[Show all 681](https://www.claude.com/marketplace/plugins)
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -214,7 +214,7 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 ## Trending connectors
 
-Show all 8
+Show all 7
 
 ### [Subtotal: For Shoppers](https://www.claude.com/marketplace/connectors/my-subtotal)
 
@@ -234,23 +234,14 @@ Zoho People MCP Server lets AI assistants access and manage employee and HR data
 
 Add Zoho People in Claude (opens in new tab)
 
-### [Zoho Sprints](https://www.claude.com/marketplace/connectors/zohosprints)
+### [Shopping by Supraise](https://www.claude.com/marketplace/connectors/shopping)
 
 Anthropic verifiedTrending
 
-Zoho Sprints MCP Server lets AI assistants manage agile projects, sprints, and work items using natural language.
+Shop Amazon, Walmart, Target, Best Buy and more in one place: compare prices, find gifts, and pay on Supraise.
 
 
-Add Zoho Sprints in Claude (opens in new tab)
-
-### [Zoho Projects](https://www.claude.com/marketplace/connectors/zohoprojects)
-
-Anthropic verifiedTrending
-
-Control Zoho Projects data and task operations through MCP tools.
-
-
-Add Zoho Projects in Claude (opens in new tab)
+Add Shopping by Supraise in Claude (opens in new tab)
 
 ### [RailCore](https://www.claude.com/marketplace/connectors/railcore)
 
@@ -261,67 +252,36 @@ Live Indian Railways answers in Claude: train running status, station boards, tr
 
 Add RailCore in Claude (opens in new tab)
 
-### [Shopping by Supraise](https://www.claude.com/marketplace/connectors/shopping)
+### [Copy Any Design by WeInc](https://www.claude.com/marketplace/connectors/weinc-copy-any-design)
 
 Anthropic verifiedTrending
 
-Shop Amazon, Walmart, Target, Best Buy and more in one place: compare prices, find gifts, and pay on Supraise.
+Share a link or a screenshot of a site you like and get your own live website in that design, with your name and words. A preview link in under a minute; going live is free.
 
 
-Add Shopping by Supraise in Claude (opens in new tab)
+Add Copy Any Design by WeInc in Claude (opens in new tab)
 
-### [Beautiful.ai MCP](https://www.claude.com/marketplace/connectors/beautiful-ai-v2)
-
-Anthropic verifiedTrending
-
-Build and edit presentations
-
-
-Add Beautiful.ai MCP in Claude (opens in new tab)
-
-### [Zoho CRM](https://www.claude.com/marketplace/connectors/zohocrm)
+### [Domain for Anything by WeInc](https://www.claude.com/marketplace/connectors/weinc-domain-for-anything)
 
 Anthropic verifiedTrending
 
-Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural language.
+Point a domain you own at anything: your Notion page, Linktree, Shopify store, booking page, Google Doc or a page made in Claude. Secure https, one DNS change, right from chat.
 
 
-Add Zoho CRM in Claude (opens in new tab)
+Add Domain for Anything by WeInc in Claude (opens in new tab)
 
-## New connectors
+### [Zoho Projects](https://www.claude.com/marketplace/connectors/zohoprojects)
 
-Show all 3
+Anthropic verifiedTrending
 
-### [Katana Cloud Inventory](https://www.claude.com/marketplace/connectors/katana-cloud-inventory)
-
-Anthropic verifiedNew
-
-Run inventory, orders and production in Katana from Claude
+Control Zoho Projects data and task operations through MCP tools.
 
 
-Add Katana Cloud Inventory in Claude (opens in new tab)
-
-### [Concentriq LS](https://www.claude.com/marketplace/connectors/concentriq-ls)
-
-Anthropic verifiedNew
-
-Search, annotate, and get insights on your pathology images.
-
-
-Add Concentriq LS in Claude (opens in new tab)
-
-### [Areta](https://www.claude.com/marketplace/connectors/areta)
-
-Anthropic verifiedNew
-
-Bring your real-life context to Claude
-
-
-Add Areta in Claude (opens in new tab)
+Add Zoho Projects in Claude (opens in new tab)
 
 ## All connectors
 
-1289 connectors
+1290 connectors
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -350,6 +310,15 @@ Manage your schedule and coordinate meetings effortlessly
 
 Add Google Calendar in Claude (opens in new tab)
 
+### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
+
+Anthropic verified
+
+Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
+
+
+Add Microsoft 365 in Claude (opens in new tab)
+
 ### [Canva](https://www.claude.com/marketplace/connectors/canva)
 
 Anthropic verified
@@ -367,15 +336,6 @@ Send messages, create canvases, and fetch Slack data
 
 
 Add Slack in Claude (opens in new tab)
-
-### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
-
-Anthropic verified
-
-Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
-
-
-Add Microsoft 365 in Claude (opens in new tab)
 
 ### [Notion](https://www.claude.com/marketplace/connectors/notion)
 
@@ -404,15 +364,6 @@ Generate diagrams and better code from Figma context
 
 Add Figma in Claude (opens in new tab)
 
-### [HubSpot](https://www.claude.com/marketplace/connectors/hubspot)
-
-Anthropic verified
-
-CRM context for every answer, insight, and action
-
-
-Add HubSpot in Claude (opens in new tab)
-
 ### [Zoho People](https://www.claude.com/marketplace/connectors/zohopeople)
 
 Anthropic verifiedTrending
@@ -422,23 +373,14 @@ Zoho People MCP Server lets AI assistants access and manage employee and HR data
 
 Add Zoho People in Claude (opens in new tab)
 
-### [Zoho Sprints](https://www.claude.com/marketplace/connectors/zohosprints)
-
-Anthropic verifiedTrending
-
-Zoho Sprints MCP Server lets AI assistants manage agile projects, sprints, and work items using natural language.
-
-
-Add Zoho Sprints in Claude (opens in new tab)
-
-### [Linear](https://www.claude.com/marketplace/connectors/linear)
+### [HubSpot](https://www.claude.com/marketplace/connectors/hubspot)
 
 Anthropic verified
 
-Manage issues, projects & team workflows in Linear
+CRM context for every answer, insight, and action
 
 
-Add Linear in Claude (opens in new tab)
+Add HubSpot in Claude (opens in new tab)
 
 ### [Asana](https://www.claude.com/marketplace/connectors/asana)
 
@@ -449,23 +391,23 @@ Connect to Asana to coordinate tasks, projects, and goals
 
 Add Asana in Claude (opens in new tab)
 
-### [Zoho Projects](https://www.claude.com/marketplace/connectors/zohoprojects)
+### [Linear](https://www.claude.com/marketplace/connectors/linear)
+
+Anthropic verified
+
+Manage issues, projects & team workflows in Linear
+
+
+Add Linear in Claude (opens in new tab)
+
+### [Shopping by Supraise](https://www.claude.com/marketplace/connectors/shopping)
 
 Anthropic verifiedTrending
 
-Control Zoho Projects data and task operations through MCP tools.
+Shop Amazon, Walmart, Target, Best Buy and more in one place: compare prices, find gifts, and pay on Supraise.
 
 
-Add Zoho Projects in Claude (opens in new tab)
-
-### [Beautiful.ai MCP](https://www.claude.com/marketplace/connectors/beautiful-ai-v2)
-
-Anthropic verifiedTrending
-
-Build and edit presentations
-
-
-Add Beautiful.ai MCP in Claude (opens in new tab)
+Add Shopping by Supraise in Claude (opens in new tab)
 
 ### [Supabase](https://www.claude.com/marketplace/connectors/supabase)
 
@@ -485,15 +427,6 @@ monday.com project management & CRM for projects, tasks, portfolios, boards, wor
 
 Add monday.com in Claude (opens in new tab)
 
-### [Zoho CRM](https://www.claude.com/marketplace/connectors/zohocrm)
-
-Anthropic verifiedTrending
-
-Zoho CRM MCP Server lets AI assistants access and manage CRM data using natural language.
-
-
-Add Zoho CRM in Claude (opens in new tab)
-
 ### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
 
 Anthropic verified
@@ -502,15 +435,6 @@ Manage your ElevenAgents voice agents in your chat
 
 
 Add ElevenLabs in Claude (opens in new tab)
-
-### [Shopify](https://www.claude.com/marketplace/connectors/shopify)
-
-Anthropic verified
-
-Build, manage, and analyze your Shopify store
-
-
-Add Shopify in Claude (opens in new tab)
 
 ### [Granola](https://www.claude.com/marketplace/connectors/granola)
 
@@ -521,6 +445,15 @@ The AI notepad for meetings, now in Claude. Ask about your notes, transcripts an
 
 Add Granola in Claude (opens in new tab)
 
+### [Shopify](https://www.claude.com/marketplace/connectors/shopify)
+
+Anthropic verified
+
+Build, manage, and analyze your Shopify store
+
+
+Add Shopify in Claude (opens in new tab)
+
 ### [Box](https://www.claude.com/marketplace/connectors/box)
 
 Anthropic verified
@@ -530,13 +463,40 @@ Search, edit and get insights on your Box content
 
 Add Box in Claude (opens in new tab)
 
-### [Zoho Mail](https://www.claude.com/marketplace/connectors/zohomail)
+### [Zoho Projects](https://www.claude.com/marketplace/connectors/zohoprojects)
+
+Anthropic verifiedTrending
+
+Control Zoho Projects data and task operations through MCP tools.
+
+
+Add Zoho Projects in Claude (opens in new tab)
+
+### [Vercel](https://www.claude.com/marketplace/connectors/vercel)
 
 Anthropic verified
 
-Zoho Mail MCP Server lets AI assistants access and manage emails using natural language.
+Analyze, debug, and manage projects and deployments
 
 
-Add Zoho Mail in Claude (opens in new tab)
+Add Vercel in Claude (opens in new tab)
+
+### [Beautiful.ai MCP](https://www.claude.com/marketplace/connectors/beautiful-ai-v2)
+
+Anthropic verified
+
+Build and edit presentations
+
+
+Add Beautiful.ai MCP in Claude (opens in new tab)
+
+### [PubMed](https://www.claude.com/marketplace/connectors/pubmed)
+
+Anthropic verified
+
+Search biomedical literature from PubMed
+
+
+Add PubMed in Claude (opens in new tab)
 
 [View more](https://www.claude.com/marketplace/connectors-plugins?page=2)

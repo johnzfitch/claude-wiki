@@ -2,7 +2,7 @@
 title: "Verify Access Transparency events with the transparency log - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/access-transparency-log"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-30T06:30:50Z"
+fetched_at: "2026-12-08T06:25:45Z"
 tags: ["api"]
 ---
 
@@ -106,7 +106,7 @@ Every request reads exactly one organization’s log:
 - A parent-organization-level key must pass `organization_id`, naming one child organization.
 - `organization_id` accepts the `org_...` tagged ID or the organization UUID.
 
-A `404` means there is no log this key can read. An organization outside the key’s scope, a nonexistent organization, and an organization whose log has not been created yet are deliberately indistinguishable. The log of an organization that has since stopped using Access Transparency is not this case: it continues to be served.
+With a valid key, a `404` can mean that there is no log this key can read. An organization outside the key’s scope, a nonexistent organization, and an organization whose log has not been created yet are deliberately indistinguishable. The log of an organization that has since stopped using Access Transparency is not this case: it continues to be served.
 
 ### Errors
 
@@ -114,11 +114,11 @@ Errors use the standard Compliance API JSON error envelope on every endpoint, in
 
 | Status | Meaning on this surface |
 |:---|:---|
-| `400` | `organization_id` is malformed or is omitted with a parent-organization key, the Compliance API is not enabled, a query parameter is unknown, or a per-endpoint validation failed |
-| `401` | The API key is missing or not valid |
+| `400` | One of these is true. The `anthropic-version` value is empty or is not an available version. `organization_id` is malformed, or is omitted with a parent-organization key. The Compliance API is not enabled. A query parameter is unknown. One of the endpoint’s own parameters is not valid |
+| `401` | The key is invalid, deactivated, or expired. See [401 Unauthorized](manage-claude-compliance-errors.md#401-unauthorized) |
 | `403` | The key lacks the required scope |
-| `404` | No log readable by this key, or the per-endpoint “not covered” and “beyond the tree” cases |
-| `429` | Rate limited. These endpoints share the Compliance API’s per-parent-organization [rate limit](manage-claude-compliance-api.md). Honor `retry-after` |
+| `404` | No key was sent, or the key is not a Compliance Access Key or Admin API key ([Request not authenticated](manage-claude-compliance-errors.md#request-not-authenticated)). With a valid key, no log is readable by it, or the requested position is not available |
+| `429` | Rate limited. These endpoints share the Compliance API’s [rate limit](manage-claude-compliance-api.md) for each parent organization. Honor `retry-after` |
 | `503` | The log is temporarily unavailable. Retry with backoff |
 
 ### Caching
@@ -542,7 +542,7 @@ A leaf version is the first byte of a leaf entry. It says which set of fields th
 
 ### Can I compute proofs myself instead of calling the proof endpoints?
 
-Yes. Hash tiles are the primary interface, and a tlog-tiles client that supports ECDSA note keys can compute inclusion and consistency proofs from them. The proof endpoints are a convenience. A generic client needs a thin wrapper to send the `x-api-key` header and, for a parent-organization key, the `organization_id` parameter.
+Yes. Hash tiles are the primary interface, and a tlog-tiles client that supports ECDSA note keys can compute inclusion and consistency proofs from them. The proof endpoints are a convenience. A generic client needs a thin wrapper to send the `x-api-key` and `anthropic-version` headers and, for a parent-organization key, the `organization_id` parameter.
 
 ### What if my organization stops using Access Transparency?
 

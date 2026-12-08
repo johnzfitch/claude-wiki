@@ -2,7 +2,7 @@
 title: "Get started with Claude Duet | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-07T06:24:35Z"
+fetched_at: "2026-12-08T06:26:31Z"
 tags: ["claude-ai"]
 ---
 
@@ -87,7 +87,7 @@ Claude Duet also works with a few partner services:
 
 - **Link:** Pay for purchases you approve with Link, Stripe’s digital wallet. Learn more about **[how to use Link by Stripe with Claude Duet](https://support.claude.com/en/articles/17666484)**.
 
-- **Shop Pay:** Pay for purchases you approve with Shop Pay, Shopify’s wallet. Learn more about **[how to use Shop Pay with Claude Duet](how-to-use-shop-pay-with-claude-duet-claude-help-center.md)**.
+- **Shop Pay:** Pay for purchases you approve with Shop Pay, Shopify’s wallet. Learn more about **[how to use Shop Pay with Claude Duet](https://support.claude.com/en/articles/17666489)**.
 
 Claude Duet is designed to ask before each purchase, and each purchase uses a one-time card that only works for that purchase. Link and Shop Pay are available only in Claude Duet for now, and you connect them in Claude Duet, not in the connectors directory.
 
@@ -131,7 +131,7 @@ Claude Duet can also make mistakes, such as misreading a thread or misjudging wh
 
 - Max and Ultra: one limit reset
 
-Unused limit resets expire on December 15, 2026. Learn more about **[limit resets](https://support.claude.com/en/articles/17007452-what-is-a-limit-reset)**.
+Unused limit resets expire on December 15, 2026. Learn more about **[limit resets](what-is-a-limit-reset.md)**.
 
 ## Privacy, safety, and control
 

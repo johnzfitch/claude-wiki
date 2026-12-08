@@ -2,13 +2,13 @@
 title: "Get started with Claude Design | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604416-get-started-with-claude-design"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-07T06:24:30Z"
+fetched_at: "2026-12-08T06:26:25Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with Claude Design
 
-October 30, 2026
+Updated today
 
 
 **[Claude Design](product-design.md)** lets you create designs, interactive prototypes, one-pagers, and other visual work by chatting with Claude. It's one of the templates you can start an artifact from, so you can use it in any chat, in Claude Code, and from the **Artifacts** tab, with on-canvas editing and your design system included. This guide walks you through creating your first design, iterating on it, and getting the most out of it. Learn more about **[what artifacts are and how to use them](https://support.claude.com/en/articles/9487310)**.
@@ -23,7 +23,7 @@ This guide assumes your organization’s design system has already been set up, 
 
 - **In a conversation:** Ask Claude for a design, like "Make a one-pager from this proposal" or "Mock up the onboarding flow we just discussed." Claude builds it beside your conversation, and you refine it there. You can also select **Output** \> **Design** in the message box.
 
-- **In the Artifacts tab:** Go to the **Artifacts** tab and pick a Design template.
+- **In the Artifacts tab:** Go to the **Artifacts** tab and pick a Design template. If you have the new look, open "Library" and click "New" instead.
 
 - **In Claude Code:** Ask Claude to turn your idea into a design, or use /design to create, edit, and sync designs, on desktop or in the terminal.
 
@@ -69,7 +69,7 @@ When you create a project, it automatically inherits your organization’s desig
 
 Bring in one or several design systems from a GitHub repo, design files, raw uploads, or your local codebase using the /design-sync command in Claude Code. Claude builds with your real design system components, checks its own output against your design system, and makes corrections before you see them.
 
-On Enterprise plans, admins can reserve publishing, setting the default, and deleting design systems for specific users. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+On Enterprise plans, admins can reserve publishing, setting the default, and deleting design systems for specific users. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
 
 ### Bring over a design system from claude.ai/design
 
@@ -149,7 +149,7 @@ Use **comments** for targeted, component-level changes (“fix this button,” �
 
 ## Use Claude Design with a keyboard
 
-To get into and out of the artifact panel, and to comment from the panel's header, see **[Use artifacts with a keyboard or screen reader](https://support.claude.com/en/articles/17457950)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how the tables show keys.
+To get into and out of the artifact panel, and to comment from the panel's header, see **[Use artifacts with a keyboard or screen reader](use-artifacts-with-a-keyboard-or-screen-reader-claude-help-center.md)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how the tables show keys.
 
 A design is a canvas of artboards. Each artboard holds layers, such as text, shapes, and images, and a layer can hold other layers inside it.
 

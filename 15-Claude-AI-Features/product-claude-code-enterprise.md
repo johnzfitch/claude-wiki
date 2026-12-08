@@ -2,7 +2,8 @@
 title: "Claude Code for Enterprise | The AI coding agent for businesses"
 source_url: "https://www.claude.com/product/claude-code/enterprise"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-07T06:25:13Z"
+fetched_at: "2026-12-08T06:27:17Z"
+last_modified: "Tue, 08 Dec 2026 06:14:10 GMT"
 tags: ["agents", "claude-ai", "claude-code", "enterprise"]
 ---
 
@@ -292,11 +293,27 @@ All Team plan features, plus:
 - Custom data retention controls
 - Network-level access control and IP allowlisting
 
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
 
 Trusted by engineering teams at leading global organizations
+
+- 
+
+- 
+
+- 
+
+- 
+
+- 
+
+- 
+
+- 
+
+- 
 
 - 
 

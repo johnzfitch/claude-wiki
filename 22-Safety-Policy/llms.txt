@@ -569,7 +569,7 @@ All developers building on Anthropic's API are required to comply with our **[Us
 
 These obligations apply regardless of your platform's size or use case. While you may already prohibit this activity, your end users or customers may upload CSAM, elicit sexualized content involving minors, or use outputs to facilitate grooming or sextortion. You are responsible for implementing appropriate safeguards against these risks on your deployment. We monitor API usage for violations of the Usage Policy and take enforcement action consistent with our policies and legal obligations.
 
-Additionally, if your product allows minors to interact directly with our models, please refer to our **[Guidelines for Organizations Serving Minors](https://support.claude.com/en/articles/9307344)**, which sets out the additional safeguards Anthropic requires for that audience. This guidance covers a range of possible measures, including but not limited to age verification systems, content moderation and filtering, monitoring and reporting mechanisms, and regulatory compliance and disclosure requirements.
+Additionally, if your product allows minors to interact directly with our models, please refer to our **[Guidelines for Organizations Serving Minors](../13-Enterprise-Admin/responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors-claude.md)**, which sets out the additional safeguards Anthropic requires for that audience. This guidance covers a range of possible measures, including but not limited to age verification systems, content moderation and filtering, monitoring and reporting mechanisms, and regulatory compliance and disclosure requirements.
 
 Whether you've received a notification from Anthropic about prohibited content or are proactively building out your safeguards, the resources below can help you get oriented in standing up detection, reporting, and response infrastructure appropriate to your platform.
 
@@ -581,7 +581,7 @@ There is no single correct architecture for a child safety program. The viable a
 
 **Detection & blocking services.** If your deployment allows users to upload or generate images or videos, or interact with other users, you can implement detection on your own infrastructure. Organizations may choose to build custom classifiers tailored to their threat model, though for many, a vendor or partner solution may be the more practical path. There are several providers that offer hash-matching, image, video, or text classifier solutions. For example, one widely deployed option is **[Thorn's Safer](https://safer.io/solutions/)**, which provides hash-matching against known CSAM and classifiers for novel material and grooming signals. The **[Internet Watch Foundation](https://www.iwf.org.uk/our-technology/our-services/)** (IWF) offers its member companies a **[suite of services](https://www.iwf.org.uk/our-technology/our-services/)** for detecting, blocking, and responding to CSAM on their platforms, including hash lists and a URL blocklist. The Tech Coalition's Pathways program (described below) can help companies evaluate and access detection options suited to their platform.
 
-**Program development and operational guidance.** The **[Tech Coalition](https://technologycoalition.org/)** is an industry alliance focused on preventing online child sexual exploitation and abuse. Its free **[Pathways](https://technologycoalition.org/programs/pathways/)** program is designed for startups and small to mid-sized platforms and provides templates for building a child safety program, guidance on CSAM detection and NCMEC reporting, insight into global regulatory requirements, and support on emerging risks such as financial sextortion and AI-generated harms. Anthropic is a Tech Coalition member. You can contact the **[Tech Coalition team](https://support.claude.com/cdn-cgi/l/email-protection#98f5fcd8ecfdfbf0f6f7f4f7ffe1fbf7f9f4f1ecf1f7f6b6f7eaff)** for an initial consultation.
+**Program development and operational guidance.** The **[Tech Coalition](https://technologycoalition.org/)** is an industry alliance focused on preventing online child sexual exploitation and abuse. Its free **[Pathways](https://technologycoalition.org/programs/pathways/)** program is designed for startups and small to mid-sized platforms and provides templates for building a child safety program, guidance on CSAM detection and NCMEC reporting, insight into global regulatory requirements, and support on emerging risks such as financial sextortion and AI-generated harms. Anthropic is a Tech Coalition member. You can contact the **[Tech Coalition team](https://support.claude.com/cdn-cgi/l/email-protection#2c41486c58494f44424340434b554f434d40455845434202435e4b)** for an initial consultation.
 
 **Reporting.** US-based platforms with actual knowledge of apparent CSAM are legally required to report to **[NCMEC's CyberTipline](https://report.cybertip.org/)**. Platforms can **[register with NCMEC](https://esp.ncmec.org/registration)** to gain access to the CyberTipline reporting system, and NCMEC publishes additional **[legal resources](https://www.missingkids.org/gethelpnow/support/legalresources)** on reporting obligations. Platforms operating in other jurisdictions should consult local reporting requirements; INHOPE maintains a **[directory of national hotlines](https://www.inhope.org/EN#hotlineReferral)**. As you build your program, consider incorporating logging for the purposes of transparency reporting.
 
@@ -820,7 +820,7 @@ Some Team plan features are turned off for Claude for Teachers. You won't see bi
 
 ### School and district organizations
 
-When your school or district sets up Claude for Teachers, teachers are members of a **[Claude Enterprise organization](https://support.claude.com/en/articles/16559896)** that the district owns and manages.
+When your school or district sets up Claude for Teachers, teachers are members of a **[Claude Enterprise organization](../15-Claude-AI-Features/set-up-claude-for-teachers-for-your-school-or-district-claude-help-center.md)** that the district owns and manages.
 
 What's different from an individual Claude for K-12 Teachers account:
 
@@ -1478,7 +1478,7 @@ Anthropic strictly prohibits Child Sexual Abuse Material (CSAM) on our services.
 
 As just one example of how we are combatting CSAM distribution: on our first-party services, we use a hash-matching tool to detect and report known CSAM that is included in a user or organization’s inputs. This tool provides access to NCMEC’s database of known CSAM hash values. When an image is sent in an input to our services, we will calculate a perceptual hash of the image. This hash will be automatically compared against the database. In the case of a match, we will notify and provide NCMEC information about the input and the related Account.
 
-As part of Anthropic’s safety process, we will also send a notice to the user or organization any time we report CSAM to NCMEC. If you receive a notification from us about CSAM detection and believe we’ve made an error, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#e29791879091838487969ba2838c968a908d928b81cc818d8f).
+As part of Anthropic’s safety process, we will also send a notice to the user or organization any time we report CSAM to NCMEC. If you receive a notification from us about CSAM detection and believe we’ve made an error, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#433630263130222526373a03222d372b312c332a206d202c2e).
 
 ---
 
@@ -1511,6 +1511,74 @@ Our evaluation of whether to tailor use restrictions to the mission and legal au
 - The safeguards in place to prevent misuse and mitigate risks of mistakes.
 
 - The degree of independent and democratic oversight of the organizations and their uses of AI technologies, including legislative or regulatory constraints and other relevant public commitments.
+
+---
+
+## Export your Claude data | Claude Help Center
+
+Source: https://support.claude.com/en/articles/9450526-export-your-claude-data
+Path: 22-Safety-Policy/export-your-claude-data.md
+
+# Export your Claude data
+
+
+Data exports are available to individual Claude users on Free, Pro, Max, and Ultra plans. Data exports include conversation data and the user data for your account, along with any voice recordings you've shared with Anthropic. They don't include the original files you uploaded. Data exports don’t yet include your saved Personal Finance dashboard. They include your saved monthly recaps, with some exceptions. For details, see **Is my recap in my data export?** in **[See your monthly recap](../15-Claude-AI-Features/see-your-monthly-recap.md)**. Exports list artifacts as links.
+
+If you’re on a Team or Enterprise plan, you can export your own data once an organization Owner or Primary Owner turns this on. Primary Owners export the whole organization’s data instead.
+
+Individual Claude users can export user information and chat history from **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)** on the web app or Claude Desktop. It's not possible to run an export from Claude for iOS or Android.
+
+To export your data:
+
+1.  Go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**.
+
+2.  Click “Export data”.
+
+Once the export has been processed, you will receive a download link via email.
+
+Please note:
+
+- There may be a small delay while the export is generated.
+
+- The email will be sent to the address associated with your account.
+
+- You must be signed in to your account to download your data using this link.
+
+- The download link will expire 24 hours after it's created, and it may work only once, so download the file right away.
+
+- If your link expires, you can request a new one by repeating the export process. If the link was emailed to you because your personal account closed, you can't repeat the export. If it has expired or won't open, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** soon: once the account's data is deleted, the export can't be sent again. An owner of your organization may need to reach out for you.
+
+------------------------------------------------------------------------
+
+## Export your data on a Team or Enterprise plan
+
+If you’re on a Team or Enterprise plan, you can export your own chats by following the steps above once an owner turns on the “Allow members to export their own data” setting for your organization. If you don’t see the “Export data” button, ask an owner whether the setting is on. The export includes your own chats and links to artifacts you own. It doesn’t include the contents of files you uploaded. If you leave the organization, you may not be able to open those links.
+
+**Important:** Primary Owners don’t see the “Export data” button in their personal settings. Primary Owners export the whole organization’s data from **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)** instead. Learn more about **[exporting your organization’s data](https://support.claude.com/en/articles/13346720)**.
+
+------------------------------------------------------------------------
+
+## Artifacts in your export
+
+**Note:** We’re removing artifacts’ saved data from exports. Until this change reaches you, your export may still include it.
+
+Your export includes a list of artifacts with a link to each one. The list can also include details such as title, description, type, dates, view counts, and how many people each artifact is shared with.
+
+The export doesn’t include artifacts’ text, files, saved data, comments, or earlier versions. It also doesn’t include files uploaded to artifacts. The list doesn’t include deleted artifacts or legacy artifacts (made in a chat before September 16, 2026). The text of a legacy artifact is usually in its chat.
+
+To open a link, sign in with an active Claude account that has access to the artifact. A link won’t open if the artifact is no longer available. To keep your own copy, open the artifact, then export or download it, if that’s available. Learn more about **[viewing and exporting artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_1403132eb8)**.
+
+A large export may split the list across several ZIP files. Unzip each file into its own folder, because the parts may overwrite each other.
+
+**Important:** Save any artifacts you want to keep before you delete or close your account. You can’t open the links afterward. The export we email you when your personal account closes doesn’t include artifacts.
+
+------------------------------------------------------------------------
+
+## Can I import or migrate this data to another Claude account?
+
+Exported data can't be imported into another personal Claude account, and we don't support migrating data between personal accounts.
+
+If you're joining a Team or Enterprise organization, you can bring much of your work directly into the organization's workspace without an export. Not everything moves. You can do this only if you use the same email address for your personal account and your organization. For details, see **[Move your personal Claude account to a Team or Enterprise organization](../21-Account-Support/can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md)**.
 
 ---
 
@@ -1715,6 +1783,8 @@ Path: 22-Safety-Policy/get-started-with-claude-data.md
 
 # Get started with Claude Data
 
+Updated today
+
 
 Claude Data turns questions about your company’s data into dashboards, data stories, narrated short videos, and letters. Connect a data warehouse or another app, ask a question in plain language, and Claude writes the queries and builds the result.
 
@@ -1736,7 +1806,7 @@ Dashboards are one format you can make. You can also ask for:
 
 Dashboards are made for quick, exploratory questions, like how this week’s signups compare with last month’s. When a question needs deeper analysis, send the dashboard to another tool and continue there.
 
-Everything you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](https://support.claude.com/en/articles/17153992)**.
+Everything you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md)**.
 
 ## Connect your data
 
@@ -1762,7 +1832,7 @@ Ask Claude in any chat. For example:
 
 ### From the Artifacts tab
 
-1.  Go to the "Artifacts" tab.
+1.  Go to the "Artifacts" tab. If you have the new look, open "Library," click "New," and select "More."
 
 2.  Select "Data."
 
@@ -1838,7 +1908,7 @@ Claude Data counts toward your plan’s usage limits, like the rest of your work
 
 This section is for Owners and Primary Owners on Team and Enterprise plans.
 
-Owners manage Claude Data in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. Certified queries and live sharing have their own settings under **Data**. On Enterprise plans, owners can limit Claude Data to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+Owners manage Claude Data in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. Certified queries and live sharing have their own settings under **Data**. On Enterprise plans, owners can limit Claude Data to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
 
 ---
 
@@ -1979,10 +2049,12 @@ Path: 22-Safety-Policy/how-can-i-create-and-manage-projects.md
 
 # How can I create and manage projects?
 
+Updated today
+
 
 Projects are available to all users, including those with free Claude accounts. Free users can create a maximum of five projects.
 
-This article describes classic projects. On Team and Enterprise plans where an owner turned on the new version of projects (beta), you can create either kind. Learn more about **[the new version of projects](../15-Claude-AI-Features/what-are-projects.md#h_e9fb2a161e)**.
+This article describes classic projects. On Team and Enterprise plans where an owner turned on the new version of projects (beta), you can create either kind. Learn more about **[the new version of projects](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)**.
 
 ## How to create a project
 
@@ -2030,7 +2102,7 @@ You'll find the project knowledge base on the right side of your project's main 
 
 ## Share projects
 
-If you're on a Team or Enterprise plan, you can share projects with other users in your organization, unless your admin has turned off project sharing. See **[If you can't share projects](../15-Claude-AI-Features/manage-project-visibility-and-sharing.md#h_d5a68ef397)** for what to expect. The new version of projects (beta) can't be shared.
+If you're on a Team or Enterprise plan, you can share projects with other users in your organization, unless your admin has turned off project sharing. See **[If you can't share projects](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing#h_d5a68ef397)** for what to expect. The new version of projects (beta) can't be shared.
 
 ### To share a project
 
@@ -2086,8 +2158,7 @@ Pinning a project allows for quick access from your projects and chats list, vis
 
 ## How to move chats into projects
 
-You can move a standalone chat into a project by clicking on the dropdown arrow next to the chat name, then “Add to project”:
-
+You can move a standalone chat into a project by clicking on the three-dot menu "···" next to the chat name, then "Add to project."
 
 Browse or search for the correct project in the **Move chat** modal that appears, then click on it to move the chat.
 
@@ -2183,76 +2254,6 @@ There are two ways to make archived project active again:
 
 ---
 
-## Export your Claude data | Claude Help Center
-
-Source: https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data
-Path: 22-Safety-Policy/how-can-i-export-my-claude-data.md
-
-# Export your Claude data
-
-Updated today
-
-
-Data exports are available to individual Claude users on Free, Pro, Max, and Ultra plans. Data exports include conversation data and the user data for your account, along with any voice recordings you've shared with Anthropic. They don't include the original files you uploaded. Data exports don’t yet include your saved Personal Finance dashboard. They include your saved monthly recaps, with some exceptions. For details, see **Is my recap in my data export?** in **[See your monthly recap](../15-Claude-AI-Features/see-your-monthly-recap.md)**. Exports list artifacts as links.
-
-If you’re on a Team or Enterprise plan, you can export your own data once an organization Owner or Primary Owner turns this on. Primary Owners export the whole organization’s data instead.
-
-Individual Claude users can export user information and chat history from **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)** on the web app or Claude Desktop. It's not possible to run an export from Claude for iOS or Android.
-
-To export your data:
-
-1.  Go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**.
-
-2.  Click “Export data”.
-
-Once the export has been processed, you will receive a download link via email.
-
-Please note:
-
-- There may be a small delay while the export is generated.
-
-- The email will be sent to the address associated with your account.
-
-- You must be signed in to your account to download your data using this link.
-
-- The download link will expire 24 hours after it's created, and it may work only once, so download the file right away.
-
-- If your link expires, you can request a new one by repeating the export process. If the link was emailed to you because your personal account closed, you can't repeat the export. If it has expired or won't open, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** soon: once the account's data is deleted, the export can't be sent again. An owner of your organization may need to reach out for you.
-
-------------------------------------------------------------------------
-
-## Export your data on a Team or Enterprise plan
-
-If you’re on a Team or Enterprise plan, you can export your own chats by following the steps above once an owner turns on the “Allow members to export their own data” setting for your organization. If you don’t see the “Export data” button, ask an owner whether the setting is on. The export includes your own chats and links to artifacts you own. It doesn’t include the contents of files you uploaded. If you leave the organization, you may not be able to open those links.
-
-**Important:** Primary Owners don’t see the “Export data” button in their personal settings. Primary Owners export the whole organization’s data from **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)** instead. Learn more about **[exporting your organization’s data](https://support.claude.com/en/articles/13346720)**.
-
-------------------------------------------------------------------------
-
-## Artifacts in your export
-
-**Note:** We’re removing artifacts’ saved data from exports. Until this change reaches you, your export may still include it.
-
-Your export includes a list of artifacts with a link to each one. The list can also include details such as title, description, type, dates, view counts, and how many people each artifact is shared with.
-
-The export doesn’t include artifacts’ text, files, saved data, comments, or earlier versions. It also doesn’t include files uploaded to artifacts. The list doesn’t include deleted artifacts or legacy artifacts (made in a chat before September 16, 2026). The text of a legacy artifact is usually in its chat.
-
-To open a link, sign in with an active Claude account that has access to the artifact. A link won’t open if the artifact is no longer available. To keep your own copy, open the artifact, then export or download it, if that’s available. Learn more about **[viewing and exporting artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_1403132eb8)**.
-
-A large export may split the list across several ZIP files. Unzip each file into its own folder, because the parts may overwrite each other.
-
-**Important:** Save any artifacts you want to keep before you delete or close your account. You can’t open the links afterward. The export we email you when your personal account closes doesn’t include artifacts.
-
-------------------------------------------------------------------------
-
-## Can I import or migrate this data to another Claude account?
-
-Exported data can't be imported into another personal Claude account, and we don't support migrating data between personal accounts.
-
-If you're joining a Team or Enterprise organization, you can bring much of your work directly into the organization's workspace without an export. Not everything moves. You can do this only if you use the same email address for your personal account and your organization. For details, see **[Move your personal Claude account to a Team or Enterprise organization](../21-Account-Support/can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md)**.
-
----
-
 ## How do I pay for my Claude API usage? | Claude Help Center
 
 Source: https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage
@@ -2275,7 +2276,7 @@ If you run out of credits, you can no longer call the API or use the playground 
 
 ## Monthly API credits for Max, Ultra, and Team plans
 
-Claude Max, Ultra, and Team plans include monthly credits for the Claude API. To claim your credits, you link a Claude Console organization to your plan. For usage they cover, your monthly credits are spent before any credits you’ve purchased, and unused credits expire at the end of each billing cycle. Monthly API credits can’t be used in Claude Code or the Claude apps, including for extra usage. They also can’t pay for Claude usage in third-party apps that’s billed through **[linked billing](https://support.claude.com/en/articles/18467110)**.
+Claude Max, Ultra, and Team plans include monthly credits for the Claude API. To claim your credits, you link a Claude Console organization to your plan. For usage they cover, your monthly credits are spent before any credits you’ve purchased, and unused credits expire at the end of each billing cycle. Monthly API credits can’t be used in Claude Code or the Claude apps, including for extra usage. They also can’t pay for Claude usage in third-party apps that’s billed through **[linked billing](../17-Billing-Plans/offer-linked-billing-in-your-platform-claude-help-center.md)**.
 
 If your organization is invoiced through Anthropic sales, usage beyond the credits is billed as usual. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
@@ -2349,7 +2350,7 @@ November 4, 2026
 
 When working with Claude, you may encounter two different types of limits that work in distinct ways: **usage limits** and **length limits**. Understanding the difference between these can help you use Claude more effectively. For more information on your plan’s usage, refer to the following resources.
 
-- **[Free Claude](https://support.claude.com/en/articles/8114491-getting-started-with-claude#h_57262af5ae)**
+- **[Free Claude](../01-Getting-Started/getting-started-with-claude.md#h_57262af5ae)**
 
 - **[Pro plan](../17-Billing-Plans/what-is-the-pro-plan.md#h_62ccc00135)**
 
@@ -2399,7 +2400,7 @@ There are a couple of different ways to increase your usage depending on your pl
 
 - If your organization has a usage-based Enterprise plan, your usage is based on consumption. See this article for additional information: **[How am I billed for my Enterprise plan?](../17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md)**
 
-For strategies to maximize your message allotment, see **[Usage limit best practices](../17-Billing-Plans/usage-limit-best-practices.md)**.
+For strategies to maximize your message allotment, see **[Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)**.
 
 ## What are length limits?
 
@@ -2439,7 +2440,7 @@ While you can't increase the fixed context window size for your plan, you can us
 
 The main distinction is that usage limits control *how much* you can use Claude across all your conversations, while length limits control *how long* any single conversation can become. Usage limits are about quantity over time, while length limits are about the depth and complexity of individual conversations.
 
-If you hit your session limit or weekly limit, you can wait for it to reset or upgrade your plan. If you upgrade, your new plan’s limits apply right away. With usage credits enabled, your work continues on usage credits instead of stopping. If you hit a length limit, you can start a new conversation or use **[features like projects](../15-Claude-AI-Features/what-are-projects.md)** to work with larger amounts of information more efficiently.
+If you hit your session limit or weekly limit, you can wait for it to reset or upgrade your plan. If you upgrade, your new plan’s limits apply right away. With usage credits enabled, your work continues on usage credits instead of stopping. If you hit a length limit, you can start a new conversation or use **[features like projects](https://support.claude.com/en/articles/9517075-what-are-projects)** to work with larger amounts of information more efficiently.
 
 ---
 
@@ -2523,7 +2524,7 @@ Written claims concerning copyright infringement must contain the following info
 
 - A statement by you, made under penalty of perjury, that the above information in your notice is accurate and that you are the copyright owner or authorized to act on the copyright owner’s behalf.
 
-For questions, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5c38313f3d1c3d3228342e332c353f723f3331) or call (415) 326-6303.
+For questions, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#147079777554757a607c667b647d773a777b79) or call (415) 326-6303.
 
 ---
 
@@ -2551,7 +2552,7 @@ Path: 22-Safety-Policy/law-enforcement-requests.md
 March 16, 2026
 
 
-Anthropic PBC discloses account records solely in accordance with our Terms of Service and applicable law. For more information about Anthropic’s policies for handling governmental requests for user information, see [here](what-is-anthropic-s-policy-for-handling-governmental-requests-for-user-information.md). If you are a law enforcement agent who is authorized to gather evidence in connection with an official investigation, you may request records from Anthropic by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#fa969b8dd79f949c9588999f979f948ed7889f8b8f9f898e89ba9b948e9288958a9399d4999597).
+Anthropic PBC discloses account records solely in accordance with our Terms of Service and applicable law. For more information about Anthropic’s policies for handling governmental requests for user information, see [here](what-is-anthropic-s-policy-for-handling-governmental-requests-for-user-information.md). If you are a law enforcement agent who is authorized to gather evidence in connection with an official investigation, you may request records from Anthropic by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#4c202d3b6129222a233e2f2921292238613e293d39293f383f0c2d2238243e233c252f622f2321).
 
 Please include the following information with your request:
 
@@ -3653,7 +3654,7 @@ User safety is core to Anthropic’s mission of creating reliable, interpretable
 
 - Enhanced safety filters, which allow us to increase the sensitivity of our detection models. We may temporarily apply enhanced safety filters to users who repeatedly violate our policies, and remove these controls after a period of no or few violations.
 
-These features are not failsafe, and we may make mistakes through false positives or false negatives. Your feedback on these measures and how we explain them to users will play a key role in helping us improve these safety systems, and we encourage you to reach out to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#453036203736242320313c05242b312d372a352c266b262a28) with any feedback you may have. To learn more, [read about our core views on AI safety](https://www.anthropic.com/index/core-views-on-ai-safety).
+These features are not failsafe, and we may make mistakes through false positives or false negatives. Your feedback on these measures and how we explain them to users will play a key role in helping us improve these safety systems, and we encourage you to reach out to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5b2e283e29283a3d3e2f221b3a352f3329342b323875383436) with any feedback you may have. To learn more, [read about our core views on AI safety](https://www.anthropic.com/index/core-views-on-ai-safety).
 
 ---
 
@@ -3669,7 +3670,7 @@ October 15, 2026
 
 # Designated Point of Contact for Authorities and Regulators
 
-Government authorities and regulators can contact Anthropic directly by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#b9cbdcdeccd5d8cdd6cb94d0d7c8ccd0cbd0dccaf9d8d7cdd1cbd6c9d0da97dad6d4). This is reserved for government authorities and regulators seeking a point of contact, for official requests for information or documentation, and for governmental submissions to remove content.
+Government authorities and regulators can contact Anthropic directly by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#afddcac8dac3cedbc0dd82c6c1dedac6ddc6cadcefcec1dbc7ddc0dfc6cc81ccc0c2). This is reserved for government authorities and regulators seeking a point of contact, for official requests for information or documentation, and for governmental submissions to remove content.
 
  For other types of inquiries, please use the mechanisms described below. ￼
 
@@ -3736,8 +3737,8 @@ red.anthropic.com is Anthropic's dedicated cybersecurity research site, publishi
 
 ## Report, block, and remove content from Claude | Claude Help Center
 
-Source: https://support.claude.com/en/articles/7996906-report-block-and-remove-content-from-claude
-Path: 22-Safety-Policy/report-block-and-remove-content-from-claude.md
+Source: https://support.claude.com/en/articles/7996906
+Path: 22-Safety-Policy/report-block-and-remove-content-from-claude-claude-help-center.md
 
 # Report, block, and remove content from Claude
 
@@ -3750,7 +3751,7 @@ Please note, we reserve the right to suspend users who frequently provide manife
 
 ## How to report safety issues
 
-We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#eb9e988e99988a8d8e9f92ab8a859f8399849b8288c5888486) with enough detail for us to replicate the issue.
+We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5a2f293f28293b3c3f2e231a3b342e3228352a333974393537) with enough detail for us to replicate the issue.
 
 ## How to block or remove content
 
@@ -3784,7 +3785,7 @@ Please note, we reserve the right to suspend users who frequently provide manife
 
 ## How to report safety issues
 
-We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f58086908786949390818cb5949b819d879a859c96db969a98) with enough detail for us to replicate the issue.
+We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#92e7e1f7e0e1f3f4f7e6ebd2f3fce6fae0fde2fbf1bcf1fdff) with enough detail for us to replicate the issue.
 
 ## How to block or remove content
 
@@ -4099,7 +4100,7 @@ Your plan has a weekly limit and, except on verified Ultra accounts, a five-hour
 
 If you reach a limit and don’t have usage credits enabled, you’ll see an error message letting you know when you can use Claude again: "5-hour limit reached - resets \[time\]" or "You've reached your weekly limit. It resets \[day\] at \[time\]."
 
-Looking for ways to maximize your Claude usage? Refer to **[Usage limit best practices](../17-Billing-Plans/usage-limit-best-practices.md)**.
+Looking for ways to maximize your Claude usage? Refer to **[Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)**.
 
 ### Usage credits
 
@@ -4155,8 +4156,8 @@ Service incidents are disruptions where Claude is unavailable or significantly d
 
 ## Unified Claude Coverage for HIPAA customers | Claude Help Center
 
-Source: https://support.claude.com/en/articles/17318731
-Path: 22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md
+Source: https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers
+Path: 22-Safety-Policy/unified-claude-coverage-for-hipaa-customers.md
 
 # Unified Claude Coverage for HIPAA customers
 

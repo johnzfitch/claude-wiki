@@ -2,11 +2,13 @@
 title: "Let Claude use your computer in Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14128542"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-07T06:24:33Z"
+fetched_at: "2026-12-08T06:26:34Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
 # Let Claude use your computer in Cowork
+
+Updated today
 
 
 Claude can now use your computer to complete tasks in Claude Cowork and Claude Code (refer to our **[Claude Code Docs](../16-Mobile-Desktop/desktop.md#let-claude-use-your-computer)** for more information about this). When computer use is enabled and Claude doesn't have a connector or tool for what you need, it may navigate to your screen directly—clicking, typing, and opening apps just like you would. It can work in your browser, open files, and use your apps automatically, with no setup required other than enablement.
@@ -21,7 +23,7 @@ On some Pro, Max, and Ultra accounts, the **Enable computer use** toggle is alre
 
 This capability comes with risks—review **[Use Claude Cowork safely](use-cowork-safely.md)** before using it.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team plans (in beta) and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
 ------------------------------------------------------------------------
 
@@ -31,7 +33,7 @@ In Cowork, Claude uses the most precise tool first. When you assign a task, Clau
 
 1.  **Connectors.** If a connector is available—like Gmail, Google Drive, Microsoft 365, or Slack—Claude uses it. This is the fastest and most reliable path.
 
-2.  **Browser.** When there isn't a connector for the tool you need, Claude may work on your task in the browser built into the Claude Desktop app, or in your own Chrome browser through Claude in Chrome if that's your preferred browser. Learn more in **[Use the built-in browser in Claude Cowork](use-the-built-in-browser-in-claude-cowork-claude-help-center.md)**.
+2.  **Browser.** When there isn't a connector for the tool you need, Claude may work on your task in the browser built into the Claude Desktop app, or in your own Chrome browser through Claude in Chrome if that's your preferred browser. Learn more in **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)**.
 
 3.  **Screen interaction.** Claude uses computer use to interact directly with your screen: clicking, typing, and navigating your desktop apps.
 

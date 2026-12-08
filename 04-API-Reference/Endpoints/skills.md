@@ -2,7 +2,7 @@
 title: "Skills - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/skills"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-30T06:31:20Z"
+fetched_at: "2026-12-08T06:25:54Z"
 tags: ["api", "skills"]
 ---
 
@@ -129,7 +129,7 @@ One of the following:
 
 
 
-"skill_read_blocked_undecryptable"⁠HTTP status 409
+HTTP status 409error_code: "skill_read_blocked_undecryptable"
 
 
 

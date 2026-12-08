@@ -2,14 +2,16 @@
 title: "Use plugins in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13837440"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-07T06:24:31Z"
+fetched_at: "2026-12-08T06:26:33Z"
 tags: ["claude-ai", "plugins", "skills"]
 ---
 
 # Use plugins in Claude
 
+Updated today
 
-Plugins are available to all paid plans (Pro, Max, Ultra, Team, Enterprise).
+
+Plugins are available on all plans.
 
 Plugins customize how Claude works for your role, team, and company. Each plugin bundles skills, connectors, and sub-agents into a single package, so you get a ready-to-go setup from your first conversation instead of configuring each piece yourself.
 
@@ -43,7 +45,7 @@ To stop plugins from syncing, set `syncClaudeAiPlugins` to `false` in your Claud
 
 ## Browse available plugins
 
-Claude includes a growing library of plugins for common knowledge work—including sales, finance, legal, marketing, HR, engineering, design, operations, data analysis, and more. Each one comes pre-configured with the skills and connectors relevant to that function. Some plugins, like Salesforce in Claude, are built by partners and bundle a partner's own connectors and skills.
+Claude includes a growing library of plugins for common knowledge work—including sales, finance, legal, marketing, HR, engineering, design, operations, data analysis, and more. Each one comes pre-configured with the skills and connectors relevant to that function. Some plugins, like Salesforce in Claude and Intuit QuickBooks in Claude, are built by partners and bundle a partner's own connectors and skills.
 
 We also provide **Plugin Create**, a plugin that helps you build custom plugins from scratch.
 
@@ -63,7 +65,7 @@ For the full collection of Anthropic-built plugins, visit **[GitHub](https://git
 
 4.  Select the plugin you want, then click "Add."
 
-In Cowork, open the "Cowork" tab first, then open **Customize**.
+If your message box shows "Chat" and "Cowork" options and you want to use Cowork, open the "Cowork" tab first, then open **Customize**. In the new Claude experience, open **Customize** directly.
 
 You can also upload a custom plugin file if you built one yourself. On Team and Enterprise plans, a colleague can share a plugin with you directly instead of sending you the file. See **[Use a plugin shared with you](#h_ef985546b4)** below. Plugins you add in Claude on the web or in Claude Desktop are saved to your account, not to your computer, so they follow you to chat, Cowork, and Claude Code.
 

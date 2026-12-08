@@ -2,7 +2,7 @@
 title: "Files - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/files"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-30T06:30:34Z"
+fetched_at: "2026-12-08T06:25:58Z"
 tags: ["api"]
 ---
 
@@ -194,7 +194,7 @@ error_code: "storage_quota_exceeded"
 
 
 
-"file_not_downloadable"⁠HTTP status 400
+HTTP status 400error_code: "file_not_downloadable"
 
 
 
@@ -212,7 +212,7 @@ error_code: "file_not_downloadable"
 
 
 
-"storage_quota_exceeded"⁠HTTP status 400
+HTTP status 400error_code: "storage_quota_exceeded"
 
 
 
@@ -230,7 +230,7 @@ error_code: "storage_quota_exceeded"
 
 
 
-"file_expired"⁠HTTP status 404
+HTTP status 404error_code: "file_expired"
 
 
 

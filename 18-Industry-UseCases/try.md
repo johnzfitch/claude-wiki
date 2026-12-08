@@ -2,7 +2,7 @@
 title: "TRY Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/try"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-07T06:25:31Z"
+fetched_at: "2026-12-08T06:27:16Z"
 tags: ["case-studies", "enterprise"]
 ---
 

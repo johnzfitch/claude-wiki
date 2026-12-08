@@ -2,7 +2,7 @@
 title: "API Safeguards Tools | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9199617-api-safeguards-tools"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-07T06:24:41Z"
+fetched_at: "2026-12-08T06:26:48Z"
 tags: ["api"]
 ---
 

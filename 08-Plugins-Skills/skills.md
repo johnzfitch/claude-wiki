@@ -2,8 +2,8 @@
 title: "Extend Claude with skills - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/skills"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-05T06:20:04Z"
-last_modified: "Sat, 05 Dec 2026 04:50:38 GMT"
+fetched_at: "2026-12-08T06:25:27Z"
+last_modified: "Tue, 08 Dec 2026 04:38:02 GMT"
 tags: ["claude-code", "plugins", "skills"]
 ---
 
@@ -785,7 +785,7 @@ Despite the name, a skill with `context: fork` doesn’t run in a [fork of the c
 
 The forked subagent runs in the [background](../09-Agents-Patterns/sub-agents.md#run-subagents-in-foreground-or-background): you keep working while it runs, and its result arrives in your conversation when it completes. Set `background: false` in the frontmatter to instead wait for the result in the turn that invoked the skill. Claude Code also waits for the result, even when the skill doesn’t set `background: false`, in cases like these:
 
-- In non-interactive mode, with the `-p` flag or the Agent SDK
+- In the VS Code extension’s chat panel, with the `-p` flag, or with the Agent SDK
 - When you set [`CLAUDE_CODE_DISABLE_BACKGROUND_TASKS`](../02-Claude-Code-CLI/env-vars.md) to `1`, which also turns off other background task features
 - When you invoke a forked skill while an earlier invocation of the same skill is still running
 - When a [session-scoped scheduled task](../02-Claude-Code-CLI/scheduled-tasks.md) fires with the skill as its prompt

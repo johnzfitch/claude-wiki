@@ -2,8 +2,8 @@
 title: "Retrieve session transcripts - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-sessions"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-30T06:31:24Z"
-tags: ["api"]
+fetched_at: "2026-12-08T06:26:08Z"
+tags: ["api", "rag"]
 ---
 
 # Retrieve session transcripts
@@ -20,17 +20,24 @@ List the sessions your users run in Claude apps and agents, such as Claude Cowor
 
 
 
-The endpoints on this page are available only to Claude Enterprise organizations. The local and remote session endpoints are stable for Cowork, Claude Code, and Claude for Microsoft 365 sessions. Coverage of sessions in Claude Science, the Claude add-ins for Google Docs, Google Sheets, and Google Slides, Claude in Chrome, and Claude Tag is in beta. The endpoints work with the same Compliance Access Key and `read:compliance_user_data` scope as the [chat, file, and project endpoints](manage-claude-compliance-content-data.md); no new key, scope, setting, or client update is required. See [Set up the Compliance API](manage-claude-compliance-api-access.md).
+The endpoints on this page are available only to Claude Enterprise organizations, and coverage of some products is in beta. See [Endpoint families and coverage](#endpoint-families-and-coverage).
 
 
 
-**Required scope:** `read:compliance_user_data` on the Compliance Access Key.
+**Required scope:** `read:compliance_user_data` on the Compliance Access Key. The [chat, file, and project endpoints](manage-claude-compliance-content-data.md) use the same key and scope, so you need no new key, scope, setting, or client update. See [Set up the Compliance API](manage-claude-compliance-api-access.md).
 
 **Prerequisite:** None for listing sessions organization-wide. To filter the remote session list (sessions in the cloud) to specific users, you need user IDs from [List organization users](manage-claude-compliance-org-data.md#list-organization-users); the local session list has no user filter.
 
-The endpoints on this page expose session transcripts from your Claude Enterprise organizations to compliance reviewers. The transcripts cover the sessions your users run in Claude apps and agents (Cowork, Claude Code, Claude Science, Claude for Microsoft 365, the Claude add-ins for Google Docs, Google Sheets, and Google Slides, Claude in Chrome, and Claude Tag). Each session is a single conversation with Claude; its transcript is the sequence of user prompts, assistant responses, and tool calls and results in that conversation. The endpoints support eDiscovery (electronic discovery) exports and data loss prevention (DLP) enforcement.
+The endpoints on this page expose session transcripts from your Claude Enterprise organizations to compliance reviewers. The transcripts cover the sessions your users run in Claude apps and agents (Cowork, Claude Code, Claude Science, Claude for Microsoft 365, the Claude add-ins for Google Docs, Google Sheets, and Google Slides, Claude in Chrome, Claude Tag, and the new projects experience). Each session is a single conversation with Claude; its transcript is the sequence of user prompts, assistant responses, and tool calls and results in that conversation. The endpoints support eDiscovery (electronic discovery) exports and data loss prevention (DLP) enforcement.
 
-The Compliance API groups sessions into two endpoint families according to where they run: local session endpoints for sessions on users’ machines, and remote session endpoints for sessions that run in the cloud in Anthropic-managed environments or, for Claude Tag, on a self-hosted runner pool. Both families are read-only, and neither is available to Admin API keys (`sk-ant-admin01-...`): calls authenticated with an Admin API key return [403 Forbidden](manage-claude-compliance-errors.md#403-forbidden).
+## Endpoint families and coverage
+
+The Compliance API groups sessions into two endpoint families:
+
+- **Local session endpoints** return sessions that run on users’ machines.
+- **Remote session endpoints** return sessions that run in the cloud in Anthropic-managed environments. They also return Claude Tag sessions that run on a self-hosted runner pool and sessions in the new projects experience, wherever they run.
+
+Both families are read-only. Neither is available to Admin API keys (`sk-ant-admin01-...`): a call authenticated with one returns [403 Forbidden](manage-claude-compliance-errors.md#403-forbidden).
 
 The following table maps each product, and where it runs, to the endpoint family that returns its sessions and the `product_surface` value that identifies them in responses.
 
@@ -44,13 +51,16 @@ The following table maps each product, and where it runs, to the endpoint family
 | Claude in Chrome (the browser extension’s built-in chat), running on the user’s machine | Local session endpoints | `claude_in_chrome` |
 | Cowork sessions running in the cloud in Anthropic-managed environments, including sessions started on claude.ai web or mobile and cloud runs of Cowork scheduled tasks | Remote session endpoints (`/v1/compliance/apps/sessions/remote`) | `cowork_remote` |
 | [Claude Tag](https://claude.com/docs/claude-tag/overview) sessions started in Slack, running in the cloud in Anthropic-managed environments or on a self-hosted runner pool | Remote session endpoints | `claude_tag` |
+| Sessions in the [new projects experience](manage-claude-compliance-content-data.md#the-new-projects-experience) (a project’s conversation and its threads) | Remote session endpoints | `claude_projects` |
+
+Coverage is stable for Cowork sessions (local and remote), Claude Code sessions, and Claude for Microsoft 365 sessions. It is in beta for every other product in the table.
 
 `office_agents` alone does not say which app the session came from, and it can come from Claude for Microsoft 365 or the Google add-ins. See the `product_surface` description under [Sessions on users’ machines](#retrieve-local-sessions).
 
 Capture of local sessions is tied to the Compliance API being enabled for your organization and applies while users are signed in with their Claude Enterprise account. The session endpoints do not return the following:
 
-- Claude Code sessions authenticated with a Claude Console API key, or run through a third-party cloud platform such as Amazon Bedrock, Claude Models on Google Cloud (Google managed), or Microsoft Foundry.
-- [Claude Code cloud sessions](../../02-Claude-Code-CLI/claude-code-on-the-web.md) (including [Claude Code cloud scheduled tasks](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md)), which run on cloud infrastructure instead of the user’s machine. These cloud sessions are not remote sessions, even though both run in the cloud; the remote session endpoints return Cowork and Claude Tag sessions only.
+- Claude Code sessions authenticated with a Claude Console Developer API key, or run through a third-party cloud platform such as Amazon Bedrock, Claude Models on Google Cloud (Google managed), or Microsoft Foundry.
+- [Claude Code cloud sessions](../../02-Claude-Code-CLI/claude-code-on-the-web.md) (including [Claude Code cloud scheduled tasks](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md)), which run on cloud infrastructure instead of the user’s machine. These cloud sessions are not remote sessions, even though both run in the cloud, unless they belong to a project in the [new projects experience](manage-claude-compliance-content-data.md#the-new-projects-experience). The remote session endpoints return sessions from Cowork, Claude Tag, and the new projects experience only.
 - Local sessions from products other than Cowork and Claude Code in organizations with [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) enabled. In those organizations, the local session endpoints return Cowork and Claude Code sessions only, and captured session content is stored for 30 days.
 - Local sessions for which [zero data retention (ZDR)](manage-claude-api-and-data-retention.md#zero-data-retention-zdr-scope) is in effect. These sessions are excluded from list results, and the retrieve and messages endpoints return 404 for them.
 
@@ -62,7 +72,7 @@ Anthropic recommends the Compliance API for retrieving session content. The foll
 | Setup | Works with your existing Compliance Access Key | Works with your existing Compliance Access Key | Admin configures an OTLP endpoint and content-capture settings |
 | Infrastructure | Anthropic-hosted | Anthropic-hosted | You run the collector and storage |
 | ID prefix | `clls_` | `cse_` | N/A |
-| `product_surface` values | `cowork`, `claude_code`, `claude_science`, `claude_in_chrome`, and values starting with `office_agents` | `cowork_remote`, `claude_tag` | N/A |
+| `product_surface` values | `cowork`, `claude_code`, `claude_science`, `claude_in_chrome`, and values starting with `office_agents` | `cowork_remote`, `claude_tag`, `claude_projects` | N/A |
 | Retention | 6 years by default, or your organization’s custom conversation retention period when a finite one is set; 30 days in organizations with HIPAA readiness enabled; held by Anthropic | No default period; see [Retention and deletion](#retention-and-deletion); held by Anthropic | Your infrastructure, your policies |
 | User prompts and assistant responses | Yes | Yes | Yes, subject to content-capture settings |
 | Tool inputs | Truncated to 10,000 bytes for each input by default; up to about 1 MiB on request | Truncated to 10,000 bytes for each input by default; up to about 1 MiB on request | Truncated summaries |
@@ -188,7 +198,7 @@ The messages endpoint returns the session’s transcript, reconstructed from the
 - Images, PDFs, and other binary or structured blocks are not returned. Each appears as a `text` block reading `[<block type> content not shown]` (for example, `[image content not shown]`) with `truncated` set to `true`. Non-text items inside a tool result, such as [web search](../Agents-Tools/agents-and-tools-tool-use-web-search-tool.md) results or the output of the [code execution tool](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md), are replaced by one `[N non-text item(s) not shown]` entry, and the tool result block’s `truncated` is `true`. The matching tool call, with the search query or the code in its `input`, is still returned.
 - Citation metadata on `text` blocks, such as the source citations on an answer that draws on web search results, is omitted. The text itself is returned, and the block carries `truncated` set to `true`.
 
-Project instruction files such as `CLAUDE.md` appear as ordinary user-role content. Skill content appears when the client sends it as message content and is not distinguished from other user text. For a coverage summary, see the [Compliance API FAQ](manage-claude-compliance-faq.md#data-coverage-and-retention); for a table comparing local sessions with remote sessions and OpenTelemetry logging, see this page’s introduction.
+Project instruction files such as `CLAUDE.md` appear as ordinary user-role content. Skill content appears when the client sends it as message content and is not distinguished from other user text. For a coverage summary, see the [Compliance API FAQ](manage-claude-compliance-faq.md#data-coverage-and-retention); for a table comparing local sessions with remote sessions and OpenTelemetry logging, see [Endpoint families and coverage](#endpoint-families-and-coverage).
 
 cURL
 
@@ -346,7 +356,7 @@ Transcript content honors the retention period described under [Sessions on user
 
 Cowork sessions started on claude.ai web or mobile and Claude Tag sessions started in Slack run in the cloud in Anthropic-managed environments; Claude Tag sessions can also run on a self-hosted runner pool. The Compliance API exposes these remote sessions through two endpoints: `GET /v1/compliance/apps/sessions/remote` lists session metadata, and `GET /v1/compliance/apps/sessions/remote/{session_id}/messages` returns one session’s transcript. Both require the `read:compliance_user_data` scope, and both count against the shared Compliance API rate limit plus a second request budget specific to these endpoints; see [429 Too Many Requests](manage-claude-compliance-errors.md#429-too-many-requests).
 
-The list endpoint defaults to organization-wide scope: leave off `organization_ids[]` to include every claude.ai organization your key can read, or pass up to 500 values to narrow the scope. To scope the list to specific users instead, pass 1–10 `user_ids[]` values (obtain the IDs from [List organization users](manage-claude-compliance-org-data.md#list-organization-users)); the filter matches the session’s owning user, so agent-owned sessions, including agent-owned Claude Tag sessions, are excluded whenever `user_ids[]` is set. Bound the results in time with `created_at` range parameters (`gte`, `gt`, `lt`, `lte`, in RFC 3339 format). There is no `updated_at` filter. The following request lists sessions created since a given date.
+The list endpoint defaults to organization-wide scope: leave off `organization_ids[]` to include every claude.ai organization your key can read, or pass up to 500 values to narrow the scope. To scope the list to specific users instead, pass 1–10 `user_ids[]` values. Obtain the IDs from [List organization users](manage-claude-compliance-org-data.md#list-organization-users). The filter matches the session’s owning user, so agent-owned sessions, including agent-owned Claude Tag sessions, are excluded whenever `user_ids[]` is set. Bound the results in time with `created_at` range parameters (`gte`, `gt`, `lt`, `lte`, in RFC 3339 format). There is no `updated_at` or `scheduled_task_id` filter. The following request lists sessions created since a given date.
 
 cURL
 
@@ -381,7 +391,8 @@ Response
       "created_at": "2026-07-01T17:04:05Z",
       "updated_at": "2026-07-01T18:00:41Z",
       "product_surface": "cowork_remote",
-      "claude_project_id": "claude_proj_01KGp4eZNug9ri4kE35RSppq"
+      "claude_project_id": "claude_proj_01KGp4eZNug9ri4kE35RSppq",
+      "scheduled_task_id": null
     },
     {
       "id": "cse_01TkNpRsUvWxYzAbCdEfGhJ4",
@@ -396,7 +407,8 @@ Response
       "created_at": "2026-06-28T09:15:22Z",
       "updated_at": "2026-06-28T09:47:10Z",
       "product_surface": "cowork_remote",
-      "claude_project_id": null
+      "claude_project_id": null,
+      "scheduled_task_id": "trig_01HnRsTuVwXyZaBcDeFgHjK7"
     }
   ],
   "next_page": "page_AAEfMk93cXpYdGxrZXk"
@@ -407,13 +419,15 @@ Results are sorted in reverse chronological order (newest first) by `created_at`
 
 A session is owned by either a user or an agent, never both. For user-owned sessions, `user` carries the owner’s ID and email address (`email_address` is `null` when the user is no longer a member of an organization your key can read) and `agent_id` is `null`. For agent-owned sessions (for example, a Claude Tag session started by a Slack mention), `user` is `null` and `agent_id` carries the agent’s ID (prefix `cagt_`). On those sessions, `started_by_user` identifies the human who started the session when one is recorded, so it can be `null` on a Claude Tag session. On user-owned sessions, `started_by_user` is `null`.
 
-Each run of a Cowork scheduled task in the cloud takes place in a session that has the same owner as the task. When a user creates the task in Cowork, those sessions are user-owned: `user` identifies that user, and `agent_id` and `started_by_user` are `null`. A `user_ids[]` filter that names that user matches these sessions. A run can start a new session or continue an existing one. When a run continues an existing session, that session’s `created_at` is when the session began, not when the run took place. No session field marks a session as a scheduled run or carries the task’s name or schedule.
+Each run of a Cowork scheduled task in the cloud takes place in a session that has the same owner as the task. When a user creates the task in Cowork, those sessions are user-owned: `user` identifies that user, and `agent_id` and `started_by_user` are `null`. A `user_ids[]` filter that names that user matches these sessions. A run can start a new session or continue an existing one. When a run continues an existing session, that session’s `created_at` is when the session began, not when the run took place.
 
-`claude_project_id` is the ID of the claude.ai [project](manage-claude-compliance-content-data.md#retrieve-projects-and-attachments) the session belongs to (prefix `claude_proj_`), or `null` when the session is not in a project.
+`scheduled_task_id` (prefix `trig_`) is the ID of the task whose run started the session; the task might no longer exist. It is `null` when no task is recorded, even if a task started or ran in the session. A run that continues an existing session does not change the session’s `scheduled_task_id`. No session field carries the task’s name or schedule.
+
+`claude_project_id` is the ID of the [claude.ai project](manage-claude-compliance-content-data.md#retrieve-projects-and-attachments) the session belongs to (prefix `claude_proj_` or, in the new projects experience, `chan_`), or `null` when the session is not in a project.
 
 `status` is one of `pending`, `active`, `paused`, `archived`, or `failed`. A session is `pending` while it is being provisioned; a `pending` session has no transcript yet, and the messages endpoint returns 404 for it until provisioning completes. Sessions that have been deleted are never returned.
 
-`product_surface` (string or `null`) identifies the product that created the session. The endpoint currently returns sessions with one of two `product_surface` values. `cowork_remote` is for Cowork sessions in the cloud, including sessions started on claude.ai web or mobile and cloud runs of Cowork scheduled tasks. `claude_tag` is for Claude Tag sessions started in Slack.
+`product_surface` (string or `null`) identifies the product that created the session. `claude_projects` is for sessions in the new projects experience. See [List a project’s sessions](#list-a-projects-sessions). `cowork_remote` is for Cowork sessions in the cloud, including sessions started on claude.ai web or mobile and cloud runs of Cowork scheduled tasks. `claude_tag` is for Claude Tag sessions started in Slack.
 
 To retrieve a chat in the unified Claude experience, including the part that ran in the cloud, use the chat endpoints ([Get chat messages](../Admin/compliance-apps-chats-messages-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.). The remote session list also returns the sessions that such a chat continues in, as `cowork_remote`, so an export of both chats and remote sessions contains most of that work twice. Each can hold content that the other does not, so keep both records. For example, user messages in the remote session do not include attached files or long pasted text, and usually do not indicate that they exist. The chat lists them in `files`. For content that the chat does not include, see [What chat messages do not return](manage-claude-compliance-content-data.md#what-chat-messages-do-not-return).
 
@@ -421,9 +435,62 @@ To retrieve a chat in the unified Claude experience, including the part that ran
 
 **Build forward-compatible handlers.** Pass through unrecognized `status` and `product_surface` values, and ignore fields your handler does not expect, so your integration keeps working as new statuses and product surfaces ship.
 
+### List a project’s sessions
+
+In the [new projects experience](manage-claude-compliance-content-data.md#the-new-projects-experience), a project’s conversation and each of its threads run as one or more remote sessions. On each one, `product_surface` is `claude_projects` and `claude_project_id` is the project’s ID. `user` identifies the project’s owner, and `agent_id` is `null`. A thread that runs on a user’s machine can also be returned as a local session, and no field links the two.
+
+The remote session list returns these sessions. Without a project filter, it leaves out sessions that started before the Compliance API covered these projects for your organization, so use the filter to list those. With or without the filter, the list does not return a session that started before November 12, 2026.
+
+To list only the sessions of specific projects, pass 1–10 `project_ids[]` values. The filter takes only the IDs of projects in the new projects experience (`is_coordinated` is `true`), which you can get from [List projects](../Admin/compliance-apps-projects-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.. The request must cover exactly one organization: if your key can read several, pass the project’s `organization_uuid` as the only `organization_ids[]` value. You cannot combine the filter with `user_ids[]`. The filter accepts projects that together hold up to 5,000 sessions. A request that breaks one of these rules returns a 400. See [Invalid project filter](manage-claude-compliance-errors.md#invalid-project-filter). The following request lists one project’s sessions.
+
+cURL
+
+
+
+```python
+curl --fail-with-body -sS -G \
+  "https://api.anthropic.com/v1/compliance/apps/sessions/remote" \
+  -H "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  --data-urlencode "organization_ids[]=91012d09-e48b-438e-a489-1bebfd8fa6f9" \
+  --data-urlencode "project_ids[]=chan_01Hq7ZkXw3Tn5vB8mRc2LdPy"
+```
+
+Response
+
+
+
+```python
+{
+  "data": [
+    {
+      "id": "cse_01RmTvWxYzAbCdEfGhJkMnP8",
+      "organization_uuid": "91012d09-e48b-438e-a489-1bebfd8fa6f9",
+      "user": {
+        "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
+        "email_address": "user@example.com"
+      },
+      "agent_id": null,
+      "started_by_user": null,
+      "status": "active",
+      "created_at": "2026-12-01T16:20:11Z",
+      "updated_at": "2026-12-01T16:42:57Z",
+      "product_surface": "claude_projects",
+      "claude_project_id": "chan_01Hq7ZkXw3Tn5vB8mRc2LdPy",
+      "scheduled_task_id": null
+    }
+  ],
+  "next_page": null
+}
+```
+
+The filter returns scheduled task runs that take place in the project conversation or a thread. It does not return runs that have a session of their own. Apart from threads on a user’s machine, it does not return sessions that one of the project’s sessions starts for a user. The project’s `chats_count` does not count them either.
+
 ### Retrieve a remote session transcript
 
-The messages endpoint returns the session’s transcript: user prompts, assistant responses, and tool calls and results. Thinking blocks and images are not included. For a coverage summary, see the [Compliance API FAQ](manage-claude-compliance-faq.md#data-coverage-and-retention); for a table comparing remote sessions with local sessions and Cowork’s OpenTelemetry logging, see this page’s introduction.
+The messages endpoint returns the session’s transcript: user prompts, assistant responses, and tool calls and results. Thinking blocks and images are not included. For a coverage summary, see the [Compliance API FAQ](manage-claude-compliance-faq.md#data-coverage-and-retention); for a table comparing remote sessions with local sessions and Cowork’s OpenTelemetry logging, see [Endpoint families and coverage](#endpoint-families-and-coverage).
+
+A transcript does not include every message that Claude received, and not every `user` message is from a person. See [What remote session transcripts leave out](#remote-transcript-gaps).
 
 cURL
 
@@ -455,7 +522,8 @@ Response
     "created_at": "2026-07-01T17:04:05Z",
     "updated_at": "2026-07-01T18:00:41Z",
     "product_surface": "cowork_remote",
-    "claude_project_id": null
+    "claude_project_id": null,
+    "scheduled_task_id": null
   },
   "data": [
     {
@@ -491,7 +559,7 @@ Response
 }
 ```
 
-The response embeds a `session` envelope alongside the paginated `data` array. On this endpoint the envelope always has `user.email_address`, `started_by_user`, and `claude_project_id` set to `null`; get those values from the list endpoint instead.
+The response embeds a `session` envelope alongside the paginated `data` array. On this endpoint, the envelope always has `user.email_address`, `started_by_user`, and `claude_project_id` set to `null`; get those values from the list endpoint instead. The envelope’s `scheduled_task_id` has the same value as on the list endpoint.
 
 Messages are returned oldest first by default; pass `order=desc` to reverse. Pagination uses the same `page`/`next_page` scheme as the list endpoint, with a `limit` default of 100 and a max of 1,000. A page can end early when the response reaches its size limit, so a page with fewer than `limit` messages does not mean you have reached the end; keep paginating until `next_page` is `null`.
 
@@ -501,15 +569,40 @@ Two parameters cap how many bytes of each tool block are returned: `tool_use_inp
 
 The messages endpoint returns [404 Not Found](manage-claude-compliance-errors.md#404-not-found) for `pending` sessions, sessions that do not exist or have been deleted, and sessions in organizations your key cannot read.
 
+### What remote session transcripts leave out
+
+In Claude Tag, messages from other Claude sessions and other bots’ Slack posts can reach a session outside a person’s turn. Most come back as `user` messages with a `delivery` object that says how each arrived and, where recorded, who sent it.
+
+A transcript has these limits:
+
+- Not every `user` message is from a person, even when it has no `delivery` object. Posts that an app makes through a person’s Slack account can appear as `user` messages. So can Claude’s answers from that person’s own session.
+- Some `user` messages include text that Anthropic’s servers wrote for Claude.
+- Claude doesn’t receive every Slack post, so keep your Slack history if you need every post.
+
 ## Retention and deletion
 
 The session endpoints are read-only; local and remote sessions cannot be deleted through them. Local session transcripts are retained for 6 years by default, or your organization’s custom conversation retention period when a finite one is set, or 30 days in organizations with HIPAA readiness enabled, as described under [Sessions on users’ machines](#retrieve-local-sessions).
 
 Remote session transcripts (such as Cowork in the cloud) have no default retention period. Sessions in the cloud that Claude starts from a chat are deleted with the chat, including when your organization’s custom conversation retention period deletes it.
 
+Deleting a scheduled task also deletes the sessions that its runs started. See [Limits for scheduled tasks](#limits-for-scheduled-tasks).
+
+When a user deletes a project in the [new projects experience](manage-claude-compliance-content-data.md#the-new-projects-experience), the sessions of its conversation and threads are deleted with it.
+
 Claude Tag session transcripts also have no default retention period. They are deleted when [the channel is removed from Claude Tag](manage-claude-claude-tag-api.md#remove-a-channel), when the channel is deleted in Slack, when the Slack workspace or Enterprise Grid is disconnected, and when the Slack app is uninstalled from a workspace. Removing the organization-wide installation from an Enterprise Grid does not delete them. Export any Claude Tag transcript you must keep before you remove a channel or disconnect a workspace.
 
 The remote session endpoints do not return a session after it is deleted, and its transcript is not recoverable through the Compliance API. To learn how session retention sits alongside Anthropic’s other retention arrangements, see [API and data retention](manage-claude-api-and-data-retention.md).
+
+## Limits for scheduled tasks
+
+The remote session list returns cloud runs of Cowork scheduled tasks, including tasks that users create in the unified Claude experience. These limits apply:
+
+- **Claude Code tasks:** The list does not return runs of [Claude Code cloud scheduled tasks](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md), unless the run takes place in the conversation or a thread of a project in the new projects experience. See [List a project’s sessions](#list-a-projects-sessions). A user creates one, for example, by adding a repository, a GitHub event trigger, or an API trigger in the scheduled task form.
+- **Managing tasks:** No Compliance API endpoint lists, retrieves, or deletes scheduled tasks.
+- **Changes to tasks:** The [Activity Feed](manage-claude-compliance-activity-feed.md) does not record when a user creates, edits, or deletes a task.
+- **Deleted tasks:** When a user deletes a task, the sessions that its runs started are deleted and cannot be recovered through the Compliance API. The Activity Feed does not record those deletions.
+
+A user can delete a task at any time, so on a regular schedule, export the transcripts that you must keep.
 
 ## Next steps
 

@@ -2,7 +2,7 @@
 title: "Provision and manage skills for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13119606-provisioning-and-managing-skills-for-your-organization"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-07T06:24:33Z"
+fetched_at: "2026-12-08T06:26:18Z"
 tags: ["claude-ai", "plugins", "skills"]
 ---
 
@@ -167,7 +167,7 @@ To let users add skills and plugins to the organization library, use the **Publi
 
 The **Skill sharing** toggle is on by default for Team plans and for Enterprise plans that haven't set a skills preference. For organizations with HIPAA readiness or other regulated configurations, skills and skill sharing are off by default and an admin can enable them in **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** in the “Policy” tab. The **Share with groups** toggle is also off by default and can be enabled by an admin.
 
-When the Primary Owner applies the **[HIPAA configuration to Claude Code (local mode) and Cowork (local mode)](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md)**, these settings change:
+When the Primary Owner applies the **[HIPAA configuration to Claude Code (local mode) and Cowork (local mode)](https://support.claude.com/en/articles/17318731)**, these settings change:
 
 - **Skills** turns off. Skills stay off until an Owner turns on **Skills** in **Organization settings \> Plugins & skills**, in the "Policy" tab.
 

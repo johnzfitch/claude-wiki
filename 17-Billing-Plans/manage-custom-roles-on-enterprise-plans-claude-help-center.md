@@ -2,18 +2,20 @@
 title: "Manage custom roles on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13930452"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-07T06:24:32Z"
+fetched_at: "2026-12-08T06:26:34Z"
 tags: ["billing", "enterprise"]
 ---
 
 # Manage custom roles on Enterprise plans
+
+Updated today
 
 
 Custom roles are available for Enterprise plan organizations. Owners, Primary Owners, and custom roles with the **Identity & Access** permission set to "Can manage" can go to **[Organization settings \> Roles](https://claude.ai/admin-settings/roles)** to manage custom roles.
 
 ## What are custom roles?
 
-Custom roles let you define which features your members can access. Each custom role contains a set of permissions that grant or restrict access to specific capabilities like chat, Claude Cowork, Claude Code, and web search, plus the connectors your organization has added, such as Slack or Google Drive.
+Custom roles let you define which features your members can access. Each custom role contains a set of permissions that grant or restrict access to specific capabilities like chat, Claude Cowork, unified Claude, Claude Code, and web search, plus the connectors your organization has added, such as Slack or Google Drive.
 
 Custom roles can also grant admin permissions, which give members access to specific administrative areas like billing, identity, or privacy without making them Owners. A custom role can also grant all of an Owner's admin permissions with the **Owner access** permission.
 
@@ -55,6 +57,8 @@ This can be disabled organization-wide via `managed-settings.json` by adding `"d
 
 An owner can turn it off across your entire organization by going to **[Organization settings \> Claude Code](https://claude.ai/admin-settings/claude-code)** and toggling **Workflows** off.
 
+**Note:** If your organization has a deprecation date for the separate chat and Cowork experience, **Cowork**, **Cowork in the cloud**, and **Chat and Cowork unified** will no longer be separate role capabilities after that date. Custom role members with **Chat** in any of their roles will have unified Claude, including its agentic capabilities, even if **Chat and Cowork unified** or **Code execution and file creation** was turned off. To keep a member off unified Claude after that date, remove **Chat** from all their custom roles, which removes their chat access entirely. You can still use custom roles to limit connectors, scheduled tasks, Computer access, and Claude in Chrome. Find your date in the email sent to your organization's admins.
+
 Custom roles also govern admin permissions, connectors, and model access, which are configured on separate **Permissions**, **Connectors**, and **Models** tabs in the role editor. See **[Admin permissions](#h_fde60b08bd)**, **[Connector permissions](#h_979e558d00)**, and **[Model access](#h_fca0f9a6b5)** below.
 
 **Note:** Chat is enabled by default for all custom roles, including ones created before this capability was added. If you want to restrict chat for a specific role, toggle it off when editing the role.
@@ -89,7 +93,7 @@ Roles set to either option pick up new capabilities automatically as they launch
 
 6.  Configure permissions. You can choose No access, Can view, and Can manage for each admin setting.
 
-7.  Configure connectors. You can choose Always allow, Needs approval, or Blocked for all connectors, or customize per connector or connector tool.
+7.  Configure connectors. You can choose Always allow, Always ask (previously Needs approval), or Blocked for all connectors, or customize per connector or connector tool.
 
 8.  Configure models. Select which models this role can use, optionally set a maximum effort level per model, and optionally choose a default model and default effort level for the role.
 
@@ -243,7 +247,7 @@ On the **Connectors** tab, you set all connectors, each connector, or each tool 
 
 - **Always allow:** Every tool on the connector is available, and members can set their own approval to “Always allow” to skip the per-call confirmation.
 
-- **Needs approval:** Every tool is available, but members confirm each call. The “Always allow” option is removed from their personal approval menu for these tools. Scheduled tasks in the cloud may wait for approval or finish without tools on Needs approval. Scheduled tasks on a member's computer, other than Claude Code routines, do the same once Claude Desktop is up to date.
+- **Always ask:** Every tool is available, but members confirm each call. The “Always allow” option is removed from their personal approval menu for these tools. Scheduled tasks in the cloud may wait for approval or finish without tools on Always ask. Scheduled tasks on a member's computer, other than Claude Code routines, do the same once Claude Desktop is up to date.
 
 - **Blocked:** The connector or tool is hidden. Claude can’t see it or call it.
 
@@ -253,13 +257,13 @@ A connector can also be set to **Custom**, which lets you set each of its tools 
 
 A connector or tool passes through several layers before a member can use it, evaluated in this order:
 
-1.  **Role grant.** Each connector or tool on a role is set to “Always allow,” “Needs approval,” or “Blocked.”
+1.  **Role grant.** Each connector or tool on a role is set to “Always allow,” “Always ask,” or “Blocked.”
 
 2.  **Across the member’s roles.** If a member’s groups give them more than one role, the most permissive grant for each tool applies. Connector permissions are additive across roles, the same as capabilities.
 
 3.  **Organization-wide tool policy.** The per-tool policy you set under **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)** per connector is the ceiling. For each tool, Claude compares the member’s role grant to this policy and applies the stricter of the two. Role grants narrow access within the policy; they can’t widen past it. Learn more about setting tool access in **[Use connectors to extend Claude’s capabilities](../14-Connectors/use-connectors-to-extend-claude-s-capabilities.md)**.
 
-4.  **The member’s own setting.** The result of the steps above is the member’s effective ceiling. It limits the options in their personal per-tool approval menu (“Always allow,” “Ask,” or “Never”). A ceiling of “Needs approval” removes “Always allow.” A ceiling of “Blocked” grays the tool out.
+4.  **The member’s own setting.** The result of the steps above is the member’s effective ceiling. It limits the options in their personal per-tool approval menu (“Always allow,” “Needs approval,” or “Blocked,” plus “Always ask” if that option is available). A ceiling of “Always ask” removes “Always allow” and that option. A ceiling of “Blocked” grays the tool out.
 
 For members using Claude Code, one more layer applies: Managed Settings policies and connector permissions compose by most-restrictive. A tool is callable without a prompt only when both allow it. For more information, see **[Claude Code settings](../02-Claude-Code-CLI/settings.md#settings-files)**.
 

@@ -2,7 +2,7 @@
 title: "Browser use tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-11-30T06:30:12Z"
+fetched_at: "2026-12-08T06:25:33Z"
 tags: ["api", "security"]
 ---
 
@@ -196,7 +196,7 @@ Browser use runs as an agent loop in your application: Claude returns member too
     ### Run the calls in order and return results
 
     - Iterate every `tool_use` block in `response.content` (don’t assume there’s exactly one) and run them sequentially, in the order they appear, because later calls usually depend on earlier ones.
-    - Return one `tool_result` for each block in a new `user` message, matched by `tool_use_id`, and echo `"toolset_name": "browser"` on each. Answer every call, or the next request is rejected.
+    - Return one `tool_result` for each block in a new `user` message, matched by `tool_use_id`, and echo each block’s `toolset_name` on its result. Answer every call, or the API rejects the next request.
     - If a call fails, return `is_error: true` with a text description for that block, then apply the halt rule in [Batch actions](#batch-actions) to every later block in the turn.
 
 4.  4
@@ -947,8 +947,10 @@ Models
 
 Amazon Bedrock
 
-API  
+APIs  
 - Messages API
+
+- Managed Agents Not supported
 
 Models  
 - Claude Fable 5.1, Fable 5
@@ -964,7 +966,7 @@ API
 
 Models  
 - Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2
+- Claude Mythos 5.2, Mythos 5.1
 - Claude Opus 5.5, Opus 5, Opus 4.8
 - Claude Sonnet 5.5, Sonnet 5
 - Claude Haiku 5.5

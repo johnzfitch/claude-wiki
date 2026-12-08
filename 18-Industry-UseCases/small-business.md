@@ -2,7 +2,7 @@
 title: "Claude for Small Business | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/small-business"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-07T06:25:15Z"
+fetched_at: "2026-12-08T06:27:20Z"
 tags: ["case-studies"]
 ---
 

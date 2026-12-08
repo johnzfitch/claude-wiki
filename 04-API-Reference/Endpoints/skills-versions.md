@@ -2,7 +2,7 @@
 title: "Versions - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/skills/versions"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-30T06:30:36Z"
+fetched_at: "2026-12-08T06:25:56Z"
 tags: ["api"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Claude for nonprofits partnership guide for all users · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12923901-claude-for-nonprofits-partnership-guide-for-all-users"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:20:19Z"
+fetched_at: "2026-12-08T06:26:17Z"
 tags: ["claude-ai"]
 ---
 
@@ -61,7 +61,7 @@ Welcome to the Claude for nonprofits community. This guide is a pathway to help 
 
 ### Key resources[](#key-resources-3)
 
-- [Case studies hub(opens in new tab)](../18-Industry-UseCases/customers.md)
+- [Case studies hub(opens in new tab)](../18-Industry-UseCases/claude-com-customers.md)
 
 ### Recommended actions[](#recommended-actions-3)
 

@@ -2,13 +2,13 @@
 title: "Paid plan billing FAQs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-07T06:24:40Z"
+fetched_at: "2026-12-08T06:26:47Z"
 tags: ["api", "billing"]
 ---
 
 # Paid plan billing FAQs
 
-November 2, 2026
+Updated today
 
 
 This article covers Pro, Max, and Ultra subscriptions purchased on the web. If you subscribed through Claude for iOS or Claude for Android, your payment is handled by the Apple App Store or Google Play, and you'll manage your payment method and receipts through your app store account. To cancel or manage an app store subscription, see **[Cancel your Pro, Max, and Ultra subscription](https://support.claude.com/en/articles/8325617)**.
@@ -72,7 +72,7 @@ Once an invoice is paid, there isn't a way to edit the information on the finali
 
 ## Can I change the date I'm charged for my Pro, Max, or Ultra subscription?
 
-No, there isn't a direct way to change your subscription billing date. However, you can unsubscribe from your current plan, then resubscribe on your preferred billing date to establish your new monthly billing cycle on a different date.
+No, there isn't a direct way to change your subscription billing date. However, you can unsubscribe from your current plan, then resubscribe on your preferred billing date to establish your new monthly billing cycle on a different date. If you have unused limit resets, use them before your plan ends, because we can't guarantee they'll be available when you resubscribe.
 
 ## What alternate payment methods are available?
 

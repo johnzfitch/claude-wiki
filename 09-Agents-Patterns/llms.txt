@@ -832,7 +832,7 @@ Press `Enter` or `→` on a selected row to attach. Agent view is replaced by th
 
 If you send [`/mcp`](../06-MCP-Tools/General/mcp.md) or `/install-github-app` to a background session and its row shows text like `open this session to manage MCP servers`, press `Enter` on the row to attach. Then type the command again at the session’s prompt. To manage a server without attaching, send `/mcp reconnect <server>`, `/mcp enable <server>`, or `/mcp disable <server>` from the [peek panel](#peek-and-reply).
 
-Attached sessions always render in [fullscreen mode](../02-Claude-Code-CLI/fullscreen.md), regardless of your `tui` setting, because a background session has no terminal scrollback to append to. Scroll with `PgUp`, `PgDn`, or the mouse wheel, and press `Ctrl+O` for transcript mode. Your terminal’s native scroll and tmux copy mode show only the current viewport, the same as when you run any fullscreen application. Press `←` on an empty prompt, or run `/exit`, to detach and return to agent view, whether you opened the session from agent view or with `claude attach <id>` from your shell. `←` also detaches while the [`/btw` overlay](../02-Claude-Code-CLI/interactive-mode.md#side-questions-with-%2Fbtw) is open. Requires Claude Code v2.1.257 or later. A side question that’s still answering keeps running while you’re away. The next time you attach, the overlay reopens with it, or with its answer. On Windows, if you press `←` within about half a second of attaching, Claude Code shows `Ambiguous ←, press again to detach`, because in that window the terminal can redeliver a press from before you attached. Press `←` again to detach. `Ctrl+Z` also detaches but goes back to where you started instead: agent view if you attached from there, or your shell if you ran `claude attach`. Use `Ctrl+Z` when a dialog has focus and isn’t responding to `←`. `Ctrl+C` keeps its standard interrupt behavior while attached: it cancels a running response or `!` shell command rather than detaching. Pressing `Ctrl+C` twice on an empty prompt detaches. Detaching never stops a background session: `←`, `Ctrl+Z`, `/exit`, and double `Ctrl+C` or double `Ctrl+D` all leave it running. If you detach while a `/loop` is waiting for its next iteration, the loop keeps running and that iteration starts on schedule without you. To stop the loop before you detach, see [Stop a loop](../02-Claude-Code-CLI/scheduled-tasks.md#stop-a-loop). To end a session from inside it, run `/stop`.
+Attached sessions always render in [fullscreen mode](../02-Claude-Code-CLI/fullscreen.md), regardless of your `tui` setting, because a background session has no terminal scrollback to append to. Scroll with `PgUp`, `PgDn`, or the mouse wheel, and press `Ctrl+O` for transcript mode. Your terminal’s native scroll and tmux copy mode show only the current viewport, the same as when you run any fullscreen application. Press `←` on an empty prompt, or run `/exit`, to detach and return to agent view, whether you opened the session from agent view or with `claude attach <id>` from your shell. `←` also detaches while the [`/btw` overlay](../02-Claude-Code-CLI/interactive-mode.md#side-questions-with-%2Fbtw) is open. Requires Claude Code v2.1.257 or later. A side question that’s still answering keeps running while you’re away. The next time you attach, the overlay reopens with it, or with its answer. `Ctrl+Z` also detaches but goes back to where you started instead: agent view if you attached from there, or your shell if you ran `claude attach`. Use `Ctrl+Z` when a dialog has focus and isn’t responding to `←`. `Ctrl+C` keeps its standard interrupt behavior while attached: it cancels a running response or `!` shell command rather than detaching. Pressing `Ctrl+C` twice on an empty prompt detaches. Detaching never stops a background session: `←`, `Ctrl+Z`, `/exit`, and double `Ctrl+C` or double `Ctrl+D` all leave it running. If you detach while a `/loop` is waiting for its next iteration, the loop keeps running and that iteration starts on schedule without you. To stop the loop before you detach, see [Stop a loop](../02-Claude-Code-CLI/scheduled-tasks.md#stop-a-loop). To end a session from inside it, run `/stop`.
 
 #### [](#switch-sessions-without-leaving-the-terminal)Switch sessions without leaving the terminal
 
@@ -1349,9 +1349,9 @@ The dispatch input expects a task description, not a conversational opener. A pr
 Shutting down or restarting your machine stops running background sessions. A session that was waiting on your input stays under `Needs input` when you come back. For any other running session, what agent view shows depends on how long ago it last made progress:
 
 - Within 48 hours, the session shows as failed. Attach or reply to it and it restarts from its saved conversation. To pick the interrupted work back up, send it a reply asking it to continue.
-- Past 48 hours, such as after the machine was off for days, the session shows as stopped with `ended while the background service was off`. Press `Enter` on the row and the footer shows `Press Enter again to resume this session (it ended while the background service was off), or ctrl+x to remove it.` Press `Enter` on the same row again to resume its saved conversation. A reply, or `claude attach <id>`, resumes it without that footer prompt.
+- Past 48 hours, such as after the machine was off for days, the session shows as stopped with `ended while the background service was off`. To resume the session’s saved conversation, press `Enter` on the row, then press `Enter` again when the footer offers to `resume this session`. You can also reply to the session or run `claude attach <id>`.
 
-When [transcript cleanup](../02-Claude-Code-CLI/settings-reference.md#cleanupperioddays) has removed a stopped session’s saved conversation, Claude Code refuses to open the row: the message says there is nothing to resume. `claude rm <id>` deletes the row, unless [Claude Code refuses](#what-deleting-a-session-removes), and `claude respawn <id>` runs its original prompt again. See [This session’s saved conversation is no longer on disk](../02-Claude-Code-CLI/errors.md#this-sessions-saved-conversation-is-no-longer-on-disk). Sessions are preserved across sleep and the supervisor reconnects to them on wake.
+When [transcript cleanup](../02-Claude-Code-CLI/settings-reference.md#cleanupperioddays) has removed a stopped session’s saved conversation, Claude Code refuses to open the row: the message says there is nothing to resume. `claude rm <id>` deletes the row, unless [Claude Code refuses](#what-deleting-a-session-removes), and `claude respawn <id>` runs its original prompt again. See [This session’s saved conversation is no longer on disk](../02-Claude-Code-CLI/errors.md#this-sessions-saved-conversation-is-no-longer-on-disk).
 
 ### [](#opening-a-session-says-the-conversation-is-already-open)Opening a session says the conversation is already open
 
@@ -1367,7 +1367,7 @@ Claude Code saves a reply you typed with the refused attempt, except one prefixe
 When you open a session that you [backgrounded from another conversation](#from-inside-a-session) and that stopped before it ran a turn of its own, Claude Code resumes that conversation. If Claude Code can’t find the conversation, it refuses to open the session:
 
 - `claude attach` prints `This session has no saved transcript`.
-- Agent view shows `Press Enter again to restart this session fresh` below the list.
+- Agent view shows a `restart this session fresh` hint below the session list.
 
 Press `Enter` on the same row again to restart the session with an empty conversation, or run `claude respawn <id>` from the shell. See the [error reference](../02-Claude-Code-CLI/errors.md#this-session-has-no-saved-transcript) for details.
 
@@ -1760,6 +1760,15 @@ Learn more about how organizations like Visa, Citi, and NBIM are transforming t
 Explore more product news and best practices for teams building with Claude.
 
 
+ArticleDec 7, 2026
+
+### How Anthropic's engineers turn ideas into AI agents
+
+The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.
+
+Claude Platform
+
+
 ArticleNov 25, 2026
 
 ### Migrating our Messages API to Rust
@@ -1786,16 +1795,6 @@ ArticleNov 17, 2026
 How Claude spent two weeks load testing a staging cluster, breaking the Claude Docs service on purpose and fixing what fell over before launch, and what made the service legible enough for Claude to close the loop.
 
 Claude CodeClaude apps
-
-(opens in new tab)[](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
-
-ArticleNov 16, 2026
-
-### How the Claude Code team thinks about verification
-
-How end-to-end, property and differential tests let coding agents verify their work with evidence, and what the Claude Code team does to keep its verifiers honest.
-
-Claude Code
 
 (opens in new tab)
 
@@ -18195,7 +18194,16 @@ We show how honeytokens, combined with inference hooks, can detect and stop agen
 
 Claude Enterprise
 
-(opens in new tab)[](../19-Reference/migrating-api-to-rust.md)
+(opens in new tab)[](https://www.claude.com/resources/articles/understanding-the-business-value-of-claude-code)
+
+ArticleDec 3, 2026
+
+### Understanding the business value of Claude Code
+
+We share findings from the IDC study, sponsored by Anthropic, of how four enterprises use Claude Code across the software development life cycle and the value they have realized.
+
+Claude Code
+
 
 ArticleNov 25, 2026
 
@@ -18212,14 +18220,6 @@ ArticleNov 13, 2026
 ### Building strong safety evaluations
 
 Recommendations for designing, running, and reporting safety evaluations, based on our own experiences.
-
-(opens in new tab)[](../19-Reference/claude-electronics-design.md)
-
-ArticleNov 9, 2026
-
-### Claude can design electronic prototypes from start to finish
-
-We asked Claude to design three electronic devices: a speakerphone, a voice-assistant hub, and a handheld virtual pet. The prototypes worked without any fixes to their circuitry.
 
 (opens in new tab)
 
@@ -19335,7 +19335,7 @@ autoCompactWindow: 200000
 ---
 ```
 
-Write the value as a plain integer such as `200000`, because in frontmatter Claude Code reads `200k` as 200, which is below the minimum. The subagent still loads and compacts as if the field were absent. To check whether Claude Code ignored your value, run `claude --debug` in your shell and search the [debug log](#supported-frontmatter-fields) for `invalid autoCompactWindow`. If the value is `100000` or more and you still see no change, check for these causes:
+Write the value as a plain integer such as `200000`. To check whether Claude Code ignored your value, run `claude --debug` in your shell and search the [debug log](#supported-frontmatter-fields) for `invalid autoCompactWindow`. If the value is `100000` or more and you still see no change, check for these causes:
 
 - **The value isn’t below the [auto-compact window](../02-Claude-Code-CLI/model-config.md#context-window-and-auto-compaction) the subagent would otherwise inherit**: to compact earlier, set a value below that window.
 - **You run the whole session as this subagent with `--agent` or the `agent` setting**: the field has no effect there. To set the session’s window, see [Set the auto-compact window](../02-Claude-Code-CLI/model-config.md#set-the-auto-compact-window).

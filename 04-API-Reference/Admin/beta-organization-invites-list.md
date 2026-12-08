@@ -2,7 +2,7 @@
 title: "List Invites - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/invites/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-30T06:30:37Z"
+fetched_at: "2026-12-08T06:25:42Z"
 tags: ["api"]
 ---
 
@@ -295,7 +295,7 @@ Response 200
     {
       "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
       "accepted_at": "2019-12-27T18:11:19.117Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "expires_at": "2024-11-20T23:58:27.427722Z",
       "invited_at": "2024-10-30T23:58:27.427722Z",
       "rbac_group_ids": [
@@ -312,7 +312,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -328,6 +328,6 @@ Response 200
     {
       "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
       "accepted_at": "2019-12-27T18:11:19.117Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "expires_at": "2024-11-20T23:58:27.427722Z",
       "invited_at": "2024-10-30T23:58:27.427722Z",

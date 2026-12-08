@@ -463,7 +463,7 @@ On the workspace’s [Data retention](playground.md) page, select the **Enterpri
 
 Then, save the workspace. If Anthropic refuses your bucket when you save, see [Troubleshooting](#troubleshooting).
 
-Saving turns Anthropic Human Review off, which [can take up to 2 hours](#how-long-changes-take). To check that your save worked, make sure that **Case review by** reads **My organization** in the workspace’s side panel on the [Workspaces](playground.md) page. If **Case review by** doesn’t read **My organization**, open the workspace on the [Data retention](playground.md) page and click **Save** again, even if you’ve changed nothing. If you can’t, or **Case review by** still doesn’t read **My organization**, contact your Anthropic account team before you send real traffic.
+Saving turns Anthropic Human Review off, which [can take up to 2 hours](#how-long-changes-take). To check that your save worked, make sure that **Case review by** reads **My organization** in the workspace’s side panel on the [Workspaces](settings-capabilities.md) page. If **Case review by** doesn’t read **My organization**, open the workspace on the [Data retention](playground.md) page and click **Save** again, even if you’ve changed nothing. If you can’t, or **Case review by** still doesn’t read **My organization**, contact your Anthropic account team before you send real traffic.
 
 ### Attach your bucket to a workspace
 
@@ -1180,9 +1180,9 @@ If the request fails, check `error.details.error_code`. Unless the `message` lis
 
 [Troubleshooting for the Admin API](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#api-troubleshooting) covers `grant_required` and errors on `transcripts_storage`.
 
-Saving turns Anthropic Human Review off, which can take up to 2 hours. To check that your save worked, make sure that **Case review by** reads **My organization** in the workspace’s side panel on the [Workspaces](playground.md) page. If it doesn’t read **My organization**, open the workspace on the [Data retention](playground.md) page and click **Save** again, even if you’ve changed nothing. If you can’t, or **Case review by** still doesn’t read **My organization**, contact your Anthropic account team before you send real traffic.
+Saving turns Anthropic Human Review off, which can take up to 2 hours. To check that your save worked, make sure that **Case review by** reads **My organization** in the workspace’s side panel on the [Workspaces](settings-capabilities.md) page. If it doesn’t read **My organization**, open the workspace on the [Data retention](playground.md) page and click **Save** again, even if you’ve changed nothing. If you can’t, or **Case review by** still doesn’t read **My organization**, contact your Anthropic account team before you send real traffic.
 
-Turning off Anthropic Human Review can take up to 2 hours. To check that it’s off, make sure that **Case review by** reads **My organization** in the workspace’s side panel on the [Workspaces](playground.md) page. If it doesn’t, contact your Anthropic account team before you send real traffic.
+Turning off Anthropic Human Review can take up to 2 hours. To check that it’s off, make sure that **Case review by** reads **My organization** in the workspace’s side panel on the [Workspaces](settings-capabilities.md) page. If it doesn’t, contact your Anthropic account team before you send real traffic.
 
 In your bucket, the files that [Safety Case files](manage-claude-enterprise-frontier-safeguards-safety-case-files.md) describes go in the folder named after your Anthropic organization ID, such as `<organization ID>/review-cases/<id>.json` and `<organization ID>/review-responses/<case_id>.json`.
 

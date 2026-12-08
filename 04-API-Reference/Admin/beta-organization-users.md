@@ -2,7 +2,7 @@
 title: "Users - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/users"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-30T06:31:08Z"
+fetched_at: "2026-12-08T06:25:45Z"
 tags: ["api"]
 ---
 
@@ -236,7 +236,7 @@ ID of the User.
 
 
 
-"cannot_sign_out_primary_owner"⁠HTTP status 400
+HTTP status 400error_code: "cannot_sign_out_primary_owner"
 
 
 
@@ -254,7 +254,7 @@ error_code: "cannot_sign_out_primary_owner"
 
 
 
-"cannot_sign_out_self"⁠HTTP status 400
+HTTP status 400error_code: "cannot_sign_out_self"
 
 
 
@@ -272,7 +272,7 @@ error_code: "cannot_sign_out_self"
 
 
 
-"cannot_sign_out_managed_member"⁠HTTP status 403
+HTTP status 403error_code: "cannot_sign_out_managed_member"
 
 
 
@@ -290,7 +290,7 @@ error_code: "cannot_sign_out_managed_member"
 
 
 
-"cannot_sign_out_membership_admin"⁠HTTP status 403
+HTTP status 403error_code: "cannot_sign_out_membership_admin"
 
 
 
@@ -308,7 +308,7 @@ error_code: "cannot_sign_out_membership_admin"
 
 
 
-"cannot_sign_out_owner"⁠HTTP status 403
+HTTP status 403error_code: "cannot_sign_out_owner"
 
 
 
@@ -326,7 +326,7 @@ error_code: "cannot_sign_out_owner"
 
 
 
-"cannot_sign_out_privileged_member"⁠HTTP status 403
+HTTP status 403error_code: "cannot_sign_out_privileged_member"
 
 
 

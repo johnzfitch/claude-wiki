@@ -2,8 +2,8 @@
 title: "Create custom subagents - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sub-agents"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-06T06:30:35Z"
-last_modified: "Sun, 06 Dec 2026 00:53:46 GMT"
+fetched_at: "2026-12-08T06:25:22Z"
+last_modified: "Tue, 08 Dec 2026 04:38:01 GMT"
 tags: ["agents", "claude-code", "subagents"]
 ---
 
@@ -1112,7 +1112,7 @@ autoCompactWindow: 200000
 ---
 ```
 
-Write the value as a plain integer such as `200000`, because in frontmatter Claude Code reads `200k` as 200, which is below the minimum. The subagent still loads and compacts as if the field were absent. To check whether Claude Code ignored your value, run `claude --debug` in your shell and search the [debug log](#supported-frontmatter-fields) for `invalid autoCompactWindow`. If the value is `100000` or more and you still see no change, check for these causes:
+Write the value as a plain integer such as `200000`. To check whether Claude Code ignored your value, run `claude --debug` in your shell and search the [debug log](#supported-frontmatter-fields) for `invalid autoCompactWindow`. If the value is `100000` or more and you still see no change, check for these causes:
 
 - **The value isn’t below the [auto-compact window](../02-Claude-Code-CLI/model-config.md#context-window-and-auto-compaction) the subagent would otherwise inherit**: to compact earlier, set a value below that window.
 - **You run the whole session as this subagent with `--agent` or the `agent` setting**: the field has no effect there. To set the session’s window, see [Set the auto-compact window](../02-Claude-Code-CLI/model-config.md#set-the-auto-compact-window).

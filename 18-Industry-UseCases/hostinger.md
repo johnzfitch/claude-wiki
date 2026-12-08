@@ -2,7 +2,7 @@
 title: "Hostinger Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/hostinger"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-07T06:25:16Z"
+fetched_at: "2026-12-08T06:26:46Z"
 tags: ["api", "case-studies"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Review and monitor agent sessions - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/secure-deployment-monitoring"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-30T06:30:51Z"
+fetched_at: "2026-12-08T06:25:47Z"
 tags: ["agents", "api"]
 ---
 
@@ -27,6 +27,7 @@ Beta
 
 [Cloud platforms](managed-agents-overview.md#feature-availability)  
 - Claude API
+- Amazon Bedrock
 - Claude Platform on AWS
 - Claude Models on Google CloudAnthropic managed
 

@@ -2,8 +2,8 @@
 title: "Use Claude Code in the cloud - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-code-on-the-web"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:29:57Z"
-last_modified: "Thu, 03 Dec 2026 06:26:44 GMT"
+fetched_at: "2026-12-08T06:25:23Z"
+last_modified: "Tue, 08 Dec 2026 04:37:48 GMT"
 tags: ["authentication", "claude-code", "git", "github", "security"]
 ---
 
@@ -31,7 +31,7 @@ Back to top
   - [Review changes](#review-changes)
   - [Troubleshoot a missing file in the diff view](#troubleshoot-a-missing-file-in-the-diff-view)
   - [Manage context](#manage-context)
-  - [Use subagents and agent teams](#use-subagents-and-agent-teams)
+  - [Use subagents](#use-subagents)
   - [Plugin suggestions in the conversation](#plugin-suggestions-in-the-conversation)
   - [Add or remove a suggested plugin](#add-or-remove-a-suggested-plugin)
   - [Turn off plugin suggestions](#turn-off-plugin-suggestions)
@@ -339,9 +339,9 @@ On these models, a cloud session can reach the context limit before it compacts:
 
 On other models, a cloud session compacts automatically before the conversation fills the [auto-compact window](model-config.md#set-the-auto-compact-window). To compact earlier on any model, set a smaller window, such as `150000`, with [`CLAUDE_CODE_AUTO_COMPACT_WINDOW`](env-vars.md) in your [environment variables](cloud-environments.md#set-environment-variables).
 
-#### [](#use-subagents-and-agent-teams)Use subagents and agent teams
+#### [](#use-subagents)Use subagents
 
-Claude can spawn [subagents](../09-Agents-Patterns/sub-agents.md) with the Agent tool to offload research or parallel work into a separate context window, keeping the main conversation lighter. Subagents defined in your repo’s `.claude/agents/` directory load automatically. For a project, check [which threads load a repository’s subagents](claude-projects.md#what-threads-pick-up-from-your-repositories). [Agent teams](../09-Agents-Patterns/agent-teams.md) are off by default but can be enabled by adding `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` to your [environment variables](cloud-environments.md#set-environment-variables).
+Claude can spawn [subagents](../09-Agents-Patterns/sub-agents.md) with the Agent tool to offload research or parallel work into a separate context window, keeping the main conversation lighter. Subagents defined in your repo’s `.claude/agents/` directory load automatically. For a project, check [which threads load a repository’s subagents](claude-projects.md#what-threads-pick-up-from-your-repositories).
 
 ### [](#plugin-suggestions-in-the-conversation)Plugin suggestions in the conversation
 

@@ -2,9 +2,8 @@
 title: "Changelog | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 category: "19-Reference"
-fetched_at: "2026-12-07T06:24:34Z"
-last_modified: "Mon, 07 Dec 2026 06:20:46 GMT"
-tags: ["agents", "bedrock", "enterprise", "hooks", "mcp", "mobile", "news-research", "plugins"]
+fetched_at: "2026-12-08T06:26:06Z"
+tags: ["agents", "bedrock", "enterprise", "git", "github", "hooks", "mcp", "mobile"]
 ---
 
 # Changelog
@@ -135,6 +134,22 @@ Enterprise
 Individual
 
 Team
+
+
+Get updates by RSS
+
+
+Dec 7, 2026
+
+Dec 7, 2026
+
+## [Claude Tag now supports read-only GitHub access](https://support.claude.com/changelog/claude-tag-read-only-github-access)
+
+Admins on Team and Enterprise plans can now let people in Slack ask Claude about a GitHub repository without letting Claude change it.
+
+[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)[Claude Tag](https://support.claude.com/changelog?product=claude-tag)
+
++4
 
 Dec 4, 2026
 
@@ -335,15 +350,5 @@ MCP servers can pause a call to ask you for input with a form or a link, now gen
 [Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
 
 +5
-
-Nov 24, 2026
-
-## [Monthly recap is now available on mobile](https://support.claude.com/changelog/monthly-recap-comes-to-phones)
-
-Your monthly recap of how you work with Claude is now generally available, including in the iPhone and Android apps.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Claude](https://support.claude.com/changelog?product=claude)[Mobile](https://support.claude.com/changelog?surface=mobile)
-
-+1
 
 [View more](https://support.claude.com/changelog?page=2)

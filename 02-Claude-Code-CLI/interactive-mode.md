@@ -2,8 +2,8 @@
 title: "Interactive mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/interactive-mode"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:28:29Z"
-last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
+fetched_at: "2026-12-08T06:25:25Z"
+last_modified: "Tue, 08 Dec 2026 04:37:52 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -514,7 +514,7 @@ The main agent doesn’t see a note unless you send it with **Chat in main sessi
 
 To turn off You should know, use either of the following:
 
-- At the Claude Code prompt, run `/plugin disable cc-plugin-you-should-know@builtin`, or turn it off from the **Installed** tab of `/plugin`
+- At the Claude Code prompt, run `/plugin disable cc-plugin-you-should-know@builtin`, or turn the plugin off from the [**Built-in** tab](../08-Plugins-Skills/plugins-mods-overview.md#mods-built-into-claude-code) in `/plugin`
 - After you choose **Dismiss** on a note without opening **Learn more** first, choose **Turn off suggestions** on the `Dismissed.` line, which clears after 20 seconds
 
 ## [](#emoji-shortcodes)Emoji shortcodes
@@ -620,7 +620,7 @@ To find out which of these happened, start `claude --debug` with spell checking 
 Pasted text can carry Unicode characters that a terminal draws as nothing at all, such as tag characters, bidirectional controls, and zero-width spaces, so a prompt can contain text you never see. To keep copied text from carrying instructions your terminal doesn’t draw, Claude Code removes those characters when you press Enter, before sending anything. It cleans both the prompt and the contents of any collapsed [pasted-text reference](terminal-config.md#paste-large-content) the prompt includes. Claude Code keeps the joiners that Persian and Indic scripts write and the selectors inside emoji sequences. If Claude Code removed anything, it either sends the cleaned prompt or puts it back for you to review. To tell which, check the notice:
 
 - **`Removed 3 invisible characters from your prompt`**: if the input box is empty, your prompt was sent without those characters. If the prompt is still there, it wasn’t sent, so press Enter again.
-- **`Removed 3 invisible characters · review and press Enter to send`**: nothing was sent. Read the cleaned prompt in the input box, then press Enter to send it as shown.
+- **`Removed 3 invisible characters · review your prompt · Enter to send`**: nothing was sent. Read the cleaned prompt in the input box, then press Enter to send it as shown.
 
 When you pass a prompt on the command line, as in `claude "fix the login bug"`, Claude Code removes the characters, shows a notice, and sends the cleaned prompt. If the cleaned prompt would begin with `/`, Claude Code puts it in the input box for you to review and send instead.
 
@@ -729,7 +729,7 @@ Continuing automatically at 3:45pm · Esc to cancel
 Either line can carry more after these words, such as a help link on the first or `/usage-credits to continue now` on the second. Keep the session open. What happens next depends on how the wait ends:
 
 - **At the reset**: the second line changes to `Continuing shortly · Esc to cancel`. Then `Usage limit reset · Continuing automatically` appears in the conversation, and Claude Code prompts Claude to pick the task up where it stopped. It doesn’t resend your last message.
-- **After your computer slept**: if it slept for more than about 30 minutes and the limit reset while it slept, the first line reads `Your usage limit has reset` and the second reads `Press enter to continue`. Press `Enter` to continue. After a shorter sleep, or one that ended before the reset, Claude Code continues on its own.
+- **After your computer slept**: if it slept for more than about 30 minutes and the limit reset while it slept, the first line reads `Your usage limit has reset`. Press `Enter` to continue. After a shorter sleep, or one that ended before the reset, Claude Code continues on its own.
 - **Early**: when you finish adding [usage credits](../17-Billing-Plans/costs.md#add-usage-credits-to-your-subscription) with `/usage-credits`, sign back in after `/upgrade`, or switch models with `/model` during the wait, Claude Code checks whether usage is available again and continues right away if it is. It doesn’t check after an upgrade or purchase you make in a browser on your own. Under [`opusplan`](model-config.md#opusplan-model-setting) and other model settings that run plan mode on a different model, Claude Code waits for the reset instead.
 
 In the continued task, Claude Code still asks for [permissions](permissions.md) as usual, so the task can stop on a prompt while you’re away. If the task hits the limit again, the wait starts again. After three automatic continuations, automatic continue stops and the `Automatic continue stopped after repeated usage-limit hits` notification appears. Run `/rate-limit-options` to choose what to do next. When you send another prompt, or pick a wait from that menu, the count starts over. Automatic continue also stops after three continuations for a [`/goal`](goal.md) or [session-scoped scheduled task](scheduled-tasks.md) that runs through several reset windows.

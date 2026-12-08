@@ -229,7 +229,7 @@ Some programs can’t be assigned to the default workspace. If your program is o
 
 **Important:** Some programs have a seat cap. If your organization goes over the cap, assigned workspaces lose access until it’s back under the limit.
 
-Learn more about **[creating and managing Workspaces in the Claude Console](https://support.claude.com/en/articles/9796807-creating-and-managing-workspaces-in-the-claude-console)**.
+Learn more about **[creating and managing Workspaces in the Claude Console](../13-Enterprise-Admin/creating-and-managing-workspaces-in-the-claude-console.md)**.
 
 **Note:** If support asks for your workspace ID, go to the **Workspaces** page (platform.claude.com/settings/workspaces) and select your workspace. Workspace IDs start with `wrkspc_`. Your organization ID is on the **Organization** page (platform.claude.com/settings/organization).
 
@@ -278,18 +278,20 @@ Path: 21-Account-Support/assign-tasks-from-anywhere-in-claude-cowork.md
 
 # Assign tasks from anywhere in Claude Cowork
 
+Updated today
+
 
 **Important:** Dispatch is being retired. It turns off for accounts in stages, and you'll see a notice in Dispatch seven days before it turns off for your account. You can keep using Dispatch until it turns off. Your memory and chats don't move unless you choose to move them. To keep your memory and chats, see **[Save your Dispatch data and choose where to work next](#h_200467ec94)** below.
 
 Claude Cowork gives you one continuous conversation with Claude that you can reach from your phone or your desktop. With Dispatch, you can message Claude from your phone and have it work on your desktop computer, using your local files, connectors, plugins, and apps, then come back to the finished work.
 
-Dispatch runs your tasks on your desktop, so your computer needs to be awake and the Claude Desktop app open while Claude works. This is different from a cloud session, which runs on Anthropic's servers and keeps working even when your computer is off. For where Cowork runs on each surface, see **[Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349)**.
+Dispatch runs your tasks on your desktop, so your computer needs to be awake and the Claude Desktop app open while Claude works. This is different from a cloud session, which runs on Anthropic's servers and keeps working even when your computer is off. For where Cowork runs on each surface, see **[Use Claude Cowork on web, desktop, and mobile](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile-claude-help-center.md)**.
 
 ## Availability
 
 Dispatch is in limited beta on some Pro, Max, Ultra, and Team plans, and it isn't available to new users. Dispatch isn't available to organizations with the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode). If you already use Dispatch, you can keep using it until it turns off for your account, and this article applies until then. It requires both the Claude Desktop app and the Claude mobile app. If you don't see Dispatch in the Cowork side panel, use Cowork in the cloud instead.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
 ------------------------------------------------------------------------
 
@@ -347,9 +349,9 @@ To find them, open ~/Library/Application Support/Claude on macOS or ~/.config/Cl
 
 ### Where to work next
 
-- **Projects (beta):** The new version of projects is rolling out gradually. If you have it, start a project to continue your work. You can message Claude from your phone, and Claude can work with files on your computer while it's awake and connected. To use your files, connect a folder on your computer, then ask Claude to run a thread there. Learn more in **[What are projects?](../15-Claude-AI-Features/what-are-projects.md#h_e9fb2a161e)**
+- **Projects (beta):** The new version of projects is rolling out gradually. If you have it, start a project to continue your work. You can message Claude from your phone, and Claude can work with files on your computer while it's awake and connected. To use your files, connect a folder on your computer, then ask Claude to run a thread there. Learn more in **[What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)**
 
-- **Cowork in the cloud:** Start a task on the web, in Claude Desktop, or in Claude Mobile, and Claude keeps working even when your computer is off. Each task is its own session. Tasks that use files, apps, or a browser on your computer need Claude Desktop open. When you start a task in Claude Mobile, you can choose your computer under "Devices," and Claude asks before using a folder. Your computer must be awake with Claude Desktop open. On Team and Enterprise plans, Computer access (also called Remote control) must also be turned on for your organization. Organizations with the HIPAA configuration applied can't use Cowork in the cloud. Learn more in **[Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349)**.
+- **Cowork in the cloud:** Start a task on the web, in Claude Desktop, or in Claude Mobile, and Claude keeps working even when your computer is off. Each task is its own session. Tasks that use files, apps, or a browser on your computer need Claude Desktop open. When you start a task in Claude Mobile, you can choose your computer under "Devices," and Claude asks before using a folder. Your computer must be awake with Claude Desktop open. On Team and Enterprise plans, Computer access (also called Remote control) must also be turned on for your organization. Organizations with the HIPAA configuration applied can't use Cowork in the cloud. Learn more in **[Use Claude Cowork on web, desktop, and mobile](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile-claude-help-center.md)**.
 
 - **Claude Code:** Remote Control for Claude Code isn't affected by this change.
 
@@ -447,7 +449,7 @@ For additional safety guidance, see **[Use Cowork safely](../15-Claude-AI-Featur
 
 The following limitations apply:
 
-- **Your desktop must be active.** Dispatch works with the local files and apps on your desktop computer, so your computer needs to be awake and the Claude Desktop app open while Claude works. If you want Claude to keep working while your computer is off, start a cloud session instead. See **[Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349)**.
+- **Your desktop must be active.** Dispatch works with the local files and apps on your desktop computer, so your computer needs to be awake and the Claude Desktop app open while Claude works. If you want Claude to keep working while your computer is off, start a cloud session instead. See **[Use Claude Cowork on web, desktop, and mobile](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile-claude-help-center.md)**.
 
 - **Computer use has different safety properties than other Cowork tools.** Claude clicks, types, and navigates your screen directly rather than going through connectors or permission-gated file access. For details, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-computer-use-safety)**.
 
@@ -489,7 +491,7 @@ Your personal account is the Claude account you signed up for yourself. Your org
 
 Unless your admin has claimed your account, you don't have to decide now. You can keep both accounts and nothing changes. You can move your account later from **[Settings \> Account](https://claude.ai/settings/account)**.
 
-**Note:** Enterprise organizations that have turned on HIPAA readiness or customer-managed encryption keys (CMEK) can't receive data from a personal account. If your organization uses either, you can't bring your data, whether you start the move or your admin does. You can **[export your data](https://support.claude.com/en/articles/9450526-export-your-claude-data)** first if you want a copy. The export doesn't include copies of your artifacts or the original files you uploaded. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](https://support.claude.com/en/articles/15505325)**.
+**Note:** Enterprise organizations that have turned on HIPAA readiness or customer-managed encryption keys (CMEK) can't receive data from a personal account. If your organization uses either, you can't bring your data, whether you start the move or your admin does. You can **[export your data](../22-Safety-Policy/export-your-claude-data.md)** first if you want a copy. The export doesn't include copies of your artifacts or the original files you uploaded. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](https://support.claude.com/en/articles/15505325)**.
 
 ------------------------------------------------------------------------
 
@@ -509,7 +511,7 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Claude Docs, if your organization has it. Some docs may not move, or may move without their charts or pictures. Each copy is private, and comments and version history don't come with it. Docs from Claude for Teachers don't move yet.
 
-- Projects, project instructions, and files, including projects created through or used with Cowork. Projects on the **[new version of projects (beta)](../15-Claude-AI-Features/what-are-projects.md#h_e9fb2a161e)** don't move.
+- Projects, project instructions, and files, including projects created through or used with Cowork. Projects on the **[new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)** don't move.
 
 - Uploaded files and attachments
 
@@ -529,7 +531,7 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Claude Sheets. Export any docs or sheets you want to keep before you migrate.
 
-- Claude Data artifacts, other artifacts that [**store data**](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_97446f855f), and a few other kinds of artifacts.
+- Claude Data artifacts, other artifacts that [**store data**](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_97446f855f), and a few other kinds of artifacts.
 
 - Projects on the new version of projects (beta), and the chats in them. If we've switched a project of yours to the new version, only its earlier version moves: an archived project with the chats from before the switch.
 
@@ -549,7 +551,7 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Pending share invites
 
-- Cowork tasks in the cloud, including scheduled tasks. On Pro, Max, and Ultra plans, tasks started since October 6, 2026 **[run in the cloud](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md#h_fd499216c4)**, even in Claude Desktop. They sit beside your chats, so they're easy to mistake for chats. Download any files or outputs you want to keep before you migrate.
+- Cowork tasks in the cloud, including scheduled tasks. On Pro, Max, and Ultra plans, tasks started since October 6, 2026 **[run in the cloud](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile#h_fd499216c4)**, even in Claude Desktop. They sit beside your chats, so they're easy to mistake for chats. Download any files or outputs you want to keep before you migrate.
 
 - Cowork tasks that run only on your computer. Each one shows a banner saying so. These, and the folders you've connected, stay on your computer but don't move. Copy anything you want to keep.
 
@@ -561,29 +563,29 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 Before you migrate, do the following in **[your personal account](#h_c20f7490d4)**:
 
-1.  To keep a copy of your chats, **[export your data](https://support.claude.com/en/articles/9450526-export-your-claude-data)**. Download the file before you start the move: that export's link stops working once the account closes. The export doesn't include copies of your artifacts or the original files you uploaded.
+1.  To keep a copy of your chats, **[export your data](../22-Safety-Policy/export-your-claude-data.md)**. Download the file before you start the move: that export's link stops working once the account closes. The export doesn't include copies of your artifacts or the original files you uploaded.
 
 2.  Export any Claude Docs or Claude Sheets you want to keep. You can **[export a doc](../15-Claude-AI-Features/get-started-with-claude-docs.md#h_9920271284)** as Word, PDF, Markdown, or Google Docs.
 
 3.  Download any custom skills you want to keep: go to **[Customize \> Skills](https://claude.ai/customize/skills)**, click the skill to open it, then click "..." and select "Download."
 
-4.  Download any files you want from **[Cowork tasks in the cloud](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md#h_fd499216c4)**.
+4.  Download any files you want from **[Cowork tasks in the cloud](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile#h_fd499216c4)**.
 
 5.  If your organization has code execution and file creation turned off, files Claude created in your chats move but can't be opened. Download them first.
 
-6.  **[Save a copy](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_1403132eb8)** of anything you've published as an artifact, since published artifacts won't be available afterward.
+6.  **[Save a copy](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_1403132eb8)** of anything you've published as an artifact, since published artifacts won't be available afterward.
 
 7.  Share any content you've sent out as a public link another way, because most of those links will stop working.
 
 8.  Make a note of the apps you've connected so you can reconnect them.
 
-9.  Some shared links may keep working, so **[turn off sharing](../15-Claude-AI-Features/share-artifacts.md#h_93fcc84306)** on any artifact you don't want left shared. You can't change it once your personal account closes.
+9.  Some shared links may keep working, so **[turn off sharing](https://support.claude.com/en/articles/9547008-share-artifacts#h_93fcc84306)** on any artifact you don't want left shared. You can't change it once your personal account closes.
 
 **Note:** A migration usually takes a few minutes. When it's done, you're signed out on all your devices. Sign in again with the same email address. After a migration, your chat list can take a little while to fill in. Searching by chat title works right away. The first time Claude searches your past chats in your new organization, it rebuilds its search index, so Claude might not find everything at first. If chats still seem to be missing, sign out, sign back in, and search again.
 
 ### Will my organization be able to see my old conversations?
 
-Yes. Your organization can access what moves, the same way it can access the rest of its data. For example, its Primary Owner can export it. Any data retention policy your organization has set applies to it too. For more information, see **[Who owns and manages the data of my team?](../13-Enterprise-Admin/who-owns-and-manages-the-data-of-my-team.md)**
+Yes. Your organization can access what moves, the same way it can access the rest of its data. For example, its Primary Owner can export it. Any data retention policy your organization has set applies to it too. For more information, see **[Who owns and manages the data of my team?](https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team)**
 
 ------------------------------------------------------------------------
 
@@ -671,7 +673,7 @@ If you subscribed to the Pro, Max, or Ultra plan through the Apple App Store, yo
 
 - **How to move:** If you're invited to a Team, choose "Bring my work to \[your organization\]" when you join. Otherwise, on the web or in Claude Desktop, go to **[Settings \> Account](https://claude.ai/settings/account)** and select "Move to \[your organization\]."
 
-- **Cancel your subscription yourself:** We can't cancel or refund it. **[Cancel your iOS subscription](https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription#h_54384c9962)** in your Apple ID settings. Until you do, Apple keeps charging you, even after your personal account closes. To ask Apple for a refund, see **[Request a refund for a paid Claude plan](https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan#h_0d726f5bbf)**.
+- **Cancel your subscription yourself:** We can't cancel or refund it. **[Cancel your iOS subscription](../17-Billing-Plans/cancel-your-pro-max-or-ultra-subscription.md#h_54384c9962)** in your Apple ID settings. Until you do, Apple keeps charging you, even after your personal account closes. To ask Apple for a refund, see **[Request a refund for a paid Claude plan](https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan#h_0d726f5bbf)**.
 
 - **When your personal account closes:** A few weeks after you move. It's then deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. Chats you start in your personal account before it closes usually move to your organization too, and your organization can access them. Credits you buy after you move aren't refunded.
 
@@ -683,7 +685,7 @@ If you subscribed to the Pro, Max, or Ultra plan through the Apple App Store, yo
 
 Domain claiming is supported on Claude Enterprise plans only.
 
-Enterprise admins can claim all existing personal accounts on their organization's verified domain. If your admin initiates a domain claim, you'll receive an email and in-product notification with a deadline (at least 30 days out) to choose between bringing what you can into the Enterprise workspace or starting fresh. If your organization has turned on HIPAA readiness or CMEK, you'll still get the notification and deadline, but bringing your data isn't offered. **[Export](https://support.claude.com/en/articles/9450526-export-your-claude-data)** anything you want to keep before the deadline, then start fresh. The export doesn't include copies of your artifacts or the original files you uploaded.
+Enterprise admins can claim all existing personal accounts on their organization's verified domain. If your admin initiates a domain claim, you'll receive an email and in-product notification with a deadline (at least 30 days out) to choose between bringing what you can into the Enterprise workspace or starting fresh. If your organization has turned on HIPAA readiness or CMEK, you'll still get the notification and deadline, but bringing your data isn't offered. **[Export](../22-Safety-Policy/export-your-claude-data.md)** anything you want to keep before the deadline, then start fresh. The export doesn't include copies of your artifacts or the original files you uploaded.
 
 For the full walkthrough of your options, deadlines, and what happens to your subscription, see **[Respond to an Enterprise domain claim on your Claude account](respond-to-an-enterprise-domain-claim-on-your-claude-account.md)**.
 
@@ -856,7 +858,7 @@ Claude Design lets your team create on-brand designs, prototypes, and interactiv
 
 Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans. It's on by default on Team plans. On Enterprise plans, it turns on by default on October 15, 2026, and owners can turn it on before then.
 
-**Note:** Settings for artifacts, templates (including **Design**), design systems, and sharing live in one place now. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**. This guide covers how to roll out Claude Design with a design system in place, and what to do before standalone Claude Design at **claude.ai/design** closes.
+**Note:** Settings for artifacts, templates (including **Design**), design systems, and sharing live in one place now. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**. This guide covers how to roll out Claude Design with a design system in place, and what to do before standalone Claude Design at **claude.ai/design** closes.
 
 Claude Design works best when a **design system** is set up for your organization first. This ensures every project your team creates stays true to your brand, typography, color palette, and component patterns. This guide walks you through enabling Claude Design, setting up the right foundation, and rolling it out to your team.
 
@@ -870,7 +872,7 @@ Your team can use Claude Design in two places, and each has its own setting. Tur
 
 ### Claude Design in conversations and the Artifacts tab
 
-To turn on the **Design** template, see the instructions in **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+To turn on the **Design** template, see the instructions in **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
 
 ### Standalone Claude Design at claude.ai/design
 
@@ -1036,7 +1038,7 @@ Customer must meet and maintain the following security requirements for each Cyb
 
 1.  **Security Contact.** Customer must provide Anthropic with a named security contact who may receive security and misuse alerts and is able to act on them.
 
-2.  **Incident Reporting.** Customer must report suspected breaches or misuse involving the grant to Anthropic within 72 hours, or within 24 hours for a security incident. Reporting can be done at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5221373127203b262b12333c263a203d223b317c313d3f) or your Account team contact.
+2.  **Incident Reporting.** Customer must report suspected breaches or misuse involving the grant to Anthropic within 72 hours, or within 24 hours for a security incident. Reporting can be done at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#c0b3a5a3b5b2a9b4b980a1aeb4a8b2afb0a9a3eea3afad) or your Account team contact.
 
 3.  **Cooperation.** Customer must investigate any abuse that Anthropic identifies within 48 hours, work with Anthropic to remediate it, and respond to misuse inquiries within seven (7) days.
 
@@ -1154,379 +1156,10 @@ Customer must meet and maintain the following security requirements for each Cyb
 
 ---
 
-## Cyber Verification Program | Claude Help Center
-
-Source: https://support.claude.com/en/articles/14604842-cyber-verification-program
-Path: 21-Account-Support/cyber-verification-program.md
-
-# Cyber Verification Program
-
-
-This article explains what the Cyber Verification Program (CVP) is, who can join, how to apply, and how to turn on access after you're approved.
-
-The Cyber Verification Program is available on paid Claude plans (Pro, Max, Ultra, Team, and Enterprise), in Claude Console with billing set up, and through linked cloud accounts and third-party platforms. It isn't available on the Free plan.
-
-**Updated October 6, 2026.** The Cyber Verification Program (CVP) previously covered Claude Opus 5, 4.8, and 4.7, and Sonnet 5 with a single level of access. CVP now offers three access tiers for Claude Mythos, Opus, and Sonnet models starting with Claude Mythos 5.1, Claude Opus 5.5, and Claude Sonnet 5.5.
-
-## Program overview
-
-The Cyber Verification Program lets verified security professionals use our most capable models for advanced security work with fewer interruptions from our cyber safeguards.
-
-You don’t need CVP for everyday secure development. You can use our generally available models to review code, patch known issues, and triage security alerts.
-
-You may need CVP if Claude blocks your security work, such as validating exploits or running authorized penetration tests. Claude Console (API) and Claude Enterprise organizations can apply for any tier. Pro, Max, Ultra, and Team plans are eligible for Defense Access. Individuals, such as independent researchers, open-source maintainers, and bug bounty hunters, can apply for Defense Access.
-
-Every tier includes Claude Mythos, Opus, and Sonnet models starting with Claude Mythos 5.2, Claude Mythos 5.1, Claude Opus 5.5, and Claude Sonnet 5.5. CVP adjusts the safeguards on these models based on your tier. Our **[Usage Policy](https://www.anthropic.com/legal/aup)** still applies in full.
-
-## Access tiers
-
-Below we share an overview of the three access tiers in the Cyber Verification Program: Defense Access, Red Team Access, and Specialized Access.
-
-[TABLE]
-
-We prohibit some activity in every tier, including:
-
-- Mass destruction of data or devices
-
-- Denial-of-service attacks
-
-- Physical-world damage
-
-- Extortion
-
-- Election interference
-
-- Any request with stated malicious intent
-
-Defense Access suits most critical infrastructure operators. Operating critical infrastructure doesn’t by itself qualify organizations for Specialized Access.
-
-**Note:** You may experience some model refusals and classifier blocks for allowed security work as we continue to refine our safeguards and reduce false positives for approved work across tiers.
-
-## Availability
-
-[TABLE]
-
-## Data retention
-
-Data retention is required for everyone enrolled in the program so that we can help monitor and mitigate cyber misuse. If your organization has a data retention exemption for Claude Fable or Claude Mythos models, you can use CVP with zero data retention (ZDR) on all models in the program for internal use.
-
-Once Enterprise Frontier Safeguards (EFS) is generally available, eligible organizations can store data in cloud infrastructure they control. **[Register your interest in EFS](https://claude.com/form/enterprise-frontier-safeguards)**.
-
-## Prepare your application
-
-By default, CVP is only allowed for internal use. A separate application is required for external use:
-
-- **Internal use:** Security work on your own organization’s code, products, and infrastructure. This also includes bug bounty research and coordinated disclosure that you do independently, within the program’s rules, rather than for a client. Every approved tier covers this.
-
-- **External use:** Security work for your customers, or a product they use. This needs a separate approval after you join CVP and are approved for internal use.
-
-### Internal use: what to prepare
-
-#### All tiers
-
-- **The right account.** Make sure you're applying from the organization where you'll use CVP. Approval doesn't carry over to your other organizations. Your Claude and Claude Console accounts are separate organizations.
-
-- **Your email address.** If you're applying as an organization, use an account with your organization's email domain, if applicable. You can't change your account's email address later, so be sure to use the correct email when creating an account.
-
-- **One application.** Submit one application per organization. An Owner or Primary Owner for Claude accounts, or an Admin for Claude Console accounts must submit your organization’s application. Other users in your organization shouldn’t apply separately.
-
-- **Verification details.** Have information ready about your organization and the person applying. Learn more about **[identity verification on Claude](identity-verification-on-claude.md)**.
-
-  - If you're verifying as an individual, have these ready:
-
-    - **A valid government-issued photo ID**: the physical document such as a passport, driver's license, state/provincial ID card, or national identity card (not photocopies)
-
-    - **A phone with a camera**: you may be asked to take a live selfie with your phone.
-
-  - If you're verifying on behalf of an organization, you also need:
-
-    - **Identifying information about your organization:** legal name, address, and business registration number
-
-- **Your security work.** Describe what your team does and how you’ll use Claude.
-
-#### Additional items to prepare by tier
-
-**Defense Access**
-
-Ensure your organization can attest it has the following security controls in place: multi-factor authentication (MFA) and API keys replaced at least every seven days.
-
-**Important:** Starting December 15, 2026, Defense Access also requires phishing-resistant MFA and no longer allows static or long-lived API keys. We recommend that you move to **[Workload Identity Federation](../04-API-Reference/Other/manage-claude-workload-identity-federation.md)** now.
-
-You’ll complete identity verification (business verification for organizations), describe your security work, and accept the terms.
-
-**Red Team Access**
-
-Ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, API keys replaced at least every seven days, company-domain accounts, organization-controlled devices, outbound network controls, and background checks.
-
-Then, find the row that describes your situation, and prepare the relevant information. Matching a row doesn’t guarantee approval.
-
-**Note:** If your organization relies on outside testers, the testing firm should apply to the program.
-
-[TABLE]
-
-**Specialized Access**
-
-We review every Specialized Access application in depth in collaboration with the US government. This tier is for organizations specifically focusing on red teaming systemically important infrastructure. Most critical infrastructure organizations working on defense do not need Specialized Access. To qualify, you'll need to show that you're authorized to test these types of systems and detail the activities you can't accomplish in the Red Team Access tier.
-
-If you're applying for Specialized Access, ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, API keys replaced at least every seven days, company-domain accounts, organization-controlled devices, outbound network controls, and background checks, plus single sign-on and managed devices with malware protection.
-
-#### Evidence that speeds up your review
-
-- Link to sources we can check independently, such as a public registry, certification directory, or issuer page. Upload the full, dated document if there’s no public link. A LinkedIn profile or a screenshot usually isn’t enough. Your own website works for some items, such as a public trust center page listing your certificate or a page describing your testing services.
-
-- Make sure the name on your evidence matches the organization or person we’re verifying.
-
-- Check that every link works and is publicly visible, including bug bounty profiles.
-
-### External use: what to prepare
-
-Each service or product you offer needs its own approval. You can apply in the **[Verification Portal](https://portal.anthropic.com/programs)** once your organization is approved for a CVP tier.
-
-[TABLE]
-
-**Important:** Serving customers through a service or product without explicit approval is a violation of the CVP terms and grounds for removal from the program.
-
-## How to apply
-
-Apply in the **[Verification Portal](https://portal.anthropic.com/programs)**. The portal walks you through verification, your tier, any evidence your tier needs, and the program terms.
-
-You'll verify as a business or an individual. Choose carefully, because the type of verification affects your application:
-
-- **Business**: You're applying for a company, nonprofit, university, government team, or other organization. For Red Team or Specialized Access, you must apply from a Claude Console or Claude Enterprise organization.
-
-- **Individual**: You're applying for yourself, such as an independent researcher, open-source maintainer, or bug bounty hunter. Individuals can apply only for Defense Access. You can apply for Defense Access with a Pro, Max, Ultra, Team, Enterprise, or API plan.
-
-### Apply with an Anthropic account
-
-If you use Claude, Claude Code, or the Claude API directly through Anthropic, follow these steps:
-
-1.  Sign in to the **[Verification Portal](https://portal.anthropic.com/programs)** with your Anthropic account. If you don't have one yet, create a new one and set up billing.
-
-2.  Choose “Cyber Verification Program” from the list of programs.
-
-3.  Click “Apply” and complete the application.
-
-4.  Accept the terms and submit.
-
-### Apply with a cloud account
-
-If you use Claude Platform on AWS, Claude Platform on Google Cloud, Google Cloud Agent Platform, Amazon Bedrock (if eligible for EFS), or Microsoft Foundry, follow these steps:
-
-1.  Create an Anthropic account if you haven’t already. It’s free and doesn’t require billing information, but you can’t apply until you link a cloud account or buy Claude Console credits.
-
-2.  Sign in to the Verification Portal for **[Claude Platform on AWS](https://portal.anthropic.com/link?account_source=aws&program=cvp)**, **[Claude Platform on Google Cloud](https://portal.anthropic.com/link?account_source=gcp&program=cvp)**, **[Google Cloud Agent Platform](https://portal.anthropic.com/link?account_source=gcp&program=cvp)**, **[Amazon Bedrock](https://portal.anthropic.com/link?account_source=aws&program=cvp)**, or **[Microsoft Foundry](https://portal.anthropic.com/programs)** with your Anthropic account, or sign up if you don't have one.
-
-3.  You'll be prompted to link your Cloud Service Provider account with a CLI command, to verify that you are an admin. You can link up to 10 GCP projects or AWS accounts.
-
-4.  Open **Programs** and choose “Cyber Verification Program” from the list of programs.
-
-5.  Click “Apply” and complete the application.
-
-6.  Accept the terms and submit.
-
-Then, follow these steps with your cloud provider account:
-
-1.  Open **[Linked accounts](https://portal.anthropic.com/linked-accounts)**, select “Link account,” and choose your provider.
-
-2.  Enter your account details and complete the setup step for your provider:
-
-    1.  **AWS:**
-
-        1.  **What to enter:** 12-digit account ID
-
-        2.  **Setup step:** Create the verification role using the portal’s launch link or command. Link Claude Platform on AWS before Bedrock.
-
-    2.  **Google Cloud:**
-
-        1.  **What to enter:** Project ID (not the project number)
-
-        2.  **Setup step:** Run the `gcloud` command shown.
-
-    3.  **Azure:**
-
-        1.  **What to enter:** Subscription ID and directory (tenant) ID
-
-        2.  **Setup step:** Deploy a Claude model in Foundry first, then run the commands shown.
-
-3.  Select “I’ve granted access,” then “Verify.”
-
-4.  Choose “Cyber Verification Program,” and click “Apply" from the Programs page.
-
-### Apply through a third-party platform
-
-1.  Ask your platform for an Anthropic enrollment link.
-
-2.  Open the link, sign in to the Verification Portal or create an account, and confirm that you would like your account linked.
-
-3.  Choose “Cyber Verification Program,” and click “Apply” from the Programs page.
-
-### Apply for external use
-
-You must be an Owner or Primary Owner of a Claude account or an Admin of a Claude Console account that’s approved for CVP. Then you can:
-
-1.  Open **[Cyber productization](https://portal.anthropic.com/programs/cyber-productization)** in the Verification Portal.
-
-2.  Select "Register an offering."
-
-3.  Complete the form for your managed service or constrained product, confirm the terms, accept the Anthropic Cyber Defender Partner Addendum, and submit. Applications for unconstrained products aren’t available yet.
-
-**Note:** You can’t edit or withdraw this application after you submit it. Repeat these steps for each additional service or product.
-
-## What to expect after you apply
-
-### When you’ll hear back
-
-We’ll email you with a decision or a request for more information. To check your status, sign in to the Verification Portal, open Programs, and choose "Cyber Verification Program." If your review takes longer than the target, you don't need to reapply or contact support.
-
-[TABLE]
-
-If you apply for Red Team Access or Specialized Access and qualify for a lower tier, you will receive access to the lower tier while we review the rest of your application.
-
-### If you’re not approved
-
-You can keep using our generally available models, along with any tier you did get approved for.
-
-You also can reapply after seven days**.** This is the best option if something has changed or you can provide stronger evidence to support your application. Check that you’re applying from the right account and completed the right kind of verification, business or individual.
-
-We may review, narrow, or withdraw program access at any time in our sole discretion if we see activity that violates our policies.
-
-
-## What to do after you’re approved
-
-### 1. Turn on access
-
-**Important:** On most products, approval doesn’t "turn on" CVP. Your admin needs to assign the program to the proper roles and workspaces first.
-
-[TABLE]
-
-#### Claude Console
-
-To turn on access to CVP in Claude Console:
-
-1.  **[Sign in to the Console](../04-API-Reference/Other/platform-claude-com-playground.md)** as an organization admin. You'll have the option to either create a new **[workspace](../04-API-Reference/Other/playground.md)** or assign CVP access to one you already have. **Note:** You can't assign it to the default workspace.
-
-2.  Add only users that should get access to the advanced cyber capabilities to the workspace. For Red Team Access and Specialized Access, the Console shows how many seats you're using. Every organization admin counts as a seat. If you go over your tier’s limit, every workspace loses CVP access until you’re back within it.
-
-3.  Open the **[Programs page](https://platform.claude.com/settings/programs)** and select the card for your tier, such as “Defense Access.”
-
-4.  In the **Workspaces** table, turn on the **Access** switch for your workspace.
-
-5.  If a cell in the workspace’s row says “Not set,” “Not met,” or “Allowed,” select it and follow the fix. Until December 15, 2026, Defense Access allows only API keys that expire within seven days. After that date, it doesn’t allow API keys. Red Team Access and Specialized Access need API keys turned off.
-
-6.  Check the page’s count of active workspaces, such as “1 of 2 workspaces active.” A workspace stays inactive until it meets the requirements.
-
-For details, see **[assign a program to workspaces](https://support.claude.com/en/articles/16764810)**.
-
-#### Claude Enterprise
-
-To turn on access to CVP in Claude Enterprise:
-
-1.  Sign in as an Owner or Primary Owner.
-
-2.  Go to **Organization settings \> Roles** and add or edit a custom role.
-
-3.  Select the **Details** tab, then choose the groups that need access.
-
-4.  Select the **Models** tab, then choose the grant under **Grants** and save.
-
-5.  Confirm that your approved users have the **Custom** role type. Built-in roles aren’t covered.
-
-For details, see **[assign a program to a custom role](https://support.claude.com/en/articles/17118092).**
-
-#### Google Cloud Agent Platform
-
-To turn on access to CVP in Google Cloud Agent Platform, repeat these steps for each project:
-
-1.  In the **[Verification Portal](https://portal.anthropic.com/programs)**, go to **[Linked accounts](https://portal.anthropic.com/link?account_source=gcp&program=cvp)** and link your project.
-
-2.  Go to **Programs** and turn on your tier.
-
-3.  In **Model Garden**, open the Claude model and accept the Advanced AI Safety Addendum.
-
-4.  Turn on data sharing for each model and location you use. Set `dataSharingEnabledProvider` to `ANTHROPIC` with Google’s `setPublisherModelConfig` API.
-
-#### Claude Mythos on cloud providers
-
-Access to Mythos on cloud partners starts about five business days after you’re approved for CVP. If you have a committed contract with Anthropic, your account team will send you a short form. Complete it, then accept the private offer in your cloud marketplace. We’ll provision Mythos once both steps are done.
-
-### 2. Give each team the right tier
-
-If you’re approved for more than one tier, treat each grant like any other privileged access. Keep each grant in its own workspace, role, or cloud account.
-
-- **Specialized Access:** The small group whose work is still blocked in Red Team Access
-
-- **Red Team Access:** red teamers, penetration testers, and offensive security researchers
-
-- **Defense Access:** the rest of your security team, plus developers and other employees who do security or security-adjacent work
-
-- **No grant:** everyone else
-
-## Frequently asked questions
-
-### I’m approved. Why am I still blocked?
-
-Ask your admin to confirm they’ve assigned you access. If you use Claude Console, check that you’re in the workspace with the program applied. Then check that the work falls within your tier.
-
-### I have Defense Access. Can I apply for a higher tier?
-
-Yes, if you applied as a Claude Console or Claude Enterprise organization. Team organizations are limited to Defense Access. You’ll keep Defense Access while we review your application.
-
-### Can different parts of my company have different tiers?
-
-Yes. Each Claude organization needs its own application. Within one organization, you can assign programs by workspace (Console) or role (Enterprise). Team plans can’t split access between users.
-
-### I work at a security firm. Does my tier cover work for clients?
-
-Not by itself. You need a CVP tier and approval for external use, usually as a managed service.
-
-### Can I use CVP internally if another workspace serves customers?
-
-In Claude Console, yes. CVP applies only to the workspaces you assign it to, and it can’t be the Default workspace. Assign it to a workspace used only for internal work, and keep customer traffic in a separate workspace without CVP. To use CVP for customer traffic, you need approval for external use.
-
-On Team plans, access applies to your whole organization, so you can’t limit it to internal work. Don’t serve customers from an organization with CVP access until we’ve approved that service or product for external use.
-
-### Why is access on Amazon Bedrock limited?
-
-Bedrock doesn’t yet support human review of automated safety flags, which CVP requires by default. For now, CVP on Bedrock is available only to organizations with a data retention exemption. Once Enterprise Frontier Safeguards (EFS) is available, Bedrock organization in the EFS program can apply for CVP access. To register your interest in EFS, use this **[Enterprise Frontier Safeguards form](https://claude.com/form/enterprise-frontier-safeguards)**. In the interim, we're working to expand CVP to Bedrock customers. Contact your account team to ask about an exemption.
-
-### How do usage limits work for Claude Mythos models?
-
-Mythos models follow the same usage rules as Claude Fable models.
-
-- **Pro plan:** Mythos models are available only with usage credits.
-
-- **Max and Ultra plans:** Mythos and Fable models share up to 50% of your weekly usage limit. This usage also counts toward your regular usage limits. After that, you can continue with usage credits, if they’re turned on, or switch to another model.
-
-### Can I download a copy of my application?
-
-Yes. You can download your application and terms as a PDF from the program page in the Verification Portal.
-
-### Can I add more people after I’m approved?
-
-Yes. You don’t need to reapply. Your admin adds them to the workspace (Console) or custom role (Enterprise) that has the program, up to your tier’s limit. For Red Team Access and Specialized Access, you can add only people on the team named in your application. Everyone you add must meet your tier’s security requirements.
-
-### Can I add another cloud account after I’m approved?
-
-Yes. Link the new account to the same Anthropic organization in the Verification Portal. You don’t need a new application. On Amazon Bedrock and Google Cloud Agent Platform, you also need to turn on your tier for the new account.
-
-### Does CVP change safeguards outside of cybersecurity?
-
-No. CVP adjusts only our cyber safeguards. Our safeguards from other domains like research biology still apply in every tier. Our **[Usage Policy](https://www.anthropic.com/legal/aup)** still applies in full.
-
-### Can I change or cancel my application after I submit it?
-
-No. You can review and edit your answers until you submit, but you can’t edit or cancel an application after that. If you’re not approved, you can reapply after seven days.
-
-### I was approved on the wrong organization. What should I do?
-
-Apply again from the organization where you’ll use CVP, or ask your account team for help.
-
----
-
 ## Designate support contacts for human support | Claude Help Center
 
-Source: https://support.claude.com/en/articles/15263885-designate-support-contacts-for-human-support
-Path: 21-Account-Support/designate-support-contacts-for-human-support.md
+Source: https://support.claude.com/en/articles/15263885
+Path: 21-Account-Support/designate-support-contacts-for-human-support-claude-help-center.md
 
 # Designate support contacts for human support
 
@@ -1601,7 +1234,7 @@ Path: 21-Account-Support/how-can-i-delete-my-claude-account.md
 
 This article shows you how to permanently delete your account on the web and in the Claude mobile apps, and explains what happens to your data when you do.
 
-**Important:** Deleting your account is permanent. You'll lose access to your conversations, projects, and other saved data, and you can't recover the account afterward. If you want to keep your data, export it on web or desktop before you delete. Exports list artifacts as links, so save a separate copy of any artifact you want to keep. Learn more about **[exporting your Claude data](../22-Safety-Policy/how-can-i-export-my-claude-data.md)**.
+**Important:** Deleting your account is permanent. You'll lose access to your conversations, projects, and other saved data, and you can't recover the account afterward. If you want to keep your data, export it on web or desktop before you delete. Exports list artifacts as links, so save a separate copy of any artifact you want to keep. Learn more about **[exporting your Claude data](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data)**.
 
 ## Before you delete a paid account
 
@@ -1761,7 +1394,7 @@ If you want to use the same phone number to verify your new Claude account, you 
 
 ### 3. Delete the old account
 
-After cancelling your previous subscription and unlinking your phone number, you can delete your account by navigating to **[Settings \> Account](https://claude.ai/settings/account)**, clicking "Delete Account," and following the prompts. **Please note that deleting your account is permanent** and you will no longer have access to saved chats. If you wish to keep your data, we recommend exporting it before deletion by following the steps in **[How can I export my Claude data?](../22-Safety-Policy/how-can-i-export-my-claude-data.md)**
+After cancelling your previous subscription and unlinking your phone number, you can delete your account by navigating to **[Settings \> Account](https://claude.ai/settings/account)**, clicking "Delete Account," and following the prompts. **Please note that deleting your account is permanent** and you will no longer have access to saved chats. If you wish to keep your data, we recommend exporting it before deletion by following the steps in **[How can I export my Claude data?](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data)**
 
   
 If you see "Contact support" instead of a "Delete account" button, you'll need to **[reach out to our Support team](../15-Claude-AI-Features/how-to-get-support.md)** to request assistance with deletion.
@@ -2162,7 +1795,7 @@ To view or download information about your verified domains and their usage acro
 
 - Provide a clear timeline for when the change will occur.
 
-- Advise employees who won't be added to the SSO application to save or **[export their conversation history](../22-Safety-Policy/how-can-i-export-my-claude-data.md)** if SSO will be enforced.
+- Advise employees who won't be added to the SSO application to save or **[export their conversation history](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data)** if SSO will be enforced.
 
 ### Plan for a smooth transition
 
@@ -2231,11 +1864,11 @@ If you requested the login email and clicked the link using a different device (
 
 Claude offers subscription plans (Free, Pro, Max, Ultra, Team, Enterprise) that let subscribers authenticate using OAuth tokens or other methods. Subscription plans can only be used by subscribers, and the usage included in these plans is designed to support ordinary use of native Anthropic applications, including the Claude web, desktop, and mobile applications and Claude Code.
 
-The preferred way to access Anthropic services using third-party software, tools, or services (“third-party tools”), including open-source projects, is through API key authentication through Claude Console or a supported cloud provider, or through **[linked billing](https://support.claude.com/en/articles/18467110)** in apps that offer it. Anthropic may at its discretion allow paid subscribers who have enabled **[usage credits](https://support.claude.com/en/articles/12429409-)** to use certain third-party tools to access Anthropic services included in paid subscription plans, but reserves the right to draw use of such third-party tools from usage credits rather than subscription limits. Users are responsible for any usage credit charges incurred this way. Use of third-party tools that misrepresent their identity to Anthropic’s servers, attempt to route third-party traffic against subscription limits, or otherwise violate applicable terms or policies is prohibited and such use may be enforced against.
+The preferred way to access Anthropic services using third-party software, tools, or services (“third-party tools”), including open-source projects, is through API key authentication through Claude Console or a supported cloud provider, or through **[linked billing](../17-Billing-Plans/offer-linked-billing-in-your-platform-claude-help-center.md)** in apps that offer it. Anthropic may at its discretion allow paid subscribers who have enabled **[usage credits](https://support.claude.com/en/articles/12429409-)** to use certain third-party tools to access Anthropic services included in paid subscription plans, but reserves the right to draw use of such third-party tools from usage credits rather than subscription limits. Users are responsible for any usage credit charges incurred this way. Use of third-party tools that misrepresent their identity to Anthropic’s servers, attempt to route third-party traffic against subscription limits, or otherwise violate applicable terms or policies is prohibited and such use may be enforced against.
 
 ## Developers
 
-If you’re building a product, application, or tool for others, use API key authentication through Claude Console or a supported cloud provider. You can also offer **[linked billing](https://support.claude.com/en/articles/18467110)**, which lets your customers link their own Claude Console organization to your app and pay Anthropic directly, without sharing an API key. Applications that misrepresent their identity to Anthropic’s servers, attempt to route third-party traffic against subscription limits, or otherwise violate applicable terms or policies are prohibited and may be enforced against.
+If you’re building a product, application, or tool for others, use API key authentication through Claude Console or a supported cloud provider. You can also offer **[linked billing](../17-Billing-Plans/offer-linked-billing-in-your-platform-claude-help-center.md)**, which lets your customers link their own Claude Console organization to your app and pay Anthropic directly, without sharing an API key. Applications that misrepresent their identity to Anthropic’s servers, attempt to route third-party traffic against subscription limits, or otherwise violate applicable terms or policies are prohibited and may be enforced against.
 
 ------------------------------------------------------------------------
 
@@ -2700,7 +2333,7 @@ Each provider's setup guide explains how to connect your IdP.
 
 - **Follow our steps for switching IdPs.** See **[Switching to a different Identity Provider (IdP)](../15-Claude-AI-Features/switching-to-a-different-identity-provider-idp.md)**. Resetting the SSO connection signs out all users. They can sign in by email link until the new connection is live. For Entra ID, see **[Microsoft Entra ID SSO setup](../13-Enterprise-Admin/microsoft-entra-id-sso-setup.md)**.
 
-- **Make sure email addresses match exactly.** Claude **[matches SSO logins to seats by email](../13-Enterprise-Admin/microsoft-entra-id-sso-scim-email-mismatch.md)**. A mismatch in the new IdP **[creates duplicate accounts](../15-Claude-AI-Features/switching-to-a-different-identity-provider-idp.md)**, and a SCIM email change **[removes the old user and creates a new one](../13-Enterprise-Admin/how-scim-sync-works-for-enterprise-organizations.md)**. Fix mismatches before anyone imports.
+- **Make sure email addresses match exactly.** Claude **[matches SSO logins to seats by email](../13-Enterprise-Admin/microsoft-entra-id-sso-scim-email-mismatch.md)**. A mismatch in the new IdP **[creates duplicate accounts](../15-Claude-AI-Features/switching-to-a-different-identity-provider-idp.md)**, and a SCIM email change **[removes the old user and creates a new one](https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations)**. Fix mismatches before anyone imports.
 
 - **Check whether your Enterprise Admin Console organization shares the connection.** If it **[uses the existing SSO connection, SCIM directory, and verified domains](https://claude.com/docs/third-party/claude-desktop/admin-console)**, one IdP serves both. Before you reset SSO or close the older organization, ask your Anthropic account team how it affects the Enterprise Admin Console organization and the devices it manages.
 
@@ -2873,6 +2506,375 @@ Learn more here: **[Offering expanded Claude access across all three branches of
 
 ---
 
+## Cyber Verification Program | Claude Help Center
+
+Source: https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet
+Path: 21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md
+
+# Cyber Verification Program
+
+
+This article explains what the Cyber Verification Program (CVP) is, who can join, how to apply, and how to turn on access after you're approved.
+
+The Cyber Verification Program is available on paid Claude plans (Pro, Max, Ultra, Team, and Enterprise), in Claude Console with billing set up, and through linked cloud accounts and third-party platforms. It isn't available on the Free plan.
+
+**Updated October 6, 2026.** The Cyber Verification Program (CVP) previously covered Claude Opus 5, 4.8, and 4.7, and Sonnet 5 with a single level of access. CVP now offers three access tiers for Claude Mythos, Opus, and Sonnet models starting with Claude Mythos 5.1, Claude Opus 5.5, and Claude Sonnet 5.5.
+
+## Program overview
+
+The Cyber Verification Program lets verified security professionals use our most capable models for advanced security work with fewer interruptions from our cyber safeguards.
+
+You don’t need CVP for everyday secure development. You can use our generally available models to review code, patch known issues, and triage security alerts.
+
+You may need CVP if Claude blocks your security work, such as validating exploits or running authorized penetration tests. Claude Console (API) and Claude Enterprise organizations can apply for any tier. Pro, Max, Ultra, and Team plans are eligible for Defense Access. Individuals, such as independent researchers, open-source maintainers, and bug bounty hunters, can apply for Defense Access.
+
+Every tier includes Claude Mythos, Opus, and Sonnet models starting with Claude Mythos 5.2, Claude Mythos 5.1, Claude Opus 5.5, and Claude Sonnet 5.5. CVP adjusts the safeguards on these models based on your tier. Our **[Usage Policy](https://www.anthropic.com/legal/aup)** still applies in full.
+
+## Access tiers
+
+Below we share an overview of the three access tiers in the Cyber Verification Program: Defense Access, Red Team Access, and Specialized Access.
+
+[TABLE]
+
+We prohibit some activity in every tier, including:
+
+- Mass destruction of data or devices
+
+- Denial-of-service attacks
+
+- Physical-world damage
+
+- Extortion
+
+- Election interference
+
+- Any request with stated malicious intent
+
+Defense Access suits most critical infrastructure operators. Operating critical infrastructure doesn’t by itself qualify organizations for Specialized Access.
+
+**Note:** You may experience some model refusals and classifier blocks for allowed security work as we continue to refine our safeguards and reduce false positives for approved work across tiers.
+
+## Availability
+
+[TABLE]
+
+## Data retention
+
+Data retention is required for everyone enrolled in the program so that we can help monitor and mitigate cyber misuse. If your organization has a data retention exemption for Claude Fable or Claude Mythos models, you can use CVP with zero data retention (ZDR) on all models in the program for internal use.
+
+Once Enterprise Frontier Safeguards (EFS) is generally available, eligible organizations can store data in cloud infrastructure they control. **[Register your interest in EFS](https://claude.com/form/enterprise-frontier-safeguards)**.
+
+## Prepare your application
+
+By default, CVP is only allowed for internal use. A separate application is required for external use:
+
+- **Internal use:** Security work on your own organization’s code, products, and infrastructure. This also includes bug bounty research and coordinated disclosure that you do independently, within the program’s rules, rather than for a client. Every approved tier covers this.
+
+- **External use:** Security work for your customers, or a product they use. This needs a separate approval after you join CVP and are approved for internal use.
+
+### Internal use: what to prepare
+
+#### All tiers
+
+- **The right account.** Make sure you're applying from the organization where you'll use CVP. Approval doesn't carry over to your other organizations. Your Claude and Claude Console accounts are separate organizations.
+
+- **Your email address.** If you're applying as an organization, use an account with your organization's email domain, if applicable. You can't change your account's email address later, so be sure to use the correct email when creating an account.
+
+- **One application.** Submit one application per organization. An Owner or Primary Owner for Claude accounts, or an Admin for Claude Console accounts must submit your organization’s application. Other users in your organization shouldn’t apply separately.
+
+- **Verification details.** Have information ready about your organization and the person applying. Learn more about **[identity verification on Claude](identity-verification-on-claude.md)**.
+
+  - If you're verifying as an individual, have these ready:
+
+    - **A valid government-issued photo ID**: the physical document such as a passport, driver's license, state/provincial ID card, or national identity card (not photocopies)
+
+    - **A phone with a camera**: you may be asked to take a live selfie with your phone.
+
+  - If you're verifying on behalf of an organization, you also need:
+
+    - **Identifying information about your organization:** legal name, address, and business registration number
+
+- **Your security work.** Describe what your team does and how you’ll use Claude.
+
+#### Additional items to prepare by tier
+
+**Defense Access**
+
+Ensure your organization can attest it has the following security controls in place: multi-factor authentication (MFA) and API keys replaced at least every seven days.
+
+**Important:** Starting December 15, 2026, Defense Access also requires phishing-resistant MFA and no longer allows static or long-lived API keys. We recommend that you move to **[Workload Identity Federation](../04-API-Reference/Other/manage-claude-workload-identity-federation.md)** now.
+
+You’ll complete identity verification (business verification for organizations), describe your security work, and accept the terms.
+
+**Red Team Access**
+
+Ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, API keys replaced at least every seven days, company-domain accounts, organization-controlled devices, outbound network controls, and background checks.
+
+Then, find the row that describes your situation, and prepare the relevant information. Matching a row doesn’t guarantee approval.
+
+**Note:** If your organization relies on outside testers, the testing firm should apply to the program.
+
+[TABLE]
+
+**Specialized Access**
+
+We review every Specialized Access application in depth in collaboration with the US government. This tier is for organizations specifically focusing on red teaming systemically important infrastructure. Most critical infrastructure organizations working on defense do not need Specialized Access. To qualify, you'll need to show that you're authorized to test these types of systems and detail the activities you can't accomplish in the Red Team Access tier.
+
+If you're applying for Specialized Access, ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, API keys replaced at least every seven days, company-domain accounts, organization-controlled devices, outbound network controls, and background checks, plus single sign-on and managed devices with malware protection.
+
+#### Evidence that speeds up your review
+
+- Link to sources we can check independently, such as a public registry, certification directory, or issuer page. Upload the full, dated document if there’s no public link. A LinkedIn profile or a screenshot usually isn’t enough. Your own website works for some items, such as a public trust center page listing your certificate or a page describing your testing services.
+
+- Make sure the name on your evidence matches the organization or person we’re verifying.
+
+- Check that every link works and is publicly visible, including bug bounty profiles.
+
+### External use: what to prepare
+
+Each service or product you offer needs its own approval. You can apply in the **[Verification Portal](https://portal.anthropic.com/programs)** once your organization is approved for a CVP tier.
+
+[TABLE]
+
+**Important:** Serving customers through a service or product without explicit approval is a violation of the CVP terms and grounds for removal from the program.
+
+## How to apply
+
+Apply in the **[Verification Portal](https://portal.anthropic.com/programs)**. The portal walks you through verification, your tier, any evidence your tier needs, and the program terms.
+
+You'll verify as a business or an individual. Choose carefully, because the type of verification affects your application:
+
+- **Business**: You're applying for a company, nonprofit, university, government team, or other organization. For Red Team or Specialized Access, you must apply from a Claude Console or Claude Enterprise organization.
+
+- **Individual**: You're applying for yourself, such as an independent researcher, open-source maintainer, or bug bounty hunter. Individuals can apply only for Defense Access. You can apply for Defense Access with a Pro, Max, Ultra, Team, Enterprise, or API plan.
+
+### Apply with an Anthropic account
+
+If you use Claude, Claude Code, or the Claude API directly through Anthropic, follow these steps:
+
+1.  Sign in to the **[Verification Portal](https://portal.anthropic.com/programs)** with your Anthropic account. If you don't have one yet, create a new one and set up billing.
+
+2.  Choose “Cyber Verification Program” from the list of programs.
+
+3.  Click “Apply” and complete the application.
+
+4.  Accept the terms and submit.
+
+### Apply with a cloud account
+
+If you use Claude Platform on AWS, Claude Platform on Google Cloud, Google Cloud Agent Platform, Amazon Bedrock (if eligible for EFS), or Microsoft Foundry, follow these steps:
+
+1.  Create an Anthropic account if you haven’t already. It’s free and doesn’t require billing information, but you can’t apply until you link a cloud account or buy Claude Console credits.
+
+2.  Sign in to the Verification Portal for **[Claude Platform on AWS](https://portal.anthropic.com/link?account_source=aws&program=cvp)**, **[Claude Platform on Google Cloud](https://portal.anthropic.com/link?account_source=gcp&program=cvp)**, **[Google Cloud Agent Platform](https://portal.anthropic.com/link?account_source=gcp&program=cvp)**, **[Amazon Bedrock](https://portal.anthropic.com/link?account_source=aws&program=cvp)**, or **[Microsoft Foundry](https://portal.anthropic.com/programs)** with your Anthropic account, or sign up if you don't have one.
+
+3.  You'll be prompted to link your Cloud Service Provider account with a CLI command, to verify that you are an admin. You can link up to 10 GCP projects or AWS accounts.
+
+4.  Open **Programs** and choose “Cyber Verification Program” from the list of programs.
+
+5.  Click “Apply” and complete the application.
+
+6.  Accept the terms and submit.
+
+Then, follow these steps with your cloud provider account:
+
+1.  Open **[Linked accounts](https://portal.anthropic.com/linked-accounts)**, select “Link account,” and choose your provider.
+
+2.  Enter your account details and complete the setup step for your provider:
+
+    1.  **AWS:**
+
+        1.  **What to enter:** 12-digit account ID
+
+        2.  **Setup step:** Create the verification role using the portal’s launch link or command. Link Claude Platform on AWS before Bedrock.
+
+    2.  **Google Cloud:**
+
+        1.  **What to enter:** Project ID (not the project number)
+
+        2.  **Setup step:** Run the `gcloud` command shown.
+
+    3.  **Azure:**
+
+        1.  **What to enter:** Subscription ID and directory (tenant) ID
+
+        2.  **Setup step:** Deploy a Claude model in Foundry first, then run the commands shown.
+
+3.  Select “I’ve granted access,” then “Verify.”
+
+4.  Choose “Cyber Verification Program,” and click “Apply" from the Programs page.
+
+### Apply through a third-party platform
+
+1.  Ask your platform for an Anthropic enrollment link.
+
+2.  Open the link, sign in to the Verification Portal or create an account, and confirm that you would like your account linked.
+
+3.  Choose “Cyber Verification Program,” and click “Apply” from the Programs page.
+
+### Apply for external use
+
+You must be an Owner or Primary Owner of a Claude account or an Admin of a Claude Console account that’s approved for CVP. Then you can:
+
+1.  Open **[Cyber productization](https://portal.anthropic.com/programs/cyber-productization)** in the Verification Portal.
+
+2.  Select "Register an offering."
+
+3.  Complete the form for your managed service or constrained product, confirm the terms, accept the Anthropic Cyber Defender Partner Addendum, and submit. Applications for unconstrained products aren’t available yet.
+
+**Note:** You can’t edit or withdraw this application after you submit it. Repeat these steps for each additional service or product.
+
+## What to expect after you apply
+
+### When you’ll hear back
+
+We’ll email you with a decision or a request for more information. To check your status, sign in to the Verification Portal, open Programs, and choose "Cyber Verification Program." If your review takes longer than the target, you don't need to reapply or contact support.
+
+[TABLE]
+
+If you apply for Red Team Access or Specialized Access and qualify for a lower tier, you will receive access to the lower tier while we review the rest of your application.
+
+### If you’re not approved
+
+You can keep using our generally available models, along with any tier you did get approved for.
+
+You also can reapply after seven days**.** This is the best option if something has changed or you can provide stronger evidence to support your application. Check that you’re applying from the right account and completed the right kind of verification, business or individual.
+
+We may review, narrow, or withdraw program access at any time in our sole discretion if we see activity that violates our policies.
+
+
+## What to do after you’re approved
+
+### 1. Turn on access
+
+**Important:** On most products, approval doesn’t "turn on" CVP. Your admin needs to assign the program to the proper roles and workspaces first.
+
+[TABLE]
+
+#### Claude Console
+
+To turn on access to CVP in Claude Console:
+
+1.  **[Sign in to the Console](../04-API-Reference/Other/platform-claude-com-playground.md)** as an organization admin. You'll have the option to either create a new **[workspace](../04-API-Reference/Other/settings-capabilities.md)** or assign CVP access to one you already have. **Note:** You can't assign it to the default workspace.
+
+2.  Add only users that should get access to the advanced cyber capabilities to the workspace. For Red Team Access and Specialized Access, the Console shows how many seats you're using. Every organization admin counts as a seat. If you go over your tier’s limit, every workspace loses CVP access until you’re back within it.
+
+3.  Open the **[Programs page](https://platform.claude.com/settings/programs)** and select the card for your tier, such as “Defense Access.”
+
+4.  In the **Workspaces** table, turn on the **Access** switch for your workspace.
+
+5.  If a cell in the workspace’s row says “Not set,” “Not met,” or “Allowed,” select it and follow the fix. Until December 15, 2026, Defense Access allows only API keys that expire within seven days. After that date, it doesn’t allow API keys. Red Team Access and Specialized Access need API keys turned off.
+
+6.  Check the page’s count of active workspaces, such as “1 of 2 workspaces active.” A workspace stays inactive until it meets the requirements.
+
+For details, see **[assign a program to workspaces](https://support.claude.com/en/articles/16764810)**.
+
+#### Claude Enterprise
+
+To turn on access to CVP in Claude Enterprise:
+
+1.  Sign in as an Owner or Primary Owner.
+
+2.  Go to **Organization settings \> Roles** and add or edit a custom role.
+
+3.  Select the **Details** tab, then choose the groups that need access.
+
+4.  Select the **Models** tab, then choose the grant under **Grants** and save.
+
+5.  Confirm that your approved users have the **Custom** role type. Built-in roles aren’t covered.
+
+For details, see **[assign a program to a custom role](https://support.claude.com/en/articles/17118092).**
+
+#### Google Cloud Agent Platform
+
+To turn on access to CVP in Google Cloud Agent Platform, repeat these steps for each project:
+
+1.  In the **[Verification Portal](https://portal.anthropic.com/programs)**, go to **[Linked accounts](https://portal.anthropic.com/link?account_source=gcp&program=cvp)** and link your project.
+
+2.  Go to **Programs** and turn on your tier.
+
+3.  In **Model Garden**, open the Claude model and accept the Advanced AI Safety Addendum.
+
+4.  Turn on data sharing for each model and location you use. Set `dataSharingEnabledProvider` to `ANTHROPIC` with Google’s `setPublisherModelConfig` API.
+
+#### Claude Mythos on cloud providers
+
+Access to Mythos on cloud partners starts about five business days after you’re approved for CVP. If you have a committed contract with Anthropic, your account team will send you a short form. Complete it, then accept the private offer in your cloud marketplace. We’ll provision Mythos once both steps are done.
+
+### 2. Give each team the right tier
+
+If you’re approved for more than one tier, treat each grant like any other privileged access. Keep each grant in its own workspace, role, or cloud account.
+
+- **Specialized Access:** The small group whose work is still blocked in Red Team Access
+
+- **Red Team Access:** red teamers, penetration testers, and offensive security researchers
+
+- **Defense Access:** the rest of your security team, plus developers and other employees who do security or security-adjacent work
+
+- **No grant:** everyone else
+
+## Frequently asked questions
+
+### I’m approved. Why am I still blocked?
+
+Ask your admin to confirm they’ve assigned you access. If you use Claude Console, check that you’re in the workspace with the program applied. Then check that the work falls within your tier.
+
+### I have Defense Access. Can I apply for a higher tier?
+
+Yes, if you applied as a Claude Console or Claude Enterprise organization. Team organizations are limited to Defense Access. You’ll keep Defense Access while we review your application.
+
+### Can different parts of my company have different tiers?
+
+Yes. Each Claude organization needs its own application. Within one organization, you can assign programs by workspace (Console) or role (Enterprise). Team plans can’t split access between users.
+
+### I work at a security firm. Does my tier cover work for clients?
+
+Not by itself. You need a CVP tier and approval for external use, usually as a managed service.
+
+### Can I use CVP internally if another workspace serves customers?
+
+In Claude Console, yes. CVP applies only to the workspaces you assign it to, and it can’t be the Default workspace. Assign it to a workspace used only for internal work, and keep customer traffic in a separate workspace without CVP. To use CVP for customer traffic, you need approval for external use.
+
+On Team plans, access applies to your whole organization, so you can’t limit it to internal work. Don’t serve customers from an organization with CVP access until we’ve approved that service or product for external use.
+
+### Why is access on Amazon Bedrock limited?
+
+Bedrock doesn’t yet support human review of automated safety flags, which CVP requires by default. For now, CVP on Bedrock is available only to organizations with a data retention exemption. Once Enterprise Frontier Safeguards (EFS) is available, Bedrock organization in the EFS program can apply for CVP access. To register your interest in EFS, use this **[Enterprise Frontier Safeguards form](https://claude.com/form/enterprise-frontier-safeguards)**. In the interim, we're working to expand CVP to Bedrock customers. Contact your account team to ask about an exemption.
+
+### How do usage limits work for Claude Mythos models?
+
+Mythos models follow the same usage rules as Claude Fable models.
+
+- **Pro plan:** Mythos models are available only with usage credits.
+
+- **Max and Ultra plans:** Mythos and Fable models share up to 50% of your weekly usage limit. This usage also counts toward your regular usage limits. After that, you can continue with usage credits, if they’re turned on, or switch to another model.
+
+### Can I download a copy of my application?
+
+Yes. You can download your application and terms as a PDF from the program page in the Verification Portal.
+
+### Can I add more people after I’m approved?
+
+Yes. You don’t need to reapply. Your admin adds them to the workspace (Console) or custom role (Enterprise) that has the program, up to your tier’s limit. For Red Team Access and Specialized Access, you can add only people on the team named in your application. Everyone you add must meet your tier’s security requirements.
+
+### Can I add another cloud account after I’m approved?
+
+Yes. Link the new account to the same Anthropic organization in the Verification Portal. You don’t need a new application. On Amazon Bedrock and Google Cloud Agent Platform, you also need to turn on your tier for the new account.
+
+### Does CVP change safeguards outside of cybersecurity?
+
+No. CVP adjusts only our cyber safeguards. Our safeguards from other domains like research biology still apply in every tier. Our **[Usage Policy](https://www.anthropic.com/legal/aup)** still applies in full.
+
+### Can I change or cancel my application after I submit it?
+
+No. You can review and edit your answers until you submit, but you can’t edit or cancel an application after that. If you’re not approved, you can reapply after seven days.
+
+### I was approved on the wrong organization. What should I do?
+
+Apply again from the organization where you’ll use CVP, or ask your account team for help.
+
+---
+
 ## Respond to an Enterprise domain claim on your Claude account | Claude Help Center
 
 Source: https://support.claude.com/en/articles/14625626-respond-to-an-enterprise-domain-claim-on-your-claude-account
@@ -2895,7 +2897,7 @@ The notification is a banner at the top of Claude, on the web and in Claude Desk
 
 ## Your two options
 
-**Note:** If your organization has turned on HIPAA readiness or customer-managed encryption keys (CMEK), the **Bring what you can** option isn't available. Your only option is to start fresh. **[Export your data](https://support.claude.com/en/articles/9450526-export-your-claude-data)** before the deadline if you want a copy. The export doesn’t include copies of your artifacts or the original files you uploaded. Your subscription is still handled as described below. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](https://support.claude.com/en/articles/15505325)**.
+**Note:** If your organization has turned on HIPAA readiness or customer-managed encryption keys (CMEK), the **Bring what you can** option isn't available. Your only option is to start fresh. **[Export your data](../22-Safety-Policy/export-your-claude-data.md)** before the deadline if you want a copy. The export doesn’t include copies of your artifacts or the original files you uploaded. Your subscription is still handled as described below. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](https://support.claude.com/en/articles/15505325)**.
 
 ### Bring what you can
 
@@ -2965,7 +2967,7 @@ Domain claiming only affects accounts tied to your organization’s verified dom
 
 ### Will my organization be able to see my old conversations?
 
-Yes. Your organization can access what moves, the same way it can access the rest of its data. For example, its Primary Owner can export it. Your organization’s data retention policies apply to it too. For more information, see **[Who owns and manages the data of my team?](../13-Enterprise-Admin/who-owns-and-manages-the-data-of-my-team.md)**
+Yes. Your organization can access what moves, the same way it can access the rest of its data. For example, its Primary Owner can export it. Your organization’s data retention policies apply to it too. For more information, see **[Who owns and manages the data of my team?](https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team)**
 
 ### What if I’m not in my company’s identity provider?
 
@@ -2989,7 +2991,7 @@ Available on Team and Enterprise plans, and configurable by Primary Owners and O
 
 An internal help contact is the person or team inside your organization that members contact about access, seats, and features your organization manages. When you set one, members see it in **[Settings \> Account](https://claude.ai/settings/account)** in place of your Primary Owner's name and email.
 
-**Note:** Setting a help contact doesn't change who your Primary Owner is, or anyone's role or permissions. It's also separate from support contacts, which control who can reach Anthropic's human support team on Enterprise plans. See **[Designate support contacts for human support](designate-support-contacts-for-human-support.md)**.
+**Note:** Setting a help contact doesn't change who your Primary Owner is, or anyone's role or permissions. It's also separate from support contacts, which control who can reach Anthropic's human support team on Enterprise plans. See **[Designate support contacts for human support](https://support.claude.com/en/articles/15263885-designate-support-contacts-for-human-support)**.
 
 ## Set a help contact
 
@@ -3034,7 +3036,7 @@ Path: 21-Account-Support/set-up-your-design-system-in-claude-design.md
 
 # Set up your design system in Claude Design
 
-October 30, 2026
+Updated today
 
 
 A design system captures your colors, typography, components, and layout patterns, so Claude applies them to every new design and deck. Claude extracts them from the assets you provide, like codebases, slide decks, or other design references.
@@ -3069,7 +3071,7 @@ If your design system already exists as React components, run /design-sync in Cl
 
 ### Bring over a design system from claude.ai/design
 
-1.  Open the "Design" tab at the bottom of the sidebar.
+1.  Open the "Design" tab at the bottom of the sidebar. If you have the new look, open "Design" from **Explore**.
 
 2.  Click "Move team design systems" in the banner.
 
@@ -3077,13 +3079,13 @@ Each design system becomes an artifact Claude can use in any chat, including in 
 
 ## Manage your design systems
 
-Manage your design systems in Settings \> Capabilities by selecting Manage next to Design systems. If Design systems isn't there, go to Settings \> Design systems. On Enterprise plans, admins can reserve publishing, setting the organization default, and deleting design systems for specific users. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+Manage your design systems in Settings \> Capabilities by selecting Manage next to Design systems. If Design systems isn't there, go to Settings \> Design systems. On Enterprise plans, admins can reserve publishing, setting the organization default, and deleting design systems for specific users. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 
 ## Use a design system with a keyboard
 
-To get into and out of the artifact panel, see **[Use artifacts with a keyboard or screen reader](https://support.claude.com/en/articles/17457950)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how shortcuts are written.
+To get into and out of the artifact panel, see **[Use artifacts with a keyboard or screen reader](../15-Claude-AI-Features/use-artifacts-with-a-keyboard-or-screen-reader-claude-help-center.md)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how shortcuts are written.
 
 A design system opens as a list of sections beside the section you're reading. Return on a section in the list moves into it, Cmd+F6 (Ctrl+F6 on Windows) moves between the list and the section, and Cmd+Z (Ctrl+Z on Windows) undoes a change when you're not in a text box.
 

@@ -2,7 +2,7 @@
 title: "Anthropic’s Responsible Scaling Policy \\ Anthropic"
 source_url: "https://www.anthropic.com/safety"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-07T06:24:47Z"
+fetched_at: "2026-12-08T06:26:46Z"
 tags: ["safety"]
 ---
 

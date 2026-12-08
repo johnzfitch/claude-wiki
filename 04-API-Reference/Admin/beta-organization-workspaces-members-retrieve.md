@@ -2,7 +2,7 @@
 title: "Get Workspace Member - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/workspaces/members/retrieve"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-30T06:30:29Z"
+fetched_at: "2026-12-08T06:25:50Z"
 tags: ["api"]
 ---
 
@@ -25,8 +25,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/organizations/workspaces/{workspace_id}/members/{user_id}
-
-Get Workspace Member
 
 ##### Path parameters
 
@@ -138,12 +136,12 @@ Response 200
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -155,5 +153,5 @@ Response 200
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"

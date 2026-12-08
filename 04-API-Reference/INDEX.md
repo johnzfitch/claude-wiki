@@ -1,6 +1,6 @@
 # API Reference
 
-2219 pages. The full text of every page is in [llms.txt](llms.txt).
+2220 pages. The full text of every page is in [llms.txt](llms.txt).
 
 ## About
 
@@ -2009,7 +2009,7 @@
 - [Agent identity and credentials - Claude Platform Docs](Other/managed-agents-self-hosted-agent-identity.md) — Have your self-hosted Claude Managed Agents server sign a short-lived token that names each agent, keep vault credentials in your secret manager, and keep…
 - [Analytics APIs - Claude Platform Docs](Other/manage-claude-analytics-api.md) — Understand which analytics API and API key your organization needs, then provision access to Claude Code productivity metrics or Claude Enterprise engagement…
 - [API and data retention - Claude Platform Docs](Other/manage-claude-api-and-data-retention.md) — Learn about how Anthropic’s APIs and associated features retain data, including information about zero data retention (ZDR) and HIPAA-ready API access.
-- [API key best practices: keep your keys safe and secure | Claude Help Center](Other/api-key-best-practices-keep-your-keys-safe-and-secure.md) — API keys enable access to the Claude API, but they can pose significant security risks if not handled properly. Your API key is a digital key to your account…
+- [API key best practices: keep your keys safe and secure | Claude Help Center](Other/api-key-best-practices-keeping-your-keys-safe-and-secure.md) — API keys enable access to the Claude API, but they can pose significant security risks if not handled properly. Your API key is a digital key to your account…
 - [API Safeguards Tools | Claude Help Center](Other/api-safeguards-tools.md) — Whether you are just starting the process of setting up safeguards for your API deployment of Claude, or your deployment is already running, here are some…
 - [API usage primer for Claude - Claude Platform Docs](Other/claude-api-primer.md) — This guide is designed to give Claude the basics of using the Claude API. It gives explanation and examples of model IDs/the basic messages API, tool use…
 - [App Attest for iOS and macOS apps - Claude Platform Docs](Other/manage-claude-app-attest.md) — Let genuine installations of your iOS or macOS app call the Claude API without shipping an API key or running a proxy, using Apple’s App Attest service.
@@ -2022,6 +2022,7 @@
 - [C# SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-csharp.md) — Install and configure the Anthropic C# SDK for .NET applications with IChatClient integration
 - [Call the API on a self-hosted server - Claude Platform Docs](Other/managed-agents-self-hosted-call-the-api.md) — Point the official SDK, cURL, or the ant CLI at your self-hosted Claude Managed Agents server, start a session, and read the agent’s reply. Then connect…
 - [Can I use the Claude API for individual use? | Claude Help Center](Other/can-i-use-the-claude-api-for-individual-use.md) — Yes, individuals and hobbyists are welcome to use the Claude API. However, please note that use of the API is subject to our Commercial Terms of Service…
+- [Capabilities | Claude Platform](Other/settings-capabilities.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
 - [Check stored Security posture events against current results - Claude Platform Docs](Other/manage-claude-compliance-security-posture-check-events-against-results.md) — Once a day, compare the attestation activities your SIEM has stored with the endpoint’s current results and decide which mismatches need a person.
 - [Choosing an agent environment - Claude Platform Docs](Other/managed-agents-choosing-an-environment.md) — Decide whether Claude Managed Agents tools and code run in an Anthropic-managed cloud environment or a self-hosted sandbox, and see what changes if you switch.
 - [Claude Code Analytics API - Claude Platform Docs](Other/manage-claude-claude-code-analytics-api.md) — Programmatically access your organization’s Claude Code usage analytics and productivity metrics with the Claude Code Analytics Admin API.
@@ -2042,7 +2043,7 @@
 - [Compliance API - Claude Platform Docs](Other/manage-claude-compliance-api.md) — Programmatic access to your organization’s Claude activity, chats, files, projects, sessions in Claude apps, and users for compliance, audit, and governance.
 - [Compliance API FAQ - Claude Platform Docs](Other/manage-claude-compliance-faq.md) — Answers to common questions about Compliance API access, scopes, retention, and integration.
 - [Configuration reference - Claude Platform Docs](Other/managed-agents-self-hosted-configuration-reference.md) — See where the settings of a self-hosted Claude Managed Agents server go, and look up each setting’s key, environment variable, default, and purpose.
-- [Configure Inference hooks - Claude Platform Docs](Other/manage-claude-inference-hooks-configuration.md) — Allow Inference hooks for your Claude Enterprise organization, connect your AI security server, and control enforcement, failure handling, and rollout.
+- [Configure Inference hooks - Claude Platform Docs](Other/manage-claude-inference-hooks-configuration.md) — Connect your AI security server, control enforcement and rollout, and, in beta, check uploaded files and their Microsoft Purview sensitivity labels (MIP…
 - [Connect to a Managed Agents session from your terminal - Claude Platform Docs](Other/cli-sdks-libraries-cli-sessions-connect.md) — Attach the ant CLI to a Claude Managed Agents session to follow its transcript live, send messages, allow or deny tool calls, or open the session viewer in…
 - [Connectors and plugins | Claude Marketplace | Claude by Anthropic](Other/partners-mcp.md) — Bring the tools you already use into every Claude conversation.
 - [Container reference](Other/managed-agents-cloud-containers.md) — Pre-installed packages, databases, and utilities available in cloud containers.
@@ -2158,7 +2159,7 @@
 - [Self-hosted Claude Managed Agents - Claude Platform Docs](Other/managed-agents-self-hosted.md) — Host the Claude Managed Agents service and its sandboxes on your own infrastructure. Learn who hosts each part, when to choose this option, and where to start.
 - [Self-hosted sandboxes - Claude Platform Docs](Other/managed-agents-self-hosted-sandboxes.md) — Run Claude Managed Agents sessions in self-hosted sandboxes, keeping tool execution, files, and network egress in your own infrastructure.
 - [Self-hosted worker reference - Claude Platform Docs](Other/managed-agents-self-hosted-sandboxes-reference.md) — Reference for self-hosted sandbox workers: ant CLI flags, environment variables, host requirements, filesystem paths, and SDK helper options.
-- [Send an end customer a link to the Verification Portal - Claude Platform Docs](Other/manage-claude-user-profiles-verification-portal.md) — Create an enrollment link for a user profile, see what your end customer does in the Verification Portal, and check which programs apply to the profile…
+- [Send an end customer a link to the Verification Portal - Claude Platform Docs](Other/manage-claude-user-profiles-verification-portal.md) — Send an end customer a Verification Portal link so a program they’re approved for, such as the Cyber Verification Program, can apply through your platform.
 - [Send Security posture events to your SIEM - Claude Platform Docs](Other/manage-claude-compliance-security-posture-send-events.md) — Request the Security posture activities from the Compliance API Activity Feed, read one of them field by field, and keep your SIEM current with a scheduled…
 - [Session budgets - Claude Platform Docs](Other/managed-agents-budgets.md) — Cap a session’s spend with a hard dollar budget enforced at public list rates.
 - [Session event stream](Other/managed-agents-how-managed-agents-work.md) — Send events, stream responses, and interrupt or redirect your session mid-execution.
@@ -2207,7 +2208,7 @@
 - [Use WIF with Okta - Claude Platform Docs](Other/manage-claude-wif-providers-okta.md) — Federate Okta service application identities to the Claude API with Workload Identity Federation.
 - [Use WIF with SPIFFE - Claude Platform Docs](Other/manage-claude-wif-providers-spiffe.md) — Authenticate SPIFFE workloads to the Claude API using JWT-SVIDs from SPIRE or any other SPIFFE-conformant issuer.
 - [User management - Claude Platform Docs](Other/manage-claude-user-management.md) — Manage the people in your Claude Enterprise organization with the Admin API: list members and change roles, send and withdraw invites, manage groups, and read…
-- [User profiles for end-customer attribution - Claude Platform Docs](Other/manage-claude-user-profiles.md) — Attribute API requests to the end customers your platform serves, so a safety enforcement action can apply to one profile instead of your whole organization.
+- [User profiles - Claude Platform Docs](Other/manage-claude-user-profiles.md) — User profiles tell Anthropic which of your customers each request is for. Then, a restriction or ban can apply to one of them, not your whole organization.
 - [Using agent memory - Claude Platform Docs](Other/managed-agents-memory.md) — Give your agents persistent memory that survives across sessions using memory stores.
 - [Using the CLI - Claude Platform Docs](Other/cli-sdks-libraries-cli-using.md) — Command structure, output formats, GJSON transforms, request bodies, and debugging for the ant CLI.
 - [Using the Wolfram Alpha LLM API as a Tool with Claude](Other/claude-cookbooks-third-party-wolframalpha-using-llm-api.md) — In this recipe, we\'ll show you how to integrate the Wolfram Alpha LLM

@@ -2,7 +2,7 @@
 title: "Create Workspace Member - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/workspaces/members/add"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-30T06:30:46Z"
+fetched_at: "2026-12-08T06:25:54Z"
 tags: ["api"]
 ---
 
@@ -25,8 +25,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/organizations/workspaces/{workspace_id}/members
-
-Create Workspace Member
 
 ##### Path parameters
 
@@ -150,11 +148,19 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [workspace_member_limit_exceeded](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_member_limit_exceeded)HTTP status 400
+
+
+HTTP status 400error_code: "workspace_member_limit_exceeded"
+
+
 
 The workspace has reached the member limit that Anthropic set for it.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -185,12 +191,12 @@ Response 200
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -202,5 +208,5 @@ Response 200
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"

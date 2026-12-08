@@ -2,8 +2,8 @@
 title: "React to events with a mod - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/events"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-05T06:20:11Z"
-last_modified: "Sat, 05 Dec 2026 04:49:01 GMT"
+fetched_at: "2026-12-08T06:25:16Z"
+last_modified: "Tue, 08 Dec 2026 04:46:16 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -52,7 +52,7 @@ Handle Claude Code events from a mod: observe, rewrite, or answer tool calls, pr
 
 Copy pageCopy page
 
-A hook is an event handler: a function that Claude Code runs when a named event happens. Claude Code fires an event at each point where it’s about to act, such as when it runs a tool, submits a prompt, sends a request to the model, or starts or ends a session. Your hook runs before Claude Code acts, so it can observe the event, rewrite it, or answer it in Claude Code’s place. You register a hook with [`on(eventName, handler)`](plugins-mods-reference.md#the-hook-function). Build your [first mod](plugins-mods-create.md) before you start here. For every event and its exact fields, see the [type declarations](plugins-mods-reference.md#look-up).
+A hook is an event handler, a function that Claude Code runs when a named event happens. Events include tool calls, submitted prompts, model requests, and the start or end of a session. Register a hook with the [`on(eventName, handler)`](plugins-mods-reference.md#the-hook-function) function. Build your [first mod](plugins-mods-create.md) before you start here. For every event and its exact fields, see the [type declarations](plugins-mods-reference.md#look-up).
 
 ## [](#how-a-hook-handles-an-event)How a hook handles an event
 
@@ -430,7 +430,7 @@ Several mods can handle the same event, and any one of them can fail. If your mo
 
 Hooks on the same event form one middleware chain. Each mod’s `next` calls the following mod’s hook, and the last `next` reaches Claude Code’s own behavior. The first mod is outermost: it sees the event before the others and the result after them, and it decides whether the others run at all. A later mod can’t stop an earlier one from seeing an event. Claude Code orders the chain by where each mod comes from:
 
-1.  The built-in guard `sec-default@builtin`, a mod built into Claude Code that `/plugin` lists as `cc-plugin-sec-default`, where [it loads](plugins-mods-admin.md#know-what-happens-by-default), mods your organization lists in [`prependPlugins`](plugins-mods-admin.md#install-your-organizations-mods), and then any other mod that counts as your organization’s and isn’t in `appendPlugins`
+1.  The built-in guard `sec-default@builtin` [when it loads](plugins-mods-admin.md#know-what-happens-by-default), mods your organization lists in the [`prependPlugins`](plugins-mods-admin.md#install-your-organizations-mods) setting, and then any other mod that counts as your organization’s and isn’t in the `appendPlugins` setting
 2.  Mods you install
 3.  Mods your organization lists in `appendPlugins`
 4.  Other mods built into Claude Code

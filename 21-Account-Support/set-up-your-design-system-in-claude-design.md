@@ -2,13 +2,13 @@
 title: "Set up your design system in Claude Design | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design"
 category: "21-Account-Support"
-fetched_at: "2026-12-07T06:24:34Z"
+fetched_at: "2026-12-08T06:26:24Z"
 tags: ["account"]
 ---
 
 # Set up your design system in Claude Design
 
-October 30, 2026
+Updated today
 
 
 A design system captures your colors, typography, components, and layout patterns, so Claude applies them to every new design and deck. Claude extracts them from the assets you provide, like codebases, slide decks, or other design references.
@@ -43,7 +43,7 @@ If your design system already exists as React components, run /design-sync in Cl
 
 ### Bring over a design system from claude.ai/design
 
-1.  Open the "Design" tab at the bottom of the sidebar.
+1.  Open the "Design" tab at the bottom of the sidebar. If you have the new look, open "Design" from **Explore**.
 
 2.  Click "Move team design systems" in the banner.
 
@@ -51,13 +51,13 @@ Each design system becomes an artifact Claude can use in any chat, including in 
 
 ## Manage your design systems
 
-Manage your design systems in Settings \> Capabilities by selecting Manage next to Design systems. If Design systems isn't there, go to Settings \> Design systems. On Enterprise plans, admins can reserve publishing, setting the organization default, and deleting design systems for specific users. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+Manage your design systems in Settings \> Capabilities by selecting Manage next to Design systems. If Design systems isn't there, go to Settings \> Design systems. On Enterprise plans, admins can reserve publishing, setting the organization default, and deleting design systems for specific users. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 
 ## Use a design system with a keyboard
 
-To get into and out of the artifact panel, see **[Use artifacts with a keyboard or screen reader](https://support.claude.com/en/articles/17457950)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how shortcuts are written.
+To get into and out of the artifact panel, see **[Use artifacts with a keyboard or screen reader](../15-Claude-AI-Features/use-artifacts-with-a-keyboard-or-screen-reader-claude-help-center.md)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how shortcuts are written.
 
 A design system opens as a list of sections beside the section you're reading. Return on a section in the list moves into it, Cmd+F6 (Ctrl+F6 on Windows) moves between the list and the section, and Cmd+Z (Ctrl+Z on Windows) undoes a change when you're not in a text box.
 

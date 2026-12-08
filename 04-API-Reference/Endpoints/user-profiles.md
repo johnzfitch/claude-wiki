@@ -2,7 +2,7 @@
 title: "User Profiles - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/user_profiles"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-30T06:30:46Z"
+fetched_at: "2026-12-08T06:25:43Z"
 tags: ["api"]
 ---
 
@@ -604,7 +604,7 @@ error_code: "user_profile_required"
 
 
 
-"user_profile_not_found"⁠HTTP status 400
+HTTP status 400error_code: "user_profile_not_found"
 
 
 
@@ -622,7 +622,7 @@ error_code: "user_profile_not_found"
 
 
 
-"user_profile_required"⁠HTTP status 400
+HTTP status 400error_code: "user_profile_required"
 
 
 
@@ -640,7 +640,7 @@ error_code: "user_profile_required"
 
 
 
-"user_profile_billing_not_authorized"⁠HTTP status 403
+HTTP status 403error_code: "user_profile_billing_not_authorized"
 
 
 
@@ -658,7 +658,7 @@ error_code: "user_profile_billing_not_authorized"
 
 
 
-"user_profile_not_billable"⁠HTTP status 403
+HTTP status 403error_code: "user_profile_not_billable"
 
 
 

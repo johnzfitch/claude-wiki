@@ -2,7 +2,8 @@
 title: "Introducing Agent Skills | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/skills"
 category: "19-Reference"
-fetched_at: "2026-12-07T06:24:47Z"
+fetched_at: "2026-12-08T06:26:53Z"
+last_modified: "Tue, 08 Dec 2026 06:19:30 GMT"
 tags: ["agents", "news-research", "skills"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Terminal guide for new users - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/terminal-guide"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-07T06:24:12Z"
-last_modified: "Sun, 06 Dec 2026 18:41:59 GMT"
+fetched_at: "2026-12-08T06:25:30Z"
+last_modified: "Tue, 08 Dec 2026 04:38:02 GMT"
 tags: ["claude-code"]
 ---
 

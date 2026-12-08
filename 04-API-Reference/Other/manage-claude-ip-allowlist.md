@@ -2,7 +2,7 @@
 title: "IP allowlisting - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/ip-allowlist"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-30T06:31:25Z"
+fetched_at: "2026-12-08T06:25:46Z"
 tags: ["api", "enterprise"]
 ---
 
@@ -19,8 +19,6 @@ Secure your organization by limiting access to specific IP addresses that you tr
 
 
 IP allowlisting protects your organization by only allowing [covered requests](#where-the-allowlist-applies) to come from specific IP ranges. This means that if an API key is leaked, it is much harder for an attacker to use the key. This can prevent data leaks and reduce the likelihood of being charged for abusive use.
-
-An allowlist limits where a key works, but not for how long. You should also set a short [key expiration](manage-claude-authentication.md#key-expiration), or move to [Workload Identity Federation](manage-claude-workload-identity-federation.md) to stop using static keys. This is safer than allowlisting alone.
 
 
 
@@ -40,7 +38,7 @@ An organization admin or owner sets up a list of IP ranges in settings. This lis
 - **The Claude Console:** UI access is restricted.
 - **The following Claude API endpoints:** [Messages](../Endpoints/messages.md), [Message Batches](../Guides/build-with-claude-batch-processing.md), [Token Counting](../Guides/build-with-claude-token-counting.md), [Models](../Endpoints/models-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., [Files](../Guides/build-with-claude-files.md), and [Skills](../Guides/build-with-claude-skills-guide.md), with an API key or a Workload Identity Federation token.
 - **The following Claude Managed Agents endpoints:** [Agents](managed-agents-agent-setup.md), [Sessions](managed-agents-sessions.md), [Environments](managed-agents-environments.md), [Vaults](managed-agents-vaults.md), and [Memory stores](managed-agents-memory.md), with an API key or a Workload Identity Federation token.
-- **The following organization APIs:** The [Admin API](manage-claude-admin-api.md) and the [Compliance API](manage-claude-compliance-api.md), with a [key that covers only this organization](manage-claude-admin-api-keys.md#which-key-do-you-need).
+- **The following organization APIs:** the [Admin API](manage-claude-admin-api.md) and the [Compliance API](manage-claude-compliance-api.md), with a key that covers only this organization.
 
 See also [Limitations](#limitations).
 
@@ -58,7 +56,7 @@ Users outside the list lose access to your organization in:
 
 This includes connectors and artifacts in these apps, except artifacts that a user shared outside the organization. For Claude Science, see [Identity and access in the Claude Science admin controls](https://claude.com/docs/claude-science/admin-controls#identity-and-access).
 
-The allowlist also covers the [Admin API](manage-claude-admin-api.md) and the [Compliance API](manage-claude-compliance-api.md), with a [key that covers only this organization](manage-claude-admin-api-keys.md#which-key-do-you-need).
+The allowlist also covers the [Admin API](manage-claude-admin-api.md) and the [Compliance API](manage-claude-compliance-api.md), with a [key that covers only this organization](manage-claude-enterprise-admin-api-key-scopes.md#which-organizations-a-key-reaches).
 
 See also [Limitations](#limitations).
 
@@ -73,7 +71,12 @@ On the web and in the desktop apps, blocked users see a page titled **Your curre
 ## Limitations
 
 - **Claude Platform:** The allowlist covers requests to the [Claude Managed Agents](managed-agents-overview.md) endpoints, not the agents themselves. It doesn’t apply to any networking in the Claude Managed Agents runtime. The allowlist doesn’t apply to [Claude in Amazon Bedrock](../Guides/build-with-claude-claude-in-amazon-bedrock.md), [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), [Claude Models on Google Cloud](../Guides/build-with-claude-claude-models-on-google-cloud-overview.md), or [Claude in Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md).
-- **Claude Enterprise:** Claude Design, Claude in Slack, and Claude Academy aren’t covered. If Claude is working on a task in a chat when a user is blocked, the task can continue for up to 24 hours. The user can’t open or control that chat from outside the list.
+- **Claude Enterprise:** The allowlist has these limits:
+  - Claude Design, Claude in Slack, and Claude Academy aren’t covered.
+  - If Claude is working on a task in a chat when a user is blocked, the task can continue for up to 24 hours. The user can’t open or control that chat from outside the list.
+  - A blocked user’s cloud scheduled tasks keep starting runs on schedule or on GitHub events, with no time limit. This applies to scheduled tasks in Cowork and in the unified Claude experience, and to [Claude Code cloud scheduled tasks](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md). The user can’t open or change these scheduled tasks in the Claude apps from outside the list.
+  - To stop new runs for one user, remove the user from the organization, or take away any custom roles that give them the scheduled tasks permission. To stop new runs for every member, an owner can turn off the **Scheduled tasks** setting under **Remote sessions** in [claude.ai \> Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities). Scheduled tasks that belong to Claude in Slack can keep running.
+- **Key lifetime:** The allowlist limits where a key works, but not for how long. In a Claude Platform organization, set a short [key expiration](manage-claude-api-keys.md#key-expiration) or move to [Workload Identity Federation](manage-claude-workload-identity-federation.md), which uses short-lived tokens instead of keys. This is safer than allowlisting alone. In a Claude Enterprise organization, an Enterprise Admin API key doesn’t expire.
 
 ## Turn on the allowlist
 
@@ -83,8 +86,8 @@ On the web and in the desktop apps, blocked users see a page titled **Your curre
 
     Go to your organization’s settings page:
 
-    - **Claude Platform:** The [Security](https://platform.claude.com/settings/identity) page in the Claude Console
-    - **Claude Enterprise:** [claude.ai \> Organization settings \> Organization and access](https://claude.ai/admin-settings/organization#ip-allowlist)
+    - **Claude Platform:** the [Security](playground.md) page in the Claude Console
+    - **Claude Enterprise:** the [Organization and access settings](https://claude.ai/admin-settings/organization#ip-allowlist) page in claude.ai (**Organization settings** \> **Organization and access**)
 
     Turn on the **IP allowlist** toggle. Nothing changes until you save.
 
@@ -118,5 +121,5 @@ In a Claude Enterprise organization, admins can’t change the list, so “admin
 
 1.  **Reconnect from a listed network:** Connect to your office network or VPN, and then click **Try again**. If there is no **Try again** button, reload the page.
 2.  **Ask another admin or owner:** An admin or owner on a listed network can add your address.
-3.  **Fix the list from where you are:** If you are an admin or owner and the checkbox under [Keep a way back in](#avoid-locking-yourself-out) is selected, you can still reach the settings page. Open the Claude Console or Claude in a browser and click **Open IP allowlist**, or go to the [Security](https://platform.claude.com/settings/identity) page ([Organization and access](https://claude.ai/admin-settings/organization#ip-allowlist) in claude.ai). Click **Add it** to add your current address, or turn off the allowlist, and then click **Save** and confirm. Access can take up to 15 minutes to return.
+3.  **Fix the list from where you are:** If you are an admin or owner and the checkbox under [Keep a way back in](#avoid-locking-yourself-out) is selected, you can still reach the settings page. Open the Claude Console or Claude in a browser and click **Open IP allowlist**, or go to the [Security](playground.md) page ([Organization and access](https://claude.ai/admin-settings/organization#ip-allowlist) in claude.ai). Click **Add it** to add your current address, or turn off the allowlist, and then click **Save** and confirm. Access can take up to 15 minutes to return.
 4.  **Contact Anthropic:** If no admin or owner can reach the page, ask [Anthropic support](https://support.claude.com) to turn off the allowlist.

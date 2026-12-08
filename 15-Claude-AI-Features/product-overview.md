@@ -2,7 +2,8 @@
 title: "Claude | The AI assistant for work"
 source_url: "https://www.claude.com/product/overview"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-07T06:25:14Z"
+fetched_at: "2026-12-08T06:27:18Z"
+last_modified: "Tue, 08 Dec 2026 06:20:32 GMT"
 tags: ["claude-ai"]
 ---
 
@@ -250,7 +251,7 @@ Learn more
 - [Scheduled tasks](schedule-recurring-tasks-in-claude-cowork.md) — Set up work Claude runs again on a schedule you choose.
 - [Voice](use-voice-mode.md) — Talk to Claude instead of typing.
 - [Finished, editable work](create-and-edit-files-with-claude.md) — Get editable, polished files, ready for your review.
-- [Artifacts](what-are-artifacts-and-how-do-i-use-them.md) — Shareable, on-brand designs, slides, and documents. Edit yourself or tell Claude what to change.
+- [Artifacts](what-are-artifacts-and-how-do-i-use-them-claude-help-center.md) — Shareable, on-brand designs, slides, and documents. Edit yourself or tell Claude what to change.
 - [Interactive visuals](visual-responses-and-interactive-widgets.md) — Build charts, diagrams, and interactive visuals right in the conversation.
 
 ### Access tools
@@ -279,12 +280,12 @@ Learn more
 - [Desktop, web, mobile](https://claude.com/download) — Use Claude on the web, on desktop, or on your phone.
 - [Claude in Chrome](https://claude.com/claude-in-chrome) — Claude lives inside Chrome, ready wherever you browse.
 - [Claude for Microsoft 365](https://claude.com/claude-for-microsoft-365) — Claude lives inside the Microsoft 365 apps you already use.
-- [Claude Tag](product-tag.md) — Work with Claude directly in Slack. Tag Claude and it gets things done. In beta for Team and Enterprise plans.
+- [Claude Tag](product-tag.md) — Work with Claude directly in Slack. Tag Claude and it gets things done. Available on Team and Enterprise plans.
 
 ### Don’t start over
 
 - [Memory](https://claude.com/import-memory) — Remember context from past conversations.
-- [Projects](what-are-projects.md) — Keep context, instructions, and files organized by project.
+- [Projects](https://support.claude.com/en/articles/9517075-what-are-projects) — Keep context, instructions, and files organized by project.
 - [Instructions for Claude](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features) — Set preferences that apply across every conversation.
 
 ## I'm in Marketing and I need to make the Campaign readout.

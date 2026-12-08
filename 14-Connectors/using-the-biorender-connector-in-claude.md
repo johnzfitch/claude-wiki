@@ -2,7 +2,7 @@
 title: "Using the BioRender Connector in Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12614795-using-the-biorender-connector-in-claude"
 category: "14-Connectors"
-fetched_at: "2026-12-05T06:19:50Z"
+fetched_at: "2026-12-08T06:26:27Z"
 tags: ["connectors"]
 ---
 

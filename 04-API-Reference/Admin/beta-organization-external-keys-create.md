@@ -2,7 +2,7 @@
 title: "Create External Key - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/external_keys/create"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-30T06:30:15Z"
+fetched_at: "2026-12-08T06:25:27Z"
 tags: ["api"]
 ---
 
@@ -177,11 +177,19 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [user_profile_not_found](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_found)HTTP status 400
+
+
+HTTP status 400error_code: "user_profile_not_found"
+
+
 
 The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -234,7 +242,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

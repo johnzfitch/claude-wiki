@@ -2,7 +2,7 @@
 title: "Messages - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/messages"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-30T06:30:59Z"
+fetched_at: "2026-12-08T06:26:03Z"
 tags: ["api"]
 ---
 
@@ -5195,7 +5195,7 @@ maxLength512
 
 
 
-Model = "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 19 more or string
+Model = "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string
 
 
 
@@ -7580,7 +7580,7 @@ One of the following:
 
 
 
-"available_tools_limit_exceeded"⁠HTTP status 400
+HTTP status 400error_code: "available_tools_limit_exceeded"
 
 
 
@@ -7598,7 +7598,7 @@ error_code: "available_tools_limit_exceeded"
 
 
 
-"compaction_block_ambiguous"⁠HTTP status 400
+HTTP status 400error_code: "compaction_block_ambiguous"
 
 
 
@@ -7616,7 +7616,7 @@ error_code: "compaction_block_ambiguous"
 
 
 
-"compaction_block_misplaced"⁠HTTP status 400
+HTTP status 400error_code: "compaction_block_misplaced"
 
 
 
@@ -7634,7 +7634,7 @@ error_code: "compaction_block_misplaced"
 
 
 
-"compaction_content_mismatch"⁠HTTP status 400
+HTTP status 400error_code: "compaction_content_mismatch"
 
 
 
@@ -7652,7 +7652,7 @@ error_code: "compaction_content_mismatch"
 
 
 
-"compaction_incomplete_turn"⁠HTTP status 400
+HTTP status 400error_code: "compaction_incomplete_turn"
 
 
 
@@ -7670,7 +7670,7 @@ error_code: "compaction_incomplete_turn"
 
 
 
-"compaction_nothing_to_summarize"⁠HTTP status 400
+HTTP status 400error_code: "compaction_nothing_to_summarize"
 
 
 
@@ -7688,7 +7688,7 @@ error_code: "compaction_nothing_to_summarize"
 
 
 
-"compaction_signature_invalid"⁠HTTP status 400
+HTTP status 400error_code: "compaction_signature_invalid"
 
 
 
@@ -7706,7 +7706,7 @@ error_code: "compaction_signature_invalid"
 
 
 
-"compaction_too_many_tool_references"⁠HTTP status 400
+HTTP status 400error_code: "compaction_too_many_tool_references"
 
 
 
@@ -7724,7 +7724,7 @@ error_code: "compaction_too_many_tool_references"
 
 
 
-"compaction_tool_changes_mismatch"⁠HTTP status 400
+HTTP status 400error_code: "compaction_tool_changes_mismatch"
 
 
 
@@ -7742,7 +7742,7 @@ error_code: "compaction_tool_changes_mismatch"
 
 
 
-"image_dimensions_too_large"⁠HTTP status 400
+HTTP status 400error_code: "image_dimensions_too_large"
 
 
 
@@ -7772,7 +7772,7 @@ The position of every image over the limit, in the order you sent them, nested b
 
 
 
-"thread_already_continued"⁠HTTP status 400
+HTTP status 400error_code: "thread_already_continued"
 
 
 
@@ -7790,7 +7790,7 @@ error_code: "thread_already_continued"
 
 
 
-"thread_continue_in_flight"⁠HTTP status 400
+HTTP status 400error_code: "thread_continue_in_flight"
 
 
 
@@ -7808,7 +7808,7 @@ error_code: "thread_continue_in_flight"
 
 
 
-"thread_fingerprint_mismatch"⁠HTTP status 400
+HTTP status 400error_code: "thread_fingerprint_mismatch"
 
 
 
@@ -7826,7 +7826,7 @@ error_code: "thread_fingerprint_mismatch"
 
 
 
-"thread_unsupported_request"⁠HTTP status 400
+HTTP status 400error_code: "thread_unsupported_request"
 
 
 
@@ -7878,7 +7878,7 @@ One of the following:
 
 
 
-"tool_name_conflict"⁠HTTP status 400
+HTTP status 400error_code: "tool_name_conflict"
 
 
 
@@ -7896,7 +7896,7 @@ error_code: "tool_name_conflict"
 
 
 
-"tool_reference_unresolved"⁠HTTP status 400
+HTTP status 400error_code: "tool_reference_unresolved"
 
 
 
@@ -7914,7 +7914,7 @@ error_code: "tool_reference_unresolved"
 
 
 
-"thread_not_found"⁠HTTP status 404
+HTTP status 404error_code: "thread_not_found"
 
 
 
@@ -7932,7 +7932,7 @@ error_code: "thread_not_found"
 
 
 
-"compaction_unavailable"⁠HTTP status 529
+HTTP status 529error_code: "compaction_unavailable"
 
 
 

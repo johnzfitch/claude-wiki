@@ -2,11 +2,13 @@
 title: "Use skills in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12512180-using-skills-in-claude"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-07T06:24:23Z"
+fetched_at: "2026-12-08T06:26:15Z"
 tags: ["claude-code", "security", "skills"]
 ---
 
 # Use skills in Claude
+
+Updated today
 
 
 Skills extend Claude's capabilities by giving it access to specialized knowledge and workflows. This guide shows you how to enable, discover, and use skills in Claude.
@@ -141,7 +143,7 @@ You can toggle the skill off again at any time, or delete it from your list enti
 
 ### Install a skill from your organization's directory
 
-1.  In Cowork, click **Customize** in the left sidebar, then click the "+" button to open the directory.
+1.  In Cowork, click "Customize" (or "Explore" if you have the new look) in the left sidebar, then click the "+" button to open the directory.
 
 2.  Click the **Skills** tab.
 

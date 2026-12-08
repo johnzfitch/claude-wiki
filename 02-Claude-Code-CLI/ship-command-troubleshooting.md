@@ -2,8 +2,8 @@
 title: "Troubleshoot /ship and /steward - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/ship-command-troubleshooting"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-07T06:24:23Z"
-last_modified: "Sun, 06 Dec 2026 17:41:21 GMT"
+fetched_at: "2026-12-08T06:25:21Z"
+last_modified: "Tue, 08 Dec 2026 04:48:09 GMT"
 tags: ["claude-code"]
 ---
 
@@ -30,6 +30,7 @@ Back to top
 - [A watch stopped](#a-watch-stopped)
   - [A file that the watch relies on changed](#a-file-that-the-watch-relies-on-changed)
 - [Messages during a watch](#messages-during-a-watch)
+  - [Save a git sign-in for a watch](#save-a-git-sign-in-for-a-watch)
 - [Pull request results that you didn’t expect](#pull-request-results-that-you-didn%E2%80%99t-expect)
 - [A custom /ship or /steward command stopped loading](#a-custom-%2Fship-or-%2Fsteward-command-stopped-loading)
   - [Keep a custom /ship or /steward without renaming](#keep-a-custom-%2Fship-or-%2Fsteward-without-renaming)
@@ -168,9 +169,9 @@ Some settings of the session keep a watch from starting:
 | Cause | What to do |
 |:---|:---|
 | The session is in `bypassPermissions` mode | Press `Shift+Tab` to switch to a permission mode other than plan mode |
-| [Remote Control](remote-control.md) is on | Run `/rc`, then select **Disconnect this session** |
+| [Remote Control](remote-control.md) is on, in versions before v2.1.333 | Run `/rc`, then select the **Disconnect this session** option |
 | `this session runs in the background` | Open a new terminal in the checkout that holds the branch, run `claude`, and type `/steward` there |
-| A message about an entry `on your PATH`, such as `entry 2 of 9 on your PATH is empty (a stray colon)` | Take the entry out of `PATH`, or write it as a full path, in your shell’s profile and in any `env` block of your Claude Code settings that sets `PATH`. Quit Claude Code, start it again from a new terminal, then type `/steward` |
+| A message about an entry `on your PATH`, such as `entry 2 of 9 on your PATH is empty (a stray colon)` | Take the entry out of `PATH`, or write it as a full path. Edit `PATH` in your shell’s profile or Windows environment variables, and in any `env` block of your Claude Code settings that sets `PATH`. On native Windows, also remove the line that adds the entry, such as `./node_modules/.bin`, from any [hook](../07-Hooks/hooks.md#persist-environment-variables), `~/.bashrc`, or `~/.bash_profile`. Quit Claude Code, start it again from a new terminal, then type `/steward` |
 | `your PATH has a relative or empty entry` | Before v2.1.331, `/ship` with no pull request number reviews your change, and doesn’t commit, push, or look for a pull request. Take the empty or relative entry out of `PATH`, such as a trailing `:`, or `;` on Windows. Start `claude` again, then run `/ship` |
 | Your `PATH` holds a folder inside the checkout. This happens, for example, when you activate a Python virtual environment that’s in the checkout, or start `claude` through `npx` or a package script | To start a session without that folder, run `deactivate` in your shell if you use a virtual environment, then start `claude` directly |
 
@@ -189,7 +190,7 @@ A watch on a GitHub pull request needs `gh`, `git commit`, and `git push`, and i
 
 In these cases, `/ship` can still review your change:
 
-- You’re on native Windows
+- On native Windows, [Git for Windows](../01-Getting-Started/setup.md#install-on-native-windows) is missing or Claude Code is [older than v2.1.339](../01-Getting-Started/setup.md#update-claude-code)
 - On GitHub, someone else opened the pull request
 - On GitHub, you can’t push to the repository that the pull request goes to, and another person has commented or reviewed. If this happens while a watch is running, the watch ends
 
@@ -200,21 +201,21 @@ A watch is Claude’s ongoing work on your pull request, which starts after `/sh
 | Reason | What happened |
 |:---|:---|
 | `the watch was cancelled`, or `its check-in was cancelled` | You pressed `Esc` or `Ctrl+C` at the prompt or while Claude was working, or stopped the task in `/tasks`. Claude’s messages call its work on the pull request a check-in. An `Esc` that closes the `/tasks` list leaves a watch running |
-| `the watch couldn't go on` | Claude’s reply may give the cause. One cause is that the pull request’s branch is no longer checked out. Check it out in the folder where you started, then start the watch again |
+| `the watch couldn't go on` | Type the command that the line gives. If the watch doesn’t start, Claude says why |
 | `a watch doesn't carry over when a session is resumed` | The process that ran the watch has ended, for example because you closed the terminal. Running `claude --continue` in your shell brings back the conversation without the watch |
 | `you moved to another session` | `/clear`, `/resume`, or `/branch` can do that |
 | `another loop took its place`, or `its check-ins were replaced` | You started a `/loop` |
 | `your new command took over this session` | You ran `/ship` or `/steward` again |
 | `a deny rule now blocks a command that the watch runs`, or `a deny rule now forbids a command that the watch runs` | Type `/permissions` at the Claude Code prompt to see the rule. See [A tool, rule, or hook blocks a watch](#a-tool-rule-or-hook-blocks-a-watch) |
 | `the watch reached its time limit` | About seven days passed |
-| `the watch stalled`, or `no next check-in was set` | A declined permission prompt, an error, or a usage limit can do that |
+| `Claude's last turn` or `the watch had no next check-in set` | Claude didn’t set a next check-in during its last turn. For example, the turn ended in an error, or you declined a permission prompt. If the line says `Fix that first`, fix the error above it. To start the watch again, type the command that the line gives. Before v2.1.339, the line says `the watch stalled`, and before v2.1.331, `no next check-in was set` |
 | `this session is in plan mode` | Press `Shift+Tab` to leave plan mode, then type the command that the line gives |
 | `this session runs in the background` | Open a new terminal in the checkout that holds the branch, run `claude`, and type the command that the line gives |
 | `you asked` | You typed `/ship stop` or `/steward stop` |
 | `a file that gh, git, or /steward relies on changed` | See [A file that the watch relies on changed](#a-file-that-the-watch-relies-on-changed) |
 | `a file that git or /steward relies on changed` | The same message, for a [watch on another host](ship-command.md#watch-a-branch-on-another-host). See [A file that the watch relies on changed](#a-file-that-the-watch-relies-on-changed) |
 
-Where a row gives two wordings, the second is the one from before v2.1.331. `Nothing to stop. This session isn't watching a pull request`, or `No pull request is being watched in this session`, means that you typed `/ship stop` or `/steward stop` and no watch was running. Scroll up for a `Stopped watching` line.
+Where a row gives two wordings, the second is the one from before v2.1.331, unless the row names other versions. `Nothing to stop. This session isn't watching a pull request`, or `No pull request is being watched in this session`, means that you typed `/ship stop` or `/steward stop` and no watch was running. Scroll up for a `Stopped watching` line.
 
 ### [](#a-file-that-the-watch-relies-on-changed)A file that the watch relies on changed
 
@@ -237,6 +238,19 @@ These messages appear in your session during a watch:
 | `gh couldn't say where the pull request's head and base stand` | Claude Code refused one of Claude’s pushes. To see `gh`’s own error, run `gh pr view` in your shell. Before v2.1.331, one cause is a GitHub CLI older than 2.63. Run `gh --version` in your shell to check. Update it, then type `/steward` to start the watch again |
 | `A watch is on`, `The watch's limits still hold`, or `/ship is still starting` or the same for `/steward`, after you press `←` or type `/background` | Claude Code doesn’t move a session to the background while a watch is on. To move it, first take the step that the message names, such as typing `/steward stop`, which ends the watch. Before v2.1.331, the session moves, and [the watch ends](ship-command.md#when-a-watch-can-lead-to-a-merge) |
 | `Claude resuming /loop wakeup` or `/steward --tend` in the session | Claude Code enters them when Claude checks the pull request during a watch. You can keep working as you are |
+| `has stalled` | Claude has stopped checking. If the session stays idle, the watch ends within an hour. If you see `Fix that first` in the message, fix the error above it. To restart the watch, type the command in the message, such as `/steward 41` |
+| `is waiting. Claude's last turn` or `is still waiting on an error` | If the message says that a sign-in or access failed, [look up the error above it](errors.md) and fix that first. To retry now, send Claude a message, which [can lift the watch’s limits for that turn](ship-command.md#when-a-watch-can-lead-to-a-merge). You can also type `/steward` to [restart the watch](ship-command.md#stop-or-restart-a-watch). If you type `/steward` before the error is fixed, the `has stalled` message can appear |
+| `terminal prompts disabled` or `Cannot prompt because user interactivity has been disabled` | Git needed a sign-in for the remote and couldn’t ask you for one. To fix it, [save a git sign-in for a watch](#save-a-git-sign-in-for-a-watch) |
+
+### [](#save-a-git-sign-in-for-a-watch)Save a git sign-in for a watch
+
+If git can’t ask you for a sign-in during a watch, save one that git can use without asking. Open a second terminal in your checkout, then run the shell commands for your message and host:
+
+- **`terminal prompts disabled` on GitHub**: run `gh auth setup-git`, which sets up git to use your `gh` sign-in for all your repositories on GitHub
+- **`terminal prompts disabled` on another host**: run `git config credential.helper` to check for a credential helper. If it prints nothing or `cache`, run `git help credentials` to pick a helper that keeps your sign-in, then run `git config --global credential.helper <helper>`. Git’s `store` helper saves it unencrypted on disk. Then, even if a helper was already set, run `git push --dry-run --no-verify origin HEAD` and sign in when git asks
+- **`Cannot prompt because user interactivity has been disabled`**: git already has a credential helper, so run `git push --dry-run --no-verify origin HEAD` and sign in when git asks
+
+When you set up a helper, [the watch ends](#a-file-that-the-watch-relies-on-changed). If you ran `gh auth setup-git` or set a helper, or the watch has already stopped, type `/steward` at the Claude Code prompt to start the watch again. Repeat any `+botname`. On a host other than GitHub, add any base that you named, as in `/steward origin/main`.
 
 ## [](#pull-request-results-that-you-didn’t-expect)Pull request results that you didn’t expect
 
@@ -256,7 +270,7 @@ These messages are about a custom skill or command. Its name is one that the bui
 
 | Message | What to do |
 |:---|:---|
-| `Not loaded: a custom /ship` or `Not loaded: custom /ship, /steward` | Rename it, then restart Claude Code |
+| `Not loaded: your /ship`, `Not loaded: a custom /ship`, or `Not loaded: custom /ship, /steward` | Rename the custom skill or command, then restart Claude Code |
 | `Nothing started. A custom /ship isn't loaded`, or the same for `/steward` | To run the built-in command, type the same line again. To run the custom one, rename it, then restart Claude Code |
 
 Leave a repository’s `.claude/skills/steward/SKILL.md` as it is, because PR Steward and the watch read it as instructions. Neither message counts that file, so one that names `/steward` is about another skill or command.

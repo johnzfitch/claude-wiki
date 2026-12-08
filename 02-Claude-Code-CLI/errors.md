@@ -2,8 +2,8 @@
 title: "Error reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/errors"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-07T06:24:20Z"
-last_modified: "Sun, 06 Dec 2026 17:09:03 GMT"
+fetched_at: "2026-12-08T06:25:12Z"
+last_modified: "Tue, 08 Dec 2026 04:39:54 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -879,7 +879,7 @@ The following table lists error messages and the section or step for each.
 | `Plan not copied: The new session starts without a plan file.`, in VS Code | If you need the plan, ask Claude to write it again in the new session. |
 | `Cloud sessions are unavailable while CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC is set`, in VS Code | Open your cloud sessions at [claude.ai/code](https://claude.ai/code). |
 | `A message is still queued` / `A /clear is still queued`, when you rewind code in VS Code | Stop Claude, then follow the rest of the message. |
-| `Couldn’t load the diff view or code colors`, in VS Code | Click a diff to try again, or reload the window. |
+| `Diffs didn’t load` / `Couldn’t load the diff view or code colors`, in VS Code | Click a diff to try again, or reload the window. |
 | `Settings file is empty, and another program may still be writing it: <path>`, in VS Code | Try again in a minute. If the message repeats, put `{}` in the file. |
 | `Session was interrupted`, in an SSH session in the Desktop app | [SSH session stops or fails to start](../16-Mobile-Desktop/desktop.md#ssh-session-stops-or-fails-to-start) |
 | `Claude Code on <host> stopped when its sign-in expired`, in an SSH session in the Desktop app | [SSH session stops or fails to start](../16-Mobile-Desktop/desktop.md#ssh-session-stops-or-fails-to-start) |
@@ -1153,9 +1153,9 @@ In four cases, Claude Code handles the failure without showing this notice right
 
 **What to do:**
 
-- In an interactive session, read the response that remains on screen: Claude Code keeps every block Claude completed before the error, but discards an interrupted final block when the turn ends, so the final sentences or tool calls may be missing. Reply with `continue` to have Claude pick up from its last completed block.
+- In an interactive session, reply with `continue`.
 - In [non-interactive mode](headless.md) (`-p`):
-  - With the default text output, Claude Code prints the last completed block of text it still holds from earlier in the turn, followed by this message. When it holds none, Claude Code prints this message alone, for example because Claude Code compacted the conversation mid-turn and cleared that text. Before v2.1.219, Claude Code printed only this message in `-p` text output and dropped the response it had already produced.
+  - With the default text output, Claude Code prints the last block of text it still holds from earlier in the turn, followed by this message. When it holds none, Claude Code prints this message alone, for example because Claude Code compacted the conversation mid-turn and cleared that text. Before v2.1.219, Claude Code printed only this message in `-p` text output and dropped the response it had already produced.
   - With `--output-format json` or `stream-json`, Claude Code reports this message in the `result` field.
   - To continue the turn once the connection is stable, resume the session and send `continue` as described in [Continue conversations](headless.md#continue-conversations).
 
@@ -1246,8 +1246,7 @@ Some denials don’t count toward the ten, including [a denial from a hook or mo
 - If the denial names `(the conversation is too long for the check)`, run `/compact` at the Claude Code prompt to shorten the conversation. Until the conversation is shorter, sending another message gets the same denial. If you turned [auto-compact](settings-reference.md#autocompactenabled) off, turn it back on so Claude Code compacts on its own next time.
 - Send another message to have Claude try again. The count of responses starts over.
 - If the stop repeats and your requests go through an [LLM gateway or proxy](../13-Enterprise-Admin/llm-gateway.md), check whether it cuts streaming responses short or rewrites them. [Server-side classifier review](permission-modes.md#server-side-classifier-review) says which gateway behavior causes denials, and the [gateway compatibility guide](../13-Enterprise-Admin/llm-gateway-protocol.md#feature-pass-through) lists what to pass through unchanged.
-- Set `CLAUDE_CODE_AUTO_MODE_SERVER=0` before you start Claude Code to use its own classifier requests instead. Before v2.1.281, Claude Code didn’t read the variable on a direct connection to the Anthropic API.
-- To approve the actions yourself instead, [switch out of auto mode](permission-modes.md#switch-permission-modes)
+- To approve the actions yourself instead, [switch out of auto mode](permission-modes.md#switch-permission-modes). For `-p` runs, see [Auto-approve tools](headless.md#auto-approve-tools).
 
 Before v2.1.280, Claude Code denied each action from a response without a verdict immediately and never stopped the turn. Before v2.1.302, on a direct connection to the Anthropic API, Claude Code didn’t compact a conversation that had grown too long for the server’s check.
 
@@ -1454,7 +1453,7 @@ The server rejected a spend limit change you made from the prompt that appears w
 Could not update your spend limit: <reason from the server>
 ```
 
-When the server explains the rejection, the message ends with that reason, and retrying the same value fails again. When the failure has no server-provided reason, such as a dropped connection, the message reads `Could not update your spend limit. Press Enter to retry.` and retrying can succeed. Before v2.1.216, Claude Code showed the generic form for every failure. If you remove the limit, the generic form starts `Could not remove your spend limit` on v2.1.327 or later. **What to do:**
+If a failure such as a dropped connection comes with no reason from the server, you see a generic `Could not update your spend limit` message. Before v2.1.216, Claude Code showed the generic form for every failure. If you remove the limit, the generic form starts `Could not remove your spend limit` on v2.1.327 or later. **What to do:**
 
 - If the message includes a reason, choose a limit that satisfies it, such as a lower amount
 - If the message shows only the generic form, retry; the failure may be transient
@@ -5367,7 +5366,7 @@ You attached to a session that you [moved to the background](../09-Agents-Patter
 This session has no saved transcript — it was stopped before its first response finished. If it was backgrounded from another conversation, that one is still intact; `claude respawn <id>` starts this one fresh.
 ```
 
-Opening the same session’s row in [agent view](../09-Agents-Patterns/agent-view.md) shows `Press Enter again to restart this session fresh` below the list instead, and a second `Enter` on the row restarts the session with an empty conversation. **What to do:**
+**What to do:**
 
 - To start the stopped session fresh, run `claude respawn <id>` with the ID from the message, or press `Enter` twice on its row in agent view
 - If the session did finish a response and you still see this refusal on a version before v2.1.214, an unreadable folder in `~/.claude/projects` could make the transcript scan miss the saved conversation; update to v2.1.214 or later, which tolerates unreadable folders during the scan

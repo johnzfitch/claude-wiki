@@ -2,7 +2,7 @@
 title: "Semgrep Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/semgrep"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-07T06:25:07Z"
+fetched_at: "2026-12-08T06:27:09Z"
 tags: ["api", "bedrock", "case-studies", "enterprise", "mcp", "security"]
 ---
 

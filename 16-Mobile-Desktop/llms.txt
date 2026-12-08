@@ -154,7 +154,7 @@ Claude Desktop for Windows requires the **[Virtual Machine Platform](https://sup
 
 The feature takes effect after the machine restarts. The `-NoRestart` flag suppresses the automatic restart for silent deployment, so schedule one through your management tool.
 
-**Note:** You can run your endpoint detection and response (EDR) sensor in Cowork in beta. Learn more about **[running your EDR sensor in Claude Cowork](https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork)**.
+**Note:** You can run your endpoint detection and response (EDR) sensor in Cowork in beta. Learn more about **[running your EDR sensor in Claude Cowork](../15-Claude-AI-Features/run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork.md)**.
 
 ## Download
 
@@ -3598,7 +3598,7 @@ For what Cowork shows without nested virtualization, see [Deploy Claude Desktop 
 
 ## [](#coming-from-the-cli)Coming from the CLI?
 
-If you already use the Claude Code CLI, Desktop runs the same underlying engine with a graphical interface. You can run both simultaneously on the same machine, even on the same project. Each keeps its own session list, and you can bring a CLI session into Desktop. They share configuration and project memory via CLAUDE.md files. To move a CLI session into Desktop, run `/desktop` in the terminal. Claude Code saves your session, opens it in the desktop app, and exits. The `/desktop` command works on macOS, Windows, and [Linux](desktop-linux.md) outside WSL when you sign in with a Claude subscription, with these limits:
+If you already use the Claude Code CLI, Desktop runs the same underlying engine with a graphical interface. You can run both simultaneously on the same machine, even on the same project. Each keeps its own session list, and you can bring a CLI session into Desktop. The CLI and Desktop share configuration and project memory via CLAUDE.md files. By default, your [auto memory](../02-Claude-Code-CLI/memory.md#storage-location) notes are also available in both when you work in the same repository or folder on your computer. On Windows, notes from a [WSL](desktop-wsl.md) session stay separate from notes saved outside WSL. To move a CLI session into Desktop, run `/desktop` in the terminal. Claude Code saves your session, opens it in the desktop app, and exits. The `/desktop` command works on macOS, Windows, and [Linux](desktop-linux.md) outside WSL when you sign in with a Claude subscription, with these limits:
 
 - **ARM64 Windows**: requires Claude Code v2.1.334 or later.
 - **Linux**: requires Claude Code v2.1.335 or later and a graphical desktop. On Linux, the command isn’t available in Docker, over SSH, or in a [background session](../09-Agents-Patterns/agent-view.md).
@@ -4260,7 +4260,7 @@ We currently support Android 8.0 Oreo and above.
 
 To uninstall the Claude app from your Android device, hold down on the app from your screen until you see the menu options. Click on "App Info." From the next series of options, select "Uninstall."
 
-Note that if you have an active paid subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription, follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription on Claude for Android](../17-Billing-Plans/cancel-your-pro-or-max-subscription.md#h_916bc20742)**.
+Note that if you have an active paid subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription, follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription on Claude for Android](https://support.claude.com/en/articles/8325617-cancel-your-pro-or-max-subscription#h_916bc20742)**.
 
 ---
 
@@ -4270,6 +4270,8 @@ Source: https://support.claude.com/en/articles/10065433-installing-claude-deskto
 Path: 16-Mobile-Desktop/installing-claude-desktop.md
 
 # Install Claude Desktop
+
+Updated today
 
 
 The Claude desktop apps bring Claude's capabilities directly to your computer, allowing for seamless integration with your workflow.
@@ -4424,6 +4426,8 @@ Claude Cowork is available for all paid plans (Pro, Max, Ultra, Team, Enterprise
 
 Users on paid Claude plans can access Cowork in Claude Desktop. Cowork brings Claude Code's agentic capabilities to a visual interface, allowing you to hand off complex, multi-step tasks without using a terminal.
 
+**Note:** If your message box doesn’t show "Chat" and "Cowork" options, you have the new Claude experience. What Cowork does is available from any conversation, and tasks run in the cloud. Tasks that use files or apps on your computer need Claude Desktop open. Learn more in **[Claude Cowork and chat are one Claude](../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)**.
+
 With Cowork, Claude can:
 
 - Access your local files directly without manual uploads.
@@ -4434,25 +4438,27 @@ With Cowork, Claude can:
 
 - Deliver professional outputs like spreadsheets with working formulas and formatted presentations.
 
-Cowork runs code in an isolated virtual machine on your computer. File reads and writes are limited to folders you connect, and network access follows your egress settings.
+When Cowork runs code on your computer, it uses an isolated virtual machine. File reads and writes are limited to folders you connect, and network access follows your egress settings.
 
 To learn more, see **[Get started with Cowork](../15-Claude-AI-Features/get-started-with-cowork.md)**.
 
-**Setup requirements for Claude Cowork on Linux**
+**Setup requirements for Claude Cowork and Unified Claude on Linux**
 
-Cowork on Linux has its own setup requirements. Cowork runs your tasks in a virtual machine on your computer. Before it can start, your machine needs:
-
-- **Hardware virtualization (KVM).** Most computers support this, but it's sometimes turned off in firmware. If Cowork says virtualization isn't available, enable it in your BIOS or UEFI settings and restart.
-
-- **Permission to use virtualization.** Add yourself to the KVM group, then log out and back in: `sudo usermod -aG kvm $USER`
-
-- **QEMU and supporting packages.** Installing Claude with `apt install` pulls these in automatically.
-
-  - If you installed the .deb file directly on x64, run `sudo apt install qemu-system-x86 ovmf virtiofsd`
-
-  - On arm64, run `qemu-system-arm qemu-efi-aarch64 virtiofsd` instead.
+Cowork and Unified Claude on Linux has its own setup requirements. Before it can start, your machine needs:
 
 - **About 25 GB of free disk space for the workspace image, and at least 8 GB of RAM.** The workspace uses 4 GB while it's running.
+
+- **Virtualization (optional)**. With unified Claude, tasks run in the cloud, so virtualization isn't mandatory. It's only needed for Claude to run commands on your computer. To understand what runs on the local virtual machine, see this Trust Center article: **[Claude Cowork desktop security architecture overview](https://trust.anthropic.com/resources?s=2a7bbzo1lyymvdt551q7kl&name=claude-cowork-desktop-security-architecture-overview)**.
+
+  - **Hardware virtualization (KVM).** Most computers support this, but it's sometimes turned off in firmware. If Cowork says virtualization isn't available, enable it in your BIOS or UEFI settings and restart.
+
+  - **Permission to use virtualization.** Add yourself to the KVM group, then log out and back in: `sudo usermod -aG kvm $USER`
+
+  - **QEMU and supporting packages.** Installing Claude with apt install pulls these in automatically.
+
+    - If you installed the .deb file directly on x64, run `sudo apt install qemu-system-x86 ovmf virtiofsd`
+
+    - On arm64, run `qemu-system-arm qemu-efi-aarch64 virtiofsd` instead
 
 ---
 
@@ -4852,7 +4858,7 @@ A task in Claude, on the web or the desktop app, can also work in your own Chrom
 
 
 
-Some pages carry hidden text meant to mislead an AI, and safety checks reduce that risk without removing it. Start with sites you trust, and handle anything sensitive yourself, like bank accounts or health records. See [Use Claude in Chrome safely(opens in new tab)](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely) and [Use the built-in browser(opens in new tab)](../15-Claude-AI-Features/use-the-built-in-browser-in-claude-cowork-claude-help-center.md).
+Some pages carry hidden text meant to mislead an AI, and safety checks reduce that risk without removing it. Start with sites you trust, and handle anything sensitive yourself, like bank accounts or health records. See [Use Claude in Chrome safely(opens in new tab)](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely) and [Use the built-in browser(opens in new tab)](https://support.claude.com/en/articles/16607400).
 
 ### Your screen, through computer use[](#your-screen-through-computer-use-beta)
 
@@ -5092,10 +5098,12 @@ You can now quickly access the "Analyze Photo with Claude" control without needi
 
 ## Use Claude Cowork on web, desktop, and mobile | Claude Help Center
 
-Source: https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile
-Path: 16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md
+Source: https://support.claude.com/en/articles/15520349
+Path: 16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile-claude-help-center.md
 
 # Use Claude Cowork on web, desktop, and mobile
+
+Updated today
 
 
 Claude Cowork is available on desktop, web, mobile, and in the Claude in Chrome side panel. Your sessions and files live with your Claude account and go where you go, on any device. This article explains how to start a Cowork session and what's available on each surface.
@@ -5110,7 +5118,7 @@ Claude Cowork is available on paid plans (Pro, Max, Ultra, Team, and Enterprise)
 
 - **Claude in Chrome side panel:** All paid plans. On Enterprise plans, an owner needs to enable Claude in Chrome and Cowork in the cloud. See **[Claude in Chrome admin controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls.md#h_bdb63199e1)**.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
 ------------------------------------------------------------------------
 
@@ -5190,9 +5198,9 @@ A few notes on the table:
 
 - \*Local file access, local connectors, browser use, and computer use from web and mobile work through the Claude Desktop app. A cloud session can read and write files in folders you've connected on your computer only while the desktop app is open on that computer. If the app is closed, the session keeps running but can't reach your local files.
 
-- Projects are available on every surface. From a project you can start a chat or a Cowork session, and Claude uses the project's knowledge as context. Projects tied to a local folder support Cowork sessions on desktop only, and Cowork won't change a project's contents, so add anything you want to keep to the project yourself. For more information, see **[Organize your tasks with projects in Claude Cowork](https://support.claude.com/en/articles/14116274)** and **[Use live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
+- Projects are available on every surface. From a project you can start a chat or a Cowork session, and Claude uses the project's knowledge as context. Projects tied to a local folder support Cowork sessions on desktop only, and Cowork won't change a project's contents, so add anything you want to keep to the project yourself. For more information, see **[Organize your tasks with projects in Claude Cowork](https://support.claude.com/en/articles/14116274)** and **[Use live artifacts in Claude Cowork](../15-Claude-AI-Features/use-live-artifacts-in-claude-cowork-claude-help-center.md)**.
 
-- Artifacts created on or after August 19, 2026 are available on the desktop app and web. Live artifacts created before that date are available on the desktop app only. For more information, see **[Use artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
+- Artifacts created on or after August 19, 2026 are available on the desktop app and web. Live artifacts created before that date are available on the desktop app only. For more information, see **[Use artifacts in Claude Cowork](../15-Claude-AI-Features/use-live-artifacts-in-claude-cowork-claude-help-center.md)**.
 
 - Local connectors and plugins that include local MCP servers work through the desktop app only.
 
@@ -5208,7 +5216,7 @@ Some capabilities reach things on your computer, so they need the Claude Desktop
 
 - **Local connectors.** This includes plugins using those connectors.
 
-- **Browser use.** On desktop, Claude uses a browser built into the Claude Desktop app by default, or your own Chrome browser through Claude in Chrome if that's your preferred browser. When the desktop app is online, the built-in browser is also available in Cowork on web or mobile. A session started on desktop can be steered from web or mobile while the desktop app stays open. In the Chrome side panel, Claude can read the tab you're on without the desktop app. Claude driving a browser as part of a task still needs the desktop app open. Learn more in **[Use the built-in browser in Claude Cowork](../15-Claude-AI-Features/use-the-built-in-browser-in-claude-cowork-claude-help-center.md)**.
+- **Browser use.** On desktop, Claude uses a browser built into the Claude Desktop app by default, or your own Chrome browser through Claude in Chrome if that's your preferred browser. When the desktop app is online, the built-in browser is also available in Cowork on web or mobile. A session started on desktop can be steered from web or mobile while the desktop app stays open. In the Chrome side panel, Claude can read the tab you're on without the desktop app. Claude driving a browser as part of a task still needs the desktop app open. Learn more in **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)**.
 
 - **Computer use.** Claude clicks, types, and navigates your screen directly.
 
@@ -5752,7 +5760,7 @@ Claude can help you:
 
 - **Read and analyze your health data** to help you understand fitness patterns, track progress toward goals, and visualize trends with native charts (Pro, Max, and Ultra plans only).
 
-**Note:** On Apple Watch, Claude can read your location, calendar, and reminders but can't create or change them. Learn more about **[Claude for Apple Watch](../15-Claude-AI-Features/use-claude-for-apple-watch-claude-help-center.md)**.
+**Note:** On Apple Watch, Claude can read your location, calendar, and reminders but can't create or change them. Learn more about **[Claude for Apple Watch](https://support.claude.com/en/articles/18637277)**.
 
 ### Limitations
 
@@ -6086,7 +6094,7 @@ To change your dictation language on Claude for iOS or Android:
 
 By default, after converting your speech input to text, we delete your audio recording. Your prompt is saved as text in your chat history.
 
-On Free, Pro, Max, and Ultra plans, you can choose to share your dictation recordings to help us improve dictation and voice mode. Learn more in **[Share your voice recordings with Anthropic](../15-Claude-AI-Features/share-your-voice-recordings-with-anthropic-claude-help-center.md)**.
+On Free, Pro, Max, and Ultra plans, you can choose to share your dictation recordings to help us improve dictation and voice mode. Learn more in **[Share your voice recordings with Anthropic](https://support.claude.com/en/articles/17644704)**.
 
 Learn more about our privacy practices by visiting our **[Privacy Policy](https://www.anthropic.com/legal/privacy)** and **[Privacy Center](https://privacy.anthropic.com/en/)**.
 

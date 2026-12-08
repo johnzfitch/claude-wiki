@@ -2,7 +2,7 @@
 title: "League Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/league"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-07T06:25:00Z"
+fetched_at: "2026-12-08T06:27:01Z"
 tags: ["case-studies", "evaluation"]
 ---
 

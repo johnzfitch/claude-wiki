@@ -2,7 +2,7 @@
 title: "Claude Code Wrap-Up Allowance | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17040437"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-07T06:24:45Z"
+fetched_at: "2026-12-08T06:26:20Z"
 tags: ["claude-code"]
 ---
 

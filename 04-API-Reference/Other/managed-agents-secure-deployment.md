@@ -2,7 +2,7 @@
 title: "Secure your Managed Agents deployment - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/secure-deployment"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-30T06:31:04Z"
+fetched_at: "2026-12-08T06:26:09Z"
 tags: ["agents", "api", "search", "security"]
 ---
 
@@ -27,6 +27,7 @@ Beta
 
 [Cloud platforms](managed-agents-overview.md#feature-availability)  
 - Claude API
+- Amazon Bedrock
 - Claude Platform on AWS
 - Claude Models on Google CloudAnthropic managed
 
@@ -50,7 +51,7 @@ This guide lists the settings that limit what an agent on Claude Managed Agents 
 | [Give the agent the smallest tool set](#give-the-agent-the-smallest-tool-set) | `default_config.enabled` on the agent toolset | `false`, then enable the tools the agent needs |
 | [Keep untrusted input away from powerful tools](#keep-untrusted-input-away-from-powerful-tools) | Which tools and credentials an agent holds when it reads untrusted input | No agent that reads untrusted input has a tool on `always_allow` that writes files, runs commands, or changes records |
 | [Set limits and a way to stop](#set-limits-and-a-way-to-stop) | `budget` on each session and deployment | A cap sized to what you expect a run to cost |
-| [Limit where your Claude API keys work](#limit-where-your-claude-api-keys-work) | Your organization’s IP allowlist, which limits where your requests can come from | Optional, if your requests come from fixed public IP addresses that you control. Add every network first, because one you leave off loses access to covered endpoints and the Claude Console |
+| [Limit the IP addresses your requests can come from](#limit-the-ip-addresses-your-requests-can-come-from) | Your organization’s IP allowlist, which an organization admin sets up | Optional. Consider it if you use the [first-party Claude API](../Endpoints/overview.md#claude-api-vs-cloud-platforms) and your organization’s requests come from fixed public IP addresses that you control. Addresses you miss can be locked out |
 | [Optionally have an offline reviewer read every transcript](managed-agents-secure-deployment-monitoring.md#optionally-have-an-offline-reviewer-read-every-transcript) | An offline review job you run that reads each session’s events | Optional. A review of each session that went idle or terminated, on a schedule |
 | [Monitor sessions and review retention](managed-agents-secure-deployment-monitoring.md#monitor-sessions-and-review-retention) | Webhooks and session deletion | An alert when a session goes idle, reaches its budget, or terminates, and a check of why it went idle. Store the events you want to keep in your own logs, and delete sessions you no longer need |
 
@@ -60,15 +61,13 @@ If you use Claude Models on Google Cloud (Anthropic managed), read [Access throu
 
 The [Claude API skill](../Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md) that ships with Claude Code has a `managed-agents-secure` command that checks an agent, its environments, and its vaults against this guide:
 
-Claude Code
-
 Let Claude Code check your agent against this guide
 
-Run in
+/claude-api managed-agents-secure
 
-`❯``/claude-api`` managed-agents-secure`
+claude.ai/codeWeb
 
-
+
 
 This shortened excerpt shows the command run against a test agent whose `bash` tool runs without approval:
 
@@ -234,7 +233,7 @@ Set `allowed_domains` on `web_fetch` to the sites the agent needs. Any URL the a
 
 A `blocked_domains` list blocks the hosts you list and their subdomains, and no other host. The same content can still reach the agent from web archives, caches, mirrors, or related domains you did not list. Do not rely on `blocked_domains` for security. Use `allowed_domains` and name the hosts you trust.
 
-An administrator can turn off web search or web fetch, or restrict their domains, on the [**Capabilities**](playground.md) page of the Claude Console. These settings also apply in a session. With a tool turned off, its calls return an error result to the agent, and the session continues. With domain restrictions set, a search result or a fetched URL must pass both the organization’s restrictions and the tool’s own domain lists. See [Restrict web search and web fetch domains](managed-agents-tools-web-restrictions.md).
+An administrator can turn off web search or web fetch, or restrict their domains, on the [**Capabilities**](settings-capabilities.md) page of the Claude Console. These settings also apply in a session. With a tool turned off, its calls return an error result to the agent, and the session continues. With domain restrictions set, a search result or a fetched URL must pass both the organization’s restrictions and the tool’s own domain lists. See [Restrict web search and web fetch domains](managed-agents-tools-web-restrictions.md).
 
 In a `limited` environment, the `allowed_hosts` list from [Limit the network](#limit-the-network) also limits the web tools. An `unrestricted` environment or a self-hosted sandbox does not limit the web tools.
 
@@ -470,11 +469,16 @@ A budget caps spending, but it does not limit what the agent does before the cap
 
 See [Session budgets](managed-agents-budgets.md), [Session operations](managed-agents-session-operations.md#archiving-a-session), and [Scheduled deployments](managed-agents-scheduled-deployments.md#managing-deployment-lifecycle).
 
-## Limit where your Claude API keys work
+## Limit the IP addresses your requests can come from
 
-If your requests come from fixed public IP addresses that you control, an organization admin can turn on [IP allowlisting](manage-claude-ip-allowlist.md), which is in beta. [Covered endpoints](manage-claude-ip-allowlist.md#where-the-allowlist-applies), including those for agents, sessions, and vaults, then reject API key and Workload Identity Federation requests from unlisted addresses. This makes a leaked key much harder to use.
+Consider [IP allowlisting](manage-claude-ip-allowlist.md), which is in beta, if your organization’s requests come from fixed public IP addresses that you control. With it on, [covered endpoints](manage-claude-ip-allowlist.md#where-the-allowlist-applies), including those for agents, sessions, and vaults, reject requests from unlisted addresses. On the covered Managed Agents endpoints, that includes requests with an API key or with an access token from [Workload Identity Federation](manage-claude-workload-identity-federation.md). This makes a leaked key or token much harder to use on those endpoints.
 
-The allowlist covers your entire organization and the Claude Console, so the admin must first [add every network your organization uses](manage-claude-ip-allowlist.md#avoid-locking-yourself-out). These are easy to miss:
+The allowlist applies to your entire organization, so an address left off the list loses access to the covered endpoints and the Claude Console. To [avoid a lockout](manage-claude-ip-allowlist.md#avoid-locking-yourself-out), follow these steps:
+
+1.  Collect the public IPv4 and IPv6 addresses or ranges that traffic leaves from, for every network your organization uses. Home and mobile addresses can change without notice.
+2.  Have an organization admin [add all of them before saving the allowlist](manage-claude-ip-allowlist.md#turn-on-the-allowlist).
+
+In step 1, these addresses are easy to miss:
 
 | Add the addresses of | If they are left out |
 |----|----|
@@ -486,7 +490,7 @@ Keep these points in mind:
 
 - **Agents:** The allowlist covers your requests, not the agents themselves. A session in a cloud environment has no address to add, even when a scheduled deployment starts it. You still need to [limit the network](#limit-the-network).
 - **Keys in a sandbox:** Do not rely on the allowlist to contain an agent that holds a Claude API key or Claude API access token. [Keep both away from the agent](#keep-credentials-in-vaults), even in a vault.
-- **Platforms:** IP allowlisting is not available on Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS.
+- **Platforms:** For Managed Agents, IP allowlisting works only on the [first-party Claude API](../Endpoints/overview.md#claude-api-vs-cloud-platforms).
 
 See [IP allowlisting limitations](manage-claude-ip-allowlist.md#limitations).
 

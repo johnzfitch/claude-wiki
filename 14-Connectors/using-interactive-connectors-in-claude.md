@@ -2,11 +2,13 @@
 title: "Use interactive connectors in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13454812-using-interactive-connectors-in-claude"
 category: "14-Connectors"
-fetched_at: "2026-12-07T06:24:30Z"
+fetched_at: "2026-12-08T06:26:32Z"
 tags: ["connectors", "enterprise", "mcp", "security"]
 ---
 
 # Use interactive connectors in Claude
+
+Updated today
 
 
 Interactive connectors are available for all users on Claude, Cowork, Claude Desktop, and Claude for iOS/Android. The side panel, full-site views, and opening or pinning interactive connectors from Claude’s navigation are rolling out on the web and in Claude Desktop to accounts with the new Claude experience. They aren’t available on Claude Mobile yet.
@@ -55,7 +57,7 @@ If you need to ask Claude to modify something, refine a result, or navigate to a
 
 ## Open and pin interactive connectors
 
-You can open a supported interactive connector from Claude’s navigation without asking Claude first, and pin it to your sidebar. When an interactive connector is open full page, ask Claude about it in the box at the bottom, or work in it yourself.
+You can open a supported interactive connector from Claude’s navigation without asking Claude first, and pin it to your sidebar. If you have the new look, hover over "Library," click "+," and select "Pin to sidebar." Some Free accounts don't have the "+," and health and banking apps can't be pinned yet. When an interactive connector is open full page, ask Claude about it in the box at the bottom, or work in it yourself.
 
 **Note:** Pins are saved per browser, so a pin you add on the web doesn’t appear in Claude Desktop.
 

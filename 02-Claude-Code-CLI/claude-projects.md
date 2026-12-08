@@ -2,8 +2,8 @@
 title: "Let Claude coordinate ongoing work with Projects - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-projects"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-04T06:20:37Z"
-last_modified: "Fri, 04 Dec 2026 04:41:01 GMT"
+fetched_at: "2026-12-08T06:25:24Z"
+last_modified: "Tue, 08 Dec 2026 04:37:47 GMT"
 tags: ["claude-code"]
 ---
 
@@ -581,14 +581,14 @@ Several Claude Code features let more than one session work at the same time, so
 - **Remote Control**: [Remote Control](remote-control.md) connects claude.ai to a Claude Code session running on your machine. A project [uses it to run a thread on your computer](#run-a-thread-on-your-own-computer).
 - **Local sessions and agent view**: a session you start yourself in your terminal, IDE, or the desktop app’s local environment stays outside your projects, though you can [bring its work into one](#start-from-an-existing-cloud-session). [Agent view](../09-Agents-Patterns/agent-view.md) is a screen for tracking several local sessions side by side, and you still start each one and give it its task yourself.
 - **Worktrees**: a [worktree](worktrees.md) gives each local session its own working copy of a repository. Cloud threads don’t need them: each clones its repositories into its own cloud sandbox and works on its own branch.
-- **Agent teams**: an [agent team](../09-Agents-Patterns/agent-teams.md) is one session that starts teammate sessions for a single task, on your machine or inside a cloud session, and ends with that task.
+- **Agent teams**: an [agent team](../09-Agents-Patterns/agent-teams.md) is one terminal session that starts teammate sessions for a single task.
 - **Subagents**: a [subagent](../09-Agents-Patterns/sub-agents.md) runs inside one session, does a side task in its own context window, and returns a summary to that session. A project’s threads are whole sessions that Claude starts and that report back to the project conversation, and a thread can still use subagents for its own side tasks.
 
 [Run agents in parallel](../09-Agents-Patterns/agents.md) compares these options side by side.
 
 ### [](#classic-projects)Classic projects
 
-A classic project is the earlier kind of project in claude.ai chat and Cowork. It groups conversations and reference files, without threads or a [Project coordinator](#how-a-project-is-organized). To use or upgrade one, see [What are projects?](../15-Claude-AI-Features/what-are-projects.md). If you’re an Owner, see [Members keep classic projects](#members-keep-classic-projects).
+A classic project is the earlier kind of project in claude.ai chat and Cowork. It groups conversations and reference files, without threads or a [Project coordinator](#how-a-project-is-organized). To use or upgrade one, see [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects). If you’re an Owner, see [Members keep classic projects](#members-keep-classic-projects).
 
 ## [](#limitations)Limitations
 

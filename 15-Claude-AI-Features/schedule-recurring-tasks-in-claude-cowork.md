@@ -2,11 +2,13 @@
 title: "Schedule recurring tasks in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-07T06:24:31Z"
+fetched_at: "2026-12-08T06:26:33Z"
 tags: ["claude-ai"]
 ---
 
 # Schedule recurring tasks in Claude Cowork
+
+Updated today
 
 
 Scheduled tasks allow you to delegate work to Claude Cowork by creating tasks that run automatically on a recurring basis, or on demand. Instead of starting each task from scratch, you describe it once and Claude handles it on your schedule—delivering finished outputs like reports, briefings, and summaries every time.
@@ -17,7 +19,7 @@ Scheduled tasks are available on all paid plans (Pro, Max, Ultra, Team, and Ente
 
 Claude Cowork is available on desktop on all paid plans (Pro, Max, Ultra, Team, and Enterprise). On web and mobile, it's available on Pro, Max, Ultra, and Team plans (in beta on Team), and on Enterprise plans when an owner enables it.
 
-The new Claude experience, which combines chat and Cowork, is rolling out to Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
 ------------------------------------------------------------------------
 

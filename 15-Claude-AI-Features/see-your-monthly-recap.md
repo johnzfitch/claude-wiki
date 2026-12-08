@@ -2,11 +2,13 @@
 title: "See your monthly recap | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15672559-see-your-monthly-recap"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-07T06:24:37Z"
+fetched_at: "2026-12-08T06:26:27Z"
 tags: ["claude-ai"]
 ---
 
 # See your monthly recap
+
+Updated today
 
 
 Your monthly recap shows you how you’ve been using Claude—the topics you spent time on, when you tend to reach for it, and where you might try something new. It’s designed to reflect your patterns back without judgment so you can decide what, if anything, you’d like to change.
@@ -185,4 +187,4 @@ Your recap reads sessions and tasks that run in the cloud. If you ran many, only
 
 Your saved recaps are included, even those that the Reflect page doesn't show, for example with memory off or, until we delete them, from earlier months. Recaps that you deleted aren't included, nor is any other recap that the app hides, for example because a chat, session, or task that it used was deleted, or a newer recap for the same months replaced it. Recaps that used a deleted chat, or a chat in a deleted project, are usually left out. In some cases, a recap of a deleted chat, session, or task can stay stored for longer, and may appear in your data export until it's removed.
 
-Data exports don't include the record of the time you have Claude open, the list of chats that a recap used, or your break reminder and quiet hours settings. You can export your data on the web or Claude Desktop.
+Your export may also include the record of the time you have Claude open. This is rolling out gradually. It shows an estimated daily total and, where recorded, the part of it when Claude was on your screen but not in focus, so it can differ from "Time spent." The record also has the approximate times of each day's first and last use, which data exports don't include. Exports also don't include your break reminder and quiet hours settings, and may not include the list of chats that a recap used. An admin's export of a Team or Enterprise organization doesn't include the record of time. If you move your personal account to an organization, exports from there may not include its time or recaps, so export your data before you move. You can export your data on the web or Claude Desktop.

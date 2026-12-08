@@ -3939,7 +3939,7 @@ This page covers the Console side of an MCP tunnels deployment: creating a tunne
 
     ### Open the MCP tunnels page
 
-    In the Claude Console, go to the [MCP tunnels](https://platform.claude.com/settings/workspaces/default/mcp-tunnels) page (`platform.claude.com/settings/workspaces/default/mcp-tunnels`). Tunnels are workspace-scoped; the new tunnel belongs to the workspace currently selected in the Console. Select the workspace you want in the workspace picker in the sidebar.
+    In the Claude Console, go to the [MCP tunnels](https://platform.claude.com/workspaces/default/resources/mcp-tunnels) page (`platform.claude.com/workspaces/default/resources/mcp-tunnels`). Tunnels are workspace-scoped; the new tunnel belongs to the workspace currently selected in the Console. Select the workspace you want in the workspace picker in the sidebar.
 
 2.  2
 
@@ -3955,7 +3955,7 @@ This page covers the Console side of an MCP tunnels deployment: creating a tunne
 
     Programmatic access relies on [Workload Identity Federation](../Other/manage-claude-workload-identity-federation.md); read that page first if federation issuers, rules, and service accounts are unfamiliar. To turn the toggle on you need:
 
-    1.  **A registered OIDC issuer** for the identity provider your stack presents tokens from (such as a Kubernetes cluster, AWS IAM, Google Cloud, or GitHub Actions). Register one on the **Issuers** tab of the [Workload identity](https://platform.claude.com/settings/workload-identity-federation) page (`platform.claude.com/settings/workload-identity-federation`) in the Claude Console if your organization doesn’t have one.
+    1.  **A registered OIDC issuer** for the identity provider your stack presents tokens from (such as a Kubernetes cluster, AWS IAM, Google Cloud, or GitHub Actions). Register one on the **Issuers** tab of the [Workload identity](https://platform.claude.com/keys/workload-identity) page (`platform.claude.com/keys/workload-identity`) in the Claude Console if your organization doesn’t have one.
     2.  **A federation rule with the `workspace:manage_tunnels` scope.** Turning on the toggle reveals a **Federation rule** picker. Select an existing rule with that scope, or click **Create federation rule** to create one inline.
     3.  **The rule’s service account added to this workspace.** The Tunnels API authorizes against the service account’s workspace memberships. If you’re creating the tunnel in a workspace other than the organization’s default, [add the service account to that workspace](../Other/manage-claude-workspaces.md#role-inheritance) and pass the workspace ID at deploy time (`api.wif.workspaceId` for Helm, `ANTHROPIC_WORKSPACE_ID` for Compose).
 
@@ -3980,7 +3980,7 @@ This page covers the Console side of an MCP tunnels deployment: creating a tunne
 
     | With programmatic access | Without programmatic access |
     |----|----|
-    | The **federation rule ID** (`fdrl_...`) of the rule you selected. The rule is org-level, not stored on the tunnel; find it on the **Rules** tab of the [Workload identity](https://platform.claude.com/settings/workload-identity-federation?tab=rules) page (`platform.claude.com/settings/workload-identity-federation?tab=rules`) in the Claude Console. | The **tunnel token**, revealed with the eye icon next to **Token** on the detail page. Treat it as a secret. See [Get the connection details](#get-the-connection-details). |
+    | The **federation rule ID** (`fdrl_...`) of the rule you selected. The rule is org-level, not stored on the tunnel; find it on the **Rules** tab of the [Workload identity](https://platform.claude.com/keys/workload-identity?tab=rules) page (`platform.claude.com/keys/workload-identity?tab=rules`) in the Claude Console. | The **tunnel token**, revealed with the eye icon next to **Token** on the detail page. Treat it as a secret. See [Get the connection details](#get-the-connection-details). |
     | The **organization ID** (a UUID), shown on the [Organization](../Other/playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console. | A **CA certificate** that you generate and [register on the tunnel](#add-a-ca-certificate). |
 
     With programmatic access, your stack fetches the tunnel token through the Tunnels API, generates the CA and server certificate locally (the private key never leaves your environment), and registers only the CA’s public certificate with Anthropic. You’re still responsible for securing the private keys and renewing the server certificate before it expires.
@@ -4048,7 +4048,7 @@ Once your stack is running, add a tunneled MCP server to an agent when you creat
 
     ### Open the Create session dialog box
 
-    In the Claude Console, go to the [Sessions](../Other/playground.md) page (`platform.claude.com/sessions`). In the workspace picker in the sidebar, select the workspace that holds the tunnel. Click **Create session**.
+    In the Claude Console, go to the [Sessions](../Other/settings-capabilities.md) page (`platform.claude.com/sessions`). In the workspace picker in the sidebar, select the workspace that holds the tunnel. Click **Create session**.
 
 2.  2
 
@@ -4096,7 +4096,7 @@ Once your stack is running, add a tunneled MCP server to an agent when you creat
 
 Archiving immediately stops the tunnel from accepting connections and is permanent.
 
-In the Claude Console, go to the [MCP tunnels](https://platform.claude.com/settings/workspaces/default/mcp-tunnels) page (`platform.claude.com/settings/workspaces/default/mcp-tunnels`). In the workspace picker in the sidebar, select the workspace that holds the tunnel. Open the row menu for the tunnel and select **Archive**. Archived tunnels remain visible when you filter the list by **Archived** or **All**.
+In the Claude Console, go to the [MCP tunnels](https://platform.claude.com/workspaces/default/resources/mcp-tunnels) page (`platform.claude.com/workspaces/default/resources/mcp-tunnels`). In the workspace picker in the sidebar, select the workspace that holds the tunnel. Open the row menu for the tunnel and select **Archive**. Archived tunnels remain visible when you filter the list by **Archived** or **All**.
 
 ## Next steps
 
@@ -5321,7 +5321,7 @@ In both cases, the tunnel carries encrypted traffic to your MCP server but does 
 
 ### Managed Agents (Console)
 
-1.  On the [Sessions](../Other/playground.md) page (`platform.claude.com/sessions`) in the Claude Console, create a session and select **Create new agent** so you can edit the MCP server list.
+1.  On the [Sessions](../Other/settings-capabilities.md) page (`platform.claude.com/sessions`) in the Claude Console, create a session and select **Create new agent** so you can edit the MCP server list.
 2.  Under **MCP servers**, click **MCP server** and open the dropdown menu. Tunnels in the session’s workspace that have at least one active certificate appear at the top of the list, above the public connector catalog.
 3.  Select the tunnel and supply the **Subdomain** that your proxy routes to a specific MCP server, and the **Path** the upstream MCP server expects. The **Resolves to** line shows the exact URL.
 
@@ -5767,7 +5767,7 @@ A two-container [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#componen
 
     ### Call it from Claude
 
-    In the Console, go to the [Sessions](../Other/playground.md) page (`platform.claude.com/sessions`) and click **Create session**. From the **Agent** dropdown menu, select **Create new agent**, give the agent a name, and keep the prefilled model. Under **MCP servers**, click **MCP server**, select your tunnel, and set **Subdomain** to `echo` and **Path** to `mcp`. The sample server requires no authentication, so ignore **Connect** or **Needs vault** on the card. Select an environment. If a warning says that the environment blocks MCP servers, see [Use the tunnel in an agent](agents-and-tools-mcp-tunnels-console.md#use-the-tunnel-in-an-agent). Click **Create session**, then ask:
+    In the Console, go to the [Sessions](../Other/settings-capabilities.md) page (`platform.claude.com/sessions`) and click **Create session**. From the **Agent** dropdown menu, select **Create new agent**, give the agent a name, and keep the prefilled model. Under **MCP servers**, click **MCP server**, select your tunnel, and set **Subdomain** to `echo` and **Path** to `mcp`. The sample server requires no authentication, so ignore **Connect** or **Needs vault** on the card. Select an environment. If a warning says that the environment blocks MCP servers, see [Use the tunnel in an agent](agents-and-tools-mcp-tunnels-console.md#use-the-tunnel-in-an-agent). Click **Create session**, then ask:
 
     > Use the hello tool to greet tunnel.
 
@@ -21289,7 +21289,7 @@ Browser use runs as an agent loop in your application: Claude returns member too
     ### Run the calls in order and return results
 
     - Iterate every `tool_use` block in `response.content` (don’t assume there’s exactly one) and run them sequentially, in the order they appear, because later calls usually depend on earlier ones.
-    - Return one `tool_result` for each block in a new `user` message, matched by `tool_use_id`, and echo `"toolset_name": "browser"` on each. Answer every call, or the next request is rejected.
+    - Return one `tool_result` for each block in a new `user` message, matched by `tool_use_id`, and echo each block’s `toolset_name` on its result. Answer every call, or the API rejects the next request.
     - If a call fails, return `is_error: true` with a text description for that block, then apply the halt rule in [Batch actions](#batch-actions) to every later block in the turn.
 
 4.  4
@@ -22040,8 +22040,10 @@ Models
 
 Amazon Bedrock
 
-API  
+APIs  
 - Messages API
+
+- Managed Agents Not supported
 
 Models  
 - Claude Fable 5.1, Fable 5
@@ -22057,7 +22059,7 @@ API
 
 Models  
 - Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2
+- Claude Mythos 5.2, Mythos 5.1
 - Claude Opus 5.5, Opus 5, Opus 4.8
 - Claude Sonnet 5.5, Sonnet 5
 - Claude Haiku 5.5
@@ -32415,7 +32417,7 @@ print(response)
 
 
 
-An organization admin can turn off web fetch for your organization on the [**Capabilities**](../Other/playground.md) page of the Claude Console. With web fetch off, a Messages API request that includes the tool fails with a 400 `invalid_request_error` that says web fetch is not enabled. With web fetch on, the admin can also set allowed or blocked domains for web fetch on the same page. For how those lists apply to a request, see [Domain filtering](agents-and-tools-tool-use-server-tools.md#domain-filtering).
+An organization admin can turn off web fetch for your organization on the [**Capabilities**](../Other/settings-capabilities.md) page of the Claude Console. With web fetch off, a Messages API request that includes the tool fails with a 400 `invalid_request_error` that says web fetch is not enabled. With web fetch on, the admin can also set allowed or blocked domains for web fetch on the same page. For how those lists apply to a request, see [Domain filtering](agents-and-tools-tool-use-server-tools.md#domain-filtering).
 
 For how your organization’s web fetch settings apply in Claude Managed Agents sessions, see [Restrict web search and web fetch domains](../Other/managed-agents-tools-web-restrictions.md).
 
@@ -33152,7 +33154,7 @@ print(response)
 
 
 
-Web search is enabled for your organization unless an administrator has disabled it in the [Claude Console](../Other/playground.md), where they can also restrict which domains it searches. If it’s disabled, a Messages API request that includes the tool fails with a 400 `invalid_request_error` that says web search is not enabled, rather than an [error code](#errors) inside a search result.
+Web search is enabled for your organization unless an administrator has disabled it in the [Claude Console](../Other/settings-capabilities.md), where they can also restrict which domains it searches. If it’s disabled, a Messages API request that includes the tool fails with a 400 `invalid_request_error` that says web search is not enabled, rather than an [error code](#errors) inside a search result.
 
 For how your organization’s web search settings apply in Claude Managed Agents sessions, see [Restrict web search and web fetch domains](../Other/managed-agents-tools-web-restrictions.md).
 

@@ -2,8 +2,8 @@
 title: "Desktop application - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-05T06:19:31Z"
-last_modified: "Sat, 05 Dec 2026 04:49:00 GMT"
+fetched_at: "2026-12-08T06:25:27Z"
+last_modified: "Tue, 08 Dec 2026 04:37:54 GMT"
 tags: ["claude-code", "cli", "desktop", "enterprise"]
 ---
 
@@ -2469,7 +2469,7 @@ For what Cowork shows without nested virtualization, see [Deploy Claude Desktop 
 
 ## [](#coming-from-the-cli)Coming from the CLI?
 
-If you already use the Claude Code CLI, Desktop runs the same underlying engine with a graphical interface. You can run both simultaneously on the same machine, even on the same project. Each keeps its own session list, and you can bring a CLI session into Desktop. They share configuration and project memory via CLAUDE.md files. To move a CLI session into Desktop, run `/desktop` in the terminal. Claude Code saves your session, opens it in the desktop app, and exits. The `/desktop` command works on macOS, Windows, and [Linux](desktop-linux.md) outside WSL when you sign in with a Claude subscription, with these limits:
+If you already use the Claude Code CLI, Desktop runs the same underlying engine with a graphical interface. You can run both simultaneously on the same machine, even on the same project. Each keeps its own session list, and you can bring a CLI session into Desktop. The CLI and Desktop share configuration and project memory via CLAUDE.md files. By default, your [auto memory](../02-Claude-Code-CLI/memory.md#storage-location) notes are also available in both when you work in the same repository or folder on your computer. On Windows, notes from a [WSL](desktop-wsl.md) session stay separate from notes saved outside WSL. To move a CLI session into Desktop, run `/desktop` in the terminal. Claude Code saves your session, opens it in the desktop app, and exits. The `/desktop` command works on macOS, Windows, and [Linux](desktop-linux.md) outside WSL when you sign in with a Claude subscription, with these limits:
 
 - **ARM64 Windows**: requires Claude Code v2.1.334 or later.
 - **Linux**: requires Claude Code v2.1.335 or later and a graphical desktop. On Linux, the command isn’t available in Docker, over SSH, or in a [background session](../09-Agents-Patterns/agent-view.md).

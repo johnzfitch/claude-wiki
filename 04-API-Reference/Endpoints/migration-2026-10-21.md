@@ -2,7 +2,7 @@
 title: "Migrating to API version 2026-10-21 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/migration-2026-10-21"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-30T06:31:18Z"
+fetched_at: "2026-12-08T06:25:51Z"
 tags: ["api", "cli", "sdk"]
 ---
 
@@ -20,15 +20,13 @@ Upgrade a Claude API integration from API version 2023-06-01 to 2026-10-21: the 
 
 This guide lists the code changes for moving from API version `2023-06-01` to `2026-10-21`. The [upgrade steps](#migration-checklist) say what to do, in order.
 
-Claude Code
-
 The easiest way to upgrade your code
 
-Run in
+/claude-api api-version
 
-`❯``/claude-api`` api-version`
+claude.ai/codeWeb
 
-
+
 
 ## Upgrade steps
 
@@ -128,9 +126,12 @@ The `group_type` query parameter on the rate-limit list endpoints and the `works
 
 Affects you if your code reads `workspace_id` on API keys.
 
-In `2023-06-01`, an API key’s `workspace_id` is the ID of the workspace the key is bound to, or `null` for a key bound to the Default Workspace and for a key that isn’t bound to one workspace (an all-workspaces key).
+In `2023-06-01`, an API key’s `workspace_id` is the ID of the workspace the key is scoped to. It’s `null` for a key scoped to the default workspace and for a key scoped to the organization.
 
-In `2026-10-21`, `workspace_id` is removed. Read `scope` instead: for a key bound to a workspace, including the Default Workspace, `scope.workspace_id` is that workspace’s real ID, and an all-workspaces key has a `scope` of `{"type": "organization"}`, with no `workspace_id`.
+In `2026-10-21`, `workspace_id` is removed. Read `scope` instead:
+
+- For a key scoped to a workspace, including the default workspace, `scope.workspace_id` is that workspace’s real ID.
+- A key scoped to the organization has a `scope` of `{"type": "organization"}`, with no `workspace_id`.
 
 If your code treated a `null` `workspace_id` as the Default Workspace, compare `scope.workspace_id` with your Default Workspace’s ID instead. To find that ID, call [List Workspaces](organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. with `include_default=true` and take the workspace named `"Default"`.
 

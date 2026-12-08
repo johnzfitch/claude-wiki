@@ -2,7 +2,7 @@
 title: "Use dictation on Claude Mobile | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10065434-using-dictation-on-claude-mobile"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-07T06:24:14Z"
+fetched_at: "2026-12-08T06:26:19Z"
 tags: ["desktop", "mobile"]
 ---
 
@@ -75,6 +75,6 @@ To change your dictation language on Claude for iOS or Android:
 
 By default, after converting your speech input to text, we delete your audio recording. Your prompt is saved as text in your chat history.
 
-On Free, Pro, Max, and Ultra plans, you can choose to share your dictation recordings to help us improve dictation and voice mode. Learn more in **[Share your voice recordings with Anthropic](../15-Claude-AI-Features/share-your-voice-recordings-with-anthropic-claude-help-center.md)**.
+On Free, Pro, Max, and Ultra plans, you can choose to share your dictation recordings to help us improve dictation and voice mode. Learn more in **[Share your voice recordings with Anthropic](https://support.claude.com/en/articles/17644704)**.
 
 Learn more about our privacy practices by visiting our **[Privacy Policy](https://www.anthropic.com/legal/privacy)** and **[Privacy Center](https://privacy.anthropic.com/en/)**.

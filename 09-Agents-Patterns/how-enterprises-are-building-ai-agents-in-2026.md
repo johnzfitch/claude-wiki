@@ -2,7 +2,7 @@
 title: "How enterprises are building AI agents in 2026 | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/how-enterprises-are-building-ai-agents-in-2026"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-07T06:24:07Z"
+fetched_at: "2026-12-08T06:25:19Z"
 tags: ["agents", "enterprise"]
 ---
 
@@ -79,7 +79,16 @@ We show how honeytokens, combined with inference hooks, can detect and stop agen
 
 Claude Enterprise
 
-(opens in new tab)[](../19-Reference/migrating-api-to-rust.md)
+(opens in new tab)[](https://www.claude.com/resources/articles/understanding-the-business-value-of-claude-code)
+
+ArticleDec 3, 2026
+
+### Understanding the business value of Claude Code
+
+We share findings from the IDC study, sponsored by Anthropic, of how four enterprises use Claude Code across the software development life cycle and the value they have realized.
+
+Claude Code
+
 
 ArticleNov 25, 2026
 
@@ -96,13 +105,5 @@ ArticleNov 13, 2026
 ### Building strong safety evaluations
 
 Recommendations for designing, running, and reporting safety evaluations, based on our own experiences.
-
-(opens in new tab)[](../19-Reference/claude-electronics-design.md)
-
-ArticleNov 9, 2026
-
-### Claude can design electronic prototypes from start to finish
-
-We asked Claude to design three electronic devices: a speakerphone, a voice-assistant hub, and a handheld virtual pet. The prototypes worked without any fixes to their circuitry.
 
 (opens in new tab)

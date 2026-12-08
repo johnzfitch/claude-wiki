@@ -2,7 +2,7 @@
 title: "Thomson Reuters Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/thomson-reuters"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-07T06:25:25Z"
+fetched_at: "2026-12-08T06:27:04Z"
 tags: ["api", "bedrock", "case-studies", "enterprise"]
 ---
 
@@ -84,21 +84,6 @@ Thomson Reuters continues expanding their use of Claude, exploring agent framewo
 “We’ve been vocal about our AI investment as a strategic part of our products going forward,” said Hron. “Our editorial workforce spends significant time building and curating content—we see tremendous potential to accelerate these processes with Anthropic’s computer vision and tool use capabilities.”
 
 Thomson Reuters aims to fundamentally transform how legal and tax professionals work by combining Claude’s capabilities with their deep domain expertise. Their vision focuses on automating routine tasks while enhancing professionals’ ability to deliver strategic insights. Through their ongoing partnership with Anthropic and AWS, they continue pushing the boundaries of what’s possible in professional services.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

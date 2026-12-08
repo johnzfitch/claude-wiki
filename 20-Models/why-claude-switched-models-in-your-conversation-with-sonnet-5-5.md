@@ -2,13 +2,13 @@
 title: "Why Claude switched models in your conversation with Sonnet 5.5 | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17161993-why-claude-switched-models-in-your-conversation-with-sonnet-5-5"
 category: "20-Models"
-fetched_at: "2026-12-07T06:24:51Z"
+fetched_at: "2026-12-08T06:26:41Z"
 tags: ["billing", "models", "security"]
 ---
 
 # Why Claude switched models in your conversation with Sonnet 5.5
 
-September 28, 2026
+Updated today
 
 
 This article explains why a request might fall back to another model or be blocked on Claude Sonnet 5.5, what happens when your chat switches models, and how to manage automatic switching.
@@ -66,8 +66,6 @@ After the switch, the model picker stays on Sonnet 5 for the rest of the chat. Y
 Sonnet 5 has its own safety systems. If your request is also blocked on Sonnet 5, you can edit your message and retry.
 
 For biology, if your organization does legitimate life sciences research and is affected by these safeguards, you can apply for the Life Sciences Verification Program (LSVP) for expanded capabilities. On Sonnet 5.5, LSVP relaxes biology safeguards only through the High-risk Use add-on. Learn more in our blog: **[Introducing the Life Sciences Verification Program](../21-Account-Support/what-is-the-life-sciences-verification-program-claude-help-center.md)**.
-
-Sonnet 5.5 isn't available in the Cyber Verification Program at launch. Soon, cyberdefenders will be able to apply to our expanded Cyber Verification Program for tiered access to more advanced capabilities on Sonnet 5.5.
 
 **Note:** Claude Sonnet 5.5 is compatible with Zero Data Retention (ZDR).
 

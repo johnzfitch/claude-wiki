@@ -2,7 +2,7 @@
 title: "Organization - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-30T06:30:58Z"
+fetched_at: "2026-12-08T06:25:35Z"
 tags: ["api"]
 ---
 
@@ -153,11 +153,31 @@ One of the following:
 
 
 
+
+
+BetaReportPageTooLargeErrorDetails object{ error_code }
+
+
+
+error_code: "report_page_too_large"
+
+
+
+
+
+BetaTooManyReportGroupsErrorDetails object{ error_code }
+
+
+
+error_code: "too_many_report_groups"
+
+
+
 ##### Errors
 
 
 
-"approval_required"⁠HTTP status 400
+HTTP status 400error_code: "approval_required"
 
 
 
@@ -181,7 +201,7 @@ The request field that needs the approval.
 
 
 
-"human_review_not_available"⁠HTTP status 400
+HTTP status 400error_code: "human_review_not_available"
 
 
 
@@ -199,7 +219,7 @@ error_code: "human_review_not_available"
 
 
 
-"organization_not_eligible"⁠HTTP status 400
+HTTP status 400error_code: "organization_not_eligible"
 
 
 
@@ -217,7 +237,43 @@ error_code: "organization_not_eligible"
 
 
 
-"authorization_check_unavailable"⁠HTTP status 503
+HTTP status 400error_code: "report_page_too_large"
+
+
+
+The requested page of the report has more usage than one page can hold. Send a lower `limit` and page through the rest.
+
+
+
+details: [BetaReportPageTooLargeErrorDetails](platform-claude-com-http-beta-organization.md#beta_report_page_too_large_error_details) { error_code }
+
+
+
+error_code: "report_page_too_large"
+
+
+
+
+
+HTTP status 400error_code: "too_many_report_groups"
+
+
+
+A day in the report has usage in more groups than the report can return. The error message names the endpoint to use instead.
+
+
+
+details: [BetaTooManyReportGroupsErrorDetails](platform-claude-com-http-beta-organization.md#beta_too_many_report_groups_error_details) { error_code }
+
+
+
+error_code: "too_many_report_groups"
+
+
+
+
+
+HTTP status 503error_code: "authorization_check_unavailable"
 
 
 
@@ -243,7 +299,7 @@ error_code: "authorization_check_unavailable"
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/playground.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/spending-rate-limits.md) in the Claude Console.
 
 ##### [Update API Key](https://platform.claude.com/docs/en/api/http/beta/organization/api_keys/update)
 
@@ -498,6 +554,24 @@ Delete External Storage. Storage that is pending configuration, available, or ac
 Requires `anthropic-beta: ``efs-2026-10-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
 Verify pending External Storage and make it available. Storage that is already available, active or draining comes back unchanged, without any check.
+
+#### OrganizationProvidersGoogleProjects[Data Controls](https://platform.claude.com/docs/en/api/http/beta/organization/providers/google/projects/data_controls)
+
+##### [Get Google-Managed Project Data Controls](https://platform.claude.com/docs/en/api/http/beta/organization/providers/google/projects/data_controls/retrieve)
+
+GET/v1/organizations/providers/google/projects/{project_number}/data_controls
+
+Requires `anthropic-beta: ``google-managed-data-controls-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Get a Google Cloud project's encryption keys and storage buckets for Claude on Google Cloud's Agent Platform, with each region's status.
+
+##### [Update Google-Managed Project Data Controls](https://platform.claude.com/docs/en/api/http/beta/organization/providers/google/projects/data_controls/update)
+
+POST/v1/organizations/providers/google/projects/{project_number}/data_controls
+
+Requires `anthropic-beta: ``google-managed-data-controls-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Turn a control on or off, or change the key or bucket set for a region. Controls and regions that you leave out stay as they are.
 
 #### Organization[Users](https://platform.claude.com/docs/en/api/http/beta/organization/users)
 
@@ -785,6 +859,14 @@ Get per-user activity for a given day, with cursor-based pagination.
 
 Get per-project activity for a given day, with cursor-based pagination.
 
+#### OrganizationAnalytics[Projects](https://platform.claude.com/docs/en/api/http/beta/organization/analytics/projects)
+
+##### [Get Project Usage](https://platform.claude.com/docs/en/api/http/beta/organization/analytics/projects/list)
+
+GET/v1/organizations/analytics/projects
+
+Get per-project activity for a given day, with cursor-based pagination.
+
 #### OrganizationAnalytics[Connectors](http-beta-organization-analytics-connectors.md)
 
 ##### [Get Connector Usage](platform-claude-com-http-beta-organization-analytics-connectors-list.md)
@@ -955,13 +1037,13 @@ Retrieve an RBAC Group by ID.
 
 POST/v1/organizations/rbac_groups/{rbac_group_id}
 
-Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 ##### [Delete RBAC Group](https://platform.claude.com/docs/en/api/http/beta/organization/rbac_groups/delete)
 
 DELETE/v1/organizations/rbac_groups/{rbac_group_id}
 
-Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while an organization in the tenant uses SCIM provisioning.
+Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while a directory is connected.
 
 #### OrganizationRBAC Groups[Members](https://platform.claude.com/docs/en/api/http/beta/organization/rbac_groups/members)
 
@@ -975,13 +1057,13 @@ List members of an RBAC Group.
 
 POST/v1/organizations/rbac_groups/{rbac_group_id}/members
 
-Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 ##### [Remove RBAC Group Member](https://platform.claude.com/docs/en/api/http/beta/organization/rbac_groups/members/remove)
 
 DELETE/v1/organizations/rbac_groups/{rbac_group_id}/members/{user_id}
 
-Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 #### Organization[RBAC Roles](https://platform.claude.com/docs/en/api/http/beta/organization/rbac_roles)
 

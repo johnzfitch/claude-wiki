@@ -2,7 +2,7 @@
 title: "Federation - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/federation"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-30T06:30:33Z"
+fetched_at: "2026-12-08T06:25:38Z"
 tags: ["api"]
 ---
 

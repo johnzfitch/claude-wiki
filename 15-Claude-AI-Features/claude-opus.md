@@ -290,7 +290,7 @@ Pricing depends on how you want to use Opus 5. To learn more, check out our [pri
 - [Community](https://claude.com/community)
 - [Connectors](../04-API-Reference/Other/partners-mcp.md)
 - [Courses](https://www.anthropic.com/learn)
-- [Customer stories](../18-Industry-UseCases/customers.md)
+- [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
 - [Plugins](../08-Plugins-Skills/claude-com-plugins.md)

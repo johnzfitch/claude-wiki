@@ -1,9 +1,9 @@
 ---
 title: "Plugin manifest reference - Claude Code Docs"
-source_url: "https://code.claude.com/docs/en/plugins-reference"
+source_url: "https://code.claude.com/docs/en/plugins/manifest-reference"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-07T06:24:11Z"
-last_modified: "Sun, 06 Dec 2026 16:45:52 GMT"
+fetched_at: "2026-12-08T06:25:27Z"
+last_modified: "Tue, 08 Dec 2026 04:38:06 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -347,10 +347,10 @@ A bundle path or URL must end in `.mcpb` or `.dxt`. Any other extension fails va
 | `initializationOptions` | No | Options sent in the initialize request |
 | `settings` | No | Settings sent by `workspace/didChangeConfiguration` |
 | `workspaceFolder` | No | Workspace folder path for the server |
-| `startupTimeout` | No | Milliseconds to wait for startup, a positive integer |
+| `startupTimeout` | No | Milliseconds to wait for the server to answer the initialize request, a positive integer. When set, Claude Code stops a server that exceeds it. When unset, Claude Code waits until the server answers. See [Configure a slow language server](plugins-components.md#configure-a-slow-language-server) |
 | `shutdownTimeout` | No | Milliseconds to wait for a graceful shutdown, a positive integer. When the timeout elapses, Claude Code terminates the server process. Defaults to `60000` on v2.1.333 or later |
 | `requestTimeout` | No | Milliseconds to wait for the server to answer a request, a positive integer. Defaults to `60000`, so a request the server never answers fails after 60 seconds. Requires v2.1.288 or later |
-| `restartOnCrash` | No | Whether to restart the server after it crashes. Defaults to `true`. Set to `false` to leave a crashed server stopped instead of restarting it |
+| `restartOnCrash` | No | Whether to restart the server after it crashes. Defaults to `true`. Set to `false` to leave a crashed server stopped instead of restarting it. Also controls whether the server restarts after a [startup timeout](plugins-components.md#configure-a-slow-language-server) |
 | `maxRestarts` | No | Restart attempts before giving up, zero or more |
 | `diagnostics` | No | Whether to push diagnostics into context after edits. Defaults to `true` |
 

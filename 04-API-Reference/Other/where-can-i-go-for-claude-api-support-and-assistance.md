@@ -2,7 +2,7 @@
 title: "Where can I go for Claude API support and assistance? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8114535-where-can-i-go-for-claude-api-support-and-assistance"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-07T06:24:39Z"
+fetched_at: "2026-12-08T06:26:46Z"
 tags: ["api"]
 ---
 

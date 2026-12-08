@@ -2,8 +2,8 @@
 title: "How Claude Code works - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/how-claude-code-works"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:29:50Z"
-last_modified: "Thu, 03 Dec 2026 06:22:57 GMT"
+fetched_at: "2026-12-08T06:25:22Z"
+last_modified: "Tue, 08 Dec 2026 04:41:25 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -55,7 +55,7 @@ The loop adapts to what you ask. A question about your codebase might only need 
 
 ### [](#models)Models
 
-Claude Code uses Claude models to understand your code and reason about tasks. Claude can read code in any language, understand how components connect, and figure out what needs to change to accomplish your goal. For complex tasks, it breaks work into steps, executes them, and adjusts based on what it learns. [Multiple models](model-config.md) are available with different tradeoffs. Sonnet handles most coding tasks well. Opus provides stronger reasoning for complex architectural decisions. Switch with `/model` during a session or start with `claude --model <name>`. When this guide says “Claude chooses” or “Claude decides,” it’s the model doing the reasoning.
+Claude Code uses [Claude models](../20-Models/about-claude-models-overview.md) to understand your code and reason about tasks. Claude can read code in any language, understand how components connect, and figure out what needs to change to accomplish your goal. For complex tasks, it breaks work into steps, executes them, and adjusts based on what it learns. When this guide says “Claude chooses” or “Claude decides,” it’s referring to the Claude model. To change or configure models, see [Model configuration](model-config.md).
 
 ### [](#tools)Tools
 

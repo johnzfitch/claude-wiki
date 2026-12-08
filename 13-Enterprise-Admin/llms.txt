@@ -472,10 +472,12 @@ Path: 13-Enterprise-Admin/business-associate-agreements-baa-for-commercial-custo
 
 # Business Associate Agreements (BAA) for Commercial Customers
 
+Updated today
+
 
 *This article is about our commercial products such as Claude for Work and the Anthropic API. For our consumer products such as Claude Free, Pro, Max, Ultra and when accounts from those plans use Claude Code, see **[here](https://privacy.claude.com/en/collections/10663362-consumers)**.*
 
-*For Claude Enterprise features to be covered under a Business Associate Agreement (BAA), the Primary Owner of the organization must activate HIPAA compliance in the HIPAA-ready Claude Enterprise organization settings under “Data and privacy” and accept Anthropic's BAA. Standard Claude Enterprise plans do not include BAA coverage without action from a Primary Owner. For Claude Code (local mode) and Claude Cowork (local mode) to be covered, the Primary Owner must also apply the HIPAA configuration to both products. See **[Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers)**.*
+*For Claude Enterprise features to be covered under a Business Associate Agreement (BAA), the Primary Owner of the organization must activate HIPAA compliance in the HIPAA-ready Claude Enterprise organization settings under “Data and privacy” and accept Anthropic's BAA. Standard Claude Enterprise plans do not include BAA coverage without action from a Primary Owner. For Claude Code (local mode) and Claude Cowork (local mode) to be covered, the Primary Owner must also apply the HIPAA configuration to both products. See **[Unified Claude Coverage for HIPAA customers](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers.md)**.*
 
 Anthropic provides a BAA covering our HIPAA-ready services, such as use of our first-party API, Claude in Microsoft Foundry, or Enterprise plans. Claude Enterprise Primary Owners can accept the BAA directly when activating HIPAA compliance in the organization settings under “Data and privacy.”
 
@@ -485,7 +487,7 @@ For clarity, the BAA only covers the single organization that accepted it, and e
 
 Not all API features are covered. See the **[Implementation Guide](https://trust.anthropic.com/resources?s=l1wrssd9hsbi4gak0tp5a6&name=%5Banthropic%5D-hipaa-ready-offering-implementation-guide)** for the full list of eligible and non-eligible features.
 
-**Important: [Covered Models](../15-Claude-AI-Features/covered-models.md)** require 30-day data retention and aren't available with zero data retention (ZDR) enabled unless Anthropic has expressly authorized it for your organization. With the **[HIPAA configuration applied to Claude Code (local mode) and Claude Cowork (local mode)](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md)** on a HIPAA-ready Enterprise plan, members can use Covered Models in both products under the BAA. Claude Code can't use Covered Models while your organization has ZDR for Claude Code, unless Anthropic has expressly authorized it for your organization.
+**Important: [Covered Models](../15-Claude-AI-Features/covered-models.md)** require 30-day data retention and aren't available with zero data retention (ZDR) enabled unless Anthropic has expressly authorized it for your organization. With the **[HIPAA configuration applied to Claude Code (local mode) and Claude Cowork (local mode)](https://support.claude.com/en/articles/17318731)** on a HIPAA-ready Enterprise plan, members can use Covered Models in both products under the BAA. Claude Code can't use Covered Models while your organization has ZDR for Claude Code, unless Anthropic has expressly authorized it for your organization.
 
 Below is a breakdown of what’s covered under the BAA, by feature and product surface. This article covers:
 
@@ -525,7 +527,7 @@ The tables apply to a Claude Enterprise organization that has the HIPAA configur
 
 - If your organization hasn't applied the configuration, see **Coverage without the HIPAA configuration**.
 
-- If you want to apply the configuration, see **[Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers)**.
+- If you want to apply the configuration, see **[Unified Claude Coverage for HIPAA customers](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers.md)**.
 
 - If you need the contractual list of Eligible Services, see the **[Implementation Guide for HIPAA Entities](https://trust.anthropic.com/resources?s=l1wrssd9hsbi4gak0tp5a6&name=%5Banthropic%5D-hipaa-ready-offering-implementation-guide)** on the Anthropic Trust Center.
 
@@ -631,7 +633,7 @@ The Messages API is covered as an Eligible Service under your BAA. The following
 
 ## Product BAA coverage by surface
 
-In this table, "the HIPAA configuration" is the configuration that the Primary Owner applies to Claude Code (local mode) and Cowork (local mode). Applying it is a separate step from enabling HIPAA. See **[Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers)**.
+In this table, "the HIPAA configuration" is the configuration that the Primary Owner applies to Claude Code (local mode) and Cowork (local mode). Applying it is a separate step from enabling HIPAA. See **[Unified Claude Coverage for HIPAA customers](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers.md)**.
 
 [TABLE]
 
@@ -6242,7 +6244,7 @@ The framework below is flexible and self-paced. Move through the phases at whate
 
 #### Key resources
 
-- [Case studies hub(opens in new tab)](../18-Industry-UseCases/customers.md)
+- [Case studies hub(opens in new tab)](../18-Industry-UseCases/claude-com-customers.md)
 
 #### Recommended actions
 
@@ -6269,6 +6271,8 @@ Path: 13-Enterprise-Admin/claude-in-chrome-admin-controls.md
 
 # Claude in Chrome admin controls
 
+Updated today
+
 
 This article explains how Team and Enterprise owners can manage Claude in Chrome for their organization. Claude in Chrome is a browser extension that allows Claude to read, click, and navigate websites on behalf of your users. As an owner, you control whether the extension is available for users to install and which sites they can access.
 
@@ -6282,17 +6286,19 @@ To manage Claude in Chrome settings for your organization:
 
 1.  Sign in to Claude with your Owner or Primary Owner account.
 
-2.  Navigate to **[Organization settings \> Claude in Chrome](https://claude.ai/admin-settings/browser-extension)**.
+2.  Navigate to **[Organization settings \> Capabilities](https://claude.ai/admin-settings/browser-extension)** and scroll to **Browser access**.
+
+**Note:** If you don't find **Browser access**, your organization has the older layout. Select "Claude in Chrome" in the **Organization settings** menu instead. There, the toggle is labeled **Enable for your team**, and the site lists are under **Site permissions**.
 
 ## Enable or disable the extension
 
 **Important:** Before enabling Claude in Chrome for your organization, review **[Use Claude in Chrome safely](../15-Claude-AI-Features/use-claude-in-chrome-safely-claude-help-center.md)** to understand the risks of browser-based AI, including the prompt injection classifiers, the safeguards in place, and remaining risks.
 
-Use the **Enable for your team** toggle to enable or disable Claude in Chrome for your entire organization.
+Under **Browser access**, use the **Claude in Chrome** toggle to turn it on or off for your entire organization.
 
 - **Team plans:** The extension is enabled by default. Disable it if you prefer users not to have access.
 
-- **Enterprise plans:** The extension is on by default unless you've already disabled it. In organizations that have enabled HIPAA, the Claude in Chrome extension stays off until an Owner turns it on in **[Organization settings \> Claude in Chrome](https://claude.ai/admin-settings/browser-extension)**.
+- **Enterprise plans:** The extension is on by default unless you've already disabled it. In organizations that have enabled HIPAA, the Claude in Chrome extension stays off until an Owner or Primary Owner turns it on.
 
 Claude in Chrome and Claude Cowork are managed separately. Enabling Claude in Chrome for your organization lets users use the extension. Whether Claude can use it within Cowork is a separate capability setting, and users' browsers still need the extension deployed or installed. Cowork also has a browser built into the Claude Desktop app that doesn't require the extension; it's on by default on Enterprise plans and managed from **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. You can enable Claude in Chrome, the built-in browser, both, or neither. For Cowork admin settings, see **[Use Claude Cowork on Team and Enterprise plans](../17-Billing-Plans/use-claude-cowork-on-team-and-enterprise-plans.md)**.
 
@@ -6300,13 +6306,15 @@ Claude in Chrome and Claude Cowork are managed separately. Enabling Claude in Ch
 
 ## Configure site access
 
-Use allowlists and blocklists to control which websites Claude can access when it's working in Claude in Chrome or the Cowork built-in browser. The same list governs both, so there's no separate list to maintain for the built-in browser.
+To open your allowlist and blocklist, navigate to **[Organization settings \> Capabilities](https://claude.ai/admin-settings/browser-extension)** and, under **Browser access**, select "Manage site permissions." The **Site permissions** page opens. Use allowlists and blocklists to control which websites Claude can access when it's working in Claude in Chrome or the built-in browser in Claude Desktop, including the browser in Claude Code. The same list governs both, so there's no separate list to maintain for the built-in browser.
 
 **Allowlist:** Specify which sites Claude is permitted to access by adding them to the allowlist.
 
-**Blocklist:** Specify sites Claude should never access, regardless of other settings, by adding them to the blocklist. This adds an extra layer of protection beyond **[Claude's default blocked categories](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely#h_34f8d5ca87)**.
+**Blocklist:** Specify sites you don't want Claude to open or act on. This adds an extra layer of protection beyond **[Claude's default blocked categories](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely#h_34f8d5ca87)**. Set **Default for all sites** to "Allow all sites" (Claude can use any site except those on your blocklist) or "Block all sites" (in the browser, Claude can use only the sites on your allowlist, though localhost and private IP addresses may still work). Anthropic's own safety rules can still block a site either way. A link, button, form, or script on an allowed page can still reach a site you've blocked.
 
 **Recommendation:** Start with a more restrictive allowlist for the security of your organization's data, then expand access over time as you become comfortable with the extension's behavior.
+
+The list applies to your whole organization, and it also limits which sites Claude can use in the built-in browser. A change can take several minutes to apply. If you allow a site that was blocked, reload any page already open on it.
 
 **Note:** The allowlist and blocklist govern what URLs Claude can navigate to and act on. If a user manually types a blocked URL into the built-in browser, the page still loads with a "This site is blocked by your organization's policy" banner and Claude's tools are disabled on that page.
 
@@ -6320,7 +6328,7 @@ With the HIPAA configuration applied to Claude Code (local mode) and Cowork (loc
 
 1.  Enable Cowork in the cloud for your organization in **[Organization settings \> Cowork](https://claude.ai/admin-settings/cowork)**. See **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879)**.
 
-2.  Navigate to **[Organization settings \> Claude in Chrome](https://claude.ai/admin-settings/browser-extension)** and toggle **Enable for your team** on.
+2.  Navigate to **[Organization settings \> Capabilities](https://claude.ai/admin-settings/browser-extension)** and, under **Browser access**, turn **Claude in Chrome** on.
 
 3.  Deploy the extension through your Chrome management tools, or have users install it from the **Chrome Web Store**.
 
@@ -6330,23 +6338,21 @@ If your organization already uses Claude in Chrome, users will see the Cowork si
 
 1Password for Claude lets macOS users complete tasks that require signing in, with 1Password filling the credential directly on the page so Claude never sees the password or one-time code. The integration is off by default for your organization.
 
-Once enabled, eligible users will see the integration surfaced in Claude Desktop. Users also need the 1Password desktop app, the 1Password browser extension, Claude Desktop, and Claude in Chrome installed on a Mac. For setup details and requirements, see **[Get started with 1Password for Claude](../15-Claude-AI-Features/get-started-with-1password-for-claude-claude-help-center.md)**.
+Once enabled, eligible users will see the integration surfaced in Claude Desktop. Users also need the 1Password desktop app, the 1Password browser extension, Claude Desktop, and Claude in Chrome installed on a Mac. For setup details and requirements, see **[Get started with 1Password for Claude](https://support.claude.com/en/articles/15936181)**.
 
 ## Manage user access on Claude Desktop
 
 Users with both Claude in Chrome and Claude Desktop installed will now have the option to start a task on the desktop app and let it handle work in the browser without switching windows.
 
-If you want to disable this for members of your organization, you can toggle the extension off entirely, or edit your Enterprise configuration.
+If you want to disable this for members of your organization, you can toggle the extension off entirely.
 
 **Disable the Chrome extension in organization settings:**
 
 1.  Sign in to Claude with your Owner account.
 
-2.  Navigate to **[Organization settings \> Claude in Chrome](https://claude.ai/admin-settings/browser-extension)**.
+2.  Navigate to **[Organization settings \> Capabilities](https://claude.ai/admin-settings/browser-extension)** and scroll to **Browser access**.
 
-3.  Toggle the extension off.
-
-Alternatively, disable `isLocalDevMcpEnabled` in **[your Enterprise configuration](https://support.claude.com/en/articles/12622667-enterprise-configuration)**.
+3.  Turn **Claude in Chrome** off.
 
 ## Deployment options
 
@@ -6364,14 +6370,13 @@ To test Claude in Chrome with a subset of users before broader rollout:
 
 1.  Enable the extension at the organization level.
 
-2.  Configure a restrictive allowlist limiting Claude to specific, trusted sites.
+2.  Configure a restrictive allowlist limiting Claude to specific, trusted sites. The list applies to your whole organization, and it also limits which sites Claude can use in the built-in browser. A change can take several minutes to apply. If you allow a site that was blocked, reload any page already open on it.
 
 3.  Use your IT controls to limit which employees can install the extension.
 
 4.  Share **[Use Claude in Chrome safely](../15-Claude-AI-Features/use-claude-in-chrome-safely-claude-help-center.md)** with pilot users.
 
 5.  Gather feedback and expand access over time.
-
 
 ## How Claude in Chrome fits your existing controls
 
@@ -6431,7 +6436,7 @@ Eligible organizations receive the credit automatically. From September 2, 2026,
 
 - What's covered: Claude Tag usage in public and private Slack channels (billed to your organization).
 
-- What's not covered: Direct messages with Claude in Slack (billed to the individual seat), and any non-Claude Tag usage such as Claude Code, Claude Cowork, Claude chat, or the API. For more details about how Claude Tag usage is billed and the difference between channel and DM usage, see **[What is Claude Tag?](https://support.claude.com/en/articles/15594475)**
+- What's not covered: Direct messages with Claude in Slack (billed to the individual seat), and any non-Claude Tag usage such as Claude Code, Claude Cowork, Claude chat, or the API. For more details about how Claude Tag usage is billed and the difference between channel and DM usage, see **[What is Claude Tag?](../15-Claude-AI-Features/what-is-claude-tag-claude-help-center.md)**
 
 - Claude Tag usage draws down the credit first. Once the credit is used up, usage is billed to your organization as normal.
 
@@ -7240,10 +7245,96 @@ Related resources
 
 ---
 
+## Create surveys for your organization | Claude Help Center
+
+Source: https://support.claude.com/en/articles/16764057-create-surveys-for-your-organization
+Path: 13-Enterprise-Admin/create-surveys-for-your-organization.md
+
+# Create surveys for your organization
+
+
+**[Surveys](https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets)** let admins ask users short, in-product questions about how they're using Claude and review the aggregated answers in the Admin console. This article explains how to create a survey, choose who sees it, and review the results.
+
+Surveys are available for Enterprise plans. Primary Owners, Owners, and Admins can create and view surveys, along with users on **[custom roles that grant Analytics view access](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_536123d968)**. Surveys aren't available to organizations with a HIPAA configuration.
+
+## How surveys work
+
+Surveys appear in the **Analytics** section. Usage analytics show how much your team uses Claude; surveys tell you what people are doing with it and what's getting in their way.
+
+Users see a survey as a small card in chat, Cowork, or Claude Code at a natural break in their work. The card shows your organization's name, and each user sees a given survey once. A survey takes about 90 seconds to complete.
+
+## Create a survey
+
+To create and schedule a survey:
+
+1.  Navigate to **[Analytics \> Surveys](https://claude.ai/analytics/surveys)**.
+
+2.  Click the “New survey” button in the upper right corner.
+
+3.  Name your survey. The name is internal only, so users never see it.
+
+4.  Set a start and end date. The survey runs for that window and closes automatically.
+
+5.  Choose your audience: all members, or one or more groups. Groups are how you narrow a survey to a specific department or team: select the group that matches the department you want to hear from. You can select more than one. Click "Manage groups" to open your organization's group settings.
+
+6.  Choose where the survey appears: chat, Cowork, or Claude Code.
+
+7.  Review the questions. You can add or remove questions before the survey goes live.
+
+8.  Schedule the survey, or save it as a draft.
+
+The following questions are included by default:
+
+1.  “What’s the most valuable thing you’ve done with Claude recently? How could you tell the outcome was better than it would have been without Claude?” (text)
+
+2.  “For the work you described, what (if anything) did Claude change about the time it took?” (multi-select)
+
+3.  “What’s one way you use Claude that a teammate should copy? Describe it so they could start tomorrow: the setup, habit, or way of prompting they wouldn’t know to do.” (text)
+
+4.  “If your team lost access to Claude tomorrow, what would break or slow down first?” (text)
+
+## What users see
+
+When a survey is live, users in the audience see the survey at a natural break in their work: after a reply in chat, between tasks in Cowork, or after Claude finishes responding in Claude Code. A survey never interrupts a running task.
+
+- The card shows your organization's name and explains that answers go to your organization's admins, not to Anthropic.
+
+- Users answer one question at a time.
+
+- Dismissing the card declines the survey.
+
+## Review results
+
+The **Surveys** table lists every survey by status (Live, Scheduled, or Closed), along with its audience, window, response count, and response rate.
+
+Open a survey to see results, which aggregate while the survey is live:
+
+- Total responses and response rate
+
+- Total surveys shown to your organization
+
+- Bar charts for multi-select questions
+
+- A feed of written responses
+
+You can also close a survey early from the results page.
+
+## Export responses
+
+Each survey can be exported as a CSV file from **[Analytics \> Surveys](https://claude.ai/analytics/surveys)**. The export includes one row per response, with the submission time, the user's email, their group, the surface where they responded, and one column per question. Multi-select answers are separated by semicolons.
+
+## Privacy and data handling
+
+Surveys run under your organization's name, and responses go to your organization's admins. Your surveys are treated as your data so Anthropic accesses them only as necessary to operate the service. Surveys support customer-managed encryption keys (CMEK), and survey data follows your organization's data retention setting. If your organization adds a customer-managed key, survey data from about the first day after you add it stays encrypted with Anthropic’s key instead of yours. Regulated customers should not put regulated data, such as PHI, into survey responses.
+
+Learn more about **[viewing usage analytics for Team and Enterprise plans](https://support.claude.com/en/articles/12883420)**.
+
+---
+
 ## Create and manage Workspaces in the Claude Console | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console
-Path: 13-Enterprise-Admin/create-and-manage-workspaces-in-the-claude-console.md
+Source: https://support.claude.com/en/articles/9796807-creating-and-managing-workspaces-in-the-claude-console
+Path: 13-Enterprise-Admin/creating-and-managing-workspaces-in-the-claude-console.md
 
 # Create and manage Workspaces in the Claude Console
 
@@ -7425,92 +7516,6 @@ The Primary Owner can:
 
 ---
 
-## Create surveys for your organization | Claude Help Center
-
-Source: https://support.claude.com/en/articles/16764057-create-surveys-for-your-organization
-Path: 13-Enterprise-Admin/create-surveys-for-your-organization.md
-
-# Create surveys for your organization
-
-
-**[Surveys](https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets)** let admins ask users short, in-product questions about how they're using Claude and review the aggregated answers in the Admin console. This article explains how to create a survey, choose who sees it, and review the results.
-
-Surveys are available for Enterprise plans. Primary Owners, Owners, and Admins can create and view surveys, along with users on **[custom roles that grant Analytics view access](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_536123d968)**. Surveys aren't available to organizations with a HIPAA configuration.
-
-## How surveys work
-
-Surveys appear in the **Analytics** section. Usage analytics show how much your team uses Claude; surveys tell you what people are doing with it and what's getting in their way.
-
-Users see a survey as a small card in chat, Cowork, or Claude Code at a natural break in their work. The card shows your organization's name, and each user sees a given survey once. A survey takes about 90 seconds to complete.
-
-## Create a survey
-
-To create and schedule a survey:
-
-1.  Navigate to **[Analytics \> Surveys](https://claude.ai/analytics/surveys)**.
-
-2.  Click the “New survey” button in the upper right corner.
-
-3.  Name your survey. The name is internal only, so users never see it.
-
-4.  Set a start and end date. The survey runs for that window and closes automatically.
-
-5.  Choose your audience: all members, or one or more groups. Groups are how you narrow a survey to a specific department or team: select the group that matches the department you want to hear from. You can select more than one. Click "Manage groups" to open your organization's group settings.
-
-6.  Choose where the survey appears: chat, Cowork, or Claude Code.
-
-7.  Review the questions. You can add or remove questions before the survey goes live.
-
-8.  Schedule the survey, or save it as a draft.
-
-The following questions are included by default:
-
-1.  “What’s the most valuable thing you’ve done with Claude recently? How could you tell the outcome was better than it would have been without Claude?” (text)
-
-2.  “For the work you described, what (if anything) did Claude change about the time it took?” (multi-select)
-
-3.  “What’s one way you use Claude that a teammate should copy? Describe it so they could start tomorrow: the setup, habit, or way of prompting they wouldn’t know to do.” (text)
-
-4.  “If your team lost access to Claude tomorrow, what would break or slow down first?” (text)
-
-## What users see
-
-When a survey is live, users in the audience see the survey at a natural break in their work: after a reply in chat, between tasks in Cowork, or after Claude finishes responding in Claude Code. A survey never interrupts a running task.
-
-- The card shows your organization's name and explains that answers go to your organization's admins, not to Anthropic.
-
-- Users answer one question at a time.
-
-- Dismissing the card declines the survey.
-
-## Review results
-
-The **Surveys** table lists every survey by status (Live, Scheduled, or Closed), along with its audience, window, response count, and response rate.
-
-Open a survey to see results, which aggregate while the survey is live:
-
-- Total responses and response rate
-
-- Total surveys shown to your organization
-
-- Bar charts for multi-select questions
-
-- A feed of written responses
-
-You can also close a survey early from the results page.
-
-## Export responses
-
-Each survey can be exported as a CSV file from **[Analytics \> Surveys](https://claude.ai/analytics/surveys)**. The export includes one row per response, with the submission time, the user's email, their group, the surface where they responded, and one column per question. Multi-select answers are separated by semicolons.
-
-## Privacy and data handling
-
-Surveys run under your organization's name, and responses go to your organization's admins. Your surveys are treated as your data so Anthropic accesses them only as necessary to operate the service. Surveys support customer-managed encryption keys (CMEK), and survey data follows your organization's data retention setting. If your organization adds a customer-managed key, survey data from about the first day after you add it stays encrypted with Anthropic’s key instead of yours. Regulated customers should not put regulated data, such as PHI, into survey responses.
-
-Learn more about **[viewing usage analytics for Team and Enterprise plans](https://support.claude.com/en/articles/12883420)**.
-
----
-
 ## Configure custom data retention controls for Enterprise plans | Claude Help Center
 
 Source: https://support.claude.com/en/articles/10440198-custom-data-retention-controls-for-enterprise-plans
@@ -7597,7 +7602,7 @@ To set custom retention periods:
 
 4.  Save your changes.
 
-**Important:** Custom retention periods apply to content in chats, projects, and artifacts. They don't apply to standalone **[Claude Design](../15-Claude-AI-Features/get-started-with-claude-design.md)** at claude.ai/design, [**Claude Tag**](../15-Claude-AI-Features/what-is-claude-tag.md), **[Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md)**, or any other feature that runs **[Claude Code in the cloud](https://support.claude.com/en/articles/12618689)**. Cloud sessions Claude starts from a chat are deleted with that chat. A Claude Design project or design system that moves, or has already moved, to Claude becomes an artifact. If your organization has a retention period that covers artifacts (a single period for all data, or the private or shared artifact period if you use separate periods), that artifact can be permanently deleted if nobody opens it for that period. The period starts on the day of the move and restarts when someone opens or edits the artifact.
+**Important:** Custom retention periods apply to content in chats, projects, and artifacts. They don't apply to standalone **[Claude Design](../15-Claude-AI-Features/get-started-with-claude-design.md)** at claude.ai/design, [**Claude Tag**](https://support.claude.com/en/articles/15594475-what-is-claude-tag), **[Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md)**, or any other feature that runs **[Claude Code in the cloud](https://support.claude.com/en/articles/12618689)**. Cloud sessions Claude starts from a chat are deleted with that chat. A Claude Design project or design system that moves, or has already moved, to Claude becomes an artifact. If your organization has a retention period that covers artifacts (a single period for all data, or the private or shared artifact period if you use separate periods), that artifact can be permanently deleted if nobody opens it for that period. The period starts on the day of the move and restarts when someone opens or edits the artifact.
 
 ## Example retention calculation
 
@@ -8144,705 +8149,12 @@ Claude Desktop reads this setting when it launches. After you change it, quit an
 
 ---
 
-## Claude Enterprise plan | Claude by Anthropic
-
-Source: https://www.claude.com/enterprise
-Path: 13-Enterprise-Admin/enterprise.md
-
-# Claude enterprise solutions
-
-The frontier, on every desk
-
-Put Claude to work across your organization. Help everyone think deeper, do more, and build securely.
-
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Contact sales](https://www.claude.com/contact-sales)
-
-## Trusted by the world’s leading organizations
-
-> “We saw 12 hours of prototyping work collapse into about 20 minutes. Then your whole team can jump in and refine it together.”
-
-30+concurrent agent tasks from a single task board
-
-97%reduction in prototyping time
-
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Managed Agents
-
-Location:  
-North America
-
-> “In a highly regulated industry, we can't just throw our data and information into a large language model and hope for the best. Our conversations with Anthropic really guided in the ways we can securely use Claude for planning, for strategic tasks, for code generation.”
-
-1000xclinical study documentation down from 10 weeks to 10 minutes
-
-Industry:  
-Life sciences
-
-Company size:  
-Large
-
-Product:  
-Claude Code
-
-Location:  
-Europe
-
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
-
-90%week-over-week growth company-wide deployment, with rapid global adoption
-
-Industry:  
-Insurance
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-EMEA
-
-> “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
-
-97minutes per week saved by the average user through summarization and recap features
-
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-> “Through using Claude, we’ve saved millions, which we have reinvested in upskilling our customer support agents. We’ve empowered our agents to focus on those more complex issues that really require human care.”
-
-87%reduction in customer support time
-
-30%more accurate teams making sharper calls
-
-Industry:  
-Transportation
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
-
-1,200× fastercredit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
-
-Industry:  
-Financial services
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-> “We saw 12 hours of prototyping work collapse into about 20 minutes. Then your whole team can jump in and refine it together.”
-
-30+concurrent agent tasks from a single task board
-
-97%reduction in prototyping time
-
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Managed Agents
-
-Location:  
-North America
-
-> “In a highly regulated industry, we can't just throw our data and information into a large language model and hope for the best. Our conversations with Anthropic really guided in the ways we can securely use Claude for planning, for strategic tasks, for code generation.”
-
-1000xclinical study documentation down from 10 weeks to 10 minutes
-
-Industry:  
-Life sciences
-
-Company size:  
-Large
-
-Product:  
-Claude Code
-
-Location:  
-Europe
-
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
-
-90%week-over-week growth company-wide deployment, with rapid global adoption
-
-Industry:  
-Insurance
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-EMEA
-
-> “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
-
-97minutes per week saved by the average user through summarization and recap features
-
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-1 of 6
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-## Built for enterprise
-
-### Built on leading models
-
-Claude is a leader on reasoning, coding, and analysis benchmarks. The same frontier models power every surface, from business apps to developer tools.
-
-### No model training by default
-
-Your prompts, data, and results are not used to train our models by default. Review our data practices at the Trust Center.
-
-### Flexible by design
-
-Pick the products and platform that are right for your teams, whether you’re collaborating with Claude at work or building your own products and offerings.
-
-### Made to pass security review
-
-The security, compliance, and admin controls your organization needs.
-
-[Learn more (opens in new tab)](https://trust.anthropic.com/)
-
-\*Data retention controls and OTEL monitoring are currently available on Claude Enterprise only.
-
-- 
-
-  Single sign-on (SSO/SAML) and domain capture
-- 
-
-  SOC 2, ISO 27001, GDPR, and CCPA compliance
-- 
-
-  Usage analytics and reporting
-- 
-
-  SCIM provisioning
-- 
-
-  Spend controls
-- 
-
-  Data retention controls\*
-- 
-
-  Compliance API
-- 
-
-  HIPAA-ready offering
-- 
-
-  Audit logs and OpenTelemetry monitoring\*
-- 
-
-  Role-based access control (RBAC)
-
-## Bring Claude to your enterprise two ways
-
-Deploy Claude to your workforce or build it into your products.
-
-### Claude Enterprise
-
-Give every employee secure access to Chat, Claude Cowork, Claude Code, and your company's connectors. Get the admin controls, management, and visibility your IT and security teams need.
-
-[See plans](#pricing)
-
-### Claude Platform
-
-Access the Claude API to power new experiences, ship production-grade agents, and integrate Claude into the workflows and applications you're building.
-
-[Explore the platform](https://www.claude.com/platform/api)
-
-Results with Claude Code
-
-90%
-
-less time spent on complex code migrations
-
-## Secure products for employees, everywhere your teams work
-
-Claude Code
-
-Claude Cowork
-
-Claude Chat
-
-Claude Security
-
-### Code faster across your enterprise stack
-
-Build, debug, and ship using natural language from your terminal, IDE, Slack, or the web. Claude Code works wherever your team does.
-
-[Learn more](../15-Claude-AI-Features/product-claude-code-enterprise.md)
-
-### Delegate tasks to Claude with Cowork
-
-Connect your files and tools, then hand off research, documents, and repetitive work. Get polished deliverables back while you focus on the work that needs your judgment.
-
-[Learn more](../15-Claude-AI-Features/product-cowork.md)
-
-### Chat: A thinking partner for everyday work
-
-Chat with Claude to develop ideas, draft content, tighten reports, work through hard problems, and more.
-
-[Learn more](../15-Claude-AI-Features/product-overview.md)
-
-### Find and fix vulnerabilities with Claude Security
-
-Claude helps security teams and developers by reviewing code for security issues, drafts patches, and explains the risk in language your whole team can act on.
-
-[Learn more](../15-Claude-AI-Features/product-claude-security.md)
-
-Tailor Claude to your business
-
-Connect to Gmail, Google Drive, Slack and more to give Claude context from across your stack. Use Claude directly inside Microsoft 365 or with Google Chrome.
-
-[Learn more](../04-API-Reference/Other/partners-mcp.md)
-
-## Real work, across every function
-
-Engineering
-
-Marketing
-
-Sales
-
-Product Management
-
-Human Resources
-
-Security
-
-Prompt
-
-Audit our use of the deprecated legacy-auth library across the monorepo. Generate a migration plan to move all 47 services to auth-v2, prioritized by risk and ordered by dependencies.
-
-``` CodePanel-module-scss-module__SPquYW__terminalBody
-✻ Migration plan: legacy-auth → auth-v2
-
-  Audited 47 services, 312 call sites, 8 distinct usage patterns.
-
-  Recommended order
-
-    Phase 1 — Low risk (weeks 1–2, 12 services)
-      Internal admin tools with no external dependencies. Safe to validate the auth-v2 codemod and surface unknown patterns.
-    Phase 2 — Leaf services (weeks 3–5, 18 services)
-      No downstream consumers in the dependency graph. Failures stay contained; single staged rollout per service.
-    Phase 3 — Core services (weeks 6–9, 17 services)
-      Auth-critical paths with downstream impact. Requires feature flags, shadow traffic comparison, and per-team rollback plans.
-
-  Risk callouts
-
-    payments-api — blocker
-      Uses undocumented legacy-auth.signWithRotation() not present in auth-v2. Needs design discussion before migration.
-    mobile-bff — needs review
-      Integration tests pinned to legacy-auth response format. Token envelope changed (token.claims → token.payload); 23 fixtures to update.
-    identity-gateway — coordinated cutover
-      Sits in front of 31 of 47 services. Recommend cutover at the Phase 2 → 3 boundary with a 48-hour dual-write window.
-
-  Suggested next steps
-
-    1. Open an RFC for the signWithRotation equivalent in auth-v2.
-    2. Run the codemod against Phase 1 services, one PR per service.
-    3. Add a CI check that fails on new legacy-auth imports in week 2.
-    4. Schedule identity-gateway cutover with platform for week 5.
-```
-
-### Engineering
-
-- Convert project requirements into technical specifications
-- Design system architecture and component interactions
-- Troubleshoot errors and runtime issues
-- Identify code optimizations and performance improvements
-
-[Claude Code for Enterprise](../15-Claude-AI-Features/product-claude-code-enterprise.md)
-
-### Marketing
-
-- Interpret market trends and consumer behavior patterns
-- Brainstorm multi-platform content items
-- Develop marketing campaign strategies
-- Create post campaign performance reports
-
-### Sales
-
-- Analyze sales calls to craft tailored account plans
-- Develop objection handling strategies
-- Build compelling and tailored pitches
-- Interpret sales metrics and KPIs
-
-### Product Management
-
-- Define product vision and objectives
-- Analyze user feedback and usage data
-- Create product specifications and requirements documents
-- Interpret product usage metrics and KPIs
-
-### Human Resources
-
-- Summarize candidate feedback into hiring recommendations
-- Create performance review templates and calibration summaries
-- Develop learning and development programs
-- Interpret headcount and workforce planning metrics
-
-### Security
-
-- Triage alerts and prioritize real threats
-- Investigate incidents and trace attack paths
-- Correlate signals across logs and tools
-- Draft incident reports and post-mortems
-- Build detection rules and tune existing ones
-
-## Get the Enterprise plan
-
-[Explore features](../17-Billing-Plans/pricing.md#team-enterprise-features)
-
-### Enterprise
-
-Get started today. Includes Enterprise security and compliance, chat, Claude Code, Cowork, connectors, SSO, SCIM, audit logs, and more.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)[Chat about your plan](https://claude.ai/account-advisor)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-## Build on the Claude Platform
-
-Give developers access to the API to build AI-enabled products, services, and agents.
-
-[View documentation](../04-API-Reference/Other/home.md)
-
-### Primitives
-
-Building blocks to integrate Claude, including the Messages API and tools, with full control over every layer.
-
-[Learn more](../04-API-Reference/Other/home.md)
-
-### Harnesses and infrastructure
-
-Everything you need to ship production-grade agents, including Claude Managed Agents.
-
-[Learn more](https://www.claude.com/resources/articles/claude-managed-agents)
-
-### Operating system
-
-Controls to deploy and manage agents across your organization, including authorization, governance, and observability.
-
-[Learn more](../04-API-Reference/Other/platform-claude-com-playground.md)
-
-Customer story
-
-Canva empowers employees across teams with Claude
-
-[Read story](../18-Industry-UseCases/customers-canva.md)
-
-Customer story
-
-GitLab enhances productivity with Claude
-
-[Read story](../18-Industry-UseCases/gitlab-enterprise.md)
-
-1 of 2
-
-Code modernization
-
-Modernize legacy code without starting over. Claude Code handles large-scale refactoring while keeping your existing business logic intact.
-
-[Learn more](../18-Industry-UseCases/code-modernization.md)
-
-### Build on your own
-
-Launch your own generative AI-enabled products with:
-
-------------------------------------------------------------------------
-
-- 
-
-  Access to all Claude models
-
-- 
-
-  Usage-based tiers
-
-- 
-
-  Automatically increasing rate limits
-
-- 
-
-  Pay-as-you-go pricing
-
-- 
-
-  Self-serve deployment on workbench
-
-- 
-
-  [Prompting guides and developer docs](https://docs.anthropic.com/claude/reference/getting-started-with-the-api)
-
-[Start building](https://www.claude.com/platform/api)
-
-### Get extra support
-
-Need custom rate limits or hands-on help? Contact our sales team for:
-
-------------------------------------------------------------------------
-
-- 
-
-  Anthropic-supported onboarding
-
-- 
-
-  Custom rate limits
-
-- 
-
-  Billing via monthly invoices
-
-- 
-
-  Prompting support
-
-- 
-
-  Deployment support
-
-[Contact sales](https://www.claude.com/contact-sales)
-
-## FAQ
-
-Security and compliance
-
-Products and capabilities
-
-Getting started
-
-### Security and compliance
-
-### Does Anthropic train on our data?
-
-No. Your inputs and outputs are not used to train our models by default. Review our data practices at the [Trust Center (opens in new tab)](https://trust.anthropic.com/).
-
-### What security and compliance controls does Claude Enterprise include?
-
-Enterprise is built for organizations with real compliance obligations:
-
-- **Identity and access** — SSO and domain capture, SCIM and JIT provisioning, and role-based access control. Admins define groups, roles, and capabilities to govern exactly which people can use which products and connectors.
-- **Visibility and logging** — audit logs, a Compliance API for programmatic access to activity logs, chats, files, and projects, OpenTelemetry, and an Analytics API for aggregated adoption and engagement data. Both feed the DLP, SIEM, and monitoring tools your security team already runs.
-- **Data controls** — custom data retention, customer-managed encryption keys, and US-only inference.
-- **Network controls** — IP allowlisting and network-level access control, which prevents access to personal or non-corporate Claude instances from enterprise networks.
-- **Connector governance** — admins approve which connectors are available org-wide and set per-tool permissions. Connectors respect the permissions users already have in the underlying systems.
-
-### Do you support HIPAA? Can we get a BAA?
-
-Yes, for both the Claude Platform and Claude Enterprise. Claude Platform: Healthcare customers can sign a BAA with no Zero Data Retention requirement. The HIPAA-ready feature set in the Messages API includes prompt caching, web search, and structured outputs, with coverage expanding over time. Claude Enterprise: HIPAA-ready configuration is available with a BAA from Anthropic. Once enabled, your organization can process Protected Health Information (PHI) through Claude in accordance with HIPAA.
-
-### Products and capabilities
-
-### What is the Claude Enterprise plan?
-
-Claude Enterprise is Anthropic's complete offering for organizations deploying Claude at scale. One seat gives every employee the full suite: Chat for everyday thinking work, Claude Code for engineering, Claude Cowork for delegating multi-step knowledge work, Claude Design for turning a prompt into polished visuals, and Claude in the tools your teams already use including Microsoft 365, Chrome, and Slack.
-
-Underneath all of it sits one identity, one policy, and one set of admin controls. Connectors bring in your organization's data, skills encode how your teams actually work, and enterprise-grade security, governance, and analytics give IT and security teams the visibility they need. Please reference [pricing](../17-Billing-Plans/pricing.md#team-&-enterprise) for a full feature breakdown.
-
-### What’s included in the Enterprise plan?
-
-The Claude Enterprise plan supports deep, cross-functional workflows and provides one seat for every surface:
-
-**One seat, every surface**
-
-- **Chat** — a thinking partner for everyday work, on web, desktop, and mobile
-- **Claude Code** — agentic coding in the terminal, IDE, Slack, and on the web
-- **Claude Cowork** — delegate your tasks such as research, analysis, and documents; get finished deliverables back
-- **Claude Design** — go from prompt to polished visuals, prototypes, and slides
-- **Claude for Microsoft 365** — Work with Claude in Excel, PowerPoint, Word, and Outlook
-- **Claude in Chrome** — Claude navigates, clicks, and fills out forms across your tabs
-
-**Context from your organization**
-
-- Pre-built connectors, plus custom connectors via MCP for internal systems
-- Skills that capture your templates, standards, and workflows so every team runs them the same way
-- Memory across conversations, so Claude carries context forward
-
-**Security, governance, and administration**
-
-- Single sign-on (SSO), domain capture, SCIM and JIT provisioning
-- Role-based access control for fine-grained user, feature, and spend management
-- Audit logs, Compliance API, and Analytics API
-- Custom data retention, customer-managed encryption keys, IP allowlisting, network-level access control
-
-### What's the difference between Chat, Claude Code, and Claude Cowork?
-
-Chat is meant for research, brainstorming, writing, and analysis. Claude Code is for software development from your terminal, desktop app, or the web. Claude Cowork is for delegating complex tasks that run in the background. All three are included in every Enterprise plan and entitlements are managed with role-based access controls from organization settings.
-
-### Can we connect Claude to the tools we already use?
-
-Yes. Connectors bring context from Google Drive, Gmail, Slack, Microsoft 365 and many more into Claude. You can also use Claude directly inside Excel, PowerPoint, Outlook, Slack, and Chrome. See the [Enterprise administrator guide (opens in new tab)](https://academy.claude.com/tutorials/claude-enterprise-administrator-guide) for setup.
-
-### What is Claude for Work?
-
-Claude for Work was the earlier name for our business plans — what are now the Team and Enterprise plans. The name has been retired, but the plans still exist: Team for collaboration across smaller organizations, and Enterprise for organizations operating at scale that need advanced security, compliance, and administrative controls.
-
-### Getting started
-
-### Can we buy Claude through AWS Marketplace, Google Cloud, or Azure?
-
-Claude Enterprise is available directly from Anthropic and through AWS Marketplace, where it can draw down from your existing AWS commit. Claude Platform (the API) is also available on Amazon Bedrock, Gemini Enterprise Agent Platform, and Microsoft Foundry.
-
-### Do you support invoice billing on Claude Enterprise?
-
-Yes. Sales-assisted Claude Enterprise plans include invoice billing. Self-serve Enterprise plans accept credit card or ACH bank transfer.
-
-### How can I integrate Claude into my own products or services?
-
-If you're a developer building user-facing experiences or new products with Claude, the Claude Platform is the right starting point. It gives you direct access to our models, the Claude Agent SDK, and the building blocks for production agents.
-
-[Explore the developer docs](https://docs.claude.com/en/home) to get started, or [contact our Sales team](https://claude.com/contact-sales) to talk through platform plans and volume commitments.
-
-### Where do I get an API key for Claude Platform and how does billing work?
-
-Create an API key in the [Claude Console (opens in new tab)](../04-API-Reference/Other/playground.md). For production workloads, you can use [Workload Identity Federation (opens in new tab)](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) to exchange your cloud provider's identity for short-lived tokens instead of managing static keys. Self-serve accounts are prepaid: add a payment method, purchase credits, and optionally enable auto-reload. Credits cover API usage, the Workbench, and Claude Code (when authenticated with an API key). Enterprise customers can use monthly invoicing instead, [contact sales (opens in new tab)](https://claude.com/contact-sales) to set this up.
-
-## Enterprise resources
-
-Everything you need to integrate AI thoughtfully into your organization.
-
-
-Claude Enterprise administrator guide
-
-Tutorial
-
-
-Claude Academy
-
-Resource
-
-
-Zero trust AI agents
-
-Guide
-
-
-Deploying Claude across your organization
-
-Guide
-
-
-The Enterprise AI transformation guide
-
-Guide
-
-
-The 2026 state of AI agents report
-
-Report
-
-## Ready to bring Claude to your organization?
-
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Build on Claude Platform](https://www.claude.com/platform/api)
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
--
-
----
-
 ## Export your organization's data | Claude Help Center
 
 Source: https://support.claude.com/en/articles/13346720-export-your-organization-s-data
 Path: 13-Enterprise-Admin/export-your-organization-s-data.md
 
 # Export your organization's data
-
-Updated today
 
 
 Organization data exports are only available to Team and Enterprise plan Primary Owners. Data exports include conversation data and the user data for your organization. Exports list artifacts as links. Primary Owners and Owners can also let users export their own data. Learn more in the **[Let users export their own data](#h_68f7c2a1e0)** section below.
@@ -8889,7 +8201,7 @@ Your export includes a list of artifacts with a link to each one. The list can a
 
 The export doesn’t include artifacts’ text, files, saved data, comments, or earlier versions. It also doesn’t include files uploaded to artifacts. The list doesn’t include deleted artifacts or legacy artifacts (made in a chat before September 16, 2026). The text of a legacy artifact is usually in its chat.
 
-To open a link, sign in with an active Claude account that has access to the artifact. A link won’t open if the artifact is no longer available. To keep your own copy, open the artifact, then export or download it, if that’s available. Learn more about **[viewing and exporting artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_1403132eb8)**.
+To open a link, sign in with an active Claude account that has access to the artifact. A link won’t open if the artifact is no longer available. To keep your own copy, open the artifact, then export or download it, if that’s available. Learn more about **[viewing and exporting artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_1403132eb8)**.
 
 A large export may split the list across several ZIP files. Unzip each file into its own folder, because the parts may overwrite each other.
 
@@ -9261,7 +8573,7 @@ Familiarize yourself with audit logs, data retention controls, and other adminis
 
 - **[Manage user feedback settings](https://support.claude.com/en/articles/10504844)**
 
-- **[How can I disable public projects?](../15-Claude-AI-Features/how-can-i-disable-public-projects.md)**
+- **[How can I disable public projects?](https://support.claude.com/en/articles/9927533-how-can-i-disable-public-projects)**
 
 ## Set up support paths
 
@@ -9640,8 +8952,8 @@ For more information about our privacy practices, please see our [Trust Center](
 
 ## How SCIM sync works for Enterprise organizations | Claude Help Center
 
-Source: https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations
-Path: 13-Enterprise-Admin/how-scim-sync-works-for-enterprise-organizations.md
+Source: https://support.claude.com/en/articles/14499648
+Path: 13-Enterprise-Admin/how-scim-sync-works-for-enterprise-organizations-claude-help-center.md
 
 # How SCIM sync works for Enterprise organizations
 
@@ -9768,7 +9080,7 @@ Organization Owners and Primary Owners can export data within **[Organization se
 
 If your organization runs Claude Desktop on a third-party provider (3P) and manages it from the Enterprise Admin Console, it doesn't have the Data and Privacy page. Instead, open Organization settings, go to the Telemetry & updates page under Desktop 3P, and click the "Export logs" button under Compliance. In that case, the file leaves out some administrator changes, such as new API keys and saves of the Claude Desktop configuration and permission policies. The Compliance API's Activity Feed records these changes, starting when the Primary Owner turns on the Compliance API switch.
 
-Please note that title and content of chats and projects are not available to be exported in audit logs (only their unique identifiers will be exported). However, chat inputs/outputs will be exportable by Primary Owners via **[data exports](../22-Safety-Policy/how-can-i-export-my-claude-data.md)**.
+Please note that title and content of chats and projects are not available to be exported in audit logs (only their unique identifiers will be exported). However, chat inputs/outputs will be exportable by Primary Owners via **[data exports](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data)**.
 
 **Note:**
 
@@ -11043,6 +10355,7 @@ Back to top
   - [Retry without a rejected beta value](#retry-without-a-rejected-beta-value)
   - [How long a rejected beta value stays out](#how-long-a-rejected-beta-value-stays-out)
   - [Retry without tool search](#retry-without-tool-search)
+  - [fallback_check in metadata.user_id](#fallback_check-in-metadata-user_id)
   - [Disable pre-release capabilities](#disable-pre-release-capabilities)
 - [Model discovery](#model-discovery)
   - [When discovery runs](#when-discovery-runs)
@@ -11246,6 +10559,7 @@ Capabilities that add body fields pair them with a beta header, and the pair tra
 | [Effort](../04-API-Reference/Guides/build-with-claude-effort.md) and [structured outputs](../04-API-Reference/Guides/build-with-claude-structured-outputs.md) | The `output_config` body field carries effort, structured-output format, and task budget settings; each pairs with its own beta header | `400` naming `output_config`, often `Extra inputs are not permitted`, on Amazon Bedrock and Google Cloud’s Agent Platform upstreams | Forward the field and its headers together, or have developers set [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](#disable-pre-release-capabilities), which removes the format and task budget settings but not effort. To remove only the format, they can set [`CLAUDE_CODE_DISABLE_STRUCTURED_OUTPUTS=1`](../02-Claude-Code-CLI/env-vars.md) instead, which requires v2.1.288 or later |
 | Mid-conversation system messages | No beta header. Claude Code sends some reminder and attachment text as `role: "system"` entries in `messages` for Claude Opus 4.8, models released after it, and unrecognized model IDs | `400` such as `Unexpected role "system"` | Claude Code [retries without system messages](#automatic-retry-and-error-forwarding). To stop system messages on an alias of a model released before Claude Opus 4.8, add a [`modelOverrides` entry](#settings-for-unrecognized-model-ids) to the settings you distribute |
 | [Effort set per turn](../02-Claude-Code-CLI/prompt-caching.md#changing-effort-level) | On Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, and Fable 5.1, a beta header pairs with `output_config.effort` on `role: "system"` entries. An entry is a system message or one with empty content | `400` with `messages.N: system content must contain at least one block` when your gateway strips the field from an empty entry | Forward both, or have developers set [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](#disable-pre-release-capabilities) to stop the field and the empty entries |
+| [Server-side classifier review](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review) in auto mode | The `anthropic-beta` value that asks for the review, currently `dangerous-tool-use-2026-09-03`, pairs with the `safeguards` body field. The review comes back in the response’s `safeguard_results` field | Claude Code can fall back to its own classifier requests when the pair or the results are dropped, or tool-use IDs are rewritten. On a `400` that names the value or the field, Claude Code falls back the same way. Developers can then see a [notice about classifier request charges](../17-Billing-Plans/auto-mode-classifier-billing.md). On v2.1.319 or later, developers who connect through `ANTHROPIC_BASE_URL` with [feature-flag fetching](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching) turned off by a variable can have no fallback. Claude Code then asks about or denies each action that needs the review. When responses are cut short or the results can’t be read, Claude Code [denies actions with no verdict](../02-Claude-Code-CLI/errors.md#the-server-returned-no-safety-verdict) | Forward the header and the field unchanged. If your gateway allows `anthropic-beta` values by name, allow that value and still forward the field. Return responses and streaming events unchanged, including `safeguard_results` and tool-use IDs |
 | [Prompt caching](../02-Claude-Code-CLI/prompt-caching.md) | No beta pairing. Claude Code attaches `cache_control` markers to `system` blocks and to `messages` entries, including `role: "system"` entries appended mid-conversation | No error: the conversation bills as uncached input on every turn, visible as high `input_tokens` with little or no cache activity in `usage` | Forward `cache_control` unchanged wherever it appears, and don’t convert block-form `system` or message content to plain strings |
 | [Token counting](../04-API-Reference/Guides/build-with-claude-token-counting.md) | No beta pairing; uses the `count_tokens` endpoint | No error: Claude Code falls back to a character-based estimate, so `/context` shows approximate counts | Expose the endpoint for exact token counts |
 
@@ -11313,6 +10627,10 @@ The retry doesn’t cover cases such as a value with its own retry, a value Clau
 
 On v2.1.305 or later, Claude Code resends a request without [`defer_loading` fields and `tool_reference` blocks](../06-MCP-Tools/General/mcp.md#tool-search-through-a-gateway) after a `400` or `422` that names tool search or whose cause it doesn’t recognize. After a successful retry, later requests in that conversation omit them too. The developer’s requests keep working without any change on the gateway, with their MCP tools loaded upfront. When Claude Code tries tool search again, the gateway can see another rejected request followed by its retry. For tool search itself, Claude Code expects the gateway to forward the `defer_loading` fields and `tool_reference` blocks with their `anthropic-beta` value.
 
+### [](#fallback_check-in-metadata-user_id)`fallback_check` in `metadata.user_id`
+
+Claude Code adds `"fallback_check":1` to the JSON string in `metadata.user_id` on some of its own classifier requests, when [auto mode’s server-side checks](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review) don’t reach an interactive terminal session. If your gateway forwards `metadata.user_id` and the API’s responses unchanged, it needs no change for this key. Don’t reject a request that has the key: after some rejections, Claude Code denies the action the request was checking. Where [the API has stopped accepting these requests from an organization](../17-Billing-Plans/auto-mode-classifier-billing.md#stop-approval-prompts-behind-a-gateway), it returns a `400` whose `error.details.error_code` is `auto_mode_gateway_check_retired`. Claude Code then asks the developer to approve the action. If your gateway rewrites errors, keep the `400` status and keep `auto_mode_gateway_check_retired` in `error.details.error_code` or the error message.
+
 ### [](#disable-pre-release-capabilities)Disable pre-release capabilities
 
 When your gateway or its upstream rejects pre-release `anthropic-beta` values or the body fields that pair with them, and you can’t forward both halves, have developers set `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`. With the variable set, Claude Code stops sending pre-release capabilities and the `anthropic-beta` values that pair with them, including:
@@ -11329,11 +10647,11 @@ The variable doesn’t strip every `anthropic-beta` value. What it leaves in pla
 - The top-level `output_config.effort` field. [Automatic retry and error forwarding](#automatic-retry-and-error-forwarding) covers an upstream that rejects it
 - The adaptive reasoning `thinking` field, which has no beta header
 - The `role: "system"` entries that carry [mid-conversation system messages](#feature-pass-through)
-- The `anthropic-beta` value and `safeguards` field for auto mode’s [server-side classifier review](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review), in sessions where that review stays on, such as when `/status` shows **Auto mode server** as `Enabled`. To turn the review off, set `CLAUDE_CODE_AUTO_MODE_SERVER=0` before starting the session. In the terminal, `/status` then shows **Auto mode server** as `Disabled`.
+- The `anthropic-beta` value and `safeguards` field for auto mode’s [server-side classifier review](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review), in sessions where that review stays on, such as when `/status` shows **Auto mode server** as `Enabled`
 - The OAuth `anthropic-beta` value that subscription authentication requires
 - Header values and body fields developers add themselves through [`ANTHROPIC_BETAS`](../02-Claude-Code-CLI/env-vars.md) or [`CLAUDE_CODE_EXTRA_BODY`](../02-Claude-Code-CLI/env-vars.md)
 
-When a host platform that embeds Claude Code sets [`CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST`](../02-Claude-Code-CLI/env-vars.md), `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` doesn’t stop auto mode sessions on Amazon Bedrock, Google Cloud’s Agent Platform, Microsoft Foundry, or a [Claude apps gateway](claude-apps-gateway.md) from asking the server for [classifier review](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review). That review adds an `anthropic-beta` value and a `safeguards` request field. Set `CLAUDE_CODE_AUTO_MODE_SERVER=0` to stop it there. On Claude Code v2.1.227 or later, your organization can keep [MCP tool search](../06-MCP-Tools/General/mcp.md#scale-with-mcp-tool-search) on under this variable through [managed settings](managed-settings.md). What Claude Code sends with that override in place depends on how you connect:
+When a host platform that embeds Claude Code sets [`CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST`](../02-Claude-Code-CLI/env-vars.md), `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` doesn’t stop auto mode sessions on Amazon Bedrock, Google Cloud’s Agent Platform, Microsoft Foundry, or a [Claude apps gateway](claude-apps-gateway.md) from asking the server for [classifier review](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review). That review adds an `anthropic-beta` value and a `safeguards` request field. On Claude Code v2.1.227 or later, your organization can keep [MCP tool search](../06-MCP-Tools/General/mcp.md#scale-with-mcp-tool-search) on under this variable through [managed settings](managed-settings.md). What Claude Code sends with that override in place depends on how you connect:
 
 - On a direct connection without the HIPAA configuration, or through a gateway set with `ANTHROPIC_BASE_URL`, Claude Code keeps sending the tool-search beta header, `defer_loading` tool fields, and `tool_reference` blocks
 - On a cloud provider, or signed in through a [Claude apps gateway](claude-apps-gateway.md), the override has no effect
@@ -13054,7 +12372,7 @@ If `host.name` and `host.id` are missing, check where and when you set `OTEL_RES
 
 ### [](#traces-beta)Traces (beta)
 
-Distributed tracing exports spans that link each user prompt to the API requests and tool executions it triggers, so you can view a full request as a single trace in your tracing backend. Tracing is off by default. To enable it, set both `CLAUDE_CODE_ENABLE_TELEMETRY=1` and `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1`, then set `OTEL_TRACES_EXPORTER` to choose where spans are sent. Traces reuse the [common OTLP configuration](#common-configuration-variables) for endpoint, protocol, headers, and [mTLS](#mtls-authentication). On machines with managed settings, Claude Code [may remove developer-set per-signal credentials and endpoints](#how-managed-settings-lock-the-otlp-destination) at startup.
+Distributed tracing exports spans that link a user prompt to the API requests and tool executions it triggers. You can view a full request as a single trace in your tracing backend. Tracing is off by default. To enable it, set both `CLAUDE_CODE_ENABLE_TELEMETRY=1` and `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1`, then set `OTEL_TRACES_EXPORTER` to choose where spans are sent. Traces reuse the [common OTLP configuration](#common-configuration-variables) for endpoint, protocol, headers, and [mTLS](#mtls-authentication). On machines with managed settings, Claude Code [may remove developer-set per-signal credentials and endpoints](#how-managed-settings-lock-the-otlp-destination) at startup.
 
 | Environment Variable | Description | Example Values |
 |----|----|----|
@@ -13069,7 +12387,7 @@ Spans redact user prompt text, tool input details, and tool content by default. 
 
 #### [](#span-hierarchy)Span hierarchy
 
-Each user prompt starts a `claude_code.interaction` root span. API calls, tool calls, and hook executions are recorded as its children. Tool spans have two child spans of their own: one for the time spent waiting on a permission decision and one for the execution itself. When the Agent tool, or legacy Task tool, spawns a subagent, the subagent’s API and tool spans nest under the parent’s `claude_code.tool` span. In Code Mode, [calls from code](../02-Claude-Code-CLI/code-mode.md#trace-calls-from-code) nest under the `REPL` tool’s `claude_code.tool.execution` span.
+A user prompt that starts a turn opens a `claude_code.interaction` root span. API calls, tool calls, and hook executions are recorded as that span’s children. Tool spans have two child spans of their own: one for the time spent waiting on a permission decision and one for the execution itself. When the Agent tool, or legacy Task tool, spawns a subagent, the subagent’s API and tool spans nest under the parent’s `claude_code.tool` span. In Code Mode, [calls from code](../02-Claude-Code-CLI/code-mode.md#trace-calls-from-code) nest under the `REPL` tool’s `claude_code.tool.execution` span.
 
 ```python
 claude_code.interaction
@@ -13112,7 +12430,7 @@ Every span carries the [standard attributes](#standard-attributes) plus a `span.
 | `effort` | [Effort level](../02-Claude-Code-CLI/model-config.md#adjust-effort-level) applied to the request: `low`, `medium`, `high`, `xhigh`, or `max`. Absent when Claude Code sends no effort level, for example on a model that doesn’t support effort. Requires Claude Code v2.1.274 or later |  |
 | `llm_request.context` | `interaction`, `tool`, or `standalone` depending on the parent span |  |
 | `duration_ms` | Wall-clock duration including retries |  |
-| `ttft_ms` | Time to first token in milliseconds |  |
+| `ttft_ms` | Time from request start until the first event of the API’s response stream arrives, in milliseconds. That stream event comes before the first token |  |
 | `first_content_ms` | Time from request start to the first content block of the successful attempt, in milliseconds. Absent on requests that fell back to the non-streaming path. Requires Claude Code v2.1.268 or later |  |
 | `input_tokens` | Input token count from the API usage block. Excludes tokens read from or written to the prompt cache, which are reported in `cache_read_tokens` and `cache_creation_tokens` |  |
 | `output_tokens` | Output token count |  |
@@ -13441,7 +12759,7 @@ Events that Claude Code logs before a developer signs in don’t carry the gatew
 
 For the identity attributes on Claude Desktop and Cowork sessions that connect through a gateway, see the [gateway `telemetry` reference](claude-apps-gateway-config.md#telemetry). Events additionally include the following attributes. These are never attached to metrics because they would cause unbounded cardinality:
 
-- `prompt.id`: UUID correlating a user prompt with all subsequent events until the next prompt. See [Event correlation attributes](#event-correlation-attributes).
+- `prompt.id`: UUID correlating a user prompt with all subsequent events until Claude Code clears or replaces it. See [Event correlation attributes](#event-correlation-attributes).
 - `workspace.host_paths`: host workspace directories selected in the desktop app, as a string array
 - `workflow.run_id`: run identifier, prefixed `wf_`, on the API and tool events emitted by agents that belong to a [Workflow](../02-Claude-Code-CLI/workflows.md) tool run. Filtering events by one `workflow.run_id` reconstructs that run’s API requests and tool results. The identifier covers the agents the workflow script spawns and any agents those spawn in turn, such as skill invocations. It matches the run identifier reported in the Workflow tool result.
 - `workflow.name`: name of the workflow, its script’s `meta.name`, emitted alongside `workflow.run_id`. Built-in workflow names appear verbatim when the run executes the unmodified built-in script. User-authored names, including edited copies of built-in scripts, are replaced with `custom` unless `OTEL_LOG_TOOL_DETAILS=1` is set.
@@ -13561,17 +12879,17 @@ Claude Code exports the following events via OpenTelemetry logs/events (when `OT
 
 #### [](#event-correlation-attributes)Event correlation attributes
 
-When a user submits a prompt, Claude Code may make multiple API calls and run several tools. The `prompt.id` attribute lets you tie all of those events back to the single prompt that triggered them.
+When a user submits a prompt, Claude Code may make multiple API calls and run several tools. The `prompt.id` attribute lets you tie all of those events back to the prompt that triggered them. More than one `user_prompt` event can carry the same `prompt.id`: an event with [`delivery.mode`](#user-prompt-event) set to `mid_turn` carries the `prompt.id` of the running [turn](../02-Claude-Code-CLI/glossary.md#turn).
 
 | Attribute | Description |
 |----|----|
-| `prompt.id` | UUID v4 identifier linking all events produced while processing a single user prompt |
+| `prompt.id` | UUID v4 identifier linking all events produced while processing a user prompt |
 | `event.sequence` | 0-based counter for ordering events, counted per Claude Code process rather than per session |
-| `message.uuid` | UUID of the message as persisted in the session transcript, the `~/.claude/projects/*/*.jsonl` files. Present on `assistant_response`, on `api_response_body`, and on `user_prompt` except for command dispatches, which can produce zero or many messages. On `api_response_body`, and on an `assistant_response` event [without a `tool_use_id`](#assistant-response-event), this is the response’s final transcript entry, which the next turn’s `parentUuid` chains from. Requires Claude Code v2.1.274 or later on `api_response_body` |
+| `message.uuid` | UUID of the message as persisted in the session transcript, the `~/.claude/projects/*/*.jsonl` files. Present on `assistant_response`, on `api_response_body`, and on [`user_prompt`](#user-prompt-event) except for command dispatches, which can produce zero or many messages. On `api_response_body`, and on an `assistant_response` event [without a `tool_use_id`](#assistant-response-event), this is the response’s final transcript entry, which the next turn’s `parentUuid` chains from. Requires Claude Code v2.1.274 or later on `api_response_body` |
 | `request_id` | Server-assigned ID of the API request, read from the `request-id` response header, such as `req_011...`. On a response with no `request-id` header, as on [Amazon Bedrock](../02-Claude-Code-CLI/amazon-bedrock.md), the value comes from the `x-amzn-requestid` header instead. Present on `api_request`, `api_error`, `api_refusal`, `assistant_response`, `api_response_body`, [`tool_result`](#tool-result-event), and [`tool_decision`](#tool-decision-event) when the response carries either header. Matches the same attribute on the `llm_request` trace span. The `x-amzn-requestid` source requires Claude Code v2.1.282 or later |
 | `client_request_id` | Client-generated UUID sent as the `x-client-request-id` request header. Present on `api_request` and `api_error` on first-party API connections; absent on third-party provider backends and when the request was retried through the non-streaming fallback. Pairs a request with its response and remains available for failures such as timeouts that never produced a server `request_id`. Matches the same attribute on the `llm_request` trace span |
 
-To trace all activity triggered by a single prompt, filter your events by a specific `prompt.id` value. This returns the user_prompt event, any api_request events, and any tool_result events that occurred while processing that prompt. `event.sequence` starts at 0 each time a Claude Code process starts and counts up for the life of that process. It keeps counting across `/clear`, which assigns a new `session.id`. If you [resume a session without forking](../02-Claude-Code-CLI/how-claude-code-works.md#resume-or-fork-sessions), the session keeps its `session.id` but takes its `event.sequence` values from the process that resumed it, so within one session a later event can carry a lower value than an earlier one, or repeat one. To order a session’s events, sort by `event.timestamp` and use `event.sequence` to order events that share a timestamp. For message-level reconstruction, each event class carries a key that matches a field in the session transcript. The transcript entry format is [internal to Claude Code](../02-Claude-Code-CLI/sessions.md#where-transcripts-are-stored) and changes between versions, so a pipeline that joins on these fields can break on any release; treat the joins as version-specific rather than a stable contract:
+To trace all activity triggered by a prompt, filter your events by a specific `prompt.id` value. This returns the user_prompt events, any api_request events, and any tool_result events that occurred while processing that prompt. `event.sequence` starts at 0 each time a Claude Code process starts and counts up for the life of that process. It keeps counting across `/clear`, which assigns a new `session.id`. If you [resume a session without forking](../02-Claude-Code-CLI/how-claude-code-works.md#resume-or-fork-sessions), the session keeps its `session.id` but takes its `event.sequence` values from the process that resumed it, so within one session a later event can carry a lower value than an earlier one, or repeat one. To order a session’s events, sort by `event.timestamp` and use `event.sequence` to order events that share a timestamp. For message-level reconstruction, each event class carries a key that matches a field in the session transcript. The transcript entry format is [internal to Claude Code](../02-Claude-Code-CLI/sessions.md#where-transcripts-are-stored) and changes between versions, so a pipeline that joins on these fields can break on any release; treat the joins as version-specific rather than a stable contract:
 
 - `message.uuid` on `user_prompt`, `assistant_response`, and `api_response_body`
 - `request_id` on the API events, persisted as `requestId` on the transcript’s assistant entries
@@ -13579,7 +12897,7 @@ To trace all activity triggered by a single prompt, filter your events by a spec
 
 #### [](#user-prompt-event)User prompt event
 
-Logged when a prompt is submitted, including on turns Claude Code starts on its own. **Event Name**: `claude_code.user_prompt` **Attributes**:
+Logged when a prompt is submitted, including on turns Claude Code starts on its own. An event with `delivery.mode` set to `mid_turn` records a prompt that Claude Code took from the queue during a [turn](../02-Claude-Code-CLI/glossary.md#turn), such as a [message queued while Claude runs tool calls](../02-Claude-Code-CLI/interactive-mode.md#when-claude-code-sends-what-you-queued). It carries that turn’s [`prompt.id`](#event-correlation-attributes). If you join `user_prompt` events to other events on `prompt.id`, the result repeats that turn’s rows for each `mid_turn` event: join only `user_prompt` events that have no `delivery.mode` attribute. **Event Name**: `claude_code.user_prompt` **Attributes**:
 
 - All [standard attributes](#standard-attributes)
 - `event.name`: `"user_prompt"`
@@ -13588,7 +12906,8 @@ Logged when a prompt is submitted, including on turns Claude Code starts on its 
 - `prompt_length`: Length of the prompt
 - `prompt`: Prompt content. Redacted by default. Set `OTEL_LOG_USER_PROMPTS=1` to include it
 - `prompt_text`: Same value as `prompt`, redacted under the same gate. A backend that stores dotted attribute names as nested objects reads `prompt.id` as `id` inside an object named `prompt` and can lose the prompt string. Read `prompt_text` there instead. Requires Claude Code v2.1.287 or later
-- `message.uuid`: UUID of the resulting user message, matching the persisted transcript entry. Absent on command dispatches, which can produce zero or many messages.
+- `message.uuid`: UUID of the resulting user message, matching the persisted transcript entry. Absent on command dispatches, which can produce zero or many messages. On a `mid_turn` event, look for this value in the `attachment.source_uuid` of the transcript’s `queued_command` attachment entries. Not every `mid_turn` event has such an entry.
+- `delivery.mode`: `"mid_turn"` when Claude Code took the prompt from the queue during a turn. Not set when the prompt started a turn. Requires Claude Code v2.1.324 or later.
 - `command_name`: Command name when the prompt invokes one. Built-in and bundled command names such as `compact` or `debug` are emitted as-is; aliases such as `reset` emit as typed rather than the canonical name. Custom, plugin, and MCP command names collapse to `custom` or `mcp` unless `OTEL_LOG_TOOL_DETAILS=1` is set
 - `command_source`: Origin of the command when present: `builtin`, `custom`, or `mcp`. Plugin-provided commands report as `custom`
 
@@ -13640,7 +12959,7 @@ Logged when a tool completes execution. Not emitted if the tool call was rejecte
   - For MCP tools: includes `mcp_server_name`, `mcp_tool_name`
   - For Skill tool: includes `skill_name`
   - For Agent tool or legacy Task tool: includes `subagent_type`
-- `tool_input` (when `OTEL_LOG_TOOL_DETAILS=1`): JSON-serialized tool arguments. Individual values over 512 characters are truncated, and the full payload is bounded to ~4 K characters. Applies to all tools including MCP tools.
+- `tool_input` (when `OTEL_LOG_TOOL_DETAILS=1`): JSON-serialized tool arguments, including for MCP tools. Values over 512 characters, deep nesting, and large collections are truncated, and the full payload is bounded to ~4 K characters. On v2.1.332 or later, the `message` argument of `SendUserMessage` and Cowork’s `mcp__cowork__send_user_message` shows as `<N chars; not recorded>` unless you [include response text](#assistant-response-event).
 
 #### [](#api-request-event)API request event
 
@@ -13654,6 +12973,7 @@ Logged for each API request to Claude. **Event Name**: `claude_code.api_request`
 - `cost_usd`: Estimated cost in USD
 - `cost_usd_micros`: Estimated cost in millionths of a US dollar, emitted as an integer
 - `duration_ms`: Request duration in milliseconds
+- `ttft_ms`: Milliseconds from the start of the request until the first event of the API’s response stream arrives. The name stands for time to first token, but that stream event comes before the first token. Requires Claude Code v2.1.268 or later
 - `input_tokens`: Number of input tokens, excluding tokens read from or written to the prompt cache
 - `output_tokens`: Number of output tokens
 - `cache_read_tokens`: Number of tokens read from cache
@@ -14309,12 +13629,12 @@ export OTEL_RESOURCE_ATTRIBUTES="enduser.id=jdoe@example.com,enduser.directory_i
 
 ### [](#audit-mcp-activity)Audit MCP activity
 
-To capture MCP server activity with full call detail, enable the logs exporter and set `OTEL_LOG_TOOL_DETAILS=1`. Each MCP operation then produces structured events that carry the server name, tool name, and call arguments alongside the standard identity attributes:
+To capture MCP server activity with call detail, enable the logs exporter and set `OTEL_LOG_TOOL_DETAILS=1`. MCP operations then produce structured events with details such as the server name, tool name, and call arguments alongside the standard identity attributes:
 
 | Event | What it records for MCP |
 |----|----|
 | `mcp_server_connection` | Server connect, disconnect, and connection failure with `server_name`, `transport_type`, `server_scope`, and error detail |
-| `tool_result` | Each MCP tool call with `tool_name` and `mcp_server_scope`, a `tool_parameters` payload containing `mcp_server_name` and `mcp_tool_name`, and a `tool_input` payload containing the call arguments |
+| `tool_result` | MCP tool calls that ran without being interrupted, with `tool_name` and `mcp_server_scope`, a `tool_parameters` payload containing `mcp_server_name` and `mcp_tool_name`, and a `tool_input` payload containing the call arguments |
 | `tool_decision` | Whether the call was allowed or denied, whether the decision came from config, a hook, or the user, and a `tool_parameters` payload containing `mcp_server_name` and `mcp_tool_name` |
 
 Without `OTEL_LOG_TOOL_DETAILS`, these events drop the identifying detail:
@@ -14552,7 +13872,7 @@ The import is a one-time copy. It doesn't stay in sync with claude.ai, but you c
 
 [TABLE]
 
-**Note:** Primary Owners **[don't see the personal "Export data" button](https://support.claude.com/en/articles/9450526-export-your-claude-data)**. Use your pilot to test how the Primary Owner's own history will move.
+**Note:** Primary Owners **[don't see the personal "Export data" button](../22-Safety-Policy/export-your-claude-data.md)**. Use your pilot to test how the Primary Owner's own history will move.
 
 **Important:** Content that a user has deleted, or that your retention settings have removed, **[isn't included in any export](export-your-organization-s-data.md)**. Check your retention period before you set your timeline.
 
@@ -14672,11 +13992,11 @@ To learn how we approach prompt injection, see **[Mitigating the risk of prompt 
 
 Read these if they apply to you:
 
-- **[Move Claude Code CLI users](https://support.claude.com/en/articles/18466061):** For organizations whose developers use the Claude Code CLI. It covers how policy reaches each device, what carries over, and a checklist for developers.
+- **[Move Claude Code CLI users](../02-Claude-Code-CLI/move-claude-code-cli-users-claude-help-center.md):** For organizations whose developers use the Claude Code CLI. It covers how policy reaches each device, what carries over, and a checklist for developers.
 
 - **[Plan identity and sign-in](https://support.claude.com/en/articles/18466091):** Every sign-in your users will see, and what to do if you're also changing identity providers (IdPs).
 
-- **[Plan for restricted models and access programs](https://support.claude.com/en/articles/18466097):** For organizations in the Cyber Verification Program or another access program, or that use custom roles to limit models.
+- **[Plan for restricted models and access programs](../17-Billing-Plans/plan-for-restricted-models-and-access-programs-claude-help-center.md):** For organizations in the Cyber Verification Program or another access program, or that use custom roles to limit models.
 
 - **[Compare cloud providers](https://support.claude.com/en/articles/18466110):** How Amazon Bedrock, Google Cloud, and Microsoft Foundry differ on data handling, sign-in, web search, and public sector needs.
 
@@ -14728,7 +14048,7 @@ We recommend moving in **waves**, one set of users at a time, with an **overlap 
 
 - List every sign-in your users will see, and note any IdP change planned for the same period. See **[Plan identity and sign-in](https://support.claude.com/en/articles/18466091)**.
 
-- List the access programs, restricted models, and custom roles you use today. See **[Plan for restricted models and access programs](https://support.claude.com/en/articles/18466097)**.
+- List the access programs, restricted models, and custom roles you use today. See **[Plan for restricted models and access programs](../17-Billing-Plans/plan-for-restricted-models-and-access-programs-claude-help-center.md)**.
 
 ### Phase 2: Set up the new environment
 
@@ -14754,7 +14074,7 @@ We recommend moving in **waves**, one set of users at a time, with an **overlap 
 
 - Set budget alerts with your provider, and turn on cost attribution before the first user signs in.
 
-- For CLI users, deploy Claude Code managed settings with the provider variables, pinned models, model limits, and `allowedProviders`. See **[Move Claude Code CLI users](https://support.claude.com/en/articles/18466061)**.
+- For CLI users, deploy Claude Code managed settings with the provider variables, pinned models, model limits, and `allowedProviders`. See **[Move Claude Code CLI users](../02-Claude-Code-CLI/move-claude-code-cli-users-claude-help-center.md)**.
 
 - If you hold an access program grant, link the cloud account in the Verification Portal and turn on access. Allow for the lead time.
 
@@ -14840,7 +14160,7 @@ After the move, contact your cloud provider about the inference service, and con
 
 - **[Switching to a different Identity Provider (IdP)](../15-Claude-AI-Features/switching-to-a-different-identity-provider-idp.md)**
 
-- **[Cyber Verification Program](../21-Account-Support/cyber-verification-program.md)**
+- **[Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program)**
 
 - **[Covered Models](../15-Claude-AI-Features/covered-models.md)**
 
@@ -15603,8 +14923,8 @@ See **[Set up single sign-on](https://support.claude.com/en/articles/13132885)**
 
 ## Responsible Use of Anthropic's Models: Guidelines for Organizations Serving Minors | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9307344-responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors
-Path: 13-Enterprise-Admin/responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors.md
+Source: https://support.claude.com/en/articles/9307344
+Path: 13-Enterprise-Admin/responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors-claude.md
 
 # Responsible Use of Anthropic's Models: Guidelines for Organizations Serving Minors
 
@@ -15753,7 +15073,7 @@ IP allowlisting is available in public beta for Enterprise plans and Claude Plat
 
 An IP allowlist limits access to Claude to the IP addresses your organization approves. Owners on Enterprise plans and Admins on Claude Platform can set up and manage their IP allowlist themselves, without going through Anthropic. For full documentation and setup guides, see **[IP allowlisting on Claude API Docs](../04-API-Reference/Other/manage-claude-ip-allowlist.md)**.
 
-**Important:** Artifacts shared outside your organization aren't limited by your allowlist. Learn more about **[managing sharing outside your organization](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md#h_fd0c095985)**.
+**Important:** Artifacts shared outside your organization aren't limited by your allowlist. Learn more about **[managing sharing outside your organization](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_fd0c095985)**.
 
 ---
 
@@ -20134,7 +19454,7 @@ To remove instructions entirely, clear the text area and click “Save changes.�
 
 **Domain context.** “Our team works in healthcare claims processing. When users mention ‘claims,’ they’re referring to insurance claims, not legal claims.”
 
-**Referral guidance.** “When users ask about HR policies, direct them to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#bdd5cffddcded0d893ded2d0) rather than giving specific policy advice.”
+**Referral guidance.** “When users ask about HR policies, direct them to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#365e447657555b531855595b) rather than giving specific policy advice.”
 
 **Data handling reminders.** “Don’t include customer names, account numbers, or other personally identifiable information in responses or generated artifacts.”
 
@@ -20142,23 +19462,25 @@ To remove instructions entirely, clear the text area and click “Save changes.�
 
 ## Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center
 
-Source: https://support.claude.com/en/articles/17444462
+Source: https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization
 Path: 13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md
 
 # Set up and manage the new unified Claude experience for your Enterprise organization
 
+Updated today
 
-The new unified Claude experience brings chat and Cowork together on web, desktop, and mobile. Members no longer choose between chat and Cowork before they start. Every conversation starts as a chat, and when a task needs to run code or work with files, Claude continues the same conversation in an isolated cloud sandbox managed by Anthropic, then returns the finished work for review.
+
+The new unified Claude experience brings chat and Cowork together on web, desktop, and mobile. Members no longer choose between chat and Cowork before they start. Every conversation starts as a chat, and when a task needs to run code or work with files, Claude continues the same conversation in an isolated cloud sandbox managed by Anthropic, then returns the finished work for review. When unified Claude is on, agentic capabilities are available from chat, even if Cowork is turned off for your organization or a member’s role.
 
 This article explains how admins turn on the new unified Claude experience, which settings apply to it, and how it fits your security, compliance, and data retention setup.
 
-The new unified Claude experience is available on Enterprise plans, where it appears in admin settings as **Chat and Cowork unified**. It's off by default in existing organizations and turns on by default on November 16, 2026.
+The new unified Claude experience is available on Enterprise plans, where it appears in admin settings as **Chat and Cowork unified**. It's on by default for new Enterprise organizations. For eligible existing organizations, it turned on by default on November 16, 2026, if no admin had turned it on or off.
 
 ------------------------------------------------------------------------
 
 ## How the new unified Claude experience works
 
-1.  **One conversation, two modes.** The new unified Claude experience starts as a chat and moves into a Cowork cloud session when a task needs agentic work. Members aren't asked to switch modes.
+1.  **One conversation, two modes.** The new unified Claude experience starts as a chat and moves into a Cowork cloud session when a task needs agentic work. Members aren't asked to switch modes and agentic capabilities are made available to chat users.
 
 2.  **Longer tasks run in an isolated cloud environment.** Each conversation that needs one gets its own virtual machine, managed by Anthropic. After a few minutes idle, the virtual machine is stopped and its disk is saved as an encrypted snapshot. The sandbox environment expires 30 days after it was created.
 
@@ -20179,6 +19501,8 @@ The new unified Claude experience requires two capabilities to be on for your or
 2.  **Cloud code execution and file creation**, since agentic work runs remotely.
 
 It doesn't require Cowork or Cowork in the cloud to be on. It is meant to replace both over time.
+
+**Important:** Chat and Cowork unified and Cowork are separate settings. Turning Cowork off doesn't turn off unified Claude. If Cowork is off and Chat and Cowork unified is on, members still get agentic capabilities in chat, such as running code and working with files.
 
 If members have earlier Cowork tasks that ran on their computers, keep **Cowork** on for their roles and your organization while they still need those tasks. These tasks don't need **Cowork in the cloud**. When Cowork is off for a member's role or your organization, those tasks open read-only, and scheduled tasks on that member's computer stop. Before you turn Cowork off, ask members to type /export in each task they want to keep. This saves the task's transcript as a zip file for reference only. It can't be reopened as a task.
 
@@ -20206,15 +19530,15 @@ The new unified Claude experience isn't available yet for organizations that use
 
 This turns on the new unified Claude experience for members with the User, Admin, Owner or Primary Owner role. Members on a custom role get it only if their role also includes Chat and Cowork unified.
 
-Scheduled tasks and session history will continue working after the change. You don’t need to update or recreate anything. Scheduled tasks in the cloud may wait for approval or finish without tools on Needs approval. Scheduled tasks on a member's computer, other than Claude Code routines, do the same once Claude Desktop is up to date. Turning off **Cowork** for a role or your organization is a separate change that affects tasks on members' computers. See **[Before you begin](#h_9d88aaf702)** above.
+Scheduled tasks in the cloud may wait for approval or finish without tools on Always ask (previously Needs approval). Scheduled tasks on a member's computer, other than Claude Code routines, do the same once Claude Desktop is up to date. Turning off **Cowork** for a role or your organization is a separate change that affects tasks on members' computers. See **[Before you begin](#h_9d88aaf702)** above.
 
 ### If you haven't changed this setting
 
-On November 16, 2026, **Chat and Cowork unified** turns on by default if no admin has turned it on or off for your organization. Owners and Primary Owners can turn it off at any time in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. If the setting was already turned on or off, that choice stays.
+On November 16, 2026, **Chat and Cowork unified** turned on by default if no admin had turned it on or off for your organization. Owners and Primary Owners can turn it off in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)** until your organization's deprecation date. If the setting was already turned on or off, that choice stayed.
 
-If **Chat** or **Cloud code execution and file creation** is off, nothing turns on. After November 16, the new experience turns on as soon as both are on.
+If **Chat** or **Cloud code execution and file creation** was off, nothing turned on. The new experience turns on as soon as both are on.
 
-**Custom roles on December 8, 2026:** If your organization is still on by default, the new unified Claude experience turns on for custom roles that have both Chat and code execution selected, even if an admin turned it off for that role. Admins can turn it off again by role after that. If an admin has turned it on or off for your organization, this change doesn’t apply.
+**Custom roles on December 8, 2026:** If your organization is still on by default, the new unified Claude experience turns on for custom roles that have both Chat and code execution selected, even if an admin turned it off for that role. Admins can turn it off again by role after that, until your organization's deprecation date. If an admin has turned it on or off for your organization, this change doesn’t apply.
 
 ### For specific members, using roles
 
@@ -20232,7 +19556,7 @@ If your organization uses custom roles, you can grant the new unified Claude exp
 
 4.  Assign the role to the members who should have access. You can sync role membership through SCIM to add members in waves.
 
-Access is checked on every request. If you remove a member's role or turn the setting off, they lose access to the new unified Claude experience.
+Access is checked on every request. If you remove a member's role or turn the setting off, they lose access to the new unified Claude experience. If your organization has a deprecation date, this changes after that date. Learn more in **[Manage custom roles on Enterprise plans](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)**.
 
 To learn how to create a role, see **[Set up role-based permissions on Enterprise plans](https://support.claude.com/en/articles/13930458)**.
 
@@ -20242,11 +19566,11 @@ To learn how to create a role, see **[Set up role-based permissions on Enterpris
 
 2.  Complete your security review. Most teams review two components they already know: Claude chat and Cowork in the cloud. If a review of Cowork in the cloud is already underway, it carries over.
 
-3.  Start in your sandbox organization, if you have one, or with a pilot group through a role. If you pilot through a role, clear every other role you can in the list when you turn on the organization setting. Built-in roles and roles on "All capabilities" or "All generally available" can’t be cleared, so users with those roles get it too unless you move them first.
+3.  Pilot with a subset of users through a custom role. If you pilot through a role, clear every other role you can in the list when you turn on the organization setting. Built-in roles and roles on "All capabilities" or "All generally available" can’t be cleared, so users with those roles get it too unless you move them first.
 
 4.  Review your network egress, connector, sharing, and Computer access settings before you turn the experience on.
 
-5.  Monitor usage and gather feedback for two to four weeks, then expand in waves.
+5.  Monitor usage and spend, and gather feedback for two weeks. Then, migrate the rest of your users in waves.
 
 ------------------------------------------------------------------------
 
@@ -20274,7 +19598,7 @@ For recommended Security settings and architecture, see **[Unified Claude and Co
 
 6.  **Not deleted with a conversation.** Custom data retention doesn’t cover:
 
-    1.  Cowork cloud sessions a member starts directly, including in a project. These are kept until the member deletes them.
+    1.  Cowork cloud sessions a member starts directly, including in a project. These are kept until the member deletes them. Deleting a conversation that continued one can also delete it.
 
     2.  Scheduled tasks and their runs, including tasks created from a conversation. These keep running after that conversation is deleted. To stop them from running, turn off Scheduled tasks.
 
@@ -20362,17 +19686,19 @@ When on, org members can use only Sonnet and Haiku models in the new unified Cla
 
 ## Set up and manage the new unified Claude experience for your Team organization | Claude Help Center
 
-Source: https://support.claude.com/en/articles/18342806
-Path: 13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization-claude.md
+Source: https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization
+Path: 13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization.md
 
 # Set up and manage the new unified Claude experience for your Team organization
+
+Updated today
 
 
 The new unified Claude experience brings chat and Cowork together on web, desktop, and mobile. Users no longer choose between chat and Cowork before they start. Every chat starts the same way, and when a task needs to run code or work with files, Claude continues the same chat in an Anthropic-managed cloud environment and returns the finished work for review.
 
-This article explains how Team plan owners turn on the new unified Claude experience, which settings apply to it, and how to manage its cost.
+This article explains how Team plan owners manage the new unified Claude experience, which settings apply to it, and how to manage its cost.
 
-The new unified Claude experience is available on Team plans, where it appears in admin settings as **Chat and Cowork unified**. It turns on by default on December 1, 2026, unless an owner keeps it off.
+The new unified Claude experience is available on Team plans, where it appears in Organization settings as **Chat and Cowork unified**. It's on by default for new Team organizations. For eligible existing organizations, it turned on by default on December 1, 2026, unless an owner had turned it off or selected "Keep disabled."
 
 ------------------------------------------------------------------------
 
@@ -20410,21 +19736,21 @@ The new unified Claude experience isn't available yet for organizations that use
 
 4.  Ask users to refresh the Claude app if they don't see the new experience right away.
 
-Scheduled tasks and session history keep working after the change. You don't need to update or recreate anything. Scheduled tasks in the cloud may wait for approval or finish without tools on Needs approval. Scheduled tasks on a member's computer, other than Claude Code routines, do the same once Claude Desktop is up to date.
+Scheduled tasks in the cloud may wait for approval or finish without tools on Always ask (previously Needs approval). Scheduled tasks on a member's computer, other than Claude Code routines, do the same once Claude Desktop is up to date.
 
-### If you take no action
+### Default-on and deprecation dates
 
 - **December 1, 2026:** The new unified Claude experience turns on by default for your organization. To keep it off, select "Keep disabled" in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)** before then. If **Cloud code execution and file creation** is off, there's no notice and nothing turns on. After December 1, the new experience turns on as soon as you turn that setting on. If you already turned **Chat and Cowork unified** on or off, that choice stays. New Team organizations already start with it on.
 
-- **February 1, 2027:** The separate chat and Cowork experience is retired. Any users still on it move to the new unified Claude experience automatically.
+- **February 1, 2027:** The separate chat and Cowork experience ends. Your organization moves to unified Claude and **Cloud code execution and file creation** is on, even if it was saved off. Before then, ask users to type "/export" in each Cowork task on their computer they want to keep. Owners can still limit network access, connectors, scheduled tasks, and Computer access.
 
 These dates don't apply to organizations with zero data retention.
 
-The separate chat and Cowork experience isn't planned to get new features, apart from new model launches. New features are planned only for the new unified Claude experience, so we recommend starting your move now.
+The separate chat and Cowork experience isn't planned to get new features, apart from new model launches. New features are planned only for the new unified Claude experience, so if your organization has it turned off, we recommend turning it on before February 1, 2027.
 
 ------------------------------------------------------------------------
 
-## Admin settings that apply to the new unified Claude experience
+## Organization settings that apply to the new unified Claude experience
 
 [TABLE]
 
@@ -20436,7 +19762,7 @@ For recommended security settings, see **[Unified Claude and Cowork security bes
 
 - **Conversations.** Conversations are kept until the member deletes them. Conversations in a project are deleted with the project, once deleted by the user.
 
-- **Cloud sessions started from a chat.** When a chat is deleted, the cloud sessions Claude started in it are deleted too, including their transcripts. Cowork cloud sessions a member starts directly, scheduled tasks and their runs, and Cowork history on a member's computer aren't deleted with a chat.
+- **Cloud sessions started from a chat.** When a chat is deleted, the cloud sessions Claude started in it are deleted too, including their transcripts. Cowork cloud sessions a member starts directly, scheduled tasks and their runs, and Cowork history on a member's computer aren't deleted with a chat. If a member continued a Cowork task in a chat, deleting that chat can also delete the task.
 
 - **Memory.** Project memory is deleted when the project is deleted.
 
@@ -20590,7 +19916,7 @@ Once your IdP is connected, continue to Step 3.
 
 4.  Once you’ve confirmed all users are assigned in your IdP, choose one:
 
-    1.  Click “Save changes” to complete the setup and trigger the initial provisioning. Where it’s available, the admin console shows a preview of what the sync will change before it applies, including how many users will be removed. Review it before you confirm, and cancel if the removal count is higher than you expect. Learn more about **[how SCIM sync works](how-scim-sync-works-for-enterprise-organizations.md)**.
+    1.  Click “Save changes” to complete the setup and trigger the initial provisioning. Where it’s available, the admin console shows a preview of what the sync will change before it applies, including how many users will be removed. Review it before you confirm, and cancel if the removal count is higher than you expect. Learn more about **[how SCIM sync works](https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations)**.
 
     2.  Turn on **Enable group mappings** and move to Step 4. If you’re on an Enterprise plan and plan to map any IdP group to the “Custom” role with SCIM, follow the steps in the next section first.
 
@@ -20680,7 +20006,7 @@ To fix this, do one of the following:
 
 1.  Add the affected users to the appropriate groups manually in **[Organization settings \> Groups](https://claude.ai/admin-settings/groups)**. Learn more about **[managing groups on Enterprise plans](../17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans-claude-help-center.md)**.
 
-2.  Switch your provisioning mode to SCIM directory sync, which syncs groups and their memberships from your IdP. Learn more about **[how SCIM sync works](https://support.claude.com/en/articles/14499648)**.
+2.  Switch your provisioning mode to SCIM directory sync, which syncs groups and their memberships from your IdP. Learn more about **[how SCIM sync works](how-scim-sync-works-for-enterprise-organizations-claude-help-center.md)**.
 
 ### I lost Admin/Owner access after enabling group mappings
 
@@ -20692,7 +20018,7 @@ To fix this, do one of the following:
 
 1.  Contact another Admin or Owner of your organization.
 
-2.  Ask them to navigate to **[Organization settings \> Organization](https://claude.ai/admin-settings/organization)** (for Claude) or **[Settings \> Members](../04-API-Reference/Other/playground.md)** (for Console).
+2.  Ask them to navigate to **[Organization settings \> Organization](https://claude.ai/admin-settings/organization)** (for Claude) or **[Settings \> Members](../04-API-Reference/Other/settings-capabilities.md)** (for Console).
 
 3.  Have them change your role back to Admin or Owner.
 
@@ -20826,7 +20152,7 @@ To turn on data retention for a Workspace:
 
 ## See which Workspaces have retention on
 
-To see which Workspaces have data retention on, navigate to the **Workspaces** page ([https://platform.claude.com/settings/workspaces](../04-API-Reference/Other/playground.md)) and click the menu button to the right of the Workspace you want to check. Select "Data retention" to see if the Workspace is using either **Zero data retention** or **30 day retention**.
+To see which Workspaces have data retention on, navigate to the **Workspaces** page ([https://platform.claude.com/settings/workspaces](../04-API-Reference/Other/settings-capabilities.md)) and click the menu button to the right of the Workspace you want to check. Select "Data retention" to see if the Workspace is using either **Zero data retention** or **30 day retention**.
 
 ## What changes after you turn it on
 
@@ -20940,7 +20266,7 @@ Enterprise search adds a dedicated project for searching across your organizatio
 
 ## What is enterprise search?
 
-We’ve added a pre-configured “Ask Your Org” **[project](../15-Claude-AI-Features/what-are-projects.md)** that appears in your sidebar. This project is designed specifically for unified knowledge access across your company's tools and data sources. This dedicated workspace provides:
+We’ve added a pre-configured “Ask Your Org” **[project](https://support.claude.com/en/articles/9517075-what-are-projects)** that appears in your sidebar. This project is designed specifically for unified knowledge access across your company's tools and data sources. This dedicated workspace provides:
 
 - **Guided setup:** Easy onboarding flow for connecting your work apps.
 
@@ -21379,7 +20705,7 @@ Google Docs added to chats and projects sync directly from Google Drive, so you'
 
 3.  The file opens in a pane next to the conversation, and you can keep working in it while Claude edits.
 
-    1.  The pane works on Claude on the web in Chrome, and on Claude Desktop when the **[built-in browser](../15-Claude-AI-Features/use-the-built-in-browser-in-claude-cowork-claude-help-center.md)** is turned on. If the pane isn't available, select “Open in Google” on the file card to open the file in your regular browser.
+    1.  The pane works on Claude on the web in Chrome, and on Claude Desktop when the **[built-in browser](https://support.claude.com/en/articles/16607400)** is turned on. If the pane isn't available, select “Open in Google” on the file card to open the file in your regular browser.
 
 4.  Use the pane header to copy the file's Google link or open it directly in Google.
 
@@ -21655,7 +20981,7 @@ If a deleted team member shared their project with the entire organization, it w
 
 When a user is removed from your Team or Enterprise organization, remaining members will no longer be able to access their chats. This applies to chat snapshots that are shared with the organization. After the user who created the chat is removed, remaining members will see this message when they try to access any shared chat URLs: "Conversation not found. The requested conversation either doesn't exist or you don't have permission to access it."
 
-Note that the removed user’s data will still be included in any **[data exports](../22-Safety-Policy/how-can-i-export-my-claude-data.md)** run by your organization’s Primary Owner. For Enterprise organizations specifically, the removed user’s data will still be subject to any configured **[custom data retention settings](custom-data-retention-controls-for-enterprise-plans.md)**. Custom data retention doesn’t cover memory of members who have left your organization.
+Note that the removed user’s data will still be included in any **[data exports](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data)** run by your organization’s Primary Owner. For Enterprise organizations specifically, the removed user’s data will still be subject to any configured **[custom data retention settings](custom-data-retention-controls-for-enterprise-plans.md)**. Custom data retention doesn’t cover memory of members who have left your organization.
 
 Data exports don't include the new version of projects (beta) yet.
 
@@ -21673,8 +20999,8 @@ To learn more about Anthropic’s data retention periods see **[here](https://pr
 
 ## Who owns and manages the data of my team? | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team
-Path: 13-Enterprise-Admin/who-owns-and-manages-the-data-of-my-team.md
+Source: https://support.claude.com/en/articles/9265372
+Path: 13-Enterprise-Admin/who-owns-and-manages-the-data-of-my-team-claude-help-center.md
 
 # Who owns and manages the data of my team?
 

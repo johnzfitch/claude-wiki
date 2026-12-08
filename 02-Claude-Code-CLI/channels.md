@@ -2,8 +2,8 @@
 title: "Push events into a running session with channels - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/channels"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:29:47Z"
-last_modified: "Thu, 03 Dec 2026 06:22:58 GMT"
+fetched_at: "2026-12-08T06:25:21Z"
+last_modified: "Tue, 08 Dec 2026 04:53:58 GMT"
 tags: ["claude-code", "enterprise", "search", "security"]
 ---
 
@@ -315,7 +315,7 @@ The Telegram, Discord, and iMessage channel plugins check direct messages agains
 
 1.  Find your bot in Telegram or Discord and send it any message
 2.  The bot replies with a pairing code
-3.  In your Claude Code session, approve the code when prompted
+3.  In your Claude Code session, run `/telegram:access pair <code>` or `/discord:access pair <code>`
 4.  Your sender ID is added to the allowlist
 
 iMessage works differently: texting yourself bypasses the gate automatically, and you add other contacts by handle with `/imessage:access allow`. On top of that, you control which servers are enabled each session with `--channels`, and your organization controls availability with [`channelsEnabled`](#enterprise-controls) on claude.ai Team and Enterprise plans and on Console organizations that deploy managed settings. Being in `.mcp.json` isn’t enough to push messages: a server also has to be named in `--channels`. The allowlist also gates [permission relay](channels-reference.md#relay-permission-prompts) if the channel declares it. Anyone who can reply through the channel can approve or deny tool use in your session, so only allowlist senders you trust with that authority.

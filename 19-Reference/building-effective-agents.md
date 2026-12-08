@@ -2,7 +2,7 @@
 title: "Building effective AI agents \\ Anthropic"
 source_url: "https://www.anthropic.com/news/building-effective-agents"
 category: "19-Reference"
-fetched_at: "2026-12-07T06:24:58Z"
+fetched_at: "2026-12-08T06:26:33Z"
 tags: ["agents", "news-research", "prompting"]
 ---
 

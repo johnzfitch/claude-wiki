@@ -2,8 +2,8 @@
 title: "Tools reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/tools-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-05T06:20:17Z"
-last_modified: "Sat, 05 Dec 2026 04:49:00 GMT"
+fetched_at: "2026-12-08T06:25:23Z"
+last_modified: "Tue, 08 Dec 2026 04:39:53 GMT"
 tags: ["agents", "claude-code", "git", "hooks", "search"]
 ---
 
@@ -551,19 +551,19 @@ After Claude queues a draft, you see a card above your prompt with the draft’s
 Run `/feedback` with no argument to open your queue. It lists every queued draft from all your sessions, including drafts whose cards you dismissed or never saw. Select a draft to open it for review, where you can:
 
 - Edit the title, area, and details
-- Set **Send transcript** to `yes` or `no`. When the transcript from the session where Claude queued the draft is still available, it starts at `yes`, which sends that conversation to Anthropic; `no` sends the report only
-- Send the draft, discard it, or leave it in the queue for later
+- Choose **Send feedback, report only** to omit the conversation in which Claude queued the draft. If you see the **Send feedback with transcript** option, you can choose it to send Anthropic as much of that conversation as Claude Code can attach. On versions before v2.1.332, change **Send transcript** from `yes` to `no` to omit the conversation
+- Discard the draft or leave it in the queue for later
 
 To write a report yourself instead, press `w` for the standard feedback dialog. `/feedback` with text after it, and `/bug`, open that dialog directly.
 
 ### [](#send-a-draft)Send a draft
 
-When you send a draft, Claude Code submits it the same way as a `/feedback` report, with the same [retention](../13-Enterprise-Admin/data-usage.md#feedback-using-the-%2Ffeedback-command), and deletes the draft from your machine. When you send from the card, it shows `✓ Sent`; when you send from the queue, it closes with a receipt ID. The report carries:
+When you send a draft, Claude Code submits it the same way as a `/feedback` report, with the same [retention](../13-Enterprise-Admin/data-usage.md#feedback-using-the-%2Ffeedback-command), and deletes the draft from your machine. When you send from the card, it shows `✓ Sent`; when you send from the queue, it closes with a receipt ID. The report includes the following:
 
 - Your title, area, and details
 - Environment info, such as your Claude Code version, operating system, and model
-- The IDs of recent API requests
-- The conversation transcript, when you left **Send transcript** at `yes` in the review screen. Sending from the card never includes the transcript
+- Metadata, such as the draft’s session ID and the IDs of recent API requests
+- The conversation transcript, if you include it in the review screen and Claude Code can attach it. Sending from the card doesn’t include the transcript
 
 Claude Code keeps your working directory in the local draft so it can find the transcript, and doesn’t send the directory. In [organizations with Zero Data Retention](zero-data-retention.md#features-disabled-under-zdr), and in organizations with the [HIPAA configuration](hipaa-setup.md) applied, Claude Code leaves the SendFeedback tool out of your sessions. If a session in an organization with Zero Data Retention still offers the tool, drafts stay on your machine, and sending fails with `Feedback collection is not available for organizations with custom data retention policies.`
 

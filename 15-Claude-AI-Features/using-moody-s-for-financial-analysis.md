@@ -2,7 +2,7 @@
 title: "Using Moody's for financial analysis · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12651668-using-moody-s-for-financial-analysis"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:19:51Z"
+fetched_at: "2026-12-08T06:26:28Z"
 tags: ["claude-ai"]
 ---
 

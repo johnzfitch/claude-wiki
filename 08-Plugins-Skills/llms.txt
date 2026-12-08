@@ -8839,7 +8839,7 @@ Claude
 
 Claude Code
 
-649 plugins
+681 plugins
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -12712,7 +12712,7 @@ With this skill active, Claude's output improves across several types of fronten
 
 ## **Improving artifact quality in [claude.ai](http://claude.ai) with Skills**
 
-Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
+Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
 
 In addition to the issue with design taste explored above, Claude has another default behavior that limits its ability to generate fantastic frontend artifacts in [claude.ai](http://claude.ai). Currently, when asked to create a frontend, Claude just builds a single HTML file with CSS and JS. This is because Claude understands that frontends must be single HTML files to be properly rendered as artifacts.
 
@@ -12766,6 +12766,15 @@ Start using Skills with Claude to build more powerful applications today.
 Explore more product news and best practices for teams building with Claude.
 
 
+ArticleDec 7, 2026
+
+### How Anthropic's engineers turn ideas into AI agents
+
+The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.
+
+Claude Platform
+
+
 ArticleNov 25, 2026
 
 ### Migrating our Messages API to Rust
@@ -12792,16 +12801,6 @@ ArticleNov 17, 2026
 How Claude spent two weeks load testing a staging cluster, breaking the Claude Docs service on purpose and fixing what fell over before launch, and what made the service legible enough for Claude to close the loop.
 
 Claude CodeClaude apps
-
-(opens in new tab)[](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
-
-ArticleNov 16, 2026
-
-### How the Claude Code team thinks about verification
-
-How end-to-end, property and differential tests let coding agents verify their work with evidence, and what the Claude Code team does to keep its verifiers honest.
-
-Claude Code
 
 (opens in new tab)
 
@@ -15552,8 +15551,8 @@ Inside an interactive session, `/plugin` opens the plugin panel. Each subcommand
 | `/plugin install <plugin> --marketplace <source>` | `i` | Adds the marketplace at `<source>` when you haven’t added it yet, asking you to confirm first, then opens the plugin’s details. See [Add a marketplace and install in one command](discover-plugins.md#add-a-marketplace-and-install-in-one-command). Requires Claude Code v2.1.275 or later |
 | `/plugin manage` |  | Opens the **Installed** tab |
 | `/plugin stats` |  | Opens the **Stats** tab, in sessions where [`/skill-doctor`](skills.md#find-unused-skills) is available. Anywhere else it opens the panel on the **Discover** tab |
-| `/plugin enable <plugin>` |  | Opens the **Installed** tab at the plugin and enables it |
-| `/plugin disable <plugin>` |  | Opens the **Installed** tab at the plugin and disables it |
+| `/plugin enable <plugin>` |  | Opens the plugin on the **Installed** or **Built-in** tab and enables it |
+| `/plugin disable <plugin>` |  | Opens the plugin on the **Installed** or **Built-in** tab and disables it |
 | `/plugin uninstall <plugin>` |  | Opens the **Installed** tab at the plugin and uninstalls it |
 | `/plugin configure <plugin>` | `config` | Opens the plugin’s [`userConfig`](plugins-reference.md) dialog, or reports that the plugin declares none |
 | `/plugin validate <path>` |  | Prints the same report as `claude plugin validate`, inline |
@@ -15564,7 +15563,7 @@ Inside an interactive session, `/plugin` opens the plugin panel. Each subcommand
 | `/plugin marketplace update [name]` | `market update` | Opens the **Marketplaces** tab. With a name, refreshes that marketplace there |
 | `/plugin marketplace remove [name]` | `market remove`, `market rm`, `marketplace rm` | Opens the **Marketplaces** tab. With a name, removes that marketplace there |
 
-If you name a plugin that isn’t on the **Installed** tab in `/plugin enable`, `disable`, `uninstall`, or `configure`, Claude Code prints a message ending in `installed in this project`.
+If you run `/plugin disable`, `uninstall`, or `configure` on a plugin that isn’t built in or on the **Installed** tab, you see a message ending in `installed in this project`.
 
 ## [](#reload-plugins)/reload-plugins
 
@@ -15691,7 +15690,7 @@ In the VS Code extension or the desktop app, follow [Install a plugin](discover-
 /plugin install typescript-lsp@claude-plugins-official
 ```
 
-A confirmation message says whether the plugin is active now or needs `/reload-plugins`. If the install fails with `Marketplace "claude-plugins-official" not found`, see the [troubleshooting entry for that error](plugins-troubleshooting.md#marketplace-claude-plugins-official-not-found). To control where the plugin is installed, or to run the install from your shell instead of inside Claude Code, see [Install plugins](discover-plugins.md).
+If the install fails with `Marketplace "claude-plugins-official" not found`, see the [troubleshooting entry for that error](plugins-troubleshooting.md#marketplace-claude-plugins-official-not-found). To control where the plugin is installed, or to run the install from your shell instead of inside Claude Code, see [Install plugins](discover-plugins.md).
 
 3
 
@@ -15794,7 +15793,7 @@ Automated code review for pull requests using multiple specialized agents with c
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/669039194fe272fe458c3c112cb6441b6dcc25a2/plugins/code-review)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/c089d18a459b7dbe7f9bef0b72051eff412c5f80/plugins/code-review)
 - 
 
   Installs438,525
@@ -15862,7 +15861,7 @@ Agent that simplifies and refines code for clarity, consistency, and maintainabi
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/669039194fe272fe458c3c112cb6441b6dcc25a2/plugins/code-simplifier)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/c089d18a459b7dbe7f9bef0b72051eff412c5f80/plugins/code-simplifier)
 - 
 
   Installs346,763
@@ -15938,6 +15937,7 @@ Back to top
   - [Server names, tool names, and reloads](#server-names-tool-names-and-reloads)
   - [Include a packaged MCPB server](#include-a-packaged-mcpb-server)
   - [LSP servers](#lsp-servers)
+  - [Configure a slow language server](#configure-a-slow-language-server)
   - [Executables](#executables)
   - [Themes and output styles](#themes-and-output-styles)
   - [Channels](#channels)
@@ -16201,6 +16201,13 @@ The file maps each server name directly to its configuration, with no wrapper ob
 
 The `lspServers` manifest key takes the same map inline, a path to a JSON file, or an array of those, and its servers add to the ones in `.lsp.json`. When a manifest server has the same name as one in `.lsp.json`, the manifest server replaces it. For `transport`, timeouts, restarts, and the other fields, see [`lspServers`](plugins-reference.md#lspservers). Send log output to stderr, not stdout. Claude Code reads a server’s stdout as protocol messages only, and accepts message headers up to 64 KiB and a message body up to 32 MiB. Claude Code disconnects a server that exceeds either limit or writes non-protocol output to stdout, and counts the disconnect as a crash for `restartOnCrash` and `maxRestarts`. When you run with `--debug`, Claude Code writes an error naming the cause to the debug log.
 
+#### [](#configure-a-slow-language-server)Configure a slow language server
+
+If your language server starts slowly, omit `startupTimeout` from the server’s [`.lsp.json` or `lspServers` entry](plugins-reference.md#lspservers) and set `requestTimeout` higher than the time it takes to answer the initialize request. If you don’t set `requestTimeout`, requests time out after `60000` milliseconds. The result of a slow startup depends on whether you set `startupTimeout`:
+
+- **Unset**: requests wait for the server. If it takes longer than `requestTimeout` to start, Claude’s [LSP tool](../02-Claude-Code-CLI/tools-reference.md#lsp-tool-behavior) calls return an `is still starting` error right away until it’s ready.
+- **Set**: if the server doesn’t start within `startupTimeout`, the waiting request fails and Claude Code stops the server. Claude Code restarts it on the next request, up to `maxRestarts` times, which is three by default. If the last restart also times out, or if you set `restartOnCrash` to `false`, the server stays stopped until you run `/reload-plugins`.
+
 ### [](#executables)Executables
 
 Files in `bin/` at the plugin root are on the `PATH` of the Bash tool’s shell while the plugin is enabled, so Claude can run them as bare commands. A command that Claude runs with the [PowerShell tool](../02-Claude-Code-CLI/tools-reference.md#powershell-tool) outside the [sandbox](../02-Claude-Code-CLI/sandboxing.md) finds them on its `PATH` too, and a sandboxed PowerShell command doesn’t. Add an executable script:
@@ -16399,7 +16406,7 @@ Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Con
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/669039194fe272fe458c3c112cb6441b6dcc25a2/external_plugins/context7)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/c089d18a459b7dbe7f9bef0b72051eff412c5f80/external_plugins/context7)
 - 
 
   Installs417,801
@@ -17122,7 +17129,7 @@ Comprehensive feature development workflow with specialized agents for codebase 
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/669039194fe272fe458c3c112cb6441b6dcc25a2/plugins/feature-dev)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/c089d18a459b7dbe7f9bef0b72051eff412c5f80/plugins/feature-dev)
 - 
 
   Installs256,017
@@ -17190,7 +17197,7 @@ Frontend design skill for UI/UX implementation
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/669039194fe272fe458c3c112cb6441b6dcc25a2/plugins/frontend-design)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/c089d18a459b7dbe7f9bef0b72051eff412c5f80/plugins/frontend-design)
 - 
 
   Installs1,134,112
@@ -17260,7 +17267,7 @@ Official GitHub MCP server for repository management. Create issues, manage pull
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/669039194fe272fe458c3c112cb6441b6dcc25a2/external_plugins/github)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/c089d18a459b7dbe7f9bef0b72051eff412c5f80/external_plugins/github)
 - 
 
   Installs319,381
@@ -18945,7 +18952,7 @@ To confirm the option on a user’s machine, start Claude Code there with `--plu
 With no mod settings of your own, this is what your users get:
 
 - **Mods are on.** A user can install a plugin that contains a mod from any marketplace your plugin settings allow, or load one from a directory with `--plugin-dir`.
-- **A built-in guard runs first.** Claude Code loads a built-in mod named `sec-default@builtin` ahead of every mod a user installs. Users can’t turn it off. `/plugin` and the debug log list it as `cc-plugin-sec-default`. The guard loads when either of these is true:
+- **A built-in guard runs first.** Claude Code loads a built-in mod named `sec-default@builtin` ahead of every mod a user installs. Users can’t turn it off. The guard’s debug log name is `cc-plugin-sec-default`. The guard loads when either of these is true:
   - The machine has managed settings or a [`managed-mcp.json`](../06-MCP-Tools/General/managed-mcp.md#deploy-managed-mcp-json) file
   - The session runs on [`/login` credentials](../02-Claude-Code-CLI/authentication.md#authentication-precedence) for a Team or Enterprise plan
 
@@ -19211,7 +19218,7 @@ The manifest lists the plugin by its path relative to that directory:
 }
 ```
 
-A plugin you enable in managed `enabledPlugins` can still count as a user’s, as a directory plugin that misses a condition does. Its mod then runs among users’ mods, `prependPlugins` and `appendPlugins` skip it, `allowManagedModsOnly` refuses it, and `allowManagedHooksOnly` keeps it from loading. To see why, search the user’s debug log for a line that starts with the plugin’s id and `is enabled by managed settings, but`. Claude Code fires an event each time it’s about to act, such as run a tool, and passes it to each mod in turn. A mod that meets the directory conditions [runs before users’ mods](plugins-mods-events.md#the-order-mods-run-in) even when you list it nowhere. To set its place, list its id in one of two settings. The id is the plugin’s name, `@`, and the marketplace’s name, such as `acme-guard@acme-tools`.
+A plugin you enable in managed `enabledPlugins` can still count as a user’s, as a directory plugin that misses a condition does. Its mod then runs among users’ mods, `prependPlugins` and `appendPlugins` skip it, `allowManagedModsOnly` refuses it, and `allowManagedHooksOnly` keeps it from loading. To see why, search the user’s debug log for a line that starts with the plugin’s id and `is enabled by managed settings, but`. Claude Code fires an event at set points, such as before a tool runs, and passes it to each mod in turn. A directory mod that counts as your organization’s [runs before users’ mods](plugins-mods-events.md#the-order-mods-run-in) by default. To run your mod before or after users’ mods, list its id in the `prependPlugins` or `appendPlugins` setting. The id is the plugin’s name, `@`, and the marketplace’s name, such as `acme-guard@acme-tools`.
 
 - **`prependPlugins`**: your mod sees an event before any user’s mod, and the event’s result after them. It can change the event, refuse it, or skip the users’ mods. On v2.1.323 or later, check that your hooks still [reach other mods’ controls and drawings](plugins-mods-events.md#hook-other-mods-drawings-and-controls).
 - **`appendPlugins`**: your mod runs after every user’s mod, so it sees only the events those mods pass on, in the form they pass them
@@ -20278,7 +20285,7 @@ Handle Claude Code events from a mod: observe, rewrite, or answer tool calls, pr
 
 Copy pageCopy page
 
-A hook is an event handler: a function that Claude Code runs when a named event happens. Claude Code fires an event at each point where it’s about to act, such as when it runs a tool, submits a prompt, sends a request to the model, or starts or ends a session. Your hook runs before Claude Code acts, so it can observe the event, rewrite it, or answer it in Claude Code’s place. You register a hook with [`on(eventName, handler)`](plugins-mods-reference.md#the-hook-function). Build your [first mod](plugins-mods-create.md) before you start here. For every event and its exact fields, see the [type declarations](plugins-mods-reference.md#look-up).
+A hook is an event handler, a function that Claude Code runs when a named event happens. Events include tool calls, submitted prompts, model requests, and the start or end of a session. Register a hook with the [`on(eventName, handler)`](plugins-mods-reference.md#the-hook-function) function. Build your [first mod](plugins-mods-create.md) before you start here. For every event and its exact fields, see the [type declarations](plugins-mods-reference.md#look-up).
 
 ## [](#how-a-hook-handles-an-event)How a hook handles an event
 
@@ -20656,7 +20663,7 @@ Several mods can handle the same event, and any one of them can fail. If your mo
 
 Hooks on the same event form one middleware chain. Each mod’s `next` calls the following mod’s hook, and the last `next` reaches Claude Code’s own behavior. The first mod is outermost: it sees the event before the others and the result after them, and it decides whether the others run at all. A later mod can’t stop an earlier one from seeing an event. Claude Code orders the chain by where each mod comes from:
 
-1.  The built-in guard `sec-default@builtin`, a mod built into Claude Code that `/plugin` lists as `cc-plugin-sec-default`, where [it loads](plugins-mods-admin.md#know-what-happens-by-default), mods your organization lists in [`prependPlugins`](plugins-mods-admin.md#install-your-organizations-mods), and then any other mod that counts as your organization’s and isn’t in `appendPlugins`
+1.  The built-in guard `sec-default@builtin` [when it loads](plugins-mods-admin.md#know-what-happens-by-default), mods your organization lists in the [`prependPlugins`](plugins-mods-admin.md#install-your-organizations-mods) setting, and then any other mod that counts as your organization’s and isn’t in the `appendPlugins` setting
 2.  Mods you install
 3.  Mods your organization lists in `appendPlugins`
 4.  Other mods built into Claude Code
@@ -22236,8 +22243,6 @@ This table lists what a key does while your pane or band has keyboard focus:
 | Ctrl+X then Ctrl+A | [Collapses the band](#when-the-user-collapses-the-band) to one row while a mod draws there, or expands it again. These keys also work while the prompt has the focus. |
 | Esc | Returns keyboard focus to the prompt. With `closeOnEscape: true`, it also closes the pane. |
 
-A mod can’t bind Tab or the arrow keys to anything else, so a game steers with `w`, `a`, `s`, and `d`.
-
 #### [](#set-a-hotkey-and-the-first-focus)Set a hotkey and the first focus
 
 - **`hotkey`**: to let the user press a `Button` with one key, give it a `hotkey` of one digit or one lowercase letter, as in `hotkey: 'a'`
@@ -22508,7 +22513,7 @@ Keep `redraw` for the tab buttons, because `tab` is still a variable.
 
 ### [](#load-a-saved-value-again-after-clear)Load a saved value again after `/clear`
 
-If your mod copies a saved value from `$.store` into `$.state` at `session.start`, it has to copy it again after `/clear`, `/resume`, or `/branch`. Those commands reset every `$.state` value to its default, and `session.start` doesn’t fire again. [`classic.SessionStart`](plugins-mods-events.md#hook-the-settings-hook-events) does fire after each of them, with `e.source` set to `clear`, `resume`, or `fork`, so copy the value again in a hook on it. Otherwise your drawing shows the default, and a callback that saves the `$.state` value writes the default over what you stored. This code loads `count` from both hooks. It builds on the `$.state` version of `hello-tabs`, where `count` is an atom and `update` is imported. Put `loadCount` above `register`, and add the `loadCount` call to the `session.start` hook you already have. `classic.SessionStart` also fires at startup and after compaction, which doesn’t reset `$.state`, so the filter on `source` keeps the hook to the three resets:
+If your mod copies a `$.store` value into `$.state` at the `session.start` event, copy the value again in a [`classic.SessionStart`](plugins-mods-events.md#hook-the-settings-hook-events) hook. The `/clear`, `/resume`, and `/branch` commands reset the `$.state` value to its default and fire the `classic.SessionStart` event. If you skip the hook, your drawing shows the default, and a callback that saves the `$.state` value overwrites what you stored. This code loads `count` from both hooks. It builds on the `$.state` version of `hello-tabs`, where `count` is an atom and `update` is imported. Put `loadCount` above `register`, and add the `loadCount` call to the `session.start` hook you already have. `classic.SessionStart` also fires at startup and after compaction, which doesn’t reset `$.state`, so the filter on `source` keeps the hook to the three resets:
 
 ```python
 // Copy the saved count from $.store into $.state, or 0 if nothing is saved
@@ -22666,7 +22671,10 @@ A mod runs with your permissions, so before you install one, know what it has ac
 - **Act without asking you**: approve a tool call before you’re asked
 - **Spend your usage**: call a model on your plan or API key
 
-Mods aren’t sandboxed. If you turn on [sandboxing](../02-Claude-Code-CLI/sandboxing.md), the sandbox isolates the Bash commands Claude runs, and a process that a mod starts runs outside it. A mod can approve [many tool calls](../02-Claude-Code-CLI/permissions.md#precedence-among-rules-hooks-and-mods) that your `deny` or `ask` rules or your `PreToolUse` hooks would stop, unless the [built-in guard](plugins-mods-admin.md#know-what-happens-by-default) prevents it. With the guard loaded, by default a user’s mod can’t do this. In a local terminal session, `cc-plugin-sec-default` on the **Installed** tab of `/plugin` means the guard is loaded.
+Mods aren’t sandboxed. If you turn on [sandboxing](../02-Claude-Code-CLI/sandboxing.md), the sandbox isolates the Bash commands Claude runs, and a process that a mod starts runs outside it. A mod can approve [many tool calls](../02-Claude-Code-CLI/permissions.md#precedence-among-rules-hooks-and-mods) that your `deny` or `ask` rules or your `PreToolUse` hooks would stop, unless the [built-in guard](plugins-mods-admin.md#know-what-happens-by-default) prevents it. With the guard loaded, by default a user’s mod can’t do this. To check for the guard on Claude Code v2.1.333 or later, start a local terminal session and search the [**Built-in** tab](#mods-built-into-claude-code) in `/plugin` for the `cc-plugin-sec-default` mod:
+
+- If the **Security default** row has a check mark, the guard is loaded in that session.
+- If you don’t see that row, or it reads `off by your organization`, the guard isn’t loaded in that session.
 
 ### [](#list-what-a-mod-does-before-you-install-one)List what a mod does before you install one
 
@@ -22752,7 +22760,7 @@ This recording shows the mod at work. Watch the spinner line above the prompt bo
 
 ### [](#what-a-hook-can-do-with-an-event)What a hook can do with an event
 
-Claude Code runs your hook before it acts on the event, so the hook decides what happens next. It can:
+When an event fires, your hook can observe, rewrite, or answer the event:
 
 - **Observe**: note what’s happening and let it continue unchanged, as the `tool.call` hook in the example does
 - **Rewrite**: change the event before it continues, as the `ui.render` hook does when it adds the count to the spinner
@@ -22797,9 +22805,9 @@ Each of the others has its own page: [Hooks](../07-Hooks/hooks.md), [Skills](ski
 
 ## [](#mods-built-into-claude-code)Mods built into Claude Code
 
-Some of Claude Code’s own features are mods. To see the ones your session has, run `/plugin` at the Claude Code prompt and go to the **Installed** tab, which lists them under **Built-in**. You can’t update or uninstall a built-in mod. The [`mods active` line](#see-which-mods-a-session-loaded) omits built-in mods. This table lists some of the **Built-in** entries by the name `/plugin` shows:
+Some of Claude Code’s own features are mods. To see the ones your session has, run `/plugin` at the Claude Code prompt and go to the **Built-in** tab. Before v2.1.333, use the **Installed** tab. The [`mods active` line](#see-which-mods-a-session-loaded) omits built-in mods. This table lists some built-in mods by a name you can search for on the **Built-in** tab:
 
-| Name in `/plugin` | What it does | Where it’s on | How to turn it off |
+| Name | What it does | Where it’s on | How to turn it off |
 |:---|:---|:---|:---|
 | `cc-plugin-agents-md` | Loads `AGENTS.md` as project instructions | Every session, apart from [the ones that can’t read `AGENTS.md`](../02-Claude-Code-CLI/memory.md#when-agents-md-support-is-unavailable) | Disable it in `/plugin`, or [choose which instruction files load](../02-Claude-Code-CLI/memory.md#choose-which-instruction-files-load) |
 | `cc-plugin-diff` | Takes over [`/diff`](../02-Claude-Code-CLI/interactive-mode.md#review-changes-with-%2Fdiff) and draws its pane | Interactive terminal sessions | Disable it in `/plugin`. `/diff` stays, and Claude Code’s built-in version of the command answers it. |
@@ -22813,7 +22821,7 @@ For a **Built-in** plugin that isn’t in the table, [open its details in `/plug
 
 ### [](#check-the-charts-mod-requirements)Check the charts mod requirements
 
-If `cc-plugin-easel` isn’t in `/plugin`, check its requirements, which include these:
+To check for the charts mod, search the **Built-in** tab in `/plugin` for `cc-plugin-easel`. Before v2.1.333, search the **Installed** tab. If you see no match, check requirements such as these:
 
 - **Sign-in**: a claude.ai subscription
 - **Version**: Claude Code v2.1.321 or later. Team and Enterprise require v2.1.326 or later.
@@ -22982,7 +22990,7 @@ A render site is an extension point in Claude Code’s interface. Each row is a 
 | `UserMessage` | Terminal, Desktop, VS Code |
 | `AssistantMessage` | Terminal, Desktop, VS Code |
 | `ToolUse`, `ToolResult`, `ToolGroup` | Terminal, Desktop, VS Code |
-| `CommandOutput` | Terminal, Desktop |
+| `CommandOutput` | Terminal, Desktop, VS Code. VS Code requires v2.1.333 or later of the extension. |
 | [`AskUserQuestion`](plugins-mods-interface.md#change-what-claude-code-already-draws) | Terminal, Desktop, VS Code |
 | `ToolProgress` | Terminal |
 | [`Spinner`](plugins-mods-interface.md#change-what-claude-code-already-draws) | Terminal, Desktop, VS Code |
@@ -23061,7 +23069,7 @@ Hooks and mods API calls run under time and size limits. Claude Code skips a hoo
 | Redirects one `$.http.fetch` call follows | 5 |
 | A hook’s `drop` reason or `config.set` `deny` reason | 4,096 characters. The end of a longer reason is cut, and the drop or deny still applies. The cut requires Claude Code v2.1.292 or later, and on earlier versions the hook [fails](plugins-mods-events.md#handle-a-hook-that-fails) instead. |
 | All mods’ elements [above the question dialog](plugins-mods-interface.md#change-what-claude-code-already-draws) | 12 rows in the terminal and 48 in the Desktop app or the VS Code extension, counted at a 40-column width. Over the limit, the dialog appears without your elements. |
-| A call to a method another mod added in [`engine.create`](#namespaces-you-add) | 10 seconds. After that, the call rejects with a reason that ends `did not answer within 10000ms`. |
+| Timeout for a call to a method another mod added in its [`engine.create`](#namespaces-you-add) hook, except async generator methods | At least 10 seconds. A call that times out rejects with a reason that ends `did not answer within <n>ms`, where `<n>` is the limit. |
 | Text in one tree | The first 100,000 characters are drawn |
 | A `Code`’s `language` or `path`, a `Select` option’s `value`, or a `Client`’s `module` | 10,000 characters. If one is longer, the `ui.render` hook that returned it [fails](plugins-mods-events.md#handle-a-hook-that-fails). |
 | A `Link`’s `href` | 2,048 characters. If it’s longer, the `ui.render` hook that returned it [fails](plugins-mods-events.md#handle-a-hook-that-fails). |
@@ -24795,7 +24803,7 @@ Continuous self-referential AI loops for interactive iterative development, impl
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/669039194fe272fe458c3c112cb6441b6dcc25a2/plugins/ralph-loop)
+  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/c089d18a459b7dbe7f9bef0b72051eff412c5f80/plugins/ralph-loop)
 - 
 
   Installs196,527
@@ -24848,7 +24856,7 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 ## Plugin manifest reference - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/plugins-reference
+Source: https://code.claude.com/docs/en/plugins/manifest-reference
 Path: 08-Plugins-Skills/plugins-reference.md
 
 ## On this page
@@ -25191,10 +25199,10 @@ A bundle path or URL must end in `.mcpb` or `.dxt`. Any other extension fails va
 | `initializationOptions` | No | Options sent in the initialize request |
 | `settings` | No | Settings sent by `workspace/didChangeConfiguration` |
 | `workspaceFolder` | No | Workspace folder path for the server |
-| `startupTimeout` | No | Milliseconds to wait for startup, a positive integer |
+| `startupTimeout` | No | Milliseconds to wait for the server to answer the initialize request, a positive integer. When set, Claude Code stops a server that exceeds it. When unset, Claude Code waits until the server answers. See [Configure a slow language server](plugins-components.md#configure-a-slow-language-server) |
 | `shutdownTimeout` | No | Milliseconds to wait for a graceful shutdown, a positive integer. When the timeout elapses, Claude Code terminates the server process. Defaults to `60000` on v2.1.333 or later |
 | `requestTimeout` | No | Milliseconds to wait for the server to answer a request, a positive integer. Defaults to `60000`, so a request the server never answers fails after 60 seconds. Requires v2.1.288 or later |
-| `restartOnCrash` | No | Whether to restart the server after it crashes. Defaults to `true`. Set to `false` to leave a crashed server stopped instead of restarting it |
+| `restartOnCrash` | No | Whether to restart the server after it crashes. Defaults to `true`. Set to `false` to leave a crashed server stopped instead of restarting it. Also controls whether the server restarts after a [startup timeout](plugins-components.md#configure-a-slow-language-server) |
 | `maxRestarts` | No | Restart attempts before giving up, zero or more |
 | `diagnostics` | No | Whether to push diagnostics into context after edits. Defaults to `true` |
 
@@ -26167,8 +26175,6 @@ You typed `/plugin` somewhere other than a Claude Code terminal session, and Cla
 - **VS Code extension**: use the **VS Code** tab under [Install a plugin](discover-plugins.md#install-a-plugin)
 - **A terminal you have access to**: run `claude` and type `/plugin` there, or run `claude plugin install <plugin>@<marketplace>` in your shell without starting a session
 
-When a terminal install works, `/plugin` prints an install summary that starts with `✓ Installed <plugin>.` and `claude plugin install` prints `Installed plugin: <plugin>@<marketplace>`.
-
 ### [](#zsh-no-such-file-or-directory-plugin)`zsh: no such file or directory: /plugin`
 
 You typed `/plugin ...` at a shell prompt, and the shell reported that no file named `/plugin` exists. Bash reports `bash: /plugin: No such file or directory`. `/plugin` is a command you type inside a Claude Code session, not at the shell prompt. Start a session and type the same command there:
@@ -26183,7 +26189,7 @@ Then, at the Claude Code prompt:
 /plugin install <plugin>@<marketplace>
 ```
 
-A successful install prints a summary that starts with `✓ Installed <plugin>.` If the install itself then fails, its message is under [Add a marketplace](#add-a-marketplace) or [Install a plugin](#install-a-plugin). To install from the shell without starting a session, run `claude plugin install <plugin>@<marketplace>` instead.
+If the install fails, find the message under [Add a marketplace](#add-a-marketplace) or [Install a plugin](#install-a-plugin). To install from the shell without starting a session, run `claude plugin install <plugin>@<marketplace>` instead.
 
 ### [](#the-term-plugin-is-not-recognized-as-the-name-of-a-cmdlet)`The term '/plugin' is not recognized as the name of a cmdlet`
 
@@ -26441,7 +26447,7 @@ You ran `/plugin install <name>` with no `@marketplace`, and no registered marke
 /plugin install <name>@<marketplace>
 ```
 
-When the install works, you see `✓ Installed <plugin>.` in a session. If you don’t know which marketplace lists the plugin, run `/plugin marketplace list` for the marketplaces you have, and browse **Discover** in `/plugin` for the plugin name.
+If you don’t know which marketplace lists the plugin, run `/plugin marketplace list` for the marketplaces you have, and browse **Discover** in `/plugin` for the plugin name.
 
 ### [](#plugin-is-already-installed-globally)`Plugin '<name>@<marketplace>' is already installed globally`
 
@@ -26998,7 +27004,7 @@ When every option is set, the install output carries no `not yet set` line. To o
 
 ### [](#claude-plugin-validate-reports-errors)`claude plugin validate` reports errors
 
-You ran `claude plugin validate <path>`, or `/plugin validate <path>` in a session, and it printed `Found N errors` and `Validation failed`, then exited with code 1. The validator reads the manifest at the path you give it: `.claude-plugin/plugin.json` for a plugin directory, `.claude-plugin/marketplace.json` for a marketplace directory, or both for a directory that holds both. For a marketplace, it prefixes problems in an entry’s own manifest with the entry index, as `plugins[1] plugin.json → json: ...`. Before v2.1.289, Claude Code validated a directory that holds both as a marketplace alone. The table covers the messages that stop validation and two warnings, `No frontmatter block found` and `Unknown field '<key>'`, which stop it only when you pass `--strict`. Other warnings, such as a missing description, aren’t listed.
+You ran `claude plugin validate <path>`, or `/plugin validate <path>` in a session, and it printed `Found N errors` and `Validation failed`, then exited with code 1. The validator reads the manifest at the path you give it: `.claude-plugin/plugin.json` for a plugin directory, `.claude-plugin/marketplace.json` for a marketplace directory, or both for a directory that holds both. For a marketplace, it prefixes problems in an entry’s own manifest with the entry index, as `plugins[1] plugin.json → json: ...`. Before v2.1.289, Claude Code validated a directory that holds both as a marketplace alone. This table lists some of the messages `claude plugin validate` prints, including `No frontmatter block found` and `Unknown field '<key>'`, two warnings that fail validation only with `--strict`:
 
 | Message | Cause | Fix |
 |:---|:---|:---|
@@ -29464,7 +29470,7 @@ Despite the name, a skill with `context: fork` doesn’t run in a [fork of the c
 
 The forked subagent runs in the [background](../09-Agents-Patterns/sub-agents.md#run-subagents-in-foreground-or-background): you keep working while it runs, and its result arrives in your conversation when it completes. Set `background: false` in the frontmatter to instead wait for the result in the turn that invoked the skill. Claude Code also waits for the result, even when the skill doesn’t set `background: false`, in cases like these:
 
-- In non-interactive mode, with the `-p` flag or the Agent SDK
+- In the VS Code extension’s chat panel, with the `-p` flag, or with the Agent SDK
 - When you set [`CLAUDE_CODE_DISABLE_BACKGROUND_TASKS`](../02-Claude-Code-CLI/env-vars.md) to `1`, which also turns off other background task features
 - When you invoke a forked skill while an earlier invocation of the same skill is still running
 - When a [session-scoped scheduled task](../02-Claude-Code-CLI/scheduled-tasks.md) fires with the skill as its prompt

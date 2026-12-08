@@ -2,7 +2,7 @@
 title: "Where is the Claude API supported? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8116515-where-is-the-claude-api-supported"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-07T06:24:47Z"
+fetched_at: "2026-12-08T06:26:25Z"
 tags: ["api"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Get started with Claude for Education at your university (for Owners/Admins) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11139094-get-started-with-claude-for-education-at-your-university-for-owners-admins"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-07T06:24:18Z"
+fetched_at: "2026-12-08T06:26:22Z"
 tags: ["enterprise"]
 ---
 
@@ -66,7 +66,7 @@ Familiarize yourself with audit logs, data retention controls, and other adminis
 
 - **[Manage user feedback settings](https://support.claude.com/en/articles/10504844)**
 
-- **[How can I disable public projects?](../15-Claude-AI-Features/how-can-i-disable-public-projects.md)**
+- **[How can I disable public projects?](https://support.claude.com/en/articles/9927533-how-can-i-disable-public-projects)**
 
 ## Set up support paths
 

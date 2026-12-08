@@ -2,8 +2,8 @@
 title: "Run parallel sessions with worktrees - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/worktrees"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:30:02Z"
-last_modified: "Thu, 03 Dec 2026 06:22:58 GMT"
+fetched_at: "2026-12-08T06:25:28Z"
+last_modified: "Tue, 08 Dec 2026 05:07:00 GMT"
 tags: ["agents", "claude-code", "git", "subagents"]
 ---
 
@@ -357,7 +357,7 @@ This error means you passed `--worktree` in a directory that isn’t a git check
 
 ### [](#belongs-to-a-different-repository)The worktree directory `belongs to a different repository`
 
-The errors `belongs to a different repository` and `is a leftover worktree` both mean git ties the directory for the worktree name you passed to another location. This can happen after you copy or move a project. Pass a different worktree name. If the directory has no work to keep and you didn’t copy or move a project, you can remove it and retry the same name. After a copy or move, that retry can fail with `is already checked out elsewhere in this repository`, so use a different name.
+The errors `belongs to a different repository` and `is a leftover worktree` both mean git ties the directory for the worktree name you passed to another location. This can happen after you copy or move a project. Pass a different worktree name. If the directory has no work to keep and you didn’t copy or move a project, you can remove the directory and retry the same name. After a copy or move, retrying the same name can fail with an `is already checked out` error.
 
 ### [](#claude-code-refuses-to-use-a-worktree)Claude Code refuses to use a worktree
 

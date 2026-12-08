@@ -1,8 +1,8 @@
 ---
 title: "Descript Claude Platform (API) case study | Claude by Anthropic"
-source_url: "https://www.claude.com/customers/descript"
+source_url: "https://www.anthropic.com/customers/descript"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-07T06:25:13Z"
+fetched_at: "2026-12-08T06:26:41Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -54,7 +54,7 @@ Claude Platform
 
 Use the Claude API to create new user experiences, products, and ways to work with the most advanced AI models on the market.
 
-[Read more](https://www.claude.com/platform/api)
+[Read more](https://www.anthropic.com/platform/api)
 
 ## The solution
 
@@ -93,6 +93,21 @@ Descript’s thesis was that building a generalized agent with broad context and
 For the Descript team, the most meaningful impact isn’t efficiency gains for power users. It’s expanding who can make videos in the first place.
 
 “Underlord might make a pro user who produces five videos a week much more efficient,” Mellon said. “But it’s an even bigger unlock for the teacher who wants to make engaging content for their students but doesn’t have the time to learn complex NLE software, or the time-constrained small business owner who wants to elevate their brand messaging.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
+
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

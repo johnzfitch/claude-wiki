@@ -2,11 +2,13 @@
 title: "Use Claude in Chrome safely | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12902428"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-07T06:24:25Z"
+fetched_at: "2026-12-08T06:26:28Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
 # Use Claude in Chrome safely
+
+Updated today
 
 
 This article explains the risks of using Claude in Chrome and provides best practices for protecting yourself and your data.
@@ -49,7 +51,7 @@ Detection won't catch everything. Other sensitive information you enter might en
 
 ### Regulated data
 
-In organizations that have enabled HIPAA, Claude in Chrome is off by default. An Owner can turn it on in **Organization settings \> Claude in Chrome**. Claude in Chrome then can't open any site until an Owner allows specific sites or changes the default site policy. Claude in Chrome is available but not covered under your Business Associate Agreement (BAA), including after an Owner turns it on. We recommend against using Claude in Chrome on pages with regulated data generally.
+In organizations that have enabled HIPAA, Claude in Chrome is off by default. An Owner or Primary Owner can turn it on in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**. Claude in Chrome then can't open any site until an Owner allows specific sites or changes the default site policy. Claude in Chrome is available but not covered under your Business Associate Agreement (BAA), including after an Owner turns it on. We recommend against using Claude in Chrome on pages with regulated data generally.
 
 ------------------------------------------------------------------------
 
@@ -85,7 +87,7 @@ For your safety, Claude cannot access sensitive, high-risk sites such as:
 
 Claude asks for permission before accessing financial sites.
 
-It’s unlikely that we’ve captured all sites in these categories, so please report any omissions to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#90e5e3f5e2e3f1f6f5e4e9d0f1fee4f8e2ffe0f9f3bef3fffd).
+It’s unlikely that we’ve captured all sites in these categories, so please report any omissions to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#9beee8fee9e8fafdfeefe2dbfaf5eff3e9f4ebf2f8b5f8f4f6).
 
 ------------------------------------------------------------------------
 
@@ -115,7 +117,7 @@ When you open the Claude side panel, Claude takes screenshots of your active bro
 
 - Gathering or scraping facial images
 
-**Note:** With 1Password for Claude, Claude can complete tasks that require signing in without handling the credential itself. 1Password fills the login directly, and your passwords and one-time codes never enter Claude's context. See **[Get started with 1Password for Claude](get-started-with-1password-for-claude-claude-help-center.md)**.
+**Note:** With 1Password for Claude, Claude can complete tasks that require signing in without handling the credential itself. 1Password fills the login directly, and your passwords and one-time codes never enter Claude's context. See **[Get started with 1Password for Claude](https://support.claude.com/en/articles/15936181)**.
 
 ### Recommendations
 

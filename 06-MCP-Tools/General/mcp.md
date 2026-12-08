@@ -2,8 +2,8 @@
 title: "Connect Claude Code to tools via MCP - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/mcp"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-12-07T06:24:17Z"
-last_modified: "Sun, 06 Dec 2026 16:48:44 GMT"
+fetched_at: "2026-12-08T06:25:24Z"
+last_modified: "Tue, 08 Dec 2026 04:40:55 GMT"
 tags: ["claude-code", "desktop", "mcp", "prompting", "search", "skills"]
 ---
 
@@ -838,7 +838,7 @@ Or inline in `plugin.json`:
 
 Plugin servers appear in `/mcp` with indicators showing they come from plugins. `claude mcp get` hides the values configured for a plugin’s stdio or WebSocket server, because they can carry credentials:
 
-- **stdio server**: it prints `Command: stdio`, an empty `Args:` line, and each environment variable as `NAME=[REDACTED]`
+- **stdio server**: it prints `Command: stdio` and each environment variable as `NAME=[REDACTED]`
 - **WebSocket server**: it prints `URL: ws` and each header as `<name>: [REDACTED]`, and `claude mcp list` shows `ws` in place of the URL
 
 To see what the plugin configured, [find the plugin on disk](../../08-Plugins-Skills/plugins-loading.md#find-plugins-on-disk) and read its `.mcp.json` or `plugin.json`. **Plugin MCP tool names**: Tools from a plugin-bundled MCP server include both the plugin name and the server key in their callable name. The full form is `mcp__plugin_<plugin-name>_<server-name>__<tool-name>`, where any character outside `A-Z`, `a-z`, `0-9`, `_`, and `-` is replaced with `_`. For the `database-tools` server bundled in a plugin named `my-plugin`, a `query` tool is callable as:
@@ -1863,7 +1863,7 @@ Connector and plugin servers add a prefix, such as `claude_ai_Docs:pdf` for a co
 
 ### [](#approvals-for-mcp-skills)Approvals for MCP skills
 
-When Claude loads an MCP skill in [auto mode](../../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), the default, you don’t see a prompt. The classifier decides whether the skill loads, without reading it. In Manual or `acceptEdits` mode, you see a prompt. Select **Allow this version** to skip the prompt and the classifier until the server changes the skill’s files. To remove that approval in the terminal, delete its rule in `/permissions`. With an [ask rule](#block-a-servers-skills-or-ask-first) or a connector set to [**Restrict to Ask**](#restrict-mcp-skills-for-organizations), Claude needs your approval each time, including in auto and `bypassPermissions` modes. In plan mode, you see the prompt even for a version you allowed, unless your terminal session has [bypass available](../../02-Claude-Code-CLI/permission-modes.md#skip-all-checks-with-bypasspermissions-mode). Typing a skill’s command at the prompt doesn’t need approval. For Remote Control, see [Where MCP skills are supported](#where-mcp-skills-are-supported).
+When Claude loads an MCP skill in [auto mode](../../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), the default, you don’t see a prompt. The classifier decides whether the skill loads, without reading it. In Manual or `acceptEdits` mode, you see a prompt. Select **Allow this version** to skip the prompt and the classifier until the server changes the skill’s files. To remove that approval in the terminal, delete its rule in `/permissions`. With an [ask rule](#block-a-servers-skills-or-ask-first) or a connector set to [**Restrict to Always ask**](#restrict-mcp-skills-for-organizations), Claude needs your approval each time, including in auto and `bypassPermissions` modes. In plan mode, you see the prompt even for a version you allowed, unless your terminal session has [bypass available](../../02-Claude-Code-CLI/permission-modes.md#skip-all-checks-with-bypasspermissions-mode). Typing a skill’s command at the prompt doesn’t need approval. For Remote Control, see [Where MCP skills are supported](#where-mcp-skills-are-supported).
 
 #### [](#block-a-servers-skills-or-ask-first)Set rules for a server’s skills
 
@@ -1924,7 +1924,7 @@ Turn skills on only if you trust your members’ servers: skill instructions or 
 
 To restrict one connector’s skills, open the connector in [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors) and change **Default restriction for unconfigured tools**:
 
-- **Restrict to Ask**: Claude needs approval each time it loads a skill
+- **Restrict to Always ask**: Claude needs approval each time it loads a skill
 - **Restrict to Blocked**: no skill loads, including typed commands
 
 Either way, you also restrict the connector’s tools that have no restriction of their own. [Per-tool controls](#organization-controls-on-connector-tools) don’t apply to skills. On devices you manage, people can also sign in with a personal plan, an API key, or a long-lived token, where your organization’s defaults don’t apply. To turn skills off on those devices, set these keys to `true` in a [managed settings file or MDM policy](../../13-Enterprise-Admin/server-managed-settings.md#platform-availability):
@@ -2090,7 +2090,7 @@ Execute a prompt without arguments
 
 Execute a prompt with arguments
 
-Many prompts accept arguments. Pass them space-separated after the command. Claude Code splits the arguments on whitespace, so each argument is a single token:
+Pass the prompt’s arguments space-separated after the command:
 
 ```python
 /mcp__github__pr_review 456

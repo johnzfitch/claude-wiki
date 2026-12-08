@@ -139,7 +139,7 @@ We had Claude autonomously train models to improve their performance on several 
 - [Community](https://claude.com/community)
 - [Connectors](../04-API-Reference/Other/partners-mcp.md)
 - [Courses](https://academy.claude.com)
-- [Customer stories](../18-Industry-UseCases/customers.md)
+- [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
 - [Plugins](../08-Plugins-Skills/claude-com-plugins.md)

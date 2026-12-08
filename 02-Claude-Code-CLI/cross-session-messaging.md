@@ -2,8 +2,8 @@
 title: "Message your other Claude Code sessions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/cross-session-messaging"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:29:59Z"
-last_modified: "Thu, 03 Dec 2026 06:26:44 GMT"
+fetched_at: "2026-12-08T06:25:25Z"
+last_modified: "Tue, 08 Dec 2026 04:37:51 GMT"
 tags: ["claude-code"]
 ---
 
@@ -215,7 +215,7 @@ When the default holds a message in an interactive terminal session, Claude Code
 - While no terminal is attached to a [background session](../09-Agents-Patterns/agent-view.md), Claude Code leaves the dialog open past the deadline. After you attach, if the dialog stays unanswered for a full deadline period, Claude Code closes it and drops the message.
 - If this session’s permission-mode class changes while messages are held, Claude Code re-applies the inbound rules, delivers the messages they now accept, and shows a notice.
 
-A session in the VS Code extension or the Desktop app can’t show the dialog. Claude Code keeps a held message there until the same deadline, as [Non-interactive sessions](#non-interactive-sessions) describes. Claude Code holds at most 100 messages, and past that drops the oldest.
+The Desktop app can’t show the approval dialog, so a held message waits until the `dialogExpiry` deadline, as in [non-interactive sessions](#non-interactive-sessions). Claude Code holds at most 100 messages, and past that drops the oldest.
 
 ### [](#non-interactive-sessions)Non-interactive sessions
 

@@ -2,7 +2,7 @@
 title: "Get External Key - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/external_keys/retrieve"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-30T06:31:01Z"
+fetched_at: "2026-12-08T06:25:42Z"
 tags: ["api"]
 ---
 
@@ -104,7 +104,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

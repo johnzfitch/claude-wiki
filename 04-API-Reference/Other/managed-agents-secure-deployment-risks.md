@@ -2,7 +2,7 @@
 title: "Security risks and sandbox boundaries - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/secure-deployment-risks"
 category: "04-API-Reference/Other"
-fetched_at: "2026-11-30T06:31:28Z"
+fetched_at: "2026-12-08T06:26:00Z"
 tags: ["api", "security"]
 ---
 
@@ -27,6 +27,7 @@ Beta
 
 [Cloud platforms](managed-agents-overview.md#feature-availability)  
 - Claude API
+- Amazon Bedrock
 - Claude Platform on AWS
 - Claude Models on Google CloudAnthropic managed
 

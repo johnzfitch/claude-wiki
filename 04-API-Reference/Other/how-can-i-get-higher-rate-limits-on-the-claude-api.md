@@ -2,7 +2,7 @@
 title: "How can I get higher rate limits on the Claude API? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10366389-how-can-i-get-higher-rate-limits-on-the-claude-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-07T06:24:16Z"
+fetched_at: "2026-12-08T06:26:20Z"
 tags: ["api"]
 ---
 

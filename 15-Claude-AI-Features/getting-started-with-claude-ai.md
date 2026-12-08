@@ -2,7 +2,7 @@
 title: "Getting started with Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12997377-getting-started-with-claude-ai"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-05T06:19:52Z"
+fetched_at: "2026-12-08T06:26:29Z"
 tags: ["claude-ai", "prompting"]
 ---
 
@@ -51,7 +51,7 @@ The work product itself, made in the conversation and opened beside the chat. Se
 - **Claude Motion:** an animated explainer, chart or product walkthrough you can download as an MP4 file. In beta on Team and Enterprise plans.
 - **Interactive artifacts:** ask for a planner, a calculator or a small tool and Claude builds it to use right there.
 
-Ask Claude to change any of them, or edit a design, deck, doc, sheet, board or dashboard directly. You can share them with your team, and you'll find them again in the Artifacts tab in the sidebar. On an Enterprise plan, an organization Owner chooses which of these are on. [More on artifacts(opens in new tab)](what-are-artifacts-and-how-do-i-use-them.md).
+Ask Claude to change any of them, or edit a design, deck, doc, sheet, board or dashboard directly. You can share them with your team, and you'll find them again in the Artifacts tab in the sidebar. On an Enterprise plan, an organization Owner chooses which of these are on. [More on artifacts(opens in new tab)](what-are-artifacts-and-how-do-i-use-them-claude-help-center.md).
 
 ### Files[](#files)
 
@@ -81,7 +81,7 @@ The + menu has a few more options for when a task needs them:
 
 Once you've explained your project, your team, or how you like to work, you shouldn't have to explain it again. A few features carry the important things forward so each conversation starts where the last one left off:
 
-- **[Projects(opens in new tab)](what-are-projects.md):** a place for one ongoing piece of work. Add the files Claude should always have on hand, write a few lines of instruction (the brand voice, the format, the things to never forget), and every conversation inside starts already knowing them. Make one when you keep re-uploading the same files or re-explaining the same rules.
+- **[Projects(opens in new tab)](https://support.claude.com/en/articles/9517075-what-are-projects):** a place for one ongoing piece of work. Add the files Claude should always have on hand, write a few lines of instruction (the brand voice, the format, the things to never forget), and every conversation inside starts already knowing them. Make one when you keep re-uploading the same files or re-explaining the same rules.
 - **[Instructions for Claude(opens in new tab)](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features):** a short note in Settings that Claude keeps in mind in every conversation, such as who you are, what to assume and how to talk to you. Set it once and it applies everywhere.
 - **[Memory(opens in new tab)](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context):** what Claude remembers about you across conversations, such as your team, your projects and how you like to work. It fills in as you go, and you can read or edit it any time. If it isn't on yet, turn it on in Settings.
 
@@ -92,7 +92,7 @@ Chat is where most people start. The same Claude shows up in a few other places,
 - The [desktop app(opens in new tab)](https://support.claude.com/tutorials/navigating-the-claude-desktop-app) brings the same chat onto your computer and adds quick entry from anywhere. On Mac, quick entry also lets you send screenshots and dictate.
 - [Claude Code(opens in new tab)](../02-Claude-Code-CLI/your-first-day-in-claude-code.md) is Claude in the terminal and editor, for engineers and developers.
 - [Claude Design(opens in new tab)](get-started-with-claude-design.md) now starts from any conversation or from the Design tab in the sidebar. It lays out screens, flows and prototypes as artboards you can edit by hand, in your design system.
-- [Claude Tag(opens in new tab)](what-is-claude-tag.md) brings Claude into your team's Slack workspace. Tag Claude in a channel or thread and it carries out the task there, working from the conversation and the tools your admin has connected.
+- [Claude Tag(opens in new tab)](https://support.claude.com/en/articles/15594475-what-is-claude-tag) brings Claude into your team's Slack workspace. Tag Claude in a channel or thread and it carries out the task there, working from the conversation and the tools your admin has connected.
 - Claude also runs inside the apps where you already work: [Excel(opens in new tab)](https://claude.com/docs/office-agents/excel), [Word(opens in new tab)](https://claude.com/docs/office-agents/word), [PowerPoint(opens in new tab)](https://claude.com/docs/office-agents/powerpoint), [Outlook(opens in new tab)](https://claude.com/docs/office-agents/outlook), [Chrome(opens in new tab)](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome), and on [mobile(opens in new tab)](https://support.claude.com/en/collections/9387080-claude-mobile-apps).
 
 ## Asking Claude about Claude[](#asking-claude-about-claude)

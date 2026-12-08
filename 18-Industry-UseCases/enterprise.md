@@ -2,7 +2,8 @@
 title: "Claude Enterprise plan | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/enterprise"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-07T06:25:39Z"
+fetched_at: "2026-12-08T06:27:23Z"
+last_modified: "Tue, 08 Dec 2026 06:22:01 GMT"
 tags: ["case-studies", "enterprise"]
 ---
 
@@ -226,7 +227,7 @@ The security, compliance, and admin controls your organization needs.
 
 [Learn more (opens in new tab)](https://trust.anthropic.com/)
 
-\*Data retention controls and OTEL monitoring are currently available on Claude Enterprise only.
+\*Data retention controls and audit logs are currently available on Claude Enterprise only.
 
 - 
 
@@ -239,7 +240,7 @@ The security, compliance, and admin controls your organization needs.
   Usage analytics and reporting
 - 
 
-  SCIM provisioning
+  Directory sync (SCIM)
 - 
 
   Spend controls
@@ -257,7 +258,7 @@ The security, compliance, and admin controls your organization needs.
   Audit logs and OpenTelemetry monitoring\*
 - 
 
-  Role-based access control (RBAC)
+  Role-based access control
 
 ## Bring Claude to your enterprise two ways
 
@@ -421,16 +422,16 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 
 ### Enterprise
 
-Get started today. Includes Enterprise security and compliance, chat, Claude Code, Cowork, connectors, SSO, SCIM, audit logs, and more.
+Get started today. Includes Enterprise security and compliance, chat, Claude Code, Cowork, connectors, SSO, directory sync (SCIM), audit logs, and more.
 
 US\$20 + tax
 
 Per seat / month, billed annually.  
-Usage is billed as you go at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
 
 [Get the Enterprise plan](https://claude.ai/create/enterprise)[Chat about your plan](https://claude.ai/account-advisor)
 
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Build on the Claude Platform
 
@@ -500,11 +501,11 @@ Launch your own generative AI-enabled products with:
 
 - 
 
-  Self-serve deployment on workbench
+  Self-serve deployment through the Claude Console
 
 - 
 
-  [Prompting guides and developer docs](https://docs.anthropic.com/claude/reference/getting-started-with-the-api)
+  [Prompting guides and developer docs](../04-API-Reference/Other/home.md)
 
 [Start building](https://www.claude.com/platform/api)
 
@@ -554,7 +555,7 @@ No. Your inputs and outputs are not used to train our models by default. Review 
 
 Enterprise is built for organizations with real compliance obligations:
 
-- **Identity and access** — SSO and domain capture, SCIM and JIT provisioning, and role-based access control. Admins define groups, roles, and capabilities to govern exactly which people can use which products and connectors.
+- **Identity and access** — SSO and domain capture, directory sync (SCIM) and JIT provisioning, and role-based access control. Admins define groups, roles, and capabilities to govern exactly which people can use which products and connectors.
 - **Visibility and logging** — audit logs, a Compliance API for programmatic access to activity logs, chats, files, and projects, OpenTelemetry, and an Analytics API for aggregated adoption and engagement data. Both feed the DLP, SIEM, and monitoring tools your security team already runs.
 - **Data controls** — custom data retention, customer-managed encryption keys, and US-only inference.
 - **Network controls** — IP allowlisting and network-level access control, which prevents access to personal or non-corporate Claude instances from enterprise networks.
@@ -593,7 +594,7 @@ The Claude Enterprise plan supports deep, cross-functional workflows and provide
 
 **Security, governance, and administration**
 
-- Single sign-on (SSO), domain capture, SCIM and JIT provisioning
+- Single sign-on (SSO), domain capture, directory sync (SCIM) and JIT provisioning
 - Role-based access control for fine-grained user, feature, and spend management
 - Audit logs, Compliance API, and Analytics API
 - Custom data retention, customer-managed encryption keys, IP allowlisting, network-level access control

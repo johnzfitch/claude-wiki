@@ -2,7 +2,7 @@
 title: "Create User Profile - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/user_profiles/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-11-30T06:31:02Z"
+fetched_at: "2026-12-08T06:26:05Z"
 tags: ["api"]
 ---
 
@@ -188,7 +188,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

@@ -2,8 +2,8 @@
 title: "Plugin commands reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/cli-reference"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-03T06:29:55Z"
-last_modified: "Thu, 03 Dec 2026 06:22:58 GMT"
+fetched_at: "2026-12-08T06:25:25Z"
+last_modified: "Tue, 08 Dec 2026 05:18:49 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -832,8 +832,8 @@ Inside an interactive session, `/plugin` opens the plugin panel. Each subcommand
 | `/plugin install <plugin> --marketplace <source>` | `i` | Adds the marketplace at `<source>` when you haven’t added it yet, asking you to confirm first, then opens the plugin’s details. See [Add a marketplace and install in one command](discover-plugins.md#add-a-marketplace-and-install-in-one-command). Requires Claude Code v2.1.275 or later |
 | `/plugin manage` |  | Opens the **Installed** tab |
 | `/plugin stats` |  | Opens the **Stats** tab, in sessions where [`/skill-doctor`](skills.md#find-unused-skills) is available. Anywhere else it opens the panel on the **Discover** tab |
-| `/plugin enable <plugin>` |  | Opens the **Installed** tab at the plugin and enables it |
-| `/plugin disable <plugin>` |  | Opens the **Installed** tab at the plugin and disables it |
+| `/plugin enable <plugin>` |  | Opens the plugin on the **Installed** or **Built-in** tab and enables it |
+| `/plugin disable <plugin>` |  | Opens the plugin on the **Installed** or **Built-in** tab and disables it |
 | `/plugin uninstall <plugin>` |  | Opens the **Installed** tab at the plugin and uninstalls it |
 | `/plugin configure <plugin>` | `config` | Opens the plugin’s [`userConfig`](plugins-reference.md) dialog, or reports that the plugin declares none |
 | `/plugin validate <path>` |  | Prints the same report as `claude plugin validate`, inline |
@@ -844,7 +844,7 @@ Inside an interactive session, `/plugin` opens the plugin panel. Each subcommand
 | `/plugin marketplace update [name]` | `market update` | Opens the **Marketplaces** tab. With a name, refreshes that marketplace there |
 | `/plugin marketplace remove [name]` | `market remove`, `market rm`, `marketplace rm` | Opens the **Marketplaces** tab. With a name, removes that marketplace there |
 
-If you name a plugin that isn’t on the **Installed** tab in `/plugin enable`, `disable`, `uninstall`, or `configure`, Claude Code prints a message ending in `installed in this project`.
+If you run `/plugin disable`, `uninstall`, or `configure` on a plugin that isn’t built in or on the **Installed** tab, you see a message ending in `installed in this project`.
 
 ## [](#reload-plugins)/reload-plugins
 

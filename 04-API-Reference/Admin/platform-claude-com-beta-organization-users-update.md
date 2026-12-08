@@ -2,7 +2,7 @@
 title: "Update User - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/users/update"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-30T06:30:26Z"
+fetched_at: "2026-12-08T06:25:47Z"
 tags: ["api"]
 ---
 
@@ -181,7 +181,11 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -211,14 +215,14 @@ Response 200
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "name": "Jane Doe",
   "role": "admin",
   "type": "user"
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -230,4 +234,4 @@ Response 200
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",

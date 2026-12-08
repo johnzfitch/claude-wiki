@@ -2,7 +2,7 @@
 title: "When to use desktop and web connectors | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11725091-when-to-use-desktop-and-web-connectors"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-07T06:24:32Z"
+fetched_at: "2026-12-08T06:26:03Z"
 tags: ["connectors", "desktop", "plugins"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Configure the sandboxed Bash tool - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sandboxing"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-06T06:29:33Z"
-last_modified: "Sun, 06 Dec 2026 01:12:33 GMT"
+fetched_at: "2026-12-08T06:25:26Z"
+last_modified: "Tue, 08 Dec 2026 04:49:20 GMT"
 tags: ["claude-code"]
 ---
 
@@ -458,7 +458,7 @@ When you mask a credential, Claude Code shows sandboxed commands a per-session p
 
 #### [](#mask-environment-variables)Mask environment variables
 
-To mask an environment variable, set `"mode": "mask"` on its `credentials.envVars` entry. The command and anything it logs never hold the real credential, but its requests still authenticate. When the same variable is listed with `deny` in any scope, `deny` takes precedence. This example masks two tokens. `GH_TOKEN` is substituted only on requests to `api.github.com`, while `NPM_TOKEN` has no `injectHosts` and is substituted on requests to every host in `network.allowedDomains`:
+To mask an environment variable, set `"mode": "mask"` on its `credentials.envVars` entry. When the same variable is listed with `deny` in any scope, `deny` takes precedence. This example masks two tokens. `GH_TOKEN` is substituted only on requests to `api.github.com`, while `NPM_TOKEN` has no `injectHosts` and is substituted on requests to every host in `network.allowedDomains`:
 
 ```python
 {

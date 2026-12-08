@@ -157,7 +157,7 @@ Customer story
 
 Customer story
 
-[Descript brings creative taste to agentic video editing with Claude ](descript.md)
+[Descript brings creative taste to agentic video editing with Claude ](customers-descript.md)
 
 Descript brings creative taste to agentic video editing with Claude
 
@@ -165,7 +165,7 @@ Descript brings creative taste to agentic video editing with Claude
 
 Customer story
 
-[Customer story](descript.md)
+[Customer story](customers-descript.md)
 
 Customer story
 
@@ -530,7 +530,7 @@ Resources
 
 - Customer stories
 
-  [Customer stories](customers.md)
+  [Customer stories](claude-com-customers.md)
   Customer stories
 
 - Engineering at Anthropic

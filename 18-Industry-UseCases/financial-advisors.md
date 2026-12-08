@@ -2,7 +2,7 @@
 title: "Claude for Financial Advisors | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/financial-advisors"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-07T06:25:36Z"
+fetched_at: "2026-12-08T06:27:04Z"
 tags: ["case-studies", "cli"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Review locally with /code-review - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-review-local"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-04T06:21:19Z"
-last_modified: "Fri, 04 Dec 2026 05:30:48 GMT"
+fetched_at: "2026-12-08T06:25:08Z"
+last_modified: "Tue, 08 Dec 2026 04:44:05 GMT"
 tags: ["claude-code"]
 ---
 
@@ -87,7 +87,9 @@ Check these before you run a review, especially with `--fix`:
 
 - **Edits**: without `--fix`, the review’s instructions ask Claude for a report only. With `--fix`, they also ask it to apply the findings to your working tree. Either way, any edit goes through your permission mode.
 - **Rewinding**: a background review applies its `--fix` edits outside your session’s [checkpoints](checkpointing.md#subagent-edits-not-restored). After one, `/rewind` restores only the files Claude had already edited in your conversation. The review’s edits to other files stay, so use git to revert them. When the review [runs in the foreground](#run-in-the-foreground), it edits your working tree during your own turn, so `/rewind` restores its edits as usual.
-- **Instructions**: the review follows your `CLAUDE.md`, including in a non-interactive `-p` run. It doesn’t read `REVIEW.md`. That file configures the managed [Code Review service](code-review-customize.md#use-review-md-for-review-only-rules) on GitHub pull requests.
+- **`CLAUDE.md`**: the review follows your `CLAUDE.md`, including in a non-interactive `-p` run.
+- **Root `REVIEW.md`**: the review follows the root [`REVIEW.md`](code-review-customize.md#use-review-md-for-review-only-rules) from your `origin` remote’s default branch, as of your last fetch. Requires Claude Code v2.1.333 or later.
+- **Subdirectory `REVIEW.md` files**: when you pass a commit range or omit the [target](#choose-what-to-review), the review also follows the default branch’s `REVIEW.md` files in [most subdirectories](code-review-customize.md#when-a-subdirectory-review-md-doesnt-apply) with committed changes. Requires Claude Code v2.1.334 or later.
 
 ## [](#how-findings-are-reported)How findings are reported
 

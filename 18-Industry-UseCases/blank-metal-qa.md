@@ -2,7 +2,7 @@
 title: "Blank Metal Claude Cowork case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/blank-metal-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-07T06:24:50Z"
+fetched_at: "2026-12-08T06:26:49Z"
 tags: ["case-studies", "claude-code"]
 ---
 

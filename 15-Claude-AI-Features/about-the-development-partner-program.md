@@ -2,7 +2,7 @@
 title: "About the Development Partner Program | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11174108-about-the-development-partner-program"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-07T06:24:19Z"
+fetched_at: "2026-12-08T06:26:22Z"
 tags: ["claude-ai"]
 ---
 
