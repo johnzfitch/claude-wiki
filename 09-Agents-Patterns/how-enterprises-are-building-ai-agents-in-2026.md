@@ -2,7 +2,7 @@
 title: "How enterprises are building AI agents in 2026 | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/how-enterprises-are-building-ai-agents-in-2026"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-08T06:25:19Z"
+fetched_at: "2026-12-09T06:22:40Z"
 tags: ["agents", "enterprise"]
 ---
 
@@ -12,13 +12,13 @@ How are organizations deploying AI agents today—and what's in store for tomorr
 
 - 
 
-  Category[Insights](https://www.claude.com/resources/insights)
+  Category [Insights](https://www.claude.com/resources/insights)
 - 
 
-  DateDecember 9, 2025
+  Date December 9, 2025
 - 
 
-  Reading time5 min
+  Reading time 5 min
 - 
 
 
@@ -71,7 +71,7 @@ We're also finding that while coding has been the proving ground for AI agents,
 Explore more product news and best practices for teams building with Claude.
 
 
-ArticleDec 3, 2026
+Article Dec 3, 2026
 
 ### Containing AI agents with honeytokens
 
@@ -81,7 +81,7 @@ Claude Enterprise
 
 (opens in new tab)[](https://www.claude.com/resources/articles/understanding-the-business-value-of-claude-code)
 
-ArticleDec 3, 2026
+Article Dec 3, 2026
 
 ### Understanding the business value of Claude Code
 
@@ -90,7 +90,7 @@ We share findings from the IDC study, sponsored by Anthropic, of how four enterp
 Claude Code
 
 
-ArticleNov 25, 2026
+Article Nov 25, 2026
 
 ### Migrating our Messages API to Rust
 
@@ -100,7 +100,7 @@ Claude Platform
 
 (opens in new tab)[](../19-Reference/building-strong-safety-evaluations.md)
 
-ArticleNov 13, 2026
+Article Nov 13, 2026
 
 ### Building strong safety evaluations
 

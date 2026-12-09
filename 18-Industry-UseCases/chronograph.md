@@ -2,13 +2,13 @@
 title: "Chronograph Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/chronograph"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:26:51Z"
+fetched_at: "2026-12-09T06:23:52Z"
 tags: ["case-studies", "enterprise", "mcp"]
 ---
 
 # Chronograph scales operations and accelerates decision-making with Claude
 
-[Contact sales](https://www.claude.com/contact-sales)
+[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Financial services

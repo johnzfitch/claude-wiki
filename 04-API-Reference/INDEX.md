@@ -1,6 +1,6 @@
 # API Reference
 
-2220 pages. The full text of every page is in [llms.txt](llms.txt).
+2241 pages. The full text of every page is in [llms.txt](llms.txt).
 
 ## About
 
@@ -33,6 +33,7 @@
 - [Analytics - Claude API Reference](Admin/platform-claude-com-http-beta-organization-analytics.md) — Include beta APIsThe API you’re viewing is only available in beta
 - [API Keys - Claude API Reference](Admin/admin-api-keys.md) — Count tokens in a Message
 - [API Keys - Claude API Reference](Admin/beta-organization-api-keys.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Approve Connector Request - Claude API Reference](Admin/beta-organization-connector-requests-approve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Approve Spend Limit Increase Request - Claude API Reference](Admin/admin-spend-limits-increase-requests-approve.md) — Count tokens in a Message
 - [Approve Spend Limit Increase Request - Claude API Reference](Admin/beta-organization-spend-limits-increase-requests-approve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Apps - Claude API Reference](Admin/beta-organization-analytics-apps.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -70,7 +71,10 @@
 - [Compliance API - Claude API Reference](Admin/compliance.md) — To enable the Compliance API, see the setup guide.
 - [Compliance Settings - Claude API Reference](Admin/beta-organization-compliance-settings.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Configuration - Claude API Reference](Admin/beta-organization-claude-code-managed-settings-configuration.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Connector Request Blocks - Claude API Reference](Admin/beta-organization-connector-request-blocks.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Connector Requests - Claude API Reference](Admin/beta-organization-connector-requests.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Connectors - Claude API Reference](Admin/beta-organization-analytics-connectors.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Connectors - Claude API Reference](Admin/beta-organization-connectors.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Connectors - Claude API Reference](Admin/http-admin-analytics-connectors.md) — Count tokens in a Message
 - [Connectors - Claude API Reference](Admin/http-beta-organization-analytics-connectors.md) — Include beta APIsThe API you’re viewing is only available in beta
 - [Cost - Claude API Reference](Admin/http-admin-analytics-cost.md) — Count tokens in a Message
@@ -110,6 +114,7 @@
 - [Delete chat - Claude API Reference](Admin/compliance-apps-chats-delete.md) — To enable the Compliance API, see the setup guide.
 - [Delete Code Artifact - Claude API Reference](Admin/compliance-apps-code-artifacts-delete.md) — To enable the Compliance API, see the setup guide.
 - [Delete Code Artifact - Claude API Reference](Admin/compliance-code-artifacts-delete.md) — Count tokens in a Message
+- [Delete Connector Request Block - Claude API Reference](Admin/beta-organization-connector-request-blocks-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete External Key - Claude API Reference](Admin/admin-external-keys-delete.md) — Count tokens in a Message
 - [Delete External Key - Claude API Reference](Admin/beta-organization-external-keys-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete External Storage - Claude API Reference](Admin/beta-organization-external-storage-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -129,6 +134,7 @@
 - [Delete Spend Limit - Claude API Reference](Admin/beta-organization-spend-limits-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete Workspace Member - Claude API Reference](Admin/admin-workspaces-members-delete.md) — Count tokens in a Message
 - [Delete Workspace Member - Claude API Reference](Admin/beta-organization-workspaces-members-remove.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Deny Connector Request - Claude API Reference](Admin/beta-organization-connector-requests-deny.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Deny Spend Limit Increase Request - Claude API Reference](Admin/admin-spend-limits-increase-requests-deny.md) — Count tokens in a Message
 - [Deny Spend Limit Increase Request - Claude API Reference](Admin/beta-organization-spend-limits-increase-requests-deny.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Detach Bundle - Claude API Reference](Admin/beta-organization-claude-tag-bundles-targets-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -172,6 +178,9 @@
 - [Get Compliance Group - Claude API Reference](Admin/compliance-groups-retrieve.md) — To enable the Compliance API, see the setup guide.
 - [Get Compliance Role - Claude API Reference](Admin/compliance-organizations-roles-retrieve.md) — To enable the Compliance API, see the setup guide.
 - [Get Compliance Settings - Claude API Reference](Admin/beta-organization-compliance-settings-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Get Connector - Claude API Reference](Admin/beta-organization-connectors-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Get Connector Request - Claude API Reference](Admin/beta-organization-connector-requests-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Get Connector Request Block - Claude API Reference](Admin/beta-organization-connector-request-blocks-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Connector Usage - Claude API Reference](Admin/http-admin-analytics-connectors-list.md) — Count tokens in a Message
 - [Get Connector Usage - Claude API Reference](Admin/http-beta-organization-analytics-connectors-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Connector Usage - Claude API Reference](Admin/platform-claude-com-http-beta-organization-analytics-connectors-list.md) — Include beta APIsThe API you’re viewing is only available in beta
@@ -269,6 +278,11 @@
 - [List Compliance Groups - Claude API Reference](Admin/compliance-groups-list.md) — To enable the Compliance API, see the setup guide.
 - [List Compliance Role Permissions - Claude API Reference](Admin/compliance-organizations-roles-permissions-list.md) — To enable the Compliance API, see the setup guide.
 - [List Compliance Roles - Claude API Reference](Admin/compliance-organizations-roles-list.md) — To enable the Compliance API, see the setup guide.
+- [List Connector RBAC Roles - Claude API Reference](Admin/beta-organization-connectors-rbac-roles-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [List Connector Request Blocks - Claude API Reference](Admin/beta-organization-connector-request-blocks-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [List Connector Request Requesters - Claude API Reference](Admin/beta-organization-connector-requests-requesters-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [List Connector Requests - Claude API Reference](Admin/beta-organization-connector-requests-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [List Connectors - Claude API Reference](Admin/beta-organization-connectors-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Effective Spend Limits - Claude API Reference](Admin/admin-spend-limits-list-effective.md) — Count tokens in a Message
 - [List Effective Spend Limits - Claude API Reference](Admin/beta-organization-spend-limits-effective-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Effective Spend Limits - Claude API Reference](Admin/beta-organization-spend-limits-list-effective.md) — Include beta APIsThe API you’re viewing is only available in beta
@@ -377,6 +391,7 @@
 - [RBAC Groups - Claude API Reference](Admin/beta-organization-claude-code-managed-settings-rbac-groups.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [RBAC Groups - Claude API Reference](Admin/beta-organization-rbac-groups.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [RBAC Roles - Claude API Reference](Admin/admin-rbac-roles.md) — Count tokens in a Message
+- [RBAC Roles - Claude API Reference](Admin/beta-organization-connectors-rbac-roles.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [RBAC Roles - Claude API Reference](Admin/beta-organization-rbac-roles.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Regenerate Organization Webhook Endpoint Signing Secret - Claude API Reference](Admin/beta-organization-webhooks-regenerate-signing-secret.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Remote - Claude API Reference](Admin/compliance-apps-sessions-remote.md) — To enable the Compliance API, see the setup guide.
@@ -392,6 +407,7 @@
 - [Remove User - Claude API Reference](Admin/platform-claude-com-beta-organization-users-remove.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Remove Workspace From Service Account - Claude API Reference](Admin/admin-service-accounts-workspaces-delete.md) — Count tokens in a Message
 - [Remove Workspace From Service Account - Claude API Reference](Admin/beta-organization-service-accounts-workspaces-remove.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Requesters - Claude API Reference](Admin/beta-organization-connector-requests-requesters.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Retrieve a local session - Claude API Reference](Admin/compliance-apps-sessions-local-retrieve.md) — To enable the Compliance API, see the setup guide.
 - [Retrieve a Telemetry Destination - Claude API Reference](Admin/beta-organization-telemetry-destinations-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Retrieve API Key (Admin API) - Claude API Reference](Admin/admin-api-keys-retrieve.md) — Count tokens in a Message
@@ -410,6 +426,7 @@
 - [Service Accounts - Claude API Reference](Admin/beta-organization-service-accounts.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Service Accounts - Claude API Reference](Admin/beta-organization-workspaces-service-accounts.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Sessions - Claude API Reference](Admin/compliance-apps-sessions.md) — To enable the Compliance API, see the setup guide.
+- [Set Connector Request Block - Claude API Reference](Admin/beta-organization-connector-request-blocks-set.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Set Plugin Installation Setting - Claude API Reference](Admin/beta-organization-plugins-installation-settings-set.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Set RBAC Group Claude Code Managed Settings - Claude API Reference](Admin/beta-organization-claude-code-managed-settings-rbac-groups-set.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Set Spend Limit - Claude API Reference](Admin/admin-spend-limits-create.md) — Count tokens in a Message
@@ -1556,12 +1573,14 @@
 - [Deny Spend Limit Increase Request - Claude API Reference](Endpoints/organization-spend-limits-increase-requests-deny.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Deployment Runs - Claude API Reference](Endpoints/beta-deployment-runs.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Deployments - Claude API Reference](Endpoints/beta-deployments.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Download Eligibility List - Claude API Reference](Endpoints/beta-user-profiles-eligibility-lists-download.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Download File - Claude API Reference](Endpoints/files-download.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Download File - Claude API Reference](Endpoints/http-beta-files-download.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Download File - Claude API Reference](Endpoints/platform-claude-com-http-beta-files-download.md) — Count tokens in a Message
 - [Download Skill Version Content - Claude API Reference](Endpoints/beta-skills-versions-download.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Dreams - Claude API Reference](Endpoints/beta-dreams.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Effective - Claude API Reference](Endpoints/organization-spend-limits-effective.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Eligibility Lists - Claude API Reference](Endpoints/beta-user-profiles-eligibility-lists.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Environments](Endpoints/cli-beta-environments.md) — $ ant beta:environments create
 - [Environments](Endpoints/csharp-beta-environments.md) — BetaEnvironment Beta.Environments.Create(EnvironmentCreateParamsparameters, CancellationTokencancellationToken = default)
 - [Environments](Endpoints/go-beta-environments.md) — client.Beta.Environments.New(ctx, params) (BetaEnvironment, error)
@@ -1605,6 +1624,7 @@
 - [Get Current Organization - Claude API Reference](Endpoints/organization-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Deployment - Claude API Reference](Endpoints/beta-deployments-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Deployment Run - Claude API Reference](Endpoints/beta-deployment-runs-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Get Eligibility List - Claude API Reference](Endpoints/beta-user-profiles-eligibility-lists-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Environment - Claude API Reference](Endpoints/beta-environments-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get External Key - Claude API Reference](Endpoints/organization-external-keys-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Federation Issuer - Claude API Reference](Endpoints/organization-federation-issuers-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1665,6 +1685,7 @@
 - [List Deployments - Claude API Reference](Endpoints/beta-deployments-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Dreams - Claude API Reference](Endpoints/beta-dreams-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Effective Spend Limits - Claude API Reference](Endpoints/organization-spend-limits-effective-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [List Eligibility Lists - Claude API Reference](Endpoints/beta-user-profiles-eligibility-lists-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Environments - Claude API Reference](Endpoints/beta-environments-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Events - Claude API Reference](Endpoints/beta-sessions-events-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List External Keys - Claude API Reference](Endpoints/organization-external-keys-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -2009,7 +2030,7 @@
 - [Agent identity and credentials - Claude Platform Docs](Other/managed-agents-self-hosted-agent-identity.md) — Have your self-hosted Claude Managed Agents server sign a short-lived token that names each agent, keep vault credentials in your secret manager, and keep…
 - [Analytics APIs - Claude Platform Docs](Other/manage-claude-analytics-api.md) — Understand which analytics API and API key your organization needs, then provision access to Claude Code productivity metrics or Claude Enterprise engagement…
 - [API and data retention - Claude Platform Docs](Other/manage-claude-api-and-data-retention.md) — Learn about how Anthropic’s APIs and associated features retain data, including information about zero data retention (ZDR) and HIPAA-ready API access.
-- [API key best practices: keep your keys safe and secure | Claude Help Center](Other/api-key-best-practices-keeping-your-keys-safe-and-secure.md) — API keys enable access to the Claude API, but they can pose significant security risks if not handled properly. Your API key is a digital key to your account…
+- [API key best practices: keep your keys safe and secure | Claude Help Center](Other/api-key-best-practices-keep-your-keys-safe-and-secure.md) — API keys enable access to the Claude API, but they can pose significant security risks if not handled properly. Your API key is a digital key to your account…
 - [API Safeguards Tools | Claude Help Center](Other/api-safeguards-tools.md) — Whether you are just starting the process of setting up safeguards for your API deployment of Claude, or your deployment is already running, here are some…
 - [API usage primer for Claude - Claude Platform Docs](Other/claude-api-primer.md) — This guide is designed to give Claude the basics of using the Claude API. It gives explanation and examples of model IDs/the basic messages API, tool use…
 - [App Attest for iOS and macOS apps - Claude Platform Docs](Other/manage-claude-app-attest.md) — Let genuine installations of your iOS or macOS app call the Claude API without shipping an API key or running a proxy, using Apple’s App Attest service.
@@ -2022,7 +2043,6 @@
 - [C# SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-csharp.md) — Install and configure the Anthropic C# SDK for .NET applications with IChatClient integration
 - [Call the API on a self-hosted server - Claude Platform Docs](Other/managed-agents-self-hosted-call-the-api.md) — Point the official SDK, cURL, or the ant CLI at your self-hosted Claude Managed Agents server, start a session, and read the agent’s reply. Then connect…
 - [Can I use the Claude API for individual use? | Claude Help Center](Other/can-i-use-the-claude-api-for-individual-use.md) — Yes, individuals and hobbyists are welcome to use the Claude API. However, please note that use of the API is subject to our Commercial Terms of Service…
-- [Capabilities | Claude Platform](Other/settings-capabilities.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
 - [Check stored Security posture events against current results - Claude Platform Docs](Other/manage-claude-compliance-security-posture-check-events-against-results.md) — Once a day, compare the attestation activities your SIEM has stored with the endpoint’s current results and decide which mismatches need a person.
 - [Choosing an agent environment - Claude Platform Docs](Other/managed-agents-choosing-an-environment.md) — Decide whether Claude Managed Agents tools and code run in an Anthropic-managed cloud environment or a self-hosted sandbox, and see what changes if you switch.
 - [Claude Code Analytics API - Claude Platform Docs](Other/manage-claude-claude-code-analytics-api.md) — Programmatically access your organization’s Claude Code usage analytics and productivity metrics with the Claude Code Analytics Admin API.
@@ -2047,7 +2067,7 @@
 - [Connect to a Managed Agents session from your terminal - Claude Platform Docs](Other/cli-sdks-libraries-cli-sessions-connect.md) — Attach the ant CLI to a Claude Managed Agents session to follow its transcript live, send messages, allow or deny tool calls, or open the session viewer in…
 - [Connectors and plugins | Claude Marketplace | Claude by Anthropic](Other/partners-mcp.md) — Bring the tools you already use into every Claude conversation.
 - [Container reference](Other/managed-agents-cloud-containers.md) — Pre-installed packages, databases, and utilities available in cloud containers.
-- [Create user profiles and attribute requests - Claude Platform Docs](Other/manage-claude-user-profiles-attribute-requests.md) — Create a user profile for each end customer and send its ID on every request for them. A safety restriction or ban can then apply to that one end customer.
+- [Create user profiles and attribute requests - Claude Platform Docs](Other/manage-claude-user-profiles-attribute-requests.md) — Create a user profile for each end customer and send its ID on every request for them. A safety restriction or ban can then apply to that one user profile.
 - [Custom tools in self-hosted sandboxes - Claude Platform Docs](Other/managed-agents-self-hosted-sandboxes-custom-tools.md) — Serve custom tools from a self-hosted sandbox worker, and wrap an MCP server inside your network as custom tools without running a tunnel.
 - [Customer-managed encryption keys - Claude Platform Docs](Other/manage-claude-cmek.md) — Use a key you hold in your own cloud to encrypt data that Claude stores.
 - [Customer-owned storage - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md) — Keep data in a bucket in your own cloud account.
@@ -2079,7 +2099,7 @@
 - [How can I get higher rate limits on the Claude API? | Claude Help Center](Other/how-can-i-get-higher-rate-limits-on-the-claude-api.md) — Usage tiers are assigned automatically. There's no deposit or purchase that moves you up, and you don't need to take any action.
 - [How CMEK works - Claude Platform Docs](Other/manage-claude-cmek-how-it-works.md) — How your key protects stored data, what one key covers, when it takes effect, and what you can see.
 - [How do I get access to Claude in Amazon Bedrock? | Claude Help Center](Other/how-do-i-get-access-to-claude-in-amazon-bedrock.md) — Get started with Claude in Amazon Bedrock by visiting the Amazon Bedrock console. For a step-by-step walkthrough on how to request Claude model access in the…
-- [How user profiles work - Claude Platform Docs](Other/manage-claude-user-profiles-how-user-profiles-work.md) — A user profile tells Anthropic which of your customers a request to Claude is for. Learn why that matters and when you need one.
+- [How user profiles work - Claude Platform Docs](Other/manage-claude-user-profiles-how-user-profiles-work.md) — User profiles let Anthropic tell your customers’ traffic apart from yours and from each other, with no identifying information required. Learn when you need…
 - [How will I be billed for Claude API use? | Anthropic Help Center](Other/how-will-i-be-billed-for-claude-api-use.md) — Note: If you have received access to the Claude Console on or after 2/13/24, you will pay via our prepaid billing process. Refer to this article for more…
 - [Human Review and Access Transparency - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md) — Turn off Anthropic Human Review and check your record of Anthropic’s access to your data.
 - [I created a Claude Console organization - how do I start using the Claude API? | Claude Help Center](Other/i-created-a-claude-console-organization-how-do-i-start-using-the-claude-api.md) — To use the Claude API and the playground, add usage credits to your organization's balance. You’ll need to fill out some additional information about your…
@@ -2102,12 +2122,13 @@
 - [Manage customer-owned storage - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-external-storage-manage.md) — Check your bucket’s status, fix the bucket if it stops working, and change or stop using it.
 - [Manage linked customers - Claude Platform Docs](Other/manage-claude-oauth-apps-linked-billing-manage-customers.md) — Check and manage linked customers: see their usage, unlink them or link them again, and move them to another organization or off their API key.
 - [Manage resources as code with ant apply - Claude Platform Docs](Other/cli-sdks-libraries-cli-apply.md) — Declare agents, environments, skills, memory stores, deployments, and vaults as files in your repository and keep the API’s resources in sync with them using…
-- [Manage user profiles - Claude Platform Docs](Other/manage-claude-user-profiles-manage-profiles.md) — Check whether Anthropic has restricted or banned one of your end customers, update a user profile when the end customer’s details change, and delete a user…
+- [Manage user profiles - Claude Platform Docs](Other/manage-claude-user-profiles-manage-profiles.md) — Check whether Anthropic has restricted or banned a user profile, update a user profile when an end customer’s details change, and delete a user profile.
 - [Manage WIF with the Admin API - Claude Platform Docs](Other/manage-claude-wif-admin-api.md) — Create and manage Workload Identity Federation service accounts, issuers, and rules programmatically for infrastructure-as-code and CI workflows.
 - [Map Security posture events to OCSF - Claude Platform Docs](Other/manage-claude-compliance-security-posture-ocsf-mapping.md) — Map each Security posture activity in the Compliance API to its Open Cybersecurity Schema Framework (OCSF) class and attributes before you store it.
 - [MCP connector](Other/agents-mcp-connector.md) — Claude's Model Context Protocol (MCP) connector feature enables you to connect to remote MCP servers directly from the Messages API without a separate MCP…
 - [MCP connector](Other/managed-agents-custom-mcp-servers.md) — Connect MCP servers to your agents for access to external tools and data sources.
 - [MCP connector - Claude Platform Docs](Other/managed-agents-mcp-connector.md) — Connect MCP servers to your agents for access to external tools and data sources.
+- [Members | Claude Platform](Other/settings-users.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
 - [Memory stores in self-hosted sandboxes - Claude Platform Docs](Other/managed-agents-self-hosted-sandboxes-memory.md) — Attach memory stores to Claude Managed Agents sessions that run in self-hosted sandboxes: prepare the host, configure sync, and handle read-only stores and…
 - [Migration - Claude Platform Docs](Other/managed-agents-migration.md) — Move an existing agent built on the Messages API or the Claude Agent SDK to Claude Managed Agents.
 - [Model cards - Claude Platform Docs](Other/resources-overview.md) — Model cards with detailed documentation for Claude models.

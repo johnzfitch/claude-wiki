@@ -2,7 +2,7 @@
 title: "Gradial Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/gradial"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:26:58Z"
+fetched_at: "2026-12-09T06:23:59Z"
 tags: ["api", "case-studies", "enterprise"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Best practices for Claude Code - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/best-practices"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:28:25Z"
-last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
+fetched_at: "2026-12-09T06:22:47Z"
+last_modified: "Wed, 09 Dec 2026 04:46:59 GMT"
 tags: ["claude-code"]
 ---
 
@@ -252,7 +252,7 @@ If your repo already has one of these, the single most useful line in your `CLAU
 - In the prompt: `run the auth tests after, and keep going until they pass`. Claude decides for itself when it’s satisfied. This works for any task, today, with no setup.
 - As a goal: [`/goal all tests in tests/auth pass and lint is clean`](goal.md) sets a condition that a separate model checks against the conversation after every turn, and Claude keeps going until it’s met. You rarely need this in the session yourself. It matters for long background runs, where Claude sometimes ends a turn with a progress summary while items are still open, and the goal sends it back.
 - As a Stop hook: a [`Stop` hook](../07-Hooks/hooks.md#stop) runs your script whenever Claude tries to end its turn, and sends Claude back to work if the script exits with code 2. This one is enforced by Claude Code (the harness), so the turn doesn’t end until the typecheck passes or the [block limit](../07-Hooks/hooks.md#stop-input) is reached. There’s an [example further down](#enforce-the-check-with-a-stop-hook).
-- By someone who didn’t write the code: in the terminal, [`/code-review`](code-review-local.md) reviews the diff in a fresh subagent that never saw your conversation. It isn’t swayed by the reasoning that produced the code.
+- By someone who didn’t write the code: in the terminal, [`/code-review`](code-review-local.md) reviews the diff in a fresh subagent that hasn’t seen your conversation.
 
 Whichever option you use, ask Claude for *evidence*: the command it ran and its output, or the screenshot. “All tests pass” on its own tells you very little, and reading the output is faster than rerunning the check yourself. For a session you weren’t watching, it’s also the only evidence you have.
 
@@ -350,7 +350,7 @@ To check the `deny` rules, ask Claude to open `.env` with the `Read` tool. Claud
 
 For an OS-level limit on filesystem or network access, turn on the [sandbox](sandboxing.md) with `/sandbox` in a session. It confines Claude’s shell commands on macOS, Linux, and WSL2 and [picks up your `Read` deny rules and `WebFetch(domain:...)` rules](sandboxing.md#permission-rules) too, so for anything security-related you want both. By default Claude can still ask to retry a blocked command outside the sandbox, and that request goes through the normal permission flow. [Strict sandbox mode](sandboxing.md#turn-off-the-retry-with-strict-sandbox-mode), in the `/sandbox` **Overrides** tab, turns that retry off.
 
-Auto mode is a classifier model judging each action rather than a hard rule. It’s good at that, but like any judgment call it can be wrong. You can also tune what it treats as risky, and your org can turn it off entirely, so your “never” rules belong in deny rules or hooks.
+Auto mode is a classifier model that judges actions. It’s good at that, but like any judgment call it can be wrong. You can also tune what it treats as risky, and your org can turn it off entirely, so your “never” rules belong in deny rules or hooks.
 
 ### [](#choose-who-a-rule-applies-to)Choose who a rule applies to
 
@@ -382,7 +382,7 @@ Both ends of the permission range have a cost:
 - **Manual mode**: you approve every edit and every command that isn’t read-only yourself. Safe, but after the tenth prompt you start approving without reading, and nothing moves while you’re away from the keyboard.
 - **`bypassPermissions`**: approves everything your deny and ask rules don’t cover, which only makes sense in a disposable container.
 
-[Auto mode](permission-modes.md#eliminate-prompts-with-auto-mode) sits between the two, and it’s what interactive terminal and VS Code sessions [start in](permission-modes.md#which-mode-a-session-starts-in). Claude works without stopping for routine approvals, and a separate classifier model checks actions in [a fixed order](permission-modes.md#how-the-classifier-evaluates-actions) before they run. It concentrates on [the things you’d want a person to stop](permission-modes.md#what-the-classifier-blocks-by-default):
+[Auto mode](permission-modes.md#eliminate-prompts-with-auto-mode) sits between the two, and it’s what interactive terminal and VS Code sessions [start in](permission-modes.md#which-mode-a-session-starts-in). Claude works without stopping for routine approvals, and a classifier model checks actions in [a fixed order](permission-modes.md#how-the-classifier-evaluates-actions) before they run. It concentrates on [the things you’d want a person to stop](permission-modes.md#what-the-classifier-blocks-by-default):
 
 - `curl | bash`
 - Production deploys and migrations
@@ -512,7 +512,7 @@ Once it’s going, Claude will carry a long task through on its own. The parts t
 
 - [`--bare`](headless.md#start-faster-with-bare-mode) skips your hooks, skills, MCP servers, and `CLAUDE.md` files from the repo and your home directory. Set `ANTHROPIC_API_KEY`, pass an [`apiKeyHelper`](settings-reference.md#apikeyhelper) in the `--settings` file, or use your cloud provider’s credentials, because bare mode doesn’t use your claude.ai login.
 - `--append-system-prompt`, `--mcp-config`, and `--settings` explicitly pass in what the run *does* need. Hooks you pass with `--settings` [don’t run under `--bare`](headless.md#start-faster-with-bare-mode), so don’t use `--bare` for a run that needs them.
-- `--allowedTools` pre-approves its tools, and [`--permission-mode dontAsk`](permission-modes.md#allow-only-pre-approved-tools-with-dontask-mode) refuses anything else that would have prompted.
+- `--allowedTools` pre-approves its tools, and [`--permission-mode dontAsk`](permission-modes.md#allow-only-pre-approved-tools-with-dontask-mode) refuses most other calls that would have prompted.
 - `--output-format json` gives you a single result object to parse, and `stream-json` with `--verbose` streams events as they happen.
 
 Put together, that looks like this:

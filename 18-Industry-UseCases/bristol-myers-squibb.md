@@ -2,13 +2,11 @@
 title: "Bristol Myers Squib Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/bristol-myers-squibb"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:26:46Z"
+fetched_at: "2026-12-09T06:24:05Z"
 tags: ["case-studies"]
 ---
 
 # Speeding up new medicine discovery
-
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 ### Results
 

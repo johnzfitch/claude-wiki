@@ -2,13 +2,11 @@
 title: "Schedule recurring tasks in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:33Z"
+fetched_at: "2026-12-09T06:23:40Z"
 tags: ["claude-ai"]
 ---
 
 # Schedule recurring tasks in Claude Cowork
-
-Updated today
 
 
 Scheduled tasks allow you to delegate work to Claude Cowork by creating tasks that run automatically on a recurring basis, or on demand. Instead of starting each task from scratch, you describe it once and Claude handles it on your schedule—delivering finished outputs like reports, briefings, and summaries every time.

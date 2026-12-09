@@ -2,7 +2,7 @@
 title: "Use Claude Code with your Team or Enterprise plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-08T06:26:24Z"
+fetched_at: "2026-12-09T06:23:27Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 

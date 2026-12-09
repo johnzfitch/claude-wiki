@@ -2,13 +2,13 @@
 title: "Find and join a Team or Enterprise organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13566435-find-and-join-a-team-or-enterprise-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-08T06:26:32Z"
+fetched_at: "2026-12-09T06:23:39Z"
 tags: ["enterprise"]
 ---
 
 # Find and join a Team or Enterprise organization
 
-November 7, 2026
+Updated today
 
 
 Organization discovery allows you to find and join your company's existing Team or Enterprise plan organization when you start the sign-up flow with a work email address. Instead of creating a separate personal account, you can request to join—or be added automatically—depending on your organization's configuration.
@@ -45,7 +45,7 @@ To enable discoverability:
 
 ### Configure allowed domains
 
-Admins can specify which email domains are allowed to discover and join the organization by clicking “+ Add domain” under **Domains** on the organization and access page. The organization owner’s domain will appear on the **Domains** list automatically, but admins can configure additional allowed domains by adding them here, verifying them, and toggling **Discoverable** on. Personal email domains (like Gmail) and .edu domains can't be added to the allowed list.
+Admins can specify which email domains are allowed to discover and join the organization by clicking “+ Add domain” under **Domains** on the organization and access page. The organization owner’s domain will appear on the **Domains** list automatically, but admins can configure additional allowed domains by adding them here, verifying them, and toggling **Discoverable** on. Personal email domains (like Gmail) and domains ending in .edu can't be made discoverable, but owners can still add them as allowed domains so people who use them can be invited by email. Learn more about **[adding allowed email domains](../21-Account-Support/account-management-faqs.md#h_b54c41c86c)**.
 
 ### Choose an approval mode
 

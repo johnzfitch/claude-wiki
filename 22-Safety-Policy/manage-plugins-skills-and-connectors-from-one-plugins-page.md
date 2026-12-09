@@ -2,11 +2,13 @@
 title: "Manage plugins, skills, and connectors from one Plugins page | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-08T06:26:32Z"
+fetched_at: "2026-12-09T06:23:31Z"
 tags: ["connectors", "plugins", "safety", "skills"]
 ---
 
 # Manage plugins, skills, and connectors from one Plugins page
+
+Updated today
 
 
 Plugins, skills, and connectors are coming together in one Plugins experience. This article explains what's changing, which accounts are affected, and what you need to do. Most organizations don't need to do anything.
@@ -87,4 +89,4 @@ To enable Plugins, you'll need to be an owner:
 
     - **Note:** This will be renamed to **Plugins** on November 30.
 
-**Important:** If your organization uses the HIPAA configuration, your BAA doesn't cover connectors, plugins, or skills, including after an owner turns them on. Keep protected health information (PHI) out of them.
+**Important:** If your organization uses the HIPAA configuration, your BAA doesn't cover connectors or plugins, including after an owner turns them on. Keep protected health information (PHI) out of them. Your BAA covers the storage of skill files (description and content), but not actions driven by skills. Don't include PHI in skill names.

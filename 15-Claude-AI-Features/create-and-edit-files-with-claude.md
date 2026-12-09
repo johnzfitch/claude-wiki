@@ -2,7 +2,7 @@
 title: "Create and edit files with Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:05Z"
+fetched_at: "2026-12-09T06:23:29Z"
 tags: ["claude-ai", "enterprise", "security"]
 ---
 

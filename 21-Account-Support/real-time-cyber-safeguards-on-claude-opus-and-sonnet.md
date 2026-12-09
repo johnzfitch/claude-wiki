@@ -2,11 +2,13 @@
 title: "Cyber Verification Program | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet"
 category: "21-Account-Support"
-fetched_at: "2026-12-08T06:26:36Z"
+fetched_at: "2026-12-09T06:23:44Z"
 tags: ["account"]
 ---
 
 # Cyber Verification Program
+
+Updated today
 
 
 This article explains what the Cyber Verification Program (CVP) is, who can join, how to apply, and how to turn on access after you're approved.
@@ -250,7 +252,7 @@ We may review, narrow, or withdraw program access at any time in our sole discre
 
 To turn on access to CVP in Claude Console:
 
-1.  **[Sign in to the Console](../04-API-Reference/Other/platform-claude-com-playground.md)** as an organization admin. You'll have the option to either create a new **[workspace](../04-API-Reference/Other/settings-capabilities.md)** or assign CVP access to one you already have. **Note:** You can't assign it to the default workspace.
+1.  **[Sign in to the Console](../04-API-Reference/Other/platform-claude-com-playground.md)** as an organization admin. You'll have the option to either create a new **[workspace](../04-API-Reference/Other/settings-users.md)** or assign CVP access to one you already have. **Note:** You can't assign it to the default workspace.
 
 2.  Add only users that should get access to the advanced cyber capabilities to the workspace. For Red Team Access and Specialized Access, the Console shows how many seats you're using. Every organization admin counts as a seat. If you go over your tier’s limit, every workspace loses CVP access until you’re back within it.
 
@@ -270,13 +272,15 @@ To turn on access to CVP in Claude Enterprise:
 
 1.  Sign in as an Owner or Primary Owner.
 
-2.  Go to **Organization settings \> Roles** and add or edit a custom role.
+2.  Go to **[Organization settings \> Programs](https://claude.ai/admin-settings/programs)** and select "Give access" next to your tier.
 
-3.  Select the **Details** tab, then choose the groups that need access.
+3.  Pick a role, or type a name for a new one. Then add the groups that need access.
 
-4.  Select the **Models** tab, then choose the grant under **Grants** and save.
+4.  Check the total, then select "Give access." For Red Team Access and Specialized Access, going over the cap turns the access off for everyone until you're back within it.
 
-5.  Confirm that your approved users have the **Custom** role type. Built-in roles aren’t covered.
+5.  If you see **Choose who changes to Custom**, select the people who should get access. Only people with the role type "Custom" get it, and on "Custom" they have only what their custom roles give them.
+
+6.  Check that your tier's status is "Active." Select its name to see who has access.
 
 For details, see **[assign a program to a custom role](https://support.claude.com/en/articles/17118092).**
 
@@ -358,7 +362,7 @@ Yes. Link the new account to the same Anthropic organization in the Verification
 
 ### Does CVP change safeguards outside of cybersecurity?
 
-No. CVP adjusts only our cyber safeguards. Our safeguards from other domains like research biology still apply in every tier. Our **[Usage Policy](https://www.anthropic.com/legal/aup)** still applies in full.
+No. CVP adjusts only our cyber safeguards. Our safeguards from other domains like research biology and cryptanalysis still apply in every tier. Our **[Usage Policy](https://www.anthropic.com/legal/aup)** still applies in full.
 
 ### Can I change or cancel my application after I submit it?
 

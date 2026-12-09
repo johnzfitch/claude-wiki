@@ -581,9 +581,9 @@ When this runs, the assistant’s response prints to stdout, followed by a final
 
 | Source | What it loads | Location |
 |:---|:---|:---|
-| `"project"` | Project `settings.json` and hooks; project CLAUDE.md and `.claude/rules/*.md`; project skills, commands, and subagents | `<cwd>/.claude/` for `settings.json` and hooks; `<cwd>` and every parent directory for CLAUDE.md and rules; `<cwd>` and every parent directory up to the repository root for skills, commands, and subagents, plus the `.claude/skills/`, `.claude/commands/`, and `.claude/agents/` folders of each directory you pass through the `additionalDirectories` or `add_dirs` option, which the SDK passes to Claude Code as [`--add-dir`](../02-Claude-Code-CLI/permissions.md#additional-directories-grant-file-access-not-configuration) |
+| `"project"` | Project `settings.json` and hooks; project CLAUDE.md and `.claude/rules/*.md`; project skills, commands, and subagents | `<cwd>/.claude/` for `settings.json` and hooks. `<cwd>` and its [parent directories](../02-Claude-Code-CLI/memory.md#how-claude-md-files-load) for CLAUDE.md and rules. `<cwd>` and every parent directory up to the repository root for skills, commands, and subagents. Also the `.claude/skills/`, `.claude/commands/`, and `.claude/agents/` folders of each directory you pass through the `additionalDirectories` or `add_dirs` option, which the SDK passes to Claude Code as [`--add-dir`](../02-Claude-Code-CLI/permissions.md#additional-directories-grant-file-access-not-configuration) |
 | `"user"` | User `settings.json`; user CLAUDE.md and `~/.claude/rules/*.md`; user skills, commands, and subagents | `~/.claude/` for `settings.json`, CLAUDE.md, and rules; `~/.claude/skills/`, `~/.claude/commands/`, and `~/.claude/agents/` for skills, commands, and subagents |
-| `"local"` | CLAUDE.local.md, `.claude/settings.local.json` | `<cwd>/.claude/` for `settings.local.json`, which [can also load from the repository’s root](../02-Claude-Code-CLI/settings.md#where-claude-code-keeps-the-local-file-in-a-git-repository) when `<cwd>` is inside a git repository; `<cwd>` and every parent directory for CLAUDE.local.md |
+| `"local"` | CLAUDE.local.md, `.claude/settings.local.json` | `<cwd>/.claude/` for `settings.local.json`, which [can also load from the repository’s root](../02-Claude-Code-CLI/settings.md#where-claude-code-keeps-the-local-file-in-a-git-repository) when `<cwd>` is inside a git repository; `<cwd>` and its parent directories for CLAUDE.local.md |
 
 Omitting `settingSources` is equivalent to `["user", "project", "local"]`. The `cwd` option determines where the SDK looks for project-level inputs. Project `settings.json` loads from `<cwd>/.claude/` with no parent-directory fallback.
 
@@ -610,10 +610,10 @@ Do not rely on default `query()` options for multi-tenant isolation. Because the
 | Level | Location | When loaded |
 |:---|:---|:---|
 | Project (root) | `<cwd>/CLAUDE.md` or `<cwd>/.claude/CLAUDE.md` | `settingSources` includes `"project"` |
-| Project rules | `<cwd>/.claude/rules/*.md` and `.claude/rules/*.md` in every parent directory | `settingSources` includes `"project"` |
+| Project rules | `<cwd>/.claude/rules/*.md` and `.claude/rules/*.md` in parent directories | `settingSources` includes `"project"` |
 | Project (parent dirs) | `CLAUDE.md` files in directories above `cwd` | `settingSources` includes `"project"`, loaded at session start |
 | Project (child dirs) | `CLAUDE.md` files in subdirectories of `cwd` | `settingSources` includes `"project"`, loaded [on demand](../02-Claude-Code-CLI/memory.md#how-claude-md-files-load) |
-| Local | `<cwd>/CLAUDE.local.md` and `CLAUDE.local.md` in every parent directory | `settingSources` includes `"local"` |
+| Local | `<cwd>/CLAUDE.local.md` and `CLAUDE.local.md` in parent directories | `settingSources` includes `"local"` |
 | User | `~/.claude/CLAUDE.md` | `settingSources` includes `"user"` |
 | User rules | `~/.claude/rules/*.md` | `settingSources` includes `"user"` |
 
@@ -4688,7 +4688,7 @@ This page covers MCP configuration for the Agent SDK. To add MCP servers to the 
 
 ## [](#quickstart)Quickstart
 
-This example connects to the [Claude Code documentation](../02-Claude-Code-CLI/code-home.md) MCP server using [HTTP transport](#http%2Fsse-servers) and uses [`allowedTools`](#allow-mcp-tools) with a wildcard to permit all tools from the server.
+This example connects to the [Claude Code documentation](../01-Getting-Started/overview.md) MCP server using [HTTP transport](#http%2Fsse-servers) and uses [`allowedTools`](#allow-mcp-tools) with a wildcard to permit all tools from the server.
 
 TypeScript
 
@@ -6732,7 +6732,7 @@ The Agent SDK, the CLI, the Client SDK, and Managed Agents differ in who runs th
 | You want to | Use | What you get |
 |----|----|----|
 | Embed Claude Code’s agent in your own Python or TypeScript application, in a process you operate | **Agent SDK** | A library that runs the Claude Code binary, with Claude Code’s [capabilities](#capabilities), such as built-in tools, permissions, sessions, and hooks. |
-| Do interactive development or run one-off tasks from a terminal | [**Claude Code CLI**](../02-Claude-Code-CLI/code-home.md) | The terminal interface, built for daily interactive use. |
+| Do interactive development or run one-off tasks from a terminal | [**Claude Code CLI**](../01-Getting-Started/overview.md) | The terminal interface, built for daily interactive use. |
 | Call the Claude API directly from your own code | [**Client SDK**](../04-API-Reference/Other/cli-sdks-libraries-overview.md) | Direct access to the Claude API from any of the client SDK languages. You write the tool loop yourself, or let the client SDK’s beta [tool runner](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-tool-runner.md) drive it. |
 | Have Anthropic host the agent, configured through the Claude API | [**Managed Agents**](../04-API-Reference/Other/managed-agents-overview.md) | A hosted agent harness that runs the agent loop, with sessions in an Anthropic-managed cloud sandbox or a [self-hosted sandbox](../04-API-Reference/Other/managed-agents-self-hosted-sandboxes.md) on your own infrastructure. Use it from the [SDK for your language](../04-API-Reference/Other/managed-agents-quickstart.md#install-the-sdk), the `ant` CLI, or the REST API. |
 
@@ -18088,6 +18088,7 @@ Configuration object for the `query()` function.
 | `agentProgressSummaries` | `boolean` | `false` | When `true`, generate one-line progress summaries for subagents and forward them on [`task_progress`](#sdktaskprogressmessage) events via the `summary` field. Applies to foreground and background subagents |
 | `allowDangerouslySkipPermissions` | `boolean` | `false` | Required to switch a session that started in another permission mode to `bypassPermissions` mode through `setPermissionMode()`. See [plan mode](agent-sdk-permissions.md#plan-mode-plan) for how it interacts with `permissionMode: 'plan'` |
 | `allowedTools` | `string[]` | `[]` | Tools to auto-approve without prompting, apart from reads from [network paths](../02-Claude-Code-CLI/permissions.md#network-paths). This does not restrict Claude to only these tools. If you name one of the [task-tracking tools](agent-sdk-todo-tracking.md#model-availability) here, Claude Code also opts the session in. Other unlisted tools fall through to `permissionMode` and `canUseTool`. Use `disallowedTools` to block tools. See [Permissions](agent-sdk-permissions.md#allow-and-deny-rules) |
+| `askWhenAutoModeCannotCheck` | `boolean` | `false` | When [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode)’s safety check doesn’t run for the session, send tool calls to your `canUseTool` callback instead of denying them. Set this option only when a person answers the callback, because an allowed call runs unchecked. The tool calls stay denied if you or your administrator added [auto mode block rules](../02-Claude-Code-CLI/auto-mode-config.md#override-the-block-and-allow-rules). Requires Agent SDK v0.3.339 or later |
 | `betas` | [`SdkBeta`](#sdkbeta)`[]` | `[]` | Enable beta features |
 | `canUseTool` | [`CanUseTool`](#canusetool) | `undefined` | Custom permission function, invoked only when the [permission flow](agent-sdk-permissions.md#how-permissions-are-evaluated) falls through to a prompt. Not invoked for calls auto-approved by `allowedTools`, allow rules, or `permissionMode`. An allow rule doesn’t pre-approve the [actions no mode auto-approves](../02-Claude-Code-CLI/permission-modes.md#actions-no-mode-auto-approves). See [`CanUseTool`](#canusetool) for details |
 | `continue` | `boolean` | `false` | Continue the most recent conversation |
@@ -18874,6 +18875,7 @@ type CanUseTool = (
     mcpServer?: { name: string; source: string };
     decisionReason?: string;
     defaultToNo?: boolean;
+    autoModeUnchecked?: true;
     suppressAlwaysAllowRule?: boolean;
     toolUseID: string;
     agentID?: string;
@@ -18890,6 +18892,7 @@ type CanUseTool = (
 | `mcpServer` | `{ name: string; source: string }` | For an `mcp__*` tool, the MCP server that serves it and where that server’s definition came from, with the fields of [`McpServerProvenance`](#mcpserverprovenance). Absent for other tools. Requires Agent SDK v0.3.274 or later |
 | `decisionReason` | `string` | Explains why this permission request was triggered |
 | `defaultToNo` | `boolean` | When `true`, a single stray keystroke must not approve this request: open your prompt on its decline option, don’t pre-select approve, and offer no one-key approve shortcut. Requires Agent SDK v0.3.268 or later |
+| `autoModeUnchecked` | `true` | Present when Claude Code asks your app in place of auto mode’s safety check. Show the request to a person. See [`askWhenAutoModeCannotCheck`](#options). Requires Agent SDK v0.3.339 or later |
 | `suppressAlwaysAllowRule` | `boolean` | When `true`, don’t offer a persistent always-allow choice for this request. Requires Agent SDK v0.3.268 or later |
 | `toolUseID` | `string` | Unique identifier for this specific tool call within the assistant message |
 | `agentID` | `string` | If running within a sub-agent, the sub-agent’s ID |
@@ -18908,16 +18911,24 @@ type PermissionResult =
       updatedInput?: Record<string, unknown>;
       updatedPermissions?: PermissionUpdate[];
       toolUseID?: string;
+      decisionClassification?: PermissionDecisionClassification;
     }
   | {
       behavior: "deny";
       message: string;
       interrupt?: boolean;
       toolUseID?: string;
+      decisionClassification?: PermissionDecisionClassification;
     };
+
+type PermissionDecisionClassification =
+  | "user_temporary"
+  | "user_permanent"
+  | "user_reject"
+  | "config";
 ```
 
-If you return `allow` with more than 4,096 items in `updatedPermissions`, Claude Code treats the result as invalid and denies the tool call. Each update counts as one item, and so does each entry in its `rules` or `directories` list. The denial message ends with `updatedPermissions may hold at most 4096 updates, rules and directories in all.` To have the call allowed, return 4,096 items or fewer.
+To choose the `source` value that the [`tool_decision` event](../13-Enterprise-Admin/monitoring-usage.md#tool-decision-event) reports for the result you return, set the `decisionClassification` field. When your app decides without prompting the user, set the field to `"config"`. The `"config"` value requires Agent SDK v0.3.336 or later. If you return `allow` with more than 4,096 items in `updatedPermissions`, Claude Code treats the result as invalid and denies the tool call. Each update counts as one item, and so does each entry in its `rules` or `directories` list. The denial message ends with `updatedPermissions may hold at most 4096 updates, rules and directories in all.` To have the call allowed, return 4,096 items or fewer.
 
 ### [](#toolconfig)`ToolConfig`
 
@@ -21540,6 +21551,7 @@ type AgentOutput =
         } | null;
         fallback_credit?: unknown;
       };
+      toolsUsed?: string[];
       toolStats?: {
         readCount: number;
         searchCount: number;
@@ -22314,6 +22326,7 @@ type ArtifactOutput =
         title: string;
         url: string;
         updatedAt?: string;
+        lastViewedAt?: string;
         rel?: "mine" | "shared";
       }>;
       truncated?: boolean;
@@ -23137,10 +23150,13 @@ type SDKTaskStartedMessage = {
   run_id?: string;
   tool_use_id?: string;
   description: string;
+  subagent_type?: string;
   task_type?: string;
   is_backgrounded?: boolean;
   spawn_depth?: number;
   parent_task_id?: string;
+  workflow_name?: string;
+  prompt?: string;
   ambient?: boolean;
   uuid: UUID;
   session_id: string;
@@ -23161,7 +23177,7 @@ For example, these three messages, trimmed to their identifying fields, come fro
 {"subtype": "task_started", "task_id": "a5c2e8f41b09d7a36", "run_id": "0mubc18m1-b7719e05"}
 ```
 
-`ambient` is `true` for tasks that aren’t part of the session’s work, such as tasks Claude Code runs for its own operation. Live-update watchers are also ambient, including watchers the user asked for. Exclude ambient tasks from activity indicators. The field requires Agent SDK v0.3.247 or later. `ambient` also appears on [`SDKTaskNotificationMessage`](#sdktasknotificationmessage) and on [`SDKBackgroundTasksChangedMessage`](#sdkbackgroundtaskschangedmessage) entries. `is_backgrounded` and `spawn_depth` describe how Claude Code started the task. Both fields require Agent SDK v0.3.238 or later.
+`ambient` is `true` for tasks that aren’t part of the session’s work, such as tasks Claude Code runs for its own operation. Live-update watchers are also ambient, including watchers the user asked for. Exclude ambient tasks from activity indicators. The field requires Agent SDK v0.3.247 or later. `is_backgrounded` and `spawn_depth` describe how Claude Code started the task. Both fields require Agent SDK v0.3.238 or later.
 
 - `is_backgrounded`: Claude Code sets it on `"local_agent"` and `"local_bash"` tasks. `true` means the task runs in the background. `false` means the task runs in the foreground, and the tool call that started it stays blocked until the task finishes or moves to the background.
 - `spawn_depth`: Claude Code sets it on `"local_agent"` tasks only. A subagent that the main thread spawned has depth `1`. A subagent that a depth `1` subagent spawned has depth `2`, and so on.
@@ -23224,7 +23240,7 @@ type SDKTaskUpdatedMessage = {
 
 ### [](#sdkbackgroundtaskschangedmessage)`SDKBackgroundTasksChangedMessage`
 
-Emitted whenever the set of live background tasks changes: a task starts, completes, or is killed; a foreground agent is backgrounded; or a task’s `description`, `ambient`, or `parent_task_id` field changes. For the `run_id` and `parent_task_id` fields on each entry, see [`SDKTaskStartedMessage`](#sdktaskstartedmessage), which defines them and their version requirements. The `tasks` array is the full live set. Replace any cached set with each payload instead of pairing `task_started` and `task_notification` events, so the next membership change corrects any event you missed. When a task ends, its [`task_updated`](#sdktaskupdatedmessage) and [`task_notification`](#sdktasknotificationmessage) arrive before the `background_tasks_changed` that drops it from the list. Ordering relative to the per-task events is otherwise unspecified. Nothing is emitted at startup. Reset to an empty set whenever the session’s CLI process starts or restarts and let the next membership change repopulate it. When you send a repeated `initialize` control request to a running session, such as with [`reinitialize()`](#query-object) after a transport gap, Claude Code follows the response with a snapshot of the current live set, even when it is empty. A reconnecting host therefore learns what is running without waiting for the next membership change. Before Agent SDK v0.3.239, Claude Code sent no snapshot after a repeated `initialize`. Requires Claude Code v2.1.203 or later.
+Emitted whenever the set of live background tasks changes: a task starts, completes, or is killed; a foreground agent is backgrounded; or a task’s `description`, `ambient`, or `parent_task_id` field changes. For the `run_id`, `ambient`, and `parent_task_id` fields on each entry, see [`SDKTaskStartedMessage`](#sdktaskstartedmessage), which defines them and their version requirements. The `tasks` array is the full live set. Replace any cached set with each payload instead of pairing `task_started` and `task_notification` events, so the next membership change corrects any event you missed. When a task ends, its [`task_updated`](#sdktaskupdatedmessage) and [`task_notification`](#sdktasknotificationmessage) arrive before the `background_tasks_changed` that drops it from the list. Ordering relative to the per-task events is otherwise unspecified. Nothing is emitted at startup. Reset to an empty set whenever the session’s CLI process starts or restarts and let the next membership change repopulate it. When you send a repeated `initialize` control request to a running session, such as with [`reinitialize()`](#query-object) after a transport gap, Claude Code follows the response with a snapshot of the current live set, even when it is empty. A reconnecting host therefore learns what is running without waiting for the next membership change. Before Agent SDK v0.3.239, Claude Code sent no snapshot after a repeated `initialize`. Requires Claude Code v2.1.203 or later.
 
 ```python
 type SDKBackgroundTasksChangedMessage = {

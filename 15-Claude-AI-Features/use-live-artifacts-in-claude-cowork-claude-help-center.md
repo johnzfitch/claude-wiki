@@ -2,13 +2,11 @@
 title: "Use live artifacts in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14729249"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:36Z"
+fetched_at: "2026-12-09T06:23:44Z"
 tags: ["claude-ai"]
 ---
 
 # Use live artifacts in Claude Cowork
-
-Updated today
 
 
 Live artifacts are artifacts made in Claude Cowork before August 19, 2026. They stay in your **Artifacts** view and keep working, and you can still open and share them, but you can't edit them in place. This article explains what you can do with a live artifact and how to republish one so you can keep editing it.

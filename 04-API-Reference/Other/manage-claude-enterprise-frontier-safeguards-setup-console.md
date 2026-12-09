@@ -147,7 +147,7 @@ Decide who on your team reviews Safety Cases. To learn how Safety Cases reach yo
 
     If your organization has a Legacy Zero Data Retention (ZDR) arrangement, you will need to create a new workspace to use EFS. The Claude Console marks the **Enterprise Frontier Safeguards** card **Ineligible** for an existing workspace on **Legacy ZDR**. To use EFS, select the card as you create a new workspace. Keep your traffic on the old workspace until you finish [Check your setup](#check-your-setup).
 
-    To select the card as you create a workspace, first read the rest of this part. Then, create the workspace on the [Workspaces](settings-capabilities.md) page and select **Enterprise Frontier Safeguards**, your storage, and your key if you use one. Then, go to [Check your setup](#check-your-setup).
+    To select the card as you create a workspace, first read the rest of this part. Then, create the workspace on the [Workspaces](settings-users.md) page and select **Enterprise Frontier Safeguards**, your storage, and your key if you use one. Then, go to [Check your setup](#check-your-setup).
 
     If you can’t select your bucket as you create the workspace, check that it passed **Test setup**. If that doesn’t help, or the Claude Console doesn’t finish creating the workspace, contact your Anthropic account team.
 

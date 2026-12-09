@@ -1089,7 +1089,7 @@ If you see `That doesn't look like the full code`, copy the whole login code fro
 If you see `API Error: 403 Request not allowed` after logging in:
 
 - **Claude Pro/Max/Ultra users**: verify your subscription is active at [claude.ai/settings](https://claude.ai/settings)
-- **Anthropic Console users**: confirm your account has the “Claude Code” or “Developer” role. Admins assign this on the Console’s Members page at [platform.claude.com/settings/members](../04-API-Reference/Other/settings-capabilities.md).
+- **Anthropic Console users**: confirm your account has the “Claude Code” or “Developer” role. Admins assign this on the Console’s Members page at [platform.claude.com/settings/members](../04-API-Reference/Other/settings-users.md).
 - **Behind a proxy**: corporate proxies can interfere with API requests. See [network configuration](../13-Enterprise-Admin/network-config.md) for proxy setup.
 
 ### [](#claude-code-access-has-not-been-granted-for-this-account)Claude Code access has not been granted for this account

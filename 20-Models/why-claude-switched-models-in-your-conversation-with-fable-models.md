@@ -2,11 +2,13 @@
 title: "Why Claude switched models in your conversation with Fable models | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15363606-why-claude-switched-models-in-your-conversation-with-fable-models"
 category: "20-Models"
-fetched_at: "2026-12-08T06:26:37Z"
+fetched_at: "2026-12-09T06:23:45Z"
 tags: ["billing", "models"]
 ---
 
 # Why Claude switched models in your conversation with Fable models
+
+Updated today
 
 
 This article explains why a request might be blocked on Claude Fable models, what happens when your conversation switches to a different Claude model, which blocks don’t switch models, and how to manage automatic switching.
@@ -30,6 +32,8 @@ We're working on making these safeguards more precise to help block only genuine
 - A large fraction of queries we consider dual-use in biology, such as virology, toxicology, drug design, and molecular design—so Fable models are not recommended for professional biology research and drug development at this time. (**[Classifier updated](../19-Reference/improving-fable-5-s-biology-safeguards.md)**: August 6, 2026 on Claude, Claude apps, and Claude Platform, with Amazon Bedrock, Claude Platform on AWS, Google Cloud Vertex AI, and Microsoft Foundry to follow.)
 
 - A narrow set of frontier LLM development tasks, such as distributed training infrastructure, ML accelerator design, and kernel development for certain non-standard chips.
+
+- Research aimed at finding new and improved ways to break widely used cryptography in real-world systems, such as attacks on today's standard algorithms, their post-quantum replacements, or secure communication protocols. The safeguards may sometimes block legitimate work, especially in mathematical domains of computational complexity theory, number theory, or other areas that sometimes intersect with cryptography, as well as the design of new cryptography (Fable 5.2 only).
 
 These blocking safeguards are intentionally broad, and we work to continuously improve the safeguards to reduce their user-experience impact. When requests are blocked, they may fall back to a non-Mythos model, currently Opus 5 for biology, chemistry, and life sciences requests, and for frontier LLM development requests, and Opus 4.8 for offensive cybersecurity technique requests.
 

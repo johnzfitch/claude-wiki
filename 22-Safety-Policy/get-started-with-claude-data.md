@@ -2,13 +2,11 @@
 title: "Get started with Claude Data | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17454700-get-started-with-claude-data"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-08T06:26:30Z"
+fetched_at: "2026-12-09T06:23:43Z"
 tags: ["safety"]
 ---
 
 # Get started with Claude Data
-
-Updated today
 
 
 Claude Data turns questions about your company’s data into dashboards, data stories, narrated short videos, and letters. Connect a data warehouse or another app, ask a question in plain language, and Claude writes the queries and builds the result.

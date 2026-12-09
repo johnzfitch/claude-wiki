@@ -2,7 +2,8 @@
 title: "Claude for Government | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/government"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:25:24Z"
+fetched_at: "2026-12-09T06:22:45Z"
+last_modified: "Wed, 09 Dec 2026 06:13:23 GMT"
 tags: ["authorization", "case-studies", "security"]
 ---
 
@@ -90,8 +91,8 @@ Using the attached district health reports and school enrollment data, identify 
 
 Attachments
 
-- District_Health_Facilities_Q2_20264.2 MBXLSX
-- School_Enrollment_202623.6 MBCSV
+- District_Health_Facilities_Q2_2026 4.2 MB XLSX
+- School_Enrollment_2026 23.6 MB CSV
 
 ### Turn department data into national programs
 

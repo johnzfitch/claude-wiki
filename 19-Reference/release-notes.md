@@ -2,8 +2,9 @@
 title: "Changelog | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 category: "19-Reference"
-fetched_at: "2026-12-08T06:26:06Z"
-tags: ["agents", "bedrock", "enterprise", "git", "github", "hooks", "mcp", "mobile"]
+fetched_at: "2026-12-09T06:23:29Z"
+last_modified: "Wed, 09 Dec 2026 06:21:11 GMT"
+tags: ["agents", "bedrock", "enterprise", "git", "github", "hooks", "mobile", "news-research"]
 ---
 
 # Changelog
@@ -139,7 +140,49 @@ Team
 Get updates by RSS
 
 
+Dec 8, 2026
+
+Dec 8, 2026
+
+## [Claude Tag in Slack is now generally available](https://support.claude.com/changelog/claude-tag-in-slack-is-generally-available)
+
+Claude Tag in Slack is now generally available on Team and Enterprise plans, so people can tag Claude in a channel it's been added to and hand it work.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Claude](https://support.claude.com/changelog?product=claude)[Claude Tag](https://support.claude.com/changelog?product=claude-tag)
+
++3
+
+Dec 8, 2026
+
+## [Intuit QuickBooks in Claude is now available](https://support.claude.com/changelog/intuit-quickbooks-in-claude)
+
+You can now add Intuit QuickBooks in Claude, a plugin for categorizing transactions, reconciling accounts, and managing bills in QuickBooks.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
+Dec 8, 2026
+
+## [Updates to our Usage Policy and cyber safeguards for cryptanalysis](https://support.claude.com/changelog/cyber-safeguards-cryptanalysis)
+
+We're expanding our cyber safeguards and updating our Usage Policy to prevent new or improved ways to break widely used cryptography.
+
+[Safeguards](https://support.claude.com/changelog?feature=safeguards)[Claude](https://support.claude.com/changelog?product=claude)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)
+
++4
+
 Dec 7, 2026
+
+Dec 7, 2026
+
+## [The Plugins page is now available on Enterprise plans](https://support.claude.com/changelog/plugins-page-on-enterprise-plans)
+
+Enterprise plans now get one Plugins page for everything you add to Claude, with your own plugins listed first.
+
+[Plugins](https://support.claude.com/changelog?feature=plugins)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)
+
++1
 
 Dec 7, 2026
 
@@ -206,6 +249,16 @@ Access to Claude Science (beta) is rolling out inside Claude, on the web and in 
 [Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)[Claude Science](https://support.claude.com/changelog?product=claude-science)
 
 +4
+
+Dec 2, 2026
+
+## [Claude via AWS AI Factories is now available](https://support.claude.com/changelog/claude-via-aws-ai-factories)
+
+Enterprises in approved geographies can now run Claude in their own data center, so inputs and outputs stay on premises.
+
+[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Engineering](https://support.claude.com/changelog?department=engineering)
+
++1
 
 Dec 1, 2026
 
@@ -302,53 +355,5 @@ Claude Sonnet 4.6 leaves the model selector on Free, Pro, Max, and Ultra plans o
 [Deprecated](https://support.claude.com/changelog?stage=deprecated)[Claude](https://support.claude.com/changelog?product=claude)[Claude Sonnet](https://support.claude.com/changelog?model=sonnet)
 
 +1
-
-Nov 24, 2026
-
-## [Install Claude artifacts as apps](https://support.claude.com/changelog/install-claude-artifacts-as-apps)
-
-Install a Claude artifact as a desktop app on Mac or Windows, with its own icon and window, now in beta.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)
-
-+4
-
-Nov 24, 2026
-
-## [Quiz, translation, and link cards on mobile](https://support.claude.com/changelog/cards-come-to-iphone-and-android)
-
-The Claude apps for iPhone and Android can now answer with quiz, translation, and link cards, like those on claude.ai.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Claude](https://support.claude.com/changelog?product=claude)[Mobile](https://support.claude.com/changelog?surface=mobile)
-
-Nov 24, 2026
-
-## [MCP servers now deliver skills](https://support.claude.com/changelog/mcp-servers-now-deliver-skills)
-
-In beta, an MCP server can now bring its own skills. For Team and Enterprise members who sign in with /login, Skills over MCP is off until an admin turns it on.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
-
-+2
-
-Nov 24, 2026
-
-## [MCP tools start background tasks](https://support.claude.com/changelog/background-mcp-tasks-come-to-claude-code-on-the-web)
-
-With a connector that supports tasks, an MCP tool call can now start a background task in new chats in the unified Claude experience and in Claude Code on the web, and Claude picks up the result when it's ready.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
-
-+5
-
-Nov 24, 2026
-
-## [MCP elicitation is now generally available](https://support.claude.com/changelog/mcp-elicitation)
-
-MCP servers can pause a call to ask you for input with a form or a link, now generally available on Pro, Max, and Ultra plans.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
-
-+5
 
 [View more](https://support.claude.com/changelog?page=2)

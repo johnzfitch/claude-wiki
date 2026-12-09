@@ -772,16 +772,16 @@ Access Claude directly in Slack so you can get help in channels and threads, or 
 
 - 
 
-  Category[Product updates](https://www.claude.com/resources/product-updates)
+  Category [Product updates](https://www.claude.com/resources/product-updates)
 - 
 
-  ProductClaude Enterprise
+  Product Claude Enterprise
 - 
 
-  DateOctober 1, 2025
+  Date October 1, 2025
 - 
 
-  Reading time5 min
+  Reading time 5 min
 - 
 
 
@@ -842,38 +842,38 @@ Get started with Claude and Slack.
 Explore more product news and best practices for teams building with Claude.
 
 
-ArticleDec 2, 2026
+Article Dec 8, 2026
+
+### Claude Tag is now generally available in Slack
+
+Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
+
+Claude Tag
+
+
+Article Dec 8, 2026
+
+### Workload Authorization Grant: an open standard for secure agent access
+
+Claude Managed Agents Claude Tag
+
+
+Article Dec 8, 2026
+
+### Bringing QuickBooks Financial Platform into Claude
+
+Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.
+
+Claude
+
+
+Article Dec 2, 2026
 
 ### Claude Managed Agents for Amazon Bedrock is now available in public preview
 
 Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
 
 Claude Managed Agents
-
-
-ArticleDec 2, 2026
-
-### Run Claude on premises via AWS AI Factories
-
-Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
-
-Claude Platform
-
-
-ArticleNov 30, 2026
-
-### Claude projects are now in beta on Team and Enterprise plans
-
-Start one conversation, and Claude runs the work in parallel threads.
-
-
-ArticleNov 30, 2026
-
-### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
-
-Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
-
-Claude Platform
 
 ---
 
@@ -1479,6 +1479,8 @@ Path: 14-Connectors/get-started-with-claude-compliance-api-integrations.md
 
 # Get started with Claude Compliance API integrations
 
+Updated today
+
 
 Security and compliance platforms have built integrations on top of the Claude Compliance API, so your team can monitor Claude activity within the tools you already use. Integrations are available from security and compliance providers across the categories enterprises rely on, spanning DLP, SASE, data security, SIEM and security operations, identity, eDiscovery, AI security posture management, and AI observability and telemetry infrastructure.
 
@@ -1516,13 +1518,15 @@ For Claude Enterprise customers, using an integration is straightforward:
 
 Claude activity will flow into the same dashboards and workflows your team uses for every other application.
 
-**Important**: For Claude Enterprise organizations, only your organization's Primary Owner can enable the Compliance API, from **[Organization settings \> API](https://claude.ai/admin-settings/api-access)**. You can create a key on the same page by clicking "+Create key" under **Keys**: the Primary Owner can create a key covering every linked organization, and Owners can create keys limited to their own organization. Owners see this page but not the **Compliance API** toggle—only the Primary Owner can turn the API on or off. Admins don't see the page at all. If your organization is linked to a parent organization, the parent organization's Primary Owner enables it and the setting applies to every linked organization.
+**Important**: For Claude Enterprise organizations, only your organization's Primary Owner can enable the Compliance API, from **[Organization settings \> API](https://claude.ai/admin-settings/api-access)**. You can create a key on the same page by clicking "+Create key" under **Keys**. Owners can create keys limited to their own organization. If your parent organization is enrolled in Centralized Management, a parent Owner creates keys that cover every linked organization at **admin.claude.com \> API keys**. Owners see this page but not the **Compliance API** toggle—only the Primary Owner can turn the API on or off. Admins don't see the page at all. If your organization is linked to a parent organization, the parent organization's Primary Owner enables it and the setting applies to every linked organization. If your parent organization is enrolled in Centralized Management, a parent Owner turns it on at **admin.claude.com \> API keys**.
 
 For Claude Platform, contact your Anthropic sales team. Review **[Compliance API documentation](../04-API-Reference/Other/manage-claude-compliance-api.md)** on Claude API Docs.
 
 ## Available integrations
 
 - **Above Security:** Above Security brings enterprise Claude activity - claude.ai chats and Claude Code, Cowork, and remote Cowork sessions - into its AI-powered insider risk platform via the Claude Compliance API. Read-only and privacy-preserving, it gives security teams evidence-grounded, automated investigations of how people use Claude across the organization. To set up this integration, see the **[Above Security setup guide](https://www.above.security/integrations)**.
+
+- **Adaptive Security:** Adaptive Security uses the Compliance API to show security teams how employees use Claude Enterprise alongside other AI tools, helping them catch sensitive data exposure and govern AI adoption. Learn more about **[Adaptive Security's integration with the Claude Compliance API](https://www.adaptivesecurity.com/integrations/claude)**.
 
 - **Air:** Air utilizes the Claude Compliance API as a core part of its agentic security platform, giving security teams unified posture management, real-time runtime protection, and supply-chain governance across all of their endpoint, cloud, and SaaS agents from a single control plane. To set up this integration, see the **[Air setup guide](https://www.air.security/claude-air-integration)**.
 
@@ -1564,13 +1568,19 @@ For Claude Platform, contact your Anthropic sales team. Review **[Compliance API
 
 - **Check Point:** Check Point's Workforce AI Security integration with the Claude Compliance API gives enterprises audit-grade visibility into Claude usage across surfaces and organization-level MCP servers—per-user and per-surface usage analytics plus content-level exposure analysis across chats and uploaded files, flagging PII, credentials, and regulated data for existing security workflows. To set up this integration, see the **[Check Point setup guide](https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Workforce-AI-Security-Admin-Guide/Topics-Workforce-AI-Security-AG/Integrations.htm?tocpath=Integrations%7C_____0)**.
 
+- **ClearVector:** ClearVector uses the Compliance API to bring Claude activity metadata into its identity security platform, helping security teams spot compromised accounts, rogue API keys and risky configuration changes. To set up this integration, see the **[ClearVector setup guide](https://help.clearvector.com/en/articles/18482271-anthropic-connection)**.
+
 - **CloudEagle.ai:** CloudEagle.ai integrates with the Compliance API to give IT and security teams first-party visibility into who uses Claude and whether their access is current, pairing activity data with usage and spend analytics and automated provisioning and deprovisioning—so Claude is governed alongside every other SaaS and AI tool. To set up this integration, see the **[CloudEagle.ai setup guide](https://www.cloudeagle.ai/app-integration/claude)**.
 
 - **Cloudflare:** Cloudflare’s CASB integration provides security teams agentless visibility into posture, data, and compliance risks across their organization’s use of Claude. To set up this integration, see the **[Cloudflare setup guide](https://developers.cloudflare.com/changelog/post/2026-05-19-casb-claude-compliance-api/)**.
 
 - **Clover Security:** Clover uses the Compliance API to give security teams organization-wide visibility into Claude Code usage—who's building with Claude Code, how much is already protected by Clover, and where the gaps are—then extends Clover's security controls to every developer. Learn more about **[Clover Security's integration with the Claude Compliance API](https://clover.security/blog/see-what-your-coding-agents-build-clover-integrates-with-anthropics-claude-compliance-api-to-give-security-real-time-visibility/)**.
 
+- **Comma Compliance:** Comma Compliance uses the Compliance API to archive Claude activity and Claude Enterprise conversations in a books-and-records archive, so regulated firms can retain, supervise and search them alongside email and chat. To set up this integration, see the **[Comma Compliance setup guide](https://docs.commacompliance.com/integrations/anthropic)**.
+
 - **Concentric AI:** Concentric AI Semantic DLP gives organizations visibility into the AI tools employees use, including shadow AI. Through its integration with the Compliance API, it captures every prompt, response, and attachment—including historical activity across Claude's browser and desktop apps—to strengthen governance, accelerate investigations, and demonstrate compliance. Learn more about **[Concentric AI's integration with the Claude Compliance API](https://concentric.ai/integrations/anthropic-compliance/)**.
+
+- **Conduct:** Conduct uses the Compliance API to bring Claude Enterprise chats and Cowork and Claude Code session transcripts into its DLP platform, so security teams can see sensitive data shared with Claude from devices without the Conduct agent. Learn more about **[Conduct's integration with the Claude Compliance API](https://conduct.security/blog/bring-claude-enterprise-activity-into-conduct)**.
 
 - **Cribl:** The Claude Compliance API lets you ingest audit activity from Claude Enterprise and Claude Platform into Cribl Stream over HTTPS as a first‑class telemetry stream. It pulls user activities including authentication, chat interactions, file uploads, and administrative actions so you can normalize, enrich, mask, and route that data alongside the rest of your observability and security pipelines. To set up this integration, see the **[Cribl setup guide](https://docs.cribl.io/stream/sources-anthropic-compliance/)**.
 
@@ -1634,6 +1644,8 @@ For Claude Platform, contact your Anthropic sales team. Review **[Compliance API
 
   - **Note on availability:** This integration is available in beta, with general availability planned for December 2026.
 
+- **Mave:** Mave uses the Compliance API to bring Claude Enterprise activity into its AI security operations platform, helping security teams investigate threats and correlate Claude activity with signals across their security stack. Learn more about **[Mave's integration with the Claude Compliance API](https://www.mave.com/resources/mave-integrates-with-claudes-compliance-api)**.
+
 - **Microsoft Purview:** Purview's integration with the Claude Compliance API extends Purview's enterprise security and compliance coverage by surfacing insights from Claude activity feed and chat conversations, enabling scenarios within Purview Data Security Posture Management and Audit. It provides centralized visibility of activities across Claude Enterprise and Claude Platform, allowing organizations to understand how data is accessed and used across their Claude systems. Surfacing this signal within Purview helps close a critical governance gap as enterprises rapidly adopt AI across multiple platforms. The same comprehensive visibility Purview provides for Copilot and the broader Microsoft AI ecosystem, is now available for Claude Enterprise users. To set up this integration, see the **[Microsoft Purview setup guide](https://learn.microsoft.com/en-us/purview/ai-microsoft-purview)**.
 
 - **Mimecast:** Mimecast's Governance, Compliance & Insights (GCI) platform now integrates with the Claude Compliance API to bring Claude Enterprise conversations into the same unified governance and compliance experience organizations already use for email and collaboration data, with no new interfaces or workflows required. To set up this integration, see the **[Mimecast setup guide](https://www.mimecast.com/use-cases/ai-governance/)**.
@@ -1688,6 +1700,8 @@ For Claude Platform, contact your Anthropic sales team. Review **[Compliance API
 
 - **Rubrik:** Rubrik Agent Cloud integrates with the Claude Compliance API to help organizations control how Claude is used at work. Teams can see who is using Claude, review activity when needed, flag risky behavior, and use Rubrik SAGE to create natural-language policies that route alerts to their security tools. To set up this integration, see the **[Rubrik setup guide](https://www.rubrik.com/products/rubrik-agent-cloud)**.
 
+- **Runlayer:** Runlayer uses the Compliance API to import Claude Enterprise conversations into its Sessions view, so security teams can review them alongside activity from other AI tools and catch sensitive data. Learn more about **[Runlayer's integration with the Claude Compliance API](https://www.runlayer.com/integrations/clients/claude)**.
+
 - **Safeguard:** Safeguard integrates with the Claude Compliance API to monitor Claude usage as part of AI-native software supply chain security—surfacing vulnerabilities and risks with AI-driven remediation across the lifecycle. To set up this integration, see the **[Safeguard setup guide](https://safeguard.sh/mcp/claude)**.
 
 - **SailPoint:** The SailPoint Claude Compliance API integration streamlines identity and access management by aggregating Organizational users, groups, and roles. To set up this integration, see the **[SailPoint setup guide](https://documentation.sailpoint.com/connectors/saas/claude_enterprise/help/)**.
@@ -1704,11 +1718,15 @@ For Claude Platform, contact your Anthropic sales team. Review **[Compliance API
 
 - **Silverfort:** Silverfort uses the Compliance API to map Claude identities and activity into its unified identity graph, helping security teams investigate access and surface risks such as dormant privileged users, incomplete offboarding, SSO bypass, public artifacts, exposed tunnel secrets, and ungoverned MCP servers. Learn more about **[Silverfort's integration with the Claude Compliance API](https://www.silverfort.com/blog/silverfort-integration-with-anthropic-compliance-api/)**.
 
+- **Skyhigh Security:** Skyhigh Security uses the Compliance API to bring Claude Enterprise conversations, files and activity into its platform, so security teams can apply data security policies, identify sensitive data exposure and investigate policy violations. To set up this integration, see the **[Skyhigh Security setup guide](https://success.skyhighsecurity.com/docs/skyhigh-casb-for-anthropic-claude)**.
+
 - **Smarsh:** Smarsh Capture helps organizations monitor and retain Claude Enterprise interactions, so you can adopt and govern AI with confidence and support compliance workflows. By connecting directly to the Claude Compliance API, you gain structured access to Claude conversations, consistent complete records, and support for audit and regulatory response. This enables company-wide Claude Enterprise adoption and governance while staying ahead of evolving regulations. To set up this integration, see the **[Smarsh setup guide](https://central.smarsh.com/s/article/From-which-networks-does-cloudcapture-gather-data-from)**.
 
 - **Snyk:** This new integration gives security and compliance teams a complete inventory of their Claude Enterprise environment including models, approved MCP servers, and tool-level permissions, in the platform they already use to govern the rest of the stack. To set up this integration, see the **[Snyk setup guide](https://docs.snyk.io/integrations/cloud-ai-platforms/anthropic-claude-enterprise)**.
 
 - **Sola Security:** Sola connects to the Compliance API to bring Claude Enterprise activity, user access, and conversation data into Sola's AI-powered security platform, where security teams can query their Claude environment in plain language, correlate it with identity tools, and surface governance risks like overprivileged users and orphaned accounts. To set up this integration, see the **[Sola Security setup guide](https://docs.sola.security/integrations/data-sources/claude-enterprise)**.
+
+- **Spin.AI:** Spin.AI uses the Compliance API to find sensitive data, such as PII, financial and health information, in Claude Enterprise chats and files, extending the data loss prevention it provides across other business applications. To set up this integration, see the **[Spin.AI setup guide](https://spin.ai/help/gworkspace-administration/how-to-integrate-spinone-with-claude/)**.
 
 - **Splunk, a Cisco Company:** Splunk ingests Claude Enterprise audit, usage, cost, and spend-limit data through the Compliance API and related Claude APIs, with CIM-normalized events, ready-made detections, and dashboards for security auditing, governance, and usage and spend analytics. To set up this integration, see the **[Splunk setup guide](https://lantern.splunk.com/Security_Use_Cases/Compliance/Monitoring_and_governing_enterprise_AI_platforms)**.
 
@@ -2164,16 +2182,16 @@ Claude can now connect to your apps and tools through Integrations, while advanc
 
 - 
 
-  Category[Product updates](https://www.claude.com/resources/product-updates)
+  Category [Product updates](https://www.claude.com/resources/product-updates)
 - 
 
-  ProductClaude apps
+  Product Claude apps
 - 
 
-  DateMay 1, 2025
+  Date May 1, 2025
 - 
 
-  Reading time5 min
+  Reading time 5 min
 - 
 
 
@@ -2217,38 +2235,38 @@ Integrations and Research are now available on the Pro, Max, Ultra, Team, and En
 Explore more product news and best practices for teams building with Claude.
 
 
-ArticleDec 2, 2026
+Article Dec 8, 2026
+
+### Claude Tag is now generally available in Slack
+
+Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
+
+Claude Tag
+
+
+Article Dec 8, 2026
+
+### Workload Authorization Grant: an open standard for secure agent access
+
+Claude Managed Agents Claude Tag
+
+
+Article Dec 8, 2026
+
+### Bringing QuickBooks Financial Platform into Claude
+
+Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.
+
+Claude
+
+
+Article Dec 2, 2026
 
 ### Claude Managed Agents for Amazon Bedrock is now available in public preview
 
 Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
 
 Claude Managed Agents
-
-
-ArticleDec 2, 2026
-
-### Run Claude on premises via AWS AI Factories
-
-Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
-
-Claude Platform
-
-
-ArticleNov 30, 2026
-
-### Claude projects are now in beta on Team and Enterprise plans
-
-Start one conversation, and Claude runs the work in parallel threads.
-
-
-ArticleNov 30, 2026
-
-### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
-
-Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
-
-Claude Platform
 
 ---
 
@@ -2301,8 +2319,6 @@ Source: https://support.claude.com/en/articles/12684923-microsoft-365-connector-
 Path: 14-Connectors/microsoft-365-connector-security-guide.md
 
 # Microsoft 365 connector security guide
-
-Updated today
 
 
 The Microsoft 365 connector is an **Anthropic-hosted integration** that enables Claude to securely access Microsoft 365 services (Outlook, SharePoint, OneDrive, Teams) through user-delegated permissions. Anthropic has completed Microsoft's publisher verification process, associating our verified Microsoft Partner Network account with these applications to confirm our organizational identity.
@@ -2729,8 +2745,6 @@ Source: https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365
 Path: 14-Connectors/set-up-the-microsoft-365-connector.md
 
 # Set up the Microsoft 365 connector
-
-Updated today
 
 
 This article walks admins through enabling the Microsoft 365 connector for their organization in Claude—including granting Microsoft Entra consent, restricting access, and managing permissions. Once setup is complete, people in your tenant can connect Microsoft 365 to their own Claude accounts to search across SharePoint, OneDrive, Outlook, and Teams from Claude. You can also enable write tools, which let Claude send email, manage calendar events, create and update files, and send Teams messages on a member's behalf.
@@ -3999,8 +4013,6 @@ Path: 14-Connectors/use-connectors-to-extend-claude-s-capabilities.md
 
 # Use connectors to extend Claude's capabilities
 
-Updated today
-
 
 This guide explains how to enable and use connectors with Claude to enhance its capabilities.
 
@@ -4518,8 +4530,6 @@ Source: https://support.claude.com/en/articles/13454812-using-interactive-connec
 Path: 14-Connectors/using-interactive-connectors-in-claude.md
 
 # Use interactive connectors in Claude
-
-Updated today
 
 
 Interactive connectors are available for all users on Claude, Cowork, Claude Desktop, and Claude for iOS/Android. The side panel, full-site views, and opening or pinning interactive connectors from Claude’s navigation are rolling out on the web and in Claude Desktop to accounts with the new Claude experience. They aren’t available on Claude Mobile yet.
@@ -5400,7 +5410,7 @@ I need to create a graphical abstract about CRISPR-Cas9 gene editing in plant ce
 
 Open in Claude
 
-- **Presentations for conferences & internal lab meetings** - describe your experimental workflow or steps to get icon and template recommendations for use in internal lab teams meetings and for creating presentations and posters for use at conferences
+- **Presentations for conferences & internal lab meetings** - describe your experimental workflow or steps to get template recommendations for use in internal lab teams meetings and for creating presentations and posters for use at conferences
 
 I need to explain the experimental workflow for protein crystallization during a presentation. Can you find templates showing the process, including protein expression and purification, protein crystallization, and X-ray diffraction?
 

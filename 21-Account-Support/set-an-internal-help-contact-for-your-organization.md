@@ -2,7 +2,7 @@
 title: "Set an internal help contact for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18559929-set-an-internal-help-contact-for-your-organization"
 category: "21-Account-Support"
-fetched_at: "2026-12-08T06:26:33Z"
+fetched_at: "2026-12-09T06:23:34Z"
 tags: ["account"]
 ---
 

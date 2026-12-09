@@ -8839,7 +8839,7 @@ Claude
 
 Claude Code
 
-681 plugins
+725 plugins
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -12155,7 +12155,7 @@ Specification
 
 ## Install and manage plugins - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/discover-plugins
+Source: https://code.claude.com/docs/en/plugins/install
 Path: 08-Plugins-Skills/discover-plugins.md
 
 ## On this page
@@ -12171,6 +12171,7 @@ Back to top
   - [Add a marketplace and install in one command](#add-a-marketplace-and-install-in-one-command)
   - [Add and install in a session](#add-and-install-in-a-session)
   - [Add and install from your shell](#add-and-install-from-your-shell)
+  - [Install from a git address](#install-from-a-git-address)
   - [Add a private marketplace](#add-a-private-marketplace)
   - [Add a marketplace from claude.ai](#add-from-claude-ai)
 - [Manage installed plugins](#manage-installed-plugins)
@@ -12260,12 +12261,12 @@ Select one of the three install options:
 
 Read the install summary
 
-The last sentence of the summary tells you whether the plugin is usable in this session yet:
+The end of the summary tells you whether the plugin is usable in this session yet:
 
 - **Active now**: `Plugin is now active.`
 - **Active, but a server needs setup**: `Plugin is now active.` is followed by a note that starts `Its bundled MCP server needs`. The plugin’s [bundled MCP server](plugins-components.md#include-a-packaged-mcpb-server) can’t start until you set its options. Select the plugin on the **Installed** tab in `/plugin` and choose **Configure**.
 - **Reload needed**: `Run /reload-plugins to apply.` The panel closes and Claude Code runs that reload for you. If the reload would [invalidate the prompt cache](../02-Claude-Code-CLI/prompt-caching.md#enabling-or-disabling-a-plugin), it warns and leaves the plugin pending instead. Run `/reload-plugins --force` to activate it anyway, which costs one uncached request.
-- **Load failed**: the summary includes `The plugin couldn't`. Open the **Errors** tab in `/plugin` for the reason, then see [After install: plugin not working](plugins-troubleshooting.md#plugin-installed-but-not-working).
+- **Load error**: the summary includes `The plugin couldn't` or `Part of the plugin didn't load`. Open the **Errors** tab in `/plugin` for the reason, then see [After install: plugin not working](plugins-troubleshooting.md#plugin-installed-but-not-working).
 
 5
 
@@ -12363,7 +12364,7 @@ For sync timing, sign-in requirements, and turning sync off, see [Plugins synced
 Run `claude plugin install` in your shell to install a plugin without starting a Claude Code session, for example from a setup script.
 
 - **Scope**: user scope by default. Pass `--scope project` or `--scope local` to change it.
-- **When the plugins load**: plugins it installs load the next time you start Claude Code, or when you run `/reload-plugins` in a session that’s already open.
+- **Loading the plugin**: start a new session, or run `/reload-plugins` in a session that’s already open.
 - **The marketplace on a new machine**: on a machine where no one has opened an interactive Claude Code session yet, the official marketplace isn’t registered, so a script that installs from it runs `claude plugin marketplace add anthropics/claude-plugins-official` before the install. See [Add and install from your shell](#add-and-install-from-your-shell).
 
 ```python
@@ -12413,6 +12414,16 @@ claude plugin install deploy-helper --marketplace your-org/plugins
 
 The shell command adds the marketplace without a confirmation step. A marketplace you’ve already added from that source is reused. A new one is added under the same [organization policy checks](plugins-org.md#restrict-what-users-can-install) as `claude plugin marketplace add`, and is declared in your user settings even when you pass `--scope project`. If you haven’t added that marketplace yet, your terminal shows `Added marketplace: <name> (declared in user settings)`, and the command then [installs the plugin](#install-from-your-shell).
 
+### [](#install-from-a-git-address)Install from a git address
+
+To install a plugin straight from its git repository, run `/plugin install` with the repository’s address in a terminal session. Use a GitHub `owner/repo`, an `https://` clone URL without a username, or a `git@` address. Claude Code installs without a confirmation step, so clone the repository and [read the plugin’s source](plugins-security.md#review-a-plugin-before-you-install) first. Requires Claude Code v2.1.337 or later. Type `/plugin install` yourself, then type or paste the address, as in this example:
+
+```python
+/plugin install your-org/deploy-helper
+```
+
+If you paste that whole command, you see [`Marketplace "<name>" not found`](plugins-troubleshooting.md#marketplace-not-found). When the repository holds one plugin, Claude Code installs it at [user scope](#choose-an-install-scope) and runs `/reload-plugins`. With several plugins, you see their names. Install one with `/plugin install <plugin>@<marketplace>`.
+
 ### [](#add-a-private-marketplace)Add a private marketplace
 
 A private marketplace is one in a repository you need credentials to clone, on GitHub or any other git host. You add it with the same `/plugin marketplace add` or `claude plugin marketplace add` command as a public one. Claude Code clones it with the git credentials already on your machine and never prompts, so each way of connecting has a requirement:
@@ -12448,7 +12459,7 @@ The **Installed** tab in `/plugin` lists your plugins with actions to enable, di
 
 A plugin’s details menu offers **Disable plugin** or **Enable plugin**, **Update now**, and **Uninstall**. Two more items appear for plugins that take settings, and a plugin can show both:
 
-- **Configure options**: shown when the plugin’s manifest declares [`userConfig` options](plugins-reference.md#user-configuration). Opens the dialog for those options
+- **Configure options**: shown when the plugin’s manifest declares [`userConfig` options](plugins-reference.md#user-configuration) you can change. Opens the dialog for those options
 - **Configure**: shown when a marketplace plugin includes a [bundled MCP server](plugins-components.md#include-a-packaged-mcpb-server). Sets that server’s own `user_config` settings
 
 The tab can also show plugins at **Managed** scope. Your organization installed those through [managed settings](../02-Claude-Code-CLI/settings.md#settings-files), and you can’t enable, disable, or uninstall them here. For a synced plugin that your organization requires on claude.ai, see [Manage plugins synced from claude.ai](#manage-plugins-synced-from-claude-ai). When you close the `/plugin` panel with pending changes you made in it, Claude Code runs `/reload-plugins` for you to apply them. If the reload would [invalidate the prompt cache](../02-Claude-Code-CLI/prompt-caching.md#enabling-or-disabling-a-plugin), it warns and leaves the changes pending instead. Run `/reload-plugins --force` to apply them anyway.
@@ -12534,7 +12545,7 @@ The **Marketplaces** tab in `/plugin` lists every marketplace you registered, al
 | Update a marketplace’s listing | `claude plugin marketplace update <name>` | `/plugin marketplace update <name>` |
 | Remove a marketplace | `claude plugin marketplace remove <name>` | `/plugin marketplace remove <name>` |
 
-When you remove a marketplace, Claude Code uninstalls every plugin you installed from it and removes their `enabledPlugins` entries from your settings files. The **Marketplaces** tab names those plugins before it asks you to confirm.
+Removing a marketplace can [uninstall the plugins you installed from it](plugins-cli-reference.md#plugin-marketplace-remove). The **Remove marketplace** option in the **Marketplaces** tab lists those plugins before you confirm.
 
 ## [](#next-steps)Next steps
 
@@ -12563,16 +12574,16 @@ Best practices for building richer, more customized frontend design with Claude 
 
 - 
 
-  Category[Best practices](https://www.claude.com/resources/best-practices)
+  Category [Best practices](https://www.claude.com/resources/best-practices)
 - 
 
-  ProductClaude apps
+  Product Claude apps
 - 
 
-  DateNovember 12, 2025
+  Date November 12, 2025
 - 
 
-  Reading time13 min
+  Reading time 13 min
 - 
 
 
@@ -12766,7 +12777,7 @@ Start using Skills with Claude to build more powerful applications today.
 Explore more product news and best practices for teams building with Claude.
 
 
-ArticleDec 7, 2026
+Article Dec 7, 2026
 
 ### How Anthropic's engineers turn ideas into AI agents
 
@@ -12775,7 +12786,7 @@ The process our forward deployed engineers use to get agents through use case in
 Claude Platform
 
 
-ArticleNov 25, 2026
+Article Nov 25, 2026
 
 ### Migrating our Messages API to Rust
 
@@ -12785,7 +12796,7 @@ Claude Platform
 
 (opens in new tab)[](https://www.claude.com/resources/articles/enterprise-guide-to-securing-coding-agents)
 
-ArticleNov 23, 2026
+Article Nov 23, 2026
 
 ### The enterprise guide to securing coding agents
 
@@ -12794,13 +12805,13 @@ How security and technical leaders can understand and bound risk as they scale C
 Claude Code
 
 
-ArticleNov 17, 2026
+Article Nov 17, 2026
 
 ### Using a "chaos loop" to harden the Claude Docs launch: 60 server errors across billions of requests
 
 How Claude spent two weeks load testing a staging cluster, breaking the Claude Docs service on purpose and fixing what fell over before launch, and what made the service legible enough for Claude to close the loop.
 
-Claude CodeClaude apps
+Claude Code Claude apps
 
 (opens in new tab)
 
@@ -15070,7 +15081,7 @@ With `--json`, Claude Code prints an array with one object per installation. Eac
 | `projectPath` | string | Project the install belongs to. `project` and `local` scope only |
 | `mcpServers` | object | The plugin’s MCP server definitions, when a marketplace-installed plugin has any |
 | `mcpServerNamespace` | string | The `<plugin-name>` part of each [`plugin:<plugin-name>:<server-name>` server name](../06-MCP-Tools/General/mcp.md#plugin-provided-mcp-servers). Present with the `mcpServers` field. Requires Claude Code v2.1.335 or later |
-| `errors` | array of strings | Load errors, when the plugin failed to load |
+| `errors` | array of strings | Load errors |
 | `notes` | array of strings | Warnings that aren’t load errors, such as authoring issues or [packages that aren’t installed](plugins-loading.md#when-the-dependency-install-fails-or-is-skipped) |
 | `errorDetails` | array of objects | One object per `errors` entry, giving its diagnostic `type` and the names it refers to, such as the plugin, marketplace, server, or file. Requires Claude Code v2.1.268 or later |
 | `noteDetails` | array of objects | The same detail objects for each `notes` entry. Requires Claude Code v2.1.268 or later |
@@ -15544,10 +15555,11 @@ Inside an interactive session, `/plugin` opens the plugin panel. Each subcommand
 | Command | Aliases | What it does |
 |:---|:---|:---|
 | `/plugin` |  | Opens the panel on the **Discover** tab |
+| `/plugin help` |  | Prints the list of `/plugin` subcommands inline. Requires Claude Code v2.1.337 or later |
 | `/plugin list [--enabled|--disabled]` | `ls` | Prints your marketplace-installed plugins inline, with version, scope, and status. A filter flag shows only that state. A plugin whose enable state hasn’t been applied yet is marked `run /reload-plugins to apply` |
 | `/plugin install` | `i` | Opens the **Discover** tab |
 | `/plugin install <plugin>` | `i` | Opens the plugin’s details in the **Discover** tab. With `name@marketplace`, opens them in that marketplace’s list |
-| `/plugin install <source>` | `i` | Reports a [marketplace not found](plugins-troubleshooting.md#marketplace-not-found) error and installs nothing when the target is a path, URL, or `owner/repo`, even a source you’ve already added. To install from a source, see [Add a marketplace and install in one command](discover-plugins.md#add-a-marketplace-and-install-in-one-command) |
+| `/plugin install <git address>` | `i` | Installs the repository’s plugin at user scope when you [type the command](discover-plugins.md#install-from-a-git-address). With several plugins in the repository, lists their names instead. If you pass a path or paste the whole command, you see [`Marketplace "<name>" not found`](plugins-troubleshooting.md#marketplace-not-found). Requires Claude Code v2.1.337 or later |
 | `/plugin install <plugin> --marketplace <source>` | `i` | Adds the marketplace at `<source>` when you haven’t added it yet, asking you to confirm first, then opens the plugin’s details. See [Add a marketplace and install in one command](discover-plugins.md#add-a-marketplace-and-install-in-one-command). Requires Claude Code v2.1.275 or later |
 | `/plugin manage` |  | Opens the **Installed** tab |
 | `/plugin stats` |  | Opens the **Stats** tab, in sessions where [`/skill-doctor`](skills.md#find-unused-skills) is available. Anywhere else it opens the panel on the **Discover** tab |
@@ -15793,10 +15805,10 @@ Automated code review for pull requests using multiple specialized agents with c
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/c089d18a459b7dbe7f9bef0b72051eff412c5f80/plugins/code-review)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/97d48671a0c2549d39b604f82d76fbd4e73e9d6a/plugins/code-review)
 - 
 
-  Installs438,525
+  Installs 438,525
 
 Automates pull request code review using multiple specialized agents working in parallel. Five independent reviewers analyze your changes from different angles: CLAUDE.md compliance checking, bug detection, git history context analysis, previous PR comment review, and code comment verification. Each finding is scored on a 0-100 confidence scale, and only high-confidence issues (default threshold: 80) are posted as comments, dramatically reducing false positives and review noise.
 
@@ -15861,10 +15873,10 @@ Agent that simplifies and refines code for clarity, consistency, and maintainabi
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/c089d18a459b7dbe7f9bef0b72051eff412c5f80/plugins/code-simplifier)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/97d48671a0c2549d39b604f82d76fbd4e73e9d6a/plugins/code-simplifier)
 - 
 
-  Installs346,763
+  Installs 346,763
 
 Code Simplifier is an autonomous agent that refines and simplifies your code for improved clarity, consistency, and maintainability. It focuses on recently modified code sections, making targeted improvements while preserving all original functionality and behavior.
 
@@ -16337,7 +16349,7 @@ The dialog is part of the interactive `/plugin` interface. When the user does an
 - Runs `/plugin install <plugin>@<marketplace>` inside a session
 - Enables the plugin from the **Installed** tab in `/plugin`
 
-To open the same dialog at any time, the user runs `/plugin configure <plugin>@<marketplace>`. The VS Code extension’s [Manage plugins dialog](../03-IDE-Integrations/vs-code.md#install-plugins) asks for unset options as a form after an install, and a gear icon on the plugin’s row opens the form again with every option. The `claude plugin install` shell command never prompts for `userConfig` values. To set values from the shell, pass each one as `--config KEY=VALUE` when you install, or pipe a JSON object to [`claude plugin configure --values-stdin`](plugins-cli-reference.md#plugin-configure) afterward. When options remain unset, `claude plugin install` prints a `userConfig options not yet set` line. For the line’s exact text, see [The `userConfig` dialog never appears](plugins-troubleshooting.md#the-userconfig-dialog-never-appears). For the option fields, where each value is stored, how a component references a saved value, and which fields reject `${user_config.*}`, see [User configuration](plugins-reference.md#user-configuration).
+To open the same dialog at any time, the user runs `/plugin configure <plugin>@<marketplace>`. After the user installs the plugin from the VS Code extension’s [Manage plugins dialog](../03-IDE-Integrations/vs-code.md#install-plugins), a form asks for unset options that are marked `required` and have no `default` value. The `claude plugin install` shell command never prompts for `userConfig` values. To set values from the shell, pass each one as `--config KEY=VALUE` when you install, or pipe a JSON object to [`claude plugin configure --values-stdin`](plugins-cli-reference.md#plugin-configure) afterward. When options remain unset, `claude plugin install` prints a `userConfig options not yet set` line. For the line’s exact text, see [The `userConfig` dialog never appears](plugins-troubleshooting.md#the-userconfig-dialog-never-appears). For the option fields, where each value is stored, how a component references a saved value, and which fields reject `${user_config.*}`, see [User configuration](plugins-reference.md#user-configuration).
 
 ## [](#path-variables-and-persistent-data)Reference plugin paths and store data
 
@@ -16406,10 +16418,10 @@ Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Con
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/c089d18a459b7dbe7f9bef0b72051eff412c5f80/external_plugins/context7)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/97d48671a0c2549d39b604f82d76fbd4e73e9d6a/external_plugins/context7)
 - 
 
-  Installs417,801
+  Installs 417,801
 
 Context7 is an MCP server that delivers up-to-date, version-specific documentation and code examples directly into your prompts. It solves a common problem with LLMs: outdated training data leading to hallucinated APIs and deprecated code patterns. Instead of relying on stale information, Context7 pulls current documentation straight from source repositories.
 
@@ -17129,10 +17141,10 @@ Comprehensive feature development workflow with specialized agents for codebase 
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/c089d18a459b7dbe7f9bef0b72051eff412c5f80/plugins/feature-dev)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/97d48671a0c2549d39b604f82d76fbd4e73e9d6a/plugins/feature-dev)
 - 
 
-  Installs256,017
+  Installs 256,017
 
 A structured 7-phase workflow for building features systematically. Rather than jumping into code, this plugin guides you through understanding the existing codebase, clarifying requirements, designing architecture thoughtfully, and conducting quality reviews before and after implementation.
 
@@ -17197,10 +17209,10 @@ Frontend design skill for UI/UX implementation
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/c089d18a459b7dbe7f9bef0b72051eff412c5f80/plugins/frontend-design)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/97d48671a0c2549d39b604f82d76fbd4e73e9d6a/plugins/frontend-design)
 - 
 
-  Installs1,134,112
+  Installs 1,134,112
 
 Generate distinctive, production-grade frontend interfaces that stand out from generic AI-generated designs. This plugin enables Claude to create polished code with bold aesthetic choices, distinctive typography and color palettes, high-impact animations, and context-aware visual details.
 
@@ -17267,10 +17279,10 @@ Official GitHub MCP server for repository management. Create issues, manage pull
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/c089d18a459b7dbe7f9bef0b72051eff412c5f80/external_plugins/github)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/97d48671a0c2549d39b604f82d76fbd4e73e9d6a/external_plugins/github)
 - 
 
-  Installs319,381
+  Installs 319,381
 
 The GitHub plugin connects Claude Code directly to GitHub's platform through the official GitHub MCP server. Manage repositories, issues, pull requests, and workflows without leaving your development environment. Browse code, analyze commits, and understand project structure across all your accessible repositories.
 
@@ -17469,7 +17481,7 @@ Users without a git-host account can add a marketplace you serve as a `marketpla
 - **`archive`**: a zip downloaded over HTTPS. Users need neither `git` nor an account, only network access to the URL. Pin each archive with `sha256` so Claude Code refuses a changed download. To send credentials with the download, see [Authenticate archive downloads](#authenticate-archive-downloads).
 - **A public git repository**: Claude Code clones a public `url` or `git-subdir` source over HTTPS without credentials when the entry gives an `https://` URL. For a `github` source, or a `git-subdir` source written as `owner/repo`, tell users without a GitHub SSH key to set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`.
 
-Keep `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` in your instructions even if `claude plugin install` succeeds without it from the shell on a machine with no SSH key. For a `github` source, that command can fall back to HTTPS on its own, printing `SSH not configured, cloning via HTTPS`. Installs from `/plugin` inside a session and plugin updates don’t fall back, so without the variable they fail for users who have no GitHub SSH key. For a team on one network, a `directory` marketplace on a shared filesystem also works without git accounts. Users need only read access to the path.
+Keep `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` in your instructions even if `claude plugin install` succeeds without it from the shell on a machine with no SSH key. For a `github` source, that command can fall back to HTTPS on its own, printing `SSH not configured, cloning via HTTPS`. Installs and updates from `/plugin` inside a session don’t fall back, so without the variable they fail for users who have no GitHub SSH key. For a team on one network, a `directory` marketplace on a shared filesystem also works without git accounts. Users need only read access to the path.
 
 ### [](#what-background-auto-update-does-with-credentials)What background auto-update does with credentials
 
@@ -22644,7 +22656,7 @@ A mod installs as a plugin, from a marketplace. Give the plugin’s name, an `@`
 - In a Claude Code session, run `/plugin install token-chart@your-org`.
 - In your shell, run `claude plugin install token-chart@your-org`.
 
-[Install plugins](discover-plugins.md) covers marketplaces, scopes, the VS Code extension and the Desktop app, and [keeping plugins updated](discover-plugins.md#keep-plugins-updated). If you install or update a mod from your shell while a session is open, run `/reload-plugins` in that session to load it. Otherwise it loads the next time you start Claude Code.
+[Install plugins](discover-plugins.md) covers marketplaces, scopes, the VS Code extension and the Desktop app, and [keeping plugins updated](discover-plugins.md#keep-plugins-updated). If you install or update a mod from your shell while a session is open, run `/reload-plugins` in that session to load it.
 
 ### [](#try-a-sample-mod)Try a sample mod
 
@@ -24239,7 +24251,7 @@ The table lists each plugin policy key, what it enforces, and what it can’t do
 | [`allowManagedPermissionRulesOnly`](../02-Claude-Code-CLI/settings-reference.md#allowmanagedpermissionrulesonly) | Ignores the `allowed-tools` field in a plugin’s skills and commands, apart from [exempt sources](#exempt-plugins-from-managed-only-rules) | Doesn’t stop a plugin from loading |
 | `strictPluginOnlyCustomization` | Blocks skills, agents, hooks, and MCP servers from user and project sources. It also stops [skills-directory plugins](#keep-skills-directory-plugins-loading) loading. Set `true` to cover all four types, or an array of `skills`, `agents`, `hooks`, and `mcp` values such as `["skills", "hooks"]` to cover some | Doesn’t restrict which plugins users install, or reject the CLI flags that sideload plugins, agents, and MCP servers. Pair it with `strictKnownMarketplaces` and `disableSideloadFlags` |
 | `pluginSuggestionMarketplaces` | Marketplaces whose plugins may appear as install suggestions in the terminal. See [Recommend plugins](#recommend-plugins) | Doesn’t affect the built-in tips |
-| `pluginTrustMessage` | Appends your text to the trust warning that `/plugin` shows before a plugin installs | Doesn’t change the warning’s own text |
+| `pluginTrustMessage` | Appends your text to the [trust warning](plugins-security.md#trust-warning-before-you-install) in the `/plugin` details pane. Users who [install from a git address](discover-plugins.md#install-from-a-git-address) see your text after the install | Doesn’t change the warning’s text |
 | `allowedChannelPlugins` | Replaces the default list of plugins allowed to push channel messages. Requires `channelsEnabled: true` | See [Restrict which channel plugins can run](../02-Claude-Code-CLI/channels.md#restrict-which-channel-plugins-can-run) |
 | [`CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL=1`](../02-Claude-Code-CLI/env-vars.md) | Stops interactive terminal sessions from auto-registering the official marketplace | Doesn’t remove a marketplace already registered. The allowlist and blocklist gate the same auto-registration without it. A machine that started once with it set doesn’t resume auto-registration after you unset it |
 | [`allowManagedModsOnly`](plugins-mods-admin.md#stop-user-installed-mods-from-loading) | Stops every installed [mod](plugins-mods-overview.md) that doesn’t [count as your organization’s](plugins-mods-admin.md#install-your-organizations-mods) from running its hooks | Doesn’t stop a plugin that contains a mod from installing. For that, use the marketplace keys in this table |
@@ -24483,10 +24495,10 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/7d7dbbd9bc87745d2345a36b54be642f6145fd15/external_plugins/playwright)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/7d7dbbd9bc87745d2345a36b54be642f6145fd15/external_plugins/playwright)
 - 
 
-  Installs319,887
+  Installs 319,887
 
 Playwright MCP enables Claude to automate browser interactions through structured accessibility data rather than screenshots. This provides fast, lightweight browser automation without requiring vision models—Claude works directly with the page's accessibility tree for deterministic, reliable interactions.
 
@@ -24803,10 +24815,10 @@ Continuous self-referential AI loops for interactive iterative development, impl
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/c089d18a459b7dbe7f9bef0b72051eff412c5f80/plugins/ralph-loop)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/97d48671a0c2549d39b604f82d76fbd4e73e9d6a/plugins/ralph-loop)
 - 
 
-  Installs196,527
+  Installs 196,527
 
 Ralph Loop enables iterative, self-referential AI development loops where Claude works on the same task repeatedly until completion. The plugin intercepts session exits via a stop hook and automatically re-feeds your prompt while preserving all file modifications and git history between iterations. This creates autonomous improvement cycles where Claude can refine its work based on test failures and previous attempts.
 
@@ -24856,7 +24868,7 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 ## Plugin manifest reference - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/plugins/manifest-reference
+Source: https://code.claude.com/docs/en/plugins-reference
 Path: 08-Plugins-Skills/plugins-reference.md
 
 ## On this page
@@ -25906,7 +25918,7 @@ In your shell, run [`claude plugin uninstall <plugin>`](plugins-cli-reference.md
 
 - **Persistent data**: by default, when that was the last scope the plugin was installed at, uninstalling also deletes the plugin’s persistent data directory. For `--keep-data` and the other cases where it stays, see [plugin uninstall](plugins-cli-reference.md#plugin-uninstall).
 - **Cached files**: the plugin’s files stay on disk under `~/.claude/plugins/cache/` for 14 days before a [background sweep removes them](plugins-loading.md#cleanup-of-previous-versions). After you uninstall your last plugin, orphaned directories stay until you install another. To delete the files now, remove the plugin’s directory under `~/.claude/plugins/cache/<marketplace>/<plugin>/` yourself.
-- **The marketplace**: if you don’t trust the marketplace’s owner either, [remove the marketplace](discover-plugins.md#manage-marketplaces) too, which uninstalls every plugin you installed from it.
+- **The marketplace**: if you don’t trust the marketplace’s owner either, [remove the marketplace](discover-plugins.md#manage-marketplaces) too.
 
 ## [](#recognize-when-claude-code-refuses-or-warns)Recognize when Claude Code refuses or warns
 
@@ -25984,10 +25996,10 @@ Core skills library for Claude Code: TDD, debugging, collaboration patterns, and
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/obra/superpowers)
+  Plugin source [View source](https://github.com/obra/superpowers)
 - 
 
-  Installs1,009,371
+  Installs 1,009,371
 
 Superpowers is a comprehensive skills framework that teaches Claude structured software development methodologies. It provides composable skills for test-driven development (TDD), systematic debugging, brainstorming, subagent-driven development with built-in code review, and the ability to author new skills.
 
@@ -26242,10 +26254,11 @@ When the add works, `/plugin marketplace list` shows the marketplace. For any ot
 
 ### [](#marketplace-not-found)`Marketplace "<name>" not found`
 
-You ran `/plugin install` in a session and Claude Code reported that it has no marketplace by that name. Two forms of the command reach this message:
+You ran `/plugin install` in a session and Claude Code reported that it has no marketplace by that name. You can see this message with forms of the command such as these:
 
 - **`/plugin install <plugin>@<name>`**: the install line, often one someone sent you, names a marketplace you haven’t added. The rest of this entry covers finding and adding it.
-- **`/plugin install <source>` with a path, URL, or `owner/repo`**: this form reports the message instead of installing, even for a source you’ve already added. To install from a source in one command, see [Add a marketplace and install in one command](discover-plugins.md#add-a-marketplace-and-install-in-one-command).
+- **`/plugin install <git address>`, such as `owner/repo`**: [type the command](discover-plugins.md#install-from-a-git-address) while Claude is idle, and omit any username from an `https://` address. You see this message if you paste the whole command or recall it from history. Before v2.1.337, you also saw this message when you typed the command. For those versions, see [Add a marketplace and install in one command](discover-plugins.md#add-a-marketplace-and-install-in-one-command).
+- **`/plugin install <path>`**: name the plugin and [pass the path with `--marketplace`](discover-plugins.md#add-a-marketplace-and-install-in-one-command).
 
 If the name starts with `claudeai-`, the marketplace is hosted on claude.ai, and you add it by name from your shell with `claude plugin marketplace add --claudeai <name>`. See [Add a marketplace from claude.ai](discover-plugins.md#add-from-claude-ai). For any other name, an install line names a marketplace but doesn’t say where the marketplace is hosted, and Claude Code has no index to look a marketplace name up in. Ask whoever sent the line for the marketplace’s source, which is a GitHub `owner/repo`, a git URL, or a path. Then [add the marketplace](discover-plugins.md#add-a-marketplace) and run the install line again. A marketplace someone sends you is third-party, so [review the plugin before you install it](plugins-security.md#review-a-plugin-before-you-install). If you already added the marketplace, check the spelling against `/plugin marketplace list`.
 
@@ -26990,8 +27003,8 @@ You ran `claude plugin eval init` from a directory that isn’t a plugin’s roo
 
 Your plugin declares `userConfig` options, but no configuration dialog appears when you install it. Whether the install asks for the values depends on where you run it:
 
-- **`/plugin install` in a session, or the Discover tab in `/plugin`**: the dialog is part of this interactive install
-- **The VS Code extension’s Manage plugins dialog**: asks for unset options as a form after the install. Before v2.1.285, installing there showed no options form, so set the values from a terminal session with `/plugin configure <plugin>@<marketplace>`
+- **`/plugin install <plugin>` in a session, or the Discover tab in `/plugin`**: the dialog is part of this interactive install
+- **The VS Code extension’s Manage plugins dialog**: after you install the plugin, a form asks for unset options that are marked `required` and have no `default` value. To set the other options, click the gear icon on the plugin’s row. Before v2.1.285, installing there showed no options form, so set the values from a terminal session with `/plugin configure <plugin>@<marketplace>`
 - **`claude plugin install` in your shell**: never prompts for `userConfig` values. It saves any `--config KEY=VALUE` values you pass, and when options remain unset it prints `N userConfig options not yet set — run /plugin configure <plugin>@<marketplace> in Claude Code, or pass --config KEY=VALUE.` When any of the unset options is required, `(M required)` follows `not yet set`.
 
 If you installed from the shell, pass the values with `--config`, one flag per option:

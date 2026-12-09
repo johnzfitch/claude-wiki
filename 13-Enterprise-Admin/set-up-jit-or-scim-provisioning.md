@@ -2,18 +2,18 @@
 title: "Set up JIT or SCIM provisioning | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-08T06:26:30Z"
+fetched_at: "2026-12-09T06:23:36Z"
 tags: ["enterprise"]
 ---
 
 # Set up JIT or SCIM provisioning
 
-October 15, 2026
+Updated today
 
 
 This guide covers how to configure user provisioning and role assignment for your Claude or Claude Console organization.
 
-JIT provisioning is available for Team plans, Enterprise plans, and Console organizations. SCIM provisioning is available for Enterprise and Console organizations only.
+JIT provisioning is available for Team plans, Enterprise plans, and Console organizations. SCIM provisioning is available for Enterprise plans and eligible Console organizations only.
 
 **Before you begin:** This guide assumes you have already completed the steps in **[Set up single sign-on (SSO)](../21-Account-Support/setting-up-single-sign-on-sso.md)**, including domain verification and SSO configuration with your Identity Provider (IdP), and you have an Admin (Console) or Owner (Claude) role.
 
@@ -29,7 +29,7 @@ Once SSO is configured, you need to decide how users will be provisioned to your
 
 **Just-in-time (JIT):** Users assigned to your Anthropic IdP app are automatically provisioned when they first log in. This option is available to all plans.
 
-**SCIM directory sync:** Users are automatically provisioned and deprovisioned based on assignments in your IdP, without requiring them to log in first. SCIM is available for Enterprise plans and Console organizations with their own parent organization or joined to an Enterprise parent organization. SCIM is not available for Team plans or Console organizations joined to a Team plan's parent organization.
+**SCIM directory sync:** Users are automatically provisioned and deprovisioned based on assignments in your IdP, without requiring them to log in first. SCIM is available for Enterprise plans and eligible Console organizations. SCIM is not available for Team plans or Console organizations joined to a Team plan's parent organization.
 
 When SCIM directory sync is on, Claude sends each newly provisioned member a welcome email. To turn this off, Owners and Primary Owners can navigate to **Organization settings \> Organization and access \> User provisioning**, find **SCIM directory sync**, and turn off "Send a welcome email to new members."
 
@@ -206,7 +206,7 @@ To fix this, do one of the following:
 
 1.  Contact another Admin or Owner of your organization.
 
-2.  Ask them to navigate to **[Organization settings \> Organization](https://claude.ai/admin-settings/organization)** (for Claude) or **[Settings \> Members](../04-API-Reference/Other/settings-capabilities.md)** (for Console).
+2.  Ask them to navigate to **[Organization settings \> Organization](https://claude.ai/admin-settings/organization)** (for Claude) or **[Settings \> Members](../04-API-Reference/Other/settings-users.md)** (for Console).
 
 3.  Have them change your role back to Admin or Owner.
 

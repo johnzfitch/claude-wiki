@@ -243,7 +243,7 @@ For complete parameter details and response schemas, see the [Workspace Rate Lim
 
 
 
-To retrieve your organization’s workspace IDs, use the [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint, or find them under [Workspaces in the Claude Console](settings-capabilities.md). List Workspaces includes the default workspace only when you pass `include_default=true`.
+To retrieve your organization’s workspace IDs, use the [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint, or find them under [Workspaces in the Claude Console](settings-users.md). List Workspaces includes the default workspace only when you pass `include_default=true`.
 
 cURL
 

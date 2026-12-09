@@ -2,7 +2,7 @@
 title: "Deploy Claude Desktop for Windows | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12622703-deploy-claude-desktop-for-windows"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-08T06:26:28Z"
+fetched_at: "2026-12-09T06:23:33Z"
 tags: ["desktop"]
 ---
 

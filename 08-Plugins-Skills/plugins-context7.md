@@ -2,8 +2,7 @@
 title: "Context7 | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/context7"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-08T06:25:20Z"
-last_modified: "Tue, 08 Dec 2026 06:16:03 GMT"
+fetched_at: "2026-12-09T06:22:48Z"
 tags: ["plugins"]
 ---
 
@@ -19,10 +18,10 @@ Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Con
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/c089d18a459b7dbe7f9bef0b72051eff412c5f80/external_plugins/context7)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/97d48671a0c2549d39b604f82d76fbd4e73e9d6a/external_plugins/context7)
 - 
 
-  Installs417,801
+  Installs 417,801
 
 Context7 is an MCP server that delivers up-to-date, version-specific documentation and code examples directly into your prompts. It solves a common problem with LLMs: outdated training data leading to hallucinated APIs and deprecated code patterns. Instead of relying on stale information, Context7 pulls current documentation straight from source repositories.
 

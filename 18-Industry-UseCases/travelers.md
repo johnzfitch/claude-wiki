@@ -2,7 +2,7 @@
 title: "Travelers Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/travelers"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:27:16Z"
+fetched_at: "2026-12-09T06:24:42Z"
 tags: ["case-studies"]
 ---
 

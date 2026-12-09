@@ -2,7 +2,7 @@
 title: "Notices - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/compliance/review/notices"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-01T06:26:05Z"
+fetched_at: "2026-12-09T06:23:01Z"
 tags: ["api"]
 ---
 

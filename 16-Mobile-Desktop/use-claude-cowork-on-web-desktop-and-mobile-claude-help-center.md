@@ -2,13 +2,11 @@
 title: "Use Claude Cowork on web, desktop, and mobile | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15520349"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-08T06:26:38Z"
+fetched_at: "2026-12-09T06:23:46Z"
 tags: ["desktop", "mobile"]
 ---
 
 # Use Claude Cowork on web, desktop, and mobile
-
-Updated today
 
 
 Claude Cowork is available on desktop, web, mobile, and in the Claude in Chrome side panel. Your sessions and files live with your Claude account and go where you go, on any device. This article explains how to start a Cowork session and what's available on each surface.

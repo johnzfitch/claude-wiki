@@ -2,11 +2,13 @@
 title: "Account management FAQs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13325567-account-management-faqs"
 category: "21-Account-Support"
-fetched_at: "2026-12-08T06:26:11Z"
+fetched_at: "2026-12-09T06:23:36Z"
 tags: ["account", "enterprise"]
 ---
 
 # Account management FAQs
+
+Updated today
 
 
 ## How do I change my team name?
@@ -41,7 +43,7 @@ Admins and Owners can view a list of all members on a team by navigating to **[O
 
 The email domain that was used to create your Team or Enterprise plan organization is the allowed email domain for your team members. After the account is created, Owners of organizations that are not using domain capture can add additional domains by following these steps:
 
-1.  Navigate to **[Organization](https://claude.ai/admin-settings/organization) [settings \> Identity and access](https://claude.ai/admin-settings/identity).**
+1.  Navigate to **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**.
 
 2.  Click "Add or edit domains" under **Domains**.
 
@@ -54,4 +56,6 @@ The email domain that was used to create your Team or Enterprise plan organizati
 Owners can remove domains by opening up the same modal and clicking the trash can icon to the right of the domain:
 
 
-While the account creator must use a business email address, you can add public domains like @gmail.com, @yahoo.com, and @hotmail.com as allowed domains for other members of your organization.
+While the account creator must use a business email address, you can add public domains like @gmail.com, @yahoo.com, and @hotmail.com as allowed domains for other members of your organization.  
+​  
+​**Note:** After you save a domain, you may see "Not allowed" under **Discoverable** or "Unverified" next to it. "Not allowed" means people who use that domain can't find your organization through organization discovery. Neither label blocks email invites to people who use that domain.

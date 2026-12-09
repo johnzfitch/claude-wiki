@@ -2,7 +2,7 @@
 title: "Can Claude produce images? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9002504-can-claude-produce-images"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-08T06:26:36Z"
+fetched_at: "2026-12-09T06:23:54Z"
 tags: ["safety"]
 ---
 

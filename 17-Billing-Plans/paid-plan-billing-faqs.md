@@ -2,13 +2,11 @@
 title: "Paid plan billing FAQs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-08T06:26:47Z"
+fetched_at: "2026-12-09T06:23:37Z"
 tags: ["api", "billing"]
 ---
 
 # Paid plan billing FAQs
-
-Updated today
 
 
 This article covers Pro, Max, and Ultra subscriptions purchased on the web. If you subscribed through Claude for iOS or Claude for Android, your payment is handled by the Apple App Store or Google Play, and you'll manage your payment method and receipts through your app store account. To cancel or manage an app store subscription, see **[Cancel your Pro, Max, and Ultra subscription](https://support.claude.com/en/articles/8325617)**.

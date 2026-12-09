@@ -2,8 +2,8 @@
 title: "Set up Claude Approvals - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals-setup"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:29:41Z"
-last_modified: "Thu, 03 Dec 2026 06:26:13 GMT"
+fetched_at: "2026-12-09T06:22:45Z"
+last_modified: "Wed, 09 Dec 2026 05:58:24 GMT"
 tags: ["claude-code"]
 ---
 
@@ -84,7 +84,7 @@ This policy can start a billed Code Review at each push, and observe mode is bil
 
 ### [](#keep-two-people-on-each-change)Keep two people on each change
 
-Use this starter policy to ask for two people on each change. Once you enforce it, a pull request usually needs one person besides the author, and Claude only comments. In this policy, both rules ask for two people. The first rule lists `claude/code_review` under [`advisory`](approvals-policy.md#advisory), so reviews follow your Code Review settings:
+Use this starter policy to ask for two people on each change. Once you enforce it, a pull request usually needs one person besides the author, and Claude only comments. In this policy, the first rule lists `claude/code_review` under [`advisory`](approvals-policy.md#advisory), so pull requests can get a [billed Code Review](#what-approvals-costs):
 
 ```python
 # .claude/approvals.yml
@@ -178,11 +178,14 @@ Set the required check’s source to the Claude app. If you allow **any source**
 
 ## [](#control-what-approvals-spends)Control what Approvals spends
 
-Approvals bills your organization’s usage credits for the model runs that a policy starts, and observe mode is billed. Billing can start, and [continues, while usage credits are turned off](claude-ship.md#how-each-claude-ship-agent-is-billed). To keep any policy file from starting billing, an Owner can [turn off Approvals](#turn-off-approvals) for the whole organization.
+Approvals bills your organization’s usage credits for the model runs that a policy starts, and observe mode is billed. Billing can start, and [continues, while usage credits are turned off](claude-ship.md#how-each-claude-ship-agent-is-billed). To keep any policy file from starting billing, an Owner can [turn off Approvals](#turn-off-approvals) for the whole organization. You can stop the billed runs that a policy starts in the following ways:
+
+- **Remove the classifiers**: take `claude/code_review` and any other [classifiers](approvals-classifiers.md) out of your policy files. That can change who has to approve, and normally also [stops automatic Code Reviews](approvals.md#keep-automatic-code-reviews).
+- **Delete the policy files or turn off Approvals**: follow the order in [Turn off Approvals](#turn-off-approvals), for a repository or your organization. Code Review then runs by [its own settings](code-review-setup.md#set-when-reviews-run), and those reviews are billed.
 
 ### [](#what-approvals-costs)What Approvals costs
 
-A policy with `claude/code_review` in an `if` condition can start a [billed Code Review](code-review-costs.md) when a pull request opens and at each push. To stop those reviews, move it from the conditions to `advisory`. When `claude/code_review` is only under `advisory`, with no [`level`](approvals-classifiers.md#read-a-classifier%E2%80%99s-answer-from-a-rule), reviews follow your Code Review settings. A rule can also read other [classifiers](approvals-classifiers.md). For `claude/diff` and custom classifiers, each [run that calls a model](approvals-classifiers.md#what-a-classifier-run-costs) is billed. To limit each run of a custom classifier, set its [`budget`](approvals-classifiers.md#budget) key.
+If you name `claude/code_review` in an `if` condition or under [`advisory`](approvals-policy.md#advisory), you can be [billed for a Code Review](code-review-costs.md) when a pull request opens and at each push. A rule can also read other [classifiers](approvals-classifiers.md). For `claude/diff` and custom classifiers, each [run that calls a model](approvals-classifiers.md#what-a-classifier-run-costs) is billed. To limit each run of a custom classifier, set its [`budget`](approvals-classifiers.md#budget) key.
 
 ### [](#limit-what-a-policy-costs)Limit what a policy costs
 

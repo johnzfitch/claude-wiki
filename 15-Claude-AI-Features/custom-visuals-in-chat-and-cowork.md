@@ -2,13 +2,13 @@
 title: "Custom visuals in chat and Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13979539-custom-visuals-in-chat-and-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:23Z"
+fetched_at: "2026-12-09T06:23:21Z"
 tags: ["claude-ai"]
 ---
 
 # Custom visuals in chat and Cowork
 
-April 22, 2026
+Updated today
 
 
 Claude can generate custom diagrams, charts, and interactive visuals directly in your conversation. When a visual would explain something better than text, Claude builds one from scratch—shaped to your specific question, rendered inline as part of the response.
@@ -56,6 +56,8 @@ This is the main practical difference from artifacts: artifacts are persistent a
 ## How are custom visuals built?
 
 Custom visuals aren’t photos or illustrations. Claude builds them using HTML—the same building blocks as web pages—so they’re interactive and specific to your question rather than static images.
+
+Interactive animations are a separate beta feature on Pro, Max, and Ultra plans. They're made ahead of time, so Claude doesn't build them for your question. Learn more about **[interactive animations](use-interactive-animations-in-chat-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 

@@ -2,13 +2,11 @@
 title: "Use plugins in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13837440"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:33Z"
+fetched_at: "2026-12-09T06:23:40Z"
 tags: ["claude-ai", "plugins", "skills"]
 ---
 
 # Use plugins in Claude
-
-Updated today
 
 
 Plugins are available on all plans.

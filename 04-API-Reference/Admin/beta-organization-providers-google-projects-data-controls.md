@@ -2,7 +2,7 @@
 title: "Data Controls - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/providers/google/projects/data_controls"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-12-01T06:25:55Z"
+fetched_at: "2026-12-09T06:23:20Z"
 tags: ["api"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Mutiny Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/mutiny"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:26:50Z"
+fetched_at: "2026-12-09T06:24:16Z"
 tags: ["agents", "api", "case-studies"]
 ---
 

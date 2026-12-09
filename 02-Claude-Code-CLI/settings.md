@@ -2,8 +2,8 @@
 title: "Settings files and precedence - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/settings"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-08T06:25:29Z"
-last_modified: "Tue, 08 Dec 2026 04:38:44 GMT"
+fetched_at: "2026-12-09T06:22:50Z"
+last_modified: "Wed, 09 Dec 2026 04:47:13 GMT"
 tags: ["claude-code"]
 ---
 
@@ -299,13 +299,14 @@ For a few keys whose values restrict a session, Claude Code honors a restrictive
 | Key | Value Claude Code honors | Notes |
 |:---|:---|:---|
 | [`disableClaudeAiConnectors`](settings-reference.md#disableclaudeaiconnectors) | `true` from any scope | Honored even when a managed source sets `false` |
+| [`disableRemoteControl`](settings-reference.md#disableremotecontrol) | `true` from any scope | Honored even when a managed source sets `false`. Requires Claude Code v2.1.339 or later |
 | [`enableArtifact`](settings-reference.md#enableartifact) | `false` from any scope, and `disableArtifact: true` from any scope | Honored even when a managed source sets `true`; nothing turns the [Artifact tool](artifacts.md#disable-artifacts) back on. Requires Claude Code v2.1.242 or later |
 | [`isolatePeerMachines`](settings-reference.md#isolatepeermachines) | `true` from any scope | Honored even when a managed source sets `false` |
 | [`permissions.blockReadsOutsideWorkingDirectories`](settings-reference.md#permissions-blockreadsoutsideworkingdirectories) | `true` from any scope | Honored even when a managed source sets `false`. Requires Claude Code v2.1.257 or later |
 | [`permissions.blockWritesOutsideWorkingDirectories`](settings-reference.md#permissions-blockwritesoutsideworkingdirectories) | `true` from any scope | Honored even when a managed source sets `false`. Requires Claude Code v2.1.314 or later |
 | [`permissions.denyInsteadOfPrompting`](settings-reference.md#permissions-denyinsteadofprompting) | `true` from `~/.claude/settings.json` or `--settings` | Honored even when a managed source sets `false`. Requires Claude Code v2.1.319 or later |
 | [`autoMode.classifyAllShell`](settings-reference.md#automode-classifyallshell) | `true` from `~/.claude/settings.json` or `--settings` | Honored even when a managed source sets `false` |
-| [`remoteControlAtStartup`](settings-reference.md#remotecontrolatstartup) | `false` from `.claude/settings.json` or `.claude/settings.local.json` | Honored even when a managed source sets `true`; a project or local `true` is ignored |
+| [`remoteControlAtStartup`](settings-reference.md#remotecontrolatstartup) | `false` from `.claude/settings.json` or `.claude/settings.local.json` | Honored even when a managed source sets `true`; a project or local `true` is ignored. For a server-managed `true`, see [Enable Remote Control for all sessions](remote-control.md#enable-remote-control-for-all-sessions) |
 | [`crossSessionInbound`](settings-reference.md#crosssessioninbound) | A stricter value from `.claude/settings.json` or `.claude/settings.local.json`, on the `accept` \< `hold` \< `refuse` ladder | Honored over managed, `--settings`, and user values; a project or local value that isn’t stricter is ignored |
 | [`useAutoModeDuringPlan`](settings-reference.md#useautomodeduringplan) | `false` from any managed source, `--settings`, `~/.claude/settings.json`, or `.claude/settings.local.json` | Honored even when the winning managed source sets `true`; a `false` in `.claude/settings.json` is ignored. See [the key’s entry](settings-reference.md#useautomodeduringplan) for a file you leave out at launch |
 | [`syncClaudeAiSkills`](settings-reference.md#syncclaudeaiskills) | `false` from any managed source, `--settings`, `~/.claude/settings.json`, or `.claude/settings.local.json` | Honored even when the winning managed source sets `true`; a `false` in `.claude/settings.json` is ignored |

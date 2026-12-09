@@ -2,8 +2,8 @@
 title: "Set up Claude Code in a monorepo or large codebase - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/large-codebases"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:29:51Z"
-last_modified: "Thu, 03 Dec 2026 06:22:58 GMT"
+fetched_at: "2026-12-09T06:22:50Z"
+last_modified: "Wed, 09 Dec 2026 04:46:04 GMT"
 tags: ["claude-code", "git", "skills"]
 ---
 
@@ -93,13 +93,13 @@ Where you launch `claude` determines which files Claude can read and edit withou
 | Start from | File access | CLAUDE.md loaded at launch | Use when |
 |:---|:---|:---|:---|
 | Repository root | Every file | Root only; subdirectory files load on demand | Tasks span multiple packages or subsystems |
-| A subdirectory | That subtree only, until you grant more | That directory’s plus every ancestor’s | Work is scoped to one package or subsystem |
+| A subdirectory | That subtree only, until you grant more | That directory’s and its parent directories’ files | Work is scoped to one package or subsystem |
 
 Project settings in `.claude/settings.json` aren’t inherited from parent directories the way CLAUDE.md files are. For which directory’s `.claude/settings.json` a session reads, see [where Claude Code looks for each file](settings.md#where-claude-code-looks-for-each-file). Each section below states whether its settings file belongs at the repository root or in the subdirectory you start from, and whether it is committed or kept local.
 
 ## [](#layer-claude-md-files-by-directory)Layer CLAUDE.md files by directory
 
-In a large codebase, a single CLAUDE.md at the repository root tends to either grow to cover every subsystem’s conventions, costing context on instructions unrelated to the current task, or stay too generic to be useful. Splitting instructions across per-directory files means Claude loads repository-wide rules plus only the conventions for the code you’re working in. Claude Code loads every [CLAUDE.md](memory.md) file from your working directory and every parent directory at launch, then loads each subdirectory’s file [on demand](memory.md#how-claude-md-files-load). A root file sets repository-wide rules and each subdirectory adds its own. A common split is two levels:
+In a large codebase, a single CLAUDE.md at the repository root tends to either grow to cover every subsystem’s conventions, costing context on instructions unrelated to the current task, or stay too generic to be useful. Splitting instructions across per-directory files means Claude loads repository-wide rules plus only the conventions for the code you’re working in. Claude Code loads the [CLAUDE.md](memory.md) files from your working directory and its parent directories at launch, then loads each subdirectory’s file [on demand](memory.md#how-claude-md-files-load). A root file sets repository-wide rules and each subdirectory adds its own. A common split is two levels:
 
 - **Root `CLAUDE.md`**: instructions that apply everywhere, such as coding standards and commit conventions
 - **Per-subdirectory `CLAUDE.md`**: conventions specific to that area’s stack. In a monorepo that’s one per package. In a large single tree it’s one per subsystem such as `src/db/` or `src/api/`

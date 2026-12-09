@@ -2,7 +2,7 @@
 title: "Review - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/compliance/review"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-01T06:25:39Z"
+fetched_at: "2026-12-09T06:22:52Z"
 tags: ["api"]
 ---
 

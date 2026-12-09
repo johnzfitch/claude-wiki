@@ -556,7 +556,7 @@ Claude Code is an agentic tool. Developers work with Claude directly from their 
 
 ## See why industry leaders choose Claude
 
-[Start building (opens in new tab)](../04-API-Reference/Other/platform-claude-com-playground.md)[See customer stories](claude-com-customers.md)
+[Start building (opens in new tab)](../04-API-Reference/Other/platform-claude-com-playground.md)[See customer stories](customers.md)
 
 - 
 
@@ -609,8 +609,6 @@ Source: https://www.claude.com/customers/aig-case-study
 Path: 18-Industry-UseCases/aig-case-study.md
 
 # Reinventing commercial underwriting
-
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 ### Results
 
@@ -2340,7 +2338,7 @@ Path: 18-Industry-UseCases/audience-strategies.md
 
 # Audience Strategies expands the electronic music industry’s policy influence with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Entertainment
@@ -3245,7 +3243,7 @@ Path: 18-Industry-UseCases/blank-metal-qa.md
 
 # How Blank Metal, a lean professional services firm, runs on Claude Cowork
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services
@@ -4342,8 +4340,6 @@ Source: https://www.claude.com/customers/bristol-myers-squibb
 Path: 18-Industry-UseCases/bristol-myers-squibb.md
 
 # Speeding up new medicine discovery
-
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 ### Results
 
@@ -5663,7 +5659,7 @@ Path: 18-Industry-UseCases/chronograph.md
 
 # Chronograph scales operations and accelerates decision-making with Claude
 
-[Contact sales](https://www.claude.com/contact-sales)
+[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Financial services
@@ -6124,265 +6120,6 @@ Their vision is clear: transform how software gets built in Japan, enabling smal
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
----
-
-## Customer stories | Claude by Anthropic
-
-Source: https://www.claude.com/customers
-Path: 18-Industry-UseCases/claude-com-customers.md
-
-# Customer stories
-
-[Skip to stories](#countOnHero-skip)
-
-\$1.9 trillion a year counts on Stripe Stripe counts on Claude
-
-Over 75,000 organizations count on Palo Alto Networks Palo Alto Networks counts on Claude
-
-\$1.9 trillion
-
-a year
-
-counts
-
-on
-
-Stripe
-
-counts
-
-on
-
-Claude
-
-\$1.9 trillion
-
-a year
-
-counts
-
-on
-
-Stripe
-
-counts
-
-on
-
-Claude
-
-Over 75,000
-
-organizations
-
-count
-
-on
-
-Palo Alto Networks
-
-counts
-
-on
-
-Claude
-
-Over 75,000
-
-organizations
-
-count
-
-on
-
-Palo Alto Networks
-
-counts
-
-on
-
-Claude
-
-[Contact sales](https://www.claude.com/contact-sales)
-
-[Read customer story Stripe](stripe.md)
-
-## Browse more customer stories
-
-Explore more organizations putting Claude to work. Filter by industry, product, company size or region.
-
-Filter and sort
-
-Sort by
-
-NewestAlphabetically (A to Z)Alphabetically (Z to A)
-
-Industry
-
-Automotive
-
-Beneficial Deployments
-
-Cybersecurity
-
-Ecommerce
-
-Education
-
-Energy
-
-Entertainment
-
-Financial services
-
-Government
-
-Healthcare
-
-Insurance
-
-Legal
-
-Life sciences
-
-Marketing and advertising
-
-Nonprofit
-
-Professional services
-
-Recruiting
-
-Retail Services
-
-Scientific research
-
-Software
-
-Telecommunications
-
-Transportation
-
-
-Claude Agent SDK
-
-Claude Code
-
-Claude Cowork
-
-Claude Enterprise
-
-Claude for Nonprofits
-
-Claude Managed Agents
-
-Claude Platform
-
-Claude Tag
-
-Size
-
-Large
-
-Medium
-
-Small
-
-Startup
-
-Partner
-
-Accenture
-
-Artefact
-
-AWS
-
-Blank Metal
-
-Google
-
-Tenex
-
-Geography
-
-Africa
-
-Asia Pacific
-
-Australia
-
-EMEA
-
-Europe
-
-India
-
-Latin America
-
-North America
-
-South America
-
-Grid
-
-List
-
-299 stories
-
-
-### MVB Bank gives its teams 87,000 hours back with Claude
-
-
-### How Capitec uses Claude to safely serve 26 million bank clients
-
-
-### Solve Intelligence delivers quality and efficiency gains in patent work with Claude
-
-
-### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
-
-
-### Speeding up new medicine discovery
-
-
-### Re-engineering how a global enterprise builds itself
-
-
-### Transforming e-commerce in Latin America
-
-
-### Deepening risk expertise through AI
-
-
-### Scaling AI for over 12K employees
-
-
-### Reinventing commercial underwriting
-
-
-### Mid-Ohio Food Collective rebuilds the software behind 2,500 food pantries with Claude
-
-
-### Montgomery County Food Bank extends a small team’s reach across the county with Claude
-
-
-### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### A conversation with IRC on turning frontline health data into action in Burkina Faso
-
-[View more](claude-com-customers.md)
-
-## Count on Claude
-
-Hear from the teams who choose Claude for the work they have to get right.
-
-[Contact sales](https://www.claude.com/contact-sales)[Try Claude](https://claude.ai/)
 
 ---
 
@@ -7379,7 +7116,7 @@ Claude helps retail, travel, telecom, and entertainment companies build and depl
 
 8 live demos
 
-Consumer agent01 / 08
+Consumer agent 01 / 08
 
 ### Budget to basket in one conversation
 
@@ -7389,9 +7126,9 @@ Expand
 
 A shopper asks for a home office setup for under \$800. Your agent searches the catalog, weighs the trade-offs, and builds the cart. It remembers details like a small apartment with no storage for next time.
 
-01consumerRetail and marketplace
+01 consumer Retail and marketplace
 
-Consumer agent02 / 08
+Consumer agent 02 / 08
 
 ### Wish list to booking
 
@@ -7401,9 +7138,9 @@ Expand
 
 Travelers answer a few prompts about their destination while your agent finds hotels and flights. It can check a booking status on request and hold a room once the traveler is ready to commit.
 
-02consumerTravel
+02 consumer Travel
 
-Consumer agent03 / 08
+Consumer agent 03 / 08
 
 ### Questions to the right plan
 
@@ -7413,9 +7150,9 @@ Expand
 
 Customers ask if they’re due for an upgrade, what the early termination fee is, or whether bundling home internet would save money. Your agent compares plans and phones against actual usage, checks what the account qualifies for, and quotes the terms as written.
 
-03consumerTelecom
+03 consumer Telecom
 
-Consumer agent04 / 08
+Consumer agent 04 / 08
 
 ### Work with Claude to decide what tickets to buy
 
@@ -7425,9 +7162,9 @@ Expand
 
 Fans can ask who’s playing this summer, what a Lower Bowl seat includes, or what to do when a show says it’s sold out. Your agent compares tiers with every price all in, shows where the seats are, and holds them while the fan decides.
 
-04consumerEntertainment
+04 consumer Entertainment
 
-Merchant agent05 / 08
+Merchant agent 05 / 08
 
 ### Get a morning briefing that flags what needs you
 
@@ -7437,9 +7174,9 @@ Expand
 
 Merchant agents watch sales, stock, and pricing across the storefront, flag the listings running low and the ones due for a markdown, and draft a restock plan or a promotion on request. Changes are ready for approval before they reach the storefront.
 
-05merchantRetail and marketplace
+05 merchant Retail and marketplace
 
-Merchant agent06 / 08
+Merchant agent 06 / 08
 
 ### Find gaps in occupancy
 
@@ -7449,9 +7186,9 @@ Expand
 
 Supplier agents track bookings and occupancy by property, flag what’s pacing behind like Lisbon stays in October, and draft a rate change or a campaign on request. You sign off on changes and updates before they’re applied.
 
-06merchantTravel
+06 merchant Travel
 
-Merchant agent07 / 08
+Merchant agent 07 / 08
 
 ### Flag rising churn or falling margins in a snapshot
 
@@ -7461,9 +7198,9 @@ Expand
 
 Operations agents track plans, promotions, and the subscriber base, flag rising churn or falling margin, and draft a retention promotion or a plan change on request. You approve the suggestions.
 
-07merchantTelecom
+07 merchant Telecom
 
-Merchant agent08 / 08
+Merchant agent 08 / 08
 
 ### Catch slow sales before the event date arrives
 
@@ -7473,7 +7210,7 @@ Expand
 
 Box office agents track sales against your baseline for every event on sale, flag what’s pacing behind, and draft a discount or a hold policy on request. You approve the changes.
 
-08merchantEntertainment
+08 merchant Entertainment
 
 ## Trusted by
 
@@ -8204,7 +7941,7 @@ Path: 18-Industry-UseCases/cox-communications-qa.md
 
 # Cox Communications on scaling Claude across largest privately-held telecom company in US
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Telecommunications
@@ -8834,7 +8571,7 @@ Nhung Ho, Vice President of AI
 
 Fergal Reid, VP of AI
 
-[Read story](customers-intercom.md)
+[Read story](intercom.md)
 
 > “Claude performed so well that we’re reevaluating our entire model infrastructure. The reasoning capabilities are significantly better, and the conversational tone feels much more natural even out of the box.”
 
@@ -8888,100 +8625,6 @@ Quickstart
 See how other companies are powering customer support agents with Claude
 
 Customer stories
-
----
-
-## Canva Claude Enterprise case study | Claude by Anthropic
-
-Source: https://www.claude.com/customers/canva
-Path: 18-Industry-UseCases/customers-canva.md
-
-# Canva empowers employees across teams with Claude
-
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
-
-Industry:  
-Software
-
-Company size:  
-Medium
-
-Product:  
-Claude Enterprise
-
-Location:  
-Asia Pacific
-
-5,000 employees
-
-empowered with Claude for Work across all teams
-
-65% adoption
-
-reporting daily AI use for productivity
-
-Canva, a leading design and collaboration platform with over 5,000 employees, empowered their teams with Claude for Work, resulting in rapid demand and widespread adoption across the organization. Claude quickly became a highly popular ‘go-to’ tool, with employees showing remarkable enthusiasm for its capabilities. From engineers to product managers, teams across Canva use Claude to bring their ideas to life.
-
-With Claude, Canva:
-
-- Democratizes prototyping, allowing employees to create designs without specialized tools
-- Boosts engineering productivity with powerful code generation
-- Allows team members to quickly write copy in the correct tone and nuance, ideal for polishing content and allowing brand voice consistency
-- Empowers business teams to create custom solutions independently
-
-## Building an experimental AI ecosystem
-
-When Canva began formalizing and expanding their AI assistant tooling in mid-2024, they approached it differently than traditional technology rollouts. They embraced a top-down philosophy driven by their founders, which aimed to help empower Canva’s workforce through familiarity with the technology. Samantha Garrett, who heads Canva’s internal AI Solutions team within the IT Department explains, “We knew it was up to us to give our team the space and time to test, learn and discover what good prompting looks like.”
-
-Instead of locking in a single AI vendor, Canva deliberately created an ecosystem of AI tools to offer their employees. Garrett explains, “We knew there would be rapid developments in different tools that would benefit different groups. We wanted to provide room for experimentation.”
-
-## Why Claude stood out in Canva’s AI toolbox
-
-In this multi-vendor environment, Claude stood out as a great ‘go-to tool’ for many employees. Garrett notes, “Claude has been an extremely popular choice over the last six months.”
-
-Demand for Claude licenses quickly outpaced supply, creating enthusiasm within the company. As Garrett recalls, “We had people begging for Claude accounts—literally.”
-
-Beyond its technical capabilities, Claude’s approachable interface and communication style were key differentiators. “People can’t pinpoint it, but Claude has this vibe in the way it responds. The way it communicates leaves you feeling warm afterwards.”
-
-Another crucial factor was the enterprise-ready nature of [Claude for Work](enterprise.md). “We felt Claude was built enterprise-first, with all the features we truly care about. Even though it was very early days for Claude for Work, we were impressed by their roadmap and saw it as a product that would continue to evolve in ways that would align with what we needed,” said Garrett.
-
-## How Claude enhances work across Canva
-
-Claude’s integration into Canva employees’ workflows supports several key use cases:
-
-- **Design prototyping**: Designers use Claude to simulate and iterate user testing of Canva templates, with Claude populating templates with content from screenshots.
-- **Component building**: Teams build interactive components that can be tested with real users without developer resources.
-- **Product visualization**: Product managers use Claude to develop prototypes of new features and visually explain concepts to engineers or designers.
-- **Collaboration**: Product managers and designers use Claude’s Projects feature to maintain context about product design styles, principles, and philosophies, creating reusable workspaces for consistent outputs.
-- **Code generation**: Engineers provide “overwhelming feedback about Claude’s excellent capabilities” in writing and optimizing code.
-
-Garrett explains: “One product manager commented, ‘Claude has allowed me to create prototypes I wouldn’t have attempted otherwise, giving me a visual way to communicate my ideas to the team.’” The Projects feature has been valuable, allowing teams to build design knowledge repositories for Claude. “It’s enabling people from non-design backgrounds to express concepts in a completely new way.”
-
-## From AI everywhere to AI impact
-
-Encouragement in testing, learning and experimenting with AI tools has quickly cultivated a culture of collaboration among Canva’s team, with employees regularly sharing their AI successes with one another. Garrett says, “We have internal Slack channels for sharing AI success stories. People regularly post videos showing ‘here’s this cool thing I did with Claude.’” Canva’s internal education team, Canva University, has also put together ‘AI school’ content for employees to learn and implement AI. This has contributed to 65% of team members recounting that they use AI to increase productivity and effectiveness either “everyday” or “often”.
-
-Looking ahead, the company is shifting from “AI everywhere” to “AI impact,” to better quantify the productivity gains and business benefits of their AI investments.
-
-## Navigating the AI future with Claude
-
-Canva’s AI journey represents a shift in technology adoption within organizations. Garrett reflects, “Never before have we seen new technologies adopted so quickly and integrated so meaningfully as part of the day-to-day.”
-
-In this evolving landscape, Canva employees value Claude’s enterprise capabilities, user-friendly interface, and high-quality outputs. Garrett concludes, “It’s key to encourage teams to experiment and learn as they go in a space that’s changing so quickly. Rather than waiting for all the answers, giving people the space to test ideas and adapt helps us grow with the technology—and shape where it goes next, together.”
-
-## Related stories
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
-
-
-### Re-engineering how a global enterprise builds itself
-
-
-### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -9094,9 +8737,94 @@ For the Descript team, the most meaningful impact isn’t efficiency gains for p
 
 ---
 
+## GitLab Claude Platform (API) case study | Claude by Anthropic
+
+Source: https://www.claude.com/customers/gitlab
+Path: 18-Industry-UseCases/customers-gitlab.md
+
+# GitLab powers stable, secure software development with Claude
+
+[Try Claude](https://claude.ai)
+
+Industry:  
+Software
+
+Company size:  
+Medium
+
+Product:  
+Claude Platform
+
+Location:  
+North America
+
+25-50% productivity gains
+
+across internal workflows with Claude
+
+Weeks not years
+
+AI feature development time with Claude
+
+GitLab, the most comprehensive DevSecOps platform, uses Claude to drive AI-powered features across their software development, deployment and security platform. By leveraging Claude’s capabilities, GitLab delivers innovative AI solutions while maintaining the stability and security its customers demand.
+
+- Several Claude-powered features are implemented across the platform
+- Claude delivers high-context and accurate code generation for users
+- Accelerates development and deployment of AI features for Gitlab engineering team
+
+## Balancing innovation with stability in DevSecOps
+
+GitLab’s AI-powered platform helps companies manage the entire software development lifecycle. With security and speed at the core of its value proposition, GitLab needed to balance AI’s potential with taking a privacy-first approach to embedding AI capabilities across the platform.
+
+“Our mission is to enable everyone to contribute to and co-create the software that powers our world,” says Taylor McCaslin, Group Manager of Product, Data Science AI/ML at GitLab. “That’s a major undertaking we do not take lightly.”
+
+As GitLab embarked on its journey to integrate generative AI, they recognized that collaborating with an AI company like Anthropic would be the most effective way to integrate the technology into their platform. GitLab Principal Engineer Jessie Young explains, “As a company that specializes in APIs, we wanted to weave AI into various features without reinventing the wheel. Partnering with Anthropic allowed us to access powerful and easy-to-use AI models that could seamlessly integrate with our platform.”
+
+## Implementing a multi-model approach with Claude
+
+GitLab hit its stride when more advanced AI models became available. The company has now integrated AI throughout its platform, with features for generative coding, interactive chat, planning summarization, and explaining and remediating software vulnerabilities. To ensure they’re using the best tool for each task, GitLab created a model evaluation team that assesses new vendors and new versions of models.
+
+“Since we have AI-powered use cases across the entire software development lifecycle, we need an approach that enables us to choose the right model for the right use case. This makes the Claude model family approach a huge advantage for our team,” says McCaslin.
+
+GitLab chose Claude 3 models to power their AI-powered Duo features due to their performance and the fully featured developer experience. “We see consistently strong performance from Claude 3 models for thoughtful, holistic, and contextualized code generation and other software development-related tasks,” McCaslin notes, attributing this partly to Claude’s long context window.
+
+## Empowering engineers and ensuring reliability
+
+For GitLab, Anthropic’s intuitive developer tools have enabled their team to build AI-powered features efficiently.
+
+“The tooling Anthropic provides us is approachable for somebody who doesn’t have a machine learning background,” says Young. “Anthropic’s developer tools and docs enable us to have dozens of people with more traditional software engineering backgrounds work on AI features.”
+
+GitLab values Anthropic’s commitment to transparency and privacy in this rapidly evolving AI landscape. This reliability is essential for GitLab as they work to deliver stable, secure software development tools to their customers.
+
+> Anthropic shares our values of privacy and transparency and are straightforward to work with. That’s especially important for us as an enterprise organization that builds reliable software.
+
+— Taylor McCaslin, Group Manager of Product, Data Science AI/ML
+
+## Looking to an AI-powered future
+
+As GitLab continues to evolve their platform, the company is well-positioned to lead in AI-driven DevSecOps. With Claude powering key Duo features and providing a foundation for exploring future use cases, GitLab can focus on delivering cutting-edge capabilities that their customers can rely on.
+
+By choosing Claude, GitLab has found foundation models that provide powerful AI capabilities and align with their commitment to stability and security in software development.
+
+## Related stories
+
+
+### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
+
+
+### Re-engineering how a global enterprise builds itself
+
+
+### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
+
+
+### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
+
+---
+
 ## Intercom Claude Platform (API) case study | Claude by Anthropic
 
-Source: https://www.claude.com/customers/intercom
+Source: https://www.anthropic.com/customers/intercom
 Path: 18-Industry-UseCases/customers-intercom.md
 
 # Intercom provides customer service tech that delivers up to 86% resolution rates with Claude
@@ -9183,6 +8911,21 @@ The transformation goes far beyond automation metrics. Intercom has already seen
 
 Looking ahead, Intercom envisions support teams becoming strategic operators who enhance AI systems while focusing on the most complex customer needs. “We build product at the very boundary of what’s possible,” said Reid.
 
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
 ## Related stories
 
 
@@ -9199,12 +8942,12 @@ Looking ahead, Intercom envisions support teams becoming strategic operators who
 
 ---
 
-## Sourcegraph Claude Platform (API) case study | Claude by Anthropic
+## Zoom Claude Platform (API) case study | Claude by Anthropic
 
-Source: https://www.anthropic.com/customers/sourcegraph
-Path: 18-Industry-UseCases/customers-sourcegraph.md
+Source: https://www.claude.com/customers/zoom
+Path: 18-Industry-UseCases/customers-zoom.md
 
-# Sourcegraph enhances the intelligence and speed of their AI-powered coding assistant with Claude
+# Zoom AI Companion boosts user engagement and satisfaction with Claude
 
 [Try Claude](https://claude.ai)
 
@@ -9212,68 +8955,72 @@ Industry:
 Software
 
 Company size:  
-Small
+Medium
 
 Product:  
 Claude Platform
 
+Partner:  
+Google
+
 Location:  
 North America
 
-75% increase
+14% improvement
 
-in code insert rate
+in meeting summary accuracy
 
-2x speed
+98% satisfaction
 
-improvement over previous model
+reported by GitLab team members
 
-Sourcegraph’s AI coding assistant, Cody, uses Claude 3 Sonnet as the default large language model for the free plan, delivering suggestions twice as fast with increased accuracy for developers.
+Zoom, the AI-first work platform, is bringing AI-driven collaboration and productivity to millions of users around the world, and uses Claude in addition to other third party models as part of their federated approach. With the addition of Claude to its federated approach, Zoom AI Companion, the company’s AI assistant, was able to achieve a 14% accuracy improvement in meeting summaries based on Zoom’s internal testing.
 
-## Creating a faster, intelligent AI coding assistant
+## The Hybrid work dilemma
 
-Sourcegraph is a code intelligence company that builds tools for developers to search and navigate code across an entire codebase. In 2023, it introduced Cody: an artificial intelligence (AI) coding assistant designed to help developers write and understand code faster. By analyzing the entire codebase, Cody provides context-aware chat and other valuable tools that take into account the full project scope rather than relying on isolated code snippets, significantly accelerating software development.
+The surge in remote work brought a new set of challenges for businesses, particularly in managing time and productivity. A survey from Morning Consult, commissioned by Zoom, highlighted the extent of these issues:
 
-“Cody accelerates the inner loop of software development,” says Beyang Liu, Chief Technology Officer and Cofounder of Sourcegraph. “It has features like inline completions, codebase-aware chat, inline editing, and tools that alleviate some of the day-to-day burdens that developers experience. This accelerates the pace at which they’re able to write code.”
+- 82% of leaders and 72% of employees reported insufficient time between meetings or chats to complete tasks
+- Over one-third of leaders (35%) spend three or more hours daily on in-person meetings or email
+- Conversely, 84% of leaders whose teams use AI reported faster task completion and increased productivity
 
-From its initial release, Cody has allowed developers to select Claude as the large language model powering its features. In 2024, Sourcegraph made the entire Claude 3 model family—Haiku, Sonnet, and Opus—accessible to developers on every Cody plan.
+Zoom identified a critical need: streamlining workflows to allow users to focus on tasks requiring human creativity and strategic thinking. The company saw generative AI as a potential solution to this problem.
 
-“Claude 3 models excel at following instructions, generating production-ready code without requiring manual intervention or code snippets,” says Philipp Spiess, Software Engineer at Sourcegraph. “We’re confident that it effectively meets developers’ needs and propels their projects forward.”
+## Transforming meetings into productivity powerhouses
 
-## Improving developer workflows with the Claude 3 model family
+“The quality of our AI features has improved dramatically thanks to our ability to quickly integrate with the new models from Claude. We’re seeing much higher user engagement and satisfaction, particularly with our automated meeting summaries and AI-assisted document creation,” said Will Siegelin, Product Manager at Zoom.
 
-Optimized for different levels of speed and intelligence, each Claude 3 model excels at different functions within Cody while helping Sourcegraph keep its costs low without compromising quality.
+Zoom’s AI Companion, powered by Anthropic’s Claude and other third party models, directly addresses the time management and productivity challenges of hybrid work environments. By automating routine tasks and enhancing collaboration, AI Companion helps users “work happy” while boosting efficiency. Here’s how:
 
-Claude 3 Sonnet serves as the default model for the free version of Cody, with improved coding abilities and two times the speed of Anthropic’s previous model, Claude 2.1. Pro and Enterprise users can take advantage of Opus, Anthropic’s most powerful model with industry-leading coding abilities and long-context recall accuracy. Devs also have the option of using Haiku—Anthropic’s fastest model—for use cases where rapid responses are critical.
+- Meeting Summaries: Claude helps generate high-quality, automated recaps, and next steps allowing participants to stay fully engaged during meetings without worrying about note-taking. This directly tackles the issue of time lost to meetings, as employees can now focus on strategic discussions rather than documentation.
+- In-Meeting Questions: Users can easily catch up on missed parts of meetings by asking AI Companion questions like “What were the key points just discussed?” or “Was my name mentioned?” This feature helps combat the fatigue and distraction often associated with back-to-back meetings.
+- Meeting next steps: Claude helps generate high-quality, automated recaps and next steps so that participants can stay fully engaged.
+- Zoom Docs: Claude helps transform meeting content into actionable collaborative documents, wikis, and plans. This streamlines the often time-consuming process of post-meeting follow-ups and documentation, addressing the challenge of insufficient time between meetings to complete tasks.
+- Meeting Prep: By analyzing previous communications, Claude helps craft agendas and pose questions for future meetings. This feature enhances meeting productivity, potentially reducing the overall time spent in meetings - a key concern highlighted in the Morning Consult survey.
 
-The Claude 3 model family is integral to Cody’s chat and custom command features. Developers can ask questions and receive answers related to their entire codebase, which helps quickly resolve issues and understand complex code interactions. They can also request Cody to perform specific tasks, such as refactoring code or generating documentation, with the custom commands feature. With the near-perfect recall accuracy of Claude 3 Opus, Cody gives developers even better results because it can understand large amounts of code context without missing key information.
+The impact of these AI-driven features has been significant. “Partnering with Anthropic, along with other LLMs as part of our federated approach, has allowed us to keep rapidly innovating and respond to customer requests for new features quickly, which really differentiates us in the market,” said Siegelin.
 
-“We’ve decided to use Claude as our default chat model in Cody,” says Liu. “It’s fantastic at incorporating the context we provide into accurate answers about a user’s private codebase and writing code that fits within the context of your code. The family of models, from Opus to Haiku, provides several great points along the frontier of speed and intelligence that power multiple Cody features.”
+This agility in development and deployment has led to tangible outcomes:
 
-## Achieving more accurate results for developers
+- A 14% improvement in meeting summary accuracy, enhancing the quality of post-meeting documentation
+- Rapid integration of new AI models, with features being enhanced within just two weeks of new model releases
+- Increased user engagement and satisfaction
 
-Sourcegraph’s AI assistant, now enhanced by Claude, has transformed the coding experience for developers. Since rolling out Claude 3 Sonnet as the default model to Cody Free users, Sourcegraph has seen an approximate 75 percent increase in code insert rate; Cody users are taking almost twice as much code from Cody’s suggestions and inserting it directly into their files, which indicates an increase in code quality.
+## Selecting Claude for trusted, high-quality AI integration
 
-Claude 3 Sonnet delivers chat and command responses at twice the speed of its predecessor, which further accelerates the coding process. Sourcegraph also saw that roughly 55 percent of Cody Pro users switched their default model to the new Claude 3 models in the month following the launch.
+Zoom chose to integrate Claude because of its accuracy, quality, and safety features, which align with the company’s commitment to responsible AI. Claude 3.5 Sonnet was deployed within two weeks of its release—demonstrating Zoom’s remarkable agility in embracing cutting-edge AI technology. This rapid adoption not only maintained a secure foundation for AI Companion but also ensured that Zoom’s customers were among the first to benefit from these advanced capabilities.
 
-Sourcegraph plans to expand Cody’s capabilities even further. The company has launched an experimental project to bring more context sources into its integrated development environment, such as system monitoring metrics, to enhance the accuracy and relevancy of the code suggestions. This improvement will take advantage of the large 200K context window available in every Claude 3 model, which will set the stage for even more sophisticated AI interactions. “Our users will soon have the ability to reliably generate code changes, especially with the Claude 3 Haiku model,” says Spiess. “Before, no model offered the latency required to make code edits. We’re now prototyping features with this use case so that we can make the most out of these capabilities.”
+Anthropic’s focus on safety and human-driven development resonated with Zoom’s approach to responsible AI. Claude’s capabilities enabled Zoom to quickly develop new AI features without compromising quality or security, supporting their mission to deliver innovative, reliable solutions for businesses of all sizes.
 
-These advancements will help solidify Cody as an essential tool in a developer’s repository, and Anthropic is working closely with Sourcegraph to make these upgrades possible. “We’re very happy with our partnership with Anthropic,” says Liu. “The team has been absolutely a delight to work with—super helpful and super sharp. We’re looking forward to continuing to build with Claude to push the frontier of AI coding capabilities.”
+Siegelin notes, “Deploying Claude models as part of our federated approach allows us to offer more enterprise-grade AI capabilities while meeting our largest customers’ high standards for intelligence, reliability and security.”
 
-### Enterprise
+## The future of AI-enhanced collaboration
 
-Security, compliance and admin controls for your whole team.
+Zoom plans to expand AI Companion features, focusing on cross-cultural communication. Xuedong Huang, Zoom’s Chief Technology Officer, says, “We’re exploring ways to use Claude to break down language barriers in global meetings and automatically generate culturally nuanced communications. Our goal is to make Zoom an AI-first productivity hub that adapts to each user’s unique needs.”
 
-US\$20 + tax
+> In the era of AI, we’re empowering humans to work happier, collaborate better, and focus on what truly matters. The future of work isn’t about AI replacing us; it’s about AI helping us unlock our full potential.
 
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+— Xuedong Huang, CTO
 
 ## Related stories
 
@@ -9546,20 +9293,7 @@ List
 
 Hear from the teams who choose Claude for the work they have to get right.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Contact sales](https://www.anthropic.com/contact-sales)[Try Claude](https://claude.ai/)
 
 ---
 
@@ -9949,7 +9683,7 @@ Path: 18-Industry-UseCases/cyera-qa.md
 
 # Cyera on making Claude Cowork the front door to 40 tools
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Cybersecurity
@@ -10083,7 +9817,7 @@ Path: 18-Industry-UseCases/cyera.md
 
 # Cyera scales agentic AI across 1,500 employees with Claude Enterprise
 
-[Contact sales](https://www.claude.com/contact-sales)
+[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Cybersecurity
@@ -10287,7 +10021,7 @@ Path: 18-Industry-UseCases/deepgram.md
 
 # Deepgram ships 4–10x more durable code with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -10616,130 +10350,6 @@ Schäfer is set to expand Delivery Hero’s Herogen team and raise its year-end 
 Schäfer is also candid about what comes next. As agentic engineering accelerates the development phase, the constraint shifts downstream. “If you churn out five times more changes to your production environment, you will have five times more incidents if the change failure rate remains at the same level,” he noted. The team is investing in agent-driven operations and safer rollouts alongside expanding what Herogen can build.
 
 “Every fifth pull request that’s merged, we want that to be done by Herogen in 2026,” Schäfer said. “It’s a very ambitious target, but we’re betting on the improvement in LLMs, especially in Claude, to help us with that.”
-
-## Related stories
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
-
-
-### Re-engineering how a global enterprise builds itself
-
-
-### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
----
-
-## Descript Claude Platform (API) case study | Claude by Anthropic
-
-Source: https://www.anthropic.com/customers/descript
-Path: 18-Industry-UseCases/descript.md
-
-# Descript brings creative taste to agentic video editing with Claude
-
-[Try Claude](https://claude.ai)
-
-Industry:  
-Software
-
-Company size:  
-Small
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-13–23% higher intent adherence than leading competitors
-
-Claude Opus 4.6 outperformed other frontier models on Descript’s evaluation criteria for translating creative intent
-
-Two thirds of users select a Claude model in Descript’s agent
-
-Descript also ships Claude Sonnet as the default model for its agent
-
-Descript makes video editing work like editing a document: users change the text, and the video updates to match. Last year, the team launched Underlord, an AI agent powered by Claude, that automates complex edits users would otherwise do manually. In January 2026, Descript shipped major updates to Underlord, with Claude Sonnet 4.5 as the default model for self-serve, and Opus 4.6 for enterprise customers.
-
-## With Claude, Descript achieved:
-
-- 13–23% higher intent adherence for Claude Opus 4.6 over leading frontier models in internal evaluations, measured across 100+ real-world test cases
-- Two-thirds of models manually selected in the model picker are Claude models
-- 9% higher export rate for agent users compared to non-agent users, with nearly 50% more edits made per export demonstrating a deeper creative process
-- 46% higher free-to-paid conversion among users who engaged with Underlord compared to otherwise active free users who did not
-- 30%+ of all Descript projects now using its agent Underlord at some point in the project lifecycle
-- Integration of new Claude models in as little as half a day
-- Opus 4.6 outperformed other frontier models on Descript’s “Do What I Asked” evaluation criteria, which measures how well the model translates a user’s creative intent into concrete editing actions.
-
-## The challenge
-
-## From workflows to an open-world agent
-
-Descript’s AI journey didn’t start with agents. The team initially built structured AI workflows: features like “Edit for clarity” or “Create clips” that ran through predetermined orchestration steps, using an LLM as an API call within a fixed pipeline. Descript first integrated Claude in mid-2024 for these workflows, where it excelled at understanding the flow of content and creating compelling clips from longer videos.
-
-These workflows worked for their specific use cases but broke down at the edges. The old system had hard-coded pipelines for specific tasks: “Edit for clarity” would chunk a script, send it to an LLM, and batch-apply cuts. But if a user wanted something slightly different, like targeting only a few paragraphs for edits, or putting edits in a new composition instead of changing the original, the rigid orchestration couldn’t accommodate it. “Sometimes users would want something that was a little bit different, and even with an open prompt box, it just wasn’t going to work,” said Rachel Bloch Mellon, Head of AI Engineering.
-
-Claude Platform
-
-Use the Claude API to create new user experiences, products, and ways to work with the most advanced AI models on the market.
-
-[Read more](https://www.anthropic.com/platform/api)
-
-## The solution
-
-## Selecting Claude for creative intent
-
-Building Underlord as a fully agentic system meant the underlying model needed to reason about creative intent, coordinate dozens of tools, and make judgment calls about narrative flow.
-
-Descript evaluated frontier models using an internal framework built around three dimensions: “Don’t break things,” “Do what I asked,” and “Do it well.” The team ran more than 100 test cases drawn from real user queries, weighted toward nuanced and difficult edits. Each test is scored by an LLM-as-judge that the team has calibrated against human reviewers. Opus 4.6 outperformed other leading frontier models by 13–23% on intent adherence, with corresponding advantages on quality.
-
-That first dimension—whether it preserves the integrity of the user’s project—mattered most. Users are far more tolerant of Underlord not quite nailing their creative preferences than of it overstepping, the team shared. “The degree of anger you see when people say ‘it did too much’ is much greater than when it didn’t quite get the taste right,” said Aleks Mistratov, Head of AI Product.
-
-A lot of video editing comes down to taste. “We’ve found that Claude models do a better job converting very vague and high-level descriptions of taste into concrete edits that are holistically aligned with the user’s intent,” said Mistratov. “This produces more polished final videos with less required direction from the user.”
-
-Introducing Claude Opus 4.6
-
-We’re upgrading our smartest model. The new Claude Opus 4.6 improves on its predecessor’s coding skills. It plans more carefully, sustains agentic tasks for longer, and features a 1M token context window.
-
-## The outcome
-
-## How Underlord with Claude changes the editing process
-
-Descript offers all three Claude model tiers through Underlord’s model picker: Sonnet models as the default for most users, Opus for enterprise customers who prioritize quality, and Haiku for fast, iterative sessions. More than two thirds of Underlord users default to or select a Claude model.
-
-The advantages show up most clearly on tasks that require creative reasoning. A user uploads a hypnotherapy recording and asks Underlord to recommend where to lengthen or shorten pauses for therapeutic effect. A podcast host provides a detailed list of audio refinements: adjusting music transitions, balancing levels between speakers, adding chapter markers. “Opus outperforms the other leading models on those sorts of things,” said Mistratov.
-
-The collaborative workflows are where Underlord really comes alive. A user might ask: ‘Can you highlight parts of the script where an infographic might help me deliver my point?’ Then they review the suggestions and push back where they disagree. “Those types of collaborative workflows were impossible with one-shotting and workflows, and are far more possible now with the agent,” Mistratov said.
-
-Descript’s philosophy is that Underlord should be a “co-editor to assist in creation, rather than a tool that can one-shot to a final result.” That keeps users in the director’s chair while Underlord handles the tedious work. “There is so much more of a positive reception of cutting out the drudgery, but keeping the user and the creator in control,” Mistratov said.
-
-The numbers tell a similar story. Agent users export at an 8.6% higher rate than non-agent users and make nearly 50% more edits per export, suggesting Underlord isn’t replacing the creative process but deepening it. Over 30% of Descript projects now involve agentic editing at some point in the project lifecycle.
-
-## Looking to the future
-
-Descript’s thesis was that building a generalized agent with broad context and low-level tools would let them ride improvements in frontier model intelligence. That bet has paid off: when Descript upgraded from Opus 4.5 to 4.6, quality metrics improved across the board on offline evals—with no changes to the agent harness. Opus 4.6 was also their fastest model integration yet: half a day from release to understanding the model’s strengths and weaknesses. The team is now focused on multi-turn success metrics, moving beyond single-query evaluations to understanding how well the agent performs across entire collaborative editing sessions.
-
-For the Descript team, the most meaningful impact isn’t efficiency gains for power users. It’s expanding who can make videos in the first place.
-
-“Underlord might make a pro user who produces five videos a week much more efficient,” Mellon said. “But it’s an even bigger unlock for the teacher who wants to make engaging content for their students but doesn’t have the time to learn complex NLE software, or the time-constrained small business owner who wants to elevate their brand messaging.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -11835,15 +11445,15 @@ The frontier, on every desk
 
 Put Claude to work across your organization. Help everyone think deeper, do more, and build securely.
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Contact sales](https://www.claude.com/contact-sales)
+[Get Enterprise plan](https://claude.ai/create/enterprise)[Build on Claude Platform](https://www.claude.com/platform/api)
 
 ## Trusted by the world’s leading organizations
 
 > “We saw 12 hours of prototyping work collapse into about 20 minutes. Then your whole team can jump in and refine it together.”
 
-30+concurrent agent tasks from a single task board
+30+ concurrent agent tasks from a single task board
 
-97%reduction in prototyping time
+97% reduction in prototyping time
 
 Industry:  
 Software
@@ -11859,7 +11469,7 @@ North America
 
 > “In a highly regulated industry, we can't just throw our data and information into a large language model and hope for the best. Our conversations with Anthropic really guided in the ways we can securely use Claude for planning, for strategic tasks, for code generation.”
 
-1000xclinical study documentation down from 10 weeks to 10 minutes
+1000x clinical study documentation down from 10 weeks to 10 minutes
 
 Industry:  
 Life sciences
@@ -11875,7 +11485,7 @@ Europe
 
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 
-97minutes per week saved by the average user through summarization and recap features
+97 minutes per week saved by the average user through summarization and recap features
 
 Industry:  
 Software
@@ -11891,7 +11501,7 @@ North America
 
 > “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
 
-90%week-over-week growth company-wide deployment, with rapid global adoption
+90% week-over-week growth company-wide deployment, with rapid global adoption
 
 Industry:  
 Insurance
@@ -11907,9 +11517,9 @@ EMEA
 
 > “Through using Claude, we’ve saved millions, which we have reinvested in upskilling our customer support agents. We’ve empowered our agents to focus on those more complex issues that really require human care.”
 
-87%reduction in customer support time
+87% reduction in customer support time
 
-30%more accurate teams making sharper calls
+30% more accurate teams making sharper calls
 
 Industry:  
 Transportation
@@ -11925,7 +11535,7 @@ North America
 
 > “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
 
-1,200xfaster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
+1,200x faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
 
 Industry:  
 Financial services
@@ -11941,9 +11551,9 @@ North America
 
 > “We saw 12 hours of prototyping work collapse into about 20 minutes. Then your whole team can jump in and refine it together.”
 
-30+concurrent agent tasks from a single task board
+30+ concurrent agent tasks from a single task board
 
-97%reduction in prototyping time
+97% reduction in prototyping time
 
 Industry:  
 Software
@@ -11959,7 +11569,7 @@ North America
 
 > “In a highly regulated industry, we can't just throw our data and information into a large language model and hope for the best. Our conversations with Anthropic really guided in the ways we can securely use Claude for planning, for strategic tasks, for code generation.”
 
-1000xclinical study documentation down from 10 weeks to 10 minutes
+1000x clinical study documentation down from 10 weeks to 10 minutes
 
 Industry:  
 Life sciences
@@ -11975,7 +11585,7 @@ Europe
 
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 
-97minutes per week saved by the average user through summarization and recap features
+97 minutes per week saved by the average user through summarization and recap features
 
 Industry:  
 Software
@@ -11991,7 +11601,7 @@ North America
 
 > “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
 
-90%week-over-week growth company-wide deployment, with rapid global adoption
+90% week-over-week growth company-wide deployment, with rapid global adoption
 
 Industry:  
 Insurance
@@ -12253,7 +11863,7 @@ Usage is charged at API rates, based on what your team uses. Annual commitment r
 
 [Get the Enterprise plan](https://claude.ai/create/enterprise)[Chat about your plan](https://claude.ai/account-advisor)
 
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Build on the Claude Platform
 
@@ -12283,7 +11893,7 @@ Customer story
 
 Canva empowers employees across teams with Claude
 
-[Read story](customers-canva.md)
+[Read story](canva.md)
 
 Customer story
 
@@ -15125,7 +14735,7 @@ McCaslin sees the partnership between GitLab and Anthropic as a key driver of th
 
 ## GitLab Claude Platform (API) case study | Claude by Anthropic
 
-Source: https://www.claude.com/customers/gitlab
+Source: https://www.anthropic.com/customers/gitlab
 Path: 18-Industry-UseCases/gitlab.md
 
 # GitLab powers stable, secure software development with Claude
@@ -15191,6 +14801,21 @@ GitLab values Anthropic’s commitment to transparency and privacy in this rapid
 As GitLab continues to evolve their platform, the company is well-positioned to lead in AI-driven DevSecOps. With Claude powering key Duo features and providing a foundation for exploring future use cases, GitLab can focus on delivering cutting-edge capabilities that their customers can rely on.
 
 By choosing Claude, GitLab has found foundation models that provide powerful AI capabilities and align with their commitment to stability and security in software development.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
@@ -15297,8 +14922,8 @@ Using the attached district health reports and school enrollment data, identify 
 
 Attachments
 
-- District_Health_Facilities_Q2_20264.2 MBXLSX
-- School_Enrollment_202623.6 MBCSV
+- District_Health_Facilities_Q2_2026 4.2 MB XLSX
+- School_Enrollment_2026 23.6 MB CSV
 
 ### Turn department data into national programs
 
@@ -16543,8 +16168,8 @@ Help me review this prior authorization for a Medicare patient needing a robotic
 
 Attachments
 
-- Fax - Medicare prior auth request4kbPDF
-- Patient history physical5kbDOC
+- Fax - Medicare prior auth request 4kb PDF
+- Patient history physical 5kb DOC
 
 ### Prior Authorization Review
 
@@ -17510,7 +17135,7 @@ Path: 18-Industry-UseCases/ig-group.md
 
 # IG Group boosts productivity and saves operational costs with Claude for Work
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Financial services
@@ -17796,6 +17421,111 @@ As financial services evolve in a digital world, Inscribe and Claude stand at th
 
 
 ### Transforming e-commerce in Latin America
+
+---
+
+## Intercom Claude Platform (API) case study | Claude by Anthropic
+
+Source: https://www.claude.com/customers/intercom
+Path: 18-Industry-UseCases/intercom.md
+
+# Intercom provides customer service tech that delivers up to 86% resolution rates with Claude
+
+[Try Claude](https://claude.ai)
+
+Industry:  
+Software
+
+Company size:  
+Medium
+
+Product:  
+Claude Platform
+
+Location:  
+Europe
+
+86% resolution
+
+rate with human-quality support responses
+
+51% average
+
+resolution rate out of the box
+
+Intercom is a leading customer service platform that uses Claude to help its over 25,000 customers automatically resolve millions of customer support queries with human-quality responses. Powered by Claude, Intercom’s AI agent Fin provides instant, accurate answers for customers 24/7, delivers personalized, conversational support, and enables human agents to focus on more complex queries.
+
+With Claude, Intercom’s Fin:
+
+- Resolves up to 86% of customer’s support volume with human-quality, personalized responses
+- Achieves a 51% average resolution rate out of the box
+- Reduces response times from 30 minutes to seconds
+- Delivers responses in over 45 languages for global customers
+- Provides customized tone of voice and answer length for each business
+
+
+## The challenge of delivering human-quality support at scale
+
+As a pioneer in customer service software, Intercom has consistently pushed the boundaries of what’s possible. Through years of experience, they saw that traditional support models were breaking under modern pressures: support teams were stretched thin, customers expected instant, human-quality answers, and businesses needed to scale support without sacrificing the personal touch.
+
+“Customer support is very expensive to deliver,” said Fergal Reid, VP of AI at Intercom. “Support reps spend a lot of time searching for authoritative answers, even for questions they’ve seen before. Meanwhile, businesses must choose between slower response times, lower quality, or hiring to scale their team in an unsustainable fashion.”
+
+While other AI agents focused on deflecting customer inquiries, Intercom saw an opportunity to build something fundamentally different with Fin. “We never wanted to build a deflection engine that would just frustrate a customer and get in their way. We’ve always believed that truly resolving customer questions is the better approach to customer support in the long run,” said Reid.
+
+## Choosing Claude for superior intelligence and reliability
+
+“Our testing process is exhaustive,” explains Pedro Tabacof, Staff Machine Learning Scientist at Intercom. “Every change, from minor tweaks to major updates, is rigorously tested against our production baseline.” The evaluation goes beyond basic metrics, examining answer accuracy, resolution rates, customer satisfaction, and response quality. Most importantly, each model must prove it can deliver consistent, high-quality responses at scale.
+
+After analyzing millions of real customer conversations, three key factors led Intercom to choose Claude:
+
+- **Superior performance:** Through comprehensive evaluations, Claude consistently outperformed other models. “We switched to Anthropic because its Claude models are the best at providing high-quality answers to our customers at scale,” said Reid. The results speak for themselves—Fin achieves a 51% resolution rate out of the box, before any customization or tuning.
+- **Reliability and scale:** Claude demonstrated enterprise-grade reliability at global scale across Intercom’s diverse customer base. Claude helps Fin maintain high-quality responses while handling millions of support queries daily, delivering consistent results whether serving startups or global enterprises. This scalability enables Intercom’s customers to grow their support operations without compromising on quality or response time.
+- **Strategic partnership:** Intercom’s relationship with Anthropic has proven valuable beyond model performance. “The partnership with Anthropic was excellent because we had very good solutions engineers who shared important expertise,” noted Tabacof. This collaboration helped Intercom optimize their implementation and unlock new capabilities, including personalized answer length and tone, policy-aware responses, and sophisticated conversation analysis.
+
+The strongest validation of Intercom’s approach comes from Anthropic choosing Fin as their customer service AI agent. Mike Krieger, Chief Product Officer at Anthropic, describes the Intercom linkup as his “favorite kind of partnership” because it’s based on “experimentation and evaluation.” Des Traynor, Co-founder & Chief Strategy Officer of Intercom adds, “Working with Anthropic keeps us at the forefront of AI, letting us explore the future and work on the bleeding edge, while delivering stable, reliable, and incredible results for our customers.”
+
+## The four pillars of high quality AI support
+
+Through testing and refinement, Intercom integrated Claude into their Fin AI agent to revolutionize customer support through four key capabilities:
+
+- **Knowledge**: Fin learns everything about a company’s products and services, using their entire knowledge base to generate accurate answers. “Previously, someone might spend 30 minutes searching through help articles. With Fin powered by Claude, they get their answer instantly,” said Reid.
+- **Behavior**: Fin adapts its communication style to match each business, maintaining a consistent tone of voice while following specific policies and procedures. This ensures reliable, personalized support that aligns with each company’s brand and guidelines.
+- **Actions**: Rather than just providing information, Fin can take concrete actions on behalf of customers - from processing refunds to managing account changes. “This capability to handle complex workflows autonomously will take us from 50% average resolution rates to potentially 80 or 90%,” said Tabacof.
+- **Insights**: Fin provides visibility across the entire support operation through AI-generated analytics. This helps businesses ensure consistently high-quality support while identifying areas for improvement.
+
+## Customer success: How companies like Synthesia, Fundrise, and Lightspeed measure the business value of Claude
+
+Through rigorous testing and monitoring, Intercom has documented that Fin powered by Claude consistently achieves a 51% average resolution rate across their customer base. This impact is evident across organizations of all sizes.
+
+For startups like **Synthesia**, the results were immediate. Within six months of implementing Fin, the software company saw the AI agent resolve over 6,000 conversations, save over 1,300 hours, and achieve self-serve support rates as high as 87%.
+
+Growing companies like **Fundrise** underwent similar transformation. Within three months of implementing Fin, the real estate investment platform automated over 50% of their total support volume while maintaining a 95% response accuracy rate. During seasonal support spikes, Fin helped reduce their case volume by nearly 50% year-over-year.
+
+Large enterprises like **Lightspeed** demonstrate Fin’s ability to scale while maintaining quality. Using AI across their global support operations, Lightspeed achieves resolution rates of up to 65% while maintaining stable customer satisfaction scores. Their AI system is involved in 99% of conversations, enabling their support agents to close 31% more conversations daily while reducing training time and costs to serve.
+
+The impact extends beyond just automation metrics. By handling routine inquiries, Fin enables support teams to focus on more strategic work. “We’re seeing people deploy Fin and switch roles. The customer service team does things they couldn’t do before and move up the value chain,” said Reid. At Fundrise, this meant their Investor Relations team could focus on complex investment strategy questions rather than routine password resets or account statement queries.
+
+## Leading the future of human-AI collaboration in customer support
+
+With Claude, Intercom is reimagining the partnership between AI and human support teams. Their next frontier is enabling Fin to handle complex tasks like processing refunds and managing account changes autonomously.
+
+The transformation goes far beyond automation metrics. Intercom has already seen how AI can elevate the role of support teams, enabling them to focus on strategic work instead of repetitive tasks. “When people deploy Fin, they don’t do layoffs. Instead, the customer service team moves up the value chain, doing things they couldn’t do before,” said Reid.
+
+Looking ahead, Intercom envisions support teams becoming strategic operators who enhance AI systems while focusing on the most complex customer needs. “We build product at the very boundary of what’s possible,” said Reid.
+
+## Related stories
+
+
+### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
+
+
+### Re-engineering how a global enterprise builds itself
+
+
+### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
+
+
+### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -18304,7 +18034,7 @@ Path: 18-Industry-UseCases/jamf.md
 
 # How Jamf reached 89% active usage in eight weeks with Claude Enterprise in AWS Marketplace
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -19419,7 +19149,7 @@ Path: 18-Industry-UseCases/league.md
 
 # League cuts product development cycle times in half with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Healthcare
@@ -20493,7 +20223,7 @@ Everything in Pro, plus:
 - Higher output limits for all tasks
 - Early access to advanced Claude features
 
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.  
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.  
 The [Team plan for research labs](../15-Claude-AI-Features/programs-claude-team-plan-for-research-labs.md) is now available for nonprofits and academic institutions.
 
 ### Team
@@ -20524,7 +20254,7 @@ Everything in Team, plus:
 - Single sign-on (SSO) and domain capture
 - Custom data retention controls
 
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.  
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.  
 The [Team plan for research labs](../15-Claude-AI-Features/programs-claude-team-plan-for-research-labs.md) is now available for nonprofits and academic institutions.
 
 ## Life sciences resources
@@ -21210,7 +20940,7 @@ Resources
 
 - Customer stories
 
-  [Customer stories](claude-com-customers.md)
+  [Customer stories](customers.md)
   Customer stories
 
 - Engineering at Anthropic
@@ -22559,8 +22289,6 @@ Path: 18-Industry-UseCases/mercado-libre.md
 
 # Transforming e-commerce in Latin America
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
-
 ### Results
 
 - 100%: Merged code up year over year
@@ -22770,7 +22498,7 @@ Our Innovation Catalyst platform is another effort taking shape, weaving AI for 
 
 ## Developers
 
-- [Developer docs](../02-Claude-Code-CLI/code-home.md)
+- [Developer docs](../01-Getting-Started/overview.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -22791,7 +22519,7 @@ Our Innovation Catalyst platform is another effort taking shape, weaving AI for 
 - [Webinars](https://www.claude.com/resources/webinars)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Claude Academy](https://academy.claude.com/)
-- [Customer stories](claude-com-customers.md)
+- [Customer stories](customers.md)
 - [Events](https://www.anthropic.com/events)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](https://www.claude.com/marketplace/service-partners)
@@ -22894,7 +22622,7 @@ Our Innovation Catalyst platform is another effort taking shape, weaving AI for 
 
 ## Developers
 
-- [Developer docs](../02-Claude-Code-CLI/code-home.md)
+- [Developer docs](../01-Getting-Started/overview.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -22915,7 +22643,7 @@ Our Innovation Catalyst platform is another effort taking shape, weaving AI for 
 - [Webinars](https://www.claude.com/resources/webinars)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Claude Academy](https://academy.claude.com/)
-- [Customer stories](claude-com-customers.md)
+- [Customer stories](customers.md)
 - [Events](https://www.anthropic.com/events)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](https://www.claude.com/marketplace/service-partners)
@@ -23110,7 +22838,7 @@ Next comes moving CARM from testing into a real rollout, taking the shared proje
 
 ## Developers
 
-- [Developer docs](../02-Claude-Code-CLI/code-home.md)
+- [Developer docs](../01-Getting-Started/overview.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -23131,7 +22859,7 @@ Next comes moving CARM from testing into a real rollout, taking the shared proje
 - [Webinars](https://www.claude.com/resources/webinars)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Claude Academy](https://academy.claude.com/)
-- [Customer stories](claude-com-customers.md)
+- [Customer stories](customers.md)
 - [Events](https://www.anthropic.com/events)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](https://www.claude.com/marketplace/service-partners)
@@ -23234,7 +22962,7 @@ Next comes moving CARM from testing into a real rollout, taking the shared proje
 
 ## Developers
 
-- [Developer docs](../02-Claude-Code-CLI/code-home.md)
+- [Developer docs](../01-Getting-Started/overview.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -23255,7 +22983,7 @@ Next comes moving CARM from testing into a real rollout, taking the shared proje
 - [Webinars](https://www.claude.com/resources/webinars)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Claude Academy](https://academy.claude.com/)
-- [Customer stories](claude-com-customers.md)
+- [Customer stories](customers.md)
 - [Events](https://www.anthropic.com/events)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](https://www.claude.com/marketplace/service-partners)
@@ -23580,7 +23308,7 @@ Path: 18-Industry-UseCases/miro-qa.md
 
 # How Miro’s champions run their week with Claude Cowork
 
-[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Software
@@ -24497,7 +24225,7 @@ Path: 18-Industry-UseCases/nbim.md
 
 # NBIM accelerates sovereign wealth management with enterprise-wide AI transformation
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Financial services
@@ -25011,9 +24739,9 @@ Everything in Team, plus:
 - System for Cross-domain Identity Management (SCIM)
 - Custom data retention controls
 
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic’s discretion.
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic’s discretion.
 
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## More products for nonprofits
 
@@ -25340,7 +25068,7 @@ The question becomes: how can humans become the reviewers of agentic work rather
 
 ## Notion Claude Managed Agents case study | Claude by Anthropic
 
-Source: https://www.claude.com/customers/notion
+Source: https://www.anthropic.com/customers/notion
 Path: 18-Industry-UseCases/notion.md
 
 # Notion builds agent orchestration where teams and Claude collaborate on real work
@@ -27188,7 +26916,7 @@ Path: 18-Industry-UseCases/pjmf.md
 
 # The Patrick J. McGovern Foundation standardizes grant evaluation with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 GovernmentBeneficial Deployments
@@ -28140,7 +27868,7 @@ Path: 18-Industry-UseCases/pwc-qa.md
 
 # How PwC trained 400 consultants on Claude Code in a single session
 
-[Contact sales](https://www.claude.com/contact-sales)
+[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Professional services
@@ -28880,7 +28608,7 @@ Path: 18-Industry-UseCases/rainn.md
 
 # RAINN brings crisis support to encrypted messaging platforms with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments
@@ -30512,6 +30240,8 @@ Path: 18-Industry-UseCases/salesforce.md
 
 # Re-engineering how a global enterprise builds itself
 
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+
 ### Results
 
 - +151%: Effective output per developer year over year
@@ -31489,7 +31219,7 @@ Resources
 
 - Customer stories
 
-  [Customer stories](claude-com-customers.md)
+  [Customer stories](customers.md)
   Customer stories
 
 - Engineering at Anthropic
@@ -32513,7 +32243,7 @@ Path: 18-Industry-UseCases/smartsheet.md
 
 # Smartsheet builds conversational AI into work management with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -32944,7 +32674,7 @@ Community insights
 
 accelerated feedback analysis for product development
 
-Sourcegraph is a code intelligence company that builds tools for developers to search and navigate code across an entire codebase. Sourcegraph uses Claude to power its AI Coding assistant, [Cody](customers-sourcegraph.md). And now, Sourcegraph is using Claude for Work to transform community feedback into actionable insights for their product team.
+Sourcegraph is a code intelligence company that builds tools for developers to search and navigate code across an entire codebase. Sourcegraph uses Claude to power its AI Coding assistant, [Cody](sourcegraph.md). And now, Sourcegraph is using Claude for Work to transform community feedback into actionable insights for their product team.
 
 With Claude, Sourcegraph efficiently:
 
@@ -34087,7 +33817,7 @@ Resources
 
 - Customer stories
 
-  [Customer stories](claude-com-customers.md)
+  [Customer stories](customers.md)
   Customer stories
 
 - Engineering at Anthropic
@@ -35087,7 +34817,7 @@ Path: 18-Industry-UseCases/tahoe-lead-removal-project.md
 
 # Tahoe Lead Removal Project cleans up Lake Tahoe with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments
@@ -36399,7 +36129,7 @@ Path: 18-Industry-UseCases/tribe-ai.md
 
 # A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -37339,7 +37069,7 @@ Resources
 
 - Customer stories
 
-  [Customer stories](claude-com-customers.md)
+  [Customer stories](customers.md)
   Customer stories
 
 - Engineering at Anthropic
@@ -38319,7 +38049,7 @@ Resources
 
 - Customer stories
 
-  [Customer stories](claude-com-customers.md)
+  [Customer stories](customers.md)
   Customer stories
 
 - Engineering at Anthropic
@@ -38506,7 +38236,7 @@ Path: 18-Industry-UseCases/vercel-qa.md
 
 # How Vercel built an ecosystem on the open skills standard
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -39909,7 +39639,7 @@ Path: 18-Industry-UseCases/zapier-cowork-qa.md
 
 # How Zapier’s marketing and engineering teams use Claude Cowork to delegate real work
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -40428,7 +40158,7 @@ in after-hours labor costs at one Medicaid agency
 
 ## Zoom Claude Platform (API) case study | Claude by Anthropic
 
-Source: https://www.claude.com/customers/zoom
+Source: https://www.anthropic.com/customers/zoom
 Path: 18-Industry-UseCases/zoom.md
 
 # Zoom AI Companion boosts user engagement and satisfaction with Claude
@@ -40505,6 +40235,21 @@ Zoom plans to expand AI Companion features, focusing on cross-cultural communica
 > In the era of AI, we’re empowering humans to work happier, collaborate better, and focus on what truly matters. The future of work isn’t about AI replacing us; it’s about AI helping us unlock our full potential.
 
 — Xuedong Huang, CTO
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

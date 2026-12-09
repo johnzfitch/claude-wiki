@@ -2,8 +2,8 @@
 title: "Use Claude Code features in the SDK - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/claude-code-features"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-29T06:23:00Z"
-last_modified: "Sun, 29 Nov 2026 01:28:05 GMT"
+fetched_at: "2026-12-09T06:22:52Z"
+last_modified: "Wed, 09 Dec 2026 04:46:03 GMT"
 tags: ["agents", "claude-code", "hooks", "sdk", "skills"]
 ---
 
@@ -96,9 +96,9 @@ When this runs, the assistant’s response prints to stdout, followed by a final
 
 | Source | What it loads | Location |
 |:---|:---|:---|
-| `"project"` | Project `settings.json` and hooks; project CLAUDE.md and `.claude/rules/*.md`; project skills, commands, and subagents | `<cwd>/.claude/` for `settings.json` and hooks; `<cwd>` and every parent directory for CLAUDE.md and rules; `<cwd>` and every parent directory up to the repository root for skills, commands, and subagents, plus the `.claude/skills/`, `.claude/commands/`, and `.claude/agents/` folders of each directory you pass through the `additionalDirectories` or `add_dirs` option, which the SDK passes to Claude Code as [`--add-dir`](../02-Claude-Code-CLI/permissions.md#additional-directories-grant-file-access-not-configuration) |
+| `"project"` | Project `settings.json` and hooks; project CLAUDE.md and `.claude/rules/*.md`; project skills, commands, and subagents | `<cwd>/.claude/` for `settings.json` and hooks. `<cwd>` and its [parent directories](../02-Claude-Code-CLI/memory.md#how-claude-md-files-load) for CLAUDE.md and rules. `<cwd>` and every parent directory up to the repository root for skills, commands, and subagents. Also the `.claude/skills/`, `.claude/commands/`, and `.claude/agents/` folders of each directory you pass through the `additionalDirectories` or `add_dirs` option, which the SDK passes to Claude Code as [`--add-dir`](../02-Claude-Code-CLI/permissions.md#additional-directories-grant-file-access-not-configuration) |
 | `"user"` | User `settings.json`; user CLAUDE.md and `~/.claude/rules/*.md`; user skills, commands, and subagents | `~/.claude/` for `settings.json`, CLAUDE.md, and rules; `~/.claude/skills/`, `~/.claude/commands/`, and `~/.claude/agents/` for skills, commands, and subagents |
-| `"local"` | CLAUDE.local.md, `.claude/settings.local.json` | `<cwd>/.claude/` for `settings.local.json`, which [can also load from the repository’s root](../02-Claude-Code-CLI/settings.md#where-claude-code-keeps-the-local-file-in-a-git-repository) when `<cwd>` is inside a git repository; `<cwd>` and every parent directory for CLAUDE.local.md |
+| `"local"` | CLAUDE.local.md, `.claude/settings.local.json` | `<cwd>/.claude/` for `settings.local.json`, which [can also load from the repository’s root](../02-Claude-Code-CLI/settings.md#where-claude-code-keeps-the-local-file-in-a-git-repository) when `<cwd>` is inside a git repository; `<cwd>` and its parent directories for CLAUDE.local.md |
 
 Omitting `settingSources` is equivalent to `["user", "project", "local"]`. The `cwd` option determines where the SDK looks for project-level inputs. Project `settings.json` loads from `<cwd>/.claude/` with no parent-directory fallback.
 
@@ -125,10 +125,10 @@ Do not rely on default `query()` options for multi-tenant isolation. Because the
 | Level | Location | When loaded |
 |:---|:---|:---|
 | Project (root) | `<cwd>/CLAUDE.md` or `<cwd>/.claude/CLAUDE.md` | `settingSources` includes `"project"` |
-| Project rules | `<cwd>/.claude/rules/*.md` and `.claude/rules/*.md` in every parent directory | `settingSources` includes `"project"` |
+| Project rules | `<cwd>/.claude/rules/*.md` and `.claude/rules/*.md` in parent directories | `settingSources` includes `"project"` |
 | Project (parent dirs) | `CLAUDE.md` files in directories above `cwd` | `settingSources` includes `"project"`, loaded at session start |
 | Project (child dirs) | `CLAUDE.md` files in subdirectories of `cwd` | `settingSources` includes `"project"`, loaded [on demand](../02-Claude-Code-CLI/memory.md#how-claude-md-files-load) |
-| Local | `<cwd>/CLAUDE.local.md` and `CLAUDE.local.md` in every parent directory | `settingSources` includes `"local"` |
+| Local | `<cwd>/CLAUDE.local.md` and `CLAUDE.local.md` in parent directories | `settingSources` includes `"local"` |
 | User | `~/.claude/CLAUDE.md` | `settingSources` includes `"user"` |
 | User rules | `~/.claude/rules/*.md` | `settingSources` includes `"user"` |
 

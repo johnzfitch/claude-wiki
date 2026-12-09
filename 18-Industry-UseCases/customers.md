@@ -2,7 +2,8 @@
 title: "Customer stories | Claude by Anthropic"
 source_url: "https://www.anthropic.com/customers"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:26:40Z"
+fetched_at: "2026-12-09T06:23:58Z"
+last_modified: "Wed, 09 Dec 2026 06:21:02 GMT"
 tags: ["case-studies"]
 ---
 
@@ -256,17 +257,4 @@ List
 
 Hear from the teams who choose Claude for the work they have to get right.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
-
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Contact sales](https://www.anthropic.com/contact-sales)[Try Claude](https://claude.ai/)

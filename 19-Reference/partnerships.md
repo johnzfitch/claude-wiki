@@ -2,7 +2,7 @@
 title: "Partnerships \\ Anthropic"
 source_url: "https://www.anthropic.com/news/partnerships"
 category: "19-Reference"
-fetched_at: "2026-12-08T06:26:34Z"
+fetched_at: "2026-12-09T06:24:11Z"
 tags: ["news-research"]
 ---
 

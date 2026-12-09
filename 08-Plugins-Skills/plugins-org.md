@@ -2,8 +2,8 @@
 title: "Manage Claude Code plugins for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/org"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-05T06:19:39Z"
-last_modified: "Sat, 05 Dec 2026 04:49:03 GMT"
+fetched_at: "2026-12-09T06:23:05Z"
+last_modified: "Wed, 09 Dec 2026 04:46:04 GMT"
 tags: ["claude-code", "containers", "plugins"]
 ---
 
@@ -211,7 +211,7 @@ The table lists each plugin policy key, what it enforces, and what it can’t do
 | [`allowManagedPermissionRulesOnly`](../02-Claude-Code-CLI/settings-reference.md#allowmanagedpermissionrulesonly) | Ignores the `allowed-tools` field in a plugin’s skills and commands, apart from [exempt sources](#exempt-plugins-from-managed-only-rules) | Doesn’t stop a plugin from loading |
 | `strictPluginOnlyCustomization` | Blocks skills, agents, hooks, and MCP servers from user and project sources. It also stops [skills-directory plugins](#keep-skills-directory-plugins-loading) loading. Set `true` to cover all four types, or an array of `skills`, `agents`, `hooks`, and `mcp` values such as `["skills", "hooks"]` to cover some | Doesn’t restrict which plugins users install, or reject the CLI flags that sideload plugins, agents, and MCP servers. Pair it with `strictKnownMarketplaces` and `disableSideloadFlags` |
 | `pluginSuggestionMarketplaces` | Marketplaces whose plugins may appear as install suggestions in the terminal. See [Recommend plugins](#recommend-plugins) | Doesn’t affect the built-in tips |
-| `pluginTrustMessage` | Appends your text to the trust warning that `/plugin` shows before a plugin installs | Doesn’t change the warning’s own text |
+| `pluginTrustMessage` | Appends your text to the [trust warning](plugins-security.md#trust-warning-before-you-install) in the `/plugin` details pane. Users who [install from a git address](discover-plugins.md#install-from-a-git-address) see your text after the install | Doesn’t change the warning’s text |
 | `allowedChannelPlugins` | Replaces the default list of plugins allowed to push channel messages. Requires `channelsEnabled: true` | See [Restrict which channel plugins can run](../02-Claude-Code-CLI/channels.md#restrict-which-channel-plugins-can-run) |
 | [`CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL=1`](../02-Claude-Code-CLI/env-vars.md) | Stops interactive terminal sessions from auto-registering the official marketplace | Doesn’t remove a marketplace already registered. The allowlist and blocklist gate the same auto-registration without it. A machine that started once with it set doesn’t resume auto-registration after you unset it |
 | [`allowManagedModsOnly`](plugins-mods-admin.md#stop-user-installed-mods-from-loading) | Stops every installed [mod](plugins-mods-overview.md) that doesn’t [count as your organization’s](plugins-mods-admin.md#install-your-organizations-mods) from running its hooks | Doesn’t stop a plugin that contains a mod from installing. For that, use the marketplace keys in this table |

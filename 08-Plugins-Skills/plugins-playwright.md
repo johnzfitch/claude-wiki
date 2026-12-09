@@ -2,8 +2,7 @@
 title: "Playwright | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/playwright"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-08T06:25:20Z"
-last_modified: "Tue, 08 Dec 2026 06:19:23 GMT"
+fetched_at: "2026-12-09T06:22:48Z"
 tags: ["plugins"]
 ---
 
@@ -19,10 +18,10 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/anthropics/claude-plugins-official/tree/7d7dbbd9bc87745d2345a36b54be642f6145fd15/external_plugins/playwright)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/7d7dbbd9bc87745d2345a36b54be642f6145fd15/external_plugins/playwright)
 - 
 
-  Installs319,887
+  Installs 319,887
 
 Playwright MCP enables Claude to automate browser interactions through structured accessibility data rather than screenshots. This provides fast, lightweight browser automation without requiring vision models—Claude works directly with the page's accessibility tree for deterministic, reliable interactions.
 

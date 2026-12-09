@@ -2,8 +2,8 @@
 title: "Add components to a plugin - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/components"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-08T06:25:31Z"
-last_modified: "Tue, 08 Dec 2026 04:37:54 GMT"
+fetched_at: "2026-12-09T06:23:03Z"
+last_modified: "Wed, 09 Dec 2026 04:46:04 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -427,7 +427,7 @@ The dialog is part of the interactive `/plugin` interface. When the user does an
 - Runs `/plugin install <plugin>@<marketplace>` inside a session
 - Enables the plugin from the **Installed** tab in `/plugin`
 
-To open the same dialog at any time, the user runs `/plugin configure <plugin>@<marketplace>`. The VS Code extension’s [Manage plugins dialog](../03-IDE-Integrations/vs-code.md#install-plugins) asks for unset options as a form after an install, and a gear icon on the plugin’s row opens the form again with every option. The `claude plugin install` shell command never prompts for `userConfig` values. To set values from the shell, pass each one as `--config KEY=VALUE` when you install, or pipe a JSON object to [`claude plugin configure --values-stdin`](plugins-cli-reference.md#plugin-configure) afterward. When options remain unset, `claude plugin install` prints a `userConfig options not yet set` line. For the line’s exact text, see [The `userConfig` dialog never appears](plugins-troubleshooting.md#the-userconfig-dialog-never-appears). For the option fields, where each value is stored, how a component references a saved value, and which fields reject `${user_config.*}`, see [User configuration](plugins-reference.md#user-configuration).
+To open the same dialog at any time, the user runs `/plugin configure <plugin>@<marketplace>`. After the user installs the plugin from the VS Code extension’s [Manage plugins dialog](../03-IDE-Integrations/vs-code.md#install-plugins), a form asks for unset options that are marked `required` and have no `default` value. The `claude plugin install` shell command never prompts for `userConfig` values. To set values from the shell, pass each one as `--config KEY=VALUE` when you install, or pipe a JSON object to [`claude plugin configure --values-stdin`](plugins-cli-reference.md#plugin-configure) afterward. When options remain unset, `claude plugin install` prints a `userConfig options not yet set` line. For the line’s exact text, see [The `userConfig` dialog never appears](plugins-troubleshooting.md#the-userconfig-dialog-never-appears). For the option fields, where each value is stored, how a component references a saved value, and which fields reject `${user_config.*}`, see [User configuration](plugins-reference.md#user-configuration).
 
 ## [](#path-variables-and-persistent-data)Reference plugin paths and store data
 

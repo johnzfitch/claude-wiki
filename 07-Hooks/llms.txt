@@ -7250,7 +7250,7 @@ Path: 07-Hooks/inference-hooks-overview.md
 
 # Inference hooks overview
 
-October 19, 2026
+Updated today
 
 
 Inference hooks lets your compliance team inspect and enforce policy on every prompt, tool call response, and uploaded file text before it reaches Claude.
@@ -7262,6 +7262,12 @@ When you turn on inference hooks, Claude sends every prompt to a server you host
 Because this check happens inside Claude’s infrastructure rather than on someone's device, it doesn't rely on anything installed on employees' devices. One setup covers your whole organization: Claude, Claude Code, Cowork, and more, including tool calls made through skills, plugins, and connected tools.
 
 Common uses include data loss prevention, real-time transcript archival, and enforcing your own organization’s policies.
+
+## Check files when they're uploaded (beta)
+
+On Enterprise plans, your server can also check files that users upload to Claude before the files are stored. File checks are in beta and off by default.
+
+For setup steps and limits, see the **[File checks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks)** docs.
 
 ## Technical documentation
 

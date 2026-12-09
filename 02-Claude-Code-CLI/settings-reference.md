@@ -2,8 +2,8 @@
 title: "All settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/settings-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-08T06:25:21Z"
-last_modified: "Tue, 08 Dec 2026 04:38:13 GMT"
+fetched_at: "2026-12-09T06:23:12Z"
+last_modified: "Wed, 09 Dec 2026 04:46:22 GMT"
 tags: ["agents", "authentication", "claude-code", "desktop", "enterprise", "git", "hooks", "mcp"]
 ---
 
@@ -80,6 +80,7 @@ Every key below links to its entry. Scope lists the [files](settings.md#settings
 | [`defaultToAgentsView`](#defaulttoagentsview) | Open [agent view](../09-Agents-Patterns/agent-view.md) instead of a new conversation when you run `claude` with no arguments | Global config settings | Global config |
 | [`deniedMcpServers`](#deniedmcpservers) | Block specific [MCP servers](../06-MCP-Tools/General/mcp.md) by URL, command, or name | MCP | Any file |
 | [`deniedModels`](#deniedmodels) | [Block specific models](model-config.md#block-specific-models-or-versions), even ones `availableModels` permits | Model and responses | Managed |
+| [`desktopMcpServersListScope`](#desktopmcpserverslistscope) | Choose where the managed [MCP](../06-MCP-Tools/General/mcp.md) lists apply to servers added in the [desktop app](../16-Mobile-Desktop/desktop.md) | MCP | Managed |
 | [`desktopSessionCleanupPeriodDays`](#desktopsessioncleanupperioddays) | Set an age limit in days for [Claude Desktop and Cowork transcripts](claude-directory.md#cleaned-up-automatically) | Privacy and telemetry | User or managed |
 | [`dialogExpiry`](#dialogexpiry) | Set how long Claude Code waits for [Remote Control](remote-control.md) or an SDK host to answer a forwarded dialog before it cancels the dialog | Interface and terminal | User or managed |
 | [`diffTool`](#difftool) | Choose whether Claude’s proposed file changes open in the [VS Code](../03-IDE-Integrations/vs-code.md) or [JetBrains](../03-IDE-Integrations/jetbrains.md#features) diff viewer or stay in the terminal | Global config settings | Global config |
@@ -1073,7 +1074,7 @@ Make Claude’s file tools refuse reads outside your [working directories](permi
 - [Actions no mode auto-approves](permission-modes.md#actions-no-mode-auto-approves) covers when a shell command that reads such a path prompts you
 - [Sandboxed commands under the block](#sandboxed-commands-under-the-block) covers what a sandboxed command can read
 
-A Bash command the shell parser can’t trace, such as one that changes directory more than once or runs a subshell, prompts you even in auto mode and `bypassPermissions` mode. The prompt appears even when the command names no path outside the working directories. This prompt doesn’t apply when the command runs in the [sandbox](sandboxing.md) and the sandbox enforces the block. Claude Code also writes `true` here when you choose to block such reads on [auto mode’s prompt before the first read outside the working directories](permission-modes.md#first-read-outside-the-working-directories).
+A Bash command the shell parser can’t trace, such as one that changes directory more than once or runs a subshell, prompts you even in auto mode and `bypassPermissions` mode. The prompt appears even when the command names no path outside the working directories. This prompt doesn’t apply when the command runs in the [sandbox](sandboxing.md) and the sandbox enforces the block.
 
 - **Scope**: [`Any file`](#scopes). A `true` in any file applies, so a repository can turn the block on for itself but can’t lift yours.
 - **Type**: Boolean
@@ -1423,7 +1424,10 @@ Claude Code keeps a Bash call sandboxed when it has one of these shapes, among o
 - A command name that comes from a variable
 - A `git clone`, `git init`, `git worktree add`, `git worktree move`, or `git bundle create` with a path argument that is absolute, starts with `~`, or contains a `..` segment
 
-For example, `cd build && docker compose up` stays sandboxed under a `docker *` entry, and adding a `cd` entry doesn’t change that. Under a `git *` entry, `git clone <url> vendor/lib` runs outside the sandbox, but `git clone <url> ~/tools` stays sandboxed. A clone writes a whole tree of files, possibly executable ones, wherever its destination path points. Excluded commands still go through the regular permission flow. Exclusion is a convenience, not a security boundary: when a tool only needs to write somewhere specific, [`filesystem.allowWrite`](#sandbox-filesystem-allowwrite) keeps it sandboxed. Entries from the settings scopes the session loads combine into one list unless the sandbox is [admin-required](sandboxing.md#repository-settings-under-an-admin-required-sandbox). While it is, Claude Code ignores entries in `.claude/settings.json` and `.claude/settings.local.json`, so a cloned repository can’t take commands out of the sandbox. Entries in managed settings, `--settings`, and your `~/.claude/settings.json` still apply, and no managed-only lock covers this list.
+For example, `cd build && docker compose up` stays sandboxed under a `docker *` entry, and adding a `cd` entry doesn’t change that. Under a `git *` entry, `git clone <url> vendor/lib` runs outside the sandbox, but `git clone <url> ~/tools` stays sandboxed. A clone writes a whole tree of files, possibly executable ones, wherever its destination path points. Excluded commands still go through the regular permission flow. Exclusion is a convenience, not a security boundary: when a tool only needs to write somewhere specific, [`filesystem.allowWrite`](#sandbox-filesystem-allowwrite) keeps it sandboxed. By default, which `excludedCommands` entries apply depends on whether the sandbox is [admin-required](sandboxing.md#repository-settings-under-an-admin-required-sandbox):
+
+- **Not admin-required**: entries from the settings scopes the session loads combine into one list.
+- **Admin-required**: Claude Code ignores entries in `.claude/settings.json` and `.claude/settings.local.json`, so a cloned repository can’t take commands out of the sandbox. Entries in managed settings, `--settings`, and your `~/.claude/settings.json` still apply.
 
 ### [](#sandbox-allowunsandboxedcommands)`sandbox.allowUnsandboxedCommands`
 
@@ -4167,7 +4171,7 @@ A name takes effect only when the marketplace is registered on the machine and i
 
 ### [](#plugintrustmessage)`pluginTrustMessage`
 
-Add your organization’s own text to the plugin trust warning Claude Code shows before installation, for example to confirm that plugins from your internal marketplace are vetted.
+Add your organization’s own text to the plugin trust warning in the `/plugin` details pane, for example to confirm that plugins from your internal marketplace are vetted. Users who [install from a git address](../08-Plugins-Skills/discover-plugins.md#install-from-a-git-address) see your text after the install succeeds.
 
 - **Scope**: [`Managed`](#scopes)
 - **Type**: string
@@ -4715,6 +4719,28 @@ settings.json
 
 The denylist takes precedence over [`allowedMcpServers`](#allowedmcpservers), so a server on both lists is blocked. See [Policy-based control with allowlists and denylists](../06-MCP-Tools/General/managed-mcp.md#policy-based-control-with-allowlists-and-denylists).
 
+### [](#desktopmcpserverslistscope)`desktopMcpServersListScope`
+
+Choose where the desktop app checks the [MCP servers people add to it](../06-MCP-Tools/General/managed-mcp.md#local-servers-in-claude-desktop) against your managed [`allowedMcpServers`](#allowedmcpservers) and [`deniedMcpServers`](#deniedmcpservers) lists. Requires Claude Desktop v6.28899.2 or later.
+
+- **Scope**: [`Managed`](#scopes). Set it, with the same value, in each source that holds your lists, apart from a [Claude apps gateway policy](../13-Enterprise-Admin/claude-apps-gateway-config.md#what-goes-in-cli), and nowhere else
+- **Type**: string
+  - `"code"`: both lists, in local Code tab sessions
+  - `"all"`: both lists, in local Code tab sessions. Also in Chat and Cowork, for servers in `claude_desktop_config.json` but not desktop extensions. In Claude Desktop v7.37095.0 or later, also in SSH sessions
+  - `"off"`: the denylist only, in local Code tab sessions
+- **Default**: unset, which counts as `"code"`
+
+To use `"off"`, set it in server-managed settings or in an MDM or OS-level policy. Use a managed settings file only on a device with no MDM or OS-level policy and no [Claude Code value in the HKCU registry](../13-Enterprise-Admin/managed-settings.md#where-each-mechanism-stores-the-policy). If you set it elsewhere, or set [`managedSourcesBehavior`](#managedsourcesbehavior) to `"merge"` in any managed source, Claude Desktop can read `"off"` as `"all"`. This example also checks `claude_desktop_config.json` servers in Chat and Cowork against your allowlist:
+
+managed-settings.json
+
+```python
+{
+  "allowedMcpServers": [{ "serverName": "tickets" }],
+  "desktopMcpServersListScope": "all"
+}
+```
+
 ### [](#disabledirectmcpskills)`disableDirectMcpSkills`
 
 Turn [skills from MCP servers](../06-MCP-Tools/General/mcp.md#turn-on-skills-for-an-organization) on or off for your organization. This key covers every server except claude.ai connectors. For connectors, an Owner uses the **Skills over MCP** switch in [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors) instead. Skills from MCP servers require Claude Code v2.1.331 or later.
@@ -5206,10 +5232,10 @@ Pair it with [`sshConfigs`](#sshconfigs) so users have a working connection, and
 
 Turn off [Remote Control](remote-control.md): Claude Code then refuses `claude remote-control`, the `--remote-control` flag, auto-start, and the in-session toggle. Place it in [managed settings](../13-Enterprise-Admin/managed-settings.md) for per-device MDM enforcement.
 
-- **Scope**: [`Any file`](#scopes)
+- **Scope**: [`Any file`](#scopes). A `true` from any scope applies even when a higher scope sets `false`, on Claude Code v2.1.339 or later.
 - **Type**: Boolean
   - `true`: Claude Code refuses `claude remote-control`, the `--remote-control` flag, auto-start, and the in-session toggle
-  - `false`: Remote Control stays available
+  - `false`: Remote Control stays available unless another settings source turns it off
 - **Default**: `false`
 
 settings.json
@@ -5332,7 +5358,7 @@ Connect [Remote Control](remote-control.md) automatically when each interactive 
 
 - **Scope**: [`Any file`](#scopes). Claude Code also reads a value left in `~/.claude.json` by older versions.
 - **Type**: Boolean
-  - `true`: Claude Code connects Remote Control automatically when each interactive session starts
+  - `true`: Claude Code connects Remote Control automatically when each interactive session starts, depending on [where you set the key](remote-control.md#enable-remote-control-for-all-sessions)
   - `false`: Claude Code waits for `/remote-control`
 - **Default**: unset, so the [auto-connect default](remote-control.md#enable-remote-control-for-all-sessions) applies
 - **Per-session overrides**: `--remote-control` turns Remote Control on for one session even when this key is `false`, and no flag turns it off for one session

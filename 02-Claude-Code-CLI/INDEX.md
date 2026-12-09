@@ -1,6 +1,6 @@
 # Claude Code CLI
 
-158 pages. The full text of every page is in [llms.txt](llms.txt).
+157 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [All settings - Claude Code Docs](settings-reference.md) — Reference for Claude Code settings.json keys: where each one goes, its type and default, and a paste-ready example, with an index of keys.
 - [Authentication - Claude Code Docs](authentication.md) — Log in to Claude Code and configure authentication for individuals, teams, and organizations.
@@ -82,10 +82,9 @@
 - [Manage sessions - Claude Code Docs](sessions.md) — Name, resume, branch, and switch between Claude Code conversations. Covers --continue, --resume, --from-pr, the /resume picker, session naming, exporting…
 - [Message your other Claude Code sessions - Claude Code Docs](cross-session-messaging.md) — Let Claude list and message your other Claude Code sessions on this machine, and reach your sessions on other machines or in the cloud.
 - [Model configuration - Claude Code Docs](model-config.md) — Configure which model Claude Code uses, effort levels, extended context, and the auto-compact window
-- [Move Claude Code CLI users | Claude Help Center](move-claude-code-cli-users-claude-help-center.md) — If your developers use the Claude Code CLI, set it up separately from the desktop app. The desktop app takes its provider settings from its Claude Desktop on…
+- [Move Claude Code CLI users | Claude Help Center](move-claude-code-cli-users.md) — If your developers use the Claude Code CLI, set it up separately from the desktop app. The desktop app takes its provider settings from its Claude Desktop on…
 - [Orchestrate subagents at scale with dynamic workflows - Claude Code Docs](workflows.md) — Dynamic workflows orchestrate many subagents from a script Claude writes and you can rerun. Use them for codebase audits, large migrations, and cross-checked…
 - [Output styles - Claude Code Docs](output-styles.md) — Change Claude Code’s role, tone, and response format with a built-in output style such as Concise or Explanatory, or write a custom style.
-- [Overview - Claude Code Docs](code-home.md) — Claude Code is an agentic coding tool that reads your codebase, edits files, runs commands, and integrates with your development tools. Available in your…
 - [Plan in the cloud with ultraplan - Claude Code Docs](ultraplan.md) — Start a plan from your CLI, draft it on Claude Code on the web, then execute it remotely or back in your terminal
 - [Platforms and integrations - Claude Code Docs](platforms.md) — Platforms and integrations
 - [PR Steward - Claude Code Docs](pr-steward.md) — Let PR Steward push fixes to your GitHub pull requests for failing checks, merge conflicts, and review feedback

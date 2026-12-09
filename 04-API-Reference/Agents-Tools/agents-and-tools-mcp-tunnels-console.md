@@ -147,7 +147,7 @@ Once your stack is running, add a tunneled MCP server to an agent when you creat
 
     ### Open the Create session dialog box
 
-    In the Claude Console, go to the [Sessions](../Other/settings-capabilities.md) page (`platform.claude.com/sessions`). In the workspace picker in the sidebar, select the workspace that holds the tunnel. Click **Create session**.
+    In the Claude Console, go to the [Sessions](../Other/settings-users.md) page (`platform.claude.com/sessions`). In the workspace picker in the sidebar, select the workspace that holds the tunnel. Click **Create session**.
 
 2.  2
 

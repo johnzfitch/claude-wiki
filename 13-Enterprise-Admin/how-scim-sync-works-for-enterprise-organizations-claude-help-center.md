@@ -2,7 +2,7 @@
 title: "How SCIM sync works for Enterprise organizations | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14499648"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-08T06:26:35Z"
+fetched_at: "2026-12-09T06:23:43Z"
 tags: ["enterprise"]
 ---
 

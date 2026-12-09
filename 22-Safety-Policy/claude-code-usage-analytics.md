@@ -2,7 +2,7 @@
 title: "Claude Code usage analytics | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12157520-claude-code-usage-analytics"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-08T06:26:12Z"
+fetched_at: "2026-12-09T06:23:10Z"
 tags: ["claude-code", "safety"]
 ---
 

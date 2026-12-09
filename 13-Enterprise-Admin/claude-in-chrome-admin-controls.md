@@ -2,13 +2,11 @@
 title: "Claude in Chrome admin controls | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-08T06:26:18Z"
+fetched_at: "2026-12-09T06:23:16Z"
 tags: ["desktop", "enterprise"]
 ---
 
 # Claude in Chrome admin controls
-
-Updated today
 
 
 This article explains how Team and Enterprise owners can manage Claude in Chrome for their organization. Claude in Chrome is a browser extension that allows Claude to read, click, and navigate websites on behalf of your users. As an owner, you control whether the extension is available for users to install and which sites they can access.

@@ -2,13 +2,11 @@
 title: "What is a limit reset? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17007452-what-is-a-limit-reset"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:41Z"
+fetched_at: "2026-12-09T06:23:50Z"
 tags: ["claude-ai"]
 ---
 
 # What is a limit reset?
-
-Updated today
 
 
 Limit resets are given occasionally to eligible plans. When you use one, it restores your usage based on the type of reset.

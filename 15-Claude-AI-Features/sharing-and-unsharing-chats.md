@@ -2,13 +2,11 @@
 title: "Share and unshare chats | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10593882-sharing-and-unsharing-chats"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:09Z"
+fetched_at: "2026-12-09T06:23:14Z"
 tags: ["claude-ai"]
 ---
 
 # Share and unshare chats
-
-Updated today
 
 
 Learn how to create shareable links to your chats with Claude. While chats are always private by default, you can easily create snapshots of your conversations to share via direct link. This guide walks you through the process of sharing and unsharing chats.

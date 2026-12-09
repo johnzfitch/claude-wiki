@@ -2,13 +2,11 @@
 title: "Use Personal Finance in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:32Z"
+fetched_at: "2026-12-09T06:23:31Z"
 tags: ["claude-ai"]
 ---
 
 # Use Personal Finance in Claude
-
-Updated today
 
 
 Personal Finance lets you link your bank, credit card, loan, and investment accounts to Claude, so you can see your balances and spending on one page and ask Claude questions about your own money. This article shows you how to set up Personal Finance, link and unlink banks, and see what Claude can access.

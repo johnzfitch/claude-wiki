@@ -2,7 +2,7 @@
 title: "Claude Enterprise consumption guide | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14782391-claude-enterprise-consumption-guide"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-08T06:26:16Z"
+fetched_at: "2026-12-09T06:23:42Z"
 tags: ["enterprise"]
 ---
 

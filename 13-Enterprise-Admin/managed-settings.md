@@ -2,8 +2,8 @@
 title: "Deploy managed settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/managed-settings"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-05T06:20:06Z"
-last_modified: "Sat, 05 Dec 2026 04:49:00 GMT"
+fetched_at: "2026-12-09T06:23:03Z"
+last_modified: "Wed, 09 Dec 2026 05:04:14 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -131,7 +131,7 @@ A deployed policy reaches the developer’s sessions as follows:
 
 The keys are the same everywhere, but each mechanism stores them in a different place and shape:
 
-- **Server-managed**: Anthropic’s servers, or your gateway, hold the policy. Claude Code keeps a local cache that it [can apply at startup](server-managed-settings.md#fetch-and-caching-behavior) and [replaces on each successful fetch](server-managed-settings.md#security-considerations).
+- **Server-managed**: Anthropic’s servers, or your gateway, hold the policy. Claude Code keeps a local cache that it [can apply at startup](server-managed-settings.md#fetch-and-caching-behavior).
 - **macOS configuration profile**: the `com.anthropic.claudecode` managed preferences domain. Use the same top-level keys as `managed-settings.json`, with nested settings as dictionaries and lists as plist arrays.
 - **Windows HKLM registry**: the JSON as a `REG_SZ` or `REG_EXPAND_SZ` value named `Settings` under `HKLM\SOFTWARE\Policies\ClaudeCode`.
 - **File-based**: `managed-settings.json`, an optional `managed-settings.d/` directory, and `managed-mcp.json` in the system directory: `/Library/Application Support/ClaudeCode/` on macOS, `/etc/claude-code/` on Linux and WSL, and `C:\Program Files\ClaudeCode\` on Windows. Claude Code doesn’t read the legacy Windows path `C:\ProgramData\ClaudeCode\managed-settings.json`. You can deploy any of these files as a symbolic link, and Claude Code reads the file the link leads to. The policy still applies when the link leads outside the system directory or Claude Code can’t confirm that it stays inside. A warning naming the file then appears in `/status` and `claude doctor`. To clear the warning, point the link at a target inside the system directory.
@@ -285,7 +285,7 @@ Some managed keys set a default that a developer can change with a flag, a comma
 For other keys, see the **Per-session overrides** lines in the [settings reference](../02-Claude-Code-CLI/settings-reference.md#all-settings). Managed settings also have these limits:
 
 - **Local admin rights**: a developer who is an administrator on the machine can edit the managed source itself, which is why MDM tooling can redeploy the profile or file on a schedule and why the HKLM registry and the macOS managed preferences domain exist.
-- **The server-managed cache**: server-managed settings come from Anthropic’s servers, and an edit to the local cache [lasts only until the next successful fetch](server-managed-settings.md#security-considerations).
+- **The server-managed cache**: a developer’s edit to the local cache [can apply at startup](server-managed-settings.md#security-considerations).
 - **Other tools**: managed settings bind Claude Code only. A developer who calls the API from another tool isn’t under them.
 - **Allow rules and allowlists**: a developer can [add entries](../02-Claude-Code-CLI/settings.md#lists-merge-instead-of-overriding) to lists such as `permissions.allow` and `allowedMcpServers`, so deploy the list’s [`allowManaged*Only` key](#managed-only-settings) where it has one. With [`allowManagedPermissionRulesOnly`](../02-Claude-Code-CLI/settings-reference.md#allowmanagedpermissionrulesonly), move the deny and ask rules you rely on into managed settings too.
 
@@ -413,7 +413,7 @@ Claude Code reads the following keys only from a managed source; placing them in
 | [`managedSourcesBehavior`](../02-Claude-Code-CLI/settings-reference.md#managedsourcesbehavior) | Whether Claude Code applies only the highest-priority managed source or [composes every one of them](#compose-every-managed-source) |
 | [`parentSettingsBehavior`](../02-Claude-Code-CLI/settings-reference.md#parentsettingsbehavior) | Whether host-supplied parent settings merge under the managed policy |
 | [`pluginSuggestionMarketplaces`](../02-Claude-Code-CLI/settings-reference.md#pluginsuggestionmarketplaces) | Marketplaces whose plugins Claude Code may suggest to users in the terminal |
-| [`pluginTrustMessage`](../02-Claude-Code-CLI/settings-reference.md#plugintrustmessage) | Custom message appended to the plugin trust warning shown before installation |
+| [`pluginTrustMessage`](../02-Claude-Code-CLI/settings-reference.md#plugintrustmessage) | Custom message appended to the plugin trust warning |
 | [`policyHelper`](../02-Claude-Code-CLI/settings-reference.md#policyhelper) | Executable that computes managed settings at startup; see [Compute managed settings with a policy helper](../02-Claude-Code-CLI/settings-reference.md#policyhelper) |
 | [`sandbox.filesystem.allowManagedReadPathsOnly`](../02-Claude-Code-CLI/settings-reference.md#sandbox-filesystem-allowmanagedreadpathsonly) | When `true`, only `filesystem.allowRead` paths from managed settings are respected. `denyRead` still merges from all sources |
 | [`sandbox.network.allowManagedDomainsOnly`](../02-Claude-Code-CLI/settings-reference.md#sandbox-network-allowmanageddomainsonly) | Honor only managed `allowedDomains` and `WebFetch(domain:...)` allow rules; block other domains without prompting |

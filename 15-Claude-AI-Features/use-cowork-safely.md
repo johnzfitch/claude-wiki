@@ -2,13 +2,11 @@
 title: "Use Claude Cowork safely | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13364135-use-cowork-safely"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:31Z"
+fetched_at: "2026-12-09T06:23:38Z"
 tags: ["claude-ai"]
 ---
 
 # Use Claude Cowork safely
-
-Updated today
 
 
 Cowork sessions run in the cloud on Anthropic's servers, and Claude reaches your files, browser, and apps through the Claude Desktop app. These capabilities come with risks worth understanding. This article covers what we've built to keep you safe, what you should watch for, and how to protect yourself when using Cowork.
@@ -175,7 +173,7 @@ If your organization manages your computer, note that connecting local folders m
 
 **10. Report suspicious behavior immediately**
 
-If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information unprompted, stop the task and report it to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#eb9e988e99988a8d8e9f92ab8a859f8399849b8288c5888486) or use the in-app feedback button. Your reports help us improve our defenses.
+If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information unprompted, stop the task and report it to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#becbcddbcccddfd8dbcac7fedfd0cad6ccd1ced7dd90ddd1d3) or use the in-app feedback button. Your reports help us improve our defenses.
 
 ------------------------------------------------------------------------
 

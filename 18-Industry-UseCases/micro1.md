@@ -2,7 +2,7 @@
 title: "micro1 Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/micro1"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:27:02Z"
+fetched_at: "2026-12-09T06:24:04Z"
 tags: ["api", "case-studies"]
 ---
 

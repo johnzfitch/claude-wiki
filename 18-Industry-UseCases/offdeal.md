@@ -2,7 +2,7 @@
 title: "OffDeal Claude Agent SDK case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/offdeal"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:26:58Z"
+fetched_at: "2026-12-09T06:24:21Z"
 tags: ["agents", "case-studies", "sdk", "subagents"]
 ---
 

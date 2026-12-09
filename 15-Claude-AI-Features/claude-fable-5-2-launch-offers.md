@@ -2,13 +2,11 @@
 title: "Claude Fable 5.2 launch offers | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:42Z"
+fetched_at: "2026-12-09T06:23:52Z"
 tags: ["claude-ai"]
 ---
 
 # Claude Fable 5.2 launch offers
-
-Updated today
 
 
 To mark the launch of Claude Fable 5.2, we’re giving subscribers on eligible paid plans extra Fable usage for a limited time. Plans and seats that include Fable models get one to three Fable resets based on how long they’ve subscribed. Plans and seats that use Fable models with usage credits get Fable models included for one week, plus one Fable reset. This article explains what each plan gets, how a Fable reset works, and how to use one.

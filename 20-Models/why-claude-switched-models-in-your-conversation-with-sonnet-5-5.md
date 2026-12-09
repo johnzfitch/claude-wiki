@@ -2,13 +2,11 @@
 title: "Why Claude switched models in your conversation with Sonnet 5.5 | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17161993-why-claude-switched-models-in-your-conversation-with-sonnet-5-5"
 category: "20-Models"
-fetched_at: "2026-12-08T06:26:41Z"
+fetched_at: "2026-12-09T06:23:51Z"
 tags: ["billing", "models", "security"]
 ---
 
 # Why Claude switched models in your conversation with Sonnet 5.5
-
-Updated today
 
 
 This article explains why a request might fall back to another model or be blocked on Claude Sonnet 5.5, what happens when your chat switches models, and how to manage automatic switching.

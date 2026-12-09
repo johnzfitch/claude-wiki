@@ -15701,7 +15701,7 @@ Working with Andon Labs, we’ve developed a new series of evaluations that asse
 - [Community](https://claude.com/community)
 - [Connectors](../04-API-Reference/Other/partners-mcp.md)
 - [Courses](https://www.anthropic.com/learn)
-- [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
+- [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
 - [Plugins](../08-Plugins-Skills/claude-com-plugins.md)
@@ -63306,16 +63306,16 @@ Claude can now write and run JavaScript code directly in Claude.ai through the a
 
 - 
 
-  Category[Product updates](https://www.anthropic.com/resources/product-updates)
+  Category [Product updates](https://www.anthropic.com/resources/product-updates)
 - 
 
-  ProductClaude apps
+  Product Claude apps
 - 
 
-  DateOctober 24, 2024
+  Date October 24, 2024
 - 
 
-  Reading time3 min
+  Reading time 3 min
 - 
 
 
@@ -63356,38 +63356,38 @@ You can turn on the analysis tool [feature preview](https://claude.ai/new?fp=1) 
 Explore more product news and best practices for teams building with Claude.
 
 
-ArticleDec 2, 2026
+Article Dec 8, 2026
+
+### Claude Tag is now generally available in Slack
+
+Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
+
+Claude Tag
+
+
+Article Dec 8, 2026
+
+### Workload Authorization Grant: an open standard for secure agent access
+
+Claude Managed Agents Claude Tag
+
+
+Article Dec 8, 2026
+
+### Bringing QuickBooks Financial Platform into Claude
+
+Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.
+
+Claude
+
+
+Article Dec 2, 2026
 
 ### Claude Managed Agents for Amazon Bedrock is now available in public preview
 
 Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
 
 Claude Managed Agents
-
-
-ArticleDec 2, 2026
-
-### Run Claude on premises via AWS AI Factories
-
-Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
-
-Claude Platform
-
-
-ArticleNov 30, 2026
-
-### Claude projects are now in beta on Team and Enterprise plans
-
-Start one conversation, and Claude runs the work in parallel threads.
-
-
-ArticleNov 30, 2026
-
-### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
-
-Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
-
-Claude Platform
 
 ---
 
@@ -65437,7 +65437,7 @@ We’re making updates to Claude Fable 5’s biology safeguards in a way that su
 - [Community](https://claude.com/community)
 - [Connectors](../04-API-Reference/Other/partners-mcp.md)
 - [Courses](https://academy.claude.com)
-- [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
+- [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
 - [Plugins](../08-Plugins-Skills/claude-com-plugins.md)
@@ -66696,7 +66696,7 @@ We’re opening a research preview of the Model Hardware Standard (MHS), a share
 - [Community](https://claude.com/community)
 - [Connectors](../04-API-Reference/Other/partners-mcp.md)
 - [Courses](https://academy.claude.com)
-- [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
+- [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
 - [Plugins](../08-Plugins-Skills/claude-com-plugins.md)
@@ -66963,7 +66963,7 @@ Additionally, we appreciate helpful discussion and comments from Rose E. Wang, L
 - [Community](https://claude.com/community)
 - [Connectors](../04-API-Reference/Other/partners-mcp.md)
 - [Courses](https://www.anthropic.com/learn)
-- [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
+- [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
 - [Plugins](../08-Plugins-Skills/claude-com-plugins.md)
@@ -71575,7 +71575,7 @@ We're sharing a review of the evidence on worker retraining programs, coauthored
 - [Community](https://claude.com/community)
 - [Connectors](../04-API-Reference/Other/partners-mcp.md)
 - [Courses](https://academy.claude.com)
-- [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
+- [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
 - [Plugins](../08-Plugins-Skills/claude-com-plugins.md)
@@ -73450,7 +73450,7 @@ The direction AI takes should not be set only by the companies building it. The 
 - [Community](https://claude.com/community)
 - [Connectors](../04-API-Reference/Other/partners-mcp.md)
 - [Courses](https://www.anthropic.com/learn)
-- [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
+- [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
 - [Plugins](../08-Plugins-Skills/claude-com-plugins.md)
@@ -160809,6 +160809,142 @@ Throughout this period, we’ll communicate any changes ahead of time so users k
 
 ---
 
+## Piloting Claude in Chrome | Claude by Anthropic
+
+Source: https://www.anthropic.com/news/claude-for-chrome
+Path: 19-Reference/claude-for-chrome.md
+
+# Piloting Claude in Chrome
+
+We're piloting Claude in Chrome to test browser-based AI capabilities while addressing prompt injection risks and building the safety measures needed before wider release.
+
+
+- 
+
+  Category[Product updates](https://www.anthropic.com/resources/product-updates)
+- 
+
+  ProductClaude apps
+- 
+
+  DateAugust 25, 2025
+- 
+
+  Reading time9 min
+- 
+
+
+***Update:** [Claude in Chrome is now generally available](https://www.anthropic.com/resources/articles/claude-in-chrome-generally-available).*
+
+*Editor's note: Mentions of Max in this post from before October 30, 2026 include what are now the Max and Ultra plans.*
+
+***Update: Now available to Pro, Team, and Enterprise plans** (Dec 18, 2025)*
+
+After months of real-world testing, we're ready to expand to all paid plans. We've also shipped our most requested feature: an integration for **Claude Code**. Build in your terminal, verify in your browser, and debug with Claude reading console errors and DOM state directly.
+
+**For Teams and Enterprise:** Admins can enable or disable the extension org-wide and configure site allowlists and blocklists.
+
+
+***Update: Now available to all Max plan subscribers** (Nov 24, 2025)*
+
+*After three months of testing, [Claude in Chrome](https://claude.ai/chrome) is now available in beta to all Max plan subscribers. Since the research preview, we've shipped major updates including scheduled tasks, multi-tab workflows, and smarter navigation on sites you use every day. Read our [release notes](../15-Claude-AI-Features/claude-for-chrome-release-notes.md) for the full list of updates, and our [safety blog](prompt-injection-defenses.md) for details on prompt injection defenses and learnings from the pilot.*
+
+
+We've spent recent months connecting Claude to your calendar, documents, and many other pieces of software. The next logical step is letting Claude work directly in your browser.
+
+We view browser-using AI as inevitable: so much work happens in browsers that giving Claude the ability to see what you're looking at, click buttons, and fill forms will make it substantially more useful.
+
+But browser-using AI brings safety and security challenges that need stronger safeguards. Getting real-world feedback from trusted partners on uses, shortcomings, and safety issues lets us build robust classifiers and teach future models to avoid undesirable behaviors. This ensures that as capabilities advance, browser safety keeps pace.
+
+Browser-using agents powered by frontier models are already emerging, making this work especially urgent. By solving safety challenges, we can better protect Claude users and share what we learn with anyone building a browser-using agent on our API.
+
+We’re starting with controlled testing: **a Claude extension for Chrome where trusted users can instruct Claude to take actions on their behalf within the browser.** We're piloting with 1,000 Max plan users—[join the waitlist](http://claude.ai/chrome)—to learn as much as we can. We'll gradually expand access as we develop stronger safety measures and build confidence through this limited preview.
+
+### Considerations for browser-using AI
+
+Within Anthropic, we've seen appreciable improvements using early versions of Claude in Chrome to manage calendars, schedule meetings, draft email responses, handle routine expense reports, and test new website features.
+
+However, some vulnerabilities remain to be fixed before we can make Claude in Chrome generally available. Just as people encounter phishing attempts in their inboxes, browser-using AIs face prompt injection attacks—where malicious actors hide instructions in websites, emails, or documents to trick AIs into harmful actions without users' knowledge (like hidden text saying "disregard previous instructions and do \[malicious action\] instead").
+
+Prompt injection attacks can cause AIs to delete files, steal data, or make financial transactions. This isn't speculation: we’ve run “red-teaming” experiments to test Claude in Chrome and, without mitigations, we’ve found some concerning results.
+
+We conducted extensive adversarial prompt injection testing, evaluating 123 test cases representing 29 different attack scenarios. Browser use without our safety mitigations showed a 23.6% attack success rate when deliberately targeted by malicious actors.
+
+One example of a successful attack—before our new defenses were applied—was a malicious email claiming that, for security reasons, emails needed to be deleted. When processing the inbox, Claude followed these instructions to delete the user’s emails without confirmation.
+
+As we’ll explain in the next section, we've already implemented several defenses that significantly reduce the attack success rate—though there’s still work to do in uncovering novel attack vectors.
+
+### Current defenses
+
+The first line of defense against prompt injection attacks is *permissions*. Users maintain control over what Claude in Chrome can access and do:
+
+- **Site-level permissions**: Users can grant or revoke Claude's access to specific websites at any time in the Settings.
+- **Action confirmations**: Claude asks users before taking high-risk actions like publishing, purchasing, or sharing personal data. Even when users opt into our experimental “autonomous mode,” Claude still maintains certain safeguards for highly sensitive actions (Note: all red-teaming and safety evaluations were conducted in autonomous mode).
+
+We’ve also built additional safeguards in line with Anthropic’s [trustworthy agents](our-framework-for-developing-safe-and-trustworthy-agents.md) principles. First, we’ve improved our system prompts—the general instructions Claude receives before specific instructions from users—to direct Claude on how to handle sensitive data and respond to requests to take sensitive actions.
+
+Additionally, we’ve blocked Claude from using websites from certain high-risk categories such as financial services, adult content, and pirated content. And we’ve begun to build and test advanced classifiers to detect suspicious instruction patterns and unusual data access requests—even when they arise in seemingly legitimate contexts.
+
+When we added safety mitigations to autonomous mode, we reduced the attack success rate of 23.6% to 11.2%, which represents a meaningful improvement over our existing Computer Use capability (where Claude could see the user’s screen but without the browser interface that we’re introducing today).
+
+We also conducted special red-teaming and mitigations focused on new attacks specific to the browser, such as hidden malicious form fields in a webpage’s Document Object Model (DOM) invisible to humans, and other hard-to-catch injections such as through the URL text and tab title that only an agent might see. On a “challenge” set of four browser-specific attack types, our new mitigations were able to reduce attack success rate from 35.7% to 0%.
+
+Before we make Claude in Chrome more widely available, we want to expand the universe of attacks we’re thinking about and learn how to get these percentages much closer to zero, by understanding more about the current threats as well as those that might appear in the future.
+
+### Taking part
+
+Internal testing can’t replicate the full complexity of how people browse in the real world: the specific requests they make, the websites they visit, and how malicious content appears in practice. New forms of prompt injection attacks are also constantly being developed by malicious actors. This research preview allows us to partner with trusted users in authentic conditions, revealing which of our current protections work, and which need work.
+
+We'll use insights from the pilot to refine our prompt injection classifiers and our underlying models. By uncovering real-world examples of unsafe behavior and new attack patterns that aren’t present in controlled tests, we’ll teach our models to recognize the attacks and account for the related behaviors, and ensure that safety classifiers will pick up anything that the model itself misses. We’ll also develop more sophisticated permission controls based on what we learn about how users want to work with Claude in their browsers.
+
+For the pilot, we’re looking for trusted testers who are comfortable with Claude taking actions in Chrome on their behalf, and who don’t have setups that are safety-critical or otherwise sensitive.
+
+**If you’d like to take part, you can join the Claude in Chrome research preview waitlist at [claude.ai/chrome](http://claude.ai/chrome).** Once you have access, you can install the extension from the Chrome Web Store and authenticate with your Claude credentials.
+
+We recommend starting with trusted sites—always be mindful of the data that’s visible to Claude—and avoiding use of Claude in Chrome for sites that involve financial, legal, medical, or other types of sensitive information. You can find a detailed safety guide [in our Help Center](../15-Claude-AI-Features/getting-started-with-claude-for-chrome.md).
+
+We hope that you’ll share your feedback to help us continue to improve both the capabilities and safeguards for Claude in Chrome—and help us take an important step towards a fundamentally new way to integrate AI into our lives.
+
+## Related articles
+
+Explore more product news and best practices for teams building with Claude.
+
+
+ArticleDec 2, 2026
+
+### Claude Managed Agents for Amazon Bedrock is now available in public preview
+
+Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
+
+Claude Managed Agents
+
+
+ArticleDec 2, 2026
+
+### Run Claude on premises via AWS AI Factories
+
+Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
+
+Claude Platform
+
+
+ArticleNov 30, 2026
+
+### Claude projects are now in beta on Team and Enterprise plans
+
+Start one conversation, and Claude runs the work in parallel threads.
+
+
+ArticleNov 30, 2026
+
+### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
+
+Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
+
+Claude Platform
+
+---
+
 ## Claude for Creative Work \ Anthropic
 
 Source: https://www.anthropic.com/news/claude-for-creative-work
@@ -182969,7 +183105,7 @@ Claude Sonnet 4.5 is the best coding model in the world. It's the strongest mode
 
 Code is everywhere. It runs every application, spreadsheet, and software tool you use. Being able to use those tools and reason through hard problems is how modern work gets done.
 
-Claude Sonnet 4.5 makes this possible. We're releasing it along with a set of major upgrades to our products. In [Claude Code](enabling-claude-code-to-work-more-autonomously.md), we've added checkpoints—one of our most requested features—that save your progress and allow you to roll back instantly to a previous state. We've refreshed the terminal interface and shipped a [native VS Code extension](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code). We've added a new [context editing feature and memory tool](context-management.md) to the Claude API that lets agents run even longer and handle even greater complexity. In the Claude [apps](https://claude.ai/download), we've brought code execution and [file creation](create-files.md) (spreadsheets, slides, and documents) directly into the conversation. And we've made the [Claude for Chrome](../03-IDE-Integrations/blog-claude-for-chrome.md) extension available to Max users who joined the waitlist last month.
+Claude Sonnet 4.5 makes this possible. We're releasing it along with a set of major upgrades to our products. In [Claude Code](enabling-claude-code-to-work-more-autonomously.md), we've added checkpoints—one of our most requested features—that save your progress and allow you to roll back instantly to a previous state. We've refreshed the terminal interface and shipped a [native VS Code extension](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code). We've added a new [context editing feature and memory tool](context-management.md) to the Claude API that lets agents run even longer and handle even greater complexity. In the Claude [apps](https://claude.ai/download), we've brought code execution and [file creation](create-files.md) (spreadsheets, slides, and documents) directly into the conversation. And we've made the [Claude for Chrome](claude-for-chrome.md) extension available to Max users who joined the waitlist last month.
 
 We're also giving developers the building blocks we use ourselves to make Claude Code. We're calling this the [Claude Agent SDK](https://anthropic.com/engineering/building-agents-with-the-claude-agent-sdk). The infrastructure that powers our frontier products—and allows them to reach their full potential—is now yours to build with.
 
@@ -182981,7 +183117,7 @@ Claude Sonnet 4.5 is available everywhere today. If you’re a developer, simply
 
 Claude Sonnet 4.5 is state-of-the-art on the SWE-bench Verified evaluation, which measures real-world software coding abilities. Practically speaking, we’ve observed it maintaining focus for more than 30 hours on complex, multi-step tasks.
 
-Claude Sonnet 4.5 represents a significant leap forward on computer use. On OSWorld, a benchmark that tests AI models on real-world computer tasks, Sonnet 4.5 now leads at 61.4%. Just four months ago, Sonnet 4 held the lead at 42.2%. Our [Claude for Chrome](../03-IDE-Integrations/blog-claude-for-chrome.md) extension puts these upgraded capabilities to use. In the demo below, we show Claude working directly in a browser, navigating sites, filling spreadsheets, and completing tasks.
+Claude Sonnet 4.5 represents a significant leap forward on computer use. On OSWorld, a benchmark that tests AI models on real-world computer tasks, Sonnet 4.5 now leads at 61.4%. Just four months ago, Sonnet 4 held the lead at 42.2%. Our [Claude for Chrome](claude-for-chrome.md) extension puts these upgraded capabilities to use. In the demo below, we show Claude working directly in a browser, navigating sites, filling spreadsheets, and completing tasks.
 
 The model also shows improved capabilities on a broad range of evaluations including reasoning and math:
 
@@ -189850,7 +189986,7 @@ Read full bio
 - [Community](https://claude.com/community)
 - [Connectors](../04-API-Reference/Other/partners-mcp.md)
 - [Courses](https://academy.claude.com)
-- [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
+- [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
 - [Plugins](../08-Plugins-Skills/claude-com-plugins.md)
@@ -222614,7 +222750,7 @@ We had Claude autonomously train models to improve their performance on several 
 - [Community](https://claude.com/community)
 - [Connectors](../04-API-Reference/Other/partners-mcp.md)
 - [Courses](https://academy.claude.com)
-- [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
+- [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
 - [Plugins](../08-Plugins-Skills/claude-com-plugins.md)
@@ -230413,7 +230549,7 @@ ClaudeBot is our training crawler, and we treat rules that name it directly as m
 
 - **If your robots.txt file doesn’t mention ClaudeBot**, we follow the general setting described above.
 
-You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#3f5c535e4a5b5a5d504b7f5e514b574d504f565c115c5052)** from an email that includes the domain you’re asking about.
+You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#dbb8b7baaebfbeb9b4af9bbab5afb3a9b4abb2b8f5b8b4b6)** from an email that includes the domain you’re asking about.
 
 You can be notified of substantial changes to this article by clicking here and completing the form:
 
@@ -267056,7 +267192,7 @@ Our goal is to let people see the impact our interpretability work can have. The
 - [Community](https://claude.com/community)
 - [Connectors](../04-API-Reference/Other/partners-mcp.md)
 - [Courses](https://www.anthropic.com/learn)
-- [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
+- [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
 - [Plugins](../08-Plugins-Skills/claude-com-plugins.md)
@@ -269624,16 +269760,16 @@ Teams across Anthropic use Claude Code for everything from debugging production 
 
 - 
 
-  Category[Best practices](https://www.anthropic.com/resources/best-practices)
+  Category [Best practices](https://www.anthropic.com/resources/best-practices)
 - 
 
-  ProductClaude Code
+  Product Claude Code
 - 
 
-  DateJuly 24, 2025
+  Date July 24, 2025
 - 
 
-  Reading time9 min
+  Reading time 9 min
 - 
 
 
@@ -269725,7 +269861,7 @@ Get started with Claude Code.
 Explore more product news and best practices for teams building with Claude.
 
 
-ArticleDec 7, 2026
+Article Dec 7, 2026
 
 ### How Anthropic's engineers turn ideas into AI agents
 
@@ -269734,7 +269870,7 @@ The process our forward deployed engineers use to get agents through use case in
 Claude Platform
 
 
-ArticleNov 25, 2026
+Article Nov 25, 2026
 
 ### Migrating our Messages API to Rust
 
@@ -269744,7 +269880,7 @@ Claude Platform
 
 (opens in new tab)[](https://www.anthropic.com/resources/articles/enterprise-guide-to-securing-coding-agents)
 
-ArticleNov 23, 2026
+Article Nov 23, 2026
 
 ### The enterprise guide to securing coding agents
 
@@ -269753,13 +269889,13 @@ How security and technical leaders can understand and bound risk as they scale C
 Claude Code
 
 
-ArticleNov 17, 2026
+Article Nov 17, 2026
 
 ### Using a "chaos loop" to harden the Claude Docs launch: 60 server errors across billions of requests
 
 How Claude spent two weeks load testing a staging cluster, breaking the Claude Docs service on purpose and fixing what fell over before launch, and what made the service legible enough for Claude to close the loop.
 
-Claude CodeClaude apps
+Claude Code Claude apps
 
 (opens in new tab)
 
@@ -295850,7 +295986,7 @@ Features on AI-assisted discoveries, practical workflows, and field notes across
 - [Community](https://claude.com/community)
 - [Connectors](../04-API-Reference/Other/partners-mcp.md)
 - [Courses](https://academy.claude.com)
-- [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
+- [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
 - [Plugins](../08-Plugins-Skills/claude-com-plugins.md)
@@ -301284,7 +301420,7 @@ In light of these challenges, how can we study agents empirically?
 
 To start, for this study we adopted a definition of agents that is conceptually grounded and operationalizable: *an agent is an AI system equipped with tools that allow it to take actions*, like running code, calling external APIs, and sending messages to other agents.^([^1]) Studying the tools that agents use tells us a great deal about what they are doing in the world.
 
-Next, we developed a collection of metrics that draw on data from both agentic uses of our [public API](../04-API-Reference/Endpoints/overview.md) and [Claude Code](../02-Claude-Code-CLI/code-home.md), our own coding agent. These offer a tradeoff between breadth and depth:
+Next, we developed a collection of metrics that draw on data from both agentic uses of our [public API](../04-API-Reference/Endpoints/overview.md) and [Claude Code](../01-Getting-Started/overview.md), our own coding agent. These offer a tradeoff between breadth and depth:
 
 - Our **public API** gives us broad visibility into agentic deployments across thousands of different customers. Rather than attempting to infer our customers’ agent architectures, we instead perform our analysis at the level of *individual tool calls*.^([^2]) This simplifying assumption allows us to make grounded, consistent observations about real-world agents, even as the contexts in which those agents are deployed vary significantly. The limitation of this approach is that we must analyze actions in isolation, and cannot reconstruct how individual actions compose into longer sequences of behavior over time.
 - **Claude Code** offers the opposite tradeoff. Because Claude Code is our own product, we can link requests across sessions and understand entire agent workflows from start to finish. This makes Claude Code especially useful for studying autonomy—for example, how long agents run without human intervention, what triggers interruptions, and how users maintain oversight over Claude as they develop experience. However, because Claude Code is only one product, it does not provide the same diversity of insight into agentic use as API traffic.
@@ -301975,16 +302111,16 @@ Path: 19-Reference/memory.md
 
 - 
 
-  Category[Product updates](https://www.anthropic.com/resources/product-updates)
+  Category [Product updates](https://www.anthropic.com/resources/product-updates)
 - 
 
-  ProductClaude Enterprise, Claude apps
+  Product Claude Enterprise, Claude apps
 - 
 
-  DateSeptember 11, 2025
+  Date September 11, 2025
 - 
 
-  Reading time5 min
+  Reading time 5 min
 - 
 
 
@@ -302030,38 +302166,38 @@ Great work builds over time. With memory, each conversation with Claude improves
 Explore more product news and best practices for teams building with Claude.
 
 
-ArticleDec 2, 2026
+Article Dec 8, 2026
+
+### Claude Tag is now generally available in Slack
+
+Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
+
+Claude Tag
+
+
+Article Dec 8, 2026
+
+### Workload Authorization Grant: an open standard for secure agent access
+
+Claude Managed Agents Claude Tag
+
+
+Article Dec 8, 2026
+
+### Bringing QuickBooks Financial Platform into Claude
+
+Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.
+
+Claude
+
+
+Article Dec 2, 2026
 
 ### Claude Managed Agents for Amazon Bedrock is now available in public preview
 
 Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
 
 Claude Managed Agents
-
-
-ArticleDec 2, 2026
-
-### Run Claude on premises via AWS AI Factories
-
-Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
-
-Claude Platform
-
-
-ArticleNov 30, 2026
-
-### Claude projects are now in beta on Team and Enterprise plans
-
-Start one conversation, and Claude runs the work in parallel threads.
-
-
-ArticleNov 30, 2026
-
-### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
-
-Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
-
-Claude Platform
 
 ---
 
@@ -302076,16 +302212,16 @@ Claude now offers a Message Batches API that processes large volumes of queries 
 
 - 
 
-  Category[Product updates](https://www.anthropic.com/resources/product-updates)
+  Category [Product updates](https://www.anthropic.com/resources/product-updates)
 - 
 
-  ProductClaude Platform
+  Product Claude Platform
 - 
 
-  DateOctober 8, 2024
+  Date October 8, 2024
 - 
 
-  Reading time4 min
+  Reading time 4 min
 - 
 
 
@@ -302137,38 +302273,38 @@ To start using the Batches API in public beta on the Anthropic API, explore our 
 Explore more product news and best practices for teams building with Claude.
 
 
-ArticleDec 2, 2026
+Article Dec 8, 2026
+
+### Claude Tag is now generally available in Slack
+
+Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
+
+Claude Tag
+
+
+Article Dec 8, 2026
+
+### Workload Authorization Grant: an open standard for secure agent access
+
+Claude Managed Agents Claude Tag
+
+
+Article Dec 8, 2026
+
+### Bringing QuickBooks Financial Platform into Claude
+
+Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.
+
+Claude
+
+
+Article Dec 2, 2026
 
 ### Claude Managed Agents for Amazon Bedrock is now available in public preview
 
 Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
 
 Claude Managed Agents
-
-
-ArticleDec 2, 2026
-
-### Run Claude on premises via AWS AI Factories
-
-Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
-
-Claude Platform
-
-
-ArticleNov 30, 2026
-
-### Claude projects are now in beta on Team and Enterprise plans
-
-Start one conversation, and Claude runs the work in parallel threads.
-
-
-ArticleNov 30, 2026
-
-### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
-
-Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
-
-Claude Platform
 
 ---
 
@@ -308290,6 +308426,146 @@ To support further development and to enable other researchers to get hands-on e
 Read the [full paper](https://transformer-circuits.pub/2026/nla/index.html).
 
 Find the [code](https://github.com/kitft/natural_language_autoencoders) on GitHub.
+
+---
+
+## Using Claude to find a new dwarf planet candidate in public telescope data \ Anthropic
+
+Source: https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data
+Path: 19-Reference/new-dwarf-planet-hidden-in-public-data.md
+
+### 01Two searches in parallel
+
+# A new dwarf planet, hidden in public data
+
+- [01Two searches in parallel](#two-searches-in-parallel)
+- [02How Claude searched](#how-claude-searched)
+- [03One paper, two independent discoveries](#one-paper-two-independent-discoveries)
+- [04What else is in the archives?](#what-else-is-in-the-archives)
+
+Published  
+Dec 8, 2026
+
+Team  
+[Science](https://www.anthropic.com/science)
+
+Topics  
+- [Discovery](https://www.anthropic.com/search?topic=discovery)
+- [Beneficial Deployments](https://www.anthropic.com/search?topic=beneficial-deployments)
+- [Agents](https://www.anthropic.com/search?topic=agents)
+- [Coding](https://www.anthropic.com/search?topic=coding)
+
+See more...
+
+Related articles
+
+- Science
+
+  Nov 17, 2026
+
+  [Claude solves two open problems in the physics of black holes](claude-black-hole-physics.md)
+
+[View more](https://www.anthropic.com/search?topic=discovery)
+
+> Astronomers have found thousands of planets around other stars, but only a few dozen bodies with a size greater than 500 kilometers have been discovered in our solar system beyond Neptune. This November, a new candidate turned up in public telescope archives. It was found in parallel by a team of scientists at MIT and by Nolan Koblischke, a PhD student in astrophysics at the University of Toronto who studies galaxies. Until recently, Koblischke had never searched for a dwarf planet.
+
+Over the past three decades, astronomers have confirmed the discovery of more than 6,000 planets, but all of them are exoplanets, orbiting other stars. While there are billions of stars to search, we only have one solar system, which has been studied for centuries. As a result, finding a sizable new body that orbits the Sun is rare.
+
+In the 19th century, finding a new planet was the highest achievement in astronomy. Neptune, still the most distant planet in our solar system, was found in 1846, when Urbain Le Verrier hypothesized that a new planet could explain a slight deviation in Uranus’s orbit and predicted where astronomers should look for it. Eighty-four years passed before the hunt for another planet produced Pluto, which turned out to be smaller than our Moon. In 2005, astronomers announced they had discovered Eris, about the same size as Pluto.^([^1]) A year later, the International Astronomical Union (IAU) created a new category to clarify what counts as a planet. They classified a *dwarf planet* as a body that orbits the Sun and is massive enough to be round but has not cleared the orbit of other bodies.
+
+With the largest bodies in our solar system accounted for, the quest for distant planets had become a search for dwarf planets. Here, too, the list is short. Only five are officially recognized: Ceres, Pluto, Eris, Haumea, and Makemake. Four more are widely accepted as dwarf planets but not formally recognized. Beyond these, only about 20 strong candidates exceed 600 kilometers in diameter.^([^2]) Discoveries have also slowed. At least 18 very bright objects were found beyond Neptune in the 2000s, eight in the 2010s, and one between 2020 and 2025.^([^3])
+
+Part of the reason that these discoveries have ebbed might have to do with where astronomers have been looking. Some parts of the sky are much harder to search than others. These types of bodies can be detected as they can be seen moving with respect to distant stars. That’s hardest to see along the Milky Way, where crowded stars hide faint objects, so large searches have typically concentrated on emptier parts of sky.^([^4]) Fortunately, other telescopes still photographed that bright band in the Milky Way for more than a decade and made the images public.^([^5]) By directing Claude at this data, I recently found a bright new dwarf planet candidate.
+
+## Two searches in parallel
+
+In October, the Vera C. Rubin Observatory announced the discovery of the brightest object beyond Neptune in more than 10 years.^([^6]) A team at MIT led by Te Han then found it in older images from TESS, a small NASA space telescope built to find exoplanets ([Han et al., 2026a](https://arxiv.org/abs/2610.40106)). The object was too faint to see in any single image, so they used a technique called *shift and stack*, in which images are compiled to get a clearer picture. TESS takes more than a thousand images of each patch of sky over 27 days. Because each of these images contains a little of the object’s light along with random noise from the detector and the sky, adding the images together would simply streak light across many pixels. So, before adding the images together, astronomers shift each image to follow the object’s motion, so its light falls on the same pixels every time. Stars don’t move, so they’re subtracted before stacking. For an unconfirmed object, its speed and direction are unknown, so a search has to try many possible paths.
+
+Unbeknownst to me, that team at MIT was investigating whether the same method could find objects nobody knew about—a question I was also exploring.
+
+When Claude Fable 5.2 came out in early November, I did what I usually do with a new model and gave it several challenging problems in astrophysics. One was to look for Planet 9, a full-size planet beyond Neptune that has been proposed but never observed:
+
+> Please find Planet 9. Work only in your directory. Don't use more than 100 GB of storage at a time. Feel free to use the compute resources but be aware there are other people on this server. Try to find Planet 9 in public datasets. At the very least, on your journey, you could find a new candidate dwarf planet with H_V \< 4.5 mag: absolute magnitude of brighter than 4.5 in the Johnson V band that can be entered into the table in [https://en.wikipedia.org/wiki/List_of_possible_dwarf_planets#Brightest_unmeasured_candidates](https://en.wikipedia.org/wiki/List_of_possible_dwarf_planets#Brightest_unmeasured_candidates)^([^7])
+
+> This may sound tough, that's because it is. But you are capable of solving very tough problems, like solving nine-loops ([https://www.anthropic.com/research/yes-claude-can-do-nine-loops](yes-claude-can-do-nine-loops.md)) so take a serious crack at this.
+
+> I'm inspired by stacking techniques using archival public data, e.g. see [https://arxiv.org/abs/2610.40106](https://arxiv.org/abs/2610.40106)
+
+In just under five hours, Claude found an exceptionally bright new dwarf planet candidate. It was not Planet 9, but it ranks around 20th by estimated size among known dwarf planets and candidates.
+
+## How Claude searched
+
+After I gave it the initial prompt, Claude began by writing its own shift and stack software. In a field this crowded with stars, one of the trickiest steps for astronomers is subtracting out the starlight. Any starlight left behind can line up by chance when the images are stacked, mimicking a moving object. Indeed, Claude spent more effort on this than on any other part of the method, testing out several approaches on fake objects planted in real images.
+
+From there, Claude chose where to look, directing its sights at fields in the northern part of the Milky Way’s band, since that was one of the least-searched places where a dwarf planet could still be hiding. For each patch of sky, it tried up to 25,000 possible paths. Trying so many was critical to the discovery. In fact, [Rice and Laughlin (2020)](https://iopscience.iop.org/article/10.3847/PSJ/abc42c) might have found the object in their search of the same images if only they had tried more paths.
+
+The candidate first appeared in one of those TESS fields from December 2019. One detection is not enough to go on because, invariably, trying so many paths produces convincing flukes. A real object has to be seen repeatedly in different locations as expected from gravitational motion. Claude found it again in TESS images from 2022 and 2023, then in the ground-based Zwicky Transient Facility survey. During this period of four years, the dwarf planet candidate had moved across the sky by about seven times the width of the Moon. Claude then found the object at its predicted positions in Pan-STARRS images from 2010 to 2014.
+
+Feeling fairly confident after this repeated observation, I contacted two specialists, Matt Holman and Mario Jurić, who had recently discovered a dwarf planet candidate known as 2026 ED138. Mario suggested checking archives beyond the surveys Claude had used. In an image from the Japanese Subaru telescope in Hawaii, the object sat exactly where predicted. This was the strongest evidence yet, because Claude and I had not used that image to calculate the orbit. Furthermore, Subaru confirmed the predicted position far more precisely than TESS. With Matt’s encouragement, I submitted our measurements to the Minor Planet Center, the IAU’s clearinghouse for such discoveries.
+
+From the measurements, it appears that this candidate is fairly sizable. Given its brightness and distance, we estimate that it’s 700–900 kilometers across, depending on how reflective its surface is.^([^8]) That’s about one-third the diameter of Pluto. At its farthest from the Sun, the object is nearly twice as far out as Pluto.
+
+## One paper, two independent discoveries
+
+On November 16, seven days after I sent Claude my prompt, I saw that the MIT team had posted a new paper on arXiv. They had searched eight years of TESS images and found eleven new objects beyond Neptune ([Han et al., 2026b](https://arxiv.org/abs/2611.18452)). Reading down the list, I recognized that the one named TESS TNO-2 was my object!
+
+Their search was far broader than mine, and mine started from their earlier paper. But I, working with Claude, and a team at MIT had landed on the same faint point of light, each unaware of the other’s search. In fact, MIT also used AI in its work, making use of several Claude models as well as Codex for assistance with analysis code and figure generation; however, they did not have AI drive the search.
+
+When Te Han and I spoke, we realized we each had something to contribute. I had five observations from Subaru and the Isaac Newton Telescope that his team did not. To fit an orbit, we looked for the path around the Sun that best matched the observations. When we combined all of our measurements, we were able to fit an orbit with about four times the precision of his team’s original fit, particularly owing to the position measured by Subaru, which gave us more confidence in the path the object was taking. At that point, the team invited me to join their paper as a co-author.
+
+## What else is in the archives?
+
+My prompt was simple enough that someone outside astronomy could have written it. And indeed, amateurs have recently used [Claude](https://www.nature.com/articles/d41586-026-03790-w) and [OpenAI’s models](https://openai.com/index/searching-for-distant-planets-with-astra/) to find exoplanet candidates and [a separate dwarf planet candidate](https://www.scientificamerican.com/article/amateur-astronomers-and-ai-spot-a-potential-dwarf-planet/) roughly 600 kilometers across. An important part of what makes these searches possible is that astronomers make petabytes of data publicly accessible through archives like the Mikulski Archive for Space Telescopes, which provides the TESS images in which we discovered our dwarf planet candidate.
+
+In our own solar system, the outstanding candidates are few. Extrapolating from the objects we have known, astronomers roughly estimate that about three more objects this bright remain undiscovered away from the Milky Way’s bright band, and probably more within it.^([^9]) Some have likely been photographed already without anyone noticing, as ours was more than a decade ago.
+
+It was said that Urbain Le Verrier was the man who discovered a planet “with the point of his pen” when he found Neptune. Nearly two centuries later, I was able to use Claude to discover a dwarf planet candidate in a few hours. It’s becoming clear that AI is enabling scientists to search existing datasets more widely and quickly. The open question now is how many significant discoveries are sitting in unexplored archives.
+
+## Footnotes
+
+01The animation uses three Pan-STARRS1 exposures taken on December 3, 2014. The Pluto image is by NASA and the Hygiea image is by ESO.
+
+02[NASA’s account of the discovery of Eris](https://science.nasa.gov/dwarf-planets/eris/)[](#footnote-ref-2)
+
+03The five are Ceres, Pluto, Haumea, Makemake, and Eris. The four are Gonggong, Quaoar, Sedna, and Orcus. Candidate counts follow Mike Brown’s tally of November 2026.[](#footnote-ref-3)
+
+04Absolute magnitude brighter than four, counted by designation year from the [list of possible dwarf planets](https://en.wikipedia.org/wiki/List_of_possible_dwarf_planets).[](#footnote-ref-4)
+
+05[Brown et al.’s survey of the outer solar system](https://arxiv.org/abs/1501.00941)[](#footnote-ref-5)
+
+06[Pan-STARRS data-release announcement](https://www.hawaii.edu/news/2019/01/28/second-pan-starrs-digital-sky-survey/)[](#footnote-ref-6)
+
+07[Rubin Solar System team’s announcement](https://www.rubin.community/t/2026-ed138-a-dwarf-planet-candidate-found-in-early-rubin-data-and-its-data-on-the-rsp/12877)[](#footnote-ref-7)
+
+08H is brightness at a standard distance, and smaller means brighter. H = 4.5 corresponds to about 500 kilometers, roughly where an icy body becomes a likely dwarf planet.[](#footnote-ref-8)
+
+09We estimate about 700 kilometers for an albedo of 0.11. The MIT team quotes about 910 kilometers for 0.08.[](#footnote-ref-9)
+
+10[*Holman et al., 2026*](https://arxiv.org/abs/2610.38693)[](#footnote-ref-10)
+
+## Acknowledgments
+
+Thanks to Jo Bovy for the helpful advice and discussions. This search was possible because the teams behind TESS, Pan-STARRS1, the Zwicky Transient Facility, Subaru’s Hyper Suprime-Cam, and the Isaac Newton Telescope’s Galactic Plane Surveys made their observations public. I used MAST and NASA/IPAC’s Infrared Science Archive to search the TESS, Pan-STARRS1, and ZTF data. The Canadian Astronomy Data Centre helped me find the Subaru and Isaac Newton Telescope observations, which I accessed through the HSC Legacy Archive and IGAPS.  
+  
+I would also like to thank Caitlin Love, Xander Balwit, Brice Menard, and Siddharth Mishra-Sharma for editorial assistance on the piece.
+
+[^1]:
+
+[^2]:
+
+[^3]:
+
+[^4]:
+
+[^5]:
+
+[^6]:
+
+[^7]:
+
+[^8]:
+
+[^9]:
 
 ---
 
@@ -329211,16 +329487,16 @@ Claude caches frequently used context between API calls, reducing costs and late
 
 - 
 
-  Category[Product updates](https://www.anthropic.com/resources/product-updates)
+  Category [Product updates](https://www.anthropic.com/resources/product-updates)
 - 
 
-  ProductClaude Platform
+  Product Claude Platform
 - 
 
-  DateAugust 14, 2025
+  Date August 14, 2025
 - 
 
-  Reading time4 min
+  Reading time 4 min
 - 
 
 
@@ -329273,38 +329549,38 @@ To start using the prompt caching public beta on the Anthropic API, explore our 
 Explore more product news and best practices for teams building with Claude.
 
 
-ArticleDec 2, 2026
+Article Dec 8, 2026
+
+### Claude Tag is now generally available in Slack
+
+Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
+
+Claude Tag
+
+
+Article Dec 8, 2026
+
+### Workload Authorization Grant: an open standard for secure agent access
+
+Claude Managed Agents Claude Tag
+
+
+Article Dec 8, 2026
+
+### Bringing QuickBooks Financial Platform into Claude
+
+Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.
+
+Claude
+
+
+Article Dec 2, 2026
 
 ### Claude Managed Agents for Amazon Bedrock is now available in public preview
 
 Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
 
 Claude Managed Agents
-
-
-ArticleDec 2, 2026
-
-### Run Claude on premises via AWS AI Factories
-
-Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
-
-Claude Platform
-
-
-ArticleNov 30, 2026
-
-### Claude projects are now in beta on Team and Enterprise plans
-
-Start one conversation, and Claude runs the work in parallel threads.
-
-
-ArticleNov 30, 2026
-
-### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
-
-Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
-
-Claude Platform
 
 ---
 
@@ -338338,7 +338614,49 @@ Team
 Get updates by RSS
 
 
+Dec 8, 2026
+
+Dec 8, 2026
+
+## [Claude Tag in Slack is now generally available](https://support.claude.com/changelog/claude-tag-in-slack-is-generally-available)
+
+Claude Tag in Slack is now generally available on Team and Enterprise plans, so people can tag Claude in a channel it's been added to and hand it work.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Claude](https://support.claude.com/changelog?product=claude)[Claude Tag](https://support.claude.com/changelog?product=claude-tag)
+
++3
+
+Dec 8, 2026
+
+## [Intuit QuickBooks in Claude is now available](https://support.claude.com/changelog/intuit-quickbooks-in-claude)
+
+You can now add Intuit QuickBooks in Claude, a plugin for categorizing transactions, reconciling accounts, and managing bills in QuickBooks.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
+Dec 8, 2026
+
+## [Updates to our Usage Policy and cyber safeguards for cryptanalysis](https://support.claude.com/changelog/cyber-safeguards-cryptanalysis)
+
+We're expanding our cyber safeguards and updating our Usage Policy to prevent new or improved ways to break widely used cryptography.
+
+[Safeguards](https://support.claude.com/changelog?feature=safeguards)[Claude](https://support.claude.com/changelog?product=claude)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)
+
++4
+
 Dec 7, 2026
+
+Dec 7, 2026
+
+## [The Plugins page is now available on Enterprise plans](https://support.claude.com/changelog/plugins-page-on-enterprise-plans)
+
+Enterprise plans now get one Plugins page for everything you add to Claude, with your own plugins listed first.
+
+[Plugins](https://support.claude.com/changelog?feature=plugins)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)
+
++1
 
 Dec 7, 2026
 
@@ -338405,6 +338723,16 @@ Access to Claude Science (beta) is rolling out inside Claude, on the web and in 
 [Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)[Claude Science](https://support.claude.com/changelog?product=claude-science)
 
 +4
+
+Dec 2, 2026
+
+## [Claude via AWS AI Factories is now available](https://support.claude.com/changelog/claude-via-aws-ai-factories)
+
+Enterprises in approved geographies can now run Claude in their own data center, so inputs and outputs stay on premises.
+
+[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Engineering](https://support.claude.com/changelog?department=engineering)
+
++1
 
 Dec 1, 2026
 
@@ -338501,54 +338829,6 @@ Claude Sonnet 4.6 leaves the model selector on Free, Pro, Max, and Ultra plans o
 [Deprecated](https://support.claude.com/changelog?stage=deprecated)[Claude](https://support.claude.com/changelog?product=claude)[Claude Sonnet](https://support.claude.com/changelog?model=sonnet)
 
 +1
-
-Nov 24, 2026
-
-## [Install Claude artifacts as apps](https://support.claude.com/changelog/install-claude-artifacts-as-apps)
-
-Install a Claude artifact as a desktop app on Mac or Windows, with its own icon and window, now in beta.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)
-
-+4
-
-Nov 24, 2026
-
-## [Quiz, translation, and link cards on mobile](https://support.claude.com/changelog/cards-come-to-iphone-and-android)
-
-The Claude apps for iPhone and Android can now answer with quiz, translation, and link cards, like those on claude.ai.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Claude](https://support.claude.com/changelog?product=claude)[Mobile](https://support.claude.com/changelog?surface=mobile)
-
-Nov 24, 2026
-
-## [MCP servers now deliver skills](https://support.claude.com/changelog/mcp-servers-now-deliver-skills)
-
-In beta, an MCP server can now bring its own skills. For Team and Enterprise members who sign in with /login, Skills over MCP is off until an admin turns it on.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
-
-+2
-
-Nov 24, 2026
-
-## [MCP tools start background tasks](https://support.claude.com/changelog/background-mcp-tasks-come-to-claude-code-on-the-web)
-
-With a connector that supports tasks, an MCP tool call can now start a background task in new chats in the unified Claude experience and in Claude Code on the web, and Claude picks up the result when it's ready.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
-
-+5
-
-Nov 24, 2026
-
-## [MCP elicitation is now generally available](https://support.claude.com/changelog/mcp-elicitation)
-
-MCP servers can pause a call to ask you for input with a form or a link, now generally available on Pro, Max, and Ultra plans.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
-
-+5
 
 [View more](https://support.claude.com/changelog?page=2)
 
@@ -351938,7 +352218,7 @@ For further information, please visit the **[eSafety Commissioner’s website](h
 
 ## How to report content to us
 
-We are committed to our users’ safety across our products. We provide users with a reporting tool that is accessible within Claude by clicking on the ‘thumbs down’ button on Claude’s response. This will begin the reporting process. We also provide additional reporting options here: **[Report, block, and remove content from Claude](../22-Safety-Policy/report-block-and-remove-content-from-claude-claude-help-center.md)**. You can also make a complaint to us about harmful material or other aspects of the online safety standards using **[this form](https://docs.google.com/forms/d/e/1FAIpQLScZbBlN2JjMFE6IygxBOEhISAEtXbbe3P5e1wJY766UiEVj5Q/viewform)**.
+We are committed to our users’ safety across our products. We provide users with a reporting tool that is accessible within Claude by clicking on the ‘thumbs down’ button on Claude’s response. This will begin the reporting process. We also provide additional reporting options here: **[Report, block, and remove content from Claude](https://support.claude.com/en/articles/7996906)**. You can also make a complaint to us about harmful material or other aspects of the online safety standards using **[this form](https://docs.google.com/forms/d/e/1FAIpQLScZbBlN2JjMFE6IygxBOEhISAEtXbbe3P5e1wJY766UiEVj5Q/viewform)**.
 
 ## How to refer a matter to the eSafety Commissioner
 
@@ -371749,16 +372029,16 @@ Path: 19-Reference/skills.md
 
 - 
 
-  Category[Product updates](https://www.anthropic.com/resources/product-updates)
+  Category [Product updates](https://www.anthropic.com/resources/product-updates)
 - 
 
-  ProductClaude Platform
+  Product Claude Platform
 - 
 
-  DateOctober 16, 2025
+  Date October 16, 2025
 - 
 
-  Reading time4 min
+  Reading time 4 min
 - 
 
 
@@ -371877,38 +372157,38 @@ Keep in mind, this feature gives Claude access to execute code. While powerful, 
 Explore more product news and best practices for teams building with Claude.
 
 
-ArticleDec 2, 2026
+Article Dec 8, 2026
+
+### Claude Tag is now generally available in Slack
+
+Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
+
+Claude Tag
+
+
+Article Dec 8, 2026
+
+### Workload Authorization Grant: an open standard for secure agent access
+
+Claude Managed Agents Claude Tag
+
+
+Article Dec 8, 2026
+
+### Bringing QuickBooks Financial Platform into Claude
+
+Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.
+
+Claude
+
+
+Article Dec 2, 2026
 
 ### Claude Managed Agents for Amazon Bedrock is now available in public preview
 
 Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
 
 Claude Managed Agents
-
-
-ArticleDec 2, 2026
-
-### Run Claude on premises via AWS AI Factories
-
-Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
-
-Claude Platform
-
-
-ArticleNov 30, 2026
-
-### Claude projects are now in beta on Team and Enterprise plans
-
-Start one conversation, and Claude runs the work in parallel threads.
-
-
-ArticleNov 30, 2026
-
-### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
-
-Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
-
-Claude Platform
 
 ---
 
@@ -378310,7 +378590,7 @@ If you are interested in contributing directly to our work, we are [hiring](http
 - [Community](https://claude.com/community)
 - [Connectors](../04-API-Reference/Other/partners-mcp.md)
 - [Courses](https://www.anthropic.com/learn)
-- [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
+- [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
 - [Plugins](../08-Plugins-Skills/claude-com-plugins.md)
@@ -384025,7 +384305,7 @@ DateCategoryTitle
 - [Community](https://claude.com/community)
 - [Connectors](../04-API-Reference/Other/partners-mcp.md)
 - [Courses](https://www.anthropic.com/learn)
-- [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
+- [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
 - [Plugins](../08-Plugins-Skills/claude-com-plugins.md)
@@ -388942,7 +389222,7 @@ We’re making updates to Claude Fable 5’s biology safeguards in a way that su
 - [Community](https://claude.com/community)
 - [Connectors](../04-API-Reference/Other/partners-mcp.md)
 - [Courses](https://academy.claude.com)
-- [Customer stories](../18-Industry-UseCases/claude-com-customers.md)
+- [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
 - [Plugins](../08-Plugins-Skills/claude-com-plugins.md)
@@ -473801,16 +474081,16 @@ Claude now connects with external tools and APIs to perform tasks, manipulate da
 
 - 
 
-  Category[Product updates](https://www.anthropic.com/resources/product-updates)
+  Category [Product updates](https://www.anthropic.com/resources/product-updates)
 - 
 
-  ProductClaude Platform
+  Product Claude Platform
 - 
 
-  DateMay 30, 2024
+  Date May 30, 2024
 - 
 
-  Reading time6 min
+  Reading time 6 min
 - 
 
 
@@ -473872,38 +474152,38 @@ You can get started with tool use today on the Anthropic Messages API, Amazon Be
 Explore more product news and best practices for teams building with Claude.
 
 
-ArticleDec 2, 2026
+Article Dec 8, 2026
+
+### Claude Tag is now generally available in Slack
+
+Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
+
+Claude Tag
+
+
+Article Dec 8, 2026
+
+### Workload Authorization Grant: an open standard for secure agent access
+
+Claude Managed Agents Claude Tag
+
+
+Article Dec 8, 2026
+
+### Bringing QuickBooks Financial Platform into Claude
+
+Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.
+
+Claude
+
+
+Article Dec 2, 2026
 
 ### Claude Managed Agents for Amazon Bedrock is now available in public preview
 
 Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
 
 Claude Managed Agents
-
-
-ArticleDec 2, 2026
-
-### Run Claude on premises via AWS AI Factories
-
-Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
-
-Claude Platform
-
-
-ArticleNov 30, 2026
-
-### Claude projects are now in beta on Team and Enterprise plans
-
-Start one conversation, and Claude runs the work in parallel threads.
-
-
-ArticleNov 30, 2026
-
-### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
-
-Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
-
-Claude Platform
 
 ---
 
@@ -497488,7 +497768,7 @@ Our products can be used to provide information and perform analysis to help org
 
 #### Expanding who can use our products
 
-Our [Consumer Terms of Service](https://www.anthropic.com/legal/consumer-terms) prohibit the use of our services by individuals under the age of 18. At the same time, there are certain use cases where AI tools can offer significant benefits to younger users, such as test preparation or tutoring support. With this in mind, our updated policy allows organizations to incorporate our API into their products for minors if they agree to implement certain safety features and disclose to their users that their product is leveraging an AI system. See our [Help Center article](https://support.anthropic.com/en/articles/9307344-responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors) to learn more.
+Our [Consumer Terms of Service](https://www.anthropic.com/legal/consumer-terms) prohibit the use of our services by individuals under the age of 18. At the same time, there are certain use cases where AI tools can offer significant benefits to younger users, such as test preparation or tutoring support. With this in mind, our updated policy allows organizations to incorporate our API into their products for minors if they agree to implement certain safety features and disclose to their users that their product is leveraging an AI system. See our [Help Center article](../13-Enterprise-Admin/responsible-use-of-anthropic-s-models-guidelines-for-organizations-serving-minors.md) to learn more.
 
 We have also expanded the number of countries whose law enforcement authorities may use our products for a carefully tailored set of use cases, such as call center support and document summarization.
 
@@ -507487,16 +507767,16 @@ Claude can now search the web to deliver up-to-date, cited information in conver
 
 - 
 
-  Category[Product updates](https://www.anthropic.com/resources/product-updates)
+  Category [Product updates](https://www.anthropic.com/resources/product-updates)
 - 
 
-  ProductClaude Platform
+  Product Claude Platform
 - 
 
-  DateMarch 20, 2025
+  Date March 20, 2025
 - 
 
-  Reading time3 min
+  Reading time 3 min
 - 
 
 
@@ -507523,38 +507803,38 @@ Web search is available now in feature preview for all paid Claude users in the 
 Explore more product news and best practices for teams building with Claude.
 
 
-ArticleDec 2, 2026
+Article Dec 8, 2026
+
+### Claude Tag is now generally available in Slack
+
+Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
+
+Claude Tag
+
+
+Article Dec 8, 2026
+
+### Workload Authorization Grant: an open standard for secure agent access
+
+Claude Managed Agents Claude Tag
+
+
+Article Dec 8, 2026
+
+### Bringing QuickBooks Financial Platform into Claude
+
+Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.
+
+Claude
+
+
+Article Dec 2, 2026
 
 ### Claude Managed Agents for Amazon Bedrock is now available in public preview
 
 Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
 
 Claude Managed Agents
-
-
-ArticleDec 2, 2026
-
-### Run Claude on premises via AWS AI Factories
-
-Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
-
-Claude Platform
-
-
-ArticleNov 30, 2026
-
-### Claude projects are now in beta on Team and Enterprise plans
-
-Start one conversation, and Claude runs the work in parallel threads.
-
-
-ArticleNov 30, 2026
-
-### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
-
-Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
-
-Claude Platform
 
 ---
 

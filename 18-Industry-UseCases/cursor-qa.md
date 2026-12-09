@@ -2,7 +2,8 @@
 title: "Cursor Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cursor-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:26:49Z"
+fetched_at: "2026-12-09T06:24:09Z"
+last_modified: "Wed, 09 Dec 2026 06:14:20 GMT"
 tags: ["agents", "case-studies"]
 ---
 

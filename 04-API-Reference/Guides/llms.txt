@@ -478,7 +478,7 @@ Organizations with a ZDR arrangement can make these models available in a specif
 
     ### Open the workspace's privacy controls
 
-    In [Claude Console \> Settings \> Workspaces](../Other/settings-capabilities.md), select the workspace and open its **Privacy controls** tab.
+    In [Claude Console \> Settings \> Workspaces](../Other/settings-users.md), select the workspace and open its **Privacy controls** tab.
 
 2.  2
 
@@ -694,7 +694,7 @@ This is especially useful for bulk operations that don’t require immediate res
 - A Message Batch is limited to either 100,000 Message requests or 256 MB in size, whichever is reached first.
 - The system processes each batch as fast as possible, with most batches completing within 1 hour. You can access batch results when all messages have completed or after 24 hours, whichever comes first. Batches expire if processing does not complete within 24 hours.
 - Batch results are available for 29 days after creation. After that, you can still view the batch, but its results are no longer available for download.
-- Batches are scoped to a [Workspace in the Claude Console](../Other/settings-capabilities.md). You can view all batches (and their results) that were created within the Workspace your request runs in.
+- Batches are scoped to a [Workspace in the Claude Console](../Other/settings-users.md). You can view all batches (and their results) that were created within the Workspace your request runs in.
 - Rate limits apply to both Batches API HTTP requests and the number of requests within a batch waiting to be processed. See [Message Batches API rate limits](../Endpoints/rate-limits.md#message-batches-api). Additionally, processing might be slowed down based on current demand and your request volume. In that case, you might see more requests expiring after 24 hours.
 - Because of high throughput and concurrent processing, batches might go slightly over the [spend limit](../Other/manage-claude-workspaces.md#setting-workspace-limits) configured in the Claude Console for your Workspace.
 - Each batched request must have [`max_tokens`](../Endpoints/messages-create.md#create.max_tokens)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. of at least `1`. `max_tokens: 0` ([cache pre-warming](build-with-claude-prompt-caching.md#pre-warming-the-cache)) is not supported inside a batch, because an ephemeral cache entry written during batch processing would likely expire before the follow-up request runs.
@@ -11286,7 +11286,7 @@ Workspace geo is set when you create a workspace and can’t be changed afterwar
 
 To set workspace geo, create a new workspace in the [Console](../Other/platform-claude-com-playground.md):
 
-1.  Go to [Workspaces in the Claude Console](../Other/settings-capabilities.md) (`platform.claude.com/settings/workspaces`).
+1.  Go to [Workspaces in the Claude Console](../Other/settings-users.md) (`platform.claude.com/settings/workspaces`).
 2.  Click **Create workspace** to open the [Create workspace](https://platform.claude.com/settings/workspaces/new) page (`platform.claude.com/settings/workspaces/new`) in the Console.
 3.  Enter a name, confirm the value in the **Workspace geo** field, and click **Create workspace**.
 
@@ -21581,7 +21581,7 @@ The response only includes overrides, so anything missing from it is inherited f
 For complete parameter details and response schemas, see the [Workspace Rate Limits API reference](../Admin/admin-workspaces-rate-limits-list.md).
 
 <Tip>
-To retrieve your organization's workspace IDs, use the [List Workspaces](../Admin/admin-workspaces-list.md) endpoint, or find them in the [Claude Console](../Other/settings-capabilities.md). The default workspace cannot have rate limit overrides, so it has no entry on this endpoint; use the organization endpoint to read its limits.
+To retrieve your organization's workspace IDs, use the [List Workspaces](../Admin/admin-workspaces-list.md) endpoint, or find them in the [Claude Console](../Other/settings-users.md). The default workspace cannot have rate limit overrides, so it has no entry on this endpoint; use the organization endpoint to read its limits.
 </Tip>
 
 ```bash cURL
@@ -21640,7 +21640,7 @@ The workspace has no override for that group and inherits the organization-level
 
 ### Can I update rate limits with this API?
 
-No. To set workspace rate limits, open the workspace in the [Claude Console](../Other/settings-capabilities.md) and use the **Limits** tab.
+No. To set workspace rate limits, open the workspace in the [Claude Console](../Other/settings-users.md) and use the **Limits** tab.
 
 ## See also
 
@@ -26383,7 +26383,7 @@ The minimum accepted `task_budget.total` is **20,000 tokens** on every model tha
 | Claude Sonnet 4.6 | Not supported                               |
 | Claude Haiku 4.5  | Not supported                               |
 
-Task budgets are not supported on [Claude Code](../../02-Claude-Code-CLI/code-home.md) or Cowork surfaces. Use task budgets directly through the Messages API on a [supported model](#feature-support).
+Task budgets are not supported on [Claude Code](../../01-Getting-Started/overview.md) or Cowork surfaces. Use task budgets directly through the Messages API on a [supported model](#feature-support).
 
 ## Next steps
 
@@ -31603,7 +31603,7 @@ The Claude Code workspace keeps Claude Code traffic separate from your other API
 
 - Claude Code mints a per-user API key in this workspace at sign-in. You cannot create keys in it manually from the Console.
 - A Claude Code key stops working if its owner is removed from the workspace or organization, unlike a workspace key.
-- Claude Code usage is rate-limited separately, and admins can cap its share of the organization's limits under [Settings \> Workspaces](../Other/settings-capabilities.md).
+- Claude Code usage is rate-limited separately, and admins can cap its share of the organization's limits under [Settings \> Workspaces](../Other/settings-users.md).
 - It is the only workspace that supports per-user monthly spend limits.
 
 
@@ -31641,7 +31641,7 @@ Only organization admins can create workspaces. Organization users and developer
 
 ### Using the Console
 
-Create and manage workspaces in the [Claude Console](../Other/settings-capabilities.md).
+Create and manage workspaces in the [Claude Console](../Other/settings-users.md).
 
 #### Create a workspace
 
@@ -31949,7 +31949,7 @@ Some resources are managed differently:
 - **[MCP tunnels](../Agents-Tools/agents-and-tools-mcp-tunnels-overview.md)** are managed with a `workspace:manage_tunnels` OAuth token obtained through [Workload Identity Federation](../Other/manage-claude-workload-identity-federation.md), not an API key. Tunnels are created in a workspace, and the Console **MCP tunnels** list and the Managed Agent server picker show tunnels in the current workspace only; the cap of 10 active tunnels applies organization-wide. Tunnel management requires a role with tunnel management permissions; organization developers can view but not change them.
 - **Workspaces** themselves and **organization members** are managed at the organization level through the [Admin API](../Other/manage-claude-admin-api.md), using an Admin API key, an `org:admin` OAuth token, or a personal or service account key that isn't scoped to a specific workspace.
 
-To look up your organization's workspace IDs, call the [List Workspaces](../Admin/admin-workspaces-list.md) endpoint or find them in the [Claude Console](../Other/settings-capabilities.md).
+To look up your organization's workspace IDs, call the [List Workspaces](../Admin/admin-workspaces-list.md) endpoint or find them in the [Claude Console](../Other/settings-users.md).
 
 
 
@@ -32019,7 +32019,7 @@ With the workspace ID from a response, you can:
 - Confirm which workspace's usage, cost, and [rate limits](../Endpoints/rate-limits.md) the request counted toward
 - Match it against the `workspace_id` field in [Usage and Cost API](../Other/manage-claude-usage-cost-api.md) reports and on [Admin API](../Other/manage-claude-admin-api.md) objects such as API keys (both report `null` for the Default Workspace, as API keys also do for all-workspaces keys; an API key's `scope` field tells the two apart and, for a key bound to one workspace, carries that workspace's real ID)
 - Check whether it's your Default Workspace's ID by passing it to [Get Workspace](../Admin/admin-workspaces-retrieve.md) with an [Admin API key](../Other/manage-claude-admin-api-keys.md): the Default Workspace comes back with `"name": "Default"`, even though [List Workspaces](../Admin/admin-workspaces-list.md) omits it
-- Open that workspace in the [Console](../Other/settings-capabilities.md) to find the request's resources, such as sessions, files, message batches, and skills
+- Open that workspace in the [Console](../Other/settings-users.md) to find the request's resources, such as sessions, files, message batches, and skills
 
 ## Workspace limits
 
@@ -32029,8 +32029,8 @@ You can set custom spend and rate limits for each workspace to protect against o
 
 You can set workspace limits lower than (but not higher than) your organization's limits:
 
-- **Spend limits:** Cap monthly spending for a workspace. Set these on the workspace's **Spend limits** settings tab in the [Claude Console](../Other/settings-capabilities.md).
-- **Rate limits:** Limit requests per minute, input tokens per minute, or output tokens per minute. Set these on the workspace's **Rate limits** settings tab in the [Claude Console](../Other/settings-capabilities.md).
+- **Spend limits:** Cap monthly spending for a workspace. Set these on the workspace's **Spend limits** settings tab in the [Claude Console](../Other/settings-users.md).
+- **Rate limits:** Limit requests per minute, input tokens per minute, or output tokens per minute. Set these on the workspace's **Rate limits** settings tab in the [Claude Console](../Other/settings-users.md).
 
 
 

@@ -2,7 +2,7 @@
 title: "Claude for nonprofits partnership success guide for admins · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12923668-claude-for-nonprofits-partnership-success-guide-for-admins"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-08T06:26:18Z"
+fetched_at: "2026-12-09T06:23:27Z"
 tags: ["enterprise"]
 ---
 
@@ -91,7 +91,7 @@ The framework below is flexible and self-paced. Move through the phases at whate
 
 #### Key resources
 
-- [Case studies hub(opens in new tab)](../18-Industry-UseCases/claude-com-customers.md)
+- [Case studies hub(opens in new tab)](../18-Industry-UseCases/customers.md)
 
 #### Recommended actions
 

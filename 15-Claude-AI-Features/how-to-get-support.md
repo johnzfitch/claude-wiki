@@ -2,7 +2,7 @@
 title: "How to get support | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9015913-how-to-get-support"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:48Z"
+fetched_at: "2026-12-09T06:23:38Z"
 tags: ["claude-ai", "enterprise"]
 ---
 

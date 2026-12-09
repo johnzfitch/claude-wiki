@@ -2,7 +2,7 @@
 title: "Claude can now connect to your world | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/integrations"
 category: "14-Connectors"
-fetched_at: "2026-12-08T06:24:57Z"
+fetched_at: "2026-12-09T06:22:41Z"
 tags: ["connectors"]
 ---
 
@@ -12,16 +12,16 @@ Claude can now connect to your apps and tools through Integrations, while advanc
 
 - 
 
-  Category[Product updates](https://www.claude.com/resources/product-updates)
+  Category [Product updates](https://www.claude.com/resources/product-updates)
 - 
 
-  ProductClaude apps
+  Product Claude apps
 - 
 
-  DateMay 1, 2025
+  Date May 1, 2025
 - 
 
-  Reading time5 min
+  Reading time 5 min
 - 
 
 
@@ -65,35 +65,35 @@ Integrations and Research are now available on the Pro, Max, Ultra, Team, and En
 Explore more product news and best practices for teams building with Claude.
 
 
-ArticleDec 2, 2026
+Article Dec 8, 2026
+
+### Claude Tag is now generally available in Slack
+
+Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
+
+Claude Tag
+
+
+Article Dec 8, 2026
+
+### Workload Authorization Grant: an open standard for secure agent access
+
+Claude Managed Agents Claude Tag
+
+
+Article Dec 8, 2026
+
+### Bringing QuickBooks Financial Platform into Claude
+
+Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.
+
+Claude
+
+
+Article Dec 2, 2026
 
 ### Claude Managed Agents for Amazon Bedrock is now available in public preview
 
 Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
 
 Claude Managed Agents
-
-
-ArticleDec 2, 2026
-
-### Run Claude on premises via AWS AI Factories
-
-Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
-
-Claude Platform
-
-
-ArticleNov 30, 2026
-
-### Claude projects are now in beta on Team and Enterprise plans
-
-Start one conversation, and Claude runs the work in parallel threads.
-
-
-ArticleNov 30, 2026
-
-### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
-
-Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
-
-Claude Platform

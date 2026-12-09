@@ -2,13 +2,11 @@
 title: "Get started with the new look in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:45Z"
+fetched_at: "2026-12-09T06:23:51Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with the new look in Claude
-
-Updated today
 
 
 This article explains how to find your way around the new look for Claude on the web and in Claude Desktop, and how to switch back to the old look. Your chats, projects, artifacts, plan, and models stay the same.

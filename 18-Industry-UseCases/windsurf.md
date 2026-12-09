@@ -2,7 +2,7 @@
 title: "Windsurf Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/windsurf"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:27:14Z"
+fetched_at: "2026-12-09T06:24:17Z"
 tags: ["api", "case-studies"]
 ---
 

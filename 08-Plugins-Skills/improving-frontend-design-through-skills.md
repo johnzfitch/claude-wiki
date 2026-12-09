@@ -2,8 +2,7 @@
 title: "Improving frontend design through Skills | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/improving-frontend-design-through-skills"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-08T06:25:19Z"
-last_modified: "Tue, 08 Dec 2026 06:21:07 GMT"
+fetched_at: "2026-12-09T06:22:46Z"
 tags: ["plugins", "prompting", "skills"]
 ---
 
@@ -13,16 +12,16 @@ Best practices for building richer, more customized frontend design with Claude 
 
 - 
 
-  Category[Best practices](https://www.claude.com/resources/best-practices)
+  Category [Best practices](https://www.claude.com/resources/best-practices)
 - 
 
-  ProductClaude apps
+  Product Claude apps
 - 
 
-  DateNovember 12, 2025
+  Date November 12, 2025
 - 
 
-  Reading time13 min
+  Reading time 13 min
 - 
 
 
@@ -216,7 +215,7 @@ Start using Skills with Claude to build more powerful applications today.
 Explore more product news and best practices for teams building with Claude.
 
 
-ArticleDec 7, 2026
+Article Dec 7, 2026
 
 ### How Anthropic's engineers turn ideas into AI agents
 
@@ -225,7 +224,7 @@ The process our forward deployed engineers use to get agents through use case in
 Claude Platform
 
 
-ArticleNov 25, 2026
+Article Nov 25, 2026
 
 ### Migrating our Messages API to Rust
 
@@ -235,7 +234,7 @@ Claude Platform
 
 (opens in new tab)[](https://www.claude.com/resources/articles/enterprise-guide-to-securing-coding-agents)
 
-ArticleNov 23, 2026
+Article Nov 23, 2026
 
 ### The enterprise guide to securing coding agents
 
@@ -244,12 +243,12 @@ How security and technical leaders can understand and bound risk as they scale C
 Claude Code
 
 
-ArticleNov 17, 2026
+Article Nov 17, 2026
 
 ### Using a "chaos loop" to harden the Claude Docs launch: 60 server errors across billions of requests
 
 How Claude spent two weeks load testing a staging cluster, breaking the Claude Docs service on purpose and fixing what fell over before launch, and what made the service legible enough for Claude to close the loop.
 
-Claude CodeClaude apps
+Claude Code Claude apps
 
 (opens in new tab)

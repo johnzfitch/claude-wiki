@@ -2,7 +2,7 @@
 title: "Build commerce agents with Claude | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/commerce"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:27:10Z"
+fetched_at: "2026-12-09T06:24:38Z"
 tags: ["agents", "case-studies"]
 ---
 
@@ -18,7 +18,7 @@ Claude helps retail, travel, telecom, and entertainment companies build and depl
 
 8 live demos
 
-Consumer agent01 / 08
+Consumer agent 01 / 08
 
 ### Budget to basket in one conversation
 
@@ -28,9 +28,9 @@ Expand
 
 A shopper asks for a home office setup for under \$800. Your agent searches the catalog, weighs the trade-offs, and builds the cart. It remembers details like a small apartment with no storage for next time.
 
-01consumerRetail and marketplace
+01 consumer Retail and marketplace
 
-Consumer agent02 / 08
+Consumer agent 02 / 08
 
 ### Wish list to booking
 
@@ -40,9 +40,9 @@ Expand
 
 Travelers answer a few prompts about their destination while your agent finds hotels and flights. It can check a booking status on request and hold a room once the traveler is ready to commit.
 
-02consumerTravel
+02 consumer Travel
 
-Consumer agent03 / 08
+Consumer agent 03 / 08
 
 ### Questions to the right plan
 
@@ -52,9 +52,9 @@ Expand
 
 Customers ask if they’re due for an upgrade, what the early termination fee is, or whether bundling home internet would save money. Your agent compares plans and phones against actual usage, checks what the account qualifies for, and quotes the terms as written.
 
-03consumerTelecom
+03 consumer Telecom
 
-Consumer agent04 / 08
+Consumer agent 04 / 08
 
 ### Work with Claude to decide what tickets to buy
 
@@ -64,9 +64,9 @@ Expand
 
 Fans can ask who’s playing this summer, what a Lower Bowl seat includes, or what to do when a show says it’s sold out. Your agent compares tiers with every price all in, shows where the seats are, and holds them while the fan decides.
 
-04consumerEntertainment
+04 consumer Entertainment
 
-Merchant agent05 / 08
+Merchant agent 05 / 08
 
 ### Get a morning briefing that flags what needs you
 
@@ -76,9 +76,9 @@ Expand
 
 Merchant agents watch sales, stock, and pricing across the storefront, flag the listings running low and the ones due for a markdown, and draft a restock plan or a promotion on request. Changes are ready for approval before they reach the storefront.
 
-05merchantRetail and marketplace
+05 merchant Retail and marketplace
 
-Merchant agent06 / 08
+Merchant agent 06 / 08
 
 ### Find gaps in occupancy
 
@@ -88,9 +88,9 @@ Expand
 
 Supplier agents track bookings and occupancy by property, flag what’s pacing behind like Lisbon stays in October, and draft a rate change or a campaign on request. You sign off on changes and updates before they’re applied.
 
-06merchantTravel
+06 merchant Travel
 
-Merchant agent07 / 08
+Merchant agent 07 / 08
 
 ### Flag rising churn or falling margins in a snapshot
 
@@ -100,9 +100,9 @@ Expand
 
 Operations agents track plans, promotions, and the subscriber base, flag rising churn or falling margin, and draft a retention promotion or a plan change on request. You approve the suggestions.
 
-07merchantTelecom
+07 merchant Telecom
 
-Merchant agent08 / 08
+Merchant agent 08 / 08
 
 ### Catch slow sales before the event date arrives
 
@@ -112,7 +112,7 @@ Expand
 
 Box office agents track sales against your baseline for every event on sale, flag what’s pacing behind, and draft a discount or a hold policy on request. You approve the changes.
 
-08merchantEntertainment
+08 merchant Entertainment
 
 ## Trusted by
 

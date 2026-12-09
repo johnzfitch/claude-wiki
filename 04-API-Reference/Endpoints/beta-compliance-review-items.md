@@ -2,7 +2,7 @@
 title: "Items - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/compliance/review/items"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-01T06:25:53Z"
+fetched_at: "2026-12-09T06:23:08Z"
 tags: ["api"]
 ---
 
@@ -37,7 +37,7 @@ BetaComplianceReviewActor = [BetaComplianceReviewUserActor](https://platform.cla
 
 
 
-Who sent a message.
+Who a message is attributed to.
 
 One of the following:
 
@@ -47,7 +47,7 @@ BetaComplianceReviewAPIActor object{ type: "api_actor", api_key_id }
 
 
 
-An API key.
+An API key, when the message is attributed to no user or service account.
 
 type: "api_actor"
 
@@ -271,7 +271,7 @@ BetaComplianceReviewUserActor object{ type: "user_actor", email_address, user_id
 
 
 
-A signed-in user.
+A user: the signed-in user who sent the message, the user that the sending API key is linked to, or the creator of a key in a Claude Code Workspace.
 
 type: "user_actor"
 

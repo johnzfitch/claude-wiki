@@ -2,8 +2,8 @@
 title: "Nonprofits | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/nonprofits"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:25:22Z"
-last_modified: "Tue, 08 Dec 2026 06:17:13 GMT"
+fetched_at: "2026-12-09T06:22:51Z"
+last_modified: "Wed, 09 Dec 2026 06:17:40 GMT"
 tags: ["case-studies"]
 ---
 
@@ -249,9 +249,9 @@ Everything in Team, plus:
 - System for Cross-domain Identity Management (SCIM)
 - Custom data retention controls
 
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic’s discretion.
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic’s discretion.
 
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## More products for nonprofits
 

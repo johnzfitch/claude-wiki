@@ -2,8 +2,8 @@
 title: "Configure the sandboxed Bash tool - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sandboxing"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-08T06:25:26Z"
-last_modified: "Tue, 08 Dec 2026 04:49:20 GMT"
+fetched_at: "2026-12-09T06:22:56Z"
+last_modified: "Wed, 09 Dec 2026 04:46:06 GMT"
 tags: ["claude-code"]
 ---
 
@@ -37,7 +37,6 @@ Back to top
   - [Filesystem isolation](#filesystem-isolation)
   - [Protected paths](#protected-paths)
   - [When the sandbox deletes HEAD, objects, or refs](#when-the-sandbox-deletes-head-objects-or-refs)
-  - [Denied paths that pass through a symlink](#denied-paths-that-pass-through-a-symlink)
   - [Network isolation](#network-isolation)
   - [Hosts outside your allowed domains](#hosts-outside-your-allowed-domains)
   - [Hostnames that resolve to local addresses](#hostnames-that-resolve-to-local-addresses)
@@ -558,10 +557,6 @@ To see most of these paths resolved for your machine, run `/sandbox` and open th
 
 After a sandboxed command ends, a newer top-level `HEAD`, `objects`, or `refs` entry in your working directory is deleted unless it’s a folder with contents. Newer means the entry wasn’t there when the sandbox last built its configuration: at session start, or after a change such as [`/cd`](commands.md). When a `HEAD` file or symlink was there the last time the sandbox built its configuration, a newer `objects` or `refs` folder is instead renamed to `<name>.claude-sandbox-quarantine-<hex>`. Its contents stay intact. To keep a folder or restore a renamed one, see [A folder named `objects` or `refs` disappears after a command](#a-folder-named-objects-or-refs-disappears-after-a-command).
 
-#### [](#denied-paths-that-pass-through-a-symlink)Denied paths that pass through a symlink
-
-On macOS, when a denied path passes through a symlink, such as a `~/.claude` that is a link into a dotfiles repository, the sandbox also denies the path’s real location. This covers the sandbox’s own denials and your literal `denyWrite` and `denyRead` entries. A `denyWrite` entry that contains `*`, `?`, or `[` is also covered when a folder before the first of those characters is a symlink. For example, `~/.claude/*.json` is also denied under the real location of `~/.claude`.
-
 ### [](#network-isolation)Network isolation
 
 A sandboxed command has no direct route to the network:
@@ -741,7 +736,7 @@ These settings don’t turn the sandbox on, so set `enabled` as well. While the 
 These settings still apply while the sandbox is admin-required:
 
 - **In a repository’s files**: deny entries and the `autoAllowBashIfSandboxed` value. Set the key in managed settings to keep a repository from changing it
-- **In a developer’s own settings**: the settings in the table still apply from `~/.claude/settings.json` or `--settings`, unless a managed-only lock such as `allowManagedDomainsOnly` covers them. Most of them, such as `excludedCommands` and `filesystem.allowWrite`, have no managed-only lock
+- **In a developer’s own settings**: the settings in the table still apply from `~/.claude/settings.json` or `--settings`, unless a managed-only lock such as `allowManagedDomainsOnly` covers them. Most of them, such as `filesystem.allowWrite`, have no managed-only lock
 
 The configuration under [Enforce sandboxing with managed settings](#enforce-sandboxing-with-managed-settings) makes the sandbox admin-required. Add the `excludedCommands`, `allowWrite`, and socket entries that your approved tools need to managed settings, because a repository can’t supply them. Requires Claude Code v2.1.285 or later. From v2.1.282 to v2.1.284, the same settings made Claude Code ignore a repository’s `excludedCommands` entries.
 

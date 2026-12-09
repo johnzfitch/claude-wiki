@@ -2,13 +2,11 @@
 title: "Claude Cowork and chat are one Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:28Z"
+fetched_at: "2026-12-09T06:23:40Z"
 tags: ["claude-ai"]
 ---
 
 # Claude Cowork and chat are one Claude
-
-Updated today
 
 
 We’re introducing a new way to use Claude that removes the distinction between Cowork and chat. In the new experience, Cowork and chat are merged into a single entry point so you don’t need to decide which option suits your task before getting started. Ask Claude for what you need, and it can decide which tool to use. Claude can answer a quick question, and it can also take on more complex work, like research, reports, spreadsheets, and presentations, and hand it back as finished files you can edit.
@@ -123,7 +121,7 @@ In the new experience, everything Claude Cowork does is available from any conve
 
 ## How usage works
 
-Everything you do with Claude counts toward your plan's usage limits. Longer agentic tasks that search the web, run code, or create files generally use more than a quick question. While the new experience rolls out, usage may be measured slightly differently for accounts that have it and accounts that don’t. Check your current usage in **[Settings \> Usage](https://claude.ai/settings/usage)**, and learn more in **[Usage limit best practices](../17-Billing-Plans/usage-limit-best-practices-claude-help-center.md)**.
+Everything you do with Claude counts toward your plan's usage limits. Longer agentic tasks that search the web, run code, or create files generally use more than a quick question. While the new experience rolls out, usage may be measured slightly differently for accounts that have it and accounts that don’t. Check your current usage in **[Settings \> Usage](https://claude.ai/settings/usage)**, and learn more in **[Usage limit best practices](https://support.claude.com/en/articles/9797557)**.
 
 ## Get started
 

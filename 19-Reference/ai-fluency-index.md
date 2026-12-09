@@ -2,7 +2,7 @@
 title: "Anthropic Education Report: The AI Fluency Index · Claude Academy"
 source_url: "https://www.anthropic.com/research/AI-fluency-index"
 category: "19-Reference"
-fetched_at: "2026-12-08T06:26:54Z"
+fetched_at: "2026-12-09T06:23:45Z"
 tags: ["news-research"]
 ---
 

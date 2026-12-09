@@ -2,7 +2,7 @@
 title: "Intro to Projects · Claude Academy"
 source_url: "https://support.claude.com/en/articles/9945648-intro-to-projects"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:30Z"
+fetched_at: "2026-12-09T06:24:05Z"
 tags: ["claude-ai"]
 ---
 

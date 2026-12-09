@@ -2,7 +2,7 @@
 title: "Google - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/user_profiles/providers/google"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-01T06:26:08Z"
+fetched_at: "2026-12-09T06:23:00Z"
 tags: ["api"]
 ---
 

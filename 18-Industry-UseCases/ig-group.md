@@ -2,13 +2,13 @@
 title: "IG Group Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/ig-group"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:26:59Z"
+fetched_at: "2026-12-09T06:24:00Z"
 tags: ["case-studies", "enterprise"]
 ---
 
 # IG Group boosts productivity and saves operational costs with Claude for Work
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Financial services

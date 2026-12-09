@@ -2,13 +2,11 @@
 title: "Let Claude use your computer in Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14128542"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:34Z"
+fetched_at: "2026-12-09T06:23:42Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
 # Let Claude use your computer in Cowork
-
-Updated today
 
 
 Claude can now use your computer to complete tasks in Claude Cowork and Claude Code (refer to our **[Claude Code Docs](../16-Mobile-Desktop/desktop.md#let-claude-use-your-computer)** for more information about this). When computer use is enabled and Claude doesn't have a connector or tool for what you need, it may navigate to your screen directly—clicking, typing, and opening apps just like you would. It can work in your browser, open files, and use your apps automatically, with no setup required other than enablement.

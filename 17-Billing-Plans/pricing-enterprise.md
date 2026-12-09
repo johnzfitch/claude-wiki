@@ -2,7 +2,7 @@
 title: "Claude Enterprise plan | Claude by Anthropic"
 source_url: "https://www.claude.com/pricing/enterprise"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-08T06:27:01Z"
+fetched_at: "2026-12-09T06:24:29Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -12,15 +12,15 @@ The frontier, on every desk
 
 Put Claude to work across your organization. Help everyone think deeper, do more, and build securely.
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Contact sales](https://www.claude.com/contact-sales)
+[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ## Trusted by the world’s leading organizations
 
 > “We saw 12 hours of prototyping work collapse into about 20 minutes. Then your whole team can jump in and refine it together.”
 
-30+concurrent agent tasks from a single task board
+30+ concurrent agent tasks from a single task board
 
-97%reduction in prototyping time
+97% reduction in prototyping time
 
 Industry:  
 Software
@@ -36,7 +36,7 @@ North America
 
 > “In a highly regulated industry, we can't just throw our data and information into a large language model and hope for the best. Our conversations with Anthropic really guided in the ways we can securely use Claude for planning, for strategic tasks, for code generation.”
 
-1000xclinical study documentation down from 10 weeks to 10 minutes
+1000x clinical study documentation down from 10 weeks to 10 minutes
 
 Industry:  
 Life sciences
@@ -50,59 +50,9 @@ Claude Code
 Location:  
 Europe
 
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
-
-90%week-over-week growth company-wide deployment, with rapid global adoption
-
-Industry:  
-Insurance
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-EMEA
-
-> “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
-
-97minutes per week saved by the average user through summarization and recap features
-
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-> “Through using Claude, we’ve saved millions, which we have reinvested in upskilling our customer support agents. We’ve empowered our agents to focus on those more complex issues that really require human care.”
-
-87%reduction in customer support time
-
-30%more accurate teams making sharper calls
-
-Industry:  
-Transportation
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
 > “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
 
-1,200× fastercredit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
+1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
 
 Industry:  
 Financial services
@@ -116,11 +66,61 @@ Claude Platform
 Location:  
 North America
 
+> “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
+
+97 minutes per week saved by the average user through summarization and recap features
+
+Industry:  
+Software
+
+Company size:  
+Large
+
+Product:  
+Claude Platform
+
+Location:  
+North America
+
+> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
+
+90% week-over-week growth company-wide deployment, with rapid global adoption
+
+Industry:  
+Insurance
+
+Company size:  
+Large
+
+Product:  
+Claude Platform
+
+Location:  
+EMEA
+
+> “Through using Claude, we’ve saved millions, which we have reinvested in upskilling our customer support agents. We’ve empowered our agents to focus on those more complex issues that really require human care.”
+
+87% reduction in customer support time
+
+30% more accurate teams making sharper calls
+
+Industry:  
+Transportation
+
+Company size:  
+Large
+
+Product:  
+Claude Platform
+
+Location:  
+North America
+
 > “We saw 12 hours of prototyping work collapse into about 20 minutes. Then your whole team can jump in and refine it together.”
 
-30+concurrent agent tasks from a single task board
+30+ concurrent agent tasks from a single task board
 
-97%reduction in prototyping time
+97% reduction in prototyping time
 
 Industry:  
 Software
@@ -136,7 +136,7 @@ North America
 
 > “In a highly regulated industry, we can't just throw our data and information into a large language model and hope for the best. Our conversations with Anthropic really guided in the ways we can securely use Claude for planning, for strategic tasks, for code generation.”
 
-1000xclinical study documentation down from 10 weeks to 10 minutes
+1000x clinical study documentation down from 10 weeks to 10 minutes
 
 Industry:  
 Life sciences
@@ -150,12 +150,12 @@ Claude Code
 Location:  
 Europe
 
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
+> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
 
-90%week-over-week growth company-wide deployment, with rapid global adoption
+1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
 
 Industry:  
-Insurance
+Financial services
 
 Company size:  
 Large
@@ -164,11 +164,11 @@ Product:
 Claude Platform
 
 Location:  
-EMEA
+North America
 
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 
-97minutes per week saved by the average user through summarization and recap features
+97 minutes per week saved by the average user through summarization and recap features
 
 Industry:  
 Software
@@ -377,7 +377,7 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Troubleshoot errors and runtime issues
 - Identify code optimizations and performance improvements
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Claude Code for Enterprise](../15-Claude-AI-Features/product-claude-code-enterprise.md)
+[Claude Code for Enterprise](../15-Claude-AI-Features/product-claude-code-enterprise.md)
 
 ### Marketing
 
@@ -386,16 +386,12 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Develop marketing campaign strategies
 - Create post campaign performance reports
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)
-
 ### Sales
 
 - Analyze sales calls to craft tailored account plans
 - Develop objection handling strategies
 - Build compelling and tailored pitches
 - Interpret sales metrics and KPIs
-
-[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ### Product Management
 
@@ -404,16 +400,12 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Create product specifications and requirements documents
 - Interpret product usage metrics and KPIs
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)
-
 ### Human Resources
 
 - Summarize candidate feedback into hiring recommendations
 - Create performance review templates and calibration summaries
 - Develop learning and development programs
 - Interpret headcount and workforce planning metrics
-
-[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ### Security
 
@@ -422,8 +414,6 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Correlate signals across logs and tools
 - Draft incident reports and post-mortems
 - Build detection rules and tune existing ones
-
-[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ## Get the Enterprise plan
 
@@ -440,7 +430,7 @@ Usage is charged at API rates, based on what your team uses. Annual commitment r
 
 [Get the Enterprise plan](https://claude.ai/create/enterprise)[Chat about your plan](https://claude.ai/account-advisor)
 
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits (opens in new tab)](usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Build on the Claude Platform
 
@@ -470,7 +460,7 @@ Customer story
 
 Canva empowers employees across teams with Claude
 
-[Read story](../18-Industry-UseCases/customers-canva.md)
+[Read story](../18-Industry-UseCases/canva.md)
 
 Customer story
 

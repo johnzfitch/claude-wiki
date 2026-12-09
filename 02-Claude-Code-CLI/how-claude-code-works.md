@@ -2,8 +2,8 @@
 title: "How Claude Code works - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/how-claude-code-works"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-08T06:25:22Z"
-last_modified: "Tue, 08 Dec 2026 04:41:25 GMT"
+fetched_at: "2026-12-09T06:22:49Z"
+last_modified: "Wed, 09 Dec 2026 04:46:06 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -84,7 +84,7 @@ Each tool use gives Claude new information that informs the next step. This is t
 
 When you run `claude` in a directory, Claude Code gains access to:
 
-- **Your project.** Files in your directory and subdirectories, plus files elsewhere with your permission.
+- **Your project.** Files in your directory and subdirectories, plus files elsewhere, depending on your [permission mode](permission-modes.md).
 - **Your terminal.** Any command you could run: build tools, git, package managers, system utilities, scripts. If you can do it from the command line, Claude can too.
 - **Your git state.** Current branch, uncommitted changes, and recent commit history.
 - **Your [CLAUDE.md](memory.md).** A markdown file where you store project-specific instructions, conventions, and context that Claude should know every session. If your repository has an AGENTS.md for other coding agents, Claude [can read that](memory.md#agents-md) in place of a CLAUDE.md.
@@ -95,7 +95,7 @@ Because Claude sees your whole project, it can work across it. When you ask Clau
 
 ## [](#environments-and-interfaces)Environments and interfaces
 
-The [agentic loop](#the-agentic-loop), [tools](#tools), and capabilities are the same everywhere you use Claude Code. What changes is where the code executes and how you interact with it.
+An execution environment is the machine where Claude edits files and runs commands. An interface is where you send Claude prompts and see its work, such as the terminal or the desktop app.
 
 ### [](#execution-environments)Execution environments
 
@@ -109,7 +109,7 @@ Claude Code runs in three environments, each with different tradeoffs for where 
 
 ### [](#interfaces)Interfaces
 
-You can access Claude Code through the terminal, the [desktop app](../16-Mobile-Desktop/desktop.md), [IDE extensions](../03-IDE-Integrations/vs-code.md), [claude.ai/code](https://claude.ai/code), [Remote Control](remote-control.md), and [CI/CD pipelines](github-actions.md). The interface determines how you see and interact with Claude, but the underlying agentic loop is identical. See [Use Claude Code everywhere](code-home.md#use-claude-code-everywhere) for the list.
+You can access Claude Code through the terminal, the [desktop app](../16-Mobile-Desktop/desktop.md), [IDE extensions](../03-IDE-Integrations/vs-code.md), [claude.ai/code](https://claude.ai/code), [Remote Control](remote-control.md), and [CI/CD pipelines](github-actions.md). See [Use Claude Code everywhere](../01-Getting-Started/overview.md#use-claude-code-everywhere) for the list.
 
 ## [](#work-with-sessions)Work with sessions
 
@@ -163,7 +163,7 @@ Choose a permission mode to set what Claude can do without asking you. Press `Sh
 - **Auto**: a classifier reviews most actions in the background and blocks the risky ones instead of asking you. With Claude Code v2.1.283 or later, it’s the [built-in starting permission mode](permission-modes.md#which-mode-a-session-starts-in) for interactive terminal and VS Code sessions. On earlier versions, it’s the built-in starting permission mode only on Pro, Max, Ultra, and Team plans.
 - **Manual**: Claude asks before file edits and shell commands
 - **Accept edits**: Claude edits files and runs common filesystem commands like `mkdir` and `mv` without asking, and outside a cloud session still asks for other commands that aren’t read-only
-- **Plan**: Claude explores and proposes a plan without editing your source files
+- **Plan**: Claude explores and proposes a plan before starting the work
 
 You can also allow specific commands in `.claude/settings.json` so Claude doesn’t ask each time. This is useful for trusted commands like `npm test` or `git status`. Settings can be scoped from organization-wide policies down to personal preferences. See [Permissions](permissions.md) for details.
 

@@ -161,7 +161,7 @@ Workspace geo is set when you create a workspace and can’t be changed afterwar
 
 To set workspace geo, create a new workspace in the [Console](../Other/platform-claude-com-playground.md):
 
-1.  Go to [Workspaces in the Claude Console](../Other/settings-capabilities.md) (`platform.claude.com/settings/workspaces`).
+1.  Go to [Workspaces in the Claude Console](../Other/settings-users.md) (`platform.claude.com/settings/workspaces`).
 2.  Click **Create workspace** to open the [Create workspace](https://platform.claude.com/settings/workspaces/new) page (`platform.claude.com/settings/workspaces/new`) in the Console.
 3.  Enter a name, confirm the value in the **Workspace geo** field, and click **Create workspace**.
 

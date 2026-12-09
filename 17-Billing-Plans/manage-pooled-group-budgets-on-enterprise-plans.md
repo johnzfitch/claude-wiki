@@ -2,7 +2,7 @@
 title: "Manage pooled group budgets on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17005973-manage-pooled-group-budgets-on-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-08T06:26:29Z"
+fetched_at: "2026-12-09T06:23:41Z"
 tags: ["billing", "enterprise"]
 ---
 

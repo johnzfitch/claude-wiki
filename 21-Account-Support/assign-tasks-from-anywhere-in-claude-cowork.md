@@ -2,13 +2,11 @@
 title: "Assign tasks from anywhere in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork"
 category: "21-Account-Support"
-fetched_at: "2026-12-08T06:26:34Z"
+fetched_at: "2026-12-09T06:23:41Z"
 tags: ["account"]
 ---
 
 # Assign tasks from anywhere in Claude Cowork
-
-Updated today
 
 
 **Important:** Dispatch is being retired. It turns off for accounts in stages, and you'll see a notice in Dispatch seven days before it turns off for your account. You can keep using Dispatch until it turns off. Your memory and chats don't move unless you choose to move them. To keep your memory and chats, see **[Save your Dispatch data and choose where to work next](#h_200467ec94)** below.
@@ -79,7 +77,7 @@ To find them, open ~/Library/Application Support/Claude on macOS or ~/.config/Cl
 
 ### Where to work next
 
-- **Projects (beta):** The new version of projects is rolling out gradually. If you have it, start a project to continue your work. You can message Claude from your phone, and Claude can work with files on your computer while it's awake and connected. To use your files, connect a folder on your computer, then ask Claude to run a thread there. Learn more in **[What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)**
+- **Projects (beta):** The new version of projects is rolling out gradually. If you have it, start a project to continue your work. You can message Claude from your phone, and Claude can work with files on your computer while it's awake and connected. To use your files, connect a folder on your computer, then ask Claude to run a thread there. Learn more in **[What are projects?](../15-Claude-AI-Features/what-are-projects.md#h_e9fb2a161e)**
 
 - **Cowork in the cloud:** Start a task on the web, in Claude Desktop, or in Claude Mobile, and Claude keeps working even when your computer is off. Each task is its own session. Tasks that use files, apps, or a browser on your computer need Claude Desktop open. When you start a task in Claude Mobile, you can choose your computer under "Devices," and Claude asks before using a folder. Your computer must be awake with Claude Desktop open. On Team and Enterprise plans, Computer access (also called Remote control) must also be turned on for your organization. Organizations with the HIPAA configuration applied can't use Cowork in the cloud. Learn more in **[Use Claude Cowork on web, desktop, and mobile](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile-claude-help-center.md)**.
 

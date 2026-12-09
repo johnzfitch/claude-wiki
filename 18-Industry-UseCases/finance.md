@@ -2,8 +2,7 @@
 title: "Financial services | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/financial-services"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:25:20Z"
-last_modified: "Tue, 08 Dec 2026 06:20:26 GMT"
+fetched_at: "2026-12-09T06:22:46Z"
 tags: ["case-studies"]
 ---
 

@@ -2,13 +2,13 @@
 title: "Blank Metal Claude Cowork case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/blank-metal-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:26:49Z"
+fetched_at: "2026-12-09T06:23:50Z"
 tags: ["case-studies", "claude-code"]
 ---
 
 # How Blank Metal, a lean professional services firm, runs on Claude Cowork
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services

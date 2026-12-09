@@ -2,13 +2,11 @@
 title: "Get started with Claude Sheets | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:32Z"
+fetched_at: "2026-12-09T06:23:54Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with Claude Sheets
-
-Updated today
 
 
 Claude Sheets is a spreadsheet built into Claude. Ask for a tracker, budget, or model, and Claude builds a working sheet that you, your team, and Claude can edit together. This guide covers creating a sheet, working in it with Claude, importing and exporting data, and sharing it.

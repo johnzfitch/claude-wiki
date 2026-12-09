@@ -520,60 +520,14 @@ Try searching for your answer or just send us a message.
 
 ---
 
-## Add or update your paid Claude account’s tax or VAT ID | Claude Help Center
-
-Source: https://support.claude.com/en/articles/9889408-add-or-update-your-paid-claude-account-s-tax-or-vat-id
-Path: 17-Billing-Plans/add-or-update-your-paid-claude-account-s-tax-or-vat-id.md
-
-# Add or update your paid Claude account’s tax or VAT ID
-
-October 30, 2026
-
-
-## Add your tax or VAT ID during signup
-
-When you sign up for a Pro, Max, or Ultra subscription, you may have the option to enter your Tax or VAT ID depending on your location:
-
-1.  During the sign-up process, enter your address information.
-
-2.  If your address is eligible for tax purposes, an optional field for your Tax or VAT ID will appear.
-
-3.  Enter your Tax or VAT ID in the provided field.
-
-4.  If the ID is entered correctly, you'll be able to proceed with your signup.
-
-**Important:** If you're signing up for an individual paid account as a business, and want to use a name other than the one tied to your payment method, check the "Use a different name on invoices" box when adding or updating your payment method in **[Settings \> Billing](https://claude.ai/settings/billing)**. Then, enter your company name in the "Bill to" field to ensure it is reflected correctly on your invoice.
-
-## Update your tax or VAT ID after signup
-
-**Note:** Updates to your billing details will only apply to future billing cycles. Previously completed invoices cannot be updated retroactively.
-
-If you need to add or update your Tax or VAT ID after you've already signed up, follow these steps:
-
-1.  Log in to your Claude account.
-
-2.  Click on your initials or name in the lower left corner and select “Settings” from the menu.
-
-3.  Navigate to **[Settings \> Billing](https://claude.ai/settings/billing)**.
-
-4.  Click the "Update" button next to your payment method.
-
-5.  In the payment update form, you should see a field to enter or update your Tax or VAT ID.
-
-6.  Enter or modify your Tax or VAT ID as needed.
-
-7.  Save your changes.
-
-**Note:** Your billing address determines your tax jurisdiction. See **[Understanding your billing address and tax calculation](understanding-your-billing-address-and-tax-calculation.md)** for details on how to view or update your billing address.
-
----
-
 ## Artifacts admin guide for Team and Enterprise plans | Claude Help Center
 
 Source: https://support.claude.com/en/articles/16994751
 Path: 17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md
 
 # Artifacts admin guide for Team and Enterprise plans
+
+Updated today
 
 
 This guide is for Owners and Primary Owners of Team and Enterprise plans, and explains how to turn on artifacts for your organization, choose which templates users can start from, control who has access, and manage whether or not artifacts can be shared outside your organization.
@@ -582,11 +536,11 @@ This guide is for Owners and Primary Owners of Team and Enterprise plans, and ex
 
 To change organization settings, you need to be an Owner or Primary Owner, or in a custom role (Enterprise plans) with the appropriate admin permissions.
 
-1.  Turn on “Cloud code execution and file creation” in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)** first.
+1.  Navigate to **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**.
 
-2.  Navigate to **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**.
+2.  Turn on **Artifacts**.
 
-3.  Turn on **Artifacts**.
+**Note:** Claude needs cloud code execution and file creation only to create or edit artifacts in chat. Without it, you can still turn on artifacts, move projects from the standalone version of Claude Design, and open those projects. To turn it on, go to **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**.
 
 This lets users create and publish artifacts to a shareable Anthropic-hosted page, and share artifacts within your organization.
 
@@ -605,6 +559,8 @@ Templates are the starting points users pick when they create an artifact.
 2.  Under **Templates**, turn on the templates you want to make available.
 
 **Note:** Turning a template off doesn't impact artifacts users already made using that template.
+
+While the **Design systems** setting is off, no one can pick a design system for new decks, designs, or chats, and no default applies. Nothing is deleted, and existing design systems still open from their links. Custom roles control who can create and move design systems. Custom roles don't hide design systems that are shared with everyone in your organization.
 
 **Defaults:**
 
@@ -630,7 +586,7 @@ Learn more in **[Get started with Claude Data](https://support.claude.com/en/art
 
 ## Standalone Claude Design at claude.ai/design
 
-Standalone Claude Design at **claude.ai/design** closes on December 14, 2026. Until then, it has its own setting in **[Organization settings \> Claude Design](https://claude.ai/admin-settings/claude-design)**, separate from the **Design** template. Users' existing projects stay at **claude.ai/design** until it closes, and up to 60 of them also appear in the **Artifacts** tab.
+Standalone Claude Design at **claude.ai/design** closes on December 14, 2026. Until then, it has its own setting in **[Organization settings \> Claude Design](https://claude.ai/admin-settings/claude-design)**, separate from the **Design** template. Users' existing projects stay at **claude.ai/design** until it closes, and up to 300 of the most recent ones also appear in the **Artifacts** tab (called **Library** for some accounts).
 
 A project or design system that moves to Claude becomes an artifact. To let users move their projects and move their design systems, keep **Artifacts** and **Design systems** on for your organization. On Enterprise plans with custom roles, each user's role needs them too. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 
@@ -712,7 +668,7 @@ Invited people can be given Viewer, Commenter, or Editor access.
 
 **How invited people are treated**
 
-Apart from who can be invited, people invited this way are treated like anyone invited from outside your organization. Learn more about **[what people you invite can do](https://support.claude.com/en/articles/9547008-share-artifacts#h_13ad8c9c2c)**.
+Apart from who can be invited, people invited this way are treated like anyone invited from outside your organization. Learn more about **[what people you invite can do](../15-Claude-AI-Features/share-artifacts.md#h_13ad8c9c2c)**.
 
 - **Finding people:** Names in other organizations aren't suggested. Users type or paste the full email address.
 
@@ -870,15 +826,25 @@ Learn more about **[managing custom roles on Enterprise plans](manage-custom-rol
 
 Design systems shared with everyone in your organization are listed in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Design systems**, with their owner and when they were last updated. Users see these when they start a new artifact, and the default is preselected.
 
+The list can also show a row marked "Unavailable." That design system is usually no longer shared with everyone. Removing its row doesn't change the design system.
+
+To remove the row from the list:
+
+1.  Open the row's menu.
+
+2.  Choose "Remove from list."
+
+**Important:** Don't use "Delete" to clear a row. It deletes the design system itself.
+
 ### Restrict who can manage design systems
 
-In Artifacts, any user with access to design systems can create one, share it with specific people, and delete their own, and the owner of a design system can delete it. Only an Owner or Primary Owner can share a design system with everyone in your organization, set the organization default, or delete a design system that’s shared with everyone.
+In **Artifacts**, any user with access to design systems can create one, share it with specific people, and delete their own, and the owner of a design system can delete it. Only an Owner or Primary Owner can share a design system with everyone in your organization, set the organization default, or delete a design system that’s shared with everyone.
 
 To share someone else’s design system with everyone, an Owner or Primary Owner first needs its creator to invite them in the Share dialog at the highest access level. A design system must be shared with everyone before it can be set as the organization default.
 
 On Enterprise plans, custom roles control who can create design systems. Turn **Design systems** on or off under **Artifacts** in a role’s **Capabilities** tab.
 
-Design systems moved from standalone Claude Design can arrive already shared with everyone. Published design systems that weren’t private there are shared with everyone in your organization, and if your organization’s default design system moves, it becomes the default in Artifacts too, unless you’ve already set one.
+Design systems moved from standalone Claude Design can arrive already shared with everyone. If **Organization-wide sharing** is on, most published design systems that weren't private in the standalone version are shared with everyone in your organization. If your organization's default design system is one of them, it also becomes the default in **Artifacts**, unless you've already set one. A design system that moved while the setting was on stays shared after you turn the setting off. It stays shared until someone who manages it stops sharing it.
 
 **In standalone Claude Design**
 
@@ -914,7 +880,7 @@ Artifacts, including designs, decks, and docs, count toward each user's existing
 
 - **Usage-based Enterprise plans:** Usage bills from your organization's consumption at standard API rates. Organization, group, and per-user spend limits apply.
 
-## Monitor usage
+### Monitor usage
 
 - **Compliance API:** Artifacts made in conversations and the **Artifacts** tab are recorded at the artifact level. For docs, events for the doc itself are recorded, but activity inside a doc, like edits and comments, isn't recorded yet. Turning **Email invitations within your parent organization** on or off is recorded as an activity, with the setting's value before and after the change.
 
@@ -1092,12 +1058,10 @@ Enterprise plan customers can also set [custom retention timelines](https://supp
 
 ## Cancel your Pro, Max, or Ultra subscription | Claude Help Center
 
-Source: https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription
-Path: 17-Billing-Plans/cancel-your-pro-max-or-ultra-subscription.md
+Source: https://support.claude.com/en/articles/8325617-cancel-your-pro-or-max-subscription
+Path: 17-Billing-Plans/cancel-your-pro-or-max-subscription.md
 
 # Cancel your Pro, Max, or Ultra subscription
-
-Updated today
 
 
 You may cancel your Pro, Max, or Ultra plan subscription at any time by following the cancellation instructions for the platform you signed up on. Your cancellation will take effect at the end of your current billing period and you can continue using your paid plan until then.
@@ -2269,7 +2233,7 @@ What else happens during an in-place upgrade:
 
 - Any credits you bought directly from us are refunded.
 
-- Public projects in your account become private once the upgrade is complete. Project owners can give others in their organization access to the project from its **Share** menu. For details, see **[Manage project visibility and sharing](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing)**.
+- Public projects in your account become private once the upgrade is complete. Project owners can give others in their organization access to the project from its **Share** menu. For details, see **[Manage project visibility and sharing](../15-Claude-AI-Features/manage-project-visibility-and-sharing.md)**.
 
 - If you’ve claimed monthly API credits on your Max or Ultra plan, your Max or Ultra link ends. A Team Owner or Primary Owner can claim the team’s credits once the Team plan has been active for seven days.
 
@@ -2277,7 +2241,7 @@ What else happens during an in-place upgrade:
 
 ### Apple App Store subscribers
 
-Because Apple doesn't allow third-party cancellation of App Store subscriptions, in-place upgrades work differently if you signed up for Pro, Max, or Ultra through the Apple App Store. By default, you will upgrade to a new, separate Team organization. If you'd prefer to upgrade in place, you’ll need to **[cancel your iOS subscription](https://support.claude.com/en/articles/8325617-cancel-your-pro-or-max-subscription#h_54384c9962)** first and wait for the billing period to end.
+Because Apple doesn't allow third-party cancellation of App Store subscriptions, in-place upgrades work differently if you signed up for Pro, Max, or Ultra through the Apple App Store. By default, you will upgrade to a new, separate Team organization. If you'd prefer to upgrade in place, you’ll need to **[cancel your iOS subscription](cancel-your-pro-or-max-subscription.md#h_54384c9962)** first and wait for the billing period to end.
 
 ### Google Play Store subscribers
 
@@ -2443,6 +2407,8 @@ Source: https://support.claude.com/en/articles/8606394-how-large-is-the-context-
 Path: 17-Billing-Plans/how-large-is-the-context-window-on-paid-claude-plans.md
 
 # How large is the context window on paid Claude plans?
+
+Updated today
 
 
 This article explains how large the context window is on paid Claude plans (Pro, Max, Ultra, Team, Enterprise) when you chat with Claude, or use Claude Code or Claude Cowork.
@@ -2669,7 +2635,7 @@ But we believe safety is a shared responsibility. Our features are not failsafe,
 
 - For sensitive information and decision making, have a qualified professional review content prior to dissemination to consumers.
 
-We encourage you to send us feedback or specific proposals to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#720701170001131417060b32131c061a001d021b115c111d1f). For existing commercial partners, we’d recommend [joining our Discord server](https://discord.com/invite/6PPFFzqPDZ) and exchanging ideas with fellow developers as well.
+We encourage you to send us feedback or specific proposals to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#e095938592938186859499a0818e9488928f908983ce838f8d). For existing commercial partners, we’d recommend [joining our Discord server](https://discord.com/invite/6PPFFzqPDZ) and exchanging ideas with fellow developers as well.
 
 ---
 
@@ -2708,6 +2674,54 @@ If you need to add or update your tax or VAT ID after you've already created a C
 4.  Click "Save changes" when you're finished.
 
 **Note:** Your billing address determines your tax jurisdiction. For details on how to view or update your billing address, see **[Understanding your billing address and tax calculation](understanding-your-billing-address-and-tax-calculation.md)**.
+
+---
+
+## Add or update your paid Claude account’s tax or VAT ID | Claude Help Center
+
+Source: https://support.claude.com/en/articles/9889408-i-need-to-add-or-update-my-paid-claude-account-s-tax-or-vat-id
+Path: 17-Billing-Plans/i-need-to-add-or-update-my-paid-claude-account-s-tax-or-vat-id.md
+
+# Add or update your paid Claude account’s tax or VAT ID
+
+October 30, 2026
+
+
+## Add your tax or VAT ID during signup
+
+When you sign up for a Pro, Max, or Ultra subscription, you may have the option to enter your Tax or VAT ID depending on your location:
+
+1.  During the sign-up process, enter your address information.
+
+2.  If your address is eligible for tax purposes, an optional field for your Tax or VAT ID will appear.
+
+3.  Enter your Tax or VAT ID in the provided field.
+
+4.  If the ID is entered correctly, you'll be able to proceed with your signup.
+
+**Important:** If you're signing up for an individual paid account as a business, and want to use a name other than the one tied to your payment method, check the "Use a different name on invoices" box when adding or updating your payment method in **[Settings \> Billing](https://claude.ai/settings/billing)**. Then, enter your company name in the "Bill to" field to ensure it is reflected correctly on your invoice.
+
+## Update your tax or VAT ID after signup
+
+**Note:** Updates to your billing details will only apply to future billing cycles. Previously completed invoices cannot be updated retroactively.
+
+If you need to add or update your Tax or VAT ID after you've already signed up, follow these steps:
+
+1.  Log in to your Claude account.
+
+2.  Click on your initials or name in the lower left corner and select “Settings” from the menu.
+
+3.  Navigate to **[Settings \> Billing](https://claude.ai/settings/billing)**.
+
+4.  Click the "Update" button next to your payment method.
+
+5.  In the payment update form, you should see a field to enter or update your Tax or VAT ID.
+
+6.  Enter or modify your Tax or VAT ID as needed.
+
+7.  Save your changes.
+
+**Note:** Your billing address determines your tax jurisdiction. See **[Understanding your billing address and tax calculation](understanding-your-billing-address-and-tax-calculation.md)** for details on how to view or update your billing address.
 
 ---
 
@@ -3411,7 +3425,7 @@ Groups let you organize members into logical collections—by team, department, 
 
 - **Control member access through group memberships and custom roles**, so their capabilities and permissions are determined entirely by the groups they belong to. For additional details, see **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
 
-- **Let members share resources with a group**, so a project, skill, or plugin shared with the group is available to everyone in it, and access follows membership as it changes. For details, see **[Manage project visibility and sharing](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing)** and **[Provision and manage skills for your organization](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization)**.
+- **Let members share resources with a group**, so a project, skill, or plugin shared with the group is available to everyone in it, and access follows membership as it changes. For details, see **[Manage project visibility and sharing](../15-Claude-AI-Features/manage-project-visibility-and-sharing.md)** and **[Provision and manage skills for your organization](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization)**.
 
 Groups can be created manually or synced automatically from your identity provider via SCIM. Each organization can have up to 1000 groups. There's no limit on how many groups a member can belong to, though belonging to more than 250 can slow performance.
 
@@ -3923,7 +3937,7 @@ Path: 17-Billing-Plans/managing-user-feedback-settings-on-team-and-enterprise-pl
 
 # Manage user feedback settings on Team and Enterprise plans
 
-March 16, 2026
+Updated today
 
 
 As a Primary Owner or Owner of a Team or Enterprise plan, you can manage the ability for members of your organization to submit feedback to Anthropic via thumbs up / thumbs down.
@@ -4015,7 +4029,7 @@ The credits don’t apply to:
 
 - Claude on Amazon Bedrock, Google Cloud Vertex AI, or Microsoft Foundry
 
-- Claude usage in third-party apps that’s billed through **[linked billing](offer-linked-billing-in-your-platform-claude-help-center.md)**
+- Claude usage in third-party apps that’s billed through **[linked billing](https://support.claude.com/en/articles/18467110)**
 
 ## How the credits work
 
@@ -4139,8 +4153,8 @@ Please contact us using the details below depending on the nature of your inquir
 
 ## Offer linked billing in your platform | Claude Help Center
 
-Source: https://support.claude.com/en/articles/18467110
-Path: 17-Billing-Plans/offer-linked-billing-in-your-platform-claude-help-center.md
+Source: https://support.claude.com/en/articles/18467110-offer-linked-billing-in-your-platform
+Path: 17-Billing-Plans/offer-linked-billing-in-your-platform.md
 
 # Offer linked billing in your platform
 
@@ -4332,8 +4346,6 @@ Path: 17-Billing-Plans/paid-plan-billing-faqs.md
 
 # Paid plan billing FAQs
 
-Updated today
-
 
 This article covers Pro, Max, and Ultra subscriptions purchased on the web. If you subscribed through Claude for iOS or Claude for Android, your payment is handled by the Apple App Store or Google Play, and you'll manage your payment method and receipts through your app store account. To cancel or manage an app store subscription, see **[Cancel your Pro, Max, and Ultra subscription](https://support.claude.com/en/articles/8325617)**.
 
@@ -4418,8 +4430,8 @@ In the Claude Console. All credits appear under **[Settings \> Billing](../04-AP
 
 ## Plan for restricted models and access programs | Claude Help Center
 
-Source: https://support.claude.com/en/articles/18466097
-Path: 17-Billing-Plans/plan-for-restricted-models-and-access-programs-claude-help-center.md
+Source: https://support.claude.com/en/articles/18466097-plan-for-restricted-models-and-access-programs
+Path: 17-Billing-Plans/plan-for-restricted-models-and-access-programs.md
 
 # Plan for restricted models and access programs
 
@@ -4473,15 +4485,15 @@ The frontier, on every desk
 
 Put Claude to work across your organization. Help everyone think deeper, do more, and build securely.
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Contact sales](https://www.claude.com/contact-sales)
+[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ## Trusted by the world’s leading organizations
 
 > “We saw 12 hours of prototyping work collapse into about 20 minutes. Then your whole team can jump in and refine it together.”
 
-30+concurrent agent tasks from a single task board
+30+ concurrent agent tasks from a single task board
 
-97%reduction in prototyping time
+97% reduction in prototyping time
 
 Industry:  
 Software
@@ -4497,7 +4509,7 @@ North America
 
 > “In a highly regulated industry, we can't just throw our data and information into a large language model and hope for the best. Our conversations with Anthropic really guided in the ways we can securely use Claude for planning, for strategic tasks, for code generation.”
 
-1000xclinical study documentation down from 10 weeks to 10 minutes
+1000x clinical study documentation down from 10 weeks to 10 minutes
 
 Industry:  
 Life sciences
@@ -4511,59 +4523,9 @@ Claude Code
 Location:  
 Europe
 
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
-
-90%week-over-week growth company-wide deployment, with rapid global adoption
-
-Industry:  
-Insurance
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-EMEA
-
-> “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
-
-97minutes per week saved by the average user through summarization and recap features
-
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-> “Through using Claude, we’ve saved millions, which we have reinvested in upskilling our customer support agents. We’ve empowered our agents to focus on those more complex issues that really require human care.”
-
-87%reduction in customer support time
-
-30%more accurate teams making sharper calls
-
-Industry:  
-Transportation
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
 > “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
 
-1,200× fastercredit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
+1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
 
 Industry:  
 Financial services
@@ -4577,11 +4539,61 @@ Claude Platform
 Location:  
 North America
 
+> “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
+
+97 minutes per week saved by the average user through summarization and recap features
+
+Industry:  
+Software
+
+Company size:  
+Large
+
+Product:  
+Claude Platform
+
+Location:  
+North America
+
+> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
+
+90% week-over-week growth company-wide deployment, with rapid global adoption
+
+Industry:  
+Insurance
+
+Company size:  
+Large
+
+Product:  
+Claude Platform
+
+Location:  
+EMEA
+
+> “Through using Claude, we’ve saved millions, which we have reinvested in upskilling our customer support agents. We’ve empowered our agents to focus on those more complex issues that really require human care.”
+
+87% reduction in customer support time
+
+30% more accurate teams making sharper calls
+
+Industry:  
+Transportation
+
+Company size:  
+Large
+
+Product:  
+Claude Platform
+
+Location:  
+North America
+
 > “We saw 12 hours of prototyping work collapse into about 20 minutes. Then your whole team can jump in and refine it together.”
 
-30+concurrent agent tasks from a single task board
+30+ concurrent agent tasks from a single task board
 
-97%reduction in prototyping time
+97% reduction in prototyping time
 
 Industry:  
 Software
@@ -4597,7 +4609,7 @@ North America
 
 > “In a highly regulated industry, we can't just throw our data and information into a large language model and hope for the best. Our conversations with Anthropic really guided in the ways we can securely use Claude for planning, for strategic tasks, for code generation.”
 
-1000xclinical study documentation down from 10 weeks to 10 minutes
+1000x clinical study documentation down from 10 weeks to 10 minutes
 
 Industry:  
 Life sciences
@@ -4611,12 +4623,12 @@ Claude Code
 Location:  
 Europe
 
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
+> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
 
-90%week-over-week growth company-wide deployment, with rapid global adoption
+1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
 
 Industry:  
-Insurance
+Financial services
 
 Company size:  
 Large
@@ -4625,11 +4637,11 @@ Product:
 Claude Platform
 
 Location:  
-EMEA
+North America
 
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 
-97minutes per week saved by the average user through summarization and recap features
+97 minutes per week saved by the average user through summarization and recap features
 
 Industry:  
 Software
@@ -4838,7 +4850,7 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Troubleshoot errors and runtime issues
 - Identify code optimizations and performance improvements
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Claude Code for Enterprise](../15-Claude-AI-Features/product-claude-code-enterprise.md)
+[Claude Code for Enterprise](../15-Claude-AI-Features/product-claude-code-enterprise.md)
 
 ### Marketing
 
@@ -4847,16 +4859,12 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Develop marketing campaign strategies
 - Create post campaign performance reports
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)
-
 ### Sales
 
 - Analyze sales calls to craft tailored account plans
 - Develop objection handling strategies
 - Build compelling and tailored pitches
 - Interpret sales metrics and KPIs
-
-[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ### Product Management
 
@@ -4865,16 +4873,12 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Create product specifications and requirements documents
 - Interpret product usage metrics and KPIs
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)
-
 ### Human Resources
 
 - Summarize candidate feedback into hiring recommendations
 - Create performance review templates and calibration summaries
 - Develop learning and development programs
 - Interpret headcount and workforce planning metrics
-
-[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ### Security
 
@@ -4883,8 +4887,6 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Correlate signals across logs and tools
 - Draft incident reports and post-mortems
 - Build detection rules and tune existing ones
-
-[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ## Get the Enterprise plan
 
@@ -4901,7 +4903,7 @@ Usage is charged at API rates, based on what your team uses. Annual commitment r
 
 [Get the Enterprise plan](https://claude.ai/create/enterprise)[Chat about your plan](https://claude.ai/account-advisor)
 
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits (opens in new tab)](usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Build on the Claude Platform
 
@@ -4931,7 +4933,7 @@ Customer story
 
 Canva empowers employees across teams with Claude
 
-[Read story](../18-Industry-UseCases/customers-canva.md)
+[Read story](../18-Industry-UseCases/canva.md)
 
 Customer story
 
@@ -6395,7 +6397,7 @@ When you upgrade to a Team plan from a Pro, Max, or Ultra plan in place, if you 
 
 If you claimed monthly API credits on your Max or Ultra plan, your Max/Ultra link ends. A Team Owner or Primary Owner can claim the team’s credits once the Team plan has been active for seven days.
 
-If you signed up for Pro, Max, or Ultra through the Apple App Store, you can't upgrade to Team in place. **[Cancel your iOS subscription](https://support.claude.com/en/articles/8325617-cancel-your-pro-or-max-subscription#h_54384c9962)** through your Apple ID settings first, then start the Team upgrade. App Store subscription refunds need to be requested through Apple directly, as described above.
+If you signed up for Pro, Max, or Ultra through the Apple App Store, you can't upgrade to Team in place. **[Cancel your iOS subscription](cancel-your-pro-or-max-subscription.md#h_54384c9962)** through your Apple ID settings first, then start the Team upgrade. App Store subscription refunds need to be requested through Apple directly, as described above.
 
 For full upgrade details, see **[Get started with the Team plan](https://support.claude.com/en/articles/9267247-get-started-with-the-team-plan#h_830eec632d)**.
 
@@ -6412,8 +6414,6 @@ Path: 17-Billing-Plans/set-up-browser-use-in-claude-cowork-for-team-and-enterpri
 
 # Set up browser use in Claude Cowork for Team and Enterprise plans
 
-Updated today
-
 
 Claude can use the web in Claude Cowork in two ways: a browser built into the Claude Desktop app, or your users' own Chrome browser through the Claude in Chrome extension. This article explains the difference, how to enable each one for your organization, and what your users see when both are on.
 
@@ -6423,7 +6423,7 @@ Browser controls for Cowork are available on Team and Enterprise plans. The buil
 
 The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. Organizations that don't have it on keep chat and Cowork as separate options, so this article still applies. Owners can learn more in the article that applies to your plan:
 
-- **[Set up and manage the new unified Claude experience for your Team organization](https://support.claude.com/en/articles/18342806)**
+- **[Set up and manage the new unified Claude experience for your Team organization](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization-claude.md)**
 
 - **[Set up and manage the new unified Claude experience for your Enterprise organization](https://support.claude.com/en/articles/17444462)**
 
@@ -6519,7 +6519,7 @@ Computer use works in chats in the new Claude experience, which is available whe
 
 It doesn't work in tasks started with the separate "Cowork" option. Owners can learn more about the new Claude experience in the article that applies to your plan:
 
-- **[Set up and manage the new unified Claude experience for your Team organization](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization.md)**
+- **[Set up and manage the new unified Claude experience for your Team organization](https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization)**
 
 - **[Set up and manage the new unified Claude experience for your Enterprise organization](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)**
 
@@ -6829,8 +6829,6 @@ Source: https://support.claude.com/en/articles/13930458-set-up-role-based-permis
 Path: 17-Billing-Plans/set-up-role-based-permissions-on-enterprise-plans.md
 
 # Set up role-based permissions on Enterprise plans
-
-Updated today
 
 
 This guide walks you through setting up role-based permissions for your Enterprise organization. This lets you control which features and connectors specific teams or groups of members can access, and delegate specific admin access like billing or user management, rather than giving everyone the same permissions.
@@ -8040,8 +8038,8 @@ If you’re on an Enterprise plan and want to pull analytics data into your own 
 
 ## Usage limit best practices | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9797557
-Path: 17-Billing-Plans/usage-limit-best-practices-claude-help-center.md
+Source: https://support.claude.com/en/articles/9797557-usage-limit-best-practices
+Path: 17-Billing-Plans/usage-limit-best-practices.md
 
 # Usage limit best practices
 
@@ -8052,7 +8050,7 @@ To learn how usage limits work, see **[How do usage and length limits work?](htt
 
 The number of messages you can send will vary based on your Claude plan. For more information on your plan’s usage, refer to the following resources.
 
-- **[Free Claude](../01-Getting-Started/getting-started-with-claude.md#h_57262af5ae)**
+- **[Free Claude](https://support.claude.com/en/articles/8114491-getting-started-with-claude#h_57262af5ae)**
 
 - **[Pro plan](what-is-the-pro-plan.md#h_62ccc00135)**
 
@@ -8307,8 +8305,6 @@ Path: 17-Billing-Plans/use-claude-cowork-on-team-and-enterprise-plans.md
 
 # Use Claude Cowork on Team and Enterprise plans
 
-Updated today
-
 
 This article explains important limitations and considerations for Team and Enterprise organizations using Claude Cowork.
 
@@ -8324,7 +8320,7 @@ Claude Cowork is available on paid plans (Pro, Max, Ultra, Team, and Enterprise)
 
 The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. Organizations that don't have it on keep chat and Cowork as separate options, so this article still applies. Owners can learn more in the article that applies to your plan:
 
-- **[Set up and manage the new unified Claude experience for your Team organization](https://support.claude.com/en/articles/18342806)**
+- **[Set up and manage the new unified Claude experience for your Team organization](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization-claude.md)**
 
 - **[Set up and manage the new unified Claude experience for your Enterprise organization](https://support.claude.com/en/articles/17444462)**
 
@@ -8652,7 +8648,7 @@ When you reach your usage limits, you can select from a few options based on you
 
 - Wait until your usage limits reset.
 
-For more details on efficient usage, refer to our **[Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)**.
+For more details on efficient usage, refer to our **[Usage limit best practices](usage-limit-best-practices.md)**.
 
 ------------------------------------------------------------------------
 
@@ -8946,7 +8942,7 @@ Max plans have a five-hour limit, a weekly usage limit that applies across all m
 
 Additional usage limits may apply to manage capacity and ensure fair access to all users. For example, we may limit your usage in other ways, such as weekly and monthly caps or model and feature usage, at our discretion. We don't guarantee uninterrupted service.
 
-For more information about usage and length limits, refer to **[Understanding usage and length limits](https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits)**. For guidance on using your Max or Ultra capacity efficiently, we also have **[Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)**.
+For more information about usage and length limits, refer to **[Understanding usage and length limits](https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits)**. For guidance on using your Max or Ultra capacity efficiently, we also have **[Usage limit best practices](usage-limit-best-practices.md)**.
 
 **Note:** If you have a limit reset, you can use it to reset your five-hour session limit or weekly usage limits back to full. Learn more **[about limit resets](https://support.claude.com/en/articles/17007452)**.
 
@@ -9014,7 +9010,7 @@ Pro plans have a five-hour limit and a weekly usage limit that applies across al
 
 Additional usage limits may apply to manage capacity and ensure fair access to all users. For example, we may limit your usage in other ways, such as weekly and monthly caps or model and feature usage, at our discretion. We don't guarantee uninterrupted service.
 
-For more information about usage and length limits, refer to **[Understanding usage and length limits](https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits)**. For guidance on using your Pro capacity efficiently, we also have **[Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)**.
+For more information about usage and length limits, refer to **[Understanding usage and length limits](https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits)**. For guidance on using your Pro capacity efficiently, we also have **[Usage limit best practices](usage-limit-best-practices.md)**.
 
 **Note:** If you have a limit reset, you can use it to reset your five-hour session limit or weekly usage limits back to full. Learn more **[about limit resets](https://support.claude.com/en/articles/17007452)**.
 
@@ -9219,7 +9215,7 @@ Ultra plans have a weekly usage limit that applies across all models, and a sepa
 
 Additional usage limits may apply to manage capacity and ensure fair access to all users. For example, we may limit your usage in other ways, such as weekly and monthly caps or model and feature usage, at our discretion. We don't guarantee uninterrupted service.
 
-Learn more about **[usage and length limits](https://support.claude.com/en/articles/11647753)** and **[usage limit best practices](usage-limit-best-practices-claude-help-center.md)**.
+Learn more about **[usage and length limits](https://support.claude.com/en/articles/11647753)** and **[usage limit best practices](https://support.claude.com/en/articles/9797557)**.
 
 **Note:** If you have a limit reset, you can use it to restore your usage. Learn more **[about limit resets](https://support.claude.com/en/articles/17007452)**.
 

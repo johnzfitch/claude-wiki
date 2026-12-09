@@ -2,7 +2,8 @@
 title: "Descript Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/descript"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:26:43Z"
+fetched_at: "2026-12-09T06:24:08Z"
+last_modified: "Wed, 09 Dec 2026 06:21:27 GMT"
 tags: ["agents", "api", "case-studies"]
 ---
 

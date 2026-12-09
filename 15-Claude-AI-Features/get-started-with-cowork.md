@@ -2,13 +2,11 @@
 title: "Get started with Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13345190-get-started-with-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:31Z"
+fetched_at: "2026-12-09T06:23:37Z"
 tags: ["claude-ai", "plugins", "security"]
 ---
 
 # Get started with Claude Cowork
-
-Updated today
 
 
 This article explains how to use **[Claude Cowork](product-cowork.md)**, which brings Claude Code's agentic capabilities to knowledge work beyond coding.
@@ -242,7 +240,7 @@ If you're hitting usage limits often, try:
 
 - Checking your usage in **[Settings \> Usage](https://claude.ai/settings/usage)**.
 
-For more information, see **[Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)**.
+For more information, see **[Usage limit best practices](../17-Billing-Plans/usage-limit-best-practices.md)**.
 
 ------------------------------------------------------------------------
 
@@ -330,7 +328,7 @@ For local sessions (on Pro, Max, and Ultra plans, **[tasks you started on your c
 
 ### I'm hitting usage limits quickly
 
-Multi-step tasks use more of your usage than quick questions. Group related work into one task, start a new conversation for unrelated work, and check your usage in **[Settings \> Usage](https://claude.ai/settings/usage)**. Learn more in **[Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)**.
+Multi-step tasks use more of your usage than quick questions. Group related work into one task, start a new conversation for unrelated work, and check your usage in **[Settings \> Usage](https://claude.ai/settings/usage)**. Learn more in **[Usage limit best practices](../17-Billing-Plans/usage-limit-best-practices.md)**.
 
 ### Files aren't appearing where expected
 

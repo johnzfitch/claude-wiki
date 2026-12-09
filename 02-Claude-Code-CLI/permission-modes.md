@@ -2,8 +2,8 @@
 title: "Choose a permission mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/permission-modes"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-08T06:25:15Z"
-last_modified: "Tue, 08 Dec 2026 04:38:50 GMT"
+fetched_at: "2026-12-09T06:23:06Z"
+last_modified: "Wed, 09 Dec 2026 05:01:27 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -31,7 +31,7 @@ Back to top
   - [When your model doesn’t review](#classifier-model-not-reviewing)
   - [Check which model the classifier used](#classifier-model-check)
   - [What the classifier blocks by default](#what-the-classifier-blocks-by-default)
-  - [The first read outside the working directories](#first-read-outside-the-working-directories)
+  - [Reads outside the working directories](#first-read-outside-the-working-directories)
   - [Boundaries you state in conversation](#boundaries-you-state-in-conversation)
   - [Approvals you state in conversation](#approvals-you-state-in-conversation)
   - [When auto mode falls back](#when-auto-mode-falls-back)
@@ -492,14 +492,9 @@ If Claude Code runs somewhere that is meant to allow one of these, describe that
 
 Sandboxed commands don’t get network access by default. Claude names the hosts a command needs on the command itself, the classifier reviews them with the command, and an approved list opens those hosts for that one command alone. [Per-command allowed domains](sandboxing.md#per-command-allowed-domains-in-auto-mode) covers what a list can and can’t open and what happens when a command reaches for an unlisted host. Run `claude auto-mode defaults` to print the rule lists built into Claude Code as JSON. If routine actions get blocked, an administrator can add trusted repos, buckets, and services via the `autoMode.environment` setting: see [Configure auto mode](auto-mode-config.md). Pushing to any branch of the repository you’re working in and creating a pull request that matches your request run without a prompt, unless the push or pull request falls under the [blocked list](#what-the-classifier-blocks-by-default), such as secrets or sensitive data leaving the repository, or a pull request that targets a different repository or organization. To require a human checkpoint before these commands while staying in auto mode, add `permissions.ask` rules, which match the command [as written](permissions.md#bash-rule-limits): see [Common boundaries](auto-mode-config.md#common-boundaries).
 
-### [](#first-read-outside-the-working-directories)The first read outside the working directories
+### [](#first-read-outside-the-working-directories)Reads outside the working directories
 
-While [`permissions.blockReadsOutsideWorkingDirectories`](settings-reference.md#permissions-blockreadsoutsideworkingdirectories) is off, file reads other than [reads from network paths](permissions.md#network-paths) run without a prompt in auto mode, including reads outside the [working directories](permissions.md#working-directories). The first time Claude uses the Read, Grep, or Glob tool on a path outside them, Claude Code asks whether to allow that read. The prompt doesn’t appear in `-p` runs, Agent SDK sessions, background sessions, the VS Code chat panel, or the desktop app. There, the read runs. Whatever you answer, Claude keeps working:
-
-- **Yes, and keep allowing any reads outside the working directories**: the read runs, later reads outside the working directories run as before, and Claude Code records your answer so the prompt doesn’t appear again
-- **No, and block reads outside the working directories from now on**: the read is refused, and Claude Code sets [`permissions.blockReadsOutsideWorkingDirectories`](settings-reference.md#permissions-blockreadsoutsideworkingdirectories) to `true` in your user settings, which makes the file tools refuse such reads in this and every later session and every permission mode. To lift the block, remove the setting from every [settings file](settings.md#settings-files-and-who-they-affect) that sets it, then restart each running session. For one directory this session, use `/add-dir`.
-- **No, and ask again next time**: the read is refused, and the next read outside the working directories prompts again
-- **Yes, but ask again next time**: the read runs, nothing is saved, and the next read outside the working directories prompts again
+In auto mode, Claude reads files outside your [working directories](permissions.md#working-directories) without a prompt by default, apart from files on [network paths](permissions.md#network-paths). To make Claude’s file tools refuse reads outside your working directories, set [`permissions.blockReadsOutsideWorkingDirectories`](settings-reference.md#permissions-blockreadsoutsideworkingdirectories) to `true`.
 
 ### [](#boundaries-you-state-in-conversation)Boundaries you state in conversation
 
@@ -554,7 +549,7 @@ Each action goes through a fixed decision order. The first matching step wins:
     - A write that the [symlink check](permissions.md#symlinks) resolves to a protected path prompts you when the path Claude requested isn’t itself protected
     - A read from a [network path](permissions.md#network-paths) prompts you even when an allow rule matches
     - You see a permission prompt for the first [file transfer](../06-MCP-Tools/General/mcp.md#approve-files-sent-to-a-connector) from your computer to each connector other than Google Drive, Gmail, and Microsoft 365, even when an allow rule matches
-2.  Read-only actions and file edits in your working directory are auto-approved, except writes to [protected paths](#protected-paths) and a read that shows the [first-read prompt](#first-read-outside-the-working-directories).
+2.  Read-only actions and file edits in your working directory are auto-approved, except writes to [protected paths](#protected-paths).
     - In a session with [server-side classifier review](#server-side-classifier-review), file edits, read-only shell commands, and [sandboxed](sandboxing.md#sandbox-modes) shell commands wait for that review and are blocked if it flags them
     - A write inside your working directory that the [symlink check](permissions.md#symlinks) resolves to a location outside it prompts you
     - When Claude reads an [artifact someone else made](artifacts.md#read-an-artifact-shared-with-you), the approval cases listed in that section apply

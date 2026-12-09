@@ -2,8 +2,8 @@
 title: "Explore the context window - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/context-window"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:25:15Z"
-last_modified: "Wed, 02 Dec 2026 05:09:15 GMT"
+fetched_at: "2026-12-09T06:22:57Z"
+last_modified: "Wed, 09 Dec 2026 04:50:36 GMT"
 tags: ["claude-code"]
 ---
 
@@ -97,7 +97,7 @@ If you need a larger window rather than a smaller conversation, choose a model w
 
 ## [](#check-your-own-session)Check your own session
 
-The visualization uses representative numbers. To see your actual context usage at any point, run `/context` for a live breakdown by category with optimization suggestions, including which CLAUDE.md and auto memory files loaded. Run `/memory` to open and edit those files.
+The visualization uses representative numbers. To see your actual context usage at any point, run `/context` for a live breakdown by category with optimization suggestions, including which CLAUDE.md and auto memory files loaded. Run `/memory` to open and edit those files. In [fullscreen mode](fullscreen.md), run `/context all` to see the per-file list.
 
 ## [](#related-resources)Related resources
 

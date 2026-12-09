@@ -2,13 +2,11 @@
 title: "Use the built-in browser in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16607400-use-the-built-in-browser-in-claude-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:39Z"
+fetched_at: "2026-12-09T06:23:48Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
 # Use the built-in browser in Claude Cowork
-
-Updated today
 
 
 Claude Cowork has a browser built into the Claude Desktop app. This article explains how the built-in browser works, how it differs from Claude in Chrome, and how to choose which one Claude uses.

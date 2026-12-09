@@ -2,9 +2,9 @@
 title: "Launch sessions from links - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/deep-links"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:24:33Z"
-last_modified: "Wed, 02 Dec 2026 05:07:13 GMT"
-tags: ["claude-code", "desktop"]
+fetched_at: "2026-12-09T06:22:47Z"
+last_modified: "Wed, 09 Dec 2026 05:27:43 GMT"
+tags: ["claude-code", "desktop", "mobile"]
 ---
 
 ## On this page
@@ -21,6 +21,7 @@ Back to top
 - [Registration and supported platforms](#registration-and-supported-platforms)
 - [Open a VS Code tab instead of a terminal](#open-a-vs-code-tab-instead-of-a-terminal)
 - [Open a Claude Desktop session on an SSH connection](#open-a-claude-desktop-session-on-an-ssh-connection)
+- [Open a session in the Claude mobile app](#open-a-session-in-the-claude-mobile-app)
 - [Troubleshooting](#troubleshooting)
   - [Clicking the link does nothing](#clicking-the-link-does-nothing)
   - [xdg-open is not found on Linux](#xdg-open-is-not-found-on-linux)
@@ -185,6 +186,10 @@ The VS Code extension registers its own handler at `vscode://anthropic.claude-co
 ## [](#open-a-claude-desktop-session-on-an-ssh-connection)Open a Claude Desktop session on an SSH connection
 
 Claude Desktop handles its own `claude://` links. To open a Desktop session on a remote machine over SSH, see [Open an SSH session from a link](../16-Mobile-Desktop/desktop.md#open-an-ssh-session-from-a-link).
+
+## [](#open-a-session-in-the-claude-mobile-app)Open a session in the Claude mobile app
+
+To open the new-session page in the Claude app on iOS or Android, see [Start a session from a link](../16-Mobile-Desktop/mobile.md#start-a-session-from-a-link).
 
 ## [](#troubleshooting)Troubleshooting
 

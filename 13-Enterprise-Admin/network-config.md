@@ -2,8 +2,8 @@
 title: "Enterprise network configuration - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/network-config"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-06T06:29:32Z"
-last_modified: "Sun, 06 Dec 2026 00:53:49 GMT"
+fetched_at: "2026-12-09T06:22:52Z"
+last_modified: "Wed, 09 Dec 2026 04:46:05 GMT"
 tags: ["agents", "authentication", "claude-code", "enterprise"]
 ---
 
@@ -257,7 +257,16 @@ The preceding table covers the standalone CLI. The Claude Desktop app and claude
 
 #### [](#third-party-hosts-for-artifact-fonts-and-libraries)Third-party hosts for artifact fonts and libraries
 
-An [artifact](../02-Claude-Code-CLI/artifacts.md) that loads a typeface from [Google Fonts](../02-Claude-Code-CLI/artifacts.md#improve-the-visual-design) also requests `fonts.googleapis.com` and `fonts.gstatic.com`. Both hosts are optional. If you block them, artifacts render in fallback typefaces. Block with a fast rejection rather than a silent drop so the font request fails immediately instead of delaying the page’s first render. Artifacts can also load JavaScript libraries, such as React or a charting package, from `cdnjs.cloudflare.com`, `cdn.jsdelivr.net`, `cdn.tailwindcss.com`, `code.jquery.com`, and `unpkg.com`, and from no other external host. If you block those hosts, the parts of an artifact that depend on a library don’t work, and unlike a blocked font, a blocked library has no fallback. Block with a fast rejection here too, so a blocked library request fails at once rather than hanging until it times out.
+An [artifact](../02-Claude-Code-CLI/artifacts.md) that loads a typeface from [Google Fonts](../02-Claude-Code-CLI/artifacts.md#improve-the-visual-design) also requests `fonts.googleapis.com` and `fonts.gstatic.com`. Both hosts are optional. If you block them, artifacts render in fallback typefaces. Block with a fast rejection rather than a silent drop so the font request fails immediately instead of delaying the page’s first render. Artifacts can also load JavaScript libraries, such as React or a charting package, from the following hosts and from no other external host:
+
+- `cdnjs.cloudflare.com`
+- `cdn.jsdelivr.net`
+- `cdn.tailwindcss.com`
+- `code.jquery.com`
+- `unpkg.com`
+- `cdn.plot.ly`
+
+If you block those hosts, the parts of an artifact that depend on a library don’t work, and unlike a blocked font, a blocked library has no fallback. Block with a fast rejection here too, so a blocked library request fails at once.
 
 ## [](#additional-resources)Additional resources
 

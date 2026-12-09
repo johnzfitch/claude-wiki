@@ -2,8 +2,8 @@
 title: "Continue local sessions from any device with Remote Control - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/remote-control"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-08T06:25:26Z"
-last_modified: "Tue, 08 Dec 2026 04:38:20 GMT"
+fetched_at: "2026-12-09T06:22:55Z"
+last_modified: "Wed, 09 Dec 2026 04:46:01 GMT"
 tags: ["claude-code", "mobile", "security"]
 ---
 
@@ -48,6 +48,7 @@ Back to top
   - [“Couldn’t reconnect to your Remote Control session”](#couldnt-reconnect-to-your-remote-control-session)
   - [“Previous session is unavailable — run /remote-control to start a new one”](#previous-session-is-unavailable)
   - [”Remote Control got an unexpected server response”](#%E2%80%9Dremote-control-got-an-unexpected-server-response%E2%80%9D)
+  - [“Trusted devices now required — run /remote-control to start a new session”](#trusted-devices-now-required)
   - [”Your organization requires Trusted Devices for Remote Control, but this device is not enrolled”](#%E2%80%9Dyour-organization-requires-trusted-devices-for-remote-control-but-this-device-is-not-enrolled%E2%80%9D)
   - [”session expired for trusted-device check”](#%E2%80%9Dsession-expired-for-trusted-device-check%E2%80%9D)
 - [Related resources](#related-resources)
@@ -212,15 +213,22 @@ To try a different direction without interrupting a session, open it at [claude.
 Remote Control only activates when you explicitly run `claude remote-control`, `claude --remote-control`, or `/remote-control`, unless auto-connect is turned on. To turn auto-connect on for every interactive session, run `/config` inside Claude Code and set **Enable Remote Control for all sessions**. The toggle takes three values:
 
 - **`on`**: connect automatically when an interactive session starts.
-- **`off`**: turn auto-connect off, though a `true` from [managed settings](../13-Enterprise-Admin/managed-settings.md) outranks it, because Claude Code saves the choice to your user settings. A `false` in project or local settings (`.claude/settings.json`, `.claude/settings.local.json`) turns auto-connect off even over a managed `true`.
-- **`default`**: clear your choice and follow your organization’s admin default if one is set, otherwise Claude Code’s current default. If you set `DISABLE_TELEMETRY` or `DO_NOT_TRACK`, see [Auto-connect with `DISABLE_TELEMETRY` or `DO_NOT_TRACK` set](#auto-connect-with-disable-telemetry-or-do-not-track).
+- **`off`**: turn auto-connect off in your user settings.
+- **`default`**: clear your choice and follow your organization’s admin default if one is set, otherwise Claude Code’s own default. When the default that applies to you is on, Claude Code asks you in a terminal session before it turns auto-connect on. If you set `DISABLE_TELEMETRY` or `DO_NOT_TRACK`, see [Auto-connect with `DISABLE_TELEMETRY` or `DO_NOT_TRACK` set](#auto-connect-with-disable-telemetry-or-do-not-track).
 
 The VS Code extension and the Desktop app also have an auto-connect toggle:
 
 - **VS Code extension**: **Enable Remote Control for all sessions** in the [command menu’s](../03-IDE-Integrations/vs-code.md#use-the-prompt-box) Settings section.
 - **Desktop app**: **Connect new sessions to Remote Control** in **Settings \> Code** or **Settings \> Claude Code**. See [Control which sessions appear on your other devices](../16-Mobile-Desktop/desktop.md#control-which-sessions-appear-on-your-other-devices).
 
-To turn auto-connect on from a settings file instead, set [`remoteControlAtStartup`](settings-reference.md#remotecontrolatstartup) to `true` in your user `~/.claude/settings.json` or in [managed settings](../13-Enterprise-Admin/managed-settings.md). In project or local settings (`.claude/settings.json`, `.claude/settings.local.json`), Claude Code honors a `false` and turns auto-connect off for that repository. It ignores a `true`, so you can’t use a checked-in file to turn on Remote Control for everyone who opens the repository. Auto-connect signs in with your own claude.ai account, so a session it starts appears only in your own account’s Claude apps and grants no one else access. With this setting on, each interactive Claude Code process registers one remote session. If you run multiple instances, each one gets its own remote session. To run multiple concurrent sessions from a single process, use [server mode](#start-a-remote-control-session) instead.
+To turn auto-connect on from settings instead, set [`remoteControlAtStartup`](settings-reference.md#remotecontrolatstartup) to `true`. For terminal sessions, the result depends on where you set the key:
+
+- **User settings** (`~/.claude/settings.json`): auto-connect turns on unless a [higher-precedence source](settings.md#settings-precedence) sets `false`.
+- **[MDM policy or managed settings file that Claude Code applies](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources)**: auto-connect turns on, even for developers who chose `off`.
+- **[Server-managed settings](../13-Enterprise-Admin/server-managed-settings.md)**: if an administrator sets `true` only in these settings, developers who chose `off` keep auto-connect off. Before it turns auto-connect on, Claude Code asks developers who haven’t chosen `on` or `off`. Requires Claude Code v2.1.339 or later.
+- **Project or local settings** (`.claude/settings.json`, `.claude/settings.local.json`): Claude Code ignores a `true`, so you can’t use a checked-in file to turn on Remote Control for everyone who opens the repository. It honors a `false` and turns auto-connect off for that repository, even over a managed `true`.
+
+Auto-connect signs in with your own claude.ai account, so a session it starts appears only in your own account’s Claude apps and grants no one else access.
 
 #### [](#auto-connect-with-disable-telemetry-or-do-not-track)Auto-connect with `DISABLE_TELEMETRY` or `DO_NOT_TRACK` set
 
@@ -280,7 +288,7 @@ Go to [**Organization settings \> Capabilities \> Remote sessions**](https://cla
 
 Turn on Require trusted devices
 
-The setting applies to every member of the organization and to Remote Control sessions started after you enable it. Sessions that were already running before the toggle was turned on are not retroactively protected and continue without the device requirement until they end. Per-team or per-project scoping is not available.
+The setting applies to every member of the organization and to Remote Control sessions started after you enable it. Sessions that were already running before the toggle was turned on are not retroactively protected. Per-team or per-project scoping is not available.
 
 3
 
@@ -527,6 +535,10 @@ Claude Code couldn’t bring back the previous Remote Control session and stoppe
 ### [](#”remote-control-got-an-unexpected-server-response”)”Remote Control got an unexpected server response”
 
 The Remote Control server accepted a request but replied in a form this version of Claude Code couldn’t read, while creating the remote session or fetching its credentials. Retrying on the same version fails the same way. Run `claude update`, then run `/remote-control` to reconnect.
+
+### [](#trusted-devices-now-required)“Trusted devices now required — run /remote-control to start a new session”
+
+This message means your Remote Control session started without the [Trusted Devices](#trusted-devices) requirement, and the requirement now applies to you. Your local session keeps running without Remote Control. If you set `DISABLE_TELEMETRY` or `DO_NOT_TRACK`, check the [Remote Control requirement for these variables](#requirements) before you start a new session. At the Claude Code prompt in your terminal, run `/remote-control` to start a new Remote Control session. Then [open the new session](#connect-from-another-device) from your phone or browser. The new session has a different URL, and your phone or browser might not show the conversation’s earlier messages.
 
 ### [](#”your-organization-requires-trusted-devices-for-remote-control-but-this-device-is-not-enrolled”)”Your organization requires Trusted Devices for Remote Control, but this device is not enrolled”
 

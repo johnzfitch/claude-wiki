@@ -2,7 +2,7 @@
 title: "Providers - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/providers"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-12-01T06:26:14Z"
+fetched_at: "2026-12-09T06:23:05Z"
 tags: ["api"]
 ---
 

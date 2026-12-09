@@ -2,7 +2,7 @@
 title: "AI agents | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/agents"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:25:23Z"
+fetched_at: "2026-12-09T06:22:44Z"
 tags: ["agents", "case-studies"]
 ---
 
@@ -119,7 +119,7 @@ Claude Code is an agentic tool. Developers work with Claude directly from their 
 
 ## See why industry leaders choose Claude
 
-[Start building (opens in new tab)](../04-API-Reference/Other/platform-claude-com-playground.md)[See customer stories](claude-com-customers.md)
+[Start building (opens in new tab)](../04-API-Reference/Other/platform-claude-com-playground.md)[See customer stories](customers.md)
 
 - 
 

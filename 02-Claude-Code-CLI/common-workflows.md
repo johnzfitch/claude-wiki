@@ -2,8 +2,8 @@
 title: "Common workflows - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/common-workflows"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-20T06:23:56Z"
-last_modified: "Fri, 20 Nov 2026 03:18:44 GMT"
+fetched_at: "2026-12-09T06:22:49Z"
+last_modified: "Wed, 09 Dec 2026 04:46:02 GMT"
 tags: ["agents", "claude-code", "git", "prompting", "search", "subagents"]
 ---
 
@@ -20,7 +20,7 @@ This page collects short recipes for everyday development. For higher-level guid
 - [Prompt recipes](#prompt-recipes) for exploring code, fixing bugs, refactoring, testing, PRs, and documentation
 - [Resume previous conversations](#resume-previous-conversations) so a task can span multiple sittings
 - [Run parallel sessions with worktrees](#run-parallel-sessions-with-worktrees) so concurrent edits don’t collide
-- [Plan before editing](#plan-before-editing) to review changes before they touch disk
+- [Plan before editing](#plan-before-editing) to review the approach before Claude starts the work
 - [Delegate research to subagents](#delegate-research-to-subagents) to keep your main context clean
 - [Pipe Claude into scripts](#pipe-claude-into-scripts) for CI and batch processing
 
@@ -318,7 +318,7 @@ Tips:
 
 ### [](#work-in-notes-and-non-code-folders)Work in notes and non-code folders
 
-Claude Code works in any directory. Run it inside a notes vault, a documentation folder, or any collection of markdown files to search, edit, and reorganize content the same way you would code. The `.claude/` directory and `CLAUDE.md` sit alongside other tools’ config directories without conflict. Claude reads files fresh on each tool call, so it sees edits you make in another application the next time it reads that file.
+Claude Code works in any directory. Run it inside a notes vault, a documentation folder, or any collection of markdown files to search, edit, and reorganize content the same way you would code. Claude reads files fresh on each tool call, so it sees edits you make in another application the next time it reads that file.
 
 ------------------------------------------------------------------------
 
@@ -421,7 +421,7 @@ See [MCP resources](../06-MCP-Tools/General/mcp.md#use-mcp-resources) for detail
 Tips:
 
 - File paths can be relative or absolute
-- Type `@` to open a path suggestion menu, then press Enter or Tab to accept the highlighted path and Enter again to send the message
+- Type `@` to open a suggestion menu and press Tab to complete the path
 - @ file references add `CLAUDE.md` in the file’s directory and parent directories to context
 - Directory references show file listings, not contents
 - You can reference multiple files in a single message (for example, “@file1.js and @file2.js”)
@@ -509,7 +509,7 @@ Run the same command with a different name in a second terminal to start an isol
 
 ## [](#plan-before-editing)Plan before editing
 
-For changes you want to review before they touch disk, switch to plan mode. Claude reads files and proposes a plan but makes no edits until you approve. The status bar shows `⏸ plan mode on` while plan mode is active.
+For changes you want to review first, switch to plan mode. Claude reads files and proposes a plan before starting the work. The status bar shows `⏸ plan mode on` while plan mode is active.
 
 ```python
 claude --permission-mode plan
@@ -554,3 +554,9 @@ Run isolated parallel sessions
 ## Extend Claude Code
 
 Add skills, hooks, MCP, subagents, and plugins
+
+
+Manage sessions
+
+
+Prompt library

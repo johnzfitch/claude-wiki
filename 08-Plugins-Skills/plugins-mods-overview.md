@@ -2,8 +2,8 @@
 title: "Mods overview - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/overview"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-08T06:25:32Z"
-last_modified: "Tue, 08 Dec 2026 04:37:51 GMT"
+fetched_at: "2026-12-09T06:23:04Z"
+last_modified: "Wed, 09 Dec 2026 04:46:36 GMT"
 tags: ["claude-code", "hooks", "mcp", "plugins", "skills"]
 ---
 
@@ -73,7 +73,7 @@ A mod installs as a plugin, from a marketplace. Give the plugin’s name, an `@`
 - In a Claude Code session, run `/plugin install token-chart@your-org`.
 - In your shell, run `claude plugin install token-chart@your-org`.
 
-[Install plugins](discover-plugins.md) covers marketplaces, scopes, the VS Code extension and the Desktop app, and [keeping plugins updated](discover-plugins.md#keep-plugins-updated). If you install or update a mod from your shell while a session is open, run `/reload-plugins` in that session to load it. Otherwise it loads the next time you start Claude Code.
+[Install plugins](discover-plugins.md) covers marketplaces, scopes, the VS Code extension and the Desktop app, and [keeping plugins updated](discover-plugins.md#keep-plugins-updated). If you install or update a mod from your shell while a session is open, run `/reload-plugins` in that session to load it.
 
 ### [](#try-a-sample-mod)Try a sample mod
 

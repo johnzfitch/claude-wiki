@@ -2,8 +2,8 @@
 title: "Claude | The AI assistant for work"
 source_url: "https://www.claude.com/product/overview"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:27:18Z"
-last_modified: "Tue, 08 Dec 2026 06:20:32 GMT"
+fetched_at: "2026-12-09T06:24:22Z"
+last_modified: "Wed, 09 Dec 2026 06:11:41 GMT"
 tags: ["claude-ai"]
 ---
 
@@ -35,19 +35,19 @@ Build on your ideas, clarify problems, uncover insights, expand logic, and take 
 
 Hand off tasks on the go or on a schedule, steer from anywhere, and edit anything before it goes out. See how people collaborate with Claude.
 
-EveryoneHand off a task of any size.
+Everyone Hand off a task of any size.
 
-MarketingShare an idea, get a draft back.
+Marketing Share an idea, get a draft back.
 
-SalesMore time with customers.
+Sales More time with customers.
 
-FinanceReview more, reconcile less.
+Finance Review more, reconcile less.
 
-Human resourcesFocus on people, not ops.
+Human resources Focus on people, not ops.
 
-LegalClaude drafts, you decide.
+Legal Claude drafts, you decide.
 
-ProductLess digging, more decisions.
+Product Less digging, more decisions.
 
 For everyone
 
@@ -285,7 +285,7 @@ Learn more
 ### Don’t start over
 
 - [Memory](https://claude.com/import-memory) — Remember context from past conversations.
-- [Projects](https://support.claude.com/en/articles/9517075-what-are-projects) — Keep context, instructions, and files organized by project.
+- [Projects](what-are-projects.md) — Keep context, instructions, and files organized by project.
 - [Instructions for Claude](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features) — Set preferences that apply across every conversation.
 
 ## I'm in Marketing and I need to make the Campaign readout.

@@ -2,13 +2,11 @@
 title: "Set up role-based permissions on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13930458-set-up-role-based-permissions-on-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-08T06:26:23Z"
+fetched_at: "2026-12-09T06:23:33Z"
 tags: ["billing", "enterprise"]
 ---
 
 # Set up role-based permissions on Enterprise plans
-
-Updated today
 
 
 This guide walks you through setting up role-based permissions for your Enterprise organization. This lets you control which features and connectors specific teams or groups of members can access, and delegate specific admin access like billing or user management, rather than giving everyone the same permissions.

@@ -2,7 +2,7 @@
 title: "Getting Started with Claude for Life Sciences · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12614768-getting-started-with-claude-for-life-sciences"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:15Z"
+fetched_at: "2026-12-09T06:23:13Z"
 tags: ["claude-ai", "connectors", "search"]
 ---
 

@@ -3,9 +3,9 @@
 > This category is too large for one file, so its full text is split into the files below.
 
 - [API Reference / About](About/llms.txt) — 10 pages
-- [API Reference / Admin](Admin/llms.txt) — 480 pages
+- [API Reference / Admin](Admin/llms.txt) — 497 pages
 - [API Reference / Agents Tools](Agents-Tools/llms.txt) — 51 pages
-- [API Reference / Endpoints / beta](Endpoints/llms-beta.txt) — 138 pages
+- [API Reference / Endpoints / beta](Endpoints/llms-beta.txt) — 142 pages
 - [API Reference / Endpoints / cli](Endpoints/llms-cli.txt) — 109 pages
 - [API Reference / Endpoints / csharp](Endpoints/llms-csharp.txt) — 109 pages
 - [API Reference / Endpoints / go](Endpoints/llms-go.txt) — 109 pages

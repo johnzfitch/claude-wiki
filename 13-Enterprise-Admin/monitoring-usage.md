@@ -2,8 +2,8 @@
 title: "Monitoring - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/monitoring-usage"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-08T06:25:14Z"
-last_modified: "Tue, 08 Dec 2026 04:39:52 GMT"
+fetched_at: "2026-12-09T06:23:05Z"
+last_modified: "Wed, 09 Dec 2026 04:46:09 GMT"
 tags: ["bedrock", "claude-code", "enterprise", "security"]
 ---
 
@@ -992,6 +992,7 @@ Logged when a tool permission decision is made (accept/reject). **Event Name**: 
     - The auto mode classifier, whose verdict the same event records in `classifier_verdict`
     - A grant for the rest of the session, given at an earlier permission prompt in the same interactive CLI session
     - The tool being inherently safe
+    - An Agent SDK [`canUseTool`](../05-Agent-SDK/agent-sdk-typescript.md#canusetool) callback or [`--permission-prompt-tool`](../02-Claude-Code-CLI/cli-reference.md#cli-flags) tool that answers with [`decisionClassification: "config"`](../05-Agent-SDK/agent-sdk-typescript.md#permissionresult). Requires Claude Code v2.1.336 or later
 
     The `source` value doesn’t indicate which of these sources matched. When `classifier_verdict` is present, it gives the classifier outcome that decided the call. No `tool_decision` attribute names the permission rule or setting that refused the call. Claude Code also reports `"config"` when the permission prompt request itself fails. For example, that request fails when the Agent SDK’s [`canUseTool`](../05-Agent-SDK/agent-sdk-typescript.md#canusetool) callback or the [`--permission-prompt-tool`](../02-Claude-Code-CLI/cli-reference.md#cli-flags) tool returns an invalid result, or when the input stream closes while the request is pending.
   - `"hook"`: A `PreToolUse` or `PermissionRequest` hook returned the decision.

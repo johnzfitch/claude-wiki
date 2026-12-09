@@ -2,7 +2,7 @@
 title: "Courses · Claude Academy"
 source_url: "https://www.claude.com/resources/courses"
 category: "01-Getting-Started"
-fetched_at: "2026-12-08T06:25:21Z"
+fetched_at: "2026-12-09T06:22:49Z"
 tags: ["api", "getting-started"]
 ---
 
@@ -114,6 +114,11 @@ Courses on working with AI, building with Claude, and the Model Context Protocol
 ·5 lessons · 1 quiz·45 min·Completion badge
 
 ·5 lessons · 1 quiz·45 min
+
+
+### AI Fluency for Scientists (beta)
+
+·40 lessons·3 hr
 
 ### AI Fluency, for your world
 

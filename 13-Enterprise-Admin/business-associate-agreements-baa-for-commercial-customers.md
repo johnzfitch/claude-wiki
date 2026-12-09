@@ -2,7 +2,7 @@
 title: "Business Associate Agreements (BAA) for Commercial Customers | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-08T06:26:46Z"
+fetched_at: "2026-12-09T06:23:35Z"
 tags: ["enterprise", "rag"]
 ---
 
@@ -83,11 +83,13 @@ Some cells in the "Availability" column add a condition, or name the settings pa
 
 Every cell in the "Coverage under your BAA" column starts with one of these values:
 
-- ✅ **Covered:** Your BAA covers the feature, so members can use it to process PHI. Covered means only that your BAA applies. Whether to allow a feature, such as bypass permissions mode, is your organization's decision.
+- ✅ **Covered:** Your BAA covers the feature, so members can use it to process PHI. If the cell names what's covered, such as storage of skill files, your BAA covers only that. Covered means only that your BAA applies. Whether to allow a feature, such as bypass permissions mode, is your organization's decision.
 
 - ⚠️ **Not covered:** Members can use the feature, right away or after an Owner turns it on, but your BAA doesn't cover it. Keep PHI out of it.
 
 - ❌ **Not available:** The feature isn't available while the HIPAA configuration is applied, so the question of coverage doesn't come up.
+
+- **Not applicable.**
 
 Some features that aren't covered are available without any action from an Owner, such as the VS Code and JetBrains extensions and local MCP servers. If you're an Owner, tell members to keep PHI out of every feature marked both **Available** and **Not covered** in the tables below.
 
@@ -123,7 +125,7 @@ The table lists the features that connect Claude to other tools. Your BAA doesn'
 
 **Skills and plugins**
 
-The table lists each kind of skill and plugin. Several rows depend on one setting named **Skills**, which an Owner turns on or off in **Organization settings \> Plugins & skills**, in the "Policy" tab.
+The table lists each kind of skill and plugin. Several rows depend on one setting named **Skills**, which an Owner turns on or off in **Organization settings \> Plugins & skills**, in the "Policy" tab. With **Skills** on, your BAA covers the storage of skill files (description and content). It doesn't cover actions driven by skills, such as commands a skill has Claude run and data it sends outside Anthropic. Those actions are your organization's responsibility. Using a skill doesn't take a covered session out of coverage. Don't include PHI in skill names.
 
 Skill and plugin security scanning isn't available while the HIPAA configuration is applied. Review each skill and plugin before you provide it to members.
 

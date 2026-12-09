@@ -2,13 +2,13 @@
 title: "Why Claude switched models in your conversation with Opus 5 or Opus 5.5 | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-5-or-opus-5-5"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:18Z"
+fetched_at: "2026-12-09T06:23:44Z"
 tags: ["billing", "claude-ai"]
 ---
 
 # Why Claude switched models in your conversation with Opus 5 or Opus 5.5
 
-September 24, 2026
+Updated today
 
 
 This article explains why a request might fall back on Claude Opus 5 or Opus 5.5, what happens when your conversation switches to another model, and how to manage automatic switching.
@@ -34,6 +34,8 @@ Opus 5 or Opus 5.5 may fall back to Opus 4.8 when our cyber classifiers flag pot
 - Binary-based vulnerability scanning
 
 - Penetration testing
+
+- Research aimed at breaking widely used cryptography (Opus 5.5 only, applies to **[Cyber Verification Program](https://support.claude.com/en/articles/14604842)** members)
 
 You can still use Opus 5 and Opus 5.5 for secure coding, including scanning source code for vulnerabilities, triaging security issues, and building secure code.
 

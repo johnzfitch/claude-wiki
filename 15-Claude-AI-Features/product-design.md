@@ -2,7 +2,8 @@
 title: "Claude Design | More than an AI design assistant"
 source_url: "https://www.claude.com/product/design"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:27:09Z"
+fetched_at: "2026-12-09T06:24:36Z"
+last_modified: "Wed, 09 Dec 2026 06:19:55 GMT"
 tags: ["claude-ai"]
 ---
 
@@ -32,7 +33,7 @@ Find my weakest revenue month from last year and plan a promo to address it. Dra
 
 Connectors
 
-- [Intuit QuickBooks](https://www.claude.com/marketplace/connectors/quickbooks)
+- [Intuit QuickBooks](https://www.claude.com/marketplace/connectors/intuit-quickbooks-labs)
 - [Canva](https://www.claude.com/marketplace/connectors/canva)
 
 Run your next campaign to grow your business

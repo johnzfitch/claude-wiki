@@ -2,7 +2,7 @@
 title: "Verify your phone number | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8287232-verifying-your-phone-number"
 category: "21-Account-Support"
-fetched_at: "2026-12-08T06:26:46Z"
+fetched_at: "2026-12-09T06:23:36Z"
 tags: ["account"]
 ---
 

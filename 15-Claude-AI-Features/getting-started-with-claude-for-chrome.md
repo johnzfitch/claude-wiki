@@ -2,7 +2,7 @@
 title: "Get started with Claude in Chrome | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:25Z"
+fetched_at: "2026-12-09T06:23:29Z"
 tags: ["claude-ai", "enterprise"]
 ---
 

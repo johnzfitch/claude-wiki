@@ -2,7 +2,7 @@
 title: "Claude Design admin guide for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604406-claude-design-admin-guide-for-team-and-enterprise-plans"
 category: "21-Account-Support"
-fetched_at: "2026-12-08T06:26:36Z"
+fetched_at: "2026-12-09T06:23:44Z"
 tags: ["account", "enterprise"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Claude Code communications kit | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14555877-claude-code-communications-kit"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-08T06:26:15Z"
+fetched_at: "2026-12-09T06:23:41Z"
 tags: ["claude-code"]
 ---
 
@@ -201,4 +201,4 @@ One-line Slack replies for the questions you’ll get asked most.
 
 [TABLE]
 
-Claude Code ships frequently—verify version-specific details against **[code.claude.com/docs](code-home.md)** before distributing internally.
+Claude Code ships frequently—verify version-specific details against **[code.claude.com/docs](../01-Getting-Started/overview.md)** before distributing internally.

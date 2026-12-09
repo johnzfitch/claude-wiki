@@ -2,7 +2,7 @@
 title: "Healthcare | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/healthcare"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:25:22Z"
+fetched_at: "2026-12-09T06:22:50Z"
 tags: ["case-studies"]
 ---
 
@@ -30,8 +30,8 @@ Help me review this prior authorization for a Medicare patient needing a robotic
 
 Attachments
 
-- Fax - Medicare prior auth request4kbPDF
-- Patient history physical5kbDOC
+- Fax - Medicare prior auth request 4kb PDF
+- Patient history physical 5kb DOC
 
 ### Prior Authorization Review
 

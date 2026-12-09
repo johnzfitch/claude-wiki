@@ -2,7 +2,7 @@
 title: "Update Google-Managed Project Data Controls - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/providers/google/projects/data_controls/update"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-12-01T06:26:07Z"
+fetched_at: "2026-12-09T06:22:59Z"
 tags: ["api"]
 ---
 
@@ -258,11 +258,19 @@ string
 
 
 
+"ce-connectors-2026-09-16"
+
+
+
 "efs-2026-10-01"
 
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -316,7 +324,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -332,7 +340,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -464,53 +472,101 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [cmek_not_approved](../Endpoints/platform-claude-com-http-beta.md#beta_cmek_not_approved)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_not_approved"
+
+
 
 Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
-error code [external_key_not_found](../Endpoints/platform-claude-com-http-beta.md#beta_external_key_not_found)HTTP status 400
+
+
+HTTP status 400error_code: "external_key_not_found"
+
+
 
 The organization has no active External Key with this ID. The message names the field.
 
-error code [external_key_provider_mismatch](../Endpoints/platform-claude-com-http-beta.md#beta_external_key_provider_mismatch)HTTP status 400
+
+
+HTTP status 400error_code: "external_key_provider_mismatch"
+
+
 
 The External Key is held by a key management service that this endpoint does not take. The message names the field and the service it takes.
 
-error code [gcp_project_not_verified](../Endpoints/platform-claude-com-http-beta.md#beta_gcp_project_not_verified)HTTP status 400
+
+
+HTTP status 400error_code: "gcp_project_not_verified"
+
+
 
 The organization has not proved that it owns the Google Cloud project that holds the key or bucket. The message names the field.
 
-error code [key_profile_mismatch](https://platform.claude.com/docs/en/api/http/organization/workspaces#key_profile_mismatch)HTTP status 400
+
+
+HTTP status 400error_code: "key_profile_mismatch"
+
+
 
 After this request, the External Key and the Workspace would not have the same user profile. A key and its Workspace must have the same user profile, or both have none.
 
-error code [organization_not_eligible](platform-claude-com-http-beta-organization.md#beta_organization_not_eligible)HTTP status 400
+
+
+HTTP status 400error_code: "organization_not_eligible"
+
+
 
 The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team.
 
-error code [region_not_supported](../Endpoints/platform-claude-com-http-beta.md#beta_region_not_supported)HTTP status 400
+
+
+HTTP status 400error_code: "region_not_supported"
+
+
 
 The request names a region code that the control does not take from this organization. The message names the field.
 
-error code [storage_not_approved](../Endpoints/platform-claude-com-http-beta.md#beta_storage_not_approved)HTTP status 400
+
+
+HTTP status 400error_code: "storage_not_approved"
+
+
 
 Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
-error code [gcp_project_controlled_by_another_organization](../Endpoints/platform-claude-com-http-beta.md#beta_gcp_project_controlled_by_another_organization)HTTP status 409
+
+
+HTTP status 409error_code: "gcp_project_controlled_by_another_organization"
+
+
 
 Another organization has data controls turned on for this Google Cloud project, or turned them off recently. The message says how long to wait.
 
-error code [storage_in_use](../Endpoints/platform-claude-com-http-beta.md#beta_storage_in_use)HTTP status 409
+
+
+HTTP status 409error_code: "storage_in_use"
+
+
 
 The bucket is already in use, or was in use recently. Name a different bucket.
 
-error code [authorization_check_unavailable](platform-claude-com-http-beta-organization.md#beta_authorization_check_unavailable)HTTP status 503
+
 
-One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+HTTP status 503error_code: "authorization_check_unavailable"
+
+
+
+One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 Update Google-Managed Project Data Controls
 
@@ -564,7 +620,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

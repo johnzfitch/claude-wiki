@@ -2,7 +2,7 @@
 title: "Building AI agents for financial services | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/building-ai-agents-in-financial-services"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-08T06:24:55Z"
+fetched_at: "2026-12-09T06:22:39Z"
 tags: ["agents"]
 ---
 
@@ -13,16 +13,16 @@ Financial institutions are deploying autonomous AI systems to improve operations
 
 - 
 
-  Category[Best practices](https://www.claude.com/resources/best-practices)
+  Category [Best practices](https://www.claude.com/resources/best-practices)
 - 
 
-  ProductClaude Platform
+  Product Claude Platform
 - 
 
-  DateOctober 30, 2025
+  Date October 30, 2025
 - 
 
-  Reading time16 min
+  Reading time 16 min
 - 
 
 
@@ -210,7 +210,7 @@ Learn more about how organizations like Visa, Citi, and NBIM are transforming t
 Explore more product news and best practices for teams building with Claude.
 
 
-ArticleDec 7, 2026
+Article Dec 7, 2026
 
 ### How Anthropic's engineers turn ideas into AI agents
 
@@ -219,7 +219,7 @@ The process our forward deployed engineers use to get agents through use case in
 Claude Platform
 
 
-ArticleNov 25, 2026
+Article Nov 25, 2026
 
 ### Migrating our Messages API to Rust
 
@@ -229,7 +229,7 @@ Claude Platform
 
 (opens in new tab)[](https://www.claude.com/resources/articles/enterprise-guide-to-securing-coding-agents)
 
-ArticleNov 23, 2026
+Article Nov 23, 2026
 
 ### The enterprise guide to securing coding agents
 
@@ -238,12 +238,12 @@ How security and technical leaders can understand and bound risk as they scale C
 Claude Code
 
 
-ArticleNov 17, 2026
+Article Nov 17, 2026
 
 ### Using a "chaos loop" to harden the Claude Docs launch: 60 server errors across billions of requests
 
 How Claude spent two weeks load testing a staging cluster, breaking the Claude Docs service on purpose and fixing what fell over before launch, and what made the service legible enough for Claude to close the loop.
 
-Claude CodeClaude apps
+Claude Code Claude apps
 
 (opens in new tab)

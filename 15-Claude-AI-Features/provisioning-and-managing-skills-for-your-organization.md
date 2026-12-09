@@ -2,11 +2,13 @@
 title: "Provision and manage skills for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13119606-provisioning-and-managing-skills-for-your-organization"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:18Z"
+fetched_at: "2026-12-09T06:23:28Z"
 tags: ["claude-ai", "plugins", "skills"]
 ---
 
 # Provision and manage skills for your organization
+
+Updated today
 
 
 This article explains how organization owners can provision skills for everyone in their organization, and how to scope skills to specific groups using plugins. Provisioning skills lets you distribute approved workflows and capabilities across your organization from one place.
@@ -173,9 +175,7 @@ When the Primary Owner applies the **[HIPAA configuration to Claude Code (local 
 
 - **User-created skills** turns off. Members can't create skills until an Owner turns on **User-created skills** in the "Policy" tab.
 
-- Members can't share skills with a group, and no setting turns that on.
-
-With **Skills** on, the skills a member turns on in Claude are also available in their Cowork and Code tab sessions. Skills are available but not covered under your BAA.
+With **Skills** on, the skills a member turns on in Claude are also available in their Cowork and Code tab sessions. Your BAA covers the storage of skill files (description and content), but not actions driven by skills, such as commands and outbound data. Don't include PHI in skill names.
 
 **Note:** Shared skills and plugins are view-only, and stay off until the recipient chooses to enable them. Recipients can enable and use a shared skill or plugin but can't edit its contents. When the owner saves a new version, everyone it's shared with gets the update automatically at next use. The owner can revoke someone's access at any time, and access is removed automatically if the recipient leaves the organization.
 

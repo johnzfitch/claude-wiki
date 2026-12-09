@@ -905,8 +905,8 @@ For more information about using remote MCP servers with the Claude API, see the
 
 ## API key best practices: keep your keys safe and secure | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure
-Path: 04-API-Reference/Other/api-key-best-practices-keeping-your-keys-safe-and-secure.md
+Source: https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure
+Path: 04-API-Reference/Other/api-key-best-practices-keep-your-keys-safe-and-secure.md
 
 # API key best practices: keep your keys safe and secure
 
@@ -6758,7 +6758,7 @@ Agent not found.
 
 ## Use the CLI from Claude Code
 
-[Claude Code](../../02-Claude-Code-CLI/code-home.md) can run the `ant` CLI for you. With the CLI [installed and authenticated](cli-sdks-libraries-cli-quickstart.md), you can ask Claude Code to operate on your API resources directly. For example:
+[Claude Code](../../01-Getting-Started/overview.md) can run the `ant` CLI for you. With the CLI [installed and authenticated](cli-sdks-libraries-cli-quickstart.md), you can ask Claude Code to operate on your API resources directly. For example:
 
 - “List my recent agent sessions and summarize which ones errored.”
 - “Upload every PDF in `./reports` to the Files API and print the resulting IDs.”
@@ -8140,7 +8140,7 @@ Use Claude through the OpenAI SDK surface
 
 The CLI, client SDKs, and libraries are for calling the Claude API yourself. You send each request and handle each response. Claude Code, the Claude Agent SDK, and Claude Managed Agents work at a higher level, providing the agent loop, tool execution, and runtime.
 
-[Claude Code](../../02-Claude-Code-CLI/code-home.md)
+[Claude Code](../../01-Getting-Started/overview.md)
 
 Agentic coding tool for delegating coding tasks to Claude
 
@@ -12508,7 +12508,7 @@ The following runtimes are supported:
 - Vercel Edge Runtime.
 - Jest 28 or greater with the `"node"` environment (`"jsdom"` is not supported at this time).
 - Nitro v2.6 or greater.
-- Web browsers: disabled by default to avoid exposing your secret API credentials (see [API key best practices](api-key-best-practices-keeping-your-keys-safe-and-secure.md)). Enable browser support by explicitly setting `dangerouslyAllowBrowser` to `true`.
+- Web browsers: disabled by default to avoid exposing your secret API credentials (see [API key best practices](https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure)). Enable browser support by explicitly setting `dangerouslyAllowBrowser` to `true`.
 
 Note that React Native is not supported at this time.
 
@@ -13802,7 +13802,7 @@ Azure-native endpoints, billed through the Azure Marketplace.
 - [Claude Cookbook(opens in new tab)](https://platform.claude.com/cookbook)Code samples and patterns
 - [Starter apps(opens in new tab)](https://github.com/anthropics/claude-quickstarts)Deployable projects to build on
 - [Courses(opens in new tab)](https://academy.claude.com/courses)Interactive courses to master Claude
-- [Claude Code(opens in new tab)](../../02-Claude-Code-CLI/code-home.md)An agentic coding assistant
+- [Claude Code(opens in new tab)](../../01-Getting-Started/overview.md)An agentic coding assistant
 
 ## Next steps
 
@@ -15482,7 +15482,7 @@ Claude Console organizations have five organization-level roles. For details, se
 | Role | Permissions |
 |----|----|
 | user | Can use playground |
-| claude_code_user | Can use playground and [Claude Code](../../02-Claude-Code-CLI/code-home.md) |
+| claude_code_user | Can use playground and [Claude Code](../../01-Getting-Started/overview.md) |
 | developer | Can use playground and manage API keys |
 | billing | Can use playground and manage billing details |
 | admin | Can do all of the preceding, plus manage users |
@@ -16108,7 +16108,7 @@ On a cloud platform, your cloud account’s access controls, such as identity an
 - **Workspaces:** Every organization has a default workspace. You can add more, such as one for each team or environment. A workspace you add can have its own members and its own spend and rate limits. Each request to Claude runs in one workspace, and the files and batches the request creates stay there.
 - **Keys:** [Developer API keys](manage-claude-api-keys.md) call Claude in one workspace or several. Console Admin API keys manage the whole organization, and only admins create them. See [Admin API keys and tokens](manage-claude-admin-api-keys.md).
 - **Service accounts:** A service account is an identity for a program instead of a person. Code that uses Workload Identity Federation or a service account key acts as a service account. See the Workload Identity Federation page’s [Service accounts](manage-claude-workload-identity-federation.md#service-accounts) section.
-- **Usage and cost:** The Claude Console’s [Usage page](playground.md) and [Cost page](spending-rate-limits.md) show what the organization uses and spends.
+- **Usage and cost:** The Claude Console’s [Usage page](spending-rate-limits.md) and [Cost page](spending-rate-limits.md) show what the organization uses and spends.
 - **Compliance:** A Console Admin API key created after the [Compliance API](manage-claude-compliance-api.md) is turned on can read activity records through it. See [Query the Activity Feed](manage-claude-compliance-activity-feed.md).
 - **Data:** [Data residency](../Guides/build-with-claude-data-residency.md) sets where inference runs and where data is stored. See [API and data retention](manage-claude-api-and-data-retention.md) for how long Anthropic keeps data, including zero data retention.
 
@@ -16746,7 +16746,7 @@ A personal or service account key is scoped to one workspace or to the organizat
 
 ## Key expiration
 
-You choose a key’s expiration when you create it on the [API keys](playground.md) page (`platform.claude.com/settings/keys`) in the Claude Console, and you can’t change the expiration afterward. The choices are:
+You choose a key’s expiration when you create it on the [API keys](spending-rate-limits.md) page (`platform.claude.com/keys/api-keys`) in the Claude Console, and you can’t change the expiration afterward. The choices are:
 
 - A preset: 3 hours, 1 day, 7 days, or 30 days
 - A custom date and time
@@ -16773,11 +16773,11 @@ The default workspace has no member list, so organization developers and admins 
 
 For what each role allows, see [Organization roles and permissions](manage-claude-admin-api.md#organization-roles-and-permissions) on the Admin API page and [Workspace roles and permissions](manage-claude-workspaces.md#workspace-roles-and-permissions) on the Workspaces page.
 
-An organization admin can turn off key creation on the [Security](https://platform.claude.com/settings/identity) page in the Claude Console. **Allow creating new API keys** controls the whole organization. **Allow creating new API keys in default workspace** controls only keys scoped to the default workspace.
+An organization admin can turn off key creation on the [Security](playground.md) page in the Claude Console. **Allow creating new API keys** controls the whole organization. **Allow creating new API keys in default workspace** controls only keys scoped to the default workspace.
 
 If you can’t create the key you need, what to do depends on why:
 
-- **You have the organization user role:** Use a workspace where you’re a Workspace Developer, Workspace Limited Developer, or Workspace Admin. On the [API keys](playground.md) page, click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else** or **Continue with an API key**. Then, set **Scope** to that workspace.
+- **You have the organization user role:** Use a workspace where you’re a Workspace Developer, Workspace Limited Developer, or Workspace Admin. On the [API keys](spending-rate-limits.md) page, click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else** or **Continue with an API key**. Then, set **Scope** to that workspace.
 - **Create key is missing or disabled, or the Console says you don’t have permission:** Ask an organization admin. They can change your role, change the key creation settings, or create a service account key for your workload.
 
 ## Create and use a key
@@ -16843,7 +16843,7 @@ Whether a request names a workspace depends on the key’s scope:
 
 To find a workspace’s ID, use either of these:
 
-- The **ID** column on the [Workspaces](settings-capabilities.md) page in the Claude Console. The page lists the default workspace too.
+- The **ID** column on the [Workspaces](settings-users.md) page in the Claude Console. The page lists the default workspace too.
 - [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. in the Admin API. It includes the default workspace only when you pass `include_default=true`.
 
 The following samples set the header on one request. With the SDK, you can also set it once for every request from a client:
@@ -16914,7 +16914,7 @@ The header itself can also cause an error:
 
 ## Keep a key safe
 
-Store API keys in a secrets manager, rotate them on a schedule, and disable or delete any key you think has leaked. The [API keys](playground.md) page in the Claude Console has two ways to stop a key:
+Store API keys in a secrets manager, rotate them on a schedule, and disable or delete any key you think has leaked. The [API keys](spending-rate-limits.md) page in the Claude Console has two ways to stop a key:
 
 - **Disable** can be undone: **Re-enable** turns the key back on. You can’t re-enable a key while **Allow creating new API keys** is turned off (see [Who can create which key](#who-can-create-which-key)).
 - **Delete** is permanent.
@@ -16933,20 +16933,20 @@ What to replace a workspace key with depends on where the code runs:
 - **Code that you run on your own computer:** Use CLI sign-in. See the Authentication page’s [Sign in with the CLI](manage-claude-authentication.md#sign-in-with-the-cli) section.
 - **Other code:** Use a personal or service account key.
 
-If you need a new service account, an organization admin creates it on the [Service accounts](https://platform.claude.com/settings/service-accounts) page in the Claude Console. The admin also adds it to the workspace.
+If you need a new service account, an organization admin creates it on the [Service accounts](https://platform.claude.com/keys/service-accounts) page in the Claude Console. The admin also adds it to the workspace.
 
 To replace a workspace key with a personal or service account key:
 
 1.  **Decide the key type.** This page’s [Key types](#key-types) section says which to use.
 2.  **Create the new key.** Scope it to the old key’s workspace unless the integration needs more than one workspace. For a service account key, ask an organization admin to create it.
 3.  **Deploy the new key.** Replace the old key wherever the integration reads it, usually the `ANTHROPIC_API_KEY` environment variable or a secrets manager entry. For a key scoped to the organization, also send the `anthropic-workspace-id` header (see [Select a workspace](#select-a-workspace)).
-4.  **Retire the old key.** Disable the workspace key on the [API keys](playground.md) page in the Claude Console. Confirm that requests still succeed, then delete it.
+4.  **Retire the old key.** Disable the workspace key on the [API keys](spending-rate-limits.md) page in the Claude Console. Confirm that requests still succeed, then delete it.
 
 ## Manage keys with the Admin API
 
 Organization admins who automate key management can use the endpoints in the [Admin API reference](../Endpoints/organization.md), such as [List API Keys](../Endpoints/organization-api-keys-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. and [Retrieve API Key](../Endpoints/organization-api-keys-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.. For the credentials these endpoints accept, see [Admin API authentication](manage-claude-admin-api.md#authentication). To get a Console Admin API key, see [Create a key for a Claude Console organization](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-console-organization).
 
-These endpoints return a partly hidden hint of a key’s secret, never the secret itself. To get a key, create one on the [API keys](playground.md) page in the Claude Console.
+These endpoints return a partly hidden hint of a key’s secret, never the secret itself. To get a key, create one on the [API keys](spending-rate-limits.md) page in the Claude Console.
 
 ## Special cases
 
@@ -25349,7 +25349,7 @@ Where the Compliance API is enabled, this scope reads members’ chats, files, p
 
 ## Scopes that work together or have limits
 
-- **Scopes from several APIs:** One key can hold scopes from several APIs, such as `read:analytics` and `read:spend_limits`. A key set to **All organizations** can hold only Compliance API, group, and audit scopes. See [Key access](manage-claude-admin-api-keys.md#key-access) on the Admin API keys and tokens page.
+- **Scopes from several APIs:** One key can hold scopes from several APIs, such as `read:analytics` and `read:spend_limits`.
 - **Write and delete scopes:** The write and delete scopes on this page don’t cover read endpoints. To call those too, also select the read scope, such as `read:plugins` with `write:plugins`.
 - **The `managed` role:** To assign the [`managed` role](manage-claude-user-management.md#organization-roles) on a role change or an invite, select both `write:members` and `write:rbac_groups`. The same pair assigns groups on an invite.
 - **Security posture attestations:** With `read:org_audit` or with both `read:compliance_user_data` and `read:compliance_org_data`, a key also reads who made a [Security posture attestation](manage-claude-compliance-security-posture-results-reference.md#who-attested-and-comments) where the endpoint returns it for the organization.
@@ -25358,9 +25358,9 @@ Where the Compliance API is enabled, this scope reads members’ chats, files, p
 
 Most scopes act only on the organization you create the key in. A Claude Enterprise organization normally belongs to a [parent organization](manage-claude-administering-claude.md#which-organization-you-have), which can hold several linked organizations. Keys with Compliance API, group, or audit scopes can reach further:
 
-- **Compliance API scopes:** These reach all linked organizations when you select **All organizations**, if the key form offers it. The Admin API keys and tokens page describes [Key access](manage-claude-admin-api-keys.md#key-access).
+- **Compliance API scopes:** On a new key, these reach all linked organizations only if you create it at admin.claude.com. See [Keys under Centralized Management](manage-claude-admin-api-keys.md#keys-under-centralized-management).
 - **Group scopes (`read:rbac_groups` and `write:rbac_groups`):** These scopes act on groups. Groups belong to the parent organization, and its linked organizations share them. For which keys can hold these scopes, see [Groups and roles](manage-claude-user-management.md#groups-and-roles) on the User management page.
-- **Audit scope (`read:org_audit`):** Only the primary owner can create a key with this scope. Depending on the parent organization, the key reaches all linked organizations or the organization you create it in, and the key form shows which. A key that reaches all linked organizations can read the Compliance API of every linked organization and the Plugins API of any that has access to it. See [Reading another organization under the same parent](manage-claude-plugins-api.md#reading-another-organization-under-the-same-parent) on the Plugins API page.
+- **Audit scope (`read:org_audit`):** Only the primary owner can create a key with this scope. A new key reaches only the organization you create it in. A key that reaches all linked organizations can read the Compliance API of every linked organization and the Plugins API of any that has access to it. See [Reading another organization under the same parent](manage-claude-plugins-api.md#reading-another-organization-under-the-same-parent) on the Plugins API page.
 
 ---
 
@@ -26560,7 +26560,7 @@ On the workspace’s [Data retention](playground.md) page, select the **Enterpri
 
 Then, save the workspace. If Anthropic refuses your bucket when you save, see [Troubleshooting](#troubleshooting).
 
-Saving turns Anthropic Human Review off, which [can take up to 2 hours](#how-long-changes-take). To check that your save worked, make sure that **Case review by** reads **My organization** in the workspace’s side panel on the [Workspaces](settings-capabilities.md) page. If **Case review by** doesn’t read **My organization**, open the workspace on the [Data retention](playground.md) page and click **Save** again, even if you’ve changed nothing. If you can’t, or **Case review by** still doesn’t read **My organization**, contact your Anthropic account team before you send real traffic.
+Saving turns Anthropic Human Review off, which [can take up to 2 hours](#how-long-changes-take). To check that your save worked, make sure that **Case review by** reads **My organization** in the workspace’s side panel on the [Workspaces](settings-users.md) page. If **Case review by** doesn’t read **My organization**, open the workspace on the [Data retention](playground.md) page and click **Save** again, even if you’ve changed nothing. If you can’t, or **Case review by** still doesn’t read **My organization**, contact your Anthropic account team before you send real traffic.
 
 ### Attach your bucket to a workspace
 
@@ -27277,9 +27277,9 @@ If the request fails, check `error.details.error_code`. Unless the `message` lis
 
 [Troubleshooting for the Admin API](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#api-troubleshooting) covers `grant_required` and errors on `transcripts_storage`.
 
-Saving turns Anthropic Human Review off, which can take up to 2 hours. To check that your save worked, make sure that **Case review by** reads **My organization** in the workspace’s side panel on the [Workspaces](settings-capabilities.md) page. If it doesn’t read **My organization**, open the workspace on the [Data retention](playground.md) page and click **Save** again, even if you’ve changed nothing. If you can’t, or **Case review by** still doesn’t read **My organization**, contact your Anthropic account team before you send real traffic.
+Saving turns Anthropic Human Review off, which can take up to 2 hours. To check that your save worked, make sure that **Case review by** reads **My organization** in the workspace’s side panel on the [Workspaces](settings-users.md) page. If it doesn’t read **My organization**, open the workspace on the [Data retention](playground.md) page and click **Save** again, even if you’ve changed nothing. If you can’t, or **Case review by** still doesn’t read **My organization**, contact your Anthropic account team before you send real traffic.
 
-Turning off Anthropic Human Review can take up to 2 hours. To check that it’s off, make sure that **Case review by** reads **My organization** in the workspace’s side panel on the [Workspaces](settings-capabilities.md) page. If it doesn’t, contact your Anthropic account team before you send real traffic.
+Turning off Anthropic Human Review can take up to 2 hours. To check that it’s off, make sure that **Case review by** reads **My organization** in the workspace’s side panel on the [Workspaces](settings-users.md) page. If it doesn’t, contact your Anthropic account team before you send real traffic.
 
 In your bucket, the files that [Safety Case files](manage-claude-enterprise-frontier-safeguards-safety-case-files.md) describes go in the folder named after your Anthropic organization ID, such as `<organization ID>/review-cases/<id>.json` and `<organization ID>/review-responses/<case_id>.json`.
 
@@ -28786,7 +28786,7 @@ To turn on Enterprise Frontier Safeguards, create a workspace. Then, select the 
 
     ### Create a workspace
 
-    Create a new workspace for EFS on the [Workspaces](settings-capabilities.md) page, even if you already have workspaces. The Default Workspace can’t use EFS.
+    Create a new workspace for EFS on the [Workspaces](settings-users.md) page, even if you already have workspaces. The Default Workspace can’t use EFS.
 
     - **If you can select an Enterprise Frontier Safeguards card:** You can turn on EFS as you create the workspace. First, read the rest of this part. Then, select the card, your bucket under both storage settings, and your key if you use one. Create the workspace and go to [Check your setup](#check-your-setup).
     - **Otherwise, if your organization has a Legacy Zero Data Retention (ZDR) arrangement:** Don’t create the workspace. Check that your bucket passed **Test setup**. If it did, contact your Anthropic account team.
@@ -28842,7 +28842,7 @@ Send test requests to the workspace. Use the [new workspace’s ID](../Guides/bu
 
 Send nothing but test requests until 10 minutes after the first new object arrives under `safeguards-data/slab/` in your organization’s folder of the bucket. Keep your traffic on your existing workspaces until then. If another workspace already sends data to this bucket, new objects don’t show that this change took effect. In that case, ask your Anthropic account team before you send real traffic.
 
-On the [Workspaces](settings-capabilities.md) page, select the workspace and check that **Cases, transcripts** under **Data retention** shows your bucket. If it’s missing or shows anything else, contact your Anthropic account team before you send real traffic.
+On the [Workspaces](settings-users.md) page, select the workspace and check that **Cases, transcripts** under **Data retention** shows your bucket. If it’s missing or shows anything else, contact your Anthropic account team before you send real traffic.
 
 ## Next steps
 
@@ -28951,11 +28951,11 @@ If your organization has a Legacy Zero Data Retention (ZDR) arrangement, follow 
 
 1.  [Add your bucket](#add-cloud-resources), check that it passes **Test setup**, and then come back to this list.
 2.  Read [Turn on EFS for a workspace](#turn-on-efs-for-a-workspace).
-3.  Create the workspace on the [Workspaces](settings-capabilities.md) page. As you create it, select the **Enterprise Frontier Safeguards** card and your bucket under both storage settings. If you can’t select the card or your bucket, or the Claude Console doesn’t finish creating the workspace, contact your Anthropic account team.
+3.  Create the workspace on the [Workspaces](settings-users.md) page. As you create it, select the **Enterprise Frontier Safeguards** card and your bucket under both storage settings. If you can’t select the card or your bucket, or the Claude Console doesn’t finish creating the workspace, contact your Anthropic account team.
 4.  To use your own key, [create and register it](#add-cloud-resources), and attach it on the workspace’s [Data retention](playground.md) page.
 5.  Go to [Check your setup](#check-your-setup).
 
-Otherwise, before you start, create the workspace on the [Workspaces](settings-capabilities.md) page, and don’t select the **Enterprise Frontier Safeguards** card. That card needs your bucket, which you add after you create the workspace. Don’t send requests to the workspace until you [turn on EFS for it](#turn-on-efs-for-a-workspace).
+Otherwise, before you start, create the workspace on the [Workspaces](settings-users.md) page, and don’t select the **Enterprise Frontier Safeguards** card. That card needs your bucket, which you add after you create the workspace. Don’t send requests to the workspace until you [turn on EFS for it](#turn-on-efs-for-a-workspace).
 
 ## What getting access changes
 
@@ -29059,7 +29059,7 @@ To turn on Enterprise Frontier Safeguards for a workspace, go to the [Data reten
 
 Send test requests with no sensitive data to the workspace. New objects appear under `slab/` or `safeguards-data/slab/` in the bucket that you selected under **Sealed Safety Data storage**, once [your bucket selection takes effect](manage-claude-enterprise-frontier-safeguards-external-storage.md#how-long-changes-take). Wait 10 minutes after the first new object before you send real traffic. If another workspace already sends data to this bucket, new objects don’t show that this change took effect, so ask your Anthropic account team before you send real traffic.
 
-On the [Workspaces](settings-capabilities.md) page, select the workspace and check that **Cases, transcripts** under **Data retention** shows the bucket that you selected under **Safety Case and Transcript storage**. If it’s missing or shows another bucket, contact your Anthropic account team before you send real traffic. If it reads **Not copied to your storage**, select your bucket under **Safety Case and Transcript storage** on the workspace’s [Data retention](playground.md) page, and click **Save**.
+On the [Workspaces](settings-users.md) page, select the workspace and check that **Cases, transcripts** under **Data retention** shows the bucket that you selected under **Safety Case and Transcript storage**. If it’s missing or shows another bucket, contact your Anthropic account team before you send real traffic. If it reads **Not copied to your storage**, select your bucket under **Safety Case and Transcript storage** on the workspace’s [Data retention](playground.md) page, and click **Save**.
 
 ## Check who reaches your bucket and key
 
@@ -29266,7 +29266,7 @@ Decide who on your team reviews Safety Cases. To learn how Safety Cases reach yo
 
     If your organization has a Legacy Zero Data Retention (ZDR) arrangement, you will need to create a new workspace to use EFS. The Claude Console marks the **Enterprise Frontier Safeguards** card **Ineligible** for an existing workspace on **Legacy ZDR**. To use EFS, select the card as you create a new workspace. Keep your traffic on the old workspace until you finish [Check your setup](#check-your-setup).
 
-    To select the card as you create a workspace, first read the rest of this part. Then, create the workspace on the [Workspaces](settings-capabilities.md) page and select **Enterprise Frontier Safeguards**, your storage, and your key if you use one. Then, go to [Check your setup](#check-your-setup).
+    To select the card as you create a workspace, first read the rest of this part. Then, create the workspace on the [Workspaces](settings-users.md) page and select **Enterprise Frontier Safeguards**, your storage, and your key if you use one. Then, go to [Check your setup](#check-your-setup).
 
     If you can’t select your bucket as you create the workspace, check that it passed **Test setup**. If that doesn’t help, or the Claude Console doesn’t finish creating the workspace, contact your Anthropic account team.
 
@@ -30303,7 +30303,7 @@ A Claude Enterprise organization has its own IP allowlist, which only allows acc
 Users outside the list lose access to your organization in:
 
 - Claude in a browser, the desktop apps, and the mobile apps
-- [Claude Code](../../02-Claude-Code-CLI/code-home.md), when users sign in with their Claude account
+- [Claude Code](../../01-Getting-Started/overview.md), when users sign in with their Claude account
 - Claude in Chrome, the [Office add-ins](https://claude.com/docs/office-agents/overview), [Cowork](https://claude.com/docs/cowork/overview), and Remote Tools
 
 This includes connectors and artifacts in these apps, except artifacts that a user shared outside the organization. For Claude Science, see [Identity and access in the Claude Science admin controls](https://claude.com/docs/claude-science/admin-controls#identity-and-access).
@@ -37540,7 +37540,7 @@ For complete parameter details and response schemas, see the [Workspace Rate Lim
 
 
 
-To retrieve your organization’s workspace IDs, use the [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint, or find them under [Workspaces in the Claude Console](settings-capabilities.md). List Workspaces includes the default workspace only when you pass `include_default=true`.
+To retrieve your organization’s workspace IDs, use the [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint, or find them under [Workspaces in the Claude Console](settings-users.md). List Workspaces includes the default workspace only when you pass `include_default=true`.
 
 cURL
 
@@ -41189,29 +41189,41 @@ Path: 04-API-Reference/Other/manage-claude-user-profiles-attribute-requests.md
 
 
 
-Create a user profile for each end customer and send its ID on every request for them. A safety restriction or ban can then apply to that one end customer.
+Create a user profile for each end customer and send its ID on every request for them. A safety restriction or ban can then apply to that one user profile.
 
 Copy page
 
 
 
-User profiles tell Anthropic which of your end customers each API request is for. That way, a safety enforcement action, such as a restriction or a ban, can apply to one end customer instead of your whole organization. If you aren’t sure that you need user profiles, see [How user profiles work](manage-claude-user-profiles-how-user-profiles-work.md).
+User profiles let Anthropic tell each end customer’s API traffic apart from your own usage and from your other end customers’ traffic. That way, a safety enforcement action, such as a restriction or a ban, can apply to one user profile instead of your whole organization. You don’t need to give Anthropic identifying information about an end customer to create or use a user profile. If you aren’t sure that you need user profiles, see [How user profiles work](manage-claude-user-profiles-how-user-profiles-work.md).
 
-In the code that serves your end customers, you create a user profile for each one with `POST /v1/user_profiles`. You keep the opaque `uprof_` ID it returns and send it on every request you make for them.
+In the code that serves your end customers, you create a user profile for each one with `POST /v1/user_profiles`. You keep the opaque `uprof_` ID it returns and send it on every request you make for them. Then, you check that their requests carry it.
 
 If you use Claude through a cloud platform, that platform determines which organization holds your user profiles and how you send their IDs. Read [Use user profiles on a cloud platform](manage-claude-user-profiles-platforms.md) before you create your first user profile.
+
+Instead of writing the code yourself, you can use the `user-profiles` subcommand of the [Claude API skill](../Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md) bundled with Claude Code. It edits your code after you approve its plan and asks before it sends API requests to test the changes. Have an engineer review the new code. That code doesn’t send IDs until you turn on the setting that the subcommand names in its final report.
+
+When you have what [Before you begin](#before-you-begin) lists, run `claude update`. Then, run the subcommand in Claude Code in the repository that builds your requests:
+
+Let Claude Code add user profiles to your code
+
+/claude-api user-profiles
+
+claude.ai/codeWeb
+
+
 
 ## Before you begin
 
 You need the following:
 
-- **An organization for end-customer traffic:** Keep it separate from the one for your own usage. Separate workspaces in the same organization aren’t enough. Only the organization for end-customer traffic needs user profiles. To create another organization on the Claude API, see “How to create a new organization” in [Create and manage Workspaces in the Claude Console](https://support.claude.com/en/articles/9796807).
+- **An organization for end-customer traffic:** You create user profiles in the organization that serves your end customers. To find out whether your own usage needs an organization of its own, ask your account team or, if you don’t have one, [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 - **Credentials for that organization:** To create and manage user profiles, use a [workload identity federation](manage-claude-workload-identity-federation.md) or OAuth token with the `workspace:developer` scope, or a Developer API key. A workload identity federation token is a short-lived Anthropic token that you get in exchange for one from your own identity provider. The credential also needs [the developer role or higher](#which-role-a-credential-needs). A person needs it in the organization, because a workspace role isn’t enough. To send user profile IDs, any credential from that organization that can call the Messages API works. You don’t need an Admin API key.
 - **On a Microsoft Foundry deployment hosted on Anthropic, a linked organization:** The organization that holds your Foundry resource has to be linked to the one that holds your user profiles. Until then, your Foundry requests can’t carry those user profile IDs. See [If you use Microsoft Foundry](manage-claude-user-profiles-platforms.md#microsoft-foundry).
 
 ## Decide who gets a user profile
 
-Each end customer gets one user profile, so a company gets a single one rather than one for each person in it. Send its ID on every request you make for anyone at the company. To also tell Anthropic which person a request comes from, see [Identify one person within a company](#identify-individual-users-within-a-company).
+Each end customer gets one user profile, so a company gets a single one rather than one for each person in it. Send its ID on every request you make for anyone at the company. To let Anthropic also tell apart requests from different people at one company, see [Identify one person within a company](#identify-individual-users-within-a-company).
 
 The `access_type` you set depends on whether the end customer uses your product or buys API access from you, such as through your gateway:
 
@@ -41228,9 +41240,9 @@ Don’t create a user profile for a workspace. A user profile belongs to your wh
 
 Create one user profile for each end customer before the first request that you send with its ID. Onboarding is a common place to do it. Because `POST /v1/user_profiles` isn’t idempotent, every call creates a new user profile, even when `reference_id` (your own ID for the end customer) matches an existing one. Store the ID it returns and reuse it.
 
-If you already have end customers without user profiles, see the [guidance on registering an existing customer base](#register-existing-end-customers) later in this section.
+If you already have end customers without user profiles, see [Register an existing customer base](#register-existing-end-customers).
 
-### What to tell Anthropic about an end customer
+### Details that a user profile can hold
 
 Every field is optional, except that an end customer who buys API access from you needs `access_type` set to `passthrough`. Besides `access_type`, you can send `name`, `metadata`, and these fields in `external_user_details`: `entity_type`, `country`, `reference_id`, `onboarded_at`, `account_status`, `name_hash`, and `email_hash`. For each field’s type, format, and length limit, see the [Create a user profile](../Endpoints/user-profiles-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. reference.
 
@@ -41280,7 +41292,6 @@ Python
 client = anthropic.Anthropic()
 
 profile = client.user_profiles.create(
-    name="Acme Analytics, Inc.",
     access_type="passthrough",
     external_user_details={"reference_id": "cust-8f2a1c", "country": "US"},
 )
@@ -41294,7 +41305,7 @@ You get the new user profile back, abridged here:
 {
   "type": "user_profile",
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "name": "Acme Analytics, Inc.",
+  "name": null,
   "access_type": "passthrough",
   "external_user_details": {
     "reference_id": "cust-8f2a1c",
@@ -41323,15 +41334,17 @@ Store the `id` on your customer record and have your service instances read it f
 Anthropic sets the following fields itself, so leave them out of your request:
 
 - `programs`: The end customer’s status in each Anthropic program that the API reports, such as the Cyber Verification Program. Attribution doesn’t use this field. For what its values mean, see [a user profile’s program statuses](manage-claude-user-profiles-verification-portal.md#after-the-end-customer-links-the-profile).
-- `enforcement_status` and `enforcement_actions`: Restrictions or bans that Anthropic has open on the end customer. See [Check whether Anthropic has restricted or banned a user profile](manage-claude-user-profiles-manage-profiles.md#check-whether-anthropic-has-restricted-or-banned-a-profile).
+- `enforcement_status` and `enforcement_actions`: Restrictions or bans that Anthropic has open on the user profile. See [Check whether Anthropic has restricted or banned a user profile](manage-claude-user-profiles-manage-profiles.md#check-whether-anthropic-has-restricted-or-banned-a-profile).
 
 ### Register an existing customer base
 
-An organization can hold any number of user profiles, but creating them is rate limited. Before you register an existing customer base in bulk, contact your Anthropic account team.
+An organization can hold any number of user profiles, but creating them is rate limited. If you go over the limit, the API returns a `429` error with a `retry-after` header. Before you register an existing customer base in bulk, contact your Anthropic account team, who can raise the limit for it.
 
 ## Attribute each request
 
 Send the user profile’s `uprof_` ID, not your own ID for the end customer, in the `anthropic-user-profile-id` header on every request you make for them. The SDK and the [`ant` CLI](cli-sdks-libraries-cli-quickstart.md) add the header for you when you set `user_profile_id`.
+
+Take the ID from your own record of the signed-in end customer, never from a value their client sends. Otherwise, one end customer could send requests under another’s user profile. Set the ID in one shared place, such as your gateway or API client wrapper.
 
 cURL
 
@@ -41368,20 +41381,35 @@ message = client.messages.create(
 print(message)
 ```
 
-Send the header the same way on [token counting](../Guides/build-with-claude-token-counting.md), [Message Batches](../Guides/build-with-claude-batch-processing.md), and [OpenAI SDK compatibility](cli-sdks-libraries-libraries-openai-sdk.md) requests. A batch’s header applies to every request in it, so put only one end customer’s requests in [each batch](#if-you-send-a-batch).
+Send the header the same way on [token counting](../Guides/build-with-claude-token-counting.md), [Message Batches](../Guides/build-with-claude-batch-processing.md), and [OpenAI SDK compatibility](cli-sdks-libraries-libraries-openai-sdk.md) requests. On `/v1/chat/completions`, the API ignores `user_profile_id` in the request body, so use the header there too. A batch’s header applies to every request in it, so put only one end customer’s requests in [each batch](#if-you-send-a-batch).
 
-On Amazon Bedrock, the ID goes in the request body instead, and only on the [models that accept a user profile ID](manage-claude-user-profiles-platforms.md#amazon-bedrock-models). To find where the ID goes on each cloud platform, see [Use user profiles on a cloud platform](manage-claude-user-profiles-platforms.md).
+On Amazon Bedrock, the ID goes in the request body instead, and only on the [models that accept a user profile ID](manage-claude-user-profiles-platforms.md#amazon-bedrock-models). To find where the ID goes on each cloud platform, see [Use user profiles on a cloud platform](manage-claude-user-profiles-platforms.md). To send the ID from the Claude Agent SDK or Claude Code, see [If you use the Claude Agent SDK or Claude Code](#if-you-use-the-agent-sdk-or-claude-code). [Claude Managed Agents sessions ignore the ID](#if-you-use-claude-managed-agents).
 
 Here’s how the API handles the ID:
 
-- **No ID:** Anthropic counts the request as your own usage.
+- **No ID:** The request isn’t attributed to any end customer.
 - **A malformed or unrecognized ID:** The Claude API rejects the request with a `400`. See [If a request returns a `400`](#if-a-request-returns-a-400).
 
 To bill a user profile’s requests to that customer’s own Claude organization, see [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md).
 
 ### Identify one person within a company
 
-A company’s user profile identifies the company, not the person a request comes from. If a request comes from one person you can identify, also set [`metadata.user_id`](../Endpoints/messages-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. on the Messages request to an identifier for them. That field sits in the request’s own `metadata` object, not in the user profile’s `metadata` field. The identifier is optional.
+A company’s user profile stands for the company, not the person a request comes from. If a request comes from one person you can identify, also set [`metadata.user_id`](../Endpoints/messages-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. on the Messages request to an identifier for them. That field sits in the request’s own `metadata` object, not in the user profile’s `metadata` field. The identifier is optional.
+
+## Check that your end customers’ requests carry a user profile ID
+
+A successful response doesn’t prove that the user profile ID reached the API, because the response doesn’t repeat the ID. A code path you missed can leave the ID out, and a proxy or gateway can drop the header.
+
+On the Claude API and Claude Models on Google Cloud (Anthropic managed), you can measure what Anthropic received with a usage report. Call the [usage endpoint](manage-claude-usage-cost-analytics-api.md#usage-endpoint) with `group_by[]=user_profile_id`, `limit=1000`, no `time_bucket_width`, and a short, recent range, such as one day. The [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) is in beta, so check its page for the beta header and the credentials to send.
+
+The report has a row for each user profile with usage. One more row, whose `user_profile_id` is `null`, covers the usage that named no user profile. Page through the whole report, then compare that row’s `requests` with the total across all rows. Before you trust the result, see [If you measure with the usage report](#if-you-measure-with-the-usage-report).
+
+You can also check in these ways, which don’t need the usage report:
+
+- **Count in your own logs:** Log the ID with each request, and then count the end-customer requests that went out without it. Your logs show what you sent, though, not what arrived.
+- **Test each code path:** Send one request with a malformed ID, such as `not-a-profile`, and the same request with a real ID. If the first returns a `400` and the second succeeds, the API reads the ID on that path. If the first succeeds, it doesn’t.
+- **Spot-check one request:** On the Claude API, open a request on the [**Logs**](spending-rate-limits.md) page in the Claude Console. If it carried a user profile ID, it shows the ID as **User profile**. The page lists Messages API requests from the last 30 days, but not batch, Claude Code, Claude Agent SDK, or Claude Managed Agents requests.
+- **Ask for confirmation:** Ask your account team what share of your end-customer requests carry a user profile ID.
 
 ## Rules and special cases
 
@@ -41391,21 +41419,43 @@ These rules apply to a credential that creates or manages user profiles. If the 
 
 ### If a workspace has a user profile attached
 
-Once a workspace has a user profile attached, every inference request through it must carry that user profile’s ID. The API rejects a request with a different ID or none. You attach a user profile by setting `user_profile_id` in [Create Workspace](../Endpoints/organization-workspaces-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. or [Update Workspace](../Endpoints/organization-workspaces-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.. Only deleting the user profile clears the attachment.
+Once a workspace has a user profile attached, every inference request through it must carry that user profile’s ID. The API rejects a request with a different ID or none.
+
+To [delete the user profile](manage-claude-user-profiles-manage-profiles.md#delete-a-profile), you first have to archive the workspace, and archiving can’t be undone. See [If the user profile is attached to a workspace](manage-claude-user-profiles-manage-profiles.md#if-the-user-profile-is-attached-to-a-workspace).
+
+You attach a user profile by setting `user_profile_id` in [Create Workspace](../Endpoints/organization-workspaces-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. or [Update Workspace](../Endpoints/organization-workspaces-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return..
 
 ### If a request returns a `400`
 
 The Claude API and Claude Platform on AWS check the ID on every request. So do Claude Models on Google Cloud (Anthropic managed) and Microsoft Foundry deployments [hosted on Anthropic](../Guides/build-with-claude-claude-in-microsoft-foundry.md#hosting-options). If the check fails, they return a `400` error of type `invalid_request_error`. The check can fail in cases such as these:
 
 - The ID is malformed.
-- Outside Microsoft Foundry, the request comes from one organization, and another organization created the user profile. This can happen even if both organizations are yours, such as one on the Claude API and one on Claude Platform on AWS. To avoid that, create the user profile and send its ID from the same organization.
+- Outside Microsoft Foundry, the request comes from one organization, and another organization created the user profile. This can happen even if both organizations are yours, such as one on the Claude API and one on Claude Platform on AWS. Only the organization that created a user profile, and organizations it shares its user profiles with, can send its ID.
 - On a Microsoft Foundry deployment hosted on Anthropic, [the organization that holds your Foundry resource isn’t linked](manage-claude-user-profiles-platforms.md#microsoft-foundry) to the one that created the user profile.
 
-For Claude Models on Google Cloud (Google managed) and Amazon Bedrock, see [How each platform checks the ID](manage-claude-user-profiles-platforms.md#how-each-platform-checks-the-id).
+For Claude Models on Google Cloud (Google managed) and Amazon Bedrock, see [How each platform checks the ID](manage-claude-user-profiles-platforms.md#how-each-platform-checks-the-id). Your account team can set up one of your organizations to share its user profiles with another.
 
 ### If you send a batch
 
 Unless the workspace has a [user profile attached](#if-a-workspace-has-a-profile-attached), creating a message batch checks only the ID’s format. If a well-formed ID would fail the [rest of the check](#if-a-request-returns-a-400), the batch is still created. Each request in it then fails with an `errored` result that contains an `invalid_request_error`.
+
+### If a create call times out
+
+Because the SDK can retry a request that times out, one create call can leave you with two user profiles. Store and send only the ID the response returns. The other user profile is harmless, and you can delete it.
+
+### If you measure with the usage report
+
+- **Other usage in the `null` row:** This row also counts usage that isn’t a request, such as code execution container time. To separate it out, also group by `product` and ignore the rows whose `product` is `null`.
+- **Range:** A long range can time out, and it also counts traffic from before you started sending user profile IDs.
+- **Delay:** Data typically appears within 4 hours and can take up to 24 hours. See [Data freshness](manage-claude-usage-cost-analytics-api.md#data-freshness).
+
+### If you use Claude Managed Agents
+
+[Claude Managed Agents](managed-agents-overview.md) sessions ignore the user profile ID header, so their usage isn’t attributed to an end customer. If you use them to serve end customers, contact your account team.
+
+### If you use the Claude Agent SDK or Claude Code
+
+Add `anthropic-user-profile-id` as a [custom header](../../02-Claude-Code-CLI/env-vars.md) on the requests that the Claude Agent SDK or Claude Code makes. A custom header applies to the whole process, so run a separate process for each end customer. Use a credential from the organization that created the user profile, not a claude.ai login. On Amazon Bedrock, contact your account team instead.
 
 ---
 
@@ -41420,13 +41470,13 @@ Path: 04-API-Reference/Other/manage-claude-user-profiles-how-user-profiles-work.
 
 
 
-A user profile tells Anthropic which of your customers a request to Claude is for. Learn why that matters and when you need one.
+User profiles let Anthropic tell your customers’ traffic apart from yours and from each other, with no identifying information required. Learn when you need them.
 
 Copy page
 
 
 
-A user profile tells Anthropic which of your customers a request to Claude is for, whether that’s a person or a company. It matters when your customers (“end customers”) use Claude through your product or platform, because their requests arrive under your organization. With a user profile for each end customer, a safety restriction or ban can apply to that one end customer instead of your whole organization.
+A user profile lets Anthropic tell one customer’s requests apart from yours and other customers’, whether that customer is a person or a company. It matters when your customers (“end customers”) use Claude through your product or platform, because their requests arrive under your organization. With a user profile for each end customer, a safety restriction or ban can apply to one user profile instead of your whole organization. Creating and using a user profile doesn’t require identifying information about the end customer.
 
 ## How it works
 
@@ -41444,21 +41494,10 @@ A user profile contains only what you send about the end customer, plus any [pro
 
 Anthropic processes user profiles in accordance with the [Privacy Policy](https://www.anthropic.com/legal/privacy). The [feature eligibility tables](manage-claude-api-and-data-retention.md#feature-eligibility) cover how long Anthropic keeps user profile data.
 
-How much you send is up to you. For example, this [`POST /v1/user_profiles`](../Endpoints/user-profiles-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. request sends only the end customer’s name:
+How much you send is up to you, because every field is optional. A [`POST /v1/user_profiles`](../Endpoints/user-profiles-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. request can even send an empty JSON object, `{}`. Without an `access_type`, the request makes an [`application` user profile](manage-claude-user-profiles-attribute-requests.md#decide-who-gets-a-profile), the type for end customers who use your product. A fuller request adds other details:
 
 ```python
 {
-  "name": "Ana García"
-}
-```
-
-
-
-Every field is optional, so you can send an empty JSON object, `{}`, instead. Without an `access_type`, the request makes an [`application` user profile](manage-claude-user-profiles-attribute-requests.md#decide-who-gets-a-profile) for an end customer who uses your product. A fuller request adds other details:
-
-```python
-{
-  "name": "Ana García",
   "external_user_details": {
     "entity_type": "individual",
     "country": "ES",
@@ -41475,11 +41514,25 @@ Every field is optional, so you can send an empty JSON object, `{}`, instead. Wi
 
 
 
-Each of these returns the user profile with its `uprof_` ID, as in the [example response](manage-claude-user-profiles-attribute-requests.md#send-the-create-request). For the rules on these fields, see [What to tell Anthropic about an end customer](manage-claude-user-profiles-attribute-requests.md#what-to-tell-anthropic-about-an-end-customer).
+Either request returns the user profile with its `uprof_` ID, as in the [example response](manage-claude-user-profiles-attribute-requests.md#send-the-create-request). For the rules on these fields, see [Details that a user profile can hold](manage-claude-user-profiles-attribute-requests.md#what-to-tell-anthropic-about-an-end-customer).
 
 ## When to use it
 
-Use user profiles if you operate a platform, operate a gateway, or resell API access. The requests you send for your end customers arrive under your organization. Your own usage doesn’t need a user profile.
+User profiles are for you if you offer Claude in a product or service to people outside your company. That goes for gateways, routers, and resellers too.
+
+Whether you need user profiles depends on who the requests are for:
+
+| Requests | User profiles |
+|----|----|
+| For end customers who use an Anthropic program, such as the Cyber Verification Program, through your platform | Required |
+| For your other end customers | Required if Anthropic has told you that your platform must use user profiles |
+| For your own usage | Not needed |
+
+An end customer’s approval for an Anthropic program, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842), belongs to them, not to your platform. For how it might apply through your platform, see [Send an end customer a link to the Verification Portal](manage-claude-user-profiles-verification-portal.md).
+
+If Anthropic hasn’t told you that your platform needs user profiles, or you aren’t sure about part of your product, ask your account team. If you don’t have one, ask [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
+
+End users are the people outside your company who use your product or service. If your end users cannot prompt the model, ask your account team before you create any user profiles.
 
 ---
 
@@ -41494,13 +41547,13 @@ Path: 04-API-Reference/Other/manage-claude-user-profiles-manage-profiles.md
 
 
 
-Check whether Anthropic has restricted or banned one of your end customers, update a user profile when the end customer’s details change, and delete a user profile.
+Check whether Anthropic has restricted or banned a user profile, update a user profile when an end customer’s details change, and delete a user profile.
 
 Copy page
 
 
 
-After you [create a user profile for each end customer](manage-claude-user-profiles-attribute-requests.md#create-a-profile-for-each-end-customer), you can check whether Anthropic has restricted or banned any of them. You can also update a user profile when an end customer’s details change. You can delete the user profile when they leave or ask you to erase their data.
+After you [create a user profile for each end customer](manage-claude-user-profiles-attribute-requests.md#create-a-profile-for-each-end-customer), you can check whether Anthropic has restricted or banned any of those user profiles. You can also update a user profile when an end customer’s details change. You can delete the user profile when they leave or ask you to erase their data.
 
 ## Before you begin
 
@@ -41511,7 +41564,7 @@ You need two things:
 
 ## Check whether Anthropic has restricted or banned a user profile
 
-Anthropic can restrict or ban one of your end customers. An enforcement action (“action”) is a restriction or a ban on that end customer’s user profile. While an action is open, Anthropic refuses some or all inference requests that carry the user profile’s ID. Your other end customers’ requests aren’t affected.
+Anthropic can restrict or ban one of your user profiles. An enforcement action (“action”) is a restriction or a ban on a user profile. While an action is open, Anthropic refuses some or all inference requests that carry the user profile’s ID. Your other end customers’ requests aren’t affected.
 
 - **A restriction** limits how Anthropic serves the end customer until it ends, and some of their requests might still succeed.
 - **A ban** means that Anthropic has stopped serving the end customer where the ban applies and doesn’t plan to serve them there again. It has no end date, and they can’t clear it.
@@ -41525,15 +41578,13 @@ There are two ways to check:
 
 A list response might hold no user profiles or fewer than `limit` before the list ends, so keep requesting pages until `next_page` is `null`.
 
-To find out when an action opens or ends, list your user profiles at regular intervals. Compare `enforcement_status` and `enforcement_actions` with what you saw last time. If a user profile drops out of the list, it either has no open action or was deleted. Don’t rely on `updated_at` to spot a change, because changes to these fields don’t reliably update it.
+To find out when an action opens or ends, list your user profiles at regular intervals. Compare `enforcement_status` and `enforcement_actions` with what you saw last time. If a user profile drops out of the list, it either shows no open action or was deleted.
 
 Anthropic doesn’t send webhook events for these changes.
 
 ### Read the enforcement fields
 
-Each user profile in a create, retrieve, update, or list response carries two fields, `enforcement_status` and `enforcement_actions`. If a response has neither, see [If the enforcement fields are missing](#if-the-enforcement-fields-are-missing). On Claude Platform on AWS, the fields don’t report actions (see [If you use Claude Platform on AWS](#if-you-use-claude-platform-on-aws)).
-
-Anthropic sets both fields, so if a create or update request includes either one, the API returns a `400`.
+Each user profile in a create, retrieve, update, or list response carries two fields, `enforcement_status` and `enforcement_actions`.
 
 The following example shows these two fields on a retrieved user profile and leaves out most of its other fields:
 
@@ -41559,13 +41610,11 @@ The following example shows these two fields on a retrieved user profile and lea
 
 `enforcement_status` summarizes the open actions in one value:
 
-- `unrestricted`: No action is open.
-- `restricted`: At least one action is open and none of them is a ban.
+- `unrestricted`: The user profile shows no open action.
+- `restricted`: At least one action is open and none of them is a ban. If a restriction has an end date, you don’t need to stop serving the end customer. Such a restriction might cover only some models.
 - `banned`: A ban is open.
 
-`enforcement_status` is separate from `external_user_details.account_status`, which records your own decision about the account.
-
-`enforcement_actions` lists the open actions and is empty when there are none. An action drops off the list once it ends, so if you need a history, store the actions you read. Each action has these fields:
+`enforcement_actions` lists the open actions and is empty when there are none. Each action has these fields:
 
 - `type`: `restriction` or `ban`.
 - `id`: The action’s ID, which starts with `enac_`.
@@ -41574,7 +41623,11 @@ The following example shows these two fields on a retrieved user profile and lea
 - `opened_at`: When Anthropic opened the action.
 - `expires_at`: When the action ends by itself. It’s `null` when the action has no end date.
 
-Anthropic can add values to these fields, so make sure your code can handle [a value it doesn’t recognize](#if-a-field-has-a-value-that-you-dont-recognize).
+Anthropic can add values to these fields, so make sure your code can handle [a value it doesn’t recognize](#if-a-field-has-a-value-that-you-dont-recognize). An action drops off the `enforcement_actions` list once it ends, so if you need a history, store the actions you read.
+
+Even when `enforcement_status` is `unrestricted`, Anthropic can refuse a request that carries the user profile’s ID for a reason that the enforcement fields don’t show. If you ask Anthropic about a refused request, include its [request ID](../Endpoints/errors.md#request-id) and the user profile’s ID.
+
+On Claude Platform on AWS, the enforcement fields don’t always report actions (see [If you use Claude Platform on AWS](#if-you-use-claude-platform-on-aws)). If a response has neither `enforcement_status` nor `enforcement_actions`, see [If the enforcement fields are missing](#if-the-enforcement-fields-are-missing).
 
 ## Update a user profile
 
@@ -41583,8 +41636,6 @@ Update a user profile when the end customer’s details or account status change
 - `name` and [`access_type`](manage-claude-user-profiles-attribute-requests.md#decide-who-gets-a-profile) replace the stored value.
 - Each field you send in [`external_user_details`](manage-claude-user-profiles-attribute-requests.md#what-to-tell-anthropic-about-an-end-customer) replaces the stored value. You can’t clear a value, because the API rejects `null` with a `400`.
 - `metadata` merges key by key. A key you send overwrites its stored value, an empty string deletes the key, and any key you leave out stays as it is.
-
-The cURL samples on this page send an access token, such as a [workload identity federation](manage-claude-workload-identity-federation.md#authenticate-from-your-workload) token, from `ANTHROPIC_AUTH_TOKEN`. Because that variable takes precedence over federation environment variables and federation profiles, set it only in the shell where you run the samples.
 
 The following example marks the account as suspended and deletes a `trial_cohort` metadata key:
 
@@ -41622,16 +41673,20 @@ profile = client.user_profiles.update(
 print(profile)
 ```
 
+`enforcement_status` is separate from `external_user_details.account_status`, which records your own decision about the account. Anthropic sets `enforcement_status` and `enforcement_actions`, so if a create or update request includes either of these fields, the API returns a `400`.
+
 ## Delete a user profile
 
 [`DELETE /v1/user_profiles/{id}`](../Endpoints/user-profiles-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. deletes a user profile and the details you supplied for it, including `name`, `external_user_details`, and `metadata`. It doesn’t remove the trust and safety records that Anthropic keeps about that user profile ID. You can delete user profiles on the Claude API and Claude Platform on AWS.
 
+A delete doesn’t remove your workspaces or the data stored in them, such as files and message batch results.
+
 Delete a user profile when an end customer closes their account or asks you to erase their data:
 
-- **The customer leaves:** Stop sending the user profile’s ID on their requests, and then delete the user profile.
-- **The customer stays with you after an erasure request:** Create a new user profile, switch their requests to its ID, and then delete the old user profile.
+- **The end customer leaves:** Stop sending the user profile’s ID on their requests, and then delete the user profile.
+- **The end customer stays with you after an erasure request:** Create a new user profile, switch their requests to its ID, and then delete the old user profile.
 
-If the customer stays and a workspace has the old user profile attached, that workspace rejects requests that carry the new ID. Before you switch, see [If a workspace has a user profile attached](manage-claude-user-profiles-attribute-requests.md#if-a-workspace-has-a-profile-attached).
+If the user profile is attached to a workspace, the API refuses the delete with a `400` until you archive that workspace. Archiving a workspace can’t be undone. It stops all requests through that workspace, and you can no longer reach its files or batch results. Before you switch IDs or delete, see [If the user profile is attached to a workspace](#if-the-user-profile-is-attached-to-a-workspace).
 
 
 
@@ -41671,9 +41726,22 @@ print(deleted.id)
 
 The response repeats the ID with `"type": "user_profile_deleted"`. If a delete returns a server error, retry it. If the retry returns a `404`, the first delete went through.
 
-After a delete, the user profile endpoints return a `404` for that ID. For up to about 10 minutes, inference requests that carry the deleted ID can still succeed. After that, the [platforms that check the ID on every request](manage-claude-user-profiles-attribute-requests.md#if-a-request-returns-a-400) reject them with a `400`. Claude Models on Google Cloud (Google managed) doesn’t look user profiles up, so it still accepts the ID. The same is true of Amazon Bedrock on the [models that accept a user profile ID](manage-claude-user-profiles-platforms.md#amazon-bedrock-models).
+After a delete, the user profile endpoints return a `404` for that ID. For up to about 10 minutes, inference requests that carry the deleted ID can still succeed. After that, the [platforms that check the ID on every request](manage-claude-user-profiles-attribute-requests.md#if-a-request-returns-a-400) reject them with a `400`. On every platform, stop sending the deleted ID.
 
 ## Rules and special cases
+
+### If the user profile is attached to a workspace
+
+Archive every workspace that has the user profile attached, and then delete the user profile. The following steps use the [Admin API](manage-claude-admin-api.md), which needs admin access. You can also archive a workspace in the Claude Console.
+
+If the end customer stays with you, first set up a new workspace for their new user profile and move their requests to it. You can’t change a workspace’s [attached user profile](manage-claude-user-profiles-attribute-requests.md#if-a-workspace-has-a-profile-attached), and files and other data don’t move between workspaces. Then, follow these steps for the old user profile.
+
+1.  [List your workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., read every page, and look for the user profile’s ID in `user_profile_id`. On Claude Platform on AWS, list the workspaces in each AWS account and region that you use.
+2.  Take what you still need out of each workspace, and delete anything that you have to erase. Archiving doesn’t delete a workspace’s files or message batch results, and afterward you can’t download or delete them.
+3.  You can’t undo this step, and it stops all requests through the workspace. [Archive each workspace](manage-claude-workspaces.md#archive-a-workspace).
+4.  Delete the user profile. Send the request through a workspace that isn’t archived. If the API returns a `400`, follow its message, which can give a time to wait before you retry.
+
+After the delete, each archived workspace still shows the deleted ID in its `user_profile_id` field, and you can’t clear it.
 
 ### If a field has a value that you don’t recognize
 
@@ -41686,15 +41754,19 @@ Treat a value you don’t recognize as follows:
 | `enforcement_actions[].reason` | `unspecified`      |
 | `enforcement_actions[].action` | `null`             |
 
+### If you check `updated_at` for changes
+
+Don’t rely on `updated_at` to spot a change, because changes to `enforcement_status` and `enforcement_actions` don’t reliably update it. For what to compare instead, see [Find user profiles that have an open action](#find-profiles-that-have-an-open-action).
+
 ### If the enforcement fields are missing
 
-If a response has neither `enforcement_status` nor `enforcement_actions`, check the request’s `anthropic-beta` header. The `user-profiles-2026-09-04` beta and any earlier user profiles beta leave both fields out and make the `enforcement_status[]` list filter return a `400`. Remove that beta, but keep any others.
+If a response has neither `enforcement_status` nor `enforcement_actions`, check the request’s `anthropic-beta` header. The `user-profiles-2026-09-04` beta and any earlier user profiles beta leave both fields out and make the `enforcement_status[]` list filter return a `400`. Remove that beta, but keep any other betas.
 
-With the SDK or the CLI, call `client.user_profiles` instead of `client.beta.user_profiles`, because the beta namespace sends the `user-profiles-2026-08-18` beta.
+With the SDK or the CLI, call `client.user_profiles` instead of `client.beta.user_profiles`. Some releases of the beta namespace add a user profiles beta to the header on their own.
 
 ### If you use Claude Platform on AWS
 
-On [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), the enforcement fields don’t report actions: `enforcement_status` is always `unrestricted`, and `enforcement_actions` is always empty. Anthropic also doesn’t refuse requests there because of an open action.
+On [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), don’t rely on the enforcement fields to report actions. A user profile there can show an open action, or it can show `unrestricted` and an empty `enforcement_actions` while one is open.
 
 ---
 
@@ -41717,16 +41789,22 @@ Where to create user profiles, what to link first, and how to send a user profil
 
 If you use Claude through a cloud platform, setting up user profiles depends on that platform. The platform determines which organization holds your user profiles, what you link to that organization first, and where each request carries a user profile’s ID. For what user profiles do and whether you need them, see [How user profiles work](manage-claude-user-profiles-how-user-profiles-work.md). For who gets a user profile and how to create one, see [Create user profiles and attribute requests](manage-claude-user-profiles-attribute-requests.md).
 
+To have Claude Code add user profiles to your code, see the `/claude-api user-profiles` subcommand in [Create user profiles and attribute requests](manage-claude-user-profiles-attribute-requests.md). The code it writes puts each user profile ID where this page says, but the subcommand doesn’t link accounts, projects, or organizations for you.
+
 ## Which organization holds your user profiles
 
 On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, you create user profiles in an Anthropic organization on another platform. This is usually the Claude API. That organization’s credentials are only for managing user profiles, and your requests to Claude still use your cloud platform’s credentials. Each platform’s section says which organizations work.
 
+On these three platforms, if you also serve end customers on the Claude API, create every user profile in the organization that serves them there. Don’t create user profiles in a new organization for each platform. If you have a separate organization for your own usage, don’t create them there either. Each end customer then has one user profile and one ID across the Claude API and these platforms.
+
 On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, either [access type](manage-claude-user-profiles-attribute-requests.md#decide-who-gets-a-profile) works: `application` or `passthrough`.
+
+Pick the organization carefully before you link anything to it, because you can’t unlink an account or project yourself. For the limits on links, see [If you need to move or add a link](#if-you-need-to-move-or-add-a-link).
 
 ## If you use Amazon Bedrock
 
-- **Where you create user profiles:** In an organization on the Claude API. An organization on Claude Platform on AWS works too, but its user profiles [don’t report restrictions or bans](#claude-platform-on-aws).
-- **What you link first:** Each AWS account that sends requests with user profile IDs to Amazon Bedrock. Link each one to the organization that creates your user profiles. For the steps, see [Link an AWS account or Google Cloud project](manage-claude-user-profiles-verification-portal.md#link-an-aws-account-or-google-cloud-project). You don’t need to link an account you use only for your own usage.
+- **Where you create user profiles:** In an organization on the Claude API, unless you [create them on Claude Platform on AWS instead](#if-you-create-profiles-on-claude-platform-on-aws).
+- **What you link first:** Each AWS account that sends requests with user profile IDs to Amazon Bedrock. Link each one to the organization that creates your user profiles before you send user profile IDs from it. For the steps, see [Link an AWS account or Google Cloud project](manage-claude-user-profiles-verification-portal.md#link-an-aws-account-or-google-cloud-project). Then, tell your account team which accounts you linked. You don’t need to link an account you use only for your own usage.
 - **Where the ID goes:** In the `user_profile_id` field at the top level of the request body, not in the `anthropic-user-profile-id` header. Send it only on the [requests that can carry a user profile ID](#amazon-bedrock-models). See [How each platform checks the ID](#how-each-platform-checks-the-id).
 
 ### Requests that can carry a user profile ID
@@ -41737,13 +41815,15 @@ User profiles work on [Claude in Amazon Bedrock (`bedrock-mantle`)](../Guides/bu
 - Claude Sonnet 4.6
 - Claude Haiku 4.5
 
-Leave the ID out of requests for any other model, because a request that carries it can fail with a `400`. Leave it out of Amazon Bedrock batch inference jobs as well.
+Leave the ID out of requests for any other model, because a request that carries it can fail with a `400`. If an SDK client sets the ID on every request it sends, send requests for other models through a second client that doesn’t. Leave it out of Amazon Bedrock batch inference jobs as well.
 
 Requests without the ID aren’t attributed to an end customer.
 
 User profiles are not available with the `Converse` API. Use `InvokeModel` or the `bedrock-mantle` endpoint instead.
 
 ### Send the ID in the request body
+
+Amazon Bedrock doesn’t read the `anthropic-user-profile-id` header, so a request that carries the ID only in the header isn’t attributed. Don’t rely on an error to catch this.
 
 Here’s where the ID goes in a `bedrock-mantle` body. For a `bedrock-runtime` body, see the last two items in the following list.
 
@@ -41760,7 +41840,7 @@ Here’s where the ID goes in a `bedrock-mantle` body. For a `bedrock-runtime` b
 
 How the ID gets into the body depends on how you call Amazon Bedrock:
 
-- **The standard SDK client:** Don’t send a user profile ID to Amazon Bedrock through the client you use for the Claude API. That client puts the ID in the header, whatever base URL you give it.
+- **The SDK client for the Claude API:** Don’t send a user profile ID to Amazon Bedrock through this client. It puts the ID in the header, whatever base URL you give it.
 - **The SDK client for `bedrock-mantle`:** Use the latest version of [the `bedrock-mantle` client](../Guides/build-with-claude-claude-in-amazon-bedrock.md#install-an-sdk), which you create with `AnthropicBedrockMantle`. Pass the ID in the SDK’s [user profile argument](manage-claude-user-profiles-attribute-requests.md#attribute-each-request), and the client puts it in the body.
 - **The SDK client for `bedrock-runtime`:** If you call `InvokeModel` through `AnthropicBedrock`, the [latest version of the SDK](cli-sdks-libraries-overview.md#latest-versions) puts the [user profile argument](manage-claude-user-profiles-attribute-requests.md#attribute-each-request) in the request body for you. An earlier version doesn’t, so unless you add the ID yourself, the request isn’t attributed. In TypeScript and C#, the version that counts is the Bedrock package’s, `@anthropic-ai/bedrock-sdk` or `Anthropic.Bedrock`. For models numbered 4.6 or lower, or to add the ID with an earlier version, see [If you use an earlier SDK on `bedrock-runtime`](#if-you-use-an-earlier-sdk-on-bedrock-runtime).
 - **`InvokeModel` called directly:** Put the model ID in the request’s URL (`modelId` in an AWS SDK) rather than the body. The body also needs an `anthropic_version` field, such as `"anthropic_version": "bedrock-2023-05-31"`.
@@ -41772,7 +41852,7 @@ If you start from an example in [Making requests](../Guides/build-with-claude-cl
 - **Where you create user profiles:** In your organization on [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), using that platform’s base URL and authentication. The calling principal needs the [user profile IAM actions](../Endpoints/claude-platform-on-aws-iam-actions.md#user-profiles).
 - **What you link first:** Nothing, if you create the user profiles in this organization. If another organization created them, see [If a request returns a `400`](manage-claude-user-profiles-attribute-requests.md#if-a-request-returns-a-400).
 - **Where the ID goes:** In the `anthropic-user-profile-id` header, which the SDK’s [user profile argument](manage-claude-user-profiles-attribute-requests.md#attribute-each-request) sets.
-- **Restrictions and bans:** Not reported. For what the enforcement fields show instead, see [Manage user profiles on Claude Platform on AWS](manage-claude-user-profiles-manage-profiles.md#if-you-use-claude-platform-on-aws).
+- **Restrictions and bans:** The enforcement fields don’t always report them. For what these fields show, see [Manage user profiles on Claude Platform on AWS](manage-claude-user-profiles-manage-profiles.md#if-you-use-claude-platform-on-aws).
 
 ## If you use Claude Models on Google Cloud (Anthropic managed)
 
@@ -41782,21 +41862,27 @@ If you start from an example in [Making requests](../Guides/build-with-claude-cl
 
 ## If you use Claude Models on Google Cloud (Google managed)
 
-- **Where you create user profiles:** In an organization on the Claude API. An organization on Claude Platform on AWS works too, but its user profiles [don’t report restrictions or bans](#claude-platform-on-aws).
-- **What you link first:** Each Google Cloud project that sends requests with user profile IDs to [Claude Models on Google Cloud (Google managed)](../Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md). Link each one to the organization that creates your user profiles. For the steps, see [Link an AWS account or Google Cloud project](manage-claude-user-profiles-verification-portal.md#link-an-aws-account-or-google-cloud-project). You don’t need to link a project you use only for your own usage.
+- **Where you create user profiles:** In an organization on the Claude API, unless you [create them on Claude Platform on AWS instead](#if-you-create-profiles-on-claude-platform-on-aws).
+- **What you link first:** Each Google Cloud project that sends requests with user profile IDs to [Claude Models on Google Cloud (Google managed)](../Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md). Link each one to the organization that creates your user profiles before you send user profile IDs from it. For the steps, see [Link an AWS account or Google Cloud project](manage-claude-user-profiles-verification-portal.md#link-an-aws-account-or-google-cloud-project). Then, tell your account team which projects you linked. You don’t need to link a project you use only for your own usage.
 - **Where the ID goes:** In the `anthropic-user-profile-id` header, not in the request body. See [How each platform checks the ID](#how-each-platform-checks-the-id).
 
 With an SDK, use the latest version of [the SDK client for Claude Models on Google Cloud (Google managed)](../Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md#install-an-sdk-for-accessing-vertex-ai), which you create with `AnthropicVertex`. Pass the ID in its [user profile argument](manage-claude-user-profiles-attribute-requests.md#attribute-each-request), and the client sends the header.
 
+A new user profile can take a minute or more to reach Claude Models on Google Cloud (Google managed), so create it when the end customer signs up rather than right before their first request.
+
 ## If you use Microsoft Foundry
 
-The following details are for deployments of [Claude in Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md) [hosted on Anthropic](../Guides/build-with-claude-claude-in-microsoft-foundry.md#hosting-options).
+The following details are for deployments of [Claude in Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md) [hosted on Anthropic](../Guides/build-with-claude-claude-in-microsoft-foundry.md#hosting-options). If your deployment is hosted on Azure, contact your account team before you send user profile IDs.
 
 - **Where you create user profiles:** In an organization on the Claude API. The `/v1/user_profiles` endpoints are not available on Microsoft Foundry.
-- **What you link first:** The organization that holds your Foundry resource. It has to be linked to the organization that creates your user profiles. To request the link, contact your account team.
+- **What you link first:** The organization that holds your Foundry resource. It has to be linked to the organization that creates your user profiles. To request the link, contact your account team. Give them the ID of the organization that creates your user profiles and the Azure tenant ID of your Foundry resource. Then, wait for them to confirm the link.
 - **Where the ID goes:** In the `anthropic-user-profile-id` header once the link exists. Until then, a request that carries the ID of a user profile from your Claude API organization returns a `400`.
 
 ## Rules and special cases
+
+### If you create user profiles on Claude Platform on AWS for another platform
+
+On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, you can create your user profiles in an organization on Claude Platform on AWS instead of an organization on the Claude API. However, user profiles on Claude Platform on AWS [don’t always report restrictions or bans](#claude-platform-on-aws).
 
 ### If you use an earlier SDK on `bedrock-runtime`
 
@@ -41804,11 +41890,15 @@ On the API version that the latest SDK sends, `InvokeModel` requests can fail wi
 
 With an earlier version, add `user_profile_id` to the body of requests for [models that accept it](#amazon-bedrock-models), using `extra_body`. Leave the rest of the body as it is, because the SDK builds the URL from the body’s `model` and, if you stream, `stream: true`. In the TypeScript and C# SDKs, that option replaces the whole body, so include every field of the request along with `user_profile_id`.
 
+### If you need to move or add a link
+
+Linking happens in Anthropic’s [Verification Portal](manage-claude-user-profiles-verification-portal.md#link-an-aws-account-or-google-cloud-project), which refuses an account or project that’s already linked to another organization and limits how many you can link. To move one or link more, contact your account team.
+
 ### How each platform checks the ID
 
 Some platforms check the ID on every request. For which ones, and what they return, see [If a request returns a `400`](manage-claude-user-profiles-attribute-requests.md#if-a-request-returns-a-400).
 
-Claude Models on Google Cloud (Google managed) rejects a malformed ID with a `400`. So does Amazon Bedrock on the [requests that can carry a user profile ID](#amazon-bedrock-models). Both accept any well-formed ID. On these two platforms, a successful response doesn’t confirm that the ID matches one of your user profiles.
+Claude Models on Google Cloud (Google managed) rejects a malformed ID with a `400`. So does Amazon Bedrock on the [requests that can carry a user profile ID](#amazon-bedrock-models). On these two platforms, a successful response doesn’t confirm that the ID matches one of your user profiles. Send only the IDs of user profiles you created, and send them only from accounts and projects you linked.
 
 ---
 
@@ -45426,7 +45516,7 @@ Key characteristics:
 
 ### Claude Code workspace
 
-When a member of your organization first signs in to [Claude Code](../../02-Claude-Code-CLI/code-home.md) with their Claude Console account, Anthropic automatically creates a **Claude Code** workspace in the organization and adds that member to it. Every subsequent member who signs in to Claude Code is added the same way.
+When a member of your organization first signs in to [Claude Code](../../01-Getting-Started/overview.md) with their Claude Console account, Anthropic automatically creates a **Claude Code** workspace in the organization and adds that member to it. Every subsequent member who signs in to Claude Code is added the same way.
 
 The Claude Code workspace keeps Claude Code traffic separate from your other API workloads:
 
@@ -45454,7 +45544,7 @@ Members can have different roles in each workspace, allowing fine-grained access
 The following limits apply only to the Claude Console’s interface, not to the API. In the Console, a Workspace Limited Developer cannot:
 
 - Open or start sessions, open memory stores, or manage deployments for [Claude Managed Agents](managed-agents-overview.md)
-- Download or delete files on the [Files](settings-capabilities.md) page
+- Download or delete files on the [Files](settings-users.md) page
 
 These limits help keep members from seeing session content by accident. They aren’t a security control. With an API key or [`ant auth login`](cli-sdks-libraries-cli-authentication.md#interactive-login), a Workspace Limited Developer has the same access as a Workspace Developer. In the Admin API, the Workspace Limited Developer role is `workspace_restricted_developer`.
 
@@ -45493,7 +45583,7 @@ Only organization admins can create workspaces. Organization users and developer
 
 ### Using the Console
 
-Create and manage workspaces on the [Workspaces](settings-capabilities.md) page in the Claude Console.
+Create and manage workspaces on the [Workspaces](settings-users.md) page in the Claude Console.
 
 #### Create a workspace
 
@@ -45501,7 +45591,7 @@ Create and manage workspaces on the [Workspaces](settings-capabilities.md) page 
 
     ### Open workspace settings
 
-    In the Claude Console, go to the [Workspaces](settings-capabilities.md) page (`platform.claude.com/settings/workspaces`).
+    In the Claude Console, go to the [Workspaces](settings-users.md) page (`platform.claude.com/settings/workspaces`).
 
 2.  2
 
@@ -45523,7 +45613,7 @@ Create and manage workspaces on the [Workspaces](settings-capabilities.md) page 
 
 
 
-To switch between workspaces in the Console, open a page that belongs to a workspace, such as [Files](settings-capabilities.md) (`platform.claude.com/files`), and use the workspace picker in the sidebar.
+To switch between workspaces in the Console, open a page that belongs to a workspace, such as [Files](settings-users.md) (`platform.claude.com/files`), and use the workspace picker in the sidebar.
 
 #### Edit workspace details
 
@@ -45539,14 +45629,14 @@ The default workspace cannot be renamed, archived, or deleted.
 
 #### Add members to a workspace
 
-1.  In the Claude Console, go to the [Members](settings-capabilities.md) page (`platform.claude.com/settings/members`).
+1.  In the Claude Console, go to the [Members](settings-users.md) page (`platform.claude.com/settings/members`).
 2.  Click **Add to workspace**.
 3.  Select the workspace, the organization member to add, and their [workspace role](#workspace-roles-and-permissions).
 4.  Click **Add to workspace** to confirm.
 
 #### Remove members from a workspace
 
-1.  On the [Members](settings-capabilities.md) page in the Claude Console, select the workspace from the **Workspace** dropdown menu. If it shows **All**, **Remove member** removes the member from your organization instead.
+1.  On the [Members](settings-users.md) page in the Claude Console, select the workspace from the **Workspace** dropdown menu. If it shows **All**, **Remove member** removes the member from your organization instead.
 2.  At the end of the member’s row, open the **More actions** menu (three dots) and select **Remove member**.
 3.  Click **Remove** to confirm.
 
@@ -45823,7 +45913,7 @@ Some resources are managed differently:
 
 To find a workspace’s ID, use either of these:
 
-- The **ID** column on the [Workspaces](settings-capabilities.md) page in the Claude Console. The page lists the default workspace too.
+- The **ID** column on the [Workspaces](settings-users.md) page in the Claude Console. The page lists the default workspace too.
 - [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. in the Admin API. It includes the default workspace only when you pass `include_default=true`.
 
 ## Identify the workspace behind an API response
@@ -45893,7 +45983,7 @@ With the workspace ID from a response, you can:
 - Match it against the `workspace_id` field in [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) rows, which carry this same ID for the default workspace
 - Match it against the `scope` field of Developer API keys in the [Admin API](manage-claude-admin-api.md), which carries the ID of the workspace that a key is scoped to, including the default workspace
 - Pass it to [Get Workspace](../Endpoints/organization-workspaces-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. with an [Admin API key](manage-claude-admin-api-keys.md) to check whether it’s your default workspace, which comes back with `"name": "Default"`
-- Find the request’s resources, such as sessions, files, message batches, and skills: look up the workspace’s name on the [Workspaces](settings-capabilities.md) page in the Claude Console, then select it in the workspace picker on a page such as [Files](settings-capabilities.md)
+- Find the request’s resources, such as sessions, files, message batches, and skills: look up the workspace’s name on the [Workspaces](settings-users.md) page in the Claude Console, then select it in the workspace picker on a page such as [Files](settings-users.md)
 
 ## Workspace limits
 
@@ -56886,7 +56976,7 @@ Set `allowed_domains` on `web_fetch` to the sites the agent needs. Any URL the a
 
 A `blocked_domains` list blocks the hosts you list and their subdomains, and no other host. The same content can still reach the agent from web archives, caches, mirrors, or related domains you did not list. Do not rely on `blocked_domains` for security. Use `allowed_domains` and name the hosts you trust.
 
-An administrator can turn off web search or web fetch, or restrict their domains, on the [**Capabilities**](settings-capabilities.md) page of the Claude Console. These settings also apply in a session. With a tool turned off, its calls return an error result to the agent, and the session continues. With domain restrictions set, a search result or a fetched URL must pass both the organization’s restrictions and the tool’s own domain lists. See [Restrict web search and web fetch domains](managed-agents-tools-web-restrictions.md).
+An administrator can turn off web search or web fetch, or restrict their domains, on the [**Capabilities**](settings-users.md) page of the Claude Console. These settings also apply in a session. With a tool turned off, its calls return an error result to the agent, and the session continues. With domain restrictions set, a search result or a fetched URL must pass both the organization’s restrictions and the tool’s own domain lists. See [Restrict web search and web fetch domains](managed-agents-tools-web-restrictions.md).
 
 In a `limited` environment, the `allowed_hosts` list from [Limit the network](#limit-the-network) also limits the web tools. An `unrestricted` environment or a self-hosted sandbox does not limit the web tools.
 
@@ -62968,7 +63058,7 @@ Use the session viewer in the Claude Console to inspect what an agent did in a s
 
 ## Inspect a session in the Console
 
-The session viewer is only accessible to Developers and Admins. To open it, go to the [Sessions](settings-capabilities.md) page (`platform.claude.com/sessions`) in the Claude Console. The list shows every session in the workspace with its status, agent, token usage, cost, creator, and creation time. Select a session to open it.
+The session viewer is only accessible to Developers and Admins. To open it, go to the [Sessions](settings-users.md) page (`platform.claude.com/sessions`) in the Claude Console. The list shows every session in the workspace with its status, agent, token usage, cost, creator, and creation time. Select a session to open it.
 
 The session viewer shows:
 
@@ -63061,7 +63151,7 @@ To see session usage by agent or by session, use the [Usage and Cost Analytics A
 
 Anthropic creates one of these service accounts in each workspace where sessions run. It isn’t listed with the service accounts that you create, and the Admin API’s service account endpoints don’t return it. On the **Usage** page, the **Account** filter lists it by its ID. When you set **Group by** to **API key**, its usage is labeled **Managed Agents**.
 
-To see who started a session, check the **Created by** column on the [Sessions](settings-capabilities.md) page.
+To see who started a session, check the **Created by** column on the [Sessions](settings-users.md) page.
 
 ## Debugging tips
 
@@ -64752,7 +64842,7 @@ Each tool carries its own list, so `web_search` and `web_fetch` can have differe
 
 `web_search` and `web_fetch` run on Anthropic’s servers, not in the sandbox. A cloud environment with `limited` [networking](managed-agents-environments.md#networking) also applies its `allowed_hosts` to them; see [Set domain lists on an agent](#set-domain-lists-on-an-agent). `unrestricted` networking and self-hosted environments do not limit them. The per-tool lists restrict these tools further.
 
-Your organization’s web search settings on the [**Capabilities**](settings-capabilities.md) page of the Claude Console also apply to `web_search` in a session. If an administrator disables web search, `web_search` calls return an error result to the agent, and the session continues. If the organization restricts web search domains, the agent receives only the search results that both the organization’s domain restrictions and the agent’s per-tool lists allow.
+Your organization’s web search settings on the [**Capabilities**](settings-users.md) page of the Claude Console also apply to `web_search` in a session. If an administrator disables web search, `web_search` calls return an error result to the agent, and the session continues. If the organization restricts web search domains, the agent receives only the search results that both the organization’s domain restrictions and the agent’s per-tool lists allow.
 
 Your organization’s web fetch settings on the same page also apply to `web_fetch` in a session. If an administrator turns off web fetch, `web_fetch` calls return an error result to the agent, and the session continues. If the organization sets allowed or blocked domains for web fetch, a URL must pass the organization’s list and the agent’s per-tool lists, and so must any URL a redirect leads to. A `web_fetch` call for a URL that any of them excludes also returns an error result to the agent.
 
@@ -66911,7 +67001,7 @@ A feature-rich way to put Claude in every employee's hands, billed through AWS.
 
 ## Google Cloud | Claude by Anthropic
 
-Source: https://www.claude.com/partners/google-cloud-vertex-ai
+Source: https://www.claude.com/partners/google-cloud
 Path: 04-API-Reference/Other/partners-google-cloud.md
 
 # Claude on Google Cloud
@@ -67117,7 +67207,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Top connectors
 
-Show all 1290
+Show all 1293
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -67229,7 +67319,7 @@ Add Linear in Claude (opens in new tab)
 
 ## Top plugins
 
-[Show all 681](https://www.claude.com/marketplace/plugins)
+[Show all 725](https://www.claude.com/marketplace/plugins)
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -67269,7 +67359,7 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 ## Trending connectors
 
-Show all 7
+Show all 6
 
 ### [Subtotal: For Shoppers](https://www.claude.com/marketplace/connectors/my-subtotal)
 
@@ -67280,15 +67370,6 @@ Link your retail accounts, ask about your own purchases at Walmart, Target, Amaz
 
 Add Subtotal: For Shoppers in Claude (opens in new tab)
 
-### [Zoho People](https://www.claude.com/marketplace/connectors/zohopeople)
-
-Anthropic verifiedTrending
-
-Zoho People MCP Server lets AI assistants access and manage employee and HR data using natural language.
-
-
-Add Zoho People in Claude (opens in new tab)
-
 ### [Shopping by Supraise](https://www.claude.com/marketplace/connectors/shopping)
 
 Anthropic verifiedTrending
@@ -67297,6 +67378,15 @@ Shop Amazon, Walmart, Target, Best Buy and more in one place: compare prices, fi
 
 
 Add Shopping by Supraise in Claude (opens in new tab)
+
+### [Zoho People](https://www.claude.com/marketplace/connectors/zohopeople)
+
+Anthropic verifiedTrending
+
+Zoho People MCP Server lets AI assistants access and manage employee and HR data using natural language.
+
+
+Add Zoho People in Claude (opens in new tab)
 
 ### [RailCore](https://www.claude.com/marketplace/connectors/railcore)
 
@@ -67316,27 +67406,18 @@ Share a link or a screenshot of a site you like and get your own live website in
 
 Add Copy Any Design by WeInc in Claude (opens in new tab)
 
-### [Domain for Anything by WeInc](https://www.claude.com/marketplace/connectors/weinc-domain-for-anything)
+### [Intuit Accountant Suite](https://www.claude.com/marketplace/connectors/intuit-accountant-suite)
 
 Anthropic verifiedTrending
 
-Point a domain you own at anything: your Notion page, Linktree, Shopify store, booking page, Google Doc or a page made in Claude. Secure https, one DNS change, right from chat.
+Categorize, reconcile, close and report on QuickBooks client books, built for accounting and bookkeeping firms.
 
 
-Add Domain for Anything by WeInc in Claude (opens in new tab)
-
-### [Zoho Projects](https://www.claude.com/marketplace/connectors/zohoprojects)
-
-Anthropic verifiedTrending
-
-Control Zoho Projects data and task operations through MCP tools.
-
-
-Add Zoho Projects in Claude (opens in new tab)
+Add Intuit Accountant Suite in Claude (opens in new tab)
 
 ## All connectors
 
-1290 connectors
+1293 connectors
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -67365,15 +67446,6 @@ Manage your schedule and coordinate meetings effortlessly
 
 Add Google Calendar in Claude (opens in new tab)
 
-### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
-
-Anthropic verified
-
-Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
-
-
-Add Microsoft 365 in Claude (opens in new tab)
-
 ### [Canva](https://www.claude.com/marketplace/connectors/canva)
 
 Anthropic verified
@@ -67391,6 +67463,15 @@ Send messages, create canvases, and fetch Slack data
 
 
 Add Slack in Claude (opens in new tab)
+
+### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
+
+Anthropic verified
+
+Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
+
+
+Add Microsoft 365 in Claude (opens in new tab)
 
 ### [Notion](https://www.claude.com/marketplace/connectors/notion)
 
@@ -67419,14 +67500,14 @@ Generate diagrams and better code from Figma context
 
 Add Figma in Claude (opens in new tab)
 
-### [Zoho People](https://www.claude.com/marketplace/connectors/zohopeople)
+### [Shopping by Supraise](https://www.claude.com/marketplace/connectors/shopping)
 
 Anthropic verifiedTrending
 
-Zoho People MCP Server lets AI assistants access and manage employee and HR data using natural language.
+Shop Amazon, Walmart, Target, Best Buy and more in one place: compare prices, find gifts, and pay on Supraise.
 
 
-Add Zoho People in Claude (opens in new tab)
+Add Shopping by Supraise in Claude (opens in new tab)
 
 ### [HubSpot](https://www.claude.com/marketplace/connectors/hubspot)
 
@@ -67437,14 +67518,14 @@ CRM context for every answer, insight, and action
 
 Add HubSpot in Claude (opens in new tab)
 
-### [Asana](https://www.claude.com/marketplace/connectors/asana)
+### [Zoho People](https://www.claude.com/marketplace/connectors/zohopeople)
 
-Anthropic verified
+Anthropic verifiedTrending
 
-Connect to Asana to coordinate tasks, projects, and goals
+Zoho People MCP Server lets AI assistants access and manage employee and HR data using natural language.
 
 
-Add Asana in Claude (opens in new tab)
+Add Zoho People in Claude (opens in new tab)
 
 ### [Linear](https://www.claude.com/marketplace/connectors/linear)
 
@@ -67455,14 +67536,14 @@ Manage issues, projects & team workflows in Linear
 
 Add Linear in Claude (opens in new tab)
 
-### [Shopping by Supraise](https://www.claude.com/marketplace/connectors/shopping)
+### [Asana](https://www.claude.com/marketplace/connectors/asana)
 
-Anthropic verifiedTrending
+Anthropic verified
 
-Shop Amazon, Walmart, Target, Best Buy and more in one place: compare prices, find gifts, and pay on Supraise.
+Connect to Asana to coordinate tasks, projects, and goals
 
 
-Add Shopping by Supraise in Claude (opens in new tab)
+Add Asana in Claude (opens in new tab)
 
 ### [Supabase](https://www.claude.com/marketplace/connectors/supabase)
 
@@ -67518,14 +67599,14 @@ Search, edit and get insights on your Box content
 
 Add Box in Claude (opens in new tab)
 
-### [Zoho Projects](https://www.claude.com/marketplace/connectors/zohoprojects)
+### [PubMed](https://www.claude.com/marketplace/connectors/pubmed)
 
-Anthropic verifiedTrending
+Anthropic verified
 
-Control Zoho Projects data and task operations through MCP tools.
+Search biomedical literature from PubMed
 
 
-Add Zoho Projects in Claude (opens in new tab)
+Add PubMed in Claude (opens in new tab)
 
 ### [Vercel](https://www.claude.com/marketplace/connectors/vercel)
 
@@ -67536,23 +67617,23 @@ Analyze, debug, and manage projects and deployments
 
 Add Vercel in Claude (opens in new tab)
 
-### [Beautiful.ai MCP](https://www.claude.com/marketplace/connectors/beautiful-ai-v2)
+### [Adobe](https://www.claude.com/marketplace/connectors/adobe-creativity)
 
 Anthropic verified
 
-Build and edit presentations
+Design, combine, and edit with Adobe pro tools
 
 
-Add Beautiful.ai MCP in Claude (opens in new tab)
+Add Adobe in Claude (opens in new tab)
 
-### [PubMed](https://www.claude.com/marketplace/connectors/pubmed)
+### [Zoom for Claude](https://www.claude.com/marketplace/connectors/zoom-for-claude)
 
 Anthropic verified
 
-Search biomedical literature from PubMed
+Search, recap, and act on your Zoom meetings
 
 
-Add PubMed in Claude (opens in new tab)
+Add Zoom for Claude in Claude (opens in new tab)
 
 [View more](https://www.claude.com/marketplace/connectors-plugins?page=2)
 
@@ -68929,10 +69010,10 @@ Detailed documentation of Claude 2 models.
 
 ---
 
-## Capabilities | Claude Platform
+## Members | Claude Platform
 
-Source: https://platform.claude.com/settings/capabilities
-Path: 04-API-Reference/Other/settings-capabilities.md
+Source: https://platform.claude.com/settings/users
+Path: 04-API-Reference/Other/settings-users.md
 
 # Build on the Claude Platform
 
@@ -68970,7 +69051,11 @@ Choose your identity provider
 
 To continue, click the link sent to
 
-Enter verification code Resend email Use a different email
+Enter verification code
+
+Resend email
+
+Use a different email
 
 To continue, click the link sent to
 
@@ -68996,7 +69081,9 @@ Continue
 
 Use passkey or security key instead
 
-Send a new code Use a different email
+Send a new code
+
+Use a different email
 
 Confirm it’s you
 

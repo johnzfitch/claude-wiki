@@ -2,7 +2,8 @@
 title: "Superpowers | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/superpowers"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-08T06:25:18Z"
+fetched_at: "2026-12-09T06:22:45Z"
+last_modified: "Wed, 09 Dec 2026 06:21:18 GMT"
 tags: ["plugins"]
 ---
 
@@ -18,10 +19,10 @@ Core skills library for Claude Code: TDD, debugging, collaboration patterns, and
   Claude Code
 - 
 
-  Plugin source[View source](https://github.com/obra/superpowers)
+  Plugin source [View source](https://github.com/obra/superpowers)
 - 
 
-  Installs1,009,371
+  Installs 1,009,371
 
 Superpowers is a comprehensive skills framework that teaches Claude structured software development methodologies. It provides composable skills for test-driven development (TDD), systematic debugging, brainstorming, subagent-driven development with built-in code review, and the ability to author new skills.
 

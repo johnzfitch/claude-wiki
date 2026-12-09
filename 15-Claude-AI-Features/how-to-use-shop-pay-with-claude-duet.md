@@ -2,7 +2,7 @@
 title: "How to use Shop Pay with Claude Duet | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17666489-how-to-use-shop-pay-with-claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:42Z"
+fetched_at: "2026-12-09T06:23:52Z"
 tags: ["claude-ai"]
 ---
 

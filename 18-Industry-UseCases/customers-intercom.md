@@ -1,8 +1,8 @@
 ---
 title: "Intercom Claude Platform (API) case study | Claude by Anthropic"
-source_url: "https://www.claude.com/customers/intercom"
+source_url: "https://www.anthropic.com/customers/intercom"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-08T06:26:53Z"
+fetched_at: "2026-12-09T06:23:42Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -89,6 +89,21 @@ With Claude, Intercom is reimagining the partnership between AI and human suppor
 The transformation goes far beyond automation metrics. Intercom has already seen how AI can elevate the role of support teams, enabling them to focus on strategic work instead of repetitive tasks. “When people deploy Fin, they don’t do layoffs. Instead, the customer service team moves up the value chain, doing things they couldn’t do before,” said Reid.
 
 Looking ahead, Intercom envisions support teams becoming strategic operators who enhance AI systems while focusing on the most complex customer needs. “We build product at the very boundary of what’s possible,” said Reid.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

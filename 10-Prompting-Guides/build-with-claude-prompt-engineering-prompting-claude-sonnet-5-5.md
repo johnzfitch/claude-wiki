@@ -2,7 +2,7 @@
 title: "Prompting Claude Sonnet 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5"
 category: "10-Prompting-Guides"
-fetched_at: "2026-12-01T06:25:43Z"
+fetched_at: "2026-12-09T06:23:10Z"
 tags: ["prompting"]
 ---
 

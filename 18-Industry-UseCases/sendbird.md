@@ -530,7 +530,7 @@ Resources
 
 - Customer stories
 
-  [Customer stories](claude-com-customers.md)
+  [Customer stories](customers.md)
   Customer stories
 
 - Engineering at Anthropic

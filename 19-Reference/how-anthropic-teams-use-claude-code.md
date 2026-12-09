@@ -2,7 +2,7 @@
 title: "How Anthropic teams use Claude Code | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/how-anthropic-teams-use-claude-code"
 category: "19-Reference"
-fetched_at: "2026-12-08T06:26:34Z"
+fetched_at: "2026-12-09T06:24:10Z"
 tags: ["claude-code", "news-research"]
 ---
 
@@ -12,16 +12,16 @@ Teams across Anthropic use Claude Code for everything from debugging production 
 
 - 
 
-  Category[Best practices](https://www.anthropic.com/resources/best-practices)
+  Category [Best practices](https://www.anthropic.com/resources/best-practices)
 - 
 
-  ProductClaude Code
+  Product Claude Code
 - 
 
-  DateJuly 24, 2025
+  Date July 24, 2025
 - 
 
-  Reading time9 min
+  Reading time 9 min
 - 
 
 
@@ -113,7 +113,7 @@ Get started with Claude Code.
 Explore more product news and best practices for teams building with Claude.
 
 
-ArticleDec 7, 2026
+Article Dec 7, 2026
 
 ### How Anthropic's engineers turn ideas into AI agents
 
@@ -122,7 +122,7 @@ The process our forward deployed engineers use to get agents through use case in
 Claude Platform
 
 
-ArticleNov 25, 2026
+Article Nov 25, 2026
 
 ### Migrating our Messages API to Rust
 
@@ -132,7 +132,7 @@ Claude Platform
 
 (opens in new tab)[](https://www.anthropic.com/resources/articles/enterprise-guide-to-securing-coding-agents)
 
-ArticleNov 23, 2026
+Article Nov 23, 2026
 
 ### The enterprise guide to securing coding agents
 
@@ -141,12 +141,12 @@ How security and technical leaders can understand and bound risk as they scale C
 Claude Code
 
 
-ArticleNov 17, 2026
+Article Nov 17, 2026
 
 ### Using a "chaos loop" to harden the Claude Docs launch: 60 server errors across billions of requests
 
 How Claude spent two weeks load testing a staging cluster, breaking the Claude Docs service on purpose and fixing what fell over before launch, and what made the service legible enough for Claude to close the loop.
 
-Claude CodeClaude apps
+Claude Code Claude apps
 
 (opens in new tab)

@@ -2,13 +2,11 @@
 title: "Use Intuit QuickBooks in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18795823-use-intuit-quickbooks-in-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:26:33Z"
+fetched_at: "2026-12-09T06:23:34Z"
 tags: ["claude-ai"]
 ---
 
 # Use Intuit QuickBooks in Claude
-
-Updated today
 
 
 Intuit QuickBooks in Claude is a plugin that lets you categorize transactions, reconcile accounts, and manage bills in QuickBooks directly from Claude. This article explains how to set it up, what you can do with it, and how to control when Claude asks for your approval.

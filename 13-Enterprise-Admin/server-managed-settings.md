@@ -2,8 +2,8 @@
 title: "Configure server-managed settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/server-managed-settings"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-05T06:20:11Z"
-last_modified: "Sat, 05 Dec 2026 04:49:01 GMT"
+fetched_at: "2026-12-09T06:23:08Z"
+last_modified: "Wed, 09 Dec 2026 05:40:41 GMT"
 tags: ["claude-code", "enterprise", "security"]
 ---
 
@@ -369,13 +369,13 @@ An approval for `sandbox.credentials` or `sandbox.network.tlsTerminate` also cov
 - If you sign out and back in, or switch to another organization and later return, Claude Code doesn’t show the dialog again while those settings are unchanged, unless another account approved them for that organization in the same configuration directory in between.
 - If you sign in to the same organization with a different account, Claude Code shows the dialog again even when the settings are unchanged. That account’s approval replaces the previous one, so when you switch back, Claude Code shows the dialog once more.
 
-Claude Code can’t always show the dialog. Each case below says which settings apply when it can’t and when you next see the dialog:
+Claude Code can’t always show the dialog, such as in these cases:
 
 - **An interactive session that can’t show the dialog**: Claude Code doesn’t apply the delivered settings and keeps the last-approved settings. The dialog appears in the next session that can show it.
 - **`claude install` or `claude update`**: Claude Code doesn’t show the dialog during either command. The command runs with the last-approved settings, and the dialog appears in your next interactive session. If Claude Code waits for the settings fetch at startup, such as with [`forceRemoteSettingsRefresh`](#enforce-fail-closed-startup) set or on a [Claude apps gateway](claude-apps-gateway.md) deployment, it shows the dialog during the command instead, and an install run from a pipe fails; see [`Raw mode is not supported` during install](../02-Claude-Code-CLI/troubleshoot-install.md#raw-mode-is-not-supported-during-install). Before v2.1.246, Claude Code tried to show the dialog during these commands too.
 - **A `claude plugin` command that prints to a terminal but can’t read from the keyboard**: when Claude Code doesn’t wait for the settings fetch at startup, the command doesn’t apply the delivered settings. Without [cached settings](#fetch-and-caching-behavior), a command that changes your plugins or marketplaces [stops with an error](../02-Claude-Code-CLI/errors.md#managed-settings-need-your-approval). With cached settings, it runs with the last-approved settings. The dialog appears when you next run `claude` in a terminal. The command can’t read from the keyboard when you pipe or redirect its input on Windows, or on macOS and Linux when it also can’t open `/dev/tty`. If you pipe or redirect its output too, the run is non-interactive instead, and the delivered settings apply for that run.
 - **An error closes the dialog before you answer**: Claude Code doesn’t apply the delivered settings and keeps the last-approved settings. It shows the dialog again in the next session that can show it.
-- **A non-interactive run**, such as `claude -p`, an Agent SDK session, or a session in the VS Code extension’s chat panel or the desktop app’s Code tab: Claude Code can’t show the dialog. When the delivered settings would require approval, they apply for that run. Claude Code doesn’t record the settings as approved or write them to the [local cache](#fetch-and-caching-behavior), and the next interactive session shows the dialog. Until a user approves in an interactive session, each non-interactive run fetches the settings again at startup.
+- **A non-interactive run**, such as `claude -p`, an Agent SDK session, or a session in the VS Code extension’s chat panel or the desktop app’s Code tab: Claude Code can’t show the dialog. When the delivered settings would require approval, they apply for that run. Claude Code doesn’t record the settings as approved. It usually doesn’t [cache them](#fetch-and-caching-behavior), so the next run has to fetch them again.
 
 #### [](#environment-variables-and-the-approval-dialog)Environment variables and the approval dialog
 
@@ -421,7 +421,7 @@ Server-managed settings provide centralized policy enforcement, but they operate
 
 | Scenario | Behavior |
 |:---|:---|
-| User edits the cached settings file | A tampered file can apply at startup, except for the [values Claude Code withholds](#fetch-and-caching-behavior) until the server confirms the payload. The next server fetch restores the correct settings. A tampered value for a [key that applies only at the next launch](#fetch-and-caching-behavior), such as `model` or a variable added to the `env` block, lasts until relaunch |
+| User edits the cached settings file | A tampered file can apply at startup, except for the [values Claude Code withholds](#fetch-and-caching-behavior) until the server confirms the payload |
 | User deletes the cached settings file | [First-launch behavior](#fetch-and-caching-behavior) occurs |
 | User runs a modified Claude Code binary | A user who can run a modified client can bypass any client-side control |
 | User runs an older Claude Code version | Versions that predate server-managed settings don’t fetch or apply them |

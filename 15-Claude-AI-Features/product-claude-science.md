@@ -2,7 +2,8 @@
 title: "Claude Science (beta) | Claude by Anthropic"
 source_url: "https://www.claude.com/product/claude-science"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-08T06:27:02Z"
+fetched_at: "2026-12-09T06:24:30Z"
+last_modified: "Wed, 09 Dec 2026 06:12:36 GMT"
 tags: ["claude-ai", "search"]
 ---
 

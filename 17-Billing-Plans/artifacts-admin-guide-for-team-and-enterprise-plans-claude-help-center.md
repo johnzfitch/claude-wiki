@@ -2,11 +2,13 @@
 title: "Artifacts admin guide for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16994751"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-08T06:26:40Z"
+fetched_at: "2026-12-09T06:23:50Z"
 tags: ["billing", "enterprise"]
 ---
 
 # Artifacts admin guide for Team and Enterprise plans
+
+Updated today
 
 
 This guide is for Owners and Primary Owners of Team and Enterprise plans, and explains how to turn on artifacts for your organization, choose which templates users can start from, control who has access, and manage whether or not artifacts can be shared outside your organization.
@@ -15,11 +17,11 @@ This guide is for Owners and Primary Owners of Team and Enterprise plans, and ex
 
 To change organization settings, you need to be an Owner or Primary Owner, or in a custom role (Enterprise plans) with the appropriate admin permissions.
 
-1.  Turn on “Cloud code execution and file creation” in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)** first.
+1.  Navigate to **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**.
 
-2.  Navigate to **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**.
+2.  Turn on **Artifacts**.
 
-3.  Turn on **Artifacts**.
+**Note:** Claude needs cloud code execution and file creation only to create or edit artifacts in chat. Without it, you can still turn on artifacts, move projects from the standalone version of Claude Design, and open those projects. To turn it on, go to **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**.
 
 This lets users create and publish artifacts to a shareable Anthropic-hosted page, and share artifacts within your organization.
 
@@ -38,6 +40,8 @@ Templates are the starting points users pick when they create an artifact.
 2.  Under **Templates**, turn on the templates you want to make available.
 
 **Note:** Turning a template off doesn't impact artifacts users already made using that template.
+
+While the **Design systems** setting is off, no one can pick a design system for new decks, designs, or chats, and no default applies. Nothing is deleted, and existing design systems still open from their links. Custom roles control who can create and move design systems. Custom roles don't hide design systems that are shared with everyone in your organization.
 
 **Defaults:**
 
@@ -63,7 +67,7 @@ Learn more in **[Get started with Claude Data](https://support.claude.com/en/art
 
 ## Standalone Claude Design at claude.ai/design
 
-Standalone Claude Design at **claude.ai/design** closes on December 14, 2026. Until then, it has its own setting in **[Organization settings \> Claude Design](https://claude.ai/admin-settings/claude-design)**, separate from the **Design** template. Users' existing projects stay at **claude.ai/design** until it closes, and up to 60 of them also appear in the **Artifacts** tab.
+Standalone Claude Design at **claude.ai/design** closes on December 14, 2026. Until then, it has its own setting in **[Organization settings \> Claude Design](https://claude.ai/admin-settings/claude-design)**, separate from the **Design** template. Users' existing projects stay at **claude.ai/design** until it closes, and up to 300 of the most recent ones also appear in the **Artifacts** tab (called **Library** for some accounts).
 
 A project or design system that moves to Claude becomes an artifact. To let users move their projects and move their design systems, keep **Artifacts** and **Design systems** on for your organization. On Enterprise plans with custom roles, each user's role needs them too. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 
@@ -145,7 +149,7 @@ Invited people can be given Viewer, Commenter, or Editor access.
 
 **How invited people are treated**
 
-Apart from who can be invited, people invited this way are treated like anyone invited from outside your organization. Learn more about **[what people you invite can do](https://support.claude.com/en/articles/9547008-share-artifacts#h_13ad8c9c2c)**.
+Apart from who can be invited, people invited this way are treated like anyone invited from outside your organization. Learn more about **[what people you invite can do](../15-Claude-AI-Features/share-artifacts.md#h_13ad8c9c2c)**.
 
 - **Finding people:** Names in other organizations aren't suggested. Users type or paste the full email address.
 
@@ -303,15 +307,25 @@ Learn more about **[managing custom roles on Enterprise plans](manage-custom-rol
 
 Design systems shared with everyone in your organization are listed in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Design systems**, with their owner and when they were last updated. Users see these when they start a new artifact, and the default is preselected.
 
+The list can also show a row marked "Unavailable." That design system is usually no longer shared with everyone. Removing its row doesn't change the design system.
+
+To remove the row from the list:
+
+1.  Open the row's menu.
+
+2.  Choose "Remove from list."
+
+**Important:** Don't use "Delete" to clear a row. It deletes the design system itself.
+
 ### Restrict who can manage design systems
 
-In Artifacts, any user with access to design systems can create one, share it with specific people, and delete their own, and the owner of a design system can delete it. Only an Owner or Primary Owner can share a design system with everyone in your organization, set the organization default, or delete a design system that’s shared with everyone.
+In **Artifacts**, any user with access to design systems can create one, share it with specific people, and delete their own, and the owner of a design system can delete it. Only an Owner or Primary Owner can share a design system with everyone in your organization, set the organization default, or delete a design system that’s shared with everyone.
 
 To share someone else’s design system with everyone, an Owner or Primary Owner first needs its creator to invite them in the Share dialog at the highest access level. A design system must be shared with everyone before it can be set as the organization default.
 
 On Enterprise plans, custom roles control who can create design systems. Turn **Design systems** on or off under **Artifacts** in a role’s **Capabilities** tab.
 
-Design systems moved from standalone Claude Design can arrive already shared with everyone. Published design systems that weren’t private there are shared with everyone in your organization, and if your organization’s default design system moves, it becomes the default in Artifacts too, unless you’ve already set one.
+Design systems moved from standalone Claude Design can arrive already shared with everyone. If **Organization-wide sharing** is on, most published design systems that weren't private in the standalone version are shared with everyone in your organization. If your organization's default design system is one of them, it also becomes the default in **Artifacts**, unless you've already set one. A design system that moved while the setting was on stays shared after you turn the setting off. It stays shared until someone who manages it stops sharing it.
 
 **In standalone Claude Design**
 
@@ -347,7 +361,7 @@ Artifacts, including designs, decks, and docs, count toward each user's existing
 
 - **Usage-based Enterprise plans:** Usage bills from your organization's consumption at standard API rates. Organization, group, and per-user spend limits apply.
 
-## Monitor usage
+### Monitor usage
 
 - **Compliance API:** Artifacts made in conversations and the **Artifacts** tab are recorded at the artifact level. For docs, events for the doc itself are recorded, but activity inside a doc, like edits and comments, isn't recorded yet. Turning **Email invitations within your parent organization** on or off is recorded as an activity, with the setting's value before and after the change.
 
