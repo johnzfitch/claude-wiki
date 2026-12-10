@@ -2,7 +2,7 @@
 title: "Using Egnyte for data room management with Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12651659-using-egnyte-for-data-room-management-with-claude"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-09T06:23:14Z"
+fetched_at: "2026-12-10T06:25:58Z"
 tags: ["safety"]
 ---
 

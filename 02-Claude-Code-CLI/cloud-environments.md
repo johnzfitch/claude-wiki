@@ -2,8 +2,8 @@
 title: "Configure cloud environments - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/cloud-environments"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:29:58Z"
-last_modified: "Thu, 03 Dec 2026 06:24:53 GMT"
+fetched_at: "2026-12-10T06:25:03Z"
+last_modified: "Thu, 10 Dec 2026 05:23:25 GMT"
 tags: ["claude-code"]
 ---
 
@@ -61,7 +61,7 @@ Configure cloud environments for Claude Code cloud sessions: network access leve
 
 Copy pageCopy page
 
-Cloud environments apply to [cloud sessions](claude-code-on-the-web.md), which are available on Pro, Max, Ultra, and Team plans, and for Enterprise users with [premium seats or Chat + Claude Code seats](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md).
+Cloud environments apply to [cloud sessions](claude-code-on-the-web.md), which are available on Pro, Max, Ultra, and Team plans, and for Enterprise users with [premium seats or Chat + Claude Code seats](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan).
 
 Each [cloud session](claude-code-on-the-web.md) runs in a cloud environment. You can configure an environment to allow or deny [network access](#access-levels), [set environment variables](#set-environment-variables) for the session, store [network secrets](#add-network-secrets) that sessions use without seeing them, and run a [setup script](#setup-scripts) before Claude starts working. The same environments apply wherever you start a cloud session:
 
@@ -98,7 +98,7 @@ Configure an environment when the default isn’t enough: when Claude needs to r
 
 ## [](#configure-your-environment)Configure your environment
 
-Add, edit, and archive environments from the environment selector under the message box on the screen where you start a new session at [claude.ai/code](https://claude.ai/code). To reach that screen, complete [web onboarding](web-quickstart.md). For the Desktop app, see [Cloud sessions](../16-Mobile-Desktop/desktop.md#cloud-sessions). Environments you create are personal to your account; [shared environments](#organization-shared-environments) created by an Owner appear in the selector alongside them. See [Installed tools](#installed-tools) for what’s available without any configuration. The selector appears only until you send a new session’s first message. To edit the environment of a running cloud session of your own, select the caret after the session title at the top, then select **Edit cloud environment**.
+Add, edit, and archive environments from the environment selector under the message box on the screen where you start a new session at [claude.ai/code](https://claude.ai/code). To reach that screen, complete [web onboarding](web-quickstart.md). For the Desktop app, see [Cloud sessions](../16-Mobile-Desktop/desktop.md#cloud-sessions). Environments you create are personal to your account; [shared environments](#organization-shared-environments) created by an Owner appear in the selector alongside them. See [Installed tools](#installed-tools) for what’s available without any configuration. The selector appears only until you send a new session’s first message. To edit the environment of a running cloud session of your own, open the **⋯** menu after the session title at the top, then select **Edit environment**.
 
 1
 
@@ -446,7 +446,12 @@ A setup script has four constraints to write around:
 
 ### [](#environment-caching)Environment caching
 
-The setup script runs the first time you start a session in an environment. When setup completes within [roughly five minutes](#script-requirements), Anthropic snapshots the filesystem and reuses that snapshot as the starting point for later sessions. New sessions start with your dependencies, tools, and Docker images already on disk, and skip the setup script step. This keeps startup fast even when the script installs large toolchains or pulls container images. If setup takes longer than roughly five minutes, the environment isn’t cached. The cache is a filesystem snapshot, so it keeps what the setup script writes to disk and loses anything that was only running. Packages you install, Docker images you pull, and files you write all carry over. A database the script started, a `docker compose up` stack, or any other background process doesn’t; start those per session by asking Claude or with a [SessionStart hook](#setup-scripts-vs-sessionstart-hooks). The setup script runs again to rebuild the cache when you change the environment’s setup script or allowed network hosts, and when the cache reaches its expiry after roughly seven days. In an Anthropic-hosted environment, the setup script doesn’t run when a session’s VM is [restored after being idle](#set-environment-variables), so a change to the script reaches an existing session only when its VM was [reclaimed](claude-code-on-the-web.md#environment-expired) and is rebuilt. To apply a change right away, run the commands in the session or start a new session. You don’t need to enable caching or manage snapshots yourself.
+The setup script runs the first time you start a session in an environment. When setup completes within [roughly five minutes](#script-requirements), Anthropic snapshots the filesystem and reuses that snapshot as the starting point for later sessions. New sessions start with your dependencies, tools, and Docker images already on disk, and skip the setup script step. This keeps startup fast even when the script installs large toolchains or pulls container images. If setup takes longer than roughly five minutes, the environment isn’t cached. The cache is a filesystem snapshot, so it keeps what the setup script writes to disk and loses anything that was only running. Packages you install, Docker images you pull, and files you write all carry over. A database the script started, a `docker compose up` stack, or any other background process doesn’t; start those per session by asking Claude or with a [SessionStart hook](#setup-scripts-vs-sessionstart-hooks). The setup script runs again to rebuild the cache, for example when:
+
+- You change the environment’s setup script or allowed network hosts
+- The cache expires, after roughly two days
+
+In an Anthropic-hosted environment, the setup script doesn’t run when a session’s VM is [restored after being idle](#set-environment-variables). A change to the script reaches an existing hosted session only when its VM was [reclaimed](claude-code-on-the-web.md#environment-expired) and is rebuilt. To apply a change right away, run the commands in the session or start a new session. You don’t need to enable caching or manage snapshots yourself.
 
 ### [](#setup-scripts-vs-sessionstart-hooks)Setup scripts vs. SessionStart hooks
 

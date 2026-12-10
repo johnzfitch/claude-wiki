@@ -53042,7 +53042,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/spending-rate-limits.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/platform-claude-com-spending-rate-limits.md) in the Claude Console.
 
 ##### Path parameters
 
@@ -53387,7 +53387,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/spending-rate-limits.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/platform-claude-com-spending-rate-limits.md) in the Claude Console.
 
 ##### [Update API Key](https://platform.claude.com/docs/en/api/http/beta/organization/api_keys/update)
 
@@ -77981,7 +77981,15 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
 
 
 
@@ -77990,6 +77998,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -78043,7 +78055,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -78059,7 +78071,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -78093,37 +78105,69 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [grant_required](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_grant_required)HTTP status 400
+
+
+HTTP status 400error_code: "grant_required"
+
+
 
 Anthropic has not approved External Storage for the organization, for the Workspace or, for storage bound to a user profile, for that user profile. Contact your Anthropic account team.
 
-error code [invalid_storage_arn](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_invalid_storage_arn)HTTP status 400
+
+
+HTTP status 400error_code: "invalid_storage_arn"
+
+
 
 On Claude Platform on AWS, the External Storage ID in the request is neither a bucket ARN nor an `estrg_` ID, or is the `estrg_` ID of AWS storage. Name AWS storage by its bucket ARN, `arn:<partition>:s3:::<bucket_name>`, which responses return as its `id`.
 
-error code [organization_not_eligible](platform-claude-com-http-beta-organization.md#beta_organization_not_eligible)HTTP status 400
+
+
+HTTP status 400error_code: "organization_not_eligible"
+
+
 
 The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team.
 
-error code [provider_not_allowed](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_provider_not_allowed)HTTP status 400
+
+
+HTTP status 400error_code: "provider_not_allowed"
+
+
 
 The request can't use External Storage on this cloud provider. The error's message says why.
 
-error code [storage_verification_failed](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_storage_verification_failed)HTTP status 400
+
+
+HTTP status 400error_code: "storage_verification_failed"
+
+
 
 The External Storage failed verification, so the request changed nothing. `failed_checks` lists what to fix.
 
-error code [user_profile_not_found](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_found)HTTP status 400
+
+
+HTTP status 400error_code: "user_profile_not_found"
+
+
 
 The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
-error code [authorization_check_unavailable](platform-claude-com-http-beta-organization.md#beta_authorization_check_unavailable)HTTP status 503
+
 
-One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+HTTP status 503error_code: "authorization_check_unavailable"
+
+
+
+One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 Activate External Storage
 
@@ -78168,7 +78212,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -78437,7 +78481,15 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
 
 
 
@@ -78446,6 +78498,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -78499,7 +78555,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -78515,7 +78571,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -78637,37 +78693,69 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [grant_required](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_grant_required)HTTP status 400
+
+
+HTTP status 400error_code: "grant_required"
+
+
 
 Anthropic has not approved External Storage for the organization, for the Workspace or, for storage bound to a user profile, for that user profile. Contact your Anthropic account team.
 
-error code [organization_not_eligible](platform-claude-com-http-beta-organization.md#beta_organization_not_eligible)HTTP status 400
+
+
+HTTP status 400error_code: "organization_not_eligible"
+
+
 
 The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team.
 
-error code [provider_not_allowed](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_provider_not_allowed)HTTP status 400
+
+
+HTTP status 400error_code: "provider_not_allowed"
+
+
 
 The request can't use External Storage on this cloud provider. The error's message says why.
 
-error code [unsupported_region](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_unsupported_region)HTTP status 400
+
+
+HTTP status 400error_code: "unsupported_region"
+
+
 
 `provider_config.region` is not a region where External Storage is available.
 
-error code [user_profile_not_found](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_found)HTTP status 400
+
+
+HTTP status 400error_code: "user_profile_not_found"
+
+
 
 The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
-error code [storage_already_registered](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_storage_already_registered)HTTP status 409
+
+
+HTTP status 409error_code: "storage_already_registered"
+
+
 
 The organization already has External Storage for this bucket that it has not deleted. List the organization's External Storage to find it.
 
-error code [authorization_check_unavailable](platform-claude-com-http-beta-organization.md#beta_authorization_check_unavailable)HTTP status 503
+
 
-One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+HTTP status 503error_code: "authorization_check_unavailable"
+
+
+
+One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 Create External Storage
 
@@ -78721,7 +78809,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -78998,7 +79086,15 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
 
 
 
@@ -79007,6 +79103,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -79060,7 +79160,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -79076,7 +79176,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -79122,19 +79222,35 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [external_storage_in_use](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_external_storage_in_use)HTTP status 400
+
+
+HTTP status 400error_code: "external_storage_in_use"
+
+
 
 The External Storage is `active` or `draining`, so this delete didn't erase it. The message says what to do next. On `draining` storage this delete may have started a removal that can't be undone: get the storage and read `status.removal_started`.
 
-error code [external_storage_in_workspace_policy](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_external_storage_in_workspace_policy)HTTP status 400
+
+
+HTTP status 400error_code: "external_storage_in_workspace_policy"
+
+
 
 The External Storage can't be deleted while an Enterprise Frontier Safeguards workspace policy lists it as allowed storage.
 
-error code [invalid_storage_arn](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_invalid_storage_arn)HTTP status 400
+
+
+HTTP status 400error_code: "invalid_storage_arn"
+
+
 
 On Claude Platform on AWS, the External Storage ID in the request is neither a bucket ARN nor an `estrg_` ID, or is the `estrg_` ID of AWS storage. Name AWS storage by its bucket ARN, `arn:<partition>:s3:::<bucket_name>`, which responses return as its `id`.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -79165,7 +79281,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -79232,7 +79348,7 @@ Opaque cursor from a previous response's `next_page`.
 
 
 
-user_profile_ids: optional array of string
+"user_profile_ids\[\]": optional array of string
 
 
 
@@ -79450,7 +79566,15 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
 
 
 
@@ -79459,6 +79583,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -79512,7 +79640,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -79528,7 +79656,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -79861,7 +79989,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -80140,7 +80268,15 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
 
 
 
@@ -80149,6 +80285,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -80202,7 +80342,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -80218,7 +80358,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -80252,7 +80392,11 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [invalid_storage_arn](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_invalid_storage_arn)HTTP status 400
+
+
+HTTP status 400error_code: "invalid_storage_arn"
+
+
 
 On Claude Platform on AWS, the External Storage ID in the request is neither a bucket ARN nor an `estrg_` ID, or is the `estrg_` ID of AWS storage. Name AWS storage by its bucket ARN, `arn:<partition>:s3:::<bucket_name>`, which responses return as its `id`.
 
@@ -80298,7 +80442,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -80575,7 +80719,15 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
 
 
 
@@ -80584,6 +80736,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -80637,7 +80793,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -80653,7 +80809,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -80701,11 +80857,19 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [invalid_storage_arn](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_invalid_storage_arn)HTTP status 400
+
+
+HTTP status 400error_code: "invalid_storage_arn"
+
+
 
 On Claude Platform on AWS, the External Storage ID in the request is neither a bucket ARN nor an `estrg_` ID, or is the `estrg_` ID of AWS storage. Name AWS storage by its bucket ARN, `arn:<partition>:s3:::<bucket_name>`, which responses return as its `id`.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -80755,7 +80919,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -81225,6 +81389,22 @@ error_code: "storage_attach_limit_reached"
 
 
 
+BetaStorageCapacityReachedErrorDetails object{ error_code, field }
+
+
+
+error_code: "storage_capacity_reached"
+
+
+
+field: string
+
+
+
+The request field at fault.
+
+
+
 BetaStorageChangedConcurrentlyErrorDetails object{ error_code, field }
 
 
@@ -81285,7 +81465,7 @@ error_code: "unsupported_region"
 
 
 
-"external_storage_in_use"⁠HTTP status 400
+HTTP status 400error_code: "external_storage_in_use"
 
 
 
@@ -81303,7 +81483,7 @@ error_code: "external_storage_in_use"
 
 
 
-"external_storage_in_workspace_policy"⁠HTTP status 400
+HTTP status 400error_code: "external_storage_in_workspace_policy"
 
 
 
@@ -81321,7 +81501,7 @@ error_code: "external_storage_in_workspace_policy"
 
 
 
-"external_storage_not_available"⁠HTTP status 400
+HTTP status 400error_code: "external_storage_not_available"
 
 
 
@@ -81339,7 +81519,7 @@ error_code: "external_storage_not_available"
 
 
 
-"grant_required"⁠HTTP status 400
+HTTP status 400error_code: "grant_required"
 
 
 
@@ -81357,7 +81537,7 @@ error_code: "grant_required"
 
 
 
-"invalid_storage_arn"⁠HTTP status 400
+HTTP status 400error_code: "invalid_storage_arn"
 
 
 
@@ -81375,7 +81555,7 @@ error_code: "invalid_storage_arn"
 
 
 
-"provider_not_allowed"⁠HTTP status 400
+HTTP status 400error_code: "provider_not_allowed"
 
 
 
@@ -81393,7 +81573,7 @@ error_code: "provider_not_allowed"
 
 
 
-"storage_attach_limit_reached"⁠HTTP status 400
+HTTP status 400error_code: "storage_attach_limit_reached"
 
 
 
@@ -81411,7 +81591,31 @@ error_code: "storage_attach_limit_reached"
 
 
 
-"storage_not_attachable"⁠HTTP status 400
+HTTP status 400error_code: "storage_capacity_reached"
+
+
+
+Anthropic has no room for this External Storage at the moment. Contact your Anthropic account team.
+
+
+
+details: [BetaStorageCapacityReachedErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_storage_capacity_reached_error_details) { error_code, field }
+
+
+
+error_code: "storage_capacity_reached"
+
+
+
+field: string
+
+
+
+The request field at fault.
+
+
+
+HTTP status 400error_code: "storage_not_attachable"
 
 
 
@@ -81435,7 +81639,7 @@ The request field at fault.
 
 
 
-"storage_profile_still_required"⁠HTTP status 400
+HTTP status 400error_code: "storage_profile_still_required"
 
 
 
@@ -81453,7 +81657,7 @@ error_code: "storage_profile_still_required"
 
 
 
-"storage_verification_failed"⁠HTTP status 400
+HTTP status 400error_code: "storage_verification_failed"
 
 
 
@@ -81467,7 +81671,7 @@ details: [BetaStorageVerificationFailedErrorDetails](https://platform.claude.com
 
 
 
-"unsupported_region"⁠HTTP status 400
+HTTP status 400error_code: "unsupported_region"
 
 
 
@@ -81485,7 +81689,7 @@ error_code: "unsupported_region"
 
 
 
-"storage_already_registered"⁠HTTP status 409
+HTTP status 409error_code: "storage_already_registered"
 
 
 
@@ -81503,7 +81707,7 @@ error_code: "storage_already_registered"
 
 
 
-"storage_changed_concurrently"⁠HTTP status 409
+HTTP status 409error_code: "storage_changed_concurrently"
 
 
 
@@ -90324,6 +90528,1665 @@ id: string
 
 
 ID of the Invite.
+
+---
+
+## Get IP Allowlist - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/organization/ip_allowlist/retrieve
+Path: 04-API-Reference/Admin/beta-organization-ip-allowlist-retrieve.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+1.  [API reference](../Endpoints/http.md)
+2.  [Beta](../Endpoints/platform-claude-com-http-beta.md)
+3.  [Organization](platform-claude-com-http-beta-organization.md)
+4.  [IP Allowlist](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist)
+
+# Get IP Allowlist
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+GET/v1/organizations/ip_allowlist
+
+Requires `anthropic-beta: ``admin-ip-allowlist-2026-10-22`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Retrieve the organization's IP allowlist and whether it is enforced.
+
+**Accepted credentials:** in a Claude Enterprise organization, an organization-level Admin API key with the `read:ip_allowlist`, `write:ip_allowlist` or `read:org_audit` scope. In a Claude Console organization, an Admin API key, an OAuth access token with the `org:admin` scope, or a personal key or service account key that isn't scoped to a workspace and whose linked account has the admin role.
+
+While the list is enforced and holds a range, a request from an address outside it returns `403`.
+
+Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2026-10-22`. A request without it, or from an organization not enabled for this beta, returns `404`. The IP Allowlist API is in beta and is available to Claude Enterprise and Claude Console organizations. It is not available to organizations managed through a cloud provider.
+
+##### Headers
+
+
+
+"anthropic-version": optional string
+
+
+
+The version of the Claude API you want to use.
+
+Read more about versioning and our version history [here](../Endpoints/versioning.md).
+
+
+
+"anthropic-beta": array of [AnthropicBeta](../Endpoints/platform-claude-com-http-beta.md#anthropic_beta)
+
+
+
+This endpoint is in beta: requests must send `admin-ip-allowlist-2026-10-22` in this header.
+
+One of the following:
+
+string
+
+
+
+"computer-use-2024-10-22"
+
+
+
+"computer-use-2025-01-24"
+
+
+
+"output-128k-2025-02-19"
+
+
+
+"mcp-client-2025-04-04"
+
+
+
+"mcp-client-2025-11-20"
+
+
+
+"dev-full-thinking-2025-05-14"
+
+
+
+"interleaved-thinking-2025-05-14"
+
+
+
+"code-execution-2025-05-22"
+
+
+
+"context-1m-2025-08-07"
+
+
+
+"context-management-2025-06-27"
+
+
+
+"model-context-window-exceeded-2025-08-26"
+
+
+
+"fast-mode-2026-02-01"
+
+
+
+"output-300k-2026-03-24"
+
+
+
+"user-profiles-2026-03-24"
+
+
+
+"user-profiles-2026-08-18"
+
+
+
+"user-profiles-2026-09-04"
+
+
+
+"advisor-tool-2026-03-01"
+
+
+
+"managed-agents-2026-04-01"
+
+
+
+"dreaming-2026-04-21"
+
+
+
+"thinking-token-count-2026-05-13"
+
+
+
+"server-side-fallback-2026-06-01"
+
+
+
+"server-side-fallback-2026-07-01"
+
+
+
+"fallback-credit-2026-06-01"
+
+
+
+"fallback-credit-2026-07-01"
+
+
+
+"agent-memory-2026-07-22"
+
+
+
+"mid-conversation-tool-changes-2026-07-01"
+
+
+
+"compact-2026-01-12"
+
+
+
+"computer-use-2025-11-24"
+
+
+
+"mcp-tunnels-2026-06-22"
+
+
+
+"structured-outputs-2025-11-13"
+
+
+
+"task-budgets-2026-03-13"
+
+
+
+"thinking-display-updates-2026-08-18"
+
+
+
+"mid-conversation-output-config-2026-07-01"
+
+
+
+"thinking-binding-controls-2026-08-01"
+
+
+
+"mid-conversation-system-clear-at-2026-08-21"
+
+
+
+"compact-2026-09-04"
+
+
+
+"inline-tools-2026-09-15"
+
+
+
+"mcp-client-2026-09-15"
+
+
+
+"ce-plugins-2026-09-01"
+
+
+
+"spend-limit-reads-2026-09-26"
+
+
+
+"telemetry-destinations-2026-08-11"
+
+
+
+"webhooks-2026-10-07"
+
+
+
+"admin-user-sign-out-2026-10-08"
+
+
+
+"message-threads-2026-08-12"
+
+
+
+"analytics-usage-cost-2026-08-24"
+
+
+
+"experimental-claude-tag-2026-10-21"
+
+
+
+"admin-ip-allowlist-2026-10-22"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
+
+
+"message-batches-2024-09-24"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"prompt-caching-2024-07-31"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"pdfs-2024-09-25"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-counting-2024-11-01"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-efficient-tools-2025-02-19"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"files-api-2025-04-14"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
+
+
+
+"extended-cache-ttl-2025-04-11"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"skills-2025-10-02"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
+
+
+
+"cache-diagnosis-2026-04-07"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"ce-user-management-2026-07-13"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+##### Returns
+
+
+
+BetaIPAllowlist object{ type: "ip_allowlist", enforcement, ip_ranges, ip_ranges_version }
+
+
+
+The organization's IP allowlist.
+
+
+
+type: "ip_allowlist"
+
+
+
+defaultip_allowlist
+
+
+
+enforcement: [BetaIPAllowlistEnforcement](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist#beta_ip_allowlist_enforcement)
+
+
+
+Whether the list is enforced. Read-only: turn enforcement on or off in the organization's settings.
+
+One of the following:
+
+ip_ranges: array of string
+
+
+
+The allowed ranges in CIDR notation, sorted by their text.
+
+ip_ranges_version: string
+
+
+
+An opaque version of `ip_ranges`. Send it with a replace, so that the replace cannot overwrite a change made since this read.
+
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+
+
+HTTP status 400error_code: "organization_type_not_supported"
+
+
+
+The endpoint does not support the organization's type. Each endpoint's description says which organization types it supports.
+
+
+
+HTTP status 403error_code: "ip_not_in_allowed_range"
+
+
+
+The organization's IP allowlist is enforced, and the request came from an address outside it or from an unknown address.
+
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+Get IP Allowlist
+
+cURL
+
+
+
+```python
+curl https://api.anthropic.com/v1/organizations/ip_allowlist \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: admin-ip-allowlist-2026-10-22' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+Response 200
+
+
+
+
+
+
+
+```python
+{
+  "enforcement": {
+    "admin_access": {
+      "type": "any_address"
+    },
+    "type": "enabled"
+  },
+  "ip_ranges": [
+    "192.0.2.0/24",
+    "2001:db8::/48"
+  ],
+  "ip_ranges_version": "308c1d686d21b8f5ba8ad995ce27a5c68ffb2278b0979e6446406b4fdb02a5ae",
+  "type": "ip_allowlist"
+}
+```
+
+##### Response examples
+
+Response 200
+
+
+
+
+
+
+
+```python
+{
+  "enforcement": {
+    "admin_access": {
+      "type": "any_address"
+    },
+    "type": "enabled"
+  },
+  "ip_ranges": [
+    "192.0.2.0/24",
+    "2001:db8::/48"
+  ],
+  "ip_ranges_version": "308c1d686d21b8f5ba8ad995ce27a5c68ffb2278b0979e6446406b4fdb02a5ae",
+
+---
+
+## Replace IP Allowlist - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/organization/ip_allowlist/update
+Path: 04-API-Reference/Admin/beta-organization-ip-allowlist-update.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+1.  [API reference](../Endpoints/http.md)
+2.  [Beta](../Endpoints/platform-claude-com-http-beta.md)
+3.  [Organization](platform-claude-com-http-beta-organization.md)
+4.  [IP Allowlist](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist)
+
+# Replace IP Allowlist
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+POST/v1/organizations/ip_allowlist
+
+Requires `anthropic-beta: ``admin-ip-allowlist-2026-10-22`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Replace the organization's IP allowlist with a new list, in one atomic write. Ranges the request leaves out are removed. This does not turn enforcement on or off.
+
+Send the `ip_ranges_version` from the read the change is based on. If the list has changed since then and the request would change it, the request returns `409` with the error code `ip_allowlist_version_mismatch`: read the list again, reapply your change to it, and send the new version.
+
+While the list is enforced, it cannot be empty and must include the address the request comes from. Only that address is checked, so a replace can shut out your other systems. A change normally applies within about 15 minutes and can take longer. Until then, a removed range can still be accepted and an added one refused, so wait before you move traffic to a new range.
+
+A request cannot grow the list past 1,000 ranges, and a new range can be no broader than `/8` in IPv4 or `/32` in IPv6. One request can add and remove up to 450 ranges in total, so make a larger change over several requests.
+
+An SDK can retry a request by itself, so an error can follow an attempt that applied. Wait a few seconds and read the list before you retry.
+
+**Accepted credentials:** in a Claude Enterprise organization, an organization-level Admin API key with the `write:ip_allowlist` scope. In a Claude Console organization, an Admin API key, an OAuth access token with the `org:admin` scope, or a personal key or service account key that isn't scoped to a workspace and whose linked account has the admin role.
+
+While the list is enforced and holds a range, a request from an address outside it returns `403`.
+
+Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2026-10-22`. A request without it, or from an organization not enabled for this beta, returns `404`. The IP Allowlist API is in beta and is available to Claude Enterprise and Claude Console organizations. It is not available to organizations managed through a cloud provider.
+
+##### Headers
+
+
+
+"anthropic-version": optional string
+
+
+
+The version of the Claude API you want to use.
+
+Read more about versioning and our version history [here](../Endpoints/versioning.md).
+
+
+
+"anthropic-beta": array of [AnthropicBeta](../Endpoints/platform-claude-com-http-beta.md#anthropic_beta)
+
+
+
+This endpoint is in beta: requests must send `admin-ip-allowlist-2026-10-22` in this header.
+
+One of the following:
+
+string
+
+
+
+"computer-use-2024-10-22"
+
+
+
+"computer-use-2025-01-24"
+
+
+
+"output-128k-2025-02-19"
+
+
+
+"mcp-client-2025-04-04"
+
+
+
+"mcp-client-2025-11-20"
+
+
+
+"dev-full-thinking-2025-05-14"
+
+
+
+"interleaved-thinking-2025-05-14"
+
+
+
+"code-execution-2025-05-22"
+
+
+
+"context-1m-2025-08-07"
+
+
+
+"context-management-2025-06-27"
+
+
+
+"model-context-window-exceeded-2025-08-26"
+
+
+
+"fast-mode-2026-02-01"
+
+
+
+"output-300k-2026-03-24"
+
+
+
+"user-profiles-2026-03-24"
+
+
+
+"user-profiles-2026-08-18"
+
+
+
+"user-profiles-2026-09-04"
+
+
+
+"advisor-tool-2026-03-01"
+
+
+
+"managed-agents-2026-04-01"
+
+
+
+"dreaming-2026-04-21"
+
+
+
+"thinking-token-count-2026-05-13"
+
+
+
+"server-side-fallback-2026-06-01"
+
+
+
+"server-side-fallback-2026-07-01"
+
+
+
+"fallback-credit-2026-06-01"
+
+
+
+"fallback-credit-2026-07-01"
+
+
+
+"agent-memory-2026-07-22"
+
+
+
+"mid-conversation-tool-changes-2026-07-01"
+
+
+
+"compact-2026-01-12"
+
+
+
+"computer-use-2025-11-24"
+
+
+
+"mcp-tunnels-2026-06-22"
+
+
+
+"structured-outputs-2025-11-13"
+
+
+
+"task-budgets-2026-03-13"
+
+
+
+"thinking-display-updates-2026-08-18"
+
+
+
+"mid-conversation-output-config-2026-07-01"
+
+
+
+"thinking-binding-controls-2026-08-01"
+
+
+
+"mid-conversation-system-clear-at-2026-08-21"
+
+
+
+"compact-2026-09-04"
+
+
+
+"inline-tools-2026-09-15"
+
+
+
+"mcp-client-2026-09-15"
+
+
+
+"ce-plugins-2026-09-01"
+
+
+
+"spend-limit-reads-2026-09-26"
+
+
+
+"telemetry-destinations-2026-08-11"
+
+
+
+"webhooks-2026-10-07"
+
+
+
+"admin-user-sign-out-2026-10-08"
+
+
+
+"message-threads-2026-08-12"
+
+
+
+"analytics-usage-cost-2026-08-24"
+
+
+
+"experimental-claude-tag-2026-10-21"
+
+
+
+"admin-ip-allowlist-2026-10-22"
+
+
+
+"ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"efs-2026-10-01"
+
+
+
+"google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
+
+
+
+"user-profiles-billing-2026-10-01"
+
+
+
+
+
+"message-batches-2024-09-24"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"prompt-caching-2024-07-31"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"pdfs-2024-09-25"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-counting-2024-11-01"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"token-efficient-tools-2025-02-19"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"files-api-2025-04-14"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
+
+
+
+"extended-cache-ttl-2025-04-11"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"skills-2025-10-02"⁠Deprecated
+
+
+
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
+
+
+
+"cache-diagnosis-2026-04-07"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+
+
+"ce-user-management-2026-07-13"⁠Deprecated
+
+
+
+This value is no longer needed. Remove it from your requests.
+
+##### Body
+
+
+
+ip_ranges: array of string
+
+
+
+Every range the list should hold, each an IPv4 or IPv6 range in CIDR notation or a single address. The response returns each range in a normalized form, so `10.0.0.5/24` becomes `10.0.0.0/24`.
+
+maxItems5000
+
+ip_ranges_version: string
+
+
+
+The `ip_ranges_version` from the read or replace this change is based on.
+
+##### Returns
+
+
+
+BetaIPAllowlist object{ type: "ip_allowlist", enforcement, ip_ranges, ip_ranges_version }
+
+
+
+The organization's IP allowlist.
+
+
+
+type: "ip_allowlist"
+
+
+
+defaultip_allowlist
+
+
+
+enforcement: [BetaIPAllowlistEnforcement](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist#beta_ip_allowlist_enforcement)
+
+
+
+Whether the list is enforced. Read-only: turn enforcement on or off in the organization's settings.
+
+One of the following:
+
+ip_ranges: array of string
+
+
+
+The allowed ranges in CIDR notation, sorted by their text.
+
+ip_ranges_version: string
+
+
+
+An opaque version of `ip_ranges`. Send it with a replace, so that the replace cannot overwrite a change made since this read.
+
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+
+
+HTTP status 400error_code: "ip_allowlist_cannot_remove_last_range"
+
+
+
+The list cannot be empty while it is enforced. Add a range, or turn enforcement off first.
+
+
+
+HTTP status 400error_code: "ip_allowlist_duplicate_range"
+
+
+
+Two elements of `ip_ranges` are the same network.
+
+
+
+HTTP status 400error_code: "ip_allowlist_range_too_broad"
+
+
+
+A range the request adds is broader than the API accepts.
+
+
+
+HTTP status 400error_code: "ip_allowlist_too_many_changes"
+
+
+
+The request adds and removes more ranges than one request can. Make the change over several requests.
+
+
+
+HTTP status 400error_code: "ip_allowlist_too_many_ranges"
+
+
+
+The list would grow past the most ranges it can hold.
+
+
+
+HTTP status 400error_code: "ip_allowlist_would_lock_out"
+
+
+
+The list is enforced, and the new list leaves out the address the request came from.
+
+
+
+HTTP status 400error_code: "organization_type_not_supported"
+
+
+
+The endpoint does not support the organization's type. Each endpoint's description says which organization types it supports.
+
+
+
+HTTP status 403error_code: "ip_allowlist_changes_disabled"
+
+
+
+Anthropic sets this organization's IP allowlist, so only Anthropic support can change it.
+
+
+
+HTTP status 403error_code: "ip_not_in_allowed_range"
+
+
+
+The organization's IP allowlist is enforced, and the request came from an address outside it or from an unknown address.
+
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+
+
+HTTP status 409error_code: "ip_allowlist_busy"
+
+
+
+Other changes to the organization were in progress, so nothing was saved. Repeat the request.
+
+
+
+HTTP status 409error_code: "ip_allowlist_version_mismatch"
+
+
+
+The list has changed since `ip_ranges_version` was read, so nothing was saved. Read the list again.
+
+Replace IP Allowlist
+
+cURL
+
+
+
+```python
+curl https://api.anthropic.com/v1/organizations/ip_allowlist \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: admin-ip-allowlist-2026-10-22' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d '{
+          "ip_ranges": [
+            "192.0.2.0/24",
+            "2001:db8::/48"
+          ],
+          "ip_ranges_version": "308c1d686d21b8f5ba8ad995ce27a5c68ffb2278b0979e6446406b4fdb02a5ae"
+        }'
+```
+
+Response 200
+
+
+
+
+
+
+
+```python
+{
+  "enforcement": {
+    "admin_access": {
+      "type": "any_address"
+    },
+    "type": "enabled"
+  },
+  "ip_ranges": [
+    "192.0.2.0/24",
+    "2001:db8::/48"
+  ],
+  "ip_ranges_version": "308c1d686d21b8f5ba8ad995ce27a5c68ffb2278b0979e6446406b4fdb02a5ae",
+  "type": "ip_allowlist"
+}
+```
+
+##### Response examples
+
+Response 200
+
+
+
+
+
+
+
+```python
+{
+  "enforcement": {
+    "admin_access": {
+      "type": "any_address"
+    },
+    "type": "enabled"
+  },
+  "ip_ranges": [
+    "192.0.2.0/24",
+    "2001:db8::/48"
+  ],
+  "ip_ranges_version": "308c1d686d21b8f5ba8ad995ce27a5c68ffb2278b0979e6446406b4fdb02a5ae",
+
+---
+
+## IP Allowlist - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/organization/ip_allowlist
+Path: 04-API-Reference/Admin/beta-organization-ip-allowlist.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+1.  [API reference](../Endpoints/http.md)
+2.  [Beta](../Endpoints/platform-claude-com-http-beta.md)
+3.  [Organization](platform-claude-com-http-beta-organization.md)
+
+# IP Allowlist
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+##### [Get IP Allowlist](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist/retrieve)
+
+GET/v1/organizations/ip_allowlist
+
+Requires `anthropic-beta: ``admin-ip-allowlist-2026-10-22`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Retrieve the organization's IP allowlist and whether it is enforced.
+
+##### [Replace IP Allowlist](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist/update)
+
+POST/v1/organizations/ip_allowlist
+
+Requires `anthropic-beta: ``admin-ip-allowlist-2026-10-22`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Replace the organization's IP allowlist with a new list, in one atomic write. Ranges the request leaves out are removed. This does not turn enforcement on or off.
+
+##### Models
+
+
+
+BetaIPAllowlist object{ type: "ip_allowlist", enforcement, ip_ranges, ip_ranges_version }
+
+
+
+The organization's IP allowlist.
+
+
+
+type: "ip_allowlist"
+
+
+
+defaultip_allowlist
+
+
+
+enforcement: [BetaIPAllowlistEnforcement](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist#beta_ip_allowlist_enforcement)
+
+
+
+Whether the list is enforced. Read-only: turn enforcement on or off in the organization's settings.
+
+One of the following:
+
+ip_ranges: array of string
+
+
+
+The allowed ranges in CIDR notation, sorted by their text.
+
+ip_ranges_version: string
+
+
+
+An opaque version of `ip_ranges`. Send it with a replace, so that the replace cannot overwrite a change made since this read.
+
+
+
+BetaIPAllowlistAdminAccess = [BetaIPAllowlistAdminAccessAnyAddress](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist#beta_ip_allowlist_admin_access_any_address) or [BetaIPAllowlistAdminAccessListedAddressesOnly](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist#beta_ip_allowlist_admin_access_listed_addresses_only)
+
+
+
+One of the following:
+
+
+
+BetaIPAllowlistAdminAccessAnyAddress object{ type: "any_address" }
+
+
+
+People who manage the list may open its settings page from any address.
+
+
+
+type: "any_address"
+
+
+
+defaultany_address
+
+
+
+BetaIPAllowlistAdminAccessListedAddressesOnly object{ type: "listed_addresses_only" }
+
+
+
+People who manage the list must open its settings page from a listed address.
+
+
+
+type: "listed_addresses_only"
+
+
+
+defaultlisted_addresses_only
+
+
+
+BetaIPAllowlistAdminAccessAnyAddress object{ type: "any_address" }
+
+
+
+People who manage the list may open its settings page from any address.
+
+
+
+type: "any_address"
+
+
+
+defaultany_address
+
+
+
+BetaIPAllowlistAdminAccessListedAddressesOnly object{ type: "listed_addresses_only" }
+
+
+
+People who manage the list must open its settings page from a listed address.
+
+
+
+type: "listed_addresses_only"
+
+
+
+defaultlisted_addresses_only
+
+
+
+BetaIPAllowlistBusyErrorDetails object{ error_code }
+
+
+
+error_code: "ip_allowlist_busy"
+
+
+
+
+
+BetaIPAllowlistCannotRemoveLastRangeErrorDetails object{ error_code }
+
+
+
+error_code: "ip_allowlist_cannot_remove_last_range"
+
+
+
+
+
+BetaIPAllowlistChangesDisabledErrorDetails object{ error_code }
+
+
+
+error_code: "ip_allowlist_changes_disabled"
+
+
+
+
+
+BetaIPAllowlistDuplicateRangeErrorDetails object{ error_code, ip_range }
+
+
+
+error_code: "ip_allowlist_duplicate_range"
+
+
+
+ip_range: string
+
+
+
+The network, normalized.
+
+
+
+BetaIPAllowlistEnforcement = [BetaIPAllowlistEnforcementEnabled](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist#beta_ip_allowlist_enforcement_enabled) or [BetaIPAllowlistEnforcementDisabled](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist#beta_ip_allowlist_enforcement_disabled)
+
+
+
+One of the following:
+
+
+
+BetaIPAllowlistEnforcementDisabled object{ type: "disabled" }
+
+
+
+The organization's allowlist is not enforced.
+
+
+
+type: "disabled"
+
+
+
+defaultdisabled
+
+
+
+BetaIPAllowlistEnforcementEnabled object{ type: "enabled", admin_access }
+
+
+
+The organization's allowlist is enforced.
+
+
+
+type: "enabled"
+
+
+
+defaultenabled
+
+
+
+admin_access: [BetaIPAllowlistAdminAccess](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist#beta_ip_allowlist_admin_access)
+
+
+
+Whether people who manage the list may open its settings page from an address outside it, where that page is available. This does not exempt API keys.
+
+One of the following:
+
+
+
+BetaIPAllowlistAdminAccessAnyAddress object{ type: "any_address" }
+
+
+
+People who manage the list may open its settings page from any address.
+
+
+
+type: "any_address"
+
+
+
+defaultany_address
+
+
+
+BetaIPAllowlistAdminAccessListedAddressesOnly object{ type: "listed_addresses_only" }
+
+
+
+People who manage the list must open its settings page from a listed address.
+
+
+
+type: "listed_addresses_only"
+
+
+
+defaultlisted_addresses_only
+
+
+
+BetaIPAllowlistRangeTooBroadErrorDetails object{ error_code, ip_range, min_prefix_length }
+
+
+
+error_code: "ip_allowlist_range_too_broad"
+
+
+
+ip_range: string
+
+
+
+The range, normalized.
+
+min_prefix_length: number
+
+
+
+The shortest prefix accepted for the range's IP version.
+
+
+
+BetaIPAllowlistTooManyChangesErrorDetails object{ added, error_code, max_changes, removed }
+
+
+
+added: number
+
+
+
+The number of ranges the request adds.
+
+error_code: "ip_allowlist_too_many_changes"
+
+
+
+max_changes: number
+
+
+
+The most changes one request can make.
+
+removed: number
+
+
+
+The number of ranges the request removes.
+
+
+
+BetaIPAllowlistTooManyRangesErrorDetails object{ error_code, max_ranges }
+
+
+
+error_code: "ip_allowlist_too_many_ranges"
+
+
+
+max_ranges: number
+
+
+
+The most ranges the list can hold.
+
+
+
+BetaIPAllowlistVersionMismatchErrorDetails object{ error_code }
+
+
+
+error_code: "ip_allowlist_version_mismatch"
+
+
+
+
+
+BetaIPAllowlistWouldLockOutErrorDetails object{ current_ip, error_code }
+
+
+
+current_ip: string
+
+
+
+The address the request came from.
+
+error_code: "ip_allowlist_would_lock_out"
+
+
+
+##### Errors
+
+
+
+HTTP status 400error_code: "ip_allowlist_cannot_remove_last_range"
+
+
+
+The list cannot be empty while it is enforced. Add a range, or turn enforcement off first.
+
+
+
+details: [BetaIPAllowlistCannotRemoveLastRangeErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist#beta_ip_allowlist_cannot_remove_last_range_error_details) { error_code }
+
+
+
+error_code: "ip_allowlist_cannot_remove_last_range"
+
+
+
+
+
+HTTP status 400error_code: "ip_allowlist_duplicate_range"
+
+
+
+Two elements of `ip_ranges` are the same network.
+
+
+
+details: [BetaIPAllowlistDuplicateRangeErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist#beta_ip_allowlist_duplicate_range_error_details) { error_code, ip_range }
+
+
+
+error_code: "ip_allowlist_duplicate_range"
+
+
+
+ip_range: string
+
+
+
+The network, normalized.
+
+
+
+HTTP status 400error_code: "ip_allowlist_range_too_broad"
+
+
+
+A range the request adds is broader than the API accepts.
+
+
+
+details: [BetaIPAllowlistRangeTooBroadErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist#beta_ip_allowlist_range_too_broad_error_details) { error_code, ip_range, min_prefix_length }
+
+
+
+error_code: "ip_allowlist_range_too_broad"
+
+
+
+ip_range: string
+
+
+
+The range, normalized.
+
+min_prefix_length: number
+
+
+
+The shortest prefix accepted for the range's IP version.
+
+
+
+HTTP status 400error_code: "ip_allowlist_too_many_changes"
+
+
+
+The request adds and removes more ranges than one request can. Make the change over several requests.
+
+
+
+details: [BetaIPAllowlistTooManyChangesErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist#beta_ip_allowlist_too_many_changes_error_details) { added, error_code, max_changes, removed }
+
+
+
+added: number
+
+
+
+The number of ranges the request adds.
+
+error_code: "ip_allowlist_too_many_changes"
+
+
+
+max_changes: number
+
+
+
+The most changes one request can make.
+
+removed: number
+
+
+
+The number of ranges the request removes.
+
+
+
+HTTP status 400error_code: "ip_allowlist_too_many_ranges"
+
+
+
+The list would grow past the most ranges it can hold.
+
+
+
+details: [BetaIPAllowlistTooManyRangesErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist#beta_ip_allowlist_too_many_ranges_error_details) { error_code, max_ranges }
+
+
+
+error_code: "ip_allowlist_too_many_ranges"
+
+
+
+max_ranges: number
+
+
+
+The most ranges the list can hold.
+
+
+
+HTTP status 400error_code: "ip_allowlist_would_lock_out"
+
+
+
+The list is enforced, and the new list leaves out the address the request came from.
+
+
+
+details: [BetaIPAllowlistWouldLockOutErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist#beta_ip_allowlist_would_lock_out_error_details) { current_ip, error_code }
+
+
+
+current_ip: string
+
+
+
+The address the request came from.
+
+error_code: "ip_allowlist_would_lock_out"
+
+
+
+
+
+HTTP status 403error_code: "ip_allowlist_changes_disabled"
+
+
+
+Anthropic sets this organization's IP allowlist, so only Anthropic support can change it.
+
+
+
+details: [BetaIPAllowlistChangesDisabledErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist#beta_ip_allowlist_changes_disabled_error_details) { error_code }
+
+
+
+error_code: "ip_allowlist_changes_disabled"
+
+
+
+
+
+HTTP status 409error_code: "ip_allowlist_busy"
+
+
+
+Other changes to the organization were in progress, so nothing was saved. Repeat the request.
+
+
+
+details: [BetaIPAllowlistBusyErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist#beta_ip_allowlist_busy_error_details) { error_code }
+
+
+
+error_code: "ip_allowlist_busy"
+
+
+
+
+
+HTTP status 409error_code: "ip_allowlist_version_mismatch"
+
+
+
+The list has changed since `ip_ranges_version` was read, so nothing was saved. Read the list again.
+
+
+
+details: [BetaIPAllowlistVersionMismatchErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist#beta_ip_allowlist_version_mismatch_error_details) { error_code }
+
+
+
+error_code: "ip_allowlist_version_mismatch"
 
 ---
 
@@ -193411,7 +195274,7 @@ error_code: "authorization_check_unavailable"
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/spending-rate-limits.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/platform-claude-com-spending-rate-limits.md) in the Claude Console.
 
 ##### [Update API Key](https://platform.claude.com/docs/en/api/http/beta/organization/api_keys/update)
 

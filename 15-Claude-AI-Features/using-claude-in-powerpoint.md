@@ -221,7 +221,7 @@ Claude for PowerPoint shares context with Claude for Excel, Word, and Outlook, s
 
 The add-in handles long sessions for you so a single conversation can span an entire workflow.
 
-- **Auto-compaction**: longer conversations are automatically compacted into new conversations to avoid running out of context. See [Understanding usage and length limits](https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits).
+- **Auto-compaction**: longer conversations are automatically compacted into new conversations to avoid running out of context. See [Understanding usage and length limits](../22-Safety-Policy/understanding-usage-and-length-limits.md).
 
 Your use of Claude for PowerPoint is associated with your existing Claude account and is subject to the same usage limits.
 

@@ -2,7 +2,7 @@
 title: "Syracuse University Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/syracuse"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-09T06:24:41Z"
+fetched_at: "2026-12-10T06:26:52Z"
 tags: ["case-studies", "enterprise"]
 ---
 

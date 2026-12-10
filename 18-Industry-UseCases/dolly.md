@@ -2,7 +2,7 @@
 title: "Dolly Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/dolly"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-09T06:23:55Z"
+fetched_at: "2026-12-10T06:26:13Z"
 tags: ["api", "case-studies"]
 ---
 

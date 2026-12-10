@@ -2,8 +2,8 @@
 title: "Auto mode classifier request charges - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/auto-mode-classifier-billing"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-08T06:25:00Z"
-last_modified: "Tue, 08 Dec 2026 04:38:50 GMT"
+fetched_at: "2026-12-10T06:24:58Z"
+last_modified: "Thu, 10 Dec 2026 05:22:00 GMT"
 tags: ["billing", "claude-code", "prompting"]
 ---
 
@@ -23,11 +23,11 @@ Permissions and sandboxing
 
 Copy pageCopy page
 
-Resolve the Claude Code notice saying this session isn’t eligible for auto mode’s no-charge classifier requests: what it means, why it appears, and what to do.
+Resolve Claude Code’s auto mode notice saying this session isn’t eligible: what it means, why it appears, and what to do.
 
 Copy pageCopy page
 
-In [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), a classifier checks actions such as shell commands and network requests before they run. Wherever [server-side checks are on](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review), the server performs those checks as part of the session’s own model requests, at no charge. This notice means the server’s checks aren’t reaching your session, so Claude Code is making its own classifier requests instead:
+In [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), a classifier checks actions such as shell commands and network requests before they run. Wherever [server-side checks are on](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review), the server performs those checks as part of the session’s own model requests. This notice means the server’s checks aren’t reaching your session, so Claude Code is making its own classifier requests instead:
 
 ```python
 We're changing auto mode to no longer charge for classifier requests in Claude Code. However, this session isn't eligible.

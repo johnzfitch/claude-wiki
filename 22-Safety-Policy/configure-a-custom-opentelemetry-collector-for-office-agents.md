@@ -2,13 +2,13 @@
 title: "Configure a custom OpenTelemetry collector for Office agents | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14447276-configure-a-custom-opentelemetry-collector-for-office-agents"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-09T06:23:42Z"
+fetched_at: "2026-12-10T06:25:39Z"
 tags: ["agents", "safety"]
 ---
 
 # Configure a custom OpenTelemetry collector for Office agents
 
-August 5, 2026
+Updated today
 
 
 You can route full audit telemetry from Office agents to your own OpenTelemetry (OTEL) collector. This gives your organization complete control over retention, encryption, and integration with your SIEM or observability platform.
@@ -37,7 +37,7 @@ Setup differs depending on how your organization authenticates with Claude.
 
 ### Claude Enterprise (OAuth) organizations
 
-An organization administrator sets the collector endpoint in the Claude.ai admin console under **[Organization settings \> Office agents](https://claude.ai/admin-settings/office-agents)**. The setting applies organization-wide.
+An organization administrator sets the collector endpoint in the Claude.ai admin console under **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**, in **Monitoring**. The setting applies organization-wide.
 
 [TABLE]
 
@@ -57,9 +57,9 @@ If `otlp_endpoint` is unset or empty, no custom collector is configured and the 
 
 **Channel 1: Manifest URL parameter**
 
-Append the keys as query string parameters to the taskpane URL in your custom add-in manifest:
+Append the keys to the taskpane URL in your custom add-in manifest, with otlp_headers after \# so the credential stays out of server request logs:
 
-`https://<addin-host>/taskpane.html?otlp_endpoint=https://otel-collector.your-domain.com&otlp_headers=Authorization=Bearer%20<token>`
+`https://<addin-host>/taskpane.html?otlp_endpoint=https://otel-collector.your-domain.com#otlp_headers=Authorization=Bearer%20<token>`
 
 URL-encode the values. This applies the configuration to every user who installs the manifest.
 

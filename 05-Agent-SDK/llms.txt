@@ -4688,7 +4688,7 @@ This page covers MCP configuration for the Agent SDK. To add MCP servers to the 
 
 ## [](#quickstart)Quickstart
 
-This example connects to the [Claude Code documentation](../01-Getting-Started/overview.md) MCP server using [HTTP transport](#http%2Fsse-servers) and uses [`allowedTools`](#allow-mcp-tools) with a wildcard to permit all tools from the server.
+This example connects to the [Claude Code documentation](../02-Claude-Code-CLI/code-home.md) MCP server using [HTTP transport](#http%2Fsse-servers) and uses [`allowedTools`](#allow-mcp-tools) with a wildcard to permit all tools from the server.
 
 TypeScript
 
@@ -6732,7 +6732,7 @@ The Agent SDK, the CLI, the Client SDK, and Managed Agents differ in who runs th
 | You want to | Use | What you get |
 |----|----|----|
 | Embed Claude Code’s agent in your own Python or TypeScript application, in a process you operate | **Agent SDK** | A library that runs the Claude Code binary, with Claude Code’s [capabilities](#capabilities), such as built-in tools, permissions, sessions, and hooks. |
-| Do interactive development or run one-off tasks from a terminal | [**Claude Code CLI**](../01-Getting-Started/overview.md) | The terminal interface, built for daily interactive use. |
+| Do interactive development or run one-off tasks from a terminal | [**Claude Code CLI**](../02-Claude-Code-CLI/code-home.md) | The terminal interface, built for daily interactive use. |
 | Call the Claude API directly from your own code | [**Client SDK**](../04-API-Reference/Other/cli-sdks-libraries-overview.md) | Direct access to the Claude API from any of the client SDK languages. You write the tool loop yourself, or let the client SDK’s beta [tool runner](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-tool-runner.md) drive it. |
 | Have Anthropic host the agent, configured through the Claude API | [**Managed Agents**](../04-API-Reference/Other/managed-agents-overview.md) | A hosted agent harness that runs the agent loop, with sessions in an Anthropic-managed cloud sandbox or a [self-hosted sandbox](../04-API-Reference/Other/managed-agents-self-hosted-sandboxes.md) on your own infrastructure. Use it from the [SDK for your language](../04-API-Reference/Other/managed-agents-quickstart.md#install-the-sdk), the `ant` CLI, or the REST API. |
 
@@ -8640,7 +8640,7 @@ class ClaudeAgentOptions:
 | `cli_path` | `str | Path | None` | `None` | Custom path to the Claude Code CLI executable |
 | `settings` | `str | None` | `None` | Path to a settings file or an inline JSON string |
 | `add_dirs` | `list[str | Path]` | `[]` | Additional directories Claude can access. The SDK passes each entry to Claude Code as `--add-dir`, so with the `project` setting source Claude Code also [loads the directory’s skills, commands, and subagents](../02-Claude-Code-CLI/permissions.md#additional-directories-grant-file-access-not-configuration) |
-| `env` | `dict[str, str]` | `{}` | Environment variables merged on top of the inherited process environment. See [Environment variables](../02-Claude-Code-CLI/env-vars.md) for variables the underlying CLI reads, and [Handle slow or stalled API responses](#handle-slow-or-stalled-api-responses) for timeout-related variables. Set `CLAUDE_AGENT_SDK_CLIENT_APP` to identify your app in the User-Agent header |
+| `env` | `dict[str, str]` | `{}` | Environment variables merged on top of the inherited process environment. See [Environment variables](../02-Claude-Code-CLI/env-vars.md) for variables the underlying CLI reads, and [Handle slow or stalled API responses](#handle-slow-or-stalled-api-responses) for timeout-related variables. A settings file’s [`env` block](../02-Claude-Code-CLI/settings-reference.md#env) can override your values; see the [`setting_sources`](#settingsource) option. Set `CLAUDE_AGENT_SDK_CLIENT_APP` to identify your app in the User-Agent header |
 | `extra_args` | `dict[str, str | None]` | `{}` | Additional CLI arguments to pass directly to the CLI |
 | `max_buffer_size` | `int | None` | `None` | Longest single message the SDK accepts from the CLI, in characters. `None` uses 1,048,576. A longer message raises [`CLIJSONDecodeError`](#clijsondecodeerror) |
 | `debug_stderr` | `Any` | `sys.stderr` | *Deprecated* - The SDK ignores this value. Use the `stderr` callback for CLI stderr output |
@@ -9468,7 +9468,7 @@ When several background tasks finish close together, Claude Code can answer thei
 | `cache_creation_input_tokens` | `int` | Tokens used to create new cache entries. |
 | `cache_read_input_tokens` | `int` | Tokens read from existing cache entries. |
 
-The `model_usage` dict maps model names to per-model usage. It covers every model call made through the query pipeline: the main loop, subagents, and internal calls such as compaction and Workflow agents. Helper calls outside that pipeline, such as the permission classifier and token-counting requests, are excluded from `model_usage`. Treat `model_usage` as an estimate, not a billing statement. In [streaming input mode](agent-sdk-streaming-vs-single-mode.md), `model_usage` and `total_cost_usd` are cumulative across turns, so read the latest result rather than summing across results. A call that resumes a session also counts the [totals restored from the session’s earlier calls](agent-sdk-cost-tracking.md#accumulate-costs-across-multiple-calls). See [Track costs in streaming input mode](agent-sdk-cost-tracking.md#track-costs-in-streaming-input-mode) for resets and [Recover totals after a session crash](agent-sdk-cost-tracking.md#recover-totals-after-a-session-crash) for zeroed results. Each value in `model_usage` is a `ModelUsage` TypedDict, imported via `from claude_agent_sdk.types import ModelUsage`. Its keys use camelCase because the SDK passes the value through unmodified from the underlying CLI process, matching the TypeScript [`ModelUsage`](agent-sdk-typescript.md#modelusage) type:
+The `model_usage` dict maps model names to per-model usage. It covers every model call made through the query pipeline: the main loop, subagents, and internal calls such as compaction and Workflow agents. Some helper calls outside that pipeline, such as token-counting requests, are excluded from `model_usage`. Treat `model_usage` as an [estimate](agent-sdk-cost-tracking.md#estimates-not-billing). For authoritative billing, see [Manage costs for your organization](../17-Billing-Plans/costs.md#manage-costs-for-your-organization). In [streaming input mode](agent-sdk-streaming-vs-single-mode.md), `model_usage` and `total_cost_usd` are cumulative across turns, so read the latest result rather than summing across results. A call that resumes a session also counts the [totals restored from the session’s earlier calls](agent-sdk-cost-tracking.md#accumulate-costs-across-multiple-calls). See [Track costs in streaming input mode](agent-sdk-cost-tracking.md#track-costs-in-streaming-input-mode) for resets and [Recover totals after a session crash](agent-sdk-cost-tracking.md#recover-totals-after-a-session-crash) for zeroed results. Each value in `model_usage` is a `ModelUsage` TypedDict, imported via `from claude_agent_sdk.types import ModelUsage`. Its keys use camelCase because the SDK passes the value through unmodified from the underlying CLI process, matching the TypeScript [`ModelUsage`](agent-sdk-typescript.md#modelusage) type:
 
 | Key | Type | Description |
 |----|----|----|
@@ -10772,7 +10772,7 @@ Grep returns this dict shape in each output mode. Which optional keys are presen
     "cell_type": "code" | "markdown",  # The cell type
     "language": str,  # The notebook's programming language
     "edit_mode": str,  # The edit mode that was used
-    "error": str | None,  # Error message when the operation failed
+    "error": str | None,  # Empty string; check ToolResultBlock.is_error for failures
     "notebook_path": str,  # The notebook file
     "original_file": str,  # Notebook content before the edit
     "updated_file": str,  # Notebook content after the edit
@@ -11817,7 +11817,7 @@ Claude Code and the Agent SDK can execute code, access files, and interact with 
 
 ## [](#threat-model)Threat model
 
-Agents can take unintended actions due to prompt injection (instructions embedded in content they process) or model error. Claude models are designed to resist this; see the [model overview](../20-Models/about-claude-models-overview.md) and the system card for the model you deploy for evaluation details. Defense in depth is still good practice though. For example, if an agent processes a malicious file that instructs it to send customer data to an external server, network controls can block that request entirely.
+Agents can take unintended actions due to prompt injection (instructions embedded in content they process) or model error. Claude models are designed to resist this; see the [model overview](../20-Models/about-claude-models-overview.md) and the system card for the model you deploy for evaluation details. Defense in depth is still good practice.
 
 ## [](#built-in-security-features)Built-in security features
 
@@ -16086,7 +16086,7 @@ If Claude completes tasks directly instead of delegating to your subagent:
 
 Claude Code watches `~/.claude/agents/` and `.claude/agents/` and picks up a new or edited agent file within a few seconds, with no restart needed. If a definition never appears, work through these causes:
 
-- **New `agents` directory**: the watcher covers only directories that existed when the session started, so the first file in a new directory needs a session restart. This is the most common cause.
+- **New `agents` directory**: before Claude Code v2.1.329, restart the session if you created the `agents` directory mid-session.
 - **Invalid frontmatter or a duplicate `name`**: check the file’s YAML, and whether an existing agent already uses the `name`.
 - **`--disable-slash-commands`**: sessions started with this flag don’t watch these directories and always need a restart to load new files.
 - **A file under an added directory**: Claude Code loads `.claude/agents/` from directories added with the `add_dirs` (Python) or `additionalDirectories` (TypeScript) option, or the CLI’s `--add-dir` or `/add-dir`, but doesn’t watch them, so a new or edited file there needs a session restart.
@@ -17602,12 +17602,15 @@ for await (const message of query({
 
 ### [](#import-the-/core-entry-when-you-bundle-the-agent-sdk)Import the `/core` entry when you bundle the Agent SDK
 
-If your application bundles the Agent SDK together with its own dependencies, import from `@anthropic-ai/claude-agent-sdk/core` instead of the package root. The `/core` entry requires TypeScript Agent SDK v0.3.282 or later, and its types require TypeScript 5.0 or later. To keep the code your application loads small, the `/core` entry leaves out some root exports:
+If your application bundles the Agent SDK together with its own dependencies, import from `@anthropic-ai/claude-agent-sdk/core` instead of the package root. The `/core` entry requires TypeScript Agent SDK v0.3.282 or later, and its types require TypeScript 5.0 or later. You can import the following exports from `/core`:
 
-- **Exported**: the same `query()`, `startup()`, [`prewarm()`](#prewarm), `tool()`, `createSdkMcpServer()`, and `resolveSettings()` as the root entry, along with the functions that rename, tag, and delete sessions, `AbortError`, the runtime constants, and every type. Importing the alpha `prewarm()` from `/core` requires Agent SDK v0.3.314 or later.
-- **Left out**: root exports including the `InMemorySessionStore` class and the helpers that list, read, fork, import, and summarize sessions. If you need one of them, use the root entry instead.
+- The same `query()`, `startup()`, `tool()`, `createSdkMcpServer()`, `resolveSettings()`, and `matchDeniedModels()` functions as the root entry
+- The alpha [`prewarm()`](#prewarm) function, in Agent SDK v0.3.314 or later
+- The [`getSessionInfo()`](#getsessioninfo) function, in Agent SDK v0.3.326 or later
+- The functions that rename, tag, archive, and delete sessions
+- The `AbortError` class, the runtime constants, and every type
 
-The root entry inlines its own copies of `zod` and `@modelcontextprotocol/sdk`. The `/core` entry imports them from your `node_modules` at the ranges the Agent SDK’s `peerDependencies` declare, so a bundle that already includes them doesn’t carry a second copy. Import from either the root or `/core` in a given process, not both: they are separate bundles, and loading both gives you two copies of the Agent SDK’s classes and state.
+Use the root entry instead if you need an export that `/core` excludes, such as the `getSessionMessages()` function or the `InMemorySessionStore` class. The root entry inlines its own copies of `zod` and `@modelcontextprotocol/sdk`. The `/core` entry imports them from your `node_modules` at the ranges the Agent SDK’s `peerDependencies` declare, so a bundle that already includes them doesn’t carry a second copy. Import from either the root or `/core` in a given process, not both: they are separate bundles, and loading both gives you two copies of the Agent SDK’s classes and state.
 
 ## [](#functions)Functions
 
@@ -18098,7 +18101,7 @@ Configuration object for the `query()` function.
 | `disallowedTools` | `string[]` | `[]` | Tools to deny. A bare name such as `"Bash"` removes the tool from Claude’s context. A scoped rule such as `"Bash(rm *)"` leaves the tool available and denies matching calls in every permission mode, including `bypassPermissions`, for the command [as written](../02-Claude-Code-CLI/permissions.md#bash-rule-limits). See [Permissions](agent-sdk-permissions.md#allow-and-deny-rules) |
 | `effort` | `'low' | 'medium' | 'high' | 'xhigh' | 'max'` | `undefined` | Controls how much effort Claude puts into its response. Works with adaptive thinking to guide thinking depth. See [adjust the effort level](../02-Claude-Code-CLI/model-config.md#adjust-effort-level) |
 | `enableFileCheckpointing` | `boolean` | `false` | Enable file change tracking for rewinding. See [File checkpointing](agent-sdk-file-checkpointing.md) |
-| `env` | `Record<string, string | undefined>` | `process.env` | Environment variables. When set, this replaces the subprocess environment instead of merging with `process.env`, so pass `{ ...process.env, YOUR_VAR: 'value' }` to keep inherited variables like `PATH`. See [Handle slow or stalled API responses](#handle-slow-or-stalled-api-responses) for an example of this pattern, and [Environment variables](../02-Claude-Code-CLI/env-vars.md) for variables the underlying CLI reads. Set `CLAUDE_AGENT_SDK_CLIENT_APP` to identify your app in the User-Agent header |
+| `env` | `Record<string, string | undefined>` | `process.env` | Environment variables. When set, this replaces the subprocess environment instead of merging with `process.env`, so pass `{ ...process.env, YOUR_VAR: 'value' }` to keep inherited variables like `PATH`. See [Handle slow or stalled API responses](#handle-slow-or-stalled-api-responses) for an example of this pattern, and [Environment variables](../02-Claude-Code-CLI/env-vars.md) for variables the underlying CLI reads. A settings file’s [`env` block](../02-Claude-Code-CLI/settings-reference.md#env) can override your values; see [`settingSources`](#settingsource). Set `CLAUDE_AGENT_SDK_CLIENT_APP` to identify your app in the User-Agent header |
 | `executable` | `'bun' | 'deno' | 'node'` | Auto-detected | JavaScript runtime to use |
 | `executableArgs` | `string[]` | `[]` | Arguments to pass to the executable |
 | `extraArgs` | `Record<string, string | null>` | `{}` | Additional arguments |
@@ -19070,18 +19073,21 @@ type McpServerToolPolicy = {
 
 ##### `permission_policy` values
 
-Choose `always_ask` to approve each call yourself, or `always_deny` to block the tool outright:
+Choose `always_ask` to require approval for Claude’s calls to the tool, or `always_deny` to block them:
 
-- **`always_ask`**: each call to the tool [needs approval](agent-sdk-permissions.md#how-permissions-are-evaluated), even if an `allowedTools` entry or allow rule covers it. The call goes to your `canUseTool` callback or [`permissionPromptToolName`](#options) tool, unless it’s settled first. A [mod](../08-Plugins-Skills/plugins-mods-overview.md) in a plugin you load [can approve it first](../02-Claude-Code-CLI/permissions.md#precedence-among-rules-hooks-and-mods). Otherwise, in `dontAsk` mode it’s denied, and in [`auto`, `plan`, and `bypassPermissions` mode](#permission-modes-that-can-approve-an-always_ask-call) it can be approved before it reaches your callback
+- **`always_ask`**: each call Claude makes to the tool [needs approval](agent-sdk-permissions.md#how-permissions-are-evaluated), even if an `allowedTools` entry or allow rule covers it. The call goes to your `canUseTool` callback or [`permissionPromptToolName`](#options) tool, unless it’s approved or denied first:
+  - A [mod](../08-Plugins-Skills/plugins-mods-overview.md) in a plugin you load [can approve the call](../02-Claude-Code-CLI/permissions.md#precedence-among-rules-hooks-and-mods)
+  - In `dontAsk` mode, the call is denied unless a mod approved it
+  - In [`auto`, `plan`, and `bypassPermissions` mode](#permission-modes-that-can-approve-an-always_ask-call), the call can be approved before it reaches your callback
 - **`always_deny`**: Claude Code removes the tool from Claude’s context in every permission mode, including `bypassPermissions`. Removal requires Claude Code v2.1.324 or later
 
-If you pass neither `canUseTool` nor `permissionPromptToolName`, or set [`permissionPrompts`](#options) to `'none'`, an `always_ask` call that isn’t settled first is denied unless a [`PermissionRequest` hook](../07-Hooks/hooks.md#permissionrequest) allows it.
+Under either value, a [mod’s own call](../08-Plugins-Skills/plugins-mods-admin.md#know-what-happens-by-default) to the tool can run without your approval. If you omit both `canUseTool` and `permissionPromptToolName`, or set [`permissionPrompts`](#options) to `'none'`, an `always_ask` call that still needs approval is denied unless a [`PermissionRequest` hook](../07-Hooks/hooks.md#permissionrequest) allows it.
 
 ##### Permission modes that can approve an `always_ask` call
 
 In `auto`, `plan`, and `bypassPermissions` mode, a call to a tool marked [`always_ask`](#permission-policy-values) can be approved before it reaches your `canUseTool` callback.
 
-- **`auto`**: the auto mode [classifier](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) reviews the call and can allow it. To make every call reach your callback in `auto` mode, set `destructiveHint: true` in the tool’s [annotations](#toolannotations)
+- **`auto`**: the auto mode [classifier](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) reviews the call and can allow it. To make Claude’s calls reach your callback in `auto` mode, set `destructiveHint: true` in the tool’s [annotations](#toolannotations)
 - **`plan`**: while [auto mode is available](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) to the session, calls to an `always_ask` tool annotated `readOnlyHint: true` go to the auto mode classifier, which can allow them. Calls to other `always_ask` tools reach your callback. To make a read-only tool’s calls reach your callback too, add `destructiveHint: true` to that tool’s annotations alongside `readOnlyHint: true`. Alternatively, set [`useAutoModeDuringPlan`](../02-Claude-Code-CLI/settings-reference.md#useautomodeduringplan) to `false`, which turns the classifier off during planning
 - **`bypassPermissions`**: when the [`CLAUDE_CODE_REMOTE`](../02-Claude-Code-CLI/env-vars.md#variables) environment variable is `true`, as it is in a [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md), the call is approved without your callback, whatever the tool’s annotations. Anywhere else the call reaches your callback. To make it reach your callback in a cloud session too, run the session in `default` or `acceptEdits` mode instead
 
@@ -19399,7 +19405,7 @@ Several fields on the result carry diagnostic detail beyond `subtype`:
 - `first_content_frame_ms`: time in milliseconds until the first `content_block_start` or `content_block_delta` stream event, counting thinking blocks as content. Present on the success arm only. Requires Agent SDK v0.3.260 or later.
 - `first_stream_post_ms`, `first_stream_post_ack_ms`, `first_stream_post_wall_ms`: timings for uploading the turn’s first stream event. Claude Code records them only in sessions it streams to claude.ai, such as [cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md), and the results `query()` yields don’t carry them. Requires Agent SDK v0.3.260 or later.
 - `usage`: main agent loop only. Excludes subagent and auxiliary model calls, and is per-turn in streaming-input sessions. Prefer `modelUsage` for token/cost accounting.
-- `modelUsage`: per-model totals for every model call made through the query pipeline during this `query()` call, including the main loop, subagents, and internal calls such as compaction and Workflow agents. Helper calls outside that pipeline, such as the permission classifier and token-counting requests, are excluded. A call that resumes a session also counts the [per-model totals restored from the session’s earlier calls](agent-sdk-cost-tracking.md#accumulate-costs-across-multiple-calls). In streaming-input sessions the totals are cumulative across turns, so read the latest result rather than summing across results. See [Track costs in streaming input mode](agent-sdk-cost-tracking.md#track-costs-in-streaming-input-mode) for resets and [Recover totals after a session crash](agent-sdk-cost-tracking.md#recover-totals-after-a-session-crash) for zeroed results.
+- `modelUsage`: per-model totals for every model call made through the query pipeline during this `query()` call, including the main loop, subagents, and internal calls such as compaction and Workflow agents. Some helper calls outside that pipeline, such as token-counting requests, are excluded. A call that resumes a session also counts the [per-model totals restored from the session’s earlier calls](agent-sdk-cost-tracking.md#accumulate-costs-across-multiple-calls). In streaming-input sessions the totals are cumulative across turns, so read the latest result rather than summing across results. See [Track costs in streaming input mode](agent-sdk-cost-tracking.md#track-costs-in-streaming-input-mode) for resets and [Recover totals after a session crash](agent-sdk-cost-tracking.md#recover-totals-after-a-session-crash) for zeroed results.
 - `total_cost_usd`: cumulative estimated cost in USD, covering the same calls as `modelUsage` and reset at the same points. A call that resumes a session also counts the [totals restored from the session’s earlier calls](agent-sdk-cost-tracking.md#accumulate-costs-across-multiple-calls). It is an estimate, not a billing statement. See [Track cost and usage](agent-sdk-cost-tracking.md) for accuracy caveats.
 - `queued_turn_count`: the number of messages you sent with `origin: { kind: "human" }` that are still waiting when Claude Code produced the result. See [`queued_turn_count`](#queued_turn_count) for what `0` and an absent field tell you.
 - `result_index`: where this result falls in the run’s delivery order, counting from 0 across every result the process writes. Present on both arms. A result whose write fails still consumes its number, so a gap in the sequence means a result was lost. Requires Agent SDK v0.3.268 or later.
@@ -22967,7 +22973,7 @@ type RewindFilesResult = {
 };
 ```
 
-`skippedLinks` counts the tracked paths the rewind refused to restore or delete for link safety: a symlink, hard link, or other non-regular file at the tracked path, a parent directory that no longer resolves to where it pointed when the checkpoint was taken, or a backup that couldn’t be read safely. The field requires Claude Code v2.1.216 or later. A preview call with `rewindFiles(userMessageId, { dryRun: true })` never sets it.
+`skippedLinks` counts the tracked paths the rewind [skipped for link safety](../02-Claude-Code-CLI/errors.md#restored-the-code-but-skipped-files), such as symlinks. The field requires Claude Code v2.1.216 or later.
 
 ### [](#sdkstatusmessage)`SDKStatusMessage`
 

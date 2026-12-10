@@ -2,13 +2,11 @@
 title: "Use two-step verification by text message | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18927075-use-two-step-verification-by-text-message"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-09T06:23:56Z"
+fetched_at: "2026-12-10T06:25:56Z"
 tags: ["enterprise", "safety"]
 ---
 
 # Use two-step verification by text message
-
-Updated today
 
 
 Two-step verification helps protect your Claude account if someone else gets access to your email. After you sign in with your email, Google, or Apple, we text a six-digit code to your phone, and you enter it to confirm it's you. This article explains how to turn two-step verification on or off, change your number, and get help with codes.

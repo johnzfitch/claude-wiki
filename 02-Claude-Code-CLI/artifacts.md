@@ -2,8 +2,8 @@
 title: "Share session output as artifacts - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/artifacts"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-09T06:22:46Z"
-last_modified: "Wed, 09 Dec 2026 04:47:57 GMT"
+fetched_at: "2026-12-10T06:25:29Z"
+last_modified: "Thu, 10 Dec 2026 05:22:07 GMT"
 tags: ["claude-code", "connectors", "mcp"]
 ---
 
@@ -129,7 +129,7 @@ Ask Claude to revise the page, or let a long-running task republish as it makes 
 Add a per-region breakdown below the summary chart and republish.
 ```
 
-To update an artifact from a different session, give Claude its URL, or attach it with [`/artifacts`](#find-an-artifact-again). Without either, a new session creates a new artifact instead of updating one.
+To update an artifact from a different session, give Claude its URL, or attach it with [`/artifacts`](#find-an-artifact-again).
 
 ```python
 Update https://claude.ai/code/artifact/5fbea6f3-... with today's numbers.
@@ -325,15 +325,15 @@ Claude treats your design system as higher precedence than its own choices, and 
 
 ## [](#start-from-a-slides-design-or-docs-template)Start an artifact from a template
 
-The [artifact templates](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_11d5a9a5fa) on your claude.ai account also work from Claude Code. For example, use the [Claude Design](../15-Claude-AI-Features/get-started-with-claude-design.md) template for a visual design, or the [Claude Docs](../15-Claude-AI-Features/get-started-with-claude-docs.md) template for a document other people will read and edit. Your account can include others, such as Sheets, Whiteboards, or Data. To see which ones your session has, ask Claude to list the artifact templates available to you. To use a template from Claude Code, you need:
+The [artifact templates](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_11d5a9a5fa) on your claude.ai account also work from Claude Code. For example, use the [Claude Design](../15-Claude-AI-Features/get-started-with-claude-design.md) template for a visual design, or the [Claude Docs](https://support.claude.com/en/articles/16923645-get-started-with-claude-docs) template for a document other people will read and edit. Your account can include others, such as Sheets, Whiteboards, or Data. To see which ones your session has, ask Claude to list the artifact templates available to you. To use a template from Claude Code, you need:
 
 - A session where [artifacts are available](#availability)
-- On Team and Enterprise plans, the template turned on for your organization. If it’s off, ask an Owner to [turn the template on](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_6e06d8f1a8) under [**Organization settings \> Artifacts**](https://claude.ai/admin-settings/artifacts) on claude.ai.
-- On Enterprise plans with custom roles, a role that [includes the template](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_d830917488)
+- On Team and Enterprise plans, the template turned on for your organization. If it’s off, ask an Owner to [turn the template on](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md#h_6e06d8f1a8) under [**Organization settings \> Artifacts**](https://claude.ai/admin-settings/artifacts) on claude.ai.
+- On Enterprise plans with custom roles, a role that [includes the template](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md#h_d830917488)
 - For the Docs and Sheets templates, the [Claude Docs connector](#write-a-document-with-claude-docs), which Claude uses to write the content of both. If you [turned the connector off](../06-MCP-Tools/General/mcp.md#disable-claude-ai-connectors), turn it back on first.
 - Claude Code v2.1.265 or later, if you start the Design template with its [`/design` command](#draft-a-design-canvas)
 
-To start from a template, name it or describe what you want, such as “write this plan up as a doc for the team” or “make a shared task spreadsheet”. Claude picks the matching template, fills it from your request and from what the session already has, and gives you the link. To get a file instead, name the format, such as `.csv`. To edit the artifact yourself, open the link, which goes to that template’s editor on claude.ai. You can also keep asking Claude for changes from your session. For export formats, see [View and export](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_1403132eb8).
+To start from a template, name it or describe what you want, such as “write this plan up as a doc for the team” or “make a shared task spreadsheet”. Claude picks the matching template, fills it from your request and from what the session already has, and gives you the link. To get a file instead, name the format, such as `.csv`. To edit the artifact yourself, open the link, which goes to that template’s editor on claude.ai. You can also keep asking Claude for changes from your session. For export formats, see [View and export](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_1403132eb8).
 
 ### [](#draft-a-design-canvas)Draft a design canvas
 
@@ -351,7 +351,7 @@ Claude Docs reaches Claude Code as a claude.ai [connector](../06-MCP-Tools/Gener
 
 ## [](#sync-a-design-system-from-your-repository)Sync a design system from your repository
 
-[`/design-sync`](commands.md#all-commands) publishes the components in a React design system’s repository to claude.ai as a [Design System artifact](https://support.claude.com/en/articles/14604397), so your designs use your real components. Run `/design-sync` at the Claude Code prompt in the repository, optionally with a hint such as the design system’s name:
+[`/design-sync`](commands.md#all-commands) publishes the components in a React design system’s repository to claude.ai as a [Design System artifact](../21-Account-Support/set-up-your-design-system-in-claude-design-claude-help-center.md), so your designs use your real components. Run `/design-sync` at the Claude Code prompt in the repository, optionally with a hint such as the design system’s name:
 
 ```python
 /design-sync Acme DS
@@ -403,7 +403,7 @@ If `/design-sync` says it can’t publish, offers only to build locally, or uplo
 | Version | Claude Code v2.1.334 or later, or v2.1.329 or later with [feature-flag fetching](env-vars.md#features-that-need-feature-flag-fetching) on |
 | Telemetry or feature flags off | You can keep `DISABLE_TELEMETRY`, `DO_NOT_TRACK`, or `CLAUDE_CODE_DISABLE_FEATURE_FLAGS` set on v2.1.334 or later, so update if your version is earlier. To publish with one set, also leave `ANTHROPIC_BASE_URL` unset or pointing at `api.anthropic.com`. |
 | Session | A local session where [artifacts are available](#availability) for your plan and sign-in. [Cloud sessions](claude-code-on-the-web.md) and [`claude remote-control`](remote-control.md) sessions can’t sync to an artifact. |
-| First artifact on Team or Enterprise | **Design systems** turned on under [**Organization settings \> Artifacts**](https://claude.ai/admin-settings/artifacts), plus the [**Design systems** capability](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_d830917488) if your organization uses custom roles. The setting is off by default on Enterprise. Ask an Owner for either. |
+| First artifact on Team or Enterprise | **Design systems** turned on under [**Organization settings \> Artifacts**](https://claude.ai/admin-settings/artifacts), plus the [**Design systems** capability](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md#h_d830917488) if your organization uses custom roles. The setting is off by default on Enterprise. Ask an Owner for either. |
 | Existing artifact | You own the artifact or are an [editor](#let-someone-edit-with-you), and it has no [public link](#share-an-artifact). The owner can make you an editor or remove the public link. |
 | Size | At most 4,080 published files and 256 MiB in total. Count up to two files per component, plus the moved files on your first sync after a [move from standalone](#move-a-design-system-from-standalone-claude-design). To fit, tell Claude which components to exclude, and commit the `.design-sync/config.json` change. Before v2.1.334, a sync can stop at about 1,000 files, so update Claude Code. |
 

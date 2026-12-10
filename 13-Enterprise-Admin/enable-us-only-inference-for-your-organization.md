@@ -2,7 +2,7 @@
 title: "Enable US-only inference for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15422948-enable-us-only-inference-for-your-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-09T06:23:38Z"
+fetched_at: "2026-12-10T06:25:48Z"
 tags: ["billing", "enterprise"]
 ---
 

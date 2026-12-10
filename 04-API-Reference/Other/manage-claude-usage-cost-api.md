@@ -22,13 +22,13 @@ The legacy Admin API usage and cost report endpoints for Claude Console organiza
 
 The Admin API isn’t available to organizations on the claude.ai Team plan, and an individual Claude Console account can’t create an Admin API key.
 
-If your company has a Claude Console organization, you can use the Admin API with that organization; see the [Admin API keys and tokens](manage-claude-admin-api-keys.md) page. An individual Console account must first set up an organization on the [Organization settings](playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
+If your company has a Claude Console organization, you can use the Admin API with that organization; see the [Admin API keys and tokens](manage-claude-admin-api-keys.md) page. An individual Console account must first set up an organization on the [Organization settings](spending-rate-limits.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
 
 
 
 The Usage and Cost API (`/v1/organizations/usage_report/messages` and `/v1/organizations/cost_report`) is a legacy API and is supported for Claude Console organizations. For new integrations, use the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md), which reports usage and cost with more grouping and filtering dimensions. To move an existing integration, see [Migrate from the Usage and Cost API](manage-claude-usage-cost-analytics-api.md#migrate-from-usage-cost-api).
 
-The Usage and Cost API provides programmatic and granular access to historical API usage and cost data for your organization. This data is similar to what the Claude Console shows on the [Usage](spending-rate-limits.md) page (`platform.claude.com/spending/api-usage`) and the [Cost](spending-rate-limits.md) page (`platform.claude.com/spending/cost`).
+The Usage and Cost API provides programmatic and granular access to historical API usage and cost data for your organization. This data is similar to what the Claude Console shows on the [Usage](platform-claude-com-spending-rate-limits.md) page (`platform.claude.com/spending/api-usage`) and the [Cost](platform-claude-com-spending-rate-limits.md) page (`platform.claude.com/spending/cost`).
 
 This API allows you to better monitor, analyze, and optimize your Claude implementations:
 

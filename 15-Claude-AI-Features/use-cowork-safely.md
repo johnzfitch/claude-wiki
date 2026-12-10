@@ -2,18 +2,20 @@
 title: "Use Claude Cowork safely | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13364135-use-cowork-safely"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:23:38Z"
+fetched_at: "2026-12-10T06:25:42Z"
 tags: ["claude-ai"]
 ---
 
 # Use Claude Cowork safely
+
+Updated today
 
 
 Cowork sessions run in the cloud on Anthropic's servers, and Claude reaches your files, browser, and apps through the Claude Desktop app. These capabilities come with risks worth understanding. This article covers what we've built to keep you safe, what you should watch for, and how to protect yourself when using Cowork.
 
 ## Availability
 
-Claude Cowork is available on desktop on all paid plans (Pro, Max, Ultra, Team, and Enterprise). On web and mobile, it's available on Pro, Max, Ultra, and Team plans (in beta on Team), and on Enterprise plans when an owner enables it. For where to find it on each surface and what's available where, see **[Use Claude Cowork on web, desktop, and mobile](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile-claude-help-center.md)**.
+Claude Cowork is available on desktop on all paid plans (Pro, Max, Ultra, Team, and Enterprise). On web and mobile, it's available on Pro, Max, Ultra, and Team plans (in beta on Team), and on Enterprise plans when an owner enables it. For where to find it on each surface and what's available where, see **[Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349)**.
 
 The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
@@ -35,7 +37,7 @@ Write tools inherently carry more risk as they can result in undesired actions. 
 
 ### Where your task runs
 
-Cowork tasks run in the cloud: Claude's work runs in an isolated, temporary environment on Anthropic's servers. The environment is created for that one session, can't reach your home or company network, and is removed when the session ends. When a task needs a local file or your browser, Claude reaches your computer through the Claude Desktop app, and only for the folders you've connected. Computer use isn't limited to those folders. If the desktop app is offline, the session can't reach your computer. Because sessions run on Anthropic's servers, the work Claude does there, including any local files it opens through the desktop app, is processed on Anthropic's servers rather than staying on your computer.
+Cowork tasks run in the cloud: Claude's work runs in an isolated, temporary environment on Anthropic's servers. The environment is created for that one session, can't reach your home or company network, and is stopped when it's idle. Its disk is saved so the session can continue, and the environment expires 30 days after it was created. When a task needs a local file or your browser, Claude reaches your computer through the Claude Desktop app, and only for the folders you've connected. Computer use isn't limited to those folders. If the desktop app is offline, the session can't reach your computer. Because sessions run on Anthropic's servers, the work Claude does there, including any local files it opens through the desktop app, is processed on Anthropic's servers rather than staying on your computer.
 
 Isolation limits where Claude's code runs. It doesn't limit what Claude reads or does. Depending on the access you've granted, Claude in a cloud session can still browse the web, read email and documents through your connected apps, work in folders you've connected, and take actions through those same channels. Each of those is a path for untrusted content to reach Claude, and for Claude's actions to reach the real world. That's why the guidance in this article focuses on what Claude can read and what Claude is allowed to do, not on where the session runs.
 
@@ -73,7 +75,7 @@ We've implemented multiple layers of protection:
 
 - **Model training:** We use reinforcement learning to train Claude to recognize and refuse malicious instructions—even when they appear authoritative or urgent.
 
-- **Isolated cloud execution:** Claude's work runs in an isolated, temporary environment on Anthropic's servers, separate from your computer and unable to reach your network. Each session gets its own environment, which is removed when the session ends. Isolation protects your computer and network from the code Claude runs; it doesn't change what Claude can read or do through the access you've granted.
+- **Isolated cloud execution:** Claude's work runs in an isolated, temporary environment on Anthropic's servers, separate from your computer and unable to reach your network. Each session gets its own environment, which is stopped when it's idle and expires 30 days after it was created. Isolation protects your computer and network from the code Claude runs; it doesn't change what Claude can read or do through the access you've granted.
 
 - **Content classifiers:** We scan all untrusted content entering Claude's context and flag potential injections before they can affect behavior.
 
@@ -147,9 +149,9 @@ Only give Claude internet access to sites you trust. Web content is a primary ve
 
 When you run a Cowork session in the Chrome side panel, Claude can see the page you're on, including pages behind a login. Be deliberate about which tabs are open when you use it, and remember that the session is saved to your history.
 
-When you type into a page in the built-in browser or Claude in Chrome, Claude is designed not to see passwords in password fields, credit card information, one-time codes, and other information we detect as sensitive. Detection won't catch everything, so don't enter information you don't want Claude to see. Learn more about **[sensitive information in the built-in browser](https://support.claude.com/en/articles/16607400)** and **[sensitive information in Claude in Chrome](use-claude-in-chrome-safely-claude-help-center.md)**.
+When you type into a page in the built-in browser or Claude in Chrome, Claude is designed not to see passwords in password fields, credit card information, one-time codes, and other information we detect as sensitive. Detection won't catch everything, so don't enter information you don't want Claude to see. Learn more about **[sensitive information in the built-in browser](https://support.claude.com/en/articles/16607400)** and **[sensitive information in Claude in Chrome](https://support.claude.com/en/articles/12902428)**.
 
-**Important:** Network egress permissions don't apply to the web fetch or **[web search](https://support.claude.com/en/articles/10684626-enabling-and-using-web-search)** tools or MCPs, including Claude in Chrome. Web fetch runs server-side and is limited to search results and URLs you've shared. Team or Enterprise plan owners can turn off web search for Cowork and Chat in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. They can also turn off Claude in Chrome in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**.
+**Important:** Network egress permissions don't apply to the web fetch or **[web search](enabling-and-using-web-search.md)** tools or MCPs, including Claude in Chrome. Web fetch runs server-side and is limited to search results and URLs you've shared. Team or Enterprise plan owners can turn off web search for Cowork and Chat in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. They can also turn off Claude in Chrome in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**.
 
 **7. Be especially cautious with unfamiliar MCPs and plugins**
 
@@ -159,7 +161,7 @@ Local MCP servers bundled with plugins and desktop extensions run on your comput
 
 On the Enterprise plan, your organization can turn on skill scanning to check skills and plugins for malicious content when they're installed. Learn more about **[skill and plugin scanning](https://support.claude.com/en/articles/15927065)**.
 
-For more on plugins, see **[Use plugins in Claude](use-plugins-in-claude-claude-help-center.md)**.
+For more on plugins, see **[Use plugins in Claude](https://support.claude.com/en/articles/13837440)**.
 
 **8. Be mindful of cross-app data sharing**
 
@@ -167,13 +169,13 @@ When using the Claude for Excel and Claude for PowerPoint add-ins with Cowork, C
 
 **9. Understand what sessions** **in the cloud** **can reach on your computer**
 
-On web and mobile, your tasks run in the cloud and work with the files and connectors saved to your Claude account, not the files on your computer. On Pro, Max, and Ultra plans, new tasks you start on desktop run in the cloud too, and tasks you started on your computer before October 6 keep running there. If some of your work has to stay on your computer, see **[What changed for Pro, Max, and Ultra plans on October 6](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile#h_f951c27c48)**. A session in the cloud reaches your computer only when the Claude Desktop app is open, only for the folders you've connected there, and with the permissions you've already set. Computer use isn't limited to those folders. Each local file or tool a session uses is checked against those permissions before it runs.
+On web and mobile, your tasks run in the cloud and work with the files and connectors saved to your Claude account. They can also reach a computer linked to your account, unless your organization has turned this off. A new task links to a computer automatically if it’s the only one you’ve recently used the Claude Desktop app on. If you’ve used several, it links to the only one that’s connected right now, or else to the one you last picked. On the web, that computer is selected for you, and you can deselect it. On Pro, Max, and Ultra plans, new tasks you start on desktop run in the cloud too, and tasks you started on your computer before October 6 keep running there. If some of your work has to stay on your computer, see **[What changed for Pro, Max, and Ultra plans on October 6](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md#h_f951c27c48)**. A session in the cloud reaches your computer only when the Claude Desktop app is open, only for the folders you've connected there, and with the permissions you've already set. Computer use isn't limited to those folders. Each local file or tool a session uses is checked against those permissions before it runs.
 
 If your organization manages your computer, note that connecting local folders makes them reachable from a session in the cloud. Review what access you've granted, and consider whether that level of access is appropriate.
 
 **10. Report suspicious behavior immediately**
 
-If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information unprompted, stop the task and report it to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#becbcddbcccddfd8dbcac7fedfd0cad6ccd1ced7dd90ddd1d3) or use the in-app feedback button. Your reports help us improve our defenses.
+If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information unprompted, stop the task and report it to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#bacfc9dfc8c9dbdcdfcec3fadbd4ced2c8d5cad3d994d9d5d7) or use the in-app feedback button. Your reports help us improve our defenses.
 
 ------------------------------------------------------------------------
 

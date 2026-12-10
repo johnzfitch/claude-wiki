@@ -2,7 +2,7 @@
 title: "Add or update your paid Claude account’s tax or VAT ID | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9889408-i-need-to-add-or-update-my-paid-claude-account-s-tax-or-vat-id"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-09T06:24:04Z"
+fetched_at: "2026-12-10T06:26:54Z"
 tags: ["billing"]
 ---
 
@@ -45,4 +45,4 @@ If you need to add or update your Tax or VAT ID after you've already signed up, 
 
 7.  Save your changes.
 
-**Note:** Your billing address determines your tax jurisdiction. See **[Understanding your billing address and tax calculation](understanding-your-billing-address-and-tax-calculation.md)** for details on how to view or update your billing address.
+**Note:** Your billing address determines your tax jurisdiction. See **[Understanding your billing address and tax calculation](https://support.claude.com/en/articles/12997130-understanding-your-billing-address-and-tax-calculation)** for details on how to view or update your billing address.

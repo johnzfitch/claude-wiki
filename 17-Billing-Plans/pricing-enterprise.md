@@ -2,7 +2,7 @@
 title: "Claude Enterprise plan | Claude by Anthropic"
 source_url: "https://www.claude.com/pricing/enterprise"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-09T06:24:29Z"
+fetched_at: "2026-12-10T06:26:31Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -50,12 +50,12 @@ Claude Code
 Location:  
 Europe
 
-> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
+> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
 
-1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
+90% week-over-week growth company-wide deployment, with rapid global adoption
 
 Industry:  
-Financial services
+Insurance
 
 Company size:  
 Large
@@ -64,7 +64,7 @@ Product:
 Claude Platform
 
 Location:  
-North America
+EMEA
 
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 
@@ -82,22 +82,6 @@ Claude Platform
 Location:  
 North America
 
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
-
-90% week-over-week growth company-wide deployment, with rapid global adoption
-
-Industry:  
-Insurance
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-EMEA
-
 > “Through using Claude, we’ve saved millions, which we have reinvested in upskilling our customer support agents. We’ve empowered our agents to focus on those more complex issues that really require human care.”
 
 87% reduction in customer support time
@@ -106,6 +90,22 @@ EMEA
 
 Industry:  
 Transportation
+
+Company size:  
+Large
+
+Product:  
+Claude Platform
+
+Location:  
+North America
+
+> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
+
+1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
+
+Industry:  
+Financial services
 
 Company size:  
 Large
@@ -150,12 +150,12 @@ Claude Code
 Location:  
 Europe
 
-> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
+> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
 
-1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
+90% week-over-week growth company-wide deployment, with rapid global adoption
 
 Industry:  
-Financial services
+Insurance
 
 Company size:  
 Large
@@ -164,7 +164,7 @@ Product:
 Claude Platform
 
 Location:  
-North America
+EMEA
 
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 

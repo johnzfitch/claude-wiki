@@ -22,9 +22,9 @@ Query token usage and cost for your Claude Console or Claude Enterprise organiza
 
 The Admin API isn’t available to organizations on the claude.ai Team plan, and an individual Claude Console account can’t create an Admin API key.
 
-If your company has a Claude Console organization, you can use the Admin API with that organization; see the [Admin API keys and tokens](manage-claude-admin-api-keys.md) page. An individual Console account must first set up an organization on the [Organization settings](playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
+If your company has a Claude Console organization, you can use the Admin API with that organization; see the [Admin API keys and tokens](manage-claude-admin-api-keys.md) page. An individual Console account must first set up an organization on the [Organization settings](spending-rate-limits.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
 
-The Usage and Cost Analytics API reports historical token usage and cost for your organization, broken down by the dimensions you choose, such as model, workspace, API key, or the user or service account behind each request. For Claude Console organizations, this data is similar to what the [Usage](spending-rate-limits.md) and [Cost](spending-rate-limits.md) pages of the Claude Console show.
+The Usage and Cost Analytics API reports historical token usage and cost for your organization, broken down by the dimensions you choose, such as model, workspace, API key, or the user or service account behind each request. For Claude Console organizations, this data is similar to what the [Usage](platform-claude-com-spending-rate-limits.md) and [Cost](platform-claude-com-spending-rate-limits.md) pages of the Claude Console show.
 
 The API has two endpoints:
 

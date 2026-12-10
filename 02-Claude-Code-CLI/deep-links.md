@@ -2,8 +2,8 @@
 title: "Launch sessions from links - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/deep-links"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-09T06:22:47Z"
-last_modified: "Wed, 09 Dec 2026 05:27:43 GMT"
+fetched_at: "2026-12-10T06:25:33Z"
+last_modified: "Thu, 10 Dec 2026 05:21:58 GMT"
 tags: ["claude-code", "desktop", "mobile"]
 ---
 
@@ -181,7 +181,7 @@ The handler launches Claude Code in a detected terminal emulator. On macOS, Clau
 
 ## [](#open-a-vs-code-tab-instead-of-a-terminal)Open a VS Code tab instead of a terminal
 
-The VS Code extension registers its own handler at `vscode://anthropic.claude-code/open`, which opens a Claude Code editor tab rather than a terminal window. See [Launch a VS Code tab from other tools](../03-IDE-Integrations/vs-code.md#launch-a-vs-code-tab-from-other-tools) for that URL’s parameters.
+The VS Code extension registers its own handler at `vscode://anthropic.claude-code/open`, which opens a Claude Code editor tab rather than a terminal window. See [Open a Claude Code tab from other tools](vs-code-settings.md#launch-a-vs-code-tab-from-other-tools) for that URL’s parameters.
 
 ## [](#open-a-claude-desktop-session-on-an-ssh-connection)Open a Claude Desktop session on an SSH connection
 

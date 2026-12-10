@@ -2,7 +2,7 @@
 title: "Connect to Microsoft 365 | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365"
 category: "14-Connectors"
-fetched_at: "2026-12-09T06:23:25Z"
+fetched_at: "2026-12-10T06:26:07Z"
 tags: ["connectors"]
 ---
 

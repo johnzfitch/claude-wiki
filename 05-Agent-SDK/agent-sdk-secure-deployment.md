@@ -2,8 +2,8 @@
 title: "Securely deploying AI agents - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/secure-deployment"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-03T06:29:40Z"
-last_modified: "Thu, 03 Dec 2026 06:22:55 GMT"
+fetched_at: "2026-12-10T06:24:58Z"
+last_modified: "Thu, 10 Dec 2026 05:22:02 GMT"
 tags: ["agents", "claude-code", "sdk", "security"]
 ---
 
@@ -49,7 +49,7 @@ Claude Code and the Agent SDK can execute code, access files, and interact with 
 
 ## [](#threat-model)Threat model
 
-Agents can take unintended actions due to prompt injection (instructions embedded in content they process) or model error. Claude models are designed to resist this; see the [model overview](../20-Models/about-claude-models-overview.md) and the system card for the model you deploy for evaluation details. Defense in depth is still good practice though. For example, if an agent processes a malicious file that instructs it to send customer data to an external server, network controls can block that request entirely.
+Agents can take unintended actions due to prompt injection (instructions embedded in content they process) or model error. Claude models are designed to resist this; see the [model overview](../20-Models/about-claude-models-overview.md) and the system card for the model you deploy for evaluation details. Defense in depth is still good practice.
 
 ## [](#built-in-security-features)Built-in security features
 

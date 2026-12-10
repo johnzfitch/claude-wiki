@@ -2,8 +2,8 @@
 title: "Marketplace reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/marketplace-reference"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-03T06:30:09Z"
-last_modified: "Thu, 03 Dec 2026 06:26:44 GMT"
+fetched_at: "2026-12-10T06:25:13Z"
+last_modified: "Thu, 10 Dec 2026 05:55:34 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -314,7 +314,7 @@ The `registry` URL must use `https` unless it is the installing user’s own def
 
 Use a `command` source when a tool installed on the user’s machine produces the plugin directory, such as an IDE that renders its plugin for the toolchain the user has selected. Claude Code runs the command when the user installs or updates the plugin, and [again once per session](plugins-loading.md#when-a-command-source-re-runs), so users get the tool’s changed output without reinstalling. A `command` source takes these fields:
 
-- `command`: a shell command that prints the plugin directory’s absolute path as one line and exits 0. Claude Code shows users the whole string for review before it runs. Write it as printable ASCII, at most 500 characters, with no run of four or more spaces.
+- `command`: a shell command that prints the plugin directory’s absolute path as one line and exits 0. Write it as printable ASCII, at most 500 characters, with no run of four or more spaces.
 - `timeout`: a whole number of seconds from 1 to 600. Defaults to 60.
 - `mode`: `copy`, the default, or `link`. See [Copy mode and link mode](#copy-mode-and-link-mode).
 
@@ -329,7 +329,7 @@ Use a `command` source when a tool installed on the user’s machine produces th
 }
 ```
 
-For how users accept the command, see [Install from your shell](discover-plugins.md#install-from-your-shell). For what users see after you change it, see [Change the command of a command source](plugins-host-marketplace.md#change-the-command-of-a-command-source). Administrators turn command sources off with [`disableCommandPluginSources`](../02-Claude-Code-CLI/settings-reference.md#disablecommandpluginsources).
+For when users are asked to accept the command, see [Install from your shell](discover-plugins.md#install-from-your-shell) and [How users accept a headersHelper command](plugins-host-marketplace.md#how-users-accept-a-headershelper-command). For what users see after you change it, see [Change the command of a command source](plugins-host-marketplace.md#change-the-command-of-a-command-source). Administrators turn command sources off with [`disableCommandPluginSources`](../02-Claude-Code-CLI/settings-reference.md#disablecommandpluginsources).
 
 #### [](#what-the-command-must-do)What the command must do
 

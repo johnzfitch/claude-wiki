@@ -2,7 +2,7 @@
 title: "Review Safety Cases - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/flagged-cases"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-02T06:24:47Z"
+fetched_at: "2026-12-10T06:25:39Z"
 tags: ["api"]
 ---
 

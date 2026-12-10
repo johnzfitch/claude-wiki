@@ -2,11 +2,13 @@
 title: "Respond to an Enterprise domain claim on your Claude account | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14625626-respond-to-an-enterprise-domain-claim-on-your-claude-account"
 category: "21-Account-Support"
-fetched_at: "2026-12-09T06:23:36Z"
+fetched_at: "2026-12-10T06:25:47Z"
 tags: ["account", "enterprise"]
 ---
 
 # Respond to an Enterprise domain claim on your Claude account
+
+Updated today
 
 
 If your organization has set up Claude Enterprise, they may claim your existing personal Claude account (Free, Pro, Max, or Ultra). This article explains what to expect and what your options are.
@@ -23,7 +25,7 @@ The notification is a banner at the top of Claude, on the web and in Claude Desk
 
 ## Your two options
 
-**Note:** If your organization has turned on HIPAA readiness or customer-managed encryption keys (CMEK), the **Bring what you can** option isn't available. Your only option is to start fresh. **[Export your data](https://support.claude.com/en/articles/9450526-export-your-claude-data)** before the deadline if you want a copy. The export doesn’t include copies of your artifacts or the original files you uploaded. Your subscription is still handled as described below. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](https://support.claude.com/en/articles/15505325)**.
+**Note:** If your organization has turned on HIPAA readiness or customer-managed encryption keys (CMEK), the **Bring what you can** option isn't available. Your only option is to start fresh. **[Export your data](https://support.claude.com/en/articles/9450526-export-your-claude-data)** before the deadline if you want a copy. The export doesn’t include copies of your artifacts or the original files you uploaded. Your subscription is still handled as described below. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](../22-Safety-Policy/what-are-customer-managed-encryption-keys-cmek-claude-help-center.md)**.
 
 ### Bring what you can
 
@@ -42,6 +44,8 @@ If you want a copy, you can get one in two ways:
 - After you choose "Start fresh," pick "Download your data." We’ll email you a link after your personal account closes. The link expires after 24 hours and may work only once, so download the file right away. Claude for Teachers and FERPA-covered accounts don’t get a download link. Export and download your data before you choose **Start fresh**. For Claude for Teachers, go to **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. For FERPA-covered accounts, go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**. If you can’t export, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** before you choose **Start fresh**.
 
 Note that exported data can’t be imported into your organization’s workspace, and it’s for your personal records only. Neither copy includes the files in your artifacts or the original files you uploaded.
+
+Whichever option you pick, you keep your Claude username, and a public profile stays public. The artifacts on your profile come off it. If you won't have a seat in the organization, you may not be able to sign in to change your profile, so make it private first or contact Support.
 
 ## What happens if you don’t choose
 

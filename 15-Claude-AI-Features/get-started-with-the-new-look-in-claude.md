@@ -2,11 +2,13 @@
 title: "Get started with the new look in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:23:51Z"
+fetched_at: "2026-12-10T06:26:16Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with the new look in Claude
+
+Updated today
 
 
 This article explains how to find your way around the new look for Claude on the web and in Claude Desktop, and how to switch back to the old look. Your chats, projects, artifacts, plan, and models stay the same.
@@ -35,7 +37,7 @@ The sidebar includes:
 
 - **Library:** Find your chats and artifacts, organized by day. To find a chat in a project, open the project.
 
-- **Explore:** Find plugins, connectors, and skills, plus scheduled tasks and other features on your plan.
+- **Explore:** Find plugins, connectors, and skills, plus scheduled tasks and other features on your plan. You can also find artifacts people made with Claude and make your own versions. Learn more in **[Use Explore to find and make your own artifacts](https://support.claude.com/en/articles/18944521)**.
 
 ## Where features moved
 
@@ -43,11 +45,11 @@ Use this table to find features that moved:
 
 [TABLE]
 
-Learn more about **[using artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them)**, **[sharing chats](https://support.claude.com/en/articles/10593882-share-and-unshare-chats)**, and **[deleting conversations](https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation)**.
+Learn more about **[using artifacts](what-are-artifacts-and-how-do-i-use-them.md)**, **[sharing chats](https://support.claude.com/en/articles/10593882-share-and-unshare-chats)**, and **[deleting conversations](delete-or-rename-a-conversation.md)**.
 
 ## On iPhone and iPad
 
-If you have the new look, the side menu in Claude for iOS may show your pins and sections in the same order. Pinned connector apps don't appear there, and if you unpin an older project, you may need to unpin it on the web too. This requires iOS 26 or later and the latest version of the app, and it's rolling out gradually.
+If you have the new look, the side menu in Claude for iOS may show your pins and sections in the same order. Pinned connector apps don't appear there, and if you unpin an older project, you may need to unpin it on the web too. This requires the latest version of the app, and it's rolling out gradually.
 
 Projects you've added to a section appear with your pins, and apps don't appear in sections. Touch and hold an item to move it up, down, or into a section. Tap "View all" or "Show more" to see older chats.
 

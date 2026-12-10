@@ -2,7 +2,7 @@
 title: "Using Claude to find a new dwarf planet candidate in public telescope data \\ Anthropic"
 source_url: "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
 category: "19-Reference"
-fetched_at: "2026-12-09T06:24:00Z"
+fetched_at: "2026-12-10T06:26:05Z"
 tags: ["news-research", "search"]
 ---
 
@@ -39,7 +39,7 @@ Related articles
 
 [View more](https://www.anthropic.com/search?topic=discovery)
 
-> Astronomers have found thousands of planets around other stars, but only a few dozen bodies with a size greater than 500 kilometers have been discovered in our solar system beyond Neptune. This November, a new candidate turned up in public telescope archives. It was found in parallel by a team of scientists at MIT and by Nolan Koblischke, a PhD student in astrophysics at the University of Toronto who studies galaxies. Until recently, Koblischke had never searched for a dwarf planet.
+> Astronomers have found thousands of planets around other stars, but only a few dozen bodies with a size greater than 500 kilometers have been discovered in our solar system beyond Neptune. This November, a new candidate turned up in public telescope archives. It was found in parallel by a team of scientists at MIT and by Nolan Koblischke, a PhD student in astrophysics at the University of Toronto who studies galaxies. Until recently, Koblischke had never searched for a dwarf planet. Below, he describes how he found one.
 
 Over the past three decades, astronomers have confirmed the discovery of more than 6,000 planets, but all of them are exoplanets, orbiting other stars. While there are billions of stars to search, we only have one solar system, which has been studied for centuries. As a result, finding a sizable new body that orbits the Sun is rare.
 
@@ -116,6 +116,12 @@ It was said that Urbain Le Verrier was the man who discovered a planet “with t
 10[*Holman et al., 2026*](https://arxiv.org/abs/2610.38693)[](#footnote-ref-10)
 
 ## Acknowledgments
+
+### Contributors
+
+Nolan Koblischke
+
+### Acknowledgments
 
 Thanks to Jo Bovy for the helpful advice and discussions. This search was possible because the teams behind TESS, Pan-STARRS1, the Zwicky Transient Facility, Subaru’s Hyper Suprime-Cam, and the Isaac Newton Telescope’s Galactic Plane Surveys made their observations public. I used MAST and NASA/IPAC’s Infrared Science Archive to search the TESS, Pan-STARRS1, and ZTF data. The Canadian Astronomy Data Centre helped me find the Subaru and Isaac Newton Telescope observations, which I accessed through the HSC Legacy Archive and IGAPS.  
   

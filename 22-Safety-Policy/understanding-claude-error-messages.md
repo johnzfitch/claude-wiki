@@ -2,7 +2,7 @@
 title: "Troubleshoot Claude error messages | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12466728-understanding-claude-error-messages"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-09T06:23:31Z"
+fetched_at: "2026-12-10T06:25:30Z"
 tags: ["safety"]
 ---
 
@@ -29,9 +29,9 @@ If you’re on a paid Claude plan with usage credits enabled in Usage settings, 
 
 Refer to these articles for more information about this feature depending on your plan:
 
-- **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-)**
+- **[Manage usage credits for paid Claude plans](../17-Billing-Plans/12429409.md)**
 
-- **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**
+- **[Manage usage credits for Team and seat-based Enterprise plans](../17-Billing-Plans/12005970.md)**
 
 ## Length limit errors
 

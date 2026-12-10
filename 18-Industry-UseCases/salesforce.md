@@ -2,7 +2,7 @@
 title: "Salesforce Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/salesforce"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-09T06:24:11Z"
+fetched_at: "2026-12-10T06:26:25Z"
 tags: ["case-studies"]
 ---
 

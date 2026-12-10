@@ -2,8 +2,8 @@
 title: "Use Claude Code in the cloud - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-code-on-the-web"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-08T06:25:23Z"
-last_modified: "Tue, 08 Dec 2026 04:37:48 GMT"
+fetched_at: "2026-12-10T06:25:01Z"
+last_modified: "Thu, 10 Dec 2026 05:28:32 GMT"
 tags: ["authentication", "claude-code", "git", "github", "security"]
 ---
 
@@ -65,7 +65,7 @@ Run Claude Code sessions in the cloud from your browser, phone, Desktop app, or 
 
 Copy pageCopy page
 
-Cloud sessions are available on Pro, Max, Ultra, and Team plans, and for Enterprise users with premium seats or Chat + Claude Code seats. If [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md) govern your access, you also need a role with the cloud sessions permission to start sessions on Anthropic’s infrastructure from the browser, apps, or terminal. Ask an Owner to add it to one of your roles at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
+Cloud sessions are available on Pro, Max, Ultra, and Team plans, and for Enterprise users with premium seats or Chat + Claude Code seats. If [custom roles](https://support.claude.com/en/articles/13930452) govern your access, you also need a role with the cloud sessions permission to start sessions on Anthropic’s infrastructure from the browser, apps, or terminal. Ask an Owner to add it to one of your roles at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
 
 A cloud session is a Claude Code session that runs on cloud infrastructure. By default it runs on infrastructure Anthropic manages, or on your organization’s [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) when routed there. The session keeps running after you close your laptop, and you can check on it or steer it from any device. It counts toward your plan’s usage limits alongside the rest of your Claude and Claude Code usage, and there’s no separate charge for the cloud VM. To let cloud sessions clone your code from GitHub and push branches, connect GitHub with one of the [GitHub connection methods](#github-authentication-options). If your repository is on GitLab, Bitbucket, or another host, see [Platform restrictions](#limitations) for what works. You can start a cloud session from any of these surfaces:
 
@@ -148,7 +148,7 @@ Open the session on claude.ai or the Claude mobile app to check progress or inte
 claude --permission-mode plan
 ```
 
-In plan mode, Claude reads files, runs commands to explore, and proposes a plan without editing source code. Once you’re satisfied, save the plan to the repo, commit, and push so the cloud VM can clone it. Then start a cloud session for autonomous execution:
+In plan mode, Claude reads files, runs commands to explore, and proposes a plan before starting the work. Once you’re satisfied, save the plan to the repo, commit, and push so the cloud VM can clone it. Then start a cloud session for autonomous execution:
 
 ```python
 claude --cloud "Execute the migration plan in docs/migration-plan.md"
@@ -202,7 +202,7 @@ Once a cloud session is running, wherever it executes, send it a follow-up messa
 claude -p "your message" --cloud <session-id>
 ```
 
-The CLI queues the message into the session and exits without waiting for a reply. Use it to steer a long-running session, queue the next step while the current one is still finishing, or send follow-ups from a [CI script](../13-Enterprise-Admin/self-hosted-environments-testing.md#run-the-test-loop). You can also pipe the message on stdin instead of passing it as an argument: `echo "your message" | claude -p --cloud <session-id>`. For `<session-id>`, pass the bare ID, such as `session_...` or `cse_...`, or the session’s `claude.ai/code/<id>` URL, with or without the scheme or query string. Find the ID in your session list at claude.ai/code.
+The CLI queues the message into the session and exits without waiting for a reply. Use it to steer a long-running session, queue the next step while the current one is still finishing, or send follow-ups from a [CI script](../13-Enterprise-Admin/self-hosted-environments-testing.md#run-the-test-loop). You can also pipe the message on stdin instead of passing it as an argument: `echo "your message" | claude -p --cloud <session-id>`. For `<session-id>`, pass the bare ID, such as `session_...` or `cse_...`, or the session’s `claude.ai/code/<id>` URL, with or without the scheme or query string. To copy the ID, hover over the session in the sidebar at claude.ai/code, open its **⋯** menu, and select **Copy \> Session ID**.
 
 `--cloud` requires an Anthropic account. It’s not available when Claude Code is configured for Amazon Bedrock, Google Cloud’s Agent Platform, or another third-party provider. An [LLM gateway](../13-Enterprise-Admin/llm-gateway.md) configured only through `ANTHROPIC_BASE_URL` doesn’t count as a third-party provider for this check, but you still need to sign in with `claude auth login`. Your organization’s `allow_remote_sessions` policy must also be enabled. An Owner can turn it on in the Claude Code admin settings at claude.ai/admin-settings/claude-code.
 
@@ -294,7 +294,7 @@ To disconnect your computer on claude.ai or in Desktop, select its label at the 
 
 After Claude pushes its changes to a branch, the **Changes** card in the panel beside the chat shows the lines added and removed, such as `+42 -18`. Click the line counts on the **Changes** card to open the diff view.
 
-- To show the panel when it’s hidden, click **Activity panel** or **Show session rail** in the session’s title bar, or **Show session rail** in the bar’s **⋮** menu.
+- To show the panel when it’s hidden, click **Activity panel** or **Show session rail** in the session’s title bar. If you don’t see either button, select **Show session rail** under **View options** in the bar’s **⋯** menu.
 - You can also [open **Changes** as a pane](../16-Mobile-Desktop/desktop.md#arrange-your-workspace).
 
 In the diff view, you can comment on lines and compare against another branch:
@@ -379,15 +379,15 @@ Archive a session to remove it from the sidebar’s session list. To archive one
 
 #### [](#find-an-archived-session)Find an archived session
 
-To see your archived sessions, go to [claude.ai/code/sessions](https://claude.ai/code/sessions) and open the **Archived** tab. To put one back in the sidebar’s session list, hover over it on that tab, open its **⋮** menu, and select **Unarchive**.
+To see your archived sessions, go to the [archived sessions list](https://claude.ai/code/sessions?surface=archived) at claude.ai/code. To put one back in the sidebar’s session list, hover over it, open its **⋯** menu, and select **Unarchive**.
 
 ### [](#delete-sessions)Delete sessions
 
 Deleting a session permanently removes the session and its data. This action can’t be undone. Delete a session from the sidebar, from the session menu, or from the **Archived** tab if you’ve already archived it:
 
 - **From the sidebar**: hover over the session, open its **⋯** menu, and select **Delete**
-- **From the session menu**: open a session, select the dropdown next to the session title, and select **Delete**
-- **From the Archived tab**: hover over the session on the [**Archived** tab](#find-an-archived-session), open its **⋮** menu, and select **Delete**
+- **From the session menu**: open a session, open the **⋯** menu next to the session title, and select **Delete**
+- **From Archived**: [find the archived session](#find-an-archived-session), hover over it, open its **⋯** menu, and select **Delete**
 
 You will be asked to confirm before a session is deleted.
 
@@ -399,12 +399,12 @@ Auto-fix requires the Claude GitHub App to be installed on your repository. If y
 
 There are a few ways to turn on auto-fix depending on where the PR came from and what device you’re using:
 
-- **PRs created in a cloud session**: open the session at claude.ai/code and find the pull request in the [**Changes** card](#review-changes). Open the **⋮** menu next to the pull request’s title and turn on **Auto-fix**
+- **PRs created in a cloud session**: open the session at claude.ai/code and find the pull request in the [**Changes** card](#review-changes). Open the **⋯** menu next to the pull request’s title and turn on **Auto-fix**
 - **From your terminal**: run [`/autofix-pr`](commands.md) while on the PR’s branch. Claude Code detects the open PR with `gh`, spawns a cloud session, and turns on auto-fix in one step
 - **From the mobile app**: tell Claude to auto-fix the PR, for example “watch this PR and fix any CI failures or review comments”
 - **Any existing PR**: paste the PR URL into a session and tell Claude to auto-fix it
 
-To stop monitoring, turn off **Auto-fix** in the pull request’s **⋮** menu in the session’s [**Changes** card](#review-changes), or tell Claude to stop watching the PR. In a repository where PR Steward works on your pull requests, the **Auto-fix** toggle is unavailable. A request to auto-fix a pull request that PR Steward is watching fails. See [Auto-fix is unavailable](pr-steward-troubleshooting.md#auto-fix-is-unavailable).
+To stop monitoring, turn off **Auto-fix** in the pull request’s **⋯** menu in the session’s [**Changes** card](#review-changes), or tell Claude to stop watching the PR. In a repository where PR Steward works on your pull requests, the **Auto-fix** toggle is unavailable. A request to auto-fix a pull request that PR Steward is watching fails. See [Auto-fix is unavailable](pr-steward-troubleshooting.md#auto-fix-is-unavailable).
 
 ### [](#how-claude-responds-to-pr-activity)How Claude responds to PR activity
 

@@ -2,7 +2,7 @@
 title: "Features \\ Anthropic"
 source_url: "https://www.anthropic.com/news/features"
 category: "19-Reference"
-fetched_at: "2026-12-09T06:23:43Z"
+fetched_at: "2026-12-10T06:25:59Z"
 tags: ["news-research"]
 ---
 

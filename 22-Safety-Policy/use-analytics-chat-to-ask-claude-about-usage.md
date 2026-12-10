@@ -2,13 +2,13 @@
 title: "Use analytics chat to ask Claude about usage | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14729354-use-analytics-chat-to-ask-claude-about-usage"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-09T06:23:24Z"
+fetched_at: "2026-12-10T06:26:07Z"
 tags: ["safety"]
 ---
 
 # Use analytics chat to ask Claude about usage
 
-July 1, 2026
+Updated today
 
 
 Analytics chat lets you ask Claude questions about your organization’s usage in plain language. Instead of clicking through dashboard tabs or exporting data, type a question. Claude runs the right query against your organization’s data and responds with a chart and a short summary of what it found.
@@ -21,7 +21,7 @@ If you can already see the **All activity** view under Analytics, you have acces
 
 1.  Sign in to your Claude account.
 
-2.  In the left sidebar, select “Analytics.”
+2.  Click your name in the lower-left corner and select “Analytics.”
 
 3.  Click the “Analytics Chat” tab.
 

@@ -2,8 +2,8 @@
 title: "Claude Code on Google Cloud's Agent Platform - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/google-vertex-ai"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:29:57Z"
-last_modified: "Thu, 03 Dec 2026 06:22:57 GMT"
+fetched_at: "2026-12-10T06:25:14Z"
+last_modified: "Thu, 10 Dec 2026 05:22:11 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -173,7 +173,7 @@ Set `ENABLE_TOOL_SEARCH=false` to disable tool search on every model.
 
 Pin specific model versions when deploying to multiple users. Without pinning, model aliases such as `sonnet` and `opus` resolve to Claude Code’s built-in default for Google Cloud’s Agent Platform, which can lag the newest release and may not yet be enabled in your project. Claude Code [falls back](#startup-model-checks) to an earlier or lower-tier model at startup when the default is unavailable, but pinning lets you control when your users move to a new model.
 
-Set these environment variables to specific Google Cloud’s Agent Platform model IDs. Without `ANTHROPIC_DEFAULT_OPUS_MODEL`, the `opus` alias on Google Cloud’s Agent Platform resolves to Opus 5.5, and without `ANTHROPIC_DEFAULT_SONNET_MODEL`, the `sonnet` alias resolves to Sonnet 5.5. This example pins each alias to a specific version:
+Set these environment variables to specific Google Cloud’s Agent Platform model IDs. Without `ANTHROPIC_DEFAULT_OPUS_MODEL`, the `opus` alias on Google Cloud’s Agent Platform resolves to Opus 5.5, and without `ANTHROPIC_DEFAULT_SONNET_MODEL`, the `sonnet` alias resolves to Sonnet 5.5. Without `ANTHROPIC_DEFAULT_HAIKU_MODEL`, the `haiku` alias resolves to Haiku 4.5. To use Haiku 5.5, run `claude --model claude-haiku-5-5` from your shell on v2.1.293 or later. This example pins each alias to a specific version:
 
 ```python
 export ANTHROPIC_DEFAULT_OPUS_MODEL='claude-opus-4-8'
@@ -259,7 +259,14 @@ Create a dedicated GCP project for Claude Code to simplify cost tracking and acc
 
 ## [](#1m-token-context-window)1M token context window
 
-Fable models, Sonnet 5 and later, and Opus 4.7 and later run with the [1M token context window](../04-API-Reference/Guides/build-with-claude-context-windows.md#context-window-sizes-by-model) by default on Google Cloud’s Agent Platform, with no `[1m]` suffix needed. To keep a 200K window instead, set [`CLAUDE_CODE_DISABLE_1M_CONTEXT=1`](model-config.md#turn-off-1m-context). Opus 4.6 and Sonnet 4.6 reach the 1M window when you select their `[1m]` variant. The [setup wizard](#sign-in-with-agent-platform) offers a 1M context option when it pins models. To enable it for a manually pinned model instead, append `[1m]` to the model ID. See [Pin models for third-party deployments](model-config.md#pin-models-for-third-party-deployments) for details, including how to use the 1M window without changing the pin. Before v2.1.287, the Fable models and Opus 4.7 and later ran with a 200K window by default on Google Cloud’s Agent Platform and reached the 1M window through a `[1m]` suffix.
+These models run with the [1M token context window](../04-API-Reference/Guides/build-with-claude-context-windows.md#context-window-sizes-by-model) by default on Google Cloud’s Agent Platform, with no `[1m]` suffix needed:
+
+- Fable models
+- Sonnet 5 and later
+- Haiku 5.5
+- Opus 4.7 and later
+
+To keep a 200K window instead, set [`CLAUDE_CODE_DISABLE_1M_CONTEXT=1`](model-config.md#turn-off-1m-context). Opus 4.6 and Sonnet 4.6 reach the 1M window when you select their `[1m]` variant. The [setup wizard](#sign-in-with-agent-platform) offers a 1M context option when it pins models. To enable it for a manually pinned model instead, append `[1m]` to the model ID. See [Pin models for third-party deployments](model-config.md#pin-models-for-third-party-deployments) for details, including how to use the 1M window without changing the pin. Before v2.1.287, the Fable models and Opus 4.7 and later ran with a 200K window by default on Google Cloud’s Agent Platform and reached the 1M window through a `[1m]` suffix.
 
 ## [](#troubleshooting)Troubleshooting
 

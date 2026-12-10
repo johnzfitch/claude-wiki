@@ -31,7 +31,7 @@ To use the Claude API, you need:
 - A [Claude Console account](../Other/platform-claude-com-playground.md)
 - A way to authenticate (see [Authentication](../Other/manage-claude-authentication.md))
 
-For step-by-step setup instructions, see [Get started with Claude](../../01-Getting-Started/get-started.md). To try the API in your browser first, use [playground in the Claude Console](../Other/playground.md) (`platform.claude.com/playground`).
+For step-by-step setup instructions, see [Get started with Claude](../../01-Getting-Started/get-started.md). To try the API in your browser first, use [playground in the Claude Console](../Other/spending-rate-limits.md) (`platform.claude.com/playground`).
 
 ## Available APIs
 
@@ -190,7 +190,7 @@ The API enforces rate limits and spend limits to prevent misuse and manage capac
 
 To check or raise your limits:
 
-- **View rate limits:** Go to [Rate limits in the Claude Console](../Other/spending-rate-limits.md).
+- **View rate limits:** Go to [Rate limits in the Claude Console](../Other/platform-claude-com-spending-rate-limits.md).
 - **View spend limits:** Go to [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits).
 - **Request higher limits:** See [Requesting higher limits](rate-limits.md#requesting-higher-limits).
 

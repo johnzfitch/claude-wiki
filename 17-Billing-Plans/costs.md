@@ -2,8 +2,8 @@
 title: "Manage costs effectively - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/costs"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-02T06:24:33Z"
-last_modified: "Wed, 02 Dec 2026 05:07:11 GMT"
+fetched_at: "2026-12-10T06:25:33Z"
+last_modified: "Thu, 10 Dec 2026 05:22:03 GMT"
 tags: ["billing", "claude-code", "cli"]
 ---
 
@@ -169,8 +169,8 @@ Which controls you have depends on how your organization accesses Claude Code: a
 
 | Your setup | See spend | Cap spend | Per-user reporting |
 |:---|:---|:---|:---|
-| [Claude for Teams or Enterprise](#claude-for-teams-and-enterprise) | [Spend report in org analytics](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans) | Spend limits in admin settings | [Spend report CSV](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans); [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) on Enterprise |
-| [Claude Console (API)](#claude-console) | [Console Cost page](../04-API-Reference/Other/spending-rate-limits.md) | Workspace spend limits | [Console dashboard](../04-API-Reference/Other/playground.md), [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) |
+| [Claude for Teams or Enterprise](#claude-for-teams-and-enterprise) | [Spend report in org analytics](view-usage-analytics-for-team-and-enterprise-plans.md) | Spend limits in admin settings | [Spend report CSV](view-usage-analytics-for-team-and-enterprise-plans.md); [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) on Enterprise |
+| [Claude Console (API)](#claude-console) | [Console Cost page](../04-API-Reference/Other/platform-claude-com-spending-rate-limits.md) | Workspace spend limits | [Console dashboard](../04-API-Reference/Other/playground.md), [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) |
 | [Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry](#cloud-providers) | Your cloud billing console | Your cloud’s budget controls | [OpenTelemetry](../13-Enterprise-Admin/monitoring-usage.md) or an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md) |
 
 [OpenTelemetry export](../13-Enterprise-Admin/monitoring-usage.md) works on every setup and is the only option that streams per-user token and cost metrics into your own observability stack in near real time.
@@ -201,12 +201,12 @@ To confirm the rates are in effect, run `/usage` in a session that has [received
 
 ### [](#claude-for-teams-and-enterprise)Claude for Teams and Enterprise
 
-On Claude for Teams and Enterprise plans, each member’s Claude Code usage draws from a per-seat allowance that resets on a rolling five-hour window and a weekly window. The allowance is shared with Claude chat and Cowork, and its size depends on the member’s [seat tier](use-claude-code-with-your-team-or-enterprise-plan.md) (Standard or Premium). Your controls live in the claude.ai admin console, not the Claude Console.
+On Claude for Teams and Enterprise plans, each member’s Claude Code usage draws from a per-seat allowance that resets on a rolling five-hour window and a weekly window. The allowance is shared with Claude chat and Cowork, and its size depends on the member’s [seat tier](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan) (Standard or Premium). Your controls live in the claude.ai admin console, not the Claude Console.
 
-- **See spend**: the [spend report in org analytics](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans) shows estimated spend per user and per model, with CSV export, updated daily. The report covers usage-credit spend and appears once usage credits are turned on. Usage inside the seat allowance isn’t metered in dollars.
+- **See spend**: the [spend report in org analytics](view-usage-analytics-for-team-and-enterprise-plans.md) shows estimated spend per user and per model, with CSV export, updated daily. The report covers usage-credit spend and appears once usage credits are turned on. Usage inside the seat allowance isn’t metered in dollars.
 - **See adoption**: the [analytics dashboard](https://claude.ai/analytics/claude-code) shows daily active users, sessions, and contribution metrics, with CSV export of contribution data. See [track team usage with analytics](../13-Enterprise-Admin/analytics.md).
 - **Cap spend**: the seat allowance is the default ceiling. To let members continue past it, turn on [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) and set spend limits at the organization, group, or individual member level.
-- **Pull per-user numbers**: on the Enterprise plan, the [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) returns per-user usage and cost reports across Claude surfaces, including Claude Code. A Primary Owner creates a key with the `read:analytics` scope at [claude.ai/analytics/api-keys](https://claude.ai/analytics/api-keys). On the Teams plan, export the [spend report CSV](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans), which lists token usage and estimated spend per user and per model.
+- **Pull per-user numbers**: on the Enterprise plan, the [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) returns per-user usage and cost reports across Claude surfaces, including Claude Code. A Primary Owner creates a key with the `read:analytics` scope at [claude.ai/analytics/api-keys](https://claude.ai/analytics/api-keys). On the Teams plan, export the [spend report CSV](view-usage-analytics-for-team-and-enterprise-plans.md), which lists token usage and estimated spend per user and per model.
 
 The [Claude Enterprise consumption guide](../13-Enterprise-Admin/claude-enterprise-consumption-guide.md) is the planning reference for admins. It explains how consumption differs across Claude chat, Claude Code, and Cowork. Budget more for a coding seat than a chat seat: each Claude Code turn carries file contents, tool calls, and multi-step reasoning, so one debugging session can consume more than a day of chat.
 
@@ -286,7 +286,7 @@ When you are using compact, please focus on test output and code changes
 
 ### [](#choose-the-right-model)Choose the right model
 
-Sonnet handles most coding tasks well and costs less than Opus. Reserve Opus for complex architectural decisions or multi-step reasoning. Use `/model` to switch models mid-session, or set a default in `/config`. A switch to Opus also applies to the [subagents that inherit your session’s model](../02-Claude-Code-CLI/model-config.md#setting-your-model). For simple subagent tasks, specify `model: haiku` in your [subagent configuration](../09-Agents-Patterns/sub-agents.md#choose-a-model).
+Start with Opus for most coding and other complex, multi-step work, and switch to Sonnet, which costs less than Opus, for lighter, well-scoped tasks. Use `/model` to switch models mid-session, or set a default in `/config`. A switch to Opus also applies to the [subagents that inherit your session’s model](../02-Claude-Code-CLI/model-config.md#setting-your-model). For simple subagent tasks, specify `model: haiku` in your [subagent configuration](../09-Agents-Patterns/sub-agents.md#choose-a-model).
 
 ### [](#reduce-mcp-server-overhead)Reduce MCP server overhead
 

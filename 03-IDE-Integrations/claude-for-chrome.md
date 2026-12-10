@@ -2,7 +2,8 @@
 title: "Claude in Chrome | Claude by Anthropic"
 source_url: "https://www.claude.com/claude-for-chrome"
 category: "03-IDE-Integrations"
-fetched_at: "2026-12-09T06:22:41Z"
+fetched_at: "2026-12-10T06:25:20Z"
+last_modified: "Thu, 10 Dec 2026 06:22:19 GMT"
 tags: ["claude-code", "ide"]
 ---
 
@@ -150,11 +151,11 @@ Claude now includes its own built-in browser, so it can spin up work on its own 
 
 ### What browser activity is not recommended?
 
-Avoid financial transactions, password management, or anything involving sensitive personal data. Start with trusted sites and familiar workflows where you're comfortable having Claude take actions. Make sure your use complies with our [acceptable use policy](../22-Safety-Policy/using-agents-according-to-our-usage-policy.md). [Learn more.](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely)
+Avoid financial transactions, password management, or anything involving sensitive personal data. Start with trusted sites and familiar workflows where you're comfortable having Claude take actions. Make sure your use complies with our [acceptable use policy](../22-Safety-Policy/using-agents-according-to-our-usage-policy.md). [Learn more.](../15-Claude-AI-Features/using-claude-for-chrome-safely.md)
 
 ### What are the security risks?
 
-Browser AI faces unique security risks, like prompt injection attacks, where malicious actors might try to trick Claude into unintended actions, such as sharing your bank information or deleting important files. While we’ve implemented protections, they aren’t foolproof. Attack vectors are constantly evolving and Claude may hallucinate, leading to actions that you did not intend. We’ve shared our testing results, including possible attack scenarios, so you can make informed decisions, and strongly encourage you to [read about the risks (opens in new tab)](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely) before using this product. [Read blog post. (opens in new tab)](../19-Reference/prompt-injection-defenses.md)
+Browser AI faces unique security risks, like prompt injection attacks, where malicious actors might try to trick Claude into unintended actions, such as sharing your bank information or deleting important files. While we’ve implemented protections, they aren’t foolproof. Attack vectors are constantly evolving and Claude may hallucinate, leading to actions that you did not intend. We’ve shared our testing results, including possible attack scenarios, so you can make informed decisions, and strongly encourage you to [read about the risks (opens in new tab)](../15-Claude-AI-Features/using-claude-for-chrome-safely.md) before using this product. [Read blog post. (opens in new tab)](../19-Reference/prompt-injection-defenses.md)
 
 ### Does it work with Claude or Claude Cowork?
 
@@ -176,7 +177,7 @@ Guide
 
 Using Claude in Chrome Safely
 
-[Read more (opens in new tab)](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely)
+[Read more (opens in new tab)](../15-Claude-AI-Features/using-claude-for-chrome-safely.md)
 
 Guide
 
@@ -202,7 +203,7 @@ Guide
 
 Using Claude in Chrome Safely
 
-[Read more (opens in new tab)](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely)
+[Read more (opens in new tab)](../15-Claude-AI-Features/using-claude-for-chrome-safely.md)
 
 Guide
 

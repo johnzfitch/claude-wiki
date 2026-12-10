@@ -2,13 +2,13 @@
 title: "Set up Code Review for Claude Code | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14233555-set-up-code-review-for-claude-code"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-09T06:23:42Z"
+fetched_at: "2026-12-10T06:25:39Z"
 tags: ["claude-code"]
 ---
 
 # Set up Code Review for Claude Code
 
-October 20, 2026
+Updated today
 
 
 Code Review analyzes your GitHub pull requests and posts findings as inline comments on the lines of code where it found issues. A fleet of specialized agents examine the code changes in the context of your full codebase, looking for logic errors, security vulnerabilities, broken edge cases, and regressions.
@@ -47,9 +47,9 @@ The steps below cover setup for repositories on github.com. If your repositories
 
 Owners and Primary Owners of Team and Enterprise plans can enable Code Review once for the organization and select which repositories to include. In addition to an owner role within your Claude organization, you’ll need permission to install GitHub Apps in your GitHub organization.
 
-1.  Go to **[Organization settings \> Claude Code](https://claude.ai/admin-settings/claude-code)** and find the **Code Review** section.
+1.  Go to **[Organization settings \> Claude Ship](https://claude.ai/admin-settings/claude-ship)**.
 
-2.  Click “Configure” to begin the GitHub App installation flow.
+2.  Turn on the switch under Review, then click "Turn on." If a "Connect GitHub" window opens, click "Connect" and authorize Claude on GitHub. If Code Review turns on right away and no other window opens, your organization has already linked the Claude GitHub App or added repositories. To add repositories, click "Add" above the repositories table.
 
 3.  Follow the prompts to install the Claude GitHub App to your GitHub organization. The app requests read and write permissions for contents, issues, and pull requests.
 
@@ -77,7 +77,9 @@ The repositories table also shows the average cost per review for each repo base
 
 ## Manually trigger reviews
 
-Comment “@claude review” on a pull request to start a review and opt that PR into push-triggered reviews going forward. This works regardless of the repository’s configured trigger.
+Comment "@claude review" on a pull request to start a single review without opting that PR into push-triggered reviews. This works regardless of the repository's configured trigger.
+
+Comment "@claude review always" to start a review and opt that PR into push-triggered reviews going forward. Comment "@claude review stop" to turn them off.
 
 For the comment to trigger a review:
 
@@ -85,7 +87,7 @@ For the comment to trigger a review:
 
 - Put “@claude review” at the start of the comment.
 
-- You must have owner, member, or collaborator access to the repository.
+- You must have write access to the repository.
 
 - The PR must be open and not a draft.
 
@@ -129,7 +131,7 @@ Code Review usage is billed separately through usage credits and doesn’t count
 
 - **After every push** runs on each push, multiplying cost by the number of pushes.
 
-- **Manual** incurs no cost until someone comments “@claude review.” After that comment, additional pushes to the PR trigger reviews automatically.
+- **Manual** incurs no cost until someone comments “@claude review.” That comment runs one review. Additional pushes to the PR trigger reviews automatically only after someone comments "@claude review always."
 
 Costs appear on your Anthropic bill regardless of whether your organization uses AWS Bedrock or Google Vertex AI for other Claude Code features.
 
@@ -197,7 +199,7 @@ Common GHES setup issues:
 
 ### Is Code Review available as a capability when creating a custom role?
 
-No, Code Review is not available to add to a **[custom role](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)** at this time.
+No, Code Review is not available to add to a **[custom role](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)** at this time.
 
 ------------------------------------------------------------------------
 

@@ -2,7 +2,7 @@
 title: "OpenTelemetry tracing for the Claude API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/opentelemetry"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-02T06:25:29Z"
+fetched_at: "2026-12-10T06:25:27Z"
 tags: ["api"]
 ---
 
@@ -59,15 +59,13 @@ OpenTelemetry is a vendor-neutral standard that most observability platforms sup
 
 You can set up SDK tracing, API tracing, or both. Set up both to see a request’s SDK and API spans in one trace, as in the [example traces](#example-traces-and-how-to-read-them).
 
-Claude Code
-
 Let Claude Code set up this feature for you
 
-Run in
+Set up OpenTelemetry tracing with the Claude API and Anthropic SDK
 
-`❯``Set up OpenTelemetry tracing with the Claude API and Anthropic SDK`
+claude.ai/codeWeb
 
-
+
 
 [Set up SDK tracing](manage-claude-opentelemetry-sdk.md)
 

@@ -2,7 +2,7 @@
 title: "Claude Cowork and chat are one Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:23:40Z"
+fetched_at: "2026-12-10T06:25:50Z"
 tags: ["claude-ai"]
 ---
 
@@ -41,7 +41,7 @@ Claude can create documents, spreadsheets with working formulas, and presentatio
 
 ### Create designs, decks, and docs
 
-Claude can build charts, diagrams, and interactive visuals right in the conversation. Learn more in **[Custom visuals in chat and Cowork](https://support.claude.com/en/articles/13979539)**. On paid plans, you can also ask for a design, deck, or doc for work you'll put in front of others. Claude Design makes on-brand visuals and mockups, Claude Slides makes presentations, and Claude Docs makes living documents you write with Claude and your team. Edit the result yourself or tell Claude what to change, then share it by link or export it. Learn more in **[What are artifacts and how do I use them?](https://support.claude.com/en/articles/9487310)**
+Claude can build charts, diagrams, and interactive visuals right in the conversation. Learn more in **[Custom visuals in chat and Cowork](https://support.claude.com/en/articles/13979539)**. On paid plans, you can also ask for a design, deck, or doc for work you'll put in front of others. Claude Design makes on-brand visuals and mockups, Claude Slides makes presentations, and Claude Docs makes living documents you write with Claude and your team. Edit the result yourself or tell Claude what to change, then share it by link or export it. Learn more in **[What are artifacts and how do I use them?](what-are-artifacts-and-how-do-i-use-them.md)**
 
 *Try: "Make a one-page visual summary of this launch plan."*
 
@@ -57,7 +57,7 @@ Apps you've connected to Claude (like Google Drive, Gmail, Microsoft 365, or Sla
 
 - **Browsing:** Claude can open sites, read pages, click, and fill in forms, using the browser built into Claude Desktop or your own Chrome browser through Claude in Chrome. Learn more in **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)**.
 
-- **Computer use:** On Pro, Max, and Ultra plans, Claude can use apps on your computer directly by clicking, typing, and navigating your screen. On Team and Enterprise plans, it's rolling out to organizations gradually in beta, and works once an owner turns it on. Learn more in **[Let Claude use your computer in Cowork](let-claude-use-your-computer-in-cowork-claude-help-center.md)**.
+- **Computer use:** On Pro, Max, and Ultra plans, Claude can use apps on your computer directly by clicking, typing, and navigating your screen. On Team and Enterprise plans, it's rolling out to organizations gradually in beta, and works once an owner turns it on. Learn more in **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542)**.
 
 Claude reaches your local files, the built-in browser, and computer use only while Claude Desktop is open. By default, Claude asks before permanently deleting files in folders you've connected. That protection doesn't cover computer use or the files a task keeps for itself, in the cloud or on your computer.
 
@@ -65,7 +65,7 @@ Claude reaches your local files, the built-in browser, and computer use only whi
 
 ### Schedule recurring work
 
-Ask Claude to run a task on a schedule, like a summary of your inbox every Monday morning. Scheduled tasks can run in the cloud, so they keep going when your computer is off. Learn more in **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
+Ask Claude to run a task on a schedule, like a summary of your inbox every Monday morning. Scheduled tasks can run in the cloud, so they keep going when your computer is off. Learn more in **[Schedule recurring tasks in Claude Cowork](schedule-recurring-tasks-in-claude-cowork-claude-help-center.md)**.
 
 *Try: "Every weekday at 8 AM, summarize new messages in my team's Slack channels."*
 
@@ -77,7 +77,7 @@ A task you start at your desk shows up in Claude Mobile too, so you can see how 
 
 - **Skills:** Teach Claude how you like a task done, and it follows those steps whenever the task comes up. Learn more in **[Use skills in Claude](https://support.claude.com/en/articles/12512180)**.
 
-- **Plugins:** Add plugins that bundle skills and connectors for your role. Learn more in **[Use plugins in Claude](use-plugins-in-claude-claude-help-center.md)**.
+- **Plugins:** Add plugins that bundle skills and connectors for your role. Learn more in **[Use plugins in Claude](https://support.claude.com/en/articles/13837440)**.
 
 ### Choose how much Claude checks with you
 

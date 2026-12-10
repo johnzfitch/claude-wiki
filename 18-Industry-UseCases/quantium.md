@@ -2,7 +2,7 @@
 title: "Quantium Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/quantium"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-09T06:24:09Z"
+fetched_at: "2026-12-10T06:26:24Z"
 tags: ["api", "case-studies"]
 ---
 

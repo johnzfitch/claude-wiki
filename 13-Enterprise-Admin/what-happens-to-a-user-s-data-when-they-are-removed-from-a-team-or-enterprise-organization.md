@@ -2,11 +2,13 @@
 title: "What happens to a user's data when they are removed from a Team or Enterprise organization? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12053672-what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-09T06:23:20Z"
+fetched_at: "2026-12-10T06:25:35Z"
 tags: ["enterprise", "skills"]
 ---
 
 # What happens to a user's data when they are removed from a Team or Enterprise organization?
+
+Updated today
 
 
 This article explains what happens to projects, chats, and skills when a member is removed from your Team or Enterprise plan organization.
@@ -47,13 +49,17 @@ If a deleted team member shared their project with the entire organization, it w
 
 When a user is removed from your Team or Enterprise organization, remaining members will no longer be able to access their chats. This applies to chat snapshots that are shared with the organization. After the user who created the chat is removed, remaining members will see this message when they try to access any shared chat URLs: "Conversation not found. The requested conversation either doesn't exist or you don't have permission to access it."
 
-Note that the removed user’s data will still be included in any **[data exports](../22-Safety-Policy/how-can-i-export-my-claude-data.md)** run by your organization’s Primary Owner. For Enterprise organizations specifically, the removed user’s data will still be subject to any configured **[custom data retention settings](custom-data-retention-controls-for-enterprise-plans.md)**. Custom data retention doesn’t cover memory of members who have left your organization.
+Note that the removed user’s data will still be included in any **[data exports](../22-Safety-Policy/how-can-i-export-my-claude-data.md)** run by your organization’s Primary Owner. For Enterprise organizations specifically, the removed user’s data will still be subject to any configured **[custom data retention settings](https://support.claude.com/en/articles/10440198-custom-data-retention-controls-for-enterprise-plans)**. Custom data retention doesn’t cover memory of members who have left your organization.
 
 Data exports don't include the new version of projects (beta) yet.
 
 ## Will a user's skills still be accessible after removing them?
 
 Removing a user from your Team or Enterprise organization doesn't delete the skills they uploaded to their own account. Skills the user uploaded and never shared stay on their account and remain recoverable. If the user is later added back to the organization with the same email address, those skills will reappear under **[Customize \> Skills](https://claude.ai/new#settings/customize-skills)**, where they can download them.
+
+## Will a user’s artifacts still be accessible after removing them?
+
+Artifacts shared with your organization stay shared. On Enterprise plans, they stay on Explore only if someone turned on "Show on Explore," an owner added them, or they're featured. On Team plans, they stay on Explore. An owner can remove them from Explore, stop sharing them, or delete them in **Organization settings \> Artifacts**. Legacy artifacts aren’t listed there.
 
 ## What happens if a member is re-added to an organization?
 

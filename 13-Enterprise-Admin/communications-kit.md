@@ -2,8 +2,8 @@
 title: "Communications kit - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/communications-kit"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-24T06:31:41Z"
-last_modified: "Mon, 23 Nov 2026 23:03:30 GMT"
+fetched_at: "2026-12-10T06:25:32Z"
+last_modified: "Thu, 10 Dec 2026 05:24:16 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -199,8 +199,8 @@ surprised you. That feedback decides how we roll it out to everyone else.
 
 One extra thing for pilots: on your first multi-file change, press Shift+Tab
 until you see "plan". Claude will lay out what it intends to do
-without editing your source. It is the fastest way to calibrate how much to
-trust it.
+before starting the work. Reading that plan is the fastest way to calibrate how much to
+trust Claude.
 ```
 
 ### [](#champion-recruitment-dm)Champion recruitment DM
@@ -232,10 +232,10 @@ Using Opus to fix a typo burns compute. Using Haiku for a 12-file refactor
 is asking for a re-do.
 
 Claude Code runs on the same models as the Claude app, and you can switch
-mid-session. *Sonnet* is the workhorse default for everyday feature work,
-bugs, tests, and reviews. Reach for *Opus* on large refactors, gnarly
-debugging, or anything high-stakes. Drop to *Haiku* for quick questions,
-formatting, and mechanical edits where speed wins.
+mid-session. Start with *Opus*, the model Anthropic recommends for most coding
+and other complex, multi-step work. Switch up to *Fable* for the hardest work,
+or down to *Sonnet* for lighter, well-scoped tasks. Drop to *Haiku* for quick
+questions, formatting, and mechanical edits where speed wins.
 
 *Fable* is the most
 capable model for your hardest, longest-running tasks; it is not the
@@ -245,8 +245,7 @@ Opus 5 run their own checks too: flagged content switches to an earlier model
 in the same family, except that flagged biology content on Opus 5 or Sonnet
 5.5 is refused.
 
-*Try it now:* type `/model` and pick Sonnet if you haven't already. It is
-the right default for most tasks.
+*Try it now:* type `/model` to see which model you're on.
 
 📖 Model configuration → https://code.claude.com/docs/en/model-config
 ```
@@ -254,8 +253,8 @@ the right default for most tasks.
 | Model | Best for |
 |----|----|
 | Fable | The hardest, longest-running tasks. Opt-in only: select it with `/model fable`. Cybersecurity or biology content triggers [automatic model fallback to Opus](../02-Claude-Code-CLI/model-config.md#automatic-model-fallback) |
-| Opus | Large-scale refactors, complex debugging, architecture decisions, high-stakes changes. On Opus 5.5 and Opus 5, cybersecurity or biology content triggers [automatic model fallback or a refusal](../02-Claude-Code-CLI/model-config.md#automatic-model-fallback) |
-| Sonnet | Everyday feature work, bug fixes, tests, documentation, code review. Recommended default. On Sonnet 5.5, cybersecurity or biology content triggers [automatic model fallback or a refusal](../02-Claude-Code-CLI/model-config.md#automatic-model-fallback) |
+| Opus | Most coding and other complex, multi-step work: features, debugging, large-scale refactors, architecture decisions, high-stakes changes. Recommended starting point. On Opus 5.5 and Opus 5, cybersecurity or biology content triggers [automatic model fallback or a refusal](../02-Claude-Code-CLI/model-config.md#automatic-model-fallback) |
+| Sonnet | Lighter, well-scoped tasks such as documentation. On Sonnet 5.5, cybersecurity or biology content triggers [automatic model fallback or a refusal](../02-Claude-Code-CLI/model-config.md#automatic-model-fallback) |
 | Haiku | Quick questions, formatting, mechanical edits, rapid iteration |
 
 **Quick wins to try first**
@@ -333,7 +332,7 @@ it to ship. You shouldn't have to pick one forever.
 `default` setting value) asks before file edits and most shell commands, *acceptEdits* lets file
 edits and common filesystem commands
 flow through while still checking before other shell commands, and *plan*
-researches and proposes changes without editing your source. Plan mode is
+researches and proposes changes before starting the work. Plan mode is
 the trust-builder, so start there for anything touching multiple files.
 
 *Try it now:* on your next refactor, hit Shift+Tab until you see "plan",
@@ -532,7 +531,7 @@ One-line replies for the questions you will be asked most.
 | “Do I have to configure anything first?” | No. Install, then run `claude` in any repo. Run `/init` once and you’re set. [Quickstart →](../01-Getting-Started/quickstart.md) |
 | “Where does my code go?” | The CLI runs in your terminal and sends context to Anthropic’s API for inference. On a Team or Enterprise plan, your code and prompts are not used to train models. [Data usage →](data-usage.md) |
 | “Can it see my whole repo?” | It reads what you give it access to. File reads inside your working directory don’t prompt. [Permissions →](../02-Claude-Code-CLI/permissions.md) |
-| “How is this different from Copilot?” | Copilot autocompletes lines. Claude Code is an agent that reads files, runs commands, and makes multi-file edits. [Overview →](../01-Getting-Started/overview.md) |
+| “How is this different from Copilot?” | Copilot autocompletes lines. Claude Code is an agent that reads files, runs commands, and makes multi-file edits. [Overview →](../02-Claude-Code-CLI/code-home.md) |
 | “What should I try first?” | A bug you’ve been putting off because it’s tedious. “The test in \[file\] is flaky, figure out why.” [Quickstart →](../01-Getting-Started/quickstart.md) |
 
 ### [](#prompt-templates)Prompt templates
@@ -550,7 +549,7 @@ Share these starter prompts with engineers who have installed but aren’t sure 
 | Make a skill | ”make me a /precommit skill that runs tests and lint before commit” |
 | Debug a stack trace | ”here’s the stack trace, find the root cause, don’t just paper over it” |
 
-Claude Code ships frequently. Verify version-specific details against the [documentation home page](../01-Getting-Started/overview.md) before distributing internally.
+Claude Code ships frequently. Verify version-specific details against the [documentation home page](../02-Claude-Code-CLI/code-home.md) before distributing internally.
 
 
 HIPAA setup

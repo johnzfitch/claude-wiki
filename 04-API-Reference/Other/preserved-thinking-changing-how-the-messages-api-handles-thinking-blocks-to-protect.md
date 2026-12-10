@@ -2,11 +2,13 @@
 title: "Preserved thinking: changing how the Messages API handles thinking blocks to protect against distillation | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16761192-preserved-thinking-changing-how-the-messages-api-handles-thinking-blocks-to-protect-against-distillation"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-09T06:23:49Z"
+fetched_at: "2026-12-10T06:25:45Z"
 tags: ["api"]
 ---
 
 # Preserved thinking: changing how the Messages API handles thinking blocks to protect against distillation
+
+November 9, 2026
 
 
 We're changing how the Messages API handles thinking blocks to protect against distillation. A thinking block is a record of the reasoning Claude may produce while working on a response. On Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5, new API accounts can no longer edit the context around a thinking block, such as the messages, tools, or system prompt, during a multi-turn conversation. On Claude Fable 5.2 and Claude Mythos 5.2, preserved thinking applies to all API accounts.

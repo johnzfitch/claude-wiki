@@ -2,7 +2,7 @@
 title: "Use Claude for Apple Watch | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18637277"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:23:55Z"
+fetched_at: "2026-12-10T06:25:55Z"
 tags: ["claude-ai"]
 ---
 
@@ -55,7 +55,7 @@ During a conversation, you can mute, change the volume, end the conversation, or
 
 Your watch works without your iPhone nearby when it's on Wi-Fi or cellular.
 
-Learn more about **[voice mode](use-voice-mode.md)**.
+Learn more about **[voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode)**.
 
 ## Approve actions
 

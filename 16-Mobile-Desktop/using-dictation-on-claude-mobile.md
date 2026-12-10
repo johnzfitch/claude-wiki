@@ -2,7 +2,7 @@
 title: "Use dictation on Claude Mobile | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10065434-using-dictation-on-claude-mobile"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-09T06:23:21Z"
+fetched_at: "2026-12-10T06:25:22Z"
 tags: ["desktop", "mobile"]
 ---
 
@@ -13,7 +13,7 @@ Dictation is available to all Claude users (Free, Pro, Max, Ultra, Team, and Ent
 
 Dictation allows you to speak your prompts instead of typing them when using Claude for iOS or Android.
 
-**Note:** Dictation is different from voice mode. Dictation turns your speech into text so you can send a written prompt, and Claude replies in text. Voice mode is a full spoken conversation—you talk to Claude and Claude talks back, and it can use your connected tools. Learn more about **[voice mode](../15-Claude-AI-Features/use-voice-mode.md)**.
+**Note:** Dictation is different from voice mode. Dictation turns your speech into text so you can send a written prompt, and Claude replies in text. Voice mode is a full spoken conversation—you talk to Claude and Claude talks back, and it can use your connected tools. Learn more about **[voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode)**.
 
 ## Get started with dictation
 

@@ -2,7 +2,7 @@
 title: "External Storage - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/external_storage"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-12-02T06:25:21Z"
+fetched_at: "2026-12-10T06:25:36Z"
 tags: ["api", "rag"]
 ---
 
@@ -440,6 +440,22 @@ error_code: "storage_attach_limit_reached"
 
 
 
+BetaStorageCapacityReachedErrorDetails object{ error_code, field }
+
+
+
+error_code: "storage_capacity_reached"
+
+
+
+field: string
+
+
+
+The request field at fault.
+
+
+
 BetaStorageChangedConcurrentlyErrorDetails object{ error_code, field }
 
 
@@ -500,7 +516,7 @@ error_code: "unsupported_region"
 
 
 
-"external_storage_in_use"⁠HTTP status 400
+HTTP status 400error_code: "external_storage_in_use"
 
 
 
@@ -518,7 +534,7 @@ error_code: "external_storage_in_use"
 
 
 
-"external_storage_in_workspace_policy"⁠HTTP status 400
+HTTP status 400error_code: "external_storage_in_workspace_policy"
 
 
 
@@ -536,7 +552,7 @@ error_code: "external_storage_in_workspace_policy"
 
 
 
-"external_storage_not_available"⁠HTTP status 400
+HTTP status 400error_code: "external_storage_not_available"
 
 
 
@@ -554,7 +570,7 @@ error_code: "external_storage_not_available"
 
 
 
-"grant_required"⁠HTTP status 400
+HTTP status 400error_code: "grant_required"
 
 
 
@@ -572,7 +588,7 @@ error_code: "grant_required"
 
 
 
-"invalid_storage_arn"⁠HTTP status 400
+HTTP status 400error_code: "invalid_storage_arn"
 
 
 
@@ -590,7 +606,7 @@ error_code: "invalid_storage_arn"
 
 
 
-"provider_not_allowed"⁠HTTP status 400
+HTTP status 400error_code: "provider_not_allowed"
 
 
 
@@ -608,7 +624,7 @@ error_code: "provider_not_allowed"
 
 
 
-"storage_attach_limit_reached"⁠HTTP status 400
+HTTP status 400error_code: "storage_attach_limit_reached"
 
 
 
@@ -626,7 +642,31 @@ error_code: "storage_attach_limit_reached"
 
 
 
-"storage_not_attachable"⁠HTTP status 400
+HTTP status 400error_code: "storage_capacity_reached"
+
+
+
+Anthropic has no room for this External Storage at the moment. Contact your Anthropic account team.
+
+
+
+details: [BetaStorageCapacityReachedErrorDetails](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_storage_capacity_reached_error_details) { error_code, field }
+
+
+
+error_code: "storage_capacity_reached"
+
+
+
+field: string
+
+
+
+The request field at fault.
+
+
+
+HTTP status 400error_code: "storage_not_attachable"
 
 
 
@@ -650,7 +690,7 @@ The request field at fault.
 
 
 
-"storage_profile_still_required"⁠HTTP status 400
+HTTP status 400error_code: "storage_profile_still_required"
 
 
 
@@ -668,7 +708,7 @@ error_code: "storage_profile_still_required"
 
 
 
-"storage_verification_failed"⁠HTTP status 400
+HTTP status 400error_code: "storage_verification_failed"
 
 
 
@@ -682,7 +722,7 @@ details: [BetaStorageVerificationFailedErrorDetails](https://platform.claude.com
 
 
 
-"unsupported_region"⁠HTTP status 400
+HTTP status 400error_code: "unsupported_region"
 
 
 
@@ -700,7 +740,7 @@ error_code: "unsupported_region"
 
 
 
-"storage_already_registered"⁠HTTP status 409
+HTTP status 409error_code: "storage_already_registered"
 
 
 
@@ -718,7 +758,7 @@ error_code: "storage_already_registered"
 
 
 
-"storage_changed_concurrently"⁠HTTP status 409
+HTTP status 409error_code: "storage_changed_concurrently"
 
 
 

@@ -2,7 +2,7 @@
 title: "Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-09T06:23:51Z"
+fetched_at: "2026-12-10T06:25:47Z"
 tags: ["enterprise"]
 ---
 
@@ -45,13 +45,13 @@ It doesn't require Cowork or Cowork in the cloud to be on. It is meant to replac
 
 **Important:** Chat and Cowork unified and Cowork are separate settings. Turning Cowork off doesn't turn off unified Claude. If Cowork is off and Chat and Cowork unified is on, members still get agentic capabilities in chat, such as running code and working with files.
 
-If members have earlier Cowork tasks that ran on their computers, keep **Cowork** on for their roles and your organization while they still need those tasks. These tasks don't need **Cowork in the cloud**. When Cowork is off for a member's role or your organization, those tasks open read-only, and scheduled tasks on that member's computer stop. Before you turn Cowork off, ask members to type /export in each task they want to keep. This saves the task's transcript as a zip file for reference only. It can't be reopened as a task.
+If members have earlier Cowork tasks that ran on their computers, keep **Cowork** on for their roles and your organization while they still need those tasks. These tasks don't need **Cowork in the cloud**. When Cowork is off for a member's role or your organization, those tasks open read-only, and scheduled tasks on that member's computer stop. Before you turn Cowork off, ask members to type `/export` in each task they want to keep. This saves the task's transcript as a zip file for reference only. It can't be reopened as a task.
 
 Earlier cloud tasks don't need **Cowork** or **Cowork in the cloud**. They keep working with **Chat and Cowork unified** as long as the role has **Chat** and **Code execution and file creation**, plus **Scheduled tasks** for scheduled ones.
 
 [TABLE]
 
-The new unified Claude experience isn't available yet for organizations that use zero data retention (ZDR), the HIPAA-ready configuration, or customer-managed encryption keys (CMEK). See **[Current limitations](#h_8b973139dd)** below.
+The new unified Claude experience isn't available yet for organizations that use zero data retention (ZDR) or the HIPAA-ready configuration. See **[Current limitations](#h_8b973139dd)** below.
 
 ------------------------------------------------------------------------
 
@@ -79,13 +79,13 @@ On November 16, 2026, **Chat and Cowork unified** turned on by default if no adm
 
 If **Chat** or **Cloud code execution and file creation** was off, nothing turned on. The new experience turns on as soon as both are on.
 
-**Custom roles on December 8, 2026:** If your organization is still on by default, the new unified Claude experience turns on for custom roles that have both Chat and code execution selected, even if an admin turned it off for that role. Admins can turn it off again by role after that, until your organization's deprecation date. If an admin has turned it on or off for your organization, this change doesn’t apply.
+**Custom roles on December 8, 2026:** If your organization was still on by default, the new unified Claude experience turned on for custom roles that had both Chat and code execution selected, even if an admin had turned it off for that role. Admins can turn it off again by role until your organization's deprecation date. If an admin had already turned it on or off for your organization or selected “Keep current role settings,” roles didn’t change.
 
 ### For specific members, using roles
 
 The organization setting above must also be on. Once it is, everyone with the User, Admin, Owner or Primary Owner role has access. Before you turn it on, move anyone who shouldn’t have it to a custom role with Chat and Cowork unified turned off. New roles start with All capabilities, which includes it.
 
-When you turn it on for your organization, clear that role in the list that opens, because every eligible role starts selected. If your organization is still on by default instead, it turns on for eligible roles on December 8, 2026, even if you turned it off for them.
+When you turn it on for your organization, clear that role in the list that opens, because every eligible role starts selected. If your organization was still on by default on December 8, 2026, check your roles. The new experience turned on for eligible roles, even if you had turned it off for them.
 
 If your organization uses custom roles, you can grant the new unified Claude experience to specific roles:
 
@@ -97,7 +97,7 @@ If your organization uses custom roles, you can grant the new unified Claude exp
 
 4.  Assign the role to the members who should have access. You can sync role membership through SCIM to add members in waves.
 
-Access is checked on every request. If you remove a member's role or turn the setting off, they lose access to the new unified Claude experience. If your organization has a deprecation date, this changes after that date. Learn more in **[Manage custom roles on Enterprise plans](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)**.
+Access is checked on every request. If you remove a member's role or turn the setting off, they lose access to the new unified Claude experience. If your organization has a deprecation date, this changes after that date. Learn more in **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452)**.
 
 To learn how to create a role, see **[Set up role-based permissions on Enterprise plans](https://support.claude.com/en/articles/13930458)**.
 
@@ -127,7 +127,7 @@ For recommended Security settings and architecture, see **[Unified Claude and Co
 
 ## Data retention and deletion
 
-1.  **Conversations.** Conversations are kept until the member deletes them or according to your organization's custom data retention setting if you’ve set one (minimum 30 days). See **[custom data retention](https://support.claude.com/en/articles/10440198)**. Conversations in a project are deleted with the project, once deleted by the user or once the project and all its conversations have been inactive for the project’s retention period. The period is measured from the most recent activity in the conversation or in any cloud session Claude started from it.
+1.  **Conversations.** Conversations are kept until the member deletes them or according to your organization's custom data retention setting if you’ve set one (minimum 30 days). See **[custom data retention](configure-custom-data-retention-controls-for-enterprise-plans-claude-help-center.md)**. Conversations in a project are deleted with the project, once deleted by the user or once the project and all its conversations have been inactive for the project’s retention period. The period is measured from the most recent activity in the conversation or in any cloud session Claude started from it.
 
 2.  **Cloud sessions started from a conversation.** When a conversation is deleted, whether by a member, by deleting its project, or under your retention period, the cloud sessions Claude started in it are deleted too, including their transcripts. Deletion finishes in the background after the conversation is removed.
 
@@ -227,4 +227,6 @@ When on, org members can use only Sonnet and Haiku models in the new unified Cla
 
 ## Current limitations
 
-1.  **ZDR, HIPAA, and CMEK.** The new unified Claude experience isn't available to organizations with zero data retention, the HIPAA-ready configuration, or customer-managed encryption keys. These organizations keep using chat and Cowork as they do today, and admins can't turn on Chat and Cowork unified. HIPAA support is expected after general availability; CMEK support is planned for a later release. If your organization turns on CMEK after turning on the new experience, it becomes unavailable.
+1.  **ZDR and HIPAA.** The new unified Claude experience isn't available to organizations with zero data retention or the HIPAA-ready configuration. These organizations keep using chat and Cowork as they do today, and admins can't turn on Chat and Cowork unified. HIPAA support is expected after general availability.
+
+2.  **CMEK.** If your organization uses customer-managed encryption keys (CMEK), the new unified Claude experience is off until an Owner or Primary Owner turns it on. Some features are off or work differently. Learn more in **[What CMEK covers on Claude Enterprise](../04-API-Reference/Other/manage-claude-cmek-coverage-claude-enterprise.md)**.

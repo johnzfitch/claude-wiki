@@ -2,7 +2,7 @@
 title: "What should I do if I suspect my API key has been compromised? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8384961-what-should-i-do-if-i-suspect-my-api-key-has-been-compromised"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-09T06:23:53Z"
+fetched_at: "2026-12-10T06:25:58Z"
 tags: ["api"]
 ---
 

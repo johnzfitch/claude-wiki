@@ -2,8 +2,8 @@
 title: "Explore the .claude directory - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-directory"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-09T06:22:57Z"
-last_modified: "Wed, 09 Dec 2026 04:50:23 GMT"
+fetched_at: "2026-12-10T06:25:07Z"
+last_modified: "Thu, 10 Dec 2026 05:22:00 GMT"
 tags: ["claude-code"]
 ---
 
@@ -221,7 +221,7 @@ Run `claude purge` to delete the state Claude Code holds for one project. It del
 - Matching prompt lines in `history.jsonl`
 - The project’s entry in `~/.claude.json`
 
-Images you pasted or attached in the project’s sessions and each session’s [scratchpad](#session-scratchpad-directory) are stored under Claude Code’s temp directory rather than `~/.claude`, so the purge doesn’t remove them. The [retention sweep](#cleaned-up-automatically) still deletes the images once they’re older than `cleanupPeriodDays`; a purged session’s scratchpad stays until you delete it or your operating system clears the temp directory. The command prints the full deletion plan and asks for confirmation before removing anything. Before v2.1.288, the command was `claude project purge`. The examples below use `~/work/my-repo` as a placeholder. Replace it with the path to your project. If no state matches the path, the command prints an error and exits with status 1. Preview the plan without deleting anything:
+Images you pasted or attached in the project’s sessions and each session’s [scratchpad](#session-scratchpad-directory) are in Claude Code’s [temp directory](#session-scratchpad-directory), so the purge doesn’t remove them. The [retention sweep](#cleaned-up-automatically) deletes the images once they’re older than `cleanupPeriodDays`. The command prints the full deletion plan and asks for confirmation before removing anything. Before v2.1.288, the command was `claude project purge`. The examples below use `~/work/my-repo` as a placeholder. Replace it with the path to your project. If no state matches the path, the command prints an error and exits with status 1. Preview the plan without deleting anything:
 
 ```python
 claude purge ~/work/my-repo --dry-run

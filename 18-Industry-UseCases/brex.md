@@ -2,7 +2,7 @@
 title: "Brex Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/brex"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-09T06:24:18Z"
+fetched_at: "2026-12-10T06:26:32Z"
 tags: ["api", "case-studies", "enterprise"]
 ---
 

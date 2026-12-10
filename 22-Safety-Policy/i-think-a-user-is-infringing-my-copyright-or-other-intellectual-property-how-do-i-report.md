@@ -1,17 +1,17 @@
 ---
-title: "I think a user is infringing my copyright or other intellectual property. How do I report it? | Claude Help Center"
+title: "I think a user is infringing my copyright. How do I report it? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report-it"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-09T06:23:02Z"
+fetched_at: "2026-12-10T06:25:47Z"
 tags: ["safety"]
 ---
 
-# I think a user is infringing my copyright or other intellectual property. How do I report it?
+# I think a user is infringing my copyright. How do I report it?
 
 Updated today
 
 
-If you believe someone is infringing your intellectual property rights, you can send us notice of the infringement and we’ll take appropriate action, which may include suspension or termination of the accounts of repeat copyright infringers. Notices can be submitted through [this form](https://claude.com/form/anthropic-content-reporting) or by mail to the address below:
+If you believe someone using Claude is infringing your copyright, you can send us notice of the alleged infringement and we'll take appropriate action under the U.S. Digital Millennium Copyright Act (DMCA) or applicable local copyright laws, as well as the EU Digital Services Act, which may include restricting or terminating, in appropriate circumstances, the accounts of repeat infringers. Notices can be submitted through **[this form](https://claude.com/form/anthropic-content-reporting)** or by mail to the address below:
 
 Anthropic PBC
 
@@ -23,6 +23,10 @@ San Francisco, CA 94104-5401
 
 Attn: Legal / Copyright Agent
 
+Email: [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#27434a4446674649534f5548574e440944484a)
+
+Phone: (415) 326-6303
+
 Written claims concerning copyright infringement must contain the following information:
 
 - A physical or electronic signature of the person authorized to act on behalf of the owner of the copyright interest;
@@ -31,10 +35,18 @@ Written claims concerning copyright infringement must contain the following info
 
 - A description of where the material that you alleged is infringing is located on the platform;
 
-- Your address, telephone number, and e-mail address;
+- Your contact information, such as your address, telephone number, and e-mail address;
 
 - A statement by you that you have a good-faith belief that the disputed use is not authorized by the copyright owner, its agent, or the law; and
 
 - A statement by you, made under penalty of perjury, that the above information in your notice is accurate and that you are the copyright owner or authorized to act on the copyright owner’s behalf.
 
-For questions, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f3979e9092b3929d879b819c839a90dd909c9e) or call (415) 326-6303.
+## After you file
+
+Where possible, we'll confirm we received your notice, review it, and tell you our decision. If we act on a report, we notify the affected user, where we can identify them, and give them the reasons for our action. If we act on your report, we may tell the affected user the name of the rightsholder and the work you identified.
+
+## How to appeal
+
+If we took action on your content or account as a result of a copyright report, you can submit an appeal or, where available, a counter-notification. You received instructions on how to do that in the communications you received about the action taken. If you are uncertain about whether you should appeal or submit a counter-notification, you may want to consult a lawyer. If you filed a report and disagree with our decision, the decision notice we sent you explains the review options available to you.
+
+Rightsholders with concerns under the EU AI Act Code of Practice: see our Code of Practice complaints form on our **[EU point of contact page](../21-Account-Support/designated-point-of-contact-for-users-in-the-eu.md)**.

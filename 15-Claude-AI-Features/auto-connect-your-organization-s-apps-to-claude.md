@@ -2,7 +2,7 @@
 title: "Auto-connect your organization’s apps to Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15537633-auto-connect-your-organization-s-apps-to-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:23:38Z"
+fetched_at: "2026-12-10T06:25:49Z"
 tags: ["claude-ai"]
 ---
 

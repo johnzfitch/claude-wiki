@@ -2,7 +2,7 @@
 title: "Manage customer-owned storage - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-02T06:25:46Z"
+fetched_at: "2026-12-10T06:25:51Z"
 tags: ["api", "rag"]
 ---
 
@@ -38,7 +38,7 @@ Use this page after a workspace uses [customer-owned storage](manage-claude-ente
 
 ## Bucket statuses
 
-Find each bucket’s status under **Storage destinations** on the [Data retention](playground.md) page in the Claude Console, with **Organization** selected at the top:
+Find each bucket’s status under **Storage destinations** on the [Data retention](platform-claude-com-spending-rate-limits.md) page in the Claude Console, with **Organization** selected at the top:
 
 | Status | Meaning |
 |:---|:---|
@@ -173,7 +173,7 @@ To stop using your bucket, take it off each workspace first, and remove Anthropi
 
     ### Take your bucket off each workspace
 
-    On the workspace’s [Data retention](playground.md) page, select a card other than **Enterprise Frontier Safeguards**, and save. By default, the **Anthropic managed** card turns [Anthropic Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review) back on. The [Glossary](manage-claude-enterprise-frontier-safeguards-faq.md#glossary) describes each card.
+    On the workspace’s [Data retention](platform-claude-com-spending-rate-limits.md) page, select a card other than **Enterprise Frontier Safeguards**, and save. By default, the **Anthropic managed** card turns [Anthropic Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review) back on. The [Glossary](manage-claude-enterprise-frontier-safeguards-faq.md#glossary) describes each card.
 
     To stop only Transcripts and Safety Cases, select **Not copied to your storage** under **Safety Case and Transcript storage** instead. If the bucket still receives Sealed Safety Data, don’t follow the rest of these steps.
 
@@ -221,7 +221,7 @@ To stop using your bucket, follow these steps in order:
 3.  Delete its External Storage.
 4.  [Remove Anthropic’s access](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#api-remove-access).
 
-To detach your bucket from a workspace, set each storage field that names your bucket to type `internal`. The fields are `inference_data_privacy.safeguards_storage` and `inference_data_privacy.transcripts_storage`, and you can set both in the same request. If you set `safeguards_storage` to type `internal`, the workspace switches to Anthropic-managed storage and comes off EFS. Anthropic might refuse a detach that leaves [Anthropic Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review) off, so the following request also sets `inference_data_privacy.human_review` to type `enabled`, which turns Anthropic Human Review back on:
+To detach your bucket from a workspace, set each storage field that names your bucket to type `internal`. The fields are `inference_data_privacy.safeguards_storage` and `inference_data_privacy.transcripts_storage`, and you can set both in the same request. If you set `safeguards_storage` to type `internal`, the workspace comes off EFS. Once the change takes effect, its new Sealed Safety Data goes to Anthropic-managed storage, unless the workspace returns to Legacy Zero Data Retention (ZDR). Anthropic might refuse a detach that leaves [Anthropic Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review) off. So, the following request also sets `inference_data_privacy.human_review` to type `enabled`, which turns Anthropic Human Review back on:
 
 cURL
 
@@ -355,7 +355,7 @@ Before you delete it, do the following:
 
 Deleting a storage destination removes nothing from your bucket. Transcripts, Safety Cases, and your team’s responses can still be there, and anyone with access to the bucket and its key can read them. Empty the bucket, including earlier file versions, before anyone uses it for customer-owned storage again.
 
-Under **Storage destinations** on the [Data retention](playground.md) page, select **Delete** in the row’s menu. If the Claude Console refuses the delete, its message says why. If the row is still listed after a few minutes, select **Finish deleting** in its menu. If it’s still listed after an hour, contact your Anthropic account team. Once the row has gone, follow the last step of [Stop using your bucket](#stop-using-your-bucket) to remove Anthropic’s access. You can then delete your bucket.
+Under **Storage destinations** on the [Data retention](platform-claude-com-spending-rate-limits.md) page, select **Delete** in the row’s menu. If the Claude Console refuses the delete, its message says why. If the row is still listed after a few minutes, select **Finish deleting** in its menu. If it’s still listed after an hour, contact your Anthropic account team. Once the row has gone, follow the last step of [Stop using your bucket](#stop-using-your-bucket) to remove Anthropic’s access. You can then delete your bucket.
 
 Send the delete request, as [Stop using your bucket](#api-stop) describes. It takes more than one call. Once it succeeds, [remove Anthropic’s access](#api-remove-access). You can then delete your bucket.
 
@@ -478,4 +478,4 @@ If you can’t set the key back or you want to use another key, contact your Ant
 
 If the response says some of the request’s changes might have been saved and others not, send the same request again. Changes already saved aren’t repeated.
 
-Don’t resend a create request that returns `workspace_created_incomplete`, because the workspace already exists and a second create makes a second workspace. Instead, follow the response’s message, which usually says to update the workspace that `error.details.workspace_id` names. In an organization with a Legacy Zero Data Retention (ZDR) arrangement, if the message says to update `inference_data_privacy`, archive the workspace and create it again.
+Don’t resend a create request that returns `workspace_created_incomplete`, because the workspace already exists and a second create makes a second workspace. Instead, follow the response’s message, which usually says to update the workspace that `error.details.workspace_id` names. In an organization with a Legacy Zero Data Retention (ZDR) arrangement, if the message says to update `inference_data_privacy`, archive the workspace and create it again in the Claude Console.

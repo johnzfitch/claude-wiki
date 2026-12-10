@@ -2,8 +2,8 @@
 title: "Troubleshoot plugins - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/troubleshooting"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-09T06:23:08Z"
-last_modified: "Wed, 09 Dec 2026 04:46:27 GMT"
+fetched_at: "2026-12-10T06:25:21Z"
+last_modified: "Thu, 10 Dec 2026 05:21:59 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -92,6 +92,7 @@ Back to top
   - [Skill loads but Claude never invokes the skill](#skill-loads-but-claude-never-invokes-the-skill)
   - [\<directory\> is not a plugin or skill folder from claude plugin eval init](#is-not-a-plugin-or-skill-folder)
   - [The userConfig dialog never appears](#the-userconfig-dialog-never-appears)
+  - [Set the userConfig values](#set-the-userconfig-values)
   - [claude plugin validate reports errors](#claude-plugin-validate-reports-errors)
   - [Plugin \<name\> has conflicting manifests](#plugin-has-conflicting-manifests)
   - [Warning: No commands found in plugin \<name\> custom directory](#warning-no-commands-found-in-plugin-custom-directory)
@@ -210,7 +211,7 @@ When the add works, `/plugin marketplace list` shows the marketplace. For any ot
 You ran `/plugin install` in a session and Claude Code reported that it has no marketplace by that name. You can see this message with forms of the command such as these:
 
 - **`/plugin install <plugin>@<name>`**: the install line, often one someone sent you, names a marketplace you haven’t added. The rest of this entry covers finding and adding it.
-- **`/plugin install <git address>`, such as `owner/repo`**: [type the command](discover-plugins.md#install-from-a-git-address) while Claude is idle, and omit any username from an `https://` address. You see this message if you paste the whole command or recall it from history. Before v2.1.337, you also saw this message when you typed the command. For those versions, see [Add a marketplace and install in one command](discover-plugins.md#add-a-marketplace-and-install-in-one-command).
+- **`/plugin install <git address>`, such as `owner/repo`**: [type the command](discover-plugins.md#install-from-a-git-address) while Claude is idle, and omit any username from an `https://` address. Before v2.1.337, you saw this message even when you typed the command. For those versions, see [Add a marketplace and install in one command](discover-plugins.md#add-a-marketplace-and-install-in-one-command).
 - **`/plugin install <path>`**: name the plugin and [pass the path with `--marketplace`](discover-plugins.md#add-a-marketplace-and-install-in-one-command).
 
 If the name starts with `claudeai-`, the marketplace is hosted on claude.ai, and you add it by name from your shell with `claude plugin marketplace add --claudeai <name>`. See [Add a marketplace from claude.ai](discover-plugins.md#add-from-claude-ai). For any other name, an install line names a marketplace but doesn’t say where the marketplace is hosted, and Claude Code has no index to look a marketplace name up in. Ask whoever sent the line for the marketplace’s source, which is a GitHub `owner/repo`, a git URL, or a path. Then [add the marketplace](discover-plugins.md#add-a-marketplace) and run the install line again. A marketplace someone sends you is third-party, so [review the plugin before you install it](plugins-security.md#review-a-plugin-before-you-install). If you already added the marketplace, check the spelling against `/plugin marketplace list`.
@@ -643,7 +644,7 @@ If the plugin loads with no error and its skills still don’t appear, the next 
 
 ### [](#run-reload-plugins-to-activate)`Run /reload-plugins to apply.`
 
-The install summary in `/plugin` ended with `Run /reload-plugins to apply.` instead of `Plugin is now active.` A `Plugins changed. Run /reload-plugins to activate.` notice can appear above the prompt at the same time. Claude Code didn’t activate the plugin during the install, either because activating it would [invalidate the prompt cache](../02-Claude-Code-CLI/prompt-caching.md#enabling-or-disabling-a-plugin) or because the activation attempt failed. You don’t need to type the command. The panel closes and Claude Code runs `/reload-plugins` for you, or queues it until the response that’s streaming finishes. Read what that reload prints:
+The install summary in `/plugin` ended with `Run /reload-plugins to apply.` instead of `Plugin is now active.` A `Plugins changed. Run /reload-plugins to activate.` notice can appear above the prompt at the same time. You don’t need to type the command. The panel closes and Claude Code runs `/reload-plugins` for you, or queues it until the response that’s streaming finishes. Read what that reload prints:
 
 - **`Reloaded:` with counts of plugins, skills, agents, hooks, and servers**: the plugin is now active. When something failed to load, the line adds `N errors during load. Run /plugin for details.`
 - **`This reload changes MCP tools (...) — your next message will re-read the whole conversation instead of using the cache. Run /reload-plugins --force to apply.`**: the reload would add or remove a plugin MCP server, or the `LSP` tool, and invalidate your prompt cache. For the LSP case the line starts `This reload adds the LSP tool` or `This reload removes the LSP tool`. Run it with `--force` to activate the plugin anyway, or start a new session
@@ -956,9 +957,11 @@ You ran `claude plugin eval init` from a directory that isn’t a plugin’s roo
 
 Your plugin declares `userConfig` options, but no configuration dialog appears when you install it. Whether the install asks for the values depends on where you run it:
 
-- **`/plugin install <plugin>` in a session, or the Discover tab in `/plugin`**: the dialog is part of this interactive install
-- **The VS Code extension’s Manage plugins dialog**: after you install the plugin, a form asks for unset options that are marked `required` and have no `default` value. To set the other options, click the gear icon on the plugin’s row. Before v2.1.285, installing there showed no options form, so set the values from a terminal session with `/plugin configure <plugin>@<marketplace>`
+- **`/plugin install <plugin>` in a session, or the Discover tab in `/plugin`**: the dialog opens when an option marked `required` has no `default` value and isn’t set yet
+- **The VS Code extension’s Manage plugins dialog**: after you install the plugin, a form asks for unset options that are marked `required` and have no `default` value. To set the other options, [open the plugin’s options form](discover-plugins.md#configure-a-plugin-in-vs-code). Before v2.1.285, installing there showed no options form, so set the values from a terminal session with `/plugin configure <plugin>@<marketplace>`
 - **`claude plugin install` in your shell**: never prompts for `userConfig` values. It saves any `--config KEY=VALUE` values you pass, and when options remain unset it prints `N userConfig options not yet set — run /plugin configure <plugin>@<marketplace> in Claude Code, or pass --config KEY=VALUE.` When any of the unset options is required, `(M required)` follows `not yet set`.
+
+#### [](#set-the-userconfig-values)Set the `userConfig` values
 
 If you installed from the shell, pass the values with `--config`, one flag per option:
 

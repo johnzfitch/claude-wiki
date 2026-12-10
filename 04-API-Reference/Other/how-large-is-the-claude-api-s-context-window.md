@@ -2,7 +2,7 @@
 title: "Models overview - Claude Platform Docs"
 source_url: "https://support.claude.com/en/articles/8606395-how-large-is-the-claude-api-s-context-window"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-09T06:24:00Z"
+fetched_at: "2026-12-10T06:26:49Z"
 tags: ["api", "prompting"]
 ---
 
@@ -47,6 +47,8 @@ Each model’s `capabilities` object also includes [`thinking.types.between_tool
 Each model’s `capabilities` object also includes [`server_tools`](https://support.claude.com/docs/en/api/models#model_capabilities.server_tools)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., which reports whether the model accepts the [web search](https://support.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) and [code execution](https://support.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool) tools. It doesn’t cover other server tools, such as web fetch. `server_tools.web_search.supported` and `server_tools.code_execution.supported` are `true` when the model accepts at least one version of that tool, not necessarily every version. `server_tools.supported` is `true` when the model accepts at least one of the two tools. Even when a tool is supported, your organization’s settings can still cause a request that uses it to fail. For example, an administrator can [disable web search](https://support.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool#how-to-use-web-search).
 
 The top-level [`code_execution`](https://support.claude.com/docs/en/api/models#model_capabilities.code_execution)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. capability is a different check. It reports whether code that Claude runs in the code execution tool can call the request’s other tools, as in [programmatic tool calling](https://support.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling). For Claude Haiku 4.5, for example, the Models API reports `server_tools.code_execution.supported` as `true` and `code_execution.supported` as `false`.
+
+Each model’s `capabilities` object also includes `async_tools`, which reports whether the model supports [async tools](https://support.claude.com/docs/en/agents-and-tools/tool-use/async-tools). With async tools, you answer a slow tool call right away and send its result later. When `async_tools.supported` is `false`, a request returns a 400 error if it has the `wait_20261101` tool or a `tool_result` block with `status: "running"`. Even when `supported` is `true`, the API can still reject such a request for another reason. Examples are a call that [can’t be async](https://support.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#which-calls-can-be-async) and an organization with HIPAA readiness enabled.
 
 The API reference lists the List Models endpoint’s parameters and full response.
 

@@ -2,7 +2,7 @@
 title: "Using FactSet for comprehensive financial research · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12220212-using-factset-for-comprehensive-financial-research"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:23:30Z"
+fetched_at: "2026-12-10T06:25:29Z"
 tags: ["claude-ai", "search"]
 ---
 
@@ -14,7 +14,7 @@ Set up and use Claude's FactSet integration for institutional-grade financial an
 
 [Open Claude](https://claude.ai/new)
 
-The FactSet integration is currently in early access; contact the FactSet team for additional details.
+The FactSet integration requires you to sign in when you connect it. Contact the FactSet team for access details.
 
 The FactSet integration provides Claude with access to institutional-grade financial data and analytics used by investment professionals worldwide. This article explains how to set up and use FactSet data for financial analysis, including global pricing data, fundamental financials, analyst estimates, M&A transactions, ownership data, and executive information.
 

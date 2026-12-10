@@ -2,7 +2,7 @@
 title: "Set up Enterprise Frontier Safeguards on Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-02T06:25:47Z"
+fetched_at: "2026-12-10T06:25:52Z"
 tags: ["api", "enterprise"]
 ---
 
@@ -42,6 +42,14 @@ First, decide which [workspaces](manage-claude-workspaces.md) use Enterprise Fro
 
 If your organization has a Legacy Zero Data Retention (ZDR) arrangement, use a new workspace for EFS, and select the **Enterprise Frontier Safeguards** card as you create it. In the Claude Console, you can’t select that card for an existing workspace on **Legacy ZDR**.
 
+
+
+EFS is not a [HIPAA-eligible service](manage-claude-api-and-data-retention.md#hipaa-readiness) and is not covered under your Business Associate Agreement (BAA). Do not send protected health information (PHI) to a workspace that uses EFS.
+
+For workloads with PHI, use a separate organization with HIPAA readiness turned on.
+
+HIPAA readiness needs a BAA with Anthropic, and EFS is not currently available to a company that has one. Ask your Anthropic account team before you turn on HIPAA readiness.
+
 Finally, answer these questions:
 
 ### Where should my bucket be, and what does it cost?
@@ -74,6 +82,8 @@ To open the Claude Console, go to [Claude Platform](https://console.cloud.google
 
 ## What getting access changes
 
+If your company has a Business Associate Agreement (BAA) with Anthropic, EFS is not currently available for your organization.
+
 
 
 Accepting the terms turns on the Compliance API for your organization, and for any other eligible organization linked to your [Verification Portal](https://portal.anthropic.com) profile.
@@ -86,12 +96,13 @@ Accepting the terms changes more than the workspaces you plan to use. Read these
 
 ### You can’t turn off Access Transparency once it’s on
 
-[Access Transparency](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#check-access-transparency) records Anthropic personnel access to [the data that it covers](manage-claude-access-transparency.md#what-access-transparency-covers). When it turns on depends on where you use Claude:
+[Access Transparency](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#check-access-transparency) records Anthropic personnel access to [the data that it covers](manage-claude-access-transparency.md#what-access-transparency-covers). When it turns on, and for which workspaces, depends on where you use Claude:
 
-- On Claude Platform or Claude Models on Google Cloud (Anthropic managed), it turns on the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review. If a workspace already has a key, a bucket, or Anthropic Human Review off, Access Transparency turns on when you get access.
-- On Claude Platform on AWS, it turns on when you get access.
+- **Claude Platform or Claude Models on Google Cloud (Anthropic managed):** It turns on for your whole organization the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review.
+- **Claude Platform on AWS:** It turns on for one workspace at a time, when you turn on EFS for the workspace or attach a customer-managed key to it.
+- **All three, when you get access to EFS:** It turns on for your whole organization if a workspace already has a customer-managed key, a bucket, or Anthropic Human Review off.
 
-Once it’s on, it’s on for every workspace in the organization. If another Claude Console organization under the same [parent organization](manage-claude-compliance-api-access.md#which-key-do-you-need) has Access Transparency, now or later, you can’t turn it off in that organization either. An organization linked to your Verification Portal profile, now or later, can also get Access Transparency. To find out which of your organizations have Access Transparency, ask your Anthropic account team.
+If another Claude Console organization under the same [parent organization](manage-claude-compliance-api-access.md#which-key-do-you-need) has Access Transparency, now or later, you can’t turn it off in that organization either. An organization linked to your Verification Portal profile, now or later, can also get Access Transparency. To find out which of your organizations and workspaces have Access Transparency, ask your Anthropic account team.
 
 ### The Compliance API turns on and starts recording activity
 
@@ -109,7 +120,7 @@ Ask your Anthropic account team for access if you can’t open the Verification 
 
 ## 1. Add cloud resources
 
-To use Enterprise Frontier Safeguards, you need your own bucket. Your own encryption key is optional. Without one, a workspace uses an Anthropic-managed key. To add your bucket and key, go to the [Data retention](playground.md) page in the Claude Console and select **Organization** at the top of the page.
+To use Enterprise Frontier Safeguards, you need your own bucket. Your own encryption key is optional. Without one, a workspace uses an Anthropic-managed key. To add your bucket and key, go to the [Data retention](platform-claude-com-spending-rate-limits.md) page in the Claude Console and select **Organization** at the top of the page.
 
 To use your own key, create a [customer-managed key](manage-claude-cmek-google-cloud-kms.md) in Google Cloud KMS, then register it with Anthropic under **Encryption keys**. Follow the **Claude Platform** tab and stop before **Attach the key to a workspace**. Use a different key from your bucket’s own key, which you create with the bucket.
 
@@ -120,6 +131,8 @@ Cloud Audit Logs doesn’t record some changes that you make on the Data retenti
 ## 2. Turn on EFS for a workspace
 
 To turn on Enterprise Frontier Safeguards, create a workspace. Then, select the **Enterprise Frontier Safeguards** card and your storage, add your own key if you use one, and save once.
+
+Some organizations that already have access to EFS have one more step. It applies if your organization has both a [Legacy Zero Data Retention (ZDR)](manage-claude-enterprise-frontier-safeguards-faq.md#glossary) arrangement and a Business Associate Agreement (BAA) with Anthropic. Each time you turn on EFS for a workspace, the Claude Console shows a required checkbox about protected health information.
 
 1.  1
 
@@ -137,7 +150,7 @@ To turn on Enterprise Frontier Safeguards, create a workspace. Then, select the 
 
     ### Select Enterprise Frontier Safeguards
 
-    Go to the [Data retention](playground.md) page in the Claude Console. At the top of the page, switch from **Organization** to the workspace that you created for EFS. Then, select the **Enterprise Frontier Safeguards** card. Stay on this page for the remaining steps, and don’t save until the last one.
+    Go to the [Data retention](platform-claude-com-spending-rate-limits.md) page in the Claude Console. At the top of the page, switch from **Organization** to the workspace that you created for EFS. Then, select the **Enterprise Frontier Safeguards** card. Stay on this page for the remaining steps, and don’t save until the last one.
 
     If you can’t select the card, check that your bucket passed **Test setup**. If it did, contact your Anthropic account team.
 
@@ -157,7 +170,7 @@ To turn on Enterprise Frontier Safeguards, create a workspace. Then, select the 
     If the Claude Console doesn’t show **Safety Case and Transcript storage**, contact your Anthropic account team before you save. If it refuses your bucket, contact them before you connect another bucket. After you save a bucket under **Safety Case and Transcript storage**, you can’t clear that setting while the workspace is on EFS.
 
     
-    Check that the [Compliance API](manage-claude-compliance-api.md) is on before you send requests, and keep it on. Requests that you send while it’s off might not have a Transcript, even after you turn it on. In another tab, find the **Compliance API** toggle on the [Compliance](playground.md) page.
+    Check that the [Compliance API](manage-claude-compliance-api.md) is on before you send requests, and keep it on. Requests that you send while it’s off might not have a Transcript, even after you turn it on. In another tab, find the **Compliance API** toggle on the [Compliance](platform-claude-com-spending-rate-limits.md) page.
 
 4.  4
 

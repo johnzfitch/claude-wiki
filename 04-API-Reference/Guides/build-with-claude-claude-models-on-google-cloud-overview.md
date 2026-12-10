@@ -2,7 +2,7 @@
 title: "Claude Models on Google Cloud - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/overview"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-02T06:25:23Z"
+fetched_at: "2026-12-10T06:25:22Z"
 tags: ["api"]
 ---
 

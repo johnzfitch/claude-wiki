@@ -2,11 +2,13 @@
 title: "Share a chat with specific people | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:23:49Z"
+fetched_at: "2026-12-10T06:25:45Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
 # Share a chat with specific people
+
+Updated today
 
 
 You can share a chat with specific people by inviting them by email. This is the default way to share a chat and keeps it private to the people you choose. Invited people can view a snapshot of the chat but can't reply, copy it into their own account, or continue the conversation.
@@ -39,9 +41,9 @@ They don't see:
 
 - Files you attached to the chat (unless sharing was done within your organization)
 
-- Raw data from connectors or MCP tool calls, only Claude's final responses
+- Raw data from connectors or MCP tool calls
 
-Shared chats are view only. Recipients can't continue the chat, copy it to their account, or download files from it.
+Shared chats are view only. Recipients can't continue the chat, copy it to their account, or download files from it. On Team and Enterprise plans, members of your organization can download files that Claude created.
 
 ## If the person doesn't have a Claude account
 
@@ -83,9 +85,9 @@ On Team and Enterprise plans, sharing stays inside your organization unless an a
 
 - A coworker who isn't a member of your organization yet counts as outside it, so you can invite them only if an admin has turned on **Share chats externally**.
 
-- On Enterprise plans, admins can export audit logs that include sharing activity.
+- On Enterprise plans, Owners and Primary Owners can export audit logs that include sharing activity.
 
-Admins control chat sharing in **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**, in the **Sharing** section:
+Owners and Primary Owners control chat sharing in **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**, in the **Sharing** section:
 
 - **Share chats:** Turns chat sharing on or off for your organization. The two settings below apply only while this is on. Turning it off also turns off **Share chats externally**, and people outside your organization don't get access back.
 
@@ -96,6 +98,8 @@ Admins control chat sharing in **[Organization settings \> Data and privacy](htt
 ## Open a chat someone shared with you
 
 Click the link in the invite email and sign in with the email address the invite was sent to. If you see "You need access," check which account you're signed into. The page shows your current account so you can switch if needed.
+
+------------------------------------------------------------------------
 
 ## Frequently asked questions
 

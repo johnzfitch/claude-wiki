@@ -2,11 +2,13 @@
 title: "Claude Fable models on your plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-09T06:23:25Z"
+fetched_at: "2026-12-10T06:26:08Z"
 tags: ["billing"]
 ---
 
 # Claude Fable models on your plan
+
+November 9, 2026
 
 
 We previously ran a promotion that allowed you to use up to 50% of your weekly subscription limit on Claude Fable 5 at no extra cost. That promotion ended on July 19, 2026 at 11:59:59 PM PT, and it applied to Fable 5 only. Claude Fable 5.2 and 5.1 were never part of it.

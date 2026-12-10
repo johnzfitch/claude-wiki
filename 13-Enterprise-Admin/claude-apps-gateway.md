@@ -2,8 +2,8 @@
 title: "Claude apps gateway for Amazon Bedrock, Claude Platform on AWS, Google Cloud, and Microsoft Foundry - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:29:48Z"
-last_modified: "Thu, 03 Dec 2026 06:22:56 GMT"
+fetched_at: "2026-12-10T06:24:56Z"
+last_modified: "Thu, 10 Dec 2026 05:55:32 GMT"
 tags: ["bedrock", "claude-code", "enterprise"]
 ---
 
@@ -20,6 +20,7 @@ Back to top
   - [Set the gateway URL](#set-the-gateway-url)
   - [Set the gateway URL in user settings](#set-the-gateway-url-in-user-settings)
   - [Allow a gateway on public address space you own](#allow-a-gateway-on-public-address-space-you-own)
+  - [Send a short-lived token in an extra header](#send-a-short-lived-token-in-an-extra-header)
   - [Deliver policy to Claude Desktop sessions](#deliver-policy-to-claude-desktop-sessions)
   - [Which machines need the opt-in](#which-machines-need-the-opt-in)
   - [Set the opt-in](#set-the-opt-in)
@@ -333,6 +334,56 @@ Blocks from `managed-settings.json` and its `managed-settings.d/` drop-in files 
 
 When all three pass, the [trust prompt](#connect-developers) adds a line naming the machine’s address, the gateway’s address, and the declared block that contains both. The key changes nothing for other gateways: sign-in to one on a private address works as before, and sign-in to one on a public address outside every listed block is refused as before. A declared block narrows who can sign in but doesn’t prove where a machine is, so declare only address space your organization controls. A block shared with other tenants, such as a cloud provider’s public range, lets anyone in it pass the same check.
 
+### [](#send-a-short-lived-token-in-an-extra-header)Send a short-lived token in an extra header
+
+If a proxy in front of your gateway requires a short-lived token in an extra header, set the [`customHeadersHelper`](../02-Claude-Code-CLI/settings-reference.md#customheadershelper) settings key to a script that prints the header. Claude Code [reruns the script](../02-Claude-Code-CLI/settings-reference.md#when-the-customheadershelper-command-reruns) to refresh the token. Requires Claude Code v2.1.341 or later on the developer machine. With this setup, Claude Code sends the header when it signs in, renews the sign-in, fetches settings, or calls a model. If a developer selects a cloud provider such as Amazon Bedrock, that provider also receives the header. Claude Desktop sessions [connected through `bootstrapUrl`](#connect-claude-desktop) don’t send the header, so a proxy that requires it blocks them.
+
+1
+
+Write the script
+
+On each developer machine, install an executable script that prints the header as JSON.This example prints an `X-Workspace-Token` header, with `get-workspace-token` in place of the command that issues your token:
+
+/usr/local/bin/gateway-headers.sh
+
+```python
+#!/bin/sh
+token=$(get-workspace-token) || exit 1
+printf '{"X-Workspace-Token": "%s"}\n' "$token"
+```
+
+2
+
+Add the script to managed settings
+
+To send the header at sign-in, add the `customHeadersHelper` key to each [managed settings](managed-settings.md) file, macOS profile, or registry policy where you [set the gateway URL](#set-the-gateway-url):
+
+managed-settings.json
+
+```python
+{
+  "forceLoginMethod": "gateway",
+  "forceLoginGatewayUrl": "https://claude-gateway.internal.example.com",
+  "parentSettingsBehavior": "merge",
+  "customHeadersHelper": "/usr/local/bin/gateway-headers.sh"
+}
+```
+
+3
+
+Exempt the browser sign-in and telemetry paths
+
+To keep browser sign-in and telemetry working, have your proxy accept these requests without the header:
+
+- The browser’s sign-in requests to `/device`, `/device/deny`, and `/oauth/callback`
+- [Telemetry exports](claude-apps-gateway-config.md#telemetry) to `/v1/metrics`, `/v1/logs`, and `/v1/traces`
+
+4
+
+Check the setup
+
+To confirm that your proxy accepts the header, run `/login` on a developer machine and send a prompt. If the proxy rejects a request, check the exempt paths and [whether the script failed](../02-Claude-Code-CLI/settings-reference.md#when-the-customheadershelper-command-fails).
+
 ### [](#deliver-policy-to-claude-desktop-sessions)Deliver policy to Claude Desktop sessions
 
 Claude Desktop runs its tabs on embedded Claude Code sessions and sends their model requests through the gateway. It passes policy to each of those sessions, built from the configuration the gateway serves it at `/user/bootstrap`. That configuration holds the model allowlist, disabled tools, and egress allowlist derived from the matched policy’s `cli` or `code` block, plus the [`desktop` overlay](claude-apps-gateway-config.md#claude-desktop-overlay). The block’s other keys, such as hooks, `env`, and scoped permission rules like `Bash(npm *)`, reach clients that sign in through `/login`. Under `code`, they also reach the Code tab’s session when the [conditions for the Code tab](claude-apps-gateway-config.md#apply-code-settings-in-the-code-tab) hold. They don’t reach Cowork or Chat sessions. Claude Desktop reads the gateway URL from its own managed configuration and signs in with its own flow, separate from the `forceLoginMethod` and `forceLoginGatewayUrl` keys in [Set the gateway URL](#set-the-gateway-url). Settings passed by a launching process are parent settings. Claude Code ignores parent settings on any machine that has an admin-deployed managed source, unless the [source that delivers the policy](managed-settings.md#which-managed-source-claude-code-uses) sets `parentSettingsBehavior: "merge"`.
@@ -407,7 +458,7 @@ Setting one lock doesn’t restrict the others; each key is documented in the [s
 
 - **Network domains**: locking with an empty managed domain list blocks all sandboxed outbound traffic.
 - **MCP servers**: the lock blocks servers only when a managed source or the parent-supplied settings include an `allowedMcpServers` list.
-- **Read paths**: `allowRead` entries only re-allow paths inside `denyRead` regions, so pair them with a managed `denyRead`.
+- **Read paths**: `allowRead` entries only re-allow paths that are otherwise denied, such as by a managed `denyRead` or the list of [credentials hidden by default](../02-Claude-Code-CLI/sandboxing.md#credentials-hidden-by-default).
 
 #### [](#settings-the-locks-don’t-cover)Settings the locks don’t cover
 

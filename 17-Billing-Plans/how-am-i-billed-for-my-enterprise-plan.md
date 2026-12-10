@@ -2,11 +2,13 @@
 title: "How am I billed for my Enterprise plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-09T06:23:07Z"
+fetched_at: "2026-12-10T06:25:52Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
 # How am I billed for my Enterprise plan?
+
+Updated today
 
 
 Enterprise plan billing has two parts: a fixed seat fee and separate usage charges. The seat fee covers platform access. Usage is billed on top of that, based on what your team actually consumes.
@@ -165,6 +167,8 @@ If usage stops on your Enterprise plan, here's how Owners, Primary Owners, and c
 
 - **Sales-assisted plans:** If a spend limit is reached, you can raise the limit, or usage will resume at the start of the next billing period. Contact your account manager with questions.
 
+- **AWS Marketplace plans:** If your organization is new, you may not be able to raise or remove the organization spend limit yet. You can still lower it. To request a higher limit, contact support: select your name, then "Help," then "Get help."
+
 ------------------------------------------------------------------------
 
 ## Chat and Chat + Claude Code seats
@@ -191,7 +195,7 @@ Some Enterprise organizations are on older seat-based plans with **Standard** an
 
 If you see "Standard" and "Premium" seats in **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**, this section applies to you.
 
-On seat-based plans, usage credits are available to allow team members to continue working after reaching their seat's included limits. For details on how usage credits work and how they're billed on your plan, see **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**.
+On seat-based plans, usage credits are available to allow team members to continue working after reaching their seat's included limits. For details on how usage credits work and how they're billed on your plan, see **[Manage usage credits for Team and seat-based Enterprise plans](12005970.md)**.
 
 ### Transitioning to usage-based Enterprise
 

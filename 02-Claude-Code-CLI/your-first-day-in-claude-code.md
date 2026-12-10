@@ -2,13 +2,13 @@
 title: "Your first day in Claude Code | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14552382-your-first-day-in-claude-code"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-09T06:23:43Z"
+fetched_at: "2026-12-10T06:25:40Z"
 tags: ["claude-code"]
 ---
 
 # Your first day in Claude Code
 
-October 27, 2026
+Updated today
 
 
 **Goal:** In about 15 minutes, you’ll open Claude Code, sign in, and complete your first AI-assisted change. This guide covers only what you need on day one; links to deeper material appear at the end.
@@ -56,7 +56,7 @@ Claude Code reads your files on demand, so there’s nothing to upload or attach
 
 ## Step 4: Understand the one safety rule (1 minute)
 
-Claude will **always ask before changing a file or running a command.** When it proposes a change, you will see a diff and three choices:
+In manual mode, Claude asks before changing a file or running most commands. By default, new terminal and VS Code sessions start in auto mode instead: Claude works without routine prompts, and a separate model, the classifier, checks actions such as shell commands and network requests. To be asked, press Shift+Tab until the status bar shows "manual mode on," or choose "Manual" in Claude Desktop's mode selector. When it proposes a change, you will see a diff and three choices:
 
 - **Yes** — apply this single change.
 
@@ -64,7 +64,7 @@ Claude will **always ask before changing a file or running a command.** When it 
 
 - **No** — reject the change and explain why.
 
-You can press **Shift+Tab** at any time to cycle between modes (Plan → Accept Edits → default). If a change produces an unexpected result, your git history remains untouched until you commit, so `git checkout` will undo it.
+You can press **Shift+Tab** at any time to cycle between modes (Auto → Manual → Accept edits → Plan). If a change produces an unexpected result, your git history remains untouched until you commit, so `git checkout` will undo it.
 
 ------------------------------------------------------------------------
 

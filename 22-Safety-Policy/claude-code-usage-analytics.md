@@ -2,13 +2,13 @@
 title: "Claude Code usage analytics | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12157520-claude-code-usage-analytics"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-09T06:23:10Z"
+fetched_at: "2026-12-10T06:25:55Z"
 tags: ["claude-code", "safety"]
 ---
 
 # Claude Code usage analytics
 
-October 30, 2026
+Updated today
 
 
 This feature allows Console users and owners of Team and Enterprise plans to monitor how their organization uses Claude Code, tracking productivity metrics and adoption patterns across teams.
@@ -17,7 +17,7 @@ Claude Code usage analytics are available to:
 
 - **Team plans:** Owners and Primary Owners
 
-- **Enterprise plans:** Owners, Primary Owners, and Admins (requires a Chat + Claude Code seat for usage-based plans or Premium seat for seat-based plans)
+- **Enterprise plans:** Owners, Primary Owners, and Admins
 
 - **API Console:** Admin, Billing, and Developer roles
 

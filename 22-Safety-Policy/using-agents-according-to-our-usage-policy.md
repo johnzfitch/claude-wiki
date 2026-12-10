@@ -2,7 +2,7 @@
 title: "Using Agents According to Our Usage Policy | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12005017-using-agents-according-to-our-usage-policy"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-09T06:23:28Z"
+fetched_at: "2026-12-10T06:25:28Z"
 tags: ["agents", "safety"]
 ---
 

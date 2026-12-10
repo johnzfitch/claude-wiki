@@ -2,7 +2,7 @@
 title: "Add and attach an encryption key with the Admin API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-admin-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-02T06:25:26Z"
+fetched_at: "2026-12-10T06:25:24Z"
 tags: ["api"]
 ---
 

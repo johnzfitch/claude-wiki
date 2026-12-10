@@ -2,7 +2,7 @@
 title: "Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-02T06:25:25Z"
+fetched_at: "2026-12-10T06:25:12Z"
 tags: ["api", "authentication", "billing"]
 ---
 
@@ -439,6 +439,7 @@ The [Messages API](../Endpoints/messages-create.md)Preview with links to the API
 - [Computer use tool](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md)
 - [Context editing](build-with-claude-context-editing.md) Beta
 - [Custom tools](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md)
+  - [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools)
 - [Data residency](build-with-claude-data-residency.md)
 - [Effort](build-with-claude-effort.md)
   - [Per-message effort](build-with-claude-effort-per-message.md) Beta
@@ -496,6 +497,7 @@ The [Messages API](../Endpoints/messages-create.md)Preview with links to the API
 [Claude Managed Agents](../Other/managed-agents-overview.md) is available through Claude Models on Google Cloud (Anthropic managed), including [sessions](../Other/managed-agents-sessions.md) and the following features:
 
 - [Agent configurations](../Other/managed-agents-agent-setup.md) Beta
+- [Async tools in Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/async-tools) Beta
 - [Cloud sandboxes](../Other/managed-agents-environments.md) Beta
 - [Event deltas](../Other/managed-agents-event-deltas.md) Beta
 - [GitHub access](../Other/managed-agents-github.md) Beta
@@ -557,7 +559,7 @@ While the [Compliance API](../Other/manage-claude-compliance-api.md) is off, it 
 To change the Compliance API setting for the Anthropic organization that setup creates, follow these steps:
 
 1.  [Open the Claude Console](#using-the-claude-console).
-2.  Go to [Compliance in the Claude Console](../Other/playground.md) (`platform.claude.com/settings/security`).
+2.  Go to [Compliance in the Claude Console](../Other/platform-claude-com-spending-rate-limits.md) (`platform.claude.com/data-controls/compliance`).
 3.  Use the **Compliance API** toggle.
 
 #### Customer-managed encryption keys
@@ -604,6 +606,7 @@ The following aren’t supported on Claude Models on Google Cloud (Anthropic man
 - **[Memory stores in self-hosted sandboxes](../Other/managed-agents-self-hosted-sandboxes-memory.md):** On Claude Models on Google Cloud (Anthropic managed), memory stores aren’t supported in self-hosted sandboxes. To use them, run the session in a [cloud environment](../Other/managed-agents-environments.md).
 - **Pre-built self-hosted sandbox workers:** The [self-hosted workers](../Other/managed-agents-self-hosted-sandboxes-workers.md) in the `ant` CLI and in the Python, TypeScript, and Go SDKs don’t support Claude Models on Google Cloud (Anthropic managed). Instead, implement your own worker that calls the [Environments Work endpoints](../Endpoints/beta-environments-work.md) directly. For the roles and permissions your worker needs, see [IAM permissions for environments](../Endpoints/claude-models-on-google-cloud-anthropic-managed-iam-permissions.md#environments).
 - **Linked billing (beta):** [Linked billing](../Other/manage-claude-oauth-apps-organization-billing-connections.md) isn’t available on Claude Models on Google Cloud (Anthropic managed).
+- **Workload authorization grants (beta):** [Workload authorization grants](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants) aren’t available on Claude Models on Google Cloud (Anthropic managed).
 
 ### Context window
 
@@ -617,7 +620,7 @@ Anthropic manages rate limits for Claude Models on Google Cloud (Anthropic manag
 
 Claude Models on Google Cloud (Anthropic managed) is also subject to [ramp limits](../Endpoints/rate-limits.md#ramp-limits), which cap how fast your Anthropic organization’s token usage on a model can grow.
 
-To see your organization’s rate limits, [open the Claude Console](#using-the-claude-console) and go to [Rate limits in the Claude Console](../Other/playground.md) (`platform.claude.com/usage/limits`). The badge on that page shows **Custom tier** for every organization on Claude Models on Google Cloud (Anthropic managed), whatever its [usage tier](../Endpoints/rate-limits.md#about-rate-limits).
+To see your organization’s rate limits, [open the Claude Console](#using-the-claude-console) and go to [Rate limits in the Claude Console](../Other/platform-claude-com-spending-rate-limits.md) (`platform.claude.com/spending/rate-limits`). The badge on that page shows **Custom tier** for every organization on Claude Models on Google Cloud (Anthropic managed), whatever its [usage tier](../Endpoints/rate-limits.md#about-rate-limits).
 
 To read your limits from code, use the [Rate Limits API](../Other/manage-claude-rate-limits-api.md).
 

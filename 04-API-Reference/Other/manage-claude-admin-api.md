@@ -28,7 +28,7 @@ The Admin API is available to Claude Console and Claude Enterprise organizations
 
 The Admin API isn’t available to organizations on the claude.ai Team plan, and an individual Claude Console account can’t create an Admin API key.
 
-If your company has a Claude Console organization, you can use the Admin API with that organization; see the [Admin API keys and tokens](manage-claude-admin-api-keys.md) page. An individual Console account must first set up an organization on the [Organization settings](playground.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
+If your company has a Claude Console organization, you can use the Admin API with that organization; see the [Admin API keys and tokens](manage-claude-admin-api-keys.md) page. An individual Console account must first set up an organization on the [Organization settings](spending-rate-limits.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
 
 Claude Enterprise (claude.ai) organizations call the Admin API with an Enterprise Admin API key created in claude.ai. From this page, only the members, invites, and [organization info](#accessing-organization-info) endpoints apply to them. Outside this page, they can also call the following APIs and endpoints:
 
@@ -190,7 +190,7 @@ Claude Console organizations have five organization-level roles. For details, se
 | Role | Permissions |
 |----|----|
 | user | Can use playground |
-| claude_code_user | Can use playground and [Claude Code](../../01-Getting-Started/overview.md) |
+| claude_code_user | Can use playground and [Claude Code](../../02-Claude-Code-CLI/code-home.md) |
 | developer | Can use playground and manage API keys |
 | billing | Can use playground and manage billing details |
 | admin | Can do all of the preceding, plus manage users |

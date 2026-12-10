@@ -2,8 +2,8 @@
 title: "Get started with Claude Code in the cloud - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/web-quickstart"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:28:36Z"
-last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
+fetched_at: "2026-12-10T06:25:09Z"
+last_modified: "Thu, 10 Dec 2026 05:24:27 GMT"
 tags: ["claude-code", "git", "github"]
 ---
 
@@ -209,7 +209,7 @@ Open the diff view
 
 After Claude pushes its changes to a branch, the **Changes** card in the panel beside the chat shows the lines added and removed across the session, for example `+42 -18`. Click those counts to open the diff view.
 
-- To show the panel when it’s hidden, click **Activity panel** or **Show session rail** in the session’s title bar, or **Show session rail** in the bar’s **⋮** menu.
+- To show the panel when it’s hidden, click **Activity panel** or **Show session rail** in the session’s title bar. If you don’t see either button, select **Show session rail** under **View options** in the bar’s **⋯** menu.
 - You can also [open **Changes** as a pane](../16-Mobile-Desktop/desktop.md#arrange-your-workspace).
 
 The diff compares the session’s changes against its base branch by default. To compare against a different branch, select **Compare against** and pick one. Against the base branch, the diff can [leave out changes that aren’t pushed yet](claude-code-on-the-web.md#troubleshoot-a-missing-file-in-the-diff-view).
@@ -247,7 +247,7 @@ To work in a GitHub repository in a cloud session, [connect your GitHub account]
 
 ### [](#”claude-code-isn’t-available-on-your-account”)”Claude Code isn’t available on your account”
 
-Your seat in the selected organization doesn’t include Claude Code. If you belong to another organization, click **Switch organization** on that page. Otherwise, ask an Owner of the organization to assign you a [seat that includes Claude Code](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md).
+Your seat in the selected organization doesn’t include Claude Code. If you belong to another organization, click **Switch organization** on that page. Otherwise, ask an Owner of the organization to assign you a [seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan).
 
 ### [](#/web-setup-says-“not-signed-in-to-claude”)`/web-setup` says “Not signed in to Claude”
 

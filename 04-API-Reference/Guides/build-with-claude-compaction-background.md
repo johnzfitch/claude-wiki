@@ -2,7 +2,7 @@
 title: "Compaction in the background - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction-background"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-02T06:25:23Z"
+fetched_at: "2026-12-10T06:25:22Z"
 tags: ["api"]
 ---
 

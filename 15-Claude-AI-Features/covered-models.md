@@ -2,11 +2,13 @@
 title: "Covered Models | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15425695-covered-models"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:23:46Z"
+fetched_at: "2026-12-10T06:25:42Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
 # Covered Models
+
+November 9, 2026
 
 
 Anthropic may designate certain models as “Covered Models” when they cross capability thresholds that warrant additional safeguards or other treatment. This page lists the models currently designated as Covered Models and describes the data handling, privacy, and access policies that apply to them.
@@ -55,7 +57,7 @@ The following policies apply to every Covered Model listed above, on every platf
 
 - **Enablement.** Contact your Anthropic account team to inquire about limited-availability models or grants or our security and privacy controls.
 
-- **BAA customers.** If your organization uses Anthropic’s HIPAA-ready services under a Business Associate Agreement (BAA), see **[Covered Models under Anthropic’s BAA](covered-models-under-a-business-associate-agreement-baa-claude-help-center.md)** for which configurations can access Covered Models as Eligible Services.
+- **BAA customers.** If your organization uses Anthropic’s HIPAA-ready services under a Business Associate Agreement (BAA), see **[Covered Models under Anthropic’s BAA](https://support.claude.com/en/articles/15455031)** for which configurations can access Covered Models as Eligible Services.
 
 ## Zero data retention and Enterprise Frontier Safeguards
 

@@ -2,8 +2,8 @@
 title: "Add components to a plugin - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/components"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-09T06:23:03Z"
-last_modified: "Wed, 09 Dec 2026 04:46:04 GMT"
+fetched_at: "2026-12-10T06:25:12Z"
+last_modified: "Thu, 10 Dec 2026 05:55:34 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -407,11 +407,13 @@ Declare the values your plugin needs from the user in the `userConfig` manifest 
     "api_url": {
       "type": "string",
       "title": "API URL",
+      "required": true,
       "description": "Base URL of your team's API"
     },
     "api_token": {
       "type": "string",
       "title": "API token",
+      "required": true,
       "description": "Token for your team's API",
       "sensitive": true
     }
@@ -421,13 +423,12 @@ Declare the values your plugin needs from the user in the `userConfig` manifest 
 
 ### [](#when-the-configuration-dialog-appears)When the configuration dialog appears
 
-The dialog is part of the interactive `/plugin` interface. When the user does any of the following, it opens for any option that isn’t set yet:
+The configuration dialog opens when the user does either of the following in a session:
 
-- Installs the plugin in `/plugin`
-- Runs `/plugin install <plugin>@<marketplace>` inside a session
-- Enables the plugin from the **Installed** tab in `/plugin`
+- Installs the plugin with `/plugin` or `/plugin install`, and an option marked `required` has no `default` value and isn’t set yet
+- Enables the plugin from the **Installed** tab in `/plugin`, and any option isn’t set yet
 
-To open the same dialog at any time, the user runs `/plugin configure <plugin>@<marketplace>`. After the user installs the plugin from the VS Code extension’s [Manage plugins dialog](../03-IDE-Integrations/vs-code.md#install-plugins), a form asks for unset options that are marked `required` and have no `default` value. The `claude plugin install` shell command never prompts for `userConfig` values. To set values from the shell, pass each one as `--config KEY=VALUE` when you install, or pipe a JSON object to [`claude plugin configure --values-stdin`](plugins-cli-reference.md#plugin-configure) afterward. When options remain unset, `claude plugin install` prints a `userConfig options not yet set` line. For the line’s exact text, see [The `userConfig` dialog never appears](plugins-troubleshooting.md#the-userconfig-dialog-never-appears). For the option fields, where each value is stored, how a component references a saved value, and which fields reject `${user_config.*}`, see [User configuration](plugins-reference.md#user-configuration).
+To open the same dialog at any time, the user runs `/plugin configure <plugin>@<marketplace>`. After the user installs the plugin from the VS Code extension’s [plugins dialog](discover-plugins.md#configure-a-plugin-in-vs-code), a form asks for unset options that are marked `required` and have no `default` value. The `claude plugin install` shell command never prompts for `userConfig` values. To set values from the shell, pass each one as `--config KEY=VALUE` when you install, or pipe a JSON object to [`claude plugin configure --values-stdin`](plugins-cli-reference.md#plugin-configure) afterward. When options remain unset, `claude plugin install` prints a `userConfig options not yet set` line. For the line’s exact text, see [The `userConfig` dialog never appears](plugins-troubleshooting.md#the-userconfig-dialog-never-appears). For the option fields, where each value is stored, how a component references a saved value, and which fields reject `${user_config.*}`, see [User configuration](plugins-reference.md#user-configuration).
 
 ## [](#path-variables-and-persistent-data)Reference plugin paths and store data
 

@@ -2,7 +2,7 @@
 title: "Use Intuit QuickBooks in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18795823-use-intuit-quickbooks-in-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:23:34Z"
+fetched_at: "2026-12-10T06:26:45Z"
 tags: ["claude-ai"]
 ---
 

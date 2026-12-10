@@ -2,7 +2,7 @@
 title: "Official Anthropic marketing email addresses | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10416553-official-anthropic-marketing-email-addresses"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:23:24Z"
+fetched_at: "2026-12-10T06:26:10Z"
 tags: ["claude-ai"]
 ---
 
@@ -13,19 +13,19 @@ August 24, 2026
 
 To help you identify legitimate marketing communications from Anthropic, all our marketing emails are sent from addresses ending in anthropic.com or claude.com. Below are the official email addresses we use for marketing communications:
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#84f0e1e5e9c4e1e9e5ede8aae5eaf0ecf6ebf4ede7aae7ebe9)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f581909498b59098949c99db949b819d879a859c96db969a98)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#accddcc5ecc9c1cdc5c082cdc2d8c4dec3dcc5cf82cfc3c1)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#85e4f5ecc5e0e8e4ece9abe4ebf1edf7eaf5ece6abe6eae8)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#ff91908b969c9abf9a929e9693d19e918b978d908f969cd19c9092)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#472928332e242207222a262e2b692629332f3528372e246924282a)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#a1c0cfd5c9d3ced1c8c28cd5c4c0cce1ccc0c8cd8fc0cfd5c9d3ced1c8c28fc2cecc)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#8aebe4fee2f8e5fae3e9a7feefebe7cae7ebe3e6a4ebe4fee2f8e5fae3e9a4e9e5e7)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#b9cad8d5dccaf9d4d8d0d597d8d7cdd1cbd6c9d0da97dad6d4)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#7d0e1c11180e3d101c1411531c1309150f120d141e531e1210)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#a7c9c88ad5c2d7cbdee7c2cac6cecb89c4cbc6d2c3c289c4c8ca)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#2c4243015e495c40556c49414d4540024f404d594849024f4341)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#9bf5f4b6e9feebf7e2dbe9fee8fefae9f8f3b5faf5eff3e9f4ebf2f8b5f8f4f6)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#e58b8ac8978095899ca5978096808497868dcb848b918d978a958c86cb868a88)
 
 Please note that these addresses are outbound only with unmonitored inboxes.
 

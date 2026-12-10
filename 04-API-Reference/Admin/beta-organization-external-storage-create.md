@@ -2,7 +2,7 @@
 title: "Create External Storage - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/external_storage/create"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-12-02T06:25:20Z"
+fetched_at: "2026-12-10T06:25:46Z"
 tags: ["api", "rag"]
 ---
 
@@ -239,7 +239,15 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
 
 
 
@@ -248,6 +256,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -301,7 +313,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -317,7 +329,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -439,37 +451,69 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [grant_required](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_grant_required)HTTP status 400
+
+
+HTTP status 400error_code: "grant_required"
+
+
 
 Anthropic has not approved External Storage for the organization, for the Workspace or, for storage bound to a user profile, for that user profile. Contact your Anthropic account team.
 
-error code [organization_not_eligible](platform-claude-com-http-beta-organization.md#beta_organization_not_eligible)HTTP status 400
+
+
+HTTP status 400error_code: "organization_not_eligible"
+
+
 
 The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team.
 
-error code [provider_not_allowed](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_provider_not_allowed)HTTP status 400
+
+
+HTTP status 400error_code: "provider_not_allowed"
+
+
 
 The request can't use External Storage on this cloud provider. The error's message says why.
 
-error code [unsupported_region](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_unsupported_region)HTTP status 400
+
+
+HTTP status 400error_code: "unsupported_region"
+
+
 
 `provider_config.region` is not a region where External Storage is available.
 
-error code [user_profile_not_found](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_found)HTTP status 400
+
+
+HTTP status 400error_code: "user_profile_not_found"
+
+
 
 The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
-error code [storage_already_registered](https://platform.claude.com/docs/en/api/http/beta/organization/external_storage#beta_storage_already_registered)HTTP status 409
+
+
+HTTP status 409error_code: "storage_already_registered"
+
+
 
 The organization already has External Storage for this bucket that it has not deleted. List the organization's External Storage to find it.
 
-error code [authorization_check_unavailable](platform-claude-com-http-beta-organization.md#beta_authorization_check_unavailable)HTTP status 503
+
 
-One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+HTTP status 503error_code: "authorization_check_unavailable"
+
+
+
+One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 Create External Storage
 
@@ -523,7 +567,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

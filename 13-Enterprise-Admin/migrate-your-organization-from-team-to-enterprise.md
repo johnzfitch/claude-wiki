@@ -2,13 +2,13 @@
 title: "Migrate your organization from Team to Enterprise | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13779868-migrate-your-organization-from-team-to-enterprise"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-09T06:23:19Z"
+fetched_at: "2026-12-10T06:25:43Z"
 tags: ["enterprise"]
 ---
 
 # Migrate your organization from Team to Enterprise
 
-October 7, 2026
+Updated today
 
 
 When upgrading from a Team plan to an Enterprise plan, we recommend you keep the same Team organization and follow the upgrade path to change it to Enterprise. This will allow you to preserve your data (memberships/roles, conversations, and projects) and some of the settings from your Team plan organization. If you create a brand new Enterprise organization, then you'll need to set up everything from scratch.
@@ -67,15 +67,11 @@ Your underlying data is preserved even when a capability is turned off. For exam
 
 The following capabilities are default-off for Enterprise plans:
 
-- Skills and by dependency, Skill creation and Skill sharing (both public and within the organization)
+- Code execution and file creation (only for organizations created before April 3, 2026)
 
-- Code execution and file creation
-
-- Claude Design, Claude Slides, and Claude Docs (in Organization settings \> Artifacts)
+- Explore (in **Organization settings \> Artifacts**)
 
 - Standalone Claude Design at claude.ai/design
-
-- Claude in Chrome
 
 ### Per-user spend limits
 
@@ -93,9 +89,9 @@ After migrating your organization from a Team plan to an Enterprise plan, an Own
 
 Read more about groups, group spend limits, and custom roles:
 
-- **[Manage groups and group spend limits on Enterprise plans](https://support.claude.com/en/articles/13799932-manage-groups-and-group-spend-limits-on-enterprise-plans)**
+- **[Manage groups and group spend limits on Enterprise plans](../17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)**
 
-- **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**
+- **[Manage custom roles on Enterprise plans](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**
 
 ------------------------------------------------------------------------
 
@@ -107,9 +103,9 @@ Read more about groups, group spend limits, and custom roles:
 
 - **SCIM provisioning sync:** Microsoft Entra ID pushes changes approximately every 40 minutes. Okta syncs more frequently.
 
-For detailed setup instructions, refer to **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885)** and **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195).**
+For detailed setup instructions, refer to **[Set up single sign-on (SSO)](../21-Account-Support/set-up-single-sign-on-sso-claude-help-center.md)** and **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195).**
 
-**Note:** Once you turn on SSO, existing users will be forced to log out and log back in.
+**Note:** Turning on SSO doesn't log anyone out. If you turn on **Require SSO for Claude**, it applies the next time each user logs in.
 
 ### Billing and usage configuration
 
@@ -137,4 +133,4 @@ On the start date, you'll be provisioned and able to use the new features by the
 
 - **[Enterprise billing information](../17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md)**
 
-- **[Use Claude Code with your Team or Enterprise plan](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md)**
+- **[Use Claude Code with your Team or Enterprise plan](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan)**

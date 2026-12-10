@@ -2,7 +2,7 @@
 title: "Use a customer-managed key - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-02T06:25:26Z"
+fetched_at: "2026-12-10T06:25:25Z"
 tags: ["api"]
 ---
 
@@ -33,6 +33,8 @@ You need to be an Organization Admin to attach keys.
 Your organization also needs access to customer-managed keys. To get access with EFS, follow the “Get access” section of [Set up Enterprise Frontier Safeguards on Claude Platform](manage-claude-enterprise-frontier-safeguards-setup-console.md#get-access). To get access without EFS, contact your Anthropic account team, as [Who can use CMEK](manage-claude-cmek.md#availability) describes.
 
 Attaching your first key turns on [Access Transparency](manage-claude-access-transparency.md#access-transparency-with-customer-managed-keys) for your whole organization, unless it’s already on. You can’t turn it off. With Access Transparency on, your organization can’t [call the Claude API directly from a browser](manage-claude-authentication.md#browser-based-applications).
+
+On Claude Platform on AWS, attaching a key to a workspace turns on Access Transparency for that workspace only.
 
 A key turns off some features, and [attaching a key is permanent](#attach-a-customer-managed-key), so Anthropic recommends reading these parts of the customer-managed encryption keys guide first:
 
@@ -80,7 +82,7 @@ Attaching a key is permanent. You can’t detach the key or swap it for a differ
 
     To attach your key, follow these steps for each workspace that will use it:
 
-    1.  Go to the [Data retention](playground.md) page in the Claude Console and select the workspace at the top.
+    1.  Go to the [Data retention](platform-claude-com-spending-rate-limits.md) page in the Claude Console and select the workspace at the top.
     2.  Select your key under **Encryption key** and save.
 
     If the workspace uses Anthropic-managed storage, there’s nothing more to do.

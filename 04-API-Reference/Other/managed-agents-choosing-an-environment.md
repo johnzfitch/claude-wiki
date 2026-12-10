@@ -2,7 +2,7 @@
 title: "Choosing an agent environment - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-02T06:24:50Z"
+fetched_at: "2026-12-10T06:25:17Z"
 tags: ["agents", "api", "bedrock"]
 ---
 

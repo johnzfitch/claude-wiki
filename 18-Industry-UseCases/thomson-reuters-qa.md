@@ -2,7 +2,7 @@
 title: "Thomson Reuters Claude Cowork case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/thomson-reuters-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-09T06:24:15Z"
+fetched_at: "2026-12-10T06:26:28Z"
 tags: ["case-studies"]
 ---
 

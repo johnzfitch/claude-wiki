@@ -2,8 +2,7 @@
 title: "Claude Ship | Automate pull requests review and fixes"
 source_url: "https://www.claude.com/product/claude-ship"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:24:21Z"
-last_modified: "Wed, 09 Dec 2026 06:17:51 GMT"
+fetched_at: "2026-12-10T06:26:32Z"
 tags: ["claude-ai", "claude-code"]
 ---
 

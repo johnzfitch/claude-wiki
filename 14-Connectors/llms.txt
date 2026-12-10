@@ -595,11 +595,11 @@ Skills you install from the directory are view-only. You can use them, but you c
 
 On Team and Enterprise plans, the "Your organization" tab lists skills available to your entire organization. This includes skills that owners have provisioned centrally and skills that colleagues have published to the organization. You can't fully delete these skills from your list. Only an organization owner can remove them from the directory.
 
-**Note:** Skills and plugins shared with you directly by a colleague don’t appear in the directory, they go straight to your skills list. See **[Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)** and **[Use plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)** for details on how shared skills and plugins work.
+**Note:** Skills and plugins shared with you directly by a colleague don’t appear in the directory, they go straight to your skills list. See **[Use skills in Claude](../02-Claude-Code-CLI/use-skills-in-claude.md)** and **[Use plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)** for details on how shared skills and plugins work.
 
 ### Connectors
 
-The connectors tab shows the same catalog of services you can connect Claude to, now in the unified view. Click "Connect" on any service to start the authentication flow. For more on connecting and managing services, see **[Use connectors to extend Claude’s capabilities](use-connectors-to-extend-claude-s-capabilities.md)**.
+The connectors tab shows the same catalog of services you can connect Claude to, now in the unified view. Click "Connect" on any service to start the authentication flow. For more on connecting and managing services, see **[Use connectors to extend Claude’s capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)**.
 
 ### Plugins
 
@@ -842,6 +842,29 @@ Get started with Claude and Slack.
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 9, 2026
+
+### Keep agents working while they wait for tools
+
+Claude Platform Claude Managed Agents
+
+
+Article Dec 9, 2026
+
+### Find and build on artifacts your coworkers share
+
+A new Explore page helps your team find what coworkers share, plus a public page for ideas
+
+Claude apps
+
+
+Article Dec 9, 2026
+
+### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
+
+Claude Enterprise Claude apps
+
+
 Article Dec 8, 2026
 
 ### Claude Tag is now generally available in Slack
@@ -850,36 +873,11 @@ Tag @Claude in Slack like a teammate or have it monitor a channel to triage, inv
 
 Claude Tag
 
-
-Article Dec 8, 2026
-
-### Workload Authorization Grant: an open standard for secure agent access
-
-Claude Managed Agents Claude Tag
-
-
-Article Dec 8, 2026
-
-### Bringing QuickBooks Financial Platform into Claude
-
-Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.
-
-Claude
-
-
-Article Dec 2, 2026
-
-### Claude Managed Agents for Amazon Bedrock is now available in public preview
-
-Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
-
-Claude Managed Agents
-
 ---
 
 ## Claude for Microsoft 365 | Claude by Anthropic
 
-Source: https://www.claude.com/claude-for-excel
+Source: https://www.claude.com/claude-for-powerpoint
 Path: 14-Connectors/claude-for-excel.md
 
 # Claude for Microsoft 365
@@ -1479,8 +1477,6 @@ Path: 14-Connectors/get-started-with-claude-compliance-api-integrations.md
 
 # Get started with Claude Compliance API integrations
 
-Updated today
-
 
 Security and compliance platforms have built integrations on top of the Claude Compliance API, so your team can monitor Claude activity within the tools you already use. Integrations are available from security and compliance providers across the categories enterprises rely on, spanning DLP, SASE, data security, SIEM and security operations, identity, eDiscovery, AI security posture management, and AI observability and telemetry infrastructure.
 
@@ -1512,7 +1508,7 @@ The Compliance API provides access to different data depending on the product:
 
 For Claude Enterprise customers, using an integration is straightforward:
 
-1.  Ask your organization's Primary Owner to enable the Compliance API (only the Primary Owner can do this), then create an access key—Owners can create keys limited to their own organization. Learn how to **[access the Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)**.
+1.  Ask your organization's Primary Owner to enable the Compliance API (only the Primary Owner can do this), then create an access key—Owners can create keys limited to their own organization. Learn how to **[access the Compliance API](../13-Enterprise-Admin/access-the-compliance-api.md)**.
 
 2.  Connect your instance to a supported security platform. Setup guides are available in the **[Available integrations section](#h_7ff9e34f8e)**.
 
@@ -1786,8 +1782,8 @@ For Claude Platform, contact your Anthropic sales team. Review **[Compliance API
 
 ## Get started with custom connectors using remote MCP | Claude Help Center
 
-Source: https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp
-Path: 14-Connectors/get-started-with-custom-connectors-using-remote-mcp.md
+Source: https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp
+Path: 14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md
 
 # Get started with custom connectors using remote MCP
 
@@ -2235,6 +2231,29 @@ Integrations and Research are now available on the Pro, Max, Ultra, Team, and En
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 9, 2026
+
+### Keep agents working while they wait for tools
+
+Claude Platform Claude Managed Agents
+
+
+Article Dec 9, 2026
+
+### Find and build on artifacts your coworkers share
+
+A new Explore page helps your team find what coworkers share, plus a public page for ideas
+
+Claude apps
+
+
+Article Dec 9, 2026
+
+### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
+
+Claude Enterprise Claude apps
+
+
 Article Dec 8, 2026
 
 ### Claude Tag is now generally available in Slack
@@ -2242,31 +2261,6 @@ Article Dec 8, 2026
 Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
 
 Claude Tag
-
-
-Article Dec 8, 2026
-
-### Workload Authorization Grant: an open standard for secure agent access
-
-Claude Managed Agents Claude Tag
-
-
-Article Dec 8, 2026
-
-### Bringing QuickBooks Financial Platform into Claude
-
-Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.
-
-Claude
-
-
-Article Dec 2, 2026
-
-### Claude Managed Agents for Amazon Bedrock is now available in public preview
-
-Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
-
-Claude Managed Agents
 
 ---
 
@@ -2746,6 +2740,8 @@ Path: 14-Connectors/set-up-the-microsoft-365-connector.md
 
 # Set up the Microsoft 365 connector
 
+Updated today
+
 
 This article walks admins through enabling the Microsoft 365 connector for their organization in Claude—including granting Microsoft Entra consent, restricting access, and managing permissions. Once setup is complete, people in your tenant can connect Microsoft 365 to their own Claude accounts to search across SharePoint, OneDrive, Outlook, and Teams from Claude. You can also enable write tools, which let Claude send email, manage calendar events, create and update files, and send Teams messages on a member's behalf.
 
@@ -2895,7 +2891,7 @@ The connector's permission set now includes additional Microsoft Graph scopes to
 
 **2. Enable write tools for your organization**
 
-Go to **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**, find “Microsoft 365,” and choose a setting for each write tool: **Always allow**, **Always ask** (previously Needs approval), or **Blocked**. Your changes apply as soon as you save. Enterprise plans can enable write tools for a subset of users through **[custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_979e558d00)**.
+Go to **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**, find “Microsoft 365,” and choose a setting for each write tool: **Always allow**, **Always ask** (previously Needs approval), or **Blocked**. Your changes apply as soon as you save. Enterprise plans can enable write tools for a subset of users through **[custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md#h_979e558d00)**.
 
 For Microsoft Teams specifically, set each Teams write tool individually: the send, post, and reply tools can be set to **Always ask** or **Blocked** (members confirm each send), and starting a new chat can also be set to **Always allow**. If your organization added the Microsoft 365 connector for the first time after November 9, 2026, the send, post, and reply tools can also be set to **Always allow**, and members can then choose **Always allow** for them. Removing the connector and adding it again usually keeps your organization's original install date.
 
@@ -2911,7 +2907,7 @@ Organizations that have enabled HIPAA aren't part of these changes to default bl
 
 If your Team or Enterprise organization added the connector before November 9, 2026, two limits apply until at least December 9, 2026:
 
-- If your organization was using the connector before write tools or the Teams write tools launched, some write tools are blocked by default until at least December 9, 2026. To turn them on sooner, go to **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**, find "Microsoft 365," and choose a setting for each tool. On or after December 9, 2026, any tool that is still blocked by default will be set to **Always ask**, unless the whole connector is set to **Blocked**. If one of these tools is among the 11 Outlook, Calendar, and Teams tools with a limit that Anthropic will remove on or after that date, you can set it to **Always allow** now. It turns on right away. Once it's saved on each of your Microsoft 365 connectors, the limit ends for that tool, and members can choose **Always allow** for it. Claude may then use it without asking anyone first, including in “Automatically approve” mode and in some scheduled tasks, such as a cloud scheduled task set to “Automatically approve” or a Claude Code routine. Scheduled tasks in the cloud may wait for approval or finish without tools on **Always ask**. Organizations that have enabled HIPAA aren't part of these changes to default blocks and limits. Enterprise plans can enable write tools for a subset of users through **[custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_979e558d00)**.
+- If your organization was using the connector before write tools or the Teams write tools launched, some write tools are blocked by default until at least December 9, 2026. To turn them on sooner, go to **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**, find "Microsoft 365," and choose a setting for each tool. On or after December 9, 2026, any tool that is still blocked by default will be set to **Always ask**, unless the whole connector is set to **Blocked**. If one of these tools is among the 11 Outlook, Calendar, and Teams tools with a limit that Anthropic will remove on or after that date, you can set it to **Always allow** now. It turns on right away. Once it's saved on each of your Microsoft 365 connectors, the limit ends for that tool, and members can choose **Always allow** for it. Claude may then use it without asking anyone first, including in “Automatically approve” mode and in some scheduled tasks, such as a cloud scheduled task set to “Automatically approve” or a Claude Code routine. Scheduled tasks in the cloud may wait for approval or finish without tools on **Always ask**. Organizations that have enabled HIPAA aren't part of these changes to default blocks and limits. Enterprise plans can enable write tools for a subset of users through **[custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md#h_979e558d00)**.
 
 - Users can't choose **Always allow** for 11 tools, so in chat and Cowork, they confirm each use. These are the tools that send email or Teams messages, create, change, delete, or respond to calendar events, or set automatic replies. Starting a new Teams chat is not one of them and can be set to **Always allow**.
 
@@ -3122,15 +3118,13 @@ To check whether this is the cause:
 2.  Run this search, replacing `budget` with a word from the missing file. Choose a word that few other files contain:
 
     1.  POST https://graph.microsoft.com/v1.0/search/query 
-            {"requests":[{"entityTypes":["driveItem"],"query":{"queryString":"
-            (budget)"},"size":100,"sortProperties":
+            {"requests":[{"entityTypes":["driveItem"],"query":{"queryString":"(budget)"},"size":100,"sortProperties":
             [{"name":"LastModifiedTime","isDescending":true}]}]}
 
 3.  Run it again with the document filter added, using the same word:
 
     1.  POST https://graph.microsoft.com/v1.0/search/query 
-            {"requests":[{"entityTypes":["driveItem"],"query":{"queryString":"(budget) AND
-            isDocument=true"},"size":100,"sortProperties":
+            {"requests":[{"entityTypes":["driveItem"],"query":{"queryString":"(budget) AND isDocument=true"},"size":100,"sortProperties":
             [{"name":"LastModifiedTime","isDescending":true}]}]}
 
 4.  Compare the results:
@@ -4008,17 +4002,19 @@ Yes. See **[Claude for Microsoft 365](https://claude.com/claude-for-microsoft-36
 
 ## Use connectors to extend Claude's capabilities | Claude Help Center
 
-Source: https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities
-Path: 14-Connectors/use-connectors-to-extend-claude-s-capabilities.md
+Source: https://support.claude.com/en/articles/11176164
+Path: 14-Connectors/use-connectors-to-extend-claude-s-capabilities-claude-help-center.md
 
 # Use connectors to extend Claude's capabilities
+
+Updated today
 
 
 This guide explains how to enable and use connectors with Claude to enhance its capabilities.
 
 Web connectors are available for all users on Claude, Cowork, Claude Desktop, and Claude Mobile (iOS and Android). Desktop extensions are available to all users on Claude Desktop.
 
-**Note:** Plaid is part of Personal Finance and has its own requirements and limits. Learn more about how to **[use Personal Finance in Claude](../15-Claude-AI-Features/use-personal-finance-with-claude.md)**.
+**Note:** Plaid is part of Personal Finance and has its own requirements and limits. Learn more about how to **[use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
 
 ## What are connectors?
 
@@ -4082,7 +4078,7 @@ To connect a service from the directory:
 
 ## Connect a service on Team and Enterprise plans
 
-Before members of Team and Enterprise plans can use connectors, an Owner or Primary Owner needs to enable them for the organization. Enabling a connector makes it available to your team, but it doesn't automatically grant anyone access. Each person still needs to authenticate individually before they can use it.
+Before members of Team and Enterprise plans can use a connector that isn't already enabled, an Owner or Primary Owner needs to enable it for the organization. Many new organizations start with some connectors already enabled, including Slack, Gmail, Google Calendar, and Google Drive. To see which connectors your organization has, or to remove one, navigate to **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**. Enabling a connector makes it available to your team, but it doesn't automatically grant anyone access. Each person still needs to authenticate individually before they can use it.
 
 **Note:** With auto-connect, you authorize a connector once for your entire organization, and your team inherits access automatically on first login. Auto-connect is available for Team and Enterprise plans on Claude. Learn about **[authorizing MCP connectors for your entire organization](https://support.claude.com/en/articles/15537633)**.
 
@@ -4144,7 +4140,7 @@ To configure action restrictions:
 
 **Note:** Action restrictions work alongside source-system permissions. Even when you allow a write action in Claude, a person still needs the underlying permission in the source system to make that change. Restricting actions in Claude never grants more access than the source system permits—it only narrows it.
 
-**Note:** On Enterprise plans, a member's custom role can also limit connector permissions. Claude applies the stricter of the role's permission and the setting you choose here, so Always allow doesn't raise members above a role set to Always ask. Role limits apply only to members whose role is set to “Custom,” so an Owner or Admin testing with their own account may not see what those members see. Learn more about **[connector permissions in custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_979e558d00)**.
+**Note:** On Enterprise plans, a member's custom role can also limit connector permissions. Claude applies the stricter of the role's permission and the setting you choose here, so Always allow doesn't raise members above a role set to Always ask. Role limits apply only to members whose role is set to “Custom,” so an Owner or Admin testing with their own account may not see what those members see. Learn more about **[connector permissions in custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md#h_979e558d00)**.
 
 ### Turn on file transfers
 
@@ -4278,121 +4274,153 @@ To resolve this, you can allowlist Anthropic's IP ranges in your firewall to cre
 
 ---
 
-## Use the GitHub integration | Claude Help Center
+## Use interactive connectors in Claude | Claude Help Center
 
-Source: https://support.claude.com/en/articles/10167454-use-the-github-integration
-Path: 14-Connectors/use-the-github-integration.md
+Source: https://support.claude.com/en/articles/13454812-use-interactive-connectors-in-claude
+Path: 14-Connectors/use-interactive-connectors-in-claude.md
 
-# Use the GitHub integration
+# Use interactive connectors in Claude
 
 
-Connect your GitHub repositories directly to Claude to provide comprehensive context for your software development tasks. You can easily add repositories by selecting them from a list, helping Claude better understand and assist with your codebase.
+Interactive connectors are available for all users on Claude, Cowork, Claude Desktop, and Claude for iOS/Android. The side panel, full-site views, and opening or pinning interactive connectors from Claude’s navigation are rolling out on the web and in Claude Desktop to accounts with the new Claude experience. They aren’t available on Claude Mobile yet.
 
-For more information on enabling GitHub within your account, see **[Use connectors to extend Claude's capabilities](use-connectors-to-extend-claude-s-capabilities.md)**.
+## What are interactive connectors?
 
-## How to add GitHub repositories
+Some connectors can now display live, interactive apps directly within your Claude conversations. Instead of returning text-only responses, these connectors render interfaces—like analytics dashboards, task boards, or design tools—that you can interact with without leaving the chat.
 
-**Note:** If you're currently unauthenticated with GitHub, you'll be redirected to GitHub to authenticate before you can use this integration.
+For example, you might ask Claude about your project status, and instead of just describing it, Claude opens your Asana board right in the conversation. You can check off tasks, update statuses, and keep chatting with Claude—all in one place.
 
-### Chats
+Some interactive connectors can also open a tool’s site in Claude. You can make changes yourself or ask Claude to make them. Each connector’s developer chooses which of these views and actions to support, so what you see varies by connector.
 
-1.  Click the "+" button on the lower left corner of the chat interface.
+Claude can also generate its own custom visuals—diagrams, charts, and simple interactive elements built from scratch for your question. When a connected service offers an interactive interface that handles your request, like an MCP app, Claude will use it. Custom visuals fill the gaps when no connector interface fits what you’re asking for.
 
-2.  Select "Add from GitHub" from the drop-down.
-
-3.  Search for a repository or paste its URL, then select "Add repository." Claude adds the repository's URL to your message.
-
-4.  Send your message.
-
-### Projects
-
-1.  Click the "+" button in the upper right corner of your project knowledge section.
-
-2.  Select "GitHub" from the drop-down.
-
-3.  Search through your accessible repositories, or paste a repository URL.
-
-4.  Use the file browser to select specific files and folders.
-
-5.  Your selected content will be added to the project knowledge for Claude to access and process.
-
-6.  You can use the "Sync" icon to ensure you're working with the most up-to-date version of your codebase.
-
-7.  You can use the "Configure files" icon to modify which files and folders Claude analyzes.
-
-## Connect to private repositories
-
-- **If Claude cannot access a repository after you enter a valid URL, it most likely means you're attempting to connect Claude to a private repository**: Follow the link to our GitHub App, where you can grant access to repos if you're a GitHub administrator, or send a request to your GitHub organization's administrators.
-
-- **Grant access yourself if you can**: You can choose between letting Claude access all repos or specific ones.
-
-- **Request access if you don't have the necessary permissions**: The administrators of your GitHub organization will receive an email notification about your request. Once they approve the request, you'll be able to sync and access the repository in Claude. If private repositories from an organization still don't appear, that organization may require single sign-on. See **[Repositories from an organization don't appear after connecting](#h_ccfa48205f)**.
+For more on Claude-generated visuals, see **[Custom visuals in chat](../15-Claude-AI-Features/custom-visuals-in-chat.md)**.
 
 ------------------------------------------------------------------------
 
-## Best practices
+## How interactive connectors appear
 
-1.  **Start small**: Begin by selecting a small subset of your codebase to analyze. This will help you get familiar with how Claude interprets and discusses your code.
+Interactive connectors display in three ways:
 
-2.  **Iterate and refine**: If Claude's initial response doesn't fully address your question, don't hesitate to ask follow-up questions or request clarification.
+**Inline cards** are compact components embedded directly in the conversation. They're ideal for quick summaries, confirmations, and single actions—like a status update or a message draft ready to send.
 
-3.  **Combine with human expertise**: Use Claude's insights as a starting point for further investigation and discussion with your team. Please review Claude's work.
+**Side panel** keeps the interactive connector open beside your chat, so you can keep chatting and watch it update. Expand it to full screen from the panel’s title bar.
 
-4.  **Thoughtful file selection**: When using "Configure files," be strategic about your selections. Include key files and directories that are central to your current task or project, but avoid selecting unnecessary files to keep within token limits and maintain focus.
+**Fullscreen view** provides an immersive interface for complex interactions like data visualizations, document editing, or detailed project views. The conversation input remains available so you can continue talking to Claude while interacting with the connector.
 
-5.  **Regular updates**: Remember to refresh your project's GitHub sync periodically to ensure Claude is working with the most up-to-date version of your codebase and especially before starting a new analysis or when you know there have been significant changes to your repo.
+If you need to ask Claude to modify something, refine a result, or navigate to a different context, type in the conversation input—Claude can interpret your request and update the interface accordingly. Claude can only take actions the connector’s developer has made available. You approve these actions the same way you approve any connector’s actions.
+
+## Interact with connectors
+
+You can interact directly with elements inside the connector:
+
+- Filter, sort, or drill into data
+
+- Toggle settings, check boxes, or make selections
+
+- Confirm and execute actions (mark complete, send, save)
+
+- Expand and collapse content sections
+
+- Ask Claude to make changes in the interactive connector you have open
+
+If you need to ask Claude to modify something, refine a result, or navigate to a different context, type in the conversation input—Claude can interpret your request and update the interface accordingly.
+
+## Open and pin interactive connectors
+
+You can open a supported interactive connector from Claude’s navigation without asking Claude first, and pin it to your sidebar. If you have the new look, hover over "Library," click "+," and select "Pin to sidebar." Some Free accounts don't have the "+," and health and banking apps can't be pinned yet. When an interactive connector is open full page, ask Claude about it in the box at the bottom, or work in it yourself.
+
+**Note:** Pins are saved per browser, so a pin you add on the web doesn’t appear in Claude Desktop.
+
+## Which connectors are interactive?
+
+In the **[Connectors Directory](https://claude.ai/directory)**, connectors with this capability are marked with an "Interactive” badge. Current interactive connectors include:
+
+- **Amplitude** — View and interact with analytics dashboards
+
+- **Asana** — Manage tasks and project boards
+
+- **Box** — Work with documents and files
+
+- **Canva** — Create and edit designs
+
+- **Clay** — Manage contacts and outreach
+
+- **Figma** — Review and annotate designs
+
+- **Hex** — Explore data and notebooks
+
+- **Slack** — Draft and send messages
+
+We’re adding support for more interactive connectors over time.
+
+## Get started with interactive connectors
+
+1.  Navigate to the **[Connectors Directory](https://claude.ai/directory)**.
+
+2.  Look for connectors marked with the "Interactive" badge.
+
+3.  Connect and authenticate with the connector.
+
+4.  Start a conversation with Claude and ask about something the connector handles—the interactive elements will appear automatically when relevant.
+
+**Note:** Interactive connectors are default on when you have the relevant connector enabled. No additional setup is needed.
+
+## Considerations for Team and Enterprise plans
+
+### Can Team and Enterprise owners control interactive connectors separately from standard connectors?
+
+Yes. Team and Enterprise owners can disable the specific tool calls that render interactive connectors within **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**. This does not disable the connector itself — text-based tool functionality continues to work normally.
+
+------------------------------------------------------------------------
+
+## Permissions and security
+
+### How are interactive connectors secured?
+
+In-chat views run in sandboxed iframes with strict Content Security Policies. All communication between the interface and Claude uses auditable JSON-RPC messaging. Servers must predeclare which external domains they need, and the host can review HTML content before rendering.
+
+### Do interactive connectors require additional permissions beyond the connector itself?
+
+Interactive connectors use the same permissions you granted when connecting the tool.
+
+### Who provides interactive connectors?
+
+Third-party interactive connectors are provided by the connector’s developer, who is responsible for the content shown.
+
+### Can interactive connectors make purchases or financial transactions?
+
+No. Purchases through a connector's in-chat views aren't supported.
 
 ------------------------------------------------------------------------
 
 ## Troubleshooting
 
-### Repositories from an organization don't appear after connecting
+### The interface isn't appearing
 
-If your GitHub connection shows as connected but private repositories from a specific organization don't appear, that organization may require single sign-on (SSO). When SSO is required, each user must separately authorize the Claude app for that organization. Until you do, GitHub filters that organization's private repositories from your view, even though your connection is otherwise working.
+- Check that the connector is connected and enabled for your current conversation.
 
-When Claude detects this state, the repository picker shows a banner prompting you to authorize SSO. To authorize the Claude app for your organization:
+- Try starting a new conversation and asking Claude a question that the connector handles.
 
-1.  Go to **[github.com/settings/applications](https://github.com/settings/applications)** and open the **Claude** entry.
+### The connector isn't responding to interactions
 
-2.  Under **Organization access**, click "Grant" next to the relevant GitHub organization.
+- Check your internet connection.
 
-3.  If the button reads "Request" instead of "Grant," you don't have permission to authorize the app yourself. A GitHub organization admin must approve your request from the organization's OAuth application policy settings.
+- Try refreshing the page or restarting Claude Desktop.
 
-**Important:** Disconnecting and reconnecting GitHub in your Claude settings won't fix this. A fresh connection doesn't automatically authorize organizations that require SSO, so you'll need to complete the authorization steps above.
+- If the issue persists, disconnect and reconnect the connector in **Customize \> Connectors**.
 
-If your organization uses GitHub Enterprise Cloud with Enterprise Managed Users (EMU), connect GitHub while you're signed in with your managed account and have an active SSO session. An organization owner can check the Claude app under Settings \> Third-party Access \> GitHub Apps in your GitHub organization, and confirm that it has access to the repositories you need and has no pending permission requests.
+### I want to disable interactive connectors
 
-### Can't link GitHub to an organization with zero data retention
+- **Team and Enterprise users:** Ask your organization owner to disable the relevant tool calls in **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**.
 
-If your organization has zero data retention (ZDR) enabled for Claude Code, you can't link the Claude GitHub App to your Claude organization. This is a restriction of ZDR, not a GitHub permissions problem: linking requires Anthropic to store your organization's GitHub connection, which ZDR doesn't allow.
-
-When you try to link GitHub in **[Organization settings \> Git providers](https://claude.ai/admin-settings/source-control)**, you may see an error saying you need to be an owner of the GitHub organization, even if you already are one.
-
-**Important:** Changing roles or app permissions on GitHub, or disconnecting and reconnecting GitHub, won't fix this. Contribution metrics in Claude Code analytics aren't available to ZDR organizations for the same reason.
-
-If your organization needs GitHub linking, contact your Anthropic account team to discuss your ZDR configuration. Learn more about **[zero data retention for Claude Code](../02-Claude-Code-CLI/zero-data-retention.md#zero-data-retention)**.
+- **Individual users:** You can disable specific connector tools via the "Search and tools" menu in your conversation.
 
 ------------------------------------------------------------------------
 
-## Frequently asked questions
+## I'm a developer. Where can I learn about building MCP Apps?
 
-### What information is retrieved from GitHub?
-
-Only files (names and contents) in a repo on a specific branch are synced. We do not retrieve commit history, PRs, or other metadata.
-
-### What happens if my repository is updated after adding it to a project?
-
-You can click "Sync now" to fetch the latest changes from your repository. This will update all previously selected files and folders.
-
-### Can I add multiple repositories to a single project or chat?
-
-Yes, you can add multiple repositories to provide Claude with comprehensive context for your development tasks. The repositories must fit within Claude's context window.
-
-### What happens if I lose access to a repository?
-
-If you lose access to a repository, you won't be able to view its contents in projects where it was previously added. The repository preview will be removed, though the conversation history will be maintained.
-
-Browse all available connectors in the **[Connectors Directory](https://claude.ai/directory)**.
+MCP Apps is the open-source extension to the Model Context Protocol that powers interactive apps. If you are building your own interactive connector, note that it must meet additional design, security, and testing requirements. For details, see **[Submitting to the Connectors Directory](https://claude.com/docs/connectors/building/submission)** on Claude Docs.
 
 ---
 
@@ -4521,156 +4549,6 @@ Prompts to paste, by team and connection
 
 
 How Claude Tag works
-
----
-
-## Use interactive connectors in Claude | Claude Help Center
-
-Source: https://support.claude.com/en/articles/13454812-using-interactive-connectors-in-claude
-Path: 14-Connectors/using-interactive-connectors-in-claude.md
-
-# Use interactive connectors in Claude
-
-
-Interactive connectors are available for all users on Claude, Cowork, Claude Desktop, and Claude for iOS/Android. The side panel, full-site views, and opening or pinning interactive connectors from Claude’s navigation are rolling out on the web and in Claude Desktop to accounts with the new Claude experience. They aren’t available on Claude Mobile yet.
-
-## What are interactive connectors?
-
-Some connectors can now display live, interactive apps directly within your Claude conversations. Instead of returning text-only responses, these connectors render interfaces—like analytics dashboards, task boards, or design tools—that you can interact with without leaving the chat.
-
-For example, you might ask Claude about your project status, and instead of just describing it, Claude opens your Asana board right in the conversation. You can check off tasks, update statuses, and keep chatting with Claude—all in one place.
-
-Some interactive connectors can also open a tool’s site in Claude. You can make changes yourself or ask Claude to make them. Each connector’s developer chooses which of these views and actions to support, so what you see varies by connector.
-
-Claude can also generate its own custom visuals—diagrams, charts, and simple interactive elements built from scratch for your question. When a connected service offers an interactive interface that handles your request, like an MCP app, Claude will use it. Custom visuals fill the gaps when no connector interface fits what you’re asking for.
-
-For more on Claude-generated visuals, see **[Custom visuals in chat](https://support.claude.com/en/articles/13979539-custom-visuals-in-chat)**.
-
-------------------------------------------------------------------------
-
-## How interactive connectors appear
-
-Interactive connectors display in three ways:
-
-**Inline cards** are compact components embedded directly in the conversation. They're ideal for quick summaries, confirmations, and single actions—like a status update or a message draft ready to send.
-
-**Side panel** keeps the interactive connector open beside your chat, so you can keep chatting and watch it update. Expand it to full screen from the panel’s title bar.
-
-**Fullscreen view** provides an immersive interface for complex interactions like data visualizations, document editing, or detailed project views. The conversation input remains available so you can continue talking to Claude while interacting with the connector.
-
-If you need to ask Claude to modify something, refine a result, or navigate to a different context, type in the conversation input—Claude can interpret your request and update the interface accordingly. Claude can only take actions the connector’s developer has made available. You approve these actions the same way you approve any connector’s actions.
-
-## Interact with connectors
-
-You can interact directly with elements inside the connector:
-
-- Filter, sort, or drill into data
-
-- Toggle settings, check boxes, or make selections
-
-- Confirm and execute actions (mark complete, send, save)
-
-- Expand and collapse content sections
-
-- Ask Claude to make changes in the interactive connector you have open
-
-If you need to ask Claude to modify something, refine a result, or navigate to a different context, type in the conversation input—Claude can interpret your request and update the interface accordingly.
-
-## Open and pin interactive connectors
-
-You can open a supported interactive connector from Claude’s navigation without asking Claude first, and pin it to your sidebar. If you have the new look, hover over "Library," click "+," and select "Pin to sidebar." Some Free accounts don't have the "+," and health and banking apps can't be pinned yet. When an interactive connector is open full page, ask Claude about it in the box at the bottom, or work in it yourself.
-
-**Note:** Pins are saved per browser, so a pin you add on the web doesn’t appear in Claude Desktop.
-
-## Which connectors are interactive?
-
-In the **[Connectors Directory](https://claude.ai/directory)**, connectors with this capability are marked with an "Interactive” badge. Current interactive connectors include:
-
-- **Amplitude** — View and interact with analytics dashboards
-
-- **Asana** — Manage tasks and project boards
-
-- **Box** — Work with documents and files
-
-- **Canva** — Create and edit designs
-
-- **Clay** — Manage contacts and outreach
-
-- **Figma** — Review and annotate designs
-
-- **Hex** — Explore data and notebooks
-
-- **Slack** — Draft and send messages
-
-We’re adding support for more interactive connectors over time.
-
-## Get started with interactive connectors
-
-1.  Navigate to the **[Connectors Directory](https://claude.ai/directory)**.
-
-2.  Look for connectors marked with the "Interactive" badge.
-
-3.  Connect and authenticate with the connector.
-
-4.  Start a conversation with Claude and ask about something the connector handles—the interactive elements will appear automatically when relevant.
-
-**Note:** Interactive connectors are default on when you have the relevant connector enabled. No additional setup is needed.
-
-## Considerations for Team and Enterprise plans
-
-### Can Team and Enterprise owners control interactive connectors separately from standard connectors?
-
-Yes. Team and Enterprise owners can disable the specific tool calls that render interactive connectors within **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**. This does not disable the connector itself — text-based tool functionality continues to work normally.
-
-------------------------------------------------------------------------
-
-## Permissions and security
-
-### How are interactive connectors secured?
-
-In-chat views run in sandboxed iframes with strict Content Security Policies. All communication between the interface and Claude uses auditable JSON-RPC messaging. Servers must predeclare which external domains they need, and the host can review HTML content before rendering.
-
-### Do interactive connectors require additional permissions beyond the connector itself?
-
-Interactive connectors use the same permissions you granted when connecting the tool.
-
-### Who provides interactive connectors?
-
-Third-party interactive connectors are provided by the connector’s developer, who is responsible for the content shown.
-
-### Can interactive connectors make purchases or financial transactions?
-
-No. Purchases through a connector's in-chat views aren't supported.
-
-------------------------------------------------------------------------
-
-## Troubleshooting
-
-### The interface isn't appearing
-
-- Check that the connector is connected and enabled for your current conversation.
-
-- Try starting a new conversation and asking Claude a question that the connector handles.
-
-### The connector isn't responding to interactions
-
-- Check your internet connection.
-
-- Try refreshing the page or restarting Claude Desktop.
-
-- If the issue persists, disconnect and reconnect the connector in **Customize \> Connectors**.
-
-### I want to disable interactive connectors
-
-- **Team and Enterprise users:** Ask your organization owner to disable the relevant tool calls in **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**.
-
-- **Individual users:** You can disable specific connector tools via the "Search and tools" menu in your conversation.
-
-------------------------------------------------------------------------
-
-## I'm a developer. Where can I learn about building MCP Apps?
-
-MCP Apps is the open-source extension to the Model Context Protocol that powers interactive apps. If you are building your own interactive connector, note that it must meet additional design, security, and testing requirements. For details, see **[Submitting to the Connectors Directory](https://claude.com/docs/connectors/building/submission)** on Claude Docs.
 
 ---
 
@@ -5245,7 +5123,7 @@ Connect Claude to Benevity's database of nonprofits to discover and research cha
 
 The Benevity connector gives Claude access to a database of nonprofit organizations. Search by cause, location, or keyword, and get detailed profiles including mission statements, program descriptions, and geographic focus.
 
-The Benevity integration relies on Claude's ability to [use remote connectors(opens in new tab)](use-connectors-to-extend-claude-s-capabilities.md).
+The Benevity integration relies on Claude's ability to [use remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
 
 ## What this connector provides[](#what-this-connector-provides)
 
@@ -5345,7 +5223,7 @@ Set up and use the BioRender integration with Claude to search scientific figure
 
 The BioRender integration searches BioRender’s scientific template library, finds your own BioRender files, and drafts new figures from a description. This article explains how to set up and use the BioRender integration with Claude to accelerate scientific content creation.
 
-The BioRender integration relies upon Claude's ability to [use remote connectors(opens in new tab)](use-connectors-to-extend-claude-s-capabilities.md).
+The BioRender integration relies upon Claude's ability to [use remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
 
 ## What this integration provides[](#what-this-integration-provides)
 
@@ -5440,7 +5318,7 @@ Connect Claude to Raiser's Edge NXT to access donor records, gift history, event
 
 The Blackbaud connector gives Claude secure access to your Raiser's Edge NXT fundraising data. Look up donor profiles, review gift history, search events, and draft personalized communications through natural language.
 
-The Blackbaud integration relies on Claude's ability to [use remote connectors(opens in new tab)](use-connectors-to-extend-claude-s-capabilities.md).
+The Blackbaud integration relies on Claude's ability to [use remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
 
 ## What this connector provides[](#what-this-connector-provides)
 
@@ -5557,7 +5435,7 @@ Connect Claude to Candid's database of nonprofits and foundations for organizati
 
 The Candid connector gives Claude access to comprehensive nonprofit and philanthropic data, including profiles of nonprofits and foundations, expert knowledge resources, and the Philanthropy Classification System taxonomy.
 
-The Candid integration relies on Claude's ability to [use remote connectors(opens in new tab)](use-connectors-to-extend-claude-s-capabilities.md).
+The Candid integration relies on Claude's ability to [use remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
 
 *Note: This connector is currently in beta with core functionality available.*
 
@@ -5694,6 +5572,124 @@ For Candid-specific questions, email [partnerships@candid.org(opens in new tab)]
 - [Understanding seals of transparency](#understanding-seals-of-transparency)
 - [Frequently asked questions](#frequently-asked-questions)
 - [Privacy and data usage](#privacy-and-data-usage)
+
+---
+
+## Use the GitHub integration | Claude Help Center
+
+Source: https://support.claude.com/en/articles/10167454-using-the-github-integration
+Path: 14-Connectors/using-the-github-integration.md
+
+# Use the GitHub integration
+
+
+Connect your GitHub repositories directly to Claude to provide comprehensive context for your software development tasks. You can easily add repositories by selecting them from a list, helping Claude better understand and assist with your codebase.
+
+For more information on enabling GitHub within your account, see **[Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)**.
+
+## How to add GitHub repositories
+
+**Note:** If you're currently unauthenticated with GitHub, you'll be redirected to GitHub to authenticate before you can use this integration.
+
+### Chats
+
+1.  Click the "+" button on the lower left corner of the chat interface.
+
+2.  Select "Add from GitHub" from the drop-down.
+
+3.  Search for a repository or paste its URL, then select "Add repository." Claude adds the repository's URL to your message.
+
+4.  Send your message.
+
+### Projects
+
+1.  Click the "+" button in the upper right corner of your project knowledge section.
+
+2.  Select "GitHub" from the drop-down.
+
+3.  Search through your accessible repositories, or paste a repository URL.
+
+4.  Use the file browser to select specific files and folders.
+
+5.  Your selected content will be added to the project knowledge for Claude to access and process.
+
+6.  You can use the "Sync" icon to ensure you're working with the most up-to-date version of your codebase.
+
+7.  You can use the "Configure files" icon to modify which files and folders Claude analyzes.
+
+## Connect to private repositories
+
+- **If Claude cannot access a repository after you enter a valid URL, it most likely means you're attempting to connect Claude to a private repository**: Follow the link to our GitHub App, where you can grant access to repos if you're a GitHub administrator, or send a request to your GitHub organization's administrators.
+
+- **Grant access yourself if you can**: You can choose between letting Claude access all repos or specific ones.
+
+- **Request access if you don't have the necessary permissions**: The administrators of your GitHub organization will receive an email notification about your request. Once they approve the request, you'll be able to sync and access the repository in Claude. If private repositories from an organization still don't appear, that organization may require single sign-on. See **[Repositories from an organization don't appear after connecting](#h_ccfa48205f)**.
+
+------------------------------------------------------------------------
+
+## Best practices
+
+1.  **Start small**: Begin by selecting a small subset of your codebase to analyze. This will help you get familiar with how Claude interprets and discusses your code.
+
+2.  **Iterate and refine**: If Claude's initial response doesn't fully address your question, don't hesitate to ask follow-up questions or request clarification.
+
+3.  **Combine with human expertise**: Use Claude's insights as a starting point for further investigation and discussion with your team. Please review Claude's work.
+
+4.  **Thoughtful file selection**: When using "Configure files," be strategic about your selections. Include key files and directories that are central to your current task or project, but avoid selecting unnecessary files to keep within token limits and maintain focus.
+
+5.  **Regular updates**: Remember to refresh your project's GitHub sync periodically to ensure Claude is working with the most up-to-date version of your codebase and especially before starting a new analysis or when you know there have been significant changes to your repo.
+
+------------------------------------------------------------------------
+
+## Troubleshooting
+
+### Repositories from an organization don't appear after connecting
+
+If your GitHub connection shows as connected but private repositories from a specific organization don't appear, that organization may require single sign-on (SSO). When SSO is required, each user must separately authorize the Claude app for that organization. Until you do, GitHub filters that organization's private repositories from your view, even though your connection is otherwise working.
+
+When Claude detects this state, the repository picker shows a banner prompting you to authorize SSO. To authorize the Claude app for your organization:
+
+1.  Go to **[github.com/settings/applications](https://github.com/settings/applications)** and open the **Claude** entry.
+
+2.  Under **Organization access**, click "Grant" next to the relevant GitHub organization.
+
+3.  If the button reads "Request" instead of "Grant," you don't have permission to authorize the app yourself. A GitHub organization admin must approve your request from the organization's OAuth application policy settings.
+
+**Important:** Disconnecting and reconnecting GitHub in your Claude settings won't fix this. A fresh connection doesn't automatically authorize organizations that require SSO, so you'll need to complete the authorization steps above.
+
+If your organization uses GitHub Enterprise Cloud with Enterprise Managed Users (EMU), connect GitHub while you're signed in with your managed account and have an active SSO session. An organization owner can check the Claude app under Settings \> Third-party Access \> GitHub Apps in your GitHub organization, and confirm that it has access to the repositories you need and has no pending permission requests.
+
+### Can't link GitHub to an organization with zero data retention
+
+If your organization has zero data retention (ZDR) enabled for Claude Code, you can't link the Claude GitHub App to your Claude organization. This is a restriction of ZDR, not a GitHub permissions problem: linking requires Anthropic to store your organization's GitHub connection, which ZDR doesn't allow.
+
+When you try to link GitHub in **[Organization settings \> Git providers](https://claude.ai/admin-settings/source-control)**, you may see an error saying you need to be an owner of the GitHub organization, even if you already are one.
+
+**Important:** Changing roles or app permissions on GitHub, or disconnecting and reconnecting GitHub, won't fix this. Contribution metrics in Claude Code analytics aren't available to ZDR organizations for the same reason.
+
+If your organization needs GitHub linking, contact your Anthropic account team to discuss your ZDR configuration. Learn more about **[zero data retention for Claude Code](../02-Claude-Code-CLI/zero-data-retention.md#zero-data-retention)**.
+
+------------------------------------------------------------------------
+
+## Frequently asked questions
+
+### What information is retrieved from GitHub?
+
+Only files (names and contents) in a repo on a specific branch are synced. We do not retrieve commit history, PRs, or other metadata.
+
+### What happens if my repository is updated after adding it to a project?
+
+You can click "Sync now" to fetch the latest changes from your repository. This will update all previously selected files and folders.
+
+### Can I add multiple repositories to a single project or chat?
+
+Yes, you can add multiple repositories to provide Claude with comprehensive context for your development tasks. The repositories must fit within Claude's context window.
+
+### What happens if I lose access to a repository?
+
+If you lose access to a repository, you won't be able to view its contents in projects where it was previously added. The repository preview will be removed, though the conversation history will be maintained.
+
+Browse all available connectors in the **[Connectors Directory](https://claude.ai/directory)**.
 
 ---
 
@@ -6253,7 +6249,7 @@ Set up and use Claude's PubMed integration for access to millions of biomedical 
 
 The PubMed integration provides access to millions of biomedical research articles and clinical studies, allowing Claude to access abstracts and full papers to clarify experimental approaches, identify key findings, determine novelty and applicability, and surface specific papers for deeper exploration. This article explains how to set up and use the PubMed integration with Claude to accelerate your research workflows.
 
-The PubMed integration relies upon Claude's ability to [use remote connectors(opens in new tab)](use-connectors-to-extend-claude-s-capabilities.md).
+The PubMed integration relies upon Claude's ability to [use remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
 
 ## What this integration provides[](#what-this-integration-provides)
 
@@ -6538,7 +6534,7 @@ Set up and use the Wiley Scholar Gateway integration with Claude for access to m
 
 The Scholar Gateway by Wiley integration provides authenticated access to the most relevant snippets of scientific research papers to utilize within Claude. This article explains how to set up and use the Scholar Gateway integration with Claude to accelerate your research workflows.
 
-The Scholar Gateway integration relies upon Claude's ability to [use remote connectors(opens in new tab)](use-connectors-to-extend-claude-s-capabilities.md).
+The Scholar Gateway integration relies upon Claude's ability to [use remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
 
 ## What this integration provides[](#what-this-integration-provides)
 
@@ -6612,7 +6608,7 @@ Set up and use the Synapse.org integration with Claude to discover biomedical da
 
 The Synapse.org integration by Sage Bionetworks allows researchers to discover biomedical data across all of Synapse, see the structure of projects, and retrieve information on their data assets for authorized users. This article explains how to set up and use the Synapse.org integration with Claude to advance your research and analysis workflows.
 
-The Synapse.org integration relies upon Claude's ability to [use remote connectors(opens in new tab)](use-connectors-to-extend-claude-s-capabilities.md).
+The Synapse.org integration relies upon Claude's ability to [use remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
 
 ## What this integration provides[](#what-this-integration-provides)
 

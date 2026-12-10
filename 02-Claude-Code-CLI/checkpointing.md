@@ -2,8 +2,8 @@
 title: "Checkpointing - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/checkpointing"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:23:06Z"
-last_modified: "Sun, 29 Nov 2026 01:28:09 GMT"
+fetched_at: "2026-12-10T06:25:01Z"
+last_modified: "Thu, 10 Dec 2026 06:23:34 GMT"
 tags: ["claude-code"]
 ---
 
@@ -17,6 +17,7 @@ Back to top
   - [Rewound messages can return if you exit before your next prompt](#rewound-messages-can-return-if-you-exit-before-your-next-prompt)
   - [Rewind past a cleared conversation](#rewind-past-a-cleared-conversation)
   - [Guide a summary](#guide-a-summary)
+  - [Rewind in VS Code](#rewind-in-vs-code)
 - [Common use cases](#common-use-cases)
 - [Limitations](#limitations)
   - [Bash command changes not tracked](#bash-command-changes-not-tracked)
@@ -82,6 +83,15 @@ If you ran `/clear` earlier in the same Claude Code process, the rewind menu sho
 Summarizing doesn’t change files on disk, and the original messages stay in the session transcript, so Claude can still reference the details. To guide what the summary focuses on, highlight a **Summarize** option with the arrow keys and type instructions where the row reads **add context (optional)**, then press `Enter`. Selecting the option with its number key summarizes immediately without instructions.
 
 Summarize keeps you in the same session and compresses context, like a targeted `/compact`. To branch off and try a different approach while preserving the original session intact, use [`/branch`](sessions.md#branch-a-session) or `claude --continue --fork-session` instead.
+
+### [](#rewind-in-vs-code)Rewind in VS Code
+
+In the [VS Code extension](../03-IDE-Integrations/vs-code.md), you can rewind from the chat panel. Hover over a message, click its rewind button, then choose an option:
+
+- **Rewind code to here**: revert file changes to before this message, within the [limitations](#limitations), and keep the whole conversation.
+- **Fork session from here**: start a new branch of the conversation at this message and keep the file changes.
+- **Fork session and rewind code**: start a new branch of the conversation and revert file changes to before this message.
+- **Rewind session to here**: replace this session with a copy that ends before this message while keeping code changes intact. To read the later messages, open the original under [**Archived sessions**](vs-code-guide.md#archive-or-restore-a-session). Requires Claude Code v2.1.339 or later with the [**New Look** setting](vs-code-settings.md#turn-the-new-look-on-or-off) on.
 
 ## [](#common-use-cases)Common use cases
 

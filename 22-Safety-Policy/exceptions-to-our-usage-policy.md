@@ -2,7 +2,7 @@
 title: "Exceptions to our Usage Policy | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9528712-exceptions-to-our-usage-policy"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-09T06:23:40Z"
+fetched_at: "2026-12-10T06:25:57Z"
 tags: ["safety"]
 ---
 

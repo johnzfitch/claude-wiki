@@ -2,8 +2,8 @@
 title: "Glossary - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/glossary"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:28:28Z"
-last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
+fetched_at: "2026-12-10T06:25:35Z"
+last_modified: "Thu, 10 Dec 2026 05:25:02 GMT"
 tags: ["claude-code"]
 ---
 
@@ -256,7 +256,7 @@ A settings entry that allows, asks about, or denies a tool invocation based on t
 
 ### [](#plan-mode)Plan mode
 
-A [permission mode](#permission-mode) where Claude researches and proposes changes without editing your source files. It can read, search, and run exploration commands, then presents a plan for approval before touching anything. Enter plan mode with `/plan` or by pressing `Shift+Tab`. Learn more: [Analyze before you edit with plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode)
+A [permission mode](#permission-mode) where Claude researches and proposes changes. It can read, search, and run exploration commands, then presents a plan for approval before starting the work. Enter plan mode with `/plan` or by pressing `Shift+Tab`. Learn more: [Analyze before you edit with plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode)
 
 ### [](#plugin)Plugin
 

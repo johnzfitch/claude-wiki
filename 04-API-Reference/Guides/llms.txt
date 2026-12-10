@@ -4295,6 +4295,7 @@ The [Messages API](../Endpoints/messages-create.md)Preview with links to the API
 - [Computer use tool](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md)
 - [Context editing](build-with-claude-context-editing.md) Beta
 - [Custom tools](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md)
+  - [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools)
 - [Data residency](build-with-claude-data-residency.md)
 - [Effort](build-with-claude-effort.md)
   - [Per-message effort](build-with-claude-effort-per-message.md) Beta
@@ -4352,6 +4353,7 @@ The [Messages API](../Endpoints/messages-create.md)Preview with links to the API
 [Claude Managed Agents](../Other/managed-agents-overview.md) is available through Claude Models on Google Cloud (Anthropic managed), including [sessions](../Other/managed-agents-sessions.md) and the following features:
 
 - [Agent configurations](../Other/managed-agents-agent-setup.md) Beta
+- [Async tools in Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/async-tools) Beta
 - [Cloud sandboxes](../Other/managed-agents-environments.md) Beta
 - [Event deltas](../Other/managed-agents-event-deltas.md) Beta
 - [GitHub access](../Other/managed-agents-github.md) Beta
@@ -4413,7 +4415,7 @@ While the [Compliance API](../Other/manage-claude-compliance-api.md) is off, it 
 To change the Compliance API setting for the Anthropic organization that setup creates, follow these steps:
 
 1.  [Open the Claude Console](#using-the-claude-console).
-2.  Go to [Compliance in the Claude Console](../Other/playground.md) (`platform.claude.com/settings/security`).
+2.  Go to [Compliance in the Claude Console](../Other/platform-claude-com-spending-rate-limits.md) (`platform.claude.com/data-controls/compliance`).
 3.  Use the **Compliance API** toggle.
 
 #### Customer-managed encryption keys
@@ -4460,6 +4462,7 @@ The following aren’t supported on Claude Models on Google Cloud (Anthropic man
 - **[Memory stores in self-hosted sandboxes](../Other/managed-agents-self-hosted-sandboxes-memory.md):** On Claude Models on Google Cloud (Anthropic managed), memory stores aren’t supported in self-hosted sandboxes. To use them, run the session in a [cloud environment](../Other/managed-agents-environments.md).
 - **Pre-built self-hosted sandbox workers:** The [self-hosted workers](../Other/managed-agents-self-hosted-sandboxes-workers.md) in the `ant` CLI and in the Python, TypeScript, and Go SDKs don’t support Claude Models on Google Cloud (Anthropic managed). Instead, implement your own worker that calls the [Environments Work endpoints](../Endpoints/beta-environments-work.md) directly. For the roles and permissions your worker needs, see [IAM permissions for environments](../Endpoints/claude-models-on-google-cloud-anthropic-managed-iam-permissions.md#environments).
 - **Linked billing (beta):** [Linked billing](../Other/manage-claude-oauth-apps-organization-billing-connections.md) isn’t available on Claude Models on Google Cloud (Anthropic managed).
+- **Workload authorization grants (beta):** [Workload authorization grants](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants) aren’t available on Claude Models on Google Cloud (Anthropic managed).
 
 ### Context window
 
@@ -4473,7 +4476,7 @@ Anthropic manages rate limits for Claude Models on Google Cloud (Anthropic manag
 
 Claude Models on Google Cloud (Anthropic managed) is also subject to [ramp limits](../Endpoints/rate-limits.md#ramp-limits), which cap how fast your Anthropic organization’s token usage on a model can grow.
 
-To see your organization’s rate limits, [open the Claude Console](#using-the-claude-console) and go to [Rate limits in the Claude Console](../Other/playground.md) (`platform.claude.com/usage/limits`). The badge on that page shows **Custom tier** for every organization on Claude Models on Google Cloud (Anthropic managed), whatever its [usage tier](../Endpoints/rate-limits.md#about-rate-limits).
+To see your organization’s rate limits, [open the Claude Console](#using-the-claude-console) and go to [Rate limits in the Claude Console](../Other/platform-claude-com-spending-rate-limits.md) (`platform.claude.com/spending/rate-limits`). The badge on that page shows **Custom tier** for every organization on Claude Models on Google Cloud (Anthropic managed), whatever its [usage tier](../Endpoints/rate-limits.md#about-rate-limits).
 
 To read your limits from code, use the [Rate Limits API](../Other/manage-claude-rate-limits-api.md).
 
@@ -4808,15 +4811,13 @@ Google sets the lifecycle dates for the models that Claude Models on Google Clou
 
 Claude Mythos Preview is a research preview. Claude Models on Google Cloud (Google managed) offers it to invited customers. For more information, see [Project Glasswing](../../22-Safety-Policy/glasswing.md).
 
-Claude Code
-
 Let Claude Code migrate your code to a newer model
 
-Run in
+/claude-api migrate this project to the latest Claude Opus model
 
-`❯``/claude-api`` migrate this project to the latest Claude Opus model`
+claude.ai/codeWeb
 
-
+
 
 ## Global, multi-region, and regional endpoints
 
@@ -6938,8 +6939,8 @@ The **Through AWS gateway** column indicates whether the page reads and writes d
 | **Rate limits** | Yes | No (except the **Request higher limits** button) | View rate limits. With the Admin role, you can also request higher limits; see [Rate limits and quotas](#rate-limits-and-quotas). |
 | **Logs** | Yes (Admin role) | No | View per-request metadata such as time, model, workspace, token counts, and status. Log entries do not include prompts or responses. |
 | **Workspaces** | Yes | Yes (except spend limits) | View per-region workspaces. With the Admin role, you can also create, rename, and archive workspaces. |
-| **Encryption keys** | Yes | Yes | A section of the [Data retention](../Other/spending-rate-limits.md#encryption-keys) page (`platform.claude.com/data-controls/retention`) in the Claude Console, shown while **Organization** is selected in the dropdown menu at the top of the page. Register AWS KMS keys there (Admin role), as described in [Set up CMEK on Claude Platform on AWS](../Other/manage-claude-cmek-claude-platform-on-aws.md). To attach a registered key to a workspace, select the workspace from that dropdown menu, then select the key under **Encryption key**. |
-| **HIPAA compliance** | Yes (Admin role) | No | A card in [Data retention in the Claude Console](../Other/spending-rate-limits.md) (`platform.claude.com/data-controls/retention`), for organizations with an active private offer. See [how to enable HIPAA readiness](#hipaa-readiness). |
+| **Encryption keys** | Yes | Yes | A section of the [Data retention](../Other/platform-claude-com-spending-rate-limits.md#encryption-keys) page (`platform.claude.com/data-controls/retention`) in the Claude Console, shown while **Organization** is selected in the dropdown menu at the top of the page. Register AWS KMS keys there (Admin role), as described in [Set up CMEK on Claude Platform on AWS](../Other/manage-claude-cmek-claude-platform-on-aws.md). To attach a registered key to a workspace, select the workspace from that dropdown menu, then select the key under **Encryption key**. |
+| **HIPAA compliance** | Yes (Admin role) | No | A card in [Data retention in the Claude Console](../Other/platform-claude-com-spending-rate-limits.md) (`platform.claude.com/data-controls/retention`), for organizations with an active private offer. See [how to enable HIPAA readiness](#hipaa-readiness). |
 | **Files** | Yes | Yes | View and manage uploaded files. |
 | **Skills** | Yes | Yes | View and manage Agent Skills. |
 | **Batches** | Yes | Yes | View and manage batch processing jobs. |
@@ -6974,7 +6975,7 @@ To request higher limits or a higher tier, use the form in the Claude Console:
 
 1.  [Sign in to the Claude Console](#signing-in) with the Admin role.
 
-2.  Go to [Rate limits in the Claude Console](../Other/spending-rate-limits.md) (`platform.claude.com/spending/rate-limits`) and click **Request higher limits**.
+2.  Go to [Rate limits in the Claude Console](../Other/platform-claude-com-spending-rate-limits.md) (`platform.claude.com/spending/rate-limits`) and click **Request higher limits**.
 
 3.  Fill in every field. Rough estimates are fine for the numbers:
 
@@ -8193,6 +8194,7 @@ You have a working loop that compacts a conversation and handles a missing summa
 - **Mid-conversation system messages and tool changes.** `role: "system"` messages inside the summarized range are summarized too, so their text instructions stop applying once the block replaces them. A [per-message effort](build-with-claude-effort-per-message.md) level they set isn’t carried over either: until a later message sets a level, turns run at the request’s top-level `output_config.effort`, or the model’s default if you don’t set one. If an instruction or effort level still matters, state it again in a `role: "system"` message. Send that message right after your next new `user` turn, and leave it in your history from then on. For [tool changes](build-with-claude-mid-conversation-system-messages.md#mid-conversation-tool-changes), and for where that message goes when you keep turns after the block, see [Change the system prompt or tools](build-with-claude-compaction-thinking-blocks.md#change-the-system-prompt-or-tools).
 - **Task budgets.** Don’t send the `remaining` value of a [task budget](build-with-claude-task-budgets.md) (`output_config.task_budget.remaining`) with `compaction` or on requests that carry the block. Doing so returns a 400 error.
 - **Token counting.** The [token counting](build-with-claude-token-counting.md) endpoint ignores the `compaction` parameter.
+- **Async tools.** With [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), a `tool_result` block can have `status: "running"`. A request that sets `compaction` returns a 400 error if its `messages` contain such a block. Even after the tool has finished, this applies for as long as the block stays in `messages`. A token counting request that sets `compaction` gets the same error, though that endpoint otherwise ignores the parameter.
 - **Content the summary can’t carry.** Images, documents, `container_upload` blocks, and fetched URLs inside the summarized messages are gone once the block replaces them. Restate or re-upload anything a later turn still needs.
 
 ## Availability
@@ -9103,6 +9105,8 @@ When the API receives a `compaction` block, all content blocks before it are ign
 - Keep the original messages in your list and let the API handle removing the compacted content
 - Manually drop the compacted messages and only include the compaction block onward
 
+With async tools, only the first option is always safe because a tool call can still be running at the `compaction` block. Before you drop messages, see [When an async tool call is still running](#when-an-async-tool-call-is-still-running).
+
 If no summary is generated, the block’s `content` is `null` and the API ignores the block. Nothing is compacted, so keep the original messages.
 
 Thinking blocks from before a `compaction` block aren’t carried forward, so the summary is all the model has of that earlier work. If you write your own `instructions`, tell the model what the summary must retain; see [Tell the model what to preserve in compaction summaries](../../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-fable-5-1.md#tell-the-model-what-to-preserve-in-compaction-summaries).
@@ -9293,6 +9297,8 @@ A [message thread](build-with-claude-message-threads.md) accepts the `compact_20
 
 A thread is append-only, so you can’t replace its earlier turns with a summary. The API doesn’t store the response that contains the `compaction` block, so you can’t append that response and continue the thread. Instead, start a new thread from the summary. For create requests, continue requests, and replay, see [How message threads work](build-with-claude-message-threads.md#how-message-threads-work).
 
+With async tools, a new thread from the summary can’t accept the later results of a tool call that’s still running. Before you follow these steps, see [When an async tool call is still running](#when-an-async-tool-call-is-still-running).
+
 Follow these steps:
 
 1.  Send the edit and the beta headers `message-threads-2026-08-12` and `compact-2026-01-12` on every request of the thread, starting with the create request. They are fixed fields, so keep them the same, `trigger` included (see [What to send on each request](build-with-claude-message-threads.md#what-to-send)). Below the trigger, the thread works as usual.
@@ -9347,8 +9353,36 @@ Don’t start a thread from a block whose `content` is `null`. The API ignores s
 Do one of the following:
 
 - Send the same request again. For a continue request, keep the same `previous_message_id`. The API makes another summary call, which might fail again, for example when the request has `tools` (see [Current limitations](#current-limitations)). If `stop_reason` is `"refusal"`, the same request might be refused again, so prefer the other two options.
-- Write your own summary (see [Compact a conversation](build-with-claude-message-threads.md#compaction)).
+- Write your own summary (see [Compact a conversation](build-with-claude-message-threads.md#compaction)). With async tools, don’t use this option while a tool call is running: see [When an async tool call is still running](#when-an-async-tool-call-is-still-running).
 - Send the full conversation without `thread`. That request accepts `instructions`.
+
+### When an async tool call is still running
+
+With [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), a tool call can still be running at the `compaction` block. An async call can have several `tool_result` blocks, and it’s running while the latest one before the `compaction` block has `status: "running"`.
+
+In that case, pass the block back as usual and keep all the original messages before it. Keep them even after the call ends. The call then accepts its later results as usual with or without a summary in the block. Claude still receives the call and its latest result. Of those messages, only that call and that result count toward input tokens if the block has a summary. Without those messages, the API can’t pair the call’s later `tool_result` blocks with the call, and the request returns the [`unexpected tool_use_id` error](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-errors#unexpected-tool-use-id-found-in-tool-result-blocks).
+
+If a later `compaction` block has a summary and no call was running at it, you can drop all the messages before that later block. That also undoes any [`tool_addition` or `tool_removal` block](build-with-claude-mid-conversation-system-messages.md#mid-conversation-tool-changes) among them.
+
+#### On a message thread
+
+Each time a response contains a `compaction` block, do the following after step 3 and before step 4 of [Message threads](#message-threads):
+
+- Look for a tool call whose latest `tool_result` block has `status: "running"`. Search your own copy of every message that you sent on the thread, including the request that reached the trigger.
+- If you find one, skip steps 4 and 5. Send the full conversation without `thread` but still with the edit: keep the messages before the block and pass the block back after them. Go on without `thread` until a later `compaction` block has a summary and no call is running at it. Then, take steps 4 and 5 from that block. [Async tools on a message thread](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#async-tools-on-a-message-thread) has the other rules for threads.
+
+A new thread that starts from the block can’t accept such a call’s later results even if you add the call’s turns after the block. Such a thread keeps no record of running calls. If the block has a summary, the API serves a create request that keeps the messages before the block. But it doesn’t store that request as a thread, and the response doesn’t say so. Each continue request after it returns a 404 error.
+
+If the block has no summary (see [When a thread gets no summary](#when-a-thread-gets-no-summary)), don’t write your own while a call is running. A thread that starts from your summary doesn’t contain the call, so the call’s later results have no call to answer. Sending the same request again or sending the full conversation without `thread` keeps the call. If `stop_reason` is `"refusal"`, send the full conversation without `thread`.
+
+#### When you keep only the last messages
+
+The second example in [Examples](#examples) replaces your message list with the block and the last three messages. Before it does, run two more checks at each compaction:
+
+- Check whether a tool call was still running at the `compaction` block. The start of [When an async tool call is still running](#when-an-async-tool-call-is-still-running) describes this check.
+- Check whether one of the last three messages has a `tool_result` block for a call from before them.
+
+In either case, the calls need the original messages, so keep your list, append the response, and continue the request. The sample in [Pausing after compaction](#pausing-after-compaction) shows those last two steps. Find the block as the second example does rather than by `stop_reason`.
 
 ### Token counting
 
@@ -9463,6 +9497,8 @@ To avoid the failure, do one of the following:
 - **Don’t reinsert earlier turns:** Let the API summarize everything.
 
 On Claude Sonnet 5.5 and Claude Haiku 5.5, `block_binding` works only with `thinking: {"type": "adaptive"}`. With any other thinking setting on those two models, strip the blocks.
+
+With async tools, the next example needs two more checks at each compaction: see [When you keep only the last messages](#when-you-keep-only-the-last-messages).
 
 Here’s an example that uses `pause_after_compaction` to preserve the prior exchange and the current user message (three messages total) instead of summarizing them. It keeps their text and tool blocks unchanged, removes the `thinking` and `redacted_thinking` blocks from the preserved assistant turn, and drops that turn if nothing else is left:
 
@@ -11267,7 +11303,7 @@ Workspace settings also support restricting which inference geos are available:
 
 To change these settings in the Claude Console:
 
-1.  Go to the [Data residency](../Other/spending-rate-limits.md) page (`platform.claude.com/data-controls/residency`). If the **Data controls** page opens instead, find its **Data residency** section.
+1.  Go to the [Data residency](../Other/platform-claude-com-spending-rate-limits.md) page (`platform.claude.com/data-controls/residency`). If the **Data controls** page opens instead, find its **Data residency** section.
 2.  Select the workspace from the dropdown menu beside the **Data residency** heading.
 3.  Under **Inference geo**, select the allowed geos from the **Allowed** dropdown menu and the fallback geo from the **Default** dropdown menu.
 4.  Click **Save**, then click **Confirm**.
@@ -13629,7 +13665,7 @@ The response includes headers that indicate your fast mode rate limit status:
 | `anthropic-fast-output-tokens-remaining` | Remaining fast mode output tokens |
 | `anthropic-fast-output-tokens-reset` | Time when the fast mode output token limit resets |
 
-To see your fast mode rate limits, go to the [Rate limits](../Other/spending-rate-limits.md) page in the Claude Console.
+To see your fast mode rate limits, go to the [Rate limits](../Other/platform-claude-com-spending-rate-limits.md) page in the Claude Console.
 
 Fast mode also has its own [ramp limits](../Endpoints/rate-limits.md#ramp-limits). After a sharp increase in fast mode usage, requests can return a `429` error even while you’re under your fast mode rate limit.
 
@@ -21482,7 +21518,7 @@ Programmatically query your organization's API rate limits with the Rate Limits 
 **The Admin API is unavailable for individual accounts.** To collaborate with teammates and add members, set up your organization in **Console → Settings → Organization**.
 </Tip>
 
-The Rate Limits API provides programmatic access to the rate limits configured for your organization and its workspaces. This is the same information shown on the [Limits](../Other/spending-rate-limits.md) page in the Claude Console.
+The Rate Limits API provides programmatic access to the rate limits configured for your organization and its workspaces. This is the same information shown on the [Limits](../Other/platform-claude-com-spending-rate-limits.md) page in the Claude Console.
 
 Use this API to:
 
@@ -26383,7 +26419,7 @@ The minimum accepted `task_budget.total` is **20,000 tokens** on every model tha
 | Claude Sonnet 4.6 | Not supported                               |
 | Claude Haiku 4.5  | Not supported                               |
 
-Task budgets are not supported on [Claude Code](../../01-Getting-Started/overview.md) or Cowork surfaces. Use task budgets directly through the Messages API on a [supported model](#feature-support).
+Task budgets are not supported on [Claude Code](../../02-Claude-Code-CLI/code-home.md) or Cowork surfaces. Use task budgets directly through the Messages API on a [supported model](#feature-support).
 
 ## Next steps
 
@@ -29767,7 +29803,7 @@ Programmatically access your organization's API usage and cost data with the Usa
 
 **The Admin API is unavailable for individual accounts.** To collaborate with teammates and add members, set up your organization in **Console → Settings → Organization**.
 
-The Usage & Cost Admin API provides programmatic and granular access to historical API usage and cost data for your organization. This data is similar to the information available in the [Usage](../Other/playground.md) and [Cost](../Other/spending-rate-limits.md) pages of the Claude Console.
+The Usage & Cost Admin API provides programmatic and granular access to historical API usage and cost data for your organization. This data is similar to the information available in the [Usage](../Other/playground.md) and [Cost](../Other/platform-claude-com-spending-rate-limits.md) pages of the Claude Console.
 
 This API enables you to better monitor, analyze, and optimize your Claude implementations:
 
@@ -30450,7 +30486,7 @@ This guide describes how to send images to Claude, the limits and costs that app
 Use Claude’s vision capabilities through:
 
 - [claude.ai](https://claude.ai/). Upload an image like you would a file, or drag and drop an image directly into the chat window.
-- [Playground](../Other/playground.md) in the Claude Console. Add images directly to any **User** message block.
+- [Playground](../Other/spending-rate-limits.md) in the Claude Console. Add images directly to any **User** message block.
 - API request. See the following examples.
 
 On the API, provide images to Claude as `image` content blocks using one of three source types:

@@ -2,7 +2,7 @@
 title: "Caylent Claude Agent SDK case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/caylent"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-09T06:24:06Z"
+fetched_at: "2026-12-10T06:27:06Z"
 tags: ["agents", "case-studies", "sdk"]
 ---
 

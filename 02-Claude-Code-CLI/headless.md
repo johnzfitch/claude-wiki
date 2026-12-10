@@ -2,8 +2,8 @@
 title: "Run Claude Code programmatically - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/headless"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-05T06:19:59Z"
-last_modified: "Sat, 05 Dec 2026 05:00:18 GMT"
+fetched_at: "2026-12-10T06:24:58Z"
+last_modified: "Thu, 10 Dec 2026 05:25:50 GMT"
 tags: ["claude-code"]
 ---
 
@@ -18,6 +18,7 @@ Back to top
   - [MCP work when a non-interactive run ends](#mcp-work-when-a-non-interactive-run-ends)
   - [Stop a run with SIGTERM](#stop-a-run-with-sigterm)
   - [If the working directory is deleted](#if-the-working-directory-is-deleted)
+  - [If a sandboxed command can’t find your credentials](#if-a-sandboxed-command-can%E2%80%99t-find-your-credentials)
 - [Examples](#examples)
   - [Pipe data through Claude](#pipe-data-through-claude)
   - [Add Claude to a build script](#add-claude-to-a-build-script)
@@ -141,6 +142,10 @@ When you [resume the session](#continue-conversations), Claude Code leaves the i
 ### [](#if-the-working-directory-is-deleted)If the working directory is deleted
 
 If the working directory of a `claude -p` or Agent SDK session is deleted mid-session, the session keeps running. When a turn starts while the directory is missing, Claude Code emits a [warning message](../05-Agent-SDK/agent-sdk-typescript.md#sdkinformationalmessage) in `stream-json` output, and shell commands fail until the directory exists again.
+
+### [](#if-a-sandboxed-command-can’t-find-your-credentials)If a sandboxed command can’t find your credentials
+
+With the [Bash sandbox](sandboxing.md) on, commands such as `aws` or an SSH-signed `git commit` can fail in a `claude -p` run. In Claude Code v2.1.341 or later, the sandbox [hides common credential locations by default](sandboxing.md#credentials-hidden-by-default). If [retrying the command outside the sandbox](sandboxing.md#the-unsandboxed-retry-escape-hatch) needs approval and nobody is there to give it, the retry is denied. To let any sandboxed command read a location such as `~/.aws`, add it to [`sandbox.filesystem.allowRead`](settings-reference.md#sandbox-filesystem-allowread) in `~/.claude/settings.json` on the machine that runs the script. Some tools need a different entry, and your organization can lock this setting. See [A command says you aren’t logged in](sandboxing.md#a-command-says-you-aren%E2%80%99t-logged-in).
 
 ## [](#examples)Examples
 

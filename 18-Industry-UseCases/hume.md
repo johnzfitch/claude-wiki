@@ -2,7 +2,7 @@
 title: "Hume Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/hume"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-09T06:24:12Z"
+fetched_at: "2026-12-10T06:26:13Z"
 tags: ["api", "case-studies", "search"]
 ---
 

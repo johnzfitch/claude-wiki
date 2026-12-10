@@ -2,7 +2,7 @@
 title: "Claude Team plan for scientists | Claude by Anthropic"
 source_url: "https://www.claude.com/programs/team-plan-for-scientists"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:24:50Z"
+fetched_at: "2026-12-10T06:27:01Z"
 tags: ["claude-ai", "search"]
 ---
 
@@ -252,6 +252,8 @@ Learn
 ### Who is eligible to apply?
 
 Principal investigators (PIs) or equivalent at accredited universities and nonprofit research institutes working in the natural sciences, mathematics, computer science, engineering, and related fields are eligible to apply.
+
+**Note:** Our promotional pricing has reached capacity for labs in the following fields: Computer Science, AI/ML, Data Science and Informatics, and Software, Computer and Electrical Engineering. We encourage you to check back soon as we continue to make updates to this program.
 
 If you are a for-profit company, contract research organization, or industry R&D team, please see [our Team and Enterprise plans](../17-Billing-Plans/pricing.md#team-&-enterprise).
 

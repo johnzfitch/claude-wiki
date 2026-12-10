@@ -2,8 +2,8 @@
 title: "Agent SDK reference - Python - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/python"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-06T06:30:05Z"
-last_modified: "Sun, 06 Dec 2026 00:53:43 GMT"
+fetched_at: "2026-12-10T06:25:28Z"
+last_modified: "Thu, 10 Dec 2026 05:21:59 GMT"
 tags: ["agents", "claude-code", "cli", "python", "sdk"]
 ---
 
@@ -1057,7 +1057,7 @@ class ClaudeAgentOptions:
 | `cli_path` | `str | Path | None` | `None` | Custom path to the Claude Code CLI executable |
 | `settings` | `str | None` | `None` | Path to a settings file or an inline JSON string |
 | `add_dirs` | `list[str | Path]` | `[]` | Additional directories Claude can access. The SDK passes each entry to Claude Code as `--add-dir`, so with the `project` setting source Claude Code also [loads the directory’s skills, commands, and subagents](../02-Claude-Code-CLI/permissions.md#additional-directories-grant-file-access-not-configuration) |
-| `env` | `dict[str, str]` | `{}` | Environment variables merged on top of the inherited process environment. See [Environment variables](../02-Claude-Code-CLI/env-vars.md) for variables the underlying CLI reads, and [Handle slow or stalled API responses](#handle-slow-or-stalled-api-responses) for timeout-related variables. Set `CLAUDE_AGENT_SDK_CLIENT_APP` to identify your app in the User-Agent header |
+| `env` | `dict[str, str]` | `{}` | Environment variables merged on top of the inherited process environment. See [Environment variables](../02-Claude-Code-CLI/env-vars.md) for variables the underlying CLI reads, and [Handle slow or stalled API responses](#handle-slow-or-stalled-api-responses) for timeout-related variables. A settings file’s [`env` block](../02-Claude-Code-CLI/settings-reference.md#env) can override your values; see the [`setting_sources`](#settingsource) option. Set `CLAUDE_AGENT_SDK_CLIENT_APP` to identify your app in the User-Agent header |
 | `extra_args` | `dict[str, str | None]` | `{}` | Additional CLI arguments to pass directly to the CLI |
 | `max_buffer_size` | `int | None` | `None` | Longest single message the SDK accepts from the CLI, in characters. `None` uses 1,048,576. A longer message raises [`CLIJSONDecodeError`](#clijsondecodeerror) |
 | `debug_stderr` | `Any` | `sys.stderr` | *Deprecated* - The SDK ignores this value. Use the `stderr` callback for CLI stderr output |
@@ -1885,7 +1885,7 @@ When several background tasks finish close together, Claude Code can answer thei
 | `cache_creation_input_tokens` | `int` | Tokens used to create new cache entries. |
 | `cache_read_input_tokens` | `int` | Tokens read from existing cache entries. |
 
-The `model_usage` dict maps model names to per-model usage. It covers every model call made through the query pipeline: the main loop, subagents, and internal calls such as compaction and Workflow agents. Helper calls outside that pipeline, such as the permission classifier and token-counting requests, are excluded from `model_usage`. Treat `model_usage` as an estimate, not a billing statement. In [streaming input mode](agent-sdk-streaming-vs-single-mode.md), `model_usage` and `total_cost_usd` are cumulative across turns, so read the latest result rather than summing across results. A call that resumes a session also counts the [totals restored from the session’s earlier calls](agent-sdk-cost-tracking.md#accumulate-costs-across-multiple-calls). See [Track costs in streaming input mode](agent-sdk-cost-tracking.md#track-costs-in-streaming-input-mode) for resets and [Recover totals after a session crash](agent-sdk-cost-tracking.md#recover-totals-after-a-session-crash) for zeroed results. Each value in `model_usage` is a `ModelUsage` TypedDict, imported via `from claude_agent_sdk.types import ModelUsage`. Its keys use camelCase because the SDK passes the value through unmodified from the underlying CLI process, matching the TypeScript [`ModelUsage`](agent-sdk-typescript.md#modelusage) type:
+The `model_usage` dict maps model names to per-model usage. It covers every model call made through the query pipeline: the main loop, subagents, and internal calls such as compaction and Workflow agents. Some helper calls outside that pipeline, such as token-counting requests, are excluded from `model_usage`. Treat `model_usage` as an [estimate](agent-sdk-cost-tracking.md#estimates-not-billing). For authoritative billing, see [Manage costs for your organization](../17-Billing-Plans/costs.md#manage-costs-for-your-organization). In [streaming input mode](agent-sdk-streaming-vs-single-mode.md), `model_usage` and `total_cost_usd` are cumulative across turns, so read the latest result rather than summing across results. A call that resumes a session also counts the [totals restored from the session’s earlier calls](agent-sdk-cost-tracking.md#accumulate-costs-across-multiple-calls). See [Track costs in streaming input mode](agent-sdk-cost-tracking.md#track-costs-in-streaming-input-mode) for resets and [Recover totals after a session crash](agent-sdk-cost-tracking.md#recover-totals-after-a-session-crash) for zeroed results. Each value in `model_usage` is a `ModelUsage` TypedDict, imported via `from claude_agent_sdk.types import ModelUsage`. Its keys use camelCase because the SDK passes the value through unmodified from the underlying CLI process, matching the TypeScript [`ModelUsage`](agent-sdk-typescript.md#modelusage) type:
 
 | Key | Type | Description |
 |----|----|----|
@@ -3189,7 +3189,7 @@ Grep returns this dict shape in each output mode. Which optional keys are presen
     "cell_type": "code" | "markdown",  # The cell type
     "language": str,  # The notebook's programming language
     "edit_mode": str,  # The edit mode that was used
-    "error": str | None,  # Error message when the operation failed
+    "error": str | None,  # Empty string; check ToolResultBlock.is_error for failures
     "notebook_path": str,  # The notebook file
     "original_file": str,  # Notebook content before the edit
     "updated_file": str,  # Notebook content after the edit

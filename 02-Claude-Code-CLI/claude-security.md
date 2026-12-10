@@ -2,8 +2,8 @@
 title: "Scan your codebase for vulnerabilities - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-security"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-26T06:25:33Z"
-last_modified: "Thu, 26 Nov 2026 04:36:15 GMT"
+fetched_at: "2026-12-10T06:25:08Z"
+last_modified: "Thu, 10 Dec 2026 05:21:58 GMT"
 tags: ["claude-code", "git", "github", "security"]
 ---
 
@@ -85,7 +85,7 @@ In the VS Code extension or the desktop app, install it by following [Install a 
 /plugin install claude-security@claude-plugins-official
 ```
 
-The command opens the plugin’s details, where you choose an [installation scope](../08-Plugins-Skills/discover-plugins.md#install-a-plugin) to start the install. Choose user scope to have the plugin in every project. If the install fails, match the message Claude Code reports:
+If you’re asked for an [install scope](../08-Plugins-Skills/discover-plugins.md#choose-an-install-scope), choose user scope to have the plugin in every project. If the install fails, match the message Claude Code reports:
 
 - `Marketplace "claude-plugins-official" not found`: add the marketplace with `/plugin marketplace add anthropics/claude-plugins-official`, then retry the install.
 - `Plugin "claude-security" not found in marketplace "claude-plugins-official"`: your local copy of the marketplace catalog may be out of date. Refresh it with `/plugin marketplace update claude-plugins-official`, then retry the install. If the retry prints the same message, see [Plugin not found in marketplace](../08-Plugins-Skills/plugins-troubleshooting.md#plugin-not-found-in-marketplace).

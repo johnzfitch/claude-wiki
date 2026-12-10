@@ -2,7 +2,7 @@
 title: "How do I change the email address associated with my account? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8452276-how-do-i-change-the-email-address-associated-with-my-account"
 category: "21-Account-Support"
-fetched_at: "2026-12-09T06:23:50Z"
+fetched_at: "2026-12-10T06:26:19Z"
 tags: ["account"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Champion kit - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/champion-kit"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-25T06:24:31Z"
-last_modified: "Wed, 25 Nov 2026 06:23:46 GMT"
+fetched_at: "2026-12-10T06:25:01Z"
+last_modified: "Thu, 10 Dec 2026 06:23:34 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -103,8 +103,8 @@ it finished. Configuration is in the thread.
 
 ```python
 Plan mode is the reason I am comfortable using this on code that matters.
-Press Shift+Tab until you see "plan"; it lays out the changes it proposes
-without editing your source.
+Press Shift+Tab until you see "plan"; Claude lays out the changes it proposes
+before starting the work.
 ```
 
 ## [](#be-the-person-people-ask)Be the person people ask
@@ -132,7 +132,7 @@ A response such as “Try plan mode, press `Shift+Tab` until you see it” is mo
 | Question | Suggested response | Follow-up resource |
 |----|----|----|
 | ”What should I try it on first?” | Recommend a real but contained task, ideally a bug or chore the person has been postponing because it is tedious rather than difficult. | [Common workflows](../02-Claude-Code-CLI/common-workflows.md) |
-| ”How do I trust it with my code?” | Introduce plan mode: pressing `Shift+Tab` cycles into it, and Claude researches and proposes changes without editing your source. | [Permissions](../02-Claude-Code-CLI/permissions.md) |
+| ”How do I trust it with my code?” | Introduce plan mode: pressing `Shift+Tab` cycles into it, and Claude researches and proposes changes before starting the work. | [Permissions](../02-Claude-Code-CLI/permissions.md) |
 | ”Is the setup worth the effort?” | Installation takes roughly two minutes, runs in the terminal, and requires no IDE extension. Running `/init` once is sufficient to begin working. | [Quickstart](../01-Getting-Started/quickstart.md) |
 | ”It produced an incorrect result.” | Encourage them to provide the failure back to Claude. Pasting the error message or failing test is far more effective than rephrasing the original request. | [Common workflows](../02-Claude-Code-CLI/common-workflows.md) |
 | ”It does not understand our codebase conventions.” | Suggest running `/init` to generate a `CLAUDE.md` file, then adding the team’s conventions, test commands, and any directories that should be avoided. | [Memory](../02-Claude-Code-CLI/memory.md) |
@@ -205,14 +205,14 @@ The techniques below are the ones that most reliably move someone from a first t
 | Technique | How to apply it |
 |----|----|
 | Provide the right context | Use `@file` or `@directory/` references, or paste the error or log output directly. Supplying relevant context is more effective than elaborate prompting. |
-| Review the plan before the edit | Press `Shift+Tab` to enter plan mode. Claude researches and proposes changes without editing your source. |
+| Review the plan before the edit | Press `Shift+Tab` to enter plan mode. Claude researches and proposes changes before starting the work. |
 | Teach it your repository | Run `/init` to generate a `CLAUDE.md` file, then add your conventions, test commands, and any directories that should not be modified. See [Memory](../02-Claude-Code-CLI/memory.md). |
 | Reuse a workflow | Save a `SKILL.md` file in `.claude/skills/<name>/` to create a `/name` skill that the entire team can use. See [Skills](../08-Plugins-Skills/skills.md). |
 | Stay informed during long tasks | Configure a Stop hook to receive a desktop notification when a long-running task completes. See [Hooks](../07-Hooks/hooks-guide.md). |
 | Recover from an incorrect result | Rather than rephrasing the request, paste the failing test or stack trace back to Claude and ask it to address that specific failure. |
 | Keep edits surgical | Ask for a diff, or specify “only change X.” Claude respects scope when scope is stated. |
 
-Claude Code is updated frequently. Verify version-specific details against the [documentation home page](../01-Getting-Started/overview.md) before distributing this material internally.
+Claude Code is updated frequently. Verify version-specific details against the [documentation home page](../02-Claude-Code-CLI/code-home.md) before distributing this material internally.
 
 
 Communications kit

@@ -2,7 +2,7 @@
 title: "Claude Models on Google Cloud (Google managed) - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-02T06:25:45Z"
+fetched_at: "2026-12-10T06:25:48Z"
 tags: ["api", "billing"]
 ---
 
@@ -148,15 +148,13 @@ Google sets the lifecycle dates for the models that Claude Models on Google Clou
 
 Claude Mythos Preview is a research preview. Claude Models on Google Cloud (Google managed) offers it to invited customers. For more information, see [Project Glasswing](../../22-Safety-Policy/glasswing.md).
 
-Claude Code
-
 Let Claude Code migrate your code to a newer model
 
-Run in
+/claude-api migrate this project to the latest Claude Opus model
 
-`❯``/claude-api`` migrate this project to the latest Claude Opus model`
+claude.ai/codeWeb
 
-
+
 
 ## Global, multi-region, and regional endpoints
 

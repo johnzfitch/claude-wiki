@@ -2,8 +2,8 @@
 title: "Plugin commands reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/cli-reference"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-09T06:22:55Z"
-last_modified: "Wed, 09 Dec 2026 04:46:03 GMT"
+fetched_at: "2026-12-10T06:25:02Z"
+last_modified: "Thu, 10 Dec 2026 05:55:30 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -828,9 +828,9 @@ Inside an interactive session, `/plugin` opens the plugin panel. Each subcommand
 | `/plugin help` |  | Prints the list of `/plugin` subcommands inline. Requires Claude Code v2.1.337 or later |
 | `/plugin list [--enabled|--disabled]` | `ls` | Prints your marketplace-installed plugins inline, with version, scope, and status. A filter flag shows only that state. A plugin whose enable state hasn’t been applied yet is marked `run /reload-plugins to apply` |
 | `/plugin install` | `i` | Opens the **Discover** tab |
-| `/plugin install <plugin>` | `i` | Opens the plugin’s details in the **Discover** tab. With `name@marketplace`, opens them in that marketplace’s list |
-| `/plugin install <git address>` | `i` | Installs the repository’s plugin at user scope when you [type the command](discover-plugins.md#install-from-a-git-address). With several plugins in the repository, lists their names instead. If you pass a path or paste the whole command, you see [`Marketplace "<name>" not found`](plugins-troubleshooting.md#marketplace-not-found). Requires Claude Code v2.1.337 or later |
-| `/plugin install <plugin> --marketplace <source>` | `i` | Adds the marketplace at `<source>` when you haven’t added it yet, asking you to confirm first, then opens the plugin’s details. See [Add a marketplace and install in one command](discover-plugins.md#add-a-marketplace-and-install-in-one-command). Requires Claude Code v2.1.275 or later |
+| `/plugin install <plugin>` | `i` | With `name` alone, opens the plugin’s details in the **Discover** tab. If you type `name@marketplace`, the plugin [installs at user scope](discover-plugins.md#install-a-plugin) on v2.1.339 or later |
+| `/plugin install <git address>` | `i` | Installs the repository’s plugin at user scope when you [type the command](discover-plugins.md#install-from-a-git-address). With several plugins in the repository, lists their names instead. If you pass a path, you see [`Marketplace "<name>" not found`](plugins-troubleshooting.md#marketplace-not-found). Requires Claude Code v2.1.337 or later |
+| `/plugin install <plugin> --marketplace <source>` | `i` | Adds the marketplace at `<source>` if you haven’t added it yet, then installs the plugin or opens its details. See [Add a marketplace and install in one command](discover-plugins.md#add-a-marketplace-and-install-in-one-command). Requires Claude Code v2.1.275 or later |
 | `/plugin manage` |  | Opens the **Installed** tab |
 | `/plugin stats` |  | Opens the **Stats** tab, in sessions where [`/skill-doctor`](skills.md#find-unused-skills) is available. Anywhere else it opens the panel on the **Discover** tab |
 | `/plugin enable <plugin>` |  | Opens the plugin on the **Installed** or **Built-in** tab and enables it |

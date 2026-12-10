@@ -2,8 +2,8 @@
 title: "Security - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/security"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:30:11Z"
-last_modified: "Thu, 03 Dec 2026 06:23:47 GMT"
+fetched_at: "2026-12-10T06:25:14Z"
+last_modified: "Thu, 10 Dec 2026 05:23:25 GMT"
 tags: ["claude-code", "enterprise", "mcp", "prompting", "security"]
 ---
 
@@ -93,7 +93,7 @@ You can connect Claude Code to Model Context Protocol (MCP) servers. Project-sco
 
 ## [](#ide-security)IDE security
 
-See [The built-in IDE MCP server](../03-IDE-Integrations/vs-code.md#the-built-in-ide-mcp-server) for more information on running Claude Code in an IDE.
+See [The built-in IDE MCP server](../02-Claude-Code-CLI/vs-code-settings.md#the-built-in-ide-mcp-server) for more information on running Claude Code in an IDE.
 
 ## [](#cloud-execution-security)Cloud execution security
 

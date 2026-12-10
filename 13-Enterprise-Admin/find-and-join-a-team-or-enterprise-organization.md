@@ -2,7 +2,7 @@
 title: "Find and join a Team or Enterprise organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13566435-find-and-join-a-team-or-enterprise-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-09T06:23:39Z"
+fetched_at: "2026-12-10T06:26:02Z"
 tags: ["enterprise"]
 ---
 
@@ -13,7 +13,7 @@ Updated today
 
 Organization discovery allows you to find and join your company's existing Team or Enterprise plan organization when you start the sign-up flow with a work email address. Instead of creating a separate personal account, you can request to join—or be added automatically—depending on your organization's configuration.
 
-Organization discovery must be enabled by an admin before the capability is available. It’s unavailable for organizations that have **[single sign-on (SSO) enabled](../21-Account-Support/setting-up-single-sign-on-sso.md)**. If your organization uses SSO, your existing provisioning settings remain in effect.
+Organization discovery must be enabled by an Owner or Primary Owner before the capability is available. It’s unavailable for organizations that have **[single sign-on (SSO) enabled](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso)**. If your organization uses SSO, your existing provisioning settings remain in effect.
 
 ------------------------------------------------------------------------
 
@@ -21,19 +21,19 @@ Organization discovery must be enabled by an admin before the capability is avai
 
 ### Enable discoverability
 
-Admins and above can manage organization discovery from **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**.
+Owners and Primary Owners can manage organization discovery from **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**.
 
 - **New organizations:**
 
   - **Team plans:** Discoverability is on by default. Admins see the option during plan onboarding with it pre-selected.
 
-  - **Enterprise plans:** Discoverability is off by default. Admins will see the option disabled on the Organization and access page.
+  - **Enterprise plans:** Discoverability is off by default. Owners and Primary Owners will see the option disabled on the Organization and access page.
 
-- **Existing organizations:** Discoverability is off by default. Admins can turn it on from settings at any time.
+- **Existing organizations:** Discoverability is off by default. Owners and Primary Owners can turn it on from settings at any time.
 
 To enable discoverability:
 
-1.  Log in as an Admin, Owner, Primary Owner.
+1.  Log in as an Owner or Primary Owner.
 
 2.  Navigate to **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**.
 
@@ -45,15 +45,15 @@ To enable discoverability:
 
 ### Configure allowed domains
 
-Admins can specify which email domains are allowed to discover and join the organization by clicking “+ Add domain” under **Domains** on the organization and access page. The organization owner’s domain will appear on the **Domains** list automatically, but admins can configure additional allowed domains by adding them here, verifying them, and toggling **Discoverable** on. Personal email domains (like Gmail) and domains ending in .edu can't be made discoverable, but owners can still add them as allowed domains so people who use them can be invited by email. Learn more about **[adding allowed email domains](../21-Account-Support/account-management-faqs.md#h_b54c41c86c)**.
+Owners and Primary Owners can specify which email domains are allowed to discover and join the organization by clicking "Add or edit domains" under **Domains** on the Organization and access page. The organization owner’s domain will appear on the **Domains** list automatically, but Owners and Primary Owners can configure additional allowed domains by adding them here, verifying them, and toggling **Discoverable** on. Personal email domains (like Gmail) and domains ending in .edu can't be made discoverable, but owners can still add them as allowed domains so people who use them can be invited by email. Learn more about **[adding allowed email domains](../21-Account-Support/account-management-faqs.md#h_b54c41c86c)**.
 
 ### Choose an approval mode
 
-Admins select how join requests are handled:
+Owners and Primary Owners select how join requests are handled:
 
-**Approve automatically:** Users are added to the organization’s lowest available seat tier automatically when they ask to join. Billing begins as soon as a user joins—if the organization has no available seats, billing auto-expands and a new seat is purchased immediately.
+**Approve automatically:** Users are added to the organization’s lowest available seat tier automatically when they ask to join. Billing begins as soon as a user joins. If no seats are available on a self-serve Team or Enterprise plan, a seat is purchased automatically and charged to your organization. On sales-assisted plans and plans purchased through AWS Marketplace, no seat is purchased, and the person's request waits for an admin to review it.
 
-**Require admin approval:** The admin reviews and approves each join request individually. Users aren't added to the organization until the admin approves. Billing begins when the request is approved—if no seats are available at that point, a new seat is purchased.
+**Require admin approval:** The admin reviews and approves each join request individually. Users aren't added to the organization until the admin approves. Billing begins when the request is approved. If no seats are available, the admin is prompted to purchase one when they click "Approve," or to contact an Owner if they don't have billing access.
 
 This approval mode also applies to invitations sent by existing members of your organization. For additional details, see **[Manage members on Team and Enterprise plans](../17-Billing-Plans/managing-members-on-team-and-enterprise-plans.md)**.
 

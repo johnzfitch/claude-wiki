@@ -2,7 +2,7 @@
 title: "Use your Claude Platform account in a third-party app | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18467148-use-your-claude-platform-account-in-a-third-party-app"
 category: "21-Account-Support"
-fetched_at: "2026-12-09T06:23:33Z"
+fetched_at: "2026-12-10T06:26:15Z"
 tags: ["account", "billing"]
 ---
 
@@ -95,7 +95,7 @@ Linked usage is billed to your organization's prepaid balance or invoice. Some p
 
 ### What can't pay
 
-- **[Monthly API credits that come with Max, Ultra, and Team plans](../17-Billing-Plans/monthly-api-credits-for-max-ultra-and-team-plans.md)**
+- **[Monthly API credits that come with Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)**
 
 - Sign-up credits limited to specific products
 

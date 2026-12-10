@@ -2,7 +2,7 @@
 title: "List External Storage - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/external_storage/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-12-02T06:25:22Z"
+fetched_at: "2026-12-10T06:25:37Z"
 tags: ["api", "rag"]
 ---
 
@@ -53,7 +53,7 @@ Opaque cursor from a previous response's `next_page`.
 
 
 
-user_profile_ids: optional array of string
+"user_profile_ids\[\]": optional array of string
 
 
 
@@ -271,7 +271,15 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
 
 
 
@@ -280,6 +288,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -333,7 +345,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -349,7 +361,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -682,7 +694,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

@@ -2,7 +2,7 @@
 title: "Claude Code communications kit | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14555877-claude-code-communications-kit"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-09T06:23:41Z"
+fetched_at: "2026-12-10T06:26:32Z"
 tags: ["claude-code"]
 ---
 
@@ -10,7 +10,7 @@ tags: ["claude-code"]
 
 Ready-to-send messages for Slack, Teams, and email — Enterprise admin enablement
 
-October 27, 2026
+Updated today
 
 
 This kit covers launch communications, a twenty-message "tips and tricks" drip campaign, and a quick-reference FAQ for the questions you’ll get asked most. Each message links out to a docs page developers can go deeper on.
@@ -201,4 +201,4 @@ One-line Slack replies for the questions you’ll get asked most.
 
 [TABLE]
 
-Claude Code ships frequently—verify version-specific details against **[code.claude.com/docs](../01-Getting-Started/overview.md)** before distributing internally.
+Claude Code ships frequently—verify version-specific details against **[code.claude.com/docs](code-home.md)** before distributing internally.

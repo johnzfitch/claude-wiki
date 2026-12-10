@@ -2,8 +2,8 @@
 title: "Speed up responses with fast mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/fast-mode"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:29:49Z"
-last_modified: "Thu, 03 Dec 2026 06:22:58 GMT"
+fetched_at: "2026-12-10T06:24:57Z"
+last_modified: "Thu, 10 Dec 2026 05:23:27 GMT"
 tags: ["claude-code", "search"]
 ---
 
@@ -103,7 +103,9 @@ Fast mode has higher per-token pricing than standard speed. These are Anthropic�
 | Opus 5.5  | \$8          | \$40          |
 | Opus 5    | \$10         | \$50          |
 
-Fast mode pricing is flat across the full 1M token context window. For the standard rate to compare against, see the [Claude pricing reference](../17-Billing-Plans/about-claude-pricing.md). The first time you enable fast mode in a conversation, you pay the full fast mode uncached input token price for the entire conversation context. The deeper into a conversation you are, the more this costs, so the charge is smallest when you enable fast mode at the start. Fast mode and standard speed keep [separate caches](prompt-caching.md#turning-on-fast-mode), so each later switch reads part or all of the conversation uncached again.
+Fast mode pricing is flat across the full 1M token context window. For the standard rate to compare against, see the [Claude pricing reference](../17-Billing-Plans/about-claude-pricing.md).
+
+The first time you enable fast mode in a conversation, the conversation so far is billed as a [cache write](../17-Billing-Plans/about-claude-pricing.md#prompt-caching) at fast mode pricing. The charge is smallest at the start. Part or all of the conversation is billed again on each later switch, because fast mode and standard speed keep [separate caches](prompt-caching.md#turning-on-fast-mode).
 
 ### [](#see-where-fast-mode-spend-appears)See where fast mode spend appears
 
@@ -111,7 +113,7 @@ You see fast mode spend in a different place depending on how you signed in, so 
 
 - **Pro, Max, and Ultra**: you pay for fast mode from your usage credits. Go to [**Settings \> Usage**](https://claude.ai/settings/usage) on claude.ai, where the **Usage credits** section shows how much you’ve spent in usage credits this month. That figure includes fast mode but doesn’t break it out separately.
 - **Team and Enterprise**: your organization pays for your fast mode usage from its usage credits. To see your own usage-credits spend, run [`/usage`](../17-Billing-Plans/costs.md#check-your-usage-credits-spend). For where your organization sees that spend, see [Claude for Teams and Enterprise](../17-Billing-Plans/costs.md#claude-for-teams-and-enterprise).
-- **Claude Console**: your organization pays for fast mode with the rest of its API usage. On the Console [Usage](../04-API-Reference/Other/playground.md) and [Cost](../04-API-Reference/Other/spending-rate-limits.md) pages, select **Speed** in the **Group by** menu to separate fast mode from standard-speed usage. You see that option only when the selected date range includes fast mode usage.
+- **Claude Console**: your organization pays for fast mode with the rest of its API usage. On the Console [Usage](../04-API-Reference/Other/playground.md) and [Cost](../04-API-Reference/Other/platform-claude-com-spending-rate-limits.md) pages, select **Speed** in the **Group by** menu to separate fast mode from standard-speed usage. You see that option only when the selected date range includes fast mode usage.
 
 ## [](#decide-when-to-use-fast-mode)Decide when to use fast mode
 

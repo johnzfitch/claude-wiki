@@ -2,7 +2,7 @@
 title: "RAINN Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/rainn"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-09T06:24:25Z"
+fetched_at: "2026-12-10T06:27:24Z"
 tags: ["bedrock", "case-studies", "claude-code"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Browser and computer use with the SDK toolsets - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-sdk"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-02T06:25:19Z"
+fetched_at: "2026-12-10T06:25:19Z"
 tags: ["api", "sdk"]
 ---
 
@@ -1014,7 +1014,7 @@ APIs
 
 Models  
 - Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5, Mythos Preview
+- Claude Mythos 5.2, Mythos 5.1, Mythos 5
 - Claude Opus 5.5, Opus 5, Opus 4.8
 - Claude Sonnet 5.5, Sonnet 5
 - Claude Haiku 5.5

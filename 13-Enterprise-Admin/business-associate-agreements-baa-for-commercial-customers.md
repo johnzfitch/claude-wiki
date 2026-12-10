@@ -2,7 +2,7 @@
 title: "Business Associate Agreements (BAA) for Commercial Customers | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-09T06:23:35Z"
+fetched_at: "2026-12-10T06:25:52Z"
 tags: ["enterprise", "rag"]
 ---
 

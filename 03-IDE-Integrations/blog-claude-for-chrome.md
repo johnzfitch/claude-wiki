@@ -2,7 +2,7 @@
 title: "Piloting Claude in Chrome | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/claude-for-chrome"
 category: "03-IDE-Integrations"
-fetched_at: "2026-12-09T06:22:40Z"
+fetched_at: "2026-12-10T06:24:51Z"
 tags: ["claude-code", "ide"]
 ---
 
@@ -93,13 +93,36 @@ For the pilot, we’re looking for trusted testers who are comfortable with Clau
 
 **If you’d like to take part, you can join the Claude in Chrome research preview waitlist at [claude.ai/chrome](http://claude.ai/chrome).** Once you have access, you can install the extension from the Chrome Web Store and authenticate with your Claude credentials.
 
-We recommend starting with trusted sites—always be mindful of the data that’s visible to Claude—and avoiding use of Claude in Chrome for sites that involve financial, legal, medical, or other types of sensitive information. You can find a detailed safety guide [in our Help Center](../15-Claude-AI-Features/getting-started-with-claude-for-chrome.md).
+We recommend starting with trusted sites—always be mindful of the data that’s visible to Claude—and avoiding use of Claude in Chrome for sites that involve financial, legal, medical, or other types of sensitive information. You can find a detailed safety guide [in our Help Center](https://support.anthropic.com/en/articles/12012173-getting-started-with-claude-for-chrome).
 
 We hope that you’ll share your feedback to help us continue to improve both the capabilities and safeguards for Claude in Chrome—and help us take an important step towards a fundamentally new way to integrate AI into our lives.
 
 ## Related articles
 
 Explore more product news and best practices for teams building with Claude.
+
+
+Article Dec 9, 2026
+
+### Keep agents working while they wait for tools
+
+Claude Platform Claude Managed Agents
+
+
+Article Dec 9, 2026
+
+### Find and build on artifacts your coworkers share
+
+A new Explore page helps your team find what coworkers share, plus a public page for ideas
+
+Claude apps
+
+
+Article Dec 9, 2026
+
+### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
+
+Claude Enterprise Claude apps
 
 
 Article Dec 8, 2026
@@ -109,28 +132,3 @@ Article Dec 8, 2026
 Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
 
 Claude Tag
-
-
-Article Dec 8, 2026
-
-### Workload Authorization Grant: an open standard for secure agent access
-
-Claude Managed Agents Claude Tag
-
-
-Article Dec 8, 2026
-
-### Bringing QuickBooks Financial Platform into Claude
-
-Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.
-
-Claude
-
-
-Article Dec 2, 2026
-
-### Claude Managed Agents for Amazon Bedrock is now available in public preview
-
-Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
-
-Claude Managed Agents

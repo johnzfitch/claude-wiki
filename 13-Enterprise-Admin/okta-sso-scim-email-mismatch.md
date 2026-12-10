@@ -2,11 +2,13 @@
 title: "Okta SSO/SCIM email mismatch | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917840-okta-sso-scim-email-mismatch"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-09T06:23:40Z"
+fetched_at: "2026-12-10T06:25:38Z"
 tags: ["enterprise"]
 ---
 
 # Okta SSO/SCIM email mismatch
+
+Updated today
 
 
 Claude uses email as the primary identifier to match SSO logins to provisioned seats. In Okta, SCIM provisioning and SSO are configured separately and can pull email from different user profile fields. This guide explains how to identify and resolve the mismatch.
@@ -121,7 +123,7 @@ After completing the fix and any cleanup:
 
 3.  Confirm people aren't creating free accounts—with organization creation restricted, blocked people see a clear error instead of landing on a personal account.
 
-4.  If Claude Code was affected, have the person re-run `claude auth login --enterprise` and confirm the email matches their provisioned seat.
+4.  If Claude Code was affected, have the person re-run `claude auth login --sso` (or, for a Console organization, `claude auth login --console --sso`) and confirm the email matches their provisioned seat.
 
 ------------------------------------------------------------------------
 

@@ -2,11 +2,13 @@
 title: "Claim and migrate accounts on your domain | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14625619-claim-and-migrate-accounts-on-your-domain"
 category: "21-Account-Support"
-fetched_at: "2026-12-09T06:23:41Z"
+fetched_at: "2026-12-10T06:26:32Z"
 tags: ["account"]
 ---
 
 # Claim and migrate accounts on your domain
+
+Updated today
 
 
 Domain claiming lets Enterprise admins discover and claim existing personal Claude accounts (Free, Pro, Max, and Ultra) on a verified company domain. Each person then chooses whether to bring what they can into your Enterprise workspace.
@@ -39,7 +41,7 @@ These prerequisites exist to prevent people from being locked out of Claude duri
 
 ### Review accounts on your domain
 
-After verifying your domain, you can view all existing personal accounts (Free, Pro, Max, and Ultra) on that domain that aren’t already in your organization. For each account, you’ll see the email address, plan type, account creation date, and last active date. You can also export this list as a CSV.
+After verifying your domain, you can view all existing personal accounts (Free, Pro, Max, and Ultra) on that domain that aren’t already in your organization. Navigate to **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**, then click Domain memberships in the Domains section to see a count of accounts by plan type. To see each account's email address and plan type, download the CSV or JSON file.
 
 Use this view to understand the scope of migration before initiating a claim. Check which accounts are in your identity provider (IdP) and which aren’t—people not in the IdP won’t be able to sign in after migration unless you add them.
 
@@ -55,7 +57,7 @@ When you enable domain capture, you’ll walk through a flow that shows you the 
 
 - A preview of all accounts that will be affected (with CSV export)
 
-- Which accounts are in your IdP and which aren’t
+- A warning that people who aren't in your IdP will be locked out. It doesn't list who they are, so check your IdP first.
 
 - Warnings about any potential issues
 
@@ -99,7 +101,7 @@ To migrate accounts on a domain you verified later:
 
 ## What’s not supported
 
-- Migrating data into organizations with HIPAA readiness or customer-managed encryption keys (CMEK) turned on. You can still claim your domain, and people on it are notified as usual, but they can only start fresh. Nothing from their personal accounts moves over. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](https://support.claude.com/en/articles/15505325)**.
+- Migrating data into organizations with HIPAA readiness or customer-managed encryption keys (CMEK) turned on. You can still claim your domain, and people on it are notified as usual, but they can only start fresh. Nothing from their personal accounts moves over. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](../22-Safety-Policy/what-are-customer-managed-encryption-keys-cmek-claude-help-center.md)**.
 
 - Claiming Team plan accounts. Only individual accounts (Free, Pro, Max, Ultra) and, for schools and districts, individual Claude for Teachers accounts can be claimed.
 

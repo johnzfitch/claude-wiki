@@ -2,8 +2,8 @@
 title: "Tools reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/tools-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-08T06:25:23Z"
-last_modified: "Tue, 08 Dec 2026 04:39:53 GMT"
+fetched_at: "2026-12-10T06:25:30Z"
+last_modified: "Thu, 10 Dec 2026 05:22:00 GMT"
 tags: ["agents", "claude-code", "git", "hooks", "search"]
 ---
 
@@ -196,7 +196,7 @@ To [limit what a subagent can reach](../09-Agents-Patterns/sub-agents.md#control
 
 ## [](#askuserquestion-tool-behavior)AskUserQuestion tool behavior
 
-Claude uses `AskUserQuestion` to ask you multiple-choice questions when it needs a decision or a clarification. Answer by picking an option, or type your own text through the `Other` row or the notes field.
+Claude uses `AskUserQuestion` to ask you multiple-choice questions when it needs a decision or a clarification. Answer by picking an option, or type your own text through the `Other` row.
 
 ### [](#question-auto-continue-timeout)Question auto-continue timeout
 
@@ -449,7 +449,7 @@ NotebookEdit refuses to change some [non-UTF-8 files](#non-utf-8-files), such as
 
 ### [](#replacing-a-cell-clears-its-saved-outputs-in-the-file)Replacing a cell clears its saved outputs in the file
 
-When NotebookEdit replaces a code cell, its execution count and saved outputs are cleared. To get the output back, re-run the cell and any cells that use the functions or variables it defines. See [Work with Jupyter notebooks](../03-IDE-Integrations/vs-code.md#work-with-jupyter-notebooks) for the VS Code workflow.
+When NotebookEdit replaces a code cell, its execution count and saved outputs are cleared. To get the output back, re-run the cell and any cells that use the functions or variables it defines. See [Edit Jupyter notebooks](vs-code-guide.md#work-with-jupyter-notebooks) for the VS Code workflow.
 
 ## [](#powershell-tool)PowerShell tool
 

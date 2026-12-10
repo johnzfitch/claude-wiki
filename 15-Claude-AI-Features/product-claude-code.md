@@ -2,8 +2,8 @@
 title: "Claude Code by Anthropic | AI coding agent and assistant"
 source_url: "https://www.claude.com/product/claude-code"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:24:35Z"
-last_modified: "Wed, 09 Dec 2026 06:20:33 GMT"
+fetched_at: "2026-12-10T06:27:35Z"
+last_modified: "Thu, 10 Dec 2026 06:23:54 GMT"
 tags: ["agents", "claude-ai", "claude-code", "slack"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["agents", "claude-ai", "claude-code", "slack"]
 
 Hand Claude a bug fix, test, or multi-day migration. You set its permissions. Steer and review from your desktop, terminal, IDE, Slack, or the web.
 
-[Download for macOS](https://claude.ai/claude-code/desktop-download?platform=mac&utm_source=claude_code&utm_medium=product_page&utm_content=hero)[Read documentation](../01-Getting-Started/overview.md)
+[Download for macOS](https://claude.ai/claude-code/desktop-download?platform=mac&utm_source=claude_code&utm_medium=product_page&utm_content=hero)[Read documentation](../02-Claude-Code-CLI/code-home.md)
 
 (opens in new tab)
 
@@ -281,30 +281,28 @@ Everything in Team, plus Claude Security, usage and ROI analytics, role-based ac
 
 Deploying through the API or a cloud provider? [See your options](../02-Claude-Code-CLI/third-party-integrations.md)
 
-[Usage limits apply](../22-Safety-Policy/how-do-usage-and-length-limits-work.md). Prices shown don't include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits apply](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work). Prices shown don't include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
-[Usage limits apply](../22-Safety-Policy/how-do-usage-and-length-limits-work.md). Price and plans are subject to change at Anthropic's discretion.
+[Usage limits apply](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work). Price and plans are subject to change at Anthropic's discretion.
 
 ## Latest feature announcements
 
 
-### **Code Review:** Catch more bugs before they reach production. Now generally available for Team and Enterprise.
+### **Projects:** Run related work as parallel threads. Now in beta on Team and Enterprise.
 
-Blog Oct 15, 2026
-
-
-### **Mods:** Change how Claude Code behaves and looks with a few lines of TypeScript. Available in the CLI and desktop app.
-
-Blog Oct 1, 2026
+Blog Nov 30, 2026
 
 
-### **Projects:** Group related coding sessions so you can run and easily supervise multiple Claude agents at once. Available on Claude Code Desktop.
+### **Skills over MCP:** MCP servers can now ship skills alongside their tools. Now in public beta.
 
-Blog Sep 17, 2026
+Blog Nov 24, 2026
 
-[View changelog](../02-Claude-Code-CLI/changelog.md)
 
-(opens in new tab)
+### **Claude Ship:** Review pull requests, handle fixes, and apply your team’s approval policy. Now in beta on Team and Enterprise.
+
+Blog Nov 23, 2026
+
+[View changelog](https://www.claude.com/changelog?product=claude-code)
 
 ## What Claude Code can take on
 
@@ -320,9 +318,9 @@ Get Claude Code
 
 curl -fsSL https://claude.ai/install.sh \| bash
 
-Or read the [documentation](../01-Getting-Started/overview.md)
+Or read the [documentation](../02-Claude-Code-CLI/code-home.md)
 
-[Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../01-Getting-Started/overview.md)
+[Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../02-Claude-Code-CLI/code-home.md)
 
 Onboarding
 
@@ -401,7 +399,7 @@ The architecture allows for both using Excalidraw as a component in other applic
 
 - ### Turn issues into PRs
 
-  Stop bouncing between tools. Claude Code works with GitHub, GitLab, and your command line tools to read issues, write code, run tests, and open pull requests.
+  Stop bouncing between tools. Claude Code works with GitHub, GitLab, and your command line tools to read issues, write code, run tests, and open pull requests. For Team and Enterprise plans using GitHub, [Code Review](product-code-review.md) checks pull requests for bugs, and [Claude Ship](product-claude-ship.md) (beta) helps get them ready to merge.
 
 - ### Run multi-hour refactors and migrations
 
@@ -415,9 +413,9 @@ Super powerful terminal integration. Works with all your CLI tools alongside pop
 
 curl -fsSL https://claude.ai/install.sh \| bash
 
-Or read the [documentation](../01-Getting-Started/overview.md)
+Or read the [documentation](../02-Claude-Code-CLI/code-home.md)
 
-[Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../01-Getting-Started/overview.md)
+[Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../02-Claude-Code-CLI/code-home.md)
 
 ### Integrate with your editor
 
@@ -499,7 +497,7 @@ Your terminal is where real work happens. Claude Code connects with the tools th
 
 ### How do I get started with Claude?
 
-You can access Claude Code with a Claude Pro, Max, or Ultra plan, a Team or Enterprise plan, or a Claude Console account. [Download Claude Code](../01-Getting-Started/overview.md) and sign in with your respective Claude or Console credentials.
+You can access Claude Code with a Claude Pro, Max, or Ultra plan, a Team or Enterprise plan, or a Claude Console account. [Download Claude Code](../02-Claude-Code-CLI/code-home.md) and sign in with your respective Claude or Console credentials.
 
 ### What kind of tasks can Claude Code handle?
 
@@ -548,17 +546,17 @@ Developer docs
 Developer docs
 
 
+### Technical blog for people building with Claude
+
+claude.dev
+
+
 ### Using CLAUDE.md files
 
 Blog
 
 
 ### Introduction to agentic coding
-
-Blog
-
-
-### How Anthropic teams use Claude Code
 
 Blog
 
@@ -581,6 +579,6 @@ Get Claude Code
 
 curl -fsSL https://claude.ai/install.sh \| bash
 
-Or read the [documentation](../01-Getting-Started/overview.md)
+Or read the [documentation](../02-Claude-Code-CLI/code-home.md)
 
-[Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../01-Getting-Started/overview.md)
+[Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../02-Claude-Code-CLI/code-home.md)

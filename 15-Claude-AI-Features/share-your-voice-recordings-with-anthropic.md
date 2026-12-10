@@ -2,11 +2,13 @@
 title: "Share your voice recordings with Anthropic | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:23:52Z"
+fetched_at: "2026-12-10T06:25:48Z"
 tags: ["claude-ai"]
 ---
 
 # Share your voice recordings with Anthropic
+
+November 9, 2026
 
 
 You can choose to share recordings of your voice mode conversations and dictated prompts with Anthropic to help us improve those features. This article explains how sharing works, how to manage your choice, how we use and protect your recordings, and how long we keep them.

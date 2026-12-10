@@ -2,13 +2,11 @@
 title: "Cyber Verification Program | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet"
 category: "21-Account-Support"
-fetched_at: "2026-12-09T06:23:44Z"
+fetched_at: "2026-12-10T06:25:41Z"
 tags: ["account"]
 ---
 
 # Cyber Verification Program
-
-Updated today
 
 
 This article explains what the Cyber Verification Program (CVP) is, who can join, how to apply, and how to turn on access after you're approved.
@@ -264,7 +262,7 @@ To turn on access to CVP in Claude Console:
 
 6.  Check the page’s count of active workspaces, such as “1 of 2 workspaces active.” A workspace stays inactive until it meets the requirements.
 
-For details, see **[assign a program to workspaces](https://support.claude.com/en/articles/16764810)**.
+For details, see **[assign a program to workspaces](assign-a-program-to-workspaces-in-claude-console-claude-help-center.md)**.
 
 #### Claude Enterprise
 
@@ -282,7 +280,7 @@ To turn on access to CVP in Claude Enterprise:
 
 6.  Check that your tier's status is "Active." Select its name to see who has access.
 
-For details, see **[assign a program to a custom role](https://support.claude.com/en/articles/17118092).**
+For details, see **[assign a program to a custom role](assign-a-program-to-custom-roles-on-enterprise-plans-claude-help-center.md).**
 
 #### Google Cloud Agent Platform
 

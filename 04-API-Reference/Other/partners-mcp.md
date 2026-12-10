@@ -2,7 +2,8 @@
 title: "Connectors and plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/mcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-09T06:24:47Z"
+fetched_at: "2026-12-10T06:26:57Z"
+last_modified: "Thu, 10 Dec 2026 06:22:41 GMT"
 tags: ["api", "connectors", "plugins"]
 ---
 
@@ -61,7 +62,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Top connectors
 
-Show all 1293
+Show all 1295
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -173,7 +174,7 @@ Add Linear in Claude (opens in new tab)
 
 ## Top plugins
 
-[Show all 725](https://www.claude.com/marketplace/plugins)
+[Show all 653](https://www.claude.com/marketplace/plugins)
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -213,7 +214,16 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 ## Trending connectors
 
-Show all 6
+Show all 7
+
+### [Intuit Accountant Suite](https://www.claude.com/marketplace/connectors/intuit-accountant-suite)
+
+Anthropic verifiedTrending
+
+Categorize, reconcile, close and report on QuickBooks client books, built for accounting and bookkeeping firms.
+
+
+Add Intuit Accountant Suite in Claude (opens in new tab)
 
 ### [Subtotal: For Shoppers](https://www.claude.com/marketplace/connectors/my-subtotal)
 
@@ -260,18 +270,18 @@ Share a link or a screenshot of a site you like and get your own live website in
 
 Add Copy Any Design by WeInc in Claude (opens in new tab)
 
-### [Intuit Accountant Suite](https://www.claude.com/marketplace/connectors/intuit-accountant-suite)
+### [Domain for Anything by WeInc](https://www.claude.com/marketplace/connectors/weinc-domain-for-anything)
 
 Anthropic verifiedTrending
 
-Categorize, reconcile, close and report on QuickBooks client books, built for accounting and bookkeeping firms.
+Point a domain you own at anything: your Notion page, Linktree, Shopify store, booking page, Google Doc or a page made in Claude. Secure https, one DNS change, right from chat.
 
 
-Add Intuit Accountant Suite in Claude (opens in new tab)
+Add Domain for Anything by WeInc in Claude (opens in new tab)
 
 ## All connectors
 
-1293 connectors
+1295 connectors
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -300,15 +310,6 @@ Manage your schedule and coordinate meetings effortlessly
 
 Add Google Calendar in Claude (opens in new tab)
 
-### [Canva](https://www.claude.com/marketplace/connectors/canva)
-
-Anthropic verified
-
-Search, create, autofill, and export Canva designs
-
-
-Add Canva in Claude (opens in new tab)
-
 ### [Slack](https://www.claude.com/marketplace/connectors/slack)
 
 Anthropic verified
@@ -317,6 +318,15 @@ Send messages, create canvases, and fetch Slack data
 
 
 Add Slack in Claude (opens in new tab)
+
+### [Canva](https://www.claude.com/marketplace/connectors/canva)
+
+Anthropic verified
+
+Search, create, autofill, and export Canva designs
+
+
+Add Canva in Claude (opens in new tab)
 
 ### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
 
@@ -372,14 +382,14 @@ CRM context for every answer, insight, and action
 
 Add HubSpot in Claude (opens in new tab)
 
-### [Zoho People](https://www.claude.com/marketplace/connectors/zohopeople)
+### [Asana](https://www.claude.com/marketplace/connectors/asana)
 
-Anthropic verifiedTrending
+Anthropic verified
 
-Zoho People MCP Server lets AI assistants access and manage employee and HR data using natural language.
+Connect to Asana to coordinate tasks, projects, and goals
 
 
-Add Zoho People in Claude (opens in new tab)
+Add Asana in Claude (opens in new tab)
 
 ### [Linear](https://www.claude.com/marketplace/connectors/linear)
 
@@ -390,23 +400,14 @@ Manage issues, projects & team workflows in Linear
 
 Add Linear in Claude (opens in new tab)
 
-### [Asana](https://www.claude.com/marketplace/connectors/asana)
+### [Zoho People](https://www.claude.com/marketplace/connectors/zohopeople)
 
-Anthropic verified
+Anthropic verifiedTrending
 
-Connect to Asana to coordinate tasks, projects, and goals
-
-
-Add Asana in Claude (opens in new tab)
-
-### [Supabase](https://www.claude.com/marketplace/connectors/supabase)
-
-Anthropic verified
-
-Manage databases, authentication, and storage
+Zoho People MCP Server lets AI assistants access and manage employee and HR data using natural language.
 
 
-Add Supabase in Claude (opens in new tab)
+Add Zoho People in Claude (opens in new tab)
 
 ### [monday.com](https://www.claude.com/marketplace/connectors/monday)
 
@@ -417,6 +418,24 @@ monday.com project management & CRM for projects, tasks, portfolios, boards, wor
 
 Add monday.com in Claude (opens in new tab)
 
+### [Supabase](https://www.claude.com/marketplace/connectors/supabase)
+
+Anthropic verified
+
+Manage databases, authentication, and storage
+
+
+Add Supabase in Claude (opens in new tab)
+
+### [Box](https://www.claude.com/marketplace/connectors/box)
+
+Anthropic verified
+
+Search, edit and get insights on your Box content
+
+
+Add Box in Claude (opens in new tab)
+
 ### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
 
 Anthropic verified
@@ -425,15 +444,6 @@ Manage your ElevenAgents voice agents in your chat
 
 
 Add ElevenLabs in Claude (opens in new tab)
-
-### [Granola](https://www.claude.com/marketplace/connectors/granola)
-
-Anthropic verified
-
-The AI notepad for meetings, now in Claude. Ask about your notes, transcripts and meeting context.
-
-
-Add Granola in Claude (opens in new tab)
 
 ### [Shopify](https://www.claude.com/marketplace/connectors/shopify)
 
@@ -444,14 +454,14 @@ Build, manage, and analyze your Shopify store
 
 Add Shopify in Claude (opens in new tab)
 
-### [Box](https://www.claude.com/marketplace/connectors/box)
+### [Granola](https://www.claude.com/marketplace/connectors/granola)
 
 Anthropic verified
 
-Search, edit and get insights on your Box content
+The AI notepad for meetings, now in Claude. Ask about your notes, transcripts and meeting context.
 
 
-Add Box in Claude (opens in new tab)
+Add Granola in Claude (opens in new tab)
 
 ### [PubMed](https://www.claude.com/marketplace/connectors/pubmed)
 

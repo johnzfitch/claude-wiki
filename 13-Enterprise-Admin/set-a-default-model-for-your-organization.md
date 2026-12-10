@@ -2,13 +2,13 @@
 title: "Set a default model for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15330088-set-a-default-model-for-your-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-09T06:23:37Z"
+fetched_at: "2026-12-10T06:25:48Z"
 tags: ["claude-code", "enterprise"]
 ---
 
 # Set a default model for your organization
 
-November 6, 2026
+Updated today
 
 
 This guide explains how to choose the Claude model that new conversations start on across your organization. You can set one default for your whole organization, or set different defaults for specific custom roles. You can also make every new conversation start on your default model and effort level, even after users pick a different model.
@@ -53,14 +53,13 @@ The organization default applies to every member. To set it:
 
 2.  Under **Default model**, select an option under the model dropdown list:
 
-    1.  “Use Anthropic’s recommended default”: Anthropic’s recommended model that updates automatically when new models are released.
+    1.  "Use Anthropic’s recommended default": Anthropic’s recommended model that updates automatically when new models are released.
 
-    2.  “Choose a specific model”: a specific model that won’t change when new models are released.
+    2.  "Choose a specific model": a specific model. When a newer version of that model is released, the default may move to it. The Models page shows the date ahead of time, and your organization can opt out of that update.
 
-3.  If you select “Choose a specific model,” choose a model from the list. Only models enabled under **Model access** on the same page can be selected.
+3.  If you select "Choose a specific model," choose a model from the list. Only models enabled under **Model access** on the same page can be selected.
 
-4.  Click “Save changes.”
-
+4.  Click "Save changes."
 
 ------------------------------------------------------------------------
 
@@ -138,7 +137,7 @@ Custom role defaults let you set different starting models for different teams. 
 
 3.  Select the **Models** tab, then under **Default model**, select a model. Roles are set to "Organization default" unless you choose a specific model. Only models the role has access to can be selected.
 
-4.  Click “Save role” to save your changes.
+4.  Click "Save role" to save your changes.
 
 A role’s default model takes precedence over the organization default for members assigned to that role.
 
@@ -146,9 +145,9 @@ If a member belongs to multiple groups whose custom roles set different default 
 
 The role's effort cap for the default model, if any, still applies. A role can't set an effort cap higher than the organization's cap for that model. For details, see **[Limit the maximum effort level for a custom role](manage-model-access-for-your-organization.md#h_e693614582)**.
 
-**Note:** Custom roles only affect members whose role is set to “Custom.” Members with the User, Admin, or Owner roles get the default model from the organization setting, not from custom roles.
+**Note:** Custom roles only affect members whose role is set to "Custom." Members with the User, Admin, or Owner roles get the default model from the organization setting, not from custom roles.
 
-For details on creating roles and assigning them to groups, see **[Manage custom roles on Enterprise plans](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)**.
+For details on creating roles and assigning them to groups, see **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452)**.
 
 ------------------------------------------------------------------------
 

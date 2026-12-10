@@ -2,20 +2,20 @@
 title: "How is my Team plan bill calculated? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9267289-how-is-my-team-plan-bill-calculated"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-09T06:24:02Z"
+fetched_at: "2026-12-10T06:26:51Z"
 tags: ["billing"]
 ---
 
 # How is my Team plan bill calculated?
 
-October 30, 2026
+Updated today
 
 
 Prices shown are for US customers and exclude applicable taxes. Pricing, currency, and tax handling vary by region. Visit **[claude.ai/upgrade](https://claude.ai/upgrade)** to see current pricing for your location.
 
 For current pricing by seat type and billing interval, see **[What is the Team plan?](what-is-the-team-plan.md)**
 
-For information on seat types and what's included, see **[Purchasing and managing seats on Team plans](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats)**.
+For information on seat types and what's included, see **[Purchasing and managing seats on Team plans](purchasing-and-managing-seats.md)**.
 
 ------------------------------------------------------------------------
 
@@ -37,7 +37,7 @@ If usage credits are enabled, your bill may include charges for usage beyond sea
 
 Claude Max, Ultra, and Team plans include monthly credits for the Claude API. On Team plans, credits for all seats are pooled into one monthly balance, capped at \$500. Usage is never charged to your Claude plan.
 
-The pool follows your seat count. It’s calculated from the seats on your plan each time credits are deposited. For example, a team with three Standard seats and two Premium seats receives \$260 a month. Adding another Premium seat would increase the next cycle’s credits to \$360. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
+The pool follows your seat count. It’s calculated from the seats on your plan each time credits are deposited. For example, a team with three Standard seats and two Premium seats receives \$260 a month. Adding another Premium seat would increase the next cycle’s credits to \$360. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 
@@ -59,7 +59,7 @@ On January 1 (the first day of your billing cycle), your Team plan has 10 standa
 
 On January 15th, you decide to upgrade five standard seats to premium seats. Since there are 16 days remaining in January, the prorated cost for the seat upgrades would be: (\$100 × 5 seats × 16 days) ÷ 31 days in January = \$258.06. Your payment method will be charged \$258.06 on January 15th for the seat upgrades in January.
 
-You will be charged for the number of members on your team at the beginning of each billing cycle. If you remove members in the middle of a billing cycle, their seats will become available to assign to other team members.
+You will be charged for the number of seats on your plan at the beginning of each billing cycle. If you remove members in the middle of a billing cycle, their seats will become available to assign to other team members.
 
 Taxes are not included in this example.
 

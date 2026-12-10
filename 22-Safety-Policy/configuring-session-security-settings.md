@@ -2,46 +2,44 @@
 title: "Configuring session security settings | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13163631-configuring-session-security-settings"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-09T06:23:36Z"
+fetched_at: "2026-12-10T06:25:41Z"
 tags: ["safety", "security"]
 ---
 
 # Configuring session security settings
 
-October 15, 2026
+Updated today
 
 
-This feature is available to Admins and Owners of Enterprise plans and Console Admins.
+This feature is available to Owners, Primary Owners, and members with a custom role that has the Identity & Access permission set to "Can manage" on Enterprise plans. It is also available to Console Admins.
 
-Session duration controls allow Enterprise and Console Admins to set a maximum session length for all users in their organization. When enabled, users will need to sign in again after the specified period, even if they've been actively using Claude. This helps protect your organization by limiting how long a compromised session could remain valid.
+Session duration controls allow you to set a maximum session length for all users in your organization. When enabled, users will need to sign in again after the specified period, even if they've been actively using Claude. This helps protect your organization by limiting how long a compromised session could remain valid.
 
 ## Enabling session length settings
 
 ### For Enterprise Admins
 
-1.  Log in to your Enterprise organization as an Admin or above.
+1.  Log in to your Enterprise organization as an Owner, Primary Owner, or member with a custom role that has the Identity & Access permission set to "Can manage."
 
 2.  Navigate to **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**.
 
 3.  Locate the **Session security** section.
 
-4.  Click “Enable” next to **Shortened session length**, then select a duration from the dropdown: 1 day, 7 days, 14 days, or 28 days.
+4.  Click "Enable" next to **Shortened session length**, then select a duration from the dropdown: 1 day, 7 days, 14 days, or 28 days.
 
-5.  Confirm your selection by clicking “Enable.”
-
+5.  Confirm your selection by clicking "Enable."
 
 ### For Console Admins
 
 1.  Log in to your Console account as an Admin.
 
-2.  Navigate to **[Settings \> Organization and access](../04-API-Reference/Other/playground.md)**.
+2.  Navigate to **[Settings \> Organization and access](../04-API-Reference/Other/spending-rate-limits.md)**.
 
 3.  Locate the **Session security** section.
 
-4.  Click “Enable” next to **Shortened session length**, then select a duration from the dropdown: 1 day, 3 days, or 7 days.
+4.  Click "Enable" next to **Shortened session length**, then select a duration from the dropdown: 1 day, 3 days, or 7 days.
 
-5.  Confirm your selection by clicking “Enable.”
-
+5.  Confirm your selection by clicking "Enable."
 
 ### What happens after enabling shortened session length?
 
@@ -58,7 +56,6 @@ You can change the session duration at any time by selecting a new value from th
 - Sessions older than the new duration will expire immediately.
 
 - Sessions scheduled to expire beyond the new duration will have their expiration shortened accordingly.
-
 
 ## Disabling session length settings
 

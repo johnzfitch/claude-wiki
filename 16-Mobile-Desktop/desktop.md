@@ -2,8 +2,8 @@
 title: "Desktop application - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-09T06:22:59Z"
-last_modified: "Wed, 09 Dec 2026 04:46:02 GMT"
+fetched_at: "2026-12-10T06:25:04Z"
+last_modified: "Thu, 10 Dec 2026 05:28:27 GMT"
 tags: ["claude-code", "cli", "desktop", "enterprise"]
 ---
 
@@ -171,13 +171,13 @@ Universal build for Intel and Apple Silicon
 
 ## Download for Windows
 
-For x64 processors
+For x64 processors, and ARM64 on Windows 11
 
 ## Get Claude for Linux (beta)
 
 apt or .deb for Ubuntu and Debian
 
-For Windows ARM64, download the [ARM64 installer](https://claude.ai/claude-code/desktop-download?platform=win-arm64&utm_source=claude_code&utm_medium=docs). On Linux, install with apt; see [Claude Desktop on Linux](desktop-linux.md). After installing, launch Claude, sign in, and click the **Code** tab. For a walkthrough of your first session, see the [Get started guide](desktop-quickstart.md). In the Code tab, each conversation is a **session**: it has its own chat history and project folder, independent of any other session. The sidebar lists your sessions and lets you run several in parallel. Within a session you can:
+To install on Windows 10 with an ARM64 processor, download the [ARM64 installer](https://claude.ai/claude-code/desktop-download?platform=win-arm64&utm_source=claude_code&utm_medium=docs). On Linux, install with apt; see [Claude Desktop on Linux](desktop-linux.md). After installing, launch Claude, sign in, and click the **Code** tab. For a walkthrough of your first session, see the [Get started guide](desktop-quickstart.md). In the Code tab, each conversation is a **session**: it has its own chat history and project folder, independent of any other session. The sidebar lists your sessions and lets you run several in parallel. Within a session you can:
 
 - [Review and comment on diffs](#review-changes-with-diff-view), then [watch the resulting PR through CI](#monitor-pull-request-status)
 - [Preview your running app](#preview-your-app) in the Browser pane while Claude verifies its own changes, and [open external sites](#browse-external-sites) alongside it
@@ -239,7 +239,7 @@ Permission modes control how much autonomy Claude has during a session: whether 
 |----|----|----|
 | **Manual** | `default` | Claude asks before editing files or running commands. You see a diff and can accept or reject each change. |
 | **Accept edits** | `acceptEdits` | Claude auto-accepts file edits and common filesystem commands like `mkdir`, `touch`, and `mv`, but outside a cloud session still asks before running other terminal commands that aren’t read-only. Use this when you trust file changes and want faster iteration. |
-| **Plan** | `plan` | Claude reads files and runs commands to explore, then proposes a plan without editing your source code. Good for complex tasks where you want to review the approach first. |
+| **Plan** | `plan` | Claude reads files and runs commands to explore, then proposes a plan before starting the work. Good for complex tasks where you want to review the approach first. |
 | **Auto** | `auto` | Claude runs without routine prompts; before actions such as shell commands and network requests run, a background classifier checks that they align with your request. Appears when [auto mode is available](#auto-mode-availability); there is no separate Settings toggle for it. |
 | **Bypass permissions** | `bypassPermissions` | Claude runs without permission prompts, except for the [actions no mode auto-approves](../02-Claude-Code-CLI/permission-modes.md#actions-no-mode-auto-approves), safety classifiers when Claude [acts on external sites](#browse-external-sites), or desktop actions such as deleting a session, though not [archiving one](#work-across-sessions). Equivalent to `--dangerously-skip-permissions` in the CLI. On Pro, Max, and Ultra plans, enable “Allow bypass permissions mode” in **Settings \> Code** or **Settings \> Claude Code**. On Team and Enterprise plans there is no Settings toggle, and organization policy controls it instead. Only use this in sandboxed containers or VMs. |
 
@@ -264,9 +264,9 @@ If the Browser pane isn’t open after Claude starts a server in a local session
 - Interact with your running app directly in the Browser pane
 - Watch Claude verify its own changes: it takes screenshots, inspects the DOM, clicks elements, fills forms, and fixes issues it finds
 - Start or stop servers, or stop them all at once, from the **Dev servers** menu in the Browser pane’s header
-- Choose whether the Browser keeps cookies after you quit the app with **Keep cookies** in the Browser pane’s **⋮** menu, so you don’t have to sign in again during development
+- Choose whether the Browser keeps cookies after you quit Desktop with **Keep cookies** in the Browser pane’s **⋯** menu. In an SSH session, you lose them whichever option you choose.
 
-In an SSH session, you lose the pane’s cookies when you quit Desktop. You can’t change that with **Keep cookies**. Claude creates the initial server configuration based on your project. If your app uses a custom dev command, edit `.claude/launch.json` to match your setup. See [Configure preview servers](#configure-preview-servers) for the full reference. To clear the Browser’s saved data, select **Clear browsing data** in the Browser pane’s **⋮** menu. To turn the Browser off entirely, turn off **Browser tools** in **Settings \> Code** or **Settings \> Claude Code**.
+Claude creates the initial server configuration based on your project. If your app uses a custom dev command, edit `.claude/launch.json` to match your setup. See [Configure preview servers](#configure-preview-servers) for the full reference. To clear the Browser’s saved data, select **Clear browsing data** in the Browser pane’s **⋯** menu. To turn **Browser tools** on or off, go to **Settings \> Code**.
 
 #### [](#preview-html-files-in-ssh-and-wsl-sessions)Preview HTML files in SSH and WSL sessions
 
@@ -300,7 +300,7 @@ After the restart, [open any HTML file](#preview-html-files-in-ssh-and-wsl-sessi
 
 ### [](#browse-external-sites)Browse external sites
 
-The Browser pane is a tabbed browser, so you can open documentation, issue trackers, or any other site next to your running app. To open the Browser, press **Cmd+Shift+B** on macOS or **Ctrl+Shift+B** on Windows, or [select **Browser**](#arrange-your-workspace). You can sign in to sites in the pane, including popup sign-in flows such as Google OAuth. The first time you click an external link in the chat, a dialog asks whether links open in the Browser pane or in your default browser. To change your choice later, use **Open links in built-in browser** in the Browser pane’s **⋮** menu. If it isn’t there, open **More settings** in that menu. **Cmd**-click on macOS or **Ctrl**-click on Windows opens a link in your default browser directly. Claude can read and interact with external pages using the same tools it uses to [verify your app](#preview-your-app), with two additional safety checks:
+The Browser pane is a tabbed browser, so you can open documentation, issue trackers, or any other site next to your running app. To open the Browser, press **Cmd+Shift+B** on macOS or **Ctrl+Shift+B** on Windows, or [select **Browser**](#arrange-your-workspace). You can sign in to sites in the pane, including popup sign-in flows such as Google OAuth. The first time you click an external link in the chat, a dialog asks whether links open in the Browser pane or in your default browser. To change your choice later, use **Open links in built-in browser** in the Browser pane’s **⋯** menu. If it isn’t there, open **More settings** in that menu. **Cmd**-click on macOS or **Ctrl**-click on Windows opens a link in your default browser directly. Claude can read and interact with external pages using the same tools it uses to [verify your app](#preview-your-app), with two additional safety checks:
 
 - When [auto mode is available](#auto-mode-availability) for the session, its safety classifiers review Claude’s write actions on external pages, such as typing, in every permission mode. A flagged action is blocked, or prompts you after [repeated blocks](../02-Claude-Code-CLI/permission-modes.md#when-auto-mode-falls-back).
 - In permission modes other than Auto and Bypass permissions, a domain allowlist check also applies before Claude navigates to a new site.
@@ -321,7 +321,7 @@ The Browser pane uses a clean browser profile, separate from your personal brows
 
 #### [](#restrict-external-browsing-for-your-organization)Restrict external browsing for your organization
 
-The Browser follows the same [site allowlist and blocklist controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls.md) as the Claude in Chrome extension. If your organization already configured those lists for the extension, the Browser respects them automatically. Administrators can also turn off Claude’s tools on external pages with the [`browserExternalPageTools` managed setting](#managed-settings). With tools disabled, users can still visit external sites; Claude’s tools can’t read or act on them. To turn off external browsing entirely, set the [`disableBrowserExternalNavigation` managed setting](#managed-settings) to `true`. This blocks all external navigation in the Browser, including sites on your organization’s allowlist. Localhost dev servers and file previews keep working, but [HTML previews in SSH and WSL sessions](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) don’t run scripts. Use `browserExternalPageTools` to let users keep browsing external sites without Claude’s tools, and `disableBrowserExternalNavigation` to block external sites for both users and Claude.
+The Browser follows the same [site allowlist and blocklist controls](https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls) as the Claude in Chrome extension. If your organization already configured those lists for the extension, the Browser respects them automatically. Administrators can also turn off Claude’s tools on external pages with the [`browserExternalPageTools` managed setting](#managed-settings). With tools disabled, users can still visit external sites; Claude’s tools can’t read or act on them. To turn off external browsing entirely, set the [`disableBrowserExternalNavigation` managed setting](#managed-settings) to `true`. This blocks all external navigation in the Browser, including sites on your organization’s allowlist. Localhost dev servers and file previews keep working, but [HTML previews in SSH and WSL sessions](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) don’t run scripts. Use `browserExternalPageTools` to let users keep browsing external sites without Claude’s tools, and `disableBrowserExternalNavigation` to block external sites for both users and Claude.
 
 #### [](#external-browsing-settings-also-apply-to-cowork-and-chat)External browsing settings also apply to Cowork and chat
 
@@ -330,7 +330,7 @@ If you set `browserExternalPageTools` or `disableBrowserExternalNavigation`, you
 - **`browserExternalPageTools` set to `"disabled"`**: Claude’s tools can’t open, read, or act on pages in the built-in browser, including localhost pages. Users can still browse in it themselves.
 - **`disableBrowserExternalNavigation` set to `true`**: the built-in browser is off for users and Claude, including for localhost pages
 
-The [Claude in Chrome extension](../03-IDE-Integrations/chrome.md) stays on when you set either key. To restrict the extension, use the [Claude in Chrome admin controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls.md).
+The [Claude in Chrome extension](../03-IDE-Integrations/chrome.md) stays on when you set either key. To restrict the extension, use the [Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls).
 
 ### [](#review-changes-with-diff-view)Review changes with diff view
 
@@ -352,7 +352,7 @@ In any session, you can also ask Claude in the prompt box to fix what the review
 
 ### [](#monitor-pull-request-status)Monitor pull request status
 
-To have Claude fix failing checks, or to have GitHub merge the pull request, turn on **Auto-fix** or **Merge when ready**. After you open a pull request, it appears in the **Changes** card of the [session details panel](#see-session-details) with the status of its CI checks. Open the **⋮** menu beside its title:
+To have Claude fix failing checks, or to have GitHub merge the pull request, turn on **Auto-fix** or **Merge when ready**. After you open a pull request, it appears in the **Changes** card of the [session details panel](#see-session-details) with the status of its CI checks. Open the **⋯** menu beside its title:
 
 - **Auto-fix**: in a local session, Claude also addresses new review comments that someone other than you leaves. The comment’s author has to be the repository’s owner, an organization member, a collaborator, or a GitHub App.
 - **Merge when ready**: turns on GitHub’s auto-merge for the PR. In a local session, Desktop requests a squash merge unless the base branch uses a merge queue.
@@ -369,9 +369,9 @@ PR monitoring requires the [GitHub CLI (`gh`)](https://cli.github.com/) to be in
 The Code tab is built around panes you can arrange in any layout: chat, diff, browser, terminal, file, plan, tasks, and subagent, along with the [iOS Simulator](desktop-ios-simulator.md) on macOS. Drag a pane by its tab or the handle at its top to reposition it, or drag a pane edge to resize it. Press **Cmd+\\** on macOS or **Ctrl+\\** on Windows to close the focused pane. To open another pane, hover over the icons at the top of the session to see each button’s name, such as **Terminal** or **Show side panel**. Then follow the steps for the buttons you have:
 
 - **Show side panel** or **Hide side panel**: show the panel if it’s hidden, then pick a pane from the panel’s list or **+** menu.
-- **Terminal**, **Changes** for the diff view, **Browser**, and **Files**: click the pane’s button. If the pane has no button, select it from the **⋮** menu beside the buttons.
+- **Terminal**, **Changes** for the diff view, **Browser**, and **Files**: click the pane’s button. If the pane has no button, select it from **View options** in the **⋯** menu after the session title.
 
-To open **Background tasks** or **Plan**, select it from the side panel or the **⋮** menu once the session has something to show in it. To work across screens, pop a pane such as the diff or terminal out into its own window, and dock it back when you’re done. Claude keeps working in the main window.
+To open **Background tasks** or **Plan** once the session has something to show in it, select it from the side panel or from **View options**. To work across screens, pop a pane such as the diff or terminal out into its own window, and dock it back when you’re done. Claude keeps working in the main window.
 
 The pane layout, terminal, file editor, and view modes in this section require Claude Desktop v1.2581.0 or later. Open **Claude \> Check for Updates…** on macOS or **Help \> Check for Updates…** on Windows to update.
 
@@ -381,7 +381,7 @@ The session details panel is a set of cards beside the chat that show where the 
 
 #### [](#hide-or-show-the-session-details-panel)Hide or show the session details panel
 
-To hide or show the panel, click **Hide session rail** or **Show session rail** in the session’s title bar, or in the bar’s **⋮** menu. If you see neither name, click **Activity panel** in the title bar. If you still don’t see the panel, [check which Code tab layout you have](#check-which-layout-you-have). If the panel disappears when a mod’s [backdrop](../08-Plugins-Skills/plugins-mods-interface.md#put-a-backdrop-behind-the-conversation) shows, click **Show session rail** or **Activity panel** to bring it back.
+To hide or show the panel, click **Hide session rail** or **Show session rail** in the session’s title bar, or under **View options** in the bar’s **⋯** menu. If the title bar shows an **Activity panel** button instead, click it. If you still don’t see the panel, [check which Code tab layout you have](#check-which-layout-you-have). If the panel disappears when a mod’s [backdrop](../08-Plugins-Skills/plugins-mods-interface.md#put-a-backdrop-behind-the-conversation) shows, click **Show session rail** or **Activity panel** to bring it back.
 
 ### [](#minimize-a-pane)Minimize a pane
 
@@ -405,7 +405,7 @@ To open a file Claude mentions, click its path in the chat. To edit a file yours
 
 #### [](#save-edits-in-the-file-pane)Save edits in the file pane
 
-By default, your edits in the file pane save on their own, so the pane shows no **Save** button. To save your edits yourself, uncheck **Auto save** in the pane’s **⋮** menu. With **Auto save** off, click **Save** after you change a file to write your edits, or **Cancel** to revert them. If the pane warns that the file changed on disk, choose in the warning whether to save your edits over that version or discard them.
+By default, your edits in the file pane save on their own, so the pane shows no **Save** button. To save your edits yourself, uncheck **Auto save** in the pane’s **⋯** menu. With **Auto save** off, click **Save** after you change a file to write your edits, or **Cancel** to revert them. If the pane warns that the file changed on disk, choose in the warning whether to save your edits over that version or discard them.
 
 ### [](#open-files-in-other-apps)Open files in other apps
 
@@ -418,7 +418,7 @@ Right-click any file path in the chat, diff viewer, or file pane to open a conte
 
 ### [](#switch-view-modes)Switch view modes
 
-View modes control how much detail appears in the chat transcript. To switch view modes, open the session menu from the caret beside the session title and select **Transcript view**, or press **Ctrl+O** on macOS or Windows to cycle through them. The Thinking mode appears in the menu only after Claude has produced thinking in the session you’re viewing.
+View modes control how much detail appears in the chat transcript. To switch view modes, open the **⋯** menu after the session title, select **Transcript view**, and pick a mode. If the menu shows **View options** instead, select it and pick a mode under **Transcript view**. To cycle through the modes, press **Ctrl+O** on macOS or Windows. The Thinking mode appears in the menu only after Claude has produced thinking in the session you’re viewing.
 
 | Mode | What it shows |
 |----|----|
@@ -481,7 +481,7 @@ Computer use in the Code tab is available on macOS and Windows for Pro, Max, and
 
 Check that computer use is [on in Settings](#enable-computer-use) before you ask Claude to control your screen. On macOS, you also need to grant Accessibility and Screen Recording permissions. On macOS 15 or later, computer use can also run in the background: Claude works in the apps you’ve approved while you keep working.
 
-Unlike the [sandboxed Bash tool](../02-Claude-Code-CLI/sandboxing.md), computer use runs on your actual desktop with access to whatever you approve. Claude checks each action and flags potential prompt injection from on-screen content, but the trust boundary is different. See the [computer use safety guide](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork-claude-help-center.md) for best practices.
+Unlike the [sandboxed Bash tool](../02-Claude-Code-CLI/sandboxing.md), computer use runs on your actual desktop with access to whatever you approve. Claude checks each action and flags potential prompt injection from on-screen content, but the trust boundary is different. See the [computer use safety guide](https://support.claude.com/en/articles/14128542) for best practices.
 
 ### [](#when-computer-use-applies)When computer use applies
 
@@ -607,13 +607,13 @@ You can lose work in a session’s worktree when the session is archived, so sav
 - **If you need files that Git ignores, such as `.env`**: copy them to a folder outside the worktree before the session is archived. They don’t count as changes, so Desktop can delete the worktree
 - **If Desktop asks about uncommitted changes**: select **Archive anyway** to discard them, or cancel and commit them
 - **If the only changes are untracked files**: commit the ones you want to keep before a pull request that Claude opened in the session merges, because Desktop can then delete them without asking
-- **In any other case with uncommitted changes**: the worktree stays on disk with its changes. For a local session, Desktop removes both about 30 days after the session is archived or you last open it, whichever is later. To keep the changes, open the session from the [**Archived** tab](#organize-and-find-sessions) and select **Unarchive**
+- **In any other case with uncommitted changes**: the worktree stays on disk with its changes. For a local session, Desktop removes both about 30 days after the session is archived or you last open it, whichever is later. To keep the changes, open the session from your [archived sessions](#organize-and-find-sessions) and select **Unarchive**
 
 ### [](#organize-and-find-sessions)Organize and find sessions
 
 You group, sort, and find sessions from an icon in the sidebar’s session list:
 
-- **Current layout**: hover over a heading in the session list to show the **Group and sort** icon, then click it. To find archived sessions, select **View all**, the menu’s last row, then open the **Archived** tab.
+- **Current layout**: hover over a heading in the session list to show the **Group and sort** icon, then click it. To find archived sessions, select **View all**, the menu’s last row, then open the **Archived** tab. If you don’t see an **Archived** tab, open the **Active** menu and select **Archived**.
 - **[Earlier layout](#check-which-layout-you-have)**: the **Filter** icon shows without hovering. Click it to arrange the list with **Group by** or **Sort by**. To show archived sessions, select **Status**, then **Archived**.
 
 To rename a session, open it and click the session title in the title bar.
@@ -665,7 +665,7 @@ A task in an [SSH session](#ssh-sessions) can also [keep going while Desktop is 
 
 ### [](#continue-in-another-surface)Continue in another surface
 
-To continue a session somewhere else, open the session menu from the caret beside the session title or from the session’s row in the sidebar:
+To continue a session somewhere else, open the **⋯** menu after the session title or on the session’s row in the sidebar:
 
 - Select **Continue in cloud** to start a [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md) with your conversation carried over as a summary. Before you confirm, the dialog states whether your files move too and whether this session is archived once the cloud one is ready. You can’t move a session that runs over [SSH](#ssh-sessions) or in [WSL](desktop-wsl.md) this way.
 - Select **Open in**, then an installed editor or your file manager, to open the session’s folder in that app
@@ -717,7 +717,7 @@ These cases are covered on other pages:
 - **Connectors is grayed out in a WSL session**: see [If the terminal or connectors are unavailable](desktop-wsl.md#check-for-the-terminal-and-connectors)
 - **Cloud sessions**: see [How connectors reach Claude Code](../06-MCP-Tools/General/mcp.md#how-connectors-reach-claude-code)
 
-Once connected, Claude can read your calendar, send messages, create issues, and interact with your tools directly. You can ask Claude what connectors are configured in your session. To manage or disconnect connectors, click **Customize** or **Plugins** in the sidebar and open the **Connectors** tab. If you don’t see a **Connectors** tab, find your connectors in the **Your plugins** section. For integrations not in the connector directory, add MCP servers manually via [settings files](../06-MCP-Tools/General/mcp.md#installing-mcp-servers). You can also [create custom connectors](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp).
+Once connected, Claude can read your calendar, send messages, create issues, and interact with your tools directly. You can ask Claude what connectors are configured in your session. To manage or disconnect connectors, click **Customize** or **Plugins** in the sidebar and open the **Connectors** tab. If you don’t see a **Connectors** tab, find your connectors in the **Your plugins** section. For integrations not in the connector directory, add MCP servers manually via [settings files](../06-MCP-Tools/General/mcp.md#installing-mcp-servers). You can also [create custom connectors](../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md).
 
 ### [](#use-skills)Use skills
 
@@ -758,7 +758,7 @@ You can define multiple configurations to run different servers from the same pr
 
 #### [](#auto-verify-changes)Auto-verify changes
 
-When `autoVerify` is enabled, Claude automatically verifies code changes after editing files. It takes screenshots, checks for errors, and confirms changes work before completing its response. Auto-verify is on by default. Disable it per-project by adding `"autoVerify": false` to `.claude/launch.json`, or turn off **Auto-verify changes** in the Browser pane’s **⋮** menu. If it isn’t there, open **More settings** in that menu.
+When `autoVerify` is enabled, Claude automatically verifies code changes after editing files. It takes screenshots, checks for errors, and confirms changes work before completing its response. Auto-verify is on by default. Disable it per-project by adding `"autoVerify": false` to `.claude/launch.json`, or turn off **Auto-verify changes** in the Browser pane’s **⋯** menu. If it isn’t there, open **More settings** in that menu.
 
 ```python
 {
@@ -2270,7 +2270,7 @@ Managed settings override project and user settings and apply to Claude Code ses
 | `sshHostCommands` | give users [SSH connections whose host comes from a command](#distribute-commands-to-your-team), alongside their own. Desktop reads it from the managed settings file or MDM policy on the computer, and ignores it in [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md). Requires Claude Desktop v3.6556.0 or later on macOS or Linux, or v4.16336.0 or later on Windows, signed in with a Claude account. On Windows, Desktop also has to [connect through the OpenSSH client](#use-your-ssh-configuration). |
 | `sshHostAllowlist` | restrict [SSH sessions](#restrict-which-ssh-hosts-users-can-connect-to) to hosts whose resolved hostname matches one of these patterns. Read from managed settings only. With server-managed settings, [set the same list in both places](#which-ssh-host-allowlists-apply). |
 | `disableDesktopLocalSessions` | set to `true` to turn off [Code sessions that run on the device](#local-sessions-on-managed-devices), leaving SSH sessions to other hosts and cloud sessions available. Use the JSON boolean `true`. Read from managed settings only. Requires Claude Desktop v1.37937.0 or later. With server-managed settings, [set it in both places](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer). |
-| `disableSshSavedPasswords` | set to the JSON boolean `true` to stop Desktop from offering to remember SSH passwords and from using or showing the ones it saved earlier. Turning it on doesn’t delete them. Read from managed settings only. Requires Claude Desktop v1.49585.0 or later. With server-managed settings, [set it in both places](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer). |
+| `disableSshSavedPasswords` | set to the JSON boolean `true` to stop Desktop from offering to remember SSH passwords and from using saved ones when it connects. Turning it on doesn’t delete them. Read from managed settings only. Requires Claude Desktop v1.49585.0 or later. With server-managed settings, [set it in both places](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer). |
 | `desktopMcpServersListScope` | choose where your managed `allowedMcpServers` and `deniedMcpServers` lists apply to the [MCP servers that users add to the desktop app](../06-MCP-Tools/General/managed-mcp.md#local-servers-in-claude-desktop). Requires Claude Desktop v6.28899.2 or later. |
 | `managedMcpServers` | push MCP server configurations to all users. Available in third-party (3P) Desktop deployments only. In each entry, set a transport of `"http"`, `"sse"`, or `"stdio"`, connection details, and optionally a `toolPolicy` map to restrict which of that server’s tools users can invoke. Deliver it through the managed settings file, MDM, or a Claude apps gateway policy’s [`desktop` block](../13-Enterprise-Admin/claude-apps-gateway-config.md#claude-desktop-overlay), since 3P deployments don’t receive admin-console settings. To deliver it through the gateway, you need Claude Code v2.1.232 or later on the gateway server. This is the desktop app’s own key; Claude Code reads a [same-named managed setting](../06-MCP-Tools/General/managed-mcp.md#provide-servers-through-managed-settings) of its own, with a different entry shape. |
 
@@ -2438,11 +2438,16 @@ sso.claude.com
 *.claudemcpcontent.com
 ```
 
-With either list, also allow `hcaptcha.com` and `*.hcaptcha.com` for the [hCaptcha](https://www.hcaptcha.com) check at sign-in. If you block the hCaptcha hosts, sign-in can fail with a “couldn’t verify your browser” message. [Artifacts](../02-Claude-Code-CLI/artifacts.md) can also load fonts and JavaScript libraries from [third-party hosts](../13-Enterprise-Admin/network-config.md#third-party-hosts-for-artifact-fonts-and-libraries). If your organization has [IP allowlisting](../13-Enterprise-Admin/restrict-access-to-claude-with-ip-allowlisting.md) enabled for Claude, route `bridge.claudeusercontent.com` through the same proxy egress as `claude.ai` and `api.anthropic.com`. If you can’t route it that way, add the egress address your proxy uses for that host to your organization’s IP allowlist, but only when that address is dedicated to your organization: a shared proxy egress range also admits the proxy vendor’s other customers. Anthropic checks connections to that host against your organization’s IP allowlist using the address they arrive from. If your proxy sends traffic for it out through an address that isn’t on that allowlist, Claude in Chrome and other features that connect through the bridge stop working while the rest of the app keeps working.
+With either list, also allow these third-party hosts for browser checks:
+
+- **`hcaptcha.com` and `*.hcaptcha.com`**: the [hCaptcha](https://www.hcaptcha.com) check at sign-in. If you block these hosts, sign-in can fail with a “couldn’t verify your browser” message.
+- **`challenges.cloudflare.com`**: the Cloudflare checks that claude.ai can show before a page loads, including the sign-in page. If you block this host, the check doesn’t finish.
+
+[Artifacts](../02-Claude-Code-CLI/artifacts.md) can also load fonts and JavaScript libraries from [third-party hosts](../13-Enterprise-Admin/network-config.md#third-party-hosts-for-artifact-fonts-and-libraries). If your organization has [IP allowlisting](../13-Enterprise-Admin/restrict-access-to-claude-with-ip-allowlisting.md) enabled for Claude, route `bridge.claudeusercontent.com` through the same proxy egress as `claude.ai` and `api.anthropic.com`. If you can’t route it that way, add the egress address your proxy uses for that host to your organization’s IP allowlist, but only when that address is dedicated to your organization: a shared proxy egress range also admits the proxy vendor’s other customers. Anthropic checks connections to that host against your organization’s IP allowlist using the address they arrive from. If your proxy sends traffic for it out through an address that isn’t on that allowlist, Claude in Chrome and other features that connect through the bridge stop working while the rest of the app keeps working.
 
 ### [](#authentication-and-sso)Authentication and SSO
 
-Team and Enterprise organizations can require SSO for all users. See [authentication](../02-Claude-Code-CLI/authentication.md) for plan-level details and [Setting up SSO](../21-Account-Support/setting-up-single-sign-on-sso.md) for SAML configuration; OIDC setup is covered in the [Claude Enterprise Administrator Guide](https://claude.com/resources/tutorials/claude-enterprise-administrator-guide).
+Team and Enterprise organizations can require SSO for all users. See [authentication](../02-Claude-Code-CLI/authentication.md) for plan-level details and [Setting up SSO](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso) for SAML configuration; OIDC setup is covered in the [Claude Enterprise Administrator Guide](https://claude.com/resources/tutorials/claude-enterprise-administrator-guide).
 
 ### [](#data-handling)Data handling
 
@@ -2455,7 +2460,7 @@ Desktop can be distributed through enterprise deployment tools:
 - **macOS**: distribute via MDM such as Jamf or Kandji using the `.dmg` installer
 - **Windows**: deploy via the MSIX package. See [Deploy Claude Desktop for Windows](deploy-claude-desktop-for-windows.md) for enterprise deployment options including silent installation
 
-For the domains to allowlist in your firewall, see [network access requirements](#network-access-requirements) above. For proxy settings, custom certificate authorities, and LLM gateways, see [network configuration](../13-Enterprise-Admin/network-config.md). For the full enterprise configuration reference, see the [enterprise configuration guide](https://support.claude.com/en/articles/12622667-enterprise-configuration).
+For the domains to allowlist in your firewall, see [network access requirements](#network-access-requirements) above. For proxy settings, custom certificate authorities, and LLM gateways, see [network configuration](../13-Enterprise-Admin/network-config.md). For the full enterprise configuration reference, see the [enterprise configuration guide](../13-Enterprise-Admin/enterprise-configuration.md).
 
 #### [](#run-the-code-tab-on-windows-virtual-desktops-vdi)Run the Code tab on Windows virtual desktops (VDI)
 
@@ -2524,7 +2529,7 @@ For SSH sessions, see [Skills, hooks, and settings from your computer](#skills-h
 
 The Desktop app loads MCP servers from `claude_desktop_config.json` into local Code tab sessions, alongside servers from `~/.claude.json` and `.mcp.json`. The servers from `claude_desktop_config.json` also load in a [WSL session](desktop-wsl.md), unless the session [lacks connectors](desktop-wsl.md#check-for-the-terminal-and-connectors). In a WSL session, those servers run on Windows. In an SSH session, most of them start on the remote machine: see [MCP servers from `claude_desktop_config.json`](#mcp-servers-from-the-desktop-config-file).
 
-The standalone CLI does not read `claude_desktop_config.json`. On macOS and WSL, run `claude mcp add-from-claude-desktop` to copy those servers into `~/.claude.json`. See [Import MCP servers from Claude Desktop](../06-MCP-Tools/General/mcp.md#import-mcp-servers-from-claude-desktop) for the import flow and scope options.
+The standalone CLI doesn’t load MCP servers from `claude_desktop_config.json`. On macOS and WSL, run `claude mcp add-from-claude-desktop` to copy those servers into `~/.claude.json`. See [Import MCP servers from Claude Desktop](../06-MCP-Tools/General/mcp.md#import-mcp-servers-from-claude-desktop) for the import flow and scope options.
 
 ### [](#feature-comparison)Feature comparison
 

@@ -2,8 +2,8 @@
 title: "How Claude Code works - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/how-claude-code-works"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-09T06:22:49Z"
-last_modified: "Wed, 09 Dec 2026 04:46:06 GMT"
+fetched_at: "2026-12-10T06:24:58Z"
+last_modified: "Thu, 10 Dec 2026 05:23:26 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -109,7 +109,7 @@ Claude Code runs in three environments, each with different tradeoffs for where 
 
 ### [](#interfaces)Interfaces
 
-You can access Claude Code through the terminal, the [desktop app](../16-Mobile-Desktop/desktop.md), [IDE extensions](../03-IDE-Integrations/vs-code.md), [claude.ai/code](https://claude.ai/code), [Remote Control](remote-control.md), and [CI/CD pipelines](github-actions.md). See [Use Claude Code everywhere](../01-Getting-Started/overview.md#use-claude-code-everywhere) for the list.
+You can access Claude Code through the terminal, the [desktop app](../16-Mobile-Desktop/desktop.md), [IDE extensions](../03-IDE-Integrations/vs-code.md), [claude.ai/code](https://claude.ai/code), [Remote Control](remote-control.md), and [CI/CD pipelines](github-actions.md). See [Use Claude Code everywhere](code-home.md#use-claude-code-everywhere) for the list.
 
 ## [](#work-with-sessions)Work with sessions
 
@@ -162,7 +162,7 @@ Choose a permission mode to set what Claude can do without asking you. Press `Sh
 
 - **Auto**: a classifier reviews most actions in the background and blocks the risky ones instead of asking you. With Claude Code v2.1.283 or later, it’s the [built-in starting permission mode](permission-modes.md#which-mode-a-session-starts-in) for interactive terminal and VS Code sessions. On earlier versions, it’s the built-in starting permission mode only on Pro, Max, Ultra, and Team plans.
 - **Manual**: Claude asks before file edits and shell commands
-- **Accept edits**: Claude edits files and runs common filesystem commands like `mkdir` and `mv` without asking, and outside a cloud session still asks for other commands that aren’t read-only
+- **Accept edits**: Claude edits files and runs common filesystem commands like `mkdir` without asking, and outside a cloud session still asks for other commands that aren’t read-only
 - **Plan**: Claude explores and proposes a plan before starting the work
 
 You can also allow specific commands in `.claude/settings.json` so Claude doesn’t ask each time. This is useful for trusted commands like `npm test` or `git status`. Settings can be scoped from organization-wide policies down to personal preferences. See [Permissions](permissions.md) for details.

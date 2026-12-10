@@ -2,8 +2,8 @@
 title: "Create custom subagents - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sub-agents"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-09T06:23:13Z"
-last_modified: "Wed, 09 Dec 2026 04:53:11 GMT"
+fetched_at: "2026-12-10T06:25:29Z"
+last_modified: "Thu, 10 Dec 2026 05:22:06 GMT"
 tags: ["agents", "claude-code", "subagents"]
 ---
 
@@ -120,13 +120,11 @@ A fast agent optimized for searching and analyzing codebases.
 
 A [user or project subagent](#choose-the-subagent-scope) named `Explore` overrides the built-in and keeps its own `model` field, so define one with `model: haiku` to run exploration on a lower-cost model. To force one model onto every subagent, Explore included, see [Run every subagent on one model](#run-every-subagent-on-one-model).Claude delegates to Explore when it needs to search or understand a codebase without making changes. This keeps exploration results out of your main conversation context.When invoking Explore, Claude specifies a thoroughness level: **quick** for targeted lookups, **medium** for balanced exploration, or **very thorough** for comprehensive analysis.
 
-A research agent used during [plan mode](../02-Claude-Code-CLI/permission-modes.md#analyze-before-you-edit-with-plan-mode) to gather context before presenting a plan.
+A planning agent Claude can use during [plan mode](../02-Claude-Code-CLI/permission-modes.md#analyze-before-you-edit-with-plan-mode) to design an implementation.
 
 - **Model**: inherits from the [parent conversation](#which-model-a-nested-subagent-runs-on), unless you set `CLAUDE_CODE_SUBAGENT_MODEL` and [force it onto every subagent](#run-every-subagent-on-one-model)
 - **Tools**: includes Bash and MCP tools; excludes Edit, Write, and NotebookEdit
-- **Purpose**: codebase research for planning
-
-When you’re in plan mode and Claude needs to understand your codebase, it delegates research to the Plan subagent so that exploration output stays in a separate context window while the main conversation remains read-only.
+- **Purpose**: designing implementation plans
 
 A capable agent for complex, multi-step tasks that require both exploration and action.
 
@@ -612,7 +610,7 @@ Set `permissionMode` to choose the permission mode a subagent runs in. Use the m
 | `auto` | [Auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode): a background classifier reviews commands and protected-directory writes |
 | `dontAsk` | Auto-denies calls that would prompt, though a [mod](../08-Plugins-Skills/plugins-mods-overview.md) you installed can still approve [some of those calls](../02-Claude-Code-CLI/permissions.md#precedence-among-rules-hooks-and-mods). Explicitly allowed tools still work. `AskUserQuestion`, MCP tools marked [`requiresUserInteraction`](../06-MCP-Tools/General/mcp.md#require-approval-for-a-specific-tool), [reads from network paths](../02-Claude-Code-CLI/permissions.md#network-paths), and connector tools [your organization set to `ask`](../06-MCP-Tools/General/mcp.md#organization-controls-on-connector-tools) in sessions where that setting reaches Claude Code are denied even if you’ve allowed them |
 | `bypassPermissions` | [Skip permission prompts](../02-Claude-Code-CLI/permission-modes.md#skip-all-checks-with-bypasspermissions-mode). A subagent runs in this mode only when the main conversation does |
-| `plan` | Plan mode (read-only exploration) |
+| `plan` | [Plan mode](../02-Claude-Code-CLI/permission-modes.md#analyze-before-you-edit-with-plan-mode) |
 
 #### [](#preload-skills-into-subagents)Preload skills into subagents
 
@@ -702,7 +700,10 @@ Claude Code [passes hook input as JSON](../07-Hooks/hooks.md#pretooluse-input) v
 # ./scripts/validate-readonly-query.sh
 
 INPUT=$(cat)
-COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command // empty')
+
+# Exit 2 if jq can't read the input.
+# A missing command becomes an empty string, so the script doesn't block the call.
+COMMAND=$(echo "$INPUT" | jq -er '.tool_input.command // ""') || { echo "Blocked: can't read hook input" >&2; exit 2; }
 
 # Block SQL write operations (case-insensitive)
 if echo "$COMMAND" | grep -iE '\b(INSERT|UPDATE|DELETE|DROP|CREATE|ALTER|TRUNCATE)\b' > /dev/null; then
@@ -908,7 +909,7 @@ For a skill with `context: fork`, Claude Code follows the rules in [Run skills i
 2.  Run `claude` again from your shell, or open a new VS Code conversation.
 3.  Ask Claude to wait when you need a result first, for example “run the reviewer subagent and wait for its report”.
 
-To keep working while Claude waits, press **Ctrl+B** in the terminal or click [**Run in background**](../03-IDE-Integrations/vs-code.md#move-a-running-command-or-subagent-to-the-background) in VS Code. If you set the [`CLAUDE_CODE_DISABLE_BACKGROUND_TASKS`](../02-Claude-Code-CLI/env-vars.md) environment variable to `1` instead of turning fork mode off, Claude waits for subagents to finish before it continues. Background commands are off too, and **Ctrl+B** doesn’t move anything to the background.
+To keep working while Claude waits, press **Ctrl+B** in the terminal or click [**Run in background**](../02-Claude-Code-CLI/vs-code-guide.md#move-a-running-command-or-subagent-to-the-background) in VS Code. If you set the [`CLAUDE_CODE_DISABLE_BACKGROUND_TASKS`](../02-Claude-Code-CLI/env-vars.md) environment variable to `1` instead of turning fork mode off, Claude waits for subagents to finish before it continues. Background commands are off too, and **Ctrl+B** doesn’t move anything to the background.
 
 #### [](#tools-permissions-and-results-of-background-subagents)Tools, permissions, and results of background subagents
 
@@ -932,7 +933,7 @@ If you start a session with [agent teams](agent-teams.md#enable-agent-teams) ena
 A subagent whose run ends on an API error, such as a usage limit or a repeated server error, reports that failure back to Claude. What Claude receives depends on where the subagent ran:
 
 - **Foreground**: if a rate limit, overload, or server error cuts off a subagent that already produced text output, the Agent tool returns that partial output with a note that the subagent was cut off and didn’t finish its task. A subagent that produced nothing, or whose only output was tool calls, fails with [`Agent terminated early due to an API error`](../02-Claude-Code-CLI/errors.md#agent-terminated-early-due-to-an-api-error), followed by the error detail.
-- **Background**: the subagent is marked failed, and the message Claude receives when it ends names the API error and includes the subagent’s last output.
+- **Background**: the subagent is marked failed, and when it ends, Claude receives a message that names the API error and includes the subagent’s last output.
 
 If a subagent’s report opens with the following line, the subagent finished on a fallback model:
 
@@ -1331,7 +1332,9 @@ Claude Code [passes hook input as JSON](../07-Hooks/hooks.md#pretooluse-input) v
 INPUT=$(cat)
 
 # Extract the command field from tool_input using jq
-COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command // empty')
+# Exit 2 if jq can't read the input.
+# A missing command becomes an empty string, so the script doesn't block the call.
+COMMAND=$(echo "$INPUT" | jq -er '.tool_input.command // ""') || { echo "Blocked: can't read hook input" >&2; exit 2; }
 
 if [ -z "$COMMAND" ]; then
   exit 0

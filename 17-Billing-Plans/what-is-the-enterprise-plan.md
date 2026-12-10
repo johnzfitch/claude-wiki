@@ -2,13 +2,13 @@
 title: "What is the Enterprise plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-09T06:23:55Z"
+fetched_at: "2026-12-10T06:26:23Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
 # What is the Enterprise plan?
 
-September 1, 2026
+Updated today
 
 
 The **[Enterprise plan](../18-Industry-UseCases/enterprise.md)** is designed for organizations that need advanced security, compliance controls, and scalable AI across their teams. It includes everything in the **[Team plan](what-is-the-team-plan.md)**, plus additional security and compliance features. Enterprise plan pricing works differently than Team plans: the seat fee covers access only, and all usage is billed separately at API rates.
@@ -57,7 +57,7 @@ Enterprise includes everything in the Team plan, plus the following:
 
 - **HIPAA-readiness**
 
-  - Eligible organizations can enable a HIPAA-ready configuration and accept a BAA from organization settings. Learn more about **[HIPAA-ready Enterprise plans](hipaa-ready-enterprise-plans.md).**
+  - Eligible organizations can enable a HIPAA-ready configuration and accept a BAA from organization settings. Learn more about **[HIPAA-ready Enterprise plans](hipaa-ready-enterprise-plans.md)**.
 
 ------------------------------------------------------------------------
 
@@ -79,7 +79,7 @@ If your organization is on a seat-based plan with Standard and Premium seats, us
 
 ### How does usage apply across the team?
 
-On usage-based Enterprise plans, there's no token allowance to divide up. Instead, every team member's usage is metered and billed to the organization at API rates. One person's heavy usage doesn't reduce what's available to anyone else, because nothing is allocated in the first place. If you need cost predictability, admins can set spend limits at the organization or user level.
+On usage-based Enterprise plans, there's no token allowance to divide up. Instead, every team member's usage is metered and billed to the organization at API rates. On sales-assisted plans, one person's heavy usage doesn't reduce what's available to anyone else, because nothing is allocated in the first place. On self-serve plans, everyone's usage draws from the same credit balance, so one person's heavy usage depletes credits faster for everyone. When the balance hits zero, usage stops for the whole organization. If you need cost predictability, admins can set spend limits at the organization or user level.
 
 ------------------------------------------------------------------------
 
@@ -149,6 +149,6 @@ For details on how seat management works on your current plan, see **[Purchase a
 
 Some Enterprise organizations are on older seat-based plans that use **Standard** and **Premium** seats with per-seat usage limits, rather than the usage-based model described above. If you see "Standard" and "Premium" seats when you navigate to **[Organization settings \> Members](https://claude.ai/admin-settings/members)**, this section applies to you.
 
-Seat-based Enterprise plans haven't changed; your seat types, usage limits, and usage credit options will remain as they are until you migrate to the current usage-based billing model. For details on how usage credits work on your plan, see **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**.
+Seat-based Enterprise plans haven't changed; your seat types, usage limits, and usage credit options will remain as they are until you migrate to the current usage-based billing model. For details on how usage credits work on your plan, see **[Manage usage credits for Team and seat-based Enterprise plans](12005970.md)**.
 
 If you're interested in migrating to the current usage-based model, reach out to your Anthropic Contact or **[our Sales team](https://claude.com/contact-sales)**.

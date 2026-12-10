@@ -2,9 +2,11 @@
 title: "Create a Message - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/messages/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-02T06:25:19Z"
+fetched_at: "2026-12-10T06:25:34Z"
 tags: ["api"]
 ---
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -19,6 +21,8 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 API version 2026-10-21
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -240,7 +244,15 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
 
 
 
@@ -249,6 +261,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -302,7 +318,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -318,7 +334,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -362,7 +378,7 @@ max_tokens: number
 
 The maximum number of tokens to generate before stopping.
 
-Note that our models may stop *before* reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate.
+Note that our models may stop *before* reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`.
 
 Set to `0` to populate the [prompt cache](../Guides/build-with-claude-prompt-caching.md#pre-warming-the-cache) without generating a response.
 
@@ -591,23 +607,13 @@ Best combination of speed and intelligence
 
 
 
-"claude-mythos-preview"⁠Deprecated
-
-
-
-New class of intelligence, strongest in coding and cybersecurity
-
-Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-
-
 "claude-opus-4-5"⁠Deprecated
 
 
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 
 
@@ -617,7 +623,7 @@ Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. V
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 string
 
@@ -1733,13 +1739,25 @@ Allows configuring enabled status and defer_loading for all tools from an MCP se
 
 
 
+BetaWaitTool20261101 object{ type: "wait_20261101", name, cache_control, max_wait_seconds }
+
+
+
+The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call.
+
+The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to.
+
+
+
 output_format: optional [BetaJSONOutputFormat](platform-claude-com-http-beta-messages.md#beta_json_output_format) { type: "json_schema", schema } or null⁠Deprecated
 
 
 
-Deprecated: Use `output_config.format` instead. See [structured outputs](../Guides/build-with-claude-structured-outputs.md)
+A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](../Guides/build-with-claude-structured-outputs.md)
 
-A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+Use `output_config.format` instead. This parameter will be removed in a future release.
 
 type: "json_schema"
 
@@ -2332,23 +2350,13 @@ Best combination of speed and intelligence
 
 
 
-"claude-mythos-preview"⁠Deprecated
-
-
-
-New class of intelligence, strongest in coding and cybersecurity
-
-Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-
-
 "claude-opus-4-5"⁠Deprecated
 
 
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 
 
@@ -2358,7 +2366,7 @@ Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. V
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 string
 
@@ -2594,151 +2602,347 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 On a streaming call, the errors listed below apply when the API rejects the request before the stream starts. Once the stream has started, the response status is already 200, so a later error comes through the stream, with no status of its own. To identify it, use `error.details.error_code` if the error has one, and `error.type` if not.
 
-error code [available_tools_limit_exceeded](https://platform.claude.com/docs/en/api/http/messages#available_tools_limit_exceeded)HTTP status 400
+
+
+HTTP status 400error_code: "available_tools_limit_exceeded"
+
+
 
 The tools available after a message exceed a limit on their number or their size.
 
-error code [claude_code_key_creator_not_member](https://platform.claude.com/docs/en/api/http/$shared#claude_code_key_creator_not_member)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_key_creator_not_member"
+
+
 
 The API key belongs to the Claude Code workspace, and the user who created it is no longer a member of the organization or of that workspace.
 
-error code [claude_code_version_too_old](https://platform.claude.com/docs/en/api/http/$shared#claude_code_version_too_old)HTTP status 400
+
+
+HTTP status 400error_code: "claude_code_version_too_old"
+
+
 
 The request comes from a Claude Code version older than the minimum that the requested model or the organization requires. Update Claude Code, then retry.
 
-error code [cmek_key_disabled](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_disabled)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_disabled"
+
+
 
 The workspace's customer-managed encryption key is disabled or revoked. Re-enable the key, then retry.
 
-error code [cmek_key_network_blocked](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_network_blocked)HTTP status 400
+
+
+HTTP status 400error_code: "cmek_key_network_blocked"
+
+
 
 The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
 
-error code [compaction_block_ambiguous](https://platform.claude.com/docs/en/api/http/messages#compaction_block_ambiguous)HTTP status 400
+
+
+HTTP status 400error_code: "compaction_block_ambiguous"
+
+
 
 `messages` holds more than one `compaction` block with content. Send only the block the conversation returned last.
 
-error code [compaction_block_misplaced](https://platform.claude.com/docs/en/api/http/messages#compaction_block_misplaced)HTTP status 400
+
+
+HTTP status 400error_code: "compaction_block_misplaced"
+
+
 
 The `compaction` block is not the first block of the conversation, or is in a `system` message.
 
-error code [compaction_content_mismatch](https://platform.claude.com/docs/en/api/http/messages#compaction_content_mismatch)HTTP status 400
+
+
+HTTP status 400error_code: "compaction_content_mismatch"
+
+
 
 The `compaction` block's `content` differs from the text its `signature` recorded.
 
-error code [compaction_incomplete_turn](https://platform.claude.com/docs/en/api/http/messages#compaction_incomplete_turn)HTTP status 400
+
+
+HTTP status 400error_code: "compaction_incomplete_turn"
+
+
 
 The compaction request ends on an `assistant` turn that is not finished.
 
-error code [compaction_nothing_to_summarize](https://platform.claude.com/docs/en/api/http/messages#compaction_nothing_to_summarize)HTTP status 400
+
+
+HTTP status 400error_code: "compaction_nothing_to_summarize"
+
+
 
 `messages` holds no `user` or `assistant` content to summarize or adopt.
 
-error code [compaction_signature_invalid](https://platform.claude.com/docs/en/api/http/messages#compaction_signature_invalid)HTTP status 400
+
+
+HTTP status 400error_code: "compaction_signature_invalid"
+
+
 
 The `compaction` block's `signature` does not verify.
 
-error code [compaction_too_many_tool_references](https://platform.claude.com/docs/en/api/http/messages#compaction_too_many_tool_references)HTTP status 400
+
+
+HTTP status 400error_code: "compaction_too_many_tool_references"
+
+
 
 The conversation references more distinct tools than a `compaction` block can record.
 
-error code [compaction_tool_changes_mismatch](https://platform.claude.com/docs/en/api/http/messages#compaction_tool_changes_mismatch)HTTP status 400
+
+
+HTTP status 400error_code: "compaction_tool_changes_mismatch"
+
+
 
 The `compaction` block's `tool_changes` differs from what was returned with the block.
 
-error code [image_dimensions_too_large](https://platform.claude.com/docs/en/api/http/messages#image_dimensions_too_large)HTTP status 400
+
+
+HTTP status 400error_code: "image_dimensions_too_large"
+
+
 
 The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
 
-error code [organization_on_hold](https://platform.claude.com/docs/en/api/http/$shared#organization_on_hold)HTTP status 400
+
+
+HTTP status 400error_code: "inference_geo_required"
+
+
+
+The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
+
+
+
+HTTP status 400error_code: "media_download_failed"
+
+
+
+One or more images or documents in the request could not be downloaded from their URLs, and trying again is not expected to help. Fix the URL of each block in `paths`, send its content another way, or remove it, then retry.
+
+
+
+HTTP status 400error_code: "media_processing_failed"
+
+
+
+The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
+
+
+HTTP status 400error_code: "organization_on_hold"
+
+
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
 
-error code [request_body_encoding_invalid](https://platform.claude.com/docs/en/api/http/$shared#request_body_encoding_invalid)HTTP status 400
+
+
+HTTP status 400error_code: "organization_url_fetch_disabled"
+
+
+
+Anthropic has turned off URL image and document sources, the `web_fetch` tool and `mcp_servers` for the organization, so the request cannot use them.
+
+
+
+HTTP status 400error_code: "request_body_encoding_invalid"
+
+
 
 The request body is not valid for its `Content-Encoding`.
 
-error code [request_body_encoding_unsupported](https://platform.claude.com/docs/en/api/http/$shared#request_body_encoding_unsupported)HTTP status 400
+
+
+HTTP status 400error_code: "request_body_encoding_unsupported"
+
+
 
 The request's `Content-Encoding` is not supported.
 
-error code [thread_already_continued](https://platform.claude.com/docs/en/api/http/messages#thread_already_continued)HTTP status 400
+
+
+HTTP status 400error_code: "request_json_values_limit_exceeded"
+
+
+
+The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
+
+
+
+HTTP status 400error_code: "thread_already_continued"
+
+
 
 The response that `previous_message_id` names has already been continued, and each response can be continued only once. Continue from the Thread's most recent response `id`.
 
-error code [thread_continue_in_flight](https://platform.claude.com/docs/en/api/http/messages#thread_continue_in_flight)HTTP status 400
+
+
+HTTP status 400error_code: "thread_continue_in_flight"
+
+
 
 Another request is still continuing from the same `previous_message_id`. Wait for it to complete and continue from its response `id`, or replay the full conversation with `thread: {"type": "create"}`.
 
-error code [thread_fingerprint_mismatch](https://platform.claude.com/docs/en/api/http/messages#thread_fingerprint_mismatch)HTTP status 400
+
+
+HTTP status 400error_code: "thread_fingerprint_mismatch"
+
+
 
 A field that must stay the same across a Thread's turns differs from the value stored with the Thread; the message names each such field. Send the stored values, or replay the full conversation with `thread: {"type": "create"}` to change them.
 
-error code [thread_unsupported_request](https://platform.claude.com/docs/en/api/http/messages#thread_unsupported_request)HTTP status 400
+
+
+HTTP status 400error_code: "thread_unsupported_request"
+
+
 
 The request combines `thread` with a request field or an organization setting that Threads do not support; `unsupported`, when present, names it. Send the full conversation without `thread`, or change that field.
 
-error code [tool_name_conflict](https://platform.claude.com/docs/en/api/http/messages#tool_name_conflict)HTTP status 400
+
+
+HTTP status 400error_code: "tool_name_conflict"
+
+
 
 A tool made available in `messages` takes a name that an available tool of another kind, or of another MCP server, already holds.
 
-error code [tool_reference_unresolved](https://platform.claude.com/docs/en/api/http/messages#tool_reference_unresolved)HTTP status 400
+
+
+HTTP status 400error_code: "tool_reference_unresolved"
+
+
 
 A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
 
-error code [user_profile_required](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_required)HTTP status 400
+
+
+HTTP status 400error_code: "user_profile_required"
+
+
 
 The request sets `billing_policy.bill_to` to `"user_profile"` but names no user profile. Name the profile to bill in the `anthropic-user-profile-id` header.
 
-error code [linked_organization_billing_unavailable](https://platform.claude.com/docs/en/api/http/$shared#linked_organization_billing_unavailable)HTTP status 402
+
+
+HTTP status 402error_code: "linked_organization_billing_unavailable"
+
+
 
 Anthropic cannot currently bill the organization linked to the request's user profile, for a reason that lies with that organization's own account. The response does not say what the reason is.
 
-error code [linked_organization_spend_limit_reached](https://platform.claude.com/docs/en/api/http/$shared#linked_organization_spend_limit_reached)HTTP status 402
+
+
+HTTP status 402error_code: "linked_organization_spend_limit_reached"
+
+
 
 The organization linked to the request's user profile has reached a spend limit that it set, or lacks credit for the request. The response does not say which applies.
 
-error code [user_profile_billing_not_authorized](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_billing_not_authorized)HTTP status 403
+
+
+HTTP status 403error_code: "linked_billing_required"
+
+
+
+The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+
+
+
+HTTP status 403error_code: "user_profile_billing_not_authorized"
+
+
 
 The customer that the request's user profile represents has not authorized the caller to bill them, or the authorization that the request's credential uses has ended. The response does not say which applies.
 
-error code [user_profile_not_billable](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_billable)HTTP status 403
+
+
+HTTP status 403error_code: "user_profile_not_billable"
+
+
 
 The request's user profile cannot be billed. The response gives no more specific error code and does not say what the reason is.
 
-error code [thread_not_found](https://platform.claude.com/docs/en/api/http/messages#thread_not_found)HTTP status 404
+
+
+HTTP status 404error_code: "thread_not_found"
+
+
 
 No usable Thread state was found for `previous_message_id`. Replay the full conversation with `thread: {"type": "create"}` to start a new Thread.
 
-error code [skill_read_blocked_undecryptable](https://platform.claude.com/docs/en/api/http/skills#skill_read_blocked_undecryptable)HTTP status 409
+
+
+HTTP status 409error_code: "skill_read_blocked_undecryptable"
+
+
 
 A custom skill the request names is stored under an encryption key state the workspace cannot currently decrypt.
 
-error code [request_body_too_large_after_decoding](https://platform.claude.com/docs/en/api/http/$shared#request_body_too_large_after_decoding)HTTP status 413
+
+
+HTTP status 413error_code: "request_body_too_large_after_decoding"
+
+
 
 The compressed request body exceeds the request size limit once decoded.
 
-error code [contract_spend_limit_reached](https://platform.claude.com/docs/en/api/http/$shared#contract_spend_limit_reached)HTTP status 429
+
+
+HTTP status 429error_code: "contract_spend_limit_reached"
+
+
 
 The organization has reached the spend limit of its contract.
 
-error code [enforced_spend_limit_reached](https://platform.claude.com/docs/en/api/http/$shared#enforced_spend_limit_reached)HTTP status 429
+
+
+HTTP status 429error_code: "enforced_spend_limit_reached"
+
+
 
 The organization has crossed the monthly API usage threshold of its API tier.
 
-error code [ramp_limit_exceeded](https://platform.claude.com/docs/en/api/http/$shared#ramp_limit_exceeded)HTTP status 429
+
+
+HTTP status 429error_code: "ramp_limit_exceeded"
+
+
 
 The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
 
-error code [cmek_key_unreachable](https://platform.claude.com/docs/en/api/http/$shared#cmek_key_unreachable)HTTP status 503
+
+
+HTTP status 503error_code: "cmek_key_unreachable"
+
+
 
 The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
 
-error code [storage_not_ready](https://platform.claude.com/docs/en/api/http/$shared#storage_not_ready)HTTP status 503
+
 
-This workspace isn't ready yet: it's still being connected to its storage. Try again in a few minutes.
+HTTP status 503error_code: "storage_not_ready"
 
-error code [compaction_unavailable](https://platform.claude.com/docs/en/api/http/messages#compaction_unavailable)HTTP status 529
+
+
+This workspace's storage isn't ready. Try again in a minute. If it still isn't ready after 10 minutes, check its status under Storage destinations in the Claude Console, then contact your Anthropic account team.
+
+
+
+HTTP status 529error_code: "compaction_unavailable"
+
+
 
 The compaction could not be completed for a transient server reason. Retry the request.
 
@@ -2778,8 +2982,14 @@ curl https://api.anthropic.com/v1/messages \
               "input_schema": {
                 "type": "object",
                 "properties": {
-                  "location": "bar",
-                  "unit": "bar"
+                  "location": {
+                    "description": "The city and state, e.g. San Francisco, CA",
+                    "type": "string"
+                  },
+                  "unit": {
+                    "description": "Unit for the output - one of (celsius, fahrenheit)",
+                    "type": "string"
+                  }
                 },
                 "required": [
                   "location"
@@ -2885,7 +3095,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

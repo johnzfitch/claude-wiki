@@ -2,8 +2,8 @@
 title: "Manage Claude Code plugins for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/org"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-09T06:23:05Z"
-last_modified: "Wed, 09 Dec 2026 04:46:04 GMT"
+fetched_at: "2026-12-10T06:25:13Z"
+last_modified: "Thu, 10 Dec 2026 05:23:25 GMT"
 tags: ["claude-code", "containers", "plugins"]
 ---
 
@@ -59,7 +59,7 @@ These cases are covered on other pages:
 - **Installing plugins for yourself**: start at [Install plugins](discover-plugins.md)
 - **Controlling which plugins members can use in claude.ai and Cowork**: see [Manage plugins for your organization](https://claude.com/docs/plugins/admin) on claude.com
 - **Rolling one plugin out to claude.ai, Cowork, and Claude Code together**: see [Choose a rollout route](https://claude.com/docs/plugins/org-rollout#choose-a-rollout-route) on claude.com
-- **The plugins page in claude.ai’s admin settings**: you turn plugins on for members’ claude.ai accounts at [**Organization settings \> Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory), or the **Plugins** page in the newer layout. Those plugins reach Claude Code as [synced plugins](plugins-loading.md#synced-plugins)
+- **The plugins page in claude.ai’s admin settings**: you turn plugins on for members’ claude.ai accounts on the [plugins page in **Organization settings**](https://claude.ai/admin-settings/skills?tab=inventory). Those plugins reach Claude Code as [synced plugins](plugins-loading.md#synced-plugins)
 
 The sections follow the order most rollouts take: [require plugins](#pre-install-and-require-plugins) for everyone or per repository, [seed containers and CI](#seed-containers-and-ci), [restrict](#restrict-what-users-can-install) what users can add on their own, [set update policy](#set-update-policy), then [audit](#audit-and-review) what’s installed. To review every policy key in one place, see the [control matrix](#control-matrix).
 
@@ -211,7 +211,7 @@ The table lists each plugin policy key, what it enforces, and what it can’t do
 | [`allowManagedPermissionRulesOnly`](../02-Claude-Code-CLI/settings-reference.md#allowmanagedpermissionrulesonly) | Ignores the `allowed-tools` field in a plugin’s skills and commands, apart from [exempt sources](#exempt-plugins-from-managed-only-rules) | Doesn’t stop a plugin from loading |
 | `strictPluginOnlyCustomization` | Blocks skills, agents, hooks, and MCP servers from user and project sources. It also stops [skills-directory plugins](#keep-skills-directory-plugins-loading) loading. Set `true` to cover all four types, or an array of `skills`, `agents`, `hooks`, and `mcp` values such as `["skills", "hooks"]` to cover some | Doesn’t restrict which plugins users install, or reject the CLI flags that sideload plugins, agents, and MCP servers. Pair it with `strictKnownMarketplaces` and `disableSideloadFlags` |
 | `pluginSuggestionMarketplaces` | Marketplaces whose plugins may appear as install suggestions in the terminal. See [Recommend plugins](#recommend-plugins) | Doesn’t affect the built-in tips |
-| `pluginTrustMessage` | Appends your text to the [trust warning](plugins-security.md#trust-warning-before-you-install) in the `/plugin` details pane. Users who [install from a git address](discover-plugins.md#install-from-a-git-address) see your text after the install | Doesn’t change the warning’s text |
+| `pluginTrustMessage` | Appends your text to the [trust warning](plugins-security.md#trust-warning-before-you-install) in the `/plugin` details pane. On v2.1.339 or later, users who [type `/plugin install`](discover-plugins.md#install-a-plugin) with `name@marketplace` or a [git address](discover-plugins.md#install-from-a-git-address) see your text after the install | Doesn’t change the warning’s text |
 | `allowedChannelPlugins` | Replaces the default list of plugins allowed to push channel messages. Requires `channelsEnabled: true` | See [Restrict which channel plugins can run](../02-Claude-Code-CLI/channels.md#restrict-which-channel-plugins-can-run) |
 | [`CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL=1`](../02-Claude-Code-CLI/env-vars.md) | Stops interactive terminal sessions from auto-registering the official marketplace | Doesn’t remove a marketplace already registered. The allowlist and blocklist gate the same auto-registration without it. A machine that started once with it set doesn’t resume auto-registration after you unset it |
 | [`allowManagedModsOnly`](plugins-mods-admin.md#stop-user-installed-mods-from-loading) | Stops every installed [mod](plugins-mods-overview.md) that doesn’t [count as your organization’s](plugins-mods-admin.md#install-your-organizations-mods) from running its hooks | Doesn’t stop a plugin that contains a mod from installing. For that, use the marketplace keys in this table |
@@ -410,7 +410,7 @@ These requests from security reviews have no dedicated key in the current settin
 - **Restricting entries inside an allowed marketplace**: the allowlist matches marketplace sources. To block one plugin from an allowed marketplace, set it to `false` in managed `enabledPlugins`.
 - **Hiding `/plugin`**: no key disables the command. The nearest equivalent combines an allowlist naming only your marketplace, managed `enabledPlugins` entries for the plugins you supply, and `disableSideloadFlags`.
 - **Gating `--plugin-dir` through the allowlist**: the allowlist doesn’t cover `--plugin-dir`. `disableSideloadFlags` does.
-- **Enforcing the claude.ai plugin toggles through these keys**: you can’t set the keys on this page from [**Organization settings \> Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory), or the **Plugins** page in the newer layout. What members and your organization turn on in claude.ai reaches the CLI as [synced plugins](plugins-loading.md#synced-plugins), which have their own controls.
+- **Enforcing the claude.ai plugin toggles through these keys**: you can’t set these keys from the [plugins page in **Organization settings**](https://claude.ai/admin-settings/skills?tab=inventory). What members and your organization turn on in claude.ai reaches the CLI as [synced plugins](plugins-loading.md#synced-plugins), which have their own controls.
 
 ## [](#troubleshoot-policy)Troubleshoot policy
 

@@ -2,11 +2,13 @@
 title: "OneLogin SSO/SCIM email mismatch | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917861-onelogin-sso-scim-email-mismatch"
 category: "21-Account-Support"
-fetched_at: "2026-12-09T06:23:38Z"
+fetched_at: "2026-12-10T06:26:29Z"
 tags: ["account"]
 ---
 
 # OneLogin SSO/SCIM email mismatch
+
+Updated today
 
 
 Claude uses email as the primary identifier to match SSO logins to provisioned seats. In OneLogin, SCIM provisioning and SAML SSO are configured in separate tabs of the app and can reference different user profile fields, causing a mismatch that blocks access.
@@ -117,7 +119,7 @@ After correcting the attribute mapping and completing the full sync:
 
 3.  Confirm people aren't creating free accounts.
 
-4.  If Claude Code was affected, have the person re-run `claude auth login --enterprise` and confirm the email matches their provisioned seat.
+4.  If Claude Code was affected, have the person re-run `claude auth login --sso` (or, for a Console organization, `claude auth login --console --sso`) and confirm the email matches their provisioned seat.
 
 ------------------------------------------------------------------------
 

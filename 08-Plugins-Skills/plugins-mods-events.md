@@ -2,8 +2,8 @@
 title: "React to events with a mod - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/events"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-08T06:25:16Z"
-last_modified: "Tue, 08 Dec 2026 04:46:16 GMT"
+fetched_at: "2026-12-10T06:25:20Z"
+last_modified: "Thu, 10 Dec 2026 05:21:59 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -178,7 +178,7 @@ Hooks in [managed settings](../13-Enterprise-Admin/server-managed-settings.md) r
 
 #### [](#hold-a-tool-call-until-the-user-decides)Hold a tool call until the user decides
 
-A hook can pause a tool call and ask the user what to do before it goes ahead. A `tool.call` hook can `await` before it calls `next` or returns, and the tool call stays pending until then. To put the question to the user, call `$.ui.ask`. It shows your question above a numbered list of your options, in the dialog Claude uses to ask you something, and resolves to the label the user picks. After your options, the dialog adds a row for typing a different answer and a **Chat about this** row. The `RISKY` pattern in this example matches `rm -r`, `rm -rf`, `git reset --hard`, and `git push` with `--force`, and it misses other spellings such as `git push -f`. This module asks before it runs a Bash command that matches the pattern:
+To ask the user a question before a tool runs, call the `$.ui.ask` method in a `tool.call` hook and wait for the answer. The `RISKY` pattern in this example matches `rm -r`, `rm -rf`, `git reset --hard`, and `git push` with `--force`, and it misses other spellings such as `git push -f`. This module asks before it runs a Bash command that matches the pattern:
 
 ```python
 const RISKY = /\brm\s+-rf?\b|\bgit\s+reset\s+--hard\b|\bgit\s+push\b.*--force/
@@ -209,7 +209,7 @@ When Claude tries a command such as `rm -rf build`, the question appears with th
 - **The user picks Run it**: the hook calls `next(e)`, and the usual permission check still runs after it
 - **The user picks Refuse**: the command doesn’t run, and Claude reads the `deny` text
 - **The user types an answer**: `$.ui.ask` resolves to the typed text. The hook compares it with `Run it`, so any other text refuses the command.
-- **Nobody answers**: `$.ui.ask` rejects when the user dismisses the question or picks **Chat about this**, and in a `claude -p` run, so the `catch` block leaves the answer at `Refuse`
+- **Nobody answers**: `$.ui.ask` rejects in a `claude -p` run or when the user dismisses the question, so the `catch` block leaves the answer at `Refuse`
 
 Keep the wait inside `$.ui.ask`, because that time doesn’t count against the hook’s [time limit](plugins-mods-reference.md#limits). Time spent awaiting a promise of your own does count. Claude Code skips a hook that times out, so the held command would run. To refuse it instead, chain [a `.catch` handler](#handle-a-hook-that-fails) onto the registration that `on` returns. That handler is separate from the `catch` block inside the hook.
 

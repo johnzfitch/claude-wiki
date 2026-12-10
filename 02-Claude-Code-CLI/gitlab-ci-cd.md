@@ -2,8 +2,8 @@
 title: "Claude Code GitLab CI/CD - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/gitlab-ci-cd"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:23:09Z"
-last_modified: "Sun, 29 Nov 2026 01:28:06 GMT"
+fetched_at: "2026-12-10T06:24:57Z"
+last_modified: "Thu, 10 Dec 2026 06:23:35 GMT"
 tags: ["bedrock", "claude-code", "git"]
 ---
 
@@ -123,7 +123,7 @@ claude:
     - echo "$AI_FLOW_INPUT for $AI_FLOW_CONTEXT on $AI_FLOW_EVENT"
     - >
       claude
-      -p "${AI_FLOW_INPUT:-'Review this MR and implement the requested changes'}"
+      -p "Task: ${AI_FLOW_INPUT:-'Review this MR and implement the requested changes'}"
       --permission-mode acceptEdits
       --allowedTools "Bash Read Edit Write mcp__gitlab"
       --debug
@@ -287,7 +287,7 @@ claude-bedrock:
     - /bin/gitlab-mcp-server || true
     - >
       claude
-      -p "${AI_FLOW_INPUT:-'Implement the requested changes and open an MR'}"
+      -p "Task: ${AI_FLOW_INPUT:-'Implement the requested changes and open an MR'}"
       --permission-mode acceptEdits
       --allowedTools "Bash Read Edit Write mcp__gitlab"
       --debug
@@ -358,7 +358,7 @@ claude-vertex:
     - >
       CLOUD_ML_REGION="${CLOUD_ML_REGION:-us-east5}"
       claude
-      -p "${AI_FLOW_INPUT:-'Review and update code as requested'}"
+      -p "Task: ${AI_FLOW_INPUT:-'Review and update code as requested'}"
       --permission-mode acceptEdits
       --allowedTools "Bash Read Edit Write mcp__gitlab"
       --debug

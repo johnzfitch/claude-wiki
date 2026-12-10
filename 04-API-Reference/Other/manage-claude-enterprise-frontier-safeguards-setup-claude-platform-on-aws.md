@@ -2,7 +2,7 @@
 title: "Set up Enterprise Frontier Safeguards on Claude Platform on AWS - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-02T06:25:28Z"
+fetched_at: "2026-12-10T06:25:26Z"
 tags: ["api", "enterprise"]
 ---
 
@@ -42,13 +42,21 @@ First, decide which [workspaces](manage-claude-workspaces.md) use Enterprise Fro
 
 If your organization has a Legacy Zero Data Retention (ZDR) arrangement, use a new workspace for EFS, and select the **Enterprise Frontier Safeguards** card as you create it. In the Claude Console, you can’t select that card for an existing workspace on **Legacy ZDR**.
 
+
+
+EFS is not a [HIPAA-eligible service](manage-claude-api-and-data-retention.md#hipaa-readiness) and is not covered under your Business Associate Agreement (BAA). Do not send protected health information (PHI) to a workspace that uses EFS.
+
+For workloads with PHI, use a separate organization with HIPAA readiness turned on.
+
+HIPAA readiness needs a BAA with Anthropic, and EFS is not currently available to a company that has one. Ask your Anthropic account team before you turn on HIPAA readiness.
+
 Then, check which steps you can undo and what else each step changes. Only a [customer-managed key](manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md) is optional.
 
 | Step | Can you undo it? | What else it changes |
 |:---|:---|:---|
-| Get access for an organization | Not by yourself. You can’t turn off [Access Transparency](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#check-access-transparency) once it’s on. To remove your organization’s access, contact your Anthropic account team. | Turns on the [Compliance API](manage-claude-compliance-api.md) for your organization (see [Accept the terms](manage-claude-enterprise-frontier-safeguards-setup-console.md#get-access)). On Claude Platform, [Access Transparency](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#check-access-transparency) also turns on once you configure your workspace. Getting access doesn’t turn EFS on for any workspace. |
-| [Attach a customer-managed key](manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md#attach-a-customer-managed-key) | No. It’s permanent. | Turns off some features. See [what changes with a key](manage-claude-cmek-coverage-claude-platform.md#turned-off-or-changed). |
-| Use [customer-owned storage](manage-claude-enterprise-frontier-safeguards-external-storage.md) | Partly. You can [change or stop using your bucket](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#change-or-stop-using-your-bucket), but stopping takes the workspace off EFS. | Needs Anthropic [Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review) off, so people at your organization must review [Safety Cases](manage-claude-enterprise-frontier-safeguards-flagged-cases.md#where-cases-arrive). Plan to use the bucket with [one Anthropic organization only](manage-claude-enterprise-frontier-safeguards-external-storage.md#before-you-begin). |
+| Get access for an organization | Not by yourself. Getting access can turn on [Access Transparency](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#check-access-transparency), which you can’t turn off. To remove your organization’s access, contact your Anthropic account team. | Turns on the [Compliance API](manage-claude-compliance-api.md) for your organization. Getting access doesn’t turn EFS on for any workspace. |
+| [Attach a customer-managed key](manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md#attach-a-customer-managed-key) | No. It’s permanent. | Turns on Access Transparency and turns off some features. See [what changes with a key](manage-claude-cmek-coverage-claude-platform.md#turned-off-or-changed). |
+| Use [customer-owned storage](manage-claude-enterprise-frontier-safeguards-external-storage.md) | Partly. You can [change or stop using your bucket](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#change-or-stop-using-your-bucket), but stopping takes the workspace off EFS. | Turns on Access Transparency. Needs Anthropic [Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review) off, so people at your organization must review [Safety Cases](manage-claude-enterprise-frontier-safeguards-flagged-cases.md#where-cases-arrive). Plan to use the bucket with [one Anthropic organization only](manage-claude-enterprise-frontier-safeguards-external-storage.md#before-you-begin). |
 
 Finally, answer these questions:
 
@@ -87,12 +95,14 @@ If your organization has a Legacy Zero Data Retention (ZDR) arrangement, follow 
 1.  [Add your bucket](#add-cloud-resources), check that it passes **Test setup**, and then come back to this list.
 2.  Read [Turn on EFS for a workspace](#turn-on-efs-for-a-workspace).
 3.  Create the workspace on the [Workspaces](settings-users.md) page. As you create it, select the **Enterprise Frontier Safeguards** card and your bucket under both storage settings. If you can’t select the card or your bucket, or the Claude Console doesn’t finish creating the workspace, contact your Anthropic account team.
-4.  To use your own key, [create and register it](#add-cloud-resources), and attach it on the workspace’s [Data retention](playground.md) page.
+4.  To use your own key, [create and register it](#add-cloud-resources), and attach it on the workspace’s [Data retention](platform-claude-com-spending-rate-limits.md) page.
 5.  Go to [Check your setup](#check-your-setup).
 
 Otherwise, before you start, create the workspace on the [Workspaces](settings-users.md) page, and don’t select the **Enterprise Frontier Safeguards** card. That card needs your bucket, which you add after you create the workspace. Don’t send requests to the workspace until you [turn on EFS for it](#turn-on-efs-for-a-workspace).
 
 ## What getting access changes
+
+If your company has a Business Associate Agreement (BAA) with Anthropic, EFS is not currently available for your organization.
 
 
 
@@ -106,12 +116,13 @@ Accepting the terms changes more than the workspaces you plan to use. Read these
 
 ### You can’t turn off Access Transparency once it’s on
 
-[Access Transparency](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#check-access-transparency) records Anthropic personnel access to [the data that it covers](manage-claude-access-transparency.md#what-access-transparency-covers). When it turns on depends on where you use Claude:
+[Access Transparency](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#check-access-transparency) records Anthropic personnel access to [the data that it covers](manage-claude-access-transparency.md#what-access-transparency-covers). When it turns on, and for which workspaces, depends on where you use Claude:
 
-- On Claude Platform or Claude Models on Google Cloud (Anthropic managed), it turns on the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review. If a workspace already has a key, a bucket, or Anthropic Human Review off, Access Transparency turns on when you get access.
-- On Claude Platform on AWS, it turns on when you get access.
+- **Claude Platform or Claude Models on Google Cloud (Anthropic managed):** It turns on for your whole organization the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review.
+- **Claude Platform on AWS:** It turns on for one workspace at a time, when you turn on EFS for the workspace or attach a customer-managed key to it.
+- **All three, when you get access to EFS:** It turns on for your whole organization if a workspace already has a customer-managed key, a bucket, or Anthropic Human Review off.
 
-Once it’s on, it’s on for every workspace in the organization. If another Claude Console organization under the same [parent organization](manage-claude-compliance-api-access.md#which-key-do-you-need) has Access Transparency, now or later, you can’t turn it off in that organization either. An organization linked to your Verification Portal profile, now or later, can also get Access Transparency. To find out which of your organizations have Access Transparency, ask your Anthropic account team.
+If another Claude Console organization under the same [parent organization](manage-claude-compliance-api-access.md#which-key-do-you-need) has Access Transparency, now or later, you can’t turn it off in that organization either. An organization linked to your Verification Portal profile, now or later, can also get Access Transparency. To find out which of your organizations and workspaces have Access Transparency, ask your Anthropic account team.
 
 ### The Compliance API turns on and starts recording activity
 
@@ -129,7 +140,7 @@ Ask your Anthropic account team for access if you can’t open the Verification 
 
 ## 1. Add cloud resources
 
-To use Enterprise Frontier Safeguards, you need your own bucket. Your own encryption key is optional. Without one, a workspace uses an Anthropic-managed key. To add your bucket and key, go to the [Data retention](playground.md) page in the Claude Console and select **Organization** at the top of the page.
+To use Enterprise Frontier Safeguards, you need your own bucket. Your own encryption key is optional. Without one, a workspace uses an Anthropic-managed key. To add your bucket and key, go to the [Data retention](platform-claude-com-spending-rate-limits.md) page in the Claude Console and select **Organization** at the top of the page.
 
 To use your own key, create a [customer-managed key](manage-claude-cmek-claude-platform-on-aws.md) in AWS KMS, in the workspace’s region, then register it with Anthropic under **Encryption keys**. The linked guide’s sample key policy needs the workspace’s compartment ID, so create the workspace first.
 
@@ -137,7 +148,7 @@ To set up your bucket for [customer-owned storage](manage-claude-enterprise-fron
 
 ## 2. Turn on EFS for a workspace
 
-To turn on Enterprise Frontier Safeguards for a workspace, go to the [Data retention](playground.md) page in the Claude Console. For the workspace, select **Enterprise Frontier Safeguards** and your storage, add your own key if you want one, and save once.
+To turn on Enterprise Frontier Safeguards for a workspace, go to the [Data retention](platform-claude-com-spending-rate-limits.md) page in the Claude Console. For the workspace, select **Enterprise Frontier Safeguards** and your storage, add your own key if you want one, and save once.
 
 1.  1
 
@@ -174,7 +185,7 @@ To turn on Enterprise Frontier Safeguards for a workspace, go to the [Data reten
     Once a workspace uses your bucket, the bucket is tied to this organization, and you can’t delete its storage destination. Treat the tie as permanent.
 
     
-    Check that the [Compliance API](manage-claude-compliance-api.md) is on before you send requests, and keep it on. Requests that you send while it’s off might not have a Transcript, even after you turn it on. In another tab, find the **Compliance API** toggle on the [Compliance](playground.md) page.
+    Check that the [Compliance API](manage-claude-compliance-api.md) is on before you send requests, and keep it on. Requests that you send while it’s off might not have a Transcript, even after you turn it on. In another tab, find the **Compliance API** toggle on the [Compliance](platform-claude-com-spending-rate-limits.md) page.
 
 3.  3
 
@@ -190,11 +201,13 @@ To turn on Enterprise Frontier Safeguards for a workspace, go to the [Data reten
 
     When you save, the Claude Console turns [Anthropic Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review) off for the workspace. With EFS, Anthropic Human Review is always off. Once the change takes effect, [a small, specialized team at Anthropic](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#who-at-anthropic-can-access-your-data) no longer reviews the workspace’s new prompts and responses. From then on, reviewing [Safety Cases](manage-claude-enterprise-frontier-safeguards-flagged-cases.md) is your team’s job.
 
+    Turning on EFS also turns on [Access Transparency](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#check-access-transparency) for the workspace unless it’s already on. You can’t turn Access Transparency off. If the Compliance API is off, Access Transparency can’t turn on, and Anthropic refuses the save.
+
 ## 3. Check your setup
 
 Send test requests with no sensitive data to the workspace. New objects appear under `slab/` or `safeguards-data/slab/` in the bucket that you selected under **Sealed Safety Data storage**, once [your bucket selection takes effect](manage-claude-enterprise-frontier-safeguards-external-storage.md#how-long-changes-take). Wait 10 minutes after the first new object before you send real traffic. If another workspace already sends data to this bucket, new objects don’t show that this change took effect, so ask your Anthropic account team before you send real traffic.
 
-On the [Workspaces](settings-users.md) page, select the workspace and check that **Cases, transcripts** under **Data retention** shows the bucket that you selected under **Safety Case and Transcript storage**. If it’s missing or shows another bucket, contact your Anthropic account team before you send real traffic. If it reads **Not copied to your storage**, select your bucket under **Safety Case and Transcript storage** on the workspace’s [Data retention](playground.md) page, and click **Save**.
+On the [Workspaces](settings-users.md) page, select the workspace and check that **Cases, transcripts** under **Data retention** shows the bucket that you selected under **Safety Case and Transcript storage**. If it’s missing or shows another bucket, contact your Anthropic account team before you send real traffic. If it reads **Not copied to your storage**, select your bucket under **Safety Case and Transcript storage** on the workspace’s [Data retention](platform-claude-com-spending-rate-limits.md) page, and click **Save**.
 
 ## Check who reaches your bucket and key
 

@@ -331,7 +331,7 @@ Azure-native endpoints, billed through the Azure Marketplace.
 - [Claude Cookbook(opens in new tab)](https://platform.claude.com/cookbook)Code samples and patterns
 - [Starter apps(opens in new tab)](https://github.com/anthropics/claude-quickstarts)Deployable projects to build on
 - [Courses(opens in new tab)](https://academy.claude.com/courses)Interactive courses to master Claude
-- [Claude Code(opens in new tab)](../../01-Getting-Started/overview.md)An agentic coding assistant
+- [Claude Code(opens in new tab)](../../02-Claude-Code-CLI/code-home.md)An agentic coding assistant
 
 ## Next steps
 

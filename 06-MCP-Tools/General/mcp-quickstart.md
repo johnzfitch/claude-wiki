@@ -2,8 +2,8 @@
 title: "Connect to MCP servers - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/mcp-quickstart"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-20T06:24:16Z"
-last_modified: "Fri, 20 Nov 2026 02:51:26 GMT"
+fetched_at: "2026-12-10T06:25:09Z"
+last_modified: "Thu, 10 Dec 2026 05:23:25 GMT"
 tags: ["claude-code", "mcp"]
 ---
 
@@ -298,7 +298,7 @@ This guide uses the `claude mcp` CLI commands, but every Claude Code surface can
 
 - **Claude Code desktop app**: add servers through the [Connectors UI](../../16-Mobile-Desktop/desktop.md#connect-external-tools).
 - **Claude Desktop chat app**: a separate app from Claude Code. To copy servers from its `claude_desktop_config.json` into the CLI, run `claude mcp add-from-claude-desktop` on macOS or WSL.
-- **VS Code**: see [Connect to external tools with MCP](../../03-IDE-Integrations/vs-code.md#connect-to-external-tools-with-mcp).
+- **VS Code**: see [Connect to external tools with MCP](../../02-Claude-Code-CLI/vs-code-guide.md#connect-to-external-tools-with-mcp).
 - **Cloud sessions**: outside a [project](../../02-Claude-Code-CLI/claude-projects.md#what-threads-pick-up-from-your-repositories)’s threads, commit a `.mcp.json` to your repository; a session with one repository loads it. Cloud threads in a project use your claude.ai connectors instead. See [Edit .mcp.json directly](#edit-mcp-json-directly) and [What carries over from your setup](../../02-Claude-Code-CLI/cloud-environments.md#what-carries-over-from-your-setup).
 - **Claude.ai**: connectors you add at [claude.ai/customize/connectors](https://claude.ai/customize/connectors) load automatically in the CLI when you sign in with that account. See [Use MCP servers from Claude.ai](mcp.md#use-mcp-servers-from-claude-ai).
 
@@ -396,3 +396,9 @@ With one server connected, explore the rest of what MCP enables:
 - [Reference MCP resources](mcp.md#use-mcp-resources) in prompts with @ mentions
 - [Run MCP prompts as commands](mcp.md#use-mcp-prompts-as-commands) from the `/` menu
 - [Build your own server](https://modelcontextprotocol.io/quickstart/server) with the MCP SDK
+
+
+Isolate sessions with worktrees
+
+
+Reference

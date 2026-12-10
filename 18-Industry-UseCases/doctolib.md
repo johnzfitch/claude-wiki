@@ -2,8 +2,7 @@
 title: "Doctolib Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/doctolib"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-09T06:24:10Z"
-last_modified: "Wed, 09 Dec 2026 06:12:20 GMT"
+fetched_at: "2026-12-10T06:27:09Z"
 tags: ["case-studies", "claude-code"]
 ---
 

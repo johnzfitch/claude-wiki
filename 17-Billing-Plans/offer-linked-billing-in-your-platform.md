@@ -2,7 +2,7 @@
 title: "Offer linked billing in your platform | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18467110-offer-linked-billing-in-your-platform"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-09T06:23:46Z"
+fetched_at: "2026-12-10T06:25:55Z"
 tags: ["api", "billing"]
 ---
 
@@ -179,7 +179,7 @@ Linked usage is billed to the customer's prepaid balance or invoice. Some promot
 
 **What can't pay**
 
-- **[Monthly API credits that come with Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans.md)**
+- **[Monthly API credits that come with Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)**
 
 - Sign-up credits limited to specific products
 

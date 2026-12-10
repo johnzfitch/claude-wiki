@@ -2,8 +2,8 @@
 title: "Deploy managed settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/managed-settings"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-09T06:23:03Z"
-last_modified: "Wed, 09 Dec 2026 05:04:14 GMT"
+fetched_at: "2026-12-10T06:25:16Z"
+last_modified: "Thu, 10 Dec 2026 05:21:58 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -204,7 +204,7 @@ Under the default `"first-wins"` setting, Claude Code reads most keys only from 
 - [`forceRemoteSettingsRefresh`](server-managed-settings.md)
 - `env`, merged per variable across the admin sources: each variable comes from the highest-priority source that defines it, so lower sources fill in variables the higher ones leave unset. A few variables follow their own rules; [Per-key exceptions across managed sources](server-managed-settings.md#per-key-exceptions-across-managed-sources) names each one. Requires Claude Code v2.1.223 or later. Before v2.1.223, Claude Code applied the selected source’s whole `env` block only
 
-[`allowedProviders`](../02-Claude-Code-CLI/settings-reference.md#allowedproviders) has its own rule: its entry’s Scope note says how a list set on the machine combines with a server-managed one. Requires Claude Code v2.1.285 or later. When an admin source sets `allowManagedMcpServersOnly` or an `allowedMcpServers` list and that value isn’t the one in force, `/status` and `claude doctor` name that source and key.
+[`allowedProviders`](../02-Claude-Code-CLI/settings-reference.md#allowedproviders) has its own rule: its entry’s Scope note says how a list set on the machine combines with a server-managed one. Requires Claude Code v2.1.285 or later. To see when a `customHeadersHelper` command in a machine’s managed settings takes precedence over server-managed settings, read [that key’s Scope note in the settings reference](../02-Claude-Code-CLI/settings-reference.md#customheadershelper). When an admin source sets `allowManagedMcpServersOnly` or an `allowedMcpServers` list and that value isn’t the one in force, `/status` and `claude doctor` name that source and key.
 
 #### [](#which-managed-source-supplies-login-keys)Which managed source supplies login keys
 
@@ -225,7 +225,7 @@ To have Claude Code apply every admin source your organization delivers, set [`m
 | Restriction allowlists | Takes the list whole from the highest-ranked source that sets it, without adding entries from lower sources | `availableModels`, `allowedMcpServers`, `strictKnownMarketplaces`, `allowedChannelPlugins`, and the `fallbackModel` chain |
 | Values taken whole | Takes the value whole from the highest-ranked source that sets it, without combining entries or fields from lower sources | `sandbox.credentials.awsPairs`, `sandbox.ripgrep` |
 | Provided MCP servers | Combines the server names from every source; when two sources set the same name, applies the higher-ranked source’s whole entry | `managedMcpServers` |
-| Keys read from the highest-ranked source only | Ignores the key in every lower source, even when the highest-ranked source leaves it unset | `modelPicker`, `permissions.defaultMode`, and credential helpers such as `apiKeyHelper` |
+| Keys read from the highest-ranked source only | Ignores the key in every lower source, including when the highest-ranked source leaves it unset | `modelPicker`, `permissions.defaultMode`, and credential helpers such as `apiKeyHelper`. For the exception that applies to `customHeadersHelper`, see [its Scope note](../02-Claude-Code-CLI/settings-reference.md#customheadershelper). |
 | `env` | Merges per variable across admin sources under either setting, as [Keys read from every admin source](#keys-read-from-every-admin-source) describes |  |
 | Login keys | Under either setting, takes them from the MDM policy or managed settings file, whichever is the higher-ranked one carrying a [policy key](#how-claude-code-combines-managed-sources), [ahead of remote settings](#which-managed-source-supplies-login-keys) | `forceLoginOrgUUID`, `forceLoginMethod`, and the [gateway login keys](#choose-a-delivery-mechanism) |
 | Other strings, numbers, and Booleans | Takes the value from the highest-ranked source that sets it | `model`, `cleanupPeriodDays` |

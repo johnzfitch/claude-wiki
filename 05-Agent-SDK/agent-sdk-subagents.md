@@ -2,8 +2,8 @@
 title: "Subagents in the SDK - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/subagents"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-05T06:19:22Z"
-last_modified: "Sat, 05 Dec 2026 04:49:01 GMT"
+fetched_at: "2026-12-10T06:24:56Z"
+last_modified: "Thu, 10 Dec 2026 05:25:29 GMT"
 tags: ["agents", "claude-code", "sdk", "subagents"]
 ---
 
@@ -763,7 +763,7 @@ If Claude completes tasks directly instead of delegating to your subagent:
 
 Claude Code watches `~/.claude/agents/` and `.claude/agents/` and picks up a new or edited agent file within a few seconds, with no restart needed. If a definition never appears, work through these causes:
 
-- **New `agents` directory**: the watcher covers only directories that existed when the session started, so the first file in a new directory needs a session restart. This is the most common cause.
+- **New `agents` directory**: before Claude Code v2.1.329, restart the session if you created the `agents` directory mid-session.
 - **Invalid frontmatter or a duplicate `name`**: check the file’s YAML, and whether an existing agent already uses the `name`.
 - **`--disable-slash-commands`**: sessions started with this flag don’t watch these directories and always need a restart to load new files.
 - **A file under an added directory**: Claude Code loads `.claude/agents/` from directories added with the `add_dirs` (Python) or `additionalDirectories` (TypeScript) option, or the CLI’s `--add-dir` or `/add-dir`, but doesn’t watch them, so a new or edited file there needs a session restart.

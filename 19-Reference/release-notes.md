@@ -2,9 +2,9 @@
 title: "Changelog | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 category: "19-Reference"
-fetched_at: "2026-12-09T06:23:29Z"
-last_modified: "Wed, 09 Dec 2026 06:21:11 GMT"
-tags: ["agents", "bedrock", "enterprise", "git", "github", "hooks", "mobile", "news-research"]
+fetched_at: "2026-12-10T06:26:17Z"
+last_modified: "Thu, 10 Dec 2026 06:23:39 GMT"
+tags: ["agents", "api", "bedrock", "enterprise", "git", "github", "hooks", "mobile"]
 ---
 
 # Changelog
@@ -140,7 +140,79 @@ Team
 Get updates by RSS
 
 
+Dec 9, 2026
+
+Dec 9, 2026
+
+## [IP Allowlist API is now available in beta](https://support.claude.com/changelog/ip-allowlist-api-beta)
+
+Claude Enterprise and Claude Console organizations can now manage their IP allowlist with the Admin API, in beta.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)
+
++6
+
+Dec 9, 2026
+
+## [Explore is now in beta](https://support.claude.com/changelog/explore-is-now-in-beta)
+
+Find and build on artifacts your coworkers share with the new Explore page, now in beta on web and desktop.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)
+
++2
+
+Dec 9, 2026
+
+## [Unified Claude now works with your own encryption keys](https://support.claude.com/changelog/unified-claude-works-with-cmek)
+
+Unified Claude now works with customer-managed encryption keys (CMEK).
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
+Dec 9, 2026
+
+## [Microsoft 365 connector write tools turning on by default](https://support.claude.com/changelog/microsoft-365-write-tools-turning-on)
+
+Starting December 9, off-by-default Microsoft 365 write tools will gradually turn on with Always ask where the connector was first added before November 9.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)
+
++4
+
+Dec 9, 2026
+
+## [Security Center is now generally available](https://support.claude.com/changelog/security-center-is-generally-available)
+
+Security Center is now generally available, so Claude Enterprise Owners and members they choose can review chat, Cowork, and Claude Code security settings.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)
+
++4
+
+Dec 9, 2026
+
+## [Async tools now keep Claude working](https://support.claude.com/changelog/async-tools-keep-claude-working)
+
+Your app can now tell Claude a tool is still running and send the result later, so Claude can keep working while it waits.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Managed Agents](https://support.claude.com/changelog?product=claude-managed-agents)
+
++2
+
 Dec 8, 2026
+
+Dec 8, 2026
+
+## [Centralized management is now generally available](https://support.claude.com/changelog/centralized-management-is-generally-available)
+
+Centralized management is out of beta and now generally available, with support for more than one identity provider per company.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)
+
++4
 
 Dec 8, 2026
 
@@ -281,79 +353,5 @@ Amazon Bedrock customers in supported regions can now run Claude Managed Agents,
 [Beta](https://support.claude.com/changelog?stage=beta)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Managed Agents](https://support.claude.com/changelog?product=claude-managed-agents)
 
 +2
-
-Dec 1, 2026
-
-## [Claude is now available on Apple Watch](https://support.claude.com/changelog/claude-comes-to-apple-watch)
-
-Talk with Claude from your wrist. Claude for Apple Watch is available on all plans.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Voice](https://support.claude.com/changelog?feature=voice)[Claude](https://support.claude.com/changelog?product=claude)
-
-+4
-
-Dec 1, 2026
-
-## [Claude auto-connect is now generally available](https://support.claude.com/changelog/claude-auto-connect-is-generally-available)
-
-Once an admin turns on auto-connect, members with a matching account connect to supported apps on first use, with no sign-in screen.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)
-
-+4
-
-Nov 30, 2026
-
-Nov 30, 2026
-
-## [Plugins page starts rolling out to Team plans](https://support.claude.com/changelog/plugins-page-reaches-team-enterprise)
-
-The Plugins page, one place to find, add, and manage what you add to Claude, is now rolling out to Team plans, with Enterprise plans to follow.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
-
-Nov 30, 2026
-
-## [Claude Sonnet 4.5 is now retired](https://support.claude.com/changelog/claude-sonnet-4-5-retired)
-
-Requests to Claude Sonnet 4.5 on the Claude API now return an error. Move any app that still calls it to Claude Sonnet 5.5.
-
-[Deprecated](https://support.claude.com/changelog?stage=deprecated)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Sonnet](https://support.claude.com/changelog?model=sonnet)
-
-+2
-
-Nov 30, 2026
-
-## [Projects is now in beta on Team and Enterprise](https://support.claude.com/changelog/claude-projects-beta-team-enterprise)
-
-The new Projects, where Claude runs related work as parallel threads, is now in beta on Team and Enterprise plans.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Projects](https://support.claude.com/changelog?feature=projects)[Claude](https://support.claude.com/changelog?product=claude)
-
-+4
-
-Nov 24, 2026
-
-Nov 24, 2026
-
-## [Claude Security plugin triages findings](https://support.claude.com/changelog/claude-security-plugin-triages-findings)
-
-The Claude Security plugin for Claude Code now triages findings you already have, analyzes a repository's attack surface, and reviews pull requests in GitHub Actions, in beta.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude Code](https://support.claude.com/changelog?product=claude-code)
-
-+7
-
-Nov 24, 2026
-
-## [Claude Sonnet 4.6 leaves the model selector December 8](https://support.claude.com/changelog/claude-sonnet-4-6-leaves-the-model-selector)
-
-Claude Sonnet 4.6 leaves the model selector on Free, Pro, Max, and Ultra plans on December 8. Switch your chats to Claude Sonnet 5.5 before then.
-
-[Deprecated](https://support.claude.com/changelog?stage=deprecated)[Claude](https://support.claude.com/changelog?product=claude)[Claude Sonnet](https://support.claude.com/changelog?model=sonnet)
-
-+1
 
 [View more](https://support.claude.com/changelog?page=2)

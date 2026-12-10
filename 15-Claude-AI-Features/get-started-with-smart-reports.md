@@ -2,11 +2,13 @@
 title: "Get started with smart reports | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16893491-get-started-with-smart-reports"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:23:46Z"
+fetched_at: "2026-12-10T06:26:38Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with smart reports
+
+November 10, 2026
 
 
 **[Smart reports](https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets)** analyze how a team uses Claude and report on the work getting done, what it costs at list price, where sessions run into friction, and which repeated patterns are worth packaging as shared skills. This guide explains how smart reports work, what appears in a smart report, and how to create, share, and delete them.

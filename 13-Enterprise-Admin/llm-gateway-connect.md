@@ -2,8 +2,8 @@
 title: "Connect Claude Code to an LLM gateway - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/llm-gateway-connect"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:29:59Z"
-last_modified: "Thu, 03 Dec 2026 06:23:04 GMT"
+fetched_at: "2026-12-10T06:25:15Z"
+last_modified: "Thu, 10 Dec 2026 05:22:03 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -323,7 +323,7 @@ You can also set `ANTHROPIC_CUSTOM_HEADERS` in the `env` block of a settings fil
 }
 ```
 
-Routing and tenant header names like these count as [headers that need approval](server-managed-settings.md#environment-variables-and-the-approval-dialog). When the headers come from a project settings file, Claude Code applies them under the [rules for when it applies `env` values](../02-Claude-Code-CLI/settings-reference.md#when-claude-code-applies-env-values).
+Routing and tenant header names like these count as [headers that need approval](server-managed-settings.md#environment-variables-and-the-approval-dialog). When the headers come from a project settings file, Claude Code applies them under the [rules for when it applies `env` values](../02-Claude-Code-CLI/settings-reference.md#when-claude-code-applies-env-values). To send a short-lived token in an extra header, set the [`customHeadersHelper`](../02-Claude-Code-CLI/settings-reference.md#customheadershelper) settings key to a command that prints the header as JSON. For a credential in `Authorization` or `x-api-key`, use the [`apiKeyHelper`](#rotate-credentials-with-apikeyhelper) key.
 
 ### [](#add-gateway-models-to-the-model-picker)Add gateway models to the model picker
 

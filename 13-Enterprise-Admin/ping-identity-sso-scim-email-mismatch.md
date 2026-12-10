@@ -2,11 +2,13 @@
 title: "Ping Identity SSO/SCIM email mismatch | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917875-ping-identity-sso-scim-email-mismatch"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-09T06:23:33Z"
+fetched_at: "2026-12-10T06:25:44Z"
 tags: ["enterprise"]
 ---
 
 # Ping Identity SSO/SCIM email mismatch
+
+Updated today
 
 
 Claude uses email as the primary identifier to match SSO logins to provisioned seats. Ping Identity products (PingOne and PingFederate) have flexible, layered attribute configuration. When SCIM provisioning and SAML/OIDC SSO pull from different user attributes, a mismatch blocks access.
@@ -133,7 +135,7 @@ After correcting the attribute mapping and completing the full sync:
 
 3.  Confirm people aren't creating free accounts.
 
-4.  If Claude Code was affected, have the person re-run `claude auth login --enterprise` and confirm the email matches their provisioned seat.
+4.  If Claude Code was affected, have the person re-run `claude auth login --sso` (or, for a Console organization, `claude auth login --console --sso`) and confirm the email matches their provisioned seat.
 
 ------------------------------------------------------------------------
 
@@ -143,7 +145,7 @@ After correcting the attribute mapping and completing the full sync:
 
 ------------------------------------------------------------------------
 
-## **When to contact Support**
+## When to contact Support
 
 Contact **[our Support team](../15-Claude-AI-Features/how-to-get-support.md)** with your organization's domain, the affected person's email, and screenshots of your attribute mappings when:
 

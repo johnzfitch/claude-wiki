@@ -2,7 +2,7 @@
 title: "Announcements \\ Anthropic"
 source_url: "https://www.anthropic.com/news/announcements"
 category: "19-Reference"
-fetched_at: "2026-12-09T06:23:58Z"
+fetched_at: "2026-12-10T06:26:26Z"
 tags: ["news-research"]
 ---
 

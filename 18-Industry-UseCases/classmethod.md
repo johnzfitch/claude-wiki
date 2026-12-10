@@ -2,7 +2,7 @@
 title: "Classmethod Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/classmethod"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-09T06:23:53Z"
+fetched_at: "2026-12-10T06:26:11Z"
 tags: ["case-studies", "claude-code"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Extend Claude with skills - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/skills"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-08T06:25:27Z"
-last_modified: "Tue, 08 Dec 2026 04:38:02 GMT"
+fetched_at: "2026-12-10T06:25:07Z"
+last_modified: "Thu, 10 Dec 2026 05:23:25 GMT"
 tags: ["claude-code", "plugins", "skills"]
 ---
 
@@ -292,7 +292,12 @@ In a Cowork or cloud session, Claude Code loads the skills enabled for your clau
 - **While you or Claude work in the session**: a check runs about every 10 minutes.
 - **While the session is idle**: a check runs about every 40 minutes. When you type in the session again, Claude Code checks within a few minutes if the last check was more than 10 minutes ago.
 
-The sync never delays startup, because Claude waits for a skill’s download only when it invokes that skill. A short [non-interactive](../02-Claude-Code-CLI/headless.md) run can therefore finish before a newly added skill downloads, in which case a later session downloads it. To make a non-interactive run download your skills and wait for the list before it answers the prompt, set [`CLAUDE_CODE_SYNC_SKILLS`](../02-Claude-Code-CLI/env-vars.md#variables) to `1`. Before v2.1.273, terminal sessions downloaded them only in a `-p` run with this variable set. To sync without [`CLAUDE_CODE_SYNC_SKILLS`](../02-Claude-Code-CLI/env-vars.md#variables), a terminal session must [fetch feature flags](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching) and have a claude.ai `/login`. That automatic sync is off when a [profile or federation credential](../02-Claude-Code-CLI/authentication.md#anthropic-profiles-and-federation-credentials) ranks above your login or you set `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_CODE_OAUTH_TOKEN`, or `apiKeyHelper`. With or without `CLAUDE_CODE_SYNC_SKILLS`, terminal sessions that don’t sync include:
+The sync never delays startup, because Claude waits for a skill’s download only when it invokes that skill. A short [non-interactive](../02-Claude-Code-CLI/headless.md) run can therefore finish before a newly added skill downloads, in which case a later session downloads it. To make a non-interactive run download your skills and wait for the list before it answers the prompt, set [`CLAUDE_CODE_SYNC_SKILLS`](../02-Claude-Code-CLI/env-vars.md#variables) to `1`. Before v2.1.273, terminal sessions downloaded them only in a `-p` run with this variable set. To sync skills without [`CLAUDE_CODE_SYNC_SKILLS`](../02-Claude-Code-CLI/env-vars.md#variables), a terminal session needs both of these:
+
+- A `/login` sign-in with your claude.ai account
+- [Feature-flag fetching](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching). If you set only `DISABLE_TELEMETRY` or `DO_NOT_TRACK`, which turn fetching off, you can still sync on v2.1.341 or later. You can’t sync if you also point `ANTHROPIC_BASE_URL` at a host other than Anthropic’s
+
+Without `CLAUDE_CODE_SYNC_SKILLS`, a terminal session doesn’t sync skills when a [profile or federation credential](../02-Claude-Code-CLI/authentication.md#anthropic-profiles-and-federation-credentials) ranks above your login or you set `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_CODE_OAUTH_TOKEN`, or `apiKeyHelper`. With or without `CLAUDE_CODE_SYNC_SKILLS`, terminal sessions that don’t sync include:
 
 - A session with only `CLAUDE_CODE_OAUTH_TOKEN` and no account in `~/.claude.json`, or with no claude.ai credential, such as one with only an API key
 - A [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) session, one on a [third-party provider](../02-Claude-Code-CLI/third-party-integrations.md) such as Amazon Bedrock, or one where you set `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`

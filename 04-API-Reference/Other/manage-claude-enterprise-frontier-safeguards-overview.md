@@ -2,7 +2,7 @@
 title: "Enterprise Frontier Safeguards - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-02T06:25:46Z"
+fetched_at: "2026-12-10T06:25:51Z"
 tags: ["api", "enterprise"]
 ---
 
@@ -33,7 +33,13 @@ Anthropic doesn’t charge for EFS, and EFS doesn’t change model behavior, API
 
 EFS covers requests to the Messages API in a workspace configured for EFS regardless of model. It does not cover data that is stored by Claude Platform features for their own use, even within a Messages API request, such as code execution containers, Files API uploads, Batch API results, and Claude Managed Agents sessions. See [Data and retention](manage-claude-enterprise-frontier-safeguards-faq.md#data-and-retention) in the FAQ.
 
+
+
+EFS is not a [HIPAA-eligible service](manage-claude-api-and-data-retention.md#hipaa-readiness) and is not covered under your Business Associate Agreement (BAA). Do not send protected health information (PHI) to a workspace that uses EFS.
+
 ## Get access
+
+If your company has a Business Associate Agreement (BAA) with Anthropic, EFS is not currently available for your organization.
 
 To get EFS, follow these steps:
 

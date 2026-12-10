@@ -2,7 +2,7 @@
 title: "AI agents | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/agents"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-09T06:22:44Z"
+fetched_at: "2026-12-10T06:25:24Z"
 tags: ["agents", "case-studies"]
 ---
 

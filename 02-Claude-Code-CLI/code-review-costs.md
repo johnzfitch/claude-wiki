@@ -2,8 +2,8 @@
 title: "Code Review costs and usage - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-review-costs"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-24T06:31:40Z"
-last_modified: "Mon, 23 Nov 2026 23:27:55 GMT"
+fetched_at: "2026-12-10T06:25:32Z"
+last_modified: "Thu, 10 Dec 2026 06:23:53 GMT"
 tags: ["claude-code"]
 ---
 
@@ -67,7 +67,7 @@ A repository’s average moves with the size of its pull requests and with the r
 
 ## [](#limit-your-spend)Limit your spend
 
-To set a monthly spend limit for Code Review, go to [claude.ai/admin-settings/usage](https://claude.ai/admin-settings/usage) and configure the limit for the Claude Code Review service. The limit applies to the whole organization. Code Review skips reviews when any of these runs out:
+Code Review has no monthly spend limit of its own, including on a trial of your plan, until one is set. To set a monthly spend limit for Code Review, go to [claude.ai/admin-settings/usage](https://claude.ai/admin-settings/usage) and configure the limit for the Claude Code Review service. The limit applies to the whole organization. Code Review skips reviews when any of these runs out:
 
 - **Code Review spend limit**: the monthly limit you set for the Claude Code Review service. It resets at the start of the next billing period, and reviews resume sooner if you raise it.
 - **Organization spend limit**: your organization’s overall monthly spend limit for usage credits. Raise it on the same page.

@@ -2,8 +2,8 @@
 title: "Configure auto mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/auto-mode-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-06T06:29:31Z"
-last_modified: "Sun, 06 Dec 2026 00:54:14 GMT"
+fetched_at: "2026-12-10T06:24:55Z"
+last_modified: "Thu, 10 Dec 2026 05:23:53 GMT"
 tags: ["claude-code"]
 ---
 
@@ -83,7 +83,7 @@ These rules match commands that begin with `git push` or `gh pr create`. A push 
 
 ## [](#where-the-classifier-reads-configuration)Where the classifier reads configuration
 
-The classifier reads the same [CLAUDE.md](memory.md) content Claude itself loads, so an instruction like “never force push” in your project’s CLAUDE.md steers both Claude and the classifier at the same time. Start there for project conventions and behavioral rules. For rules that apply across projects, such as trusted infrastructure or organization-wide deny rules, use the `autoMode` settings block. The classifier reads `autoMode` from the following scopes:
+The classifier reads the [CLAUDE.md](memory.md) content that loads at launch. Files that [load on demand](memory.md#how-claude-md-files-load), such as a CLAUDE.md in a subdirectory of your working directory or a [path-scoped rule](memory.md#path-specific-rules), aren’t added to that content when they load. Put an instruction like “never force push” in your project-root CLAUDE.md to steer both Claude and the classifier. For rules that apply across projects, such as trusted infrastructure or organization-wide deny rules, use the `autoMode` settings block. The classifier reads `autoMode` from the following scopes:
 
 | Scope | File | Use for |
 |:---|:---|:---|

@@ -2,13 +2,11 @@
 title: "Use interactive animations in chat | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18938497"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:23:51Z"
+fetched_at: "2026-12-10T06:26:16Z"
 tags: ["claude-ai"]
 ---
 
 # Use interactive animations in chat
-
-Updated today
 
 
 When you ask how something works, Claude can show a short interactive animation along with its written answer. This article covers when animations appear, how to play, find, and share them, and what to do if one won't open.

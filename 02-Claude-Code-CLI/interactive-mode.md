@@ -2,8 +2,8 @@
 title: "Interactive mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/interactive-mode"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-09T06:22:49Z"
-last_modified: "Wed, 09 Dec 2026 05:54:54 GMT"
+fetched_at: "2026-12-10T06:25:36Z"
+last_modified: "Thu, 10 Dec 2026 05:21:59 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -59,6 +59,7 @@ Back to top
   - [Diff dialog](#diff-dialog)
 - [Side questions with /btw](#side-questions-with-%2Fbtw)
   - [Ask /btw about a subagent](#ask-btw-about-a-subagent)
+  - [Side questions in VS Code](#side-questions-in-vs-code)
 - [Task list](#task-list)
 - [Session recap](#session-recap)
 - [Keep working briefly past a usage limit](#keep-working-briefly-past-a-usage-limit)
@@ -404,7 +405,7 @@ Unless your session is one of those listed under [strict sandbox mode](sandboxin
 
 ## [](#queue-messages-while-claude-works)Queue messages while Claude works
 
-Type a message and press `Enter` while Claude is working. Claude Code queues the message instead of interrupting the turn, and lists the queued entries in the conversation until it sends them. You can queue `!` [shell commands](#shell-mode-with-prefix) and most [commands](commands.md) the same way, apart from the commands, such as `/status`, that Claude Code runs as soon as you send them. Sent and queued messages show in gray until Claude starts responding to them, so you can tell which messages Claude hasn’t started on yet. If you queue a message with a selection attached from a [connected IDE](../03-IDE-Integrations/vs-code.md#the-built-in-ide-mcp-server), it keeps the selection you had when you pressed `Enter`, whatever you select afterward.
+Type a message and press `Enter` while Claude is working. Claude Code queues the message instead of interrupting the turn, and lists the queued entries in the conversation until it sends them. You can queue `!` [shell commands](#shell-mode-with-prefix) and most [commands](commands.md) the same way, apart from the commands, such as `/status`, that Claude Code runs as soon as you send them. Sent and queued messages show in gray until Claude starts responding to them, so you can tell which messages Claude hasn’t started on yet. If you queue a message with a selection attached from a [connected IDE](vs-code-settings.md#the-built-in-ide-mcp-server), it keeps the selection you had when you pressed `Enter`.
 
 ### [](#when-claude-code-sends-what-you-queued)When Claude Code sends what you queued
 
@@ -426,7 +427,7 @@ In [shell mode](#shell-mode-with-prefix), the key only queues your command. In t
 
 ### [](#background-a-session-with-messages-queued)Background a session with messages queued
 
-When the session moves to the background after you [press `←`](../09-Agents-Patterns/agent-view.md#switch-sessions-without-leaving-the-terminal), the messages you had queued move with it. Claude reads them there in the order you sent them. Commands and `!` shell commands can’t move, and neither can some messages, such as one with an [IDE selection](../03-IDE-Integrations/vs-code.md#the-built-in-ide-mcp-server) attached. If you press `←` while one of them is queued, the session stays in the foreground and a notice that begins `Cannot open agents` appears. To background the session, get the entry out of the queue and then press `←` again:
+When the session moves to the background after you [press `←`](../09-Agents-Patterns/agent-view.md#switch-sessions-without-leaving-the-terminal), the messages you had queued move with it. Claude reads them there in the order you sent them. Commands, `!` shell commands, and some messages can’t move, such as a message with an [IDE selection](vs-code-settings.md#the-built-in-ide-mcp-server) attached. If you press `←` while one of them is queued, the session stays in the foreground and a notice that begins `Cannot open agents` appears. To background the session, get the entry out of the queue and then press `←` again:
 
 - **Commands and `!` shell commands**: wait for them to run at the end of the turn, or [take them back](#take-back-what-you-queued) and clear the input box. While anything else is queued, you can’t take `!` shell commands back, so wait for them to run.
 - **Messages that can’t move**: wait until Claude has read them
@@ -669,7 +670,7 @@ Use `/btw` to ask a question about your current work without adding to the conve
 /btw what was the name of that config file again?
 ```
 
-Claude answers a side question from what’s already in the conversation: your messages, its replies, and the tool results it has gathered. You can ask about code Claude has already read, decisions it made earlier, or anything else from the session. A later side question also sees your earlier side questions: Claude Code replays the newest 20 exchanges with each ask, until you clear them. The question and answer never enter the conversation history. In the terminal, they appear in a dismissible overlay. The terminal keeps the thread in memory: press `x` to clear the earlier exchanges, and it’s gone when you exit Claude Code. In the [VS Code extension](../03-IDE-Integrations/vs-code.md#use-the-prompt-box)’s chat panel, `/btw` opens a panel rather than the overlay this section describes, and you ask follow-up questions right in the panel. The panel’s thread survives window reloads, on the retention schedule that page describes. You need the extension at v2.1.227 or later. Earlier extension versions don’t offer `/btw`.
+Claude answers a side question from what’s already in the conversation: your messages, its replies, and the tool results it has gathered. You can ask about code Claude has already read, decisions it made earlier, or anything else from the session. A later side question also sees your earlier side questions: Claude Code replays the newest 20 exchanges with each ask, until you clear them. The question and answer never enter the conversation history. In the terminal, they appear in a dismissible overlay. The terminal keeps the thread in memory: press `x` to clear the earlier exchanges, and it’s gone when you exit Claude Code. For the VS Code extension, see [Side questions in VS Code](#side-questions-in-vs-code).
 
 - **Available while Claude is working**: you can run `/btw` while Claude is processing a response. The side question runs independently and doesn’t interrupt the main turn. It sees everything in the conversation so far, except the reply Claude is still writing.
 - **No tool access**: side questions answer only from what is already in context.
@@ -692,6 +693,10 @@ In an attached [background session](../09-Agents-Patterns/agent-view.md#attach-t
 ### [](#ask-btw-about-a-subagent)Ask /btw about a subagent
 
 With a [subagent’s transcript open](../09-Agents-Patterns/sub-agents.md#observe-and-steer-running-forks), Claude answers `/btw` from that transcript instead of the main conversation, so you can ask what the subagent did. A later `/btw` from that transcript sees only the side questions you asked from it. Requires Claude Code v2.1.314 or later. From an [agent team](../09-Agents-Patterns/agent-teams.md) teammate’s transcript, Claude answers from the main conversation.
+
+### [](#side-questions-in-vs-code)Side questions in VS Code
+
+In the [VS Code extension](vs-code-guide.md#work-with-responses)’s chat panel, `/btw` opens a side question panel rather than an overlay, and you ask follow-up questions there. You need the extension at v2.1.227 or later. Your side questions form a thread. The thread survives window reloads. Claude Code keeps the newest 20 exchanges and expires stored threads on the [`cleanupPeriodDays`](settings-reference.md#cleanupperioddays) schedule, as long as Claude Code can [safely determine the retention period](claude-directory.md#cleaned-up-automatically). To clear a thread, click the trash icon in the side question panel.
 
 ## [](#task-list)Task list
 

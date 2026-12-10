@@ -2,7 +2,7 @@
 title: "Compaction on demand - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-02T06:25:25Z"
+fetched_at: "2026-12-10T06:25:13Z"
 tags: ["api", "prompting"]
 ---
 
@@ -349,6 +349,7 @@ You have a working loop that compacts a conversation and handles a missing summa
 - **Mid-conversation system messages and tool changes.** `role: "system"` messages inside the summarized range are summarized too, so their text instructions stop applying once the block replaces them. A [per-message effort](build-with-claude-effort-per-message.md) level they set isn’t carried over either: until a later message sets a level, turns run at the request’s top-level `output_config.effort`, or the model’s default if you don’t set one. If an instruction or effort level still matters, state it again in a `role: "system"` message. Send that message right after your next new `user` turn, and leave it in your history from then on. For [tool changes](build-with-claude-mid-conversation-system-messages.md#mid-conversation-tool-changes), and for where that message goes when you keep turns after the block, see [Change the system prompt or tools](build-with-claude-compaction-thinking-blocks.md#change-the-system-prompt-or-tools).
 - **Task budgets.** Don’t send the `remaining` value of a [task budget](build-with-claude-task-budgets.md) (`output_config.task_budget.remaining`) with `compaction` or on requests that carry the block. Doing so returns a 400 error.
 - **Token counting.** The [token counting](build-with-claude-token-counting.md) endpoint ignores the `compaction` parameter.
+- **Async tools.** With [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), a `tool_result` block can have `status: "running"`. A request that sets `compaction` returns a 400 error if its `messages` contain such a block. Even after the tool has finished, this applies for as long as the block stays in `messages`. A token counting request that sets `compaction` gets the same error, though that endpoint otherwise ignores the parameter.
 - **Content the summary can’t carry.** Images, documents, `container_upload` blocks, and fetched URLs inside the summarized messages are gone once the block replaces them. Restate or re-upload anything a later turn still needs.
 
 ## Availability

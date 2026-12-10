@@ -1,8 +1,9 @@
 ---
 title: "Canva Claude Enterprise case study | Claude by Anthropic"
-source_url: "https://www.anthropic.com/customers/canva"
+source_url: "https://www.claude.com/customers/canva"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-09T06:24:08Z"
+fetched_at: "2026-12-10T06:27:05Z"
+last_modified: "Thu, 10 Dec 2026 06:23:54 GMT"
 tags: ["case-studies", "enterprise"]
 ---
 

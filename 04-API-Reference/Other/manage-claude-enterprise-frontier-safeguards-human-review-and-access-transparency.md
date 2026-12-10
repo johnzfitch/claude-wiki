@@ -2,7 +2,7 @@
 title: "Human Review and Access Transparency - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-02T06:25:28Z"
+fetched_at: "2026-12-10T06:25:15Z"
 tags: ["api"]
 ---
 
@@ -45,9 +45,9 @@ If you have configured Enterprise Frontier Safeguards for a workspace, your own 
 
 Anthropic’s Claude Managed Agents service doesn’t run sessions or [dreams](managed-agents-dreams.md) in a workspace with Anthropic Human Review off. That workspace’s existing sessions stop accepting new messages. The [Batch API](../Guides/build-with-claude-batch-processing.md) refuses new batches in that workspace too. To run sessions, dreams, or batches, create them in a workspace that has Anthropic Human Review on.
 
-To configure Anthropic Human Review for a workspace, go to the [Data retention](playground.md) page as an Organization Admin. A change can take up to 2 hours to apply. Workspaces that use Enterprise Frontier Safeguards always have Anthropic Human Review off. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, using Enterprise Frontier Safeguards is the only way to turn it off.
+To configure Anthropic Human Review for a workspace, go to the [Data retention](platform-claude-com-spending-rate-limits.md) page as an Organization Admin. A change can take up to 2 hours to apply. Workspaces that use Enterprise Frontier Safeguards always have Anthropic Human Review off. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, using Enterprise Frontier Safeguards is the only way to turn it off.
 
-You can enforce Anthropic Human Review settings across your new workspaces by [setting a workspace policy](manage-claude-enterprise-frontier-safeguards-setup-console.md#set-organization-defaults) on your organization’s [Data retention](playground.md) page.
+You can enforce Anthropic Human Review settings across your new workspaces by [setting a workspace policy](manage-claude-enterprise-frontier-safeguards-setup-console.md#set-organization-defaults) on your organization’s [Data retention](platform-claude-com-spending-rate-limits.md) page.
 
 For more, see [Set up Enterprise Frontier Safeguards on Claude Platform](manage-claude-enterprise-frontier-safeguards-setup-console.md), [Turn on EFS on Claude Platform on AWS](manage-claude-enterprise-frontier-safeguards-setup-claude-platform-on-aws.md#turn-on-efs-for-a-workspace), or [Turn on EFS on Claude Models on Google Cloud (Anthropic managed)](manage-claude-enterprise-frontier-safeguards-setup-claude-models-on-google-cloud.md#turn-on-efs-for-a-workspace).
 
@@ -55,7 +55,12 @@ For more, see [Set up Enterprise Frontier Safeguards on Claude Platform](manage-
 
 Access Transparency gives you a record whenever someone at Anthropic views your data. These records come through as `anthropic_access` events in your Compliance API Activity Feed. For the boundaries of what’s recorded, see [what Access Transparency covers](manage-claude-access-transparency.md#what-access-transparency-covers).
 
-If you use Enterprise Frontier Safeguards or Enterprise Data Controls on Claude Platform or Claude Models on Google Cloud (Anthropic managed), Access Transparency turns on for your entire organization the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review. Once it turns on, it starts recording within 2 hours.
+With Enterprise Frontier Safeguards or Enterprise Data Controls, Access Transparency turns on automatically on these platforms, and you can’t turn it off:
+
+- **Claude Platform or Claude Models on Google Cloud (Anthropic managed):** It turns on for your entire organization the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review.
+- **Claude Platform on AWS:** It turns on for one workspace at a time, when you turn on EFS for the workspace or attach a customer-managed key to it. Your other workspaces get no records unless Access Transparency is on for your entire organization.
+
+After it turns on, it starts recording within 2 hours.
 
 The Compliance API must be on for you to read these events.
 
@@ -101,7 +106,7 @@ Here’s how to read the response:
 - **An `anthropic_access` event:** Someone at Anthropic viewed your data. The [reason codes](manage-claude-access-transparency.md#reason-codes) explain why.
 - **A 400 error, `Compliance API is not enabled for this organization`:** The Compliance API is off. Turn it on with the **Compliance API** toggle, wait about 1 minute, then send the Activity Feed request again.
 
-To turn on the Compliance API, use the **Compliance API** toggle on the [Compliance](playground.md) page in the Claude Console. Your IAM principal needs the `aws-external-anthropic:UpdateComplianceSettings` action on `Resource: "*"`. The `AnthropicFullAccess` policy includes this action.
+To turn on the Compliance API, use the **Compliance API** toggle on the [Compliance](platform-claude-com-spending-rate-limits.md) page in the Claude Console. Your IAM principal needs the `aws-external-anthropic:UpdateComplianceSettings` action on `Resource: "*"`. The `AnthropicFullAccess` policy includes this action.
 
 ## Next steps
 

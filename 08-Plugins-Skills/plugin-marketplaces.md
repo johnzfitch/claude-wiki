@@ -2,8 +2,8 @@
 title: "Create a marketplace - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugin-marketplaces"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-09T06:23:06Z"
-last_modified: "Wed, 09 Dec 2026 04:46:27 GMT"
+fetched_at: "2026-12-10T06:25:18Z"
+last_modified: "Thu, 10 Dec 2026 05:21:59 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -122,7 +122,7 @@ In a terminal, the command prints `✔ Added marketplace: my-marketplace (declar
 claude plugin install my-first-plugin@my-marketplace
 ```
 
-In a terminal, the command prints `✔ Installed plugin: my-first-plugin@my-marketplace (scope: user)`.Inside a session, `/plugin marketplace add ./my-marketplace` registers the marketplace the same way. `/plugin install my-first-plugin@my-marketplace` opens the plugin’s details in the `/plugin` panel, where you install it. For that flow, see [Install and manage plugins](discover-plugins.md).
+In a terminal, the command prints `✔ Installed plugin: my-first-plugin@my-marketplace (scope: user)`.To add the marketplace and install the plugin from a session, see [Install and manage plugins](discover-plugins.md).
 
 5
 

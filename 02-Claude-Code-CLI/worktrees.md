@@ -2,8 +2,8 @@
 title: "Run parallel sessions with worktrees - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/worktrees"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-08T06:25:28Z"
-last_modified: "Tue, 08 Dec 2026 05:07:00 GMT"
+fetched_at: "2026-12-10T06:25:32Z"
+last_modified: "Thu, 10 Dec 2026 05:22:00 GMT"
 tags: ["agents", "claude-code", "git", "subagents"]
 ---
 
@@ -18,6 +18,7 @@ Back to top
 - [Clean up worktrees](#clean-up-worktrees)
 - [Resume a worktree session](#resume-a-worktree-session)
   - [Resume without --worktree](#resume-without-worktree)
+  - [Resume a worktree session in VS Code](#resume-a-worktree-session-in-vs-code)
   - [Transcript location](#transcript-location)
 - [How Claude Code enforces isolation](#how-claude-code-enforces-isolation)
 - [Isolate subagents with worktrees](#isolate-subagents-with-worktrees)
@@ -126,6 +127,10 @@ When you resume a session that ended [isolated](#how-claude-code-enforces-isolat
 - **Deleted worktree**: if the worktree directory no longer exists, Claude Code resumes the session in the directory you launched Claude from. It tells you the worktree is gone and clears the session’s worktree binding.
 
 Before v2.1.212, a non-interactive resume stayed in the starting directory and `ExitWorktree` reported that there was no active worktree session to exit.
+
+### [](#resume-a-worktree-session-in-vs-code)Resume a worktree session in VS Code
+
+To resume a worktree session in the VS Code extension, [reopen the conversation](vs-code-guide.md#resume-past-conversations). When you reopen it, or the extension [reopens it after a window reload](vs-code-guide.md#continue-conversations-after-a-reload), it resumes in the worktree if Claude Code created the worktree under `.claude/worktrees/` and it still exists. To open the worktree in a new VS Code window, click the **Open** or **Open worktree** button on the worktree banner in the chat panel.
 
 ### [](#transcript-location)Transcript location
 
@@ -236,7 +241,11 @@ This applies to every worktree Claude Code creates with git: `--worktree` worktr
 
 ### [](#reuse-a-worktree-name)Reuse a worktree name
 
-If a worktree with the name you pass to `--worktree` already exists, Claude Code opens it instead of creating a new one. If Claude Code stops with an error containing `belongs to a different repository` or `is a leftover worktree`, see [The worktree directory `belongs to a different repository`](#belongs-to-a-different-repository). Claude Code reopens the worktree at its old tip or resets it to the repository’s default branch. A reset needs the default `"fresh"` [base](#choose-the-base-branch) and all of these conditions:
+If a worktree with the name you pass to `--worktree` already exists, Claude Code opens it instead of creating a new one. If Claude Code stops with an error containing `belongs to a different repository` or `is a leftover worktree`, see [The worktree directory `belongs to a different repository`](#belongs-to-a-different-repository).
+
+If you remove a worktree with `git worktree remove` and later reuse its name, Claude Code overwrites the `worktree-<name>` branch without checking for unmerged commits. Push or merge them first. If you’ve already lost commits, ask Claude to look for them with `git fsck --no-reflogs`.
+
+Claude Code reopens an existing worktree at its old tip or resets it to the repository’s default branch. That reset needs the default `"fresh"` [base](#choose-the-base-branch) and all of these conditions:
 
 - The [sandbox](sandboxing.md#filesystem-isolation) isn’t restricting file writes in your session, and neither the worktree’s nor the main checkout’s `.claude` settings files enable the sandbox.
 - The worktree has no uncommitted changes or untracked files that git reports. Gitignored files don’t count.

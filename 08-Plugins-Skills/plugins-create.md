@@ -2,8 +2,8 @@
 title: "Create a Claude Code plugin - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/create"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-29T06:23:18Z"
-last_modified: "Sun, 29 Nov 2026 01:28:05 GMT"
+fetched_at: "2026-12-10T06:25:19Z"
+last_modified: "Thu, 10 Dec 2026 05:21:59 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -293,7 +293,7 @@ The `skills/` directory is inside `.claude-plugin/`, or a `skills` entry in the 
 
 ### [](#the-userconfig-dialog-never-appears)The `userConfig` dialog never appears
 
-The dialog for your plugin’s [`userConfig`](plugins-components.md#user-configuration) options is part of installing through `/plugin` in a session. Loading with `--plugin-dir` doesn’t show it, and neither does `claude plugin install` in the shell. With the plugin loaded, run `/plugin configure <plugin-name>` in the session to open it. See [The `userConfig` dialog never appears](plugins-troubleshooting.md#the-userconfig-dialog-never-appears).
+When you load your plugin with `--plugin-dir` or run `claude plugin install` in the shell, the dialog for its [`userConfig`](plugins-components.md#user-configuration) options doesn’t open. With the plugin loaded, run `/plugin configure <plugin-name>` in the session to open the dialog. See [troubleshooting for the `userConfig` dialog](plugins-troubleshooting.md#the-userconfig-dialog-never-appears).
 
 ### [](#check-that-the-plugin-changes-claude’s-behavior)Check that the plugin changes Claude’s behavior
 

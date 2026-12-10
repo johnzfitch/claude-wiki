@@ -2,7 +2,7 @@
 title: "Claude Haiku 5.5 migration guide - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide"
 category: "20-Models"
-fetched_at: "2026-12-02T06:25:48Z"
+fetched_at: "2026-12-10T06:25:27Z"
 tags: ["models"]
 ---
 
@@ -18,19 +18,17 @@ Switch to Claude Haiku 5.5 from earlier Haiku models with this migration guide. 
 
 
 
+Migrate an existing projectMigrate
+
+/claude-api migrate this project to claude-haiku-5-5
+
+claude.ai/codeWeb
+
+
+
 
 
 This guide covers migrating [Messages API](../04-API-Reference/Guides/build-with-claude-working-with-messages.md) code. If you use [Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md), you usually change only your agent’s `model` field. The [Migrating between model versions](../04-API-Reference/Other/managed-agents-migration.md#migrating-between-model-versions) section of the Managed Agents Migration page has the details.
-
-Claude Code
-
-Let Claude Code migrate your code for you
-
-Run in
-
-`❯``/claude-api`` migrate this project to claude-haiku-5-5`
-
-
 
 This guide covers moving code that calls Claude Haiku 4.5 to Claude Haiku 5.5. For code that calls Claude Haiku 3.5 or Claude Haiku 3, also make the changes in [Migrating to Claude Haiku 5.5 from Claude Haiku 3.5 and earlier Haiku models](#migrating-from-haiku-35). To move up to a Sonnet or Opus model instead, see [Migration guides](about-claude-models-migration-guide.md). For how long Claude Haiku 4.5 stays available, see [Model deprecations](about-claude-model-deprecations.md).
 

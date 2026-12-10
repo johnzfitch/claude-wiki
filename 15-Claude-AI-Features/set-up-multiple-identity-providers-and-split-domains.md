@@ -2,18 +2,16 @@
 title: "Set up multiple identity providers and split domains | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18246779-set-up-multiple-identity-providers-and-split-domains"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:23:49Z"
+fetched_at: "2026-12-10T06:26:42Z"
 tags: ["claude-ai"]
 ---
 
 # Set up multiple identity providers and split domains
 
-Updated today
-
 
 If your parent organization is enrolled in Centralized Management and has a Claude Enterprise organization or an eligible Claude Platform organization, you can connect more than one identity provider and route one domain through several of them. This article explains when to use each option, how to set them up, and what happens when you remove an identity provider.
 
-Multiple identity providers and split domains are available for parent organizations enrolled in Centralized Management that have a Claude Enterprise organization or an eligible Claude Platform organization. Learn more about **[getting started with Centralized Management](get-started-with-centralized-management-claude-help-center.md)**.
+Multiple identity providers and split domains are available for parent organizations enrolled in Centralized Management that have a Claude Enterprise organization or an eligible Claude Platform organization. Learn more about **[getting started with Centralized Management](https://support.claude.com/en/articles/18232924)**.
 
 ------------------------------------------------------------------------
 

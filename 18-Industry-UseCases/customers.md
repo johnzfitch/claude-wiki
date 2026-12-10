@@ -1,9 +1,9 @@
 ---
 title: "Customer stories | Claude by Anthropic"
-source_url: "https://www.anthropic.com/customers"
+source_url: "https://www.claude.com/customers"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-09T06:23:58Z"
-last_modified: "Wed, 09 Dec 2026 06:21:02 GMT"
+fetched_at: "2026-12-10T06:26:06Z"
+last_modified: "Thu, 10 Dec 2026 06:23:34 GMT"
 tags: ["case-studies"]
 ---
 
@@ -79,9 +79,9 @@ on
 
 Claude
 
-[Contact sales](https://www.anthropic.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)
 
-[Read customer story Stripe](https://www.anthropic.com/customers/stripe)
+[Read customer story Stripe](stripe.md)
 
 ## Browse more customer stories
 
@@ -257,4 +257,4 @@ List
 
 Hear from the teams who choose Claude for the work they have to get right.
 
-[Contact sales](https://www.anthropic.com/contact-sales)[Try Claude](https://claude.ai/)
+[Contact sales](https://www.claude.com/contact-sales)[Try Claude](https://claude.ai/)

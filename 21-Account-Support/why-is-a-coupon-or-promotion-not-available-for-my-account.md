@@ -2,7 +2,7 @@
 title: "Why is a coupon or promotion not available for my account? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11107691-why-is-a-coupon-or-promotion-not-available-for-my-account"
 category: "21-Account-Support"
-fetched_at: "2026-12-09T06:23:06Z"
+fetched_at: "2026-12-10T06:25:50Z"
 tags: ["account"]
 ---
 

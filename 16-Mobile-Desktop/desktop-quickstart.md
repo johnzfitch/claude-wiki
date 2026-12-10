@@ -2,8 +2,8 @@
 title: "Get started with the desktop app - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop-quickstart"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-11-25T06:24:26Z"
-last_modified: "Wed, 25 Nov 2026 06:20:05 GMT"
+fetched_at: "2026-12-10T06:25:34Z"
+last_modified: "Thu, 10 Dec 2026 05:24:47 GMT"
 tags: ["claude-code", "desktop"]
 ---
 
@@ -26,7 +26,7 @@ Install the Claude desktop app, open the Code tab, and start your first Claude C
 
 Copy pageCopy page
 
-The desktop app gives you Claude Code with a graphical interface. You can ask Claude to work on the code in a folder on your computer, then review the changes yourself, without using a terminal. Claude Code is in the **Code** tab at the top of the app’s sidebar. This page walks through installing the app and starting your first session there. Claude Code requires a [Pro, Max, Ultra, Team, or Enterprise subscription](../17-Billing-Plans/pricing.md).
+The desktop app gives you Claude Code with a graphical interface. You can ask Claude to work on the code in a folder on your computer, then review the changes yourself, without using a terminal. Claude Code is in the **Code** tab at the top of the app’s sidebar. This page walks through installing the app and starting your first session there. You need a [Pro, Max, Ultra, Team, or Enterprise subscription](../17-Billing-Plans/pricing.md) to follow along.
 
 ## Download for macOS
 
@@ -34,18 +34,19 @@ Universal build for Intel and Apple Silicon
 
 ## Download for Windows
 
-For x64 processors
+For x64 processors, and ARM64 on Windows 11
 
 ## Get Claude for Linux (beta)
 
 apt or .deb for Ubuntu and Debian
 
-For Windows ARM64, download the [ARM64 installer](https://claude.ai/claude-code/desktop-download?platform=win-arm64&utm_source=claude_code&utm_medium=docs). On Linux, install with apt; see [Claude Desktop on Linux](desktop-linux.md).
+To install on Windows 10 with an ARM64 processor, download the [ARM64 installer](https://claude.ai/claude-code/desktop-download?platform=win-arm64&utm_source=claude_code&utm_medium=docs). On Linux, install with apt; see [Claude Desktop on Linux](desktop-linux.md).
 
 These cases are covered on other pages:
 
 - **Already set up**: see [Use Claude Code Desktop](desktop.md) for everything the Code tab can do
 - **Want `claude` in your terminal**: [install the CLI](../01-Getting-Started/quickstart.md) separately
+- **Using an Anthropic Console API key or a third-party provider**: see [the exception for the desktop app](../02-Claude-Code-CLI/feature-availability.md#features-that-require-a-claude-subscription) in features that require a Claude subscription
 - **Using chat or Cowork**: see the [Claude Help Center](https://support.claude.com/)
 - **Need more on installing or deploying the desktop app**: see the [Claude Desktop support articles](https://support.claude.com/en/collections/16163169-claude-desktop)
 
@@ -103,7 +104,7 @@ Type what you want Claude to do:
 - `Add tests for the main function`
 - `Create a CLAUDE.md with instructions for this codebase`
 
-A [session](desktop.md#work-in-parallel-with-sessions) is a conversation with Claude about your code. Each session tracks its own context and changes.
+A [session](desktop.md#work-in-parallel-with-sessions) is a conversation with Claude about your code.
 
 4
 
@@ -127,7 +128,7 @@ You’ve made your first edit. For the full reference on everything Desktop can 
 - **Auto**: a classifier reviews actions in the background and blocks the risky ones instead of asking you.
 - **Manual**: Claude asks before editing files or running commands.
 - **Accept edits**: Claude auto-accepts file edits for faster iteration.
-- **Plan**: Claude proposes an approach without editing any files, which is useful before a large refactor.
+- **Plan**: Claude proposes an approach before starting the work, which is useful before a large refactor.
 
 **Add plugins for more capabilities.** Install [plugins](desktop.md#install-plugins) that add skills, agents, MCP servers, and more. **Arrange your workspace.** Drag the chat, diff, terminal, file, and browser panes into whatever layout you want. Open the terminal with **Ctrl+\`** to run commands alongside your session, or click a file path to open it. See [Arrange your workspace](desktop.md#arrange-your-workspace). **Preview your app.** When you run your dev server in the desktop, your app opens in the Browser pane, which can also [open external sites](desktop.md#browse-external-sites). Claude can view the running app, test endpoints, inspect logs, and iterate on what it sees. See [Preview your app](desktop.md#preview-your-app). **Track your pull request.** After opening a PR, Claude Code monitors CI check results and can automatically fix failures. See [Monitor pull request status](desktop.md#monitor-pull-request-status). **Put Claude on a schedule.** Set up [scheduled tasks](desktop-scheduled-tasks.md) to run Claude automatically on a recurring basis: a daily code review every morning, a weekly dependency audit, or a briefing that pulls from your connected tools. **Scale up when you’re ready.** Open [parallel sessions](desktop.md#work-in-parallel-with-sessions) from the sidebar to work on multiple tasks at once, optionally each in its own Git worktree, and open the [tasks pane](desktop.md#watch-background-tasks) to watch the subagents and background commands a session has running. Open a [side chat](desktop.md#ask-a-side-question-without-derailing-the-session) to ask a question without derailing the main thread. Send [long-running work to the cloud](desktop.md#run-long-running-tasks-in-the-cloud) so it continues even if you close the app, or [move a session you already started to the cloud](desktop.md#continue-in-another-surface) if a task takes longer than expected. [Connect external tools](desktop.md#extend-claude-code) like GitHub, Slack, and Linear to bring your workflow together.
 

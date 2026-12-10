@@ -2,7 +2,7 @@
 title: "Safety Case files - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-case-files"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-02T06:25:28Z"
+fetched_at: "2026-12-10T06:25:26Z"
 tags: ["api"]
 ---
 

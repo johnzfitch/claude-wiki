@@ -2,8 +2,8 @@
 title: "Mods reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/reference"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-08T06:25:16Z"
-last_modified: "Tue, 08 Dec 2026 04:38:02 GMT"
+fetched_at: "2026-12-10T06:25:20Z"
+last_modified: "Thu, 10 Dec 2026 05:21:58 GMT"
 tags: ["agents", "api", "claude-code", "hooks", "plugins", "prompting", "subagents"]
 ---
 
@@ -161,7 +161,12 @@ Elements are the building blocks of a tree a `ui.render` hook returns. For the m
 
 ### [](#button-children)Buttons with children in the Desktop app and VS Code
 
-For a `Button` that holds `children`, the Desktop app and the VS Code extension draw its `label` in place of the children. To choose that text, set `label`, which otherwise defaults to the text of the children. A `Button` with children other than a single string requires Claude Code v2.1.295 or later.
+For a `Button` with a `children` prop, the Desktop app and the VS Code extension draw different text:
+
+- **Desktop app**: the children
+- **VS Code extension**: the button’s `label` prop, in place of the children
+
+In both apps, a screen reader announces the button by its `label` prop, so set `label` to text that works as the button’s name. If you don’t set it, `label` defaults to the text inside the children. A `Button` with children other than a single string requires Claude Code v2.1.295 or later.
 
 ### [](#vs-code-ignored-props)Props the VS Code extension ignores
 
@@ -201,9 +206,9 @@ Hooks and mods API calls run under time and size limits. Claude Code skips a hoo
 
 | Limit | Value |
 |:---|:---|
-| A hook’s own execution time for one event, not counting time inside `next` or a mods API call other than `$.clock.sleep` | 10 seconds, or 50 milliseconds for a `prompt.edit` hook |
+| A hook’s own execution time for one event, not counting time inside `next` or a mods API call other than `$.clock.sleep` | 40 seconds on v2.1.339 or later, 10 seconds on earlier versions. 50 milliseconds for a `prompt.edit` hook. |
 | Combined execution time of all `ui.key` hooks for one key press, mods API calls included | 50 milliseconds. The `ui.key` event requires Claude Code v2.1.333 or later. |
-| A `.catch` handler’s execution time | 1 second |
+| A `.catch` handler’s execution time | 15 seconds on v2.1.339 or later, 1 second on earlier versions |
 | Time a `ui.render` or `plugin.register` hook waits on mods API calls for one event | 30 seconds for `ui.render`. 10 seconds for `plugin.register`, not counting `$.ui.ask`. The `ui.render` limit and the `$.ui.ask` exemption require Claude Code v2.1.326 or later. |
 | All `session.end` hooks together | As long as the [SessionEnd hook budget](../07-Hooks/hooks.md#sessionend-input), 1.5 seconds unless you change it, counted from when your settings `SessionEnd` hooks finish |
 | `$.process.run` timeout | 30 seconds by default, 10 minutes at most |

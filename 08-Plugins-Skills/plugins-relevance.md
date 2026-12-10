@@ -2,8 +2,8 @@
 title: "Recommend plugins for your org - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/relevance"
 category: "08-Plugins-Skills"
-fetched_at: "2026-11-29T06:22:59Z"
-last_modified: "Sun, 29 Nov 2026 01:28:10 GMT"
+fetched_at: "2026-12-10T06:25:41Z"
+last_modified: "Thu, 10 Dec 2026 05:22:04 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -54,7 +54,7 @@ Each plugin entry in `marketplace.json` can include a `relevance` object. The ob
 - **Session-start notification**: if a `cwd` signal matches the working directory, a one-line notification appears before the user sends a first message.
 - **`/plugin` Discover tab**: the plugin is pinned to the top of the Discover list.
 
-[Preview what the user sees](#preview-what-the-user-sees) shows the exact text of each and how often they repeat. Claude Code never installs the plugin automatically. The user always confirms. The spinner tip and the session-start notification both stop appearing when the user or project sets [`spinnerTipsEnabled`](../02-Claude-Code-CLI/settings-reference.md#spinnertipsenabled) to `false`, or when a [`spinnerTipsOverride`](../02-Claude-Code-CLI/settings-reference.md#spinnertipsoverride) with `excludeDefault` replaces the built-in tips. The Discover-tab pin isn’t affected by either setting.
+[Preview what the user sees](#preview-what-the-user-sees) shows the exact text of each and how often they repeat. Claude Code doesn’t install the plugin automatically. The spinner tip and the session-start notification both stop appearing when the user or project sets [`spinnerTipsEnabled`](../02-Claude-Code-CLI/settings-reference.md#spinnertipsenabled) to `false`, or when a [`spinnerTipsOverride`](../02-Claude-Code-CLI/settings-reference.md#spinnertipsoverride) with `excludeDefault` replaces the built-in tips. The Discover-tab pin isn’t affected by either setting.
 
 ## [](#add-relevance-to-a-plugin-entry)Add relevance to a plugin entry
 

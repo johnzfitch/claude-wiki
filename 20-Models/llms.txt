@@ -56,7 +56,7 @@ Before a model retires, Anthropic announces the retirement on this page. Anthrop
 
 To help identify usage of deprecated models, you can access an audit of your API usage. Follow these steps:
 
-1.  Go to the [Usage](../04-API-Reference/Other/spending-rate-limits.md) page in Claude Console.
+1.  Go to the [Usage](../04-API-Reference/Other/platform-claude-com-spending-rate-limits.md) page in Claude Console.
 2.  Click **Export**.
 3.  Review the downloaded CSV to see usage broken down by API key and model.
 
@@ -3689,8 +3689,8 @@ Complete pricing, including batch processing and prompt caching rates.
 
 ## Adapt to new model personas after deprecations | Claude Help Center
 
-Source: https://support.claude.com/en/articles/12738598-adapt-to-new-model-personas-after-deprecations
-Path: 20-Models/adapt-to-new-model-personas-after-deprecations.md
+Source: https://support.claude.com/en/articles/12738598-adapting-to-new-model-personas-after-deprecations
+Path: 20-Models/adapting-to-new-model-personas-after-deprecations.md
 
 # Adapt to new model personas after deprecations
 
@@ -3705,9 +3705,9 @@ Below are a set of strategies and recommendations for adapting to model transiti
 
 - When a model deprecation is announced, we suggest experimenting with newer models as soon as possible. You can test different models and run side-by-side comparisons with the kinds of prompts and conversations that matter the most to you, to identify the best alternative model prior to retirement.
 
-- **[Enabling memory and allowing Claude to search past chats](../15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md)** can help new models to learn and immediately adapt to your preferences and communication style.
+- **[Enabling memory and allowing Claude to search past chats](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context)** can help new models to learn and immediately adapt to your preferences and communication style.
 
-- **[Projects](../22-Safety-Policy/how-can-i-create-and-manage-projects.md)** offer another means of personalization, and can include custom instructions for Claude as well as custom context, which again can help new models understand and adapt to your needs and preferences.
+- **[Projects](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)** offer another means of personalization, and can include custom instructions for Claude as well as custom context, which again can help new models understand and adapt to your needs and preferences.
 
 - Using these personalization strategies can be thought of as giving feedback to new models. If you find that a new model is more or less talkative than you’d prefer, or has a different tone, you can shape the model’s behavior within a conversation, within a project, or across your entire account using the strategies above. If you’re not sure how to describe the qualities you’re looking for, you can ask Claude to review some of the conversations you’ve most appreciated and to craft instructions for itself based on those.
 
@@ -4408,6 +4408,8 @@ Source: https://support.claude.com/en/articles/11940350-claude-code-model-config
 Path: 20-Models/claude-code-model-configuration.md
 
 # Claude Code model configuration
+
+November 9, 2026
 
 
 This guide shows you three ways to change which Claude model you're using with Claude Code: the quick `/model` command for instant changes, the `--model` flag for one-time session changes, and environment variables to set your preferred model as the permanent default.
@@ -5219,7 +5221,7 @@ You can change the model at any point in a chat. The change applies starting wit
 
 2.  Choose a model, or click “More models” to see additional options.
 
-Learn more about **[changing the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
+Learn more about **[changing the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
 
 ---
 
@@ -5229,8 +5231,6 @@ Source: https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-lea
 Path: 20-Models/claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list.md
 
 # Claude Sonnet 4.6 is leaving the model selector and model list
-
-Updated today
 
 
 We removed Claude Sonnet 4.6 from the model selector in Claude, and we're removing it from the model list in Claude Code, for some plans. We recommend Claude Sonnet 5.5 as a replacement. This article explains what’s changing and when, where Sonnet 4.6 stays available, and what happens to your existing chats and Claude Code sessions.
@@ -5277,7 +5277,7 @@ You can change the model at any point in a chat. The change applies starting wit
 
 2.  Choose a model, or click “More models” to see additional options.
 
-Learn more about **[changing the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
+Learn more about **[changing the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
 
 ### In Claude Code
 
@@ -5913,10 +5913,12 @@ Company
 
 ## Data retention practices for Covered Models | Claude Help Center
 
-Source: https://support.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models
-Path: 20-Models/data-retention-practices-for-mythos-class-models.md
+Source: https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models
+Path: 20-Models/data-retention-practices-for-covered-models.md
 
 # Data retention practices for Covered Models
+
+November 9, 2026
 
 
 To ensure we’re responsibly deploying covered models, **we are requiring limited data retention and review as part of our safety work. Prompts submitted to, and outputs generated by, covered models are retained for 30 days** **to support our safety work, on every platform where these models are offered.**
@@ -6044,7 +6046,7 @@ By the way, if you want to learn more about best practices for working with AI m
 
 As you work with Sonnet 4.5 you may notice a few other differences from past models. These “personality quirks” are steerable based on your prompting and personal preferences.
 
-- **Sonnet 4.5 is more direct** — it gets straight to the point with less unnecessary commentary, and gives you factual progress updates rather than overly enthusiastic status reports. If you prefer a different tone (more detailed explanations, more enthusiasm, or step-by-step narration of its work), just tell Claude how you'd like it to communicate, or add it to your [personal preferences](../15-Claude-AI-Features/understanding-claude-s-personalization-features-claude-help-center.md) in settings. **‍**
+- **Sonnet 4.5 is more direct** — it gets straight to the point with less unnecessary commentary, and gives you factual progress updates rather than overly enthusiastic status reports. If you prefer a different tone (more detailed explanations, more enthusiasm, or step-by-step narration of its work), just tell Claude how you'd like it to communicate, or add it to your [personal preferences](../15-Claude-AI-Features/understanding-claude-s-personalization-features.md) in settings. **‍**
 - **Sonnet 4.5 asks more questions —** this version of Claude is more likely to ask clarifying questions when it's unsure about your task. You can chat with it to refine your ask, or simply tell it to attempt the task if you don’t want to engage. **‍**
 - **Sonnet 4.5 can do more, faster** — when researching a topic or gathering information, Claude can search for several things simultaneously rather than one at a time. If Claude's speed feels overwhelming or you prefer a more step-by-step approach, simply tell it "work on one thing at a time" in your instructions.
 
@@ -8034,7 +8036,7 @@ For demanding reasoning and long-horizon agentic work
 
 claude-fable-5-2
 
-[Try in playground](../04-API-Reference/Other/playground.md)
+[Try in playground](../04-API-Reference/Other/spending-rate-limits.md)
 
 Copy page
 
@@ -9510,19 +9512,17 @@ Switch to Claude Haiku 5.5 from earlier Haiku models with this migration guide. 
 
 
 
+Migrate an existing projectMigrate
+
+/claude-api migrate this project to claude-haiku-5-5
+
+claude.ai/codeWeb
+
+
+
 
 
 This guide covers migrating [Messages API](../04-API-Reference/Guides/build-with-claude-working-with-messages.md) code. If you use [Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md), you usually change only your agent’s `model` field. The [Migrating between model versions](../04-API-Reference/Other/managed-agents-migration.md#migrating-between-model-versions) section of the Managed Agents Migration page has the details.
-
-Claude Code
-
-Let Claude Code migrate your code for you
-
-Run in
-
-`❯``/claude-api`` migrate this project to claude-haiku-5-5`
-
-
 
 This guide covers moving code that calls Claude Haiku 4.5 to Claude Haiku 5.5. For code that calls Claude Haiku 3.5 or Claude Haiku 3, also make the changes in [Migrating to Claude Haiku 5.5 from Claude Haiku 3.5 and earlier Haiku models](#migrating-from-haiku-35). To move up to a Sonnet or Opus model instead, see [Migration guides](about-claude-models-migration-guide.md). For how long Claude Haiku 4.5 stays available, see [Model deprecations](about-claude-model-deprecations.md).
 
@@ -9702,7 +9702,7 @@ For high-volume, latency-sensitive tasks such as classification, extraction, and
 
 claude-haiku-5-5
 
-[Try in playground](../04-API-Reference/Other/playground.md)
+[Try in playground](../04-API-Reference/Other/spending-rate-limits.md)
 
 Copy page
 
@@ -11932,7 +11932,7 @@ For long-running agentic coding and knowledge work
 
 claude-opus-5-5
 
-[Try in playground](../04-API-Reference/Other/playground.md)
+[Try in playground](../04-API-Reference/Other/spending-rate-limits.md)
 
 Copy page
 
@@ -12239,7 +12239,7 @@ Claude Opus 5.5 differs from Claude Opus 5 in several ways that show up without 
 - **The default effort is `medium`.** A request that omits `effort` runs at `medium`; on Claude Opus 5 it ran at `high`. Set `effort` explicitly and re-run your sweep; see [Calibrate effort](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md#calibrate-effort).
 - **More thinking per turn at a given effort level.** At the same [effort](../04-API-Reference/Guides/build-with-claude-effort.md) setting the model tends to think more per turn than Claude Opus 5, most of all at `xhigh` and `max`. Re-run your effort sweep rather than carrying a setting over, and leave room in `max_tokens` for the thinking. See [Calibrate effort](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md#calibrate-effort).
 - **Text between tool calls comes back in thinking blocks.** The short notes the model writes between tool calls arrive as [progress-update `thinking` blocks](../04-API-Reference/Guides/build-with-claude-thinking.md#progress-updates) rather than `text` blocks. At the default `display: "omitted"`, an application that streams them to its users goes quiet between tool calls, with no error. The migration guide explains [how to receive text between tool calls](models-opus-5-5-migration-guide.md#text-between-tool-calls). For how to ask for more of them, see [User-facing progress updates](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md#user-facing-progress-updates).
-- **More safeguard categories.** The model runs a biology safety classifier in addition to the cybersecurity one. As on Claude Opus 5, requests that push it to reproduce its internal reasoning in the response text might be declined with the `reasoning_extraction` category. See [Refusals and fallback in Claude Opus 5.5](#refusals-and-fallback) and [Safeguard refusals](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md#safeguard-refusals).
+- **More safeguard categories.** The model runs a biology safety classifier in addition to the cybersecurity one. A narrow safeguard can also decline research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes. Those refusals have the `cryptanalysis` or the `cyber` category. As on Claude Opus 5, requests that push it to reproduce its internal reasoning in the response text might be declined with the `reasoning_extraction` category. See [Refusals and fallback in Claude Opus 5.5](#refusals-and-fallback) and [Safeguard refusals](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md#safeguard-refusals).
 - **Sharper reading of charts, diagrams, and screenshots.** The model reads values off dense charts and layout-dependent visuals much more precisely without tools, so prompt-side vision workarounds built for earlier models might no longer be needed; image tools still add accuracy on the densest inputs. See [Tools for complex visual inputs](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md#tools-for-complex-visual-inputs).
 
 If your Claude Opus 5 integration ran with thinking disabled, see [Prompts written for thinking disabled](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md#prompts-written-for-thinking-disabled) alongside the breaking change [Thinking can’t be disabled](#thinking-cant-be-disabled). For the capability gains in agentic coding and code review, knowledge work, communication, visual inputs, and computer use, see [Capabilities relevant to prompting](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md#capability-improvements).
@@ -14509,7 +14509,7 @@ The best combination of speed and intelligence
 
 claude-sonnet-5-5
 
-[Try in playground](../04-API-Reference/Other/playground.md)
+[Try in playground](../04-API-Reference/Other/spending-rate-limits.md)
 
 Copy page
 
@@ -16073,7 +16073,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### August 18, 2026
 
-- Workbench is now [**playground**](../04-API-Reference/Other/playground.md) in the Claude Console. Playground supports every Messages API parameter and includes templates that demonstrate API features such as code execution and web search. It shows the full SDK request and the API response for each run, to help you understand the API and build with it. For more, see the [Claude Help Center](https://support.claude.com/en/articles/8606378-how-do-i-use-playground) or try it at [platform.claude.com/playground](../04-API-Reference/Other/playground.md).
+- Workbench is now [**playground**](../04-API-Reference/Other/spending-rate-limits.md) in the Claude Console. Playground supports every Messages API parameter and includes templates that demonstrate API features such as code execution and web search. It shows the full SDK request and the API response for each run, to help you understand the API and build with it. For more, see the [Claude Help Center](https://support.claude.com/en/articles/8606378-how-do-i-use-playground) or try it at [platform.claude.com/playground](../04-API-Reference/Other/spending-rate-limits.md).
 
 ### August 11, 2026
 
@@ -16123,7 +16123,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### July 17, 2026
 
-- The legacy **Workbench** ([platform.claude.com/workbench](https://platform.claude.com/workbench)) in the Claude Console is being sunset with access ending on August 17, 2026. Saved prompts, variables, and evals are not supported in the updated [Workbench](../04-API-Reference/Other/playground.md). You can export any data you want to keep from the banner and under your **Organizational Settings**. For more, see [How do I use the Workbench?](https://platform.claude.com/docs/99-Other/how-do-i-use-the-workbench-414024ecf8.md) in the Claude Help Center.
+- The legacy **Workbench** ([platform.claude.com/workbench](https://platform.claude.com/workbench)) in the Claude Console is being sunset with access ending on August 17, 2026. Saved prompts, variables, and evals are not supported in the updated [Workbench](../04-API-Reference/Other/spending-rate-limits.md). You can export any data you want to keep from the banner and under your **Organizational Settings**. For more, see [How do I use the Workbench?](https://platform.claude.com/docs/99-Other/how-do-i-use-the-workbench-414024ecf8.md) in the Claude Help Center.
 - The experimental prompt tools APIs for generating, improving, and templatizing prompts (`/v1/experimental/generate_prompt`, `/v1/experimental/improve_prompt`, and `/v1/experimental/templatize_prompt`) are being retired along with the Workbench on August 17, 2026. After removal, requests to these endpoints will return an error.
 
 ### July 15, 2026
@@ -16167,7 +16167,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### June 26, 2026
 
-- We've raised [rate limits](../04-API-Reference/Endpoints/rate-limits.md) across the Claude API. Claude Sonnet and Claude Haiku rate limits now match Claude Opus at every usage tier, and usage tiers have been consolidated into three: Start, Build, and Scale. Most organizations move to a higher tier, no organization receives lower limits than before, and no action is required. You can view your tier and current limits in the [Claude Console](../04-API-Reference/Other/spending-rate-limits.md).
+- We've raised [rate limits](../04-API-Reference/Endpoints/rate-limits.md) across the Claude API. Claude Sonnet and Claude Haiku rate limits now match Claude Opus at every usage tier, and usage tiers have been consolidated into three: Start, Build, and Scale. Most organizations move to a higher tier, no organization receives lower limits than before, and no action is required. You can view your tier and current limits in the [Claude Console](../04-API-Reference/Other/platform-claude-com-spending-rate-limits.md).
 
 ### June 25, 2026
 
@@ -17044,7 +17044,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### August 18, 2026
 
-- Workbench is now [**playground**](../04-API-Reference/Other/playground.md) in the Claude Console. Playground supports every Messages API parameter and includes templates that demonstrate API features such as code execution and web search. It shows the full SDK request and the API response for each run, to help you understand the API and build with it. For more, see the [Claude Help Center](https://support.claude.com/en/articles/8606378-how-do-i-use-playground) or try it at [platform.claude.com/playground](../04-API-Reference/Other/playground.md).
+- Workbench is now [**playground**](../04-API-Reference/Other/spending-rate-limits.md) in the Claude Console. Playground supports every Messages API parameter and includes templates that demonstrate API features such as code execution and web search. It shows the full SDK request and the API response for each run, to help you understand the API and build with it. For more, see the [Claude Help Center](https://support.claude.com/en/articles/8606378-how-do-i-use-playground) or try it at [platform.claude.com/playground](../04-API-Reference/Other/spending-rate-limits.md).
 
 ### August 11, 2026
 
@@ -17094,7 +17094,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### July 17, 2026
 
-- The legacy **Workbench** ([platform.claude.com/workbench](https://platform.claude.com/workbench)) in the Claude Console is being sunset with access ending on August 17, 2026. Saved prompts, variables, and evals are not supported in the updated [Workbench](../04-API-Reference/Other/playground.md) in the Console. You can export any data you want to keep from the banner and under your **Organizational Settings**. For more, see [How do I use the Workbench?](../15-Claude-AI-Features/how-do-i-use-the-workbench.md) in the Claude Help Center.
+- The legacy **Workbench** ([platform.claude.com/workbench](https://platform.claude.com/workbench)) in the Claude Console is being sunset with access ending on August 17, 2026. Saved prompts, variables, and evals are not supported in the updated [Workbench](../04-API-Reference/Other/spending-rate-limits.md) in the Console. You can export any data you want to keep from the banner and under your **Organizational Settings**. For more, see [How do I use the Workbench?](https://support.claude.com/en/articles/8606378-how-do-i-use-the-workbench) in the Claude Help Center.
 - The experimental prompt tools APIs for generating, improving, and templatizing prompts (`/v1/experimental/generate_prompt`, `/v1/experimental/improve_prompt`, and `/v1/experimental/templatize_prompt`) are being retired along with the Workbench on August 17, 2026. After removal, requests to these endpoints will return an error.
 
 ### July 15, 2026
@@ -17138,7 +17138,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### June 26, 2026
 
-- We’ve raised [rate limits](../04-API-Reference/Endpoints/rate-limits.md) across the Claude API. Claude Sonnet and Claude Haiku rate limits now match Claude Opus at every usage tier, and usage tiers have been consolidated into three: Start, Build, and Scale. Most organizations move to a higher tier, no organization receives lower limits than before, and no action is required. You can [view your tier and current limits](../04-API-Reference/Other/spending-rate-limits.md) in the Claude Console.
+- We’ve raised [rate limits](../04-API-Reference/Endpoints/rate-limits.md) across the Claude API. Claude Sonnet and Claude Haiku rate limits now match Claude Opus at every usage tier, and usage tiers have been consolidated into three: Start, Build, and Scale. Most organizations move to a higher tier, no organization receives lower limits than before, and no action is required. You can [view your tier and current limits](../04-API-Reference/Other/platform-claude-com-spending-rate-limits.md) in the Claude Console.
 
 ### June 25, 2026
 
@@ -17210,9 +17210,9 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 - [Computer use](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md) now supports Claude Opus 4.8.
 - [Fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md) for Claude Opus 4.8 is available as a research preview on the Claude API only.
 - Setting the sampling parameters `temperature`, `top_p`, or `top_k` to a non-default value returns a 400 error on Claude Opus 4.8, same as on Claude Opus 4.7. See the [migration guide](about-claude-models-migration-guide.md) for details.
-- In Claude Code, we’ve expanded Auto mode to more users for long-running tasks. See the [Claude Code documentation](../01-Getting-Started/overview.md).
-- In Claude Code, Max plan users now default to [fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md) on Claude Opus 4.8. See the [Claude Code documentation](../01-Getting-Started/overview.md).
-- In Claude Code, Workflows are available as a research preview, letting you define and run multistep agentic plans. See the [Claude Code documentation](../01-Getting-Started/overview.md).
+- In Claude Code, we’ve expanded Auto mode to more users for long-running tasks. See the [Claude Code documentation](../02-Claude-Code-CLI/code-home.md).
+- In Claude Code, Max plan users now default to [fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md) on Claude Opus 4.8. See the [Claude Code documentation](../02-Claude-Code-CLI/code-home.md).
+- In Claude Code, Workflows are available as a research preview, letting you define and run multistep agentic plans. See the [Claude Code documentation](../02-Claude-Code-CLI/code-home.md).
 - We’ve deprecated [fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md) for Claude Opus 4.6, with removal approximately 30 days after launch. Migrate to fast mode for Claude Opus 4.8 or Claude Opus 4.7. Read more in [Fast mode model availability](../04-API-Reference/Guides/build-with-claude-fast-mode.md#supported-models).
 - For updates to claude.ai, Cowork, Claude for Microsoft 365, and other Claude apps in this release, see the [release notes for Claude Apps](../19-Reference/release-notes.md).
 
@@ -27424,7 +27424,7 @@ We're working on making these safeguards more precise to help block only genuine
 
 ## What requests may fall back
 
-**Claude Fable 5.2, Fable 5.1, and Fable 5 run automated safety checks, or classifiers, on every user request. These checks are intended to visibly fallback from Fable models to Opus models when users submit requests in:**
+**Claude Fable 5.2, Fable 5.1, and Fable 5 run automated safety checks, or classifiers, on every user request. These checks are intended to visibly fallback from Fable models to another Claude model when users submit requests in:**
 
 - Offensive cybersecurity techniques, such as building exploits, malware, or attack tooling. Claude Fable 5.2, Fable 5.1, and Fable 5 can assist with routine cybersecurity tasks, but users should expect high fallback rates. The safeguards are designed to block access to Mythos-level capabilities.
 
@@ -27434,7 +27434,7 @@ We're working on making these safeguards more precise to help block only genuine
 
 - Research aimed at finding new and improved ways to break widely used cryptography in real-world systems, such as attacks on today's standard algorithms, their post-quantum replacements, or secure communication protocols. The safeguards may sometimes block legitimate work, especially in mathematical domains of computational complexity theory, number theory, or other areas that sometimes intersect with cryptography, as well as the design of new cryptography (Fable 5.2 only).
 
-These blocking safeguards are intentionally broad, and we work to continuously improve the safeguards to reduce their user-experience impact. When requests are blocked, they may fall back to a non-Mythos model, currently Opus 5 for biology, chemistry, and life sciences requests, and for frontier LLM development requests, and Opus 4.8 for offensive cybersecurity technique requests.
+These blocking safeguards are intentionally broad, and we work to continuously improve the safeguards to reduce their user-experience impact. When requests are blocked, they may fall back to another Claude model: currently Opus 5 for biology, chemistry, life sciences, and frontier LLM development requests, and Opus 4.8 for offensive cybersecurity technique requests. Cryptanalysis requests on Fable 5.2 fall back to Fable 5.1.
 
 Requests that attempt to extract the model’s reasoning, such as attempts to expose its **[summarized thinking](../04-API-Reference/Guides/build-with-claude-extended-thinking.md#summarized-thinking)**, are blocked outright. They don’t fall back to another model.
 
@@ -27442,9 +27442,9 @@ The checks also review everything the model reads, not just your latest message�
 
 ## What happens after a fallback
 
-Automatic model switching is active by default in Claude apps and must be configured in the API. When your request falls back, Claude re-runs your blocked Fable request on an Opus model in the same conversation. You’ll see a notice explaining that the model switched, and the response will be labeled with the model that answered.
+Automatic model switching is active by default in Claude apps and must be configured in the API. When your request falls back, Claude re-runs your blocked Fable request on another Claude model in the same conversation. You’ll see a notice explaining that the model switched, and the response will be labeled with the model that answered.
 
-After the switch, the model picker stays on Opus for the rest of the conversation. You can switch back to Fable models anytime from the model picker.
+After the switch, the model picker stays on the fallback model for the rest of the conversation. You can switch back to Fable models anytime from the model picker.
 
 **Note:** If you switch back to Fable models after an automatic model switch, the same Fable safeguards may cause Claude to fall back again if your original request is still part of the conversation. Editing your previous message before retrying often helps.
 
@@ -27477,7 +27477,7 @@ Blocked requests are billed differently depending on when the block happens:
 
 - **Blocked after Claude starts responding:** If a request is blocked midstream, the input tokens and those streamed before the block are charged at the rates of the model that produced them.
 
-- **Fallback requests:** If you are opted into automatic model switching, and the conversation switches to Opus after a block, the Opus response is charged separately, at the respective model’s rates. We provide a credit to compensate for the cache miss of the fallback request at the time of the request.
+- **Fallback requests:** If you are opted into automatic model switching, and the conversation switches to the fallback model after a block, the fallback response is charged separately, at the fallback model's rates. We provide a credit to compensate for the cache miss of the fallback request at the time of the request.
 
 Learn more about **[refusals and fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#how-refusals-are-billed)**.
 

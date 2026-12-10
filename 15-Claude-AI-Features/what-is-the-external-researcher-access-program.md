@@ -2,7 +2,7 @@
 title: "What is the External Researcher Access Program? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9125743-what-is-the-external-researcher-access-program"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:23:54Z"
+fetched_at: "2026-12-10T06:25:59Z"
 tags: ["claude-ai", "search"]
 ---
 
@@ -41,7 +41,7 @@ Please complete the following application form with details about your team and 
 
 3.  **Please note that given the substantial number of applications we receive (sometimes thousands in a single week), we regret that we cannot provide individual responses to unapproved submissions.** In addition, we reserve the right to reject submissions for any reason and will not be able to provide explanations for each individual applicant. However, we appreciate the time and effort put into each submission and will carefully review all entries. Thank you for your understanding.
 
-If you are having an issue that requires a response urgently (e.g., you’ve suddenly run out of your credits before a major conference), please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#bbc9dec8dedac9d8d3dec9dad8d8dec8c8fbdad5cfd3c9d4cbd2d895d8d4d6). However, please note that we will not be able to respond if your question is already addressed by the following FAQ.
+If you are having an issue that requires a response urgently (e.g., you’ve suddenly run out of your credits before a major conference), please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f88a9d8b9d998a9b909d8a999b9b9d8b8bb899968c908a9788919bd69b9795). However, please note that we will not be able to respond if your question is already addressed by the following FAQ.
 
 ------------------------------------------------------------------------
 

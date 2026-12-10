@@ -2,7 +2,7 @@
 title: "Enterprise Frontier Safeguards FAQ - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-02T06:25:27Z"
+fetched_at: "2026-12-10T06:25:25Z"
 tags: ["api", "enterprise", "rag"]
 ---
 
@@ -48,7 +48,7 @@ No. On Claude Platform, EFS applies to every request to every model in a workspa
 
 ### Do I have to turn on EFS for my whole organization?
 
-No. On Claude Platform, getting access to EFS doesn’t turn EFS on for any workspace. Selecting EFS for one workspace doesn’t change your other workspaces. Access Transparency is an exception: once it’s on, it’s on for your whole organization, and you can’t turn it off. See [Check Access Transparency](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#check-access-transparency). If your organization has a Legacy ZDR arrangement, workspaces on **Legacy ZDR** stay there. To use EFS, create a new workspace and use it instead of your Legacy ZDR workspace.
+No. On Claude Platform, getting access to EFS doesn’t turn EFS on for any workspace. Selecting EFS for one workspace doesn’t change your other workspaces. Access Transparency is an exception on Claude Platform and Claude Models on Google Cloud (Anthropic managed): it turns on for your whole organization. You can’t turn it off. See [Check Access Transparency](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#check-access-transparency). If your organization has a Legacy ZDR arrangement, workspaces on **Legacy ZDR** stay there until you move them, as [Turn on EFS for a workspace](manage-claude-enterprise-frontier-safeguards-setup-console.md#turn-on-efs-for-a-workspace) describes. On Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, create a new workspace instead, and select **Enterprise Frontier Safeguards** as you create it.
 
 A request from a workspace on **Legacy ZDR** to a model that [requires 30-day data retention](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements) fails with a 400 error unless Anthropic has authorized your organization to use it under Legacy ZDR. Send those requests from a workspace that uses EFS or Anthropic-managed storage instead.
 
@@ -57,6 +57,14 @@ A request from a workspace on **Legacy ZDR** to a model that [requires 30-day da
 EFS covers requests to the Messages API in a workspace configured for EFS regardless of model. It does not cover data that is stored by Claude Platform features for their own use, even within a Messages API request, such as code execution containers, Files API uploads, Batch API results, and Claude Managed Agents sessions. See [API and data retention](manage-claude-api-and-data-retention.md#feature-eligibility) for each feature.
 
 EFS applies from the time the configuration takes effect. Data written earlier remains where it was written until it expires.
+
+### Can I send protected health information (PHI) to a workspace that uses EFS?
+
+No.
+
+EFS is not a [HIPAA-eligible service](manage-claude-api-and-data-retention.md#hipaa-readiness) and is not covered under your Business Associate Agreement (BAA). Do not send protected health information (PHI) to a workspace that uses EFS.
+
+For where to run workloads with PHI, see [Plan your setup](manage-claude-enterprise-frontier-safeguards-setup-console.md#plan-your-setup).
 
 ### Does EFS support the Batch API?
 
@@ -134,7 +142,7 @@ After you [stop using a bucket](manage-claude-enterprise-frontier-safeguards-ext
 
 ## EFS on Claude Platform on AWS
 
-To set up EFS on Claude Platform on AWS, follow [Set up Enterprise Frontier Safeguards on Claude Platform on AWS](manage-claude-enterprise-frontier-safeguards-setup-claude-platform-on-aws.md). Customer-managed encryption keys are available there with AWS KMS.
+To set up EFS on Claude Platform on AWS, follow [Set up Enterprise Frontier Safeguards on Claude Platform on AWS](manage-claude-enterprise-frontier-safeguards-setup-claude-platform-on-aws.md). Customer-managed encryption keys are available there with AWS KMS. Access Transparency turns on for one workspace at a time. See [Check Access Transparency](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#check-access-transparency).
 
 ## EFS on Claude Models on Google Cloud (Anthropic managed)
 
@@ -152,7 +160,7 @@ Plan your checks and your move to production around these times:
 
 | Change | How long it takes |
 |:---|:---|
-| A new workspace, or one that uses Anthropic-managed storage, [starts using customer-owned storage](manage-claude-enterprise-frontier-safeguards-external-storage.md#how-long-changes-take) | Usually within 10 minutes, but it can take longer. Once the first new object arrives in your bucket, wait 10 more minutes. |
+| A new workspace, or one with no bucket, [starts using customer-owned storage](manage-claude-enterprise-frontier-safeguards-external-storage.md#how-long-changes-take) | Usually within 10 minutes, but it can take longer. Once the first new object arrives in your bucket, wait 10 more minutes. |
 | [Access Transparency starts recording](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#check-access-transparency) after it turns on | Within 2 hours |
 | An Access Transparency event arrives in your Activity Feed | Within 2 business days of the access it records |
 | A [customer-managed key](manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md#attach-a-customer-managed-key) takes effect on a workspace that already serves traffic | Up to a day |
@@ -167,7 +175,7 @@ Plan your checks and your move to production around these times:
 | Sealed Safety Data | Prompts, responses, and model reasoning, encrypted in Anthropic’s format. Your team can’t read it, even in your own bucket. See [What’s stored, and where](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md#what-is-stored). |
 | Transcript | A readable copy of a prompt and response, for your team to read. |
 | Safety Correspondence | Safety Cases, Safety Notices, and your Safety Case Responses. Never prompts and responses. |
-| Safety data bucket | The bucket in your own cloud account that a workspace uses for Sealed Safety Data. You select it under **Sealed Safety Data storage** on the workspace’s [Data retention](playground.md) page. EFS requires one. |
+| Safety data bucket | The bucket in your own cloud account that a workspace uses for Sealed Safety Data. You select it under **Sealed Safety Data storage** on the workspace’s [Data retention](platform-claude-com-spending-rate-limits.md) page. EFS requires one. |
 | Case bucket | The bucket where Anthropic sends a workspace’s Transcripts and Safety Cases, in a form that your team can read. You select it under [**Safety Case and Transcript storage**](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md#the-two-storage-settings). EFS requires one on Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS. One bucket can be both the Safety data bucket and the Case bucket, so plan to use one for both. |
 | Legacy ZDR | [ZDR](manage-claude-api-and-data-retention.md) with real-time safeguards but without automated safety monitoring. Anthropic doesn’t store prompts or responses after the API response is returned, except where needed to comply with law or combat misuse. |
 | Anthropic-managed storage | Storage that Anthropic runs, used by workspaces on the **Anthropic managed** card. |
@@ -178,7 +186,7 @@ Plan your checks and your move to production around these times:
 | Human Review | Also called Anthropic Human Review. On Claude Platform with Anthropic-managed storage, if the Claude Console shows **Who reviews flagged cases?**, **Anthropic** turns it on and **My organization** turns it off. With it on, a small, specialized team at Anthropic can review what automated safety monitoring finds. With EFS, it’s always off. See [where you can turn off Anthropic Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review). |
 | Access Transparency | A record, through the Compliance API, of access to your data by Anthropic personnel, for everything [Access Transparency covers](manage-claude-access-transparency.md#what-access-transparency-covers). |
 | Safety Case | A record that Anthropic may open when automated safety monitoring finds a potential violation of Anthropic’s Usage Policy in a workspace without Anthropic Human Review. It lists the related Transcripts by identifier. [Review Safety Cases](manage-claude-enterprise-frontier-safeguards-flagged-cases.md) says which workspaces get one. |
-| Storage destination | A bucket that you connect under **Storage destinations** on the [Data retention](playground.md) page in the Claude Console. You select one for a workspace under **Sealed Safety Data storage** or **Safety Case and Transcript storage**. |
+| Storage destination | A bucket that you connect under **Storage destinations** on the [Data retention](platform-claude-com-spending-rate-limits.md) page in the Claude Console. You select one for a workspace under **Sealed Safety Data storage** or **Safety Case and Transcript storage**. |
 | Anthropic-managed key | The key Anthropic uses to encrypt your data when you don’t attach your own. |
 
 ## Reference

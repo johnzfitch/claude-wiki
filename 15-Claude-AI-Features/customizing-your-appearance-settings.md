@@ -2,11 +2,13 @@
 title: "Customizing your appearance settings | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8887527-customizing-your-appearance-settings"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-09T06:24:00Z"
+fetched_at: "2026-12-10T06:26:49Z"
 tags: ["claude-ai"]
 ---
 
 # Customizing your appearance settings
+
+Updated today
 
 
 ## How to switch between light and dark mode
@@ -25,7 +27,7 @@ tags: ["claude-ai"]
 2.  Select from Default, Anthropic Sans, System, OpenDyslexic, and Atkinson Hyperlegible Next. To choose whether Claude's responses use the same font, set **Response font** to Match interface or Anthropic Serif.
 
 
-In the refreshed look on Claude for iOS, open the side menu, tap the gear (or your initials or photo) to open Settings, then tap “Response font” and choose “Anthropic Sans” or “Anthropic Serif.”
+In the refreshed look on Claude for iOS, open the side menu, tap the gear (or your initials or photo) to open Settings, then tap “Appearance.” Tap “Response font” and choose “Anthropic Sans” or “Anthropic Serif.” If you don't see Appearance, “Response font” is on the main Settings list.
 
 ## Can I disable the sidebar?
 

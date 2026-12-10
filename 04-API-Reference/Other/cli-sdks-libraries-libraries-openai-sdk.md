@@ -48,7 +48,7 @@ To use the OpenAI SDK compatibility feature, you need to:
 1.  Use an official OpenAI SDK.
 2.  Change the following:
     - Update your base URL to point to the Claude API.
-    - Replace your OpenAI key with a [Developer API key](spending-rate-limits.md) from the Claude Console.
+    - Replace your OpenAI key with a [Developer API key](platform-claude-com-spending-rate-limits.md) from the Claude Console.
     - If your key is a [personal or service account key](manage-claude-api-keys.md#key-types) scoped to the organization, also send the `anthropic-workspace-id` header on every request. For example, set it as a default header on the client. See [Select a workspace](manage-claude-api-keys.md#select-a-workspace) on the Developer API keys page.
     - Update your model name to use a [Claude model](../../20-Models/about-claude-models-overview.md).
 3.  Review the following sections for what features are supported.

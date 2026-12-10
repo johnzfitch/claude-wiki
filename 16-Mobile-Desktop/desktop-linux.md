@@ -2,8 +2,8 @@
 title: "Claude Desktop on Linux (beta) - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop-linux"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-03T06:29:49Z"
-last_modified: "Thu, 03 Dec 2026 06:22:58 GMT"
+fetched_at: "2026-12-10T06:24:56Z"
+last_modified: "Thu, 10 Dec 2026 05:44:24 GMT"
 tags: ["claude-code", "desktop"]
 ---
 
@@ -186,7 +186,6 @@ If Cowork shows one of these messages, fix the requirement it names, then restar
 ## [](#what’s-not-in-the-linux-beta-yet)What’s not in the Linux beta yet
 
 - **Computer Use**: [app and screen control](desktop.md#let-claude-use-your-computer) isn’t available on Linux.
-- **Dictation**: voice input isn’t available in the Linux desktop app. Use [voice dictation](../02-Claude-Code-CLI/voice-dictation.md) in the CLI instead.
 - **Quick Entry global hotkey**: works on X11. On native Wayland it requires your desktop environment’s GlobalShortcuts portal.
 - **Fedora and RHEL**: only Debian-based distributions are supported today.
 
