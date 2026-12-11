@@ -2,8 +2,8 @@
 title: "Set up Code Review - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-review-setup"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:28:27Z"
-last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
+fetched_at: "2026-12-11T06:24:01Z"
+last_modified: "Fri, 11 Dec 2026 05:00:55 GMT"
 tags: ["claude-code"]
 ---
 

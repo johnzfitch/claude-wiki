@@ -2,13 +2,13 @@
 title: "Models, usage, and limits in Claude Code | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-10T06:25:46Z"
+fetched_at: "2026-12-11T06:24:00Z"
 tags: ["claude-code", "safety"]
 ---
 
 # Models, usage, and limits in Claude Code
 
-October 27, 2026
+Updated today
 
 
 This guide explains which model you are using, how usage is metered, and how to keep long sessions within their context and usage limits.
@@ -29,9 +29,9 @@ If you signed in with an Enterprise seat, you generally do not need to think abo
 
 Run **`/model`** at any time to see which model you're using, check which models are available to your account, and switch between them. Your default model depends on how you signed in and on your organization's settings. As a rough guide:
 
-- **Sonnet** is the right choice for the large majority of coding work. It is fast, capable, and cost-efficient.
+- **Opus** is the recommended starting point for most coding, and offers deeper reasoning for harder problems such as large cross-cutting refactors, difficult debugging, or architectural decisions. It uses meaningfully more of your quota, so consider switching to Sonnet for routine work.
 
-- **Opus** offers deeper reasoning for harder problems such as large cross-cutting refactors, difficult debugging, or architectural decisions. It uses meaningfully more of your quota, so consider switching to Sonnet for routine work.
+- **Sonnet** is a good choice for lighter, well-scoped tasks. It is fast, capable, and cost-efficient.
 
 - **Haiku** is the fastest and cheapest option, well suited to quick lookups, simple edits, or high-volume scripted runs.
 
@@ -85,7 +85,7 @@ Every previous message is resent on every turn, so a session that has wandered t
 
 Opus costs several times more per turn than Sonnet, and Sonnet more than Haiku. Spending Opus on routine work is the fastest way to drain a daily limit.
 
-**Reasonable defaults:** Sonnet for most coding (features, tests, known bugs, refactors); Opus when you're genuinely stuck or the change is wide (hard debugging, cross-cutting refactors, architecture calls); Haiku for quick mechanical work (renames, log lines, regex explanations, boilerplate).
+**Reasonable defaults:** Opus for most coding (features, debugging, refactors, architecture calls); Sonnet for lighter, well-scoped tasks; Haiku for quick mechanical work (renames, log lines, regex explanations, boilerplate).
 
 ### 3. Point at files instead of pasting them
 

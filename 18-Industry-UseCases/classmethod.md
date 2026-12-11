@@ -2,7 +2,7 @@
 title: "Classmethod Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/classmethod"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:11Z"
+fetched_at: "2026-12-11T06:24:57Z"
 tags: ["case-studies", "claude-code"]
 ---
 
@@ -82,6 +82,9 @@ Their vision is clear: transform how software gets built in Japan, enabling smal
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -89,6 +92,3 @@ Their vision is clear: transform how software gets built in Japan, enabling smal
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

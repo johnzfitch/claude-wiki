@@ -2,7 +2,7 @@
 title: "Claude Opus 5.5 system prompts - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5-5"
 category: "20-Models"
-fetched_at: "2026-12-03T06:30:38Z"
+fetched_at: "2026-12-11T06:24:21Z"
 tags: ["models", "prompting"]
 ---
 

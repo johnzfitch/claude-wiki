@@ -2,13 +2,11 @@
 title: "Business Associate Agreements (BAA) for Commercial Customers | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-10T06:25:52Z"
+fetched_at: "2026-12-11T06:25:05Z"
 tags: ["enterprise", "rag"]
 ---
 
 # Business Associate Agreements (BAA) for Commercial Customers
-
-Updated today
 
 
 *This article is about our commercial products such as Claude for Work and the Anthropic API. For our consumer products such as Claude Free, Pro, Max, Ultra and when accounts from those plans use Claude Code, see **[here](https://privacy.claude.com/en/collections/10663362-consumers)**.*

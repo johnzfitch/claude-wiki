@@ -2,8 +2,8 @@
 title: "Feature availability - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/feature-availability"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-05T06:20:01Z"
-last_modified: "Sat, 05 Dec 2026 04:59:50 GMT"
+fetched_at: "2026-12-11T06:24:02Z"
+last_modified: "Fri, 11 Dec 2026 05:00:59 GMT"
 tags: ["claude-code"]
 ---
 
@@ -32,7 +32,7 @@ Compare which Claude Code features work on each Anthropic subscription plan, the
 
 Copy pageCopy page
 
-The Claude Code CLI and everything that runs locally work on every provider. For setup instructions per provider, see the [Enterprise deployment overview](third-party-integrations.md). To skip straight to what is missing on your provider, see the [summary by provider](#summary-by-provider) tabs. In the tables below, ✓ means available, ✗ means not available, and “See note” links to a footnote for partial support. A qualifier after ✓ narrows availability to that subset, and “Admin-enabled” means the feature is off until an organization admin turns it on.
+The Claude Code CLI works on every provider. For setup instructions per provider, see the [Enterprise deployment overview](third-party-integrations.md). To skip straight to what is missing on your provider, see the [summary by provider](#summary-by-provider) tabs. In the tables below, ✓ means available, ✗ means not available, and “See note” links to a footnote for partial support. A qualifier after ✓ narrows availability to that subset, and “Admin-enabled” means the feature is off until an organization admin turns it on.
 
 ## [](#availability-by-model-provider)Availability by model provider
 
@@ -160,7 +160,7 @@ Each tab lists what is unavailable or partially supported on that provider, with
 
 If you set `CLAUDE_CODE_USE_VERTEX` to use Claude Code with Google Cloud’s Agent Platform, you’re on this provider.**Not available:** all [features that require a Claude subscription](#features-that-require-a-claude-subscription), plus [Advisor](advisor.md), [Channels](channels.md), the [analytics dashboard](../13-Enterprise-Admin/analytics.md), [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), and the [`/design-sync` and `/import` commands](commands.md#all-commands).**Partial support:**
 
-- [Desktop](../16-Mobile-Desktop/desktop.md): via [managed settings](https://claude.com/docs/third-party/claude-desktop/configuration) or [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/overview)
+- [Desktop](../16-Mobile-Desktop/desktop.md): via [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/overview)
 - [Web search](tools-reference.md#websearch-tool-behavior): Opus 4, Sonnet 4, Haiku 4.5, and later models
 - [Fast mode](fast-mode.md#use-fast-mode-on-agent-platform): Fable 5.2 in the `global`, `us`, and `eu` regions, or standard speed if Agent Platform refuses fast mode
 - [Auto mode](auto-mode-config.md): Sonnet 5 or later, Opus 4.7 or later, Haiku 5.5, and Fable models only
@@ -194,7 +194,6 @@ If you authenticate through a cloud provider or an Anthropic Console API key, th
 | [Channels](channels.md) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
 | [Skills from MCP servers](../06-MCP-Tools/General/mcp.md#requirements-for-skills-from-mcp-servers) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
 | Computer use ([CLI](computer-use.md)) | ✓ | ✓ | ✓ | Owner-enabled | Owner-enabled |
-| Dispatch ([Desktop](../16-Mobile-Desktop/desktop.md#sessions-from-dispatch)) | Not available to new users | Not available to new users | Not available to new users | Not available to new users | Not available to new users |
 | [Code Review](code-review.md) | ✗ | ✗ | ✗ | ✓ | ✓ |
 | [PR Steward](pr-steward.md) | ✗ | ✗ | ✗ | ✓ | ✓ |
 | [Claude Approvals](approvals.md) | ✗ | ✗ | ✗ | ✓ | ✓ |
@@ -207,7 +206,7 @@ If you authenticate through a cloud provider or an Anthropic Console API key, th
 | [Compliance API](../04-API-Reference/Admin/compliance.md) | ✗ | ✗ | ✗ | ✗ | ✓ |
 | [Zero Data Retention](zero-data-retention.md) | ✗ | ✗ | ✗ | ✗ | ✓ ^([7](#fn7)) |
 
-⁶ On Enterprise, requires a premium seat or a Chat + Claude Code seat. See [Use Claude Code in the cloud](claude-code-on-the-web.md).  
+⁶ On Enterprise, requires [a seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan). See [Use Claude Code in the cloud](claude-code-on-the-web.md).  
 ⁷ Not included in the standard Enterprise plan. Requires separate enablement by Anthropic for qualified accounts. See [Zero Data Retention](zero-data-retention.md). For pricing and the full plan comparison, see [Team plans](../17-Billing-Plans/what-is-the-team-plan.md) and [Enterprise plans](../17-Billing-Plans/what-is-the-enterprise-plan.md).
 
 ### [](#ultra-plan)Ultra plan

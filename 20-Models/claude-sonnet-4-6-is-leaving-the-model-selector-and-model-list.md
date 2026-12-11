@@ -2,7 +2,7 @@
 title: "Claude Sonnet 4.6 is leaving the model selector and model list | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list"
 category: "20-Models"
-fetched_at: "2026-12-10T06:26:16Z"
+fetched_at: "2026-12-11T06:25:14Z"
 tags: ["claude-code", "models"]
 ---
 
@@ -35,7 +35,7 @@ This change doesn’t affect Sonnet 4.6 in:
 
 Your Sonnet 4.6 chats are still in your account, and nothing was deleted. As of December 8, 2026, chats move to Sonnet 5.5 or your default model as you continue them. Not every chat, task, or scheduled task switches automatically, so we recommend choosing Sonnet 5.5 in each one. You can switch to a different model at any time.
 
-To keep a copy of your chats, you can export your data at any time. Learn more about **[exporting your Claude data](https://support.claude.com/en/articles/9450526)**.
+To keep a copy of your chats, you can export your data at any time. Learn more about **[exporting your Claude data](../22-Safety-Policy/export-your-claude-data-claude-help-center.md)**.
 
 ## What happens in Claude Code
 
@@ -53,7 +53,7 @@ You can change the model at any point in a chat. The change applies starting wit
 
 2.  Choose a model, or click “More models” to see additional options.
 
-Learn more about **[changing the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
+Learn more about **[changing the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
 
 ### In Claude Code
 

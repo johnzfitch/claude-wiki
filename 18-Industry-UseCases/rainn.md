@@ -2,13 +2,13 @@
 title: "RAINN Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/rainn"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:27:24Z"
+fetched_at: "2026-12-11T06:26:13Z"
 tags: ["bedrock", "case-studies", "claude-code"]
 ---
 
 # RAINN brings crisis support to encrypted messaging platforms with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments

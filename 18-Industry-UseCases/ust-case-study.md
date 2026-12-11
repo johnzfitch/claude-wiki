@@ -2,7 +2,7 @@
 title: "UST Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/ust-case-study"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:27:30Z"
+fetched_at: "2026-12-11T06:26:18Z"
 tags: ["case-studies"]
 ---
 
@@ -29,6 +29,9 @@ UST is training 20,000 of its engineers, architects, consultants, and industry s
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -36,6 +39,3 @@ UST is training 20,000 of its engineers, architects, consultants, and industry s
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

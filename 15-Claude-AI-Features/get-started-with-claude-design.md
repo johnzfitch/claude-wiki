@@ -2,18 +2,20 @@
 title: "Get started with Claude Design | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604416-get-started-with-claude-design"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-10T06:25:47Z"
+fetched_at: "2026-12-11T06:24:01Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with Claude Design
 
+Updated today
 
-**[Claude Design](product-design.md)** lets you create designs, interactive prototypes, one-pagers, and other visual work by chatting with Claude. It's one of the templates you can start an artifact from, so you can use it in any chat, in Claude Code, and from the **Artifacts** tab, with on-canvas editing and your design system included. This guide walks you through creating your first design, iterating on it, and getting the most out of it. Learn more about **[what artifacts are and how to use them](what-are-artifacts-and-how-do-i-use-them.md)**.
+
+**[Claude Design](product-design.md)** lets you create designs, interactive prototypes, one-pagers, and other visual work by chatting with Claude. It's one of the templates you can start an artifact from, so you can use it in any chat, in Claude Code, and from the **Artifacts** tab, with on-canvas editing and your design system included. This guide walks you through creating your first design, iterating on it, and getting the most out of it. Learn more about **[what artifacts are and how to use them](https://support.claude.com/en/articles/9487310)**.
 
 Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans, and it's on by default. On Enterprise plans, it turns on by default on October 15, 2026, and owners can turn it on before then in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**. The standalone version at claude.ai/design closes on December 14, 2026. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 
-This guide assumes your organization’s design system has already been set up, so everything you create will automatically use your brand’s colors, typography, and component patterns. If you’re a design lead who needs to set up or modify the design system itself, see **[Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)**.
+This guide assumes your organization’s design system has already been set up, so everything you create will automatically use your brand’s colors, typography, and component patterns. If you’re a design lead who needs to set up or modify the design system itself, see **[Set up your design system in Claude Design](../21-Account-Support/set-up-your-design-system-in-claude-design.md)**.
 
 **[Create an artifact with Claude](https://claude.ai/artifacts)**
 
@@ -27,7 +29,7 @@ This guide assumes your organization’s design system has already been set up, 
 
 - **In the Claude app for iOS and Android:** Ask for a design in any conversation and check back later for the result, then view it full screen in the **Artifacts** tab. You can also edit a design. To change sharing settings, use Claude on web or desktop.
 
-- **At claude.ai/design:** The standalone version keeps working until it closes on December 14, 2026. Your existing projects stay there until then. You can move them to Claude on any plan, including the Free plan. Move your design systems to Claude before it closes. On paid plans, you can move design systems you own. When an Owner or Primary Owner moves everything for your organization, its design systems move too. The Free plan doesn't include design systems in Claude, but you can download any design system you own. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
+- **At claude.ai/design:** The standalone version keeps working until it closes on December 14, 2026. Your existing projects stay there until then. You can move them to Claude on any plan, including the Free plan. Move your design systems to Claude before it closes. On paid plans, you can move design systems you own. When an Owner or Primary Owner moves everything for your organization, its design systems move too. With the HIPAA-ready configuration, that's the only way to move them. The Free plan doesn't include design systems in Claude, but you can download any design system you own. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 
 ------------------------------------------------------------------------
 
@@ -67,11 +69,11 @@ When you create a project, it automatically inherits your organization’s desig
 
 Bring in one or several design systems from a GitHub repo, design files, raw uploads, or your local codebase using the /design-sync command in Claude Code. Claude builds with your real design system components, checks its own output against your design system, and makes corrections before you see them.
 
-On Enterprise plans, admins can reserve publishing, setting the default, and deleting design systems for specific users. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+On Enterprise plans, admins can reserve publishing, setting the default, and deleting design systems for specific users. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
 
 ### Bring over a design system from claude.ai/design
 
-On paid plans, design systems you made in the standalone version at claude.ai/design can move over. Claude can then use them in any chat, including in Claude Code. Move them before the standalone version closes on December 14, 2026. The Free plan doesn't include design systems in Claude, but you can download ones you own. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
+On paid plans, design systems you made in the standalone version at claude.ai/design can move over. Claude can then use them in any chat, including in Claude Code. Move them before the standalone version closes on December 14, 2026. With the HIPAA-ready configuration, design systems move only when an Owner or Primary Owner uses "Move everything." The Free plan doesn't include design systems in Claude, but you can download ones you own. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 
 ### Add context to your project
 
@@ -147,7 +149,7 @@ Use **comments** for targeted, component-level changes (“fix this button,” �
 
 ## Use Claude Design with a keyboard
 
-To get into and out of the artifact panel, and to comment from the panel's header, see **[Use artifacts with a keyboard or screen reader](https://support.claude.com/en/articles/17457950)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how the tables show keys.
+To get into and out of the artifact panel, and to comment from the panel's header, see **[Use artifacts with a keyboard or screen reader](use-artifacts-with-a-keyboard-or-screen-reader-claude-help-center.md)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how the tables show keys.
 
 A design is a canvas of artboards. Each artboard holds layers, such as text, shapes, and images, and a layer can hold other layers inside it.
 
@@ -225,7 +227,7 @@ Use the “Export” button in the upper right corner when viewing your project 
 
   - Send to Claude Code Web
 
-Designs start private to you. To share one, click "Share" and choose who can open it and what they can do. People you share a design with can view, comment on, or edit it. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
+Designs start private to you. To share one, click "Share" and choose who can open it and what they can do. People you share a design with can view, comment on, or edit it. Learn more about **[sharing artifacts](share-artifacts-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 

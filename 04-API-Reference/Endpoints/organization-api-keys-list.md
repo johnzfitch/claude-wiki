@@ -2,7 +2,7 @@
 title: "List API Keys - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/api_keys/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:30:12Z"
+fetched_at: "2026-12-11T06:23:58Z"
 tags: ["api"]
 ---
 
@@ -31,8 +31,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/organizations/api_keys
-
-List API Keys
 
 ##### Query parameters
 
@@ -401,7 +399,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

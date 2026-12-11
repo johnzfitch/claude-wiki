@@ -2,13 +2,11 @@
 title: "Create a Claude profile and choose a username | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18519800-create-a-claude-profile-and-choose-a-username"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-10T06:26:16Z"
+fetched_at: "2026-12-11T06:25:13Z"
 tags: ["claude-ai"]
 ---
 
 # Create a Claude profile and choose a username
-
-Updated today
 
 
 This article explains what Claude usernames are, how to choose one, and the rules for your username and Claude profile.
@@ -51,7 +49,7 @@ If you don't see the option to create a profile, or you see that your account ca
 
 If a username isn't available, it may be in use, previously used, reserved, too similar to another username, or against our rules. Choose a different one. Some usernames need a quick check so they go to the right person. If you're asked to verify one, follow the steps shown or contact support.
 
-If you can't get a username you think you should have, such as your own name, your brand, or a fan or parody name, **[contact support](how-to-get-support.md)**. We'll review your request, but we can't promise any username.
+If you can't get a username you think you should have, such as your own name, your brand, or a fan or parody name, **[contact support](https://support.claude.com/en/articles/9015913-how-to-get-support)**. We'll review your request, but we can't promise any username.
 
 ## Make your profile public or private
 
@@ -79,7 +77,7 @@ Open your profile, click "Edit" or the pencil icon, make your changes, then clic
 
 - **Photo:** Click your picture to upload a PNG, JPEG, or WebP file up to 10MB, or choose an avatar. This is also your Claude account photo.
 
-We check names, bios, links, photos, and collection names against our rules. If you see a message that something can't be shown on your profile, try something different. If you think it's a mistake, **[contact support](how-to-get-support.md)**.
+We check names, bios, links, photos, and collection names against our rules. If you see a message that something can't be shown on your profile, try something different. If you think it's a mistake, **[contact support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
 
 ## Add artifacts to your profile
 
@@ -155,9 +153,9 @@ We may email you if we change or remove your username, change your name, bio, or
 
 - **If we turn off your profile,** you'll see "Anthropic has turned off your profile for now." If we lift the restriction, your profile stays private until you make it public again.
 
-If you think we made a mistake or you've fixed the problem, reply to our email and tell us, or **[contact support](how-to-get-support.md)**. If your Claude account was suspended, learn more about **[Safeguards warnings and appeals](safeguards-warnings-and-appeals.md)**.
+If you think we made a mistake or you've fixed the problem, reply to our email and tell us, or **[contact support](https://support.claude.com/en/articles/9015913-how-to-get-support)**. If your Claude account was suspended, learn more about **[Safeguards warnings and appeals](safeguards-warnings-and-appeals.md)**.
 
-If you made a mistake in your username, **[contact support](how-to-get-support.md)**. We can't promise a change.
+If you made a mistake in your username, **[contact support](https://support.claude.com/en/articles/9015913-how-to-get-support)**. We can't promise a change.
 
 ## What happens when your plan changes
 

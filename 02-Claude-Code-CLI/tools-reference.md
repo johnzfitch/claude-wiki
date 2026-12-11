@@ -2,8 +2,8 @@
 title: "Tools reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/tools-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:30Z"
-last_modified: "Thu, 10 Dec 2026 05:22:00 GMT"
+fetched_at: "2026-12-11T06:23:55Z"
+last_modified: "Fri, 11 Dec 2026 05:09:16 GMT"
 tags: ["agents", "claude-code", "git", "hooks", "search"]
 ---
 
@@ -682,7 +682,7 @@ Claude’s reply can leave out anything on the page that Claude didn’t ask abo
 
 ### [](#webfetch-availability)Find out why WebFetch is unavailable
 
-If Claude can’t fetch any page, run `/status` in the session and check the `Organization configuration` and `Organization policy` lines:
+If Claude can’t fetch any page, run `/status` in a terminal or VS Code session and check the `Organization configuration` and `Organization policy` lines:
 
 - **`Organization configuration` lists `HIPAA`**: WebFetch is off. See [What developers see in Claude Code](hipaa-setup.md#what-developers-see-in-claude-code).
 - **`Organization policy` reports that the policy didn’t load and names web fetch**: follow any fix the line names. WebFetch becomes available again without a restart once a policy that allows it loads.

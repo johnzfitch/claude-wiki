@@ -2,8 +2,8 @@
 title: "Create a marketplace - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugin-marketplaces"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-10T06:25:18Z"
-last_modified: "Thu, 10 Dec 2026 05:21:59 GMT"
+fetched_at: "2026-12-11T06:23:48Z"
+last_modified: "Fri, 11 Dec 2026 05:04:37 GMT"
 tags: ["claude-code", "plugins"]
 ---
 

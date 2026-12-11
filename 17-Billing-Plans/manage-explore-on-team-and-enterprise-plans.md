@@ -2,13 +2,11 @@
 title: "Manage Explore on Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18944548-manage-explore-on-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-10T06:25:56Z"
+fetched_at: "2026-12-11T06:25:15Z"
 tags: ["billing", "enterprise"]
 ---
 
 # Manage Explore on Team and Enterprise plans
-
-Updated today
 
 
 Explore has two sections: **Your org**, for artifacts shared in your organization, and **Everyone**, an optional public collection that Anthropic picked. You choose which sections users see. This article explains how owners and admins can set up and manage Explore (beta) on Team and Enterprise plans.
@@ -271,7 +269,7 @@ Some Explore features are limited or unavailable for organizations with these co
 
 ### Does Explore share our artifacts outside our organization?
 
-No. External sharing and email invitations have their own settings. Learn more under **[Manage sharing outside your organization](https://support.claude.com/en/articles/16994751#h_fd0c095985)**.
+No. External sharing and email invitations have their own settings. Learn more under **[Manage sharing outside your organization](artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md#h_fd0c095985)**.
 
 ### Does our retention period still apply?
 

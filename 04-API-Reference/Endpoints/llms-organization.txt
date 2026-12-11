@@ -4273,8 +4273,6 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/organizations/api_keys
 
-List API Keys
-
 ##### Query parameters
 
 after_id: optional string
@@ -4642,7 +4640,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -4706,7 +4704,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/playground.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/spending-rate-limits-6781ad72.md) in the Claude Console.
 
 ##### Path parameters
 
@@ -4780,7 +4778,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -4841,8 +4839,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/organizations/api_keys/{api_key_id}
-
-Update API Key
 
 ##### Path parameters
 
@@ -4914,19 +4910,35 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [org_api_key_limit_exceeded](https://platform.claude.com/docs/en/api/http/organization/api_keys#org_api_key_limit_exceeded)HTTP status 400
+
+
+HTTP status 400error_code: "org_api_key_limit_exceeded"
+
+
 
 The organization has reached its limit of active API keys.
 
-error code [workspace_api_key_limit_exceeded](https://platform.claude.com/docs/en/api/http/organization/api_keys#workspace_api_key_limit_exceeded)HTTP status 400
+
+
+HTTP status 400error_code: "workspace_api_key_limit_exceeded"
+
+
 
 The workspace has reached its limit of active API keys.
 
-error code [api_key_requester_unconfirmed](https://platform.claude.com/docs/en/api/http/organization#api_key_requester_unconfirmed)HTTP status 403
+
+
+HTTP status 403error_code: "api_key_requester_unconfirmed"
+
+
 
 The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -4976,7 +4988,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -5043,7 +5055,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/playground.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/spending-rate-limits-6781ad72.md) in the Claude Console.
 
 ##### [Update API Key](https://platform.claude.com/docs/en/api/http/organization/api_keys/update)
 
@@ -5193,7 +5205,7 @@ error_code: "workspace_api_key_limit_exceeded"
 
 
 
-"org_api_key_limit_exceeded"⁠HTTP status 400
+HTTP status 400error_code: "org_api_key_limit_exceeded"
 
 
 
@@ -5211,7 +5223,7 @@ error_code: "org_api_key_limit_exceeded"
 
 
 
-"workspace_api_key_limit_exceeded"⁠HTTP status 400
+HTTP status 400error_code: "workspace_api_key_limit_exceeded"
 
 
 
@@ -5368,7 +5380,9 @@ Update your organization's Compliance Settings.
 
 Setting `state` to `enabled` turns on the Compliance API and begins capturing organization activity events. Setting it to `disabled` turns both off. Access Transparency events are an exception: they are still captured while the Compliance API is disabled, and the Compliance API activity feed returns them once it is enabled again. `state` reflects whether the Compliance API is enabled.
 
-A request that sets `state` to its current value succeeds and leaves the resource unchanged. A `disabled` request stays in effect until a later `enabled` request or the organization's next provisioning action that enables Access Transparency: enabling Access Transparency also enables the Compliance API, which serves its activity events, so such provisioning (including re-runs) re-enables the Compliance API even after a `disabled` request. Automated provisioning never disables compliance settings.
+A request that sets `state` to its current value succeeds and leaves the resource unchanged. Automated provisioning never disables compliance settings.
+
+A `disabled` request that would turn the Compliance API off can be refused with a 400 error (`error_code` `compliance_api_in_use`) if the organization has a feature that requires it. The error message says which feature.
 
 ##### Headers
 
@@ -5474,7 +5488,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 400error_code: "compliance_api_in_use"
+
+
+
+The Compliance API can't be disabled because the organization has a feature that requires it. The error message says which feature. For help, contact Anthropic support.
+
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -5529,6 +5555,16 @@ Retrieve your organization's Compliance Settings.
 Update your organization's Compliance Settings.
 
 ##### Models
+
+
+
+ComplianceAPIInUseErrorDetails object{ error_code }
+
+
+
+error_code: "compliance_api_in_use"
+
+
 
 
 
@@ -5684,6 +5720,34 @@ defaultenabled
 
 ComplianceSettingsStateDisabled object{ type: "disabled" }
 
+
+
+
+
+type: "disabled"
+
+
+
+defaultdisabled
+
+##### Errors
+
+
+
+HTTP status 400error_code: "compliance_api_in_use"
+
+
+
+The Compliance API can't be disabled because the organization has a feature that requires it. The error message says which feature. For help, contact Anthropic support.
+
+
+
+details: [ComplianceAPIInUseErrorDetails](https://platform.claude.com/docs/en/api/http/organization/compliance_settings#compliance_api_in_use_error_details) { error_code }
+
+
+
+error_code: "compliance_api_in_use"
+
 ---
 
 ## Create External Key - Claude API Reference
@@ -5765,11 +5829,15 @@ region: optional string or null
 
 AWS region. Derived from `kms_arn` if omitted.
 
+
+
 role_arn: optional string or null⁠Deprecated
 
 
 
-IAM role ARN. Deprecated; this field is ignored.
+IAM role ARN. This field is ignored.
+
+Leave this field out.
 
 
 
@@ -5865,11 +5933,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [user_profile_not_found](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_found)HTTP status 400
+
+
+HTTP status 400error_code: "user_profile_not_found"
+
+
 
 The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -5922,7 +5998,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -6030,11 +6106,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [external_key_in_workspace_policy](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_in_workspace_policy)HTTP status 400
+
+
+HTTP status 400error_code: "external_key_in_workspace_policy"
+
+
 
 The External Key can't be deleted or reconfigured while the organization's Workspace Policy lists it as an allowed key.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -6064,7 +6148,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -6260,11 +6344,15 @@ region: optional string or null
 
 AWS region. Derived from `kms_arn` if omitted.
 
+
+
 role_arn: optional string or null⁠Deprecated
 
 
 
-IAM role ARN. Deprecated; this field is ignored.
+IAM role ARN. This field is ignored.
+
+Leave this field out.
 
 
 
@@ -6382,7 +6470,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -6521,7 +6609,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -6663,11 +6751,15 @@ region: optional string or null
 
 AWS region. Derived from `kms_arn` if omitted.
 
+
+
 role_arn: optional string or null⁠Deprecated
 
 
 
-IAM role ARN. Deprecated; this field is ignored.
+IAM role ARN. This field is ignored.
+
+Leave this field out.
 
 
 
@@ -6739,11 +6831,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [external_key_in_workspace_policy](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_in_workspace_policy)HTTP status 400
+
+
+HTTP status 400error_code: "external_key_in_workspace_policy"
+
+
 
 The External Key can't be deleted or reconfigured while the organization's Workspace Policy lists it as an allowed key.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -6790,7 +6890,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -6916,7 +7016,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -6947,7 +7051,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -7051,11 +7155,15 @@ region: optional string or null
 
 AWS region. Derived from `kms_arn` if omitted.
 
+
+
 role_arn: optional string or null⁠Deprecated
 
 
 
-IAM role ARN. Deprecated; this field is ignored.
+IAM role ARN. This field is ignored.
+
+Leave this field out.
 
 
 
@@ -7287,7 +7395,7 @@ One of the following:
 
 
 
-"external_key_in_workspace_policy"⁠HTTP status 400
+HTTP status 400error_code: "external_key_in_workspace_policy"
 
 
 
@@ -7305,7 +7413,7 @@ error_code: "external_key_in_workspace_policy"
 
 
 
-"external_key_validation_failed"⁠HTTP status 400
+HTTP status 400error_code: "external_key_validation_failed"
 
 
 
@@ -7323,7 +7431,7 @@ error_code: "external_key_validation_failed"
 
 
 
-"external_key_validation_timed_out"⁠HTTP status 400
+HTTP status 400error_code: "external_key_validation_timed_out"
 
 
 
@@ -7341,7 +7449,7 @@ error_code: "external_key_validation_timed_out"
 
 
 
-"external_key_changed"⁠HTTP status 409
+HTTP status 409error_code: "external_key_changed"
 
 
 
@@ -7429,7 +7537,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -7482,7 +7594,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -7718,7 +7830,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -7775,7 +7891,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -8180,7 +8296,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -8332,7 +8448,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -8584,7 +8700,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -8638,7 +8758,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -8933,7 +9053,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -8998,7 +9122,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -9105,7 +9229,7 @@ match: [FederationRuleMatch](https://platform.claude.com/docs/en/api/http/organi
 
 
 
-Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient.
+Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient, and neither is an `iss` entry in `claims` that equals the issuer's own `issuer_url`.
 
 
 
@@ -9247,7 +9371,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -9330,7 +9458,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -9730,7 +9858,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -9903,7 +10031,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -10154,7 +10282,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -10220,7 +10352,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -10386,7 +10518,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -10423,7 +10559,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -10611,7 +10747,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -10723,7 +10859,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -10754,7 +10894,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -10919,7 +11059,7 @@ FederationRuleMatch object{ audience, claims, condition, subject_prefix }
 
 Does the incoming JWT qualify?
 
-All populated fields must pass; omitted fields are skipped. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient.
+All populated fields must pass; omitted fields are skipped. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient, and neither is an `iss` entry in `claims` that equals the issuer's own `issuer_url`, which narrows nothing.
 
 
 
@@ -11272,35 +11412,67 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [already_member](https://platform.claude.com/docs/en/api/http/organization/invites#already_member)HTTP status 400
+
+
+HTTP status 400error_code: "already_member"
+
+
 
 The email address already belongs to a user in the organization. The message names the user.
 
-error code [cannot_invite_emails_with_unverified_domains](https://platform.claude.com/docs/en/api/http/organization/invites#cannot_invite_emails_with_unverified_domains)HTTP status 400
+
+
+HTTP status 400error_code: "cannot_invite_emails_with_unverified_domains"
+
+
 
 The email address's domain is not one of the verified domains of the organization's parent organization.
 
-error code [email_domain_not_allowed](https://platform.claude.com/docs/en/api/http/organization/invites#email_domain_not_allowed)HTTP status 400
+
+
+HTTP status 400error_code: "email_domain_not_allowed"
+
+
 
 The organization restricts invites to an allowed list of email domains, and the list is empty or does not include the email address's domain.
 
-error code [invite_already_exists](https://platform.claude.com/docs/en/api/http/organization/invites#invite_already_exists)HTTP status 400
+
+
+HTTP status 400error_code: "invite_already_exists"
+
+
 
 A pending invite already exists for the email address. The message names the invite.
 
-error code [org_member_limit_exceeded](https://platform.claude.com/docs/en/api/http/organization#org_member_limit_exceeded)HTTP status 400
+
+
+HTTP status 400error_code: "org_member_limit_exceeded"
+
+
 
 The organization has reached the member limit that Anthropic set for it. Pending invites count toward the limit.
 
-error code [rbac_group_grants_owner_access](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_grants_owner_access)HTTP status 400
+
+
+HTTP status 400error_code: "rbac_group_grants_owner_access"
+
+
 
 A role attached to an RBAC Group in the request grants owner access, so this API does not add members to that group (directly or through an invite), remove its members, or delete it. Make the change in the organization's admin settings in Claude.
 
-error code [rbac_group_owner_access_unconfirmed](https://platform.claude.com/docs/en/api/http/organization/rbac_groups#rbac_group_owner_access_unconfirmed)HTTP status 400
+
+
+HTTP status 400error_code: "rbac_group_owner_access_unconfirmed"
+
+
 
 The API could not finish checking whether an RBAC Group in the request grants owner access, so it made no change. Retrying the same request will not help. Make the change in the organization's admin settings in Claude.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -11316,7 +11488,7 @@ curl https://api.anthropic.com/v1/organizations/invites \
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "email": "user@emaildomain.com",
+          "email": "user@example.com",
           "role": "user"
         }'
 ```
@@ -11333,7 +11505,7 @@ Response 200
 {
   "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
   "accepted_at": "2019-12-27T18:11:19.117Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "expires_at": "2024-11-20T23:58:27.427722Z",
   "invited_at": "2024-10-30T23:58:27.427722Z",
   "rbac_group_ids": [
@@ -11345,7 +11517,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -11359,7 +11531,7 @@ Response 200
 {
   "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
   "accepted_at": "2019-12-27T18:11:19.117Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "expires_at": "2024-11-20T23:58:27.427722Z",
   "invited_at": "2024-10-30T23:58:27.427722Z",
 
@@ -11440,7 +11612,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -11470,7 +11646,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -11555,7 +11731,7 @@ maximum1000
 
 
 
-roles: optional array of string
+"roles\[\]": optional array of string
 
 
 
@@ -11565,7 +11741,7 @@ Accepted values depend on the organization type: Console and API organizations a
 
 
 
-statuses: optional array of "accepted" or "expired" or "pending"
+"statuses\[\]": optional array of "accepted" or "expired" or "pending"
 
 
 
@@ -11781,7 +11957,7 @@ Response 200
     {
       "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
       "accepted_at": "2019-12-27T18:11:19.117Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "expires_at": "2024-11-20T23:58:27.427722Z",
       "invited_at": "2024-10-30T23:58:27.427722Z",
       "rbac_group_ids": [
@@ -11798,7 +11974,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -11814,7 +11990,7 @@ Response 200
     {
       "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
       "accepted_at": "2019-12-27T18:11:19.117Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "expires_at": "2024-11-20T23:58:27.427722Z",
       "invited_at": "2024-10-30T23:58:27.427722Z",
 
@@ -11901,7 +12077,7 @@ Response 200
 {
   "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
   "accepted_at": "2019-12-27T18:11:19.117Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "expires_at": "2024-11-20T23:58:27.427722Z",
   "invited_at": "2024-10-30T23:58:27.427722Z",
   "rbac_group_ids": [
@@ -11913,7 +12089,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -11927,7 +12103,7 @@ Response 200
 {
   "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
   "accepted_at": "2019-12-27T18:11:19.117Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "expires_at": "2024-11-20T23:58:27.427722Z",
   "invited_at": "2024-10-30T23:58:27.427722Z",
 
@@ -12057,7 +12233,7 @@ ID of the Invite.
 
 
 
-"already_member"⁠HTTP status 400
+HTTP status 400error_code: "already_member"
 
 
 
@@ -12075,7 +12251,7 @@ error_code: "already_member"
 
 
 
-"cannot_invite_emails_with_unverified_domains"⁠HTTP status 400
+HTTP status 400error_code: "cannot_invite_emails_with_unverified_domains"
 
 
 
@@ -12093,7 +12269,7 @@ error_code: "cannot_invite_emails_with_unverified_domains"
 
 
 
-"email_domain_not_allowed"⁠HTTP status 400
+HTTP status 400error_code: "email_domain_not_allowed"
 
 
 
@@ -12111,7 +12287,7 @@ error_code: "email_domain_not_allowed"
 
 
 
-"invite_already_exists"⁠HTTP status 400
+HTTP status 400error_code: "invite_already_exists"
 
 
 
@@ -12486,7 +12662,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -15735,7 +15911,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -15820,11 +15996,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [api_key_requester_unconfirmed](https://platform.claude.com/docs/en/api/http/organization#api_key_requester_unconfirmed)HTTP status 403
+
+
+HTTP status 403error_code: "api_key_requester_unconfirmed"
+
+
 
 The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -15863,7 +16047,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -15918,7 +16102,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 Create a service account.
 
-A service account is a named workload identity that federation rules target. `organization_role` is `developer` (default) or `admin`; a rule may only be created or retargeted to grant `org:admin` scope when the target's `organization_role` is `admin`. Creating an `admin`-role service account requires an interactive credential (a user OAuth token or a Console session) — a workload may only create `developer`-role service accounts.
+A service account is a named workload identity that federation rules target. `organization_role` is `developer` (default) or `admin`. A token with `org:admin` scope can do only what the service account's roles allow. Creating an `admin`-role service account requires an interactive credential (a user OAuth token or a Console session) — a workload may only create `developer`-role service accounts.
 
 ##### Headers
 
@@ -15992,7 +16176,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -16034,7 +16222,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -16207,7 +16395,7 @@ organization_role: "admin" or "developer"
 
 
 
-Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 
 One of the following:
 
@@ -16282,7 +16470,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -16407,7 +16595,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -16532,7 +16720,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -16572,7 +16764,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -16760,7 +16952,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -16798,7 +16994,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -17116,7 +17312,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -17147,7 +17347,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -19594,7 +19794,7 @@ maximum1000
 
 
 
-roles: optional array of string
+"roles\[\]": optional array of string
 
 
 
@@ -19752,7 +19952,7 @@ Response 200
     {
       "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
       "added_at": "2024-10-30T23:58:27.427722Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "name": "Jane Doe",
       "role": "admin",
       "type": "user"
@@ -19764,7 +19964,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -19780,7 +19980,7 @@ Response 200
     {
       "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
       "added_at": "2024-10-30T23:58:27.427722Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
 
 ---
 
@@ -20096,14 +20296,14 @@ Response 200
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "name": "Jane Doe",
   "role": "admin",
   "type": "user"
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -20115,7 +20315,7 @@ Response 200
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
 
 ---
 
@@ -20302,7 +20502,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -20332,14 +20536,14 @@ Response 200
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "name": "Jane Doe",
   "role": "admin",
   "type": "user"
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -20351,7 +20555,7 @@ Response 200
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
 
 ---
 
@@ -20535,7 +20739,7 @@ ID of the User.
 
 
 
-"cannot_remove_last_member"⁠HTTP status 400
+HTTP status 400error_code: "cannot_remove_last_member"
 
 
 
@@ -20732,8 +20936,6 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/organizations/workspaces
 
-Create Workspace
-
 ##### Headers
 
 
@@ -20796,7 +20998,7 @@ user_profile_id: optional string or null
 
 
 
-ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 
 ##### Returns
 
@@ -20812,35 +21014,67 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [external_key_validation_failed](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_validation_failed)HTTP status 400
+
+
+HTTP status 400error_code: "external_key_validation_failed"
+
+
 
 The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.
 
-error code [external_key_validation_timed_out](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_validation_timed_out)HTTP status 400
+
+
+HTTP status 400error_code: "external_key_validation_timed_out"
+
+
 
 Anthropic's validation of the External Key did not finish in time, so the request was refused. Wait a moment, then send the request again.
 
-error code [key_profile_mismatch](https://platform.claude.com/docs/en/api/http/organization/workspaces#key_profile_mismatch)HTTP status 400
+
+
+HTTP status 400error_code: "key_profile_mismatch"
+
+
 
 After this request, the External Key and the Workspace would not have the same user profile. A key and its Workspace must have the same user profile, or both have none.
 
-error code [user_profile_not_found](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_found)HTTP status 400
+
+
+HTTP status 400error_code: "user_profile_not_found"
+
+
 
 The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
 
-error code [workspace_policy_violation](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_policy_violation)HTTP status 400
+
+
+HTTP status 400error_code: "workspace_policy_violation"
+
+
 
 The request breaks the organization's Workspace Policy. The message says which rule it broke; an organization admin can see and change the policy in the Console.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
-error code [external_key_changed](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_changed)HTTP status 409
+
+
+HTTP status 409error_code: "external_key_changed"
+
+
 
 The external key changed while the request was validating it. Send the request again.
 
-error code [workspace_created_incomplete](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_created_incomplete)HTTP status 503
+
+
+HTTP status 503error_code: "workspace_created_incomplete"
+
+
 
 The Workspace was created, but some of what the request asked for did not take effect, or may not have. Don't send the create again. The error's `message` says what to do with the Workspace at `workspace_id`.
 
@@ -20898,7 +21132,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -20958,8 +21192,6 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/organizations/workspaces
 
-List Workspaces
-
 ##### Query parameters
 
 after_id: optional string
@@ -20974,7 +21206,7 @@ before_id: optional string
 
 ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.
 
-ids: optional array of string
+"ids\[\]": optional array of string
 
 
 
@@ -21015,6 +21247,16 @@ default20
 minimum1
 
 maximum1000
+
+
+
+"user_profile_ids\[\]": optional array of string
+
+
+
+Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `before_id` isn't accepted with this filter; page forward with `after_id`.
+
+maxItems10
 
 ##### Headers
 
@@ -21240,7 +21482,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -21520,8 +21762,6 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/organizations/workspaces/{workspace_id}/members
 
-List Workspace Members
-
 ##### Path parameters
 
 workspace_id: string
@@ -21688,7 +21928,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -21736,8 +21976,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 DELETE/v1/organizations/workspaces/{workspace_id}/members/{user_id}
-
-Delete Workspace Member
 
 ##### Path parameters
 
@@ -21797,7 +22035,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -21828,7 +22070,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -21871,8 +22113,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/organizations/workspaces/{workspace_id}/members/{user_id}
-
-Get Workspace Member
 
 ##### Path parameters
 
@@ -21989,7 +22229,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -22736,7 +22976,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -23509,7 +23749,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -23547,7 +23791,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -23754,7 +23998,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -24075,7 +24319,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -24258,7 +24502,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -24295,7 +24543,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -24426,8 +24674,6 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/organizations/workspaces/{workspace_id}
 
-Update Workspace
-
 ##### Path parameters
 
 workspace_id: string
@@ -24544,7 +24790,7 @@ user_profile_id: optional string
 
 
 
-ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. Once set, it can't be replaced or removed (sending the same ID again changes nothing); only deleting the user profile clears it. It can't be set on a Workspace whose External Key isn't bound to this user profile. The default Workspace can't have a user profile.
+ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. Once set, it can't be replaced or removed (sending the same ID again changes nothing), and the user profile can't be deleted until every Workspace that has it is archived. It can't be set on a Workspace whose External Key isn't bound to this user profile. The default Workspace can't have a user profile.
 
 ##### Returns
 
@@ -24560,43 +24806,91 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [external_key_validation_failed](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_validation_failed)HTTP status 400
+
+
+HTTP status 400error_code: "baa_confirmation_required"
+
+
+
+The organization has a Business Associate Agreement (BAA), which does not cover Enterprise Frontier Safeguards, so the request changed nothing. Make the change in the Claude Console and confirm that no protected health information (PHI) will be sent to the Workspace.
+
+
+
+HTTP status 400error_code: "external_key_validation_failed"
+
+
 
 The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.
 
-error code [external_key_validation_timed_out](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_validation_timed_out)HTTP status 400
+
+
+HTTP status 400error_code: "external_key_validation_timed_out"
+
+
 
 Anthropic's validation of the External Key did not finish in time, so the request was refused. Wait a moment, then send the request again.
 
-error code [key_profile_mismatch](https://platform.claude.com/docs/en/api/http/organization/workspaces#key_profile_mismatch)HTTP status 400
+
+
+HTTP status 400error_code: "key_profile_mismatch"
+
+
 
 After this request, the External Key and the Workspace would not have the same user profile. A key and its Workspace must have the same user profile, or both have none.
 
-error code [storage_profile_mismatch](https://platform.claude.com/docs/en/api/http/organization/workspaces#storage_profile_mismatch)HTTP status 400
+
+
+HTTP status 400error_code: "storage_profile_mismatch"
+
+
 
 The Workspace's storage and its user profile don't match: the Workspace and its storage must have the same user profile, or both have none.
 
-error code [user_profile_cleared](https://platform.claude.com/docs/en/api/http/organization/workspaces#user_profile_cleared)HTTP status 400
+
 
-Deleting a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
+HTTP status 400error_code: "user_profile_cleared"
 
-error code [user_profile_not_found](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_found)HTTP status 400
+
+
+An earlier delete of a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
+
+
+
+HTTP status 400error_code: "user_profile_not_found"
+
+
 
 The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
 
-error code [workspace_policy_violation](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_policy_violation)HTTP status 400
+
+
+HTTP status 400error_code: "workspace_policy_violation"
+
+
 
 The request breaks the organization's Workspace Policy. The message says which rule it broke; an organization admin can see and change the policy in the Console.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
-error code [external_key_changed](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_changed)HTTP status 409
+
+
+HTTP status 409error_code: "external_key_changed"
+
+
 
 The external key changed while the request was validating it. Send the request again.
 
-error code [change_outcome_unknown](https://platform.claude.com/docs/en/api/http/organization#change_outcome_unknown)HTTP status 503
+
+
+HTTP status 503error_code: "change_outcome_unknown"
+
+
 
 Some of the request's changes may have been saved and others not. Send the same request again to finish it; changes already saved aren't repeated.
 
@@ -24654,7 +24948,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -24746,6 +25040,16 @@ One of the following:
 
 
 "us"
+
+
+
+
+
+BAAConfirmationRequiredErrorDetails object{ error_code }
+
+
+
+error_code: "baa_confirmation_required"
 
 
 
@@ -25137,7 +25441,25 @@ One of the following:
 
 
 
-"key_profile_mismatch"⁠HTTP status 400
+HTTP status 400error_code: "baa_confirmation_required"
+
+
+
+The organization has a Business Associate Agreement (BAA), which does not cover Enterprise Frontier Safeguards, so the request changed nothing. Make the change in the Claude Console and confirm that no protected health information (PHI) will be sent to the Workspace.
+
+
+
+details: [BAAConfirmationRequiredErrorDetails](https://platform.claude.com/docs/en/api/http/organization/workspaces#baa_confirmation_required_error_details) { error_code }
+
+
+
+error_code: "baa_confirmation_required"
+
+
+
+
+
+HTTP status 400error_code: "key_profile_mismatch"
 
 
 
@@ -25155,7 +25477,7 @@ error_code: "key_profile_mismatch"
 
 
 
-"storage_profile_mismatch"⁠HTTP status 400
+HTTP status 400error_code: "storage_profile_mismatch"
 
 
 
@@ -25179,11 +25501,11 @@ The storage setting that doesn't match the Workspace's user profile.
 
 
 
-"user_profile_cleared"⁠HTTP status 400
+HTTP status 400error_code: "user_profile_cleared"
 
 
 
-Deleting a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
+An earlier delete of a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
 
 
 
@@ -25197,7 +25519,7 @@ error_code: "user_profile_cleared"
 
 
 
-"workspace_member_limit_exceeded"⁠HTTP status 400
+HTTP status 400error_code: "workspace_member_limit_exceeded"
 
 
 
@@ -25215,7 +25537,7 @@ error_code: "workspace_member_limit_exceeded"
 
 
 
-"workspace_policy_violation"⁠HTTP status 400
+HTTP status 400error_code: "workspace_policy_violation"
 
 
 
@@ -25239,11 +25561,11 @@ The request field the broken rule applies to. Other values may be returned.
 
 
 
-"storage_attached_during_archive"⁠HTTP status 409
+HTTP status 409error_code: "storage_attached_during_archive"
 
 
 
-The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `org:external-storage:use` permission.
+The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `data-controls:external-storage:attach` permission.
 
 
 
@@ -25257,7 +25579,7 @@ error_code: "storage_attached_during_archive"
 
 
 
-"workspace_created_incomplete"⁠HTTP status 503
+HTTP status 503error_code: "workspace_created_incomplete"
 
 
 
@@ -25512,7 +25834,7 @@ error_code: "rbac_role_not_found"
 
 
 
-"org_member_limit_exceeded"⁠HTTP status 400
+HTTP status 400error_code: "org_member_limit_exceeded"
 
 
 
@@ -25530,7 +25852,7 @@ error_code: "org_member_limit_exceeded"
 
 
 
-"api_key_requester_unconfirmed"⁠HTTP status 403
+HTTP status 403error_code: "api_key_requester_unconfirmed"
 
 
 
@@ -25548,7 +25870,7 @@ error_code: "api_key_requester_unconfirmed"
 
 
 
-"rbac_role_not_found"⁠HTTP status 404
+HTTP status 404error_code: "rbac_role_not_found"
 
 
 
@@ -25566,7 +25888,7 @@ error_code: "rbac_role_not_found"
 
 
 
-"concurrent_membership_change"⁠HTTP status 409
+HTTP status 409error_code: "concurrent_membership_change"
 
 
 
@@ -25584,7 +25906,7 @@ error_code: "concurrent_membership_change"
 
 
 
-"change_outcome_unknown"⁠HTTP status 503
+HTTP status 503error_code: "change_outcome_unknown"
 
 
 
@@ -25610,7 +25932,7 @@ error_code: "change_outcome_unknown"
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/playground.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/spending-rate-limits-6781ad72.md) in the Claude Console.
 
 ##### [Update API Key](https://platform.claude.com/docs/en/api/http/organization/api_keys/update)
 
@@ -26068,13 +26390,13 @@ Retrieve an RBAC Group by ID.
 
 POST/v1/organizations/rbac_groups/{rbac_group_id}
 
-Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 ##### [Delete RBAC Group](https://platform.claude.com/docs/en/api/http/organization/rbac_groups/delete)
 
 DELETE/v1/organizations/rbac_groups/{rbac_group_id}
 
-Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while an organization in the tenant uses SCIM provisioning.
+Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while a directory is connected.
 
 #### OrganizationRBAC Groups[Members](https://platform.claude.com/docs/en/api/http/organization/rbac_groups/members)
 
@@ -26088,13 +26410,13 @@ List members of an RBAC Group.
 
 POST/v1/organizations/rbac_groups/{rbac_group_id}/members
 
-Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 ##### [Remove RBAC Group Member](https://platform.claude.com/docs/en/api/http/organization/rbac_groups/members/remove)
 
 DELETE/v1/organizations/rbac_groups/{rbac_group_id}/members/{user_id}
 
-Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 #### Organization[RBAC Roles](https://platform.claude.com/docs/en/api/http/organization/rbac_roles)
 

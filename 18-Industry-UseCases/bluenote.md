@@ -2,8 +2,7 @@
 title: "Bluenote Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/bluenote"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:27:04Z"
-last_modified: "Thu, 10 Dec 2026 06:18:30 GMT"
+fetched_at: "2026-12-11T06:25:32Z"
 tags: ["agents", "api", "case-studies"]
 ---
 

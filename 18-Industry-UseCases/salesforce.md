@@ -2,13 +2,11 @@
 title: "Salesforce Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/salesforce"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:25Z"
+fetched_at: "2026-12-11T06:25:12Z"
 tags: ["case-studies"]
 ---
 
 # Re-engineering how a global enterprise builds itself
-
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 ### Results
 
@@ -34,6 +32,9 @@ In October 2025, Salesforce named Claude a preferred model for Agentforce 360 an
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -41,6 +42,3 @@ In October 2025, Salesforce named Claude a preferred model for Agentforce 360 an
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud

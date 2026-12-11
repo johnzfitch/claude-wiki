@@ -2,7 +2,7 @@
 title: "Organization - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:28:43Z"
+fetched_at: "2026-12-11T06:23:17Z"
 tags: ["api"]
 ---
 
@@ -164,7 +164,7 @@ error_code: "rbac_role_not_found"
 
 
 
-"org_member_limit_exceeded"⁠HTTP status 400
+HTTP status 400error_code: "org_member_limit_exceeded"
 
 
 
@@ -182,7 +182,7 @@ error_code: "org_member_limit_exceeded"
 
 
 
-"api_key_requester_unconfirmed"⁠HTTP status 403
+HTTP status 403error_code: "api_key_requester_unconfirmed"
 
 
 
@@ -200,7 +200,7 @@ error_code: "api_key_requester_unconfirmed"
 
 
 
-"rbac_role_not_found"⁠HTTP status 404
+HTTP status 404error_code: "rbac_role_not_found"
 
 
 
@@ -218,7 +218,7 @@ error_code: "rbac_role_not_found"
 
 
 
-"concurrent_membership_change"⁠HTTP status 409
+HTTP status 409error_code: "concurrent_membership_change"
 
 
 
@@ -236,7 +236,7 @@ error_code: "concurrent_membership_change"
 
 
 
-"change_outcome_unknown"⁠HTTP status 503
+HTTP status 503error_code: "change_outcome_unknown"
 
 
 
@@ -262,7 +262,7 @@ error_code: "change_outcome_unknown"
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/playground.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/spending-rate-limits-6781ad72.md) in the Claude Console.
 
 ##### [Update API Key](https://platform.claude.com/docs/en/api/http/organization/api_keys/update)
 
@@ -720,13 +720,13 @@ Retrieve an RBAC Group by ID.
 
 POST/v1/organizations/rbac_groups/{rbac_group_id}
 
-Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 ##### [Delete RBAC Group](https://platform.claude.com/docs/en/api/http/organization/rbac_groups/delete)
 
 DELETE/v1/organizations/rbac_groups/{rbac_group_id}
 
-Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while an organization in the tenant uses SCIM provisioning.
+Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while a directory is connected.
 
 #### OrganizationRBAC Groups[Members](https://platform.claude.com/docs/en/api/http/organization/rbac_groups/members)
 
@@ -740,13 +740,13 @@ List members of an RBAC Group.
 
 POST/v1/organizations/rbac_groups/{rbac_group_id}/members
 
-Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Add a User to an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 ##### [Remove RBAC Group Member](https://platform.claude.com/docs/en/api/http/organization/rbac_groups/members/remove)
 
 DELETE/v1/organizations/rbac_groups/{rbac_group_id}/members/{user_id}
 
-Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 #### Organization[RBAC Roles](https://platform.claude.com/docs/en/api/http/organization/rbac_roles)
 

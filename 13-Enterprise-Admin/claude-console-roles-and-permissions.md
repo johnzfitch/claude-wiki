@@ -2,7 +2,7 @@
 title: "Claude Console roles and permissions | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10186004-claude-console-roles-and-permissions"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-10T06:25:48Z"
+fetched_at: "2026-12-11T06:23:37Z"
 tags: ["enterprise"]
 ---
 
@@ -83,4 +83,4 @@ The Claude Console uses a role-based access system with five organization roles:
 
 - Removing an Admin or Billing role does not automatically update the billing email in our payment processor.
 
-- To modify the primary billing email address or add additional billing contact emails, please **[contact our Support Team](../15-Claude-AI-Features/how-to-get-support.md)**.
+- To modify the primary billing email address or add additional billing contact emails, please **[contact our Support Team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.

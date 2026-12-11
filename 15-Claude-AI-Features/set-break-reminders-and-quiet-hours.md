@@ -2,7 +2,7 @@
 title: "Set break reminders and quiet hours | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15672868-set-break-reminders-and-quiet-hours"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-10T06:25:43Z"
+fetched_at: "2026-12-11T06:24:15Z"
 tags: ["claude-ai"]
 ---
 
@@ -37,6 +37,6 @@ Return to **Settings \> Wellbeing** (or **Settings \> Time and focus** in the ol
 
 ## How these relate to your monthly recap
 
-In the older Settings layout, these controls also appear as a "Set quiet hours and breaks" link on your monthly recap (**Settings \> Reflect**), but they work independently. You can set them without ever opening your recap, and turning the recap off doesn't clear them. Break reminders can also count time when Claude is on your screen but you're in another window or app. The "Time spent" chart in your recap usually leaves it out on a computer, so a reminder can come on a day for which the chart shows less than the amount you set. Learn more about **[the monthly recap](see-your-monthly-recap-claude-help-center.md)**.
+In the older Settings layout, these controls also appear as a "Set quiet hours and breaks" link on your monthly recap (**Settings \> Reflect**), but they work independently. You can set them without ever opening your recap, and turning the recap off doesn't clear them. Break reminders can also count time when Claude is on your screen but you're in another window or app. The "Time spent" chart in your recap usually leaves it out on a computer, so a reminder can come on a day for which the chart shows less than the amount you set. Learn more about **[the monthly recap](https://support.claude.com/en/articles/15672559)**.
 
 **Note:** Break reminders and quiet hours are boundaries you choose for yourself. They’re separate from your plan’s usage limits. For information on plan usage, see **[How do usage and length limits work?](https://support.claude.com/en/articles/11647753)**

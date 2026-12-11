@@ -559,7 +559,7 @@ While the [Compliance API](../Other/manage-claude-compliance-api.md) is off, it 
 To change the Compliance API setting for the Anthropic organization that setup creates, follow these steps:
 
 1.  [Open the Claude Console](#using-the-claude-console).
-2.  Go to [Compliance in the Claude Console](../Other/platform-claude-com-spending-rate-limits.md) (`platform.claude.com/data-controls/compliance`).
+2.  Go to [Compliance in the Claude Console](../Other/spending-rate-limits-6781ad72.md) (`platform.claude.com/data-controls/compliance`).
 3.  Use the **Compliance API** toggle.
 
 #### Customer-managed encryption keys
@@ -620,7 +620,7 @@ Anthropic manages rate limits for Claude Models on Google Cloud (Anthropic manag
 
 Claude Models on Google Cloud (Anthropic managed) is also subject to [ramp limits](../Endpoints/rate-limits.md#ramp-limits), which cap how fast your Anthropic organization’s token usage on a model can grow.
 
-To see your organization’s rate limits, [open the Claude Console](#using-the-claude-console) and go to [Rate limits in the Claude Console](../Other/platform-claude-com-spending-rate-limits.md) (`platform.claude.com/spending/rate-limits`). The badge on that page shows **Custom tier** for every organization on Claude Models on Google Cloud (Anthropic managed), whatever its [usage tier](../Endpoints/rate-limits.md#about-rate-limits).
+To see your organization’s rate limits, [open the Claude Console](#using-the-claude-console) and go to [Rate limits in the Claude Console](../Other/spending-rate-limits-6781ad72.md) (`platform.claude.com/spending/rate-limits`). The badge on that page shows **Custom tier** for every organization on Claude Models on Google Cloud (Anthropic managed), whatever its [usage tier](../Endpoints/rate-limits.md#about-rate-limits).
 
 To read your limits from code, use the [Rate Limits API](../Other/manage-claude-rate-limits-api.md).
 
@@ -780,7 +780,7 @@ To move to Claude Models on Google Cloud (Anthropic managed), complete the follo
 
 ## Support
 
-[Google Cloud Support](https://cloud.google.com/support) handles your Google Cloud account, access, and billing. [Anthropic Support](../../15-Claude-AI-Features/how-to-get-support.md) handles Claude itself, including models, API errors, and rate limits. To request higher limits, see the [rate limits for Claude Models on Google Cloud (Anthropic managed)](#rate-limits).
+[Google Cloud Support](https://cloud.google.com/support) handles your Google Cloud account, access, and billing. [Anthropic Support](https://support.claude.com/en/articles/9015913-how-to-get-support) handles Claude itself, including models, API errors, and rate limits. To request higher limits, see the [rate limits for Claude Models on Google Cloud (Anthropic managed)](#rate-limits).
 
 ## Next steps
 

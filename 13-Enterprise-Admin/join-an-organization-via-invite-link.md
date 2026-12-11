@@ -2,13 +2,11 @@
 title: "Join an organization via invite link | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13776697-join-an-organization-via-invite-link"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-10T06:25:37Z"
+fetched_at: "2026-12-11T06:23:56Z"
 tags: ["enterprise"]
 ---
 
 # Join an organization via invite link
-
-Updated today
 
 
 Admins on Team and Enterprise plans can share an invite link that lets teammates join the organization directly—without requiring individual email invitations.

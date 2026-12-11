@@ -2,8 +2,8 @@
 title: "Agent SDK reference - TypeScript - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/typescript"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-10T06:24:59Z"
-last_modified: "Thu, 10 Dec 2026 05:23:23 GMT"
+fetched_at: "2026-12-11T06:23:10Z"
+last_modified: "Fri, 11 Dec 2026 05:00:54 GMT"
 tags: ["agents", "claude-code", "sdk", "typescript"]
 ---
 
@@ -142,6 +142,7 @@ Back to top
   - [SessionEndHookInput](#sessionendhookinput)
   - [StopHookInput](#stophookinput)
   - [StopFailureHookInput](#stopfailurehookinput)
+  - [InterruptHookInput](#interrupthookinput)
   - [SubagentStartHookInput](#subagentstarthookinput)
   - [SubagentStopHookInput](#subagentstophookinput)
   - [PreCompactHookInput](#precompacthookinput)
@@ -1013,7 +1014,7 @@ interface Query extends AsyncGenerator<SDKMessage, void> {
 | `setMcpServers(servers)` | Replace the MCP servers this method manages: servers added through it and [in-process SDK servers](#createsdkmcpserver). Resolves with an [`McpSetServersResult`](#mcpsetserversresult) naming which servers were added and removed, and any errors; that section says which other servers stay connected |
 | `setMcpPermissionModeOverride(serverName, mode)` | Overrides the permission mode for one MCP server’s tools with a stricter mode than the session’s, or clears the override with `null`. Only available in streaming input mode. See [`setMcpPermissionModeOverride()`](#setmcppermissionmodeoverride). Requires TypeScript SDK v0.3.187 or later |
 | `readMcpResource(serverName, uri)` | *Alpha.* Reads one MCP Apps `ui://` resource from a connected MCP server so your application can render a tool’s widget. Resolves with an [`SDKControlMcpReadResourceResponse`](#sdkcontrolmcpreadresourceresponse). Requires TypeScript Agent SDK v0.3.280 or later |
-| `streamInput(stream)` | Stream input messages to the query for multi-turn conversations |
+| `streamInput(stream)` | Stream user messages to the session. The SDK closes the session’s input when the stream ends |
 | `stopTask(taskId)` | Stop a running background task by ID |
 | `backgroundTasks(toolUseId?)` | Moves the running Bash commands and subagents that the turn is waiting on to the background, the same as pressing Ctrl+B in the interactive terminal. See [`backgroundTasks()`](#backgroundtasks). Requires TypeScript SDK v0.2.139 or later |
 | `close()` | Close the query and terminate the underlying process. Forcefully ends the query and cleans up all resources |
@@ -1043,9 +1044,9 @@ If background tasks are disabled for the session, such as with [`CLAUDE_CODE_DIS
 
 #### [](#applyflagsettings)`applyFlagSettings()`
 
-Changes [settings](../02-Claude-Code-CLI/settings.md) on a running session without restarting the query. Use it when a setting that has no dedicated setter needs to change mid-session, such as tightening `permissions` after the agent reads untrusted input. `setModel()` and `setPermissionMode()` are dedicated setters for those two keys; `applyFlagSettings()` is the general form that accepts any subset of the settings keys. Only some keys take effect mid-session:
+Changes [settings](../02-Claude-Code-CLI/settings.md) on a running session without restarting the query. Use it when a setting that has no dedicated setter needs to change mid-session, such as tightening `permissions` after the agent reads untrusted input. `setModel()` and `setPermissionMode()` are dedicated setters for those two keys; `applyFlagSettings()` is the general form that accepts any subset of the settings keys. To change the permission mode mid-session, call the `setPermissionMode()` method. If you pass the `permissions.defaultMode` key to `applyFlagSettings()`, the running session keeps its permission mode. Only some keys take effect mid-session:
 
-- **Applied on the next turn**: `ultracode`, `permissions`, `hooks`, `skillOverrides`, `fastMode`, `agent`. Switching `agent` also applies that agent’s model override and hooks on the next turn. Its system prompt applies on the next turn. In a session that [reuses a recorded system prompt](agent-sdk-modifying-system-prompts.md#change-the-prompt-of-an-existing-session), it applies once the session is compacted.
+- **Applied on the next turn**: `ultracode`, `permissions` rules, `permissions.additionalDirectories`, `hooks`, `skillOverrides`, `fastMode`, `agent`. Switching `agent` also applies that agent’s model override and hooks on the next turn. Its system prompt applies on the next turn. In a session that [reuses a recorded system prompt](agent-sdk-modifying-system-prompts.md#change-the-prompt-of-an-existing-session), it applies once the session is compacted.
 - **Applied during the current turn**: `model`. If you switch `model` while Claude is working on a turn, the response Claude is already generating finishes on the old model, and the rest of the turn, starting with the next call Claude Code makes to the model, uses the new one. Subagents keep their own model. Before v2.1.212, a mid-turn switch waited for the next turn.
 - **Applied by the next turn**: `effortLevel`. The level applies from Claude Code’s next call to the model. If [changing effort keeps the prompt cache](../02-Claude-Code-CLI/prompt-caching.md#changing-effort-level), as on Claude Opus 5.5 with an API key or a Claude subscription, expect it on the next turn instead.
 - **No effect mid-session**: the system prompt options. These are resolved once at startup, so the running session keeps the original value even though the call succeeds. To change them, start a new session.
@@ -1087,6 +1088,8 @@ Disabling a server disconnects it and removes its tools from the session. For se
 
 - A stdio, SSE, or HTTP server you added mid-session with `setMcpServers()`: removing its tools requires Claude Code v2.1.285 or later.
 - An in-process server you created with [`createSdkMcpServer()`](#createsdkmcpserver), whether you passed it in `mcpServers` or with `setMcpServers()`: disconnecting it and removing its tools requires Claude Code v2.1.286 or later. Disabling one also fails its tool calls that are still running, so Claude receives an error result for each of them immediately, without waiting for your handler to return.
+
+For a stdio, SSE, or HTTP server, Claude Code also [saves your choice for the project](../06-MCP-Tools/General/mcp.md#disable-a-server-without-removing-it).
 
 ### [](#warmquery)`WarmQuery`
 
@@ -1528,7 +1531,7 @@ type AgentDefinition = {
 
 ### [](#agentmcpserverspec)`AgentMcpServerSpec`
 
-Specifies MCP servers available to a subagent. Can be a server name (string referencing a server from the parent’s `mcpServers` config) or an inline server configuration record mapping server names to configs.
+Specifies one MCP server for a subagent. Pass the name of a server configured at [local, project, or user scope](../06-MCP-Tools/General/mcp.md#mcp-installation-scopes), or a record mapping one server name to its config.
 
 ```python
 type AgentMcpServerSpec = string | Record<string, McpServerConfigForProcessTransport>;
@@ -2771,6 +2774,7 @@ type HookEvent =
   | "SessionEnd"
   | "Stop"
   | "StopFailure"
+  | "Interrupt"
   | "SubagentStart"
   | "SubagentStop"
   | "PreCompact"
@@ -2840,6 +2844,7 @@ type HookInput =
   | SessionEndHookInput
   | StopHookInput
   | StopFailureHookInput
+  | InterruptHookInput
   | SubagentStartHookInput
   | SubagentStopHookInput
   | PreCompactHookInput
@@ -3033,6 +3038,21 @@ type StopFailureHookInput = BaseHookInput & {
   last_assistant_message?: string;
 };
 ```
+
+#### [](#interrupthookinput)`InterruptHookInput`
+
+An `Interrupt` callback receives the source of the interrupt and the reason for it. Requires Agent SDK v0.3.335 or later.
+
+```python
+type InterruptHookInput = BaseHookInput & {
+  hook_event_name: "Interrupt";
+  source: "user" | "session" | "system";
+  reason: "stop" | "permission_denied" | "rewind" | "other";
+  via?: "terminal" | "client";
+};
+```
+
+For what each value means, see [Interrupt input](../07-Hooks/hooks.md#interrupt-input).
 
 #### [](#subagentstarthookinput)`SubagentStartHookInput`
 
@@ -4057,7 +4077,7 @@ Manages [cloud scheduled tasks](../02-Claude-Code-CLI/code-claude-com-web-schedu
 - **`create_webhook_trigger`**: attaches an event source to an existing scheduled task, such as a [GitHub event](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md#add-a-github-trigger) that fires it. The `body` names the source, the events, and the task to fire. Requires Claude Code v2.1.225 or later.
 - **`list_runs` and `get_run_log`**: `list_runs` lists a scheduled task’s recent runs, and `get_run_log` reads one run’s log. `session_id` names the run to read, from a `list_runs` result, and `cursor` pages through either action’s results. Both actions require Claude Code v2.1.227 or later.
 
-This tool is available only when the session is authenticated with a claude.ai account on a plan with cloud scheduled tasks enabled. It is absent when your organization’s policy disables [cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md). On Claude Code v2.1.227 or later, the tool is also absent when an Owner has [turned off scheduled tasks for the organization](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md#routines-are-disabled-by-your-organizations-policy).
+This tool is available only when the session is authenticated with a claude.ai account on a plan with cloud scheduled tasks enabled. It is absent when your organization’s `allow_remote_sessions` policy is off. On Claude Code v2.1.227 or later, the tool is also absent when an Owner has [turned off scheduled tasks for the organization](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md#routines-are-disabled-by-your-organizations-policy).
 
 ### [](#pushnotification)PushNotification
 
@@ -5678,7 +5698,7 @@ interface SpawnOptions {
 }
 ```
 
-The `signal` field tells your spawn function when to tear down the process. Pass it as the `signal` option to Node’s `spawn()`, or pass it to your VM or container teardown handler.This signal does not fire the instant [`Options.abortController`](#options) aborts. The SDK first closes the process’s stdin and waits about two seconds so the CLI can shut down cleanly, then aborts this signal. To react the moment the caller aborts instead, listen on your own `Options.abortController.signal`, which your spawn function can reference from its enclosing scope.
+To stop the process after you abort the query, pass the `signal` field as the `signal` option to Node’s `spawn()`. If the process runs in a VM or container, tear down the VM or container when the signal fires or the process exits.This signal does not fire the instant [`Options.abortController`](#options) aborts. The SDK first closes the process’s stdin and waits about two seconds so the CLI can shut down cleanly, then aborts this signal. To react the moment the caller aborts instead, listen on your own `Options.abortController.signal`, which your spawn function can reference from its enclosing scope.
 
 ### [](#mcpsetserversresult)`McpSetServersResult`
 
@@ -6271,8 +6291,8 @@ type SandboxNetworkConfig = {
 | `deniedDomains` | `string[]` | `[]` | Domain names that sandboxed processes cannot access. Takes precedence over `allowedDomains` |
 | `strictAllowlist` | `boolean` | `false` | Deny sandboxed commands access to hosts outside the [network allowlist](../02-Claude-Code-CLI/sandboxing.md#network-isolation) instead of prompting. Enforced for sandboxed commands only; in-process tools such as WebFetch aren’t gated by it. Only honored from user, managed, or CLI `--settings` settings; project settings are ignored. Requires Claude Code v2.1.219 or later |
 | `allowManagedDomainsOnly` | `boolean` | `false` | Managed-settings only. When set in [managed settings](../13-Enterprise-Admin/managed-settings.md), only `allowedDomains` entries and `WebFetch(domain:...)` allow rules from managed settings are honored, and allow entries from user, project, or local settings are ignored. From the SDK, pass it through the [`managedSettings`](#options) option |
-| `allowLocalBinding` | `boolean` | `false` | Allow processes to bind to local ports (for example, for dev servers) |
-| `allowUnixSockets` | `string[]` | `[]` | Unix socket paths that processes can access (for example, Docker socket) |
+| `allowLocalBinding` | `boolean` | `false` | On macOS, allow processes such as dev servers to listen on ports and connect to localhost |
+| `allowUnixSockets` | `string[]` | `[]` | macOS only: Unix socket paths that processes can access, such as the Docker socket |
 | `allowAllUnixSockets` | `boolean` | `false` | Allow access to all Unix sockets, and on Linux to VM sockets (`AF_VSOCK`) |
 | `httpProxyPort` | `number` | `undefined` | HTTP proxy port for network requests |
 | `socksProxyPort` | `number` | `undefined` | SOCKS proxy port for network requests |

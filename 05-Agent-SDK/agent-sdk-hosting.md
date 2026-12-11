@@ -2,8 +2,8 @@
 title: "Hosting the Agent SDK - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/hosting"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-03T06:28:20Z"
-last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
+fetched_at: "2026-12-11T06:23:54Z"
+last_modified: "Fri, 11 Dec 2026 05:00:53 GMT"
 tags: ["agents", "claude-code", "containers", "sdk"]
 ---
 
@@ -143,7 +143,7 @@ The script prints each message as it arrives, including a result message whose `
 
 Run persistent container instances, often hosting multiple SDK processes per container, to serve ongoing work. Best for agents that take autonomous action, serve content, or handle high-volume message streams. Example workloads include an email agent that triages and responds to incoming mail, a site builder that hosts a per-user editable site through container ports, and a chat bot that handles continuous traffic from a platform like Slack. The container exposes an HTTP or WebSocket endpoint and maps each active session to a long-lived query and the subprocess behind it. The calls that keep sessions open and warm differ between the SDKs:
 
-- **TypeScript**: use [`streamInput()`](agent-sdk-typescript.md#query-object) to add turns to an active session. Call [`startup()`](agent-sdk-typescript.md#startup) to pre-warm subprocesses ahead of incoming traffic. If you don’t know a session’s working directory until its first request arrives, pre-warm with [`prewarm()`](agent-sdk-typescript.md#prewarm) instead.
+- **TypeScript**: use [streaming input](agent-sdk-streaming-vs-single-mode.md#send-more-than-one-message-to-a-session) to add turns to an active session. Call [`startup()`](agent-sdk-typescript.md#startup) to pre-warm subprocesses ahead of incoming traffic. If you don’t know a session’s working directory until its first request arrives, pre-warm with [`prewarm()`](agent-sdk-typescript.md#prewarm) instead.
 - **Python**: use [`ClaudeSDKClient`](agent-sdk-python.md#claudesdkclient) to hold a session open across turns.
 
 Size the container so it can hold the maximum number of concurrent sessions in memory.

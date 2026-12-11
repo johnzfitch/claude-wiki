@@ -2,7 +2,7 @@
 title: "Athena Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/athena"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:08Z"
+fetched_at: "2026-12-11T06:24:53Z"
 tags: ["agents", "api", "case-studies", "enterprise"]
 ---
 
@@ -87,6 +87,9 @@ Athena’s goal is proving AI can be “powerful, trustworthy, and genuinely use
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -94,6 +97,3 @@ Athena’s goal is proving AI can be “powerful, trustworthy, and genuinely use
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

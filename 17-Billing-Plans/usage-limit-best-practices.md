@@ -2,13 +2,11 @@
 title: "Usage limit best practices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-10T06:26:54Z"
+fetched_at: "2026-12-11T06:24:22Z"
 tags: ["billing", "prompting", "search"]
 ---
 
 # Usage limit best practices
-
-Updated today
 
 
 To learn how usage limits work, see **[How do usage and length limits work?](https://support.claude.com/en/articles/11647753)**
@@ -83,11 +81,11 @@ Planning helps reduce the number of back-and-forth messages needed.
 
 - Users with paid plans (Pro, Max, Ultra, Team, and Enterprise) can prompt Claude to search through previous conversations and reference relevant information in new chats. Giving Claude access to additional context prevents you from needing to provide the same information repeatedly.
 
-  - Learn more here: **[Searching past chats with Claude](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context#h_89b670b004)**
+  - Learn more here: **[Searching past chats with Claude](../15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md#h_89b670b004)**
 
 - Users with paid plans (Pro, Max, Ultra, Team, and Enterprise) can use Claude's memory and project summaries to build context across conversations.
 
-  - Learn more here: **[What is Claude's memory?](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context#h_c1c0b33879)**
+  - Learn more here: **[What is Claude's memory?](../15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md#h_c1c0b33879)**
 
 ## 4. Batch similar requests in one message
 
@@ -129,9 +127,9 @@ Projects offer significant caching benefits:
 
 - **Usage credits:** If you are using a Pro, Max, Ultra, Team, or seat-based Enterprise plan, your usage settings page will also show how much of your plan's limit you've used. Refer to these articles for more information about enabling usage credits depending on your plan:
 
-  - **[Manage usage credits for paid Claude plans](12429409.md)**
+  - **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-)**
 
-  - **[Manage usage credits for Team and seat-based Enterprise plans](12005970.md)**
+  - **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**
 
 - If your organization is on a usage-based Enterprise plan, you won’t have specific usage limits, but will be charged based on consumption. You can also track this in **[Settings \> Usage](https://claude.ai/settings/usage)**.
 

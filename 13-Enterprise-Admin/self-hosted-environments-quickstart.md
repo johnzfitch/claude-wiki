@@ -2,8 +2,8 @@
 title: "Self-hosted environments quickstart - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/self-hosted-environments-quickstart"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-29T06:23:17Z"
-last_modified: "Sun, 29 Nov 2026 01:28:08 GMT"
+fetched_at: "2026-12-11T06:23:10Z"
+last_modified: "Fri, 11 Dec 2026 05:01:00 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -129,7 +129,7 @@ The runner logs `Registered: runner_id=<runner-id>` once it has registered with 
 
 Verify the runner appears
 
-Return to the [**Cloud environments** page](https://claude.ai/admin-settings/cloud-environments). Your environment’s status changes from **No runners deployed** to **Healthy** within a few seconds of the runner starting; open the environment and select **Activity** to see the runner itself. If you don’t have access to the admin page, the `Registered: runner_id=<runner-id>` line in the runner’s log from the previous step gives you the same signal.
+Return to the [**Cloud environments** page](https://claude.ai/admin-settings/cloud-environments). Your environment’s status changes from **No runners deployed** to **Healthy** within a few seconds of the runner starting. To see the runner itself, open the environment’s **Activity** tab and select the **Runners** view. If you don’t have access to the admin page, the `Registered: runner_id=<runner-id>` line in the runner’s log from the previous step gives you the same signal.
 
 4
 

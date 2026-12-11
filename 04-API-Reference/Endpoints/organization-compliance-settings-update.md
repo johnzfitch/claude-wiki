@@ -2,7 +2,7 @@
 title: "Update Compliance Settings - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/compliance_settings/update"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:28:44Z"
+fetched_at: "2026-12-11T06:23:19Z"
 tags: ["api"]
 ---
 
@@ -32,7 +32,9 @@ Update your organization's Compliance Settings.
 
 Setting `state` to `enabled` turns on the Compliance API and begins capturing organization activity events. Setting it to `disabled` turns both off. Access Transparency events are an exception: they are still captured while the Compliance API is disabled, and the Compliance API activity feed returns them once it is enabled again. `state` reflects whether the Compliance API is enabled.
 
-A request that sets `state` to its current value succeeds and leaves the resource unchanged. A `disabled` request stays in effect until a later `enabled` request or the organization's next provisioning action that enables Access Transparency: enabling Access Transparency also enables the Compliance API, which serves its activity events, so such provisioning (including re-runs) re-enables the Compliance API even after a `disabled` request. Automated provisioning never disables compliance settings.
+A request that sets `state` to its current value succeeds and leaves the resource unchanged. Automated provisioning never disables compliance settings.
+
+A `disabled` request that would turn the Compliance API off can be refused with a 400 error (`error_code` `compliance_api_in_use`) if the organization has a feature that requires it. The error message says which feature.
 
 ##### Headers
 
@@ -138,7 +140,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 400error_code: "compliance_api_in_use"
+
+
+
+The Compliance API can't be disabled because the organization has a feature that requires it. The error message says which feature. For help, contact Anthropic support.
+
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 

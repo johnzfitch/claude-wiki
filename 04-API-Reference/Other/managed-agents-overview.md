@@ -143,7 +143,7 @@ Claude Managed Agents is in beta. All Managed Agents endpoints require the `mana
 
 To get started, you need:
 
-1.  A [Claude API key](platform-claude-com-spending-rate-limits.md) from the Claude Console.
+1.  A [Claude API key](spending-rate-limits-6781ad72.md) from the Claude Console.
 2.  The `managed-agents-2026-04-01` beta header on all requests.
 3.  Access to Claude Managed Agents (enabled by default for all API accounts).
 

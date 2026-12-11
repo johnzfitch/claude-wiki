@@ -2,7 +2,7 @@
 title: "Epilepsy Foundation Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/epilepsy-foundation"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:14Z"
+fetched_at: "2026-12-11T06:25:01Z"
 tags: ["api", "case-studies"]
 ---
 

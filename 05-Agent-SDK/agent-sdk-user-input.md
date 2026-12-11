@@ -2,8 +2,8 @@
 title: "Handle approvals and user input - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/user-input"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-05T06:19:57Z"
-last_modified: "Sat, 05 Dec 2026 05:19:23 GMT"
+fetched_at: "2026-12-11T06:23:00Z"
+last_modified: "Fri, 11 Dec 2026 05:00:56 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -312,7 +312,7 @@ canUseTool: async (toolName, input) => {
     // User approved, but scope all commands to sandbox
     const sandboxedInput = {
       ...input,
-      command: input.command.replace("/tmp", "/tmp/sandbox")
+      command: (input.command as string).replace(/\/tmp/g, "/tmp/sandbox")
     };
     return { behavior: "allow", updatedInput: sandboxedInput };
   }

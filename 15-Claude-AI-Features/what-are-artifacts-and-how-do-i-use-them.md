@@ -1,14 +1,12 @@
 ---
 title: "What are artifacts and how do I use them? | Claude Help Center"
-source_url: "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+source_url: "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-10T06:26:39Z"
+fetched_at: "2026-12-11T06:24:27Z"
 tags: ["claude-ai", "claude-code"]
 ---
 
 # What are artifacts and how do I use them?
-
-Updated today
 
 
 An **[artifact](https://claude.com/features/artifacts)** is anything Claude makes for you that you'd put in front of someone: a design, a deck, a document, a dashboard, or a small interactive tool. It opens beside your conversation, and you can edit it, come back to it, and share it with others. Ask for one in any conversation with Claude, including in Claude Code, or start from a template in the “Artifacts” tab.
@@ -45,7 +43,7 @@ Claude can make an artifact out of almost anything, including documents, code sn
 
 - **Claude on the web and Claude Desktop:** Create, edit, and share artifacts, and start from a template.
 
-- **Claude Code:** Publish session output as an artifact, or make designs and docs. See **[Artifacts in Claude Code](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them#h_dca5623bec)** below.
+- **Claude Code:** Publish session output as an artifact, or make designs and docs. See **[Artifacts in Claude Code](what-are-artifacts-and-how-do-i-use-them.md#h_dca5623bec)** below.
 
 - **Claude for iOS and Claude for Android:** Ask for a design, deck, or doc in any chat, view the result in the **Artifacts** tab, and edit the artifact. To change sharing settings, use Claude on the web or Claude Desktop.
 
@@ -53,7 +51,7 @@ Claude can make an artifact out of almost anything, including documents, code sn
 
 Templates are starting points for work you'll share with others. Ask for one in any chat, select "Output" in the message box and choose a template, or pick one in the **Artifacts** tab. If you have the new look, click the arrow next to **New chat** (or “Create,” if you see it), or click "New" in Library. Learn more about the **[new look in Claude](get-started-with-the-new-look-in-claude.md).**
 
-- **Docs:** Living documents you write with Claude and your team in real time. Learn more in **[Get started with Claude Docs](get-started-with-claude-docs-claude-help-center.md)**.
+- **Docs:** Living documents you write with Claude and your team in real time. Learn more in **[Get started with Claude Docs](https://support.claude.com/en/articles/16923645)**.
 
 - **Slides:** Presentations built from your notes, reports, or the work already in your chat. Edit any slide directly, present without leaving Claude, and export to PowerPoint or PDF. To edit and present with a keyboard or screen reader, see **[Use Claude Slides with a keyboard](#h_11975db891)** below.
 
@@ -69,7 +67,7 @@ Templates are starting points for work you'll share with others. Ask for one in 
 
 Whichever template you start from, the artifact works the same way: edit it by talking to Claude or directly in the artifact, and it updates live as you work. When it's ready, share it or export it.
 
-Designs and decks can use a design system, so new work picks up your colors, fonts, and components. Learn more about **[setting up your design system](../21-Account-Support/set-up-your-design-system-in-claude-design-claude-help-center.md)**.
+Designs and decks can use a design system, so new work picks up your colors, fonts, and components. Learn more about **[setting up your design system](https://support.claude.com/en/articles/14604397)**.
 
 ## Find your artifacts
 
@@ -155,7 +153,7 @@ If an artifact generates an error, look for the "Try fixing with Claude" button 
 
 ## Use Claude Slides with a keyboard
 
-To get into and out of the artifact panel, and to comment from the panel's header, see **[Use artifacts with a keyboard or screen reader](https://support.claude.com/en/articles/17457950)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how the tables show keys.
+To get into and out of the artifact panel, and to comment from the panel's header, see **[Use artifacts with a keyboard or screen reader](use-artifacts-with-a-keyboard-or-screen-reader-claude-help-center.md)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how the tables show keys.
 
 The editor is divided into areas: the toolbar at the top, the slide you're editing, a formatting toolbar that floats over whatever is selected, the list of slide thumbnails, and the properties panel.
 
@@ -205,7 +203,7 @@ While you're presenting, press the Right arrow key or Space for the next slide, 
 
 ### Comment on a slide
 
-To comment on a slide or on something on it, see "Comment on a deck or a design" in **[Use artifacts with a keyboard or screen reader](https://support.claude.com/en/articles/17457950)**.
+To comment on a slide or on something on it, see "Comment on a deck or a design" in **[Use artifacts with a keyboard or screen reader](use-artifacts-with-a-keyboard-or-screen-reader-claude-help-center.md)**.
 
 ### Get an overview of a deck
 
@@ -253,7 +251,7 @@ Artifacts can connect to the apps you've connected to Claude, so they can read f
 
 The first time an artifact needs a connected app, Claude shows which apps and tools it will use and asks you to approve them. You can turn individual tools off, and your choice carries over to later uses of that artifact. If your organization requires approval for a tool, you're asked each time an artifact uses it, unless "Always allow" is offered and you choose it.
 
-**Important:** Everyone connects their own apps, even when using a shared or published artifact. The exception is live sharing, which shows results from the connection of the editor who shared it. On Team and Enterprise plans, an owner can turn this off for your whole organization. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+**Important:** Everyone connects their own apps, even when using a shared or published artifact. The exception is live sharing, which shows results from the connection of the editor who shared it. On Team and Enterprise plans, an owner can turn this off for your whole organization. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 
@@ -295,10 +293,10 @@ To learn how to create, update, and share artifacts in Claude Code, see the **[a
 
 ## Live artifacts from Claude Cowork
 
-Artifacts made in Claude Cowork before August 19, 2026 are live artifacts. They keep working, but you can't edit them in place. Learn more in **[Use live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
+Artifacts made in Claude Cowork before August 19, 2026 are live artifacts. They keep working, but you can't edit them in place. Learn more in **[Use live artifacts in Claude Cowork](use-live-artifacts-in-claude-cowork-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 
 ## Share an artifact
 
-Artifacts start private to you. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**, including who can open them and what they see.
+Artifacts start private to you. Learn more about **[sharing artifacts](share-artifacts-claude-help-center.md)**, including who can open them and what they see.

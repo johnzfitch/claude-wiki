@@ -2,13 +2,13 @@
 title: "Announcements \\ Anthropic"
 source_url: "https://www.anthropic.com/news/announcements"
 category: "19-Reference"
-fetched_at: "2026-12-10T06:26:26Z"
+fetched_at: "2026-12-11T06:24:47Z"
 tags: ["news-research"]
 ---
 
 # Announcements
 
-82
+83
 
 ARTICLES
 
@@ -26,6 +26,18 @@ Title
 Description
 
 
+  ### Updating the alignment and AI R&D risk assessments from our August Risk Report
+
+  We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development.
+
+  Dec 10, 2026
+
+  Dec 10, 2026
+
+  ### Updating the alignment and AI R&D risk assessments from our August Risk Report
+
+  We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development.
+
   ### Joint statement from Anthropic and OpenAI on recent advances in cryptography
 
   We're publishing a joint statement with OpenAI on recent advances in cryptography, including weaknesses our researchers separately found while testing unreleased models, and why we support the US government's call to move quickly to post-quantum standards.
@@ -301,18 +313,6 @@ Description
   ### Mariano-Florentino (Tino) Cuéllar to join Anthropic as Chief Global Affairs Officer
 
   Mariano-Florentino (Tino) Cuéllar will join Anthropic as its first Chief Global Affairs Officer.
-
-  ### A research agenda for the Economic Futures Research Fund
-
-  We’re sharing the research agenda for the Anthropic Economic Futures Research Fund.
-
-  Jul 22, 2026
-
-  Jul 22, 2026
-
-  ### A research agenda for the Economic Futures Research Fund
-
-  We’re sharing the research agenda for the Anthropic Economic Futures Research Fund.
 
 See more
 
@@ -324,7 +324,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 

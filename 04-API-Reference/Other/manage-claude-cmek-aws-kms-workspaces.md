@@ -2,7 +2,7 @@
 title: "Limit an AWS KMS key to specific workspaces - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-aws-kms-workspaces"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-03T06:30:28Z"
+fetched_at: "2026-12-11T06:23:29Z"
 tags: ["api"]
 ---
 
@@ -24,9 +24,9 @@ Add a workspace’s [compartment ID](manage-claude-cmek-how-it-works.md#what-one
 
 ## Copy the workspace’s compartment ID
 
-In the Claude Console, open the [Data retention](playground.md) page and select the workspace from the dropdown menu at the top. Copy the **Compartment ID** under **Encryption key**. The [Get Workspace](../Endpoints/organization-workspaces-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint returns it as `compartment_id`.
+In the Claude Console, open the [Data retention](spending-rate-limits-6781ad72.md) page and select the workspace from the dropdown menu at the top. Copy the **Compartment ID** under **Encryption key**. The [Get Workspace](../Endpoints/organization-workspaces-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint returns it as `compartment_id`.
 
-A Claude Enterprise organization has one compartment ID. Copy it from your key under **Encryption keys** in [claude.ai \> Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls).
+A Claude Enterprise organization has one compartment ID. Copy it from your key in the **Encryption keys** section of the [Data and privacy](https://claude.ai/admin-settings/data-privacy-controls) page under **Organization settings** in claude.ai.
 
 ## Add the condition to the key policy
 

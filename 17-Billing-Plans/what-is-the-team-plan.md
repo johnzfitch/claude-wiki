@@ -2,13 +2,11 @@
 title: "What is the Team plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9266767-what-is-the-team-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-10T06:26:50Z"
+fetched_at: "2026-12-11T06:24:19Z"
 tags: ["billing"]
 ---
 
 # What is the Team plan?
-
-Updated today
 
 
 The Team plan is a paid plan for our Claude chat experience built for ambitious teams. It is currently available in certain **[supported locations](../15-Claude-AI-Features/where-can-i-access-claude.md)**.
@@ -21,7 +19,7 @@ Users with Standard seats on the Team plan can access the following:
 
 - **Option to purchase usage credits:** Prepay for usage credits, allowing team members to continue working after reaching limits.
 
-  - Read more here: **[Manage usage credits for Team and seat-based Enterprise plans](12005970.md)**
+  - Read more here: **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**
 
 - **Admin tools and billing management:** Manage access and billing in a centralized place.
 
@@ -43,11 +41,11 @@ Users with Standard seats on the Team plan can access the following:
 
   - Search across Slack, Microsoft 365, and custom connectors
 
-  - For more details, see **[Use enterprise search](https://support.claude.com/en/articles/12489464)**
+  - For more details, see **[Use enterprise search](../13-Enterprise-Admin/use-enterprise-search-claude-help-center.md)**
 
 - **Connectors for your workplace tools:** Connect Claude to Google Drive, Gmail, Google Calendar, GitHub, Microsoft 365, and Slack to search and retrieve context from your existing documents, emails, calendars, and team communications—without manual uploads.
 
-- **Monthly API credits:** Claude Max, Ultra, and Team plans include monthly credits for the Claude API. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+- **Monthly API credits:** Claude Max, Ultra, and Team plans include monthly credits for the Claude API. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 - **Everything in Pro, including:**
 
@@ -126,8 +124,8 @@ This means:
 
 - Other team members can continue to use the service even if one member has reached their seat's included limit.
 
-- Usage limits can't be transferred or shared between team members. Each seat is for one named individual. Learn more about **[who can use a seat](https://support.claude.com/en/articles/12004354-purchase-and-manage-seats-on-team-plans#h_b8a7d07129)**.
+- Usage limits can't be transferred or shared between team members. Each seat is for one named individual. Learn more about **[who can use a seat](purchase-and-manage-seats-on-team-plans.md#h_b8a7d07129)**.
 
 ### How do I increase my Team plan usage limits?
 
-Your Team plan organization can enable usage credits to allow team members on all seat types to continue working with Claude, Cowork, and Claude Code after reaching their included usage limits. For more information, see **[Manage usage credits for Team and seat-based Enterprise plans](12005970.md)**.
+Your Team plan organization can enable usage credits to allow team members on all seat types to continue working with Claude, Cowork, and Claude Code after reaching their included usage limits. For more information, see **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**.

@@ -2,7 +2,7 @@
 title: "Delete External Key - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/external_keys/delete"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:30:14Z"
+fetched_at: "2026-12-11T06:24:00Z"
 tags: ["api"]
 ---
 
@@ -78,11 +78,19 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [external_key_in_workspace_policy](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_in_workspace_policy)HTTP status 400
+
+
+HTTP status 400error_code: "external_key_in_workspace_policy"
+
+
 
 The External Key can't be deleted or reconfigured while the organization's Workspace Policy lists it as an allowed key.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -112,7 +120,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

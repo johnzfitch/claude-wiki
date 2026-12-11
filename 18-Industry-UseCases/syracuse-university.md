@@ -2,13 +2,13 @@
 title: "Syracuse University Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/syracuse-university"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:25Z"
+fetched_at: "2026-12-11T06:25:19Z"
 tags: ["case-studies", "enterprise", "search"]
 ---
 
 # Why Syracuse University gave Claude to 30,000 students, faculty, and staff
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Education
 

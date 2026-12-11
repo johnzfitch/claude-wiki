@@ -2,13 +2,11 @@
 title: "Why Claude switched models in your conversation with Fable models | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15363606-why-claude-switched-models-in-your-conversation-with-fable-models"
 category: "20-Models"
-fetched_at: "2026-12-10T06:25:42Z"
+fetched_at: "2026-12-11T06:24:13Z"
 tags: ["billing", "models"]
 ---
 
 # Why Claude switched models in your conversation with Fable models
-
-Updated today
 
 
 This article explains why a request might be blocked on Claude Fable models, what happens when your conversation switches to a different Claude model, which blocks don’t switch models, and how to manage automatic switching.

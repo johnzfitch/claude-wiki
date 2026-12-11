@@ -2,13 +2,11 @@
 title: "Why Claude switched models in your conversation with Opus 5 or Opus 5.5 | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-5-or-opus-5-5"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-10T06:26:36Z"
+fetched_at: "2026-12-11T06:24:54Z"
 tags: ["billing", "claude-ai"]
 ---
 
 # Why Claude switched models in your conversation with Opus 5 or Opus 5.5
-
-Updated today
 
 
 This article explains why a request might fall back on Claude Opus 5 or Opus 5.5, what happens when your conversation switches to another model, and how to manage automatic switching.

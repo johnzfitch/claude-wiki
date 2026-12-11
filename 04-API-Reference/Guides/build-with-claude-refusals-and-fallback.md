@@ -144,7 +144,7 @@ These models might return this category:
 - Claude Sonnet 5.5
 - Claude Haiku 5.5
 
-You can still ask Claude to explain its answer. Ask for a short explanation, the evidence behind a result, or a summary of the actions it took. To see a summary of the model’s reasoning, set `thinking: {"type": "adaptive", "display": "summarized"}` and read the [`thinking` blocks](build-with-claude-thinking.md#summarized-thinking). This category has no recommended fallback model, so change the prompt rather than retry the request. If a reworded request is still declined, [contact support](../../15-Claude-AI-Features/how-to-get-support.md) and include the [request ID](../Endpoints/errors.md#request-id).
+You can still ask Claude to explain its answer. Ask for a short explanation, the evidence behind a result, or a summary of the actions it took. To see a summary of the model’s reasoning, set `thinking: {"type": "adaptive", "display": "summarized"}` and read the [`thinking` blocks](build-with-claude-thinking.md#summarized-thinking). This category has no recommended fallback model, so change the prompt rather than retry the request. If a reworded request is still declined, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support) and include the [request ID](../Endpoints/errors.md#request-id).
 
 ## How refusals are billed
 

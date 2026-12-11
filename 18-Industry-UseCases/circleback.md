@@ -2,7 +2,7 @@
 title: "Circleback Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/circleback"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:34Z"
+fetched_at: "2026-12-11T06:25:58Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -71,6 +71,9 @@ This is why Circleback values what they describe as Claude’s nuanced understan
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -78,6 +81,3 @@ This is why Circleback values what they describe as Claude’s nuanced understan
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

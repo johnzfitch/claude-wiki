@@ -2,7 +2,7 @@
 title: "Bolt Claude Agent SDK case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/bolt"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:09Z"
+fetched_at: "2026-12-11T06:24:54Z"
 tags: ["agents", "case-studies", "rag", "sdk"]
 ---
 
@@ -94,6 +94,9 @@ StackBlitz is focused on broader adoption among companies shipping production co
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -101,6 +104,3 @@ StackBlitz is focused on broader adoption among companies shipping production co
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

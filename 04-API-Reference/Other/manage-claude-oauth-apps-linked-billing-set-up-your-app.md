@@ -2,7 +2,7 @@
 title: "Set up your app for Linked billing - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/set-up-your-app"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-03T06:30:37Z"
+fetched_at: "2026-12-11T06:23:48Z"
 tags: ["api", "authentication", "billing", "cli"]
 ---
 
@@ -55,13 +55,13 @@ If your identity provider isn’t among the [identity providers](manage-claude-w
 
 The app is your product’s registration with Anthropic. It ties your redirect URI, the address in your product that receives the browser after a customer approves, to a client ID.
 
-1.  On the [OAuth apps](https://platform.claude.com/settings/oauth-apps) page in the Console, click **Create**.
+1.  On the [OAuth apps](https://platform.claude.com/customers/oauth-apps) page in the Console, click **Create**.
 2.  Enter your app’s name and redirect URI.
     - **Name:** Customers see it when they approve, so start it with your product’s name, as “Example Analytics for Claude” does. It can’t start with “Claude” or “Anthropic” or a look-alike, and it can’t put “official” next to either.
     - **Redirect URI:** The address must follow the [redirect URI rules](manage-claude-oauth-apps-endpoints-and-parameters.md#redirect-uri-rules).
 3.  Under **What the app can do**, make sure that **Bill and link to organizations** is selected. This gives the app the `billing:attribution` scope, which lets it bill your customers.
 4.  Select the checkbox **I accept Linked Billing Terms on behalf of** your organization and click **Continue**. Those terms are the [Linked Billing Beta Terms](https://www.anthropic.com/legal/linked-billing-terms).
-5.  When the dialog box asks for client authentication, click **Skip for now**. The Console creates the app, and you set up client authentication in the next section. Until then, the app’s page warns that it can’t authenticate.
+5.  When the dialog box asks for client authentication, click **Skip for now**. On the **API authentication** screen, click **Skip for now** again. The Console creates the app, and you fill in the settings of both screens later on this page. Until then, the app’s page warns about what to set up next.
 6.  Copy the **Client ID** at the top of the app’s page. It starts with `clid_`. Every request to `auth.claude.com`, Anthropic’s authorization server, carries it, including the redirect that sends a customer to the approval page. The client ID is public.
 7.  On the **Appearance** tab, enter your homepage and click **Save changes**.
 8.  Upload your logo, a square PNG or JPEG file, 256 to 2,048 pixels a side and at most 2 MB. It saves at once. Without a logo, customers see your app’s initials.
@@ -178,7 +178,7 @@ After you change or archive the operator service account, `auth.claude.com` refu
 
 To recover, make sure that your back end authenticates as the new operator service account. The account must be a member of the app’s default workspace. Then, link again each customer whose tokens you use. Customers whom you bill only as the operator service account need nothing more.
 
-**If you archived it:** Nothing can bill as your app, and `auth.claude.com` refuses every code exchange, until the app has a new operator service account. The Console says that the service account no longer exists and displays a **Delete app** button, but you don’t need to delete the app. If the app’s default workspace is archived too, the Console can’t select a new service account: contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
+**If you archived it:** Nothing can bill as your app, and `auth.claude.com` refuses every code exchange, until the app has a new operator service account. The Console says that the service account no longer exists and displays a **Delete app** button, but you don’t need to delete the app. If the app’s default workspace is archived too, the Console can’t select a new service account: contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
 
 A person with the Admin or Billing role at each customer has to link again, so agree on a time with them first. Then:
 

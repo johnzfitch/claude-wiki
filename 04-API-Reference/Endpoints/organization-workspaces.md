@@ -2,7 +2,7 @@
 title: "Workspaces - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:30:22Z"
+fetched_at: "2026-12-11T06:24:10Z"
 tags: ["api"]
 ---
 
@@ -60,6 +60,16 @@ One of the following:
 
 
 "us"
+
+
+
+
+
+BAAConfirmationRequiredErrorDetails object{ error_code }
+
+
+
+error_code: "baa_confirmation_required"
 
 
 
@@ -451,7 +461,25 @@ One of the following:
 
 
 
-"key_profile_mismatch"⁠HTTP status 400
+HTTP status 400error_code: "baa_confirmation_required"
+
+
+
+The organization has a Business Associate Agreement (BAA), which does not cover Enterprise Frontier Safeguards, so the request changed nothing. Make the change in the Claude Console and confirm that no protected health information (PHI) will be sent to the Workspace.
+
+
+
+details: [BAAConfirmationRequiredErrorDetails](https://platform.claude.com/docs/en/api/http/organization/workspaces#baa_confirmation_required_error_details) { error_code }
+
+
+
+error_code: "baa_confirmation_required"
+
+
+
+
+
+HTTP status 400error_code: "key_profile_mismatch"
 
 
 
@@ -469,7 +497,7 @@ error_code: "key_profile_mismatch"
 
 
 
-"storage_profile_mismatch"⁠HTTP status 400
+HTTP status 400error_code: "storage_profile_mismatch"
 
 
 
@@ -493,11 +521,11 @@ The storage setting that doesn't match the Workspace's user profile.
 
 
 
-"user_profile_cleared"⁠HTTP status 400
+HTTP status 400error_code: "user_profile_cleared"
 
 
 
-Deleting a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
+An earlier delete of a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
 
 
 
@@ -511,7 +539,7 @@ error_code: "user_profile_cleared"
 
 
 
-"workspace_member_limit_exceeded"⁠HTTP status 400
+HTTP status 400error_code: "workspace_member_limit_exceeded"
 
 
 
@@ -529,7 +557,7 @@ error_code: "workspace_member_limit_exceeded"
 
 
 
-"workspace_policy_violation"⁠HTTP status 400
+HTTP status 400error_code: "workspace_policy_violation"
 
 
 
@@ -553,11 +581,11 @@ The request field the broken rule applies to. Other values may be returned.
 
 
 
-"storage_attached_during_archive"⁠HTTP status 409
+HTTP status 409error_code: "storage_attached_during_archive"
 
 
 
-The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `org:external-storage:use` permission.
+The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `data-controls:external-storage:attach` permission.
 
 
 
@@ -571,7 +599,7 @@ error_code: "storage_attached_during_archive"
 
 
 
-"workspace_created_incomplete"⁠HTTP status 503
+HTTP status 503error_code: "workspace_created_incomplete"
 
 
 

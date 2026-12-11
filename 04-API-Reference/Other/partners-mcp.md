@@ -2,8 +2,8 @@
 title: "Connectors and plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/mcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-10T06:26:57Z"
-last_modified: "Thu, 10 Dec 2026 06:22:41 GMT"
+fetched_at: "2026-12-11T06:26:04Z"
+last_modified: "Fri, 11 Dec 2026 06:16:09 GMT"
 tags: ["api", "connectors", "plugins"]
 ---
 
@@ -62,7 +62,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Top connectors
 
-Show all 1295
+Show all 1299
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -174,7 +174,7 @@ Add Linear in Claude (opens in new tab)
 
 ## Top plugins
 
-[Show all 653](https://www.claude.com/marketplace/plugins)
+[Show all 659](https://www.claude.com/marketplace/plugins)
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -214,7 +214,7 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 ## Trending connectors
 
-Show all 7
+Show all 5
 
 ### [Intuit Accountant Suite](https://www.claude.com/marketplace/connectors/intuit-accountant-suite)
 
@@ -261,27 +261,9 @@ Live Indian Railways answers in Claude: train running status, station boards, tr
 
 Add RailCore in Claude (opens in new tab)
 
-### [Copy Any Design by WeInc](https://www.claude.com/marketplace/connectors/weinc-copy-any-design)
-
-Anthropic verifiedTrending
-
-Share a link or a screenshot of a site you like and get your own live website in that design, with your name and words. A preview link in under a minute; going live is free.
-
-
-Add Copy Any Design by WeInc in Claude (opens in new tab)
-
-### [Domain for Anything by WeInc](https://www.claude.com/marketplace/connectors/weinc-domain-for-anything)
-
-Anthropic verifiedTrending
-
-Point a domain you own at anything: your Notion page, Linktree, Shopify store, booking page, Google Doc or a page made in Claude. Secure https, one DNS change, right from chat.
-
-
-Add Domain for Anything by WeInc in Claude (opens in new tab)
-
 ## All connectors
 
-1295 connectors
+1299 connectors
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -328,15 +310,6 @@ Search, create, autofill, and export Canva designs
 
 Add Canva in Claude (opens in new tab)
 
-### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
-
-Anthropic verified
-
-Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
-
-
-Add Microsoft 365 in Claude (opens in new tab)
-
 ### [Notion](https://www.claude.com/marketplace/connectors/notion)
 
 Anthropic verified
@@ -345,6 +318,15 @@ Connect your Notion workspace to search, update, and power workflows across tool
 
 
 Add Notion in Claude (opens in new tab)
+
+### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
+
+Anthropic verified
+
+Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
+
+
+Add Microsoft 365 in Claude (opens in new tab)
 
 ### [Atlassian](https://www.claude.com/marketplace/connectors/atlassian)
 
@@ -391,15 +373,6 @@ Connect to Asana to coordinate tasks, projects, and goals
 
 Add Asana in Claude (opens in new tab)
 
-### [Linear](https://www.claude.com/marketplace/connectors/linear)
-
-Anthropic verified
-
-Manage issues, projects & team workflows in Linear
-
-
-Add Linear in Claude (opens in new tab)
-
 ### [Zoho People](https://www.claude.com/marketplace/connectors/zohopeople)
 
 Anthropic verifiedTrending
@@ -408,6 +381,15 @@ Zoho People MCP Server lets AI assistants access and manage employee and HR data
 
 
 Add Zoho People in Claude (opens in new tab)
+
+### [Linear](https://www.claude.com/marketplace/connectors/linear)
+
+Anthropic verified
+
+Manage issues, projects & team workflows in Linear
+
+
+Add Linear in Claude (opens in new tab)
 
 ### [monday.com](https://www.claude.com/marketplace/connectors/monday)
 
@@ -436,15 +418,6 @@ Search, edit and get insights on your Box content
 
 Add Box in Claude (opens in new tab)
 
-### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
-
-Anthropic verified
-
-Manage your ElevenAgents voice agents in your chat
-
-
-Add ElevenLabs in Claude (opens in new tab)
-
 ### [Shopify](https://www.claude.com/marketplace/connectors/shopify)
 
 Anthropic verified
@@ -453,6 +426,15 @@ Build, manage, and analyze your Shopify store
 
 
 Add Shopify in Claude (opens in new tab)
+
+### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
+
+Anthropic verified
+
+Manage your ElevenAgents voice agents in your chat
+
+
+Add ElevenLabs in Claude (opens in new tab)
 
 ### [Granola](https://www.claude.com/marketplace/connectors/granola)
 
@@ -472,6 +454,15 @@ Search biomedical literature from PubMed
 
 Add PubMed in Claude (opens in new tab)
 
+### [Zoom for Claude](https://www.claude.com/marketplace/connectors/zoom-for-claude)
+
+Anthropic verified
+
+Search, recap, and act on your Zoom meetings
+
+
+Add Zoom for Claude in Claude (opens in new tab)
+
 ### [Vercel](https://www.claude.com/marketplace/connectors/vercel)
 
 Anthropic verified
@@ -489,14 +480,5 @@ Design, combine, and edit with Adobe pro tools
 
 
 Add Adobe in Claude (opens in new tab)
-
-### [Zoom for Claude](https://www.claude.com/marketplace/connectors/zoom-for-claude)
-
-Anthropic verified
-
-Search, recap, and act on your Zoom meetings
-
-
-Add Zoom for Claude in Claude (opens in new tab)
 
 [View more](https://www.claude.com/marketplace/connectors-plugins?page=2)

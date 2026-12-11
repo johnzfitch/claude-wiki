@@ -604,8 +604,8 @@ The **Through AWS gateway** column indicates whether the page reads and writes d
 | **Rate limits** | Yes | No (except the **Request higher limits** button) | View rate limits. With the Admin role, you can also request higher limits; see [Rate limits and quotas](#rate-limits-and-quotas). |
 | **Logs** | Yes (Admin role) | No | View per-request metadata such as time, model, workspace, token counts, and status. Log entries do not include prompts or responses. |
 | **Workspaces** | Yes | Yes (except spend limits) | View per-region workspaces. With the Admin role, you can also create, rename, and archive workspaces. |
-| **Encryption keys** | Yes | Yes | A section of the [Data retention](../Other/platform-claude-com-spending-rate-limits.md#encryption-keys) page (`platform.claude.com/data-controls/retention`) in the Claude Console, shown while **Organization** is selected in the dropdown menu at the top of the page. Register AWS KMS keys there (Admin role), as described in [Set up CMEK on Claude Platform on AWS](../Other/manage-claude-cmek-claude-platform-on-aws.md). To attach a registered key to a workspace, select the workspace from that dropdown menu, then select the key under **Encryption key**. |
-| **HIPAA compliance** | Yes (Admin role) | No | A card in [Data retention in the Claude Console](../Other/platform-claude-com-spending-rate-limits.md) (`platform.claude.com/data-controls/retention`), for organizations with an active private offer. See [how to enable HIPAA readiness](#hipaa-readiness). |
+| **Encryption keys** | Yes | Yes | A section of the [Data retention](../Other/spending-rate-limits-6781ad72.md#encryption-keys) page (`platform.claude.com/data-controls/retention`) in the Claude Console, shown while **Organization** is selected in the dropdown menu at the top of the page. Register AWS KMS keys there (Admin role), as described in [Set up CMEK on Claude Platform on AWS](../Other/manage-claude-cmek-claude-platform-on-aws.md). To attach a registered key to a workspace, select the workspace from that dropdown menu, then select the key under **Encryption key**. |
+| **HIPAA compliance** | Yes (Admin role) | No | A card in [Data retention in the Claude Console](../Other/spending-rate-limits-6781ad72.md) (`platform.claude.com/data-controls/retention`), for organizations with an active private offer. See [how to enable HIPAA readiness](#hipaa-readiness). |
 | **Files** | Yes | Yes | View and manage uploaded files. |
 | **Skills** | Yes | Yes | View and manage Agent Skills. |
 | **Batches** | Yes | Yes | View and manage batch processing jobs. |
@@ -640,7 +640,7 @@ To request higher limits or a higher tier, use the form in the Claude Console:
 
 1.  [Sign in to the Claude Console](#signing-in) with the Admin role.
 
-2.  Go to [Rate limits in the Claude Console](../Other/platform-claude-com-spending-rate-limits.md) (`platform.claude.com/spending/rate-limits`) and click **Request higher limits**.
+2.  Go to [Rate limits in the Claude Console](../Other/spending-rate-limits-6781ad72.md) (`platform.claude.com/spending/rate-limits`) and click **Request higher limits**.
 
 3.  Fill in every field. Rough estimates are fine for the numbers:
 

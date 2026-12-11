@@ -2,8 +2,8 @@
 title: "Manage multiple agents with agent view - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-view"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-10T06:25:00Z"
-last_modified: "Thu, 10 Dec 2026 05:41:36 GMT"
+fetched_at: "2026-12-11T06:23:11Z"
+last_modified: "Fri, 11 Dec 2026 05:00:56 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -385,7 +385,7 @@ Type a prompt in the input at the bottom of agent view and press `Enter` to star
 
 | Input | Effect |
 |:---|:---|
-| `<agent-name> <prompt>` | If the first word matches a custom [subagent](sub-agents.md) name, that subagent runs as the session’s main agent with the configuration from its frontmatter |
+| `<agent-name> <prompt>` | If the first word matches a custom [subagent](sub-agents.md) name, that subagent runs as the session’s main agent |
 | `@<agent-name>` | Mention a custom subagent anywhere in the prompt to run it as the main agent |
 | `@<repo>` | Mention a repository to run the session there. See [Dispatch to a specific directory](#dispatch-to-a-specific-directory) for which repositories are listed |
 | `/<command>` | Suggest [skills](../08-Plugins-Skills/skills.md) and [commands](../02-Claude-Code-CLI/commands.md) to dispatch as the prompt |

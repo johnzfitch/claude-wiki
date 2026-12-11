@@ -2,8 +2,8 @@
 title: "Interface gallery for mods - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/gallery"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-02T06:25:12Z"
-last_modified: "Wed, 02 Dec 2026 05:07:16 GMT"
+fetched_at: "2026-12-11T06:23:08Z"
+last_modified: "Fri, 11 Dec 2026 05:00:58 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -373,7 +373,7 @@ In the terminal, a pane that returns only an `Svg` opens empty. To draw somethin
 
 ### [](#image-and-client)`Image` and `Client`
 
-`Image` and `Client` have no sample here. `Image` draws a PNG or raw pixels in the terminal. `Client` is a region that a second file of yours draws, for animation and pointer input. The [type declarations](plugins-mods-reference.md#look-up) list their props. An `Image` draws as a picture in these terminals:
+`Image` draws a PNG or raw pixels in the terminal and the Desktop app. `Client` is a region that a second file of yours draws, for animation and pointer input. The [type declarations](plugins-mods-reference.md#look-up) list their props. An `Image` draws as a picture in these terminals:
 
 - kitty 0.28 or later
 - Ghostty
@@ -385,7 +385,7 @@ In any other terminal, the user sees the `Image`’s `alt` text, dimmed, in plac
 - **tmux**: a session running inside tmux that misses a [requirement for drawing inside tmux](#draw-an-image-inside-tmux).
 - **Background sessions**: every [background session](../09-Agents-Patterns/agent-view.md), whatever terminal it’s attached from.
 - **iTerm2 outside fullscreen rendering**: in iTerm2 the picture draws only under [fullscreen rendering](../02-Claude-Code-CLI/fullscreen.md), and not while [`CLAUDE_CODE_ALT_SCREEN_FULL_REPAINT`](../02-Claude-Code-CLI/env-vars.md) is set to `1`. To see the picture, run `/tui fullscreen` at the Claude Code prompt and leave that variable unset.
-- **A file path source in iTerm2 or tmux**: in iTerm2 and inside tmux, an `Image` whose `source` names a `file` shows the `alt` text instead of the picture. If your mod has iTerm2 or tmux users, pass the picture as base64 in `source.png` or `source.rgba` rather than as a path in `source.file`.
+- **A file path source in iTerm2, tmux, or the Desktop app**: an `Image` with a path in `source.file` shows the `alt` text. To show the picture there, pass it as base64 in `source.png` or `source.rgba`.
 
 If your mod’s users see the dimmed text in a terminal that draws kitty graphics protocol images with Unicode placeholders, they can set [`CLAUDE_CODE_FORCE_TERMINAL_IMAGES`](../02-Claude-Code-CLI/env-vars.md) to `1`. They shouldn’t set it inside GNU screen, inside tmux older than 3.3, in a tmux popup, or with tmux’s `allow-passthrough` off. There they see no picture and a box in place of the `alt` text.
 

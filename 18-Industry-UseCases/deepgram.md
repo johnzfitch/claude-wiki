@@ -2,14 +2,13 @@
 title: "Deepgram Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/deepgram"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:27:09Z"
-last_modified: "Thu, 10 Dec 2026 06:20:05 GMT"
+fetched_at: "2026-12-11T06:25:37Z"
 tags: ["agents", "case-studies", "enterprise"]
 ---
 
 # Deepgram ships 4–10x more durable code with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -105,6 +104,9 @@ Cheap code generation moved the constraint to validation, so Deepgram writes mor
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -112,6 +114,3 @@ Cheap code generation moved the constraint to validation, so Deepgram writes mor
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

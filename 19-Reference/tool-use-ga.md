@@ -2,7 +2,7 @@
 title: "Claude can now use tools | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/tool-use-ga"
 category: "19-Reference"
-fetched_at: "2026-12-10T06:26:01Z"
+fetched_at: "2026-12-11T06:24:48Z"
 tags: ["news-research"]
 ---
 
@@ -83,6 +83,15 @@ You can get started with tool use today on the Anthropic Messages API, Amazon Be
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 10, 2026
+
+### Work has a new rhythm with Claude Duet
+
+Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
+
+Claude Duet
+
+
 Article Dec 9, 2026
 
 ### Keep agents working while they wait for tools
@@ -104,12 +113,3 @@ Article Dec 9, 2026
 ### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
 
 Claude Enterprise Claude apps
-
-
-Article Dec 8, 2026
-
-### Claude Tag is now generally available in Slack
-
-Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
-
-Claude Tag

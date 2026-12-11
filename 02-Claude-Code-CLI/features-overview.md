@@ -2,8 +2,8 @@
 title: "Extend Claude Code - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/features-overview"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-09T06:23:01Z"
-last_modified: "Wed, 09 Dec 2026 04:46:08 GMT"
+fetched_at: "2026-12-11T06:23:19Z"
+last_modified: "Fri, 11 Dec 2026 05:00:53 GMT"
 tags: ["agents", "claude-code", "hooks", "mcp", "plugins", "skills", "subagents"]
 ---
 
@@ -112,7 +112,6 @@ Both store instructions, but they load differently and serve different purposes.
 | Aspect | CLAUDE.md | Skill |
 |----|----|----|
 | **Loads** | Every session, automatically | On demand |
-| **Can include files** | Yes, with `@path` imports | Yes, with `@path` imports |
 | **Can trigger workflows** | No | Yes, with `/<name>` |
 | **Best for** | ”Always do X” rules | Reference material, invocable workflows |
 

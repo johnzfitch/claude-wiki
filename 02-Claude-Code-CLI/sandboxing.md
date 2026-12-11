@@ -2,8 +2,8 @@
 title: "Configure the sandboxed Bash tool - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sandboxing"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:05Z"
-last_modified: "Thu, 10 Dec 2026 05:28:30 GMT"
+fetched_at: "2026-12-11T06:23:10Z"
+last_modified: "Fri, 11 Dec 2026 05:00:52 GMT"
 tags: ["claude-code"]
 ---
 
@@ -707,12 +707,12 @@ The two layers also differ in how they are enforced. Claude Code evaluates permi
 | `sandbox.filesystem.allowRead` | Re-allows reading specific paths within a `denyRead` region or a location that’s [hidden by default](#credentials-hidden-by-default) |
 | [`sandbox.filesystem.disabled`](#disable-filesystem-isolation) | Turns the filesystem layer off entirely while keeping network isolation |
 | `Edit` allow rules | Grant write access to specific paths, the same way `sandbox.filesystem.allowWrite` does |
-| `Read` and `Edit` deny rules | Block access to specific files or directories |
+| `Read` and `Edit` deny rules | Add paths to the `denyRead` and `denyWrite` lists, respectively |
 | `WebFetch(domain:...)` allow and deny rules | Control domain access |
 | Sandbox `allowedDomains` | Pre-allows domains for sandboxed commands |
 | Sandbox `deniedDomains` | Blocks specific domains even when a broader `allowedDomains` wildcard would otherwise permit them |
 
-Paths and domains from both sandbox settings and permission rules are merged into the final sandbox configuration. The [claude-code repository’s examples directory](https://github.com/anthropics/claude-code/tree/main/examples/settings) includes starter settings configurations for common deployment scenarios, including sandbox-specific examples. Use these as starting points and adjust them to fit your needs.
+Claude Code merges paths and domains from sandbox settings and from these rules in your [`permissions.allow`](settings-reference.md#permissions-allow) and [`permissions.deny`](settings-reference.md#permissions-deny) settings into the final sandbox configuration. The [claude-code repository’s examples directory](https://github.com/anthropics/claude-code/tree/main/examples/settings) includes starter settings configurations for common deployment scenarios, including sandbox-specific examples. Use these as starting points and adjust them to fit your needs.
 
 ### [](#permission-modes)Permission modes
 
@@ -944,7 +944,7 @@ Until you delete a leftover placeholder, creating a file or folder with the same
 
 On macOS, `git fetch`, `git pull`, and `git push` against an SSH remote can fail inside the sandbox even when the host is allowed. On Linux and WSL2, if the connection fails, check these:
 
-- **The host is allowed on port 22**: an `allowedDomains` entry with no port, such as `"git.example.com"`, covers it
+- **The host is allowed on port 22**: an `allowedDomains` entry with no port, such as `"git.example.com"`, covers it. If your Bitbucket Cloud remote uses `ssh.bitbucket.org`, add that host too, because an entry for `bitbucket.org` doesn’t cover it.
 - **Your corporate proxy permits port 22**: if your network requires an upstream proxy, the connection goes through it too
 - **The key is readable as a file**: the sandbox can block the `ssh-agent` socket, and `~/.ssh` is [hidden by default](#credentials-hidden-by-default), apart from its public files. To let Git use a key file, add that file, and `~/.ssh/config` if you use it, to `filesystem.allowRead` in your user settings. Any sandboxed command can then read that key. If your organization [restricts `allowRead` to managed settings](settings-reference.md#sandbox-filesystem-allowmanagedreadpathsonly), ask your administrator.
 

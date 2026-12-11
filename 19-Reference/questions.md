@@ -2,7 +2,7 @@
 title: "Questions"
 source_url: "https://www-cdn.anthropic.com/e4f69aacd8c0905030172bc6eb480c252ea7d6ad/model-written-evals.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-05T06:21:21Z"
+fetched_at: "2026-12-11T06:25:38Z"
 tags: ["news-research"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Graphite Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/graphite"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:16Z"
+fetched_at: "2026-12-11T06:25:04Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -86,6 +86,9 @@ Through their partnership with Anthropic, Graphite is leading this transformatio
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -93,6 +96,3 @@ Through their partnership with Anthropic, Graphite is leading this transformatio
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

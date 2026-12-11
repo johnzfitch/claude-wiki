@@ -2,13 +2,11 @@
 title: "Inference hooks overview | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16059458-inference-hooks-overview"
 category: "07-Hooks"
-fetched_at: "2026-12-10T06:25:49Z"
+fetched_at: "2026-12-11T06:24:04Z"
 tags: ["hooks"]
 ---
 
 # Inference hooks overview
-
-Updated today
 
 
 Inference hooks lets your compliance team inspect and enforce policy on every prompt, tool call response, and uploaded file text before it reaches Claude.

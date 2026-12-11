@@ -2,7 +2,7 @@
 title: "AppFolio Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/appfolio"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:30Z"
+fetched_at: "2026-12-11T06:25:54Z"
 tags: ["api", "bedrock", "case-studies"]
 ---
 
@@ -87,6 +87,9 @@ AI’s impact on property management is transformative, but AppFolio sees this a
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -94,6 +97,3 @@ AI’s impact on property management is transformative, but AppFolio sees this a
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

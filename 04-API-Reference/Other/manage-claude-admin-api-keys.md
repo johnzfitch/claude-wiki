@@ -63,7 +63,7 @@ Before you start:
 
     ### Open Admin keys settings
 
-    Sign in to the Claude Console and go to the [Admin keys](platform-claude-com-spending-rate-limits.md) page (`platform.claude.com/keys/admin-keys`).
+    Sign in to the Claude Console and go to the [Admin keys](spending-rate-limits-6781ad72.md) page (`platform.claude.com/keys/admin-keys`).
 
 2.  2
 
@@ -292,5 +292,5 @@ An Enterprise Admin API key doesn’t expire. To replace a key of either kind, f
 1.  **Create a new key.** Follow this page’s steps for your kind of organization.
 2.  **Switch your program to the new key.** Check that its calls succeed.
 3.  **Delete the old key.** Where you delete it depends on its kind:
-    - **Console Admin API key:** Delete it on the [Admin keys](platform-claude-com-spending-rate-limits.md) page in the Claude Console.
+    - **Console Admin API key:** Delete it on the [Admin keys](spending-rate-limits-6781ad72.md) page in the Claude Console.
     - **Enterprise Admin API key:** Delete it in your organization’s [API settings](https://claude.ai/admin-settings/api-access) in claude.ai, at **Organization settings** \> **API**.

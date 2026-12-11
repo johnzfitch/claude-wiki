@@ -2,7 +2,7 @@
 title: "Custom tools in self-hosted sandboxes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-custom-tools"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-03T06:30:39Z"
+fetched_at: "2026-12-11T06:23:50Z"
 tags: ["api", "mcp"]
 ---
 
@@ -129,6 +129,8 @@ The worker answers only the tools registered with it. If you declare a tool on t
 
 On Claude Models on Google Cloud (Anthropic managed), you [write your own worker](managed-agents-self-hosted-sandboxes.md#worker-authentication-on-cloud-platforms), which uses Google Cloud credentials instead of the environment key. Have it send each custom tool’s result as a `user.custom_tool_result` event, as [Return a custom tool result](managed-agents-events-and-streaming.md#return-a-custom-tool-result) describes.
 
+In the SDK versions that [Act on the outcome of each call](managed-agents-permission-policies.md#act-on-the-outcome-of-each-call) lists, the SDK worker acts on each custom tool call’s permission outcome. If you write your own worker, have it do the same.
+
 ## Wrap an MCP server as custom tools
 
 The [MCP connector](managed-agents-mcp-connector.md) connects to MCP servers from Anthropic’s side. A server must therefore expose an HTTP endpoint that Anthropic can reach, directly or through an [MCP tunnel](../Agents-Tools/agents-and-tools-mcp-tunnels-overview.md).
@@ -138,7 +140,7 @@ To use a server that only your network can reach, make the worker the MCP client
 At runtime the model calls a wrapped tool like any other custom tool:
 
 1.  The agent emits an `agent.custom_tool_use` event.
-2.  The worker, inside your sandbox, forwards the call over its open MCP session to the server on your network.
+2.  Inside your sandbox, the worker forwards the call, if it’s allowed, over its open MCP session to the server on your network.
 3.  The worker posts the server’s response as the `user.custom_tool_result`.
 
 ### Install an MCP SDK
@@ -154,6 +156,8 @@ The examples connect without authentication. To send credentials, configure the 
     ### Declare the server’s tools on the agent
 
     List the MCP server’s tools and declare each one as a `custom` tool. The MCP `name`, `description`, and `inputSchema` map one to one onto the custom tool’s fields. If the server paginates its tool list, declare every page; the worker must list the same pages.
+
+    Custom tools default to `always_allow`, not the MCP toolset’s default of `always_ask`. The following example sets no `permission_policy`, so add one to each tool.
 
     cURL
     CLI
@@ -323,7 +327,3 @@ Set a timeout on the MCP client for a faster and clearer failure. See [A wrapped
 ### Wrap only servers you operate or trust
 
 A wrapped tool’s name, description, and results enter the model’s context like any other tool’s. They are untrusted input that can influence what the agent does with its other tools, including `bash` on the worker host. Declare only the tools you intend the agent to use.
-
-### Permission policies do not apply
-
-[Permission policies](managed-agents-permission-policies.md#custom-tools) govern the built-in and MCP toolsets. The worker runs every wrapped tool call the model makes, so put any approval step in your own tool code.

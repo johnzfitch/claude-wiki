@@ -2,7 +2,7 @@
 title: "External Keys - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/external_keys"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:30:25Z"
+fetched_at: "2026-12-11T06:24:15Z"
 tags: ["api"]
 ---
 
@@ -89,11 +89,15 @@ region: optional string or null
 
 AWS region. Derived from `kms_arn` if omitted.
 
+
+
 role_arn: optional string or null⁠Deprecated
 
 
 
-IAM role ARN. Deprecated; this field is ignored.
+IAM role ARN. This field is ignored.
+
+Leave this field out.
 
 
 
@@ -325,7 +329,7 @@ One of the following:
 
 
 
-"external_key_in_workspace_policy"⁠HTTP status 400
+HTTP status 400error_code: "external_key_in_workspace_policy"
 
 
 
@@ -343,7 +347,7 @@ error_code: "external_key_in_workspace_policy"
 
 
 
-"external_key_validation_failed"⁠HTTP status 400
+HTTP status 400error_code: "external_key_validation_failed"
 
 
 
@@ -361,7 +365,7 @@ error_code: "external_key_validation_failed"
 
 
 
-"external_key_validation_timed_out"⁠HTTP status 400
+HTTP status 400error_code: "external_key_validation_timed_out"
 
 
 
@@ -379,7 +383,7 @@ error_code: "external_key_validation_timed_out"
 
 
 
-"external_key_changed"⁠HTTP status 409
+HTTP status 409error_code: "external_key_changed"
 
 
 

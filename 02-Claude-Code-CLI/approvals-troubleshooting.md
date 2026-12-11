@@ -2,8 +2,8 @@
 title: "Troubleshoot Claude Approvals - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals-troubleshooting"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:29:46Z"
-last_modified: "Thu, 03 Dec 2026 06:22:56 GMT"
+fetched_at: "2026-12-11T06:23:00Z"
+last_modified: "Fri, 11 Dec 2026 05:01:34 GMT"
 tags: ["claude-code", "git", "github"]
 ---
 
@@ -83,7 +83,7 @@ Read the rule that GitHub’s merge box names. If it asks for a review, GitHub�
 
 ## [](#fix-a-policy-file-that-approvals-refuses)Fix a policy file that Approvals refuses
 
-This table lists **Claude Approvals** check titles for a refused policy file, and which copy to fix:
+If the **Claude Approvals** check’s summary names your organization’s policy file, fix that file in the [config repository](approvals-policy.md#organization-policy). This table lists **Claude Approvals** check titles for a refused policy file, and which copy to fix:
 
 | Title | Copy at fault | Messages | What to do |
 |:---|:---|:---|:---|

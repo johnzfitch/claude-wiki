@@ -2,13 +2,11 @@
 title: "Troubleshoot Claude Code installation and authentication | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14552646-troubleshoot-claude-code-installation-and-authentication"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:26:31Z"
+fetched_at: "2026-12-11T06:24:49Z"
 tags: ["api", "authentication", "bedrock", "claude-code", "vertex"]
 ---
 
 # Troubleshoot Claude Code installation and authentication
-
-Updated today
 
 
 These ten issues account for the large majority of installation and authentication support tickets related to Claude Code. Each entry includes the most reliable fix.

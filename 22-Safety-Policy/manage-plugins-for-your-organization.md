@@ -2,7 +2,7 @@
 title: "Manage plugins for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-10T06:25:44Z"
+fetched_at: "2026-12-11T06:24:09Z"
 tags: ["plugins", "safety"]
 ---
 
@@ -21,7 +21,7 @@ For a reference version of these controls, see **[Manage plugins for your organi
 
 **Note:** Turning off Skills for your organization also stops skills and plugins from syncing to Claude Code, and removes the ones that already synced there. Turning off Cowork doesn't affect the sync to Claude Code. To keep skills and plugins in Claude but stop only the sync, set `syncClaudeAiSkills` and `syncClaudeAiPlugins` to `false` in Claude Code managed settings. Learn more about **[Claude Code admin setup](../01-Getting-Started/setup.md#advanced-setup)**.
 
-**Note:** Marketplaces are how owners distribute plugins to their organization. Users can also share a plugin they built with specific colleagues or groups, or submit it to be published to your organization's library. Sharing and publishing are controlled by the settings in **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** in the “Policy” tab, and plugin submissions are reviewed there on the "Requests" tab. Learn more about **[using plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)** and **[letting users publish skills and plugins to your organization](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization#h_1abc45a27c)**[.](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization#h_1abc45a27c)
+**Note:** Marketplaces are how owners distribute plugins to their organization. Users can also share a plugin they built with specific colleagues or groups, or submit it to be published to your organization's library. Sharing and publishing are controlled by the settings in **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** in the “Policy” tab, and plugin submissions are reviewed there on the "Requests" tab. Learn more about **[using plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)** and **[letting users publish skills and plugins to your organization](../15-Claude-AI-Features/provision-and-manage-skills-for-your-organization.md#h_1abc45a27c)**[.](../15-Claude-AI-Features/provision-and-manage-skills-for-your-organization.md#h_1abc45a27c)
 
 ------------------------------------------------------------------------
 
@@ -113,7 +113,7 @@ You can connect a repo hosted on github.com or on your organization's GitHub Ent
 
 A plugin source can be private in three cases:
 
-- A github.com source that shares your marketplace repository's owner, which organization sync fetches through the Claude GitHub App.
+- A github.com source that shares your marketplace repository's owner, which organization sync fetches through the Claude GitHub App. If that owner is a personal GitHub account and the marketplace was added on or after December 10, 2026, the source must also be in the marketplace repository itself.
 
 - A source on your organization's GitHub Enterprise host with your organization's GitHub Enterprise App installed on that repository.
 
@@ -139,7 +139,7 @@ Additional resources:
 
     1.  **[Enable Cowork](https://support.claude.com/en/articles/13455879-use-cowork-on-team-and-enterprise-plans#h_71cdc52dfc)**
 
-    2.  **[Enable Skills](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization#h_7673241237)**
+    2.  **[Enable Skills](../15-Claude-AI-Features/provision-and-manage-skills-for-your-organization.md#h_7673241237)**
 
 2.  Go to **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** and click the “Marketplaces” tab.
 
@@ -457,7 +457,7 @@ One or more plugins in your repo is likely formatted incorrectly. Fix the format
 
 ### Sync fails with "External plugin source type is not supported. Supported types: git-subdir, github, url" or plugins are skipped with "Repository not found on gitlab.com. Check the URL and make sure the repository is public."
 
-One or more plugin entries in your `marketplace.json` use a `source` that points outside the connected repository (a `github`, `url`, or `git-subdir` source), and organization sync can't fetch it. A private source only works in three cases: a github.com repository shares your marketplace repository's owner, a repository on your organization's GitHub Enterprise host with your GitHub Enterprise App installed on it, or a url or git-subdir source on the same GitLab host as your marketplace repository (on gitlab.com, also under the same top-level group or user namespace).
+One or more plugin entries in your `marketplace.json` use a `source` that points outside the connected repository (a `github`, `url`, or `git-subdir` source), and organization sync can't fetch it. A private source only works in three cases: a github.com repository shares your marketplace repository's owner, a repository on your organization's GitHub Enterprise host with your GitHub Enterprise App installed on it, or a url or git-subdir source on the same GitLab host as your marketplace repository (on gitlab.com, also under the same top-level group or user namespace). If your marketplace is on a personal GitHub account and was added on or after December 10, 2026, a private github.com source must also be in the marketplace repository itself. Otherwise, the plugin is skipped with an error that begins "This plugin is in a private repository of a personal GitHub account."
 
 For any other private source, move the plugin folders into the marketplace repository and change each entry's `source` to a relative path (for example, `"./plugins/my-plugin"`), then push and re-sync. Alternatively, upload the affected plugins individually via **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** Click “Add,” “Upload a plugin,” then select "Add to an existing marketplace." Plugins uploaded through a member's own Customize menu are installed only for that member and aren't distributed to your organization, although members can share plugins with specific colleagues or groups if sharing is turned on.
 

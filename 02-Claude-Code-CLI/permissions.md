@@ -2,8 +2,8 @@
 title: "Configure permissions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/permissions"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:01Z"
-last_modified: "Thu, 10 Dec 2026 05:23:25 GMT"
+fetched_at: "2026-12-11T06:23:06Z"
+last_modified: "Fri, 11 Dec 2026 05:00:53 GMT"
 tags: ["claude-code", "hooks"]
 ---
 
@@ -71,7 +71,7 @@ Control what Claude Code can access and do with fine-grained permission rules, m
 
 Copy pageCopy page
 
-Claude Code supports fine-grained permissions so that you can specify exactly what the agent is allowed to do and what it can’t. You can check permission settings into version control to share them with every developer in your organization, and each developer can customize their own.
+Use permission rules to pre-approve, deny, or require approval for specific Claude Code actions. An action that no rule matches can still run, depending on settings such as your [permission mode](#permission-modes).
 
 ## [](#permission-system)Permission system
 
@@ -145,7 +145,7 @@ To match all uses of a tool, use only the tool name without parentheses:
 |:-----------|:-------------------------------|
 | `Bash`     | Matches all Bash commands      |
 | `WebFetch` | Matches all web fetch requests |
-| `Read`     | Matches all file reads         |
+| `Read`     | Matches all `Read` tool calls  |
 
 `Bash(*)` is equivalent to `Bash` and matches all Bash commands. As a deny rule, both forms remove the tool from Claude’s context. The label shown for a tool in the transcript and permission dialog can differ from its canonical name. For example, the tool labeled `Stop Task` in the transcript has the canonical name `TaskStop`. Permission rules and [hook matchers](../07-Hooks/hooks.md) don’t match the label, so a rule written as `Stop Task` doesn’t match. For deny and ask rules, a [startup warning](errors.md#matches-no-tool) says so. Use the canonical names listed in the [tools reference](tools-reference.md).
 
@@ -316,7 +316,7 @@ A `cd` into a path inside your working directory or an [additional directory](#w
 - **`cd` with `git`**: prompts when the `cd` changes into a different directory, since running `git` in a new directory can execute that directory’s hooks. A `cd` whose target resolves to the current working directory is a no-op and doesn’t trigger the prompt.
 - **`cd` with a redirect**: prompts when Claude Code can’t determine which directory the redirect target resolves against after the `cd` runs. A command whose only redirect target is `/dev/null`, such as `cd app; grep -r pattern . 2>/dev/null`, doesn’t prompt, because `/dev/null` doesn’t depend on the working directory.
 
-Bash permission patterns that try to constrain command arguments are fragile. For example, `Bash(curl http://github.com/ *)` intends to restrict curl to GitHub URLs, but won’t match variations like:
+Bash permission patterns that try to constrain command arguments are fragile. If you allow `Bash(curl http://github.com/*)`, the rule doesn’t pre-approve some GitHub requests, for example:
 
 - Options before URL: `curl -X GET http://github.com/...`
 - Different protocol: `curl https://github.com/...`
@@ -333,12 +333,12 @@ Note that using WebFetch alone doesn’t prevent network access. If Bash is allo
 
 #### [](#redirections)Redirections
 
-When a command that Claude Code [can analyze](#read-only-commands) redirects output or input, Claude Code checks the redirect target:
+In the [regular permission flow](#how-permissions-interact-with-sandboxing), when a command that Claude Code [can analyze](#read-only-commands) redirects output or input, Claude Code checks the redirect target:
 
 - **Output redirects**: for `> file`, `>> file`, or `2> file`, the check covers your `Edit` allow and deny rules, [protected paths](permission-modes.md#protected-paths), and the [working directories](#working-directories). A rule such as `Bash(git commit *)` allows the command, not the target. A target that starts with `~` or contains a glob character needs your approval.
 - **Input redirects**: for `< file`, the check covers your `Read` allow and deny rules and the working directories. A target outside the working directories needs your approval unless an allow rule covers it. A target that contains a glob pattern, or a relative path that follows a `cd` in the same command, needs your approval even when an allow rule covers it. Claude Code checks input targets in v2.1.257 and later.
 
-Targets with no file behind them aren’t checked: `/dev/null`, file-descriptor forms such as `2>&1` and `<&3`, and here-docs and here-strings. Claude Code also checks the files a `tee` command writes, including in a pipeline such as `make | tee build.log`. The check covers your `Edit` allow and deny rules, [protected paths](permission-modes.md#protected-paths), and the [working directories](#working-directories). An allow rule such as `Bash(tee *)` doesn’t cover a destination outside the working directories. Claude Code checks `tee` targets in v2.1.269 and later.
+Targets with no file behind them aren’t checked: `/dev/null`, file-descriptor forms such as `2>&1` and `<&3`, and here-docs and here-strings. In the regular permission flow, Claude Code also checks the files a `tee` command writes, including in a pipeline such as `make | tee build.log`. The check covers your `Edit` allow and deny rules, [protected paths](permission-modes.md#protected-paths), and the [working directories](#working-directories). An allow rule such as `Bash(tee *)` doesn’t cover a destination outside the working directories. Claude Code checks `tee` targets in v2.1.269 and later.
 
 ### [](#powershell)PowerShell
 
@@ -366,14 +366,14 @@ To block Claude’s file tools from reading a file or directory, add a `Read` de
 
 #### [](#what-read-and-edit-rules-cover)What `Read` and `Edit` rules cover
 
-`Edit` rules apply to all built-in tools that edit files. Claude makes a best-effort attempt to apply `Read(path)` deny rules to all built-in tools that read files like Grep and Glob. It makes the same attempt to apply `Read(path)` deny rules to `@file` mentions in your prompts and to the selection and open-file context that a connected [IDE](vs-code-settings.md#the-built-in-ide-mcp-server) shares with Claude. A `Read(path)` deny rule also applies to image paths you paste into a prompt and directories you @-mention:
+`Edit` rules apply to all built-in tools that edit files. Claude makes a best-effort attempt to apply `Read(path)` deny rules to all built-in tools that read files like Grep and Glob. It makes the same attempt to apply `Read(path)` deny rules to `@file` mentions in your prompts and to the selection and open-file context that a connected [IDE](vs-code-settings.md#the-built-in-ide-mcp-server) shares with Claude. A `Read(path)` deny rule also applies to image paths you paste in the terminal and directories you @-mention:
 
 - **Image path**: when you paste an image’s path or drag an image file into your prompt in the terminal and the rule matches that path, Claude Code doesn’t attach the image. If the paste holds no other image, the path stays in your prompt as text.
 - **Directory**: the [listing Claude receives](common-workflows.md#reference-files-and-directories) leaves out the file and directory names the rule matches.
 
 Claude Code checks pasted image paths and directory listings in v2.1.290 and later. A `Read` deny rule also blocks the [Edit and Write tools](errors.md#file-is-covered-by-a-read-deny-rule) on the same path, including creating a new file there. NotebookEdit isn’t covered, so add an `Edit` deny rule for paths no tool may change. For the Write tool, the check requires Claude Code v2.1.228 or later.
 
-Read and Edit deny rules apply to Claude’s built-in file tools. In a Bash command Claude Code [can analyze](#read-only-commands), they also apply to [redirection](#redirections) targets and file commands it recognizes, such as `cat`, `head`, `tail`, `sed`, and `tee`.In Bash, some commands can still read or change a denied file. For example:
+Read and Edit deny rules apply to Claude’s built-in file tools. In a Bash command Claude Code [can analyze](#read-only-commands), they can also apply to [redirection](#redirections) targets and file commands it recognizes, such as `cat`, `head`, `tail`, `sed`, and `tee`.In Bash, some commands can still read or change a denied file. For example:
 
 - A command that reads files without naming them, such as `grep -r pattern .` run from the directory that holds the file
 - A subprocess that reads or writes files indirectly, like a Python or Node script that opens files itself
@@ -391,7 +391,7 @@ To match every use of one of these tools regardless of path, [write only the too
 
 #### [](#how-path-patterns-match)How path patterns match
 
-Read and Edit rules both use [gitignore](https://git-scm.com/docs/gitignore) pattern syntax with four distinct pattern types:
+For Claude’s file tools, Read and Edit rules both use [gitignore](https://git-scm.com/docs/gitignore) pattern syntax with four distinct pattern types:
 
 | Pattern | Meaning | Example | Matches |
 |----|----|----|----|
@@ -454,7 +454,7 @@ Every other pattern shape matches at the same depth in every rule type: `Edit(/s
 | `Edit(/src/**)` in any rule type | Yes | No |
 | `Edit(**/src/**)` in any rule type | Yes | Yes |
 
-In gitignore patterns, `*` matches within a single path segment and can appear at any position in the pattern, while `**` matches across directories.
+In gitignore patterns, `*` matches within a single path segment and can appear at any position in the pattern, while `**` matches across directories. A pattern that matches a directory also matches the files under it, so an `Edit(src/*)` rule matches `src/deep/` and `src/deep/a.ts`.
 
 #### [](#special-characters-and-negation)Special characters and `!` negation
 
@@ -530,7 +530,7 @@ WebFetch rules use a `domain:` prefix and match against the hostname of the requ
 - `WebFetch(domain:*.example.com)` matches any subdomain at any depth, such as `api.example.com` or `a.b.example.com`, but not `example.com` itself
 - `WebFetch(domain:*)` matches every domain. It isn’t the same as a bare `WebFetch` rule; see [Allow or deny every fetch](#allow-or-deny-every-fetch)
 
-In any position other than a leading `*.` or a bare `*`, the wildcard matches only the text between two dots. `WebFetch(domain:example.*)` matches `example.org`, where `*` becomes `org`, but not `example.evil.com`, where `*` would have to become `evil.com` and cross a dot. This keeps a trailing wildcard from matching domains an attacker could register. Wildcards in `WebFetch` rules require Claude Code v2.1.172 or later to match fetches.
+In any position other than a leading `*.` or a bare `*`, the wildcard matches only the text between two dots. `WebFetch(domain:example.*)` matches `example.org`, where `*` becomes `org`, but not `example.evil.com`, where `*` would have to become `evil.com` and cross a dot. Wildcards in `WebFetch` rules require Claude Code v2.1.172 or later to match fetches.
 
 #### [](#allow-or-deny-every-fetch)Allow or deny every fetch
 
@@ -538,7 +538,7 @@ A bare `WebFetch` rule is the tool name with no `domain:` part, such as `"deny":
 
 | Rule | In `allow` | In `deny` |
 |:---|:---|:---|
-| `WebFetch` | Claude fetches without prompting you. Doesn’t change which hosts sandboxed commands can reach. | Claude Code removes the `WebFetch` tool, so Claude can’t fetch at all. Doesn’t change which hosts sandboxed commands can reach. |
+| `WebFetch` | Claude fetches without prompting you. Doesn’t change which hosts sandboxed commands can reach. | Claude Code removes the `WebFetch` tool. Doesn’t change which hosts sandboxed commands can reach. |
 | `WebFetch(domain:*)` | Claude fetches without prompting you, and sandboxed commands can reach any host. | Claude Code keeps the tool and refuses each fetch, and sandboxed commands can’t reach any host. |
 
 The two forms also differ on reads of [artifacts](artifacts.md), the pages the Artifact tool publishes on claude.ai. A bare `WebFetch` deny or ask rule doesn’t apply to Artifact tool reads. A `domain:` rule covering `claude.ai` or the `*.claudeusercontent.com` content host, such as `WebFetch(domain:claude.ai)` or `WebFetch(domain:*)`, denies each read or prompts before it. When a rule blocks a read, the denial names the rule. Before v2.1.268, a bare `WebFetch` deny rule blocked every artifact read, and a bare ask rule prompted before each one. To let Claude fetch freely while keeping the sandbox allowlist as it is, use the bare form. This `settings.json` does that:
@@ -571,7 +571,7 @@ If your organization has set a [claude.ai connector](../06-MCP-Tools/General/mcp
 
 ### [](#agent-subagents)Agent (subagents)
 
-Use `Agent(AgentName)` rules to control which [subagents](../09-Agents-Patterns/sub-agents.md) Claude can use:
+Use `Agent(AgentName)` deny rules to control which [subagents](../09-Agents-Patterns/sub-agents.md) Claude can use:
 
 - `Agent(Explore)` matches the Explore subagent
 - `Agent(Plan)` matches the Plan subagent
@@ -686,7 +686,7 @@ Permissions and [sandboxing](sandboxing.md) are complementary security layers:
 - **Permissions** control which tools Claude Code can use and which files or domains it can access. They apply to Bash, Read, Edit, WebFetch, MCP, and other tools. A deny or ask rule can’t block [`EndConversation`](tools-reference.md#endconversation-tool-behavior) while any other tool remains.
 - **Sandboxing** provides OS-level enforcement that restricts shell commands’ filesystem and network access. It applies to Bash, PowerShell, and [Monitor](tools-reference.md#monitor-tool) tool commands and their child processes.
 
-Use both for defense-in-depth, since sandbox restrictions still apply even if a prompt injection bypasses Claude’s decision-making. Paths and domains from both sandbox settings and permission rules are [merged into the final sandbox configuration](sandboxing.md#permission-rules). When you enable sandboxing and set [`sandbox.autoAllowBashIfSandboxed`](settings-reference.md#sandbox-autoallowbashifsandboxed) to `true`, sandboxed Bash commands run without prompting. That applies even with a bare `Bash` ask rule or the [equivalent `Bash(*)` form](#match-all-uses-of-a-tool): the sandbox boundary substitutes for that whole-tool prompt. In [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode), Claude Code skips this substitution. Without an ask rule, the [built-in read-only commands](#read-only-commands) still run without prompting, and any other shell command goes through the regular permission flow while you are still planning; see [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode) for how Claude Code gates commands there. With a bare `Bash` ask rule, every Bash command prompts, including sandboxed read-only commands, the same as outside sandboxing. These checks still apply:
+Use both for defense-in-depth, since sandbox restrictions still apply if a prompt injection bypasses Claude’s decision-making. Claude Code merges paths and domains from sandbox settings and from [permission rules in your settings](sandboxing.md#permission-rules) into the final sandbox configuration. When you enable sandboxing and set [`sandbox.autoAllowBashIfSandboxed`](settings-reference.md#sandbox-autoallowbashifsandboxed) to `true`, sandboxed Bash commands run without prompting. That applies even with a bare `Bash` ask rule or the [equivalent `Bash(*)` form](#match-all-uses-of-a-tool): the sandbox boundary substitutes for that whole-tool prompt. In [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode), Claude Code skips this substitution. Without an ask rule, the [built-in read-only commands](#read-only-commands) still run without prompting, and any other shell command goes through the regular permission flow while you are still planning; see [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode) for how Claude Code gates commands there. With a bare `Bash` ask rule, every Bash command prompts, including sandboxed read-only commands, the same as outside sandboxing. These checks still apply:
 
 - Content-scoped ask rules like `Bash(git push *)` still force a prompt
 - Other sandboxed commands can go through the regular permission flow too, as [Auto-allow mode](sandboxing.md#auto-allow-mode) describes

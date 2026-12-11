@@ -2,7 +2,7 @@
 title: "How to update Claude for iOS | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11825384-how-to-update-claude-for-ios"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-10T06:26:14Z"
+fetched_at: "2026-12-11T06:23:58Z"
 tags: ["desktop"]
 ---
 

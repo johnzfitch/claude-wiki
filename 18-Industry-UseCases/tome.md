@@ -2,7 +2,7 @@
 title: "Tome Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/tome"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:28Z"
+fetched_at: "2026-12-11T06:25:16Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -76,6 +76,9 @@ Tome is pioneering a new approach that delivers real value to sales teams by foc
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -83,6 +86,3 @@ Tome is pioneering a new approach that delivers real value to sales teams by foc
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

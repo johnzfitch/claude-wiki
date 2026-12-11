@@ -2,7 +2,7 @@
 title: "Get started with Claude Sheets | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-10T06:25:49Z"
+fetched_at: "2026-12-11T06:24:20Z"
 tags: ["claude-ai"]
 ---
 
@@ -19,7 +19,7 @@ A sheet is an artifact that you and Claude edit in the same cells. Claude can ad
 
 When Claude changes a sheet, each edit is outlined as it lands, so you can see what changed. When other people are in the sheet, you all work in the same cells at the same time.
 
-Every sheet you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](https://support.claude.com/en/articles/17153992)**.
+Every sheet you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](what-are-artifacts-and-how-do-i-use-them.md)**.
 
 ## How Claude Sheets differs from Claude for Excel
 
@@ -129,7 +129,7 @@ Pasting from Excel or Google Sheets is also available. To download a sheet, expo
 
 ## Share a sheet
 
-Sheets start private to you. To share one, open it and click "Share." People you share it with who have “Can edit” access can work on it alongside you and Claude. People from outside your organization can’t add comments. With “Anyone with the link,” the sheet opens only for people signed in to Claude, who can only view it. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
+Sheets start private to you. To share one, open it and click "Share." People you share it with who have “Can edit” access can work on it alongside you and Claude. People from outside your organization can’t add comments. With “Anyone with the link,” the sheet opens only for people signed in to Claude, who can only view it. Learn more about **[sharing artifacts](share-artifacts-claude-help-center.md)**.
 
 ## Usage
 
@@ -139,7 +139,7 @@ Claude Sheets counts toward your plan’s usage limits, like the rest of your wo
 
 This section is for Owners and Primary Owners on Team and Enterprise plans.
 
-Turn Claude Sheets on or off in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. It’s on by default on Team plans and off by default on Enterprise plans. Artifacts must also be on for your organization. On Enterprise plans, once Claude Sheets is on, custom roles can limit it to specific groups. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+Turn Claude Sheets on or off in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. It’s on by default on Team plans and off by default on Enterprise plans. Artifacts must also be on for your organization. On Enterprise plans, once Claude Sheets is on, custom roles can limit it to specific groups. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
 
 ## Current limitations
 

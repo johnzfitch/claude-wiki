@@ -2,13 +2,11 @@
 title: "How am I billed for my Enterprise plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-10T06:25:52Z"
+fetched_at: "2026-12-11T06:23:42Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
 # How am I billed for my Enterprise plan?
-
-Updated today
 
 
 Enterprise plan billing has two parts: a fixed seat fee and separate usage charges. The seat fee covers platform access. Usage is billed on top of that, based on what your team actually consumes.
@@ -195,7 +193,7 @@ Some Enterprise organizations are on older seat-based plans with **Standard** an
 
 If you see "Standard" and "Premium" seats in **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**, this section applies to you.
 
-On seat-based plans, usage credits are available to allow team members to continue working after reaching their seat's included limits. For details on how usage credits work and how they're billed on your plan, see **[Manage usage credits for Team and seat-based Enterprise plans](12005970.md)**.
+On seat-based plans, usage credits are available to allow team members to continue working after reaching their seat's included limits. For details on how usage credits work and how they're billed on your plan, see **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**.
 
 ### Transitioning to usage-based Enterprise
 

@@ -2,8 +2,8 @@
 title: "Claude apps gateway deployment and operations - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway-deploy"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-05T06:19:29Z"
-last_modified: "Sat, 05 Dec 2026 04:49:03 GMT"
+fetched_at: "2026-12-11T06:23:13Z"
+last_modified: "Fri, 11 Dec 2026 05:00:55 GMT"
 tags: ["claude-code", "enterprise", "security"]
 ---
 
@@ -146,7 +146,7 @@ For a complete worked example on Google Cloud, covering Cloud Run or GKE, Cloud 
 
 ### [](#push-the-gateway-url-to-developer-machines)Push the gateway URL to developer machines
 
-Once the gateway is serving, push `forceLoginMethod`, `forceLoginGatewayUrl`, and `parentSettingsBehavior: "merge"` to each developer’s machine through managed settings, via MDM or by writing the per-OS `managed-settings.json` directly. Once you deploy the keys, Claude Code stops using a leftover API key or claude.ai login on the machine, so plan the push together with your sign-in instructions. [Administrator policy requires a Cloud gateway sign-in](../02-Claude-Code-CLI/errors.md#administrator-policy-requires-a-cloud-gateway-sign-in) describes the messages developers see. See [where each mechanism stores the policy](managed-settings.md#where-each-mechanism-stores-the-policy) for the file paths, and [Client-side managed settings](claude-apps-gateway-config.md#client-side-managed-settings) for the Claude Desktop `bootstrapUrl` equivalent.
+Once the gateway is serving, push `forceLoginMethod`, `forceLoginGatewayUrl`, and `parentSettingsBehavior: "merge"` to each developer’s machine through managed settings, via MDM or by writing the per-OS `managed-settings.json` directly. Once you deploy these settings, Claude Code stops accepting a leftover API key or claude.ai login as a sign-in, so plan the push together with your sign-in instructions. [Administrator policy requires a Cloud gateway sign-in](../02-Claude-Code-CLI/errors.md#administrator-policy-requires-a-cloud-gateway-sign-in) describes the messages developers see. See [where each mechanism stores the policy](managed-settings.md#where-each-mechanism-stores-the-policy) for the file paths, and [Client-side managed settings](claude-apps-gateway-config.md#client-side-managed-settings) for the Claude Desktop `bootstrapUrl` equivalent.
 
 ### [](#large-rollouts)Large rollouts
 
@@ -387,7 +387,7 @@ The gateway’s stderr includes the audit event stream, the audit log records de
 | CLI `/login`: a message starting `gatewayInternalNetworks in managed settings` | The value breaks one of the [validation rules](claude-apps-gateway.md#allow-a-gateway-on-public-address-space-you-own), and the message names which. Until you fix it, Claude Code refuses every new gateway `/login` on the machine, gateways on private addresses included; existing sign-ins keep working | In the managed settings source you deploy, correct the entry the message names, then rerun `/login` |
 | CLI `/login`: `Could not resolve the configured HTTP proxy` | The hostname in `HTTPS_PROXY` or `HTTP_PROXY` doesn’t resolve from the developer’s machine, typically because it isn’t connected to the corporate network | Have the developer connect to your network or VPN and retry, or fix the proxy URL |
 | CLI `/login`: `Could not resolve gateway host <host>` | The machine can’t resolve the gateway’s internal DNS name, typically because it isn’t on the corporate network | Have the developer connect to your network or VPN, then retry `/login` |
-| Boot exits with a config validation error naming `store.postgres_url` | No Postgres configured; the gateway requires Postgres | Set `store.postgres_url`. For local development, use a throwaway container: `docker run --rm -p 5432:5432 -e POSTGRES_HOST_AUTH_METHOD=trust postgres`. |
+| Boot exits with a config validation error naming `store.postgres_url` | No Postgres configured; the gateway requires Postgres | Set `store.postgres_url`. For local development, use a throwaway container: `docker run --rm -p 127.0.0.1:5432:5432 -e POSTGRES_HOST_AUTH_METHOD=trust postgres`. |
 | Boot exits: `store.postgres_url in <path> is not a URL the gateway can read`, or before v2.1.290 a bare `Invalid URL` or `URI error` | The URL can’t be parsed, for example because it lists more than one host or its password has an unencoded `/`, `?`, `#`, or `%` | Name [one host](#postgres), and move the password into [`store.password`](claude-apps-gateway-config.md#store) |
 | Boot exits: `requires the native binary` | Running under Node instead of the native binary | Install Claude Code with one of the [standalone install methods](../01-Getting-Started/setup.md) |
 | Boot exits with an OIDC discovery error after `config.load` | `oidc.issuer` unreachable, or TLS chain not trusted | Check the issuer is reachable from the pod and serves `/.well-known/openid-configuration`. Set `ca_cert_pem` for private PKI. If the pod reaches the IdP only through a forward proxy, set [`oidc.use_proxy: true`](claude-apps-gateway-config.md#idp-requests-through-a-forward-proxy); on versions before v2.1.227, give the pod a direct route to each of the IdP’s endpoints instead. If the pod also can’t resolve the IdP’s hostname, or the proxy refuses `CONNECT` to an IP address, see [Proxy-only egress](claude-apps-gateway-config.md#proxy-only-egress), which requires v2.1.277 or later. |

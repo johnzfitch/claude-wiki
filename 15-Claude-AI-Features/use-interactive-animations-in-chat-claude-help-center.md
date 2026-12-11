@@ -2,7 +2,7 @@
 title: "Use interactive animations in chat | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18938497"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-10T06:26:16Z"
+fetched_at: "2026-12-11T06:24:13Z"
 tags: ["claude-ai"]
 ---
 
@@ -41,7 +41,7 @@ To go deeper, keep asking Claude in the chat.
 
 Each animation is saved as an artifact, so you can find it again in your Artifacts list. It's your own copy, so later updates to that animation don't change it, and it's kept like any other artifact. Deleting a chat doesn't delete its animation. To remove one, delete it from your Artifacts list. Animations count toward your plan's artifact limits.
 
-Animations are private until you share them. You can share one like any other artifact, by invite or link. Sharing the chat shows a link to the animation, which plays only if you also share the animation. Animations don't take comments. Learn more about **[sharing artifacts](share-artifacts.md)**.
+Animations are private until you share them. You can share one like any other artifact, by invite or link. Sharing the chat shows a link to the animation, which plays only if you also share the animation. Animations don't take comments. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008-share-artifacts)**.
 
 ## Usage
 

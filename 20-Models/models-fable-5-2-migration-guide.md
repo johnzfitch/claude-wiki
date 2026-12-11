@@ -2,7 +2,7 @@
 title: "Claude Fable 5.2 and Claude Mythos 5.2 migration guide - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/fable-5-2/migration-guide"
 category: "20-Models"
-fetched_at: "2026-12-03T06:30:40Z"
+fetched_at: "2026-12-11T06:23:51Z"
 tags: ["models"]
 ---
 
@@ -18,19 +18,17 @@ Switch to Claude Fable 5.2 and Claude Mythos 5.2 from Claude Fable 5.1, Claude M
 
 
 
+Migrate an existing projectMigrate
+
+/claude-api migrate this project to claude-fable-5-2
+
+claude.ai/codeWeb
+
+
+
 
 
 This guide covers migrating [Messages API](../04-API-Reference/Guides/build-with-claude-working-with-messages.md) code. If you use [Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md), you usually change only your agent’s `model` field. The [Migrating between model versions](../04-API-Reference/Other/managed-agents-migration.md#migrating-between-model-versions) section of the Managed Agents Migration page has the details.
-
-Claude Code
-
-Let Claude Code migrate your code for you
-
-Run in
-
-`❯``/claude-api`` migrate this project to claude-fable-5-2`
-
-
 
 If your Claude Managed Agents agent has an advisor, the advisor’s `model` is a second model name to update: set it to `claude-fable-5-2` or `claude-mythos-5-2` when you change the agent’s model. See [A Claude Fable 5.2 executor needs a Claude Fable 5.2 or Claude Mythos 5.2 advisor](#fable-5-2-advisor-pairs). If the agent’s `model` object sets `speed: "fast"`, remove that setting too.
 
@@ -61,7 +59,7 @@ Where the two models diverge:
 
 ## Migrating to Claude Fable 5.2 from Claude Fable 5.1
 
-Migration is mostly drop-in. The API surface, always-on adaptive thinking, the forced tool choice restriction, refusal handling, `stop_details` categories, and the data retention requirement all match Claude Fable 5.1. Claude Fable 5.2 costs less: \$8 USD per million input tokens and \$40 USD per million output tokens, compared with \$10 USD and \$50 USD on Claude Fable 5.1. Four changes can break your code. Failing the [prefix check](../04-API-Reference/Guides/build-with-claude-preserved-thinking-prefix-checks.md#prefix-check), which catches edits to earlier turns, returns a 400 error (see [Thinking block bound to a different conversation](../04-API-Reference/Endpoints/errors.md#thinking-block-conversation-mismatch)). Claude Fable 5.1 can’t read Claude Fable 5.2’s thinking blocks. The earlier computer use tool, `computer_20251124`, returns a 400 error on every platform except Amazon Bedrock. With the advisor tool, a Claude Fable 5.2 executor accepts only Claude Fable 5.2 or Claude Mythos 5.2 as its advisor.
+Migration is mostly drop-in. The API surface, always-on adaptive thinking, the forced tool choice restriction, and the data retention requirement all match Claude Fable 5.1. Claude Fable 5.2 can also return the `"cryptanalysis"` [refusal category](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#refusal-response). Claude Fable 5.2 costs less: \$8 USD per million input tokens and \$40 USD per million output tokens, compared with \$10 USD and \$50 USD on Claude Fable 5.1. Four changes can break your code. Failing the [prefix check](../04-API-Reference/Guides/build-with-claude-preserved-thinking-prefix-checks.md#prefix-check), which catches edits to earlier turns, returns a 400 error (see [Thinking block bound to a different conversation](../04-API-Reference/Endpoints/errors.md#thinking-block-conversation-mismatch)). Claude Fable 5.1 can’t read Claude Fable 5.2’s thinking blocks. The earlier computer use tool, `computer_20251124`, returns a 400 error on every platform except Amazon Bedrock. With the advisor tool, a Claude Fable 5.2 executor accepts only Claude Fable 5.2 or Claude Mythos 5.2 as its advisor.
 
 ### Update your model name
 
@@ -187,7 +185,7 @@ model = "claude-fable-5-2"  # After
 
 3.  **Claude Opus 5.5 can’t read Claude Fable 5.2’s thinking blocks:** A conversation that moves from Claude Fable 5.2 to Claude Opus 5.5 keeps its text and tool calls, but the turns after the switch run without Claude Fable 5.2’s reasoning. The API drops those blocks before the model receives them, the request succeeds, and the dropped blocks aren’t billed. Expect higher cost and latency on the first turn after the switch. In the other direction, on the Claude API and Claude Models on Google Cloud (Google managed), Claude Fable 5.2 reads Claude Opus 5.5’s thinking blocks, so a conversation that moves from `claude-opus-5-5` onto `claude-fable-5-2` keeps its earlier reasoning.
 
-4.  **Safety classifiers and fallback:** Claude Fable 5.2 runs safety classifiers covering the same `stop_details` categories as Claude Fable 5.1. Handle every category in the [refusal category table](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#refusal-response), not only the ones you’ve seen from Claude Opus 5.5. To re-run declined requests on another model, set `fallbacks: "default"`, which retries on the model Anthropic recommends for that category, or build your own retry. That parameter is in beta on the Claude API and Claude Models on Google Cloud (Anthropic managed), and needs the `server-side-fallback-2026-07-01` beta header. The permitted fallback targets for Claude Fable 5.2 are Claude Opus 4.8 (`claude-opus-4-8`) and Claude Opus 5 (`claude-opus-5`). Server-side fallback doesn’t retry a request declined with `"reasoning_extraction"`. That refusal comes back to you. The fallback model doesn’t receive Claude Fable 5.2’s thinking blocks. See [Refusals and fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md).
+4.  **Safety classifiers and fallback:** Claude Fable 5.2 runs safety classifiers that cover all of Claude Fable 5.1’s `stop_details` categories. It can also return `"cryptanalysis"`. Handle every category in the [refusal category table](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#refusal-response), not only the ones you’ve seen from Claude Opus 5.5. To re-run declined requests on another model, set `fallbacks: "default"`, which retries on the model Anthropic recommends for that category, or build your own retry. That parameter is in beta on the Claude API and Claude Models on Google Cloud (Anthropic managed), and needs the `server-side-fallback-2026-07-01` beta header. For Claude Fable 5.2’s permitted fallback targets, see [Fallback credit](../04-API-Reference/Guides/build-with-claude-fallback-credit.md#where-it-works). With `fallbacks: "default"`, the API doesn’t retry `"reasoning_extraction"` declines and returns them to you. The fallback model doesn’t receive Claude Fable 5.2’s thinking blocks. See [Refusals and fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md).
 
 5.  **Pricing:** Claude Fable 5.2 costs \$8 USD per million input tokens and \$40 USD per million output tokens, compared with \$4 USD and \$20 USD for Claude Opus 5.5. Prompt cache reads are \$0.20 USD per million tokens on both models. See [Pricing](../17-Billing-Plans/about-claude-pricing.md).
 
@@ -226,7 +224,7 @@ model = "claude-fable-5-2"  # After
 
 ## Migrating to Claude Fable 5.2 from Claude Fable 5
 
-The API surface, context window and output limits, tokenizer, always-on adaptive thinking, and refusal handling all match Claude Fable 5. Some of the following changes also apply when you move from Claude Mythos 5 to Claude Mythos 5.2. For which ones, see [Migrating to Claude Mythos 5.2 from Claude Mythos 5](#migrating-from-claude-mythos-5-to-claude-mythos-5-2).
+The API surface, context window and output limits, tokenizer, and always-on adaptive thinking all match Claude Fable 5. Claude Fable 5.2 can also return the `"cryptanalysis"` [refusal category](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#refusal-response). Some of the following changes also apply when you move from Claude Mythos 5 to Claude Mythos 5.2. For which ones, see [Migrating to Claude Mythos 5.2 from Claude Mythos 5](#migrating-from-claude-mythos-5-to-claude-mythos-5-2).
 
 ### Update your model name
 
@@ -349,7 +347,7 @@ model = "claude-fable-5-2"  # After
 
 6.  **Use the computer use toolset instead of `computer_20251124`:** Claude Opus 5 accepts the earlier `computer_20251124` tool with its beta header. Claude Fable 5.2 returns a 400 error for it on every platform except Amazon Bedrock. See [Use the computer use toolset instead of `computer_20251124`](#fable-5-2-computer-use).
 
-7.  **Safety classifiers and fallback:** Claude Fable 5.2’s safety classifiers cover a broader set of `stop_details` categories than Claude Opus 5’s classifiers. Expect additional `stop_details.category` values, such as `"bio"`. Handle every category in the [refusal category table](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#refusal-response). To re-run declined requests on another model, set `fallbacks: "default"` or build your own retry. That parameter is in beta on the Claude API and Claude Models on Google Cloud (Anthropic managed), and needs the `server-side-fallback-2026-07-01` beta header. For the permitted fallback targets, see [Refusals, fallback, and billing](models-fable-5-2-whats-new-fable-5-2.md#refusals-fallback-and-billing).
+7.  **Safety classifiers and fallback:** Claude Fable 5.2’s safety classifiers cover a broader set of `stop_details` categories than Claude Opus 5’s classifiers. Expect additional `stop_details.category` values, such as `"bio"`. Handle every category in the [refusal category table](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#refusal-response). To re-run declined requests on another model, set `fallbacks: "default"` or build your own retry. That parameter is in beta on the Claude API and Claude Models on Google Cloud (Anthropic managed), and needs the `server-side-fallback-2026-07-01` beta header. For the permitted fallback targets, see [Fallback credit](../04-API-Reference/Guides/build-with-claude-fallback-credit.md#where-it-works).
 
 8.  **Pricing:** Claude Fable 5.2 costs \$8 USD per million input tokens and \$40 USD per million output tokens, compared with \$5 USD and \$25 USD for Claude Opus 5. Prompt cache reads are \$0.20 USD per million tokens, compared with \$0.50 USD. See [Pricing](../17-Billing-Plans/about-claude-pricing.md).
 

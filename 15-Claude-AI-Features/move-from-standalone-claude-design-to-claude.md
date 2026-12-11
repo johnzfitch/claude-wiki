@@ -2,11 +2,13 @@
 title: "Move from standalone Claude Design to Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-10T06:26:40Z"
+fetched_at: "2026-12-11T06:24:58Z"
 tags: ["claude-ai", "claude-code", "enterprise", "mcp"]
 ---
 
 # Move from standalone Claude Design to Claude
+
+Updated today
 
 
 Claude Design now lives in Claude. The standalone Claude Design site (claude.ai/design) will close on December 14, 2026, and you can still access it until that date. This article explains what's changing and when, how to move your work, and what happens to it.
@@ -39,7 +41,7 @@ When you move a design system, the original stays in the standalone version. You
 
 ## Move your design systems
 
-**Note:** Design systems move the same way as projects. Each design system's owner can move it, or an owner of your organization can move everything at once. See **[What happens to your projects](#h_1d425b60a1)**.
+**Note:** Design systems move the same way as projects. Each design system's owner can move it, or an owner of your organization can move everything at once. With the HIPAA-ready configuration, design systems move only when an Owner or Primary Owner uses "Move everything." See **[What happens to your projects](#h_1d425b60a1)**.
 
 - Each design system keeps its owner and the people it's shared with. If the owner has left your organization, the Primary Owner becomes its owner.
 
@@ -115,6 +117,8 @@ A later move doesn't update a design system that has already moved. Moving many 
 
 - You're on the Free plan.
 
+- Your organization has the HIPAA-ready configuration.
+
 If you're not sure, contact us before you delete anything.
 
 ## What happens to your projects
@@ -165,7 +169,7 @@ If you don't see "Move everything," check that you're an Owner or the Primary Ow
 
 Most projects keep their owner, and private projects stay private. If a project's owner has left your organization, it goes to an owner of your organization, usually the Primary Owner, and Claude shows that person a list called "Projects moved to you." Anything that can't move stays in the standalone version, and the results say why. Before December 14, 2026, download anything that can't move. As with any move, the standalone copies of moved projects become read-only for everyone.
 
-**Important:** If your organization has a retention period that covers artifacts, a project or design system that moves, or has already moved, to Claude can be permanently deleted if nobody opens it for that period. The period starts on the day of the move and restarts when someone opens or edits the artifact. Learn more in **[Configure custom data retention controls for Enterprise plans](../13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterprise-plans-claude-help-center.md)**.
+**Important:** If your organization has a retention period that covers artifacts, a project or design system that moves, or has already moved, to Claude can be permanently deleted if nobody opens it for that period. The period starts on the day of the move and restarts when someone opens or edits the artifact. Learn more in **[Configure custom data retention controls for Enterprise plans](https://support.claude.com/en/articles/10440198)**.
 
 ### Before you delete a moved project
 
@@ -277,7 +281,7 @@ Your files come with a moved project, but some things work differently in Claude
 
 - **Local folders:** You can't attach a local folder on the web. Use Claude for Mac, Claude for Windows, or Claude Code instead.
 
-- **Videos from other websites:** Videos embedded with the Google Drive, Vimeo, or Loom player can play on the page for people signed in to Claude who can open the video. Other embedded content, such as YouTube videos or Google Slides, doesn't. In most cases, a link shows in its place and opens it in a new tab. Pictures linked from other websites don't show, so add them to the project. Video files up to 32 MB move with the project.
+- **Videos from other websites:** Videos embedded with the Google Drive, Vimeo, or Loom player can play on the page for people signed in to Claude who can open the video. Other embedded content, such as YouTube videos or Google Slides, doesn't. In most cases, a link shows in its place and opens it in a new tab. With the HIPAA-ready configuration, videos from other websites, including YouTube, don't play on the page. Videos uploaded to the project aren't affected. Pictures linked from other websites don't show, so add them to the project. Video files up to 32 MB move with the project.
 
 - **Exports:** To export every page in one file, choose "All pages (.pdf)" or "All pages (.png)" in the **Export** menu. Keep the tab on screen until it finishes. HTML exports include only the page you have open. To get every file, choose "Entire project (.zip)."
 
@@ -317,7 +321,7 @@ While **Design systems** is off, design systems don't move. "Move everything" st
 
 After an Owner turns on **Design systems**, go to the Artifacts page. Click "Move what's left" in the banner, or choose it from the Claude Design menu.
 
-While the **Design systems** setting is off, no one can pick a design system for new decks, designs, or chats, and no default applies. Nothing is deleted, and existing design systems still open from their links. Custom roles control who can create and move design systems. Custom roles don't hide design systems that are shared with everyone in your organization.
+While the **Design systems** setting is off, no one can pick a design system for new decks, designs, or chats, and no default applies. Nothing is deleted, and existing design systems still open from their links. If your organization uses the HIPAA-ready configuration, existing design systems don't open until the setting is turned back on. Custom roles control who can create and move design systems. Custom roles don't hide design systems that are shared with everyone in your organization.
 
 If your organization's default design system moves and is shared with everyone, it also becomes the default in Claude. This doesn't apply if you've already set a default there.
 
@@ -325,11 +329,13 @@ Organizations with zero data retention (ZDR) for Claude Code can move projects o
 
 Organizations with the HIPAA-ready configuration can move projects once an owner turns on **Artifacts** and **Design**. Projects arrive private to their owner, and design systems move only when an owner also turns on **Design systems** and moves everything. For these organizations, this replaces what the rest of this article says about sharing and about who can move design systems. An owner can turn on Claude Docs, Slides, Design, Dashboards, and Motion in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)** after accepting the terms. These artifact types, moved projects and design systems, and standalone Claude Design aren't covered under your BAA, so keep PHI out of them.
 
+If the standalone version of Claude Design is off, an Owner turns it on in **Organization settings \> Claude Design**. While it's off, no one can move or download projects. If your organization uses custom roles, each person's role also needs **Claude Design \[standalone\]**.
+
 ### Before you click "Move everything"
 
 A move can't be undone. Check these first:
 
-- **Roles:** On Enterprise plans with custom roles, each project owner's role needs **Artifacts**. If they own a design system, their role also needs **Design systems**. If a role is missing something, that person's projects and design systems stay in the standalone version until the role is fixed.
+- **Roles:** On Enterprise plans with custom roles, each project owner's role needs **Artifacts**. If they own a design system, their role also needs **Design systems**. With the HIPAA-ready configuration, each project owner's role needs **Design** too. If a role is missing something, that person's projects and design systems stay in the standalone version until the role is fixed.
 
 - **Design systems:** Turn on **Design systems** if you want design systems to move.
 
@@ -411,4 +417,4 @@ You get a .zip file with every file in the project. It's free and doesn't count 
 
 ## Get help
 
-If something didn't come over right, your original is still in the standalone version. Please let us know if your design system can't move and there's no way for you to fix it. Learn more about **[how to get support](how-to-get-support.md)**.
+If something didn't come over right, your original is still in the standalone version. Please let us know if your design system can't move and there's no way for you to fix it. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.

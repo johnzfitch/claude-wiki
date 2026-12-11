@@ -2,7 +2,7 @@
 title: "HubSpot Claude Cowork case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/hubspot-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:17Z"
+fetched_at: "2026-12-11T06:25:04Z"
 tags: ["case-studies"]
 ---
 
@@ -104,6 +104,9 @@ Where do Skills fit in the Claude stack alongside prompts, Projects, MCP, and su
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -111,6 +114,3 @@ Where do Skills fit in the Claude stack alongside prompts, Projects, MCP, and su
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

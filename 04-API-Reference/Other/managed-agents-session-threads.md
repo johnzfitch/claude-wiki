@@ -2,7 +2,7 @@
 title: "Session threads - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/session-threads"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-03T06:28:54Z"
+fetched_at: "2026-12-11T06:24:32Z"
 tags: ["api"]
 ---
 
@@ -326,11 +326,11 @@ If a subagent needs something from your client, such as [permission](managed-age
 
 Post `user.tool_confirmation` (with `tool_use_id`) or `user.custom_tool_result` (with `custom_tool_use_id`); the server routes the response to the correct thread automatically. The response can appear on the primary thread and on the subagent’s thread with different `id` values. To match the two copies, compare `type` and `tool_use_id` (or `custom_tool_use_id`), not `id`.
 
-The session goes `idle` only when no thread is `running`, so `session.status_idle` can arrive long after a subagent’s call. You don’t have to wait for it: send the `user.custom_tool_result` as soon as the cross-posted `agent.custom_tool_use` event arrives.
+The session goes `idle` only when no thread is `running`, so `session.status_idle` can arrive long after a subagent’s call. You don’t have to wait for it: act on each call’s outcome as soon as the cross-posted `agent.custom_tool_use` event arrives. See [Act on the outcome of each call](managed-agents-permission-policies.md#act-on-the-outcome-of-each-call).
 
 Under `auto`, your `user.message` events can lead the server to allow a call it would otherwise deny. Nothing in a subagent’s thread counts as your intent. Your client posts no messages there, and the messages that the primary thread’s agent sends the subagent don’t count. When the server denies a call under `auto`, nothing is cross-posted: the event and the error tool result appear only on the subagent’s own [thread stream](#session-thread-events), and the subagent keeps running.
 
-The following example goes inside the event loop of the [tool confirmation handler](managed-agents-events-and-streaming.md#tool-confirmation). For each ID in `stop_reason.event_ids`, it sends a `user.tool_confirmation` that allows the call. The same pattern applies to `user.custom_tool_result`, which you can also send as soon as its `agent.custom_tool_use` event arrives.
+The following example goes inside the event loop of the [tool confirmation handler](managed-agents-events-and-streaming.md#tool-confirmation). Use it only in a session that has no custom tools and doesn’t run in a self-hosted sandbox. For each ID in `stop_reason.event_ids`, it sends a `user.tool_confirmation` that allows the call.
 
 cURL
 
@@ -368,7 +368,7 @@ for event_id in stop.event_ids:
     )
 ```
 
-The previous pattern answers the calls that an idle event lists. On the primary stream, a subagent’s `session.thread_status_idle` event can arrive before the `agent.tool_use` or `agent.mcp_tool_use` events that its `stop_reason.event_ids` lists. A `user.tool_confirmation` for a call whose event hasn’t arrived yet can return 400. To avoid that, answer each call whose [`evaluated_permission`](managed-agents-permission-policies.md#see-how-each-call-was-evaluated) is `ask` when its own event arrives on the primary stream.
+The previous pattern answers the calls that an idle event lists. On the primary stream, a subagent’s `session.thread_status_idle` event can arrive before the `agent.tool_use`, `agent.mcp_tool_use`, or `agent.custom_tool_use` events that its `stop_reason.event_ids` lists. A `user.tool_confirmation` for a call whose event hasn’t arrived yet can return a 400 error. To avoid that, answer each call whose [`evaluated_permission` value](managed-agents-permission-policies.md#see-how-each-call-was-evaluated) is `ask` when its own event arrives on the primary stream.
 
 ## Availability
 

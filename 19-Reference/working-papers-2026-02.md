@@ -2,13 +2,13 @@
 title: "Economic Scenarios for Transformative AI \\ Anthropic"
 source_url: "https://www.anthropic.com/research/working-papers/2026-02"
 category: "19-Reference"
-fetched_at: "2026-12-10T06:26:06Z"
+fetched_at: "2026-12-11T06:25:29Z"
 tags: ["news-research"]
 ---
 
 The Anthropic Institute Working Paper No. 2026-02
 
-# Economic Scenarios for Transformative AI
+# Economic scenarios for transformative AI
 
 Anton Korinek, Charles I. Jones, Szymon Sacher, Tess Cotter, and Peter McCrory
 
@@ -44,7 +44,7 @@ Copy
 ``` PbWBnq_code
 @techreport{korinek2026economic,
   author      = {Korinek, Anton and Jones, Charles I. and Sacher, Szymon and Cotter, Tess and McCrory, Peter},
-  title       = {{Economic Scenarios for Transformative AI}},
+  title       = {{Economic scenarios for transformative AI}},
   institution = {The Anthropic Institute},
   type        = {Working Paper},
   number      = {2026-02},

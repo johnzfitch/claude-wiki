@@ -8839,7 +8839,7 @@ Claude
 
 Claude Code
 
-653 plugins
+659 plugins
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -12756,7 +12756,7 @@ With this skill active, Claude's output improves across several types of fronten
 
 ## **Improving artifact quality in [claude.ai](http://claude.ai) with Skills**
 
-Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
+Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
 
 In addition to the issue with design taste explored above, Claude has another default behavior that limits its ability to generate fantastic frontend artifacts in [claude.ai](http://claude.ai). Currently, when asked to create a frontend, Claude just builds a single HTML file with CSS and JS. This is because Claude understands that frontends must be single HTML files to be properly rendered as artifacts.
 
@@ -13427,7 +13427,7 @@ A scaffold script starts in the empty workspace with a small fixed environment: 
 
 ### [](#mock-mcp-servers)Mock MCP servers
 
-You can evaluate a plugin whose skills call MCP tools without the real service behind them. Put one Markdown file per tool under `evals/mocks/<server>/<tool>.md` for the whole suite, or under a case’s own `mocks/` directory for one case, where `<server>` is the server’s name in your plugin’s [MCP configuration](plugins-components.md#mcp-servers). A run never starts your plugin’s real MCP servers unless you ask. Claude Code registers a substitute server under each server’s own name. Tools with a mock file answer from it and are allowed without an `--allow-tools` grant, and a tool with no mock file isn’t available to Claude. A server with no mocks at all appears in the case’s `mocked:` progress line as `plugin_<plugin>_<server>[not started: no mock]`. The file’s body is what the tool returns to Claude. This mock substitutes for a `create_issue` tool on a server named `tracker`, checks the input Claude sends, and echoes the title back. Save it as `evals/mocks/tracker/create_issue.md`:
+You can evaluate a plugin whose skills call MCP tools without the real service behind them. Put one Markdown file per tool under `evals/mocks/<server>/<tool>.md` for the whole suite, or under a case’s own `mocks/` directory for one case, where `<server>` is the server’s name in your plugin’s [MCP configuration](plugins-components.md#mcp-servers). By default, Claude Code registers substitute servers under your plugin’s server names. On a substitute, tools with a mock file answer from it and are allowed without an `--allow-tools` grant, and a tool with no mock file isn’t available to Claude. A substitute with no mocks appears in the case’s `mocked:` progress line as `plugin_<plugin>_<server>[not started: no mock]`. Substitutes don’t sandbox the plugin, which [runs as you](#security). The file’s body is what the tool returns to Claude. This mock substitutes for a `create_issue` tool on a server named `tracker`, checks the input Claude sends, and echoes the title back. Save it as `evals/mocks/tracker/create_issue.md`:
 
 ```python
 ---
@@ -13481,7 +13481,10 @@ Runs never stop to ask for permission. Built-in tools that need a grant you didn
 claude plugin eval . --allow-tools Write Edit "Bash(npm test *)"
 ```
 
-When a case asked for a tool you didn’t grant, the progress output lists it as `not granted`. Tools on a [mocked](#mock-mcp-servers) MCP server need no grant. Tools on a real plugin MCP server need both the server started, with `--allow-real-servers` or `--mocks off`, and a grant by name, such as `--allow-tools "mcp__plugin_my-plugin_github__*"`; a plugin’s MCP tools are named `mcp__plugin_<plugin>_<server>__<tool>`.
+When a case asked for a tool you didn’t grant, the progress output lists it as `not granted`. Claude can call [mocked](#mock-mcp-servers) MCP tools without a grant. To let Claude call real servers, do both of these:
+
+- Pass `--allow-real-servers` to start the servers that have no mock files, or `--mocks off` to start all of them.
+- Grant their tools by name, in the form `mcp__plugin_<plugin>_<server>__<tool>`, such as `--allow-tools "mcp__plugin_my-plugin_github__*"`.
 
 #### [](#pre-approve-reads-from-another-path)Pre-approve reads from another path
 
@@ -13527,7 +13530,7 @@ This table covers the options for run count, models, scoring, cost, tool grants,
 | `--disallow-tools <tools...>` | None | Remove built-in tools from every case. See [Remove a built-in tool from runs](#disallow-tools) |
 | `--scaffold` | Off | Run each case’s [`scaffold_script`](#add-setup-or-history-with-case-yaml) |
 | `--trust-plugin` | Off | Skip the first-run trust prompt for a plugin whose code and suite you’d run yourself. Pass it in CI so the job is never refused by or left waiting at the prompt. See [What a run can access](#security) |
-| `--mocks <mode>` | `record` | `record` answers MCP tool calls from [mocks](#mock-mcp-servers), doesn’t start the plugin’s real servers, and saves agent-mock answers for replay. `off` ignores mocks and starts the plugin’s real MCP servers |
+| `--mocks <mode>` | `record` | `record` answers MCP tool calls from [mocks](#mock-mcp-servers) and saves agent-mock answers for replay. `off` ignores mocks and starts the plugin’s real MCP servers |
 | `--allow-real-servers` | Off | With `--mocks record`, also start the plugin’s real MCP servers for servers that have no mock |
 | `--json [path]` | Off | Print the [result document](#json-result) to stdout, or write it to a path ending in `.json`. The run is quiet: no progress lines or summary table |
 | `--output-dir <dir>` | `<eval dir>/results/<timestamp>/` | Where `aggregate-result.json` and `report.html` go |
@@ -13613,9 +13616,8 @@ The first time you run `claude plugin eval` against a directory, Claude Code ask
 
 - A case’s [`scaffold_script`](#add-setup-or-history-with-case-yaml) with `--scaffold`
 - [Tools beyond the read-only set](#grant-tools) with `--allow-tools`
-- The plugin’s [real MCP servers](#mock-mcp-servers) with `--allow-real-servers` or `--mocks off`
 
-A case’s `allowed_tools` and a skill’s own `allowed-tools` frontmatter can’t widen any of them. When the plugin includes hooks you didn’t write, or you start its real MCP servers, treat its scores as advisory unless you ran it in an isolated environment such as a container or CI runner, since hooks and servers run outside the agent’s sandbox and could modify the files the graders read.
+A case’s `allowed_tools` and a skill’s own `allowed-tools` frontmatter can’t widen any of them. If someone else wrote any part of the plugin, or you start its [real MCP servers](#mock-mcp-servers), treat its scores as advisory. Hooks and servers run outside the agent’s sandbox and could modify the files the graders read.
 
 ### [](#how-runs-are-isolated)How runs are isolated
 
@@ -13628,7 +13630,7 @@ Each run gets a temporary home directory, working directory, and Claude Code con
 - **Managed policy can still restrict a run.** Restrictions in [managed settings](../13-Enterprise-Admin/managed-settings.md) an administrator deployed to the machine apply inside a run, so results on a managed machine can differ from an unmanaged one by that policy.
 - **The Artifact tool is off.** A skill that publishes an [artifact](../02-Claude-Code-CLI/artifacts.md) can be graded only on what it produces before that step.
 - **The case definitions are hidden from the agent.** A run can’t read the eval directory, so Claude can’t see the case’s prompt, its graders, or sibling cases.
-- **No network sandbox outside shell commands.** Shell commands you grant run under the sandbox’s network rules. A `WebFetch(domain:…)` grant reaches that domain directly, and the plugin’s own hooks and any real MCP servers you start can reach any host.
+- **No network sandbox outside shell commands.** Shell commands you grant run under the sandbox’s network rules. A `WebFetch(domain:…)` grant reaches that domain directly, and the plugin’s own hooks and real MCP servers can reach any host.
 
 ## [](#eval-suite-reference)Eval suite reference
 
@@ -13815,7 +13817,7 @@ Your graders target `files`, the list of created paths, when you meant the file�
 
 ### [](#tools-are-denied-mcp-tools-are-missing-or-bash-won’t-run)Tools are denied, MCP tools are missing, or Bash won’t run
 
-Anything beyond the read-only set needs your grant, such as `--allow-tools Bash Write`. Your personal MCP servers never load in a run. The plugin’s own servers don’t start unless you [opt in](#mock-mcp-servers), and their tools then also need an `--allow-tools "mcp__plugin_<plugin>_<server>__*"` grant; a mocked tool needs neither. If you granted Bash and the runs are still refused, read the full error, which the per-run progress line cuts short. It is in the summary table’s `NOTES` column, or in the run’s `error` field under `--json`. See [Shell grants refused on a managed machine](#shell-grants-refused-on-a-managed-machine) when the full error names a managed setting, or [Shell grants need a sandbox](#shell-grants-need-a-sandbox) when it doesn’t.
+Built-in tools beyond the read-only set need your grant, such as `--allow-tools Bash Write`. Your personal MCP servers don’t load in a run. Runs use [mocks](#mock-mcp-servers) by default, so add a mock file for a plugin MCP tool that’s missing. To use the plugin’s real servers instead of mocks, follow [Grant tools](#grant-tools). Mocked cases fail on a machine with a [`managed-mcp.json`](../06-MCP-Tools/General/managed-mcp.md#exclusive-control-with-managed-mcp-json) file, so run the suite on a machine without one. If you granted Bash and the runs are still refused, read the full error, which the per-run progress line cuts short. It is in the summary table’s `NOTES` column, or in the run’s `error` field under `--json`. See [Shell grants refused on a managed machine](#shell-grants-refused-on-a-managed-machine) when the full error names a managed setting, or [Shell grants need a sandbox](#shell-grants-need-a-sandbox) when it doesn’t.
 
 ### [](#the-run-exits-1-but-the-results-look-fine)The run exits 1 but the results look fine
 
@@ -15824,7 +15826,7 @@ Automated code review for pull requests using multiple specialized agents with c
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/4e594c24ccc40b701c7e2966896132f353cb8503/plugins/code-review)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/2129cb698e2d84db817eeb381d24d0c770a4d7fd/plugins/code-review)
 - 
 
   Installs 438,525
@@ -15892,7 +15894,7 @@ Agent that simplifies and refines code for clarity, consistency, and maintainabi
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/4e594c24ccc40b701c7e2966896132f353cb8503/plugins/code-simplifier)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/2129cb698e2d84db817eeb381d24d0c770a4d7fd/plugins/code-simplifier)
 - 
 
   Installs 346,763
@@ -16051,7 +16053,7 @@ You can also place skills outside the default `skills/` directory:
 - **Additional directories**: list them in the `skills` manifest key. They add to the default `skills/` scan rather than replacing it, unlike `commands` and `agents`
 - **A single skill at the plugin root**: with no `skills/` directory and no `skills` manifest key, a `SKILL.md` at the plugin root loads as one skill. Set `name` in its frontmatter, because otherwise a marketplace install names the skill after its [cache directory](plugins-loading.md#find-plugins-on-disk) rather than your plugin
 
-To include instructions in a plugin, write them as a skill. Claude Code doesn’t load a `CLAUDE.md` at the plugin root, and `claude plugin validate` warns `CLAUDE.md at the plugin root is not loaded as project context`. If a rule must hold every time, such as [blocking edits to protected files](../07-Hooks/hooks-guide.md#block-edits-to-protected-files), add it to the plugin as a [hook](#hooks) rather than a skill. To choose between the two, see the Hook vs Skill tab under [Compare similar features](../02-Claude-Code-CLI/features-overview.md#compare-similar-features). For frontmatter fields and supporting files, see [Skills](skills.md).
+To include instructions in a plugin, write them as a skill. Claude Code doesn’t load a `CLAUDE.md` at the plugin root, and `claude plugin validate` warns `CLAUDE.md at the plugin root is not loaded as project context`. If a rule must hold every time, such as [blocking edits to protected files](../07-Hooks/hooks-guide.md#block-edits-to-protected-files), add it to the plugin as a [hook](#hooks). To choose between a hook and a skill, see the Hook vs Skill tab under [Compare similar features](../02-Claude-Code-CLI/features-overview.md#compare-similar-features). If you also publish an MCP server, see [Choose between plugin skills and MCP skills](../06-MCP-Tools/General/mcp.md#choose-between-plugin-skills-and-mcp-skills) to decide where each skill goes. For frontmatter fields and supporting files, see [Skills](skills.md).
 
 ### [](#commands)Commands
 
@@ -16438,7 +16440,7 @@ Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Con
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/4e594c24ccc40b701c7e2966896132f353cb8503/external_plugins/context7)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/098c6f4793a367cb7b41f77de6f4fb5113488352/external_plugins/context7)
 - 
 
   Installs 417,801
@@ -17161,7 +17163,7 @@ Comprehensive feature development workflow with specialized agents for codebase 
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/4e594c24ccc40b701c7e2966896132f353cb8503/plugins/feature-dev)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/2129cb698e2d84db817eeb381d24d0c770a4d7fd/plugins/feature-dev)
 - 
 
   Installs 256,017
@@ -17229,7 +17231,7 @@ Frontend design skill for UI/UX implementation
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/4e594c24ccc40b701c7e2966896132f353cb8503/plugins/frontend-design)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/2129cb698e2d84db817eeb381d24d0c770a4d7fd/plugins/frontend-design)
 - 
 
   Installs 1,134,112
@@ -17299,7 +17301,7 @@ Official GitHub MCP server for repository management. Create issues, manage pull
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/4e594c24ccc40b701c7e2966896132f353cb8503/external_plugins/github)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/2129cb698e2d84db817eeb381d24d0c770a4d7fd/external_plugins/github)
 - 
 
   Installs 319,381
@@ -21131,7 +21133,7 @@ In the terminal, a pane that returns only an `Svg` opens empty. To draw somethin
 
 ### [](#image-and-client)`Image` and `Client`
 
-`Image` and `Client` have no sample here. `Image` draws a PNG or raw pixels in the terminal. `Client` is a region that a second file of yours draws, for animation and pointer input. The [type declarations](plugins-mods-reference.md#look-up) list their props. An `Image` draws as a picture in these terminals:
+`Image` draws a PNG or raw pixels in the terminal and the Desktop app. `Client` is a region that a second file of yours draws, for animation and pointer input. The [type declarations](plugins-mods-reference.md#look-up) list their props. An `Image` draws as a picture in these terminals:
 
 - kitty 0.28 or later
 - Ghostty
@@ -21143,7 +21145,7 @@ In any other terminal, the user sees the `Image`’s `alt` text, dimmed, in plac
 - **tmux**: a session running inside tmux that misses a [requirement for drawing inside tmux](#draw-an-image-inside-tmux).
 - **Background sessions**: every [background session](../09-Agents-Patterns/agent-view.md), whatever terminal it’s attached from.
 - **iTerm2 outside fullscreen rendering**: in iTerm2 the picture draws only under [fullscreen rendering](../02-Claude-Code-CLI/fullscreen.md), and not while [`CLAUDE_CODE_ALT_SCREEN_FULL_REPAINT`](../02-Claude-Code-CLI/env-vars.md) is set to `1`. To see the picture, run `/tui fullscreen` at the Claude Code prompt and leave that variable unset.
-- **A file path source in iTerm2 or tmux**: in iTerm2 and inside tmux, an `Image` whose `source` names a `file` shows the `alt` text instead of the picture. If your mod has iTerm2 or tmux users, pass the picture as base64 in `source.png` or `source.rgba` rather than as a path in `source.file`.
+- **A file path source in iTerm2, tmux, or the Desktop app**: an `Image` with a path in `source.file` shows the `alt` text. To show the picture there, pass it as base64 in `source.png` or `source.rgba`.
 
 If your mod’s users see the dimmed text in a terminal that draws kitty graphics protocol images with Unicode placeholders, they can set [`CLAUDE_CODE_FORCE_TERMINAL_IMAGES`](../02-Claude-Code-CLI/env-vars.md) to `1`. They shouldn’t set it inside GNU screen, inside tmux older than 3.3, in a tmux popup, or with tmux’s `allow-passthrough` off. There they see no picture and a box in place of the `alt` text.
 
@@ -21773,6 +21775,8 @@ Try the backdrop
 
 Start a new local session in the Code tab by sending a message. The background turns dark blue. If it doesn’t, turn off any other mod that sets a theme and start a new session, because a session has [one theme](#put-a-backdrop-behind-the-conversation). If the background still doesn’t change, [find out why the mod does nothing](plugins-mods-troubleshoot.md#find-out-why-a-mod-does-nothing).Move the pointer. A blue light follows it, and fades when you stop. If no light appears, see [Fix a backdrop that shows only the `Svg`](#fix-a-backdrop-that-shows-only-the-svg).Click the empty space beside the conversation, then move the pointer again. The light is now orange. If it’s still blue, answer any permission prompt or question from Claude, then click once away from messages and buttons, without holding or dragging, and move the pointer.
 
+While you move the pointer, compare the orange light with this one:
+
 To try a change, save `glow.ts` or `register.js`, and the mod reloads in the running session. If the change doesn’t show within a few seconds, send a message to load it. To turn the mod off, move `glow` out of `~/.claude/skills/` and start a new session. Follow these rules for pointer input, the shader, and the `Svg` when you build on the example:
 
 - **Clicks**: your mod gets `ui.pointer` when it has set the theme and the user clicks a part of the backdrop that the app doesn’t cover. The app sends two clicks a second at most and drops the rest. To draw a press effect without changing your mod’s state, use `pointer.down * (1 - pointer.gone)` in the shader, which is `1` during a press and then fades.
@@ -21964,7 +21968,9 @@ Each key in the `style` object you pass to `$.theme.set` names a part of the con
 | `AssistantMessage` | Each block of text in Claude’s replies | Text properties, box properties, and `rotate` |
 | `ToolUse` | A tool call’s row | `color`, `fontFamily`, and box properties |
 
-Other parts keep the app’s look, such as permission prompts, the questions Claude asks in a dialog, code blocks, and the prompt box. Write sizes as numbers of points, such as `lineHeight: 22`. For the format and range of every value, see `ThemeStyle` in [the types for your build](plugins-mods-create.md#get-the-types-for-your-build).
+Other parts keep the app’s look, such as permission prompts, the questions Claude asks in a dialog, code blocks, and the prompt box. These labels show where each key applies in a conversation styled by the [`bubbles` example](#style-messages-in-the-desktop-app), which sets `Text`, `UserMessage`, and `AssistantMessage`:
+
+Write sizes as numbers of points, such as `lineHeight: 22`. For the format and range of every value, see `ThemeStyle` in [the types for your build](plugins-mods-create.md#get-the-types-for-your-build).
 
 - **Text properties**: `color`, `fontFamily`, `fontSize`, `fontWeight`, `italic`, `letterSpacing`, and `lineHeight`. Write `fontFamily` as a one-item list, such as `['serif']`. The item must be `sans`, `serif`, `mono`, `cursive`, or `code`, and `$.theme.set` rejects any other value. Use `code` for the app’s code font.
 - **Box properties**: `backgroundColor`, `radius`, `borderColor`, `borderWidth`, `shadow`, `fill`, and padding such as `padding` or `paddingTop`. Write a shadow as `{ x: 0, y: 2, blur: 8, color: 'rgba(0, 0, 0, 0.15)' }`. Use `fill` to draw a gradient or a vector drawing behind the text, as in `{ gradient: { stops: ['#dbe8ff', '#c4d6f5'] } }`.
@@ -22049,7 +22055,9 @@ Put the code in a [mod](plugins-mods-create.md#write-a-mod-yourself), and save t
 
 Turn on theme sound
 
-If the speaker button is crossed out, select it. The three notes play once to confirm that sound is on, and the noise fades in. To change the volume or turn off the noise, open the menu beside the button.
+If the speaker button is crossed out, select it. The three notes play once to confirm that sound is on, and the noise fades in.With sound on, the speaker icon turns blue:
+
+To change the volume or turn off the noise, open the menu beside the button.
 
 3
 
@@ -22169,7 +22177,8 @@ The [interface gallery](plugins-mods-gallery.md) has samples and screenshots of 
 | `Shader` | A [backdrop drawn on the GPU](#animate-a-backdrop-with-a-shader) over an `Svg` | Desktop |
 | `Svg` | An SVG document | Desktop, VS Code |
 | `Client` | A region drawn by a second file of yours, for animation and pointer input. That file gets no mods API. It reaches your hooks by posting data, which arrives as a `ui.message` event. If it fails to load, draw, or run, your hooks receive a [`ui.fault`](plugins-mods-reference.md#interface) event. | Terminal, Desktop |
-| `Raster`, `Image` | A [grid of colored cells](#draw-a-grid-of-colored-cells), and a picture | Terminal |
+| `Raster` | A [grid of colored cells](#draw-a-grid-of-colored-cells) | Terminal |
+| `Image` | A [picture](plugins-mods-gallery.md#image-and-client). In the Desktop app, requires Claude Code v2.1.337 or later [in the Code tab](../16-Mobile-Desktop/desktop.md#claude-code-version-in-the-code-tab). | Terminal, Desktop |
 
 Spacing step names and the `Text` props `size`, `weight`, `mono`, and `tabular` require Claude Code v2.1.299 or later. On an earlier release, a tree that uses one doesn’t draw.
 
@@ -24258,7 +24267,7 @@ The managed `strictKnownMarketplaces` allowlist and `blockedMarketplaces` blockl
 
 Where the two lists are enforced depends on where you set them:
 
-- **The claude.ai admin console**: Claude Code enforces both lists in the sessions that [read server-managed settings](../13-Enterprise-Admin/managed-settings.md#where-and-when-a-policy-applies). claude.ai checks them when anyone in your organization adds a marketplace from a git repository on claude.ai, or from the Desktop app’s **Customize** or **Plugins** page outside the Code tab. That covers a marketplace a member adds for their own account and one added for the whole organization. claude.ai refuses a repository that the allowlist doesn’t allow or that the blocklist names. It doesn’t re-check a marketplace that was added in either place before you set the lists, and it doesn’t check uploaded plugins.
+- **The claude.ai admin console**: Claude Code enforces both lists in the sessions that [read server-managed settings](../13-Enterprise-Admin/managed-settings.md#where-and-when-a-policy-applies). claude.ai checks them when anyone in your organization adds a marketplace from a git repository on claude.ai, or from the Desktop app’s **Customize** or **Plugins** page outside the Code tab. That covers a marketplace a member adds for their own account and one added for the whole organization. claude.ai refuses a repository that the allowlist doesn’t allow or that the blocklist names. It doesn’t re-check a marketplace that was added in either place before you set the lists, and it doesn’t check uploaded plugins. If you [give groups different settings](../13-Enterprise-Admin/server-managed-settings.md#give-groups-different-settings), claude.ai checks a marketplace added for the whole organization against the allowlist in the catch-all configuration, **Everyone else**.
 - **A managed settings file, OS-level policy, or other managed source**: Claude Code enforces both lists where it reads that source. claude.ai doesn’t read it.
 
 While any allowlist is set, or a blocklist names any source other than [`skills-dir`](#blocklist-with-blockedmarketplaces), a plugin whose marketplace Claude Code can’t find doesn’t load. `/plugin` shows the policy error for it rather than a not-found error. The common case is a stale `enabledPlugins` entry for a marketplace nobody registered.
@@ -24843,7 +24852,7 @@ Continuous self-referential AI loops for interactive iterative development, impl
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/4e594c24ccc40b701c7e2966896132f353cb8503/plugins/ralph-loop)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/2129cb698e2d84db817eeb381d24d0c770a4d7fd/plugins/ralph-loop)
 - 
 
   Installs 196,527
@@ -26522,7 +26531,7 @@ Plugin archive integrity check failed for https://artifacts.example.com/claude-p
 
 The fix differs for the publisher and the installer:
 
-- **You publish the plugin**: recompute the digest of the exact file the URL serves and update the `sha256` in the marketplace entry. Use `shasum -a 256 my-plugin.zip`, or `Get-FileHash -Algorithm SHA256 my-plugin.zip` in PowerShell
+- **You publish the plugin**: confirm the URL serves the file you intended, then recompute its digest and update the `sha256` value in the marketplace entry. Use `shasum -a 256 my-plugin.zip`, or `Get-FileHash -Algorithm SHA256 my-plugin.zip` in PowerShell
 - **You install the plugin**: run `/plugin marketplace update <name>` in a session to refresh the catalog in case the entry was corrected, then retry the install. If the digests still disagree after the refresh, ask the marketplace owner which file they pinned before installing
 
 ### [](#an-npm-plugin-source-must-name-a-registry-package)`An npm plugin source must name a registry package`
@@ -27133,7 +27142,7 @@ The **Errors** tab shows this line, or `Marketplace "<name>" is blocked by enter
 
 ### [](#plugin-is-blocked-by-your-organizations-policy-and-cannot-be-installed)`Plugin "<name>" is blocked by your organization's policy and cannot be installed`
 
-An install was refused with this line, an enable with the same line ending `cannot be enabled`, or an install or update with one naming the reason: `Plugin "<name>" is from marketplace "<marketplace>", which is blocked by your organization's policy`, or `Plugin "<name>" depends on "<dep>", which is blocked by your organization's policy`. Managed settings block this plugin, its marketplace, or a dependency it needs. Ask your administrator which entry applies. A blocked dependency means the plugin can’t install until the dependency’s marketplace is allowed. When you install from `/plugin`, ask your administrator about other forms of the message too, such as:
+An install was refused with this line, an enable with the same line ending `cannot be enabled`, or an install or update with one naming the reason: `Plugin "<name>" is from marketplace "<marketplace>", which is blocked by your organization's policy`, or `Plugin "<name>" depends on "<dep>", which is blocked by your organization's policy`. Managed settings block this plugin, its marketplace, or a dependency it needs. Ask your administrator which entry applies. When you install from `/plugin`, ask your administrator about other forms of the message too, such as:
 
 - `Plugin "<name>" is blocked by your organization's policy and can't be installed`
 - `Can't install "<name>": dependency "<dep>" is blocked by your organization's policy`
@@ -28837,7 +28846,7 @@ Run `/doctor` at the Claude Code prompt for a setup checkup that diagnoses issue
 - **Installation health**: duplicate or leftover installs, `PATH` problems, unparseable settings files, and whether a newer version is available on your [release channel](../01-Getting-Started/setup.md#configure-release-channel)
 - **Extensions**: unused skills, MCP servers, and plugins compared with their context cost, and slow [hooks](../07-Hooks/hooks.md)
 - **`CLAUDE.md` files**: local `CLAUDE.md` files that duplicate checked-in ones, checked-in [`CLAUDE.md` content Claude could derive from the codebase](../02-Claude-Code-CLI/memory.md#my-claude-md-is-too-large), and the always-loaded guidance that remains, which Claude offers to migrate into skills and nested `CLAUDE.md` files that load on demand
-- **Permissions**: an offer to make [auto mode](../02-Claude-Code-CLI/permissions.md#permission-modes) your default permission mode and to [pre-approve](../02-Claude-Code-CLI/permissions.md) read-only commands that you frequently deny
+- **Permissions**: an offer to make [auto mode](../02-Claude-Code-CLI/permissions.md#permission-modes) your default permission mode and to [pre-approve](../02-Claude-Code-CLI/permissions.md) read-only commands that keep getting denied
 - **Usage**: on a Pro, Max, Ultra, Team, or Enterprise plan, the [changes `/usage` recommends](../17-Billing-Plans/costs.md#plan-usage-breakdown) to lower your plan usage, measured over the last 7 days. Claude proposes the changes it can make itself and reports the rest as advice, such as a command for you to run. The usage check requires Claude Code v2.1.305 or later, and `/doctor` leaves it out while [Remote Control](../02-Claude-Code-CLI/remote-control.md) is connected.
 
 For read-only installation diagnostics without starting a session, run `claude doctor` in your terminal instead. To audit your instructions rather than your setup, run `/doctor prompt-audit` at the Claude Code prompt. Claude [checks your `CLAUDE.md` files, skills, and other configuration](../02-Claude-Code-CLI/memory.md#audit-your-instruction-files) for outdated or conflicting instructions instead of running the checkup. The `prompt-audit` subcommand requires Claude Code v2.1.283 or later.
@@ -29169,7 +29178,7 @@ All fields are optional. Only `description` is recommended so Claude knows when 
 | `disable-model-invocation` | No | Set to `true` to prevent Claude from automatically loading this skill. Use for workflows you want to trigger manually with `/name`. Also prevents the skill from being [preloaded into subagents](../09-Agents-Patterns/sub-agents.md#preload-skills-into-subagents) and from running when a [session-scoped scheduled task](../02-Claude-Code-CLI/scheduled-tasks.md) fires with the skill as its prompt. Default: `false`. |
 | `user-invocable` | No | Set to `false` when only Claude should invoke the skill: Claude Code hides it from the `/` menu and doesn’t run it when you type `/name`. Use for background knowledge users shouldn’t invoke directly. Default: `true`. |
 | `allowed-tools` | No | Tools Claude can temporarily use without asking permission once this skill is invoked. Accepts a space- or comma-separated string, or a YAML list. See [Pre-approve tools for a skill](#pre-approve-tools-for-a-skill). |
-| `disallowed-tools` | No | Tools removed from Claude’s available pool while this skill is active, such as the `AskUserQuestion` tool for a background loop. Accepts a space- or comma-separated string, or a YAML list. In the main conversation, the restriction clears when you send a message after the turn that invokes the skill ends. Like deny rules, the field can’t remove the [`EndConversation`](../02-Claude-Code-CLI/tools-reference.md#endconversation-tool-behavior) tool while any other tool remains. |
+| `disallowed-tools` | No | Tools removed from Claude’s available pool while this skill is active, such as the `AskUserQuestion` tool for a background loop. Accepts a space- or comma-separated string, or a YAML list. In the main conversation, the restriction applies during the [turn](../02-Claude-Code-CLI/glossary.md#turn) in which you or Claude invoke the skill. Like deny rules, the field can’t remove the [`EndConversation`](../02-Claude-Code-CLI/tools-reference.md#endconversation-tool-behavior) tool while any other tool remains. |
 | `model` | No | Model for the turn when you [run this skill with `/name`](#where-you-write-the-skills-name). Accepts [`/model`](../02-Claude-Code-CLI/model-config.md) values, or `inherit` for the active model. When Claude runs the skill, the session keeps its model. The same can happen in plan mode, in [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), or under [model restrictions](../02-Claude-Code-CLI/model-config.md#restrict-model-selection). With `context: fork`, the value is the forked subagent’s [per-invocation model](../09-Agents-Patterns/sub-agents.md#choose-a-model). |
 | `effort` | No | [Effort level](../02-Claude-Code-CLI/model-config.md#adjust-effort-level) for the rest of the current turn. Overrides the session effort level, but not the [`CLAUDE_CODE_EFFORT_LEVEL`](../02-Claude-Code-CLI/env-vars.md#variables) environment variable. With `context: fork`, the value sets the forked subagent’s effort level instead. For a fork on another model, see [Effort level of subagents and teammates](../02-Claude-Code-CLI/model-config.md#effort-level-of-subagents-and-teammates). Options: `low`, `medium`, `high`, `xhigh`, `max`; available levels depend on the model. |
 | `context` | No | Set to `fork` to run in a forked subagent context. See [Run skills in a subagent](#run-skills-in-a-subagent). |
@@ -29367,7 +29376,7 @@ allowed-tools: Bash(git add *) Bash(git commit *) Bash(git status *)
 ---
 ```
 
-To remove tools from Claude’s available pool while a skill is active, list them in the skill’s `disallowed-tools` field. In the main conversation, the restriction clears when you send a message after the turn that invokes the skill ends. Like deny rules, the field can’t remove the [`EndConversation`](../02-Claude-Code-CLI/tools-reference.md#endconversation-tool-behavior) tool while any other tool remains. To block tools across all skills and prompts, add deny rules in your [permission settings](../02-Claude-Code-CLI/permissions.md).
+To remove tools from Claude’s available pool while a skill is active, list them in the skill’s `disallowed-tools` field. In the main conversation, the restriction applies during the turn in which you or Claude invoke the skill. To block tools across all skills and prompts, add deny rules in your [permission settings](../02-Claude-Code-CLI/permissions.md).
 
 #### [](#when-managed-settings-lock-hooks-to-plugins)When managed settings lock hooks to plugins
 

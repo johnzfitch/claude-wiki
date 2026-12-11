@@ -2,8 +2,8 @@
 title: "Automate work with scheduled tasks - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/web-scheduled-tasks"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:45Z"
-last_modified: "Thu, 10 Dec 2026 05:23:33 GMT"
+fetched_at: "2026-12-11T06:24:08Z"
+last_modified: "Fri, 11 Dec 2026 05:00:57 GMT"
 tags: ["claude-code"]
 ---
 
@@ -500,7 +500,7 @@ If you submit `/schedule` when one of its requirements isn’t met, you see `Unk
 - An Owner [turned off scheduled tasks](#routines-are-disabled-by-your-organizations-policy) for your Team or Enterprise organization. Before v2.1.227, the command still appeared in this case, and claude.ai rejected the task when Claude tried to create or run it
 - Your Enterprise organization manages your access with [custom roles](https://support.claude.com/en/articles/13930452), and none of your roles includes the scheduled tasks permission under **Remote sessions**. Ask an Owner to add it to one of your roles
 
-If the cause is your CLI sign-in or being inside a cloud session, you can still create and manage scheduled tasks at [claude.ai/code/routines](https://claude.ai/code/routines). You need a Pro, Max, Ultra, Team, or Enterprise account there. If scheduled tasks or cloud sessions are off for your organization or missing from your roles, you can’t create them on the web either.
+If the cause is your CLI sign-in or being inside a cloud session, you can still create and manage scheduled tasks at [claude.ai/code/routines](https://claude.ai/code/routines). You need a Pro, Max, Ultra, Team, or Enterprise account there, and your organization’s settings and roles must allow it.
 
 ### [](#routines-are-disabled-by-your-organizations-policy)Scheduled tasks are off for your organization
 

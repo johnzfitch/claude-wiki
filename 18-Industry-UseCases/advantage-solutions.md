@@ -2,13 +2,13 @@
 title: "Advantage Solutions Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/advantage-solutions"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:02Z"
+fetched_at: "2026-12-11T06:24:49Z"
 tags: ["case-studies", "enterprise"]
 ---
 
 # Advantage Solutions gives frontline managers 70,000 hours back with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Retail Services

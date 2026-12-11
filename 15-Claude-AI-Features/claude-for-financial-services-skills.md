@@ -2,7 +2,7 @@
 title: "Six skills for financial service professionals · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12663107-claude-for-financial-services-skills"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-10T06:25:32Z"
+fetched_at: "2026-12-11T06:24:56Z"
 tags: ["claude-ai", "rag", "search", "skills"]
 ---
 
@@ -22,7 +22,7 @@ A comps table, a DCF model, and an earnings update each follow a structure your 
 
 ## Prerequisites[](#prerequisites)
 
-**For admins (Enterprise plans):** Owners must first turn on both code execution and Skills for the organization. To find the two switches, open Organization settings, search for “Skills” and click the first result. Members won’t see Skills until both are on. The Help Center has more on [managing skills for your organization(opens in new tab)](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization).
+**For admins (Enterprise plans):** Owners must first turn on both code execution and Skills for the organization. To find the two switches, open Organization settings, search for “Skills” and click the first result. Members won’t see Skills until both are on. The Help Center has more on [managing skills for your organization(opens in new tab)](provision-and-manage-skills-for-your-organization.md).
 
 **For individual members:** once Skills are enabled for your organization, you can [manage your skills(opens in new tab)](https://claude.ai/customize/skills/yours).
 

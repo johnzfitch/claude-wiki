@@ -1,9 +1,8 @@
 ---
 title: "Canva Claude Enterprise case study | Claude by Anthropic"
-source_url: "https://www.claude.com/customers/canva"
+source_url: "https://www.anthropic.com/customers/canva"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:27:05Z"
-last_modified: "Thu, 10 Dec 2026 06:23:54 GMT"
+fetched_at: "2026-12-11T06:24:45Z"
 tags: ["case-studies", "enterprise"]
 ---
 
@@ -83,6 +82,9 @@ In this evolving landscape, Canva employees value Claude’s enterprise capabili
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -90,6 +92,3 @@ In this evolving landscape, Canva employees value Claude’s enterprise capabili
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

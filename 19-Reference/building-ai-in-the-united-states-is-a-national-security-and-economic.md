@@ -2,7 +2,7 @@
 title: "Building AI in the United States is a national security and economic…"
 source_url: "https://www-cdn.anthropic.com/0dc382a2086f6a054eeb17e8a531bd9625b8e6e5.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-05T06:20:19Z"
+fetched_at: "2026-12-11T06:24:24Z"
 tags: ["news-research", "security"]
 ---
 

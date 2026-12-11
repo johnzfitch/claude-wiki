@@ -2,7 +2,7 @@
 title: "List Federation Rule Workspaces - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/federation/rules/workspaces/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:30:17Z"
+fetched_at: "2026-12-11T06:24:04Z"
 tags: ["api"]
 ---
 
@@ -170,7 +170,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

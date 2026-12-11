@@ -2,11 +2,13 @@
 title: "Claude Code power user tips | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14554000-claude-code-power-user-tips"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:46Z"
+fetched_at: "2026-12-11T06:24:00Z"
 tags: ["agents", "claude-code", "hooks", "mcp", "mobile", "prompting", "sdk", "skills"]
 ---
 
 # Claude Code power user tips
+
+Updated today
 
 
 This article collects workflow tips from the Claude Code team at Anthropic. These practices cover parallel execution, planning, automation, verification, and customization—the patterns the team uses every day to ship code faster. Everyone’s setup is different, so experiment to see what works for you.
@@ -312,10 +314,6 @@ Move sessions back and forth between mobile, web, desktop, and terminal:
 - `claude remote-control` lets you spawn a new local session from the mobile app. *Availability: Pro, Max, Ultra, Team, and Enterprise plans on CLI v2.1.51+.*
 
 You can also enable **“Enable Remote Control for all sessions”** in `/config`.
-
-### Claude Cowork Dispatch
-
-Dispatch is a remote control for the Claude Desktop app. It can use your MCPs, browser, and computer with your permission—useful for catching up on Slack and emails, managing files, and doing things on your laptop when you’re away from it. Dispatch is being retired and isn't available to new users. Learn more in **[Assign tasks from anywhere in Claude Cowork](https://support.claude.com/en/articles/13947068)**.
 
 ------------------------------------------------------------------------
 

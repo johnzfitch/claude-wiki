@@ -2,7 +2,7 @@
 title: "Get Chat Project Usage - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/analytics/apps/chat/projects/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-12-03T06:30:02Z"
+fetched_at: "2026-12-11T06:23:16Z"
 tags: ["api"]
 ---
 
@@ -56,7 +56,7 @@ formatdate
 
 
 
-filter: optional array of string
+"filter\[\]": optional array of string
 
 
 
@@ -66,7 +66,7 @@ maxItems100
 
 
 
-group_by: optional array of [BetaAnalyticsProjectGroupBy](platform-claude-com-http-beta-organization-analytics.md#beta_analytics_project_group_by)
+"group_by\[\]": optional array of [BetaAnalyticsProjectGroupBy](platform-claude-com-http-beta-organization-analytics.md#beta_analytics_project_group_by)
 
 
 
@@ -118,7 +118,7 @@ order_by: optional string
 
 
 
-Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+Sort field. Supported on this endpoint: `project_id`. An unsupported value returns 400. The default is `project_id`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `rbac_group_id` or `user_id`.
 
 page: optional string
 
@@ -294,7 +294,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

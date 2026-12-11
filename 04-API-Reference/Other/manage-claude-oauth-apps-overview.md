@@ -2,7 +2,7 @@
 title: "Claude Platform OAuth - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/overview"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-03T06:30:38Z"
+fetched_at: "2026-12-11T06:23:49Z"
 tags: ["api", "oauth"]
 ---
 

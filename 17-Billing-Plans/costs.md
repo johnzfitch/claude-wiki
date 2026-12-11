@@ -2,8 +2,8 @@
 title: "Manage costs effectively - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/costs"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-10T06:25:33Z"
-last_modified: "Thu, 10 Dec 2026 05:22:03 GMT"
+fetched_at: "2026-12-11T06:24:01Z"
+last_modified: "Fri, 11 Dec 2026 05:00:59 GMT"
 tags: ["billing", "claude-code", "cli"]
 ---
 
@@ -170,7 +170,7 @@ Which controls you have depends on how your organization accesses Claude Code: a
 | Your setup | See spend | Cap spend | Per-user reporting |
 |:---|:---|:---|:---|
 | [Claude for Teams or Enterprise](#claude-for-teams-and-enterprise) | [Spend report in org analytics](view-usage-analytics-for-team-and-enterprise-plans.md) | Spend limits in admin settings | [Spend report CSV](view-usage-analytics-for-team-and-enterprise-plans.md); [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) on Enterprise |
-| [Claude Console (API)](#claude-console) | [Console Cost page](../04-API-Reference/Other/platform-claude-com-spending-rate-limits.md) | Workspace spend limits | [Console dashboard](../04-API-Reference/Other/playground.md), [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) |
+| [Claude Console (API)](#claude-console) | [Console Cost page](../04-API-Reference/Other/spending-rate-limits-6781ad72.md) | Workspace spend limits | [Console dashboard](../04-API-Reference/Other/playground.md), [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) |
 | [Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry](#cloud-providers) | Your cloud billing console | Your cloud’s budget controls | [OpenTelemetry](../13-Enterprise-Admin/monitoring-usage.md) or an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md) |
 
 [OpenTelemetry export](../13-Enterprise-Admin/monitoring-usage.md) works on every setup and is the only option that streams per-user token and cost metrics into your own observability stack in near real time.
@@ -248,7 +248,7 @@ On Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry, Claud
 Developers usually bring limit questions to their admin, so it helps to know which ceiling they hit. These situations mean different things:
 
 - **“You’ve hit your session limit” or “You’ve hit your weekly limit”**: a seat-based usage window on a subscription plan, shared across all models, so the developer can’t restore access by switching models with `/model`. The message shows when the window resets. After the model-specific “You’ve hit your Opus limit” or “You’ve hit your Sonnet limit” message, switching to a model outside that family with `/model` does keep the developer working. See [usage limit errors](../02-Claude-Code-CLI/errors.md#youve-hit-your-session-limit). What the developer can do in the meantime:
-  - Run `/usage-credits` to request usage beyond the allowance, if you have [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) turned on.
+  - Run [`/usage-credits`](#add-usage-credits-to-your-subscription) to manage or request usage credits.
   - On Claude Code v2.1.234 or later, [wait and continue the interrupted task automatically after the reset](../02-Claude-Code-CLI/interactive-mode.md#wait-for-a-usage-limit-to-reset); that section lists when Claude Code starts the wait on its own and when the developer picks it from `/rate-limit-options`. To control for your fleet whether Claude Code starts that wait on its own, set [`autoContinueAtUsageLimit`](../02-Claude-Code-CLI/settings-reference.md#autocontinueatusagelimit) in [managed settings](../02-Claude-Code-CLI/settings.md#settings-precedence).
 - **“You’ve hit your individual spend limit”, “org’s monthly spend limit”, or “team’s shared budget”**: the developer’s request would be billed to usage credits, and those credits have reached a spend limit you set. To let the developer continue, go to [**Organization settings \> Usage**](https://claude.ai/admin-settings/usage) and increase the limit the message names. When the message also names a plan reset time, the developer can instead wait until then. See [the error reference](../02-Claude-Code-CLI/errors.md#youve-hit-your-monthly-spend-limit) for each variant.
 - **A spend limit message from a [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md)**: the developer passed a spend cap you set on your self-hosted gateway. The gateway blocks their requests until you raise the cap, or until the cap resets if it’s above \$0. See [gateway spend limits](../13-Enterprise-Admin/claude-apps-gateway-spend-limits.md) for caps, reset schedules, and the message the developer sees.
@@ -403,7 +403,7 @@ Claude Code regularly receives updates that may change how features work, includ
 - **Subscription plans** (Pro, Max, Ultra, Team, Enterprise): sign in at [claude.ai](https://claude.ai), click your initials in the lower left, and select **Get help**
 - **Console (API) billing**: sign in at [platform.claude.com](../04-API-Reference/Other/platform-claude-com-playground.md), click your initials, and select **Get help**
 
-See [How to get support](../15-Claude-AI-Features/how-to-get-support.md) for the full flow, including who can reach a human agent on each plan.
+See [How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support) for the full flow, including who can reach a human agent on each plan.
 
 
 Monitoring

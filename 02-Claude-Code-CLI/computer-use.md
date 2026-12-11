@@ -2,8 +2,8 @@
 title: "Let Claude use your computer from the CLI - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/computer-use"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:03Z"
-last_modified: "Thu, 10 Dec 2026 06:10:18 GMT"
+fetched_at: "2026-12-11T06:23:16Z"
+last_modified: "Fri, 11 Dec 2026 05:00:52 GMT"
 tags: ["claude-code", "cli", "desktop"]
 ---
 
@@ -151,7 +151,7 @@ To stop the turn and restore the hidden apps, press `Esc`. If Claude keeps worki
 
 ## [](#safety-and-the-trust-boundary)Safety and the trust boundary
 
-Unlike the [sandboxed Bash tool](sandboxing.md), computer use runs on your actual desktop with access to the apps you approve. Claude checks each action and flags potential prompt injection from on-screen content, but the trust boundary is different. See the [computer use safety guide](https://support.claude.com/en/articles/14128542) for best practices.
+Unlike the [sandboxed Bash tool](sandboxing.md), computer use runs on your actual desktop with access to the apps you approve. Claude checks each action and flags potential prompt injection from on-screen content, but the trust boundary is different. See the [computer use safety guide](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork-claude-help-center.md) for best practices.
 
 The built-in guardrails reduce risk without requiring configuration:
 
@@ -210,7 +210,6 @@ The CLI and Desktop surfaces share the same computer use engine, with a few diff
 | Enable | Toggle in [Settings](../16-Mobile-Desktop/desktop.md#enable-computer-use) | Enable `computer-use` in `/mcp` |
 | Your denied apps | Set under **Denied apps** in [Settings](../16-Mobile-Desktop/desktop.md#app-permissions) | Uses the Desktop app’s list. Requires Claude Code v2.1.339 or later. |
 | Auto-unhide toggle | Optional | Always on |
-| Dispatch integration | Dispatch-spawned sessions can use computer use on Pro, Max, and Ultra plans | Not applicable |
 
 ## [](#troubleshooting)Troubleshooting
 
@@ -239,7 +238,7 @@ The server only appears on eligible setups. Check that:
 - [Claude in Chrome](../03-IDE-Integrations/chrome.md): browser automation for web-based tasks
 - [MCP](../06-MCP-Tools/General/mcp.md): connect Claude to structured tools and APIs
 - [Sandboxing](sandboxing.md): how Claude’s Bash tool isolates filesystem and network access
-- [Computer use safety guide](https://support.claude.com/en/articles/14128542): best practices for safe computer use
+- [Computer use safety guide](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork-claude-help-center.md): best practices for safe computer use
 
 
 Chrome extension

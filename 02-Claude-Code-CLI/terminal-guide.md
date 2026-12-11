@@ -2,8 +2,8 @@
 title: "Terminal guide for new users - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/terminal-guide"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:43Z"
-last_modified: "Thu, 10 Dec 2026 05:24:45 GMT"
+fetched_at: "2026-12-11T06:24:07Z"
+last_modified: "Fri, 11 Dec 2026 05:05:15 GMT"
 tags: ["claude-code"]
 ---
 
@@ -286,7 +286,7 @@ Neither PowerShell nor Git Bash was found. Claude Code needs at least one shell.
     Get-Command git | Select-Object Source
     ```
 
-    Look for the `Git\bin` folder in that path and use it instead.
+    Set the `CLAUDE_CODE_GIT_BASH_PATH` environment variable to the `bin\bash.exe` file in the same Git folder. For `D:\Git\cmd\git.exe`, use `D:\Git\bin\bash.exe`.
 
 To make this permanent so you don’t have to set it every time, see [configure Git Bash path](troubleshoot-install.md#claude-code-on-windows-requires-either-git-for-windows-for-bash-or-powershell).
 

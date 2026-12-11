@@ -2,13 +2,11 @@
 title: "Account management FAQs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13325567-account-management-faqs"
 category: "21-Account-Support"
-fetched_at: "2026-12-10T06:26:01Z"
+fetched_at: "2026-12-11T06:24:44Z"
 tags: ["account", "enterprise"]
 ---
 
 # Account management FAQs
-
-Updated today
 
 
 ## How do I change my team name?

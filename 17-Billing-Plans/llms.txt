@@ -4,338 +4,6 @@
 
 ---
 
-## Manage usage credits for Team and seat-based Enterprise plans | Claude Help Center
-
-Source: https://support.claude.com/en/articles/12005970-
-Path: 17-Billing-Plans/12005970.md
-
-# Manage usage credits for Team and seat-based Enterprise plans
-
-Updated today
-
-
-This article explains how Team and seat-based Enterprise plan Owners and Primary Owners can purchase usage credits, allowing members to continue using Claude, Claude Cowork, and Claude Code after reaching usage limits for their assigned seat.
-
-## What are usage credits?
-
-Usage credits allow Team and seat-based Enterprise plan members on Standard and Premium seats to continue working with Claude, Cowork, and Claude Code after reaching their included usage limits. Instead of being blocked upon hitting limits, members can keep working without interruption.
-
-**Important:** Usage credits don't apply to current usage-based Enterprise plans. On those plans, there's no included usage allowance to run out of—all usage is billed at API rates from the first token. For details on how usage and spend limits work on usage-based plans, see **[How am I billed for my Enterprise plan?](how-am-i-billed-for-my-enterprise-plan.md)**
-
-------------------------------------------------------------------------
-
-## How usage credits work
-
-After an organization Owner or Primary Owner configures your account for usage credits, you'll start using them as soon as you reach your seat's usage limit. Your subsequent usage will be billed at standard API pricing rates as you continue working.
-
-**For Team plans:** Owners can pre-purchase usage credits that they can control using spend limits.
-
-**For seat-based Enterprise plans:** Usage credits are billed at the end of each month based on your actual usage during the billing period.
-
-------------------------------------------------------------------------
-
-## Enable usage credits
-
-### For Team owners
-
-1.  Log in to your Team organization as an Owner or Primary Owner.
-
-2.  Navigate to **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)**.
-
-3.  Toggle on "Turn on usage credits."
-
-4.  You'll be prompted to pay for usage credits.
-
-5.  Next, you'll see the option to enable auto-reload; choose "Reload when balance reaches" and enter the amount to reload.
-
-6.  Set a monthly spend limit to apply organization-wide.
-
-7.  Enable usage credits for the entire organization, or for specific users where available.
-
-**Note:** Spend limits for individual members aren't available to every Team organization. If usage credits are on and **Organization settings \> Usage** shows **Spend by org member** instead of **Spend limits by user**, they aren't available for yours. Owners and Primary Owners can still set an organization-wide spend limit.
-
-### For seat-based Enterprise owners
-
-1.  Log in to your seat-based Enterprise organization as an Owner or Primary Owner.
-
-2.  Navigate to **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)**.
-
-3.  Toggle on "Enable extra usage" (labeled "Turn on usage credits" on some plans).
-
-4.  You'll be prompted to set monthly spend limits for the organization as a whole, by seat tier, or for individual members.
-
-### How can members switch to usage credits once they're enabled?
-
-Once an organization owner has enabled usage credits:
-
-1.  Continue using Claude or Claude Code normally.
-
-2.  When you reach your usage limit and choose to continue working, your usage credit consumption will be tracked and billed according to your plan type.
-
-------------------------------------------------------------------------
-
-## Organization-wide spend limits
-
-Owners and Primary Owners of Team and seat-based Enterprise plans can set organization-wide spend limits to ensure predictable costs while providing flexibility for critical work.
-
-**Note:** If you're on an Enterprise plan, you can also set spend limits at the group level. See **[Manage groups and group spend limits on Enterprise plans](manage-groups-and-group-spend-limits-on-enterprise-plans.md)**.
-
-### Spend limits
-
-After navigating to **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)** and enabling this feature, Owners can set a monthly spend limit on the entire organization's usage credits. Setting a limit here controls total usage credit spend across your whole organization, regardless of individual or seat limits.
-
-The **Usage and spend limits** section will show the current limit (if any) or **Unlimited**. Clicking on "Adjust limit" opens a modal where you can either input an amount and click "Set spend limit," or click "Set to unlimited" to remove the organization-wide monthly spend limit.
-
-Changes to your organization’s overall spend limit go into effect immediately.
-
-### Seat spend limits for seat-based Enterprise plans
-
-Owners and Primary Owners on **seat-based Enterprise plans only** can set spend limits that apply to all users within a specific seat tier.
-
-Select the "By group" tab to see **Standard seats** and **Premium seats** groups. Click the "..." icon next to the current limit, then "Edit limit." This opens a modal where you can either select "Set dollar amount" and input an amount, or click "Unlimited" to remove the limit for that seat type. Click "Set limit" to save your changes.
-
-If the **When members have more than one limit** setting (previously **Member limit from groups**) under **Spending defaults** is "Lowest limit," a seat spend limit isn't counted for members of a group with an active pooled budget above \$0, unless that limit is \$0. Those members can spend past the seat limit, up to any other limit that applies to them, such as the pooled budget.
-
-------------------------------------------------------------------------
-
-## User-level spend limits
-
-Owners and Primary Owners can also set individual monthly spend limits, where available, for each member by finding **Spend limits by user** and clicking the "..." button next to the user, then "Edit limit."
-
-Enter the amount and click "Set limit." Alternatively, selecting "Unlimited" will remove that member's monthly spend limit. Any seat-level or group monthly limits no longer apply to them. Any organization-wide spend limit still applies, as do any pooled group budgets on Enterprise plans.
-
-This allows owners fine control over usage credits, so you can set limits for different members based on their roles or individual needs. Once a user reaches their defined spend limit, this will automatically pause their usage credits until the end of the month. They will need to wait for their usage limits to reset before using Claude again.
-
-Note that the **Spend limits by user** section has a **MTD Spend** column, so you can track members' usage patterns and optimize seat assignments.
-
-**Note:** Spend limits for individual members aren't available to every Team organization. If usage credits are on and **Organization settings \> Usage** shows **Spend by org member** instead of **Spend limits by user**, they aren't available for yours. Owners and Primary Owners can still set an organization-wide spend limit.
-
-------------------------------------------------------------------------
-
-## Usage credit pricing
-
-Usage credits are billed at standard API rates; see our **[pricing page](pricing.md#api)** for details.
-
-Price and plans are subject to change at Anthropic's discretion.
-
-------------------------------------------------------------------------
-
-## Request usage credits for seat-based Enterprise plans
-
-Members of seat-based Enterprise plans will see a "Request usage credits" link upon hitting their included usage limit.
-
-Click this to send a request to organization Admins to either switch you to a Premium seat (if you're currently assigned to a Standard seat) or enable usage credits for your user account. This will change to **Request sent to admin** after clicking it, indicating that you submitted a request for a seat tier increase or usage credits to an organization Admin.
-
-Owners, Primary Owners, and custom roles with the Billing permission set to "Can manage" can review these requests in **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)**. Clicking into "Review requests" will open a modal where each requester is listed, along with their current seat, and the time they asked for more usage. Click "Increase limit" next to each request you want to approve. Owners and Primary Owners will also receive emails about new requests.
-
-### Disable usage credit requests
-
-If you want to prevent users from submitting requests for usage credits, an organization owner can follow these steps:
-
-1.  Navigate to **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)**.
-
-2.  Scroll to the bottom of the page and find **Usage credit requests**.
-
-3.  Toggle it off.
-
-------------------------------------------------------------------------
-
-## Frequently asked questions
-
-### Do usage credits expire or get refunded?
-
-Usage credits purchased for Team and seat-based Enterprise plans expire 12 months after purchase, and purchases are non-refundable. See the **[Supplemental Credit Terms](https://www.anthropic.com/legal/credit-terms)** for details. If your organization moves from Team to Enterprise, any unused balance carries over. Learn more about **[migrating your organization from Team to Enterprise](https://support.claude.com/en/articles/13779868)**.
-
-### What happens when I reach my spend limit?
-
-If your account is configured for usage credits and you exceed your set spend limit, your usage credits are paused until the end of the month, or until your limits are adjusted. You can keep using what your seat includes. If you reach your seat's usage limits, you can use Claude, Cowork, and Claude Code again once they reset.
-
-### Why was I able to exceed my spend limit?
-
-It's possible to slightly exceed your defined spend limit. Our system checks if you're within your limit before you're allowed to make a single request or send a message. Once the request is processed, we calculate your token consumption, which means you may bypass your limit with that request. Once this happens, any subsequent requests will be blocked.
-
-### Can usage credits be disabled completely?
-
-Yes, Owners and Primary Owners can choose to disable usage credits for members, which means that members of the organization will be unable to continue working once they reach their usage limits and will need to wait for them to reset. Turning off usage credits doesn't stop services billed to your organization, such as Code Review and Claude Tag. To stop a service's charges, set its spend limit to \$0 in the Services section of **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)**.
-
----
-
-## Manage usage credits for paid Claude plans | Claude Help Center
-
-Source: https://support.claude.com/en/articles/12429409-
-Path: 17-Billing-Plans/12429409.md
-
-# Manage usage credits for paid Claude plans
-
-
-This article explains how usage credits work on your paid Claude plan (Pro, Max, or Ultra), allowing you to continue working with Claude after reaching your plan's usage limits by switching to pay-as-you-go pricing.
-
-## What are usage credits?
-
-Usage credits allow individuals subscribed to paid Claude plans (Pro, Max, and Ultra) to continue using Claude after reaching their included usage limits. Most paid plans have a session limit that resets every five hours and a weekly limit. The Ultra plan has a weekly limit, and verified Ultra accounts don't have a five-hour limit (**[learn more](what-is-the-ultra-plan.md#h_ff4fcea367)**). Max and Ultra plans also have a separate weekly limit for Fable. Instead of being blocked when you reach one of your plan's limits, you can switch to consumption-based pricing at standard API rates and continue your work without interruption.
-
-Usage credits are separate from the monthly API credits included with Max and Ultra plans. Monthly API credits don’t apply to usage credits in Claude, Claude Code, or Claude Cowork. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
-
-**Note:** You can buy usage credits and set a spend limit in the Claude mobile apps where in-app purchases are available. Auto-reload is only available on the web.
-
-------------------------------------------------------------------------
-
-## How usage credits work
-
-When you fully use your plan’s included usage limits (any five-hour session limit, your weekly limit, or your Fable weekly limit on Max and Ultra plans) with usage credits enabled:
-
-- Your requests switch to pay-as-you-go pricing on usage credits and keep working.
-
-- You may briefly still see the notification that you’re approaching your usage limit. Once your next request goes through on usage credits, it changes to “Now using credits.” You haven’t been cut off; your work continues.
-
-- Your subsequent usage will be billed at standard API pricing rates.
-
-- Your usage continues until you reach your monthly spend limit, or your balance runs out with auto-reload off.
-
-- Any session limit resets every five hours and your weekly limits reset once a week, as usual.
-
-**Note:** Usage credits are charged separately from your paid Claude subscription and appear as additional charges on your bill.
-
-------------------------------------------------------------------------
-
-## Enable usage credits
-
-To enable usage credits on your paid Claude plan:
-
-1.  Navigate to [**Settings \> Usage**](https://claude.ai/settings/usage) in your Claude account.
-
-2.  Locate the **Usage credits** section and click the toggle to enable them.
-
-3.  Set up your payment method if not already configured.
-
-4.  Configure your spending preferences.
-
-5.  Click “Adjust limit” to control costs with a monthly spend limit. You can also select “Set to unlimited” if you prefer no spending restrictions.
-
-6.  You’ll then need to purchase credits to cover usage beyond your plan's limits. Click "Buy usage credits," choose the amount you want to purchase, then click "Continue." The expiration date for your purchase is shown before you confirm.
-
-7.  You can also enable auto-reload to automatically make a purchase when your balance falls below a threshold you set.
-
-------------------------------------------------------------------------
-
-## Set spend limits
-
-Control your usage credit spending with:
-
-- **Monthly spending cap:** Set a maximum amount you're willing to spend on usage credits each month.
-
-- **Auto-reload settings:** Automatically purchase additional credits when your balance drops below a threshold.
-
-- **Usage alerts:** Receive notifications when approaching your usage credit limits.
-
-------------------------------------------------------------------------
-
-## Usage credit pricing
-
-Usage credits are billed at standard API rates; see our **[pricing page](pricing.md#api)** for details.
-
-Price and plans are subject to change at Anthropic's discretion.
-
-------------------------------------------------------------------------
-
-## Expiration and refunds
-
-**Expiration.** Generally, usage credits purchased on or after December 7, 2026 expire 12 months after the purchase date. This applies to one-time purchases, usage bundles, and auto-reload purchases. Any unused credits are removed from your balance when they expire. Credits purchased before December 7, 2026 don't expire.
-
-Expiration dates may vary in certain countries. For more information, see the **[Consumer Credit Terms](https://www.anthropic.com/legal/consumer-credit-terms)**.
-
-Your expiration dates are shown on the **Usage** page in Settings, and we'll email you before your purchased credits expire.
-
-**Refunds.** Usage credit purchases are non-refundable, including if you cancel your subscription or delete your account. Credits you bought directly from us are refunded when you upgrade to Team in place, move your personal account to an organization, close it using the **Start fresh** option, or when it closes at a domain claim deadline. Credits you've already used are never refunded. Exceptions apply where local law requires them, or in cases of fraud. Learn more about **[requesting a refund for a paid Claude plan](https://support.claude.com/en/articles/12386328)**.
-
-## Manage your usage credits
-
-### Monitor usage and costs
-
-Track your usage credits through:
-
-- **Usage dashboard:** View real-time consumption in **[Settings \> Usage](https://claude.ai/settings/usage)**.
-
-- **Current spending:** Monitor your month-to-date usage credit costs.
-
-- **Usage history:** Review past consumption patterns to optimize future usage.
-
-## Tips for cost-effective usage
-
-To manage usage credit costs while maintaining productivity:
-
-- **Choose efficient models:** Use our most efficient Haiku model, or the most recent Sonnet model for most tasks. These provide excellent performance at lower token costs than Opus models.
-
-- **Use your plan’s included usage first:** If your plan has a session limit, plan intensive work sessions around your five-hour usage windows.
-
-- **Start new conversations:** Begin fresh chats for new topics to minimize the size of your context window.
-
-- **Use projects effectively:** Store frequently referenced documents in project knowledge instead of re-uploading.
-
-- **Set appropriate limits:** Start with conservative spending caps and adjust based on your needs.
-
-------------------------------------------------------------------------
-
-## How usage credits work with other features
-
-### Claude Code
-
-Usage credits apply to both Claude conversations and Claude Code terminal usage. Your combined usage across both interfaces counts toward your limits.
-
-### Research mode
-
-When using Research mode, usage credits apply once you exceed your plan's included limits. Research sessions may consume tokens more quickly due to multiple searches and comprehensive analysis.
-
-### Projects and files
-
-Documents stored in project files count toward your context when used in conversations. Usage credits apply to all tokens processed, including project content.
-
-------------------------------------------------------------------------
-
-## Frequently asked questions
-
-### Can I disable usage credits after enabling them?
-
-Yes, you can disable usage credits at any time through **[Settings \> Usage](https://claude.ai/settings/usage)**. Once disabled, you'll only have access to your plan's included usage.
-
-### How quickly do my regular usage limits reset?
-
-Most paid plans include two usage limits: a session limit that resets every five hours, and a weekly limit that resets once a week. Verified Ultra accounts don't have a five-hour limit (**[learn more](what-is-the-ultra-plan.md#h_ff4fcea367)**). Max and Ultra plans also have a separate weekly limit for Fable that resets once a week. Usage credits don’t affect the reset timing of any of these limits.
-
-### Can I keep using Claude after I reach my weekly limit?
-
-Yes. With usage credits enabled, once one of your included limits is fully used (any five-hour session limit or one of your weekly limits), your requests switch to pay-as-you-go pricing on usage credits and keep working. Your usage continues until you reach your monthly spend limit or your usage credit balance runs out with auto-reload off.
-
-### I subscribed to a paid Claude plan on the App or Play store; how can I access usage credits?
-
-If you purchased your paid plan through one of the Claude mobile apps, you can buy usage credits and set a spend limit in the app where in-app purchases are available. Auto-reload is only available on the web.
-
-### Can I track usage credits separately from my included usage?
-
-Yes, the usage dashboard clearly distinguishes between your included plan usage limits and any usage credit consumption.
-
-### Will I get a warning before switching to usage credits?
-
-Yes. You’ll see a notification when you’re approaching your session limit or one of your weekly limits. That notification may still be showing at the moment your usage switches to usage credits, so it can look like you’ve been cut off. If usage credits are enabled and you have funds available, your next request goes through on usage credits and the notification changes to “Now using credits.”
-
-### Do usage credits expire?
-
-Yes. Generally, usage credits purchased on or after December 7, 2026 expire 12 months after purchase. Credits purchased before that date don't expire. **[Expiration dates differ](https://www.anthropic.com/legal/consumer-credit-terms)** in certain jurisdictions. You can view expiration dates on the Usage page in Settings, and we'll email you before your purchased credits expire. Learn more in **[Expiration and refunds](#h_3499c80e6a)** above.
-
-### What happens to my usage credits if I cancel my subscription?
-
-Your credits aren't refunded when you cancel. Your balance stays on your account, but usage credits can only be used with an active paid plan.
-
-### What happens to my usage credits if I delete my account?
-
-Any remaining usage credits are forfeited when you delete your account, and they aren't refunded. Credits you bought directly from us are refunded when you upgrade to Team in place, move your personal account to an organization, close it with the **Start fresh** option, or when it closes at a domain claim deadline. Use your balance before deleting your account.
-
-### Can I get a refund for usage credits?
-
-Usage credit purchases are non-refundable except where local law requires it, or in cases of fraud. See **[Expiration and refunds](#h_3499c80e6a)** above for details.
-
----
-
 ## Pricing - Claude Platform Docs
 
 Source: https://platform.claude.com/docs/en/about-claude/pricing
@@ -802,7 +470,7 @@ For enterprise customers with specific needs:
 - Dedicated support
 - Custom terms
 
-To discuss enterprise pricing options, email <sales@anthropic.com> or [contact sales from the Claude Console](../04-API-Reference/Other/platform-claude-com-spending-rate-limits.md).
+To discuss enterprise pricing options, email <sales@anthropic.com> or [contact sales from the Claude Console](../04-API-Reference/Other/spending-rate-limits-6781ad72.md).
 
 ## Billing and payment
 
@@ -821,7 +489,7 @@ Tokens are pieces of text that models process. How many tokens the same text pro
 
 The Claude API has no free tier or self-serve trial, and new accounts don’t include free credits. To get started, do one of the following:
 
-- Buy credits on the [Billing](../04-API-Reference/Other/platform-claude-com-spending-rate-limits.md) page (`platform.claude.com/spending/billing`) in the Claude Console. The minimum purchase is \$5 USD.
+- Buy credits on the [Billing](../04-API-Reference/Other/spending-rate-limits-6781ad72.md) page (`platform.claude.com/spending/billing`) in the Claude Console. The minimum purchase is \$5 USD.
 - If you have a Claude Max, Ultra, or Team plan, claim the monthly API credits it includes. See [API credits for Max, Ultra, and Team plans](../04-API-Reference/About/about-claude-api-credits-for-subscribers.md).
 - If you’re evaluating the Claude API for enterprise use, [contact sales](https://claude.com/contact-sales) about a trial.
 
@@ -831,7 +499,7 @@ Batch API and prompt caching discounts can be combined. For example, using both 
 
 ### What payment methods are accepted?
 
-Major credit cards are accepted for standard accounts. To buy credits or manage your payment methods, go to the [Billing](../04-API-Reference/Other/platform-claude-com-spending-rate-limits.md) page (`platform.claude.com/spending/billing`) in the Claude Console. Enterprise customers can arrange invoicing and other payment methods.
+Major credit cards are accepted for standard accounts. To buy credits or manage your payment methods, go to the [Billing](../04-API-Reference/Other/spending-rate-limits-6781ad72.md) page (`platform.claude.com/spending/billing`) in the Claude Console. Enterprise customers can arrange invoicing and other payment methods.
 
 For additional questions about pricing, contact <support@anthropic.com>.
 
@@ -852,57 +520,21 @@ Try searching for your answer or just send us a message.
 
 ---
 
-## Add or update your Claude Console organization's tax or VAT ID | Claude Help Center
+## Add or update your paid Claude account’s tax or VAT ID | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9889428-add-or-update-your-claude-console-organization-s-tax-or-vat-id
-Path: 17-Billing-Plans/add-or-update-your-claude-console-organization-s-tax-or-vat-id.md
+Source: https://support.claude.com/en/articles/9889408
+Path: 17-Billing-Plans/add-or-update-your-paid-claude-accounts-tax-or-vat-id-claude-help-center.md
 
-# Add or update your Claude Console organization's tax or VAT ID
+# Add or update your paid Claude account’s tax or VAT ID
 
-October 19, 2026
-
-
-## Add your tax or VAT ID during sign-up
-
-When create a Claude Console organization, you may have the option to enter your tax or VAT ID depending on your location:
-
-1.  During the signup process, enter your address information.
-
-2.  If your address is eligible for tax purposes, an optional field for your tax or VAT ID will appear.
-
-3.  Enter your tax or VAT ID in the provided field.
-
-4.  If the ID is entered correctly, you'll be able to proceed with your signup.
-
-## Update your tax or VAT ID after sign-up
-
-If you need to add or update your tax or VAT ID after you've already created a Claude Console organization, follow these steps:
-
-1.  Log in to your API Console account.
-
-2.  Go to the **Organization** page (platform.claude.com/settings/organization).
-
-3.  Enter or modify your tax or VAT ID as needed.
-
-4.  Click "Save changes" when you're finished.
-
-**Note:** Your billing address determines your tax jurisdiction. For details on how to view or update your billing address, see **[Understanding your billing address and tax calculation](https://support.claude.com/en/articles/12997130-understanding-your-billing-address-and-tax-calculation)**.
-
----
-
-## Add or update your Team plan's tax or VAT ID | Claude Help Center
-
-Source: https://support.claude.com/en/articles/9927624-add-or-update-your-team-plan-s-tax-or-vat-id
-Path: 17-Billing-Plans/add-or-update-your-team-plan-s-tax-or-vat-id.md
-
-# Add or update your Team plan's tax or VAT ID
+October 30, 2026
 
 
 ## Add your tax or VAT ID during signup
 
-When you sign up for a Team plan, you may have the option to enter your Tax or VAT ID depending on your location:
+When you sign up for a Pro, Max, or Ultra subscription, you may have the option to enter your Tax or VAT ID depending on your location:
 
-1.  During the signup process, enter your address information.
+1.  During the sign-up process, enter your address information.
 
 2.  If your address is eligible for tax purposes, an optional field for your Tax or VAT ID will appear.
 
@@ -910,32 +542,36 @@ When you sign up for a Team plan, you may have the option to enter your Tax or V
 
 4.  If the ID is entered correctly, you'll be able to proceed with your signup.
 
-**Important**: If you're signing up as a business and want to use a name other than the one tied to your payment method, an organization Owner should check the "Use a different name on invoices" box when adding or updating your payment method in **[Organization settings \> Billing](https://claude.ai/admin-settings/billing)**. Then, enter your company name in the "Bill to" field to ensure it is reflected correctly on your invoice.
+**Important:** If you're signing up for an individual paid account as a business, and want to use a name other than the one tied to your payment method, check the "Use a different name on invoices" box when adding or updating your payment method in **[Settings \> Billing](https://claude.ai/settings/billing)**. Then, enter your company name in the "Bill to" field to ensure it is reflected correctly on your invoice.
 
 ## Update your tax or VAT ID after signup
 
-**Note**: Updates to your billing details will only apply to future billing cycles. Previously completed invoices cannot be updated retroactively.
+**Note:** Updates to your billing details will only apply to future billing cycles. Previously completed invoices cannot be updated retroactively.
 
 If you need to add or update your Tax or VAT ID after you've already signed up, follow these steps:
 
-1.  Navigate to your **[Billing Settings](https://claude.ai/settings/billing)**.
+1.  Log in to your Claude account.
 
-2.  Click on the "Update" button next to your payment method.
+2.  Click on your initials or name in the lower left corner and select “Settings” from the menu.
 
-3.  In the payment update form, you should see a field to enter or update your Tax or VAT ID.
+3.  Navigate to **[Settings \> Billing](https://claude.ai/settings/billing)**.
 
-4.  Enter or modify your Tax or VAT ID as needed.
+4.  Click the "Update" button next to your payment method.
 
-5.  Save your changes.
+5.  In the payment update form, you should see a field to enter or update your Tax or VAT ID.
 
-**Note:** Your billing address determines your tax jurisdiction. See **[Understanding your billing address and tax calculation](https://support.claude.com/en/articles/12997130-understanding-your-billing-address-and-tax-calculation)** for details on how to view or update your billing address.
+6.  Enter or modify your Tax or VAT ID as needed.
+
+7.  Save your changes.
+
+**Note:** Your billing address determines your tax jurisdiction. See **[Understanding your billing address and tax calculation](understanding-your-billing-address-and-tax-calculation.md)** for details on how to view or update your billing address.
 
 ---
 
 ## Artifacts admin guide for Team and Enterprise plans | Claude Help Center
 
-Source: https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans
-Path: 17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md
+Source: https://support.claude.com/en/articles/16994751
+Path: 17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md
 
 # Artifacts admin guide for Team and Enterprise plans
 
@@ -972,7 +608,7 @@ Templates are the starting points users pick when they create an artifact.
 
 **Note:** Turning a template off doesn't impact artifacts users already made using that template.
 
-While the **Design systems** setting is off, no one can pick a design system for new decks, designs, or chats, and no default applies. Nothing is deleted, and existing design systems still open from their links. Custom roles control who can create and move design systems. Custom roles don't hide design systems that are shared with everyone in your organization.
+While the **Design systems** setting is off, no one can pick a design system for new decks, designs, or chats, and no default applies. Nothing is deleted, and existing design systems still open from their links. If your organization uses the HIPAA-ready configuration, existing design systems don't open until the setting is turned back on. Custom roles control who can create and move design systems. Custom roles don't hide design systems that are shared with everyone in your organization.
 
 **Defaults:**
 
@@ -1080,7 +716,7 @@ Invited people can be given Viewer, Commenter, or Editor access.
 
 **How invited people are treated**
 
-Apart from who can be invited, people invited this way are treated like anyone invited from outside your organization. Learn more about **[what people you invite can do](../15-Claude-AI-Features/share-artifacts.md#h_13ad8c9c2c)**.
+Apart from who can be invited, people invited this way are treated like anyone invited from outside your organization. Learn more about **[what people you invite can do](https://support.claude.com/en/articles/9547008-share-artifacts#h_13ad8c9c2c)**.
 
 - **Finding people:** Names in other organizations aren't suggested. Users type or paste the full email address.
 
@@ -1142,7 +778,7 @@ Other artifacts, including docs and artifacts that use connected apps or ask Cla
 
 To keep artifacts inside your organization, leave **External sharing**, **Email invitations outside your organization**, and **Email invitations within your parent organization** off. An artifact you've allowed individually can still be shared by link.
 
-Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
+Learn more about **[sharing artifacts](../15-Claude-AI-Features/share-artifacts-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 
@@ -1208,7 +844,7 @@ Set a key to `false` (macOS) or DWORD `0` (Windows). The keys apply to every acc
 
 - Setting any key marks the computer as managed. Among other changes, this hides the **Release channel** setting, and turns off some features, such as WSL sessions, unless you allow them.
 
-Learn more about **[Enterprise configuration for Claude Desktop](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**.
+Learn more about **[Enterprise configuration for Claude Desktop](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)**.
 
 ### Limits
 
@@ -1218,7 +854,7 @@ Learn more about **[Enterprise configuration for Claude Desktop](https://support
 
 - On Enterprise plans, there's no separate capability for apps. Users in custom roles without the Artifacts capability can't use them.
 
-- Opening an app and access checks are logged as artifact views in the **[Compliance API](../13-Enterprise-Admin/access-the-compliance-api.md)**. Installs, permission answers, what an app does on the computer, and changes to these three settings aren't logged.
+- Opening an app and access checks are logged as artifact views in the **[Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)**. Installs, permission answers, what an app does on the computer, and changes to these three settings aren't logged.
 
 - An app owned by another of a user's organizations can't get app permissions or full access until the user selects that organization and installs the app again. App permissions allowed earlier can stay until the app's next version.
 
@@ -1286,7 +922,7 @@ Everyone else can still create, edit, and use any published design system. If a 
 
 4.  Set each user's role to “Custom.”
 
-Learn more about **[setting up your design system](../21-Account-Support/set-up-your-design-system-in-claude-design-claude-help-center.md)**.
+Learn more about **[setting up your design system](https://support.claude.com/en/articles/14604397)**.
 
 ------------------------------------------------------------------------
 
@@ -1318,7 +954,7 @@ When users create designs and docs, they may upload design assets, brand guideli
 
 - Uploaded assets are stored persistently, and fall under the same **[data retention and deletion policies](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data)** as other Anthropic products for organizations.
 
-- A custom retention period set on an Enterprise plan can cover artifacts, including projects and design systems moved from standalone Claude Design. An artifact can be permanently deleted if nobody opens it for that period. For a moved project or design system, the period starts on the day of the move and restarts when someone opens or edits the artifact. Learn more in **[Configure custom data retention controls for Enterprise plans](../13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterprise-plans-claude-help-center.md)**.
+- A custom retention period set on an Enterprise plan can cover artifacts, including projects and design systems moved from standalone Claude Design. An artifact can be permanently deleted if nobody opens it for that period. For a moved project or design system, the period starts on the day of the move and restarts when someone opens or edits the artifact. Learn more in **[Configure custom data retention controls for Enterprise plans](https://support.claude.com/en/articles/10440198)**.
 
 - Claude Design doesn't currently support data residency requirements.
 
@@ -1368,7 +1004,7 @@ The **Claude Design Admin** permission applies only in the standalone Claude Des
 
 ### Can users export what they make?
 
-Yes. For more information, refer to **[View and export](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them#h_71205f2c4b)** in **[What are artifacts and how do I use them?](https://support.claude.com/en/articles/17153992)**
+Yes. For more information, refer to **[View and export](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_71205f2c4b)** in **[What are artifacts and how do I use them?](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)**
 
 ---
 
@@ -1454,8 +1090,8 @@ Bash sandbox
 
 ## Can you delete data that I sent via Team and Enterprise plans? | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9796617-can-you-delete-data-that-i-sent-via-team-and-enterprise-plans
-Path: 17-Billing-Plans/can-you-delete-data-that-i-sent-via-team-and-enterprise-plans.md
+Source: https://support.claude.com/en/articles/9796617
+Path: 17-Billing-Plans/can-you-delete-data-that-i-sent-via-team-and-enterprise-plans-claude-help-center.md
 
 # Can you delete data that I sent via Team and Enterprise plans?
 
@@ -1474,47 +1110,47 @@ Enterprise plan customers can also set [custom retention timelines](https://supp
 
 ---
 
-## Cancel your organization's Team plan subscription | Claude Help Center
+## Cancel your Pro, Max, or Ultra subscription | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9267323-cancel-your-organization-s-team-plan-subscription
-Path: 17-Billing-Plans/cancel-your-organization-s-team-plan-subscription.md
+Source: https://support.claude.com/en/articles/8325617
+Path: 17-Billing-Plans/cancel-your-pro-max-or-ultra-subscription-claude-help-center.md
 
-# Cancel your organization's Team plan subscription
-
-October 30, 2026
+# Cancel your Pro, Max, or Ultra subscription
 
 
-An Owner or Primary Owner can cancel Team plan access by navigating to **[Organization settings \> Billing](https://claude.ai/admin-settings/billing)**. Canceling your Team plan subscription means that your organization won't be charged for the next billing cycle. Your team will continue to have access to Claude until the end of the current billing cycle.
+You may cancel your Pro, Max, or Ultra plan subscription at any time by following the cancellation instructions for the platform you signed up on. Your cancellation will take effect at the end of your current billing period and you can continue using your paid plan until then.
 
-After you cancel, the option to remove members from **[Organization settings \> Members](https://claude.ai/admin-settings/members)** will no longer be available. If you need members removed from your organization while your subscription is cancelled (for example, before resubscribing at a lower seat count), **[reach out to our Support team](../15-Claude-AI-Features/how-to-get-support.md)**.
+**Note:**
 
-If your team has claimed monthly API credits, new monthly credits stop when you cancel, and credits you already have stay usable until they expire at the end of each billing cycle. Monthly API credits included with Max, Ultra, and Team plans aren’t purchased, so they can’t be refunded.
+- To avoid being charged for your next billing period, cancel your subscription at least 24 hours before your next billing date.
 
----
+- Cancelling doesn't refund any usage credits you've purchased. Your balance stays on your account, but usage credits can only be used with an active paid plan. Learn more about **[usage credit expiration and refunds](manage-usage-credits-for-paid-claude-plans.md#h_3499c80e6a)**.
 
-## Change your Team plan from monthly to annual billing | Claude Help Center
+- Monthly API credits included with Max, Ultra, and Team plans aren’t purchased, so they can’t be refunded. They expire at the end of each billing cycle. If you cancel or get a refund for your plan, new monthly credits stop, and credits you already have stay usable until they expire.
 
-Source: https://support.claude.com/en/articles/12083917-change-your-team-plan-from-monthly-to-annual-billing
-Path: 17-Billing-Plans/change-your-team-plan-from-monthly-to-annual-billing.md
+- If you have unused limit resets, use them before your plan ends. We can't guarantee they'll be available if you resubscribe. Learn more about **[limit resets](https://support.claude.com/en/articles/17007452)**.
 
-# Change your Team plan from monthly to annual billing
+- If you use Personal Finance, you can’t open it after your paid plan ends, and your banks stay linked until you unlink them. If you don’t plan to come back, unlink your banks before your plan ends. Learn more in **[Use Personal Finance in Claude](../15-Claude-AI-Features/use-personal-finance-with-claude.md)**.
 
-August 6, 2026
+## Cancel your Pro, Max, or Ultra subscription on Claude and Claude Desktop
 
+If you signed up for a paid plan on the web version of Claude (**[claude.ai](https://claude.ai)**) or Claude Desktop (Mac, Windows, or Linux), start by logging into your account on a web browser or opening the desktop app. Click on your initials or name in the lower left corner and select “Settings” from the menu. Navigate to **[Settings \> Billing](https://claude.ai/settings/billing)** and click the “Cancel” button.
 
-Owners and Primary Owners of Team plans with monthly subscriptions can switch from the monthly plan to an annual plan by following these steps:
+## Cancel your Pro, Max, or Ultra subscription on Claude for iOS
 
-1.  Navigate to **[Organization settings \> Billing](https://claude.ai/admin-settings/billing)** or **[claude.ai/upgrade](https://claude.ai/upgrade)**.
+If you subscribed to a Pro, Max, or Ultra plan via Claude for iOS, your subscription and payment will be handled directly on your iOS device.
 
-2.  You’ll see a banner confirming your current monthly plan in your Billing settings; click the “Switch to Annual” button.
+To cancel your subscription on Claude for iOS, open the side menu, tap the gear or your initials at the bottom, and then tap “Billing.” Select “Manage subscription” and follow the prompts for cancellation. If you’ve already removed the app from your device, you can also follow the instructions located in this App Store resource to unsubscribe: **[If you want to cancel a subscription from Apple](https://support.apple.com/en-us/118428)**.
 
-3.  Or from /upgrade, click the “Switch to Annual plan” button:
+You may cancel your Pro, Max, or Ultra subscription at any time from the platform you signed up on. To avoid being charged for your next billing period, cancel your subscription at least 24 hours before your next billing date.
 
-4.  The confirmation screen will display the total cost for your upgrade from monthly to annual billing:
+## Cancel your Pro, Max, or Ultra subscription on Claude for Android
 
-5.  Click “Confirm subscription.”
+If you subscribed to a Pro, Max, or Ultra plan via Claude for Android, your subscription and payment will be handled directly on your Android device.
 
-6.  Your new annual Team plan will start immediately and you will be credited for any unused time on your previous monthly plan.
+To cancel your subscription on Claude for Android, open the side menu, tap the gear (or your initials or photo) at the bottom, and then tap “Billing.” Tap “Manage subscriptions” and follow the prompts in Google Play to cancel. If you’ve already removed the app from your device, you can also follow the instructions located in this Play Store resource to unsubscribe: **[Cancel, pause, or change a subscription on Google Play](https://support.google.com/googleplay/answer/7018481?hl=en&co=GENIE.Platform%3DAndroid)**.
+
+You may cancel your Pro, Max, or Ultra subscription at any time from the platform you signed up on. To avoid being charged for your next billing period, cancel your subscription at least 24 hours before your next billing date.
 
 ---
 
@@ -1780,7 +1416,7 @@ This plan includes Claude Science. An Owner or Primary Owner needs to turn it on
 
 Premium seats add five times more usage and higher limits for long-running analyses.
 
-Claude Max, Ultra, and Team plans include monthly credits for the Claude API. On the Team plan for scientists, you’ll receive \$20 USD per Standard seat and \$100 USD per Premium seat. Credits for all seats are pooled into one monthly balance, capped at \$500. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+Claude Max, Ultra, and Team plans include monthly credits for the Claude API. On the Team plan for scientists, you’ll receive \$20 USD per Standard seat and \$100 USD per Premium seat. Credits for all seats are pooled into one monthly balance, capped at \$500. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 ## What does it cost?
 
@@ -2008,7 +1644,7 @@ Which controls you have depends on how your organization accesses Claude Code: a
 | Your setup | See spend | Cap spend | Per-user reporting |
 |:---|:---|:---|:---|
 | [Claude for Teams or Enterprise](#claude-for-teams-and-enterprise) | [Spend report in org analytics](view-usage-analytics-for-team-and-enterprise-plans.md) | Spend limits in admin settings | [Spend report CSV](view-usage-analytics-for-team-and-enterprise-plans.md); [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) on Enterprise |
-| [Claude Console (API)](#claude-console) | [Console Cost page](../04-API-Reference/Other/platform-claude-com-spending-rate-limits.md) | Workspace spend limits | [Console dashboard](../04-API-Reference/Other/playground.md), [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) |
+| [Claude Console (API)](#claude-console) | [Console Cost page](../04-API-Reference/Other/spending-rate-limits-6781ad72.md) | Workspace spend limits | [Console dashboard](../04-API-Reference/Other/playground.md), [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) |
 | [Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry](#cloud-providers) | Your cloud billing console | Your cloud’s budget controls | [OpenTelemetry](../13-Enterprise-Admin/monitoring-usage.md) or an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md) |
 
 [OpenTelemetry export](../13-Enterprise-Admin/monitoring-usage.md) works on every setup and is the only option that streams per-user token and cost metrics into your own observability stack in near real time.
@@ -2086,7 +1722,7 @@ On Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry, Claud
 Developers usually bring limit questions to their admin, so it helps to know which ceiling they hit. These situations mean different things:
 
 - **“You’ve hit your session limit” or “You’ve hit your weekly limit”**: a seat-based usage window on a subscription plan, shared across all models, so the developer can’t restore access by switching models with `/model`. The message shows when the window resets. After the model-specific “You’ve hit your Opus limit” or “You’ve hit your Sonnet limit” message, switching to a model outside that family with `/model` does keep the developer working. See [usage limit errors](../02-Claude-Code-CLI/errors.md#youve-hit-your-session-limit). What the developer can do in the meantime:
-  - Run `/usage-credits` to request usage beyond the allowance, if you have [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) turned on.
+  - Run [`/usage-credits`](#add-usage-credits-to-your-subscription) to manage or request usage credits.
   - On Claude Code v2.1.234 or later, [wait and continue the interrupted task automatically after the reset](../02-Claude-Code-CLI/interactive-mode.md#wait-for-a-usage-limit-to-reset); that section lists when Claude Code starts the wait on its own and when the developer picks it from `/rate-limit-options`. To control for your fleet whether Claude Code starts that wait on its own, set [`autoContinueAtUsageLimit`](../02-Claude-Code-CLI/settings-reference.md#autocontinueatusagelimit) in [managed settings](../02-Claude-Code-CLI/settings.md#settings-precedence).
 - **“You’ve hit your individual spend limit”, “org’s monthly spend limit”, or “team’s shared budget”**: the developer’s request would be billed to usage credits, and those credits have reached a spend limit you set. To let the developer continue, go to [**Organization settings \> Usage**](https://claude.ai/admin-settings/usage) and increase the limit the message names. When the message also names a plan reset time, the developer can instead wait until then. See [the error reference](../02-Claude-Code-CLI/errors.md#youve-hit-your-monthly-spend-limit) for each variant.
 - **A spend limit message from a [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md)**: the developer passed a spend cap you set on your self-hosted gateway. The gateway blocks their requests until you raise the cap, or until the cap resets if it’s above \$0. See [gateway spend limits](../13-Enterprise-Admin/claude-apps-gateway-spend-limits.md) for caps, reset schedules, and the message the developer sees.
@@ -2241,101 +1877,13 @@ Claude Code regularly receives updates that may change how features work, includ
 - **Subscription plans** (Pro, Max, Ultra, Team, Enterprise): sign in at [claude.ai](https://claude.ai), click your initials in the lower left, and select **Get help**
 - **Console (API) billing**: sign in at [platform.claude.com](../04-API-Reference/Other/platform-claude-com-playground.md), click your initials, and select **Get help**
 
-See [How to get support](../15-Claude-AI-Features/how-to-get-support.md) for the full flow, including who can reach a human agent on each plan.
+See [How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support) for the full flow, including who can reach a human agent on each plan.
 
 
 Monitoring
 
 
 Track team usage with analytics
-
----
-
-## Get started with the Team plan | Claude Help Center
-
-Source: https://support.claude.com/en/articles/9267247-get-started-with-the-team-plan
-Path: 17-Billing-Plans/get-started-with-the-team-plan.md
-
-# Get started with the Team plan
-
-Updated today
-
-
-## Requirements to sign up for a Team plan
-
-- The account creator must use a business email address. Public domains like @gmail.com, @yahoo.com, and @hotmail.com aren't allowed—but you can **[add them as permitted domains](../21-Account-Support/account-management-faqs.md#h_b54c41c86c)** for other members of your organization.
-
-- All team members must have an email address with one of your organization's allowed email domains to be invited to the account.
-
-- During sign-up, you can choose between monthly or annual billing options.
-
-  - Refer to this article for more information: **[How is my Team plan bill calculated?](how-is-my-team-plan-bill-calculated.md)**
-
-- Team plans require a minimum of two members and are not intended for individual use.
-
-## Create a new Team organization
-
-To get started with the Team plan, navigate to **[claude.ai/login](https://claude.ai/login)** and enter your work email address. Follow the onboarding prompts and select the Team plan.
-
-**Note:** If you already use Claude with a personal email address, your Team is a separate account under your work email address. Your existing chats and projects stay under your personal email address. Log in with that address to see them. Learn more in **[Move your personal Claude account to a Team or Enterprise organization](../21-Account-Support/can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md#h_909699092e)**.
-
-## Upgrade from an individual plan to the Team plan
-
-If you already have a Free, Pro, Max, or Ultra account on your work email and want to upgrade to Team, sign in to your account and visit **[claude.ai/upgrade](https://claude.ai/upgrade)**. Follow the steps to create your Team.
-
-If you see the **Keep your personal account separate** checkbox, then upgrading to Team upgrades your existing organization in place by default. Your organization ID stays the same and your content stays.
-
-**Note:** Once content has been moved into an organization, it can't be moved back to a personal account.
-
-If you don’t see the **Keep your personal account separate** checkbox, then this upgrade process will create a separate Team plan with a new organization ID instead. This applies to subscriptions purchased via the Apple App Store, paused plans, and plans using unsupported currencies.
-
-What else happens during an in-place upgrade:
-
-- If you bought it directly from us, your individual Pro, Max, or Ultra subscription is cancelled automatically and you receive a prorated refund for the unused portion of your billing period. The refund is issued about 24 hours after your Team payment goes through, and depending on your bank, it can take several more business days to appear on your statement. For Google Play, see "Google Play Store subscribers" below.
-
-- Any credits you bought directly from us are refunded.
-
-- Public projects in your account become private once the upgrade is complete. Project owners can give others in their organization access to the project from its **Share** menu. For details, see **[Manage project visibility and sharing](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing)**.
-
-- If you upgrade in place from Pro, Max, or Ultra, artifacts you shared with "Anyone with the link" stay public. External sharing starts on for your Team, so these links keep working and members can also choose "Anyone with the link." An Owner or Primary Owner can turn off External sharing in **Organization settings \> Artifacts**, which stops these links from working until it's turned back on, except for artifacts you allow individually. If you upgrade from Free, External sharing starts off. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
-
-- Legacy artifacts (made in a chat) that you published also stay public, whichever plan you upgrade from, and turning off External sharing doesn't change that. A copy you made with "Make a copy to publish?" is different: it follows External sharing, like the artifacts in the item above. Only the person who published one can unpublish it, from the chat where it was made. Unpublishing can't be undone. Learn more in **[Share artifacts](https://support.claude.com/en/articles/9547008)**.
-
-- If you’ve claimed monthly API credits on your Max or Ultra plan, your Max or Ultra link ends. A Team Owner or Primary Owner can claim the team’s credits once the Team plan has been active for seven days.
-
-**Note:** If you'd rather keep your personal Claude account active alongside your new Team plan, check this box in the team-creation flow before completing your upgrade: **Keep your personal account separate**. We’ll set up a new workspace for this team and your existing chats and projects stay in your personal account. If you check this, your individual subscription stays active and your personal data stays in your individual account instead of moving into the Team org.
-
-### Apple App Store subscribers
-
-Because Apple doesn't allow third-party cancellation of App Store subscriptions, in-place upgrades work differently if you signed up for Pro, Max, or Ultra through the Apple App Store. By default, you will upgrade to a new, separate Team organization. If you'd prefer to upgrade in place, you’ll need to **[cancel your iOS subscription](https://support.claude.com/en/articles/8325617-cancel-your-pro-or-max-subscription#h_54384c9962)** first and wait for the billing period to end.
-
-### Google Play Store subscribers
-
-Subscriptions purchased through the Google Play Store are eligible for in-place upgrade. We ask Google Play to cancel your subscription and refund your unused time. Refunds usually take 1 to 2 weeks. Check Google Play, and cancel there if your plan is still active.
-
-### If you decline the in-place upgrade
-
-If you choose to keep your personal account, your Team plan creates a separate Claude organization. You can switch between your personal account and the Team org by clicking your initials or name in the lower left corner and selecting the account you want to access. Data isn't shared between separate accounts.
-
-To use only your Team plan after upgrading separately, switch to your Team and go to **[Settings \> Account \> Close your personal account](https://claude.ai/settings/account)**. Choose "Bring what you can" (what can move goes into your Team) or "Start fresh" (nothing moves). Either way, your personal account closes and will be deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
-
-If you bought your personal subscription directly from us, it's canceled for you. If you bought it through Google Play, we ask Google Play to cancel it. Check Google Play, and cancel there if your plan is still active. If you subscribed through the Apple App Store, **[the steps differ](../21-Account-Support/can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md#h_02f3b1af17)**. See **[Move your personal Claude account to a Team or Enterprise organization](../21-Account-Support/can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md)**.
-
-## Claim your team’s API credits
-
-Claude Max, Ultra, and Team plans include monthly credits for the Claude API. One owner links a Claude Console organization and claims the pooled credit, up to \$500 a month. New subscribers can claim once they’ve been on an eligible plan for seven days.
-
-To claim, you need to be a Primary Owner or Owner on your Team plan and have the Owner, Admin, or Billing role in the Console organization.
-
-1.  Go to **[Organization settings \> Billing](https://claude.ai/admin-settings/billing)**.
-
-2.  In the **API credits** section, select "Link organization."
-
-3.  Choose the Console organization you want to receive the credits, or create a new one.
-
-4.  Review the **[Supplemental Credit Terms](https://www.anthropic.com/legal/credit-terms)**, then select "Link organization."
-
-Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
 
 ---
 
@@ -2435,7 +1983,7 @@ Once enabled, you'll see a checkmark in the **HIPAA Compliance** section of orga
 
 The onboarding modal will guide you through next steps for your team.
 
-For help with the BAA, the Implementation Guide, or post-enablement questions, reach out to your Anthropic account team or **[our support team](../15-Claude-AI-Features/how-to-get-support.md)**.
+For help with the BAA, the Implementation Guide, or post-enablement questions, reach out to your Anthropic account team or **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
 
 ------------------------------------------------------------------------
 
@@ -2455,8 +2003,6 @@ Source: https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-e
 Path: 17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md
 
 # How am I billed for my Enterprise plan?
-
-Updated today
 
 
 Enterprise plan billing has two parts: a fixed seat fee and separate usage charges. The seat fee covers platform access. Usage is billed on top of that, based on what your team actually consumes.
@@ -2643,7 +2189,7 @@ Some Enterprise organizations are on older seat-based plans with **Standard** an
 
 If you see "Standard" and "Premium" seats in **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**, this section applies to you.
 
-On seat-based plans, usage credits are available to allow team members to continue working after reaching their seat's included limits. For details on how usage credits work and how they're billed on your plan, see **[Manage usage credits for Team and seat-based Enterprise plans](12005970.md)**.
+On seat-based plans, usage credits are available to allow team members to continue working after reaching their seat's included limits. For details on how usage credits work and how they're billed on your plan, see **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**.
 
 ### Transitioning to usage-based Enterprise
 
@@ -2683,54 +2229,114 @@ For our most up-to-date prices, please consult our [pricing page](pricing.md#api
 
 ---
 
-## Cancel your Pro, Max, or Ultra subscription | Claude Help Center
+## Cancel your organization's Team plan subscription | Claude Help Center
 
-Source: https://support.claude.com/en/articles/8325617-how-do-i-cancel-my-paid-claude-subscription
-Path: 17-Billing-Plans/how-do-i-cancel-my-paid-claude-subscription.md
+Source: https://support.claude.com/en/articles/9267323-how-do-i-cancel-my-organization-s-team-plan-subscription
+Path: 17-Billing-Plans/how-do-i-cancel-my-organization-s-team-plan-subscription.md
 
-# Cancel your Pro, Max, or Ultra subscription
+# Cancel your organization's Team plan subscription
+
+October 30, 2026
 
 
-You may cancel your Pro, Max, or Ultra plan subscription at any time by following the cancellation instructions for the platform you signed up on. Your cancellation will take effect at the end of your current billing period and you can continue using your paid plan until then.
+An Owner or Primary Owner can cancel Team plan access by navigating to **[Organization settings \> Billing](https://claude.ai/admin-settings/billing)**. Canceling your Team plan subscription means that your organization won't be charged for the next billing cycle. Your team will continue to have access to Claude until the end of the current billing cycle.
 
-**Note:**
+After you cancel, the option to remove members from **[Organization settings \> Members](https://claude.ai/admin-settings/members)** will no longer be available. If you need members removed from your organization while your subscription is cancelled (for example, before resubscribing at a lower seat count), **[reach out to our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
 
-- To avoid being charged for your next billing period, cancel your subscription at least 24 hours before your next billing date.
+If your team has claimed monthly API credits, new monthly credits stop when you cancel, and credits you already have stay usable until they expire at the end of each billing cycle. Monthly API credits included with Max, Ultra, and Team plans aren’t purchased, so they can’t be refunded.
 
-- Cancelling doesn't refund any usage credits you've purchased. Your balance stays on your account, but usage credits can only be used with an active paid plan. Learn more about **[usage credit expiration and refunds](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans#h_3499c80e6a)**.
+---
 
-- Monthly API credits included with Max, Ultra, and Team plans aren’t purchased, so they can’t be refunded. They expire at the end of each billing cycle. If you cancel or get a refund for your plan, new monthly credits stop, and credits you already have stay usable until they expire.
+## Get started with the Team plan | Claude Help Center
 
-- If you have unused limit resets, use them before your plan ends. We can't guarantee they'll be available if you resubscribe. Learn more about **[limit resets](https://support.claude.com/en/articles/17007452)**.
+Source: https://support.claude.com/en/articles/9267247-how-do-i-get-started-with-the-team-plan
+Path: 17-Billing-Plans/how-do-i-get-started-with-the-team-plan.md
 
-- If you use Personal Finance, you can’t open it after your paid plan ends, and your banks stay linked until you unlink them. If you don’t plan to come back, unlink your banks before your plan ends. Learn more in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
+# Get started with the Team plan
 
-## Cancel your Pro, Max, or Ultra subscription on Claude and Claude Desktop
 
-If you signed up for a paid plan on the web version of Claude (**[claude.ai](https://claude.ai)**) or Claude Desktop (Mac, Windows, or Linux), start by logging into your account on a web browser or opening the desktop app. Click on your initials or name in the lower left corner and select “Settings” from the menu. Navigate to **[Settings \> Billing](https://claude.ai/settings/billing)** and click the “Cancel” button.
+## Requirements to sign up for a Team plan
 
-## Cancel your Pro, Max, or Ultra subscription on Claude for iOS
+- The account creator must use a business email address. Public domains like @gmail.com, @yahoo.com, and @hotmail.com aren't allowed—but you can **[add them as permitted domains](../21-Account-Support/account-management-faqs.md#h_b54c41c86c)** for other members of your organization.
 
-If you subscribed to a Pro, Max, or Ultra plan via Claude for iOS, your subscription and payment will be handled directly on your iOS device.
+- All team members must have an email address with one of your organization's allowed email domains to be invited to the account.
 
-To cancel your subscription on Claude for iOS, open the side menu, tap the gear or your initials at the bottom, and then tap “Billing.” Select “Manage subscription” and follow the prompts for cancellation. If you’ve already removed the app from your device, you can also follow the instructions located in this App Store resource to unsubscribe: **[If you want to cancel a subscription from Apple](https://support.apple.com/en-us/118428)**.
+- During sign-up, you can choose between monthly or annual billing options.
 
-You may cancel your Pro, Max, or Ultra subscription at any time from the platform you signed up on. To avoid being charged for your next billing period, cancel your subscription at least 24 hours before your next billing date.
+  - Refer to this article for more information: **[How is my Team plan bill calculated?](how-is-my-team-plan-bill-calculated.md)**
 
-## Cancel your Pro, Max, or Ultra subscription on Claude for Android
+- Team plans require a minimum of two members and are not intended for individual use.
 
-If you subscribed to a Pro, Max, or Ultra plan via Claude for Android, your subscription and payment will be handled directly on your Android device.
+## Create a new Team organization
 
-To cancel your subscription on Claude for Android, open the side menu, tap the gear (or your initials or photo) at the bottom, and then tap “Billing.” Tap “Manage subscriptions” and follow the prompts in Google Play to cancel. If you’ve already removed the app from your device, you can also follow the instructions located in this Play Store resource to unsubscribe: **[Cancel, pause, or change a subscription on Google Play](https://support.google.com/googleplay/answer/7018481?hl=en&co=GENIE.Platform%3DAndroid)**.
+To get started with the Team plan, navigate to **[claude.ai/login](https://claude.ai/login)** and enter your work email address. Follow the onboarding prompts and select the Team plan.
 
-You may cancel your Pro, Max, or Ultra subscription at any time from the platform you signed up on. To avoid being charged for your next billing period, cancel your subscription at least 24 hours before your next billing date.
+**Note:** If you already use Claude with a personal email address, your Team is a separate account under your work email address. Your existing chats and projects stay under your personal email address. Log in with that address to see them. Learn more in **[Move your personal Claude account to a Team or Enterprise organization](../21-Account-Support/can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md#h_909699092e)**.
+
+## Upgrade from an individual plan to the Team plan
+
+If you already have a Free, Pro, Max, or Ultra account on your work email and want to upgrade to Team, sign in to your account and visit **[claude.ai/upgrade](https://claude.ai/upgrade)**. Follow the steps to create your Team.
+
+If you see the **Keep your personal account separate** checkbox, then upgrading to Team upgrades your existing organization in place by default. Your organization ID stays the same and your content stays.
+
+**Note:** Once content has been moved into an organization, it can't be moved back to a personal account.
+
+If you don’t see the **Keep your personal account separate** checkbox, then this upgrade process will create a separate Team plan with a new organization ID instead. This applies to subscriptions purchased via the Apple App Store, paused plans, and plans using unsupported currencies.
+
+What else happens during an in-place upgrade:
+
+- If you bought it directly from us, your individual Pro, Max, or Ultra subscription is cancelled automatically and you receive a prorated refund for the unused portion of your billing period. The refund is issued about 24 hours after your Team payment goes through, and depending on your bank, it can take several more business days to appear on your statement. For Google Play, see "Google Play Store subscribers" below.
+
+- Any credits you bought directly from us are refunded.
+
+- Public projects in your account become private once the upgrade is complete. Project owners can give others in their organization access to the project from its **Share** menu. For details, see **[Manage project visibility and sharing](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing)**.
+
+- If you upgrade in place from Pro, Max, or Ultra, artifacts you shared with "Anyone with the link" stay public. External sharing starts on for your Team, so these links keep working and members can also choose "Anyone with the link." An Owner or Primary Owner can turn off External sharing in **Organization settings \> Artifacts**, which stops these links from working until it's turned back on, except for artifacts you allow individually. If you upgrade from Free, External sharing starts off. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
+
+- Legacy artifacts (made in a chat) that you published also stay public, whichever plan you upgrade from, and turning off External sharing doesn't change that. A copy you made with "Make a copy to publish?" is different: it follows External sharing, like the artifacts in the item above. Only the person who published one can unpublish it, from the chat where it was made. Unpublishing can't be undone. Learn more in **[Share artifacts](../15-Claude-AI-Features/share-artifacts-claude-help-center.md)**.
+
+- If you’ve claimed monthly API credits on your Max or Ultra plan, your Max or Ultra link ends. A Team Owner or Primary Owner can claim the team’s credits once the Team plan has been active for seven days.
+
+**Note:** If you'd rather keep your personal Claude account active alongside your new Team plan, check this box in the team-creation flow before completing your upgrade: **Keep your personal account separate**. We’ll set up a new workspace for this team and your existing chats and projects stay in your personal account. If you check this, your individual subscription stays active and your personal data stays in your individual account instead of moving into the Team org.
+
+### Apple App Store subscribers
+
+Because Apple doesn't allow third-party cancellation of App Store subscriptions, in-place upgrades work differently if you signed up for Pro, Max, or Ultra through the Apple App Store. By default, you will upgrade to a new, separate Team organization. If you'd prefer to upgrade in place, you’ll need to **[cancel your iOS subscription](https://support.claude.com/en/articles/8325617-cancel-your-pro-or-max-subscription#h_54384c9962)** first and wait for the billing period to end.
+
+### Google Play Store subscribers
+
+Subscriptions purchased through the Google Play Store are eligible for in-place upgrade. We ask Google Play to cancel your subscription and refund your unused time. Refunds usually take 1 to 2 weeks. Check Google Play, and cancel there if your plan is still active.
+
+### If you decline the in-place upgrade
+
+If you choose to keep your personal account, your Team plan creates a separate Claude organization. You can switch between your personal account and the Team org by clicking your initials or name in the lower left corner and selecting the account you want to access. Data isn't shared between separate accounts.
+
+To use only your Team plan after upgrading separately, switch to your Team and go to **[Settings \> Account \> Close your personal account](https://claude.ai/settings/account)**. Choose "Bring what you can" (what can move goes into your Team) or "Start fresh" (nothing moves). Either way, your personal account closes and will be deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
+
+If you bought your personal subscription directly from us, it's canceled for you. If you bought it through Google Play, we ask Google Play to cancel it. Check Google Play, and cancel there if your plan is still active. If you subscribed through the Apple App Store, **[the steps differ](../21-Account-Support/can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md#h_02f3b1af17)**. See **[Move your personal Claude account to a Team or Enterprise organization](../21-Account-Support/can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md)**.
+
+## Claim your team’s API credits
+
+Claude Max, Ultra, and Team plans include monthly credits for the Claude API. One owner links a Claude Console organization and claims the pooled credit, up to \$500 a month. New subscribers can claim once they’ve been on an eligible plan for seven days.
+
+To claim, you need to be a Primary Owner or Owner on your Team plan and have the Owner, Admin, or Billing role in the Console organization.
+
+1.  Go to **[Organization settings \> Billing](https://claude.ai/admin-settings/billing)**.
+
+2.  In the **API credits** section, select "Link organization."
+
+3.  Choose the Console organization you want to receive the credits, or create a new one.
+
+4.  Review the **[Supplemental Credit Terms](https://www.anthropic.com/legal/credit-terms)**, then select "Link organization."
+
+Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 ---
 
 ## How do I sign up for the Max plan? | Claude Help Center
 
-Source: https://support.claude.com/en/articles/11049752
-Path: 17-Billing-Plans/how-do-i-sign-up-for-the-max-plan-claude-help-center.md
+Source: https://support.claude.com/en/articles/11049752-how-do-i-sign-up-for-the-max-plan
+Path: 17-Billing-Plans/how-do-i-sign-up-for-the-max-plan.md
 
 # How do I sign up for the Max plan?
 
@@ -2783,7 +2389,7 @@ If you're moving from an annual Pro plan to a Max plan and the remaining balance
 
 ## How does subscription renewal work for Max plans?
 
-After subscribing for a Max plan, your subscription will be set to automatically renew at the end of each billing period by default. This ensures uninterrupted access to Max features. However, you have the flexibility to **[cancel your paid plan](https://support.claude.com/en/articles/8325617)** at any time if you choose not to continue.
+After subscribing for a Max plan, your subscription will be set to automatically renew at the end of each billing period by default. This ensures uninterrupted access to Max features. However, you have the flexibility to **[cancel your paid plan](cancel-your-pro-max-or-ultra-subscription-claude-help-center.md)** at any time if you choose not to continue.
 
 ---
 
@@ -2794,14 +2400,12 @@ Path: 17-Billing-Plans/how-is-my-team-plan-bill-calculated.md
 
 # How is my Team plan bill calculated?
 
-Updated today
-
 
 Prices shown are for US customers and exclude applicable taxes. Pricing, currency, and tax handling vary by region. Visit **[claude.ai/upgrade](https://claude.ai/upgrade)** to see current pricing for your location.
 
 For current pricing by seat type and billing interval, see **[What is the Team plan?](what-is-the-team-plan.md)**
 
-For information on seat types and what's included, see **[Purchasing and managing seats on Team plans](purchasing-and-managing-seats.md)**.
+For information on seat types and what's included, see **[Purchasing and managing seats on Team plans](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats)**.
 
 ------------------------------------------------------------------------
 
@@ -2823,7 +2427,7 @@ If usage credits are enabled, your bill may include charges for usage beyond sea
 
 Claude Max, Ultra, and Team plans include monthly credits for the Claude API. On Team plans, credits for all seats are pooled into one monthly balance, capped at \$500. Usage is never charged to your Claude plan.
 
-The pool follows your seat count. It’s calculated from the seats on your plan each time credits are deposited. For example, a team with three Standard seats and two Premium seats receives \$260 a month. Adding another Premium seat would increase the next cycle’s credits to \$360. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+The pool follows your seat count. It’s calculated from the seats on your plan each time credits are deposited. For example, a team with three Standard seats and two Premium seats receives \$260 a month. Adding another Premium seat would increase the next cycle’s credits to \$360. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 ------------------------------------------------------------------------
 
@@ -2929,7 +2533,33 @@ Save on your Pro plan subscription by switching from monthly to annual billing. 
 
 - Your next billing date will be set to one year from the date you switch.
 
-- You can cancel your subscription at any time from your billing settings. See [How do I cancel my paid Claude subscription?](how-do-i-cancel-my-paid-claude-subscription.md) for more information.
+- You can cancel your subscription at any time from your billing settings. See [How do I cancel my paid Claude subscription?](https://support.anthropic.com/en/articles/8325617-how-do-i-cancel-my-paid-claude-subscription) for more information.
+
+---
+
+## Change your Team plan from monthly to annual billing | Claude Help Center
+
+Source: https://support.claude.com/en/articles/12083917-how-to-change-your-team-plan-from-monthly-to-annual-billing
+Path: 17-Billing-Plans/how-to-change-your-team-plan-from-monthly-to-annual-billing.md
+
+# Change your Team plan from monthly to annual billing
+
+August 6, 2026
+
+
+Owners and Primary Owners of Team plans with monthly subscriptions can switch from the monthly plan to an annual plan by following these steps:
+
+1.  Navigate to **[Organization settings \> Billing](https://claude.ai/admin-settings/billing)** or **[claude.ai/upgrade](https://claude.ai/upgrade)**.
+
+2.  You’ll see a banner confirming your current monthly plan in your Billing settings; click the “Switch to Annual” button.
+
+3.  Or from /upgrade, click the “Switch to Annual plan” button:
+
+4.  The confirmation screen will display the total cost for your upgrade from monthly to annual billing:
+
+5.  Click “Confirm subscription.”
+
+6.  Your new annual Team plan will start immediately and you will be credited for any unused time on your previous monthly plan.
 
 ---
 
@@ -3061,25 +2691,61 @@ But we believe safety is a shared responsibility. Our features are not failsafe,
 
 - For sensitive information and decision making, have a qualified professional review content prior to dissemination to consumers.
 
-We encourage you to send us feedback or specific proposals to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#582d2b3d2a2b393e3d2c211839362c302a3728313b763b3735). For existing commercial partners, we’d recommend [joining our Discord server](https://discord.com/invite/6PPFFzqPDZ) and exchanging ideas with fellow developers as well.
+We encourage you to send us feedback or specific proposals to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#afdadccadddccec9cadbd6efcec1dbc7ddc0dfc6cc81ccc0c2). For existing commercial partners, we’d recommend [joining our Discord server](https://discord.com/invite/6PPFFzqPDZ) and exchanging ideas with fellow developers as well.
 
 ---
 
-## Add or update your paid Claude account’s tax or VAT ID | Claude Help Center
+## Add or update your Claude Console organization's tax or VAT ID | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9889408-i-need-to-add-or-update-my-paid-claude-account-s-tax-or-vat-id
-Path: 17-Billing-Plans/i-need-to-add-or-update-my-paid-claude-account-s-tax-or-vat-id.md
+Source: https://support.claude.com/en/articles/9889428-i-need-to-add-or-update-my-claude-console-organization-s-tax-or-vat-id
+Path: 17-Billing-Plans/i-need-to-add-or-update-my-claude-console-organization-s-tax-or-vat-id.md
 
-# Add or update your paid Claude account’s tax or VAT ID
+# Add or update your Claude Console organization's tax or VAT ID
 
-October 30, 2026
+October 19, 2026
+
+
+## Add your tax or VAT ID during sign-up
+
+When create a Claude Console organization, you may have the option to enter your tax or VAT ID depending on your location:
+
+1.  During the signup process, enter your address information.
+
+2.  If your address is eligible for tax purposes, an optional field for your tax or VAT ID will appear.
+
+3.  Enter your tax or VAT ID in the provided field.
+
+4.  If the ID is entered correctly, you'll be able to proceed with your signup.
+
+## Update your tax or VAT ID after sign-up
+
+If you need to add or update your tax or VAT ID after you've already created a Claude Console organization, follow these steps:
+
+1.  Log in to your API Console account.
+
+2.  Go to the **Organization** page (platform.claude.com/settings/organization).
+
+3.  Enter or modify your tax or VAT ID as needed.
+
+4.  Click "Save changes" when you're finished.
+
+**Note:** Your billing address determines your tax jurisdiction. For details on how to view or update your billing address, see **[Understanding your billing address and tax calculation](understanding-your-billing-address-and-tax-calculation.md)**.
+
+---
+
+## Add or update your Team plan's tax or VAT ID | Claude Help Center
+
+Source: https://support.claude.com/en/articles/9927624-i-need-to-add-or-update-my-team-plan-s-tax-or-vat-id
+Path: 17-Billing-Plans/i-need-to-add-or-update-my-team-plan-s-tax-or-vat-id.md
+
+# Add or update your Team plan's tax or VAT ID
 
 
 ## Add your tax or VAT ID during signup
 
-When you sign up for a Pro, Max, or Ultra subscription, you may have the option to enter your Tax or VAT ID depending on your location:
+When you sign up for a Team plan, you may have the option to enter your Tax or VAT ID depending on your location:
 
-1.  During the sign-up process, enter your address information.
+1.  During the signup process, enter your address information.
 
 2.  If your address is eligible for tax purposes, an optional field for your Tax or VAT ID will appear.
 
@@ -3087,29 +2753,25 @@ When you sign up for a Pro, Max, or Ultra subscription, you may have the option 
 
 4.  If the ID is entered correctly, you'll be able to proceed with your signup.
 
-**Important:** If you're signing up for an individual paid account as a business, and want to use a name other than the one tied to your payment method, check the "Use a different name on invoices" box when adding or updating your payment method in **[Settings \> Billing](https://claude.ai/settings/billing)**. Then, enter your company name in the "Bill to" field to ensure it is reflected correctly on your invoice.
+**Important**: If you're signing up as a business and want to use a name other than the one tied to your payment method, an organization Owner should check the "Use a different name on invoices" box when adding or updating your payment method in **[Organization settings \> Billing](https://claude.ai/admin-settings/billing)**. Then, enter your company name in the "Bill to" field to ensure it is reflected correctly on your invoice.
 
 ## Update your tax or VAT ID after signup
 
-**Note:** Updates to your billing details will only apply to future billing cycles. Previously completed invoices cannot be updated retroactively.
+**Note**: Updates to your billing details will only apply to future billing cycles. Previously completed invoices cannot be updated retroactively.
 
 If you need to add or update your Tax or VAT ID after you've already signed up, follow these steps:
 
-1.  Log in to your Claude account.
+1.  Navigate to your **[Billing Settings](https://claude.ai/settings/billing)**.
 
-2.  Click on your initials or name in the lower left corner and select “Settings” from the menu.
+2.  Click on the "Update" button next to your payment method.
 
-3.  Navigate to **[Settings \> Billing](https://claude.ai/settings/billing)**.
+3.  In the payment update form, you should see a field to enter or update your Tax or VAT ID.
 
-4.  Click the "Update" button next to your payment method.
+4.  Enter or modify your Tax or VAT ID as needed.
 
-5.  In the payment update form, you should see a field to enter or update your Tax or VAT ID.
+5.  Save your changes.
 
-6.  Enter or modify your Tax or VAT ID as needed.
-
-7.  Save your changes.
-
-**Note:** Your billing address determines your tax jurisdiction. See **[Understanding your billing address and tax calculation](https://support.claude.com/en/articles/12997130-understanding-your-billing-address-and-tax-calculation)** for details on how to view or update your billing address.
+**Note:** Your billing address determines your tax jurisdiction. See **[Understanding your billing address and tax calculation](understanding-your-billing-address-and-tax-calculation.md)** for details on how to view or update your billing address.
 
 ---
 
@@ -3119,8 +2781,6 @@ Source: https://support.claude.com/en/articles/13930452-manage-custom-roles-on-e
 Path: 17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md
 
 # Manage custom roles on Enterprise plans
-
-Updated today
 
 
 Custom roles are available for Enterprise plan organizations. Owners, Primary Owners, and custom roles with the **Identity & Access** permission set to "Can manage" can go to **[Organization settings \> Roles](https://claude.ai/admin-settings/roles)** to manage custom roles.
@@ -3373,7 +3033,7 @@ A connector or tool passes through several layers before a member can use it, ev
 
 2.  **Across the member’s roles.** If a member’s groups give them more than one role, the most permissive grant for each tool applies. Connector permissions are additive across roles, the same as capabilities.
 
-3.  **Organization-wide tool policy.** The per-tool policy you set under **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)** per connector is the ceiling. For each tool, Claude compares the member’s role grant to this policy and applies the stricter of the two. Role grants narrow access within the policy; they can’t widen past it. Learn more about setting tool access in **[Use connectors to extend Claude’s capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)**.
+3.  **Organization-wide tool policy.** The per-tool policy you set under **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)** per connector is the ceiling. For each tool, Claude compares the member’s role grant to this policy and applies the stricter of the two. Role grants narrow access within the policy; they can’t widen past it. Learn more about setting tool access in **[Use connectors to extend Claude’s capabilities](../14-Connectors/use-connectors-to-extend-claude-s-capabilities.md)**.
 
 4.  **The member’s own setting.** The result of the steps above is the member’s effective ceiling. It limits the options in their personal per-tool approval menu (“Always allow,” “Needs approval,” or “Blocked,” plus “Always ask” if that option is available). A ceiling of “Always ask” removes “Always allow” and that option. A ceiling of “Blocked” grays the tool out.
 
@@ -3429,8 +3089,6 @@ Source: https://support.claude.com/en/articles/18944548-manage-explore-on-team-a
 Path: 17-Billing-Plans/manage-explore-on-team-and-enterprise-plans.md
 
 # Manage Explore on Team and Enterprise plans
-
-Updated today
 
 
 Explore has two sections: **Your org**, for artifacts shared in your organization, and **Everyone**, an optional public collection that Anthropic picked. You choose which sections users see. This article explains how owners and admins can set up and manage Explore (beta) on Team and Enterprise plans.
@@ -3693,7 +3351,7 @@ Some Explore features are limited or unavailable for organizations with these co
 
 ### Does Explore share our artifacts outside our organization?
 
-No. External sharing and email invitations have their own settings. Learn more under **[Manage sharing outside your organization](https://support.claude.com/en/articles/16994751#h_fd0c095985)**.
+No. External sharing and email invitations have their own settings. Learn more under **[Manage sharing outside your organization](artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md#h_fd0c095985)**.
 
 ### Does our retention period still apply?
 
@@ -3734,8 +3392,6 @@ Path: 17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.
 
 # Manage groups and group spend limits on Enterprise plans
 
-Updated today
-
 
 Groups and group spend limits are available for Enterprise plan organizations. Owners, Primary Owners, and custom roles with the **Identity & Access** permission set to "Can manage" can go to **[Organization settings \> Groups](https://claude.ai/admin-settings/groups)** to manage groups. Owners, Primary Owners, and custom roles with the **Billing** permission set to "Can manage" can go to **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)** to manage group spend limits.
 
@@ -3747,7 +3403,7 @@ Groups let you organize members into logical collections—by team, department, 
 
 - **Control member access through group memberships and custom roles**, so their capabilities and permissions are determined entirely by the groups they belong to. For additional details, see **[Manage custom roles on Enterprise plans](manage-custom-roles-on-enterprise-plans.md)**.
 
-- **Let members share resources with a group**, so a project, skill, or plugin shared with the group is available to everyone in it, and access follows membership as it changes. For details, see **[Manage project visibility and sharing](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing)** and **[Provision and manage skills for your organization](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization)**.
+- **Let members share resources with a group**, so a project, skill, or plugin shared with the group is available to everyone in it, and access follows membership as it changes. For details, see **[Manage project visibility and sharing](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing)** and **[Provision and manage skills for your organization](../15-Claude-AI-Features/provision-and-manage-skills-for-your-organization.md)**.
 
 Groups can be created manually or synced automatically from your identity provider via SCIM. Each organization can have up to 1000 groups. There's no limit on how many groups a member can belong to, though belonging to more than 250 can slow performance.
 
@@ -3857,7 +3513,7 @@ Owners, Primary Owners, and custom roles with the **User Management** permission
 
 **Important:** If your provisioning mode is SCIM directory sync and group mappings are enabled, each member’s role is set by your IdP group-to-role mapping and managed by the sync, not by the **Members** page. A role that was set to “Custom” before you enabled group mappings (or set another way) is recalculated on the next full sync and reverts to the mapped role. It works until that sync runs, and the reversion isn’t recorded in the audit log, so it can look like custom role permissions stopped applying for no reason.
 
-To keep a member on “Custom,” add them to an IdP group that’s mapped to the “Custom” role in **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**, then run a sync. See **[Set up JIT or SCIM provisioning](../13-Enterprise-Admin/set-up-jit-or-scim-provisioning.md)** and **[How SCIM sync works for Enterprise organizations](../13-Enterprise-Admin/how-scim-sync-works-for-enterprise-organizations.md)**.
+To keep a member on “Custom,” add them to an IdP group that’s mapped to the “Custom” role in **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**, then run a sync. See **[Set up JIT or SCIM provisioning](../13-Enterprise-Admin/set-up-jit-or-scim-provisioning.md)** and **[How SCIM sync works for Enterprise organizations](https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations)**.
 
 ### Recommended setup
 
@@ -4048,14 +3704,344 @@ Requests from users appear under **Review requests**. Users never see the group'
 
 ---
 
+## Manage usage credits for paid Claude plans | Claude Help Center
+
+Source: https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans
+Path: 17-Billing-Plans/manage-usage-credits-for-paid-claude-plans.md
+
+# Manage usage credits for paid Claude plans
+
+November 10, 2026
+
+
+This article explains how usage credits work on your paid Claude plan (Pro, Max, or Ultra), allowing you to continue working with Claude after reaching your plan's usage limits by switching to pay-as-you-go pricing.
+
+## What are usage credits?
+
+Usage credits allow individuals subscribed to paid Claude plans (Pro, Max, and Ultra) to continue using Claude after reaching their included usage limits. Most paid plans have a session limit that resets every five hours and a weekly limit. The Ultra plan has a weekly limit, and verified Ultra accounts don't have a five-hour limit (**[learn more](what-is-the-ultra-plan.md#h_ff4fcea367)**). Max and Ultra plans also have a separate weekly limit for Fable. Instead of being blocked when you reach one of your plan's limits, you can switch to consumption-based pricing at standard API rates and continue your work without interruption.
+
+Usage credits are separate from the monthly API credits included with Max and Ultra plans. Monthly API credits don’t apply to usage credits in Claude, Claude Code, or Claude Cowork. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
+
+**Note:** You can buy usage credits and set a spend limit in the Claude mobile apps where in-app purchases are available. Auto-reload is only available on the web.
+
+------------------------------------------------------------------------
+
+## How usage credits work
+
+When you fully use your plan’s included usage limits (any five-hour session limit, your weekly limit, or your Fable weekly limit on Max and Ultra plans) with usage credits enabled:
+
+- Your requests switch to pay-as-you-go pricing on usage credits and keep working.
+
+- You may briefly still see the notification that you’re approaching your usage limit. Once your next request goes through on usage credits, it changes to “Now using credits.” You haven’t been cut off; your work continues.
+
+- Your subsequent usage will be billed at standard API pricing rates.
+
+- Your usage continues until you reach your monthly spend limit, or your balance runs out with auto-reload off.
+
+- Any session limit resets every five hours and your weekly limits reset once a week, as usual.
+
+**Note:** Usage credits are charged separately from your paid Claude subscription and appear as additional charges on your bill.
+
+------------------------------------------------------------------------
+
+## Enable usage credits
+
+To enable usage credits on your paid Claude plan:
+
+1.  Navigate to [**Settings \> Usage**](https://claude.ai/settings/usage) in your Claude account.
+
+2.  Locate the **Usage credits** section and click the toggle to enable them.
+
+3.  Set up your payment method if not already configured.
+
+4.  Configure your spending preferences.
+
+5.  Click “Adjust limit” to control costs with a monthly spend limit. You can also select “Set to unlimited” if you prefer no spending restrictions.
+
+6.  You’ll then need to purchase credits to cover usage beyond your plan's limits. Click "Buy usage credits," choose the amount you want to purchase, then click "Continue." The expiration date for your purchase is shown before you confirm.
+
+7.  You can also enable auto-reload to automatically make a purchase when your balance falls below a threshold you set.
+
+------------------------------------------------------------------------
+
+## Set spend limits
+
+Control your usage credit spending with:
+
+- **Monthly spending cap:** Set a maximum amount you're willing to spend on usage credits each month.
+
+- **Auto-reload settings:** Automatically purchase additional credits when your balance drops below a threshold.
+
+- **Usage alerts:** Receive notifications when approaching your usage credit limits.
+
+------------------------------------------------------------------------
+
+## Usage credit pricing
+
+Usage credits are billed at standard API rates; see our **[pricing page](pricing.md#api)** for details.
+
+Price and plans are subject to change at Anthropic's discretion.
+
+------------------------------------------------------------------------
+
+## Expiration and refunds
+
+**Expiration.** Generally, usage credits purchased on or after December 7, 2026 expire 12 months after the purchase date. This applies to one-time purchases, usage bundles, and auto-reload purchases. Any unused credits are removed from your balance when they expire. Credits purchased before December 7, 2026 don't expire.
+
+Expiration dates may vary in certain countries. For more information, see the **[Consumer Credit Terms](https://www.anthropic.com/legal/consumer-credit-terms)**.
+
+Your expiration dates are shown on the **Usage** page in Settings, and we'll email you before your purchased credits expire.
+
+**Refunds.** Usage credit purchases are non-refundable, including if you cancel your subscription or delete your account. Credits you bought directly from us are refunded when you upgrade to Team in place, move your personal account to an organization, close it using the **Start fresh** option, or when it closes at a domain claim deadline. Credits you've already used are never refunded. Exceptions apply where local law requires them, or in cases of fraud. Learn more about **[requesting a refund for a paid Claude plan](request-a-refund-for-a-paid-claude-plan-claude-help-center.md)**.
+
+## Manage your usage credits
+
+### Monitor usage and costs
+
+Track your usage credits through:
+
+- **Usage dashboard:** View real-time consumption in **[Settings \> Usage](https://claude.ai/settings/usage)**.
+
+- **Current spending:** Monitor your month-to-date usage credit costs.
+
+- **Usage history:** Review past consumption patterns to optimize future usage.
+
+## Tips for cost-effective usage
+
+To manage usage credit costs while maintaining productivity:
+
+- **Choose efficient models:** Use our most efficient Haiku model, or the most recent Sonnet model for most tasks. These provide excellent performance at lower token costs than Opus models.
+
+- **Use your plan’s included usage first:** If your plan has a session limit, plan intensive work sessions around your five-hour usage windows.
+
+- **Start new conversations:** Begin fresh chats for new topics to minimize the size of your context window.
+
+- **Use projects effectively:** Store frequently referenced documents in project knowledge instead of re-uploading.
+
+- **Set appropriate limits:** Start with conservative spending caps and adjust based on your needs.
+
+------------------------------------------------------------------------
+
+## How usage credits work with other features
+
+### Claude Code
+
+Usage credits apply to both Claude conversations and Claude Code terminal usage. Your combined usage across both interfaces counts toward your limits.
+
+### Research mode
+
+When using Research mode, usage credits apply once you exceed your plan's included limits. Research sessions may consume tokens more quickly due to multiple searches and comprehensive analysis.
+
+### Projects and files
+
+Documents stored in project files count toward your context when used in conversations. Usage credits apply to all tokens processed, including project content.
+
+------------------------------------------------------------------------
+
+## Frequently asked questions
+
+### Can I disable usage credits after enabling them?
+
+Yes, you can disable usage credits at any time through **[Settings \> Usage](https://claude.ai/settings/usage)**. Once disabled, you'll only have access to your plan's included usage.
+
+### How quickly do my regular usage limits reset?
+
+Most paid plans include two usage limits: a session limit that resets every five hours, and a weekly limit that resets once a week. Verified Ultra accounts don't have a five-hour limit (**[learn more](what-is-the-ultra-plan.md#h_ff4fcea367)**). Max and Ultra plans also have a separate weekly limit for Fable that resets once a week. Usage credits don’t affect the reset timing of any of these limits.
+
+### Can I keep using Claude after I reach my weekly limit?
+
+Yes. With usage credits enabled, once one of your included limits is fully used (any five-hour session limit or one of your weekly limits), your requests switch to pay-as-you-go pricing on usage credits and keep working. Your usage continues until you reach your monthly spend limit or your usage credit balance runs out with auto-reload off.
+
+### I subscribed to a paid Claude plan on the App or Play store; how can I access usage credits?
+
+If you purchased your paid plan through one of the Claude mobile apps, you can buy usage credits and set a spend limit in the app where in-app purchases are available. Auto-reload is only available on the web.
+
+### Can I track usage credits separately from my included usage?
+
+Yes, the usage dashboard clearly distinguishes between your included plan usage limits and any usage credit consumption.
+
+### Will I get a warning before switching to usage credits?
+
+Yes. You’ll see a notification when you’re approaching your session limit or one of your weekly limits. That notification may still be showing at the moment your usage switches to usage credits, so it can look like you’ve been cut off. If usage credits are enabled and you have funds available, your next request goes through on usage credits and the notification changes to “Now using credits.”
+
+### Do usage credits expire?
+
+Yes. Generally, usage credits purchased on or after December 7, 2026 expire 12 months after purchase. Credits purchased before that date don't expire. **[Expiration dates differ](https://www.anthropic.com/legal/consumer-credit-terms)** in certain jurisdictions. You can view expiration dates on the Usage page in Settings, and we'll email you before your purchased credits expire. Learn more in **[Expiration and refunds](#h_3499c80e6a)** above.
+
+### What happens to my usage credits if I cancel my subscription?
+
+Your credits aren't refunded when you cancel. Your balance stays on your account, but usage credits can only be used with an active paid plan.
+
+### What happens to my usage credits if I delete my account?
+
+Any remaining usage credits are forfeited when you delete your account, and they aren't refunded. Credits you bought directly from us are refunded when you upgrade to Team in place, move your personal account to an organization, close it with the **Start fresh** option, or when it closes at a domain claim deadline. Use your balance before deleting your account.
+
+### Can I get a refund for usage credits?
+
+Usage credit purchases are non-refundable except where local law requires it, or in cases of fraud. See **[Expiration and refunds](#h_3499c80e6a)** above for details.
+
+---
+
+## Manage usage credits for Team and seat-based Enterprise plans | Claude Help Center
+
+Source: https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans
+Path: 17-Billing-Plans/manage-usage-credits-for-team-and-seat-based-enterprise-plans.md
+
+# Manage usage credits for Team and seat-based Enterprise plans
+
+
+This article explains how Team and seat-based Enterprise plan Owners and Primary Owners can purchase usage credits, allowing members to continue using Claude, Claude Cowork, and Claude Code after reaching usage limits for their assigned seat.
+
+## What are usage credits?
+
+Usage credits allow Team and seat-based Enterprise plan members on Standard and Premium seats to continue working with Claude, Cowork, and Claude Code after reaching their included usage limits. Instead of being blocked upon hitting limits, members can keep working without interruption.
+
+**Important:** Usage credits don't apply to current usage-based Enterprise plans. On those plans, there's no included usage allowance to run out of—all usage is billed at API rates from the first token. For details on how usage and spend limits work on usage-based plans, see **[How am I billed for my Enterprise plan?](how-am-i-billed-for-my-enterprise-plan.md)**
+
+------------------------------------------------------------------------
+
+## How usage credits work
+
+After an organization Owner or Primary Owner configures your account for usage credits, you'll start using them as soon as you reach your seat's usage limit. Your subsequent usage will be billed at standard API pricing rates as you continue working.
+
+**For Team plans:** Owners can pre-purchase usage credits that they can control using spend limits.
+
+**For seat-based Enterprise plans:** Usage credits are billed at the end of each month based on your actual usage during the billing period.
+
+------------------------------------------------------------------------
+
+## Enable usage credits
+
+### For Team owners
+
+1.  Log in to your Team organization as an Owner or Primary Owner.
+
+2.  Navigate to **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)**.
+
+3.  Toggle on "Turn on usage credits."
+
+4.  You'll be prompted to pay for usage credits.
+
+5.  Next, you'll see the option to enable auto-reload; choose "Reload when balance reaches" and enter the amount to reload.
+
+6.  Set a monthly spend limit to apply organization-wide.
+
+7.  Enable usage credits for the entire organization, or for specific users where available.
+
+**Note:** Spend limits for individual members aren't available to every Team organization. If usage credits are on and **Organization settings \> Usage** shows **Spend by org member** instead of **Spend limits by user**, they aren't available for yours. Owners and Primary Owners can still set an organization-wide spend limit.
+
+### For seat-based Enterprise owners
+
+1.  Log in to your seat-based Enterprise organization as an Owner or Primary Owner.
+
+2.  Navigate to **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)**.
+
+3.  Toggle on "Enable extra usage" (labeled "Turn on usage credits" on some plans).
+
+4.  You'll be prompted to set monthly spend limits for the organization as a whole, by seat tier, or for individual members.
+
+### How can members switch to usage credits once they're enabled?
+
+Once an organization owner has enabled usage credits:
+
+1.  Continue using Claude or Claude Code normally.
+
+2.  When you reach your usage limit and choose to continue working, your usage credit consumption will be tracked and billed according to your plan type.
+
+------------------------------------------------------------------------
+
+## Organization-wide spend limits
+
+Owners and Primary Owners of Team and seat-based Enterprise plans can set organization-wide spend limits to ensure predictable costs while providing flexibility for critical work.
+
+**Note:** If you're on an Enterprise plan, you can also set spend limits at the group level. See **[Manage groups and group spend limits on Enterprise plans](manage-groups-and-group-spend-limits-on-enterprise-plans.md)**.
+
+### Spend limits
+
+After navigating to **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)** and enabling this feature, Owners can set a monthly spend limit on the entire organization's usage credits. Setting a limit here controls total usage credit spend across your whole organization, regardless of individual or seat limits.
+
+The **Usage and spend limits** section will show the current limit (if any) or **Unlimited**. Clicking on "Adjust limit" opens a modal where you can either input an amount and click "Set spend limit," or click "Set to unlimited" to remove the organization-wide monthly spend limit.
+
+Changes to your organization’s overall spend limit go into effect immediately.
+
+### Seat spend limits for seat-based Enterprise plans
+
+Owners and Primary Owners on **seat-based Enterprise plans only** can set spend limits that apply to all users within a specific seat tier.
+
+Select the "By group" tab to see **Standard seats** and **Premium seats** groups. Click the "..." icon next to the current limit, then "Edit limit." This opens a modal where you can either select "Set dollar amount" and input an amount, or click "Unlimited" to remove the limit for that seat type. Click "Set limit" to save your changes.
+
+If the **When members have more than one limit** setting (previously **Member limit from groups**) under **Spending defaults** is "Lowest limit," a seat spend limit isn't counted for members of a group with an active pooled budget above \$0, unless that limit is \$0. Those members can spend past the seat limit, up to any other limit that applies to them, such as the pooled budget.
+
+------------------------------------------------------------------------
+
+## User-level spend limits
+
+Owners and Primary Owners can also set individual monthly spend limits, where available, for each member by finding **Spend limits by user** and clicking the "..." button next to the user, then "Edit limit."
+
+Enter the amount and click "Set limit." Alternatively, selecting "Unlimited" will remove that member's monthly spend limit. Any seat-level or group monthly limits no longer apply to them. Any organization-wide spend limit still applies, as do any pooled group budgets on Enterprise plans.
+
+This allows owners fine control over usage credits, so you can set limits for different members based on their roles or individual needs. Once a user reaches their defined spend limit, this will automatically pause their usage credits until the end of the month. They will need to wait for their usage limits to reset before using Claude again.
+
+Note that the **Spend limits by user** section has a **MTD Spend** column, so you can track members' usage patterns and optimize seat assignments.
+
+**Note:** Spend limits for individual members aren't available to every Team organization. If usage credits are on and **Organization settings \> Usage** shows **Spend by org member** instead of **Spend limits by user**, they aren't available for yours. Owners and Primary Owners can still set an organization-wide spend limit.
+
+------------------------------------------------------------------------
+
+## Usage credit pricing
+
+Usage credits are billed at standard API rates; see our **[pricing page](pricing.md#api)** for details.
+
+Price and plans are subject to change at Anthropic's discretion.
+
+------------------------------------------------------------------------
+
+## Request usage credits for seat-based Enterprise plans
+
+Members of seat-based Enterprise plans will see a "Request usage credits" link upon hitting their included usage limit.
+
+Click this to send a request to organization Admins to either switch you to a Premium seat (if you're currently assigned to a Standard seat) or enable usage credits for your user account. This will change to **Request sent to admin** after clicking it, indicating that you submitted a request for a seat tier increase or usage credits to an organization Admin.
+
+Owners, Primary Owners, and custom roles with the Billing permission set to "Can manage" can review these requests in **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)**. Clicking into "Review requests" will open a modal where each requester is listed, along with their current seat, and the time they asked for more usage. Click "Increase limit" next to each request you want to approve. Owners and Primary Owners will also receive emails about new requests.
+
+### Disable usage credit requests
+
+If you want to prevent users from submitting requests for usage credits, an organization owner can follow these steps:
+
+1.  Navigate to **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)**.
+
+2.  Scroll to the bottom of the page and find **Usage credit requests**.
+
+3.  Toggle it off.
+
+------------------------------------------------------------------------
+
+## Frequently asked questions
+
+### Do usage credits expire or get refunded?
+
+Usage credits purchased for Team and seat-based Enterprise plans expire 12 months after purchase, and purchases are non-refundable. See the **[Supplemental Credit Terms](https://www.anthropic.com/legal/credit-terms)** for details. If your organization moves from Team to Enterprise, any unused balance carries over. Learn more about **[migrating your organization from Team to Enterprise](https://support.claude.com/en/articles/13779868)**.
+
+### What happens when I reach my spend limit?
+
+If your account is configured for usage credits and you exceed your set spend limit, your usage credits are paused until the end of the month, or until your limits are adjusted. You can keep using what your seat includes. If you reach your seat's usage limits, you can use Claude, Cowork, and Claude Code again once they reset.
+
+### Why was I able to exceed my spend limit?
+
+It's possible to slightly exceed your defined spend limit. Our system checks if you're within your limit before you're allowed to make a single request or send a message. Once the request is processed, we calculate your token consumption, which means you may bypass your limit with that request. Once this happens, any subsequent requests will be blocked.
+
+### Can usage credits be disabled completely?
+
+Yes, Owners and Primary Owners can choose to disable usage credits for members, which means that members of the organization will be unable to continue working once they reach their usage limits and will need to wait for them to reset. Turning off usage credits doesn't stop services billed to your organization, such as Code Review and Claude Tag. To stop a service's charges, set its spend limit to \$0 in the Services section of **[Organization settings \> Usage](https://claude.ai/admin-settings/usage)**.
+
+---
+
 ## Manage user feedback settings on Team and Enterprise plans | Claude Help Center
 
-Source: https://support.claude.com/en/articles/10504844-manage-user-feedback-settings-on-team-and-enterprise-plans
-Path: 17-Billing-Plans/manage-user-feedback-settings-on-team-and-enterprise-plans.md
+Source: https://support.claude.com/en/articles/10504844
+Path: 17-Billing-Plans/manage-user-feedback-settings-on-team-and-enterprise-plans-claude-help-center.md
 
 # Manage user feedback settings on Team and Enterprise plans
-
-Updated today
 
 
 As a Primary Owner or Owner of a Team or Enterprise plan, you can manage the ability for members of your organization to submit feedback to Anthropic via thumbs up / thumbs down.
@@ -4085,7 +4071,7 @@ This guide covers how to add, remove, and manage the people on your Team or Ente
 
 **Permissions note:** Organization Admins can manage members in **[Organization settings \> Members](https://claude.ai/admin-settings/members)**, but only Owners and Primary Owners can access **[Organization settings \> Billing](https://claude.ai/admin-settings/billing)**. For more information, see our article about **[roles and permissions](../13-Enterprise-Admin/roles-and-permissions.md)**.
 
-For information on purchasing seats or adjusting your plan's seat allocation, see our guides for **[Team plans](purchasing-and-managing-seats.md)** and **[Enterprise plans](https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans)**.
+For information on purchasing seats or adjusting your plan's seat allocation, see our guides for **[Team plans](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats)** and **[Enterprise plans](https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans)**.
 
 ------------------------------------------------------------------------
 
@@ -4191,7 +4177,7 @@ When a member is removed:
 
 - If you re-add the member later using the same email address, their account history will be maintained.
 
-Removing a member frees up their seat for reassignment, but does not automatically reduce your plan's total seat count. See our guides for **[Team plans](purchasing-and-managing-seats.md)** and **[Enterprise plans](https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans)** for information on reducing seats.
+Removing a member frees up their seat for reassignment, but does not automatically reduce your plan's total seat count. See our guides for **[Team plans](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats)** and **[Enterprise plans](https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans)** for information on reducing seats.
 
 **Note:** If you're on a Team plan, the option to remove members from **[Organization settings \> Members](https://claude.ai/admin-settings/members)** will no longer be available after you cancel your plan. For more information, see **[Cancel your organization's Team plan subscription](https://support.claude.com/en/articles/9267323)**.
 
@@ -4241,7 +4227,13 @@ Before you use it:
 
 - Scheduled Claude Code routines keep running. It also doesn't unlink computers connected to Cowork.
 
-- The member can sign in again right after. To keep them out, also remove them from your organization or from your identity provider.
+- The member can sign in again right after. To keep them out, also do the following:
+
+  - **SCIM directory sync:** Remove them from your identity provider.
+
+  - **Just-in-time (JIT):** Remove them from both your organization and your identity provider.
+
+  - **Invite only:** Remove them from your organization. If you don't use SSO, also turn off any invite link they could use to rejoin, and if your organization is discoverable, set the approval mode to "Require admin approval."
 
 - You can't use it on yourself or on the Primary Owner, and only Owners can sign out other Owners.
 
@@ -4281,8 +4273,8 @@ Only Admins and above can see seat types, in the **Tier** column in **[Organizat
 
 ## Monthly API credits for Max, Ultra, and Team plans | Claude Help Center
 
-Source: https://support.claude.com/en/articles/17154008
-Path: 17-Billing-Plans/monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md
+Source: https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans
+Path: 17-Billing-Plans/monthly-api-credits-for-max-ultra-and-team-plans.md
 
 # Monthly API credits for Max, Ultra, and Team plans
 
@@ -4333,7 +4325,7 @@ To claim your credit:
 
 Your credits appear in that organization's balance, ready to use.
 
-**Important:** You can link only one Console organization, and each Console organization can receive credits from only one plan. You can't change the linked organization yourself, so choose the one you plan to build in. To change it later, **[contact support](../15-Claude-AI-Features/how-to-get-support.md)**.
+**Important:** You can link only one Console organization, and each Console organization can receive credits from only one plan. You can't change the linked organization yourself, so choose the one you plan to build in. To change it later, **[contact support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
 
 **Tip:** Sign in to the Claude Console with the same email you use on claude.ai. If you’re seeing errors during the linking flow, please try again in a few hours.
 
@@ -4407,7 +4399,7 @@ The credits are for building your own apps and agents on the Claude Platform. Th
 
 ### Why don't I see the offer yet?
 
-We’re rolling out API credits over a few days so we might not have gotten to you yet. The offer appears after you've been on an eligible plan for seven days. If you're past seven days and still don't see it, check that you're on a Max, Ultra, or Team plan and that you have one of the required roles. If you think you should be eligible but don’t see the API credits, **[contact support](../15-Claude-AI-Features/how-to-get-support.md)**.
+We’re rolling out API credits over a few days so we might not have gotten to you yet. The offer appears after you've been on an eligible plan for seven days. If you're past seven days and still don't see it, check that you're on a Max, Ultra, or Team plan and that you have one of the required roles. If you think you should be eligible but don’t see the API credits, **[contact support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
 
 ### Is this the same as the Agent SDK credits announced in June?
 
@@ -4657,7 +4649,7 @@ Linked usage is billed to the customer's prepaid balance or invoice. Some promot
 
 **What can't pay**
 
-- **[Monthly API credits that come with Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)**
+- **[Monthly API credits that come with Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans.md)**
 
 - Sign-up credits limited to specific products
 
@@ -4669,13 +4661,13 @@ If nothing on the customer's account can pay, its requests may be refused. After
 
 ## Paid plan billing FAQs | Claude Help Center
 
-Source: https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs
-Path: 17-Billing-Plans/paid-plan-billing-faqs.md
+Source: https://support.claude.com/en/articles/8325618
+Path: 17-Billing-Plans/paid-plan-billing-faqs-claude-help-center.md
 
 # Paid plan billing FAQs
 
 
-This article covers Pro, Max, and Ultra subscriptions purchased on the web. If you subscribed through Claude for iOS or Claude for Android, your payment is handled by the Apple App Store or Google Play, and you'll manage your payment method and receipts through your app store account. To cancel or manage an app store subscription, see **[Cancel your Pro, Max, and Ultra subscription](https://support.claude.com/en/articles/8325617)**.
+This article covers Pro, Max, and Ultra subscriptions purchased on the web. If you subscribed through Claude for iOS or Claude for Android, your payment is handled by the Apple App Store or Google Play, and you'll manage your payment method and receipts through your app store account. To cancel or manage an app store subscription, see **[Cancel your Pro, Max, and Ultra subscription](cancel-your-pro-max-or-ultra-subscription-claude-help-center.md)**.
 
 ## Where can I find the invoice or receipt for my Pro, Max, or Ultra plan payment?
 
@@ -4723,7 +4715,7 @@ You can also click "Add payment method" there to save another card, or open the 
 
 To remove a saved card, open the three-dot menu (More actions) next to it, then choose "Remove". Your default payment method can't be removed, so you need to make another card the default first. You also can't remove a card while your subscription or an unpaid invoice is still using it.
 
-A removed card isn't used for future renewals or auto-reload unless you add it back. Some cards you used in the past may not appear in the list but can remain stored with our payment processor. If you need one of those removed, or need to remove your only card, please contact **[our support team](../15-Claude-AI-Features/how-to-get-support.md)**.
+A removed card isn't used for future renewals or auto-reload unless you add it back. Some cards you used in the past may not appear in the list but can remain stored with our payment processor. If you need one of those removed, or need to remove your only card, please contact **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
 
 ## How can I use a different name on my invoices?
 
@@ -4752,7 +4744,7 @@ If you've paid for a Pro, Max, or Ultra plan but are not seeing this reflected i
 
 ## Where can I see my monthly API credits?
 
-In the Claude Console. All credits appear under **[Settings \> Billing](../04-API-Reference/Other/playground.md)** in your linked Console organization, with their amount and expiry date. Usage is never charged to your Claude plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+In the Claude Console. All credits appear under **[Settings \> Billing](../04-API-Reference/Other/playground.md)** in your linked Console organization, with their amount and expiry date. Usage is never charged to your Claude plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 ---
 
@@ -4768,7 +4760,7 @@ Some access is granted to your organization through a verification program and t
 
 This guide is for admins of organizations on Claude Enterprise plans.
 
-This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](../13-Enterprise-Admin/move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider-claude-help-center.md)**, which defines the terms wave, overlap period, and cutoff date.
+This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](https://support.claude.com/en/articles/18426225)**, which defines the terms wave, overlap period, and cutoff date.
 
 Custom roles and model access settings are set in your Claude Enterprise organization. In Claude Desktop on 3P, **[your own configuration decides which models the picker offers](https://claude.com/docs/third-party/claude-desktop/models)**, so plan to set these up again.
 
@@ -4813,7 +4805,7 @@ The frontier, on every desk
 
 Put Claude to work across your organization. Help everyone think deeper, do more, and build securely.
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)
+[Get Enterprise plan](https://claude.ai/create/enterprise)[Build on Claude Platform](https://www.claude.com/platform/api)
 
 ## Trusted by the world’s leading organizations
 
@@ -5178,7 +5170,7 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Troubleshoot errors and runtime issues
 - Identify code optimizations and performance improvements
 
-[Claude Code for Enterprise](../15-Claude-AI-Features/product-claude-code-enterprise.md)
+[Get Enterprise plan](https://claude.ai/create/enterprise)[Claude Code for Enterprise](../15-Claude-AI-Features/product-claude-code-enterprise.md)
 
 ### Marketing
 
@@ -5187,12 +5179,16 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Develop marketing campaign strategies
 - Create post campaign performance reports
 
+[Get Enterprise plan](https://claude.ai/create/enterprise)
+
 ### Sales
 
 - Analyze sales calls to craft tailored account plans
 - Develop objection handling strategies
 - Build compelling and tailored pitches
 - Interpret sales metrics and KPIs
+
+[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ### Product Management
 
@@ -5201,12 +5197,16 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Create product specifications and requirements documents
 - Interpret product usage metrics and KPIs
 
+[Get Enterprise plan](https://claude.ai/create/enterprise)
+
 ### Human Resources
 
 - Summarize candidate feedback into hiring recommendations
 - Create performance review templates and calibration summaries
 - Develop learning and development programs
 - Interpret headcount and workforce planning metrics
+
+[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ### Security
 
@@ -5215,6 +5215,8 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Correlate signals across logs and tools
 - Draft incident reports and post-mortems
 - Build detection rules and tune existing ones
+
+[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ## Get the Enterprise plan
 
@@ -5261,7 +5263,7 @@ Customer story
 
 Canva empowers employees across teams with Claude
 
-[Read story](../18-Industry-UseCases/canva.md)
+[Read story](../18-Industry-UseCases/customers-canva.md)
 
 Customer story
 
@@ -5540,6 +5542,7 @@ Everything in Free, plus:
 - Hand off and schedule tasks
 - Claude Data, plus Sheets and Whiteboards (beta)
 - Claude Code
+- Claude Duet^(§)
 - Claude Science
 - Projects
 - More Claude models
@@ -5582,6 +5585,8 @@ Everything in Max, plus:
 \*[Usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work) apply. How fast you reach a limit depends on the model you use, how long your chats are, and how large your files are.
 
 ^(‡)No 5-hour limit for [verified accounts](https://support.claude.com/en/articles/17728952).
+
+^(§)Claude Duet availability depends on your billing country.
 
 Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
@@ -5645,7 +5650,7 @@ Premium seat
 
 Per seat / month if billed annually. \$125 if billed monthly.
 
-- Claude Code and Claude Cowork
+- Claude Code and Claude Duet^(§)
 - Claude Design, Slides, and Docs
 - Claude Data, plus Motion, Sheets, and Whiteboards (beta)
 - Claude Science
@@ -5661,7 +5666,7 @@ Per seat / month if billed annually. \$125 if billed monthly.
 
 ### Enterprise
 
-For large businesses operating at scale
+For teams of 20+ with security or compliance needs
 
 [Get Enterprise plan](https://claude.ai/create/enterprise)[Chat about your plan](https://claude.ai/account-advisor)
 
@@ -5681,6 +5686,9 @@ All Team plan features, plus:
 - IP allowlisting
 - HIPAA-ready offering available
 - Claude Security (beta)
+- Claude Duet (private beta, on request)^(§)
+
+^(§)Claude Duet availability depends on your billing country.
 
 [Usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
@@ -6166,11 +6174,15 @@ The [Pro plan](what-is-the-pro-plan.md) gives you everything in a Free plan with
 
 #### What are the usage limits on each plan, and what happens when I hit them?
 
-Every plan has [usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work). Most accounts have a limit that resets on a rolling five-hour session window, and paid plans add weekly limits on top. Your activity across Claude on web, desktop, mobile, and Claude Code all draws from the same pool. How much you can do depends on the length and complexity of your conversations, the model you choose, and the features you use, so there's no fixed message count. Free covers everyday questions. Pro gives you at least 5x more usage per 5-hour session than Free. Max gives you 5x the usage of Pro every 5 hours and every week. Ultra gives you 10x the weekly usage of Pro, with no 5-hour limit for [verified accounts](https://support.claude.com/en/articles/17728952). On Team plans, Standard seats give more than Pro and Premium seats give 5x more than Standard. To manage capacity and make sure all users have fair access, we may limit your usage in other ways, such as weekly and monthly caps or model and feature usage, at our discretion. When you reach a limit, you can wait for it to reset, move to a higher plan, or, on paid plans, turn on [usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans) to keep working at standard API rates. You can see where you stand anytime in [Settings \> Usage](https://claude.ai/settings/usage).
+Every plan has [usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work). Most accounts have a limit that resets on a rolling five-hour session window, and paid plans add weekly limits on top. Your activity across Claude on web, desktop, mobile, Claude Code, and Claude Duet all draws from the same pool. How much you can do depends on the length and complexity of your conversations, the model you choose, and the features you use, so there's no fixed message count. Free covers everyday questions. Pro gives you at least 5x more usage per 5-hour session than Free. Max gives you 5x the usage of Pro every 5 hours and every week. Ultra gives you 10x the weekly usage of Pro, with no 5-hour limit for [verified accounts](https://support.claude.com/en/articles/17728952). On Team plans, Standard seats give more than Pro and Premium seats give 5x more than Standard. To manage capacity and make sure all users have fair access, we may limit your usage in other ways, such as weekly and monthly caps or model and feature usage, at our discretion. When you reach a limit, you can wait for it to reset, move to a higher plan, or, on paid plans, turn on [usage credits](manage-usage-credits-for-paid-claude-plans.md) to keep working at standard API rates. You can see where you stand anytime in [Settings \> Usage](https://claude.ai/settings/usage).
 
 #### Is Claude Code included in my plan?
 
 [Claude Code](../15-Claude-AI-Features/product-claude-code.md) is included in all paid plans. It shares the same usage limits as the rest of your plan, so your work in the terminal and your chats draw from one pool. For heavy coding sessions, you can also switch to pay-as-you-go API credits through a [Console account](../04-API-Reference/Other/platform-claude-com-playground.md).
+
+#### Is Claude Duet included in my plan?
+
+Claude Duet is included with Pro, Max, Ultra and Team plans. It shares your plan's usage limits with the rest of Claude. Enterprises can request the private beta through our sales team.
 
 #### How much does the Claude Enterprise plan cost?
 
@@ -6182,7 +6194,7 @@ The [Claude Enterprise plan](../18-Industry-UseCases/enterprise.md) is built for
 
 Yes, annual plans are designed to cost less than monthly subscriptions. Annual subscriptions are available for Pro and Team plans. Enterprise plans are only available as annual subscriptions.
 
-When you choose to pay annually, you're billed once up front for the year. If you're already on a monthly plan, you can switch to annual in [Settings \> Billing](https://claude.ai/settings/billing), and any unused time is credited toward your first annual invoice. See the steps for [Pro](how-to-change-your-pro-plan-from-monthly-to-annual-billing.md) and [Team](change-your-team-plan-from-monthly-to-annual-billing.md).
+When you choose to pay annually, you're billed once up front for the year. If you're already on a monthly plan, you can switch to annual in [Settings \> Billing](https://claude.ai/settings/billing), and any unused time is credited toward your first annual invoice. See the steps for [Pro](how-to-change-your-pro-plan-from-monthly-to-annual-billing.md) and [Team](https://support.claude.com/en/articles/12083917-change-your-team-plan-from-monthly-to-annual-billing).
 
 #### Does Claude offer refunds?
 
@@ -6192,7 +6204,7 @@ Customers outside of Europe can follow this process to [request a refund](https:
 
 - Log in, open Get help from the menu, start a message, and choose Claude Refund Request to check your eligibility.
 - If you subscribed through the App Store, [Apple](https://support.apple.com/billing) handles the refund, so you'll request it from Apple.
-- If you subscribed through Google Play, [contact our Support team](../15-Claude-AI-Features/how-to-get-support.md) to check eligibility for an active subscription.
+- If you subscribed through Google Play, [contact our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support) to check eligibility for an active subscription.
 
 If you're in the European Economic Area and the United Kingdom, and within your 14-day withdrawal period, you can request a refund directly in the app.
 
@@ -6203,7 +6215,7 @@ If you're in the European Economic Area and the United Kingdom, and within your 
 You can change your plan any time in Settings.
 
 - For individual plans, go to [Settings \> Billing](https://claude.ai/settings/billing) and choose Manage subscription.
-- On Team plans, an Owner or Primary Owner manages this under Organization settings \> Billing. [See more details here](https://support.claude.com/en/articles/12004354-purchase-and-manage-seats-on-team-plans).
+- On Team plans, an Owner or Primary Owner manages this under Organization settings \> Billing. [See more details here](purchase-and-manage-seats-on-team-plans.md).
 
 Upgrades take effect right away, and any unused time on your current plan is credited toward the new one, so you won't pay twice for the same days.
 
@@ -6222,7 +6234,7 @@ You can cancel anytime, and your plan stays active until the end of your current
 - Team and self-serve Enterprise: an Owner or Primary Owner cancels under [Organization settings \> Billing](https://claude.ai/admin-settings/billing).
 - Sales-assisted Enterprise: Reach out to your Anthropic Contact or our Sales team to discuss cancellation.
 
-Canceling doesn't delete your data. Your chats, projects, and files stay with your account, though some features aren't available on the Free plan. For Pro, Max, and Ultra, your account moves to the Free plan once the period ends. For step-by-step help, see [how to cancel a Pro, Max, or Ultra plan](how-do-i-cancel-my-paid-claude-subscription.md) or [cancel a Team plan](cancel-your-organization-s-team-plan-subscription.md).
+Canceling doesn't delete your data. Your chats, projects, and files stay with your account, though some features aren't available on the Free plan. For Pro, Max, and Ultra, your account moves to the Free plan once the period ends. For step-by-step help, see [how to cancel a Pro, Max, or Ultra plan](https://support.claude.com/en/articles/8325617-how-do-i-cancel-my-paid-claude-subscription) or [cancel a Team plan](https://support.claude.com/en/articles/9267323-cancel-your-organization-s-team-plan-subscription).
 
 #### Does Claude offer volume discounts?
 
@@ -6236,8 +6248,6 @@ Source: https://support.claude.com/en/articles/13393991
 Path: 17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans-claude-help-center.md
 
 # Purchase and manage seats on Enterprise plans
-
-Updated today
 
 
 This article covers how to add seats, manage your seat allocation, and handle member access on Enterprise plans. For pricing and billing details, see **[How am I billed for my Enterprise plan?](https://support.claude.com/en/articles/11526368-usage-based-enterprise-plans)**
@@ -6450,7 +6460,7 @@ If all your Premium seats are assigned and you need to move one user to Premium 
 
 ### Billing and usage credits
 
-Seat-based Enterprise plans charge a flat monthly fee per seat that includes usage limits. Owners can enable usage credits to allow team members to continue working after reaching their seat's usage limits. For details, see **[Manage usage credits for Team and seat-based Enterprise plans](12005970.md)**.
+Seat-based Enterprise plans charge a flat monthly fee per seat that includes usage limits. Owners can enable usage credits to allow team members to continue working after reaching their seat's usage limits. For details, see **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**.
 
 For specific information about seat-based Enterprise pricing, reach out to your Anthropic Contact or **[our Sales team](https://claude.com/contact-sales)**.
 
@@ -6462,12 +6472,10 @@ At your next contract renewal, your plan will transition to the usage-based sing
 
 ## Purchase and manage seats on Team plans | Claude Help Center
 
-Source: https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats
-Path: 17-Billing-Plans/purchasing-and-managing-seats.md
+Source: https://support.claude.com/en/articles/12004354-purchase-and-manage-seats-on-team-plans
+Path: 17-Billing-Plans/purchase-and-manage-seats-on-team-plans.md
 
 # Purchase and manage seats on Team plans
-
-Updated today
 
 
 Seat management allows Team plan owners to control their organization's seat allocation, assign users to different seat types, and manage billing. For pricing and billing details, see **[How is my Team plan bill calculated?](how-is-my-team-plan-bill-calculated.md)**
@@ -6644,8 +6652,8 @@ For detailed billing calculations and examples, see **[How is my Team plan bill 
 
 ## Request a refund for a paid Claude plan | Claude Help Center
 
-Source: https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan
-Path: 17-Billing-Plans/request-a-refund-for-a-paid-claude-plan.md
+Source: https://support.claude.com/en/articles/12386328
+Path: 17-Billing-Plans/request-a-refund-for-a-paid-claude-plan-claude-help-center.md
 
 # Request a refund for a paid Claude plan
 
@@ -6690,7 +6698,7 @@ If you're eligible, follow the refund request steps at the top of this article. 
 
 ## What should I do if I can't access the account I'm requesting a refund for?
 
-If you're unable to log in to the account associated with your payment (for example, if you can't access the email account you used to sign up), you'll need to **[contact our Support team](../15-Claude-AI-Features/how-to-get-support.md)** using another email and 'cc' the email address tied to the account you can't access. Write back to cancel your paid plan and request a refund so our team can assist.  
+If you're unable to log in to the account associated with your payment (for example, if you can't access the email account you used to sign up), you'll need to **[contact our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** using another email and 'cc' the email address tied to the account you can't access. Write back to cancel your paid plan and request a refund so our team can assist.  
 ​﻿
 
 ## I paid for my plan on Claude for iOS—what's the process for requesting a refund?
@@ -6709,7 +6717,7 @@ To request a refund from Apple:
 
 Apple will review your request and notify you of their decision. You can check the status of your request any time by returning to reportaproblem.apple.com. Refunds for App Store purchases are granted at Apple's discretion.
 
-**Note:** Requesting a refund doesn't cancel your subscription. To avoid future charges, you'll also need to cancel. For instructions, see **[Cancel your Pro, Max, or Ultra subscription](https://support.claude.com/en/articles/8325617)**.
+**Note:** Requesting a refund doesn't cancel your subscription. To avoid future charges, you'll also need to cancel. For instructions, see **[Cancel your Pro, Max, or Ultra subscription](cancel-your-pro-max-or-ultra-subscription-claude-help-center.md)**.
 
 For more details, see Apple's guide: **[Request a refund for apps or content that you bought from Apple](https://support.apple.com/en-us/118223)**.
 
@@ -6717,7 +6725,7 @@ For more details, see Apple's guide: **[Request a refund for apps or content tha
 
 If you have an active subscription purchased on **[Claude for Android](https://support.claude.com/en/collections/9879004-claude-for-android)**, our Support team will need to check your eligibility before assisting with a refund. When contacting us, provide any relevant details upfront so our team can help with your request.
 
-If you're requesting a refund for an inactive subscription, you'll need to **[contact our Support team](../15-Claude-AI-Features/how-to-get-support.md)** with the email address associated with your Google Play account or your GPA order number (found on your Google Play receipt, formatted GPA.xxxx-xxxx-xxxx-xxxxx) to further review the charge and refund eligibility.
+If you're requesting a refund for an inactive subscription, you'll need to **[contact our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** with the email address associated with your Google Play account or your GPA order number (found on your Google Play receipt, formatted GPA.xxxx-xxxx-xxxx-xxxxx) to further review the charge and refund eligibility.
 
 ### I upgraded from Pro, Max, or Ultra to Team—when do I get my refund?
 
@@ -6727,7 +6735,7 @@ If you claimed monthly API credits on your Max or Ultra plan, your Max/Ultra lin
 
 If you signed up for Pro, Max, or Ultra through the Apple App Store, you can't upgrade to Team in place. **[Cancel your iOS subscription](https://support.claude.com/en/articles/8325617-cancel-your-pro-or-max-subscription#h_54384c9962)** through your Apple ID settings first, then start the Team upgrade. App Store subscription refunds need to be requested through Apple directly, as described above.
 
-For full upgrade details, see **[Get started with the Team plan](get-started-with-the-team-plan.md#h_830eec632d)**.
+For full upgrade details, see **[Get started with the Team plan](https://support.claude.com/en/articles/9267247-get-started-with-the-team-plan#h_830eec632d)**.
 
 ## How do I request a refund when I'm disputing the payment?
 
@@ -6751,7 +6759,7 @@ Browser controls for Cowork are available on Team and Enterprise plans. The buil
 
 The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. Organizations that don't have it on keep chat and Cowork as separate options, so this article still applies. Owners can learn more in the article that applies to your plan:
 
-- **[Set up and manage the new unified Claude experience for your Team organization](https://support.claude.com/en/articles/18342806)**
+- **[Set up and manage the new unified Claude experience for your Team organization](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization-claude.md)**
 
 - **[Set up and manage the new unified Claude experience for your Enterprise organization](https://support.claude.com/en/articles/17444462)**
 
@@ -6803,7 +6811,7 @@ If your organization has the Compliance API turned on, changes to this setting a
 
 Claude in Chrome has its own toggle, next to the one for the built-in browser. Navigate to **[Organization settings \> Capabilities](https://claude.ai/admin-settings/browser-extension)** and find **Claude in Chrome** under **Browser access**. It's on by default on Team plans. On Enterprise plans, it turns on by default unless you've already disabled it. In organizations that have enabled HIPAA, the Claude in Chrome extension stays off until an Owner or Primary Owner turns it on in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**.
 
-The site allowlist and blocklist apply to both the extension and the built-in browser, including the browser in Claude Code. To edit them, select "Manage site permissions" under **Browser access**. The same list governs both, so there's no separate list to maintain. For setup, deployment, and pilot guidance, see **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128)**.
+The site allowlist and blocklist apply to both the extension and the built-in browser, including the browser in Claude Code. To edit them, select "Manage site permissions" under **Browser access**. The same list governs both, so there's no separate list to maintain. For setup, deployment, and pilot guidance, see **[Claude in Chrome admin controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls-claude-help-center.md)**.
 
 **Note:** If you don't find **Browser access**, your organization has the older layout. Select "Claude in Chrome" in the **Organization settings** menu instead. There, the toggle is labeled **Enable for your team**, and the site lists are under **Site permissions**.
 
@@ -6847,7 +6855,7 @@ Computer use works in chats in the new Claude experience, which is available whe
 
 It doesn't work in tasks started with the separate "Cowork" option. Owners can learn more about the new Claude experience in the article that applies to your plan:
 
-- **[Set up and manage the new unified Claude experience for your Team organization](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization.md)**
+- **[Set up and manage the new unified Claude experience for your Team organization](https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization)**
 
 - **[Set up and manage the new unified Claude experience for your Enterprise organization](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)**
 
@@ -6871,7 +6879,7 @@ Review **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364
 
 - Computer use isn't limited to the folders a user has connected. Through the apps a user approves, Claude can open, change, or delete files outside those folders.
 
-- If you **[limit which folders users can connect](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**, that limit doesn't apply to computer use. Marking a folder "Read only" doesn't apply to computer use either.
+- If you **[limit which folders users can connect](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)**, that limit doesn't apply to computer use. Marking a folder "Read only" doesn't apply to computer use either.
 
 - If you're on an Enterprise plan and want to keep computer use from some users, read **Limit computer use to certain users** below before you turn it on.
 
@@ -7147,7 +7155,7 @@ Preparing these permissions doesn't turn computer use on.
 
 Users who can use computer use in chats but not yet in the Code tab see this under the **Computer use** heading in **Settings** in Claude Desktop: "For your organization, computer use works in the new Claude experience. It isn’t available in Cowork tasks or Claude Code in the desktop app." The message goes away once they can use it in the Code tab.
 
-For users who can't turn it on, the toggle is grayed out and says why when they hover over it. For each message and what to do, see **[Let Claude use your computer in Cowork](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork.md)**.
+For users who can't turn it on, the toggle is grayed out and says why when they hover over it. For each message and what to do, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork)**.
 
 ---
 
@@ -7515,7 +7523,7 @@ Note the following precedence rules:
 
 - Org-wide limits remain the hard ceiling.
 
-Membership changes take effect automatically—users inherit or lose limits as soon as their group membership changes. Group spend limits are available on usage-based Enterprise plans and on seat-based Enterprise plans with **[usage credits](https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans)** turned on.
+Membership changes take effect automatically—users inherit or lose limits as soon as their group membership changes. Group spend limits are available on usage-based Enterprise plans and on seat-based Enterprise plans with **[usage credits](manage-usage-credits-for-team-and-seat-based-enterprise-plans.md)** turned on.
 
 ------------------------------------------------------------------------
 
@@ -7559,15 +7567,15 @@ Role changes may take up to 15 minutes to take effect across the platform. Membe
 
 SCIM connects to your role-based capabilities through two mechanisms that work together.
 
-**Important:** Set these up in this order. Members in groups mapped to “Custom” have no permissions until their groups are assigned to custom roles.
+**Important:** Set these up in this order. Members in groups mapped to "Custom" have no permissions until their groups are assigned to custom roles.
 
 1.  Save SCIM directory sync with **Enable group mappings** off and let the initial sync finish.
 
-2.  In **[Organization settings \> Groups](https://claude.ai/admin-settings/groups)**, click “Check for updates” and sync Groups only.
+2.  In **[Organization settings \> Groups](https://claude.ai/admin-settings/groups)**, click "Check for updates" and confirm the sync.
 
 3.  Assign the synced groups to your custom roles, and to group spend limits if you use them.
 
-4.  Turn on **Enable group mappings** and map the groups to “Custom.”
+4.  Turn on **Enable group mappings** and map the groups to "Custom."
 
 ### IdP group-to-role mapping
 
@@ -7585,7 +7593,7 @@ This pulls your IdP groups into Claude so they can be assigned to custom roles.
 
 2.  Click “Check for updates” in the **SCIM sync** section.
 
-3.  When prompted to sync Groups, Members, or Both, select Groups only. Syncing Members can affect provisioning and member access.
+3.  In the dialog that opens, review the preview, which shows changes to members but not groups. Then click "Sync." The sync covers both, so it can affect provisioning and member access.
 
 4.  Your IdP groups appear as SCIM-sourced groups in the list.
 
@@ -7736,8 +7744,6 @@ Path: 17-Billing-Plans/team-plan-billing-faqs.md
 
 # Team plan billing FAQs
 
-Updated today
-
 
 ## What payment methods can I use to pay for the Team plan?
 
@@ -7747,11 +7753,11 @@ Accepted payment methods are credit, debit, or prepaid cards. Other forms of pay
 
 An organization Owner can update your Team plan’s payment method by navigating to **[Organization settings \> Billing](https://claude.ai/admin-settings/billing)**.
 
-**Note:** Your billing address determines your tax jurisdiction. See **[Understanding your billing address and tax calculation](https://support.claude.com/en/articles/12997130-understanding-your-billing-address-and-tax-calculation)** for details on how to view or update your billing address.
+**Note:** Your billing address determines your tax jurisdiction. See **[Understanding your billing address and tax calculation](understanding-your-billing-address-and-tax-calculation.md)** for details on how to view or update your billing address.
 
 ## How can I change my billing email address?
 
-Your organization's billing address determines where your invoices are sent. You can request to change this email address, or add additional billing email addresses, by **[contacting our Support team](../15-Claude-AI-Features/how-to-get-support.md)**. Note that an organization Owner must authorize any changes to your billing address. For additional invoice recipients, the account Owner must be copied on the request. Once approved, all future invoices will be sent to the new email address(es).
+Your organization's billing address determines where your invoices are sent. You can request to change this email address, or add additional billing email addresses, by **[contacting our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**. Note that an organization Owner must authorize any changes to your billing address. For additional invoice recipients, the account Owner must be copied on the request. Once approved, all future invoices will be sent to the new email address(es).
 
 ## How can I use a different name on my invoices?
 
@@ -7766,7 +7772,7 @@ See **[How is my Team plan bill calculated?](how-is-my-team-plan-bill-calculated
 
 ## Where can I see my monthly API credits?
 
-In the Claude Console. All credits appear under **[Settings \> Billing](../04-API-Reference/Other/playground.md)** in your linked Console organization, with their amount and expiry date. Usage is never charged to your Claude plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+In the Claude Console. All credits appear under **[Settings \> Billing](../04-API-Reference/Other/playground.md)** in your linked Console organization, with their amount and expiry date. Usage is never charged to your Claude plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 ## Where can I find the invoice or receipt for my Team plan payment?
 
@@ -7798,7 +7804,7 @@ An organization owner can resubscribe for Team plan access by navigating to **[O
 
 When you upgrade from Pro, Max, or Ultra to Team in place, if you bought it directly from us, your individual subscription is cancelled automatically and you receive a prorated refund for the unused portion of your billing period. The refund is issued about 24 hours after your Team payment goes through, and depending on your bank, it can take several more business days to appear on your statement. For Google Play purchases, we ask Google Play to cancel your subscription and refund your unused time. Refunds usually take one to two weeks. Check Google Play, and cancel there if your plan is still active. Any unused credits you bought directly from us are refunded.
 
-If you signed up for Pro, Max, or Ultra through the Apple App Store, in-place upgrades work differently. For more information, refer to **[Get started with the Team plan](get-started-with-the-team-plan.md#h_5d142d3f45)**.
+If you signed up for Pro, Max, or Ultra through the Apple App Store, in-place upgrades work differently. For more information, refer to **[Get started with the Team plan](https://support.claude.com/en/articles/9267247-get-started-with-the-team-plan#h_5d142d3f45)**.
 
 If you'd rather keep your personal subscription active, check the opt-out box (**Keep your personal account separate**) in the team-creation flow when you upgrade.
 
@@ -7806,8 +7812,8 @@ If you'd rather keep your personal subscription active, check the opt-out box (*
 
 ## Understanding your billing address and tax calculation | Claude Help Center
 
-Source: https://support.claude.com/en/articles/12997130
-Path: 17-Billing-Plans/understanding-your-billing-address-and-tax-calculation-claude-help-center.md
+Source: https://support.claude.com/en/articles/12997130-understanding-your-billing-address-and-tax-calculation
+Path: 17-Billing-Plans/understanding-your-billing-address-and-tax-calculation.md
 
 # Understanding your billing address and tax calculation
 
@@ -7868,7 +7874,7 @@ This article covers Pro, Max, and Ultra plans purchased on the web. If you subsc
 
 **Plan change invoices.** If you upgrade your plan in the middle of a billing cycle, you'll reset your billing cycle and receive an immediate invoice for the change rather than waiting for your next renewal. For example, upgrading from Pro to Max charges you one full month of Max, less the unused value in your current billing cycle on your old plan.
 
-Learn more about **[signing up for the Max or Ultra plan](how-do-i-sign-up-for-the-max-plan-claude-help-center.md)**.
+Learn more about **[signing up for the Max or Ultra plan](https://support.claude.com/en/articles/11049752)**.
 
 **Usage credit receipts.** If you've enabled usage credits, each usage credit purchase is charged separately from your subscription and has its own receipt. This includes purchases made automatically by auto-reload and any usage bundles you buy.
 
@@ -7892,7 +7898,7 @@ You can also open any invoice from your account:
 
 **Credits.** For some mid-cycle plan changes, the cost of one cycle of the new plan is less than the remaining value of the current cycle of the old plan. In this case, any excess value from your old plan will be stored as a credit on your account, and will be used automatically to pay towards future invoices.
 
-**Tax.** Tax is calculated from your billing address, which is taken from your payment method’s address. Learn more about **[your billing address and tax calculation](understanding-your-billing-address-and-tax-calculation-claude-help-center.md)**.
+**Tax.** Tax is calculated from your billing address, which is taken from your payment method’s address. Learn more about **[your billing address and tax calculation](https://support.claude.com/en/articles/12997130)**.
 
 **Applied balance.** An "Applied balance" line means a credit already on your account was used to pay part or all of the invoice. It's not a new charge and not a discount on that invoice.
 
@@ -7903,9 +7909,9 @@ You can also open any invoice from your account:
 
 The name and address on an invoice come from your payment method at the time the invoice was issued. To show a different name, such as a company name, check "Use a different name on invoices" when you add or update your payment method in **[Settings \> Billing](https://claude.ai/settings/billing)**.
 
-You can also add a tax or VAT ID. Learn more about **[adding a tax or VAT ID to your paid Claude account](https://support.claude.com/en/articles/9889408)**.
+You can also add a tax or VAT ID. Learn more about **[adding a tax or VAT ID to your paid Claude account](add-or-update-your-paid-claude-accounts-tax-or-vat-id-claude-help-center.md)**.
 
-For help updating your payment method or other billing details, see **[Paid plan billing FAQs](https://support.claude.com/en/articles/8325618)**.
+For help updating your payment method or other billing details, see **[Paid plan billing FAQs](paid-plan-billing-faqs-claude-help-center.md)**.
 
 Changes to your billing details apply to future invoices only. Once an invoice has been issued, we can't edit or reissue it.
 
@@ -7929,7 +7935,7 @@ Some subscribers pay their subscriptions using a different currency than the cur
 
 ### Where can I see my monthly API credits?
 
-In the Claude Console. All credits appear under **[Settings \> Billing](../04-API-Reference/Other/playground.md)** in your linked Console organization, with their amount and expiry date. Usage is never charged to your Claude plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+In the Claude Console. All credits appear under **[Settings \> Billing](../04-API-Reference/Other/playground.md)** in your linked Console organization, with their amount and expiry date. Usage is never charged to your Claude plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 ---
 
@@ -7985,7 +7991,7 @@ To change the billing email address or add more recipients, contact our Support 
 
 **Applied balance.** An "Applied balance" line means a credit already on your organization's account was used to pay part or all of the invoice. It's not a new charge and not a discount on that invoice. Credits come from a credit note or an overpayment on an earlier invoice, and they're applied to your next invoices automatically.
 
-**Tax.** Tax is calculated from your organization's billing address. Learn more about **[your billing address and tax calculation](understanding-your-billing-address-and-tax-calculation-claude-help-center.md)**. If your organization is tax-exempt, see **[Team plan billing FAQs](https://support.claude.com/en/articles/12997503)** for how to have tax removed.
+**Tax.** Tax is calculated from your organization's billing address. Learn more about **[your billing address and tax calculation](https://support.claude.com/en/articles/12997130)**. If your organization is tax-exempt, see **[Team plan billing FAQs](https://support.claude.com/en/articles/12997503)** for how to have tax removed.
 
 **Amount due.** The invoice total minus any applied balance. This is what your organization's payment method was charged.
 
@@ -8019,7 +8025,7 @@ No. Issued invoices can't be changed. An owner can update your billing details i
 
 ### Where can I see our team’s monthly API credits?
 
-In the Claude Console. All credits appear under **[Settings \> Billing](../04-API-Reference/Other/playground.md)** in your linked Console organization, with their amount and expiry date. Usage is never charged to your Claude plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+In the Claude Console. All credits appear under **[Settings \> Billing](../04-API-Reference/Other/playground.md)** in your linked Console organization, with their amount and expiry date. Usage is never charged to your Claude plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 ---
 
@@ -8029,8 +8035,6 @@ Source: https://support.claude.com/en/articles/9797557-usage-limit-best-practice
 Path: 17-Billing-Plans/usage-limit-best-practices.md
 
 # Usage limit best practices
-
-Updated today
 
 
 To learn how usage limits work, see **[How do usage and length limits work?](https://support.claude.com/en/articles/11647753)**
@@ -8105,11 +8109,11 @@ Planning helps reduce the number of back-and-forth messages needed.
 
 - Users with paid plans (Pro, Max, Ultra, Team, and Enterprise) can prompt Claude to search through previous conversations and reference relevant information in new chats. Giving Claude access to additional context prevents you from needing to provide the same information repeatedly.
 
-  - Learn more here: **[Searching past chats with Claude](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context#h_89b670b004)**
+  - Learn more here: **[Searching past chats with Claude](../15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md#h_89b670b004)**
 
 - Users with paid plans (Pro, Max, Ultra, Team, and Enterprise) can use Claude's memory and project summaries to build context across conversations.
 
-  - Learn more here: **[What is Claude's memory?](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context#h_c1c0b33879)**
+  - Learn more here: **[What is Claude's memory?](../15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md#h_c1c0b33879)**
 
 ## 4. Batch similar requests in one message
 
@@ -8151,9 +8155,9 @@ Projects offer significant caching benefits:
 
 - **Usage credits:** If you are using a Pro, Max, Ultra, Team, or seat-based Enterprise plan, your usage settings page will also show how much of your plan's limit you've used. Refer to these articles for more information about enabling usage credits depending on your plan:
 
-  - **[Manage usage credits for paid Claude plans](12429409.md)**
+  - **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-)**
 
-  - **[Manage usage credits for Team and seat-based Enterprise plans](12005970.md)**
+  - **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**
 
 - If your organization is on a usage-based Enterprise plan, you won’t have specific usage limits, but will be charged based on consumption. You can also track this in **[Settings \> Usage](https://claude.ai/settings/usage)**.
 
@@ -8193,12 +8197,10 @@ By following these best practices, you can make the most efficient use of your C
 
 ## Use Claude Code with your Pro, Max, or Ultra plan | Claude Help Center
 
-Source: https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan
-Path: 17-Billing-Plans/use-claude-code-with-your-pro-max-or-ultra-plan.md
+Source: https://support.claude.com/en/articles/11145838
+Path: 17-Billing-Plans/use-claude-code-with-your-pro-max-or-ultra-plan-claude-help-center.md
 
 # Use Claude Code with your Pro, Max, or Ultra plan
-
-Updated today
 
 
 This article applies to individual consumers using Pro, Max, or Ultra plan subscriptions to access Claude Code. If you’re a member of a Team or Enterprise plan organization, see **[Use Claude Code with your Team or Enterprise plan](https://support.claude.com/en/articles/11845131)**.
@@ -8277,7 +8279,7 @@ When you reach your usage limits, you can select from a few options based on you
 
 - Consider upgrading to the Max plan if you consistently hit limits and need more capacity for larger repositories.
 
-- **[Enable usage credits](12429409.md)** to keep using Claude with your Pro plan after you reach your five-hour session limit or your weekly limit.
+- **[Enable usage credits](https://support.claude.com/en/articles/12429409-)** to keep using Claude with your Pro plan after you reach your five-hour session limit or your weekly limit.
 
 - Switch to a Claude Console account and **[purchase API usage credits](../22-Safety-Policy/how-do-i-pay-for-my-claude-api-usage.md)** for intensive coding sprints.
 
@@ -8287,11 +8289,11 @@ When you reach your usage limits, you can select from a few options based on you
 
 - Consider upgrading to the Ultra plan if you consistently hit limits.
 
-- **[Enable usage credits](12429409.md)** to keep using Claude with your Max plan after you reach your five-hour session limit, your general weekly limit, or your separate weekly limit for Fable.
+- **[Enable usage credits](https://support.claude.com/en/articles/12429409-)** to keep using Claude with your Max plan after you reach your five-hour session limit, your general weekly limit, or your separate weekly limit for Fable.
 
 - Switch to a Claude Console account and **[purchase API usage credits](../22-Safety-Policy/how-do-i-pay-for-my-claude-api-usage.md)** for intensive coding sprints.
 
-- Monthly API credits included with the Max plan can’t be used in Claude Code or the Claude apps, including for usage credits. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+- Monthly API credits included with the Max plan can’t be used in Claude Code or the Claude apps, including for usage credits. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 - Wait until your usage limits reset.
 
@@ -8301,7 +8303,7 @@ When you reach your usage limits, you can select from a few options based on you
 
 - Switch to a Claude Console account and **[purchase API usage credits](../22-Safety-Policy/how-do-i-pay-for-my-claude-api-usage.md)** for intensive coding sprints.
 
-- Monthly API credits included with the Ultra plan can’t be used in Claude Code or the Claude apps, including for usage credits. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+- Monthly API credits included with the Ultra plan can’t be used in Claude Code or the Claude apps, including for usage credits. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 - Wait until your usage limits reset.
 
@@ -8376,8 +8378,6 @@ Path: 17-Billing-Plans/use-claude-cowork-on-team-and-enterprise-plans.md
 
 # Use Claude Cowork on Team and Enterprise plans
 
-Updated today
-
 
 This article explains important limitations and considerations for Team and Enterprise organizations using Claude Cowork.
 
@@ -8389,11 +8389,11 @@ Claude Cowork is available on paid plans (Pro, Max, Ultra, Team, and Enterprise)
 
 - **Web and Claude Mobile:** Pro, Max, Ultra, and Team plans (in beta on Team), and Enterprise plans when an owner enables it.
 
-- **Claude in Chrome side panel:** All paid plans. On Enterprise plans, an owner needs to enable Claude in Chrome and Cowork in the cloud. See **[Get started with Claude in Chrome](../15-Claude-AI-Features/get-started-with-claude-in-chrome-claude-help-center.md)**.
+- **Claude in Chrome side panel:** All paid plans. On Enterprise plans, an owner needs to enable Claude in Chrome and Cowork in the cloud. See **[Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173)**.
 
 The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. Organizations that don't have it on keep chat and Cowork as separate options, so this article still applies. Owners can learn more in the article that applies to your plan:
 
-- **[Set up and manage the new unified Claude experience for your Team organization](https://support.claude.com/en/articles/18342806)**
+- **[Set up and manage the new unified Claude experience for your Team organization](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization-claude.md)**
 
 - **[Set up and manage the new unified Claude experience for your Enterprise organization](https://support.claude.com/en/articles/17444462)**
 
@@ -8439,7 +8439,7 @@ Claude can use the web in Cowork in two ways: a browser built into the Claude De
 
 - **Built-in browser:** Controlled from **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. On Team plans, it's on by default. Team owners can turn it off anytime. On Enterprise plans, it's on by default unless you've turned it off. In organizations that have enabled HIPAA, the built-in browser stays off until an Owner turns it on in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. With the **[HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)](https://support.claude.com/en/articles/17318731)**, the built-in browser isn't available, and no setting turns it on. When it's off, users can't open the built-in browser and Claude can't use it.
 
-- **Claude in Chrome:** Controlled from **[Organization settings](https://claude.ai/admin-settings/browser-extension)**, and users' browsers still need the extension deployed or installed. See **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128)**.
+- **Claude in Chrome:** Controlled from **[Organization settings](https://claude.ai/admin-settings/browser-extension)**, and users' browsers still need the extension deployed or installed. See **[Claude in Chrome admin controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls-claude-help-center.md)**.
 
 Both run the same safety layers: a blocklist for high-risk sites and safety checks on every action. Those automated checks can see the latest screenshot, and Anthropic can keep a copy of that screenshot in its record of the check. The built-in browser needs the Claude Desktop app open and online; Claude in Chrome needs the extension installed in the user's browser. Browser traffic comes from the user's machine, where the desktop app runs. To site operators it looks like traffic from that device, even when the session is steered from web or mobile.
 
@@ -8487,7 +8487,7 @@ For details on what members can do with plugins, see **[Use plugins in Claude](.
 
 Projects in Cowork let users organize tasks into dedicated workspaces with their own files, links, instructions, and memory. Projects are available to all Cowork users. There are no separate admin controls for projects, so owners cannot restrict project creation at the organization level at this time.
 
-Projects are available wherever members use Cowork. Projects tied to a local folder support Cowork sessions on desktop only. For local sessions, project data is stored on the user's computer; for sessions in the cloud, projects are saved with the member's Claude account. For full details, see **[Organize your tasks with projects in Cowork](https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-cowork).**
+Projects are available wherever members use Cowork. Projects tied to a local folder support Cowork sessions on desktop only. For local sessions, project data is stored on the user's computer; for sessions in the cloud, projects are saved with the member's Claude account. For full details, see **[Organize your tasks with projects in Cowork](../15-Claude-AI-Features/organize-your-tasks-with-projects-in-cowork.md).**
 
 ------------------------------------------------------------------------
 
@@ -8539,7 +8539,7 @@ For setup, supported events, and security considerations, see **[Monitor Cowork 
 
 **Endpoint detection and response (EDR)**
 
-For local sessions, admins can run their organization's EDR sensor inside the VM on the user's computer, so activity in the VM reports to the console your security team already uses. This is in beta on macOS and Windows, and it doesn't cover sessions in the cloud. Learn more about **[running your EDR sensor in Claude Cowork](https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork)**.
+For local sessions, admins can run their organization's EDR sensor inside the VM on the user's computer, so activity in the VM reports to the console your security team already uses. This is in beta on macOS and Windows, and it doesn't cover sessions in the cloud. Learn more about **[running your EDR sensor in Claude Cowork](../15-Claude-AI-Features/run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork.md)**.
 
 ### Prompt injection risks
 
@@ -8575,7 +8575,7 @@ Path: 17-Billing-Plans/use-the-claude-agent-sdk-with-your-claude-plan.md
 October 30, 2026
 
 
-**Update October 7, 2026:** Claude Max, Ultra, and Team plans now include **[monthly API credits](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**. They cover the Claude API, Claude Managed Agents, and the Claude Agent SDK and `claude -p` when you run them with an API key from your linked Claude Console organization. Nothing changes for your plan: when you’re signed in with your Claude plan, the Claude Agent SDK and `claude -p` still draw from your subscription limits.
+**Update October 7, 2026:** Claude Max, Ultra, and Team plans now include **[monthly API credits](https://support.claude.com/en/articles/17154008)**. They cover the Claude API, Claude Managed Agents, and the Claude Agent SDK and `claude -p` when you run them with an API key from your linked Claude Console organization. Nothing changes for your plan: when you’re signed in with your Claude plan, the Claude Agent SDK and `claude -p` still draw from your subscription limits.
 
 **Update June 15, 2026:** We’ve paused the previously-announced changes to Claude Agent SDK usage. For now, nothing has changed: Claude Agent SDK, `claude -p`, and third-party app usage still draw from your subscription limits.
 
@@ -8615,7 +8615,7 @@ Path: 17-Billing-Plans/using-claude-code-with-your-team-or-enterprise-plan.md
 # Use Claude Code with your Team or Enterprise plan
 
 
-This article applies to members of Team or Enterprise plan organizations using their subscription plans to access Claude Code. If you’re an individual consumer using a Pro, Max, or Ultra plan subscription, see **[Use Claude Code with your Pro, Max, or Ultra plan](https://support.claude.com/en/articles/11145838)**.
+This article applies to members of Team or Enterprise plan organizations using their subscription plans to access Claude Code. If you’re an individual consumer using a Pro, Max, or Ultra plan subscription, see **[Use Claude Code with your Pro, Max, or Ultra plan](use-claude-code-with-your-pro-max-or-ultra-plan-claude-help-center.md)**.
 
 ## What is Claude Code?
 
@@ -8695,9 +8695,9 @@ To install and set up the extension for your IDE, see **[Platforms and integrati
 
 If your organization is on a **usage-based Enterprise plan** (including self-serve Enterprise), there are no per-seat usage limits—usage is based on consumption and billed at API rates. See **[How am I billed for my Enterprise plan?](how-am-i-billed-for-my-enterprise-plan.md)** for details on how usage billing works.
 
-If your organization is on a Team plan or a seat-based Enterprise plan, you can enable usage credits to allow team members to continue working with Claude, Cowork, and Claude Code after reaching their included usage limits. For more information, see **[Manage usage credits for Team and seat-based Enterprise plans](12005970.md)**.
+If your organization is on a Team plan or a seat-based Enterprise plan, you can enable usage credits to allow team members to continue working with Claude, Cowork, and Claude Code after reaching their included usage limits. For more information, see **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**.
 
-Monthly API credits included with Team plans can’t be used in Claude Code or the Claude apps, including for extra usage. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+Monthly API credits included with Team plans can’t be used in Claude Code or the Claude apps, including for extra usage. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 ---
 
@@ -8775,7 +8775,7 @@ Use the dropdown on the **Active members and assigned seats** chart to filter by
 
 ### How much is Claude costing?
 
-**Note:** If you're on a **[seat-based Enterprise plan](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans#h_6a78e30e26)**, spend reports only appear if your organization has **[enabled usage credits](12005970.md)**. The spend data covers overage spend only—usage within seat-based allotments isn't included.
+**Note:** If you're on a **[seat-based Enterprise plan](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans#h_6a78e30e26)**, spend reports only appear if your organization has **[enabled usage credits](https://support.claude.com/en/articles/12005970-)**. The spend data covers overage spend only—usage within seat-based allotments isn't included.
 
 This section includes the following analytics:
 
@@ -8836,7 +8836,7 @@ Each row in the CSV represents a specific person's usage of a specific model, wi
 
 - Net spend (`total_net_spend_usd`)
 
-  - Your cost (in USD) after any discounts, credits, or negotiated rates are applied. This is what you actually spent.
+  - Your usage charges (in USD) after any discounts or negotiated rates, but before any credits are applied.
 
 - Gross spend (`total_gross_spend_usd`)
 
@@ -9057,8 +9057,6 @@ Path: 17-Billing-Plans/what-is-the-enterprise-plan.md
 
 # What is the Enterprise plan?
 
-Updated today
-
 
 The **[Enterprise plan](../18-Industry-UseCases/enterprise.md)** is designed for organizations that need advanced security, compliance controls, and scalable AI across their teams. It includes everything in the **[Team plan](what-is-the-team-plan.md)**, plus additional security and compliance features. Enterprise plan pricing works differently than Team plans: the seat fee covers access only, and all usage is billed separately at API rates.
 
@@ -9198,7 +9196,7 @@ For details on how seat management works on your current plan, see **[Purchase a
 
 Some Enterprise organizations are on older seat-based plans that use **Standard** and **Premium** seats with per-seat usage limits, rather than the usage-based model described above. If you see "Standard" and "Premium" seats when you navigate to **[Organization settings \> Members](https://claude.ai/admin-settings/members)**, this section applies to you.
 
-Seat-based Enterprise plans haven't changed; your seat types, usage limits, and usage credit options will remain as they are until you migrate to the current usage-based billing model. For details on how usage credits work on your plan, see **[Manage usage credits for Team and seat-based Enterprise plans](12005970.md)**.
+Seat-based Enterprise plans haven't changed; your seat types, usage limits, and usage credit options will remain as they are until you migrate to the current usage-based billing model. For details on how usage credits work on your plan, see **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**.
 
 If you're interested in migrating to the current usage-based model, reach out to your Anthropic Contact or **[our Sales team](https://claude.com/contact-sales)**.
 
@@ -9226,11 +9224,11 @@ The Max plan is designed for users who collaborate with Claude frequently and ne
 
 - **Priority access**: Be among the first to experience new models, features, and products.
 
-- **Access to Claude Code: [Use Claude Code](https://support.claude.com/en/articles/11145838)** for your terminal-based coding workflows with one unified subscription.
+- **Access to Claude Code: [Use Claude Code](use-claude-code-with-your-pro-max-or-ultra-plan-claude-help-center.md)** for your terminal-based coding workflows with one unified subscription.
 
 - **Longer, multi-step tasks:** Hand Claude work like reports, spreadsheets, and presentations, and it keeps going in the background. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
-- **Monthly API credits:** Claude Max, Ultra, and Team plans include monthly credits for the Claude API. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+- **Monthly API credits:** Claude Max, Ultra, and Team plans include monthly credits for the Claude API. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 **Need more usage?** Learn more about the **[Ultra plan](https://support.claude.com/en/articles/17728952)**.
 
@@ -9356,7 +9354,7 @@ For more information about usage and length limits, refer to **[Understanding us
 
 Our Max and Ultra plans offer more usage for individuals than Pro plans. For additional information, see **[What is the Max plan?](what-is-the-max-plan.md)** and **[What is the Ultra plan?](https://support.claude.com/en/articles/17728952)**
 
-Pro subscribers can also enable usage credits to continue working with Claude beyond the plan’s included usage limits. For more information and instructions for enabling this feature, see **[Manage usage credits for paid Claude plans](12429409.md)**.
+Pro subscribers can also enable usage credits to continue working with Claude beyond the plan’s included usage limits. For more information and instructions for enabling this feature, see **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-)**.
 
 ---
 
@@ -9366,8 +9364,6 @@ Source: https://support.claude.com/en/articles/9266767-what-is-the-team-plan
 Path: 17-Billing-Plans/what-is-the-team-plan.md
 
 # What is the Team plan?
-
-Updated today
 
 
 The Team plan is a paid plan for our Claude chat experience built for ambitious teams. It is currently available in certain **[supported locations](../15-Claude-AI-Features/where-can-i-access-claude.md)**.
@@ -9380,7 +9376,7 @@ Users with Standard seats on the Team plan can access the following:
 
 - **Option to purchase usage credits:** Prepay for usage credits, allowing team members to continue working after reaching limits.
 
-  - Read more here: **[Manage usage credits for Team and seat-based Enterprise plans](12005970.md)**
+  - Read more here: **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**
 
 - **Admin tools and billing management:** Manage access and billing in a centralized place.
 
@@ -9402,11 +9398,11 @@ Users with Standard seats on the Team plan can access the following:
 
   - Search across Slack, Microsoft 365, and custom connectors
 
-  - For more details, see **[Use enterprise search](https://support.claude.com/en/articles/12489464)**
+  - For more details, see **[Use enterprise search](../13-Enterprise-Admin/use-enterprise-search-claude-help-center.md)**
 
 - **Connectors for your workplace tools:** Connect Claude to Google Drive, Gmail, Google Calendar, GitHub, Microsoft 365, and Slack to search and retrieve context from your existing documents, emails, calendars, and team communications—without manual uploads.
 
-- **Monthly API credits:** Claude Max, Ultra, and Team plans include monthly credits for the Claude API. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+- **Monthly API credits:** Claude Max, Ultra, and Team plans include monthly credits for the Claude API. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 - **Everything in Pro, including:**
 
@@ -9485,11 +9481,11 @@ This means:
 
 - Other team members can continue to use the service even if one member has reached their seat's included limit.
 
-- Usage limits can't be transferred or shared between team members. Each seat is for one named individual. Learn more about **[who can use a seat](https://support.claude.com/en/articles/12004354-purchase-and-manage-seats-on-team-plans#h_b8a7d07129)**.
+- Usage limits can't be transferred or shared between team members. Each seat is for one named individual. Learn more about **[who can use a seat](purchase-and-manage-seats-on-team-plans.md#h_b8a7d07129)**.
 
 ### How do I increase my Team plan usage limits?
 
-Your Team plan organization can enable usage credits to allow team members on all seat types to continue working with Claude, Cowork, and Claude Code after reaching their included usage limits. For more information, see **[Manage usage credits for Team and seat-based Enterprise plans](12005970.md)**.
+Your Team plan organization can enable usage credits to allow team members on all seat types to continue working with Claude, Cowork, and Claude Code after reaching their included usage limits. For more information, see **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**.
 
 ---
 
@@ -9499,8 +9495,6 @@ Source: https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan
 Path: 17-Billing-Plans/what-is-the-ultra-plan.md
 
 # What is the Ultra plan?
-
-Updated today
 
 
 This article explains what the Ultra plan includes, how much it costs, and how its usage limits work.
@@ -9519,7 +9513,7 @@ This article is about paid Ultra plans for individual consumers. If you're part 
 
 - **Longer, multi-step tasks:** Hand Claude work like reports, spreadsheets, and presentations, and it keeps going in the background. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
-- **Monthly API credits:** Ultra plans include monthly credits for the Claude API. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+- **Monthly API credits:** Ultra plans include monthly credits for the Claude API. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 - **Claude profile (beta):** Choose a username and add artifacts you've made to your profile. Profiles can't be public in the EU or UK. Learn more about **[creating a Claude profile and choosing a username](https://support.claude.com/en/articles/18519800)**.
 
@@ -9606,7 +9600,7 @@ Claude paid plans and the Claude Console are separate products designed for diff
 
 - The Claude Console is our developer platform providing API keys and access to Claude models for building applications and integrations.
 
-A paid Claude subscription enhances your chat experience, and the Claude API is billed separately. Claude Max, Ultra, and Team plans include monthly credits for the Claude API. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+A paid Claude subscription enhances your chat experience, and the Claude API is billed separately. Claude Max, Ultra, and Team plans include monthly credits for the Claude API. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 If you're interested in both enhanced chat features and API access, you'll need to sign up for a paid Claude plan and separately **[set up Console access](https://support.claude.com/en/articles/8114521-how-can-i-access-the-anthropic-api)** for API usage. This allows you to benefit from both offerings based on your specific needs.
 

@@ -2,7 +2,7 @@
 title: "List Service Accounts - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/service_accounts/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:30:20Z"
+fetched_at: "2026-12-11T06:24:07Z"
 tags: ["api"]
 ---
 
@@ -150,7 +150,7 @@ organization_role: "admin" or "developer"
 
 
 
-Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 
 One of the following:
 
@@ -225,7 +225,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

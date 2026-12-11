@@ -2,7 +2,7 @@
 title: "Trellix Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/trellix"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:26Z"
+fetched_at: "2026-12-11T06:25:20Z"
 tags: ["agents", "api", "case-studies", "security"]
 ---
 

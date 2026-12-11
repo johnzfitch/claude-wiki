@@ -2,8 +2,8 @@
 title: "Example settings files - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/settings-example"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:30:12Z"
-last_modified: "Thu, 03 Dec 2026 06:26:44 GMT"
+fetched_at: "2026-12-11T06:23:27Z"
+last_modified: "Fri, 11 Dec 2026 05:00:52 GMT"
 tags: ["claude-code"]
 ---
 
@@ -119,7 +119,7 @@ One team’s shared settings, committed to the repository so everyone who clones
 - **Telemetry goes in managed or personal settings.** Claude Code ignores the [OpenTelemetry exporter variables](settings-reference.md#variables-claude-code-ignores-in-env) in a repository’s settings files, apart from some values that turn telemetry off. Set them in [managed settings](../13-Enterprise-Admin/monitoring-usage.md#administrator-configuration) for your organization, or in each person’s `~/.claude/settings.json`.
 - **Allow rules wait for trust.** Allow rules and `extraKnownMarketplaces` entries take effect after each person [trusts this folder itself](permissions.md#project-allow-rules-and-workspace-trust), not only a parent folder; deny and ask rules apply in every session, trusted or not.
 - **The hook is a script in the repo.** This file’s hook runs `.claude/hooks/block-rm.sh`; [How a hook resolves](../07-Hooks/hooks.md#how-a-hook-resolves) walks through writing it.
-- **Rules match the command and path as written.** `Bash(git push *)` doesn’t match [`git -C . push`](permissions.md#bash-rule-limits). Outside the sandbox, some Bash commands [can still read a file that a `Read` deny rule covers](permissions.md#what-read-and-edit-rules-cover), such as `grep -r` run from the directory that holds the file.
+- **Rules match the command and path as written.** `Bash(git push *)` doesn’t match [`git -C . push`](permissions.md#bash-rule-limits). Some Bash commands [can still read a file that a `Read` deny rule covers](permissions.md#what-read-and-edit-rules-cover), such as `grep -r` run from the directory that contains the file.
 
 - Copyable settings file
 
@@ -378,7 +378,7 @@ managed-settings.json
       "repo": "acme-corp/approved-plugins"
     }
   ],
-  // Sandbox every command Claude runs, refuse to start if the sandbox can't be
+  // Turn on the sandbox, refuse to start if it can't be
   // set up, and never let a blocked command retry outside the sandbox; network
   // limited to npm and GitHub, and users can't add domains
   "sandbox": {

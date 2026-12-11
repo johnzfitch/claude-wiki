@@ -2,8 +2,8 @@
 title: "Claude Approvals policy file reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals-policy"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-06T06:30:05Z"
-last_modified: "Sun, 06 Dec 2026 00:53:40 GMT"
+fetched_at: "2026-12-11T06:23:58Z"
+last_modified: "Fri, 11 Dec 2026 06:20:49 GMT"
 tags: ["claude-code"]
 ---
 
@@ -34,6 +34,11 @@ Back to top
 - [Protected files](#protected-files)
   - [Who has to approve a change to a protected file](#who-has-to-approve-a-change-to-a-protected-file)
   - [When Claude approves a change to a protected file](#when-claude-approves-a-change-to-a-protected-file)
+- [Organization policy](#organization-policy)
+  - [Organization rules and repository rules](#organization-rules-and-repository-rules)
+  - [Share locals and classifiers across repositories](#share-locals-and-classifiers-across-repositories)
+  - [Change or turn off an organization policy](#change-or-turn-off-an-organization-policy)
+  - [Name people on more than one GitHub host](#name-people-on-more-than-one-github-host)
 - [Policy file size and count limits](#policy-file-size-and-count-limits)
 - [Related resources](#related-resources)
 
@@ -103,7 +108,7 @@ While a change to a policy file is in an open pull request, Approvals can check 
 
 To give a directory its own rules beside the root policy file, add a `.claude/approvals.yml` inside it, such as `services/billing/.claude/approvals.yml`. For each changed file, Approvals walks up from that file’s directory. The deciding policy file is the first enforcing one that covers the changed file and contains a rule with a `verdict` key that [applies](#how-rules-combine-into-one-verdict) to that file.
 
-- **The nearest policy file decides**: it can ask for less than the root policy file. Above it, only rules marked `nested: inherit` still count.
+- **The nearest policy file decides**: it can ask for less than the root policy file. Above it, rules marked `nested: inherit` still count. A parent policy file can [bypass it](#how-rules-combine-into-one-verdict) with `nested: bypass`.
 - **`paths` start at the directory**: in `services/billing/.claude/approvals.yml`, write `api/**` to match the files under `services/billing/api/`
 - **`locals` reach down**: in a policy file, you can use the locals of the policy files above it
 - **Each policy file has its own `mode`**: while the root policy file observes, none of its rules count under a directory’s enforcing policy file, the `nested: inherit` rules included
@@ -127,7 +132,7 @@ Write these keys at the top level of the file:
 | `version` | Yes | `1` |  | The schema version, as a bare number |
 | `rules` | Yes | List of [rules](#rule-keys) |  | Rule order doesn’t matter |
 | `mode` | No | `enforce`, `observe` | `enforce` | `observe` shows what the rules would decide and holds for every rule in the file. For the checks that still aren’t neutral, and for pull requests into other branches, see [Approvals in observe mode](approvals-pull-requests.md#approvals-in-observe-mode) |
-| `nested` | No | `overwrite`, `inherit` | `overwrite` | The default for this file’s rules. See [Policy files in subdirectories](#policy-files-in-subdirectories) |
+| `nested` | No | `overwrite`, `inherit`, [`bypass`](#organization-rules-and-repository-rules) | `overwrite` | The default for this file’s rules. See [Policy files in subdirectories](#policy-files-in-subdirectories) |
 | `run` | No | `sequential`, `parallel` | `sequential` | The default for this file’s rules. See [When a classifier runs](approvals-classifiers.md#when-a-classifier-runs) |
 | `locals` | No | Map of names to values |  | Values to reuse. See [`locals` and `use`](#locals-and-use) |
 
@@ -147,7 +152,7 @@ To add a rule to your policy file, give the rule the `purpose` and `paths` keys,
 | [`findings`](#findings) | Map | No list | Who may close a classifier’s finding |
 | [`use`](#locals-and-use) | List of `"@name"` |  | Locals whose keys are copied into the rule |
 | `mode` | `enforce`, `observe` | The file’s | Only an enforced rule [applies to or covers](#how-rules-combine-into-one-verdict) a file |
-| `nested` | `overwrite`, `inherit` | The file’s | `inherit` keeps the rule in force under the policy files below |
+| `nested` | `overwrite`, `inherit`, `bypass` | The file’s | `inherit` keeps the rule in force under the policy files below. On a rule with a `verdict`, [`bypass`](#organization-rules-and-repository-rules) applies the rule in place of their rules and this file’s `overwrite` rules |
 | `run` | `sequential`, `parallel` | The file’s | Whether the rule’s own classifiers start in turn or together |
 
 ### [](#paths)`paths`
@@ -173,7 +178,7 @@ Write a condition as `true`, `false`, or one double-quoted string with a fact’
 - **Quotes**: single quotes around a login, a branch pattern, or a whole `!` item in a [list of people](#people-lists), as in `"ANY pr/authors = [humans, '!acme/interns']"`. No quotes around a team, a `bot:` name, or a fact without a `!`, as in `"ALL pr/authors = ['ana-acme', acme/payments]"`
 - **Classifiers**: `claude/code_review = pass`, `repo/change_risk <= medium`, and the other forms under [Read a classifier’s answer from a rule](approvals-classifiers.md#read-a-classifier%E2%80%99s-answer-from-a-rule)
 
-A fact comes from the pull request itself:
+A fact comes from the pull request or its repository:
 
 | Fact | Example | Holds |
 |:---|:---|:---|
@@ -184,6 +189,7 @@ A fact comes from the pull request itself:
 | `pr/opened_by` | `"pr/opened_by = acme/release"` | The account that opened the pull request. After someone else pushes to a bot’s pull request, an override on `pr/opened_by = bot:dependabot` stops lowering what the rule asks for |
 | `pr/approved_by` | `"ANY pr/approved_by = acme/security"` | People with write access who approved the current diff. Authors and bots aren’t among them. Also takes `= empty` and `!= empty`, with no `ANY` or `ALL` |
 | `pr/base` | `"pr/base = 'release/**'"` | The branch that the pull request targets |
+| `settings/repo_visibility` | `"settings/repo_visibility = public"` | The repository’s visibility: `public`, `internal`, or `private`. |
 
 ### [](#verdict)`verdict`
 
@@ -236,7 +242,7 @@ In a rule’s own `if`, a comparison with no answer fails the check, whoever app
 
 ### [](#advisory)`advisory`
 
-Under `advisory`, list classifier names or calls, such as `[claude/code_review, repo/change_risk]`. A `repo/` classifier listed here [can run](approvals-classifiers.md#when-a-classifier-runs), and each run is billed. List it in a rule that has a `verdict`. To keep Code Review’s automatic reviews, list `claude/code_review` here, or read it in an `if`, in a rule that has a `verdict` and matches the files you want reviewed.
+Under `advisory`, list classifier names or calls, such as `[claude/code_review, repo/change_risk]`. A `repo/` classifier listed here [can run](approvals-classifiers.md#when-a-classifier-runs), and each run is billed. If you list `claude/code_review`, you can be [billed for a review at each push](approvals-setup.md#what-approvals-costs), even where Code Review is off or [set to review less often](code-review-setup.md#set-when-reviews-run). To let Approvals reuse a classifier’s earlier review or answer after a push, write a condition for that classifier under [`reuse`](#reuse) in an enforced rule. Some pushes can still get a new, billed review. To keep Code Review’s automatic reviews, list `claude/code_review` under `advisory`, or read it in an `if`, in a rule that matches the files you want reviewed. If a rule that names a classifier has an `if` or is in observe mode, give the rule a `verdict`.
 
 ### [](#reuse)`reuse`
 
@@ -324,12 +330,12 @@ Approvals takes the strictest of the verdicts that apply: `blocks` outranks `com
 
 - **Matches**: a rule matches a changed file when its `paths` include the file and no `"!"` item takes it out
 - **Applies**: a rule applies to a changed file when it matches, its [`mode`](#rule-keys) is `enforce`, and its `if` is true or absent
-- **Covers**: a rule covers a changed file when it matches, its `mode` is `enforce`, and it has a `verdict`, whatever its `if` says
+- **Covers**: a rule covers a changed file when it matches, its `mode` is `enforce`, and it has a `verdict`, whatever its `if` says, unless the `if` excludes the repository’s visibility
 
 Approvals picks a policy file, then rules, then verdicts:
 
 1.  **The policy file**: for each changed file, the [nearest enforcing one](#policy-files-in-subdirectories) that covers it and contains a rule with a `verdict` key that applies.
-2.  **The rules**: the ones that apply to each changed file, in that policy file or marked `nested: inherit` in a policy file higher up.
+2.  **The rules**: the ones that apply to each changed file, in that policy file or marked `nested: inherit` in a policy file higher up. If a [`nested: bypass`](#rule-keys) rule with a `verdict` applies, it bypasses the `overwrite` rules in that rule’s policy file and all rules in the policy files below it.
 3.  **Each rule’s verdict**: its own, or its first true [`override`](#override).
 4.  **One verdict for the pull request**: the strictest across all changed files. One person can fill a seat in several rules, and the shortest `max_age` applies.
 
@@ -346,7 +352,7 @@ To avoid these, cover every path with root rules that have no `if`, as the first
 
 ## [](#how-people’s-approvals-are-counted)How people’s approvals are counted
 
-An approval can count when an account with write access gives it in a GitHub review or an [`@claude approve`](approvals-pull-requests.md#comment-commands-for-approvals) comment. It has to be on the latest commit, or on an earlier one that [still counts](#earlier-approvals-after-a-new-push). While a person with write access requests changes on a pull request that has a covered file, the **Claude Approvals** check normally reads **Changes requested** once nothing else holds it.
+An approval can count when an account with write access gives it in a GitHub review or an [`@claude approve`](approvals-pull-requests.md#comment-commands-for-approvals) comment. It has to be on the latest commit, or on an earlier one that [still counts](#earlier-approvals-after-a-new-push).
 
 ### [](#whether-a-pull-request’s-author-counts)Whether a pull request’s author counts
 
@@ -392,6 +398,82 @@ The person that Approvals asks for can be the pull request’s author:
 ### [](#when-claude-approves-a-change-to-a-protected-file)When Claude approves a change to a protected file
 
 Claude approves a pull request that changes a protected file only if a rule applies to that file and every rule that applies says `approves`. A rule on `"**"` can count. Claude doesn’t approve a pull request that changes a `.gitattributes` file, a symlink, or a submodule pointer, whatever the rules say.
+
+## [](#organization-policy)Organization policy
+
+To apply the same rules across your GitHub organization, put them in an organization policy, a policy file that you keep in one config repository:
+
+1.  Create a repository named `claude-config`, and install the [Claude GitHub App](approvals-setup.md#prerequisites) on all of your organization’s repositories. The rules apply only in repositories that have the App installed.
+2.  Protect the default branch of `claude-config`. Anyone who can push there can change the rules for your other repositories.
+3.  In `claude-config`, write your rules in `.claude/approvals.yml`. Start each `paths` pattern with `org:` and a repository name or wildcard, as in `"org:*/src/**"`, or `"!org:*/docs/**"` to exclude files. If an organization rule uses Code Review or a custom classifier, [you can be billed for runs](approvals-setup.md#what-approvals-costs) in every repository that the rule matches, even in observe mode.
+4.  If the rules use a custom classifier, [save it in `claude-config`](#share-locals-and-classifiers-across-repositories). The organization policy can reference it as `repo/<name>`. Your other repositories reference it as `org/<name>`.
+5.  Merge `.claude/approvals.yml` into the default branch of `claude-config`. Organization policies are on by default, so if the file is invalid, the **Claude Approvals** check fails in your other repositories too, even in observe mode.
+
+These patterns show how to match repositories and their files:
+
+| Pattern | Matches |
+|:---|:---|
+| `"org:**"` | Every file of every repository |
+| `"org:web-*/src/**"` | The top-level `src` folder of repositories whose names start with `web-` |
+| `"org:**/.claude/**"` | A `.claude` folder at any depth, in every repository |
+| `"!org:sandbox/**"` | Excludes the `sandbox` repository from this rule |
+| `"src/**"` | The `src` folder of the config repository alone |
+
+This example asks for two people by default, and for someone from `acme/security` on a change to `REVIEW.md` or under `.claude/`:
+
+```python
+# .claude/approvals.yml, in claude-config
+version: 1
+mode: observe  # Remove this line to begin enforcement
+rules:
+  - purpose: "By default, a change takes two people."
+    paths: ["org:**", "!org:sandbox/**"]
+    verdict: { claude: comments, seats: 2 }
+  - purpose: "A change to the review rules takes someone from security."
+    paths: ["org:**/.claude/**", "org:**/REVIEW.md", "!org:sandbox/**"]
+    nested: inherit
+    verdict: { claude: comments, seats: [{ count: 1, from: [acme/security, "!pr/authors"] }] }
+```
+
+After you merge `.claude/approvals.yml`, test the rules and then enforce them:
+
+1.  In a repository with no policy file, open a pull request that changes a file the rules match, and look for the **Claude Approvals** check.
+2.  In `claude-config`, delete the `mode: observe` line if the file has one.
+3.  [Require the check](approvals-setup.md#enforce-your-policy-and-require-claude-approvals) in each repository that the rules match.
+
+### [](#organization-rules-and-repository-rules)Organization rules and repository rules
+
+The organization policy is the parent of each repository’s root policy file, so `nested` works as it does in [any parent policy file](#policy-files-in-subdirectories). To choose which rules win, set `nested` on the organization’s rule:
+
+| `nested` | Result |
+|:---|:---|
+| `overwrite`, the default | If a repository’s own rule with a `verdict` applies to a file, Approvals uses that rule, stricter or looser, in place of the organization’s rule |
+| `inherit` | A pull request has to meet both the organization’s rule and the repository’s rules |
+| `bypass` | If the organization’s rule has a `verdict` and applies to a file, it bypasses the repository’s rules for that file, including stricter ones and ones marked `inherit`. It also bypasses the organization’s `overwrite` rules |
+
+### [](#share-locals-and-classifiers-across-repositories)Share locals and classifiers across repositories
+
+To use a local or a classifier in several repositories’ policy files, merge it into the config repository first:
+
+- **[Locals](#locals-and-use)**: define the local in the organization’s policy file, then write `"@name"` in a repository’s policy file
+- **[Custom classifiers](approvals-classifiers.md#add-a-custom-classifier)**: save the classifier in the config repository’s `.claude/classifiers/<name>/` folder, then write `org/<name>` in another repository’s policy file
+
+Before you delete a shared local or classifier, remove references to it, or Approvals refuses those policy files.
+
+### [](#change-or-turn-off-an-organization-policy)Change or turn off an organization policy
+
+To use another config repository or stop applying the organization’s rules, follow these steps:
+
+1.  In your repositories’ policy files, remove each `"@name"` and `org/<name>` reference to the current config repository, unless you’re moving to one that defines the same name.
+2.  In each repository that will be left with no rules, [check how GitHub treats stale approvals and stop requiring the **Claude Approvals** check](approvals-setup.md#turn-off-approvals).
+3.  With an [Owner role](../13-Enterprise-Admin/server-managed-settings.md#access-control), go to [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-ship) and click **Edit** on the GitHub organization’s row. Pick another **Config repository**, or turn off **Organization policy**.
+4.  In each repository left with no rules, dismiss Claude’s approving reviews on open pull requests.
+
+While the **Organization policy** switch is off, a **Claude Approvals** check that’s required on the default branch normally ends neutral in a repository that has no policy file. GitHub counts that as passing. The organization’s rules also stop applying if you delete its policy file or remove the Claude GitHub App from the config repository. Complete steps 1 and 2 before you do either, and step 4 afterward.
+
+### [](#name-people-on-more-than-one-github-host)Name people on more than one GitHub host
+
+To name people in a policy file shared across GitHub hosts, list each login and team once per host. Prefix the name with `github:` for github.com, or with the hostname for another host, as in `[github:acme/security, acme.ghe.com:corp/security]`. For bots other than `bot:claude` and `bot:github-actions`, put the host first, as in `github:bot:renovate`. On a single host, write names with no prefix.
 
 ## [](#policy-file-size-and-count-limits)Policy file size and count limits
 

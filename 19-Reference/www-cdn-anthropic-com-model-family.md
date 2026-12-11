@@ -2,7 +2,7 @@
 title: "Model family"
 source_url: "https://www-cdn.anthropic.com/31021aea87c30ccaecbd2e966e49a03834bfd1d2/pricing.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-05T06:21:08Z"
+fetched_at: "2026-12-11T06:25:25Z"
 tags: ["news-research"]
 ---
 

@@ -2,9 +2,9 @@
 title: "Find bugs with ultrareview - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/ultrareview"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-13T06:32:54Z"
-last_modified: "Fri, 13 Nov 2026 06:21:45 GMT"
-tags: ["claude-code"]
+fetched_at: "2026-12-11T06:23:28Z"
+last_modified: "Fri, 11 Dec 2026 05:00:52 GMT"
+tags: ["claude-code", "cli"]
 ---
 
 ## On this page
@@ -24,7 +24,7 @@ Back to top
 - [How ultrareview compares to /code-review](#how-ultrareview-compares-to-%2Fcode-review)
 - [Related resources](#related-resources)
 
-Code review and pull requests
+On-demand reviews
 
 # Find bugs with ultrareview
 
@@ -44,23 +44,17 @@ Ultrareview is a deep code review that runs as a [cloud session](claude-code-on-
 
 Ultrareview requires authentication with a claude.ai account because it runs as a cloud session on Anthropic’s infrastructure. If you are signed in with an API key only, run `/login` and authenticate with claude.ai first. Ultrareview is not available when using Claude Code with Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry, and it is not available to organizations that have enabled Zero Data Retention or have the [HIPAA configuration](hipaa-setup.md) applied. In these cases, `/code-review ultra` runs a local review in your session instead. Organizations that use [customer-managed encryption keys](../04-API-Reference/Other/manage-claude-cmek.md) (CMEK) can’t run ultrareview. To review your changes locally, run `/code-review`.
 
+## [](#run-ultrareview-from-the-cli)Run ultrareview from the CLI
 
-[​](#run-ultrareview-from-the-cli)
-
-Run ultrareview from the CLI
-
-Start a review from any git repository:
+To review the diff between your current branch and the default branch, including uncommitted and staged changes, run this command in any git repository:
 
 ```python
 /code-review ultra
 ```
 
-Without arguments, ultrareview reviews the diff between your current branch and the default branch, including uncommitted and staged changes. For a branch review, Claude Code bundles the repository state and uploads it to a cloud sandbox under the rules for [uploading a local repository to a cloud session](claude-code-on-the-web.md#send-local-repositories-without-github), which cover the size limits, the checkout requirements, and what happens to uncommitted changes in files named like credentials or keys, such as `.env` and `*.tfvars` files. When you [review a pull request](#review-a-pull-request), Claude Code uploads nothing from your machine. Before launching, Claude Code shows a confirmation dialog with the review scope, your remaining free runs, and the estimated cost; for a branch review, the scope includes the file and line count. After you confirm, the review continues in the background while you keep using your session. The command runs only when you invoke it with `/code-review ultra`; Claude doesn’t start an ultrareview on its own.
+For a branch review, Claude Code bundles the repository state and uploads it to a cloud sandbox under the rules for [uploading a local repository to a cloud session](claude-code-on-the-web.md#send-local-repositories-without-github), which cover the size limits, the checkout requirements, and what happens to uncommitted changes in files named like credentials or keys, such as `.env` and `*.tfvars` files. When you [review a pull request](#review-a-pull-request), Claude Code uploads nothing from your machine. In an interactive terminal session, Claude Code shows a confirmation dialog before launching, with the review scope and your remaining free runs or the estimated cost. For a branch review, the scope includes the file and line count. After you confirm, the review continues in the background while you keep using your session. The command runs only when you invoke it with `/code-review ultra`; Claude doesn’t start an ultrareview on its own.
 
-
-[​](#review-against-a-different-base)
-
-Review against a different base
+### [](#review-against-a-different-base)Review against a different base
 
 To compare against a base other than the default branch, pass the branch name. This example reviews your current branch against `develop` instead:
 
@@ -70,10 +64,7 @@ To compare against a base other than the default branch, pass the branch name. T
 
 The base branch doesn’t need to exist in your local clone; Claude Code fetches it from `origin`. If the name has a typo, Claude Code suggests the closest branch name in the error. A commit id or tag also works as the base, and the review then covers the changes on your branch since that commit.
 
-
-[​](#review-a-pull-request)
-
-Review a pull request
+### [](#review-a-pull-request)Review a pull request
 
 To review a pull request on `github.com` instead of a local branch, pass the PR number:
 
@@ -83,10 +74,7 @@ To review a pull request on `github.com` instead of a local branch, pass the PR 
 
 The command also accepts `#1234`, `PR 1234`, and pasted PR URLs; a pasted URL must point to the repository in your current directory. PR mode needs a repository on `github.com`. For a repository on a [GitHub Enterprise Server](github-enterprise-server.md) instance, run `/code-review ultra` without a PR number to review your local branch instead. In PR mode, the cloud sandbox clones the pull request from `github.com` instead of uploading your working tree. It uses the GitHub account connected to your Claude account, so that account needs read access to the repository. Run [`/web-setup`](web-quickstart.md#connect-from-your-terminal) to connect your GitHub CLI login to your Claude account.
 
-
-[​](#post-findings-to-the-pull-request)
-
-Post findings to the pull request
+### [](#post-findings-to-the-pull-request)Post findings to the pull request
 
 On Claude Code v2.1.227 or later, when you review a pull request on `github.com`, you can have Claude post the finished findings to the PR as a single plain comment from your own GitHub account. The comment isn’t a review or an approval, and it ends with a “Generated by Claude Code” note. When you review a branch, Claude Code shows the findings in your session only. Claude Code never posts unless you choose to on that run, and `--no-post` is the default. Posting is a choice you make for each run:
 
@@ -99,10 +87,7 @@ Claude Code doesn’t post from your machine. It sends the review’s session ID
 - **Already posted**: an earlier post of the same review already put the comment on the PR, so Claude links you to the pull request instead of posting again.
 - **Failed**: Claude tells you why, and the findings stay in your terminal so you can post them by hand.
 
-
-[​](#pass-a-request-in-plain-words)
-
-Pass a request in plain words
+### [](#pass-a-request-in-plain-words)Pass a request in plain words
 
 You can also describe what you’re working on in plain words:
 
@@ -114,10 +99,7 @@ The review still covers your current branch, the same scope as running with no a
 
 If your repository is too large to bundle, Claude Code prompts you to use PR mode instead. For a repository on `github.com`, push your branch and open a draft PR, then run `/code-review ultra <PR-number>`.
 
-
-[​](#diff-limits-and-fallbacks)
-
-Diff limits and fallbacks
+### [](#diff-limits-and-fallbacks)Diff limits and fallbacks
 
 Ultrareview checks the diff before any review work runs and tells you when it can’t review it as-is:
 
@@ -126,10 +108,7 @@ Ultrareview checks the diff before any review work runs and tells you when it ca
 - **First commit**: a repository’s first commit has nothing earlier to compare with, so ultrareview reviews every file in it after you confirm in the launch dialog. If you have untracked files, it refuses instead and tells you to `git add` the ones you want reviewed. The same size limits apply. A first commit is reviewed whole only after that confirmation, so the `claude ultrareview` subcommand and `claude -p` refuse it and point you to an interactive session instead. Requires Claude Code v2.1.277 or later
 - **No merge base**: when your branch shares no history with the base branch, or the repository has no base branch to compare with, ultrareview reviews every tracked file in the repository instead. The fallback requires a full clone and applies the same size limits. It launches only when you confirm in the launch dialog or run the `claude ultrareview` subcommand yourself. In `claude -p` and anywhere else neither happens, ultrareview refuses, says the review would cover every file, and points you to an interactive session. On a checkout with no branches or other refs, such as a detached HEAD created by checking out `FETCH_HEAD` after fetching a URL, Claude Code [refuses the review](errors.md#your-checkout-has-no-branches) and suggests creating a branch first
 
-
-[​](#pricing-and-free-runs)
-
-Pricing and free runs
+## [](#pricing-and-free-runs)Pricing and free runs
 
 Ultrareview is a premium feature that bills against usage credits rather than your plan’s included usage.
 
@@ -140,15 +119,12 @@ Ultrareview is a premium feature that bills against usage credits rather than yo
 | Ultra | 3 free runs | billed as [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
 
 - **Free runs**: the three Pro, Max, and Ultra runs are a one-time allotment per account and don’t refresh.
-- **Cost per review**: after you use the free runs, typically \$5 to \$25 in usage credits depending on the size of the change, matching the estimate the launch dialog shows before each run.
+- **Cost per review**: after you use the free runs, typically \$5 to \$25 in usage credits depending on the size of the change, matching the estimate the launch dialog shows.
 - **When a run counts**: once the cloud session starts. A review you stop early or that fails to complete still uses a free run; a paid review bills only for the portion that ran.
 
 Because ultrareview always bills as usage credits outside the free runs, your account or organization must have usage credits turned on before you can launch a paid review. If usage credits aren’t turned on, Claude Code blocks the launch. If you can manage billing for your account, Claude Code links you to the billing settings where you can turn on usage credits. You can also run `/usage-credits` to check or change your usage-credits setting. Claude Code asks you to confirm usage-credits billing once per conversation: when you start a new conversation, for example with `/clear`, Claude Code shows the confirmation again for the next paid review.
 
-
-[​](#track-a-running-review)
-
-Track a running review
+## [](#track-a-running-review)Track a running review
 
 A review typically takes 5 to 15 minutes. The review runs as a background task, so you can keep working in your session or start other commands. If you chose to [post the findings to the pull request](#post-findings-to-the-pull-request), keep the session open until the review finishes; if the session ends first, Claude Code posts nothing. Use `/tasks` to see running and completed reviews, open the detail view for a review, or stop a review that is in progress. If you stop a review, Claude Code archives the cloud session and doesn’t return partial findings. Claude can also tell you that a review was stopped or that its session wasn’t found:
 
@@ -158,10 +134,7 @@ A review typically takes 5 to 15 minutes. The review runs as a background task, 
 
 When the review finishes, Claude Code shows the verified findings as a notification in your session. Each finding includes the file location and an explanation of the issue so you can ask Claude to fix it directly.
 
-
-[​](#run-ultrareview-non-interactively)
-
-Run ultrareview non-interactively
+## [](#run-ultrareview-non-interactively)Run ultrareview non-interactively
 
 Use the `claude ultrareview` subcommand to start an ultrareview from CI or a script without an interactive session. The subcommand launches the same review as `/code-review ultra`, blocks until the remote review finishes, and prints the findings to stdout. If the run exits with `Error: Workspace not trusted`, see [Trust the folder before the review runs](#trust-the-folder-before-the-review-runs).
 
@@ -196,10 +169,7 @@ If the subcommand exits before the findings arrive, they never reach your termin
 
 For automatic reviews on GitHub pull requests, [Code Review](code-review.md) integrates with your repository directly and posts findings as inline PR comments without a CLI step.
 
-
-[​](#trust-the-folder-before-the-review-runs)
-
-Trust the folder before the review runs
+### [](#trust-the-folder-before-the-review-runs)Trust the folder before the review runs
 
 When `claude ultrareview` asks `Trust <folder>? [y/N]`, answer `y` to [trust the folder](permissions.md#project-allow-rules-and-workspace-trust). Trust it only if you trust its code, because git and Claude Code can then run programs named in its git configuration and project settings. When it can’t ask you, such as in a CI job or with output sent to a file, it exits with [`Error: Workspace not trusted`](errors.md#workspace-not-trusted-when-running-claude-ultrareview). Append `--trust-workspace` to trust the folder for that run:
 
@@ -209,10 +179,7 @@ claude ultrareview 1234 --trust-workspace
 
 To review an untrusted pull request, run `claude ultrareview <PR number> --trust-workspace` from a branch you trust. The PR is [cloned in the cloud](#review-a-pull-request), so you don’t need its branch locally.
 
-
-[​](#how-ultrareview-compares-to-/code-review)
-
-How ultrareview compares to /code-review
+## [](#how-ultrareview-compares-to-/code-review)How ultrareview compares to /code-review
 
 Both reviews examine code, but you use them at different stages of your workflow.
 
@@ -227,10 +194,13 @@ Both reviews examine code, but you use them at different stages of your workflow
 
 Use `/code-review` for fast feedback as you work, or pass a PR number to review a teammate’s pull request before approving it. Use `/code-review ultra` before merging a substantial change when you want a deeper pass that catches issues a local review might miss.
 
-
-[​](#related-resources)
-
-Related resources
+## [](#related-resources)Related resources
 
 - [Use Claude Code in the cloud](claude-code-on-the-web.md): learn how cloud sessions and cloud sandboxes work
 - [Manage costs effectively](../17-Billing-Plans/costs.md): track usage and set spending limits
+
+
+Review code locally
+
+
+Security guidance plugin

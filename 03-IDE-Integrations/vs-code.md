@@ -2,8 +2,8 @@
 title: "Use Claude Code in VS Code - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/vs-code"
 category: "03-IDE-Integrations"
-fetched_at: "2026-12-10T06:25:09Z"
-last_modified: "Thu, 10 Dec 2026 05:28:33 GMT"
+fetched_at: "2026-12-11T06:23:14Z"
+last_modified: "Fri, 11 Dec 2026 05:00:53 GMT"
 tags: ["claude-code", "ide"]
 ---
 

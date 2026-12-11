@@ -2,7 +2,7 @@
 title: "Invites - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/invites"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:30:29Z"
+fetched_at: "2026-12-11T06:24:20Z"
 tags: ["api"]
 ---
 
@@ -125,7 +125,7 @@ ID of the Invite.
 
 
 
-"already_member"⁠HTTP status 400
+HTTP status 400error_code: "already_member"
 
 
 
@@ -143,7 +143,7 @@ error_code: "already_member"
 
 
 
-"cannot_invite_emails_with_unverified_domains"⁠HTTP status 400
+HTTP status 400error_code: "cannot_invite_emails_with_unverified_domains"
 
 
 
@@ -161,7 +161,7 @@ error_code: "cannot_invite_emails_with_unverified_domains"
 
 
 
-"email_domain_not_allowed"⁠HTTP status 400
+HTTP status 400error_code: "email_domain_not_allowed"
 
 
 
@@ -179,7 +179,7 @@ error_code: "email_domain_not_allowed"
 
 
 
-"invite_already_exists"⁠HTTP status 400
+HTTP status 400error_code: "invite_already_exists"
 
 
 

@@ -2,7 +2,7 @@
 title: "What is the Pro plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-10T06:26:47Z"
+fetched_at: "2026-12-11T06:24:16Z"
 tags: ["billing"]
 ---
 
@@ -71,4 +71,4 @@ For more information about usage and length limits, refer to **[Understanding us
 
 Our Max and Ultra plans offer more usage for individuals than Pro plans. For additional information, see **[What is the Max plan?](what-is-the-max-plan.md)** and **[What is the Ultra plan?](https://support.claude.com/en/articles/17728952)**
 
-Pro subscribers can also enable usage credits to continue working with Claude beyond the plan’s included usage limits. For more information and instructions for enabling this feature, see **[Manage usage credits for paid Claude plans](12429409.md)**.
+Pro subscribers can also enable usage credits to continue working with Claude beyond the plan’s included usage limits. For more information and instructions for enabling this feature, see **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-)**.

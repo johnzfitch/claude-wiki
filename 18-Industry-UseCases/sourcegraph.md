@@ -1,9 +1,8 @@
 ---
 title: "Sourcegraph Claude Platform (API) case study | Claude by Anthropic"
-source_url: "https://www.claude.com/customers/sourcegraph"
+source_url: "https://www.anthropic.com/customers/sourcegraph"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:26Z"
-last_modified: "Thu, 10 Dec 2026 06:23:35 GMT"
+fetched_at: "2026-12-11T06:25:50Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -66,6 +65,9 @@ These advancements will help solidify Cody as an essential tool in a developerâ€
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -73,6 +75,3 @@ These advancements will help solidify Cody as an essential tool in a developerâ€
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

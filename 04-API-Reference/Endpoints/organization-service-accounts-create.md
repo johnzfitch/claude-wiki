@@ -2,7 +2,7 @@
 title: "Create Service Account - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/service_accounts/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:30:29Z"
+fetched_at: "2026-12-11T06:23:39Z"
 tags: ["api"]
 ---
 
@@ -32,7 +32,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 Create a service account.
 
-A service account is a named workload identity that federation rules target. `organization_role` is `developer` (default) or `admin`; a rule may only be created or retargeted to grant `org:admin` scope when the target's `organization_role` is `admin`. Creating an `admin`-role service account requires an interactive credential (a user OAuth token or a Console session) — a workload may only create `developer`-role service accounts.
+A service account is a named workload identity that federation rules target. `organization_role` is `developer` (default) or `admin`. A token with `org:admin` scope can do only what the service account's roles allow. Creating an `admin`-role service account requires an interactive credential (a user OAuth token or a Console session) — a workload may only create `developer`-role service accounts.
 
 ##### Headers
 
@@ -106,7 +106,11 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -148,7 +152,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

@@ -2,7 +2,7 @@
 title: "Compliance Settings - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/compliance_settings"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:30:22Z"
+fetched_at: "2026-12-11T06:23:32Z"
 tags: ["api"]
 ---
 
@@ -38,6 +38,16 @@ Retrieve your organization's Compliance Settings.
 Update your organization's Compliance Settings.
 
 ##### Models
+
+
+
+ComplianceAPIInUseErrorDetails object{ error_code }
+
+
+
+error_code: "compliance_api_in_use"
+
+
 
 
 
@@ -192,3 +202,31 @@ defaultenabled
 
 
 ComplianceSettingsStateDisabled object{ type: "disabled" }
+
+
+
+
+
+type: "disabled"
+
+
+
+defaultdisabled
+
+##### Errors
+
+
+
+HTTP status 400error_code: "compliance_api_in_use"
+
+
+
+The Compliance API can't be disabled because the organization has a feature that requires it. The error message says which feature. For help, contact Anthropic support.
+
+
+
+details: [ComplianceAPIInUseErrorDetails](https://platform.claude.com/docs/en/api/http/organization/compliance_settings#compliance_api_in_use_error_details) { error_code }
+
+
+
+error_code: "compliance_api_in_use"

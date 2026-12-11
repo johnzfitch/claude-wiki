@@ -2,7 +2,7 @@
 title: "List Organization Rate Limits - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/rate_limits/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:30:18Z"
+fetched_at: "2026-12-11T06:24:06Z"
 tags: ["api"]
 ---
 
@@ -360,7 +360,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

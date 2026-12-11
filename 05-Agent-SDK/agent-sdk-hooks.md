@@ -2,8 +2,8 @@
 title: "Intercept and control agent behavior with hooks - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/hooks"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-03T06:29:44Z"
-last_modified: "Thu, 03 Dec 2026 06:23:08 GMT"
+fetched_at: "2026-12-11T06:22:59Z"
+last_modified: "Fri, 11 Dec 2026 05:00:56 GMT"
 tags: ["agents", "claude-code", "hooks", "sdk"]
 ---
 
@@ -214,6 +214,7 @@ The SDK provides hooks for different stages of agent execution. Some hooks are a
 | `MessageDisplay` | No | Yes | An assistant message with text completes, once per message with the full message text | Reformat the displayed text without changing the transcript |
 | `Stop` | Yes | Yes | Agent execution stop | Save session state before exit |
 | `StopFailure` | No | Yes | The turn ends with an API error instead of a normal stop | Log failures or send alerts |
+| [`Interrupt`](agent-sdk-typescript.md#interrupthookinput) | No | Yes | An interrupt ends the main conversation’s turn | Log the interrupt’s source and reason |
 | `SubagentStart` | Yes | Yes | Subagent initialization | Track parallel task spawning |
 | `SubagentStop` | Yes | Yes | Subagent completion | Aggregate results from parallel tasks |
 | `PreCompact` | Yes | Yes | Conversation compaction request | Archive full transcript before summarizing |
@@ -305,7 +306,7 @@ Every hook callback receives three arguments:
 
 Your callback returns an object with two categories of fields:
 
-- **Top-level fields** are accepted on every event: `systemMessage` shows a message to the user, and `continue` (`continue_` in Python) determines whether the agent keeps running after this hook. Some events discard them or deliver them elsewhere. Each [event’s section](../07-Hooks/hooks.md#hook-events) on the hooks page says where they land.
+- **Top-level fields** are accepted on every event: set `systemMessage` to show the user a message, or set `continue` (`continue_` in Python) to `false` to [end the current turn](../07-Hooks/hooks.md#json-output). Some events discard them or deliver them elsewhere.
 - **`hookSpecificOutput`** controls the current operation. The fields you set inside depend on the hook event type:
   - For `PreToolUse` hooks, this is where you set `permissionDecision` (`"allow"`, `"deny"`, `"ask"`, or `"defer"`), `permissionDecisionReason`, and `updatedInput`. If you return `"defer"`, the turn ends with a result message whose `stop_reason` is `"tool_deferred"`, so you can [resume the call later](../07-Hooks/hooks.md#defer-a-tool-call-for-later).
   - For `PostToolUse` hooks, you can set `additionalContext` to append information to the tool result. To replace the tool’s output before Claude sees it, set `updatedToolOutput`, which works for built-in and MCP tools in both SDKs. The older `updatedMCPToolOutput` field replaces MCP tool output only.
@@ -898,7 +899,7 @@ const myHook: HookCallback = async (input, toolUseID, { signal }) => {
 
 ### [](#hook-timeout)Hook timeout
 
-Claude Code runs each callback with a timeout, which you set in seconds with the `timeout` field on its `HookMatcher`. When you don’t set one, Claude Code uses the event’s default: 600 seconds for most events, 30 seconds for `UserPromptSubmit`, `PreModelSwitch`, and `PostModelSwitch`, and 10 seconds for `MessageDisplay`. Claude Code runs `SessionEnd` callbacks under the shorter [SessionEnd timeout budget](../07-Hooks/hooks.md#sessionend-input), 1.5 seconds by default. When a callback exceeds its timeout, Claude Code cancels it and discards its output. On the events below, Claude Code then blocks the action or continues without the callback:
+Claude Code runs each callback with a timeout, which you set in seconds with the `timeout` field on its `HookMatcher`. When you don’t set one, Claude Code uses the event’s default: 600 seconds for most events, 30 seconds for `UserPromptSubmit`, `Interrupt`, `PreModelSwitch`, and `PostModelSwitch`, and 10 seconds for `MessageDisplay`. Claude Code runs `SessionEnd` callbacks under the shorter [SessionEnd timeout budget](../07-Hooks/hooks.md#sessionend-input), 1.5 seconds by default. When a callback exceeds its timeout, Claude Code cancels it and discards its output. On the events below, Claude Code then blocks the action or continues without the callback:
 
 - `PreToolUse`: Claude Code blocks the tool call. If every other hook returned nothing or only an `allow` decision, the tool result tells Claude the hook didn’t respond before its timeout, and the turn continues. If another of your hooks already denied the call, its deny still reaches Claude: the tool result includes that hook’s reason, and the timeout text can follow it. Before v2.1.210, Claude Code reported the timeout to Claude as a user rejection, which made unattended sessions stop and wait for input.
 - `PostToolUse` and `PostToolUseFailure`: Claude Code keeps the tool result and the turn continues.

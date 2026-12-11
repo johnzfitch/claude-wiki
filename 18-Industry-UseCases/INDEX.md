@@ -1,6 +1,6 @@
 # Industry Use Cases
 
-329 pages. The full text of every page is in [llms.txt](llms.txt).
+332 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [A conversation with IRC on frontline health data | Claude by Anthropic](irc-qa.md) — health facilities across 40 countries
 - [Adalat AI Claude Platform (API) case study | Claude by Anthropic](adalat-ai.md) — 50–200% productivity gains
@@ -52,6 +52,7 @@
 - [bunq Claude Code case study | Claude by Anthropic](bunq.md) — ~80% automated support resolution
 - [Campfire Claude Platform (API) case study | Claude by Anthropic](campfire.md) — in bank reconciliation time
 - [Canva Claude Enterprise case study | Claude by Anthropic](canva.md) — empowered with Claude for Work across all teams
+- [Canva Claude Enterprise case study | Claude by Anthropic](customers-canva.md) — empowered with Claude for Work across all teams
 - [Capitec Case Study | Claude by Anthropic | Claude by Anthropic](capitec.md) — About 30% less call-center time
 - [CARE Claude Enterprise case study | Claude by Anthropic | Claude by Anthropic](care-international.md) — saved each week per person on the roughly 20-person Foundation Partnerships team
 - [Carta Healthcare Claude Platform (API) case study | Claude by Anthropic](carta-healthcare.md) — in time required for clinical data abstraction
@@ -206,6 +207,7 @@
 - [National Domestic Workers Alliance Claude case study | Claude by Anthropic](national-domestic-workers-alliance.md) — 93% of beta testers took action
 - [National Domestic Workers Alliance Q&A | Claude by Anthropic](national-domestic-workers-alliance-qa.md) — 93% of beta testers acted on Ask Aya’s advice
 - [NBIM Claude Enterprise case study | Claude by Anthropic](nbim.md) — weekly per employee on Claude assisted analytical and operational tasks
+- [Netomi Claude Platform Q & A | Claude by Anthropic | Claude by Anthropic](netomi.md) — of the digital experience to each customer’s activity as they browse
 - [Nevis Claude Platform (API) case study | Claude by Anthropic](nevis.md) — saved per advisor on administrative tasks
 - [Newfront Claude Platform (API) case study | Claude by Anthropic](newfront.md) — in document processing through automation
 - [Nonprofits | Claude by Anthropic](nonprofits.md) — Claude helps nonprofits turn limited resources into lasting impact. Fund your mission, change how your organization runs, and build new tools or services for…
@@ -215,6 +217,7 @@
 - [Novo Nordisk Claude Code case study | Claude by Anthropic](novo-nordisk.md) — time spent producing clinical study documentation reduced from 10+ weeks to 10 minutes
 - [NRI Claude Platform (API) case study | Claude by Anthropic](nri.md) — for complex Japanese business documents
 - [OffDeal Claude Agent SDK case study | Claude by Anthropic](offdeal.md) — Claude Agent SDKClaude Platform
+- [Optiver Claude Code case study | Claude by Anthropic | Claude by Anthropic](optiver.md) — Time to connect Optiver to a new exchange
 - [OpusClip Claude Code case study | Claude by Anthropic](opusclip.md) — 100% automated sales call review coverage
 - [Orange Claude Platform (API) case study | Claude by Anthropic](orange.md) — improvements over existing processes
 - [Otter Claude Platform (API) case study | Claude by Anthropic](otter.md) — meetings summarized annually

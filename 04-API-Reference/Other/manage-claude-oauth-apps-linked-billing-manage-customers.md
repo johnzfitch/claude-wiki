@@ -2,7 +2,7 @@
 title: "Manage linked customers - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/manage-customers"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-03T06:30:38Z"
+fetched_at: "2026-12-11T06:24:30Z"
 tags: ["api", "billing"]
 ---
 
@@ -33,7 +33,7 @@ After customers link, you manage them from the Claude Console and from your back
 
 ## View customers and usage
 
-Open the [User profiles](https://platform.claude.com/user-profiles) page in the Console. Your app’s **Overview** tab also lists its linked customers. For each user profile, the User profiles page lists **Requests**, **Tokens**, and **Your spend** over the last 28 days. Click a profile to see its usage over the last 7, 28, or 90 days.
+Open the [User profiles](https://platform.claude.com/customers/user-profiles) page in the Console. Your app’s **Overview** tab also lists its linked customers. For each user profile, the User profiles page lists **Requests**, **Tokens**, and **Your spend** over the last 28 days. Click a profile to see its usage over the last 7, 28, or 90 days.
 
 - A profile with an active connection reads **Linked**, one whose connection has ended reads **Unlinked**, and one never linked reads **Not linked**. Only members with the Admin role see these statuses and **Unlink**.
 - **Your spend** is your own cost for the profile’s requests, before Anthropic applies any credits.
@@ -69,7 +69,7 @@ In the response, `connection_status.type` describes the profile’s connection t
 | `disconnected` | **Unlinked** | The profile was linked, and its connections have ended |
 | `not_connected` | **Not linked** | The profile has never been linked to your app |
 
-A `connected` status doesn’t promise that a request bills the customer. On every request that bills a customer, handle both `403` codes and the two `402` [billing errors](manage-claude-oauth-apps-linked-billing-errors.md#while-billing).
+A `connected` status doesn’t promise that a request bills the customer. On every request that bills a customer, handle the `403` codes and the two `402` [billing errors](manage-claude-oauth-apps-linked-billing-errors.md#while-billing).
 
 For a `disconnected` profile, these fields say more. The reasons listed are examples:
 
@@ -185,7 +185,7 @@ To bill a customer through a different Claude organization of theirs, unlink the
 
 Start when a person with the Admin or Billing role in the other organization is ready to approve. Then:
 
-1.  Unless the customer has already unlinked your app on their [Linked platforms](https://platform.claude.com/linked-platforms) page, [unlink the customer](#unlink-a-customer).
+1.  Unless the customer has already unlinked your app on their [Linked platforms](https://platform.claude.com/keys/linked-platforms) page, [unlink the customer](#unlink-a-customer).
 2.  [Send them to approve](manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md#send-them-to-approve) again with the same user profile and scope, and have the person approve for the other organization.
 3.  Store the new `connection_id` in place of the earlier one, and store the new OAuth tokens if you use them. The profile then shows as **Linked** again, through the other organization.
 
@@ -195,7 +195,7 @@ The first organization’s spend cap for your app doesn’t carry over. For the 
 
 Before you move a customer off their own API key, weigh two costs:
 
-- **You pay for what can’t bill a customer:** [Message Batches](../Guides/build-with-claude-batch-processing.md), Claude Managed Agents, and billable code execution.
+- **You pay for what can’t bill a customer:** [Message Batches](../Guides/build-with-claude-batch-processing.md), Claude Managed Agents, and billable code execution. An organization that Anthropic has [limited to billing customers](manage-claude-oauth-apps-organization-billing-connections.md#limited-to-billing-customers) can’t use these features.
 - **The requests run in your organization:** Your rate limits and data terms apply. The customer’s zero data retention, business associate agreement (BAA), customer-managed encryption keys (CMEK), and IP allowlist don’t. See [Whose terms and limits apply](manage-claude-oauth-apps-organization-billing-connections.md#whose-data-terms-and-rate-limits-apply).
 
 To move a customer:
@@ -204,11 +204,11 @@ To move a customer:
 2.  Instead of their key, bill their requests as your operator service account, and set `bill_to: "user_profile"` in [`billing_policy`](manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md#bill-a-request).
 3.  Delete the stored API key, and tell the customer that you did.
 
-Their requests then add to their profile’s **Requests** on your [User profiles](https://platform.claude.com/user-profiles) page. They add nothing to **Your spend**.
+Their requests then add to their profile’s **Requests** on your [User profiles](https://platform.claude.com/customers/user-profiles) page. They add nothing to **Your spend**.
 
 ## Decide how often to check whether customers are linked
 
-A customer can unlink your app at any time on their [Linked platforms](https://platform.claude.com/linked-platforms) page, and Anthropic doesn’t tell you. Decide when your product finds out:
+A customer can unlink your app at any time on their [Linked platforms](https://platform.claude.com/keys/linked-platforms) page, and Anthropic doesn’t tell you. Decide when your product finds out:
 
 - **When a request is refused:** Find [the cause of the refusal](manage-claude-oauth-apps-linked-billing-errors.md#while-billing), and [check whether the customer is still linked](#check-a-links-status).
 - **Before you bill:** Check when the customer starts something in your product that bills them.

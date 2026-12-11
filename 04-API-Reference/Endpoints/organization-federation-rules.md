@@ -2,7 +2,7 @@
 title: "Rules - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/federation/rules"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:30:16Z"
+fetched_at: "2026-12-11T06:24:02Z"
 tags: ["api"]
 ---
 
@@ -76,7 +76,7 @@ FederationRuleMatch object{ audience, claims, condition, subject_prefix }
 
 Does the incoming JWT qualify?
 
-All populated fields must pass; omitted fields are skipped. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient.
+All populated fields must pass; omitted fields are skipped. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient, and neither is an `iss` entry in `claims` that equals the issuer's own `issuer_url`, which narrows nothing.
 
 
 

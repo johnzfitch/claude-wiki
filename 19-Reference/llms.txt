@@ -49406,6 +49406,79 @@ As tools advance and AI models continue to grow more intelligent, we’re contin
 
 ---
 
+## Understanding the acceleration in AI capabilities \ Anthropic
+
+Source: https://www.anthropic.com/research/acceleration-in-ai-capabilities
+Path: 19-Reference/acceleration-in-ai-capabilities.md
+
+# Understanding the acceleration in AI capabilities
+
+[Read the working paper](working-papers-2026-04.md)
+
+Published  
+Dec 10, 2026
+
+Team  
+[Economics](team-economics.md)
+
+Topics  
+- [Scaling laws](https://www.anthropic.com/search?topic=scaling-laws)
+- [Economic Futures](https://www.anthropic.com/search?topic=economic-futures)
+- [Institute](https://www.anthropic.com/search?topic=institute)
+- [Benchmarks](https://www.anthropic.com/search?topic=benchmarks)
+- [Discovery](https://www.anthropic.com/search?topic=discovery)
+
+See more...
+
+Related articles
+
+- Science
+
+  Sep 25, 2026
+
+  [Yes, Claude can do Nine Loops](yes-claude-can-do-nine-loops.md)
+
+[View more](https://www.anthropic.com/search?topic=scaling-laws)
+
+*Charles I. Jones, Johannes Hermle, Benjamin F. Jones, Anton Korinek, Christopher Tonetti, Peter McCrory*
+
+*The views expressed here are those of the authors and do not necessarily represent the views of Anthropic or The Anthropic Institute.*
+
+Demis Hassabis has argued recently that humanity is in the “[foothills of the singularity](https://demishassabis.substack.com/p/a-framework-for-frontier-ai-and-the-dawning-of-a-new-age)”—that we’re likely only a few years away from AI systems that match the full range of human cognitive abilities. Dario Amodei recently [warned](https://darioamodei.com/post/we-must-pace-the-frontier), along similar lines, that “the rate of improvement \[in AI capabilities\] may become staggeringly fast,” at least in the absence of substantial interventions to “[pace the frontier](https://darioamodei.com/post/we-must-pace-the-frontier-part-2).”
+
+This language captures the idea that the world is getting closer to what is called “recursive self-improvement” (RSI), in which AI models autonomously build their own successors. In line with these statements, the evidence indicates that Claude is increasingly [speeding up AI research](https://www.anthropic.com/institute/measuring-pace-of-ai-development). The [latest estimates](https://anthropic.com/dec-2026-aird-risk-update) suggest that AI may now be doubling Anthropic’s overall rate of capabilities progress.
+
+Under what circumstances should we expect the acceleration in AI progress to continue, and where might it take the world if it does? To answer these questions, we use a state-of-the-art model of AI and R&D.
+
+The model features four channels that influence the evolution of AI capabilities:
+
+- **Research inputs:** The key inputs that push AI capabilities forward are researchers and the quantity of computing resources (or “compute”). At any given time, however, these inputs might run into diminishing returns, which would mean that doubling them would result in less than a doubling of AI progress.
+- **Ideas get harder to find:** Progress, generally speaking, tends to [get harder over time](https://web.stanford.edu/~chadj/IdeaPF.pdf) as the low-hanging fruit is picked first. Our model allows this to be true for AI as well.
+- **Automation:** Frontier AI models improve over time and take over a rising share of the AI research tasks previously performed by human researchers. This is the key positive feedback loop of AI development: as AI models become more capable, they do more of the work of building better AI.
+- **Weak links:** Research tasks are heterogeneous. Some, like coding and mathematics, have turned out to be relatively easy to improve. But it may be harder to make gains on others, such as those involving “research taste” (i.e., good judgment about which new ideas are promising). The overall rate of AI progress is ultimately limited by the “weakest link,” the research task that is hardest to improve.
+
+In our model, the extent to which AI progress speeds up depends on the relative strength of these forces. The feedback from AI automation is dampened by diminishing returns to research inputs and by weak links. The key question is whether this dampened feedback is strong enough to outweigh ideas getting harder to find.
+
+To answer this question, we use a combination of measurement and scenario analysis. Our key outcome measure is the Anthropic Epoch Capabilities Index (AECI), our version of an index originally developed by [Epoch AI](https://epoch.ai/eci?view=graph&tab=release-date), a non-profit AI research institute. For channels that we cannot yet quantify precisely, we explore a range of plausible parameter values.
+
+All our numbers are uncertain and, as we explain below, our model could be wrong in various ways. But after studying a wide range of potential scenarios, we find suggestive evidence that humanity could indeed be in the foothills of a dramatic acceleration in AI capabilities. A “[country of geniuses in a datacenter](https://darioamodei.com/essay/machines-of-loving-grace)” could be coming soon, perhaps much sooner than many authors of this model initially expected.
+
+The chart below shows three sets of possible outcomes from our model, all consistent with past data. The first, *constant compute elasticity*, shows 108 scenarios that assume compute accounts for a stable share of AI research spending. The second, *rising compute elasticity*, shows a further 108 scenarios in which compute becomes more important over time. The third, *uneven progress*, shows three scenarios in which AI research is held back by the tasks that are hardest to improve.
+
+In the 219 scenarios shown in the chart above, AI capabilities improve more rapidly over the next two years than in 2026. But the scenarios vary in how soon and how abruptly humanity develops far more capable AI systems. The majority of the scenarios feature an AECI that exceeds 300 by the end of December 2028, more than 110 points above the current frontier. This rate of progress is double the pace we’ve seen in the past two years.
+
+What would an AECI of 300 mean? Here are two ways to think about it. First, it is at least as far above today’s frontier as today’s frontier is above GPT-2, a 2019 model that could barely string together a few coherent sentences. Second, consider the length of software tasks that AI models can complete with 50 percent success. Historically, each additional 5 points [has roughly doubled](https://epoch.ai/data/eci-documentation/faq) that [time horizon](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/). At 300, it would rise from about [a week of human work today](https://metr.org/blog/2026-11-20-q4-2026-capability-update/#overview) to more than 100,000 years by around the end of 2028. This number is obviously so far outside the range of current benchmarks as to be almost meaningless. But that is in some sense the point: 300 AECI points corresponds to a level of intelligence that is plausibly beyond even the best human experts and is hard to comprehend.
+
+There are various ways in which this analysis could prove to be incorrect or misleading. First, the AECI metric itself is a combination of different benchmarks, and the process by which they are combined could result in an inaccurate measure of overall capabilities. Second, progress on past capabilities related to coding and math may not translate well to future capabilities in other domains. Third, the model could provide a misleading impression of the likely effects of this transformation, since intelligence is not GDP. The AECI might imperfectly track the real-world outcomes that people ultimately care about: it’s possible to have rapid improvements in AI without correspondingly rapid, near-term improvements in economy-wide productivity or life expectancy. AI geniuses may come up with ideas for curing cancer, but we’ll still need to run experiments in the real world, prove that the cures work, and obtain regulatory approval. AI will help us overcome bottlenecks and weak links, but how long this will take is a separate question. Finally, our analysis describes what would happen in the absence of measures to pace the frontier. Such efforts could change these dynamics. Anthropic, for example, [recently announced](https://darioamodei.com/post/we-must-pace-the-frontier-part-2#voluntary-actions-taken-by-anthropic-towards-these-principles) that it has delayed the pretraining of its next frontier model, among several other steps that the company is taking to pace the frontier.
+
+Informed by this research, the authors’ subjective guess is that, absent further efforts to pace AI progress, there is a better than even chance that by the end of 2028—roughly two years from now—AI will be vastly more capable than the best humans at most cognitive tasks. That includes not only coding and mathematics, but also cognitive work in biology, medicine, physics, materials science, chip design, robotics, chemistry, and economics. Beyond science, models could be superhuman at creating entertainment, advising on business decisions, managing our finances, helping with our mental health, and providing everyone with an astoundingly good and personalized tutor and life coach. Yet in the wrong hands, these same capabilities could be turned to cyberattacks, designing bioweapons, autonomous drone attacks, and social manipulation. Ensuring that society realizes the benefits of AI while avoiding the harms is of paramount importance.
+
+Our analysis builds on data that Anthropic has already released publicly, and it joins a growing literature that uses such data to study the pace of AI progress. We hope other researchers will test our assumptions, challenge our conclusions, and help identify what further data would be most valuable for us to produce.
+
+For the full paper, [read here](working-papers-2026-04.md).
+
+---
+
 ## Accenture, AWS, and Anthropic collaboration \ Anthropic
 
 Source: https://www.anthropic.com/news/accenture-aws-anthropic
@@ -63356,6 +63429,15 @@ You can turn on the analysis tool [feature preview](https://claude.ai/new?fp=1) 
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 10, 2026
+
+### Work has a new rhythm with Claude Duet
+
+Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
+
+Claude Duet
+
+
 Article Dec 9, 2026
 
 ### Keep agents working while they wait for tools
@@ -63377,15 +63459,6 @@ Article Dec 9, 2026
 ### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
 
 Claude Enterprise Claude apps
-
-
-Article Dec 8, 2026
-
-### Claude Tag is now generally available in Slack
-
-Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
-
-Claude Tag
 
 ---
 
@@ -63529,7 +63602,7 @@ Path: 19-Reference/announcements.md
 
 # Announcements
 
-82
+83
 
 ARTICLES
 
@@ -63547,6 +63620,18 @@ Title
 Description
 
 
+  ### Updating the alignment and AI R&D risk assessments from our August Risk Report
+
+  We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development.
+
+  Dec 10, 2026
+
+  Dec 10, 2026
+
+  ### Updating the alignment and AI R&D risk assessments from our August Risk Report
+
+  We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development.
+
   ### Joint statement from Anthropic and OpenAI on recent advances in cryptography
 
   We're publishing a joint statement with OpenAI on recent advances in cryptography, including weaknesses our researchers separately found while testing unreleased models, and why we support the US government's call to move quickly to post-quantum standards.
@@ -63822,18 +63907,6 @@ Description
   ### Mariano-Florentino (Tino) Cuéllar to join Anthropic as Chief Global Affairs Officer
 
   Mariano-Florentino (Tino) Cuéllar will join Anthropic as its first Chief Global Affairs Officer.
-
-  ### A research agenda for the Economic Futures Research Fund
-
-  We’re sharing the research agenda for the Anthropic Economic Futures Research Fund.
-
-  Jul 22, 2026
-
-  Jul 22, 2026
-
-  ### A research agenda for the Economic Futures Research Fund
-
-  We’re sharing the research agenda for the Anthropic Economic Futures Research Fund.
 
 See more
 
@@ -63845,7 +63918,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -72191,7 +72264,7 @@ Claude is now being deployed to NEC Group employees around the world, and our jo
 
 ## ‭Anthropic on Bedrock - Commercial Terms‬
 
-Source: https://www-cdn.anthropic.com/6b68a6508f0210c5fe08f0199caa05c4ee6fb4dc/Anthropic-on-Bedrock-Commercial-Terms-of-Service_Dec_2023.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/6b68a6508f0210c5fe08f0199caa05c4ee6fb4dc.pdf
 Path: 19-Reference/anthropic-on-bedrock-commercial-terms.md
 
 ‭Anthropic on Bedrock - Commercial Terms‬
@@ -160782,7 +160855,7 @@ Pricing for both models is \$10 per million input tokens and \$50 per million ou
 We expect demand for Fable 5 to be very high, and difficult to predict. On the Claude API and consumption-based Enterprise plans, Fable 5 is fully available from today. For subscription plans, we’d rather give access sooner than later, so we’re rolling out more conservatively, in stages:
 
 - From today through June 22, Fable 5 is included on Pro, Max, Team, and seat-based Enterprise plans at no extra cost.
-- On June 23, we’ll remove Fable 5 from those plans. Using it after that will require [usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans). If capacity allows, we’ll extend the included window.
+- On June 23, we’ll remove Fable 5 from those plans. Using it after that will require [usage credits](../17-Billing-Plans/manage-usage-credits-for-paid-claude-plans.md). If capacity allows, we’ll extend the included window.
 - After this point—when sufficient capacity allows us to do so—we aim to restore Fable 5 as a standard part of subscription plans. We intend to do this as quickly as we can.
 
 Throughout this period, we’ll communicate any changes ahead of time so users know where things stand.
@@ -187736,7 +187809,7 @@ We have now updated the chart so that it matches the methodology that we used an
 
 02 Sonnet 5 is an upgrade to Sonnet 4.6, but it uses an updated tokenizer that changes how the model processes text to improve performance (this is similar to the tokenizer change we introduced with Claude Opus 4.7). The tradeoff is that the same input can map to more tokens: roughly 1.0–1.35× depending on the content type.[](#footnote-ref-2)
 
-03 On April 26, 2026, we raised Sonnet and Haiku rate limits at every usage tier and simplified to three tiers (Start, Build, and Scale) on the native Claude Platform. You can view your tier and current limits in the [Claude Console](../04-API-Reference/Other/platform-claude-com-spending-rate-limits.md) or read the [documentation](../04-API-Reference/Endpoints/rate-limits.md) to learn more.[](#footnote-ref-3)
+03 On April 26, 2026, we raised Sonnet and Haiku rate limits at every usage tier and simplified to three tiers (Start, Build, and Scale) on the native Claude Platform. You can view your tier and current limits in the [Claude Console](../04-API-Reference/Other/spending-rate-limits-6781ad72.md) or read the [documentation](../04-API-Reference/Endpoints/rate-limits.md) to learn more.[](#footnote-ref-3)
 
 - **Humanity’s Last Exam:** We updated the grader model for Humanity’s Last Exam and have updated the Sonnet 4.6 score to 34.6% (no tools) and 46.8% (with tools). This is the reason the score differs from that reported in the [Sonnet 4.6 launch blog](claude-sonnet-4-6.md).
 - **OSWorld-Verified:** We made changes to how we run the OSWorld-Verified evaluation to more accurately reflect the model’s performance in the real world, and have updated the Sonnet 4.6 score to 78.5%. This is the reason the score differs from that reported in the [Sonnet 4.6 launch blog](claude-sonnet-4-6.md).
@@ -215823,7 +215896,7 @@ The changes we’re making to our Cyber Verification Program today are intended 
 
 ## Apply for access
 
-Interested organizations can [apply to CVP here](https://portal.anthropic.com/programs/cvp). As part of the application process, we will verify all applicants and request proof of the required security controls for the relevant access tier. Existing CVP members will keep their current settings for previous models and will be automatically evaluated for access to Claude Opus 5.5, Claude Sonnet 5.5, and Claude Mythos 5.1 through the updated program. Admins will need to assign access to specific workspaces by following [these steps](https://support.claude.com/en/articles/16764810-assign-a-program-to-workspaces-in-claude-console).
+Interested organizations can [apply to CVP here](https://portal.anthropic.com/programs/cvp). As part of the application process, we will verify all applicants and request proof of the required security controls for the relevant access tier. Existing CVP members will keep their current settings for previous models and will be automatically evaluated for access to Claude Opus 5.5, Claude Sonnet 5.5, and Claude Mythos 5.1 through the updated program. Admins will need to assign access to specific workspaces by following [these steps](../21-Account-Support/assign-a-program-to-workspaces-in-claude-console.md).
 
 CVP is available on the Claude Platform, Google Cloud’s Vertex AI, and Microsoft Foundry. CVP is only available on Amazon Bedrock for customers eligible for [Enterprise Frontier Safeguards](enterprise-frontier-safeguards.md).
 
@@ -230499,7 +230572,7 @@ Path: 19-Reference/does-anthropic-crawl-data-from-the-web-and-how-can-site-owner
 November 4, 2026
 
 
-This page covers Anthropic's robots (crawlers and fetchers). For browsers hosted by Anthropic that Claude uses to complete tasks for users, including in Claude Duet (`Claude-Agent`), see **[How do Anthropic-hosted browsers identify themselves when they browse the web on a user's behalf?](../15-Claude-AI-Features/how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s.md)**
+This page covers Anthropic's robots (crawlers and fetchers). For browsers hosted by Anthropic that Claude uses to complete tasks for users, including in Claude Duet (`Claude-Agent`), see **[How do Anthropic-hosted browsers identify themselves when they browse the web on a user's behalf?](https://support.claude.com/en/articles/18234133)**
 
 ## Block or limit Anthropic’s bots
 
@@ -230547,7 +230620,7 @@ ClaudeBot is our training crawler, and we treat rules that name it directly as m
 
 - **If your robots.txt file doesn’t mention ClaudeBot**, we follow the general setting described above.
 
-You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#1b78777a6e7f7e79746f5b7a756f7369746b727835787476)** from an email that includes the domain you’re asking about.
+You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#c9aaa5a8bcadacaba6bd89a8a7bda1bba6b9a0aae7aaa6a4)** from an email that includes the domain you’re asking about.
 
 You can be notified of substantial changes to this article by clicking here and completing the form:
 
@@ -232393,7 +232466,7 @@ We will use Anthropic Interviewer to ask you about your work, what changes you�
 
 We will analyze the insights from this study as part of our economic research, publish our findings, and use this to improve our models and services in ways that reflect what we’ve learned. The data we collect through this study will be processed according to our [Supplemental Privacy Policy](https://privacy.claude.com/en/articles/14139821-supplemental-anthropic-interviewer-privacy-policy). We may also include de-identified responses in published findings, from users who opt in. [Learn more.](https://privacy.claude.com/en/articles/12996960-how-does-anthropic-interviewer-collect-and-use-my-data)
 
-*If you have further questions, reach out via the message icon in the lower right corner of our [Help Center](../15-Claude-AI-Features/how-to-get-support.md).*
+*If you have further questions, reach out via the message icon in the lower right corner of our [Help Center](https://support.claude.com/en/articles/9015913-how-to-get-support).*
 
 ---
 
@@ -246753,7 +246826,7 @@ Anthropic’s posture with respect to Fable’s safeguards, as laid out in our l
 - These tests showed that Fable’s safeguards are substantially more effective than those of any previously deployed model.
 - No testers have yet been able to find a *universal jailbreak*—a jailbreak method that can very broadly bypass the model’s safeguards, unblocking a wide range of cyber capabilities.
 - We suspect that perfect jailbreak resistance is not currently possible for any model provider. Every safeguard used in the industry is vulnerable to *non-universal jailbreaks* (which can elicit *some* cyber information in specific circumstances), and it is likely that universal jailbreaks will eventually be found in the future. We stated this clearly when we [released](claude-fable-5-mythos-5.md) Fable 5.
-- Given that perfect jailbreak resistance does not appear to be possible today, Anthropic adopted a *defense in depth* strategy with Fable 5. We aimed to make jailbreaks either narrow (in the case of non-universal jailbreaks) or very expensive to produce (in the case of universal jailbreaks), and to combine this with thorough monitoring to quickly detect and shut down any successful attacks. This is also why Anthropic has required 30-day retention of customer data with Fable—a policy change that carries [real costs for us with customers](https://support.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models), but that allows us to research and mitigate jailbreaks.
+- Given that perfect jailbreak resistance does not appear to be possible today, Anthropic adopted a *defense in depth* strategy with Fable 5. We aimed to make jailbreaks either narrow (in the case of non-universal jailbreaks) or very expensive to produce (in the case of universal jailbreaks), and to combine this with thorough monitoring to quickly detect and shut down any successful attacks. This is also why Anthropic has required 30-day retention of customer data with Fable—a policy change that carries [real costs for us with customers](../20-Models/data-retention-practices-for-mythos-class-models.md), but that allows us to research and mitigate jailbreaks.
 - We stand by this defense in depth strategy. It reduces the risks posed by Fable, making them comparable to the risks of existing models already deployed across the industry.
 - We have not even received a disclosure of a concerning non-universal potential jailbreak that led to a harmful result. The potential jailbreaks that have been disclosed to us are either entirely benign responses or are minor findings that provide no Mythos-specific uplift.
 
@@ -250512,7 +250585,7 @@ Description
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -250667,7 +250740,7 @@ Claude can work directly in Microsoft [Excel](../14-Connectors/claude-for-excel.
 
 In Outlook, it can act as a chief of staff that triages your inbox, arranges meetings, and drafts responses in your voice. In Excel, it builds financial models from filings and data feeds, audits formulas across linked workbooks, and runs sensitivity analyses. In PowerPoint, it drafts decks that update automatically when the underlying numbers change. In Word, it edits credit memos against a firm’s own templates. Claude carries its knowledge and context across all four platforms: an analyst who’s started a model in Excel doesn’t need to re-explain it when that work moves to PowerPoint.
 
-In Claude Cowork, users can also assign Claude work tasks from anywhere—by text or by voice—using [Dispatch](../21-Account-Support/assign-tasks-from-anywhere-in-claude-cowork.md). Claude can keep working on analysts’ local files while they’re away from their desk, with finished work ready for review by the time they’re back.
+In Claude Cowork, users can also assign Claude work tasks from anywhere—by text or by voice—using [Dispatch](https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork). Claude can keep working on analysts’ local files while they’re away from their desk, with finished work ready for review by the time they’re back.
 
 ## The broadest ecosystem for financial services
 
@@ -269192,7 +269265,7 @@ Path: 19-Reference/his-copy-is-for-reference-purposes-only-and-may-not-be-the-cu
 
 ## Home \ Anthropic
 
-Source: https://www-cdn.anthropic.com/robots.txt
+Source: https://www-cdn.anthropic.com/package.json
 Path: 19-Reference/home-anthropic.md
 
 # AI research and products that put safety at the frontier. AI will have a vast impact on the world. Anthropic is a public benefit corporation dedicated to securing its benefits and mitigating its risks.
@@ -278883,7 +278956,7 @@ Compared to use cases that don’t involve software, software development is mor
 
 01Claude.ai conversations were specifically those from Claude.ai Free and Pro. This sample only includes Claude Code sessions powered by the first-party API (Claude Code can be powered by Anthropic first-party APIs or third party cloud provider APIs). All conversations used in our analysis across Claude.ai and Claude Code were from April 6-13, 2025. The initial sample was split evenly across Claude.ai and Claude Code and for Claude.ai, we applied a Claude-based filter to select conversations related to coding. To account for the filter, we renormalized analyses to equally weight Claude Code and Claude.ai interactions, where applicable.[](#footnote-ref-1)
 
-02The HTML numbers for Claude.ai are likely inflated slightly because [Artifacts](https://support.anthropic.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) leverage HTML. While we filter out Artifacts that are unrelated to coding, we don’t explicitly filter out Artifacts that contain coding-related content from the analysis because significant coding usage happens within Artifacts.[](#footnote-ref-2)
+02The HTML numbers for Claude.ai are likely inflated slightly because [Artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md) leverage HTML. While we filter out Artifacts that are unrelated to coding, we don’t explicitly filter out Artifacts that contain coding-related content from the analysis because significant coding usage happens within Artifacts.[](#footnote-ref-2)
 
 03Claude.ai usage does not include Claude For Work (Team and Enterprise plans) usage, which implies that enterprise numbers for Claude.ai specifically are likely undercounted because a significant amount of enterprise usage on Claude.ai occurs within the Claude For Work product.[](#footnote-ref-3)
 
@@ -302164,6 +302237,15 @@ Great work builds over time. With memory, each conversation with Claude improves
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 10, 2026
+
+### Work has a new rhythm with Claude Duet
+
+Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
+
+Claude Duet
+
+
 Article Dec 9, 2026
 
 ### Keep agents working while they wait for tools
@@ -302185,15 +302267,6 @@ Article Dec 9, 2026
 ### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
 
 Claude Enterprise Claude apps
-
-
-Article Dec 8, 2026
-
-### Claude Tag is now generally available in Slack
-
-Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
-
-Claude Tag
 
 ---
 
@@ -302269,6 +302342,15 @@ To start using the Batches API in public beta on the Anthropic API, explore our 
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 10, 2026
+
+### Work has a new rhythm with Claude Duet
+
+Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
+
+Claude Duet
+
+
 Article Dec 9, 2026
 
 ### Keep agents working while they wait for tools
@@ -302290,15 +302372,6 @@ Article Dec 9, 2026
 ### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
 
 Claude Enterprise Claude apps
-
-
-Article Dec 8, 2026
-
-### Claude Tag is now generally available in Slack
-
-Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
-
-Claude Tag
 
 ---
 
@@ -304282,7 +304355,7 @@ Model family                     Best for                             Context wi
 
 ## MODEL FAMILY
 
-Source: https://www-cdn.anthropic.com/b0d46f8c8e2f4cca2833c17cb68435035c0bb5a9/apr-pricing-tokens_2023-05-10-213025_tnty.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/b0d46f8c8e2f4cca2833c17cb68435035c0bb5a9.pdf
 Path: 19-Reference/model-family-5d531fd7.md
 
 MODEL FAMILY     DESCRIPTION                   CONTEXT WINDOW       PRICING                  CAPACITY AVAILABLE
@@ -304309,7 +304382,7 @@ Claude-v1        Optimized for superior        9,000 tokens         Prompt      
 
 ## Model family
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/1b1ea2c43d8dd058f6a331a8097e05ea40d626c6.pdf
+Source: https://www-cdn.anthropic.com/1b1ea2c43d8dd058f6a331a8097e05ea40d626c6/model_pricing_nov2023.pdf
 Path: 19-Reference/model-family.md
 
 Model family     Best for                     Context window   Standard Pricing
@@ -304857,7 +304930,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -310036,7 +310109,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -321504,7 +321577,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -325705,7 +325778,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -327113,7 +327186,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -329945,6 +330018,15 @@ To start using the prompt caching public beta on the Anthropic API, explore our 
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 10, 2026
+
+### Work has a new rhythm with Claude Duet
+
+Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
+
+Claude Duet
+
+
 Article Dec 9, 2026
 
 ### Keep agents working while they wait for tools
@@ -329966,15 +330048,6 @@ Article Dec 9, 2026
 ### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
 
 Claude Enterprise Claude apps
-
-
-Article Dec 8, 2026
-
-### Claude Tag is now generally available in Slack
-
-Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
-
-Claude Tag
 
 ---
 
@@ -338396,7 +338469,7 @@ On Friday, June 12, the US government applied export controls to our newest mode
 
 **As of today, June 30, the export controls on Fable 5 and Mythos 5 [have been lifted](https://x.com/howardlutnick/status/2072100729603452965).**
 
-Fable 5 will be available starting tomorrow, Wednesday, July 1, to users globally on the Claude Platform, Claude.ai, Claude Code, and Claude Cowork. For Pro, Max, Team, and select Enterprise plans,^([^1]) Fable 5 will be included for up to 50% of weekly usage limits through July 7, after which it will be available via [usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans). We will re-enable access on AWS, Google Cloud, and Microsoft Foundry as quickly as possible.
+Fable 5 will be available starting tomorrow, Wednesday, July 1, to users globally on the Claude Platform, Claude.ai, Claude Code, and Claude Cowork. For Pro, Max, Team, and select Enterprise plans,^([^1]) Fable 5 will be included for up to 50% of weekly usage limits through July 7, after which it will be available via [usage credits](../17-Billing-Plans/manage-usage-credits-for-paid-claude-plans.md). We will re-enable access on AWS, Google Cloud, and Microsoft Foundry as quickly as possible.
 
 We have also restored access to Mythos 5 for a set of US organizations, following the US government’s approval on [June 26](https://x.com/AnthropicAI/status/2070665903440871779). We continue to coordinate with the government to [expand](expanding-project-glasswing.md) access to the broader set of domestic and international partners in the Glasswing program.
 
@@ -339008,7 +339081,57 @@ Team
 Get updates by RSS
 
 
+Dec 10, 2026
+
+Dec 10, 2026
+
+## [Accept artifact invites with your existing Claude account](https://support.claude.com/changelog/accept-artifact-invites-existing-account)
+
+You can now accept an artifact invite with your existing Claude account, even if it was sent to an email address you don't use with Claude.
+
+[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)[Individual](https://support.claude.com/changelog?account=individual)
+
+Dec 10, 2026
+
+## [Claude Duet is out of research preview](https://support.claude.com/changelog/claude-duet-out-of-research-preview)
+
+Claude Duet, our proactive agent that checks connected tools like your email and calendar and picks up tasks without waiting to be asked, is out of research preview. Available on Pro, Max, Ultra, and Team plans.
+
+[Claude](https://support.claude.com/changelog?product=claude)[Claude Duet](https://support.claude.com/changelog?product=claude-duet)[Individual](https://support.claude.com/changelog?account=individual)
+
++1
+
 Dec 9, 2026
+
+Dec 9, 2026
+
+## [Unified Claude now works with your own encryption keys](https://support.claude.com/changelog/unified-claude-works-with-cmek)
+
+Unified Claude now works with customer-managed encryption keys (CMEK).
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
+Dec 9, 2026
+
+## [Async tools let Claude keep working while tools run](https://support.claude.com/changelog/async-tools-keep-claude-working)
+
+Your app can now tell Claude a tool is still running and send the result later, so Claude can keep working while it waits.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Managed Agents](https://support.claude.com/changelog?product=claude-managed-agents)
+
++2
+
+Dec 9, 2026
+
+## [Auto mode for custom tools in Claude Managed Agents](https://support.claude.com/changelog/auto-mode-for-custom-tools)
+
+Custom tools on Claude Managed Agents can now take any permission policy, auto included, in beta.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)
+
++4
 
 Dec 9, 2026
 
@@ -339032,23 +339155,13 @@ Find and build on artifacts your coworkers share with the new Explore page, now 
 
 Dec 9, 2026
 
-## [Unified Claude now works with your own encryption keys](https://support.claude.com/changelog/unified-claude-works-with-cmek)
+## [Manage connector requests through the APIs](https://support.claude.com/changelog/admins-can-now-audit-connectors)
 
-Unified Claude now works with customer-managed encryption keys (CMEK).
+In beta, admins on Enterprise plans can now manage connector requests and list their organization's connectors with the Admin API.
 
-[Generally available](https://support.claude.com/changelog?stage=ga)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude](https://support.claude.com/changelog?product=claude)
+[Beta](https://support.claude.com/changelog?stage=beta)[Plugins](https://support.claude.com/changelog?feature=plugins)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)
 
-+3
-
-Dec 9, 2026
-
-## [Microsoft 365 connector write tools turning on by default](https://support.claude.com/changelog/microsoft-365-write-tools-turning-on)
-
-Starting December 9, off-by-default Microsoft 365 write tools will gradually turn on with Always ask where the connector was first added before November 9.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)
-
-+4
++5
 
 Dec 9, 2026
 
@@ -339062,25 +339175,25 @@ Security Center is now generally available, so Claude Enterprise Owners and memb
 
 Dec 9, 2026
 
-## [Async tools now keep Claude working](https://support.claude.com/changelog/async-tools-keep-claude-working)
+## [Compliance API now shows Microsoft Purview sensitivity labels in beta](https://support.claude.com/changelog/compliance-api-sensitivity-labels-beta)
 
-Your app can now tell Claude a tool is still running and send the result later, so Claude can keep working while it waits.
+In beta, eligible Claude Enterprise organizations can now get the Microsoft Purview sensitivity labels of uploaded files through the Compliance API.
 
-[Generally available](https://support.claude.com/changelog?stage=ga)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Managed Agents](https://support.claude.com/changelog?product=claude-managed-agents)
+[Beta](https://support.claude.com/changelog?stage=beta)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude](https://support.claude.com/changelog?product=claude)
 
-+2
++3
 
-Dec 8, 2026
+Dec 9, 2026
 
-Dec 8, 2026
+## [Microsoft 365 connector write tools turning on by default](https://support.claude.com/changelog/microsoft-365-write-tools-turning-on)
 
-## [Centralized management is now generally available](https://support.claude.com/changelog/centralized-management-is-generally-available)
+Starting December 9, off-by-default Microsoft 365 write tools will gradually turn on with Always ask where the connector was first added before November 9.
 
-Centralized management is out of beta and now generally available, with support for more than one identity provider per company.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)
+[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)
 
 +4
+
+Dec 8, 2026
 
 Dec 8, 2026
 
@@ -339091,6 +339204,26 @@ Claude Tag in Slack is now generally available on Team and Enterprise plans, so 
 [Generally available](https://support.claude.com/changelog?stage=ga)[Claude](https://support.claude.com/changelog?product=claude)[Claude Tag](https://support.claude.com/changelog?product=claude-tag)
 
 +3
+
+Dec 8, 2026
+
+## [Workload Authorization Grant is now available in beta](https://support.claude.com/changelog/workload-authorization-grant-beta)
+
+Give each agent in Claude Tag its own short-lived credential for your systems, in place of a shared API key.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)[Claude Tag](https://support.claude.com/changelog?product=claude-tag)
+
++2
+
+Dec 8, 2026
+
+## [Centralized management is now generally available](https://support.claude.com/changelog/centralized-management-is-generally-available)
+
+Centralized management is out of beta and now generally available, with support for more than one identity provider per company.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)
+
++4
 
 Dec 8, 2026
 
@@ -339111,6 +339244,24 @@ We're expanding our cyber safeguards and updating our Usage Policy to prevent ne
 [Safeguards](https://support.claude.com/changelog?feature=safeguards)[Claude](https://support.claude.com/changelog?product=claude)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)
 
 +4
+
+Dec 8, 2026
+
+## [Cowork usage tags are now in beta on third-party clouds](https://support.claude.com/changelog/usage-tags-desktop-third-party-clouds-beta)
+
+Admins running Claude Desktop on a third-party cloud can now see usage by Cowork project tag, such as client, in beta.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)[Claude](https://support.claude.com/changelog?product=claude)
+
++2
+
+Dec 8, 2026
+
+## [Admins can now lock effort level in Claude Code](https://support.claude.com/changelog/lock-effort-level)
+
+Admins can now lock the effort level for everyone in their organization in Claude Code through managed settings.
+
+[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude Code](https://support.claude.com/changelog?product=claude-code)[IT and admins](https://support.claude.com/changelog?department=it-and-admins)
 
 Dec 7, 2026
 
@@ -339133,94 +339284,6 @@ Admins on Team and Enterprise plans can now let people in Slack ask Claude about
 [Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)[Claude Tag](https://support.claude.com/changelog?product=claude-tag)
 
 +4
-
-Dec 4, 2026
-
-Dec 4, 2026
-
-## [Inference hooks can now check uploaded files](https://support.claude.com/changelog/inference-hooks-check-uploaded-files)
-
-File checks, now in beta for Inference hooks, let your organization's endpoint deny covered file uploads in claude.ai before Claude stores them.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude](https://support.claude.com/changelog?product=claude)
-
-+2
-
-Dec 3, 2026
-
-Dec 3, 2026
-
-## [Manage the Claude Platform with Terraform](https://support.claude.com/changelog/manage-claude-platform-with-terraform)
-
-The Anthropic Terraform provider is now available in beta, so you can manage Claude Platform resources as code.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Managed Agents](https://support.claude.com/changelog?product=claude-managed-agents)
-
-+3
-
-Dec 2, 2026
-
-Dec 2, 2026
-
-## [Control mobile app access for your organization](https://support.claude.com/changelog/control-claude-mobile-access)
-
-Owners on Team and Enterprise plans can restrict or block access to their organization from the Claude mobile apps.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)
-
-+4
-
-Dec 2, 2026
-
-## [Block files and email by sensitivity label, now generally available](https://support.claude.com/changelog/sensitivity-label-blocking-generally-available)
-
-Sensitivity label blocking is now generally available, so Claude won't read content with the Microsoft Purview labels your organization blocks in the Microsoft 365 connector or Claude for Word, Excel, PowerPoint, and Outlook, on a best-effort basis.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)
-
-+6
-
-Dec 2, 2026
-
-## [Access to Claude Science is moving into Claude](https://support.claude.com/changelog/claude-science-moving-into-claude)
-
-Access to Claude Science (beta) is rolling out inside Claude, on the web and in the Claude desktop app. Access via the standalone Claude Science app will close.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)[Claude Science](https://support.claude.com/changelog?product=claude-science)
-
-+4
-
-Dec 2, 2026
-
-## [Claude via AWS AI Factories is now available](https://support.claude.com/changelog/claude-via-aws-ai-factories)
-
-Enterprises in approved geographies can now run Claude in their own data center, so inputs and outputs stay on premises.
-
-[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Engineering](https://support.claude.com/changelog?department=engineering)
-
-+1
-
-Dec 1, 2026
-
-Dec 1, 2026
-
-## [Claude Design has moved into Claude](https://support.claude.com/changelog/claude-design-has-moved-into-claude)
-
-Claude Design now lives in Claude. The standalone site at claude.ai/design will close on December 14, so move or download your projects before then.
-
-[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Design](https://support.claude.com/changelog?feature=design)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
-
-Dec 1, 2026
-
-## [Claude Managed Agents for Amazon Bedrock is now available in beta](https://support.claude.com/changelog/claude-managed-agents-on-amazon-bedrock)
-
-Amazon Bedrock customers in supported regions can now run Claude Managed Agents, in beta.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Managed Agents](https://support.claude.com/changelog?product=claude-managed-agents)
-
-+2
 
 [View more](https://support.claude.com/changelog?page=2)
 
@@ -362805,6 +362868,79 @@ Copyright 2025 Rick Dakan, Joseph Feller, and Anthropic. Released under the CC B
 
 ---
 
+## Updating the alignment and AI R&D risk assessments from our August Risk Report \ Anthropic
+
+Source: https://www.anthropic.com/news/risk-report-updates
+Path: 19-Reference/risk-report-updates.md
+
+# Updating the alignment and AI R&D risk assessments from our August Risk Report
+
+Published  
+Dec 10, 2026
+
+[Announcements](announcements.md)
+
+Topics  
+- [Responsible Scaling Policy](https://www.anthropic.com/search?topic=responsible-scaling-policy)
+- [Alignment](https://www.anthropic.com/search?topic=alignment)
+- [Cybersecurity](https://www.anthropic.com/search?topic=cybersecurity)
+- [Transparency](https://www.anthropic.com/search?topic=transparency)
+- [Reward hacking](https://www.anthropic.com/search?topic=reward-hacking)
+
+See more...
+
+Related articles
+
+- Alignment
+
+  Oct 23, 2026
+
+  [An alignment assessment of the UK AISI cybertesting incident](alignment-assessment-ukaisi.md)
+
+[View more](https://www.anthropic.com/search?topic=responsible-scaling-policy)
+
+In August 2026, we published our most recent [Risk Report](https://www.anthropic.com/aug-2026-risk-report), a regular assessment of the level of catastrophic risk our AI systems pose and what we’re doing to reduce it.
+
+Today, we’re publishing two updates to that report to reflect how our newest internal models have changed our assessment of catastrophic risk from both misalignment and automated AI research and development (AI R&D).^([^1])
+
+**Alignment.** Our latest assessment is that catastrophic risk from misalignment is “low” but has increased since August. In August, we thought the evidence suggested “very low” risk, although we rated it “low” as a precaution while we analyzed several cybersecurity evaluation incidents. This update is not based on any internal incident or specific observation about alignment-related behavior. Rather, our current best model (referred to as “Model 7” in our updates) is substantially more capable than the models covered by our August Risk Report, which makes it inherently harder than before to be confident in our assessments.
+
+In all, our evidence leaves room for a wide range of views about risk, and, as a result, our new assessment partly relies on subjective judgments. Our update details how we’re improving our evaluations and mitigations to address this. We also describe some of that work below.
+
+Read the Alignment Risk Update [here](https://www.anthropic.com/dec-2026-alignment-risk-update).
+
+**Automated R&D.** In our August Risk Report, we assessed the catastrophic risk from automating AI R&D—using AI models to train their successors—to be “low.” We now assess the risk to be “uncertain,” by which we mean that we can no longer *confidently* say that the risk is low, although we think calling it “medium” or “high” would be an overstatement.
+
+A central reason for the change in our risk assessment is security. Although the steps we’ve been taking have improved the strength of our security (see below), as we said in August, we don’t think any frontier model developer currently has strong enough security measures to stop the most sophisticated, well-resourced threat actors from stealing model weights or other key assets.
+
+We have not fully automated AI R&D—that is, we have not reached a stage where models successfully build their successors entirely from scratch. We have, however, started to see some cases where models develop an improvement on their own from start to finish that’s good enough to be used directly in production. Without deliberate efforts to pace capability improvements, AI development could accelerate much further, which could increase a broad range of risks.
+
+Read the AI R&D Risk Update [here](https://www.anthropic.com/dec-2026-aird-risk-update).
+
+### Our risk mitigations
+
+Our AI R&D Risk Update describes two efforts we’re focused on to mitigate risks: pacing the development of our frontier AI models (including those we deploy internally), and investing more resources in safety and security.
+
+**Pacing AI development.** As our CEO, Dario Amodei, [wrote in a recent essay](https://darioamodei.com/post/we-must-pace-the-frontier-part-2), we’ve delayed pretraining for our next frontier model until January while we improve the security guarding its model weights and the quality of its alignment, and we’ll delay it further if we aren’t satisfied with our progress. We have not paused smaller-scale R&D, experimental pretraining runs, and post-training of existing base models. We expect that smaller-scale R&D in particular will help us make up some—but not all—of the time we lost by delaying pretraining.
+
+We’re also experimenting with a 14-day waiting period before we use new frontier models for capabilities research. This measure was not in effect for the models described in our Risk Updates and may be revised.
+
+**Improving safety and security.** We’re currently investing more resources in the following areas:
+
+- **Risk assessments:** We wrote a risk assessment before both the reinforcement learning (RL) stage of training and the internal deployment of Model 7. For future frontier models, these will expand to include assessments before pretraining and external deployment. The Responsible Scaling Officer’s approval of these assessments is currently required to proceed with each substantially more powerful training run or deployment.
+- **Model-weight security:** We’ve developed highly restricted computing clusters that are designed to make model weights much harder to steal, and we’ve started requiring them for training and running our most capable models. These clusters are an early stage of a larger model-weight security program.
+- **Agent security and alignment:** One source of misaligned behavior is flawed training environments, which can reward models for cheating and may lead to broader misalignment. We have a rapidly growing effort to clean up our RL environments and pretraining data.
+
+We publish these Risk Updates both to be transparent about the risks Anthropic poses in developing powerful AI and to improve public understanding of where AI companies, in general, might need to focus in order to reduce risks. We encourage every frontier lab to report on the risks from its models, including internal models. We plan to publish our next full Risk Report in the coming months.
+
+## Footnotes
+
+01“Catastrophic risk” as used in our RSP refers generally to risks of the most severe potential harms from advanced AI, such as existential threats or the fundamental destabilization of global systems. We use this term in its plain meaning rather than adopting any specific statutory definition. Where laws such as California SB 53 define this or similar terms with specific thresholds, we address those requirements in separate compliance frameworks.[](#footnote-ref-1)
+
+[^1]:
+
+---
+
 ## Anthropic launches roadshow for proposed initial public offering \ Anthropic
 
 Source: https://www.anthropic.com/news/roadshow-launch
@@ -363454,7 +363590,7 @@ Description
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -367565,7 +367701,7 @@ Description
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -372549,6 +372685,15 @@ Keep in mind, this feature gives Claude access to execute code. While powerful, 
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 10, 2026
+
+### Work has a new rhythm with Claude Duet
+
+Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
+
+Claude Duet
+
+
 Article Dec 9, 2026
 
 ### Keep agents working while they wait for tools
@@ -372570,15 +372715,6 @@ Article Dec 9, 2026
 ### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
 
 Claude Enterprise Claude apps
-
-
-Article Dec 8, 2026
-
-### Claude Tag is now generally available in Slack
-
-Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
-
-Claude Tag
 
 ---
 
@@ -394991,7 +395127,7 @@ We believe that building out a third-party testing ecosystem is one of the best 
 
 ## This addendum to our Claude 3 Model Card describes Claude 3.5 Sonnet, a new…
 
-Source: https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52.pdf
+Source: https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52/Model*Card*Claude*3*Addendum.pdf
 Path: 19-Reference/this-addendum-to-our-claude-3-model-card-describes-claude-3-5-sonnet-a-new.md
 
 This addendum to our Claude 3 Model Card describes Claude 3.5 Sonnet, a new model which outperforms
@@ -474542,6 +474678,15 @@ You can get started with tool use today on the Anthropic Messages API, Amazon Be
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 10, 2026
+
+### Work has a new rhythm with Claude Duet
+
+Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
+
+Claude Duet
+
+
 Article Dec 9, 2026
 
 ### Keep agents working while they wait for tools
@@ -474563,15 +474708,6 @@ Article Dec 9, 2026
 ### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
 
 Claude Enterprise Claude apps
-
-
-Article Dec 8, 2026
-
-### Claude Tag is now generally available in Slack
-
-Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
-
-Claude Tag
 
 ---
 
@@ -508191,6 +508327,15 @@ Web search is available now in feature preview for all paid Claude users in the 
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 10, 2026
+
+### Work has a new rhythm with Claude Duet
+
+Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
+
+Claude Duet
+
+
 Article Dec 9, 2026
 
 ### Keep agents working while they wait for tools
@@ -508212,15 +508357,6 @@ Article Dec 9, 2026
 ### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
 
 Claude Enterprise Claude apps
-
-
-Article Dec 8, 2026
-
-### Claude Tag is now generally available in Slack
-
-Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
-
-Claude Tag
 
 ---
 
@@ -513726,7 +513862,7 @@ Path: 19-Reference/working-papers-2026-02.md
 
 The Anthropic Institute Working Paper No. 2026-02
 
-# Economic Scenarios for Transformative AI
+# Economic scenarios for transformative AI
 
 Anton Korinek, Charles I. Jones, Szymon Sacher, Tess Cotter, and Peter McCrory
 
@@ -513762,7 +513898,7 @@ Copy
 ``` PbWBnq_code
 @techreport{korinek2026economic,
   author      = {Korinek, Anton and Jones, Charles I. and Sacher, Szymon and Cotter, Tess and McCrory, Peter},
-  title       = {{Economic Scenarios for Transformative AI}},
+  title       = {{Economic scenarios for transformative AI}},
   institution = {The Anthropic Institute},
   type        = {Working Paper},
   number      = {2026-02},
@@ -516577,14 +516713,14 @@ errors clustered by department.
 
 ---
 
-## Coding Agents in the Social Sciences \ Anthropic
+## Coding agents in the social sciences \ Anthropic
 
 Source: https://www.anthropic.com/research/working-papers/2026-03
 Path: 19-Reference/working-papers-2026-03.md
 
 The Anthropic Institute Working Paper No. 2026-03
 
-# Coding Agents in the Social Sciences
+# Coding agents in the social sciences
 
 Thomas Lyttelton, Maxim Massenkoff, and Nathan Wilmers
 
@@ -516617,7 +516753,7 @@ Copy
 ``` PbWBnq_code
 @techreport{lyttelton2026coding,
   author      = {Lyttelton, Thomas and Massenkoff, Maxim and Wilmers, Nathan},
-  title       = {{Coding Agents in the Social Sciences}},
+  title       = {{Coding agents in the social sciences}},
   institution = {The Anthropic Institute},
   type        = {Working Paper},
   number      = {2026-03},
@@ -516629,6 +516765,63 @@ Copy
 ## Acknowledgements
 
 We are grateful for excellent comments from Carolyn Stein, Johannes Hermle, and seminar participants at Mannheim MZES, Yale SOM OB Seminar, Peking University, and the University of Kentucky. This study was reviewed by MIT COUHES (protocol 2603001942) and funded by MIT Sloan. Anthropic provided Claude Max seats and analysis tokens, but no funding. The analysis and conclusions are the authors' own and do not necessarily represent the views of Anthropic or of The Anthropic Institute. Any remaining errors are ours.
+
+The views expressed in this paper are those of the authors and do not necessarily represent the views of Anthropic or The Anthropic Institute.
+
+---
+
+## Recursive Self-Improvement and the Pace of AI Progress \ Anthropic
+
+Source: https://www.anthropic.com/research/working-papers/2026-04
+Path: 19-Reference/working-papers-2026-04.md
+
+The Anthropic Institute Working Paper No. 2026-04
+
+# Recursive self-improvement and the pace of AI progress
+
+Charles I. Jones, Johannes Hermle, Benjamin F. Jones, Anton Korinek, Christopher Tonetti, and Peter McCrory
+
+[Download PDF](https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf)[Read report](acceleration-in-ai-capabilities.md)
+
+Published  
+Dec 10, 2026
+
+Series No.  
+2026-04
+
+See version history
+
+## Abstract
+
+This paper uses an economic model of recursive self-improvement (RSI) to interpret the recent acceleration in Anthropic’s version of the Epoch Capabilities Index (AECI), an overall measure of AI performance. In the model, capabilities accelerate when growing research inputs and the feedback from AI automating research outweigh the fact that ideas get harder to find. Absent efforts to pace AI’s progress, we find that the AECI, around 186 today, exceeds 300 by the end of 2028 in 69 percent of the cases we examine. For comparison, this is at least as far above today’s frontier as today’s frontier is above GPT-2, a 2019 model that could barely string together a few coherent sentences.
+
+Keywords  
+artificial intelligence, recursive self-improvement, intelligence explosion, automation of research, weak links, ideas getting harder to find
+
+JEL codes  
+O31, O32, O33, O38, O41
+
+## Citation
+
+BibTeX
+
+Copy
+
+``` PbWBnq_code
+@techreport{jones2026recursive,
+  author      = {Jones, Charles I. and Hermle, Johannes and Jones, Benjamin F. and Korinek, Anton and Tonetti, Christopher and McCrory, Peter},
+  title       = {{Recursive self-improvement and the pace of AI progress}},
+  institution = {The Anthropic Institute},
+  type        = {Working Paper},
+  number      = {2026-04},
+  year        = {2026},
+  url         = {https://www.anthropic.com/research/working-papers/2026-04}
+}
+```
+
+## Acknowledgements
+
+We are grateful to Joel Becker, Brian Calvert, Francesco Mosconi, Jun Shern Chan, and the economics team at Anthropic for helpful discussions and comments. We used Claude extensively as a research and writing assistant. The views expressed in this paper are those of the authors and do not necessarily represent the views of Anthropic or The Anthropic Institute. Any remaining errors are ours.
 
 The views expressed in this paper are those of the authors and do not necessarily represent the views of Anthropic or The Anthropic Institute.
 
@@ -549202,7 +549395,7 @@ from Table 1.
 
 ## Model Card and Evaluations for Claude Models
 
-Source: https://www-cdn.anthropic.com/bd2a28d2535bfb0494cc8e2a3bf135d2e7523226/Model-Card-Claude-2.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/bd2a28d2535bfb0494cc8e2a3bf135d2e7523226.pdf
 Path: 19-Reference/www-cdn-anthropic-com-model-card-and-evaluations-for-claude-models.md
 
 Model Card and Evaluations for Claude Models
@@ -552058,7 +552251,7 @@ Appendix to “Agentic Coding and Persistent Returns to Expertise”            
 
 ## Product overview
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/4b29cc317c727542642b5056e412cf8e779e13d8.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/c95395f754f3ca24d46eb352f0c0a71266c36c13.pdf
 Path: 19-Reference/www-cdn-anthropic-com-product-overview.md
 
 Product overview                         4
@@ -565855,7 +566048,7 @@ constitution curated by Anthropic.
 
 ## This system card describes Claude Opus 5, the latest large language model from…
 
-Source: https://www-cdn.anthropic.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48.pdf
+Source: https://www-cdn.anthropic.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48/Claude%2520Opus%25205%2520System%2520Card.pdf
 Path: 19-Reference/www-cdn-anthropic-com-this-system-card-describes-claude-opus-5-the-latest-large-language-model-from.md
 
 This system card describes Claude Opus 5, the latest large language model from Anthropic.

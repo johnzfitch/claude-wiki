@@ -2,15 +2,13 @@
 title: "Roles and permissions | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9267276-roles-and-permissions"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-10T06:25:55Z"
+fetched_at: "2026-12-11T06:25:09Z"
 tags: ["billing", "enterprise", "security"]
 ---
 
 # Roles and permissions
 
 Roles and permissions that can be set for members of your plan
-
-Updated today
 
 
 What an individual can see and do in their Team or Enterprise plan account is dictated by their role. Roles are provisioned with the following permissions.

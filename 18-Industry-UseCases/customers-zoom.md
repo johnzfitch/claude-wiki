@@ -2,7 +2,7 @@
 title: "Zoom Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/zoom"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:27:33Z"
+fetched_at: "2026-12-11T06:26:21Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -84,6 +84,9 @@ Zoom plans to expand AI Companion features, focusing on cross-cultural communica
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -91,6 +94,3 @@ Zoom plans to expand AI Companion features, focusing on cross-cultural communica
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

@@ -2,13 +2,11 @@
 title: "Purchase and manage seats on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13393991"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-10T06:25:42Z"
+fetched_at: "2026-12-11T06:24:07Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
 # Purchase and manage seats on Enterprise plans
-
-Updated today
 
 
 This article covers how to add seats, manage your seat allocation, and handle member access on Enterprise plans. For pricing and billing details, see **[How am I billed for my Enterprise plan?](https://support.claude.com/en/articles/11526368-usage-based-enterprise-plans)**
@@ -221,7 +219,7 @@ If all your Premium seats are assigned and you need to move one user to Premium 
 
 ### Billing and usage credits
 
-Seat-based Enterprise plans charge a flat monthly fee per seat that includes usage limits. Owners can enable usage credits to allow team members to continue working after reaching their seat's usage limits. For details, see **[Manage usage credits for Team and seat-based Enterprise plans](12005970.md)**.
+Seat-based Enterprise plans charge a flat monthly fee per seat that includes usage limits. Owners can enable usage credits to allow team members to continue working after reaching their seat's usage limits. For details, see **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**.
 
 For specific information about seat-based Enterprise pricing, reach out to your Anthropic Contact or **[our Sales team](https://claude.com/contact-sales)**.
 

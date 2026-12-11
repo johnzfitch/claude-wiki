@@ -2,8 +2,8 @@
 title: "Set up PR Steward - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/pr-steward-setup"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:22Z"
-last_modified: "Thu, 10 Dec 2026 05:22:02 GMT"
+fetched_at: "2026-12-11T06:23:50Z"
+last_modified: "Fri, 11 Dec 2026 06:20:39 GMT"
 tags: ["claude-code"]
 ---
 

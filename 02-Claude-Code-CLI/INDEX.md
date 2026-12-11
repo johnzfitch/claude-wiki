@@ -64,7 +64,7 @@
 - [Explore the context window - Claude Code Docs](context-window.md) — An interactive simulation of how Claude Code’s context window fills during a session. See what loads automatically, what each file read costs, and when rules…
 - [Extend Claude Code - Claude Code Docs](features-overview.md) — Understand when to use CLAUDE.md, Skills, subagents, hooks, MCP, and plugins.
 - [Feature availability - Claude Code Docs](feature-availability.md) — Compare which Claude Code features work on each Anthropic subscription plan, the Anthropic Console, and cloud providers such as Amazon Bedrock and Google Cloud.
-- [Find bugs with ultrareview - Claude Code Docs](ultrareview.md) — Code review and pull requests
+- [Find bugs with ultrareview - Claude Code Docs](ultrareview.md) — Run a deep, multi-agent code review in the cloud with /code-review ultra to find and verify bugs before you merge.
 - [Fullscreen rendering - Claude Code Docs](fullscreen.md) — Enable a smoother, flicker-free rendering mode with mouse support and stable memory usage in long conversations.
 - [Get a pull request ready with /ship and /steward - Claude Code Docs](ship-command.md) — Run /ship to open a GitHub pull request, get a review, and have Claude work on feedback and failing checks, or /steward to skip the review on an open one.
 - [Get started with Claude Code in the cloud - Claude Code Docs](web-quickstart.md) — Run Claude Code in the cloud from your browser or phone. Connect a GitHub repository, submit a task, and review the PR without local setup.
@@ -123,9 +123,9 @@
 - [Use Claude Code CLI with a screen reader | Claude Help Center](use-claude-code-cli-with-a-screen-reader.md) — The screen reader mode brings Claude Code back to the basic terminal experience: plain, sequential text with added labels and cues and no visual…
 - [Use Claude Code GitHub Actions with cloud providers - Claude Code Docs](github-actions-cloud-providers.md) — Run Claude in your own CI
 - [Use Claude Code in the cloud - Claude Code Docs](claude-code-on-the-web.md) — Run Claude Code sessions in the cloud from your browser, phone, Desktop app, or terminal, move them with --cloud and --teleport, and auto-fix pull requests.
-- [Use Claude Code in the cloud | Claude Help Center](12618689-claude-code-on-the-web.md) — A cloud session is a Claude Code session that runs on cloud infrastructure instead of on your machine, working with code from your GitHub repositories. You can…
+- [Use Claude Code in the cloud | Claude Help Center](use-claude-code-in-the-cloud.md) — A cloud session is a Claude Code session that runs on cloud infrastructure instead of on your machine, working with code from your GitHub repositories. You can…
 - [Use Claude Code with a screen reader - Claude Code Docs](accessibility.md) — Set up Claude Code for screen readers such as VoiceOver and NVDA, plus settings for screen magnifiers, reduced motion, and colorblind-friendly themes.
-- [Use skills in Claude | Claude Help Center](use-skills-in-claude.md) — Skills extend Claude's capabilities by giving it access to specialized knowledge and workflows. This guide shows you how to enable, discover, and use skills in…
+- [Use skills in Claude | Claude Help Center](use-skills-in-claude-claude-help-center.md) — Skills extend Claude's capabilities by giving it access to specialized knowledge and workflows. This guide shows you how to enable, discover, and use skills in…
 - [Use the VS Code extension - Claude Code Docs](vs-code-guide.md) — Chat with Claude in VS Code: add files, switch models, review and undo edits, manage sessions, and connect MCP servers, plugins, and Chrome.
 - [Using Claude Code Remote Control · Claude Academy](resources-tutorials-using-claude-code-remote-control.md) — Steer a Claude Code session from your phone, so you can leave your desk.
 - [Using MCP Tools in Commands and Agents](claude-code-plugins-plugin-dev-skills-mcp-integration-references-tool-usage.md) — Complete guide to using MCP tools effectively in Claude Code plugin commands and agents.

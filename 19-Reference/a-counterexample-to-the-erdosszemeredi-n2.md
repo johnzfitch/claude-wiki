@@ -2,7 +2,7 @@
 title: "A COUNTEREXAMPLE TO THE ERDŐS–SZEMERÉDI n2−ε"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/598c5c858faf42137f623ccf5106493bacc9317d.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-05T06:20:31Z"
+fetched_at: "2026-12-11T06:24:41Z"
 tags: ["news-research"]
 ---
 

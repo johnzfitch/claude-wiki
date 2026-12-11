@@ -2,18 +2,18 @@
 title: "How to use Shop Pay with Claude Duet | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17666489-how-to-use-shop-pay-with-claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-10T06:25:48Z"
+fetched_at: "2026-12-11T06:24:19Z"
 tags: ["claude-ai"]
 ---
 
 # How to use Shop Pay with Claude Duet
 
-November 4, 2026
+Updated today
 
 
 Connect Shop Pay, Shopify's wallet, to Claude Duet so it can pay for purchases you approve.
 
-Shop Pay is available in Claude Duet, a research preview for Pro, Max, and Ultra plans in the US. It isn't available in Claude, Cowork, or Claude Code for now.
+Shop Pay is available in Claude Duet on Pro, Max, and Ultra plans in the US. It isn't available in Claude, Cowork, or Claude Code for now.
 
 Shop Pay is separate from the Shopify connector, which lets Claude work in your Shopify store. You can use either one without the other.
 
@@ -21,21 +21,21 @@ Shop Pay is separate from the Shopify connector, which lets Claude work in your 
 
 - **Approve every purchase.** Claude Duet is designed to ask before each purchase.
 
-- **Pay with a one-time card.** Each purchase uses a one-time card that only works for that purchase.
+- **Pay with a one-time card.** Each purchase uses a one-time card that works once, up to the amount you approved.
 
 ## How to connect
 
 Shop Pay isn't listed in the connectors directory. You connect it in Claude Duet.
 
-1.  Select your avatar in Claude Duet.
+1.  In Claude Duet, select the **Plugins** icon next to your account. If you don't see it, select your account, then select **Connections** or **Plugins**.
 
-2.  Select the option to connect payments, then choose Shop Pay, or select from the recommended connectors list on mobile.
+2.  Scroll to the bottom, select **Payments**, then select **Shop Pay**.
 
 3.  Sign in to your Shop Pay account and approve access.
 
 Claude Duet also suggests connecting Shop Pay when you ask for something that needs a payment.
 
-Claude Duet can see the last four digits and expiration date of your saved payment methods, as well as your billing address. It doesn’t have access to your full card or bank account numbers.
+Claude Duet can see the last four digits of your saved payment methods and your billing address. It doesn't have access to your full card or bank account numbers.
 
 ## How to pay with Shop Pay
 
@@ -51,13 +51,21 @@ Claude Duet can see the last four digits and expiration date of your saved payme
 
 - Shop Pay is available only in Claude Duet, on Pro, Max, and Ultra plans in the US.
 
+- A US payment method is required.
+
+- Claude Duet can't pay with Shop Pay until you approve the purchase in Shop Pay.
+
+- A business may decline or block checkout after you approve the purchase.
+
+- Claude Duet can't make recurring payments with Shop Pay.
+
 - Some sites can block Claude Duet from paying. If that happens, you may need to finish the purchase yourself.
 
 ## Frequently asked questions
 
 ### Can Claude Duet buy something without asking me?
 
-No, Claude Duet is designed to ask before each purchase.
+Claude Duet is designed to ask before each purchase, and it can't pay with Shop Pay until you approve the purchase in Shop Pay.
 
 ### Why can't I find Shop Pay in the connectors directory?
 
@@ -73,8 +81,8 @@ The store you bought from handles refunds, returns, and problems with an order. 
 
 ### How do I disconnect Shop Pay?
 
-1.  In Claude Duet, select your Claude Duet avatar.
+1.  In Claude Duet, select the **Plugins** icon next to your account. If you don't see it, select your account, then select **Connections** or **Plugins**.
 
-2.  Select payments, then choose Shop Pay.
+2.  Select "Payments," then choose "Shop Pay."
 
-3.  Select "Disconnect".
+3.  Select "Disconnect."

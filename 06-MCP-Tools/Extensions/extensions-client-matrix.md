@@ -2,8 +2,8 @@
 title: "Extension Support Matrix - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/extensions/client-matrix"
 category: "06-MCP-Tools/Extensions"
-fetched_at: "2026-12-09T06:22:59Z"
-last_modified: "Tue, 08 Dec 2026 23:53:11 GMT"
+fetched_at: "2026-12-11T06:23:56Z"
+last_modified: "Fri, 11 Dec 2026 02:00:13 GMT"
 tags: ["cli", "mcp", "mcp-extensions"]
 ---
 
@@ -45,7 +45,7 @@ Apps where people use MCP servers directly, such as chat assistants, IDEs and co
 | [Goose](https://block.github.io/goose/) |  |  |  |  |  |  |
 | [ChatGPT](https://chatgpt.com/) |  |  |  | [Partial](https://developers.openai.com/plugins/build/mcp-server#import-skills-from-the-mcp-server) |  | [Webhook](https://developers.openai.com/plugins/build/mcp-events) |
 | [Cursor](https://cursor.com/) |  |  |  |  |  |  |
-| [Kiro Crew](https://kiro.dev/crew/) |  |  |  |  |  |  |
+| [Kiro](https://kiro.dev/) | [Partial](https://github.com/kirodotdev/KiroCrew/blob/main/src/kiro_crew/docs/mcp-apps.md) |  |  |  |  |  |
 | [Glean](https://www.glean.com/) |  |  |  |  |  |  |
 | [OpenCode](https://opencode.ai/) |  |  |  |  |  | [Push](https://github.com/anomalyco/opencode/pull/65271) |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) |  |  |  |  |  | [Webhook](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp) |

@@ -2,7 +2,7 @@
 title: "Anything Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/anything"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:27:02Z"
+fetched_at: "2026-12-11T06:25:30Z"
 tags: ["agents", "api", "case-studies", "prompting"]
 ---
 
@@ -95,6 +95,9 @@ The Claude Agent SDK is a collection of tools that helps developers build powerf
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -102,6 +105,3 @@ The Claude Agent SDK is a collection of tools that helps developers build powerf
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

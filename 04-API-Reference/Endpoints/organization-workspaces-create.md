@@ -2,7 +2,7 @@
 title: "Create Workspace - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:30:32Z"
+fetched_at: "2026-12-11T06:24:23Z"
 tags: ["api"]
 ---
 
@@ -27,8 +27,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/organizations/workspaces
-
-Create Workspace
 
 ##### Headers
 
@@ -92,7 +90,7 @@ user_profile_id: optional string or null
 
 
 
-ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 
 ##### Returns
 
@@ -108,35 +106,67 @@ Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [external_key_validation_failed](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_validation_failed)HTTP status 400
+
+
+HTTP status 400error_code: "external_key_validation_failed"
+
+
 
 The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.
 
-error code [external_key_validation_timed_out](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_validation_timed_out)HTTP status 400
+
+
+HTTP status 400error_code: "external_key_validation_timed_out"
+
+
 
 Anthropic's validation of the External Key did not finish in time, so the request was refused. Wait a moment, then send the request again.
 
-error code [key_profile_mismatch](https://platform.claude.com/docs/en/api/http/organization/workspaces#key_profile_mismatch)HTTP status 400
+
+
+HTTP status 400error_code: "key_profile_mismatch"
+
+
 
 After this request, the External Key and the Workspace would not have the same user profile. A key and its Workspace must have the same user profile, or both have none.
 
-error code [user_profile_not_found](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_not_found)HTTP status 400
+
+
+HTTP status 400error_code: "user_profile_not_found"
+
+
 
 The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
 
-error code [workspace_policy_violation](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_policy_violation)HTTP status 400
+
+
+HTTP status 400error_code: "workspace_policy_violation"
+
+
 
 The request breaks the organization's Workspace Policy. The message says which rule it broke; an organization admin can see and change the policy in the Console.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
-error code [external_key_changed](https://platform.claude.com/docs/en/api/http/organization/external_keys#external_key_changed)HTTP status 409
+
+
+HTTP status 409error_code: "external_key_changed"
+
+
 
 The external key changed while the request was validating it. Send the request again.
 
-error code [workspace_created_incomplete](https://platform.claude.com/docs/en/api/http/organization/workspaces#workspace_created_incomplete)HTTP status 503
+
+
+HTTP status 503error_code: "workspace_created_incomplete"
+
+
 
 The Workspace was created, but some of what the request asked for did not take effect, or may not have. Don't send the create again. The error's `message` says what to do with the Workspace at `workspace_id`.
 
@@ -194,7 +224,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

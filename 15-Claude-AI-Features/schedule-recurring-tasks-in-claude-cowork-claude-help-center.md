@@ -2,11 +2,13 @@
 title: "Schedule recurring tasks in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13854387"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-10T06:25:44Z"
+fetched_at: "2026-12-11T06:24:09Z"
 tags: ["claude-ai"]
 ---
 
 # Schedule recurring tasks in Claude Cowork
+
+Updated today
 
 
 Scheduled tasks allow you to delegate work to Claude Cowork by creating tasks that run automatically on a recurring basis, or on demand. Instead of starting each task from scratch, you describe it once and Claude handles it on your schedule—delivering finished outputs like reports, briefings, and summaries every time.
@@ -39,7 +41,7 @@ Scheduled tasks have access to the same capabilities as regular Cowork tasks, in
 
 When you create a scheduled task, Claude saves your prompt as the task's instructions and runs them at the cadence you choose. Tasks can search Slack, query files, run web research, generate reports, and more—using any connectors and plugins you've set up in Cowork.
 
-Scheduled tasks can’t use your linked accounts in Personal Finance. Learn more in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
+Scheduled tasks can’t use your linked accounts in Personal Finance. Learn more in **[Use Personal Finance in Claude](use-personal-finance-with-claude.md)**.
 
 Each scheduled task runs as its own Cowork session. You can review the results when they're ready, just like any other task.
 
@@ -47,7 +49,7 @@ If you've set a connector tool to "Always ask," or your organization requires ap
 
 Scheduled tasks run remotely, so they run on their cadence even when your computer is asleep or the Claude Desktop app is closed. Review upcoming and past runs by clicking "Scheduled" in the left sidebar on any surface. If you don't see it, go to your scheduled tasks (**[claude.ai/scheduled-task](https://claude.ai/scheduled-task)**).
 
-**Note:** Scheduled tasks use the built-in schedule options and work with your connectors and the files saved to your Claude account. On Pro, Max, and Ultra plans, and on Team and Enterprise plans with Cowork in the cloud turned on, scheduled tasks you created on your computer move to the cloud automatically. Scheduled tasks you created in Dispatch that are still on your computer stop running when Dispatch turns off for your account. Tasks that already moved to the cloud keep running, so check your scheduled tasks before you set one up again. Learn more in **[Assign tasks from anywhere in Claude Cowork](https://support.claude.com/en/articles/13947068)**.
+**Note:** Scheduled tasks use the built-in schedule options and work with your connectors and the files saved to your Claude account. On Pro, Max, and Ultra plans, and on Team and Enterprise plans with Cowork in the cloud turned on, scheduled tasks you created on your computer move to the cloud automatically.
 
 For Team and Enterprise organizations, admins control Cowork access through the admin toggle. For more details, see **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879)**.
 

@@ -2,8 +2,8 @@
 title: "Share a cloud or Remote Control session - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/share-sessions"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-25T06:24:32Z"
-last_modified: "Wed, 25 Nov 2026 06:20:16 GMT"
+fetched_at: "2026-12-11T06:24:06Z"
+last_modified: "Fri, 11 Dec 2026 06:20:50 GMT"
 tags: ["claude-code"]
 ---
 
@@ -36,7 +36,7 @@ Copy pageCopy page
 
 You can share a [cloud session](claude-code-on-the-web.md) or a [Remote Control](remote-control.md) session with a link so that other people can read the conversation.
 
-To share a claude.ai chat, see [Share and unshare chats](https://support.claude.com/en/articles/10593882-share-and-unshare-chats).
+To share a claude.ai chat, see [Share and unshare chats](../15-Claude-AI-Features/share-and-unshare-chats.md).
 
 ## [](#what-recipients-see)What recipients see
 
@@ -50,7 +50,7 @@ When you share a cloud or Remote Control session, recipients see the conversatio
 - **Web content**: pages that Claude read and screenshots it took
 - **Your setup**: names of connectors Claude used, and names and descriptions of any connectors, [skills](../08-Plugins-Skills/skills.md), and [plugins](../08-Plugins-Skills/plugins.md) it looked up
 
-Your display name appears on the shared session. On a Max, Ultra, or Pro plan, you can [hide it](#share-from-a-max-or-pro-account). A recipient’s view doesn’t update in real time. When they reload the page or open the link again, they see messages added to the session after you shared, until you [stop sharing](#stop-sharing-a-session).
+Your display name appears on the shared session. On a Max, Ultra, or Pro plan, you can [hide it](#share-from-a-max-or-pro-account). Recipients also see messages added to the session after you shared, until you [stop sharing](#stop-sharing-a-session).
 
 ### [](#what-recipients-see-in-a-remote-control-session)What recipients see in a Remote Control session
 

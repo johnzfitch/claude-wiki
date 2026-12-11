@@ -2,8 +2,8 @@
 title: "Desktop application - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-10T06:25:04Z"
-last_modified: "Thu, 10 Dec 2026 05:28:27 GMT"
+fetched_at: "2026-12-11T06:23:18Z"
+last_modified: "Fri, 11 Dec 2026 05:00:51 GMT"
 tags: ["claude-code", "cli", "desktop", "enterprise"]
 ---
 
@@ -63,7 +63,6 @@ Back to top
   - [Control which sessions appear on your other devices](#control-which-sessions-appear-on-your-other-devices)
   - [Keep sessions off your other devices](#keep-sessions-off-your-other-devices)
   - [Sessions from Dispatch](#sessions-from-dispatch)
-  - [Follow a session that Dispatch started](#follow-a-session-that-dispatch-started)
 - [Extend Claude Code](#extend-claude-code)
   - [Connect external tools](#connect-external-tools)
   - [Use skills](#use-skills)
@@ -159,11 +158,11 @@ Claude Code on desktop
 
 Copy pageCopy page
 
-Get more out of Claude Code Desktop: parallel sessions with Git isolation, drag-and-drop pane layout, integrated terminal and file editor, side chats, computer use, Dispatch sessions from your phone, visual diff review, app previews, PR monitoring, connectors, and enterprise configuration.
+Reference for the Code tab in Claude Desktop: parallel sessions, diff review, app previews, computer use, connectors, and enterprise configuration.
 
 Copy pageCopy page
 
-In the Claude Desktop app, Claude Code is the **Code** tab. The app also has chat and [Cowork](../15-Claude-AI-Features/product-cowork.md), which handles Dispatch and longer agentic work. This page is the reference for the Code tab.
+In the Claude Desktop app, Claude Code is the **Code** tab. The app also has chat and [Cowork](../15-Claude-AI-Features/product-cowork.md), which handles longer agentic work. This page is the reference for the Code tab.
 
 ## Download for macOS
 
@@ -177,7 +176,7 @@ For x64 processors, and ARM64 on Windows 11
 
 apt or .deb for Ubuntu and Debian
 
-To install on Windows 10 with an ARM64 processor, download the [ARM64 installer](https://claude.ai/claude-code/desktop-download?platform=win-arm64&utm_source=claude_code&utm_medium=docs). On Linux, install with apt; see [Claude Desktop on Linux](desktop-linux.md). After installing, launch Claude, sign in, and click the **Code** tab. For a walkthrough of your first session, see the [Get started guide](desktop-quickstart.md). In the Code tab, each conversation is a **session**: it has its own chat history and project folder, independent of any other session. The sidebar lists your sessions and lets you run several in parallel. Within a session you can:
+To install on Windows 10 with an ARM64 processor, download the [ARM64 installer](https://claude.ai/claude-code/desktop-download?platform=win-arm64&utm_source=claude_code&utm_medium=docs). On Linux, install with apt; see [Claude Desktop on Linux](desktop-linux.md). After installing, launch Claude, sign in, and click the **Code** tab. For a walkthrough of your first session, see the [Get started guide](desktop-quickstart.md). In the Code tab, each conversation is a **session** with its own chat history. The sidebar lists your sessions and lets you run several in parallel. Within a session you can:
 
 - [Review and comment on diffs](#review-changes-with-diff-view), then [watch the resulting PR through CI](#monitor-pull-request-status)
 - [Preview your running app](#preview-your-app) in the Browser pane while Claude verifies its own changes, and [open external sites](#browse-external-sites) alongside it
@@ -189,7 +188,7 @@ To install on Windows 10 with an ARM64 processor, download the [ARM64 installer]
 - Let Claude [open apps and control your screen](#let-claude-use-your-computer)
 - Run on your machine, in the [cloud](#run-long-running-tasks-in-the-cloud), or over [SSH](#ssh-sessions)
 
-For [scheduled recurring work](desktop-scheduled-tasks.md), [keyboard shortcuts](#keyboard-shortcuts), or [sending tasks from your phone](#sessions-from-dispatch), see the linked pages and sections. If you already use the terminal-based CLI, see the [CLI comparison](#coming-from-the-cli) for what carries over.
+For [scheduled recurring work](desktop-scheduled-tasks.md), [keyboard shortcuts](#keyboard-shortcuts), or [sending tasks from your phone](mobile.md), see the linked pages and sections. If you already use the terminal-based CLI, see the [CLI comparison](#coming-from-the-cli) for what carries over.
 
 ## [](#start-a-session)Start a session
 
@@ -203,7 +202,7 @@ Before you send your first message, choose the environment, project folder, perm
 - **Permission mode**: use the [mode selector](#choose-a-permission-mode) to choose how much autonomy Claude has. You can change the permission mode during the session.
 - **Model**: pick a [model](../02-Claude-Code-CLI/model-config.md#available-models) from the model picker toward the right end of the row. You can change the model during the session.
 
-Type your task and press **Enter** to start. Each session tracks its own context and changes independently.
+Type your task and press **Enter** to start.
 
 ## [](#work-with-code)Work with code
 
@@ -362,7 +361,7 @@ To have Claude fix failing checks, or to have GitHub merge the pull request, tur
 
 To archive the session automatically once the PR merges or closes, turn on [auto-archive](#archive-a-session) in **Settings \> Code** or **Settings \> Claude Code**.
 
-PR monitoring requires the [GitHub CLI (`gh`)](https://cli.github.com/) to be installed and authenticated on your machine. If `gh` is not installed, Desktop prompts you to install it the first time you try to create a PR.In an [SSH session](#ssh-sessions), set up `git` and `gh` on the remote machine before you click **Create PR**, because Claude pushes the branch and runs `gh pr create` there. Install `gh` there yourself, because Desktop doesn’t prompt you to in an SSH session. Then check there that `git push` works and that `gh auth status` reports that you are logged in.
+PR monitoring requires the [GitHub CLI (`gh`)](https://cli.github.com/) to be installed and authenticated on your machine.In an [SSH session](#ssh-sessions), set up `git` and `gh` on the remote machine before you click **Create PR**, because Claude pushes the branch and runs `gh pr create` there. Then check there that `git push` works and that `gh auth status` reports that you are logged in.
 
 ## [](#arrange-your-workspace)Arrange your workspace
 
@@ -481,7 +480,7 @@ Computer use in the Code tab is available on macOS and Windows for Pro, Max, and
 
 Check that computer use is [on in Settings](#enable-computer-use) before you ask Claude to control your screen. On macOS, you also need to grant Accessibility and Screen Recording permissions. On macOS 15 or later, computer use can also run in the background: Claude works in the apps you’ve approved while you keep working.
 
-Unlike the [sandboxed Bash tool](../02-Claude-Code-CLI/sandboxing.md), computer use runs on your actual desktop with access to whatever you approve. Claude checks each action and flags potential prompt injection from on-screen content, but the trust boundary is different. See the [computer use safety guide](https://support.claude.com/en/articles/14128542) for best practices.
+Unlike the [sandboxed Bash tool](../02-Claude-Code-CLI/sandboxing.md), computer use runs on your actual desktop with access to whatever you approve. Claude checks each action and flags potential prompt injection from on-screen content, but the trust boundary is different. See the [computer use safety guide](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork-claude-help-center.md) for best practices.
 
 ### [](#when-computer-use-applies)When computer use applies
 
@@ -542,7 +541,7 @@ Apps with broad reach, like terminals, Finder or File Explorer, and System Setti
 
 ## [](#manage-sessions)Manage sessions
 
-Each session is an independent conversation with its own context and changes. You can run multiple sessions in parallel, branch off side chats, let Claude check on and message your other sessions, send work to the cloud, or let Dispatch start sessions for you from your phone.
+Each session is an independent conversation with its own context. You can run multiple sessions in parallel, branch off [side chats](#ask-a-side-question-without-derailing-the-session), let Claude check on and message your other sessions, or send work to the cloud.
 
 ### [](#work-in-parallel-with-sessions)Work in parallel with sessions
 
@@ -692,13 +691,7 @@ To hide a session that already appears on your other devices, archive it in Desk
 
 ### [](#sessions-from-dispatch)Sessions from Dispatch
 
-Dispatch is being retired and isn’t available to new users. If you still use Dispatch, see the [Dispatch help article](https://support.claude.com/en/articles/13947068) for what to do before Dispatch turns off. If Dispatch doesn’t appear in your Claude app, or you want a replacement, see [other ways to work away from your terminal](../02-Claude-Code-CLI/platforms.md#work-when-you-are-away-from-your-terminal).
-
-[Dispatch](https://support.claude.com/en/articles/13947068) is a persistent conversation with Claude that lives in [Cowork](../15-Claude-AI-Features/product-cowork.md). You message Dispatch a task, and it decides how to handle it. A task can end up as a Code session in two ways: you ask for one directly, such as “open a Claude Code session and fix the login bug”, or Dispatch decides the task is development work and spawns one on its own. Tasks that typically route to Code include fixing bugs, updating dependencies, running tests, or opening pull requests. Research, document editing, and spreadsheet work stay in Cowork.
-
-#### [](#follow-a-session-that-dispatch-started)Follow a session that Dispatch started
-
-The session that Dispatch starts appears in the Code tab’s sidebar with your other sessions. With the sidebar’s [default grouping and sorting](#organize-and-find-sessions), look for the newest session in the group for the folder it runs in. You get a push notification on your phone when it finishes or needs your approval. Dispatch-spawned Code sessions can use [computer use](#let-claude-use-your-computer) if you have it enabled on a Pro, Max, or Ultra plan. App approvals in those sessions expire after 30 minutes and re-prompt.
+Dispatch is retired. To send work from your phone, see [Claude Code on mobile](mobile.md). To save your Dispatch memory and chats, see the [Dispatch help article](https://support.claude.com/en/articles/13947068).
 
 ## [](#extend-claude-code)Extend Claude Code
 
@@ -717,11 +710,11 @@ These cases are covered on other pages:
 - **Connectors is grayed out in a WSL session**: see [If the terminal or connectors are unavailable](desktop-wsl.md#check-for-the-terminal-and-connectors)
 - **Cloud sessions**: see [How connectors reach Claude Code](../06-MCP-Tools/General/mcp.md#how-connectors-reach-claude-code)
 
-Once connected, Claude can read your calendar, send messages, create issues, and interact with your tools directly. You can ask Claude what connectors are configured in your session. To manage or disconnect connectors, click **Customize** or **Plugins** in the sidebar and open the **Connectors** tab. If you don’t see a **Connectors** tab, find your connectors in the **Your plugins** section. For integrations not in the connector directory, add MCP servers manually via [settings files](../06-MCP-Tools/General/mcp.md#installing-mcp-servers). You can also [create custom connectors](../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md).
+Once connected, Claude can read your calendar, send messages, create issues, and interact with your tools directly. You can ask Claude what connectors are configured in your session. To manage or disconnect connectors, click **Customize** or **Plugins** in the sidebar and open the **Connectors** tab. If you don’t see a **Connectors** tab, find your connectors in the **Your plugins** section. For integrations not in the connector directory, [add MCP servers manually](../06-MCP-Tools/General/mcp.md#installing-mcp-servers). You can also [create custom connectors](../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md).
 
 ### [](#use-skills)Use skills
 
-[Skills](../08-Plugins-Skills/skills.md) extend what Claude can do. Claude loads them automatically when relevant, or you can invoke one directly: type `/` in the prompt box or click the **+** button and select **Slash commands** to browse what’s available. This includes [built-in commands](../02-Claude-Code-CLI/commands.md), your [custom skills](../08-Plugins-Skills/skills.md#create-your-first-skill), project skills from your codebase, and skills from any [installed plugins](../08-Plugins-Skills/discover-plugins.md). Select one and it appears highlighted in the input field. Type your task after it and send as usual. You can send a command while Claude is working, the same as any other message, and the session returns to idle once the turn finishes. Local sessions load your personal skills from `~/.claude/skills/`. An [SSH](#ssh-sessions) session reads `~/.claude/skills/` from the remote host’s home directory, not from your machine. Local and cloud sessions also load the skills enabled for your claude.ai account, except local sessions when your organization sets [`disableSideloadFlags`](../02-Claude-Code-CLI/settings-reference.md#disablesideloadflags). Cloud sessions load them instead of `~/.claude/skills/`, as [Skills in Cowork and cloud sessions](../08-Plugins-Skills/skills.md#skills-in-cowork-and-cloud-sessions) describes.
+[Skills](../08-Plugins-Skills/skills.md) extend what Claude can do. Claude loads them automatically when relevant, or you can invoke one directly: type `/` in the prompt box or click the **+** button and select **Slash commands** to browse what’s available. This includes [built-in commands](../02-Claude-Code-CLI/commands.md), your [custom skills](../08-Plugins-Skills/skills.md#create-your-first-skill), project skills from your codebase, and skills from any [installed plugins](../08-Plugins-Skills/discover-plugins.md). Select one and it appears highlighted in the input field. Type your task after it and send as usual. Local sessions load your personal skills from `~/.claude/skills/`. An [SSH](#ssh-sessions) session reads `~/.claude/skills/` from the remote host’s home directory, not from your machine. Local and cloud sessions also load the skills enabled for your claude.ai account, except local sessions when your organization sets [`disableSideloadFlags`](../02-Claude-Code-CLI/settings-reference.md#disablesideloadflags). Cloud sessions load them instead of `~/.claude/skills/`, as [Skills in Cowork and cloud sessions](../08-Plugins-Skills/skills.md#skills-in-cowork-and-cloud-sessions) describes.
 
 ### [](#install-plugins)Install plugins
 
@@ -2272,7 +2265,7 @@ Managed settings override project and user settings and apply to Claude Code ses
 | `disableDesktopLocalSessions` | set to `true` to turn off [Code sessions that run on the device](#local-sessions-on-managed-devices), leaving SSH sessions to other hosts and cloud sessions available. Use the JSON boolean `true`. Read from managed settings only. Requires Claude Desktop v1.37937.0 or later. With server-managed settings, [set it in both places](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer). |
 | `disableSshSavedPasswords` | set to the JSON boolean `true` to stop Desktop from offering to remember SSH passwords and from using saved ones when it connects. Turning it on doesn’t delete them. Read from managed settings only. Requires Claude Desktop v1.49585.0 or later. With server-managed settings, [set it in both places](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer). |
 | `desktopMcpServersListScope` | choose where your managed `allowedMcpServers` and `deniedMcpServers` lists apply to the [MCP servers that users add to the desktop app](../06-MCP-Tools/General/managed-mcp.md#local-servers-in-claude-desktop). Requires Claude Desktop v6.28899.2 or later. |
-| `managedMcpServers` | push MCP server configurations to all users. Available in third-party (3P) Desktop deployments only. In each entry, set a transport of `"http"`, `"sse"`, or `"stdio"`, connection details, and optionally a `toolPolicy` map to restrict which of that server’s tools users can invoke. Deliver it through the managed settings file, MDM, or a Claude apps gateway policy’s [`desktop` block](../13-Enterprise-Admin/claude-apps-gateway-config.md#claude-desktop-overlay), since 3P deployments don’t receive admin-console settings. To deliver it through the gateway, you need Claude Code v2.1.232 or later on the gateway server. This is the desktop app’s own key; Claude Code reads a [same-named managed setting](../06-MCP-Tools/General/managed-mcp.md#provide-servers-through-managed-settings) of its own, with a different entry shape. |
+| `managedMcpServers` | push MCP servers to all users of [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/overview). In each entry, set a transport of `"http"`, `"sse"`, or `"stdio"`, connection details, and optionally a `toolPolicy` map to restrict that server’s tools. Deliver this key through Desktop’s [device management policy](#device-management-policies) or a Claude apps gateway policy’s [`desktop` block](../13-Enterprise-Admin/claude-apps-gateway-config.md#claude-desktop-overlay). For gateway delivery, run Claude Code v2.1.232 or later on the gateway server. Claude Code’s [same-named setting](../06-MCP-Tools/General/managed-mcp.md#provide-servers-through-managed-settings) takes different fields. |
 
 If you turn a feature off with one of these four keys in a computer’s [highest-ranked MDM policy or managed settings file](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources), the feature stays off there:
 
@@ -2286,7 +2279,7 @@ It stays off even when your [server-managed settings](../13-Enterprise-Admin/ser
 - **[SSH sessions](#ssh-sessions)**: the session reads the managed settings file from the remote host. Desktop itself reads `sshConfigs`, `sshHostAllowlist`, `disableSshSavedPasswords`, and `disableDesktopLocalSessions` on the local machine. If you deliver more than one managed source, see [`sshConfigs`](../02-Claude-Code-CLI/settings-reference.md#sshconfigs) for that key and [Keys that apply from server-managed settings and managed settings on a computer](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer) for the other three.
 - **[Cowork](https://claude.com/docs/cowork/overview) sessions**: in a Cowork session on this machine, Claude Code never fetches admin-console settings, even when the user signs in with a Team or Enterprise account, and reads policy deployed to the machine unless your Claude Desktop configuration sets `requireCoworkFullVmSandbox`. Remote Cowork sessions receive neither. See [where and when a policy applies](../13-Enterprise-Admin/managed-settings.md#where-and-when-a-policy-applies) for which device files reach Cowork, and [MCP permission rules](../02-Claude-Code-CLI/permissions.md#mcp) for how `Bash` and `WebFetch` rules apply to Cowork’s tools. If you set `browserExternalPageTools` or `disableBrowserExternalNavigation`, you also [restrict Desktop’s built-in browser](#external-browsing-settings-also-apply-to-cowork-and-chat) in chat and in local, full VM sandbox, and remote Cowork sessions. Desktop reads these two keys itself, separately from Claude Code, from the admin console or the machine’s Claude Code MDM policy or managed settings file.
 
-In local and SSH sessions, the desktop app delivers each user’s connected claude.ai connectors to Claude Code directly. No MCP setting or `managed-mcp.json` reaches those connectors, whichever settings source or file location you use. To block a connector’s tools in these sessions, use your organization’s [connector tool controls](../06-MCP-Tools/General/mcp.md#organization-controls-on-connector-tools). [How connectors reach Claude Code](../06-MCP-Tools/General/mcp.md#how-connectors-reach-claude-code) shows which settings govern connectors in each kind of session. To keep users from overriding `permissions.disableBypassPermissionsMode` or `disableAutoMode`, set it in managed settings. If you set `permissions.disableBypassPermissionsMode` or `disableAutoMode` in the managed settings in force on the local machine, an SSH session’s mode selector doesn’t offer that mode, whatever the remote host sets. For the permission, plugin, and delivery keys only a managed source can set, see [Keys only managed settings can set](../13-Enterprise-Admin/managed-settings.md#managed-only-settings).
+To block a claude.ai connector’s tools in local and SSH sessions, use your organization’s [connector tool controls](../06-MCP-Tools/General/mcp.md#organization-controls-on-connector-tools). [How connectors reach Claude Code](../06-MCP-Tools/General/mcp.md#how-connectors-reach-claude-code) shows which settings govern connectors in each kind of session. To keep users from overriding `permissions.disableBypassPermissionsMode` or `disableAutoMode`, set it in managed settings. If you set `permissions.disableBypassPermissionsMode` or `disableAutoMode` in the managed settings in force on the local machine, an SSH session’s mode selector doesn’t offer that mode, whatever the remote host sets. For the permission, plugin, and delivery keys only a managed source can set, see [Keys only managed settings can set](../13-Enterprise-Admin/managed-settings.md#managed-only-settings).
 
 #### [](#keys-that-apply-from-server-managed-settings-and-managed-settings-on-a-computer)Keys that apply from server-managed settings and managed settings on a computer
 
@@ -2347,7 +2340,6 @@ In a local session, these keys, among others, have a different effect or no visi
 |----|----|
 | `askUserQuestionTimeout` | the timeout doesn’t apply, so a question from Claude stays open for a user to answer |
 | `awaySummaryEnabled` | the key has no effect |
-| `bashEditDiffEnabled` | the Code tab doesn’t show the list of files that a Bash command changed |
 | `companyAnnouncements` | the Code tab doesn’t show announcements |
 | `defaultShell` | commands that users type after `!` run in a shell that the app chooses: their login shell on macOS and Linux, PowerShell on Windows |
 | `fileSuggestion` | the `@` file picker builds its own file list and doesn’t run the command you set |
@@ -2363,7 +2355,7 @@ In a local session, these keys, among others, have a different effect or no visi
 
 ### [](#device-management-policies)Device management policies
 
-IT teams can manage the desktop app through MDM on macOS, group policy on Windows, or a policy file on Linux. Available policies include enabling or disabling the Claude Code feature, controlling auto-updates on macOS and Windows, and setting a custom deployment URL.
+IT teams can manage the desktop app through MDM on macOS, group policy on Windows, or a policy file on Linux. Available policies include enabling or disabling the Claude Code feature. On macOS and Windows, policies can also control auto-updates.
 
 - **macOS**: configure via `com.anthropic.claudefordesktop` preference domain using tools like Jamf or Kandji
 - **Windows**: configure via registry at `SOFTWARE\Policies\Claude`
@@ -2447,7 +2439,7 @@ With either list, also allow these third-party hosts for browser checks:
 
 ### [](#authentication-and-sso)Authentication and SSO
 
-Team and Enterprise organizations can require SSO for all users. See [authentication](../02-Claude-Code-CLI/authentication.md) for plan-level details and [Setting up SSO](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso) for SAML configuration; OIDC setup is covered in the [Claude Enterprise Administrator Guide](https://claude.com/resources/tutorials/claude-enterprise-administrator-guide).
+Team and Enterprise organizations can require SSO for all users. See [authentication](../02-Claude-Code-CLI/authentication.md) for plan-level details and [Setting up SSO](../21-Account-Support/setting-up-single-sign-on-sso.md) for SAML configuration; OIDC setup is covered in the [Claude Enterprise Administrator Guide](https://claude.com/resources/tutorials/claude-enterprise-administrator-guide).
 
 ### [](#data-handling)Data handling
 
@@ -2460,7 +2452,7 @@ Desktop can be distributed through enterprise deployment tools:
 - **macOS**: distribute via MDM such as Jamf or Kandji using the `.dmg` installer
 - **Windows**: deploy via the MSIX package. See [Deploy Claude Desktop for Windows](deploy-claude-desktop-for-windows.md) for enterprise deployment options including silent installation
 
-For the domains to allowlist in your firewall, see [network access requirements](#network-access-requirements) above. For proxy settings, custom certificate authorities, and LLM gateways, see [network configuration](../13-Enterprise-Admin/network-config.md). For the full enterprise configuration reference, see the [enterprise configuration guide](../13-Enterprise-Admin/enterprise-configuration.md).
+For the domains to allowlist in your firewall, see [network access requirements](#network-access-requirements) above. For proxy settings, custom certificate authorities, and LLM gateways, see [network configuration](../13-Enterprise-Admin/network-config.md). For the full enterprise configuration reference, see the [enterprise configuration guide](https://support.claude.com/en/articles/12622667-enterprise-configuration).
 
 #### [](#run-the-code-tab-on-windows-virtual-desktops-vdi)Run the Code tab on Windows virtual desktops (VDI)
 
@@ -2475,7 +2467,7 @@ For what Cowork shows without nested virtualization, see [Deploy Claude Desktop 
 
 ## [](#coming-from-the-cli)Coming from the CLI?
 
-If you already use the Claude Code CLI, Desktop runs the same underlying engine with a graphical interface. You can run both simultaneously on the same machine, even on the same project. Each keeps its own session list, and you can bring a CLI session into Desktop. The CLI and Desktop share configuration and project memory via CLAUDE.md files. By default, your [auto memory](../02-Claude-Code-CLI/memory.md#storage-location) notes are also available in both when you work in the same repository or folder on your computer. On Windows, notes from a [WSL](desktop-wsl.md) session stay separate from notes saved outside WSL. To move a CLI session into Desktop, run `/desktop` in the terminal. Claude Code saves your session, opens it in the desktop app, and exits. The `/desktop` command works on macOS, Windows, and [Linux](desktop-linux.md) outside WSL when you sign in with a Claude subscription, with these limits:
+If you already use the Claude Code CLI, Desktop runs the same underlying engine with a graphical interface. You can run both at once on the same machine and project. The CLI and Desktop share configuration and project memory via CLAUDE.md files. By default, your [auto memory](../02-Claude-Code-CLI/memory.md#storage-location) notes are also available in both when you work in the same repository or folder on your computer. On Windows, notes from a [WSL](desktop-wsl.md) session stay separate from notes saved outside WSL. To move a CLI session into Desktop, run `/desktop` in the terminal. Claude Code saves your session, opens it in the desktop app, and exits. The `/desktop` command works on macOS, Windows, and [Linux](desktop-linux.md) outside WSL when you sign in with a Claude subscription, with these limits:
 
 - **ARM64 Windows**: requires Claude Code v2.1.334 or later.
 - **Linux**: requires Claude Code v2.1.335 or later and a graphical desktop. On Linux, the command isn’t available in Docker, over SSH, or in a [background session](../09-Agents-Patterns/agent-view.md).
@@ -2499,7 +2491,7 @@ When to use Desktop vs CLI: use Desktop when you want to manage parallel session
 
 ### [](#cli-flag-equivalents)CLI flag equivalents
 
-This table shows the desktop app equivalent for common CLI flags. Flags not listed have no desktop equivalent because they are designed for scripting or automation.
+This table shows the desktop app equivalent for common CLI flags.
 
 | CLI | Desktop equivalent |
 |----|----|
@@ -2539,16 +2531,15 @@ This table compares core capabilities between the CLI and Desktop. For a full li
 |----|----|----|
 | Permission modes | All modes including `dontAsk` | Manual, Accept edits, Plan, and Auto. Bypass permissions can also appear on Team and Enterprise plans. To keep it off there, set `permissions.disableBypassPermissionsMode` to `"disable"` in [managed settings](#managed-settings). On Pro, Max, and Ultra plans, enable it with the Settings toggle |
 | [Third-party providers](../02-Claude-Code-CLI/third-party-integrations.md) | Amazon Bedrock, Google Cloud’s Agent Platform, Microsoft Foundry | Anthropic’s API by default. For gateway routing, see [connect the desktop app to a gateway](../13-Enterprise-Admin/llm-gateway-connect.md#desktop-app). To run the Code tab on Amazon Bedrock, Google Cloud’s Agent Platform, Microsoft Foundry, or a self-hosted LLM gateway, see [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/overview). |
-| [MCP servers](../06-MCP-Tools/General/mcp.md) | Configure in settings files | Connectors UI for local and SSH sessions, or settings files |
+| [MCP servers](../06-MCP-Tools/General/mcp.md) | `claude mcp add` command or a `.mcp.json` file | Connectors UI for local and SSH sessions, or the [shared configuration files](#shared-configuration) |
 | [Plugins](../08-Plugins-Skills/plugins.md) | `/plugin` command | Plugin manager UI |
-| @mention files | Text-based | With autocomplete, except for a cloud session’s first message |
-| File attachments | Not available | Images, PDFs |
+| @mention files | With autocomplete | With autocomplete, except for a cloud session’s first message |
+| File attachments | [Images, by paste or drag](../02-Claude-Code-CLI/common-workflows.md#work-with-images) | Images, PDFs |
 | Session isolation | [`--worktree`](../02-Claude-Code-CLI/cli-reference.md) flag | [Run a session in its own worktree](#run-a-session-in-its-own-worktree) |
 | Multiple sessions | Separate terminals | Sidebar tabs |
 | Recurring tasks | Cron jobs, CI pipelines | [Scheduled tasks](desktop-scheduled-tasks.md) |
 | Computer use | [Enable via `/mcp`](../02-Claude-Code-CLI/computer-use.md) on macOS | [App and screen control](#let-claude-use-your-computer) on macOS and Windows |
 | iOS simulator | Drive the simulator via [computer use](../02-Claude-Code-CLI/computer-use.md#test-a-simulator-flow) | [iOS Simulator pane](desktop-ios-simulator.md) opens automatically |
-| Dispatch integration | Not available | [Dispatch sessions](#sessions-from-dispatch) in the sidebar |
 | Scripting and automation | [`--print`](../02-Claude-Code-CLI/cli-reference.md), [Agent SDK](../02-Claude-Code-CLI/headless.md) | Not available |
 
 ### [](#what’s-not-available-in-desktop)What’s not available in Desktop
@@ -2575,7 +2566,7 @@ To see which version of the desktop app you’re running, do the following:
 - **macOS**: click **Claude** in the menu bar, then **About Claude**
 - **Windows**: click **Help**, then **About Claude**
 
-Click the version number to copy it to your clipboard. To get new versions sooner on Claude Desktop v4.29.0 or later, set **Release channel** to **Latest**. Go to **Settings \> This computer \> System**, or to **Settings \> Desktop app** if the menu doesn’t list **This computer**. For where the setting is available and what to expect when you switch back to **Stable**, see [Choose a release channel](https://support.claude.com/en/articles/10065433-install-claude-desktop#h_ac219b3bde).
+Click the version number to copy it to your clipboard. To get new versions sooner on Claude Desktop v4.29.0 or later, set **Release channel** to **Latest**. Go to **Settings \> This computer \> System**, or to **Settings \> Desktop app** if the menu doesn’t list **This computer**. For where the setting is available and what to expect when you switch back to **Stable**, see [Choose a release channel](install-claude-desktop.md#h_ac219b3bde).
 
 #### [](#claude-code-version-in-the-code-tab)Claude Code version in the Code tab
 
@@ -2605,7 +2596,10 @@ For a card that says `For security, Claude Code needs a recent sign-in.`, see [C
 If the app opens but shows a blank or unresponsive screen:
 
 1.  Restart the app.
-2.  Check for pending updates. On macOS and Windows the app auto-updates on launch; on Linux, update through apt as described in [Claude Desktop on Linux](desktop-linux.md).
+2.  Check for updates, then restart when the update is ready:
+    - **macOS**: select **Claude \> Check for Updates…** in the menu bar
+    - **Windows**: press the **Alt** key and select **Help \> Check for Updates…** in the menu
+    - **Linux**: [update with apt](desktop-linux.md#update)
 3.  On a managed network, confirm your firewall allows the CDN hosts in [network access requirements](#network-access-requirements).
 4.  On Windows, check Event Viewer for crash logs under **Windows Logs → Application**.
 
@@ -2796,7 +2790,7 @@ git checkout <branch-name>
 - Open Help → Get Support in the desktop app, or visit the [Claude support center](https://support.claude.com/) directly
 - For problems that also reproduce in the standalone `claude` CLI, search or file a bug on [GitHub Issues](https://github.com/anthropics/claude-code/issues)
 
-When reporting a problem, include your desktop app version, your operating system, the exact error message, and relevant logs. On macOS, check Console.app. On Windows, check Event Viewer → Windows Logs → Application. Review log excerpts before posting them to a public issue; they can include file paths and other details from your environment.
+When reporting a problem, include your desktop app version, your operating system, the exact error message, and relevant logs. To save the logs as a zip file, open **Help \> Troubleshooting** and select the item that starts with **Show Logs**. Review log excerpts before posting them to a public issue; they can include file paths and other details from your environment.
 
 
 Get started

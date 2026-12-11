@@ -2,7 +2,7 @@
 title: "Self-hosted worker reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-reference"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-03T06:30:40Z"
+fetched_at: "2026-12-11T06:23:51Z"
 tags: ["api", "cli", "sdk"]
 ---
 
@@ -59,6 +59,7 @@ This page documents the prebuilt workers that serve a `self_hosted` environment.
 | `--workdir` | Directory where the worker downloads skills and where tools read and write files. Defaults to `.` (the current directory). The directory must exist before the worker starts. |
 | `--on-work` | Script to call for each claimed work item instead of running tools in process. Receives session details as environment variables and the work item as JSON on standard input. |
 | `--max-idle` | How long the worker waits while a session is idle before `ant beta:worker run` exits or `ant beta:worker poll` moves on to the next work item. Idle time with a [`requires_action` stop reason](managed-agents-events-and-streaming.md#respond-when-the-session-goes-idle) does not count. Defaults to `60s`. Set it to `0` to turn off the timeout. With an `--on-work` script, `ant beta:worker poll` ignores this flag. Pass it instead to the `ant beta:worker run` command that your script starts. |
+| `--max-concurrent-calls` | How many tool calls of a session can run at the same time. Defaults to `1`, so calls run one at a time. With a higher value, calls run concurrently under the [same rules as in the SDK](#environment-worker). Set it to `-1` to turn the limit off. With an `--on-work` script, `ant beta:worker poll` ignores this flag. Pass it instead to the `ant beta:worker run` command that your script starts. |
 | `--log-format` | Log output format. Use `json` for structured log ingestion. Defaults to `text`. |
 
 ## Environment variables
@@ -137,7 +138,7 @@ The Python, TypeScript, and Go SDKs provide three helpers at different levels of
 |----|----|
 | `tools` | A factory that receives the session’s `AgentToolContext` and returns the tool list. Defaults to the standard agent toolset. |
 | `max_idle` | How long the worker waits while a session is idle before it finishes with the session. Idle time with a [`requires_action` stop reason](managed-agents-events-and-streaming.md#respond-when-the-session-goes-idle) does not count. Defaults to 60 seconds. To wait 5 minutes, set it to `300`. To turn the limit off, set it to `None`. |
-| `max_concurrent_calls` | How many tool calls of a session can run at the same time. Defaults to 1, so calls run one at a time. With a higher value, the calls of different [session threads](managed-agents-session-threads.md) run concurrently, so your tools must be safe to call concurrently. The calls of one thread still run one at a time. To turn the limit off, set it to `None`. |
+| `max_concurrent_calls` | How many tool calls of a session can run at the same time. Defaults to 1, so calls run one at a time. With a higher value, the calls of different [session threads](managed-agents-session-threads.md) run concurrently, so your tools must be safe to call concurrently. The calls of one thread still run one at a time, except in a session with [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools). There, only calls to the same built-in tool run one at a time, and `write` and `edit` count as one tool. To turn the limit off, set it to `None`. |
 | `memory_sync_interval` | The shortest time between two syncs of the attached memory stores while the session runs. The worker checks the interval after each call to a tool that runs in your sandbox, not on a timer. Defaults to 15 seconds. See [Sync interval](managed-agents-self-hosted-sandboxes-memory.md#sync-interval). |
 | `memory_sync_deletions` | Whether files the agent deletes locally are also deleted from the store. See [Deletions](managed-agents-self-hosted-sandboxes-memory.md#deletions). |
 

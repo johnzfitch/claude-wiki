@@ -2,7 +2,7 @@
 title: "How enterprises are building AI agents in 2026 | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/how-enterprises-are-building-ai-agents-in-2026"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-10T06:25:19Z"
+fetched_at: "2026-12-11T06:23:49Z"
 tags: ["agents", "enterprise"]
 ---
 
@@ -71,6 +71,16 @@ We're also finding that while coding has been the proving ground for AI agents,
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 9, 2026
+
+### The political economy of multi-agent governance
+
+Groups of AI agents can fail together even when each one acts sensibly. We look at five classic failures of collective action, four of them observed in our own systems, and test potential mitigations drawn from the history of “multi-human systems.”
+
+Claude Platform
+
+(opens in new tab)[](../19-Reference/honeytokens.md)
+
 Article Dec 3, 2026
 
 ### Containing AI agents with honeytokens
@@ -97,13 +107,5 @@ Article Nov 25, 2026
 How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.
 
 Claude Platform
-
-(opens in new tab)[](../19-Reference/building-strong-safety-evaluations.md)
-
-Article Nov 13, 2026
-
-### Building strong safety evaluations
-
-Recommendations for designing, running, and reporting safety evaluations, based on our own experiences.
 
 (opens in new tab)

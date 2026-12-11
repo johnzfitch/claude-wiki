@@ -2,13 +2,11 @@
 title: "How do usage and length limits work? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-10T06:26:14Z"
+fetched_at: "2026-12-11T06:23:57Z"
 tags: ["safety"]
 ---
 
 # How do usage and length limits work?
-
-Updated today
 
 
 When working with Claude, you may encounter two different types of limits that work in distinct ways: **usage limits** and **length limits**. Understanding the difference between these can help you use Claude more effectively. For more information on your plan’s usage, refer to the following resources.
@@ -33,7 +31,7 @@ Your usage is affected by several factors, including the length and complexity o
 
 Note that your usage of all different Claude product surfaces (claude.ai, Claude Code, Claude Desktop) counts towards the same usage limit.
 
-Learn more about **[changing model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
+Learn more about **[changing model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
 
 ### How does the five-hour limit work?
 
@@ -57,9 +55,9 @@ There are a couple of different ways to increase your usage depending on your pl
 
 - If you're using a paid plan, including Pro, Max, Ultra, Team, or seat-based Enterprise plans, see these articles for details about purchasing usage credits:
 
-  - **[Manage usage credits for paid Claude plans](../17-Billing-Plans/12429409.md)**
+  - **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-)**
 
-  - **[Manage usage credits for Team and seat-based Enterprise plans](../17-Billing-Plans/12005970.md)**
+  - **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**
 
 - If your organization has a usage-based Enterprise plan, your usage is based on consumption. See this article for additional information: **[How am I billed for my Enterprise plan?](../17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md)**
 

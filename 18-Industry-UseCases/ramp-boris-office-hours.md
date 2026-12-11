@@ -2,7 +2,7 @@
 title: "Ramp | Office Hours with Boris Cherny | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/ramp-boris-office-hours"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:27:25Z"
+fetched_at: "2026-12-11T06:26:14Z"
 tags: ["case-studies"]
 ---
 
@@ -143,6 +143,9 @@ Put Claude to work across your organization. Help everyone think deeper, do more
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -150,6 +153,3 @@ Put Claude to work across your organization. Help everyone think deeper, do more
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

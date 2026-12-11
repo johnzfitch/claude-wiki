@@ -2,7 +2,7 @@
 title: "Kai Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/kai"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:27:16Z"
+fetched_at: "2026-12-11T06:25:45Z"
 tags: ["api", "case-studies"]
 ---
 

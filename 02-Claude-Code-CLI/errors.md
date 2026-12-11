@@ -2,8 +2,8 @@
 title: "Error reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/errors"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:12Z"
-last_modified: "Thu, 10 Dec 2026 05:21:59 GMT"
+fetched_at: "2026-12-11T06:23:42Z"
+last_modified: "Fri, 11 Dec 2026 05:04:17 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -423,7 +423,7 @@ The following table lists error messages and the section or step for each.
 | `Invalid auth token · Fix external auth token` | [Authentication](#invalid-request-header-value) |
 | `Invalid ANTHROPIC_CUSTOM_HEADERS · Fix the environment variable` | [Authentication](#invalid-request-header-value) |
 | `Invalid request header from the environment · Fix the environment variable` | [Authentication](#invalid-request-header-value) |
-| `This organization has been disabled` | [Authentication](#this-organization-has-been-disabled) |
+| `This organization has been disabled` / `Your ANTHROPIC_API_KEY belongs to a disabled organization` | [Authentication](#this-organization-has-been-disabled) |
 | `Your organization has disabled API key authentication` | [Authentication](#your-organization-has-disabled-api-key-authentication) |
 | `Your organization has disabled Claude subscription access` | [Authentication](#your-organization-has-disabled-claude-subscription-access) |
 | `Claude Code can't use your Claude subscription, usually because a payment is past due` | Follow the fix in the message. |
@@ -560,7 +560,7 @@ The following table lists error messages and the section or step for each.
 | `Context limit reached · /clear to continue` | [Request errors](#prompt-is-too-long) |
 | `Could not compact` | Run the command the message names. If it names none, fix any error it shows, then run `/compact`. |
 | `capability_rejected: prompt_too_long` on a Claude apps gateway session | [Request errors](#prompt-is-too-long) |
-| `Your message was too long to send to Claude in full, so it was saved to a file for Claude to read.`, in VS Code | Check that Claude’s answer covers everything your message asked for. |
+| `Your message was too long to send to Claude in full, so it was saved to a file for Claude to read.` | Check that Claude’s answer covers everything your message asked for. |
 | `upstream rejected the request` / `request too large for this upstream` on a Claude apps gateway session | [Upstream error messages](../13-Enterprise-Admin/claude-apps-gateway-config.md#upstream-error-messages) |
 | `upstream rate limit exceeded` on a Claude apps gateway session | [Upstream error messages](../13-Enterprise-Admin/claude-apps-gateway-config.md#upstream-error-messages) |
 | `all upstreams failed (N attempted)` on a Claude apps gateway session | [Upstream error messages](../13-Enterprise-Admin/claude-apps-gateway-config.md#upstream-error-messages) |
@@ -687,6 +687,7 @@ The following table lists error messages and the section or step for each.
 | `Input must be provided either through stdin or as a prompt argument when using --print` | [Command-line errors](#input-must-be-provided-when-using-print) |
 | `Claude Code can't read the keyboard here: stdin is not a terminal` | [Command-line errors](#claude-code-cant-read-the-keyboard-here) |
 | `Claude Code can't prompt here: stdin and stdout are both piped or redirected`, from `claude purge` | [Clear local data](claude-directory.md#clear-local-data) |
+| `Couldn't delete 1 item` / `Couldn't delete <N> items`, from `claude purge` | [Finish a failed `claude purge`](claude-directory.md#finish-a-failed-claude-purge) |
 | `Git would use a repository that Claude Code cannot match to this project or to one you trusted` / `Claude Code cannot tell which repository git would use here` | [Workspace trust](permissions.md#project-allow-rules-and-workspace-trust) |
 | `Error: Input contained only whitespace` | [Command-line errors](#input-contained-only-whitespace) |
 | `Blank prompt — the message was only whitespace, so nothing was sent to the model.` | [Command-line errors](#input-contained-only-whitespace) |
@@ -1240,9 +1241,9 @@ When a separate API safety check blocked the classifier request because of earli
 Auto mode could not evaluate this action and is blocking it for safety — a safety check separate from auto mode blocked this request because of earlier conversation content — it isn't about the action itself — run with --debug for details
 ```
 
-Claude Code denies the action but tells Claude this isn’t a judgment that the action is unsafe, and to continue with other tasks rather than retry. These denials don’t count toward [auto mode’s pause thresholds](permission-modes.md#when-auto-mode-falls-back). In a [non-interactive](headless.md) `-p` run, Claude Code doesn’t stop the run. What Claude receives depends on where it requested the action:
+Claude Code denies the action but tells Claude this isn’t a judgment that the action is unsafe, and to continue with other tasks rather than retry. These denials don’t count toward [auto mode’s pause thresholds](permission-modes.md#when-auto-mode-falls-back). In a [non-interactive](headless.md) `-p` run with [`permissions.denyInsteadOfPrompting`](settings-reference.md#permissions-denyinsteadofprompting) off, Claude receives either an error result or that denial:
 
-- To a [background subagent](../09-Agents-Patterns/sub-agents.md#run-subagents-in-foreground-or-background) in a `-p` run without `--input-format stream-json`, Claude Code returns an error result containing `Agent aborted: auto mode classifier request refused by the safety safeguard in headless mode`
+- If a [background subagent](../09-Agents-Patterns/sub-agents.md#run-subagents-in-foreground-or-background) in a `-p` run requested it, the action can fail instead. Its error result contains `Agent aborted: auto mode classifier request refused by the safety safeguard in headless mode`, and the subagent keeps going
 - Everywhere else, including interactive sessions and the main conversation of a `-p` run, Claude Code returns that denial to Claude
 
 Before v2.1.225, Claude Code counted these refusals toward the pause thresholds and returned the same rejection message as a genuine classifier block. **What to do:**
@@ -1261,8 +1262,8 @@ Auto mode classifier transcript exceeded context window — falling back to manu
 What happens to the action depends on where Claude requested it:
 
 - In an interactive session, auto mode falls back to a normal permission prompt for that action so you can approve or deny it manually
-- To a [background subagent](../09-Agents-Patterns/sub-agents.md#run-subagents-in-foreground-or-background) in a [non-interactive](headless.md) `-p` run without `--input-format stream-json`, Claude Code returns an error result containing `Agent aborted: auto mode classifier transcript exceeded context window in headless mode`, and the run continues
-- Elsewhere in a `-p` run without a [`--permission-prompt-tool`](cli-reference.md#cli-flags), there is no prompt to fall back to, so the action doesn’t run and the run continues
+- If your `-p` run has no [permission host](headless.md#turn-off-permission-prompts-in-unattended-runs) to answer prompts, allow the action with a [PermissionRequest hook](../07-Hooks/hooks.md#permissionrequest), or it doesn’t run
+- If a [background subagent](../09-Agents-Patterns/sub-agents.md#run-subagents-in-foreground-or-background) in that run requested it, the action can fail instead. Its error result contains `Agent aborted: auto mode classifier transcript exceeded context window in headless mode`, and the subagent and the run keep going
 
 **What to do:**
 
@@ -1363,7 +1364,7 @@ You've hit your Sonnet limit · resets 3:45pm
 Claude Code blocks further requests until the reset time shown in the message. The session and weekly limits are shared across all models, so switching models doesn’t restore access. The Opus and Sonnet limits each apply only to requests to that model family, so switching to a model outside the family with `/model` keeps you working. In an interactive session signed in with a claude.ai subscription, Claude Code can also wait in the open session and continue the interrupted task shortly after the reset. See [Wait for a usage limit to reset](interactive-mode.md#wait-for-a-usage-limit-to-reset) for what you see, how to start or cancel a wait, and how to turn automatic continue off. Before v2.1.234, Claude Code didn’t offer this wait. Usage counts against the session and weekly allowances at the same time. A single burst of heavy activity, such as a large workflow fanout, can exhaust the weekly allowance before the session window resets. **What to do:**
 
 - Wait for the reset time shown in the error
-- In the Code tab of the [Desktop app](../16-Mobile-Desktop/desktop.md), the session-limit card offers an **Auto-continue when limits reset** checkbox. The weekly-limit card doesn’t. When it’s checked, the Desktop app retries the interrupted turn after the reset and shows the retry time on the card. The Desktop checkbox and the CLI’s **Continue automatically at usage limit** setting in `/config` are separate, so turn each off on its own.
+- In the Code tab of the [Desktop app](../16-Mobile-Desktop/desktop.md), the session-limit card offers an **Auto-continue when limits reset** checkbox. When it’s checked, the Desktop app retries the interrupted turn after the reset and shows the retry time on the card. To turn automatic continue off, uncheck the checkbox, and also [turn it off in the CLI](interactive-mode.md#turn-automatic-continue-off).
 - For the Opus or Sonnet limit, run `/model` and switch to a model outside that family to keep working. Each model has its own prompt cache, so the next request re-reads the whole conversation with no cache hits; see [Switching models](prompt-caching.md#switching-models)
 - Run `/usage` to see your plan limits and when they reset
 - Run `/usage-credits` to buy additional usage on Pro, Max, and Ultra, or to request it from your admin on Team and Enterprise. See [usage credits for paid plans](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) for how this is billed.
@@ -1630,7 +1631,7 @@ Positions count characters starting at one. The description is built from fixed 
 
 ### [](#this-organization-has-been-disabled)This organization has been disabled
 
-Claude Code is using a stale `ANTHROPIC_API_KEY` from a disabled Console organization. When you have a saved subscription login, the key overrides it.
+The API rejected the request because the credential Claude Code sent belongs to a disabled organization.
 
 ```python
 Your ANTHROPIC_API_KEY belongs to a disabled organization · Unset the environment variable to use your subscription instead
@@ -1638,12 +1639,32 @@ Your ANTHROPIC_API_KEY belongs to a disabled organization · Update or unset the
 API Error: 400 ... This organization has been disabled.
 ```
 
-The hint after the `·` depends on your saved credentials: the first form appears when a stored `/login` can take over after you unset the key, and the second when the key is your only credential. If you export a key in your shell profile or load one from `.env`, Claude Code uses it instead of `/login`, even with a working Pro, Max, or Ultra subscription. In non-interactive mode (`-p`), the key is always used when present. **What to do:**
+The credential to check depends on how the message starts:
 
-- Unset `ANTHROPIC_API_KEY` in the current shell and remove it from your shell profile, then relaunch `claude`
-- If the message says `Update or unset`, you have no saved login to fall back to. Unset the key and run `/login`, or replace the key with one from an active Console organization.
-- Run `/status` afterward to confirm the active credential is your subscription
-- If no environment variable is set and the error persists, contact support or sign in with a different account.
+- **`Your ANTHROPIC_API_KEY`**: check the `ANTHROPIC_API_KEY` variable for an old key, such as one from a previous employer or project
+- **`API Error: 400`**: check your other credentials, such as your saved login or an [`apiKeyHelper`](settings-reference.md#apikeyhelper) key
+
+If you export the `ANTHROPIC_API_KEY` environment variable in your shell profile or load it from `.env`, your requests can use that key in place of an active subscription. See [authentication precedence](authentication.md#authentication-precedence) for the resolution order. **What to do:** If the message includes `to use your subscription instead`, unset the variable in your shell and relaunch:
+
+- macOS/Linux
+
+- Windows PowerShell
+
+```python
+unset ANTHROPIC_API_KEY
+claude
+```
+
+```python
+Remove-Item Env:ANTHROPIC_API_KEY
+claude
+```
+
+Check `~/.zshrc`, `~/.bashrc`, or `~/.profile` for `export ANTHROPIC_API_KEY=...` lines and remove them to make the change permanent. On Windows, check your PowerShell profile at `$PROFILE` and your User environment variables for `ANTHROPIC_API_KEY`. Run `/status` inside Claude Code to confirm which authentication method is active. These fixes apply when the message comes back after you unset the variable or appears in one of its other forms:
+
+- **The same message appears again**: remove `ANTHROPIC_API_KEY` from any `.env` file you load and the `env` block in your [settings files](settings.md#where-settings-live)
+- **The message says `Update or unset`**: Claude Code found no claude.ai login to fall back to. Unset the key in your shell and run `/login` in a session, or replace the key with one from an active Console organization. In [bare mode](headless.md#start-faster-with-bare-mode), replace the key.
+- **The message starts with `API Error: 400`**: run `/status` in a session to see the credential in use, then replace it. For a saved login, sign in with a different account or contact support.
 
 ### [](#your-organization-has-disabled-api-key-authentication)Your organization has disabled API key authentication
 
@@ -3414,7 +3435,7 @@ Cloud sessions are disabled by your organization's policy. Contact your organiza
 
 The message appears when you [create a cloud session from the terminal](claude-code-on-the-web.md#from-terminal-to-cloud) and when you submit a command that needs cloud sessions, such as `/teleport`, `/remote-env`, or `/web-setup`. Before v2.1.268, submitting one of those commands returned [`Unknown command`](#unknown-command) instead. If the message instead names a credential this session is using and ends with `Cloud sessions use your claude.ai login.`, see [Cloud sessions use your claude.ai login](#cloud-sessions-use-your-claude-ai-login). If Claude Code couldn’t load your organization’s policy at all, you see [a different message](#couldnt-verify-your-organizations-policy-for-cloud-sessions) instead. **What to do:**
 
-- Ask an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) in your organization to enable cloud sessions in the Claude Code admin settings at [claude.ai/admin-settings/claude-code](https://claude.ai/admin-settings/claude-code)
+- Keep working in a local session
 
 ### [](#cloud-sessions-use-your-claude-ai-login)Cloud sessions use your claude.ai login
 
@@ -3869,7 +3890,7 @@ This `.mcp.json` entry sets the field for one HTTP server:
 }
 ```
 
-After the restart, `/mcp` shows the server as connected. Claude Code declares form mode only to that server, so remove the field once you upgrade it. A server can also fail with its own error text, such as one containing `Unrecognized field "form"`. The same fixes apply.
+After the restart, `/mcp` shows the server as connected. Remove the field once you upgrade the server. A server can also fail with its own error text, such as one containing `Unrecognized field "form"`. The same fixes apply.
 
 ### [](#mcp-permission-prompt-tool-not-found)MCP permission prompt tool not found
 

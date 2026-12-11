@@ -2,7 +2,7 @@
 title: "Artemis Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/artemis"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:27:02Z"
+fetched_at: "2026-12-11T06:25:30Z"
 tags: ["api", "case-studies"]
 ---
 

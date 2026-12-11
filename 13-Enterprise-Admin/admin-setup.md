@@ -2,8 +2,8 @@
 title: "Set up Claude Code for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/admin-setup"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:29:39Z"
-last_modified: "Thu, 03 Dec 2026 06:22:59 GMT"
+fetched_at: "2026-12-11T06:23:24Z"
+last_modified: "Fri, 11 Dec 2026 05:02:27 GMT"
 tags: ["api", "claude-code", "enterprise"]
 ---
 
@@ -212,7 +212,7 @@ For login issues, point developers to [authentication troubleshooting](../02-Cla
 - Run `claude update` if the enterprise auth option is missing
 - Restart the terminal after updating
 
-If a developer sees “You haven’t been added to your organization yet,” their seat doesn’t include Claude Code access and needs to be updated in the admin console.
+If a developer sees “You haven’t been added to your organization yet,” confirm that you added them the way your [provisioning mode](set-up-jit-or-scim-provisioning.md) requires and that a seat is available.
 
 ## [](#next-steps)Next steps
 

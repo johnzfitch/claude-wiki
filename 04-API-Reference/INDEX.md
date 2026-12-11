@@ -1,6 +1,6 @@
 # API Reference
 
-2247 pages. The full text of every page is in [llms.txt](llms.txt).
+2253 pages. The full text of every page is in [llms.txt](llms.txt).
 
 ## About
 
@@ -2044,10 +2044,12 @@
 - [Batch Processing with Message Batches API](Other/claude-cookbooks-misc-batch-processing.md) — Message Batches allow you to process large volumes of Messages requests
 - [Build in Console - Claude Platform Docs](Other/managed-agents-onboarding.md) — Create, test, and iterate on agents visually in the Claude Console, then run them from your code with the API.
 - [C# SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-csharp.md) — Install and configure the Anthropic C# SDK for .NET applications with IChatClient integration
+- [Caching | Claude Platform](Other/platform-claude-com-spending-rate-limits.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
 - [Call the API on a self-hosted server - Claude Platform Docs](Other/managed-agents-self-hosted-call-the-api.md) — Point the official SDK, cURL, or the ant CLI at your self-hosted Claude Managed Agents server, start a session, and read the agent’s reply. Then connect…
 - [Can I use the Claude API for individual use? | Claude Help Center](Other/can-i-use-the-claude-api-for-individual-use.md) — Yes, individuals and hobbyists are welcome to use the Claude API. However, please note that use of the API is subject to our Commercial Terms of Service…
 - [Check stored Security posture events against current results - Claude Platform Docs](Other/manage-claude-compliance-security-posture-check-events-against-results.md) — Once a day, compare the attestation activities your SIEM has stored with the endpoint’s current results and decide which mismatches need a person.
 - [Choosing an agent environment - Claude Platform Docs](Other/managed-agents-choosing-an-environment.md) — Decide whether Claude Managed Agents tools and code run in an Anthropic-managed cloud environment or a self-hosted sandbox, and see what changes if you switch.
+- [Classify Claude Enterprise usage and cost with project tags - Claude Platform Docs](Other/manage-claude-project-tags.md) — Track spend by cost center or any other category. Tag claude.ai projects through the Admin API, and reports group your Claude Enterprise usage and cost by…
 - [Claude Code Analytics API - Claude Platform Docs](Other/manage-claude-claude-code-analytics-api.md) — Programmatically access your organization’s Claude Code usage analytics and productivity metrics with the Claude Code Analytics Admin API.
 - [Claude in Microsoft Foundry | Claude by Anthropic](Other/partners-microsoft-foundry.md) — Deploy frontier AI solutions safely and simply, using your existing Azure ecosystem.
 - [Claude Managed Agents for Amazon Bedrock - Claude Platform Docs](Other/managed-agents-amazon-bedrock.md) — Set up the SDK to call Claude Managed Agents on Amazon Bedrock, and see the default permission policies there.
@@ -2126,6 +2128,7 @@
 - [Manage customer-owned storage - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-external-storage-manage.md) — Check your bucket’s status, fix the bucket if it stops working, and change or stop using it.
 - [Manage linked customers - Claude Platform Docs](Other/manage-claude-oauth-apps-linked-billing-manage-customers.md) — Check and manage linked customers: see their usage, unlink them or link them again, and move them to another organization or off their API key.
 - [Manage resources as code with ant apply - Claude Platform Docs](Other/cli-sdks-libraries-cli-apply.md) — Declare agents, environments, skills, memory stores, deployments, and vaults as files in your repository and keep the API’s resources in sync with them using…
+- [Manage the IP allowlist with the Admin API - Claude Platform Docs](Other/manage-claude-ip-allowlist-api.md) — Read and replace your organization’s IP allowlist from the systems that manage your networks.
 - [Manage user profiles - Claude Platform Docs](Other/manage-claude-user-profiles-manage-profiles.md) — Check whether Anthropic has restricted or banned a user profile, update a user profile when an end customer’s details change, and delete a user profile.
 - [Manage WIF with the Admin API - Claude Platform Docs](Other/manage-claude-wif-admin-api.md) — Create and manage Workload Identity Federation service accounts, issuers, and rules programmatically for infrastructure-as-code and CI workflows.
 - [Map Security posture events to OCSF - Claude Platform Docs](Other/manage-claude-compliance-security-posture-ocsf-mapping.md) — Map each Security posture activity in the Compliance API to its Open Cybersecurity Schema Framework (OCSF) class and attributes before you store it.
@@ -2155,11 +2158,14 @@
 - [Preserved thinking: changing how the Messages API handles thinking blocks to protect against distillation | Claude Help Center](Other/preserved-thinking-changing-how-the-messages-api-handles-thinking-blocks-to-protect.md) — We're changing how the Messages API handles thinking blocks to protect against distillation. A thinking block is a record of the reasoning Claude may produce…
 - [Preview responses with event deltas - Claude Platform Docs](Other/managed-agents-event-deltas.md) — Render the agent’s response text as a live preview while the model is still generating it.
 - [Programatic Tool Calling (PTC) with the Claude API](Other/claude-cookbooks-tool-use-programmatic-tool-calling-ptc.md) — Programmatic Tool Calling (PTC) allows Claude to write code that calls
+- [Project IDs for project tags - Claude Platform Docs](Other/manage-claude-project-tags-project-ids.md) — Where to get claude.ai project IDs for the project tag endpoints, and how protected, upgraded, and archived projects behave.
+- [Project tag rules and limits - Claude Platform Docs](Other/manage-claude-project-tags-rules-and-limits.md) — The endpoints, limits, and rules of the Admin API for project tags, including archiving and report timing.
+- [Project tags troubleshooting - Claude Platform Docs](Other/manage-claude-project-tags-troubleshooting.md) — Fix errors from the Admin API for project tags, and find out why a report shows usage under an unexpected value.
 - [Prompt caching through the Claude API](Other/claude-cookbooks-misc-prompt-caching.md) — Prompt caching allows you to store and reuse context within your prompt.
 - [Python SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-python.md) — Install and configure the Anthropic Python SDK with sync and async client support
 - [Query the Activity Feed - Claude Platform Docs](Other/manage-claude-compliance-activity-feed.md) — Retrieve, filter, and paginate your organization’s Compliance API Activity Feed.
 - [Rate Limits API - Claude Platform Docs](Other/manage-claude-rate-limits-api.md) — Programmatically read your organization’s API rate limits and set workspace rate limits with the Rate Limits API.
-- [Rate limits | Claude Platform](Other/platform-claude-com-spending-rate-limits.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
+- [Rate limits | Claude Platform](Other/spending-rate-limits-6781ad72.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
 - [Reference - Claude Platform Docs](Other/managed-agents-reference.md) — Event types, self-hosted worker CLI flags, supported MCP server types, rate limits, and branding guidelines for Claude Managed Agents.
 - [Refused saves on the Security posture page - Claude Platform Docs](Other/manage-claude-compliance-security-posture-refused-saves.md) — Learn why the Security posture page refuses to save an attestation and what to do first for each message.
 - [Remote MCP servers](Other/agents-remote-mcp-servers.md) — Several companies have deployed remote MCP servers that developers can connect to via the Anthropic MCP connector API. These servers expand the capabilities…

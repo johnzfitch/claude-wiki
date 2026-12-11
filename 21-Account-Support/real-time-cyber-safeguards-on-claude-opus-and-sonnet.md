@@ -2,11 +2,13 @@
 title: "Cyber Verification Program | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet"
 category: "21-Account-Support"
-fetched_at: "2026-12-10T06:25:41Z"
+fetched_at: "2026-12-11T06:24:12Z"
 tags: ["account"]
 ---
 
 # Cyber Verification Program
+
+Updated today
 
 
 This article explains what the Cyber Verification Program (CVP) is, who can join, how to apply, and how to turn on access after you're approved.
@@ -98,6 +100,8 @@ By default, CVP is only allowed for internal use. A separate application is requ
 Ensure your organization can attest it has the following security controls in place: multi-factor authentication (MFA) and API keys replaced at least every seven days.
 
 **Important:** Starting December 15, 2026, Defense Access also requires phishing-resistant MFA and no longer allows static or long-lived API keys. We recommend that you move to **[Workload Identity Federation](../04-API-Reference/Other/manage-claude-workload-identity-federation.md)** now.
+
+**Action required**: Legacy Cyber Verification Program (CVP) participants must transition to the updated security requirements. We'll give 30 days notice before we make any changes that impact your account access due to incomplete requirements.
 
 You’ll complete identity verification (business verification for organizations), describe your security work, and accept the terms.
 
@@ -248,6 +252,8 @@ We may review, narrow, or withdraw program access at any time in our sole discre
 
 #### Claude Console
 
+**Action required**: Legacy Cyber Verification Program (CVP) participants must transition to the updated security requirements. We'll give 30 days notice before we make any changes that impact your account access due to incomplete requirements.
+
 To turn on access to CVP in Claude Console:
 
 1.  **[Sign in to the Console](../04-API-Reference/Other/platform-claude-com-playground.md)** as an organization admin. You'll have the option to either create a new **[workspace](../04-API-Reference/Other/settings-users.md)** or assign CVP access to one you already have. **Note:** You can't assign it to the default workspace.
@@ -262,7 +268,7 @@ To turn on access to CVP in Claude Console:
 
 6.  Check the page’s count of active workspaces, such as “1 of 2 workspaces active.” A workspace stays inactive until it meets the requirements.
 
-For details, see **[assign a program to workspaces](assign-a-program-to-workspaces-in-claude-console-claude-help-center.md)**.
+For details, see **[assign a program to workspaces](https://support.claude.com/en/articles/16764810)**.
 
 #### Claude Enterprise
 
@@ -280,7 +286,7 @@ To turn on access to CVP in Claude Enterprise:
 
 6.  Check that your tier's status is "Active." Select its name to see who has access.
 
-For details, see **[assign a program to a custom role](assign-a-program-to-custom-roles-on-enterprise-plans-claude-help-center.md).**
+For details, see **[assign a program to a custom role](https://support.claude.com/en/articles/17118092).**
 
 #### Google Cloud Agent Platform
 

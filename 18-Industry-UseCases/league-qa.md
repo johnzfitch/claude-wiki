@@ -2,13 +2,13 @@
 title: "League Q&A | Claude Enterprise | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/league-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:42Z"
+fetched_at: "2026-12-11T06:26:07Z"
 tags: ["agents", "case-studies", "enterprise", "evaluation"]
 ---
 
 # How League went all in on Claude in a regulated industry
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Healthcare

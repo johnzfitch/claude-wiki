@@ -2,7 +2,7 @@
 title: "Use incognito chats | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12260368-using-incognito-chats"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-10T06:26:18Z"
+fetched_at: "2026-12-11T06:24:00Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -13,7 +13,7 @@ tags: ["claude-ai", "enterprise"]
 
 ## What are incognito chats?
 
-Incognito chats are temporary conversations that aren't saved to your chat history or to **[Claude’s memory](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context)**.
+Incognito chats are temporary conversations that aren't saved to your chat history or to **[Claude’s memory](using-claude-s-chat-search-and-memory-to-build-on-previous-context.md)**.
 
 Incognito chats are available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans).
 
@@ -35,7 +35,7 @@ These differ from regular chats in several ways:
 
   - Incognito chats will not be included in future memory entries.
 
-- **[Your monthly recap](see-your-monthly-recap-claude-help-center.md)** is designed to leave out incognito chats. If you have the monthly recap, we still record the time you have Claude open, in incognito chats too. The "Time spent" chart in your recap includes your time in them, and is designed to count only the time, not use what's in them.
+- **[Your monthly recap](https://support.claude.com/en/articles/15672559)** is designed to leave out incognito chats. If you have the monthly recap, we still record the time you have Claude open, in incognito chats too. The "Time spent" chart in your recap includes your time in them, and is designed to count only the time, not use what's in them.
 
 ------------------------------------------------------------------------
 
@@ -62,7 +62,7 @@ If you're using incognito chats on a Team or Enterprise plan:
 
 - While incognito chats aren’t saved to your chat history, they are retained for 30 days for safety, or longer in accordance with your organization's data retention policy.
 
-- Incognito chats are included in the **[Compliance API](../13-Enterprise-Admin/access-the-compliance-api.md)** (available for Enterprise plans).
+- Incognito chats are included in the **[Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)** (available for Enterprise plans).
 
 ------------------------------------------------------------------------
 

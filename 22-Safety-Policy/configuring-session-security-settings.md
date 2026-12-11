@@ -2,13 +2,11 @@
 title: "Configuring session security settings | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13163631-configuring-session-security-settings"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-10T06:25:41Z"
+fetched_at: "2026-12-11T06:24:06Z"
 tags: ["safety", "security"]
 ---
 
 # Configuring session security settings
-
-Updated today
 
 
 This feature is available to Owners, Primary Owners, and members with a custom role that has the Identity & Access permission set to "Can manage" on Enterprise plans. It is also available to Console Admins.

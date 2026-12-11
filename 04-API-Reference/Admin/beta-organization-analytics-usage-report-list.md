@@ -2,7 +2,7 @@
 title: "Get Token Usage Over Time - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/analytics/usage_report/list"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-12-03T06:30:16Z"
+fetched_at: "2026-12-11T06:23:30Z"
 tags: ["api"]
 ---
 
@@ -70,7 +70,7 @@ One of the following:
 
 
 
-claude_tag_categories: optional array of [BetaAnalyticsClaudeTagCategory](platform-claude-com-http-beta-organization-analytics.md#beta_analytics_claude_tag_category)
+"claude_tag_categories\[\]": optional array of [BetaAnalyticsClaudeTagCategory](platform-claude-com-http-beta-organization-analytics.md#beta_analytics_claude_tag_category)
 
 
 
@@ -102,7 +102,7 @@ One of the following:
 
 
 
-claude_tag_user_ids: optional array of string
+"claude_tag_user_ids\[\]": optional array of string
 
 
 
@@ -112,7 +112,7 @@ maxItems100
 
 
 
-context_windows: optional array of [BetaAnalyticsContextWindow](platform-claude-com-http-beta-organization-analytics.md#beta_analytics_context_window)
+"context_windows\[\]": optional array of [BetaAnalyticsContextWindow](platform-claude-com-http-beta-organization-analytics.md#beta_analytics_context_window)
 
 
 
@@ -142,7 +142,7 @@ formatdate-time
 
 
 
-group_by: optional array of "claude_tag_category" or "claude_tag_user_id" or "context_window" or 6 more
+"group_by\[\]": optional array of "claude_tag_category" or "claude_tag_user_id" or "context_window" or 6 more
 
 
 
@@ -190,7 +190,7 @@ One of the following:
 
 
 
-inference_geos: optional array of [BetaAnalyticsInferenceGeoFilter](platform-claude-com-http-beta-organization-analytics.md#beta_analytics_inference_geo_filter)
+"inference_geos\[\]": optional array of [BetaAnalyticsInferenceGeoFilter](platform-claude-com-http-beta-organization-analytics.md#beta_analytics_inference_geo_filter)
 
 
 
@@ -224,7 +224,7 @@ minimum1
 
 
 
-models: optional array of string
+"models\[\]": optional array of string
 
 
 
@@ -240,7 +240,7 @@ Opaque cursor from a previous response's `next_page` field.
 
 
 
-products: optional array of [BetaAnalyticsProductFilter](platform-claude-com-http-beta-organization-analytics.md#beta_analytics_product_filter)
+"products\[\]": optional array of [BetaAnalyticsProductFilter](platform-claude-com-http-beta-organization-analytics.md#beta_analytics_product_filter)
 
 
 
@@ -284,7 +284,7 @@ One of the following:
 
 
 
-rbac_group_ids: optional array of string
+"rbac_group_ids\[\]": optional array of string
 
 
 
@@ -294,7 +294,7 @@ maxItems100
 
 
 
-slack_channel_ids: optional array of string
+"slack_channel_ids\[\]": optional array of string
 
 
 
@@ -304,7 +304,7 @@ maxItems100
 
 
 
-speeds: optional array of "fast" or "standard"
+"speeds\[\]": optional array of "fast" or "standard"
 
 
 
@@ -324,7 +324,7 @@ One of the following:
 
 
 
-user_ids: optional array of string
+"user_ids\[\]": optional array of string
 
 
 
@@ -601,9 +601,10 @@ cURL
 
 
 ```python
-curl https://api.anthropic.com/v1/organizations/analytics/usage_report \
+curl -G https://api.anthropic.com/v1/organizations/analytics/usage_report \
     -H 'anthropic-version: 2026-10-21' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'starting_at=2026-09-01T00:00:00Z'
 ```
 
 Response 200
@@ -653,7 +654,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

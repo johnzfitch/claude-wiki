@@ -2,8 +2,8 @@
 title: "Channels reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/channels-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-05T06:19:59Z"
-last_modified: "Sat, 05 Dec 2026 06:19:07 GMT"
+fetched_at: "2026-12-11T06:23:59Z"
+last_modified: "Fri, 11 Dec 2026 05:00:58 GMT"
 tags: ["claude-code", "prompting", "search"]
 ---
 
@@ -804,7 +804,7 @@ The local dialog closes, the `reply` tool runs, and Claude’s reply appears in 
 
 ## [](#package-as-a-plugin)Package as a plugin
 
-To make your channel installable and shareable, wrap it in a [plugin](../08-Plugins-Skills/plugins.md) and publish it to a [marketplace](../08-Plugins-Skills/plugins.md). Users install it with `/plugin install`, then enable it per session with `--channels plugin:<name>@<marketplace>`. A channel published to your own marketplace still needs `--dangerously-load-development-channels` to run, since it isn’t on the [approved allowlist](channels.md#supported-channels). The default allowlist is the channel plugins in `claude-plugins-official`. The community marketplace is not on the channel allowlist. On Team and Enterprise plans, an admin can include your plugin in the organization’s own [`allowedChannelPlugins`](channels.md#restrict-which-channel-plugins-can-run) list, which replaces the default Anthropic allowlist.
+To make your channel installable and shareable, wrap it in a [plugin](../08-Plugins-Skills/plugins.md) and publish it to a [marketplace](../08-Plugins-Skills/plugins.md). Users install it with `/plugin install`, then enable it per session with `--channels plugin:<name>@<marketplace>`. A channel published to your own marketplace still needs `--dangerously-load-development-channels` to run, since it isn’t on the [approved allowlist](channels.md#supported-channels). The default allowlist is the channel plugins in `claude-plugins-official`. An admin can include your plugin in the organization’s own [`allowedChannelPlugins`](channels.md#restrict-which-channel-plugins-can-run) list, which replaces the default Anthropic allowlist.
 
 ## [](#see-also)See also
 

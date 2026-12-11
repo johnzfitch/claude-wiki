@@ -2,8 +2,8 @@
 title: "Orchestrate subagents at scale with dynamic workflows - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/workflows"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:30:12Z"
-last_modified: "Thu, 03 Dec 2026 06:26:14 GMT"
+fetched_at: "2026-12-11T06:23:28Z"
+last_modified: "Fri, 11 Dec 2026 05:00:54 GMT"
 tags: ["agents", "claude-code", "prompting", "subagents"]
 ---
 
@@ -399,7 +399,7 @@ When an agent hits your claude.ai [usage limit](interactive-mode.md#wait-for-a-u
 
 - The session is signed in with a claude.ai subscription without [usage-based billing](interactive-mode.md#start-a-wait-yourself), and is one of these session types:
   - An interactive terminal session. A run doesn’t pause in [non-interactive mode](headless.md) with `claude -p` or the [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md), in a [background session](../09-Agents-Patterns/agent-view.md), or in a [Remote Control](remote-control.md) or [agent team](../09-Agents-Patterns/agent-teams.md) teammate session.
-  - A local session you started in the Code tab. A run doesn’t pause in an SSH, WSL, [Dispatch](../16-Mobile-Desktop/desktop.md#sessions-from-dispatch), or [scheduled task](../16-Mobile-Desktop/desktop-scheduled-tasks.md) session, in one started from Remote Control or through a [corporate launcher](../13-Enterprise-Admin/corporate-launcher.md), or while [`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`](env-vars.md#variables) is set.
+  - A local session you started in the Code tab. A run doesn’t pause in an SSH, WSL, or [scheduled task](../16-Mobile-Desktop/desktop-scheduled-tasks.md) session, in one started from Remote Control or through a [corporate launcher](../13-Enterprise-Admin/corporate-launcher.md), or while [`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`](env-vars.md#variables) is set.
 - [`autoContinueAtUsageLimit`](settings-reference.md#autocontinueatusagelimit) is on, the same setting that lets the session itself [wait for a usage limit to reset](interactive-mode.md#wait-for-a-usage-limit-to-reset). If you turn it off during a wait, the wait ends and the waiting agents fail.
 - In the Code tab, the **Auto-continue when limits reset** checkbox on a [session-limit card](errors.md#youve-hit-your-session-limit) is checked, as it is by default. If you uncheck it, runs in your Code tab sessions stop pausing, unless managed settings set `autoContinueAtUsageLimit` to `true`.
 - The limit resets within 24 hours. A weekly limit can reset further out.

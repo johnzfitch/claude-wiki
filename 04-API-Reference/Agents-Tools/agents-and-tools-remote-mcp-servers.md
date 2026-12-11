@@ -124,7 +124,7 @@ URL
 https://mcp.figma.com/mcp
 ```
 
-[Microsoft 365(opens in new tab)](https://support.claude.com/en/articles/12542951-enabling-and-using-the-microsoft-365-connector)
+[Microsoft 365(opens in new tab)](../../14-Connectors/enabling-and-using-the-microsoft-365-connector.md)
 
 Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
 

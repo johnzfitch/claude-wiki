@@ -125,7 +125,7 @@ Path: 18-Industry-UseCases/advantage-solutions.md
 
 # Advantage Solutions gives frontline managers 70,000 hours back with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Retail Services
@@ -425,6 +425,9 @@ Dr. Otto envisions AI driving positive change in a traditionally conservative in
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -432,9 +435,6 @@ Dr. Otto envisions AI driving positive change in a traditionally conservative in
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -610,6 +610,8 @@ Path: 18-Industry-UseCases/aig-case-study.md
 
 # Reinventing commercial underwriting
 
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+
 ### Results
 
 - 8: AIG business lines using Claude¹
@@ -656,7 +658,7 @@ Path: 18-Industry-UseCases/airops.md
 
 # AirOps doubles team productivity and ships agents in weeks with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -760,6 +762,9 @@ AirOps’ agent runtime is currently in alpha with customers including Ramp, Car
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -767,9 +772,6 @@ AirOps’ agent runtime is currently in alpha with customers including Ramp, Car
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -878,6 +880,9 @@ Follow our step-by-step guide to write custom skills that extend Claude's capabi
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -885,9 +890,6 @@ Follow our step-by-step guide to write custom skills that extend Claude's capabi
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -931,6 +933,9 @@ Alexa+ accesses Claude through Amazon Bedrock. It will start rolling out in the 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -938,9 +943,6 @@ Alexa+ accesses Claude through Amazon Bedrock. It will start rolling out in the 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -1030,6 +1032,9 @@ Through this dual focus on empowering agents and serving end-customers directly,
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -1037,9 +1042,6 @@ Through this dual focus on empowering agents and serving end-customers directly,
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -1232,6 +1234,9 @@ The Claude Agent SDK is a collection of tools that helps developers build powerf
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -1239,9 +1244,6 @@ The Claude Agent SDK is a collection of tools that helps developers build powerf
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -1335,6 +1337,9 @@ While others race toward automation, Apollo doubles down on augmentation—makin
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -1342,9 +1347,6 @@ While others race toward automation, Apollo doubles down on augmentation—makin
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -1434,6 +1436,9 @@ AI’s impact on property management is transformative, but AppFolio sees this a
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -1441,9 +1446,6 @@ AI’s impact on property management is transformative, but AppFolio sees this a
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -1718,6 +1720,9 @@ We’re upgrading our smartest model. The new Claude Opus 4.6 improves on its pr
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -1725,9 +1730,6 @@ We’re upgrading our smartest model. The new Claude Opus 4.6 improves on its pr
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -1823,6 +1825,9 @@ By collaborating with Anthropic and leveraging Claude, Asana aims to redefine pr
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -1830,9 +1835,6 @@ By collaborating with Anthropic and leveraging Claude, Asana aims to redefine pr
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -1909,6 +1911,9 @@ Through their partnership with Anthropic, ASAPP isn’t just automating interact
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -1916,9 +1921,6 @@ Through their partnership with Anthropic, ASAPP isn’t just automating interact
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -2004,6 +2006,9 @@ Wang concludes, “We’re not just playing a deflection game, because support i
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -2011,9 +2016,6 @@ Wang concludes, “We’re not just playing a deflection game, because support i
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -2103,6 +2105,9 @@ Athena’s goal is proving AI can be “powerful, trustworthy, and genuinely use
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -2110,9 +2115,6 @@ Athena’s goal is proving AI can be “powerful, trustworthy, and genuinely use
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -2209,6 +2211,9 @@ Where Atlassian takes this next rests on two problems it wants to keep solving f
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -2216,9 +2221,6 @@ Where Atlassian takes this next rests on two problems it wants to keep solving f
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -2318,6 +2320,9 @@ Attention is expanding into a new generation of autonomous agents, ones that go 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -2325,9 +2330,6 @@ Attention is expanding into a new generation of autonomous agents, ones that go 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -2338,7 +2340,7 @@ Path: 18-Industry-UseCases/audience-strategies.md
 
 # Audience Strategies expands the electronic music industry’s policy influence with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Entertainment
@@ -2520,6 +2522,9 @@ Augment is a leader for this transformation in software development through thei
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -2527,9 +2532,6 @@ Augment is a leader for this transformation in software development through thei
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -2618,6 +2620,9 @@ They’re already expanding their impact, launching APIs with major high-frequen
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -2625,9 +2630,6 @@ They’re already expanding their impact, launching APIs with major high-frequen
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -2843,6 +2845,9 @@ Looking forward, Base44 continues to deepen its use of Claude across the platfor
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -2850,9 +2855,6 @@ Looking forward, Base44 continues to deepen its use of Claude across the platfor
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -3223,6 +3225,9 @@ The ongoing partnership with Anthropic is crucial to this transformation. Goel s
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -3230,9 +3235,6 @@ The ongoing partnership with Anthropic is crucial to this transformation. Goel s
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -3243,7 +3245,7 @@ Path: 18-Industry-UseCases/blank-metal-qa.md
 
 # How Blank Metal, a lean professional services firm, runs on Claude Cowork
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services
@@ -3728,6 +3730,9 @@ StackBlitz is focused on broader adoption among companies shipping production co
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -3735,9 +3740,6 @@ StackBlitz is focused on broader adoption among companies shipping production co
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -3837,6 +3839,9 @@ New research from 500+ technical leaders reveals how enterprises are deploying A
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -3844,9 +3849,6 @@ New research from 500+ technical leaders reveals how enterprises are deploying A
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -3857,7 +3859,7 @@ Path: 18-Industry-UseCases/brainlabs.md
 
 # How Brainlabs gave 1k+ marketers at its media agency an AI coworker with Claude Cowork and skills
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services
@@ -4341,6 +4343,8 @@ Path: 18-Industry-UseCases/bristol-myers-squibb.md
 
 # Speeding up new medicine discovery
 
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+
 ### Results
 
 - 30,000+: Employees with Claude access (all)
@@ -4467,6 +4471,9 @@ Looking ahead, Bubble is integrating its app debugging tools with Claude so user
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -4474,9 +4481,6 @@ Looking ahead, Bubble is integrating its app debugging tools with Claude so user
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -4653,7 +4657,7 @@ Campfire envisions a fundamental transformation of the accounting profession. Au
 
 ## Canva Claude Enterprise case study | Claude by Anthropic
 
-Source: https://www.claude.com/customers/canva
+Source: https://www.anthropic.com/customers/canva
 Path: 18-Industry-UseCases/canva.md
 
 # Canva empowers employees across teams with Claude
@@ -4732,6 +4736,9 @@ In this evolving landscape, Canva employees value Claude’s enterprise capabili
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -4739,9 +4746,6 @@ In this evolving landscape, Canva employees value Claude’s enterprise capabili
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -5452,6 +5456,9 @@ ChatAndBuild’s vision extends far beyond current achievements. The company is 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -5459,9 +5466,6 @@ ChatAndBuild’s vision extends far beyond current achievements. The company is 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -5534,6 +5538,9 @@ While AI continues to transform customer service, Chatbase recognizes that human
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -5541,9 +5548,6 @@ While AI continues to transform customer service, Chatbase recognizes that human
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -5639,6 +5643,9 @@ Next is video. The natural extension of the script-to-publication pipeline is ge
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -5646,9 +5653,6 @@ Next is video. The natural extension of the script-to-publication pipeline is ge
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -5659,7 +5663,7 @@ Path: 18-Industry-UseCases/chronograph.md
 
 # Chronograph scales operations and accelerates decision-making with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Financial services
@@ -5818,6 +5822,9 @@ This is why Circleback values what they describe as Claude’s nuanced understan
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -5825,9 +5832,6 @@ This is why Circleback values what they describe as Claude’s nuanced understan
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -5916,6 +5920,9 @@ CircleCI’s roadmap builds on Claude’s advancing reasoning capabilities: auto
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -5923,9 +5930,6 @@ CircleCI’s roadmap builds on Claude’s advancing reasoning capabilities: auto
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -6110,6 +6114,9 @@ Their vision is clear: transform how software gets built in Japan, enabling smal
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -6117,9 +6124,6 @@ Their vision is clear: transform how software gets built in Japan, enabling smal
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -6203,6 +6207,9 @@ As Clay continues to refine and expand its AI-powered offerings, the addition of
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -6210,9 +6217,6 @@ As Clay continues to refine and expand its AI-powered offerings, the addition of
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -6405,6 +6409,9 @@ Through their continued partnership with Anthropic, CodeRabbit is poised to tran
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -6412,9 +6419,6 @@ Through their continued partnership with Anthropic, CodeRabbit is poised to tran
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -6499,6 +6503,9 @@ Looking ahead, Agemo aims to disrupt the workflow automation space by building A
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -6506,9 +6513,6 @@ Looking ahead, Agemo aims to disrupt the workflow automation space by building A
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -6982,6 +6986,9 @@ Learn when to use Haiku, Sonnet, or Opus to get better results and stay inside y
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -6989,9 +6996,6 @@ Learn when to use Haiku, Sonnet, or Opus to get better results and stay inside y
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -7593,6 +7597,9 @@ In the future, Copy.ai hopes to enhance content workflows even further by integr
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -7600,9 +7607,6 @@ In the future, Copy.ai hopes to enhance content workflows even further by integr
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -7697,6 +7701,9 @@ As Cove evolves, the team remains focused on their core mission: empowering peop
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -7704,9 +7711,6 @@ As Cove evolves, the team remains focused on their core mission: empowering peop
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -7941,7 +7945,7 @@ Path: 18-Industry-UseCases/cox-communications-qa.md
 
 # Cox Communications on scaling Claude across largest privately-held telecom company in US
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Telecommunications
@@ -8142,6 +8146,9 @@ Their roadmap includes implementing repository-level knowledge indexing, enablin
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -8149,9 +8156,6 @@ Their roadmap includes implementing repository-level knowledge indexing, enablin
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -8240,6 +8244,9 @@ With Claude Opus 4.5, Crunched enables this economically useful work that was pr
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -8247,9 +8254,6 @@ With Claude Opus 4.5, Crunched enables this economically useful work that was pr
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -8333,6 +8337,9 @@ cubic sees enormous opportunity ahead as AI capabilities grow. The company belie
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -8340,9 +8347,6 @@ cubic sees enormous opportunity ahead as AI capabilities grow. The company belie
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -8432,6 +8436,9 @@ Learn when to use Haiku, Sonnet, or Opus to get better results and stay inside y
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -8439,9 +8446,6 @@ Learn when to use Haiku, Sonnet, or Opus to get better results and stay inside y
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -8628,9 +8632,103 @@ Customer stories
 
 ---
 
+## Canva Claude Enterprise case study | Claude by Anthropic
+
+Source: https://www.claude.com/customers/canva
+Path: 18-Industry-UseCases/customers-canva.md
+
+# Canva empowers employees across teams with Claude
+
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+
+Industry:  
+Software
+
+Company size:  
+Medium
+
+Product:  
+Claude Enterprise
+
+Location:  
+Asia Pacific
+
+5,000 employees
+
+empowered with Claude for Work across all teams
+
+65% adoption
+
+reporting daily AI use for productivity
+
+Canva, a leading design and collaboration platform with over 5,000 employees, empowered their teams with Claude for Work, resulting in rapid demand and widespread adoption across the organization. Claude quickly became a highly popular ‘go-to’ tool, with employees showing remarkable enthusiasm for its capabilities. From engineers to product managers, teams across Canva use Claude to bring their ideas to life.
+
+With Claude, Canva:
+
+- Democratizes prototyping, allowing employees to create designs without specialized tools
+- Boosts engineering productivity with powerful code generation
+- Allows team members to quickly write copy in the correct tone and nuance, ideal for polishing content and allowing brand voice consistency
+- Empowers business teams to create custom solutions independently
+
+## Building an experimental AI ecosystem
+
+When Canva began formalizing and expanding their AI assistant tooling in mid-2024, they approached it differently than traditional technology rollouts. They embraced a top-down philosophy driven by their founders, which aimed to help empower Canva’s workforce through familiarity with the technology. Samantha Garrett, who heads Canva’s internal AI Solutions team within the IT Department explains, “We knew it was up to us to give our team the space and time to test, learn and discover what good prompting looks like.”
+
+Instead of locking in a single AI vendor, Canva deliberately created an ecosystem of AI tools to offer their employees. Garrett explains, “We knew there would be rapid developments in different tools that would benefit different groups. We wanted to provide room for experimentation.”
+
+## Why Claude stood out in Canva’s AI toolbox
+
+In this multi-vendor environment, Claude stood out as a great ‘go-to tool’ for many employees. Garrett notes, “Claude has been an extremely popular choice over the last six months.”
+
+Demand for Claude licenses quickly outpaced supply, creating enthusiasm within the company. As Garrett recalls, “We had people begging for Claude accounts—literally.”
+
+Beyond its technical capabilities, Claude’s approachable interface and communication style were key differentiators. “People can’t pinpoint it, but Claude has this vibe in the way it responds. The way it communicates leaves you feeling warm afterwards.”
+
+Another crucial factor was the enterprise-ready nature of [Claude for Work](enterprise.md). “We felt Claude was built enterprise-first, with all the features we truly care about. Even though it was very early days for Claude for Work, we were impressed by their roadmap and saw it as a product that would continue to evolve in ways that would align with what we needed,” said Garrett.
+
+## How Claude enhances work across Canva
+
+Claude’s integration into Canva employees’ workflows supports several key use cases:
+
+- **Design prototyping**: Designers use Claude to simulate and iterate user testing of Canva templates, with Claude populating templates with content from screenshots.
+- **Component building**: Teams build interactive components that can be tested with real users without developer resources.
+- **Product visualization**: Product managers use Claude to develop prototypes of new features and visually explain concepts to engineers or designers.
+- **Collaboration**: Product managers and designers use Claude’s Projects feature to maintain context about product design styles, principles, and philosophies, creating reusable workspaces for consistent outputs.
+- **Code generation**: Engineers provide “overwhelming feedback about Claude’s excellent capabilities” in writing and optimizing code.
+
+Garrett explains: “One product manager commented, ‘Claude has allowed me to create prototypes I wouldn’t have attempted otherwise, giving me a visual way to communicate my ideas to the team.’” The Projects feature has been valuable, allowing teams to build design knowledge repositories for Claude. “It’s enabling people from non-design backgrounds to express concepts in a completely new way.”
+
+## From AI everywhere to AI impact
+
+Encouragement in testing, learning and experimenting with AI tools has quickly cultivated a culture of collaboration among Canva’s team, with employees regularly sharing their AI successes with one another. Garrett says, “We have internal Slack channels for sharing AI success stories. People regularly post videos showing ‘here’s this cool thing I did with Claude.’” Canva’s internal education team, Canva University, has also put together ‘AI school’ content for employees to learn and implement AI. This has contributed to 65% of team members recounting that they use AI to increase productivity and effectiveness either “everyday” or “often”.
+
+Looking ahead, the company is shifting from “AI everywhere” to “AI impact,” to better quantify the productivity gains and business benefits of their AI investments.
+
+## Navigating the AI future with Claude
+
+Canva’s AI journey represents a shift in technology adoption within organizations. Garrett reflects, “Never before have we seen new technologies adopted so quickly and integrated so meaningfully as part of the day-to-day.”
+
+In this evolving landscape, Canva employees value Claude’s enterprise capabilities, user-friendly interface, and high-quality outputs. Garrett concludes, “It’s key to encourage teams to experiment and learn as they go in a space that’s changing so quickly. Rather than waiting for all the answers, giving people the space to test ideas and adapt helps us grow with the technology—and shape where it goes next, together.”
+
+## Related stories
+
+
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
+### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
+
+
+### Re-engineering how a global enterprise builds itself
+
+
+### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
+
+---
+
 ## Descript Claude Platform (API) case study | Claude by Anthropic
 
-Source: https://www.claude.com/customers/descript
+Source: https://www.anthropic.com/customers/descript
 Path: 18-Industry-UseCases/customers-descript.md
 
 # Descript brings creative taste to agentic video editing with Claude
@@ -8681,7 +8779,7 @@ Claude Platform
 
 Use the Claude API to create new user experiences, products, and ways to work with the most advanced AI models on the market.
 
-[Read more](https://www.claude.com/platform/api)
+[Read more](https://www.anthropic.com/platform/api)
 
 ## The solution
 
@@ -8724,6 +8822,9 @@ For the Descript team, the most meaningful impact isn’t efficiency gains for p
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -8731,9 +8832,6 @@ For the Descript team, the most meaningful impact isn’t efficiency gains for p
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -8809,6 +8907,9 @@ By choosing Claude, GitLab has found foundation models that provide powerful AI 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -8816,9 +8917,6 @@ By choosing Claude, GitLab has found foundation models that provide powerful AI 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -8905,6 +9003,9 @@ Zoom plans to expand AI Companion features, focusing on cross-cultural communica
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -8913,14 +9014,11 @@ Zoom plans to expand AI Companion features, focusing on cross-cultural communica
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
 ---
 
 ## Customer stories | Claude by Anthropic
 
-Source: https://www.claude.com/customers
+Source: https://www.anthropic.com/customers
 Path: 18-Industry-UseCases/customers.md
 
 # Customer stories
@@ -8995,9 +9093,9 @@ on
 
 Claude
 
-[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.anthropic.com/contact-sales)
 
-[Read customer story Stripe](stripe.md)
+[Read customer story Stripe](https://www.anthropic.com/customers/stripe)
 
 ## Browse more customer stories
 
@@ -9120,7 +9218,10 @@ Grid
 
 List
 
-299 stories
+301 stories
+
+
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
 
 
 ### MVB Bank gives its teams 87,000 hours back with Claude
@@ -9164,16 +9265,13 @@ List
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
-
-### A conversation with IRC on turning frontline health data into action in Burkina Faso
-
 [View more](customers.md)
 
 ## Count on Claude
 
 Hear from the teams who choose Claude for the work they have to get right.
 
-[Contact sales](https://www.claude.com/contact-sales)[Try Claude](https://claude.ai/)
+[Contact sales](https://www.anthropic.com/contact-sales)[Try Claude](https://claude.ai/)
 
 ---
 
@@ -9563,7 +9661,7 @@ Path: 18-Industry-UseCases/cyera-qa.md
 
 # Cyera on making Claude Cowork the front door to 40 tools
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Cybersecurity
@@ -9697,7 +9795,7 @@ Path: 18-Industry-UseCases/cyera.md
 
 # Cyera scales agentic AI across 1,500 employees with Claude Enterprise
 
-[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Cybersecurity
@@ -9881,6 +9979,9 @@ With Claude’s help, Decagon is working to make this vision a reality for busin
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -9888,9 +9989,6 @@ With Claude’s help, Decagon is working to make this vision a reality for busin
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -9901,7 +9999,7 @@ Path: 18-Industry-UseCases/deepgram.md
 
 # Deepgram ships 4–10x more durable code with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -9997,6 +10095,9 @@ Cheap code generation moved the constraint to validation, so Deepgram writes mor
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -10004,9 +10105,6 @@ Cheap code generation moved the constraint to validation, so Deepgram writes mor
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -10119,6 +10217,9 @@ Delegate coding tasks directly from your browser. Kick off multiple sessions in 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -10126,9 +10227,6 @@ Delegate coding tasks directly from your browser. Kick off multiple sessions in 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -10234,6 +10332,9 @@ Schäfer is also candid about what comes next. As agentic engineering accelerate
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -10241,9 +10342,6 @@ Schäfer is also candid about what comes next. As agentic engineering accelerate
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -10602,6 +10700,9 @@ Anthropic's agentic coding tool. Claude Code understands your codebase, edits fi
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -10609,9 +10710,6 @@ Anthropic's agentic coding tool. Claude Code understands your codebase, edits fi
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -10704,6 +10802,9 @@ Claude Code is one of the tools driving that: a day-to-day coding partner, a Git
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -10711,9 +10812,6 @@ Claude Code is one of the tools driving that: a day-to-day coding partner, a Git
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -10809,6 +10907,9 @@ We’re upgrading our smartest model. The new Claude Opus 4.6 improves on its pr
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -10816,9 +10917,6 @@ We’re upgrading our smartest model. The new Claude Opus 4.6 improves on its pr
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -11301,6 +11399,9 @@ The company is collaborating with Anthropic on production performance benchmarki
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -11308,9 +11409,6 @@ The company is collaborating with Anthropic on production performance benchmarki
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -11325,7 +11423,7 @@ The frontier, on every desk
 
 Put Claude to work across your organization. Help everyone think deeper, do more, and build securely.
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Build on Claude Platform](https://www.claude.com/platform/api)
+[Get Enterprise plan](https://claude.ai/create/enterprise)[Contact sales](https://www.claude.com/contact-sales)
 
 ## Trusted by the world’s leading organizations
 
@@ -11363,12 +11461,12 @@ Claude Code
 Location:  
 Europe
 
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
+> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
 
-90% week-over-week growth company-wide deployment, with rapid global adoption
+1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
 
 Industry:  
-Insurance
+Financial services
 
 Company size:  
 Large
@@ -11377,7 +11475,7 @@ Product:
 Claude Platform
 
 Location:  
-EMEA
+North America
 
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 
@@ -11395,14 +11493,12 @@ Claude Platform
 Location:  
 North America
 
-> “Through using Claude, we’ve saved millions, which we have reinvested in upskilling our customer support agents. We’ve empowered our agents to focus on those more complex issues that really require human care.”
+> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
 
-87% reduction in customer support time
-
-30% more accurate teams making sharper calls
+90% week-over-week growth company-wide deployment, with rapid global adoption
 
 Industry:  
-Transportation
+Insurance
 
 Company size:  
 Large
@@ -11411,14 +11507,16 @@ Product:
 Claude Platform
 
 Location:  
-North America
+EMEA
 
-> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
+> “Through using Claude, we’ve saved millions, which we have reinvested in upskilling our customer support agents. We’ve empowered our agents to focus on those more complex issues that really require human care.”
 
-1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
+87% reduction in customer support time
+
+30% more accurate teams making sharper calls
 
 Industry:  
-Financial services
+Transportation
 
 Company size:  
 Large
@@ -11463,12 +11561,12 @@ Claude Code
 Location:  
 Europe
 
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
+> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
 
-90% week-over-week growth company-wide deployment, with rapid global adoption
+1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
 
 Industry:  
-Insurance
+Financial services
 
 Company size:  
 Large
@@ -11477,7 +11575,7 @@ Product:
 Claude Platform
 
 Location:  
-EMEA
+North America
 
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 
@@ -11773,7 +11871,7 @@ Customer story
 
 Canva empowers employees across teams with Claude
 
-[Read story](canva.md)
+[Read story](customers-canva.md)
 
 Customer story
 
@@ -12662,7 +12760,7 @@ Path: 18-Industry-UseCases/evenup.md
 
 # EvenUp cuts document drafting from 15 hours to 15 minutes with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Legal
@@ -12845,6 +12943,9 @@ With their innovative use of LLMs and their focus on solving real-world problems
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -12852,9 +12953,6 @@ With their innovative use of LLMs and their focus on solving real-world problems
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -12961,6 +13059,9 @@ The shift goes deeper than tools—it’s changing how teams approach product de
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -12968,9 +13069,6 @@ The shift goes deeper than tools—it’s changing how teams approach product de
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -13700,6 +13798,9 @@ Next, the team is building more systematic pull request testing. “I would like
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -13707,9 +13808,6 @@ Next, the team is building more systematic pull request testing. “I would like
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -14102,6 +14200,9 @@ Gambit sees hardware as the next big wave for AI. As models get cheaper and more
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -14109,9 +14210,6 @@ Gambit sees hardware as the next big wave for AI. As models get cheaper and more
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -14181,6 +14279,9 @@ For their next act, Gamma is taking on websites. The team recently released a fe
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -14188,9 +14289,6 @@ For their next act, Gamma is taking on websites. The team recently released a fe
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -14507,6 +14605,9 @@ Genspark spells out the bet on a billboard along US-101 in San Francisco: a thre
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -14514,9 +14615,6 @@ Genspark spells out the bet on a billboard along US-101 in San Francisco: a thre
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -14527,7 +14625,7 @@ Path: 18-Industry-UseCases/gitlab-enterprise.md
 
 # GitLab enhances productivity with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -14600,6 +14698,9 @@ McCaslin sees the partnership between GitLab and Anthropic as a key driver of th
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -14607,9 +14708,6 @@ McCaslin sees the partnership between GitLab and Anthropic as a key driver of th
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -15142,6 +15240,9 @@ Gradial is expanding Claude’s role across its execution stack, particularly in
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -15149,9 +15250,6 @@ Gradial is expanding Claude’s role across its execution stack, particularly in
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -15330,6 +15428,9 @@ Looking ahead, Grafana plans to explore Model Context Protocol integrations furt
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -15337,9 +15438,6 @@ Looking ahead, Grafana plans to explore Model Context Protocol integrations furt
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -15433,6 +15531,9 @@ Through their collaboration with Anthropic and AWS, LaunchNotes aims to create a
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -15440,9 +15541,6 @@ Through their collaboration with Anthropic and AWS, LaunchNotes aims to create a
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -15531,6 +15629,9 @@ Through their partnership with Anthropic, Graphite is leading this transformatio
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -15538,9 +15639,6 @@ Through their partnership with Anthropic, Graphite is leading this transformatio
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -15627,6 +15725,9 @@ Greptile continues to expand what’s possible with the Agent SDK, building new 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -15634,9 +15735,6 @@ Greptile continues to expand what’s possible with the Agent SDK, building new 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -15729,6 +15827,9 @@ More generally, Lavingia envisions a future where AI empowers rather than replac
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -15736,9 +15837,6 @@ More generally, Lavingia envisions a future where AI empowers rather than replac
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -15906,6 +16004,9 @@ For Headstart, the goal is to remain “AI-native” as they grow, using tools l
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -15913,9 +16014,6 @@ For Headstart, the goal is to remain “AI-native” as they grow, using tools l
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -16375,6 +16473,9 @@ But each new tool is simply part of the fundamental shift that’s already happe
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -16382,9 +16483,6 @@ But each new tool is simply part of the fundamental shift that’s already happe
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -16491,6 +16589,9 @@ Where do Skills fit in the Claude stack alongside prompts, Projects, MCP, and su
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -16498,9 +16599,6 @@ Where do Skills fit in the Claude stack alongside prompts, Projects, MCP, and su
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -16595,6 +16693,9 @@ For engineers, the shift is about more than productivity. “Claude Code has hel
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -16602,9 +16703,6 @@ For engineers, the shift is about more than productivity. “Claude Code has hel
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -16696,6 +16794,9 @@ By partnering with Anthropic and leveraging Claude’s capabilities, Humach aims
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -16703,9 +16804,6 @@ By partnering with Anthropic and leveraging Claude’s capabilities, Humach aims
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -16797,6 +16895,9 @@ The alignment between Hume and Anthropic’s core values and long-term vision ma
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -16804,9 +16905,6 @@ The alignment between Hume and Anthropic’s core values and long-term vision ma
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -16895,6 +16993,9 @@ Resolve represents the first major product from IFS Nexus Black’s work with An
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -16902,9 +17003,6 @@ Resolve represents the first major product from IFS Nexus Black’s work with An
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -16915,7 +17013,7 @@ Path: 18-Industry-UseCases/ig-group.md
 
 # IG Group boosts productivity and saves operational costs with Claude for Work
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Financial services
@@ -17022,7 +17120,7 @@ Path: 18-Industry-UseCases/impel.md
 
 # How Impel is building an agent for every job with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Automotive
@@ -17296,6 +17394,9 @@ Looking ahead, Intercom envisions support teams becoming strategic operators who
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -17303,9 +17404,6 @@ Looking ahead, Intercom envisions support teams becoming strategic operators who
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -17394,7 +17492,7 @@ Path: 18-Industry-UseCases/irc-qa.md
 
 # A conversation with IRC on turning frontline health data into action in Burkina Faso
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Nonprofit
@@ -17502,7 +17600,7 @@ Path: 18-Industry-UseCases/irc.md
 
 # The International Rescue Committee turns fragmented health data into faster decisions with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Nonprofit
@@ -17794,6 +17892,9 @@ Any organization can now purchase Claude Enterprise directly—no sales conversa
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -17801,9 +17902,6 @@ Any organization can now purchase Claude Enterprise directly—no sales conversa
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -17814,7 +17912,7 @@ Path: 18-Industry-UseCases/jamf.md
 
 # How Jamf reached 89% active usage in eight weeks with Claude Enterprise in AWS Marketplace
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -17911,6 +18009,9 @@ Demand has outpaced supply. The first 1,000 Claude Enterprise licenses were assi
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -17918,9 +18019,6 @@ Demand has outpaced supply. The first 1,000 Claude Enterprise licenses were assi
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -18018,6 +18116,9 @@ JetBrain’s launch of Claude Agent represents more than a product integration. 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -18025,9 +18126,6 @@ JetBrain’s launch of Claude Agent represents more than a product integration. 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -18130,6 +18228,9 @@ Through their collaboration with Anthropic and AWS, JetBrains continues their mi
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -18137,9 +18238,6 @@ Through their collaboration with Anthropic and AWS, JetBrains continues their mi
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -18324,6 +18422,9 @@ Anthropic's agentic coding tool. Claude Code understands your codebase, edits fi
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -18331,9 +18432,6 @@ Anthropic's agentic coding tool. Claude Code understands your codebase, edits fi
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -18637,6 +18735,9 @@ The company emphasizes building explainable interfaces for human operators to un
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -18644,9 +18745,6 @@ The company emphasizes building explainable interfaces for human operators to un
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -18816,6 +18914,9 @@ Lazy AI is poised to unlock new levels of creativity and innovation. The goal is
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -18823,9 +18924,6 @@ Lazy AI is poised to unlock new levels of creativity and innovation. The goal is
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -18836,7 +18934,7 @@ Path: 18-Industry-UseCases/league-qa.md
 
 # How League went all in on Claude in a regulated industry
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Healthcare
@@ -18929,7 +19027,7 @@ Path: 18-Industry-UseCases/league.md
 
 # League cuts product development cycle times in half with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Healthcare
@@ -20158,6 +20256,9 @@ As Claude’s capabilities expand, Lindy plans to create agents that can support
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -20165,9 +20266,6 @@ As Claude’s capabilities expand, Lindy plans to create agents that can support
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -20877,6 +20975,9 @@ As AI technology evolves, Lokalise remains committed to advancing localization t
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -20884,9 +20985,6 @@ As AI technology evolves, Lokalise remains committed to advancing localization t
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -21160,6 +21258,9 @@ Osika expects that to widen as the friction keeps falling. “There is fundament
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -21167,9 +21268,6 @@ Osika expects that to widen as the friction keeps falling. “There is fundament
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -21944,6 +22042,9 @@ Looking ahead, Matillion plans to expand Maia’s capabilities to capture semant
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -21951,9 +22052,6 @@ Looking ahead, Matillion plans to expand Maia’s capabilities to capture semant
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -22068,6 +22166,8 @@ Source: https://www.claude.com/customers/mercado-libre
 Path: 18-Industry-UseCases/mercado-libre.md
 
 # Transforming e-commerce in Latin America
+
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 ### Results
 
@@ -23068,6 +23168,9 @@ Customer retention improved by 15%, with the AI assistant becoming a competitive
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -23075,9 +23178,6 @@ Customer retention improved by 15%, with the AI assistant becoming a competitive
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -23088,7 +23188,7 @@ Path: 18-Industry-UseCases/miro-qa.md
 
 # How Miro’s champions run their week with Claude Cowork
 
-[Contact sales](https://www.claude.com/contact-sales)
+[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Software
@@ -23195,6 +23295,9 @@ And don’t let a lack of control paralyze you. Early on, I was actually afraid 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -23202,9 +23305,6 @@ And don’t let a lack of control paralyze you. Early on, I was actually afraid 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -23490,6 +23590,9 @@ That next step is proactive preparation: generating the right materials before t
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -23497,9 +23600,6 @@ That next step is proactive preparation: generating the right materials before t
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -23772,6 +23872,9 @@ n8n is continuing to expand the AI Workflow Builder’s capabilities and deepen 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -23779,9 +23882,6 @@ n8n is continuing to expand the AI Workflow Builder’s capabilities and deepen 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -24005,7 +24105,7 @@ Path: 18-Industry-UseCases/nbim.md
 
 # NBIM accelerates sovereign wealth management with enterprise-wide AI transformation
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Financial services
@@ -24088,6 +24188,122 @@ Kirkeberg says that NBIM’s partnership with Anthropic continues to help the fi
 
 
 ### Transforming e-commerce in Latin America
+
+---
+
+## Netomi Claude Platform Q & A | Claude by Anthropic | Claude by Anthropic
+
+Source: https://www.claude.com/customers/netomi
+Path: 18-Industry-UseCases/netomi.md
+
+# A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+[Try Claude](https://claude.ai)
+
+Industry:  
+Software
+
+Company size:  
+Medium
+
+Product:  
+Claude Platform
+
+Location:  
+North America
+
+Sub-second adaptation
+
+of the digital experience to each customer’s activity as they browse
+
+Less than 10% of the cost
+
+to adapt a full website in real time, compared with running every interaction through a frontier model live
+
+Netomi builds the AI that large enterprises use to help their customers online. For years that meant the chat assistant on an airline’s or a retailer’s website, which reaches only a small share of the people who visit. With ADX Studio, its new Agentic Digital Experience product, Netomi enables the whole site to adapt to each customer as they browse while staying inside the brand’s policies. Claude powers Cortex, the interface digital teams use to set their objectives, and enables it to reason through much of each brand’s context in advance, which is what makes this practical at the scale of the web.
+
+We spoke with Puneet Mehta, Founder and CEO of Netomi, and Justin Wexler, President of Netomi, about why the chat window falls short, how Netomi made frontier reasoning fast and affordable enough to run across a whole website, and what changes for the teams that run a brand’s digital experience.
+
+## Let’s start with the basics. What does Netomi do, and how has that changed?
+
+**Puneet Mehta:** Our ambition is to make a brand’s entire digital presence intelligent. A global enterprise knows a great deal about its customers and its business, yet most websites are still built around pages and journeys that someone decided long before the customer arrived.
+
+We’ve spent years bringing customer-facing AI into some of the world’s largest enterprises, and conversation was the first place customers met it. Our recent technical breakthroughs make it possible for frontier reasoning to run continuously across the whole digital experience, at the speed and scale of the web. We call this new category Agentic Digital Experience, or ADX. With ADX Studio, the enterprise sets the direction, and the experience takes shape around each customer as they explore.
+
+## Before we get into how it works, why did you build on Claude, and which models are you using?
+
+**Puneet Mehta:** When a brand’s digital experience can reason, the way its teams manage it has to change. They can’t design every variation in advance, and they also can’t give frontier AI unlimited discretion over a global brand. So we built Cortex, the Claude-powered interface in ADX Studio.
+
+In Cortex, teams describe their business objectives in natural language, and Claude reasons through them against the brand’s products, policies, and competing priorities. Teams can then simulate how the experience would unfold for customers in different circumstances before anything goes live.
+
+That takes sophisticated reasoning, which is why we chose Claude. We evaluated five frontier models in Cortex, and Claude Fable 5.2 came out ahead on the measures we care about most, which are reliability, accuracy, safety, and quality. Claude Opus 5.5 also performed strongly, with attractive speed and economics compared with our existing models. We’re working toward making Fable the default for Cortex’s most demanding reasoning.
+
+## Can you make that concrete? What does a digital team actually do in Cortex?
+
+**Justin Wexler:** Imagine a retailer that wants more repeat purchases without driving up returns or hurting customer satisfaction. Those goals can pull against each other. In Cortex, the team describes its priorities in natural language, and Claude reasons through the trade-offs using everything we know about the brand’s products, policies, and customers.
+
+A returning customer might see an easy way to reorder something they buy regularly, while someone who just bought that product wouldn’t be prompted to buy it again. As the visit unfolds, ADX uses multi-objective optimization to balance the chance of an immediate purchase against its effect on returns, customer satisfaction, and the longer-term relationship.
+
+In our Experience Simulator, teams can watch how ADX responds to synthetic customers with different histories, goals, and circumstances. They refine their objectives and policies before deployment, then measure the live experience against them. The team directs the outcomes it cares about without having to script every possible customer journey.
+
+## You’ve spent years building chat assistants. What’s wrong with the chat window?
+
+**Justin Wexler:** Most of the industry has pointed frontier intelligence at the chatbot. You can call it a concierge or an AI agent, but it’s still a small part of the digital experience. A traveler can spend twenty minutes comparing flights, connections, and seats, then open a chatbot and get asked, “How can I help?” They’ve been showing the airline what matters to them the whole time, and the chatbot starts the conversation as though none of that happened.
+
+That’s the limit of turn-based AI. It waits for a question and tries to complete a task, but a digital experience is a scene that keeps changing, with many signals and decisions happening at once. Our stream-based agentic system follows the experience as it unfolds and adapts it in real time. Turn-based AI is task-oriented. Stream-based AI is scene-aware.
+
+We work with the two largest airlines in the world. For one of them, we handle about 6.4 million chat visits a year, compared with more than 2.2 billion visits across its digital experiences. Why limit frontier intelligence to a corner of the website when it could shape the whole experience?
+
+## If the customer isn’t typing anything, how does the site know what they need?
+
+**Puneet Mehta:** Customers show a lot about what they’re trying to do without typing a word. We draw on three sources of context, which are what’s happening in the world, what the brand already knows about the customer, and how they behave during the visit. Is a traveler comparing the same two itineraries again and again? Are they spending more time on seat availability than on ticket prices? Those signals tell us something about what matters to them.
+
+Working within each brand’s privacy and consent policies, we bring those signals together and keep refining our picture of the customer’s circumstances as the visit goes on.
+
+When something is genuinely ambiguous, the AI can ask a quick question right there in the experience. Conversation is very powerful in those moments. It just shouldn’t require the customer to leave the experience and explain everything from scratch.
+
+## Why not just run a frontier model on every page view?
+
+**Puneet Mehta:** Because the latency and economics of frontier models weren’t designed for continuous reasoning at the speed and scale of the web. We’re bringing ADX to one of the largest banks in the world, and its website alone receives more than 10 billion visits a year. Every visit produces a steady stream of signals as customers explore and compare options. To keep the experience fast and efficient at that scale, we optimized when and how a frontier model reasons, so it isn’t working through the bank’s entire business context every time something changes.
+
+That meant rethinking the architecture, and three new technologies work together.
+
+The first is our stream-based agentic runtime, which keeps interpreting the scene, including what the customer is doing, which elements are on screen, and how they relate to one another. That lets it adapt content, offers, and layout together as circumstances change.
+
+The second is our digital world model, a structured graph of the brand’s products, content, policies, and actions and the relationships between them, so every page and interaction is understood in the context of the whole brand.
+
+The third is primed reasoning. Much of what a model needs to understand about a brand stays the same from one customer to the next, so why reason through it billions of times? Claude Fable 5.2 is among the models we use to work through much of that complexity in advance, and the conclusions are kept in the digital world model. One brand we work with has about 4,000 products, for example, and that reasoning happens once, then again when a new product comes in. The runtime draws on that prepared work as customers browse and saves live reasoning for what’s actually changing.
+
+These three together deliver sub-second adaptations of the digital experience at less than 10% of the cost of running the full website through a frontier model live.
+
+## How does this change the job of the people who run a brand’s website?
+
+**Justin Wexler:** Today, digital teams spend much of their time designing pages, mapping customer journeys, and optimizing individual conversion points. They decide how customers should experience the brand long before those customers arrive.
+
+When the experience itself can reason, that role changes. Teams define what the brand stands for, what it wants to achieve, and the trade-offs it’s willing to make. In Cortex, they direct that intelligence, explore how it behaves in different circumstances, and refine their priorities over time. As customers explore, ADX weighs competing priorities across marketing, commerce, and service and adapts the experience around them.
+
+It might seem counterintuitive, but sometimes a sale is a bad thing. You win the moment, but if the customer returns the product and calls support, they might swear off the whole brand. Digital teams can now direct how the enterprise’s collective judgment shapes millions of individual customer relationships, with customer lifetime value as the main objective.
+
+## Last question. What does a brand’s website look like a few years from now?
+
+**Justin Wexler:** I think the very idea of a website is going to change. For thirty years, the internet has been organized around pages, menus, and journeys that someone designed in advance. Why should every customer have to navigate the same experience?
+
+Imagine something closer to stepping into a video game, a digital world that responds to what you’re doing, remembers what’s happened, and keeps evolving as you explore. Every customer has a unique experience, but they’re all interacting with the same brand, grounded in its knowledge, values, and policies. That’s what excites me about the agentic web. You’re entering a digital world that responds to you and draws on the knowledge and judgment of the entire enterprise.
+
+  
+## Related stories
+
+
+### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
+
+
+### Re-engineering how a global enterprise builds itself
+
+
+### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
+
+
+### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -24712,6 +24928,9 @@ Put Claude to work across your organization. Help everyone think deeper, do more
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -24719,9 +24938,6 @@ Put Claude to work across your organization. Help everyone think deeper, do more
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -24833,6 +25049,9 @@ The question becomes: how can humans become the reviewers of agentic work rather
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -24841,14 +25060,11 @@ The question becomes: how can humans become the reviewers of agentic work rather
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
 ---
 
 ## Notion Claude Managed Agents case study | Claude by Anthropic
 
-Source: https://www.anthropic.com/customers/notion
+Source: https://www.claude.com/customers/notion
 Path: 18-Industry-UseCases/notion.md
 
 # Notion builds agent orchestration where teams and Claude collaborate on real work
@@ -24949,6 +25165,9 @@ Notion is building toward a workspace where the same tools that organize human c
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -24956,9 +25175,6 @@ Notion is building toward a workspace where the same tools that organize human c
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -25272,6 +25488,112 @@ A year in, the new process is working. Businesses that historically couldn’t a
 
 ---
 
+## Optiver Claude Code case study | Claude by Anthropic | Claude by Anthropic
+
+Source: https://www.claude.com/customers/optiver
+Path: 18-Industry-UseCases/optiver.md
+
+# Optiver stays at the technology frontier with Claude
+
+[Try Claude](https://claude.ai)
+
+Industry:  
+Financial services
+
+Company size:  
+Large
+
+Product:  
+Claude Code
+
+Location:  
+EMEA
+
+4x faster
+
+Time to connect Optiver to a new exchange
+
+~90%
+
+Of agent-written connectivity code ready for engineer review
+
+Optiver is a global technology- and research-driven trading firm that provides liquidity across more than 100 exchanges using its own capital. Founded in 1986 on the floor of the European Options Exchange in Amsterdam, the firm now has 2,000 people writing code across engineering, trading and research across APAC, the US and EMEA. Together, they develop the models, systems and strategies behind more than 10 million trades a day. Teams now build with Claude, from exchange connectivity to backtest optimization.
+
+### With Claude, Optiver:
+
+- Connects to a new exchange in about one week instead of four
+- Gets about 90% of agent-written connectivity code ready for review
+- Reduced developer time on certain large scale exchange connectivity projects from about 2 years to 60 – 90 days
+- Completed a C to C++ migration of roughly 10 million line changes in months versus several years
+- Cut the memory its backtests use by 30% in early results
+- Has opened agentic AI tools, including Claude, to every employee
+
+## The challenge
+
+### Four weeks of near-repeat work per exchange
+
+To trade on an exchange, Optiver’s systems must connect to it, and each exchange has its own version of the protocols that carry orders and prices. Every connection needs a session-management component, the software that handles login, heartbeats, message sequencing and error recovery. Before coding agents, building one took about four weeks of reading the protocol, building, testing, expert review and exchange certification. “Most of it felt like work we’d done before, but never quite identically, so the repetition never fully collapsed into reuse,” said David Gross, Head of Options Technology at Optiver.
+
+Each of those weeks had a cost, because Optiver can’t quote on an exchange until it is connected. An error in the connection can send unintended orders to market, so getting it right matters more than getting it live sooner. In a regulated, competitive market, safety and accuracy come first, so any faster process had to clear the same quality bar.
+
+## The solution
+
+### Claude Code, held to Optiver’s own bar
+
+Optiver’s engineers had used AI coding tools for 2 years before a step change in late 2025: “Claude Code was an adoption moment that we hadn’t seen before, even with the existing coding agents that we had,” explained Pat Cooney, Head of Platform Engineering.
+
+What set Claude apart was consistency. “Plenty of models can do any individual step in this pipeline,” said Lance Braunstein, CTO at Optiver. “Far fewer will do fifteen steps in sequence and still be right at the end, and that’s what long-horizon engineering work demands.” Optiver also values output that flags uncertainty over a plausible guess, because in exchange connectivity a mistake that slips through review reaches the market.
+
+Engineers reach Claude through Optiver’s model gateway, inside infrastructure the firm already governs, and every new model runs against a fixed evaluation suite before work moves to it.
+
+### A new exchange in about a week
+
+Optiver piloted the approach in May on a single exchange connection, using Claude Code with Claude Opus 4.6 and then Opus 4.7 inside a Python framework of its own. Agents got the exchange’s protocol specification and tools to build the component. Their output was checked against captured message traffic and non-production tests and reviewed by engineers before exchange certification.
+
+The first goal was one complete connection at that bar. Early attempts fell short, including an agent that reported success when it hadn’t. Optiver pushed for speed only once the pipeline cleared the bar, so every week saved came at the same standard of accuracy.
+
+In September the team moved to more complex connectivity components, using Claude Code with Claude Fable 5, Fable 5.1 and Opus 5.5 and skills from Agent Workbench, Optiver’s internal AI platform. Claude reduced manual testing, found bugs and read exchanges’ developer documentation. Fable was the clearest step up: it kept going when testing hit infrastructure problems, and it followed the team’s skills without the heavy harness the May pilot needed. Each model generation has let Optiver take on harder work with less scaffolding. Compared with a year ago, building and maintaining exchange connectivity work that would have taken about two years of developer time now takes 60 to 90 days.
+
+### A code migration at a scale Optiver had never attempted
+
+Almost all of Optiver’s software is written in C++. One large options trading system was the exception: it was written in C, an older language, so it couldn’t easily share code with the rest of the firm. Optiver decided to rewrite it in C++.
+
+Moving it meant teams across Optiver could build on each other’s work instead of maintaining separate versions of the same code, and engineers joining the firm would find one familiar language everywhere.
+
+Doing that by hand would have meant years of repetitive edits. Instead, engineers used Claude Code to build a tool that rewrote the code automatically, and it made nearly all of the roughly 10 million changes. When tests caught a problem, coding agents fixed it, and agents also did most of the code review while engineers checked their work. One engineer oversaw the whole project, which took several months. Optiver estimates the same job would have taken several years just two years ago.
+
+“Claude Code made this migration possible,” said David Gross, Head of Options Technology. “We would simply never have started such a massive project without it. To this day, this remains by far the largest codebase transformation we’ve undertaken.” Optiver now has a repeatable way to modernize its other large codebases.
+
+### From engineering to research
+
+Handling harder work with less scaffolding has carried Claude into Optiver’s research. Backtesting is core to any quantitative trading firm: it replays historical market data through a trading model to see how it would have performed, and the runs are memory-hungry. Finding waste used to start with an engineer’s hunch. Now engineers set the goal, and Claude uses Optiver’s internal profiling tools to measure, trace and fix the inefficiencies itself. In early results, backtests use 30% less memory, so more of them run on the same machines.
+
+## The outcome
+
+### A four-week job done in one week
+
+Connecting to a new exchange now takes about one week instead of four, according to Optiver, a 75% cut in time to market. About 90% of agent output was ready for engineer review, with 10% needing cleanup. Optiver has since improved the process with the latest models, so it can quote on new exchanges even sooner.
+
+Beyond engineering, every Optiver employee now has access to Claude, and AI champions help colleagues find uses and build skills. “It allowed people to adopt the same tooling that developers were using,” added Michael Lepa, Head of Technology Ecosystem and Innovation.
+
+Optiver is building on this through Tech 2030, an internal strategy led by Braunstein that aims to give Optiver reusable platforms and faster research, bring agentic workflows into engineering, research and core operations, and let engineers turn their ideas into live impact in the markets. Claude is one of the technologies helping Optiver work toward that goal.
+
+## Related stories
+
+
+### MVB Bank gives its teams 87,000 hours back with Claude
+
+
+### How Capitec uses Claude to safely serve 26 million bank clients
+
+
+### etoro rebuilds its apps, agents, and brand with Claude
+
+
+### Transforming e-commerce in Latin America
+
+---
+
 ## OpusClip Claude Code case study | Claude by Anthropic
 
 Source: https://www.claude.com/customers/opusclip
@@ -25372,6 +25694,9 @@ OpusClip’s next step is moving from on-demand workflows to proactive ones: age
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -25379,9 +25704,6 @@ OpusClip’s next step is moving from on-demand workflows to proactive ones: age
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -25545,6 +25867,9 @@ Otter envisions intelligent AI meeting agents taking on increasingly sophisticat
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -25552,9 +25877,6 @@ Otter envisions intelligent AI meeting agents taking on increasingly sophisticat
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -26257,6 +26579,9 @@ As Pelanor continues to scale, Claude will become even more critical. The Agent 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -26264,9 +26589,6 @@ As Pelanor continues to scale, Claude will become even more critical. The Agent 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -26378,6 +26700,9 @@ Build powerful AI agents that reason through complex problems and execute tasks 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -26385,9 +26710,6 @@ Build powerful AI agents that reason through complex problems and execute tasks 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -26565,6 +26887,9 @@ Looking ahead, Perplexity will continue to work with Anthropic to push the bound
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -26572,9 +26897,6 @@ Looking ahead, Perplexity will continue to work with Anthropic to push the bound
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -26696,7 +27018,7 @@ Path: 18-Industry-UseCases/pjmf.md
 
 # The Patrick J. McGovern Foundation standardizes grant evaluation with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 GovernmentBeneficial Deployments
@@ -26883,6 +27205,9 @@ Postman will continue expanding AI-assisted capabilities for engineers building 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -26890,9 +27215,6 @@ Postman will continue expanding AI-assisted capabilities for engineers building 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -27210,6 +27532,9 @@ Through MCP, Presien is also offering OEM partners—the manufacturers of excava
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -27217,9 +27542,6 @@ Through MCP, Presien is also offering OEM partners—the manufacturers of excava
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -27319,6 +27641,9 @@ The product roadmap points toward autonomy. Rather than a tool that helps produc
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -27326,9 +27651,6 @@ The product roadmap points toward autonomy. Rather than a tool that helps produc
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -27339,7 +27661,7 @@ Path: 18-Industry-UseCases/prosper-global-qa.md
 
 # Prosper Global on what AI makes possible in humanitarian work
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments
@@ -27446,7 +27768,7 @@ Path: 18-Industry-UseCases/prosper-global.md
 
 # Prosper Global accelerates global humanitarian response to community feedback with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments
@@ -27648,7 +27970,7 @@ Path: 18-Industry-UseCases/pwc-qa.md
 
 # How PwC trained 400 consultants on Claude Code in a single session
 
-[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Professional services
@@ -27836,6 +28158,9 @@ In the future, the company sees additional opportunities to leverage Claude for 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -27843,9 +28168,6 @@ In the future, the company sees additional opportunities to leverage Claude for 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -28080,7 +28402,7 @@ Path: 18-Industry-UseCases/quantium-qa.md
 
 # Quantium scales Claude across Australia’s largest enterprises
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services
@@ -28388,7 +28710,7 @@ Path: 18-Industry-UseCases/rainn.md
 
 # RAINN brings crisis support to encrypted messaging platforms with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments
@@ -28878,6 +29200,9 @@ Put Claude to work across your organization. Help everyone think deeper, do more
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -28885,9 +29210,6 @@ Put Claude to work across your organization. Help everyone think deeper, do more
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -29081,6 +29403,9 @@ For Catasta, the work is personal. “When I was 16, I was focusing on becoming 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -29088,9 +29413,6 @@ For Catasta, the work is personal. “When I was 16, I was focusing on becoming 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -29471,6 +29793,9 @@ Read how Rocket Money built its personal finance agent with Claude.
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -29478,9 +29803,6 @@ Read how Rocket Money built its personal finance agent with Claude.
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -29578,6 +29900,9 @@ Rowan is now beginning a phased private rollout, starting with its first paying 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -29585,9 +29910,6 @@ Rowan is now beginning a phased private rollout, starting with its first paying 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -29676,6 +29998,9 @@ Virani’s team is also experimenting with Anthropic’s Agent SDK for future ca
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -29683,9 +30008,6 @@ Virani’s team is also experimenting with Anthropic’s Agent SDK for future ca
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -29779,6 +30101,9 @@ Learn when to use Haiku, Sonnet, or Opus to get better results and stay inside y
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -29786,9 +30111,6 @@ Learn when to use Haiku, Sonnet, or Opus to get better results and stay inside y
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -29803,7 +30125,7 @@ Path: 18-Industry-UseCases/sales.md
 
 Claude handles the tedious work behind every deal, so sales teams spend more time with customers.
 
-[Contact sales](https://www.claude.com/contact-sales)[Try it now](https://claude.ai)
+[Explore plans](#enterprise-plan)[Contact sales](https://www.claude.com/contact-sales)
 
 ## Why sales leaders choose Claude
 
@@ -30009,7 +30331,20 @@ Claude comes with enterprise security and full audit trails, and does not train 
 
 Whether you're a sales team that wants every rep prepared for every call or a revenue org rolling Claude out across sales, success, and RevOps, we can help you figure out where to start.
 
-[Contact sales](https://www.claude.com/contact-sales)[Try it now](https://claude.ai/)
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ---
 
@@ -30019,8 +30354,6 @@ Source: https://www.claude.com/customers/salesforce
 Path: 18-Industry-UseCases/salesforce.md
 
 # Re-engineering how a global enterprise builds itself
-
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 ### Results
 
@@ -30046,6 +30379,9 @@ In October 2025, Salesforce named Claude a preferred model for Agentforce 360 an
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -30053,9 +30389,6 @@ In October 2025, Salesforce named Claude a preferred model for Agentforce 360 an
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -30066,7 +30399,7 @@ Path: 18-Industry-UseCases/satispay.md
 
 # How Satispay’s engineers write 75% of their code with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Financial services
@@ -31141,6 +31474,9 @@ Claude helps security teams investigate threats, validate findings, and resolve 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -31148,9 +31484,6 @@ Claude helps security teams investigate threats, validate findings, and resolve 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -31233,6 +31566,9 @@ Looking ahead, Sett is building toward a system that achieves autonomous user ac
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -31240,9 +31576,6 @@ Looking ahead, Sett is building toward a system that achieves autonomous user ac
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -31404,6 +31737,9 @@ Each Claude model upgrade has delivered measurable gains for Shortcut without re
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -31411,9 +31747,6 @@ Each Claude model upgrade has delivered measurable gains for Shortcut without re
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -31584,6 +31917,9 @@ By partnering with Anthropic to pursue this vision, SKT aims to create a bluepri
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -31591,9 +31927,6 @@ By partnering with Anthropic to pursue this vision, SKT aims to create a bluepri
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -31676,6 +32009,9 @@ By focusing on these deep-seated technical and efficiency improvements, Slack an
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -31683,9 +32019,6 @@ By focusing on these deep-seated technical and efficiency improvements, Slack an
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -31990,7 +32323,7 @@ Pro for one person, Team for a business with more than one; both are month to mo
 
 ### What happens if I get stuck?
 
-Visit the resources section for support, review the [small business tutorial](https://academy.claude.com/tutorials/how-to-install-the-claude-for-small-business-plugin), or [file a ticket](../15-Claude-AI-Features/how-to-get-support.md).
+Visit the resources section for support, review the [small business tutorial](https://academy.claude.com/tutorials/how-to-install-the-claude-for-small-business-plugin), or [file a ticket](https://support.claude.com/en/articles/9015913-how-to-get-support).
 
 ### Privacy & security
 
@@ -32023,7 +32356,7 @@ Path: 18-Industry-UseCases/smartsheet.md
 
 # Smartsheet builds conversational AI into work management with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -32126,6 +32459,9 @@ Soin added: “The endgame is simple: every corporate system, reachable through 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -32133,9 +32469,6 @@ Soin added: “The endgame is simple: every corporate system, reachable through 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -32215,6 +32548,9 @@ This partnership represents more than just technological advancement. By combini
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -32222,9 +32558,6 @@ This partnership represents more than just technological advancement. By combini
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -32432,7 +32765,7 @@ Path: 18-Industry-UseCases/sourcegraph-claude-for-work.md
 
 # Sourcegraph streamlines product and community insights with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -32496,6 +32829,9 @@ When reflecting on what’s next, Dorfman adds, “we look forward to pushing th
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -32504,14 +32840,11 @@ When reflecting on what’s next, Dorfman adds, “we look forward to pushing th
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
 ---
 
 ## Sourcegraph Claude Platform (API) case study | Claude by Anthropic
 
-Source: https://www.claude.com/customers/sourcegraph
+Source: https://www.anthropic.com/customers/sourcegraph
 Path: 18-Industry-UseCases/sourcegraph.md
 
 # Sourcegraph enhances the intelligence and speed of their AI-powered coding assistant with Claude
@@ -32573,6 +32906,9 @@ These advancements will help solidify Cody as an essential tool in a developer�
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -32580,9 +32916,6 @@ These advancements will help solidify Cody as an essential tool in a developer�
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -32855,6 +33188,9 @@ Anthropic's agentic coding tool. Claude Code understands your codebase, edits fi
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -32862,9 +33198,6 @@ Anthropic's agentic coding tool. Claude Code understands your codebase, edits fi
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -32959,6 +33292,9 @@ Looking ahead, deeper integration of Claude Code into Spotify’s Continuous Int
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -32966,9 +33302,6 @@ Looking ahead, deeper integration of Claude Code into Spotify’s Continuous Int
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -33902,6 +34235,9 @@ For now, Stripe continues learning what works across its suite of AI tools. The 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -33909,9 +34245,6 @@ For now, Stripe continues learning what works across its suite of AI tools. The 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -34274,6 +34607,9 @@ Their recent product release Supermetrics Studio turns the same analysis into so
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -34281,9 +34617,6 @@ Their recent product release Supermetrics Studio turns the same analysis into so
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -34294,7 +34627,7 @@ Path: 18-Industry-UseCases/syracuse-university.md
 
 # Why Syracuse University gave Claude to 30,000 students, faculty, and staff
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Education
 
@@ -34401,7 +34734,7 @@ Path: 18-Industry-UseCases/syracuse.md
 
 # How Syracuse University deployed Claude to every student, faculty member, and staff
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 EducationBeneficial Deployments
@@ -34577,6 +34910,9 @@ Tabnine is excited about using Claude for various development process aspects, f
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -34584,9 +34920,6 @@ Tabnine is excited about using Claude for various development process aspects, f
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -34597,7 +34930,7 @@ Path: 18-Industry-UseCases/tahoe-lead-removal-project.md
 
 # Tahoe Lead Removal Project cleans up Lake Tahoe with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments
@@ -34786,6 +35119,9 @@ Use the Claude API to create new user experiences, products, and ways to work wi
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -34793,9 +35129,6 @@ Use the Claude API to create new user experiences, products, and ways to work wi
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -35146,6 +35479,9 @@ Looking ahead, TELUS envisions Claude enabling seamless information flow across 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -35153,9 +35489,6 @@ Looking ahead, TELUS envisions Claude enabling seamless information flow across 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -35463,6 +35796,9 @@ Beyond automation, Tidio sees AI as a tool for deeper customer understanding. �
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -35470,9 +35806,6 @@ Beyond automation, Tidio sees AI as a tool for deeper customer understanding. �
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -35557,6 +35890,9 @@ Beyond platform expansion, Tines is exploring ways to embed their capabilities d
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -35564,9 +35900,6 @@ Beyond platform expansion, Tines is exploring ways to embed their capabilities d
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -35663,6 +35996,9 @@ By integrating Claude, tl;dv has not only enhanced its core product but has also
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -35670,9 +36006,6 @@ By integrating Claude, tl;dv has not only enhanced its core product but has also
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -35751,6 +36084,9 @@ Tome is pioneering a new approach that delivers real value to sales teams by foc
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -35758,9 +36094,6 @@ Tome is pioneering a new approach that delivers real value to sales teams by foc
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -35770,6 +36103,8 @@ Source: https://www.claude.com/customers/travelers
 Path: 18-Industry-UseCases/travelers.md
 
 # Deepening risk expertise through AI
+
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 ### Results
 
@@ -35909,7 +36244,7 @@ Path: 18-Industry-UseCases/tribe-ai.md
 
 # A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -35972,6 +36307,9 @@ One of the largest privately held companies in America has a deeply codified set
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### Re-engineering how a global enterprise builds itself
 
 
@@ -35979,9 +36317,6 @@ One of the largest privately held companies in America has a deeply codified set
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 
@@ -36090,7 +36425,7 @@ Path: 18-Industry-UseCases/try.md
 
 # TRY accelerates creative excellence with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services
@@ -36312,6 +36647,9 @@ Get consistent results on specialized tasks. Skills package your expertise so Cl
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -36319,9 +36657,6 @@ Get consistent results on specialized tasks. Skills package your expertise so Cl
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -36921,6 +37256,9 @@ UST is training 20,000 of its engineers, architects, consultants, and industry s
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -36928,9 +37266,6 @@ UST is training 20,000 of its engineers, architects, consultants, and industry s
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -37035,6 +37370,9 @@ Vambe’s immediate focus is Brazil, Latin America’s largest market. Beyond ge
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -37042,9 +37380,6 @@ Vambe’s immediate focus is Brazil, Latin America’s largest market. Beyond ge
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -37252,6 +37587,9 @@ One moment captures the shift well: a customer flagged a configuration option th
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -37259,9 +37597,6 @@ One moment captures the shift well: a customer flagged a configuration option th
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -38016,7 +38351,7 @@ Path: 18-Industry-UseCases/vercel-qa.md
 
 # How Vercel built an ecosystem on the open skills standard
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -38107,6 +38442,9 @@ Build richer, more customized frontend interfaces with Claude. Learn how Skills 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -38114,9 +38452,6 @@ Build richer, more customized frontend interfaces with Claude. Learn how Skills 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -38201,6 +38536,9 @@ As Anthropic releases new models, Vibecode plans to integrate them immediately. 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -38208,9 +38546,6 @@ As Anthropic releases new models, Vibecode plans to integrate them immediately. 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -38305,6 +38640,9 @@ Warp’s next focus is expanding on its support for teams using multiple agent h
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -38312,9 +38650,6 @@ Warp’s next focus is expanding on its support for teams using multiple agent h
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -38394,6 +38729,9 @@ Looking ahead, Wedia sees Claude as a key enabler of their product roadmap, with
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -38401,9 +38739,6 @@ Looking ahead, Wedia sees Claude as a key enabler of their product roadmap, with
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -38489,6 +38824,9 @@ Since launch, Windsurf has continued to enhance their platform and Cascade with 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -38496,9 +38834,6 @@ Since launch, Windsurf has continued to enhance their platform and Cascade with 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -38596,6 +38931,9 @@ Delegate coding tasks directly from your browser. Kick off multiple sessions in 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -38603,9 +38941,6 @@ Delegate coding tasks directly from your browser. Kick off multiple sessions in 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -38714,6 +39049,9 @@ Phase 1 was scoped to prove the experience works before putting it in front of r
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -38721,9 +39059,6 @@ Phase 1 was scoped to prove the experience works before putting it in front of r
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -38900,6 +39235,9 @@ Enterprise governance is already built in: verified user access with role-based 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -38907,9 +39245,6 @@ Enterprise governance is already built in: verified user access with role-based 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -39204,6 +39539,9 @@ Yoodli’s roadmap focuses on richer simulations, deeper personalization, and ne
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -39211,9 +39549,6 @@ Yoodli’s roadmap focuses on richer simulations, deeper personalization, and ne
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -39296,6 +39631,9 @@ McCann envisions a future where AI can lower barriers to entry and enable more p
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -39303,9 +39641,6 @@ McCann envisions a future where AI can lower barriers to entry and enable more p
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -39419,7 +39754,7 @@ Path: 18-Industry-UseCases/zapier-cowork-qa.md
 
 # How Zapier’s marketing and engineering teams use Claude Cowork to delegate real work
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -39524,6 +39859,9 @@ Any organization can now purchase Claude Enterprise directly—no sales conversa
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -39531,9 +39869,6 @@ Any organization can now purchase Claude Enterprise directly—no sales conversa
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -39544,7 +39879,7 @@ Path: 18-Industry-UseCases/zapier.md
 
 # Zapier builds an AI-first remote culture with Claude Enterprise
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -39616,6 +39951,9 @@ Zapier continues to push the boundaries of what’s possible with their MCP plat
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -39623,9 +39961,6 @@ Zapier continues to push the boundaries of what’s possible with their MCP plat
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -39704,6 +40039,9 @@ As the Claude Code SDK evolves, Zencoder will continually adopt its improvements
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -39711,9 +40049,6 @@ As the Claude Code SDK evolves, Zencoder will continually adopt its improvements
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
 
 ---
 
@@ -39802,6 +40137,9 @@ Across customers running custom agents, automated resolution has gone up by as m
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -39809,9 +40147,6 @@ Across customers running custom agents, automated resolution has gone up by as m
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud
 
 ---
 

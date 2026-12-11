@@ -2,8 +2,8 @@
 title: "Run Claude Code programmatically - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/headless"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:24:58Z"
-last_modified: "Thu, 10 Dec 2026 05:25:50 GMT"
+fetched_at: "2026-12-11T06:23:03Z"
+last_modified: "Fri, 11 Dec 2026 05:00:56 GMT"
 tags: ["claude-code"]
 ---
 
@@ -83,7 +83,7 @@ This example runs a one-off summarize task in bare mode and pre-approves the Rea
 claude --bare -p "Summarize README.md" --allowedTools "Read"
 ```
 
-In bare mode, Claude Code never reads OAuth credentials or the system keychain. For the Anthropic API, set `ANTHROPIC_API_KEY` in the environment, with a key created in the [Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md), or supply an `apiKeyHelper` in the `--settings` JSON. Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry continue to read their own provider credentials as usual. In bare mode Claude has access to the Bash, file read, and file edit tools. Pass the context you need with a flag:
+To use the Anthropic API in bare mode, set `ANTHROPIC_API_KEY` in the environment, with a key created in the [Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md), or supply an `apiKeyHelper` in the `--settings` JSON. In this mode, Claude Code doesn’t use your claude.ai login, your Console login, or the [`CLAUDE_CODE_OAUTH_TOKEN`](authentication.md#generate-a-long-lived-token) variable. Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry continue to read their own provider credentials as usual. In bare mode Claude has access to the Bash, file read, and file edit tools. Pass the context you need with a flag:
 
 | To load | Use |
 |----|----|

@@ -1,9 +1,8 @@
 ---
 title: "Customer stories | Claude by Anthropic"
-source_url: "https://www.claude.com/customers"
+source_url: "https://www.anthropic.com/customers"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:06Z"
-last_modified: "Thu, 10 Dec 2026 06:23:34 GMT"
+fetched_at: "2026-12-11T06:25:50Z"
 tags: ["case-studies"]
 ---
 
@@ -79,9 +78,9 @@ on
 
 Claude
 
-[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.anthropic.com/contact-sales)
 
-[Read customer story Stripe](stripe.md)
+[Read customer story Stripe](https://www.anthropic.com/customers/stripe)
 
 ## Browse more customer stories
 
@@ -204,7 +203,10 @@ Grid
 
 List
 
-299 stories
+301 stories
+
+
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
 
 
 ### MVB Bank gives its teams 87,000 hours back with Claude
@@ -248,13 +250,10 @@ List
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
-
-### A conversation with IRC on turning frontline health data into action in Burkina Faso
-
 [View more](customers.md)
 
 ## Count on Claude
 
 Hear from the teams who choose Claude for the work they have to get right.
 
-[Contact sales](https://www.claude.com/contact-sales)[Try Claude](https://claude.ai/)
+[Contact sales](https://www.anthropic.com/contact-sales)[Try Claude](https://claude.ai/)

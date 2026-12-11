@@ -2,7 +2,7 @@
 title: "View usage analytics for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-10T06:26:22Z"
+fetched_at: "2026-12-11T06:24:04Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
@@ -75,7 +75,7 @@ Use the dropdown on the **Active members and assigned seats** chart to filter by
 
 ### How much is Claude costing?
 
-**Note:** If you're on a **[seat-based Enterprise plan](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans#h_6a78e30e26)**, spend reports only appear if your organization has **[enabled usage credits](12005970.md)**. The spend data covers overage spend only—usage within seat-based allotments isn't included.
+**Note:** If you're on a **[seat-based Enterprise plan](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans#h_6a78e30e26)**, spend reports only appear if your organization has **[enabled usage credits](https://support.claude.com/en/articles/12005970-)**. The spend data covers overage spend only—usage within seat-based allotments isn't included.
 
 This section includes the following analytics:
 
@@ -136,7 +136,7 @@ Each row in the CSV represents a specific person's usage of a specific model, wi
 
 - Net spend (`total_net_spend_usd`)
 
-  - Your cost (in USD) after any discounts, credits, or negotiated rates are applied. This is what you actually spent.
+  - Your usage charges (in USD) after any discounts or negotiated rates, but before any credits are applied.
 
 - Gross spend (`total_gross_spend_usd`)
 

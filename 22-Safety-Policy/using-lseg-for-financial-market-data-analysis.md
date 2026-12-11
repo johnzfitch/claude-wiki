@@ -2,7 +2,7 @@
 title: "Using LSEG for financial market data analysis · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12662116-using-lseg-for-financial-market-data-analysis"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-10T06:25:38Z"
+fetched_at: "2026-12-11T06:24:40Z"
 tags: ["safety"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Core Al Fluency Framework Terms"
 source_url: "https://www-cdn.anthropic.com/4396730ed190e691a3712cf2fd6bfe35509deca2.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-05T06:20:46Z"
+fetched_at: "2026-12-11T06:25:15Z"
 tags: ["news-research"]
 ---
 

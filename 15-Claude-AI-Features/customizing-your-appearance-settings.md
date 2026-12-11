@@ -2,13 +2,11 @@
 title: "Customizing your appearance settings | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8887527-customizing-your-appearance-settings"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-10T06:26:49Z"
+fetched_at: "2026-12-11T06:24:17Z"
 tags: ["claude-ai"]
 ---
 
 # Customizing your appearance settings
-
-Updated today
 
 
 ## How to switch between light and dark mode

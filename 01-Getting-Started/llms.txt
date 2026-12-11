@@ -351,7 +351,7 @@ Create an interactive artifact showing: portfolio summary with weighted returns 
 
 Open in Claude
 
-[Artifacts can be shared(opens in new tab)](../15-Claude-AI-Features/share-artifacts.md) with other members of your organization. The interactive nature allows stakeholders to explore the data without requiring multiple static reports.
+[Artifacts can be shared(opens in new tab)](https://support.claude.com/en/articles/9547008-share-artifacts) with other members of your organization. The interactive nature allows stakeholders to explore the data without requiring multiple static reports.
 
 ## Next Steps[](#next-steps)
 
@@ -692,7 +692,7 @@ The nonprofit discount remains active as long as your organization maintains its
 
 #### What if I already have a full-priced account?
 
-Go to [Admin settings \> Billing(opens in new tab)](https://claude.ai/admin-settings/billing) to update your plan, or [reach out to our support team(opens in new tab)](../15-Claude-AI-Features/how-to-get-support.md).
+Approval alone doesn't lower your price. On a Team plan, an owner also needs to [apply nonprofit pricing(opens in new tab)](https://claude.ai/upgrade/nonprofit), signed in with the email address used for verification. If the person who verified isn't an owner, make them one first. For an Enterprise plan, or if you need help, [reach out to our support team(opens in new tab)](https://support.claude.com/en/articles/9015913-how-to-get-support).
 
 #### Is my data used for training?
 
@@ -700,7 +700,7 @@ Go to [Admin settings \> Billing(opens in new tab)](https://claude.ai/admin-sett
 
 #### Can I get a tax exemption?
 
-Submit your tax exemption certificate through [support(opens in new tab)](../15-Claude-AI-Features/how-to-get-support.md) to receive a refund and apply the exemption to future invoices.
+Submit your tax exemption certificate through [support(opens in new tab)](https://support.claude.com/en/articles/9015913-how-to-get-support) to receive a refund and apply the exemption to future invoices.
 
 #### What about organizations with fewer than five employees?
 
@@ -712,7 +712,7 @@ Visit the [use case library(opens in new tab)](https://support.claude.com/all?ki
 
 ## Troubleshooting[](#troubleshooting)
 
-- **Discount link not working:** Clear your browser cache and try again in an incognito window. If the issue persists, [contact support(opens in new tab)](../15-Claude-AI-Features/how-to-get-support.md).
+- **Discount link not working:** Once you're approved, [apply nonprofit pricing(opens in new tab)](https://claude.ai/upgrade/nonprofit), signed in with the email address used for verification. If that doesn't work, clear your browser cache and try again in an incognito window, or [contact support(opens in new tab)](https://support.claude.com/en/articles/9015913-how-to-get-support).
 - **Team plan option greyed out:** Make sure you're signed in to the correct account and have admin permissions
 - **Email domain questions:** All team members don't need the same domain. Learn about [allowed email domains(opens in new tab)](../21-Account-Support/account-management-faqs.md#h_b54c41c86c).
 - **Connecting tools:** Learn how to [browse and connect tools from the directory(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
@@ -779,13 +779,13 @@ Type your prompt into the chat interface and click the submit button to start a 
 
 The model you're currently chatting with is displayed either below your text input (on web and desktop) or in the message box (on mobile). If you don't see it, tap the message box. You can click on the model you're using to open the model selector and switch to another available model.
 
-You can also choose how much effort Claude puts into each response and whether it uses extended thinking. Learn more about **[changing the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
+You can also choose how much effort Claude puts into each response and whether it uses extended thinking. Learn more about **[changing the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
 
 ### Can I chat with Claude in different languages?
 
 Claude has extensive training in English and performs well in many other common languages. It also has some ability to communicate in less common languages and has extensive knowledge of programming languages.
 
-For instructions to select a language in your settings, see **[How to use Claude in your preferred language](https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language).**
+For instructions to select a language in your settings, see **[How to use Claude in your preferred language](../15-Claude-AI-Features/how-to-use-claude-in-your-preferred-language.md).**
 
 ### Are there any usage limits or limits on chat length?
 
@@ -1510,7 +1510,7 @@ The visual streams in alongside the text and the conversation keeps going. You c
 
 ### What this is, practically[](#what-this-is-practically)
 
-- **Appears as part of Claude's answer** — in the flow of the conversation, not a side panel. If you've used [Artifacts(opens in new tab)](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them), this is the lighter version.
+- **Appears as part of Claude's answer** — in the flow of the conversation, not a side panel. If you've used [Artifacts(opens in new tab)](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md), this is the lighter version.
 - **Interactive, often.** Sliders, draggable points, buttons, interactive elements, and even sound.
 - **Built from what you gave it** — can use context from the conversation, files you uploaded, or what Claude knows about you.
 - **Diagrams, charts, tools** — not image generation.

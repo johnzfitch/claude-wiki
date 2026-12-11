@@ -2,8 +2,8 @@
 title: "Claude Code on Microsoft Foundry - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/microsoft-foundry"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:00Z"
-last_modified: "Thu, 10 Dec 2026 05:26:54 GMT"
+fetched_at: "2026-12-11T06:23:05Z"
+last_modified: "Fri, 11 Dec 2026 05:01:00 GMT"
 tags: ["claude-code"]
 ---
 
@@ -131,7 +131,7 @@ Set `ANTHROPIC_FOUNDRY_RESOURCE` to the resource name alone, such as `my-resourc
 
 Pin specific model versions for every deployment. Without pinning, model aliases such as `sonnet` and `opus` resolve to Claude Code’s built-in default for Microsoft Foundry. That default can lag the newest release and may not yet be available in your account.When your resource has no deployment for the default, Claude Code switches to an older model or the request fails. A switch shows a message that starts with `Switched to <fallback> because <model> is not available`. When you create Azure deployments, select a specific model version rather than “auto-update to latest.”
 
-Set the model variables to match the deployment names you created in step 1. Without `ANTHROPIC_DEFAULT_OPUS_MODEL`, the `opus` alias on Microsoft Foundry resolves to Opus 5.5. Before v2.1.332 it resolves to Opus 4.6. Set the variable to the ID of the Opus model you deployed, such as Opus 4.8:
+Without `ANTHROPIC_DEFAULT_OPUS_MODEL`, the `opus` alias on Microsoft Foundry resolves to Opus 5.5. Before v2.1.332 it resolves to Opus 4.6. For each model you [deployed](#1-provision-microsoft-foundry-resource), set the matching variable, such as `ANTHROPIC_DEFAULT_OPUS_MODEL` for an Opus model, to the deployment name. This example uses deployments named after their model IDs:
 
 ```python
 export ANTHROPIC_DEFAULT_OPUS_MODEL='claude-opus-4-8'

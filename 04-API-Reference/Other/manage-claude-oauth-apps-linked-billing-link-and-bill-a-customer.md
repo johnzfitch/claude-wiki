@@ -2,7 +2,7 @@
 title: "Link and bill a customer - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-03T06:30:31Z"
+fetched_at: "2026-12-11T06:24:17Z"
 tags: ["api"]
 ---
 
@@ -46,7 +46,7 @@ This page shows how to build Linked billing into your product. A customer approv
 You need these:
 
 - **An app set up for Linked billing:** It needs client authentication, an operator service account, and a default workspace: see [Set up your app for Linked billing](manage-claude-oauth-apps-linked-billing-set-up-your-app.md).
-- **A test customer:** A second Claude organization of yours, because the organization that owns your app can’t link to it. It must pay Anthropic directly, through invoiced billing or [credit that can pay for these requests](manage-claude-oauth-apps-organization-billing-connections.md#which-credits-can-pay).
+- **A test customer:** A second Claude organization of yours, so that you can check which organization pays. The test customer must pay Anthropic directly, through invoiced billing or [credit that can pay for these requests](manage-claude-oauth-apps-organization-billing-connections.md#which-credits-can-pay).
 - **A test user:** A person with the Admin or Billing role in the test customer’s organization, who approves for it. Until your app is live, only people on its **Test users** list can link it. [Add this person’s Claude email address](manage-claude-oauth-apps-linked-billing-test-and-publish.md#add-test-users) to that list.
 
 ### Sample setup
@@ -82,6 +82,8 @@ Two cases change the profile that you create: [If you have a profile for each pe
 ### Create the user profile
 
 Create one user profile for each Claude organization that will link, as you mapped them in [Choose the user profile](#choose-the-user-profile). Skip this step for a profile that you already have. Send a name and your own ID for the customer (`reference_id`). Create the profile once, and store its ID with the customer’s record: each create request makes a new profile, even with the same `reference_id`.
+
+If Anthropic has [limited your organization to billing customers](manage-claude-oauth-apps-organization-billing-connections.md#limited-to-billing-customers), also send `"access_type": "passthrough"`, which the samples leave out. Without it, you can’t bill the profile. For a profile that you already have, [update its `access_type`](manage-claude-user-profiles-manage-profiles.md#update-a-profile) instead.
 
 cURL
 
@@ -297,7 +299,7 @@ If the exchange fails, what you do depends on how:
 
 ## Bill a request
 
-Send every request for this customer as your operator service account, and put the customer’s user profile ID in the `anthropic-user-profile-id` header. The SDK sends that header for you from its user profile parameter. The header makes the request count in that profile’s usage, whoever pays. Then, choose on each request whether the customer or you pays.
+Send every request for this customer as your operator service account, and put the customer’s user profile ID in the `anthropic-user-profile-id` header. The SDK sends that header for you from its user profile parameter. The header makes the request count in that profile’s usage, whoever pays. Then, choose on each request whether the customer or you pays. An organization that Anthropic has [limited to billing customers](manage-claude-oauth-apps-organization-billing-connections.md#limited-to-billing-customers) must bill the customer.
 
 ### Your customer pays
 
@@ -361,6 +363,8 @@ The Claude API either bills the customer or refuses the request. It never bills 
 ### You pay
 
 To pay for a request yourself, keep sending the customer’s user profile ID in the header. Then, either leave `billing_policy` out or set its `bill_to` to `"self"`.
+
+If Anthropic has [limited your organization to billing customers](manage-claude-oauth-apps-organization-billing-connections.md#limited-to-billing-customers), the Claude API refuses these requests with [`linked_billing_required`](manage-claude-oauth-apps-linked-billing-errors.md#linked-billing-required).
 
 Without `billing_policy`, the beta header is optional:
 
@@ -449,13 +453,13 @@ First, check in the Claude Console that the customer is linked:
 - Your User profiles page displays the customer’s profile as **Linked**. Only members with the Admin role see this status.
 - Your app’s **Overview** tab lists the customer under **Linked customers**, with the connection ID that you stored.
 
-Then, check the bill in the Console, because a billed request that succeeds returns a normal response that doesn’t say who paid. The test customer’s [Linked platforms](https://platform.claude.com/linked-platforms) page is open to members of that organization with the Admin or Billing role.
+Then, check the bill in the Console, because a billed request that succeeds returns a normal response that doesn’t say who paid. The test customer’s [Linked platforms](https://platform.claude.com/keys/linked-platforms) page is open to members of that organization with the Admin or Billing role.
 
 | Where | What it displays | How soon |
 |:---|:---|:---|
-| The test customer’s [Linked platforms](https://platform.claude.com/linked-platforms) page | Your app’s spend this month, against the cap | Within about a minute |
+| The test customer’s [Linked platforms](https://platform.claude.com/keys/linked-platforms) page | Your app’s spend this month, against the cap | Within about a minute |
 | The test customer’s Linked platforms page | Your app’s cost and usage this month | Every few hours |
-| Your [User profiles](https://platform.claude.com/user-profiles) page | **Requests** and **Tokens** count the request. **Your spend** doesn’t. | About once an hour, though a request can take a few hours to appear |
+| Your [User profiles](https://platform.claude.com/customers/user-profiles) page | **Requests** and **Tokens** count the request. **Your spend** doesn’t. | About once an hour, though a request can take a few hours to appear |
 
 When the test works, [publish your app](manage-claude-oauth-apps-linked-billing-test-and-publish.md#publish-the-app) so that your customers can link it.
 

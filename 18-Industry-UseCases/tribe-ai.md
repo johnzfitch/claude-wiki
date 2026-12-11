@@ -2,13 +2,13 @@
 title: "Tribe AI Q and A | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/tribe-ai"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:27:30Z"
+fetched_at: "2026-12-11T06:26:18Z"
 tags: ["case-studies"]
 ---
 
 # A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -71,6 +71,9 @@ One of the largest privately held companies in America has a deeply codified set
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### Re-engineering how a global enterprise builds itself
 
 
@@ -78,6 +81,3 @@ One of the largest privately held companies in America has a deeply codified set
 
 
 ### Supermetrics lets marketers manage ad campaigns from a conversation with Claude
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud

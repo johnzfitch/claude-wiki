@@ -2,7 +2,7 @@
 title: "List Workspace Members - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces/members/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:30:33Z"
+fetched_at: "2026-12-11T06:24:24Z"
 tags: ["api"]
 ---
 
@@ -28,8 +28,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/organizations/workspaces/{workspace_id}/members
-
-List Workspace Members
 
 ##### Path parameters
 
@@ -197,7 +195,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

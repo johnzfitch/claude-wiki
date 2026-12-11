@@ -2,7 +2,7 @@
 title: "CMEK, data retention, and ZDR - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-data-retention"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-03T06:28:51Z"
+fetched_at: "2026-12-11T06:24:27Z"
 tags: ["api"]
 ---
 

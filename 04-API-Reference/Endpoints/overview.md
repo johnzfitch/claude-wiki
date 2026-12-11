@@ -190,7 +190,7 @@ The API enforces rate limits and spend limits to prevent misuse and manage capac
 
 To check or raise your limits:
 
-- **View rate limits:** Go to [Rate limits in the Claude Console](../Other/platform-claude-com-spending-rate-limits.md).
+- **View rate limits:** Go to [Rate limits in the Claude Console](../Other/spending-rate-limits-6781ad72.md).
 - **View spend limits:** Go to [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits).
 - **Request higher limits:** See [Requesting higher limits](rate-limits.md#requesting-higher-limits).
 

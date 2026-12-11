@@ -2,8 +2,8 @@
 title: "Troubleshoot PR Steward - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/pr-steward-troubleshooting"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:04Z"
-last_modified: "Thu, 10 Dec 2026 06:23:35 GMT"
+fetched_at: "2026-12-11T06:23:08Z"
+last_modified: "Fri, 11 Dec 2026 05:00:56 GMT"
 tags: ["claude-code"]
 ---
 
@@ -54,7 +54,7 @@ Check whether your pull request is one that PR Steward skips:
 
 | Cause | What to do |
 |:---|:---|
-| The pull request is a draft | Mark it ready for review. For work on drafts, see [**Include my draft PRs**](pr-steward-pull-requests.md#choose-what-pr-steward-works-on) |
+| The pull request is a draft | Mark it ready for review. For work on drafts, see [**Include your draft PRs**](pr-steward-pull-requests.md#choose-what-pr-steward-works-on) |
 | The pull request comes from a fork, a bot opened it, or its author lacks write access to the repository | Fix failing checks and answer review comments yourself |
 | The description contains `<!-- claude-pr-steward-disable -->` | Remove the marker from the description, then comment `@claude steward` |
 | Another Claude session in your Claude organization is already watching the pull request, for example a cloud session with [auto-fix](claude-code-on-the-web.md#auto-fix-pull-requests) on | Turn off auto-fix in that session, then comment `@claude steward` again |

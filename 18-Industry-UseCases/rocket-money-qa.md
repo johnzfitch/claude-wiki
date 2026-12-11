@@ -2,7 +2,7 @@
 title: "Rocket Money Q&A | Claude Platform (API) | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/rocket-money-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:22Z"
+fetched_at: "2026-12-11T06:25:16Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -69,6 +69,9 @@ Read how Rocket Money built its personal finance agent with Claude.
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -76,6 +79,3 @@ Read how Rocket Money built its personal finance agent with Claude.
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

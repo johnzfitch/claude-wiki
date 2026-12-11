@@ -2,7 +2,7 @@
 title: "List Workspaces - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:30:31Z"
+fetched_at: "2026-12-11T06:23:42Z"
 tags: ["api"]
 ---
 
@@ -28,8 +28,6 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/organizations/workspaces
 
-List Workspaces
-
 ##### Query parameters
 
 after_id: optional string
@@ -44,7 +42,7 @@ before_id: optional string
 
 ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.
 
-ids: optional array of string
+"ids\[\]": optional array of string
 
 
 
@@ -85,6 +83,16 @@ default20
 minimum1
 
 maximum1000
+
+
+
+"user_profile_ids\[\]": optional array of string
+
+
+
+Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `before_id` isn't accepted with this filter; page forward with `after_id`.
+
+maxItems10
 
 ##### Headers
 
@@ -310,7 +318,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

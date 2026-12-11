@@ -2,13 +2,11 @@
 title: "What are projects? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9517075-what-are-projects"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-10T06:26:52Z"
+fetched_at: "2026-12-11T06:24:20Z"
 tags: ["claude-ai", "enterprise", "rag"]
 ---
 
 # What are projects?
-
-Updated today
 
 
 **Note:** A new version of projects is now available in beta, rolling out in stages. We've started moving existing projects for some Pro, Max, and Ultra users to the new version. See **[The new version of projects (beta)](#h_e9fb2a161e)** below.
@@ -25,7 +23,7 @@ We're rolling out a new version of projects in stages. In the new version, a pro
 
 The new version of projects is rolling out in beta on Pro, Max, and Ultra plans in chat, Cowork, and Claude Code. If you don't have access yet, you can **[join the waitlist](https://claude.com/form/projects)**.
 
-The new version is also in beta on Team and Enterprise plans, where owners control whether it's on. If you have it, you'll see a **Project coordinator** switch if you click "New project" in chat or Cowork. Learn more about **[turning on the new version of projects for your organization](https://support.claude.com/en/articles/18672918)**.
+The new version is also in beta on Team and Enterprise plans, where owners control whether it's on. If you have it, you'll see a **Project coordinator** switch if you click "New project" in chat or Cowork. Learn more about **[turning on the new version of projects for your organization](../13-Enterprise-Admin/turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization-claude-help.md)**.
 
 ### Your existing projects
 
@@ -94,6 +92,6 @@ For users on Team and Enterprise plans, classic projects can be shared with othe
 
 Multiple members can contribute documents, create chats, and work together within the same project environment, making projects ideal for team collaboration.
 
-For more information on getting started with projects, see **[How can I create and manage projects?](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)**
+For more information on getting started with projects, see **[How can I create and manage projects?](../22-Safety-Policy/how-can-i-create-and-manage-projects.md)**
 
 For more information on private projects and visibility settings on Team and Enterprise plans, see **[Project visibility and sharing](project-visibility-and-sharing.md)**.

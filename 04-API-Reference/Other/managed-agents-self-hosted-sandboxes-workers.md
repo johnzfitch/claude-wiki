@@ -2,7 +2,7 @@
 title: "Deploy self-hosted workers - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-03T06:30:34Z"
+fetched_at: "2026-12-11T06:23:34Z"
 tags: ["api", "hooks"]
 ---
 
@@ -143,7 +143,7 @@ asyncio.run(main())
 
     ### Subscribe to session webhooks
 
-    In the [Claude Console](https://platform.claude.com/settings/workspaces/default/webhooks), define a webhook endpoint that listens for `session.status_run_started` events. See [Subscribe to webhooks](managed-agents-webhooks.md) for details.
+    In the [Claude Console](https://platform.claude.com/settings/webhooks?workspace=default), define a webhook endpoint that listens for `session.status_run_started` events. See [Subscribe to webhooks](managed-agents-webhooks.md) for details.
 
 2.  2
 

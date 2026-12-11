@@ -2,8 +2,8 @@
 title: "Test iOS apps in the simulator - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop-ios-simulator"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-06T06:30:19Z"
-last_modified: "Sun, 06 Dec 2026 00:53:38 GMT"
+fetched_at: "2026-12-11T06:23:37Z"
+last_modified: "Fri, 11 Dec 2026 05:37:38 GMT"
 tags: ["claude-code", "desktop"]
 ---
 
@@ -20,6 +20,7 @@ Back to top
 - [How sessions manage devices](#how-sessions-manage-devices)
 - [Grant Claude access to a device](#grant-claude-access-to-a-device)
   - [Allow a device the first time](#allow-a-device-the-first-time)
+  - [Use a device without giving Claude access](#use-a-device-without-giving-claude-access)
   - [Actions that follow your permission mode](#actions-that-follow-your-permission-mode)
   - [Turn off simulator access](#turn-off-simulator-access)
 - [Test your app on an iPhone Duo](#test-your-app-on-an-iphone-duo)
@@ -137,11 +138,14 @@ Claude asks for your consent before it controls a device, while building or laun
 
 ### [](#allow-a-device-the-first-time)Allow a device the first time
 
-The first time Claude uses a simulator, the desktop app asks you to allow it. The consent covers controlling that device and taking screenshots of it, and you give it once per device rather than once per session. Claude’s screenshots of the device are sent to Anthropic and kept under your normal conversation retention settings, so don’t sign in to real accounts on a device Claude uses. After you allow a device, Claude’s actions on it, such as tapping, typing, and taking screenshots, run without prompts, but you approve launching the app as your [permission mode](#actions-that-follow-your-permission-mode) requires. If you decline Claude’s request, the device doesn’t attach and Desktop doesn’t boot it. To use the device yourself:
+The first time Claude uses a simulator, the desktop app asks you to allow it. The consent covers controlling that device and taking screenshots of it. Claude’s screenshots of the device are sent to Anthropic and kept under your normal conversation retention settings, so don’t sign in to real accounts on a device Claude uses. After you allow a device, Claude’s actions on it, such as tapping, typing, and taking screenshots, run without prompts, but you approve launching the app as your [permission mode](#actions-that-follow-your-permission-mode) requires.
 
-1.  Click **Attach simulator** in the pane.
-2.  Click **Continue** on the permission screen.
-3.  Click **Cancel** in the dialog that follows.
+### [](#use-a-device-without-giving-claude-access)Use a device without giving Claude access
+
+To use a device yourself without giving Claude access, click **Attach simulator** in the simulator pane. On the permission screen that opens, your next step depends on which button you see:
+
+- If you see the **Always allow** button, click **Cancel** beside it.
+- If you see the **Continue** button, click it, then click **Cancel** in the dialog that follows.
 
 The device attaches and works for your own taps, and Claude’s access stays off. After that, to give Claude access, click **Let Claude use it** in the pane.
 

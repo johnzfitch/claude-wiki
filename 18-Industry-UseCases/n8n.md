@@ -2,7 +2,7 @@
 title: "n8n Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/n8n"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:44Z"
+fetched_at: "2026-12-11T06:26:09Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -95,6 +95,9 @@ n8n is continuing to expand the AI Workflow Builder’s capabilities and deepen 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -102,6 +105,3 @@ n8n is continuing to expand the AI Workflow Builder’s capabilities and deepen 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

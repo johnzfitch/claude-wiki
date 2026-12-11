@@ -2,8 +2,8 @@
 title: "Launch sessions from links - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/deep-links"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:33Z"
-last_modified: "Thu, 10 Dec 2026 05:21:58 GMT"
+fetched_at: "2026-12-11T06:24:01Z"
+last_modified: "Fri, 11 Dec 2026 05:00:59 GMT"
 tags: ["claude-code", "desktop", "mobile"]
 ---
 
@@ -40,11 +40,10 @@ Open a Claude Code terminal session from a URL. Embed `claude-cli://` links in r
 
 Copy pageCopy page
 
-A deep link is a `claude-cli://` URL that opens Claude Code in a new terminal window. The URL can carry a working directory and a prompt to pre-fill. The prompt is populated but not sent until you press Enter. To make links open on a machine, first send a prompt in an interactive Claude Code session there, so that Claude Code [registers its `claude-cli://` handler](#registration-and-supported-platforms). Because a deep link is a URL, you can put one anywhere a link can go:
+A deep link is a `claude-cli://` URL that opens Claude Code in a new terminal window. The URL can carry a working directory and a prompt to pre-fill. The prompt is populated but not sent until you press Enter. To make links open on a machine, first send a prompt in an interactive Claude Code session there, so that Claude Code [registers its `claude-cli://` handler](#registration-and-supported-platforms). You can put a deep link anywhere that allows custom URL schemes, for example:
 
 - An incident runbook step that opens the affected service’s repo with a diagnostic prompt
 - A monitoring alert or dashboard that links to an investigation prompt for a specific metric
-- A README or wiki page that opens the project with an onboarding prompt
 - A CI failure notification that pre-fills the failing job’s name
 
 This page covers how to [build a link](#build-a-link), [embed one in a runbook or trigger it from the shell](#examples), and [manage or disable handler registration](#registration-and-supported-platforms) on each platform.

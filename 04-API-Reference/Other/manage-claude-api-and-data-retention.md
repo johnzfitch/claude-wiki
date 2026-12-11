@@ -189,7 +189,7 @@ Organizations with a Legacy ZDR arrangement can make these models available in a
 
     ### Open the workspace’s data retention settings
 
-    In the Claude Console, go to the [Data retention](platform-claude-com-spending-rate-limits.md) page (`platform.claude.com/data-controls/retention`) and select the workspace from the dropdown menu at the top of the page.
+    In the Claude Console, go to the [Data retention](spending-rate-limits-6781ad72.md) page (`platform.claude.com/data-controls/retention`) and select the workspace from the dropdown menu at the top of the page.
 
 2.  2
 

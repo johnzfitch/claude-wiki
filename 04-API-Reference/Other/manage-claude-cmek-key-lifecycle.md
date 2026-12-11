@@ -2,7 +2,7 @@
 title: "What happens when you rotate, disable, or delete your encryption key - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-key-lifecycle"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-03T06:30:29Z"
+fetched_at: "2026-12-11T06:23:30Z"
 tags: ["api"]
 ---
 

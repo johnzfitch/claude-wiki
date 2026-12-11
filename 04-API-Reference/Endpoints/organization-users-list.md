@@ -2,7 +2,7 @@
 title: "List Users - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/users/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:30:21Z"
+fetched_at: "2026-12-11T06:24:09Z"
 tags: ["api"]
 ---
 
@@ -72,7 +72,7 @@ maximum1000
 
 
 
-roles: optional array of string
+"roles\[\]": optional array of string
 
 
 
@@ -230,7 +230,7 @@ Response 200
     {
       "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
       "added_at": "2024-10-30T23:58:27.427722Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "name": "Jane Doe",
       "role": "admin",
       "type": "user"
@@ -242,7 +242,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -258,4 +258,4 @@ Response 200
     {
       "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
       "added_at": "2024-10-30T23:58:27.427722Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",

@@ -2,7 +2,7 @@
 title: "List Service Account Workspace Members - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces/service_accounts/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:30:24Z"
+fetched_at: "2026-12-11T06:24:12Z"
 tags: ["api"]
 ---
 
@@ -189,7 +189,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

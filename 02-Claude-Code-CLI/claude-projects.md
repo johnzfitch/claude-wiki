@@ -2,8 +2,8 @@
 title: "Let Claude coordinate ongoing work with Projects - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-projects"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:02Z"
-last_modified: "Thu, 10 Dec 2026 05:28:26 GMT"
+fetched_at: "2026-12-11T06:23:14Z"
+last_modified: "Fri, 11 Dec 2026 05:00:51 GMT"
 tags: ["claude-code"]
 ---
 
@@ -170,7 +170,7 @@ Fill in the New project dialog
 Scope the project to one stream of work you’ll keep adding to, such as everything it takes to keep one API under its latency target. [When to use a project](#when-to-use-a-project) has more examples. Then fill in the dialog’s fields:
 
 - **Name**: how the project appears in the **Projects** list.
-- **What do you want to work on?** (optional): one line that becomes the project’s goal, such as “Hold p95 API latency under 200 ms”. Claude in the conversation works toward it. Without a goal, Claude works from the tasks you send, and you can add a goal later in **Project settings \> General**.
+- **What do you want to work on?** (optional): one line that becomes the project’s goal, such as “Hold p95 API latency under 200 ms”. Claude in the conversation works toward it. You can add a goal later in **Project settings \> Memory**.
 - **Context** (optional): the GitHub repositories this project works on, plus any files, folders, or Google Drive folders threads should read. Click **+** for each. Add the repositories most tasks need rather than every one the work might touch; [Decide which repositories to add](#decide-which-repositories-to-add) covers the choice, and you can add more later in **Project settings \> Environment**.
 - **Project coordinator**: if you see this toggle, leave it on. If you turn it off, you create a [classic project](#classic-projects).
 
@@ -374,14 +374,14 @@ Project memory, project instructions, and the project’s repositories, files, a
 | Context | What it carries | How you set it |
 |:---|:---|:---|
 | Project memory | Notes Claude keeps about the project, such as requirements, decisions, and pitfalls, stored as files. Every cloud thread reads the index file `MEMORY.md` when it starts and opens the other files when it needs them | Ask Claude in the project conversation or any cloud thread to remember a requirement, a decision, or a pitfall, or to forget one. Read the files, or delete any except `MEMORY.md`, in **Project settings \> Memory** |
-| Project instructions | Text sent to each new thread and to Claude in the project conversation, up to 16,000 characters. [Write project instructions](#write-project-instructions) covers what to put in it | **Project settings \> Memory \> Project instructions**, or ask Claude to change the instructions |
-| Repositories, files, and environment | The repositories every cloud thread clones, the folders and files it can read under `/mnt/project-files`, and the cloud environment it runs in | Repositories and environment in **Project settings \> Environment**, or ask Claude in the conversation to add a repository to the project. [Files and folders](#add-files-and-folders) from **Add context** in the project’s [**Context** tab](#see-what-needs-you-in-overview) |
+| Project instructions | Text sent to each new thread and to Claude in the project conversation, up to 16,000 characters. [Write project instructions](#write-project-instructions) covers what to put in it | **Project settings \> General \> Project instructions**, or ask Claude to change the instructions |
+| Repositories, files, and environment | The repositories every cloud thread clones, the folders and files it can read under `/mnt/project-files`, and the cloud environment it runs in | Repositories and environment in **Project settings \> Environment**, or ask Claude in the conversation to add a repository to the project. [Files and folders](#add-files-and-folders) in the project’s [**Context** tab](#see-what-needs-you-in-overview) |
 
 **Project settings \> Memory** lists these files under **Auto memory**, because Claude writes them itself as it works in the project. They’re separate from the [auto memory](memory.md) Claude Code keeps on your machine, even though both use a `MEMORY.md` index. Project memory is also separate from the `CLAUDE.md` files in the project’s repositories. Each cloud thread still reads those `CLAUDE.md` files from its clone when it starts, so put instructions about a repository in its `CLAUDE.md` and notes about the project in project memory. If memory is off in your [claude.ai settings](https://claude.ai/settings/capabilities?highlight=memory), Claude can’t read or save project memory. Turn it on there, then [restart Claude](#claude-hasnt-responded) and start a new thread.
 
 ### [](#write-project-instructions)Write project instructions
 
-Project instructions are the brief every new thread starts from. Click the gear in the project header to open **Project settings**, then go to **Memory \> Project instructions**. A useful brief covers:
+Project instructions are the brief every new thread starts from. Click the gear in the project header to open **Project settings**, then go to **General \> Project instructions**. A useful brief covers:
 
 - What the project is for
 - Where the work happens: which repositories, which branch to start from, how to name pull requests
@@ -413,7 +413,7 @@ A project doesn’t need a repository at all. Its cloud threads can still resear
 
 ### [](#add-files-and-folders)Add files and folders
 
-Add the files and folders you want threads to read in the **New project** dialog’s **Context** field, or afterward with **Add context** in the project’s [**Context** tab](#see-what-needs-you-in-overview). These limits apply to what you add:
+To give threads files and folders to read, add them in the **New project** dialog’s **Context** field, or afterward in the project’s [**Context** tab](#see-what-needs-you-in-overview). These limits apply to what you add:
 
 - **Files you upload at claude.ai/code or in the desktop app**: up to 1,000 files and 2 GB at a time, with a single file up to 480 MB.
 - **Folders you upload**: hidden files and `node_modules` aren’t added. A project holds up to 10 folders and Google Drive folders combined, and single files don’t count toward that limit.
@@ -461,10 +461,11 @@ You change project settings at claude.ai/code or in the desktop app, not in `set
 
 | Setting | Section | What it controls |
 |:---|:---|:---|
-| Name, icon, and goal | General | The project’s name and icon in the sidebar, and its one-line goal |
+| Name and icon | General | The project’s name and icon in the sidebar |
+| Initial goal | Memory | The project’s one-line goal |
 | Coordinator | General | The model for Claude in the project conversation |
 | Threads | General | The model and [effort level](model-config.md#adjust-effort-level) for new threads |
-| Project instructions | Memory | [Standing rules](#give-a-project-standing-context) every new thread receives |
+| Project instructions | General | [Standing rules](#give-a-project-standing-context) every new thread receives |
 | Repositories in every thread | Environment | The repositories new cloud threads clone |
 | Cloud environment | Environment | The [cloud environment](#choose-an-environment-for-threads) new cloud threads run in |
 | Usage | Usage | [Token use](#usage-and-cost) by thread |
@@ -505,7 +506,7 @@ Turn on Project coordinator
 
 Go to [**Organization settings \> Projects**](https://claude.ai/admin-settings/projects) and turn on the **Project coordinator** setting. [Project coordinator](#how-a-project-is-organized) is the role Claude takes in a project.
 
-To confirm Projects are on, go to [claude.ai/code/projects/browse](https://claude.ai/code/projects/browse) and check that it has a **New project** button. For billing and data exports, see the Help Center article [Turn on the new version of projects for your Team or Enterprise organization](../13-Enterprise-Admin/turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization.md).
+To confirm Projects are on, go to [claude.ai/code/projects/browse](https://claude.ai/code/projects/browse) and check that it has a **New project** button. For billing and data exports, see the Help Center article [Turn on the new version of projects for your Team or Enterprise organization](https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization).
 
 ### [](#organization-and-seat-requirements)Organization and seat requirements
 

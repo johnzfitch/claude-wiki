@@ -2,7 +2,7 @@
 title: "Get started with Claude Whiteboards | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-10T06:25:54Z"
+fetched_at: "2026-12-11T06:24:10Z"
 tags: ["claude-ai"]
 ---
 
@@ -21,7 +21,7 @@ A whiteboard is an artifact that you, your team, and Claude work on together. Cl
 
 A board is useful before you know what the final version should be: planning a launch, laying out the options for a decision, or running a retro. When the structure is settled, Claude can turn the board into a doc or deck.
 
-Every whiteboard you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](https://support.claude.com/en/articles/17153992)**.
+Every whiteboard you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](what-are-artifacts-and-how-do-i-use-them.md)**.
 
 ## Start a whiteboard
 
@@ -61,7 +61,7 @@ Dictation follows your browser’s language and works in Amharic, Chinese (Simpl
 
 Everyone on a board works on it live and can rearrange what’s there. To see what a teammate is looking at, follow them around the board.
 
-To bring people onto a board, open it and click "Share." People outside your organization can join if you invite them by email. On Team and Enterprise plans, **Email invitations outside your organization** needs to be on in **Organization settings \> Artifacts**. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
+To bring people onto a board, open it and click "Share." People outside your organization can join if you invite them by email. On Team and Enterprise plans, **Email invitations outside your organization** needs to be on in **Organization settings \> Artifacts**. Learn more about **[sharing artifacts](share-artifacts-claude-help-center.md)**.
 
 ## Turn your board into something else
 

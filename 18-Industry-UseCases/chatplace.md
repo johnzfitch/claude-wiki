@@ -2,7 +2,7 @@
 title: "ChatPlace Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/chatplace"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:27:06Z"
+fetched_at: "2026-12-11T06:25:35Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -93,6 +93,9 @@ Next is video. The natural extension of the script-to-publication pipeline is ge
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -100,6 +103,3 @@ Next is video. The natural extension of the script-to-publication pipeline is ge
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

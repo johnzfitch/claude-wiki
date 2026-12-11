@@ -2,8 +2,8 @@
 title: "Connect Claude Code to an LLM gateway - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/llm-gateway-connect"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-10T06:25:15Z"
-last_modified: "Thu, 10 Dec 2026 05:22:03 GMT"
+fetched_at: "2026-12-11T06:23:44Z"
+last_modified: "Fri, 11 Dec 2026 06:20:39 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -112,7 +112,7 @@ If you weren’t told which kind, use `ANTHROPIC_AUTH_TOKEN`; the [verification 
 
 ### [](#set-the-base-url-and-credential)Set the base URL and credential
 
-Set the gateway’s base URL and the credential variable you picked above as environment variables. The examples use `ANTHROPIC_AUTH_TOKEN`; swap it for `ANTHROPIC_API_KEY` if that’s [the variable you picked](#set-the-credential-variable). You can set them [in your shell](#set-as-shell-environment-variables), which lasts for one terminal session, or [in a Claude Code settings file](#set-in-a-settings-file), which persists everywhere Claude Code runs. For your first connection, start with shell exports and run the [verification request](#verify-the-connection) before moving the values to a settings file.
+Set the gateway’s base URL and the credential variable you picked above as environment variables. The examples use `ANTHROPIC_AUTH_TOKEN`; swap it for `ANTHROPIC_API_KEY` if that’s [the variable you picked](#set-the-credential-variable). You can set them [in your shell](#set-as-shell-environment-variables), which lasts for one terminal session, or [in a Claude Code settings file](#set-in-a-settings-file), which persists across sessions. For your first connection, start with shell exports and run the [verification request](#verify-the-connection) before moving the values to a settings file.
 
 #### [](#set-as-shell-environment-variables)Set as shell environment variables
 
@@ -136,7 +136,7 @@ Shell exports apply only to that terminal session and programs started from it. 
 
 #### [](#set-in-a-settings-file)Set in a settings file
 
-To make the configuration apply everywhere Claude Code runs, including [background agents](../09-Agents-Patterns/agent-view.md#how-background-sessions-are-hosted), set the variables in the `env` block of a [settings file](../02-Claude-Code-CLI/settings.md) instead of relying on your shell. Settings files have different scopes:
+To keep the configuration across sessions and apply it to [background agents](../09-Agents-Patterns/agent-view.md#how-background-sessions-are-hosted), set the variables in the `env` block of a [settings file](../02-Claude-Code-CLI/settings.md). Settings files have different scopes:
 
 - `~/.claude/settings.json` applies to all your projects. On Windows the path is `%USERPROFILE%\.claude\settings.json`
 - `.claude/settings.local.json` applies to one project. Claude Code adds it to your global gitignore when it saves a setting there; if you create it by hand or have Claude write it, add it to your gitignore yourself first so you don’t accidentally commit your credential

@@ -2,8 +2,7 @@
 title: "MVB Bank Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/mvb-bank"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:27:19Z"
-last_modified: "Thu, 10 Dec 2026 06:19:24 GMT"
+fetched_at: "2026-12-11T06:25:48Z"
 tags: ["case-studies", "git"]
 ---
 

@@ -2,7 +2,7 @@
 title: "What CMEK covers on Claude Platform - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-platform"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-03T06:30:29Z"
+fetched_at: "2026-12-11T06:23:29Z"
 tags: ["api"]
 ---
 

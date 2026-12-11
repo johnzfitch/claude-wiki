@@ -2,8 +2,8 @@
 title: "Troubleshooting - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/troubleshooting"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:44Z"
-last_modified: "Thu, 10 Dec 2026 05:23:46 GMT"
+fetched_at: "2026-12-11T06:24:07Z"
+last_modified: "Fri, 11 Dec 2026 05:17:57 GMT"
 tags: ["claude-code"]
 ---
 
@@ -140,7 +140,7 @@ When Claude Code runs on a remote machine over SSH, it can’t run a clipboard t
 
 ### [](#search-and-discovery-issues)Search and discovery issues
 
-If the Search tool, `@file` mentions, custom agents, or custom skills aren’t finding files, the bundled `ripgrep` binary may not run on your system. Install your platform’s `ripgrep` package and tell Claude Code to use it instead:
+If the Search tool or `@file` mentions aren’t finding files, the bundled `ripgrep` binary may not run on your system. Install your platform’s `ripgrep` package and tell Claude Code to use it instead:
 
 - macOS
 
@@ -207,7 +207,7 @@ If you’re experiencing issues not covered here:
 3.  Check the [GitHub repository](https://github.com/anthropics/claude-code) for known issues
 4.  Ask Claude directly about its capabilities and features. Claude has built-in access to its documentation.
 
-For account, billing, or subscription problems, contact Anthropic support instead: sign in at [claude.ai](https://claude.ai) (Console users: [platform.claude.com](../04-API-Reference/Other/platform-claude-com-playground.md)), click your initials in the lower left, and select **Get help**. See [How to get support](../15-Claude-AI-Features/how-to-get-support.md) for the full flow, including who can reach a human agent on each plan.
+For account, billing, or subscription problems, contact Anthropic support instead: sign in at [claude.ai](https://claude.ai) (Console users: [platform.claude.com](../04-API-Reference/Other/platform-claude-com-playground.md)), click your initials in the lower left, and select **Get help**. See [How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support) for the full flow, including who can reach a human agent on each plan.
 
 
 Troubleshoot installation and login

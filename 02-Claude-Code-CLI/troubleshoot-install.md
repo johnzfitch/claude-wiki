@@ -2,8 +2,8 @@
 title: "Troubleshoot installation and login - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/troubleshoot-install"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:08Z"
-last_modified: "Thu, 10 Dec 2026 05:23:25 GMT"
+fetched_at: "2026-12-11T06:23:13Z"
+last_modified: "Fri, 11 Dec 2026 05:00:54 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -1101,23 +1101,7 @@ If the sign-in page shows `Authorization failed` with the message `Claude Code a
 
 ### [](#this-organization-has-been-disabled-with-an-active-subscription)This organization has been disabled with an active subscription
 
-If you see `API Error: 400 ... "This organization has been disabled"` despite having an active Claude subscription, an `ANTHROPIC_API_KEY` environment variable is overriding your subscription. This commonly happens when an old API key from a previous employer or project is still set in your shell profile. When `ANTHROPIC_API_KEY` is present and you have approved it, Claude Code uses that key instead of your subscription’s OAuth credentials. In non-interactive mode with the `-p` flag, the key is always used when present. See [authentication precedence](authentication.md#authentication-precedence) for the full resolution order. To use your subscription instead, unset the environment variable and remove it from your shell profile:
-
-- macOS/Linux
-
-- Windows PowerShell
-
-```python
-unset ANTHROPIC_API_KEY
-claude
-```
-
-```python
-Remove-Item Env:ANTHROPIC_API_KEY
-claude
-```
-
-Check `~/.zshrc`, `~/.bashrc`, or `~/.profile` for `export ANTHROPIC_API_KEY=...` lines and remove them to make the change permanent. On Windows, check your PowerShell profile at `$PROFILE` and your User environment variables for `ANTHROPIC_API_KEY`. Run `/status` inside Claude Code to confirm which authentication method is active.
+The API rejected the request because the credential Claude Code sent belongs to a disabled organization. That credential can be an API key that overrides your subscription login. To find and replace it, see [This organization has been disabled](errors.md#this-organization-has-been-disabled) in the error reference.
 
 ### [](#oauth-login-fails-in-wsl2-ssh-or-containers)OAuth login fails in WSL2, SSH, or containers
 
@@ -1242,7 +1226,7 @@ If none of the above resolves your issue:
 1.  Check the [GitHub repository](https://github.com/anthropics/claude-code/issues) for known issues, or open a new one with your operating system, the install command you ran, and the full error output
 2.  If `claude --version` works but something else is wrong, run `claude doctor` for an automated diagnostic report
 3.  If you can start a session, use `/feedback` inside Claude Code to report the problem
-4.  If the problem is with your account rather than the install, such as a login loop, a subscription that isn’t recognized, or a disabled organization, contact Anthropic support: sign in at [claude.ai](https://claude.ai) (Console users: [platform.claude.com](../04-API-Reference/Other/platform-claude-com-playground.md)), click your initials in the lower left, and select **Get help**. See [How to get support](../15-Claude-AI-Features/how-to-get-support.md) for the full flow.
+4.  If the problem is with your account rather than the install, such as a login loop, a subscription that isn’t recognized, or a disabled organization, contact Anthropic support: sign in at [claude.ai](https://claude.ai) (Console users: [platform.claude.com](../04-API-Reference/Other/platform-claude-com-playground.md)), click your initials in the lower left, and select **Get help**. See [How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support) for the full flow.
 
 
 Monorepos and large repos

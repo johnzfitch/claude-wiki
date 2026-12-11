@@ -2,7 +2,7 @@
 title: "Four interconnected"
 source_url: "https://www-cdn.anthropic.com/334975cdec18f744b4fa511dc8518bd8d119d29d.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-05T06:20:20Z"
+fetched_at: "2026-12-11T06:24:27Z"
 tags: ["news-research"]
 ---
 

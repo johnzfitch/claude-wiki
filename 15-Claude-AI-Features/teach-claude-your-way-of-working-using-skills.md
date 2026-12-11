@@ -2,7 +2,7 @@
 title: "Teach Claude your way of working using skills · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12580051-teach-claude-your-way-of-working-using-skills"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-10T06:25:57Z"
+fetched_at: "2026-12-11T06:23:48Z"
 tags: ["claude-ai", "skills"]
 ---
 
@@ -93,7 +93,7 @@ Even occasional work might require gathering multiple files or tools, explaining
 
 ## Ready to create a skill?[](#ready-to-create-a-skill)
 
-Skills are available on Free, Pro, Max, Ultra, Team, and Enterprise plans. They also need **Create and edit files** (also called **Code execution and file creation**) turned on, since Skills run in Claude’s secure sandboxed computing environment. On Free, Pro, Max, and Ultra plans, check that this setting is enabled in [Settings(opens in new tab)](https://claude.ai/settings/capabilities). On Team and Enterprise plans, an organization Owner controls both this setting and Skills. To find the two switches, an Owner can open Organization settings, search for “Skills” and click the first result.
+Skills are available on Free, Pro, Max, Ultra, Team, and Enterprise plans. They also need **Create and edit files** (also called **Code execution and file creation**) turned on, since Skills run in Claude’s secure sandboxed computing environment. On Free, Pro, Max, and Ultra plans, check that this setting is enabled in [Settings(opens in new tab)](https://claude.ai/settings/capabilities). On Team and Enterprise plans, two organization settings need to be on: **Plugins and skills** and **Code execution and file creation** (the label may start with **Cloud**). An Owner of your organization can turn on both from the [Policy(opens in new tab)](https://claude.ai/admin-settings/skills?tab=policy) page for skills and plugins in Organization settings. On Enterprise, a member with a custom role also needs code execution and file creation in that role.
 
 To get started, [add a pre-built skill(opens in new tab)](https://claude.ai/customize/skills). From there, when you describe a task to Claude that references a skill’s name or description, Claude recognizes it and loads the skill automatically.
 
@@ -130,7 +130,7 @@ The habit worth keeping goes beyond skills themselves: whenever you hand Claude 
 
 ### Getting started[](#getting-started)
 
-- [Help Center: Using Skills(opens in new tab)](../02-Claude-Code-CLI/use-skills-in-claude.md) - Setup and troubleshooting
+- [Help Center: Using Skills(opens in new tab)](https://support.claude.com/en/articles/12512180-use-skills-in-claude) - Setup and troubleshooting
 - [How to create a skill with Claude(opens in new tab)](how-to-create-a-skill-with-claude-through-conversation.md) - Build your first Skill with Claude's guidance
 
 ### Going deeper[](#going-deeper)

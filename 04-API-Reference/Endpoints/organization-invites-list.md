@@ -2,7 +2,7 @@
 title: "List Invites - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/invites/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:28:49Z"
+fetched_at: "2026-12-11T06:23:25Z"
 tags: ["api"]
 ---
 
@@ -72,7 +72,7 @@ maximum1000
 
 
 
-roles: optional array of string
+"roles\[\]": optional array of string
 
 
 
@@ -82,7 +82,7 @@ Accepted values depend on the organization type: Console and API organizations a
 
 
 
-statuses: optional array of "accepted" or "expired" or "pending"
+"statuses\[\]": optional array of "accepted" or "expired" or "pending"
 
 
 
@@ -298,7 +298,7 @@ Response 200
     {
       "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
       "accepted_at": "2019-12-27T18:11:19.117Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "expires_at": "2024-11-20T23:58:27.427722Z",
       "invited_at": "2024-10-30T23:58:27.427722Z",
       "rbac_group_ids": [
@@ -315,7 +315,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -331,6 +331,6 @@ Response 200
     {
       "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
       "accepted_at": "2019-12-27T18:11:19.117Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "expires_at": "2024-11-20T23:58:27.427722Z",
       "invited_at": "2024-10-30T23:58:27.427722Z",

@@ -2,8 +2,8 @@
 title: "Troubleshoot plugins - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/troubleshooting"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-10T06:25:21Z"
-last_modified: "Thu, 10 Dec 2026 05:21:59 GMT"
+fetched_at: "2026-12-11T06:23:49Z"
+last_modified: "Fri, 11 Dec 2026 05:08:00 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -447,7 +447,7 @@ Plugin archive integrity check failed for https://artifacts.example.com/claude-p
 
 The fix differs for the publisher and the installer:
 
-- **You publish the plugin**: recompute the digest of the exact file the URL serves and update the `sha256` in the marketplace entry. Use `shasum -a 256 my-plugin.zip`, or `Get-FileHash -Algorithm SHA256 my-plugin.zip` in PowerShell
+- **You publish the plugin**: confirm the URL serves the file you intended, then recompute its digest and update the `sha256` value in the marketplace entry. Use `shasum -a 256 my-plugin.zip`, or `Get-FileHash -Algorithm SHA256 my-plugin.zip` in PowerShell
 - **You install the plugin**: run `/plugin marketplace update <name>` in a session to refresh the catalog in case the entry was corrected, then retry the install. If the digests still disagree after the refresh, ask the marketplace owner which file they pinned before installing
 
 ### [](#an-npm-plugin-source-must-name-a-registry-package)`An npm plugin source must name a registry package`
@@ -1058,7 +1058,7 @@ The **Errors** tab shows this line, or `Marketplace "<name>" is blocked by enter
 
 ### [](#plugin-is-blocked-by-your-organizations-policy-and-cannot-be-installed)`Plugin "<name>" is blocked by your organization's policy and cannot be installed`
 
-An install was refused with this line, an enable with the same line ending `cannot be enabled`, or an install or update with one naming the reason: `Plugin "<name>" is from marketplace "<marketplace>", which is blocked by your organization's policy`, or `Plugin "<name>" depends on "<dep>", which is blocked by your organization's policy`. Managed settings block this plugin, its marketplace, or a dependency it needs. Ask your administrator which entry applies. A blocked dependency means the plugin can’t install until the dependency’s marketplace is allowed. When you install from `/plugin`, ask your administrator about other forms of the message too, such as:
+An install was refused with this line, an enable with the same line ending `cannot be enabled`, or an install or update with one naming the reason: `Plugin "<name>" is from marketplace "<marketplace>", which is blocked by your organization's policy`, or `Plugin "<name>" depends on "<dep>", which is blocked by your organization's policy`. Managed settings block this plugin, its marketplace, or a dependency it needs. Ask your administrator which entry applies. When you install from `/plugin`, ask your administrator about other forms of the message too, such as:
 
 - `Plugin "<name>" is blocked by your organization's policy and can't be installed`
 - `Can't install "<name>": dependency "<dep>" is blocked by your organization's policy`

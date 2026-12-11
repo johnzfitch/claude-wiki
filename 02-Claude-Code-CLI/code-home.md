@@ -2,8 +2,8 @@
 title: "Overview - Claude Code Docs"
 source_url: "https://code.claude.com/docs"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:25Z"
-last_modified: "Thu, 10 Dec 2026 05:22:07 GMT"
+fetched_at: "2026-12-11T06:23:54Z"
+last_modified: "Fri, 11 Dec 2026 05:00:53 GMT"
 tags: ["claude-code"]
 ---
 
@@ -185,7 +185,6 @@ Work from anywhere
 Sessions aren’t tied to a single surface. Move work between them as your context changes:
 
 - Step away from your desk and keep working from your phone or any browser with [Remote Control](remote-control.md)
-- Message [Dispatch](../16-Mobile-Desktop/desktop.md#sessions-from-dispatch) a task from your phone and open the Desktop session it creates
 - Start a long-running task on the [web](claude-code-on-the-web.md) or the [Claude mobile app](../16-Mobile-Desktop/mobile.md), then pull it into your terminal with `claude --teleport`. Teleport requires a claude.ai subscription.
 - Run `/desktop` to continue your current terminal session in the [Desktop app](../16-Mobile-Desktop/desktop.md), where you can review diffs visually. The command requires a claude.ai subscription and a [supported platform](../16-Mobile-Desktop/desktop.md#coming-from-the-cli).
 - Route tasks from team chat on Team and Enterprise plans: mention `@Claude` in [Slack](https://claude.com/docs/claude-tag/overview) with a bug report and get a pull request back

@@ -2,7 +2,7 @@
 title: "Charm Industrial Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/charm-industrial"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:11Z"
+fetched_at: "2026-12-11T06:24:56Z"
 tags: ["api", "case-studies", "cli"]
 ---
 

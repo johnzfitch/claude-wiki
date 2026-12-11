@@ -2,8 +2,8 @@
 title: "Prompt library - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/prompt-library"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-09T06:23:06Z"
-last_modified: "Wed, 09 Dec 2026 04:46:09 GMT"
+fetched_at: "2026-12-11T06:23:25Z"
+last_modified: "Fri, 11 Dec 2026 05:00:54 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -15,7 +15,7 @@ Copy-paste prompts for Claude Code, tagged by task and role.
 
 Copy pageCopy page
 
-This is a library of prompts to copy into Claude Code. Use it to explore ways of working you haven’t tried, or when you’re not sure where to start. The prompts are collected from various Anthropic guides, including [Common workflows](common-workflows.md), [Best practices](best-practices.md), and [How Anthropic teams use Claude Code](how-anthropic-teams-use-claude-code.md). They’re starting points rather than scripts. Open **Why this works** under any prompt to see the pattern behind it so you can write your own.
+This is a library of prompts to copy into Claude Code. Use it to explore ways of working you haven’t tried, or when you’re not sure where to start. The prompts are collected from various Anthropic guides, including [Common workflows](common-workflows.md), [Best practices](best-practices.md), and [How Anthropic teams use Claude Code](how-anthropic-teams-use-claude-code.md). They’re starting points rather than scripts. Select a prompt’s title and read **Why this works** to see the pattern behind it so you can write your own.
 
 ## [](#what-makes-these-prompts-work)What makes these prompts work
 
@@ -59,7 +59,7 @@ For more on each pattern, see [best practices](best-practices.md).
 
 ## [](#where-these-come-from)Where these come from
 
-These prompts are based on patterns from published Anthropic resources. Each card links to its source:
+These prompts are based on patterns from published Anthropic resources:
 
 - [Common workflows](common-workflows.md): step-by-step guides for the core tasks
 - [Best practices](best-practices.md): prompting patterns and project setup

@@ -2,7 +2,7 @@
 title: "Identity verification on Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14328960-identity-verification-on-claude"
 category: "21-Account-Support"
-fetched_at: "2026-12-10T06:26:05Z"
+fetched_at: "2026-12-11T06:25:04Z"
 tags: ["account"]
 ---
 

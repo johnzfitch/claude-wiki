@@ -2,8 +2,8 @@
 title: "Glossary - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/glossary"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:35Z"
-last_modified: "Thu, 10 Dec 2026 05:25:02 GMT"
+fetched_at: "2026-12-11T06:24:03Z"
+last_modified: "Fri, 11 Dec 2026 05:02:31 GMT"
 tags: ["claude-code"]
 ---
 
@@ -12,8 +12,10 @@ tags: ["claude-code"]
 Back to top
 
 - [A](#a)
+  - [Advisor](#advisor)
   - [AGENTS.md](#agents-md)
   - [Agent teams](#agent-teams)
+  - [Agent view](#agent-view)
   - [Agentic coding](#agentic-coding)
   - [Agentic harness](#agentic-harness)
   - [Agentic loop](#agentic-loop)
@@ -21,6 +23,7 @@ Back to top
   - [Auto memory](#auto-memory)
   - [Auto mode](#auto-mode)
 - [B](#b)
+  - [Background session](#background-session)
   - [Bare mode](#bare-mode)
   - [Bundled skills](#bundled-skills)
 - [C](#c)
@@ -28,17 +31,21 @@ Back to top
   - [Checkpoint](#checkpoint)
   - [.claude directory](#claude-directory)
   - [CLAUDE.md](#claude-md)
+  - [Claude Ship](#claude-ship)
   - [Cloud session](#cloud-session)
+  - [Code Mode](#code-mode)
   - [Command](#command)
   - [Compaction](#compaction)
   - [Connector](#connector)
   - [Context window](#context-window)
 - [D](#d)
   - [Dispatch](#dispatch)
+  - [Dynamic workflow](#dynamic-workflow)
 - [E](#e)
   - [Effort level](#effort-level)
   - [Extended thinking](#extended-thinking)
 - [F](#f)
+  - [Fork](#fork)
   - [Frontmatter](#frontmatter)
 - [H](#h)
   - [Hook](#hook)
@@ -47,6 +54,7 @@ Back to top
   - [MCP (Model Context Protocol)](#mcp-model-context-protocol)
   - [MCP server](#mcp-server)
   - [MCP Tool Search](#mcp-tool-search)
+  - [Mod](#mod)
 - [N](#n)
   - [Non-interactive mode](#non-interactive-mode)
 - [O](#o)
@@ -56,13 +64,15 @@ Back to top
   - [Permission rule](#permission-rule)
   - [Plan mode](#plan-mode)
   - [Plugin](#plugin)
-  - [Project trust](#project-trust)
+  - [Plugin marketplace](#plugin-marketplace)
+  - [Projects](#projects)
   - [Prompt injection](#prompt-injection)
 - [R](#r)
   - [Remote Control](#remote-control)
   - [Rules](#rules)
 - [S](#s)
   - [Sandboxing](#sandboxing)
+  - [Scheduled task](#scheduled-task)
   - [Session](#session)
   - [Settings layers](#settings-layers)
   - [Skill](#skill)
@@ -75,9 +85,12 @@ Back to top
   - [Tool](#tool)
   - [Transcript](#transcript)
   - [Turn](#turn)
+- [U](#u)
+  - [Ultracode](#ultracode)
 - [V](#v)
   - [Verification loop](#verification-loop)
 - [W](#w)
+  - [Workspace trust](#workspace-trust)
   - [Worktree isolation](#worktree-isolation)
 - [Deprecated and renamed terms](#deprecated-and-renamed-terms)
 
@@ -95,13 +108,21 @@ This glossary defines Claude Code terminology. Each entry links to the page wher
 
 ## [](#a)A
 
+### [](#advisor)Advisor
+
+A second, typically stronger model that Claude consults at key moments in a task, such as before committing to an approach. To turn it on, choose a model with `/advisor`. The advisor is experimental. Learn more: [Escalate hard decisions with the advisor tool](advisor.md)
+
 ### [](#agents-md)AGENTS.md
 
 A markdown file of project instructions you write for AI coding agents. If your repository has one and no [CLAUDE.md](#claude-md), Claude reads it as your project instructions. You can change the **Project instructions** setting in `/config` to have Claude read both files or only `CLAUDE.md`. Reading `AGENTS.md` directly requires Claude Code v2.1.277 or later. In some sessions Claude [can’t read `AGENTS.md`](memory.md#when-agents-md-support-is-unavailable), so [import it from a `CLAUDE.md`](memory.md#share-one-file-with-other-coding-tools) there instead. Learn more: [AGENTS.md](memory.md#agents-md)
 
 ### [](#agent-teams)Agent teams
 
-Multiple independent Claude Code sessions coordinated by a team lead, with a shared task list and peer-to-peer messaging. Unlike [subagents](#subagent), which run within a single session and report only to the parent, teammates each have their own context window and you can interact with any of them directly. Agent teams are experimental and disabled by default; see [Enable agent teams](../09-Agents-Patterns/agent-teams.md#enable-agent-teams). Learn more: [Run agent teams](../09-Agents-Patterns/agent-teams.md)
+Multiple independent Claude Code sessions, called teammates, coordinated by a team lead. Teammates message each other, and you can interact with any of them directly. Agent teams are experimental and disabled by default; see [Enable agent teams](../09-Agents-Patterns/agent-teams.md#enable-agent-teams). Learn more: [Run agent teams](../09-Agents-Patterns/agent-teams.md)
+
+### [](#agent-view)Agent view
+
+A screen where you start [background sessions](#background-session) and see which ones need your input. Open it with `claude agents`. Agent view is in research preview. Learn more: [Manage multiple agents with agent view](../09-Agents-Patterns/agent-view.md)
 
 ### [](#agentic-coding)Agentic coding
 
@@ -134,6 +155,10 @@ Learn more: [Eliminate prompts with auto mode](permission-modes.md#eliminate-pro
 
 ## [](#b)B
 
+### [](#background-session)Background session
+
+A [session](#session) that keeps running without a terminal attached, so you can leave it and come back. Start one with `claude --bg`, or send your current session to the background with `/background`. Learn more: [Manage multiple agents with agent view](../09-Agents-Patterns/agent-view.md)
+
 ### [](#bare-mode)Bare mode
 
 With `--bare`, Claude Code starts without your hooks, skills, custom commands, subagents, MCP servers, auto memory, or CLAUDE.md, apart from skills in a directory you pass with `--add-dir`. Recommended for CI and scripted calls. Learn more: [Start faster with bare mode](headless.md#start-faster-with-bare-mode)
@@ -154,15 +179,23 @@ A restore point created at each prompt you send that starts a turn. Claude Code 
 
 ### [](#claude-directory)`.claude` directory
 
-The directory where Claude Code reads project-scoped configuration: settings, hooks, skills, subagents, rules, and auto memory. A project has `.claude/` at its root; your user-level defaults are at `~/.claude/`. Learn more: [The `.claude` directory](claude-directory.md)
+The directory where Claude Code reads project-scoped configuration: settings, hooks, skills, subagents, and rules. A project has `.claude/` at its root; your user-level defaults are at `~/.claude/`. Learn more: [The `.claude` directory](claude-directory.md)
 
 ### [](#claude-md)CLAUDE.md
 
 A markdown file of persistent instructions you write for Claude, loaded at the start of every session as a user message after the system prompt. Put project conventions, architecture notes, and “always do X” rules here. Project-root CLAUDE.md survives [compaction](#compaction) and is re-read fresh from disk afterward. You can place CLAUDE.md at project scope in `./CLAUDE.md` or `./.claude/CLAUDE.md`, at user scope in `~/.claude/CLAUDE.md`, or as [managed policy](#managed-settings) for your organization. All discovered files are concatenated into context rather than overriding each other, ordered from broadest scope to most specific. Claude Code can also load a project’s [AGENTS.md](#agents-md) files in place of CLAUDE.md. Learn more: [CLAUDE.md files](memory.md#claude-md-files)
 
+### [](#claude-ship)Claude Ship
+
+A set of agents that help get your team’s GitHub pull requests ready to merge: [Code Review](code-review.md), [PR Steward](pr-steward.md), and [Claude Approvals](approvals.md). Learn more: [Claude Ship](claude-ship.md)
+
 ### [](#cloud-session)Cloud session
 
 A Claude Code session that keeps running after you close your laptop, because it runs on cloud infrastructure instead of your machine. That infrastructure is Anthropic-managed by default, or a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) your organization operates. You start one from claude.ai/code, the Claude mobile app, the Desktop app with **Cloud** selected, `claude --cloud`, or a [cloud scheduled task](code-claude-com-web-scheduled-tasks.md). A session in your terminal, IDE, or the Desktop app with **Local** selected is a local session; to reach a local session from another device, use [Remote Control](#remote-control). Learn more: [Use Claude Code in the cloud](claude-code-on-the-web.md)
+
+### [](#code-mode)Code Mode
+
+An experimental feature that lets Claude make several [tool](#tool) calls in one step. Claude writes JavaScript that makes the calls, and Claude Code runs it in your session. Learn more: [Run tool calls from code with Code Mode](code-mode.md)
 
 ### [](#command)Command
 
@@ -184,7 +217,11 @@ The working memory for a session, holding conversation history, file contents, c
 
 ### [](#dispatch)Dispatch
 
-A phone-initiated task router that spawns a Claude Code session in the Desktop app when you send a coding task from the Claude mobile app. Your prompt routes to the right tool automatically. Being retired and not available to new users. Learn more: [Sessions from Dispatch](../16-Mobile-Desktop/desktop.md#sessions-from-dispatch)
+A retired feature that started Claude Code sessions in the Desktop app from tasks you sent from your phone. Learn more: [Sessions from Dispatch](../16-Mobile-Desktop/desktop.md#sessions-from-dispatch)
+
+### [](#dynamic-workflow)Dynamic workflow
+
+A script that runs many [subagents](#subagent) at once, for work such as a codebase-wide audit or a large migration. Claude writes the script for the task you describe, and it runs in the background while you keep working. Learn more: [Dynamic workflows](workflows.md)
 
 ## [](#e)E
 
@@ -194,9 +231,13 @@ A setting that controls adaptive reasoning, which lets the model decide whether 
 
 ### [](#extended-thinking)Extended thinking
 
-Visible step-by-step reasoning the model performs before responding. You can adjust it with the [effort level](#effort-level), or cap thinking tokens with `MAX_THINKING_TOKENS` on models with a fixed thinking budget. Thinking appears in gray italic text in the terminal. Learn more: [Use extended thinking](model-config.md#extended-thinking)
+Step-by-step reasoning the model performs before responding. You can adjust it with the [effort level](#effort-level), or cap thinking tokens with `MAX_THINKING_TOKENS` on models with a fixed thinking budget. Learn more: [Use extended thinking](model-config.md#extended-thinking)
 
 ## [](#f)F
+
+### [](#fork)Fork
+
+A copy of the conversation so far that takes on separate work. A fork can run as a [subagent](#subagent) that returns its result to your conversation, or as a separate [session](#session). Learn more: [Fork the current conversation](../09-Agents-Patterns/sub-agents.md#fork-the-current-conversation) · [Send or copy a session to the background](../09-Agents-Patterns/agent-view.md#from-inside-a-session)
 
 ### [](#frontmatter)Frontmatter
 
@@ -222,7 +263,7 @@ Settings enforced org-wide by IT or DevOps, delivered from Anthropic’s servers
 
 ### [](#mcp-model-context-protocol)MCP (Model Context Protocol)
 
-An open standard for connecting AI tools to external data sources and services. MCP servers give Claude new tools for Slack, Jira, databases, browsers, and hundreds of other integrations. You connect servers via `/mcp` or by adding them to `.mcp.json`. For the protocol itself, see the [platform glossary](../04-API-Reference/About/about-claude-glossary.md#mcp-model-context-protocol). Learn more: [Model Context Protocol](../06-MCP-Tools/General/mcp.md)
+An open standard for connecting AI tools to external data sources and services. MCP servers give Claude new tools for Slack, Jira, databases, browsers, and hundreds of other integrations. For the protocol itself, see the [platform glossary](../04-API-Reference/About/about-claude-glossary.md#mcp-model-context-protocol). Learn more: [Model Context Protocol](../06-MCP-Tools/General/mcp.md)
 
 ### [](#mcp-server)MCP server
 
@@ -231,6 +272,10 @@ A program that gives Claude tools, prompts, or resources over [MCP](#mcp-model-c
 ### [](#mcp-tool-search)MCP Tool Search
 
 A context-saving mechanism that defers MCP tool schemas until needed. Only tool names and server instructions load at startup; Claude fetches the full schema on demand when it decides to use a specific tool. This keeps idle MCP servers from consuming much context. Learn more: [Scale with MCP Tool Search](../06-MCP-Tools/General/mcp.md#scale-with-mcp-tool-search)
+
+### [](#mod)Mod
+
+A [plugin](#plugin) that changes how Claude Code looks and behaves, such as by adding a pane beside the conversation. A mod is made of JavaScript or TypeScript event handlers. Learn more: [Mods overview](../08-Plugins-Skills/plugins-mods-overview.md)
 
 ## [](#n)N
 
@@ -260,11 +305,15 @@ A [permission mode](#permission-mode) where Claude researches and proposes chang
 
 ### [](#plugin)Plugin
 
-A bundle of skills, hooks, subagents, and MCP servers packaged as a single installable unit. Plugin skills are namespaced as `plugin-name:skill-name` so multiple plugins coexist. Distribute plugins across teams via a [marketplace](../08-Plugins-Skills/plugins.md). Learn more: [Plugins](../08-Plugins-Skills/plugins.md)
+A bundle of skills, hooks, subagents, and MCP servers packaged as a single installable unit. Plugin skills are namespaced as `plugin-name:skill-name` so multiple plugins coexist. Distribute plugins across teams via a [marketplace](#plugin-marketplace). Learn more: [Plugins](../08-Plugins-Skills/plugins.md)
 
-### [](#project-trust)Project trust
+### [](#plugin-marketplace)Plugin marketplace
 
-The approval you give a directory in the [workspace trust dialog](../13-Enterprise-Admin/security.md#additional-safeguards). Until you trust a directory, Claude Code holds back some of the content its repository supplies, such as project allow rules and marketplaces from `.claude/settings.json`. To see what Claude Code holds back, and what a `-p` session runs without the dialog, read [What runs before you trust a folder](permissions.md#what-runs-before-you-trust-a-folder). Learn more: [The `.claude` directory](claude-directory.md)
+A catalog that lists [plugins](#plugin) and where to fetch each one. You add a marketplace once, then install plugins from it by name. Learn more: [Get plugins from a marketplace](../08-Plugins-Skills/plugins.md#get-plugins-from-a-marketplace)
+
+### [](#projects)Projects
+
+A feature where Claude coordinates a stream of related work from one ongoing conversation. Claude runs each task in a separate [session](#session) called a thread. Projects are in public beta. Learn more: [Let Claude coordinate ongoing work with Projects](claude-projects.md)
 
 ### [](#prompt-injection)Prompt injection
 
@@ -285,6 +334,16 @@ Modular instruction files in `.claude/rules/` that load alongside CLAUDE.md. A r
 ### [](#sandboxing)Sandboxing
 
 OS-level filesystem and network isolation for the Bash tool. Commands run inside a boundary you define upfront. Sandboxing is a separate layer from [permission rules](#permission-rule). Learn more: [Sandboxing](sandboxing.md)
+
+### [](#scheduled-task)Scheduled task
+
+A prompt that runs automatically, such as on a recurring interval or once at a set time. Scheduled tasks differ in where they run:
+
+- **[Cloud scheduled task](code-claude-com-web-scheduled-tasks.md)**: runs as a [cloud session](#cloud-session)
+- **[Desktop scheduled task](../16-Mobile-Desktop/desktop-scheduled-tasks.md)**: runs on your machine through the Desktop app
+- **[Session-scoped scheduled task](scheduled-tasks.md)**: runs inside an open session, for example with `/loop`
+
+Learn more: [Compare scheduling options](scheduled-tasks.md#compare-scheduling-options)
 
 ### [](#session)Session
 
@@ -341,6 +400,12 @@ The stored record of a [session](#session). The conversation is what you and Cla
 
 One complete response from Claude within a [session](#session). A turn begins when you send a message and ends when Claude finishes responding, with any number of [tool](#tool) calls in between. [Stop hooks](#hook) fire at the end of each turn. A session consists of many turns, and the [agentic loop](#agentic-loop) describes what happens inside one. Learn more: [How Claude Code works](how-claude-code-works.md#the-agentic-loop)
 
+## [](#u)U
+
+### [](#ultracode)Ultracode
+
+A setting that has Claude plan a [dynamic workflow](#dynamic-workflow) for each substantive task in the session. Turn it on with `/effort ultracode`. Requests use more tokens while it’s on. Learn more: [Let Claude decide with ultracode](workflows.md#let-claude-decide-with-ultracode) · [Ask for a workflow in your prompt](workflows.md#ask-for-a-workflow-in-your-prompt)
+
 ## [](#v)V
 
 ### [](#verification-loop)Verification loop
@@ -348,6 +413,10 @@ One complete response from Claude within a [session](#session). A turn begins wh
 How a session knows the work is actually done instead of accepting a result that looks plausible. You give Claude a check it can run, such as a test suite, a build, or a screenshot comparison, and Claude iterates until the check passes instead of stopping after one attempt. A verification loop is the prerequisite for [`/goal`](goal.md), unattended runs, and [dynamic workflows](workflows.md): without one, the only thing deciding the agent is finished is the agent itself. Learn more: [Give Claude a check to run](best-practices.md#give-claude-a-check-to-run)
 
 ## [](#w)W
+
+### [](#workspace-trust)Workspace trust
+
+The approval you give a directory in the [workspace trust dialog](../13-Enterprise-Admin/security.md#additional-safeguards). Until you trust a directory, Claude Code holds back some of the content its repository supplies, such as project allow rules and marketplaces from `.claude/settings.json`. To see what Claude Code holds back, and what a `-p` session runs without the dialog, read [What runs before you trust a folder](permissions.md#what-runs-before-you-trust-a-folder). Learn more: [Project allow rules and workspace trust](permissions.md#project-allow-rules-and-workspace-trust)
 
 ### [](#worktree-isolation)Worktree isolation
 
@@ -365,6 +434,9 @@ These terms appear in older docs, blog posts, and community content. Use the cur
 | Web session; “Claude Code on the web” as the name for any cloud session | [Cloud session](#cloud-session) | ”Claude Code on the web” now names only the browser surface at claude.ai/code |
 | Custom commands | [Skills](#skill) | `.claude/commands/` files still work |
 | Slash commands | Commands | ”Slash” dropped from product copy |
+| Routines | [Cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md) | `/routines` is an alias for `/schedule` |
+| Extra usage | [Usage credits](../17-Billing-Plans/costs.md#add-usage-credits-to-your-subscription) | The command is `/usage-credits` |
+| `Task` tool that started subagents | [Agent tool](tools-reference.md#agent-tool-behavior) | `Task(...)` in settings and agent definitions still works |
 
 
 Channels reference

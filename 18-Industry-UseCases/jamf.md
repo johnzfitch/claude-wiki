@@ -2,13 +2,13 @@
 title: "Jamf Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/jamf"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:18Z"
+fetched_at: "2026-12-11T06:25:06Z"
 tags: ["case-studies", "enterprise"]
 ---
 
 # How Jamf reached 89% active usage in eight weeks with Claude Enterprise in AWS Marketplace
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -105,6 +105,9 @@ Demand has outpaced supply. The first 1,000 Claude Enterprise licenses were assi
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -112,6 +115,3 @@ Demand has outpaced supply. The first 1,000 Claude Enterprise licenses were assi
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

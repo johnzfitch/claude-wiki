@@ -2,7 +2,7 @@
 title: "Users - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/users"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:30:30Z"
+fetched_at: "2026-12-11T06:23:40Z"
 tags: ["api"]
 ---
 
@@ -181,7 +181,7 @@ ID of the User.
 
 
 
-"cannot_remove_last_member"⁠HTTP status 400
+HTTP status 400error_code: "cannot_remove_last_member"
 
 
 

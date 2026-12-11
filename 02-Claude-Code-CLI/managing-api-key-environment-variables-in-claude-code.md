@@ -2,13 +2,11 @@
 title: "Manage API key environment variables in Claude Code | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12304248-managing-api-key-environment-variables-in-claude-code"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:26:18Z"
+fetched_at: "2026-12-11T06:24:00Z"
 tags: ["api", "authentication", "claude-code"]
 ---
 
 # Manage API key environment variables in Claude Code
-
-Updated today
 
 
 When using Claude Code, it's important to understand how authentication methods are prioritized to avoid unexpected API charges and ensure you're using your intended account.
@@ -144,4 +142,4 @@ Windows (permanent): Delete the variable from System Environment Variables setti
 
 - Assuming you're using your subscription when an API key is configured in your environment.
 
-If you have any questions, please **[contact our Support team](../15-Claude-AI-Features/how-to-get-support.md)**.
+If you have any questions, please **[contact our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.

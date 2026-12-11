@@ -2,8 +2,8 @@
 title: "Track team usage with analytics - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/analytics"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-02T06:24:27Z"
-last_modified: "Wed, 02 Dec 2026 05:07:14 GMT"
+fetched_at: "2026-12-11T06:23:57Z"
+last_modified: "Fri, 11 Dec 2026 05:00:58 GMT"
 tags: ["api", "claude-code", "enterprise"]
 ---
 
@@ -57,7 +57,7 @@ Navigate to [claude.ai/analytics/claude-code](https://claude.ai/analytics/claude
 
 - **Usage metrics**: lines of code accepted, suggestion accept rate, daily active users and sessions
 - **Contribution metrics**: PRs and lines of code shipped with Claude Code assistance, with [GitHub integration](#enable-contribution-metrics)
-- **Leaderboard**: top contributors ranked by Claude Code usage
+- **Leaderboard**: top contributors by pull requests or lines of code
 - **Data export**: download contribution data as CSV for custom reporting
 
 For per-user token counts and cost estimates, configure [OpenTelemetry export](monitoring-usage.md), or export the [spend report](../17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md) from your organization’s analytics settings, which lists token usage and estimated usage-credit spend per user and per model.
@@ -218,7 +218,7 @@ The team insights table shows these per-user columns for the date range you sele
 - **Spend**: per-user total API costs.
 - **Lines accepted**: per-user total of lines that the Edit and Write tools added or removed in accepted edits.
 
-Spend figures in the Console dashboard are estimates for analytics purposes. For actual costs, refer to the [Cost page](../04-API-Reference/Other/platform-claude-com-spending-rate-limits.md).
+Spend figures in the Console dashboard are estimates for analytics purposes. For actual costs, refer to the [Cost page](../04-API-Reference/Other/spending-rate-limits-6781ad72.md).
 
 ## [](#related-resources)Related resources
 

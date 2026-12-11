@@ -2,8 +2,8 @@
 title: "Work with PR Steward on a pull request - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/pr-steward-pull-requests"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:24:40Z"
-last_modified: "Wed, 02 Dec 2026 05:07:15 GMT"
+fetched_at: "2026-12-11T06:24:06Z"
+last_modified: "Fri, 11 Dec 2026 05:00:55 GMT"
 tags: ["claude-code"]
 ---
 
@@ -139,20 +139,20 @@ Use the toggles in your settings to choose what PR Steward works on. A repositor
 2.  For **How much should Steward do on its own?**, select [**Customize**](#turn-off-or-limit-pr-steward-on-all-your-pull-requests)
 3.  Turn off the toggle for each thing that you don’t want PR Steward to do. Each toggle is on until you turn it off:
     - **Failing CI and merge conflicts**
-    - **Issues found by Code Review and other review bots**
-    - **Comments from human reviewers**
-      - **Reply to reviewers and resolve their threads**, which needs **Comments from human reviewers** on
-    - **Include my draft PRs**
+    - **Findings from Code Review and other review bots**
+    - **Reviewer comments**
+      - **Reply and resolve threads**, which needs **Reviewer comments** on
+    - **Include your draft PRs**
 
 With **Customize** selected, the settings look like this:
 
 **Customize** also changes when PR Steward starts: it follows each repository’s own setting. If you had **Off** or **Only when tagged** selected before, it can then start by itself.
 
-To have PR Steward work on your drafts in repositories that an Owner set to include drafts, leave the **Include my draft PRs** toggle on. PR Steward also works on your drafts in a repository that an Owner set to **Manual**, when someone asks for it on the draft. To keep PR Steward from starting on your drafts in both cases, turn the toggle off. While **Failing CI and merge conflicts** is on, you can also say when PR Steward merges the base branch into yours. Set **Updating my branch from the base branch** to **Whenever my branch falls behind**, **Only when there is a conflict**, or **Never, I update it myself**.
+To have PR Steward work on your drafts in repositories that an Owner set to include drafts, leave the **Include your draft PRs** toggle on. PR Steward also works on your drafts in a repository that an Owner set to **Manual**, when someone asks for it on the draft. To keep PR Steward from starting on your drafts in both cases, turn the toggle off. While the **Failing CI and merge conflicts** toggle is on, you can also say when PR Steward merges the base branch into yours. Set **Update your branch from the base** to **When it falls behind**, **Only on conflicts**, or **Never**.
 
 ### [](#save-pr-steward-instructions-for-every-pull-request-you-open)Save PR Steward instructions for every pull request you open
 
-To give PR Steward the same instructions on every pull request that you open, go to [**PR Steward**](https://claude.ai/settings/claude-code#pr-steward) in **Settings \> Code** on claude.ai. Under **My instructions for Steward**, enter up to 1,000 characters. These instructions ask PR Steward to keep commits small and let you answer reviewers:
+To give PR Steward the same instructions on every pull request that you open, go to [**PR Steward**](https://claude.ai/settings/claude-code#pr-steward) in **Settings \> Code** on claude.ai. Under **Instructions for Steward**, enter up to 1,000 characters. These instructions ask PR Steward to keep commits small and let you answer reviewers:
 
 ```python
 Keep commits small.
@@ -191,7 +191,7 @@ The `/ship` and `/steward` commands in Claude Code read the same file. During a 
 
 Your settings, the repository’s file, and your comments can disagree. PR Steward settles that this way:
 
-- **Whether PR Steward starts**: [the option that you select](#turn-off-or-limit-pr-steward-on-all-your-pull-requests) and [**Include my draft PRs**](#choose-what-pr-steward-works-on) are checked before PR Steward reads any instructions
+- **Whether PR Steward starts**: [the option that you select](#turn-off-or-limit-pr-steward-on-all-your-pull-requests) and [**Include your draft PRs**](#choose-what-pr-steward-works-on) are checked before PR Steward reads any instructions
 - **What PR Steward does after it starts**: where your own settings and the repository’s [`.claude/skills/steward/SKILL.md`](#save-pr-steward-instructions-for-everyone-in-a-repository) disagree, that file applies. Your comments on the pull request override your own settings there, and a comment that asks PR Steward to stop or hold off also overrides that file
 
 ## [](#start-or-stop-pr-steward)Start or stop PR Steward

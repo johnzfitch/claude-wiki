@@ -2,7 +2,7 @@
 title: "Anthropic’s Responsible Scaling Policy \\ Anthropic"
 source_url: "https://www.anthropic.com/safety"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-10T06:26:06Z"
+fetched_at: "2026-12-11T06:24:50Z"
 tags: ["safety"]
 ---
 
@@ -10,7 +10,7 @@ tags: ["safety"]
 
 A voluntary framework for addressing catastrophic risks from advanced AI systems.
 
-Last updated Dec 2, 2026
+Last updated Dec 10, 2026
 
 [Read Anthropic's Responsible Scaling Policy](https://assets.claude.com/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf)
 
@@ -43,6 +43,14 @@ In September 2023, we released the first version of our Responsible Scaling Poli
 - [Excerpts from an internal adversarial review of the August 2026 Risk Report](https://www.anthropic.com/document/aug-2026-risk-report-review)
 - [Redacted Risk Report August 2026](https://anthropic.com/aug-2026-risk-report)
 - [Redacted Risk Report February 2026](https://anthropic.com/feb-2026-risk-report)
+
+### December 10, 2026
+
+We published two updates to our [August 2026 Risk Report](https://www.anthropic.com/aug-2026-risk-report).
+
+**Alignment.** We believe catastrophic risk from misalignment has increased since August, and we are less confident in our assessment, though we still rate it “low.” Absent measures that might slow the acceleration in AI R&D, we may soon reach a point where our arguments would not support even a “low” rating. Read the Alignment Risk Update [here](https://www.anthropic.com/dec-2026-alignment-risk-update).
+
+**AI R&D.** In August, we assessed catastrophic risk from automated AI R&D as “low.” We now assess it as “uncertain,” though we believe “high” or even “medium” would be an overstatement. A central reason for the new rating is security, since the consequences of theft grow as our models become more capable. We have completed four of the five Frontier Safety Roadmap goals for our RSP’s automated R&D threshold, but have not completed the alignment subgoal, and we do not yet meet our recommendations for industry-wide safety. Read the AI R&D Risk Update [here](https://www.anthropic.com/dec-2026-aird-risk-update).
 
 ### December 2, 2026
 

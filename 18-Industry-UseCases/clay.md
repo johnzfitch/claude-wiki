@@ -2,7 +2,7 @@
 title: "Clay Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/clay"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:34Z"
+fetched_at: "2026-12-11T06:25:59Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -81,6 +81,9 @@ As Clay continues to refine and expand its AI-powered offerings, the addition of
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -88,6 +91,3 @@ As Clay continues to refine and expand its AI-powered offerings, the addition of
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

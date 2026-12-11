@@ -2,7 +2,7 @@
 title: "Replit Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/replit"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:25Z"
+fetched_at: "2026-12-11T06:25:11Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -98,6 +98,9 @@ For Catasta, the work is personal. “When I was 16, I was focusing on becoming 
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -105,6 +108,3 @@ For Catasta, the work is personal. “When I was 16, I was focusing on becoming 
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

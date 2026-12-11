@@ -2,7 +2,7 @@
 title: "Workflow runs - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/workflow-runs"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-03T06:30:35Z"
+fetched_at: "2026-12-11T06:23:35Z"
 tags: ["api"]
 ---
 
@@ -89,6 +89,8 @@ Run events arrive on the session’s event stream, which is the primary thread�
 | `workflow_run.phase_started`, `workflow_run.phase_ended` | The workflow entered or left a phase, or the run’s end closed a phase that was still open. The end event doesn’t say whether the phase’s work completed. Both include `workflow_run_phase_id`. The end also has `phase_started_id`, the `id` of the start event it closes. Neither has the phase’s name: look it up by `workflow_run_phase_id` in the `phases` of `workflow_run.created`. | Update progress. Phases run one at a time, in the order of `phases`, each at most once, but the API doesn’t guarantee it. Match a phase’s end to its start by `phase_started_id`. Handle more than one open phase, a phase that isn’t in `phases`, and a listed phase that never starts, even in a run that completes. Every phase that starts also ends, before the run’s `workflow_run.status_ended`. |
 | `workflow_run.status_ended` | The run ended. Always the last of the run’s `workflow_run.*` events. Includes `result`. | Read `result` (next table). The agent then gets a turn to read how the run ended. At the budget, or while the primary thread waits on your client, that turn comes later. After an interrupt, that turn might not come: send a `user.message`, or read `result` yourself. After an archive or termination, it doesn’t come. |
 | `workflow_run.error` | The server reports an error of a run, or a start that it refused. A run that ends in `error` gets this event, with the same error, before its `workflow_run.status_ended`. Includes `error`: a `type` and a `message` that is safe to log. `workflow_run_id` is `None` when no run was created. | Log it, and don’t take it as the run’s end. If `workflow_run_id` is `None`, no run started. Otherwise keep tracking the run until its `workflow_run.status_ended`. |
+
+With [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), the agent can read how a run ended while a call waits on your client.
 
 | `result` | Meaning |
 |----|----|
@@ -198,11 +200,13 @@ While a run is running, expect the session to stay `running`, even while none of
 This sample follows a session from your message to the agent’s answer. It opens the stream and sends the message. Then it does the following:
 
 - **Tracks each run** from its `workflow_run.created` to its `workflow_run.status_ended`, and prints each phase as it starts.
-- **Answers custom tool calls** when each `agent.custom_tool_use` arrives, because a run’s thread can wait on your client while the session stays `running`. If your agent’s tools [ask for confirmation](managed-agents-events-and-streaming.md#tool-confirmation), add a branch that answers each `agent.tool_use` or `agent.mcp_tool_use` whose `evaluated_permission` is `ask`. The sample has none, because a branch that allows every call would turn `always_ask` into always allow.
+- **Answers custom tool calls** when each `agent.custom_tool_use` arrives. A run’s thread can wait on your client while the session stays `running`. The sample runs only allowed calls. For an `ask` call, it sends your decision first and runs the tool only if you approved the call. If your agent’s built-in or MCP tools [ask for confirmation](managed-agents-events-and-streaming.md#tool-confirmation), add a branch that answers each `agent.tool_use` or `agent.mcp_tool_use` whose `evaluated_permission` is `ask`. The sample has none because a branch that allows every call would make `always_ask` behave like `always_allow`.
 - **Stops** when the [work is done](#know-when-the-work-is-done): no run is open, and the session goes idle with `end_turn`. It also stops in these cases:
   - The session terminates.
   - The session goes idle with any stop reason other than `end_turn` or `requires_action`, such as `budget_reached`, `retries_exhausted`, or `refusal`. The sample prints the reason and stops, so handle those in your own code. It stops on `retries_exhausted` even when the server is about to start a new turn by itself.
 - **Keeps waiting** on `requires_action`, and on `end_turn` while a run is open.
+
+This sample handles one call at a time, so other calls wait while someone approves one. If the call closes in that time, such as after an interrupt or when the server archives its thread, the sample still runs the tool.
 
 cURL
 
@@ -230,7 +234,7 @@ Python
 open_runs: dict[str, str] = {}  # workflow_run_id -> run name
 phase_names: dict[tuple[str, str], str] = {}  # (run ID, phase ID) -> phase name
 
-# Open the stream first, then send the user message
+# Open the stream before sending.
 with client.beta.sessions.events.stream(session_id) as stream:
     client.beta.sessions.events.send(
         session_id,
@@ -262,33 +266,54 @@ with client.beta.sessions.events.stream(session_id) as stream:
                 name = open_runs.pop(event.workflow_run_id, event.workflow_run_id)
                 print(f"Run ended: {name} ({event.result.type})")
             case "agent.custom_tool_use":
-                # Answer when the event arrives. A run's thread can wait on your
-                # client while the session stays running.
-                result = call_tool(event.name, event.input)
+                # Answer on arrival.
                 try:
-                    client.beta.sessions.events.send(
-                        session_id,
-                        events=[
-                            {
-                                "type": "user.custom_tool_result",
-                                "custom_tool_use_id": event.id,
-                                "content": [{"type": "text", "text": result}],
-                            },
-                        ],
-                    )
+                    match event.evaluated_permission:
+                        case "allow":
+                            allowed = True
+                        case "ask":
+                            allowed = approved_by_user(event.name, event.input)
+                            client.beta.sessions.events.send(
+                                session_id,
+                                events=[
+                                    {
+                                        "type": "user.tool_confirmation",
+                                        "tool_use_id": event.id,
+                                        "result": "allow" if allowed else "deny",
+                                    },
+                                ],
+                            )
+                        case _:
+                            allowed = False
+                    # Run only allowed calls.
+                    if allowed:
+                        result = call_tool(event.name, event.input)
+                        client.beta.sessions.events.send(
+                            session_id,
+                            events=[
+                                {
+                                    "type": "user.custom_tool_result",
+                                    "custom_tool_use_id": event.id,
+                                    "content": [{"type": "text", "text": result}],
+                                },
+                            ],
+                        )
                 except anthropic.BadRequestError as error:
-                    # The server refuses a result that comes too late, after it
-                    # archived the call's thread. Keep following the run.
+                    # A late result can be refused.
                     print(f"  Answer to {event.name} refused: {error.message}")
             case "session.status_idle":
-                # Done when every run has ended and the agent has finished its turn
-                if not open_runs and event.stop_reason.type == "end_turn":
-                    break
-                # An idle with requires_action waits on your client, so keep reading.
-                # On any other stop reason, print it and stop.
-                if event.stop_reason.type not in ("end_turn", "requires_action"):
-                    print(f"Session idle: {event.stop_reason.type}")
-                    break
+                stop_reason = event.stop_reason
+                match stop_reason.type:
+                    case "end_turn":
+                        if not open_runs:
+                            break
+                    # requires_action: keep reading.
+                    case "requires_action":
+                        pass
+                    # Any other stop reason: print it and stop.
+                    case _:
+                        print(f"Session idle: {stop_reason.type}")
+                        break
             case "session.status_terminated":
                 break
 ```
@@ -297,7 +322,7 @@ with client.beta.sessions.events.stream(session_id) as stream:
 
 Send [`user.interrupt`](managed-agents-events-and-streaming.md#interrupt-the-agent) with no `session_thread_id`, or with the primary thread’s ID. It stops the agent’s turn. It ends no run. The session’s runs might pause or keep running, and their events might not show which. A paused run’s lifetime keeps passing, so the run can end with `timeout_error` while it’s paused.
 
-- **Waiting tool calls:** After the interrupt, a run thread’s tool call might still wait on your client. Answer each one. To cancel a call that asks for confirmation, deny it. To cancel a custom tool call, send a result with `is_error` set to `true` and text in `content` that says why. While the session is `idle` with `requires_action`, a `user.message` returns 400, so answer the calls first.
+- **Waiting tool calls:** After the interrupt, a run thread’s tool call might still wait on your client. Answer each one. To cancel a call that asks for confirmation, deny it. To cancel an allowed custom tool call, send a result with `is_error` set to `true` and text in `content` that says why. While the session is `idle` with `requires_action`, a `user.message` returns 400, so answer the calls first. A session with async tools can accept it: see [Send a message while calls are open](https://platform.claude.com/docs/en/managed-agents/async-tools-manage#send-a-message-while-calls-are-open).
 - **Stopping the runs:** Send a `user.message` asking the agent to stop its runs. A stopped run ends with `result` `{"type": "stopped"}`. While the session is `idle` with `budget_reached`, a `user.message` returns 400 until you raise or remove the budget. Raising or removing it also resumes the runs that the budget paused, unless the interrupt also paused them.
 - **Continuing the runs:** Send a `user.message` asking the agent to continue its runs. After an interrupt, the runs might wait for this message. If the session is `idle` with `budget_reached`, raise or remove the budget first.
 - **Run results:** A run that ends after the interrupt still sends `workflow_run.status_ended`.
@@ -361,7 +386,7 @@ A thread’s own stream can get a `session.error` when one of its model requests
 - If its `retry_status.type` is `retrying`, the server is retrying the request, and the thread is still working.
 - If it’s `exhausted`, the thread has failed. If the workflow lets that failure end the run, the run ends with `program_error`, which doesn’t name the cause. Read the failed threads’ events to find it.
 
-The server also limits how much all of your organization’s sessions do each minute. A thread that meets this limit stops, with a `session.error` on its own stream whose message names a rate limit. Wait a minute before you ask the agent to continue.
+The server also limits how much all of your organization’s sessions do each minute. A thread that meets this limit stops, with a `session.error` on its own stream whose message names a rate limit. Wait a minute before you ask the agent to continue. With async tools, the server instead retries a tool call that meets this limit. See [how scripts run with async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-rules#how-scripts-run).
 
 ## Availability
 

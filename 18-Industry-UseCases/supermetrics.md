@@ -2,7 +2,7 @@
 title: "Supermetrics: manage ad campaigns in a Claude conversation | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/supermetrics"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-10T06:26:27Z"
+fetched_at: "2026-12-11T06:25:15Z"
 tags: ["case-studies"]
 ---
 
@@ -80,6 +80,9 @@ Their recent product release Supermetrics Studio turns the same analysis into so
 ## Related stories
 
 
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -87,6 +90,3 @@ Their recent product release Supermetrics Studio turns the same analysis into so
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### How Atlassian builds AI agents teams can trust with Claude and Google Cloud

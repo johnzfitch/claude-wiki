@@ -2,8 +2,8 @@
 title: "How Claude remembers your project - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/memory"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-09T06:23:04Z"
-last_modified: "Wed, 09 Dec 2026 04:46:03 GMT"
+fetched_at: "2026-12-11T06:23:45Z"
+last_modified: "Fri, 11 Dec 2026 05:01:08 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -484,7 +484,7 @@ Auto memory is on by default in local sessions. Outside [Claude Tag](https://cla
 - A [background session](../09-Agents-Patterns/agent-view.md)
 - A session that another Claude Code session started, such as when Claude runs `claude` through its Bash tool
 
-While auto memory is off there, the toggle reads `off · can't be turned on here; use a session started outside Claude Code`. To turn auto memory back on, run `claude` directly in your terminal and use the `/memory` toggle in that session. To turn it off for a single project, set `autoMemoryEnabled` in that project’s settings:
+While auto memory is off there, the toggle reads `off · can't be turned on here; use a session started outside Claude Code`. To turn auto memory back on, run `claude` directly in your terminal and use the `/memory` toggle in that session. To turn it off for a single project, add the `autoMemoryEnabled` setting to the project settings file [your sessions load](settings.md#where-claude-code-keeps-the-local-file-in-a-git-repository):
 
 ```python
 {

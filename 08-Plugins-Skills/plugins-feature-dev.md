@@ -2,8 +2,7 @@
 title: "Feature Dev | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/feature-dev"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-10T06:24:54Z"
-last_modified: "Thu, 10 Dec 2026 06:21:00 GMT"
+fetched_at: "2026-12-11T06:23:21Z"
 tags: ["plugins"]
 ---
 
@@ -19,7 +18,7 @@ Comprehensive feature development workflow with specialized agents for codebase 
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/4e594c24ccc40b701c7e2966896132f353cb8503/plugins/feature-dev)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/2129cb698e2d84db817eeb381d24d0c770a4d7fd/plugins/feature-dev)
 - 
 
   Installs 256,017

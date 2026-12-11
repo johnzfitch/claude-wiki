@@ -2,7 +2,7 @@
 title: "Sign Out User - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization/users/sign_out"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-12-03T06:30:20Z"
+fetched_at: "2026-12-11T06:23:31Z"
 tags: ["api"]
 ---
 
@@ -253,7 +253,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -262,6 +274,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -315,7 +331,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -331,7 +347,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -449,35 +465,67 @@ Any method can also return the general [HTTP errors](../Endpoints/errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
 
-error code [cannot_sign_out_primary_owner](https://platform.claude.com/docs/en/api/http/beta/organization/users#beta_cannot_sign_out_primary_owner)HTTP status 400
+
+
+HTTP status 400error_code: "cannot_sign_out_primary_owner"
+
+
 
 The member is the organization's primary owner, whom no API key or token can sign out.
 
-error code [cannot_sign_out_self](https://platform.claude.com/docs/en/api/http/beta/organization/users#beta_cannot_sign_out_self)HTTP status 400
+
+
+HTTP status 400error_code: "cannot_sign_out_self"
+
+
 
 The member is the user the API key or token belongs to.
 
-error code [organization_not_enrolled_in_beta](../Endpoints/platform-claude-com-http-beta.md#beta_organization_not_enrolled_in_beta)HTTP status 400
+
+
+HTTP status 400error_code: "organization_not_enrolled_in_beta"
+
+
 
 The beta that the endpoint requires is not enabled for the organization. The message names the beta value.
 
-error code [cannot_sign_out_managed_member](https://platform.claude.com/docs/en/api/http/beta/organization/users#beta_cannot_sign_out_managed_member)HTTP status 403
+
+
+HTTP status 403error_code: "cannot_sign_out_managed_member"
+
+
 
 The member has the `managed` role, and this API key or token cannot sign them out. The error message says which keys and tokens can.
 
-error code [cannot_sign_out_membership_admin](https://platform.claude.com/docs/en/api/http/beta/organization/users#beta_cannot_sign_out_membership_admin)HTTP status 403
+
+
+HTTP status 403error_code: "cannot_sign_out_membership_admin"
+
+
 
 The member is a membership admin, and the person the API key or token belongs to is not allowed to sign out membership admins.
 
-error code [cannot_sign_out_owner](https://platform.claude.com/docs/en/api/http/beta/organization/users#beta_cannot_sign_out_owner)HTTP status 403
+
+
+HTTP status 403error_code: "cannot_sign_out_owner"
+
+
 
 The member is an owner or has owner permissions, and this API key or token cannot sign them out. In a Claude Enterprise organization, an API key with the `write:members` scope can.
 
-error code [cannot_sign_out_privileged_member](https://platform.claude.com/docs/en/api/http/beta/organization/users#beta_cannot_sign_out_privileged_member)HTTP status 403
+
+
+HTTP status 403error_code: "cannot_sign_out_privileged_member"
+
+
 
 This OAuth token cannot sign out a membership admin or a member whose roles grant owner, user management, or identity and access management.
 
-error code [sandbox_egress_restricted](https://platform.claude.com/docs/en/api/http/$shared#sandbox_egress_restricted)HTTP status 403
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
 
 The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
@@ -505,14 +553,14 @@ Response 200
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "name": "Jane Doe",
   "role": "admin",
   "type": "user"
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -524,4 +572,4 @@ Response 200
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",

@@ -2,7 +2,7 @@
 title: "​●​ ​Updated all instances of “OSWorld” to specify “OSWorld-Verified”.​"
 source_url: "https://www-cdn.anthropic.com/6a5fa276ac68b9aeb0c8b6af5fa36326e0e166dd.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-05T06:21:15Z"
+fetched_at: "2026-12-11T06:25:33Z"
 tags: ["news-research"]
 ---
 

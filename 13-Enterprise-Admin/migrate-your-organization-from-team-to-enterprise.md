@@ -2,13 +2,11 @@
 title: "Migrate your organization from Team to Enterprise | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13779868-migrate-your-organization-from-team-to-enterprise"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-10T06:25:43Z"
+fetched_at: "2026-12-11T06:24:09Z"
 tags: ["enterprise"]
 ---
 
 # Migrate your organization from Team to Enterprise
-
-Updated today
 
 
 When upgrading from a Team plan to an Enterprise plan, we recommend you keep the same Team organization and follow the upgrade path to change it to Enterprise. This will allow you to preserve your data (memberships/roles, conversations, and projects) and some of the settings from your Team plan organization. If you create a brand new Enterprise organization, then you'll need to set up everything from scratch.
@@ -103,7 +101,7 @@ Read more about groups, group spend limits, and custom roles:
 
 - **SCIM provisioning sync:** Microsoft Entra ID pushes changes approximately every 40 minutes. Okta syncs more frequently.
 
-For detailed setup instructions, refer to **[Set up single sign-on (SSO)](../21-Account-Support/set-up-single-sign-on-sso-claude-help-center.md)** and **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195).**
+For detailed setup instructions, refer to **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885)** and **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195).**
 
 **Note:** Turning on SSO doesn't log anyone out. If you turn on **Require SSO for Claude**, it applies the next time each user logs in.
 

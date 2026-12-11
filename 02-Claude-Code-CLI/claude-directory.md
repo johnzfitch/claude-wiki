@@ -2,8 +2,8 @@
 title: "Explore the .claude directory - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-directory"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:07Z"
-last_modified: "Thu, 10 Dec 2026 05:22:00 GMT"
+fetched_at: "2026-12-11T06:23:36Z"
+last_modified: "Fri, 11 Dec 2026 05:04:11 GMT"
 tags: ["claude-code"]
 ---
 
@@ -286,6 +286,10 @@ The command leaves `shell-snapshots/` and `backups/` alone because those are not
 | `~/.claude/todos/`, `~/.claude/statsig/`, `~/.claude/logs/`, `~/.claude/image-cache/` | Nothing. Legacy directories not written by current versions. |
 
 Don’t delete `~/.claude.json`, `~/.claude/settings.json`, or `~/.claude/plugins/`: those hold your account details, preferences, and installed plugins.
+
+#### [](#finish-a-failed-claude-purge)Finish a failed `claude purge`
+
+If `claude purge` prints `Couldn't delete`, fix the cause or follow the instructions shown for each listed item. Then run the same command again, adding the project’s path if you picked the project from the interactive list. If the failed purge ran on a version before v2.1.339, also manually delete any paths in its `Couldn't delete` list that are inside `~/.claude/projects/`, `~/.claude/tasks/`, `~/.claude/debug/`, or `~/.claude/file-history/`.
 
 ## [](#related-resources)Related resources
 

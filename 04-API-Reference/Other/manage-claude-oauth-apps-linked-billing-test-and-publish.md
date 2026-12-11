@@ -2,7 +2,7 @@
 title: "Test and publish your app - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-03T06:30:31Z"
+fetched_at: "2026-12-11T06:24:17Z"
 tags: ["api", "testing"]
 ---
 
@@ -41,7 +41,7 @@ Claude Platform OAuth is a Beta Service: prerelease software provided under your
 
 A new [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md) app starts in testing, where only the [test users](#manage-test-users) you name can link their organizations to it. To open it to your customers, you prove your domain and [publish the app](#publish-the-app), and Anthropic reviews it. This page also covers how the [spend cap works while you test](#caps-while-testing) and how to change or delete the app.
 
-The [OAuth apps](https://platform.claude.com/settings/oauth-apps) page in the Claude Console displays each app’s status:
+The [OAuth apps](https://platform.claude.com/customers/oauth-apps) page in the Claude Console displays each app’s status:
 
 | Status | What it means |
 |:---|:---|
@@ -62,9 +62,9 @@ Until your app is live, its **Who can link** setting reads **Test users only**, 
 
 ### Add test users
 
-Testing uses real money: Anthropic charges each test user’s organization for the requests that you bill to it, as for any customer. A test user [links an organization](manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md) where they have the Admin or Billing role. That organization can’t be the one that owns the app. To test the app yourself, add your own address and link a second Claude organization of yours.
+Testing uses real money: Anthropic charges each test user’s organization for the requests that you bill to it, as for any customer. A test user [links an organization](manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md) where they have the Admin or Billing role. Until the app is live, that can be the organization that owns the app. To test the app yourself, see [what a test customer needs](manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md#before-you-begin).
 
-1.  Open the app from the [OAuth apps](https://platform.claude.com/settings/oauth-apps) page in the Console.
+1.  Open the app from the [OAuth apps](https://platform.claude.com/customers/oauth-apps) page in the Console.
 2.  On the **Settings** tab, find the **Test users** list under **Who can link**.
 3.  Enter the email address of a test user’s Claude account and click **Add**. Repeat for each test user.
 4.  Click **Save changes**.
@@ -73,6 +73,8 @@ The list has these rules:
 
 - It holds up to 10 people.
 - An address must match the account’s address exactly, but letter case doesn’t matter. `name+test@example.com` is a different address from `name@example.com`.
+
+If Anthropic has [limited your organization to billing customers](manage-claude-oauth-apps-organization-billing-connections.md#limited-to-billing-customers), a link to the organization that owns the app works only in the **Testing** status. After you publish the app, requests billed through that link get [`linked_billing_required`](manage-claude-oauth-apps-linked-billing-errors.md#linked-billing-required).
 
 ### Remove a test user
 
@@ -153,7 +155,7 @@ Deleting an app unlinks every customer and can’t be undone.
 Requests that bill a customer are refused, every OAuth token is revoked, and the client ID stops working. Anthropic doesn’t email your customers, so tell them first. To delete the app:
 
 1.  On the app’s **Settings** tab, save or discard any unsaved changes.
-2.  Under **Danger zone**, click **Delete app** and confirm with **Delete app**. The app’s row menu on the [OAuth apps](https://platform.claude.com/settings/oauth-apps) page also has **Delete**.
+2.  Under **Danger zone**, click **Delete app** and confirm with **Delete app**. The app’s row menu on the [OAuth apps](https://platform.claude.com/customers/oauth-apps) page also has **Delete**.
 
 To offer Linked billing again, create a new app, and have each customer link it. The new app starts in testing with a new client ID, and customers’ spend caps don’t carry over.
 
@@ -175,11 +177,11 @@ When you change a live app, the Console asks you to prove a domain only if you c
 
 - **The domain still reads Not proven:** The DNS change hasn’t taken effect. Close the dialog box and come back later. If you were publishing, click **Publish app** again. If you were changing a live app, make the same edit again: the Console gives you the same record until it expires.
 - **Check says that the record has expired:** A record works for 30 days from when the Console first displays it. Click **Get a new record** and add the new record.
-- **The dialog box displays a message in place of a record:** The message might say, for example, that your organization already has 20 domain names. You can’t continue until that’s resolved. For help, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
+- **The dialog box displays a message in place of a record:** The message might say, for example, that your organization already has 20 domain names. You can’t continue until that’s resolved. For help, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
 
 ### If the app isn’t approved
 
-You can’t publish the app again yourself, and a change doesn’t start a new review. To ask for another review, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md). After a rejected change to a live app, the change stays in effect, and new connections stay limited to your test users.
+You can’t publish the app again yourself, and a change doesn’t start a new review. To ask for another review, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support). After a rejected change to a live app, the change stays in effect, and new connections stay limited to your test users.
 
 ### While a change is in review or not approved
 

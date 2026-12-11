@@ -2,13 +2,11 @@
 title: "I think a user is infringing my copyright. How do I report it? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report-it"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-10T06:25:47Z"
+fetched_at: "2026-12-11T06:23:36Z"
 tags: ["safety"]
 ---
 
 # I think a user is infringing my copyright. How do I report it?
-
-Updated today
 
 
 If you believe someone using Claude is infringing your copyright, you can send us notice of the alleged infringement and we'll take appropriate action under the U.S. Digital Millennium Copyright Act (DMCA) or applicable local copyright laws, as well as the EU Digital Services Act, which may include restricting or terminating, in appropriate circumstances, the accounts of repeat infringers. Notices can be submitted through **[this form](https://claude.com/form/anthropic-content-reporting)** or by mail to the address below:
@@ -23,7 +21,7 @@ San Francisco, CA 94104-5401
 
 Attn: Legal / Copyright Agent
 
-Email: [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#27434a4446674649534f5548574e440944484a)
+Email: [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f490999795b4959a809c869b849d97da979b99)
 
 Phone: (415) 326-6303
 

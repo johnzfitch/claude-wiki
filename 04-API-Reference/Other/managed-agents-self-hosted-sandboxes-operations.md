@@ -2,7 +2,7 @@
 title: "Monitor and troubleshoot self-hosted workers - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-operations"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-03T06:30:34Z"
+fetched_at: "2026-12-11T06:23:33Z"
 tags: ["api"]
 ---
 
@@ -199,7 +199,7 @@ Where a memory store failure shows up depends on its kind:
 
 ### A custom tool call never returns
 
-If the session sits paused with a `requires_action` stop reason, no worker or client serves that tool. See [Serve a custom tool](managed-agents-self-hosted-sandboxes-custom-tools.md#serve-a-custom-tool).
+If the session sits `idle` with a `requires_action` stop reason, the call needs your [tool confirmation](managed-agents-permission-policies.md#respond-to-confirmation-requests), or no worker or client serves that tool. See [Serve a custom tool](managed-agents-self-hosted-sandboxes-custom-tools.md#serve-a-custom-tool).
 
 ### A wrapped MCP tool call hangs
 

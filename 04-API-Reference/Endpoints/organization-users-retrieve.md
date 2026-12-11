@@ -2,7 +2,7 @@
 title: "Get User - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/users/retrieve"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-03T06:30:32Z"
+fetched_at: "2026-12-11T06:24:23Z"
 tags: ["api"]
 ---
 
@@ -166,14 +166,14 @@ Response 200
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "name": "Jane Doe",
   "role": "admin",
   "type": "user"
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -185,4 +185,4 @@ Response 200
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
