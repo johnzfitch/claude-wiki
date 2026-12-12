@@ -2,7 +2,7 @@
 title: "Welcome to Anthropic! Before accessing our Services, please read these…"
 source_url: "https://www-cdn.anthropic.com/471bd07290603ee509a5ea0d5ccf131ea5897232/anthropic-vertex-commercial-terms-march-2024.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-11T06:24:33Z"
+fetched_at: "2026-12-12T06:22:17Z"
 tags: ["news-research"]
 ---
 

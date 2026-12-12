@@ -2,7 +2,7 @@
 title: "Get started with Claude for Education at your university (for Owners/Admins) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11139094-getting-started-with-claude-for-education-at-your-university-for-owners-admins"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-11T06:23:56Z"
+fetched_at: "2026-12-12T06:21:34Z"
 tags: ["enterprise"]
 ---
 
@@ -54,17 +54,17 @@ After getting started with your plan, choose which Education features you’d li
 
 - **[Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164)**
 
-- **[Enable and use web search](https://support.claude.com/en/articles/10684626)**
+- **[Enable and use web search](../15-Claude-AI-Features/enable-and-use-web-search-claude-help-center.md)**
 
 Familiarize yourself with audit logs, data retention controls, and other administrative features:
 
 - **[How to access audit logs](how-to-access-audit-logs.md)**
 
-- **[Purchase and manage seats on Enterprise plans](../17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans-claude-help-center.md)**
+- **[Purchase and manage seats on Enterprise plans](https://support.claude.com/en/articles/13393991)**
 
 - **[Configure custom data retention controls](https://support.claude.com/en/articles/10440198)**
 
-- **[Manage user feedback settings](../17-Billing-Plans/manage-user-feedback-settings-on-team-and-enterprise-plans-claude-help-center.md)**
+- **[Manage user feedback settings](https://support.claude.com/en/articles/10504844)**
 
 - **[How can I disable public projects?](../15-Claude-AI-Features/how-can-i-disable-public-projects.md)**
 

@@ -2,8 +2,8 @@
 title: "Choose a sandbox environment - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sandbox-environments"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:23:20Z"
-last_modified: "Sun, 29 Nov 2026 01:36:44 GMT"
+fetched_at: "2026-12-12T06:21:18Z"
+last_modified: "Sat, 12 Dec 2026 04:36:18 GMT"
 tags: ["claude-code", "containers"]
 ---
 
@@ -79,10 +79,10 @@ Match your goal to a row below, then read the detail section that follows.
 
 This option does not support native Windows. On Windows hosts, use WSL2 or one of the container or VM approaches below.
 
-The sandboxed Bash tool is built into Claude Code. It uses operating system primitives to restrict the filesystem and network access of Bash, PowerShell, and Monitor tool commands Claude runs. Run the `/sandbox` command to open the sandbox panel and choose a mode. The [Sandboxing](sandboxing.md) guide covers the approval modes, the default boundary, and how to widen or narrow it. The per-command sandbox does not cover everything that runs in a session:
+The sandboxed Bash tool is built into Claude Code. It uses operating system primitives to restrict the filesystem and network access of Bash, PowerShell, and Monitor tool commands Claude runs. Run the `/sandbox` command to open the sandbox panel and choose a mode. The [Sandboxing](sandboxing.md) guide covers the approval modes, the default limits, and how to change them. The per-command sandbox does not cover everything that runs in a session:
 
 - Other [built-in tools](tools-reference.md) such as Read, Edit, and WebFetch run inside the Claude Code process and do not spawn arbitrary code. [Permission rules](permissions.md) for path or domain gate them instead.
-- [MCP](../06-MCP-Tools/General/mcp.md) servers, [command hooks](../07-Hooks/hooks.md#command-hook-fields), and [plugin monitors](../08-Plugins-Skills/plugins-components.md#monitors) are separate processes that run unconstrained on the host. For other processes that run this way, see [What runs outside the sandbox](sandboxing.md#what-runs-outside-the-sandbox).
+- [MCP](../06-MCP-Tools/General/mcp.md) servers, [command hooks](../07-Hooks/hooks.md#command-hook-fields), and [plugin monitors](../08-Plugins-Skills/plugins-components.md#monitors) are separate processes that run unconstrained on the host. For other processes that run this way, see [What runs outside the sandbox](sandbox-reference.md#what-runs-outside-the-sandbox).
 
 To put built-in tools, MCP servers, and hooks all behind one OS boundary, run the whole Claude Code process inside the [sandbox runtime](#sandbox-runtime), the [dev container](#dev-containers), or a [custom container](#custom-container).
 
@@ -148,11 +148,13 @@ A dev container runs Claude Code inside a Docker container that VS Code or a com
 
 ## [](#custom-container)Custom container
 
-You can run Claude Code in any Docker or OCI container image with your own network policies, mounted volumes, and seccomp profiles. This is the most common path for organizations with existing container infrastructure or CI runners. Several managed sandbox and remote execution services can host the container for you. The same checklist applies as for any container you operate: review what is mounted writable, what credentials and tokens are reachable inside it, and what the network egress policy allows. You can layer the built-in Bash sandbox inside the container for per-command restrictions. Unprivileged containers need `enableWeakerNestedSandbox`, described in [Bubblewrap fails to start inside a container](sandboxing.md#bubblewrap-fails-to-start-inside-a-container).
+You can run Claude Code in any Docker or OCI container image with your own network policies, mounted volumes, and seccomp profiles. This is the most common path for organizations with existing container infrastructure or CI runners. Several managed sandbox and remote execution services can host the container for you. The same checklist applies as for any container you operate: review what is mounted writable, what credentials and tokens are reachable inside it, and what the network egress policy allows.
+
+You can layer the built-in Bash sandbox inside the container for per-command restrictions. Unprivileged containers need the `enableWeakerNestedSandbox` setting, described under [`Can't mount proc on /newroot/proc`](sandbox-troubleshooting.md#bubblewrap-fails-to-start-inside-a-container).
 
 ## [](#virtual-machine)Virtual machine
 
-A dedicated virtual machine provides the strongest separation, with its own kernel and, in cloud or microVM deployments, its own virtualized hardware. Options include cloud instances, local hypervisors, and microVMs such as Firecracker. Use this approach when your security policy requires kernel-level separation between the agent and the host, or when no host-level approach meets your compliance requirements. [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) provides a microVM with its own Docker daemon and workspace sync, which can run Claude Code on any host with Docker Sandboxes installed. It is a free, standalone product from Docker that does not require Docker Desktop.
+A dedicated virtual machine provides the strongest separation, with its own kernel and, in cloud or microVM deployments, its own virtualized hardware. Options include cloud instances, local hypervisors, and microVMs such as Firecracker. Use this approach when your security policy requires kernel-level separation between the agent and the host, or when no host-level approach meets your compliance requirements. [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) is a standalone product from Docker that can run Claude Code in a microVM with its own Docker daemon.
 
 ## [](#cloud-sessions)Cloud sessions
 
@@ -167,7 +169,7 @@ See [Use Claude Code in the cloud](claude-code-on-the-web.md) for plan availabil
 
 Individual developers can opt into any of the sandboxing approaches on this page. What an organization can enforce, and with which tools, depends on the approach:
 
-- **Built-in Bash sandbox**: the only approach Claude Code enforces itself. Deliver the `sandbox` settings keys through [managed settings](../13-Enterprise-Admin/managed-settings.md#delivery-mechanisms), either as a file managed by your MDM or through [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) on Claude.ai. See [Enforce sandboxing with managed settings](sandboxing.md#enforce-sandboxing-with-managed-settings) for the keys to deploy and how to keep developers from widening the policy.
+- **Built-in Bash sandbox**: the only approach Claude Code enforces itself. Deliver the `sandbox` settings keys through [managed settings](../13-Enterprise-Admin/managed-settings.md#delivery-mechanisms), either as a file managed by your MDM or from claude.ai as [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md). Start from the [example sandbox policy](sandbox-admin-config.md#enforce-sandboxing-with-managed-settings).
 - **Dev containers**: commit the [example dev container](devcontainer.md) to your repositories to standardize the environment across a team. This is a convention rather than an enforcement boundary, because Claude Code does not require a container. If developers should not be able to run Claude Code outside it, enforce that with your organization’s device management or software allowlisting tools.
 - **Custom containers and VMs**: distribute Claude Code through the approved image and use your organization’s device management or software allowlisting tools to prevent installation outside it.
 
@@ -182,7 +184,7 @@ These pages cover configuration and policy details for the sandboxing approaches
 - [Settings](settings-reference.md#sandbox-settings): all sandbox configuration keys, including managed settings delivery
 
 
-Bash sandbox
+Troubleshoot
 
 
 Cloud environments

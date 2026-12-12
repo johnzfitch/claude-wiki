@@ -2,7 +2,7 @@
 title: "Archive Workspace - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces/archive"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-04T06:21:44Z"
+fetched_at: "2026-12-12T06:21:27Z"
 tags: ["api"]
 ---
 
@@ -27,8 +27,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/organizations/workspaces/{workspace_id}/archive
-
-Archive Workspace
 
 ##### Path parameters
 
@@ -64,7 +62,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 
 
-error code sandbox_egress_restricted⁠HTTP status 403
+HTTP status 403error_code: "sandbox_egress_restricted"
 
 
 
@@ -72,11 +70,11 @@ The request came from a Claude sandbox with restricted network access, which is 
 
 
 
-error code storage_attached_during_archive⁠HTTP status 409
+HTTP status 409error_code: "storage_attached_during_archive"
 
 
 
-The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `org:external-storage:use` permission.
+The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `data-controls:external-storage:attach` permission.
 
 Archive Workspace
 
@@ -122,7 +120,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

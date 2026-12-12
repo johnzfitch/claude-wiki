@@ -2,8 +2,8 @@
 title: "Orchestrate subagents at scale with dynamic workflows - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/workflows"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:28Z"
-last_modified: "Fri, 11 Dec 2026 05:00:54 GMT"
+fetched_at: "2026-12-12T06:21:05Z"
+last_modified: "Sat, 12 Dec 2026 04:36:13 GMT"
 tags: ["agents", "claude-code", "prompting", "subagents"]
 ---
 
@@ -462,7 +462,7 @@ Workflows are available in the CLI, the Desktop app, the IDE extensions, [non-in
 - Set `"disableWorkflows": true` in `~/.claude/settings.json`. Persists across sessions.
 - Set `CLAUDE_CODE_DISABLE_WORKFLOWS=1`. Read at startup, so it applies wherever you set it.
 
-To turn workflows off for your whole organization, set `"disableWorkflows": true` in [managed settings](../13-Enterprise-Admin/server-managed-settings.md), or use the toggle on the [Claude Code admin settings](https://claude.ai/admin-settings/claude-code) page. When workflows are disabled:
+To turn workflows off for your whole organization, set `"disableWorkflows": true` in [managed settings](../13-Enterprise-Admin/server-managed-settings.md), or use the toggle on the [Claude Code admin settings](https://claude.ai/admin-settings/claude-code) page. If you use only the admin settings toggle or [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), workflows can still run when `ANTHROPIC_BASE_URL` points at an LLM gateway. For the settings to deploy, see [Keep dynamic workflows off in gateway sessions](../13-Enterprise-Admin/llm-gateway.md#keep-dynamic-workflows-off-in-gateway-sessions). When workflows are disabled:
 
 - The `/workflows` progress view, the workflow commands, and the `/workflow-authoring` skill are unavailable
 - The `ultracode` keyword no longer triggers a run, and the **Ultracode** toggle is removed from `/effort`

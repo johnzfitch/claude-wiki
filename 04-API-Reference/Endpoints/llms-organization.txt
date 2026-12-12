@@ -17201,7 +17201,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -20061,7 +20061,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 
 
-error code cannot_remove_last_member⁠HTTP status 400
+HTTP status 400error_code: "cannot_remove_last_member"
 
 
 
@@ -20069,7 +20069,7 @@ The user is the organization's only member. Add another member before removing t
 
 
 
-error code api_key_requester_unconfirmed⁠HTTP status 403
+HTTP status 403error_code: "api_key_requester_unconfirmed"
 
 
 
@@ -20077,7 +20077,7 @@ The API could not confirm that this request came from your organization, so it r
 
 
 
-error code sandbox_egress_restricted⁠HTTP status 403
+HTTP status 403error_code: "sandbox_egress_restricted"
 
 
 
@@ -20085,7 +20085,7 @@ The request came from a Claude sandbox with restricted network access, which is 
 
 
 
-error code concurrent_membership_change⁠HTTP status 409
+HTTP status 409error_code: "concurrent_membership_change"
 
 
 
@@ -20117,7 +20117,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -20782,8 +20782,6 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/organizations/workspaces/{workspace_id}/archive
 
-Archive Workspace
-
 ##### Path parameters
 
 workspace_id: string
@@ -20818,7 +20816,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 
 
-error code sandbox_egress_restricted⁠HTTP status 403
+HTTP status 403error_code: "sandbox_egress_restricted"
 
 
 
@@ -20826,11 +20824,11 @@ The request came from a Claude sandbox with restricted network access, which is 
 
 
 
-error code storage_attached_during_archive⁠HTTP status 409
+HTTP status 409error_code: "storage_attached_during_archive"
 
 
 
-The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `org:external-storage:use` permission.
+The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `data-controls:external-storage:attach` permission.
 
 Archive Workspace
 
@@ -20876,7 +20874,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -21545,8 +21543,6 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/organizations/workspaces/{workspace_id}/members
 
-Create Workspace Member
-
 ##### Path parameters
 
 workspace_id: string
@@ -21671,7 +21667,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 
 
-error code workspace_member_limit_exceeded⁠HTTP status 400
+HTTP status 400error_code: "workspace_member_limit_exceeded"
 
 
 
@@ -21679,7 +21675,7 @@ The workspace has reached the member limit that Anthropic set for it.
 
 
 
-error code sandbox_egress_restricted⁠HTTP status 403
+HTTP status 403error_code: "sandbox_egress_restricted"
 
 
 
@@ -21717,7 +21713,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -22274,8 +22270,6 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/organizations/workspaces/{workspace_id}/members/{user_id}
 
-Update Workspace Member
-
 ##### Path parameters
 
 workspace_id: string
@@ -22404,7 +22398,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 
 
-error code workspace_member_limit_exceeded⁠HTTP status 400
+HTTP status 400error_code: "workspace_member_limit_exceeded"
 
 
 
@@ -22412,7 +22406,7 @@ The workspace has reached the member limit that Anthropic set for it.
 
 
 
-error code sandbox_egress_restricted⁠HTTP status 403
+HTTP status 403error_code: "sandbox_egress_restricted"
 
 
 
@@ -22449,7 +22443,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -23479,8 +23473,6 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/organizations/workspaces/{workspace_id}
 
-Get Workspace
-
 ##### Path parameters
 
 workspace_id: string
@@ -23552,7 +23544,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -24111,7 +24103,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 
 
-error code sandbox_egress_restricted⁠HTTP status 403
+HTTP status 403error_code: "sandbox_egress_restricted"
 
 
 
@@ -24144,7 +24136,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

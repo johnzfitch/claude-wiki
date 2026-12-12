@@ -2,8 +2,8 @@
 title: "Set up Claude Code for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/admin-setup"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-11T06:23:24Z"
-last_modified: "Fri, 11 Dec 2026 05:02:27 GMT"
+fetched_at: "2026-12-12T06:20:33Z"
+last_modified: "Sat, 12 Dec 2026 04:36:11 GMT"
 tags: ["api", "claude-code", "enterprise"]
 ---
 
@@ -40,7 +40,7 @@ SSO, SCIM provisioning, and seat assignment are configured at the Claude account
 |:---|:---|:---|
 | [Choose your API provider](#choose-your-api-provider) | Where Claude Code authenticates and how it’s billed | [Authentication](../02-Claude-Code-CLI/authentication.md), [Amazon Bedrock](../02-Claude-Code-CLI/amazon-bedrock.md), [Google Cloud’s Agent Platform](../02-Claude-Code-CLI/google-vertex-ai.md), [Microsoft Foundry](../02-Claude-Code-CLI/microsoft-foundry.md) |
 | [Decide how settings reach devices](#decide-how-settings-reach-devices) | How managed policy reaches developer machines | [Server-managed settings](server-managed-settings.md), [Delivery mechanisms](managed-settings.md#delivery-mechanisms) |
-| [Decide what to enforce](#decide-what-to-enforce) | Which tools, commands, and integrations are allowed | [Permissions](../02-Claude-Code-CLI/permissions.md), [Sandboxing](../02-Claude-Code-CLI/sandboxing.md) |
+| [Decide what to enforce](#decide-what-to-enforce) | Which tools, commands, and integrations are allowed | [Permissions](../02-Claude-Code-CLI/permissions.md), [Sandboxing](../02-Claude-Code-CLI/sandboxing.md), [Sandbox policy](../02-Claude-Code-CLI/sandbox-admin-config.md) |
 | [Set up usage visibility](#set-up-usage-visibility) | How you track spend and adoption | [Analytics](analytics.md), [Monitoring](monitoring-usage.md), [Costs](../17-Billing-Plans/costs.md) |
 | [Review data handling](#review-data-handling) | Data retention and compliance posture | [Data usage](data-usage.md), [Security](security.md) |
 
@@ -94,7 +94,7 @@ Managed settings can lock down tools, turn on sandboxing, restrict MCP servers a
 | [MCP server control](../06-MCP-Tools/General/managed-mcp.md) | Restrict which MCP servers users can add or connect to, deploy a fixed set, or provide remote servers to every user alongside their own | `allowedMcpServers`, `deniedMcpServers`, `allowManagedMcpServersOnly`, `managedMcpServers`, or a deployed `managed-mcp.json` file |
 | [Plugin marketplace control](../08-Plugins-Skills/plugins-org.md#restrict-what-users-can-install) | Restrict which marketplace sources users can add and install from, and reject the CLI flags that sideload plugins, agents, and MCP servers for a single run. Block [`command` plugin sources](../08-Plugins-Skills/plugins-marketplace-reference.md#command-plugin-source), and allowlist which marketplaces’ plugins can be suggested in the terminal | `strictKnownMarketplaces`, `blockedMarketplaces`, `disableSideloadFlags`, `disableCommandPluginSources`, `pluginSuggestionMarketplaces` |
 | [Customization lockdown](../02-Claude-Code-CLI/settings-reference.md#strictpluginonlycustomization) | Block skills, agents, hooks, and MCP servers from user and project sources. Locking skills also stops the [skills your developers enable on claude.ai](../08-Plugins-Skills/skills.md#where-synced-skills-load) from syncing | `strictPluginOnlyCustomization` |
-| [Disable claude.ai sync](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiskills) | Stop Claude Code from loading the [skills](../08-Plugins-Skills/skills.md#how-synced-skills-behave) and [plugins](../08-Plugins-Skills/plugins-loading.md#synced-plugins) your developers enable on claude.ai. If you turn off Skills for your organization on claude.ai, Claude Code stops syncing both, and on v2.1.273 or later it also removes the ones it already synced. To stop either one without turning Skills off, set its key to `false` in managed settings | `syncClaudeAiSkills`, `syncClaudeAiPlugins` |
+| [Disable claude.ai sync](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiskills) | Stop terminal sessions from downloading the [skills](../08-Plugins-Skills/skills.md#how-synced-skills-behave) and [plugins](../08-Plugins-Skills/plugins-loading.md#synced-plugins) your developers enable on claude.ai. If you turn off the **Plugins and skills** setting for your organization on claude.ai, Claude Code stops syncing both. On v2.1.273 or later it also removes the ones it already synced. To stop either one and keep that setting on, set its key to `false` in managed settings | `syncClaudeAiSkills`, `syncClaudeAiPlugins` |
 | [Hook restrictions](../02-Claude-Code-CLI/settings-reference.md#allowmanagedhooksonly) | Restrict which hooks run and restrict HTTP hook URLs; see [what runs under `allowManagedHooksOnly`](../02-Claude-Code-CLI/settings-reference.md#what-runs-under-allowmanagedhooksonly) for the full effect list | `allowManagedHooksOnly`, `allowedHttpHookUrls` |
 | [Login method enforcement](../02-Claude-Code-CLI/settings-reference.md#forceloginmethod) | Restrict login to a specific method. The restriction applies across the VS Code extension, Agent SDK, `claude setup-token`, and `/install-github-app`. Don’t rely on a `claudeai` or `console` value to block other logins at the terminal’s interactive login screen, reached by `/login` or first-run onboarding. Before v2.1.212, only terminal logins applied this key or `forceLoginOrgUUID` | `forceLoginMethod` |
 | [Login organization enforcement](../02-Claude-Code-CLI/settings-reference.md#forceloginorguuid) | Restrict claude.ai logins to your organization in the terminal, VS Code extension, and Agent SDK. Don’t rely on this key to restrict the organization for Claude Console logins. Claude Code doesn’t check it for [gateway](claude-apps-gateway.md) sign-in | `forceLoginOrgUUID` |
@@ -112,16 +112,16 @@ If your members sign in through claude.ai or the Anthropic API and you’re on a
 
 - [Organization model restrictions](../02-Claude-Code-CLI/model-config.md#organization-model-restrictions): disable individual models. Enforced server-side.
 - [Organization default model](../02-Claude-Code-CLI/model-config.md#organization-default-model): set which model new sessions start on. Members can still switch models. To return them to your default, turn on the override that section describes. To limit which models they can pick, use [organization model restrictions](../02-Claude-Code-CLI/model-config.md#organization-model-restrictions).
-- [Organization effort limits](../02-Claude-Code-CLI/model-config.md#organization-effort-limits): cap effort levels per role. Enforced server-side.
+- [Organization effort limits](../02-Claude-Code-CLI/model-config.md#organization-effort-limits): cap effort levels per role.
 
 None of these controls reach sessions on Amazon Bedrock, Google Cloud’s Agent Platform, Microsoft Foundry, or [Claude Platform on AWS](../02-Claude-Code-CLI/claude-platform-on-aws.md). On those providers, use managed settings instead: `availableModels` for restrictions, `model` for a default, and [`maxEffortLevel`](../02-Claude-Code-CLI/settings-reference.md#maxeffortlevel) for an effort cap. [Cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md) have their own admin surfaces on claude.ai:
 
-- **Cloud environments page**: Owners create [organization-shared environments](../02-Claude-Code-CLI/cloud-environments.md#organization-shared-environments) that set the [network access level](../02-Claude-Code-CLI/cloud-environments.md#network-access), environment variables, and setup script for members’ cloud sessions.
+- **Cloud environments page**: Owners create [organization-shared environments](../02-Claude-Code-CLI/cloud-environments.md#organization-shared-environments) that set the [network access level](../02-Claude-Code-CLI/cloud-environments.md#network-access), environment variables, and setup script for members’ cloud sessions. Owners can also [turn off personal environments](../02-Claude-Code-CLI/cloud-environments.md#turn-off-personal-environments) there.
 - **Default environment**: Owners choose the organization’s default environment separately, at [claude.ai/admin-settings/claude-code](https://claude.ai/admin-settings/claude-code).
 - **Git providers page**: see [Connected GitHub accounts](#connected-github-accounts) for the GitHub accounts linked to your organization.
 - **Projects page**: Owners [turn Projects on or off](../02-Claude-Code-CLI/claude-projects.md#turn-projects-on-for-your-organization) for the organization.
 
-Permission rules and sandboxing cover different layers. Denying WebFetch blocks Claude’s fetch tool, but if Bash is allowed, `curl` and `wget` can still reach any URL. Sandboxing closes that gap with a network domain allowlist enforced at the OS level. For the threat model these controls defend against, see [Security](security.md).
+Permission rules and sandboxing cover different layers. Denying WebFetch blocks Claude’s fetch tool, but if Bash is allowed, `curl` and `wget` can still reach any URL. Bash sandboxing can limit which hosts those commands reach, but it [isn’t a security boundary](../02-Claude-Code-CLI/sandboxing.md#limitations). For the threat model these controls defend against, see [Security](security.md).
 
 ### [](#connected-github-accounts)Connected GitHub accounts
 
@@ -212,7 +212,7 @@ For login issues, point developers to [authentication troubleshooting](../02-Cla
 - Run `claude update` if the enterprise auth option is missing
 - Restart the terminal after updating
 
-If a developer sees “You haven’t been added to your organization yet,” confirm that you added them the way your [provisioning mode](set-up-jit-or-scim-provisioning.md) requires and that a seat is available.
+If a developer sees “You haven’t been added to your organization yet,” confirm that you added them the way your [provisioning mode](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning) requires and that a seat is available.
 
 ## [](#next-steps)Next steps
 

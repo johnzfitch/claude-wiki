@@ -2,8 +2,8 @@
 title: "Run tool calls from code with Code Mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-mode"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-07T06:24:15Z"
-last_modified: "Sun, 06 Dec 2026 16:56:22 GMT"
+fetched_at: "2026-12-12T06:20:48Z"
+last_modified: "Sat, 12 Dec 2026 04:36:10 GMT"
 tags: ["claude-code"]
 ---
 
@@ -287,7 +287,7 @@ To stop the code at a prompt for one of its tool calls, answer **No** without a 
 
 ### [](#limit-shell-commands-with-the-sandbox)Limit shell commands with the sandbox
 
-Your [sandbox](sandboxing.md) settings apply to the shell commands that code runs. The JavaScript itself and its file, web, and MCP tool calls run [outside the sandbox](sandboxing.md#what-runs-outside-the-sandbox). To isolate the JavaScript and those calls too, run Claude Code in a [container or virtual machine](sandbox-environments.md). To keep commands in the sandbox when code requests to run them unsandboxed, turn on [strict sandbox mode](sandboxing.md#turn-off-the-retry-with-strict-sandbox-mode). In auto mode, the classifier reviews the code that makes the request, and the command has no separate review.
+Your [sandbox](sandboxing.md) settings apply to the shell commands that code runs. The JavaScript itself and its file, web, and MCP tool calls run [outside the sandbox](sandbox-reference.md#what-runs-outside-the-sandbox). To isolate the JavaScript and those calls too, run Claude Code in a [container or virtual machine](sandbox-environments.md). To keep commands in the sandbox when code requests to run them unsandboxed, turn on [strict sandbox mode](sandbox-setup.md#turn-off-the-retry-with-strict-sandbox-mode). In auto mode, the classifier reviews the code that makes the request, and the command has no separate review.
 
 ### [](#long-running-code)Long-running code
 

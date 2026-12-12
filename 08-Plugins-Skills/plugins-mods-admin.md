@@ -2,8 +2,8 @@
 title: "Manage mods for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/admin"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-08T06:25:25Z"
-last_modified: "Tue, 08 Dec 2026 05:26:26 GMT"
+fetched_at: "2026-12-12T06:21:17Z"
+last_modified: "Sat, 12 Dec 2026 04:36:18 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -222,7 +222,7 @@ Mod policies range from no installed mods at all to any mod a user chooses, with
 | No installed mod runs, with settings hooks untouched | In managed settings, set [`allowManagedModsOnly`](#set-options-on-the-built-in-guard) and don’t enable a plugin that contains a mod |
 | No installed mods and no hooks at all, your managed hooks included | Set `disableAllHooks` to `true` |
 | Only your organization’s mods | Set the guard’s [`allowManagedModsOnly` option](#stop-user-installed-mods-from-loading), and [install your mods](#install-your-organizations-mods) so that they count as yours |
-| Any mod from marketplaces you approve outside claude.ai | Set a [marketplace allowlist](plugins-org.md#restrict-what-users-can-install) without `skills-dir`, set `disableSideloadFlags` to `true`, and set [`syncClaudeAiPlugins`](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiplugins) to `false` |
+| Any mod from marketplaces you approve outside claude.ai | Set a [marketplace allowlist](plugins-org.md#restrict-what-users-can-install) without `skills-dir`, set `disableSideloadFlags` to `true`, and [stop plugins synced from claude.ai](plugins-org.md#lock-every-source-out) |
 | Any mod, with your own mod checking the others | [Install your mod](#install-your-organizations-mods), and list it with `sec-default@builtin` in `prependPlugins` |
 
 What each setting does:

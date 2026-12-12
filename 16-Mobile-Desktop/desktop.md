@@ -2,8 +2,8 @@
 title: "Desktop application - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-11T06:23:18Z"
-last_modified: "Fri, 11 Dec 2026 05:00:51 GMT"
+fetched_at: "2026-12-12T06:20:30Z"
+last_modified: "Sat, 12 Dec 2026 04:36:18 GMT"
 tags: ["claude-code", "cli", "desktop", "enterprise"]
 ---
 
@@ -232,7 +232,7 @@ To give Claude a file, @mention it or attach it in the prompt box:
 
 ### [](#choose-a-permission-mode)Choose a permission mode
 
-Permission modes control how much autonomy Claude has during a session: whether it asks before editing files, running commands, or both. You can switch permission modes at any time using the mode selector in the row under the prompt box. To approve each change yourself, switch to Manual. To set a default permission mode for new local sessions, add `permissions.defaultMode` to your [settings file](../02-Claude-Code-CLI/settings.md#where-settings-live). A mode you pick in a local session is remembered per folder and outranks a `defaultMode` in the project’s `.claude/` settings. A new local session can still start in a `defaultMode` from `~/.claude/settings.json` or managed settings, so check the selector before your first message. If you pick Plan, it applies to this session only.
+Permission modes control whether Claude asks before editing files, running commands, or both. Switch permission modes from the mode selector in the row under the prompt box. To approve each change yourself, switch to Manual. To set a default permission mode for new local sessions, add `permissions.defaultMode` to your [settings file](../02-Claude-Code-CLI/settings.md#where-settings-live). A mode you pick in a local session is remembered per folder and outranks a `defaultMode` in the project’s `.claude/` settings. A new local session can still start in a `defaultMode` from `~/.claude/settings.json` or managed settings, so check the selector before your first message. If you pick Plan, it applies to this session only.
 
 | Mode | Settings key | Behavior |
 |----|----|----|
@@ -312,7 +312,7 @@ Outside Auto and Bypass permissions modes, a permission card appears before Clau
 - **Allow for this session**: approves that site in this session for up to 24 hours, ending sooner if you quit the app or archive the session
 - **Always allow**: saves the approval for that site on your device, and you can revoke it in Settings
 
-Each site needs its own approval. Your local dev servers and project files don’t need approval. Even on an approved site, Claude won’t purchase items, create accounts, or bypass CAPTCHAs without your input. Browsing in the Browser pane uses the same safety model as the [Claude in Chrome extension](../03-IDE-Integrations/chrome.md). See [Using Claude in Chrome safely](https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely) for how Claude handles sensitive sites and risky actions.
+Each site needs its own approval. Your local dev servers and project files don’t need approval. Even on an approved site, Claude won’t purchase items, create accounts, or bypass CAPTCHAs without your input. Browsing in the Browser pane uses the same safety model as the [Claude in Chrome extension](../03-IDE-Integrations/chrome.md). See [Using Claude in Chrome safely](../15-Claude-AI-Features/using-claude-in-chrome-safely.md) for how Claude handles sensitive sites and risky actions.
 
 #### [](#choose-between-the-browser-and-the-chrome-extension)Choose between the Browser and the Chrome extension
 
@@ -320,7 +320,7 @@ The Browser pane uses a clean browser profile, separate from your personal brows
 
 #### [](#restrict-external-browsing-for-your-organization)Restrict external browsing for your organization
 
-The Browser follows the same [site allowlist and blocklist controls](https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls) as the Claude in Chrome extension. If your organization already configured those lists for the extension, the Browser respects them automatically. Administrators can also turn off Claude’s tools on external pages with the [`browserExternalPageTools` managed setting](#managed-settings). With tools disabled, users can still visit external sites; Claude’s tools can’t read or act on them. To turn off external browsing entirely, set the [`disableBrowserExternalNavigation` managed setting](#managed-settings) to `true`. This blocks all external navigation in the Browser, including sites on your organization’s allowlist. Localhost dev servers and file previews keep working, but [HTML previews in SSH and WSL sessions](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) don’t run scripts. Use `browserExternalPageTools` to let users keep browsing external sites without Claude’s tools, and `disableBrowserExternalNavigation` to block external sites for both users and Claude.
+The Browser follows the same [site allowlist and blocklist controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls.md) as the Claude in Chrome extension. If your organization already configured those lists for the extension, the Browser respects them automatically. Administrators can also turn off Claude’s tools on external pages with the [`browserExternalPageTools` managed setting](#managed-settings). With tools disabled, users can still visit external sites; Claude’s tools can’t read or act on them. To turn off external browsing entirely, set the [`disableBrowserExternalNavigation` managed setting](#managed-settings) to `true`. This blocks all external navigation in the Browser, including sites on your organization’s allowlist. Localhost dev servers and file previews keep working, but [HTML previews in SSH and WSL sessions](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) don’t run scripts. Use `browserExternalPageTools` to let users keep browsing external sites without Claude’s tools, and `disableBrowserExternalNavigation` to block external sites for both users and Claude.
 
 #### [](#external-browsing-settings-also-apply-to-cowork-and-chat)External browsing settings also apply to Cowork and chat
 
@@ -329,7 +329,7 @@ If you set `browserExternalPageTools` or `disableBrowserExternalNavigation`, you
 - **`browserExternalPageTools` set to `"disabled"`**: Claude’s tools can’t open, read, or act on pages in the built-in browser, including localhost pages. Users can still browse in it themselves.
 - **`disableBrowserExternalNavigation` set to `true`**: the built-in browser is off for users and Claude, including for localhost pages
 
-The [Claude in Chrome extension](../03-IDE-Integrations/chrome.md) stays on when you set either key. To restrict the extension, use the [Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls).
+The [Claude in Chrome extension](../03-IDE-Integrations/chrome.md) stays on when you set either key. To restrict the extension, use the [Claude in Chrome admin controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls.md).
 
 ### [](#review-changes-with-diff-view)Review changes with diff view
 
@@ -480,7 +480,7 @@ Computer use in the Code tab is available on macOS and Windows for Pro, Max, and
 
 Check that computer use is [on in Settings](#enable-computer-use) before you ask Claude to control your screen. On macOS, you also need to grant Accessibility and Screen Recording permissions. On macOS 15 or later, computer use can also run in the background: Claude works in the apps you’ve approved while you keep working.
 
-Unlike the [sandboxed Bash tool](../02-Claude-Code-CLI/sandboxing.md), computer use runs on your actual desktop with access to whatever you approve. Claude checks each action and flags potential prompt injection from on-screen content, but the trust boundary is different. See the [computer use safety guide](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork-claude-help-center.md) for best practices.
+Unlike the [sandboxed Bash tool](../02-Claude-Code-CLI/sandboxing.md), computer use runs on your actual desktop with access to whatever you approve. Claude checks each action and flags potential prompt injection from on-screen content, but the trust boundary is different. See the [computer use safety guide](https://support.claude.com/en/articles/14128542) for best practices.
 
 ### [](#when-computer-use-applies)When computer use applies
 
@@ -710,7 +710,7 @@ These cases are covered on other pages:
 - **Connectors is grayed out in a WSL session**: see [If the terminal or connectors are unavailable](desktop-wsl.md#check-for-the-terminal-and-connectors)
 - **Cloud sessions**: see [How connectors reach Claude Code](../06-MCP-Tools/General/mcp.md#how-connectors-reach-claude-code)
 
-Once connected, Claude can read your calendar, send messages, create issues, and interact with your tools directly. You can ask Claude what connectors are configured in your session. To manage or disconnect connectors, click **Customize** or **Plugins** in the sidebar and open the **Connectors** tab. If you don’t see a **Connectors** tab, find your connectors in the **Your plugins** section. For integrations not in the connector directory, [add MCP servers manually](../06-MCP-Tools/General/mcp.md#installing-mcp-servers). You can also [create custom connectors](../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md).
+Once connected, Claude can read your calendar, send messages, create issues, and interact with your tools directly. You can ask Claude what connectors are configured in your session. To manage or disconnect connectors, click **Customize** or **Plugins** in the sidebar and open the **Connectors** tab. If you don’t see a **Connectors** tab, find your connectors in the **Your plugins** section. For integrations not in the connector directory, [add MCP servers manually](../06-MCP-Tools/General/mcp.md#installing-mcp-servers). You can also [create custom connectors](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp).
 
 ### [](#use-skills)Use skills
 
@@ -2566,7 +2566,7 @@ To see which version of the desktop app you’re running, do the following:
 - **macOS**: click **Claude** in the menu bar, then **About Claude**
 - **Windows**: click **Help**, then **About Claude**
 
-Click the version number to copy it to your clipboard. To get new versions sooner on Claude Desktop v4.29.0 or later, set **Release channel** to **Latest**. Go to **Settings \> This computer \> System**, or to **Settings \> Desktop app** if the menu doesn’t list **This computer**. For where the setting is available and what to expect when you switch back to **Stable**, see [Choose a release channel](install-claude-desktop.md#h_ac219b3bde).
+Click the version number to copy it to your clipboard. To get new versions sooner on Claude Desktop v4.29.0 or later, set **Release channel** to **Latest**. Go to **Settings \> This computer \> System**, or to **Settings \> Desktop app** if the menu doesn’t list **This computer**. For where the setting is available and what to expect when you switch back to **Stable**, see [Choose a release channel](https://support.claude.com/en/articles/10065433-install-claude-desktop#h_ac219b3bde).
 
 #### [](#claude-code-version-in-the-code-tab)Claude Code version in the Code tab
 

@@ -2,7 +2,7 @@
 title: "How to get support for Claude for Government | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13047024-how-to-get-support-for-claude-for-government"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-11T06:24:58Z"
+fetched_at: "2026-12-12T06:21:34Z"
 tags: ["claude-ai"]
 ---
 

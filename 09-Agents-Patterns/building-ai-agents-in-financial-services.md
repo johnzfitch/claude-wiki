@@ -2,7 +2,7 @@
 title: "Building AI agents for financial services | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/building-ai-agents-in-financial-services"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-11T06:23:18Z"
+fetched_at: "2026-12-12T06:20:25Z"
 tags: ["agents"]
 ---
 
@@ -210,6 +210,15 @@ Learn more about how organizations like Visa, Citi, and NBIM are transforming t
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 11, 2026
+
+### Giving defenders the advantage in the AI transition
+
+Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.
+
+Claude Enterprise
+
+
 Article Dec 8, 2026
 
 ### Our PRs doubled every 45 days. Here's how code review kept up.
@@ -237,14 +246,3 @@ Article Dec 7, 2026
 The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.
 
 Claude Platform
-
-
-Article Nov 25, 2026
-
-### Migrating our Messages API to Rust
-
-How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.
-
-Claude Platform
-
-(opens in new tab)

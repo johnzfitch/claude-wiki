@@ -2,7 +2,7 @@
 title: "Manage Explore on Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18944548-manage-explore-on-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-11T06:25:15Z"
+fetched_at: "2026-12-12T06:21:56Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -269,7 +269,7 @@ Some Explore features are limited or unavailable for organizations with these co
 
 ### Does Explore share our artifacts outside our organization?
 
-No. External sharing and email invitations have their own settings. Learn more under **[Manage sharing outside your organization](artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md#h_fd0c095985)**.
+No. External sharing and email invitations have their own settings. Learn more under **[Manage sharing outside your organization](https://support.claude.com/en/articles/16994751#h_fd0c095985)**.
 
 ### Does our retention period still apply?
 
@@ -297,6 +297,6 @@ Only if they already could. Users with Contributor access or higher can usually 
 
 ### Do these settings control Claude profiles?
 
-No. A Claude profile belongs to a person's own account, so organization settings don't make it public or private. Your organization's artifacts can't be added to one. If "Email invitations outside your organization" is on, anyone invited as an Editor, including a user's own personal account, can make a copy and add it to their profile. The copy includes uploaded files but no saved data, and it stays if you remove their access. Anyone signed in can do the same with an artifact shared by public link. Learn more in **[Create a Claude profile and choose a username](https://support.claude.com/en/articles/18519800)**.
+No. A Claude profile belongs to a person's own account, so organization settings don't make it public or private. Your organization's artifacts can't be added to one. If "Email invitations outside your organization" is on, anyone invited as an Editor, including a user's own personal account, can make a copy and add it to their profile. The copy includes uploaded files but no saved data, and it stays if you remove their access. Anyone signed in can do the same with an artifact shared by public link. Learn more in **[Create a Claude profile and choose a username](../15-Claude-AI-Features/create-a-claude-profile-and-choose-a-username-claude-help-center.md)**.
 
 Learn more about the steps users follow in **[Use Explore to find and make your own artifacts](https://support.claude.com/en/articles/18944521)**.

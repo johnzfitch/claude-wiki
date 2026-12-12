@@ -2,8 +2,8 @@
 title: "Tools reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/tools-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:55Z"
-last_modified: "Fri, 11 Dec 2026 05:09:16 GMT"
+fetched_at: "2026-12-12T06:21:11Z"
+last_modified: "Sat, 12 Dec 2026 04:36:22 GMT"
 tags: ["agents", "claude-code", "git", "hooks", "search"]
 ---
 
@@ -252,7 +252,7 @@ A command that a [foreground subagent](../09-Agents-Patterns/sub-agents.md#run-s
 In a session that runs unattended, such as a run with the `-p` flag, an Agent SDK application, a CI job, or a cloud session, background Bash and PowerShell commands have a time limit. A local session you work in from a terminal, the desktop app, or the VS Code extension has no time limit on background commands. The time limit requires Claude Code v2.1.285 or later. Before v2.1.288, it applied in every session. The time limit counts from the moment the command enters the background:
 
 - A command that Claude starts in the background gets 30 minutes, or the `timeout` Claude passes with `run_in_background`, up to a maximum of 2 hours
-- A command that starts in the foreground and then moves to the background at its timeout gets 30 minutes from the move
+- A command that starts in the foreground and then moves to the background at its timeout gets 30 minutes from the move. If Claude asked for a `timeout` past the [foreground ceiling](#timeout-and-output-limits), the command gets the unused part when that’s longer, up to 2 hours
 
 In a run with the `-p` flag whose prompt you pass as text rather than with `--input-format stream-json`, both defaults are 10 minutes instead of 30. When a background command reaches its time limit, Claude Code stops it and tells Claude why, and Claude can start the command again with a longer `timeout` if the work still needs it. The stop notice reads `Background command "<description>" was stopped after reaching its background time limit`.
 
@@ -359,7 +359,7 @@ Glob supports standard glob syntax including `**` for recursive directory matchi
 - `src/**/*.ts` matches all `.ts` files under `src/`
 - `*.{json,yaml}` matches `.json` and `.yaml` files in the current directory
 
-Results are sorted by modification time and capped at 100 files. If the cap is hit, Claude sees a truncation flag in the result and can narrow the pattern. Glob doesn’t respect `.gitignore` by default, so it finds gitignored files alongside tracked ones. This differs from [Grep](#grep-tool-behavior), which skips gitignored files. To make Glob respect `.gitignore`, set `CLAUDE_CODE_GLOB_NO_IGNORE=false` before launching Claude Code.
+Results are sorted by modification time and capped. If the cap is hit, Claude sees a truncation flag in the result and can narrow the pattern. Glob doesn’t respect `.gitignore` by default, so it finds gitignored files alongside tracked ones. This differs from [Grep](#grep-tool-behavior), which skips gitignored files. To make Glob respect `.gitignore`, set `CLAUDE_CODE_GLOB_NO_IGNORE=false` before launching Claude Code.
 
 ### [](#glob-permission-and-input-checks)Glob permission and input checks
 
@@ -473,7 +473,7 @@ Set `CLAUDE_CODE_USE_POWERSHELL_TOOL=1` in your environment or in `settings.json
 }
 ```
 
-On Windows, set the variable to `0` to turn the tool off. On Linux, macOS, and WSL, the tool requires PowerShell 7 or later: install `pwsh` and ensure it is on your `PATH`. On Windows, Claude Code auto-detects `pwsh.exe` for PowerShell 7+ with a fallback to `powershell.exe` for PowerShell 5.1. When the tool is enabled, Claude treats PowerShell as the primary shell. The Bash tool remains available for POSIX scripts when Git Bash is installed. Claude Code spawns PowerShell with `-ExecutionPolicy Bypass` at process scope only, so `.ps1` scripts and module imports work on default Windows installs without changing the machine’s policy. Process-scope bypass doesn’t override Group Policy `MachinePolicy` or `UserPolicy`, so enterprise policies still apply. To respect the machine’s effective execution policy instead, set `CLAUDE_CODE_POWERSHELL_RESPECT_EXECUTION_POLICY=1`.
+On Linux, macOS, and WSL, the tool requires PowerShell 7 or later: install `pwsh` and ensure it is on your `PATH`. On Windows, Claude Code auto-detects `pwsh.exe` for PowerShell 7+ with a fallback to `powershell.exe` for PowerShell 5.1. When the tool is enabled, Claude treats PowerShell as the primary shell. The Bash tool remains available for POSIX scripts when Git Bash is installed. Claude Code spawns PowerShell with `-ExecutionPolicy Bypass` at process scope only, so `.ps1` scripts and module imports work on default Windows installs without changing the machine’s policy. Process-scope bypass doesn’t override Group Policy `MachinePolicy` or `UserPolicy`, so enterprise policies still apply. To respect the machine’s effective execution policy instead, set `CLAUDE_CODE_POWERSHELL_RESPECT_EXECUTION_POLICY=1`.
 
 ### [](#bash-deny-rules-also-turn-off-the-powershell-tool)Bash deny rules also turn off the PowerShell tool
 
@@ -522,7 +522,7 @@ The Read tool takes a file path and returns the contents with line numbers. Read
 
 - **Images**: PNG, JPEG, GIF, and WebP files are returned as visual content that Claude can see, not as raw bytes. Claude Code resizes and recompresses large images to fit the model’s image size limits before sending them, so Claude may see a downscaled version of a large screenshot. If Claude misses fine pixel-level detail in a large image, ask it to crop the region you care about, such as with ImageMagick via Bash, and then read the crop. Read refuses an image file larger than 128 MB with an error that tells Claude to resize the image or export a smaller copy, then read that copy. If Claude stops at the error instead of doing so, see [File is too large to read as an image](errors.md#file-is-too-large-to-read-as-an-image).
 - **PDFs**: Claude reads short `.pdf` files whole. For PDFs longer than 10 pages, it reads in ranges with a `pages` parameter, such as `"1-5"`, up to 20 pages at a time. Page-range reads render pages with `pdftoppm` from poppler-utils, so install it with `brew install poppler` on macOS or `apt-get install poppler-utils` on Debian and Ubuntu. On Windows and other platforms, install a poppler build that puts `pdftoppm` on your `PATH`. Without it, a page-range read fails with `pdftoppm is not installed`.
-- **Jupyter notebooks**: `.ipynb` files return all cells with their outputs, including code, markdown, and visualizations. A notebook whose cells come to more than 256 KB, or more than the [token limit](#large-files), returns an error instead. Claude Code refuses to read a notebook file over 100 MB; the error tells Claude how to read a portion of the notebook instead, such as a slice of cells, with a shell command.
+- **Jupyter notebooks**: `.ipynb` files return all cells with their outputs, including code, markdown, and visualizations. A notebook whose cells come to more than 256 KB, or more than the [token limit](#large-files), returns an error instead. On v2.1.346 or later, Claude can then read a range of its cells with `offset` and `limit`. Read refuses a notebook file over 100 MB.
 
 Read only reads files, not directories. Claude lists directory contents with a shell command such as `ls`. Read refuses a file whose extension it treats as binary, such as `.xlsx`, `.parquet`, `.heic`, or `.zip`. Claude keeps working after a refusal: the error suggests a skill for that file type if one is available, or else a shell command or script that reads the format. If you [`@`-mention](common-workflows.md#reference-files-and-directories) a file that Read refuses, Claude receives the file’s path but not its contents.
 
@@ -633,7 +633,7 @@ To confirm, run `/permissions` in a session. The dialog lists the rule. Select i
 | Its subdomains | `WebFetch(domain:*.example.com)` |
 | Every site | `WebFetch` or `WebFetch(domain:*)`. See [how the two differ](permissions.md#allow-or-deny-every-fetch). |
 
-With a `domain:` allow rule, [sandboxed Bash commands](sandboxing.md#network-isolation) can also reach the domain, unless a [sandbox lock](sandboxing.md#keep-developers-from-widening-the-policy) makes the sandbox ignore the rule.
+With a `domain:` allow rule, [sandboxed Bash commands](sandbox-setup.md#network-isolation) can also reach the domain, unless a setting such as the managed [`allowManagedDomainsOnly`](sandbox-admin-config.md#keep-developers-from-widening-the-policy) key makes sandboxing ignore the rule.
 
 ### [](#block-a-site-or-turn-webfetch-off)Block a site or turn WebFetch off
 

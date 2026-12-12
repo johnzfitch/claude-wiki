@@ -2,8 +2,8 @@
 title: "Manage multiple agents with agent view - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-view"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-11T06:23:11Z"
-last_modified: "Fri, 11 Dec 2026 05:00:56 GMT"
+fetched_at: "2026-12-12T06:20:26Z"
+last_modified: "Sat, 12 Dec 2026 04:36:37 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -427,7 +427,7 @@ Run `/background` or its alias `/bg` to move the current conversation into a bac
 
 While a [`/ship` or `/steward` watch](../02-Claude-Code-CLI/ship-command.md) is on, `/bg` leaves the session in the foreground and prints the reason. See [Messages during a watch](../02-Claude-Code-CLI/ship-command-troubleshooting.md#messages-during-a-watch).
 
-If you exit a session while some kinds of background work are running, such as subagents or workflows, a `Background work is running` dialog warns that the work stops. Choose `Move to background and exit` to background the session the same way `/background` does and return to your shell. The option isn’t shown when agent view is [turned off](#turn-off-agent-view). If a background session on the list already has the conversation’s name, Claude Code numbers the new row’s name, such as `my-session (2)`, and leaves the existing row’s name alone. To rename the new row, select it in agent view and press `Ctrl+R`.
+If you exit a session while some kinds of background work are running, such as subagents or workflows, a `Background work is running` dialog warns that the work stops. Choose `Move to background and exit` to background the session the same way `/background` does and return to your shell. The option isn’t shown when agent view is [turned off](#turn-off-agent-view). If a different background session on the list already has the conversation’s name, Claude Code numbers the new row’s name, such as `my-session (2)`, and leaves the existing row’s name alone. To rename the new row, select it in agent view and press `Ctrl+R`.
 
 #### [](#copy-the-session-with-/fork)Copy the session with /fork
 
@@ -570,6 +570,7 @@ One reason Claude Code refuses to delete a session is [unpushed commits in its w
 
 - If you created a worktree yourself and started the session from inside it, the worktree stays on disk for you to keep or remove.
 - If a worktree directory Claude created inside your repository no longer has its `.git` file, the directory stays on disk for you to remove. The worktree’s branch stays in the repository, so you keep the commits on that branch.
+- If you see `worktree kept because session <id> also uses it`, another session shares the worktree. The session you deleted leaves the list, and the worktree stays on disk with its uncommitted changes. To remove the worktree, wait until the other session finishes, commit and push what you want to keep, then delete that session too.
 
 ##### Delete a session after Claude Code refuses
 

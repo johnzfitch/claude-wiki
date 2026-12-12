@@ -2,7 +2,7 @@
 title: "Lex Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/lex"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:25:46Z"
+fetched_at: "2026-12-12T06:22:47Z"
 tags: ["api", "case-studies"]
 ---
 

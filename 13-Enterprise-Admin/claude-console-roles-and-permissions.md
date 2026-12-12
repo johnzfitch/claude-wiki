@@ -2,7 +2,7 @@
 title: "Claude Console roles and permissions | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10186004-claude-console-roles-and-permissions"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-11T06:23:37Z"
+fetched_at: "2026-12-12T06:20:41Z"
 tags: ["enterprise"]
 ---
 

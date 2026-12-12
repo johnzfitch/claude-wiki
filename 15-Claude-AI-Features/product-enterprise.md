@@ -620,7 +620,7 @@ Canva empowers employees across teams with Claude
 
 Read story
 
-[Read story](../18-Industry-UseCases/customers-canva.md)
+[Read story](../18-Industry-UseCases/canva.md)
 
 Read story
 

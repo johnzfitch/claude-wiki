@@ -213,7 +213,7 @@ To learn more, see [Use Skills in Claude Code](../../08-Plugins-Skills/skills.md
 To learn more about using Skills in claude.ai, see the following resources in the Claude Help Center:
 
 - [What are Skills?](../../02-Claude-Code-CLI/what-are-skills.md)
-- [Using Skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
+- [Using Skills in Claude](../../02-Claude-Code-CLI/using-skills-in-claude.md)
 - [How to create custom Skills](https://support.claude.com/en/articles/12512198-creating-custom-skills)
 - [Teach Claude your way of working using Skills](../../15-Claude-AI-Features/teach-claude-your-way-of-working-using-skills.md)
 

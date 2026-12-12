@@ -2,8 +2,8 @@
 title: "Claude Code gateway compatibility guide - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/llm-gateway-protocol"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-08T06:25:22Z"
-last_modified: "Tue, 08 Dec 2026 05:26:25 GMT"
+fetched_at: "2026-12-12T06:21:12Z"
+last_modified: "Sat, 12 Dec 2026 04:36:09 GMT"
 tags: ["api", "claude-code", "cli", "enterprise", "prompting"]
 ---
 
@@ -32,6 +32,7 @@ Back to top
   - [How long a rejected beta value stays out](#how-long-a-rejected-beta-value-stays-out)
   - [Retry without tool search](#retry-without-tool-search)
   - [fallback_check in metadata.user_id](#fallback_check-in-metadata-user_id)
+  - [cc_entrypoint in metadata.user_id](#cc_entrypoint-in-metadata-user_id)
   - [Disable pre-release capabilities](#disable-pre-release-capabilities)
 - [Model discovery](#model-discovery)
   - [When discovery runs](#when-discovery-runs)
@@ -202,7 +203,7 @@ Claude Code reads these response headers to detect stalled streams, to decide wh
 
 ## [](#system-prompt-attribution-block)System prompt attribution block
 
-Claude Code prepends a short attribution block to the system prompt containing the client version and a fingerprint derived from the conversation. The `api.anthropic.com` endpoint strips the block before processing when it arrives unchanged as the first system block, so it doesn’t affect first-party prompt caching. Any other upstream receives it as part of the prompt. The strip is positional, so it only works when the gateway forwards the `system` array unchanged. To keep the block out of the prompt without losing other system content, do the following:
+Claude Code prepends a short attribution block to the system prompt containing the client name and version and a fingerprint derived from the conversation. The `api.anthropic.com` endpoint strips the block before processing when it arrives unchanged as the first system block, so it doesn’t affect first-party prompt caching. Any other upstream receives it as part of the prompt. The strip is positional, so it only works when the gateway forwards the `system` array unchanged. To keep the block out of the prompt without losing other system content, do the following:
 
 - Forward the `system` array exactly as received, keeping the block first. Prepending another system block or reordering the array defeats the strip, and the block then reaches the model and the prompt cache key.
 - Keep the block in its own array entry, and don’t convert `system` to a single string. The endpoint treats a merged block that starts with the attribution header as attribution in its entirety and drops everything merged into it, including the rest of the system prompt.
@@ -306,6 +307,10 @@ On v2.1.305 or later, Claude Code resends a request without [`defer_loading` fie
 ### [](#fallback_check-in-metadata-user_id)`fallback_check` in `metadata.user_id`
 
 Claude Code adds `"fallback_check":1` to the JSON string in `metadata.user_id` on some of its own classifier requests, when [auto mode’s server-side checks](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review) don’t reach an interactive terminal session. If your gateway forwards `metadata.user_id` and the API’s responses unchanged, it needs no change for this key. Don’t reject a request that has the key: after some rejections, Claude Code denies the action the request was checking. Where [the API has stopped accepting these requests from an organization](../17-Billing-Plans/auto-mode-classifier-billing.md#stop-approval-prompts-behind-a-gateway), it returns a `400` whose `error.details.error_code` is `auto_mode_gateway_check_retired`. Claude Code then asks the developer to approve the action. If your gateway rewrites errors, keep the `400` status and keep `auto_mode_gateway_check_retired` in `error.details.error_code` or the error message.
+
+### [](#cc_entrypoint-in-metadata-user_id)`cc_entrypoint` in `metadata.user_id`
+
+Claude Code can add a `cc_entrypoint` key to the JSON string in `metadata.user_id` on requests through a gateway. Its value is the client name from the [system prompt attribution block](#system-prompt-attribution-block), such as `cli` or `sdk-ts`. Requests succeed without the key. To pass the name on to the upstream, forward `metadata.user_id` unchanged. Requires Claude Code v2.1.346 or later. When Claude Code runs with `CLAUDE_CODE_ATTRIBUTION_HEADER=0`, it omits the key along with the attribution block.
 
 ### [](#disable-pre-release-capabilities)Disable pre-release capabilities
 

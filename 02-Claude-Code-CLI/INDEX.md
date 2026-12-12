@@ -1,12 +1,14 @@
 # Claude Code CLI
 
-162 pages. The full text of every page is in [llms.txt](llms.txt).
+167 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [All settings - Claude Code Docs](settings-reference.md) — Reference for Claude Code settings.json keys: where each one goes, its type and default, and a paste-ready example, with an index of keys.
 - [Authentication - Claude Code Docs](authentication.md) — Log in to Claude Code and configure authentication for individuals, teams, and organizations.
 - [Automate work with scheduled tasks - Claude Code Docs](code-claude-com-web-scheduled-tasks.md) — Put Claude Code on autopilot. Create scheduled tasks, formerly routines, that run in the cloud on a schedule, on API calls, or on GitHub events.
 - [Automated security reviews in Claude Code | Claude Help Center](automated-security-reviews-in-claude-code.md) — Claude Code now includes automated security review features to help you identify and fix vulnerabilities in your code. This guide explains how to use the…
 - [Automatic Context Compaction](claude-cookbooks-tool-use-automatic-context-compaction.md) — Long-running agentic tasks can often exceed context limits. Tool heavy
+- [Bash sandboxing overview - Claude Code Docs](sandboxing.md) — Understand what Bash sandboxing is, which commands it limits, how it works with permissions, and whether it fits your work.
+- [Bash sandboxing reference - Claude Code Docs](sandbox-reference.md) — Reference for Bash sandboxing: default access, what runs outside the sandbox, new hosts by permission mode, and sandbox settings files.
 - [Best practices for Claude Code - Claude Code Docs](best-practices.md) — Get more out of Claude Code: tell Claude what it can’t see, give it a check to run, and enforce the rules that can’t have exceptions.
 - [Catch security issues as Claude writes code - Claude Code Docs](security-guidance.md) — Install the security-guidance plugin to have Claude review its own code changes for vulnerabilities and fix them in the same session.
 - [Channels reference - Claude Code Docs](channels-reference.md) — Build an MCP server that pushes webhooks, alerts, and chat messages into a Claude Code session. Reference for the channel contract: capability declaration…
@@ -46,7 +48,6 @@
 - [Configure cloud environments - Claude Code Docs](cloud-environments.md) — Configure cloud environments for Claude Code cloud sessions: network access levels, environment variables, setup scripts, and environment caching.
 - [Configure Hookify Rules](claude-code-plugins-hookify-commands-configure.md) — Load hookify:writing-rules skill first to understand rule format.
 - [Configure permissions - Claude Code Docs](permissions.md) — Permissions and sandboxing
-- [Configure the sandboxed Bash tool - Claude Code Docs](sandboxing.md) — Permissions and sandboxing
 - [Configure your terminal for Claude Code - Claude Code Docs](terminal-config.md) — Fix Shift+Enter for newlines, get a terminal bell when Claude finishes, configure tmux, match the color theme, and enable Vim mode in the Claude Code CLI.
 - [Continue local sessions from any device with Remote Control - Claude Code Docs](remote-control.md) — Platforms and integrations
 - [Customize Code Review - Claude Code Docs](code-review-customize.md) — Tune what Code Review flags on your pull requests with REVIEW.md and CLAUDE.md: recalibrate severity, skip paths, add checks, and see which copy applies.
@@ -93,6 +94,7 @@
 - [Prompt library - Claude Code Docs](prompt-library.md) — Copy-paste prompts for Claude Code, tagged by task and role.
 - [Push events into a running session with channels - Claude Code Docs](channels.md) — Use channels to push messages, alerts, and webhooks into your Claude Code session from an MCP server. Forward CI results, chat messages, and monitoring events…
 - [Read and request reviews on a pull request - Claude Code Docs](code-review-pull-requests.md) — Read Code Review findings on your GitHub pull request, respond to or dismiss them, and request a review with @claude review.
+- [Require Bash sandboxing for your organization - Claude Code Docs](sandbox-admin-config.md) — Require Bash sandboxing with managed settings, limit which settings developers can change, and test your policy.
 - [Review locally with /code-review - Claude Code Docs](code-review-local.md) — Run /code-review in a Claude Code session to find bugs in your branch’s changes, point the review at a pull request or path, and have Claude apply the fixes.
 - [Run Claude Code programmatically - Claude Code Docs](headless.md) — Use the Agent SDK to run Claude Code programmatically from the CLI, Python, or TypeScript.
 - [Run parallel sessions with worktrees - Claude Code Docs](worktrees.md) — Isolate parallel Claude Code sessions in separate git worktrees so changes don’t collide. Covers the --worktree flag, subagent isolation, .worktreeinclude…
@@ -100,6 +102,7 @@
 - [Run tool calls from code with Code Mode - Claude Code Docs](code-mode.md) — Try Code Mode, an experimental feature in which Claude writes JavaScript that makes several tool calls in one step.
 - [Scan your codebase for vulnerabilities - Claude Code Docs](claude-security.md) — Install the Claude Security plugin to scan your codebase for vulnerabilities in a Claude Code session and turn findings into patches you review and apply.
 - [Session Memory Compaction](claude-cookbooks-misc-session-memory-compaction.md) — Long-running conversations with Claude can exceed context limits,
+- [Set up Bash sandboxing - Claude Code Docs](sandbox-setup.md) — Choose a sandbox mode, turn on Bash sandboxing, check that it works, and change which folders, hosts, and credentials sandboxed commands can reach.
 - [Set up Claude Approvals - Claude Code Docs](approvals-setup.md) — Turn on Claude Approvals in a GitHub repository: start in observe mode, enforce the policy, require the check, limit what it spends, and turn it off
 - [Set up Claude Code (local mode) for a HIPAA-ready organization - Claude Code Docs](hipaa-setup.md) — Prepare developers’ computers to run Claude Code (local mode) under the HIPAA configuration. Covers versions, network access, managed settings, and local data.
 - [Set up Claude Code in a monorepo or large codebase - Claude Code Docs](large-codebases.md) — Configure Claude Code for monorepos and large single-tree codebases with nested CLAUDE.md files, sparse worktrees, code intelligence, and per-package skills so…
@@ -111,8 +114,10 @@
 - [Share session output as artifacts - Claude Code Docs](artifacts.md) — Artifacts turn Claude Code’s work into live, interactive pages on claude.ai that you can keep private, share with your organization, or publish to a public…
 - [Speed up responses with fast mode - Claude Code Docs](fast-mode.md) — Get faster Opus and Fable responses in Claude Code by toggling fast mode with /fast.
 - [Terminal guide for new users - Claude Code Docs](terminal-guide.md) — A step-by-step guide to installing Claude Code for first-time terminal users on macOS, Linux, and Windows.
+- [Test and tune code review with /eval-builder - Claude Code Docs](eval-builder.md) — Find out which of your past bugs /code-review catches, tune REVIEW.md from the results, and test Claude Approvals classifiers.
 - [Tools reference - Claude Code Docs](tools-reference.md) — Reference for the tools Claude Code can use, including permission requirements and per-tool behavior.
 - [Troubleshoot /ship and /steward - Claude Code Docs](ship-command-troubleshooting.md) — Look up a message or a symptom from /ship or /steward: a missing command, nothing committed or pushed, a watch that didn’t start, or one that stopped.
+- [Troubleshoot Bash sandboxing - Claude Code Docs](sandbox-troubleshooting.md) — Fix sandboxed commands that fail in Claude Code, including blocked hosts, git errors, and Bash sandboxing startup errors.
 - [Troubleshoot Claude Approvals - Claude Code Docs](approvals-troubleshooting.md) — Fix a Claude Approvals check that didn’t appear or doesn’t pass, a policy file that Approvals refuses, and a classifier that gives no answer
 - [Troubleshoot Claude Code installation and authentication | Claude Help Center](troubleshoot-claude-code-installation-and-authentication.md) — These ten issues account for the large majority of installation and authentication support tickets related to Claude Code. Each entry includes the most…
 - [Troubleshoot Code Review - Claude Code Docs](code-review-troubleshooting.md) — Fix a Code Review that didn’t start, failed, or was skipped for budget, find missing findings, and resolve setup and REVIEW.md problems.
@@ -125,7 +130,7 @@
 - [Use Claude Code in the cloud - Claude Code Docs](claude-code-on-the-web.md) — Run Claude Code sessions in the cloud from your browser, phone, Desktop app, or terminal, move them with --cloud and --teleport, and auto-fix pull requests.
 - [Use Claude Code in the cloud | Claude Help Center](use-claude-code-in-the-cloud.md) — A cloud session is a Claude Code session that runs on cloud infrastructure instead of on your machine, working with code from your GitHub repositories. You can…
 - [Use Claude Code with a screen reader - Claude Code Docs](accessibility.md) — Set up Claude Code for screen readers such as VoiceOver and NVDA, plus settings for screen magnifiers, reduced motion, and colorblind-friendly themes.
-- [Use skills in Claude | Claude Help Center](use-skills-in-claude-claude-help-center.md) — Skills extend Claude's capabilities by giving it access to specialized knowledge and workflows. This guide shows you how to enable, discover, and use skills in…
+- [Use skills in Claude | Claude Help Center](using-skills-in-claude.md) — Skills extend Claude's capabilities by giving it access to specialized knowledge and workflows. This guide shows you how to enable, discover, and use skills in…
 - [Use the VS Code extension - Claude Code Docs](vs-code-guide.md) — Chat with Claude in VS Code: add files, switch models, review and undo edits, manage sessions, and connect MCP servers, plugins, and Chrome.
 - [Using Claude Code Remote Control · Claude Academy](resources-tutorials-using-claude-code-remote-control.md) — Steer a Claude Code session from your phone, so you can leave your desk.
 - [Using MCP Tools in Commands and Agents](claude-code-plugins-plugin-dev-skills-mcp-integration-references-tool-usage.md) — Complete guide to using MCP tools effectively in Claude Code plugin commands and agents.

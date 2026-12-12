@@ -2,8 +2,8 @@
 title: "Manage Claude Code plugins for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/org"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-11T06:23:25Z"
-last_modified: "Fri, 11 Dec 2026 05:00:54 GMT"
+fetched_at: "2026-12-12T06:21:01Z"
+last_modified: "Sat, 12 Dec 2026 04:36:14 GMT"
 tags: ["claude-code", "containers", "plugins"]
 ---
 
@@ -71,7 +71,7 @@ A marketplace is a catalog of plugins that Claude Code fetches from a git reposi
 
 Managed settings reach a machine through one of three delivery mechanisms:
 
-- **Server-managed settings**: set the plugin keys as JSON at [**Organization settings \> Claude Code \> Managed settings**](https://claude.ai/admin-settings/claude-code). Requires an [Owner role](../13-Enterprise-Admin/server-managed-settings.md#access-control) in your Claude organization. A cloud session fetches these settings before it installs plugins.
+- **Server-managed settings**: set the plugin keys as JSON at [**Organization settings \> Claude Code \> Managed settings**](https://claude.ai/admin-settings/claude-code). Requires an [Owner role](../13-Enterprise-Admin/server-managed-settings.md#access-control) in your Claude organization.
 - **MDM policies**: on macOS, deliver a plist whose top-level keys are the settings keys. On Windows, store the whole JSON document as a string in a registry value. The plist domain and the registry key are in [Where each mechanism stores the policy](../13-Enterprise-Admin/managed-settings.md#where-each-mechanism-stores-the-policy).
 - **Managed settings file**: place a `managed-settings.json` at the platform’s system path. You can also add files to the `managed-settings.d/` drop-in directory beside it. The file paths per platform are in [Where each mechanism stores the policy](../13-Enterprise-Admin/managed-settings.md#where-each-mechanism-stores-the-policy), and the drop-in merge rules are in [Split a file-based policy across teams](../13-Enterprise-Admin/managed-settings.md#split-a-file-based-policy-across-teams).
 
@@ -203,7 +203,7 @@ The table lists each plugin policy key, what it enforces, and what it can’t do
 |:---|:---|:---|
 | `strictKnownMarketplaces` | Allowlist of marketplace sources. `[]` blocks every source, including the official marketplace. Alias: `allowedMarketplaces` | Doesn’t register a marketplace, restrict entries inside an allowed marketplace, or block `--plugin-dir` |
 | `blockedMarketplaces` | Blocklist of marketplace sources, checked before the allowlist | Doesn’t block a marketplace already registered from a source it doesn’t match |
-| `syncClaudeAiPlugins` | Set `false` to stop Claude Code downloading and loading the plugins [synced from claude.ai](plugins-loading.md#synced-plugins) for each user’s account. Requires Claude Code v2.1.273 or later | Doesn’t turn off one synced plugin. For that, set `"<name>@synced": false` in [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins) |
+| `syncClaudeAiPlugins` | Set `false` to stop terminal sessions downloading and loading the plugins [synced from claude.ai](plugins-loading.md#synced-plugins) for each user’s account. Requires Claude Code v2.1.273 or later | Doesn’t turn off one synced plugin. For that, set `"<name>@synced": false` in [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins) |
 | `enabledPlugins` | `true` force-enables, `false` blocks at every scope and hides the plugin | Doesn’t install a plugin whose marketplace isn’t registered or allowed |
 | `disableSideloadFlags` | Rejects `--plugin-dir`, `--plugin-url`, `--agents`, the Agent SDK `plugins` option, and folders named in the [`CLAUDE_CODE_PLUGIN_DIRS`](../02-Claude-Code-CLI/env-vars.md#variables) variable at startup, and `--mcp-config` too unless every server in it is an in-process `type: "sdk"` entry. Refuses plugin folders an Agent SDK application adds mid-session with the [`addPlugins`](../05-Agent-SDK/agent-sdk-typescript.md#load-more-plugin-folders-with-addplugins) option | Doesn’t restrict `.mcp.json`, `claude mcp add`, or servers a local Agent SDK application adds with the [`setMcpServers()`](../05-Agent-SDK/agent-sdk-typescript.md#mcpsetserversresult) method. Pair it with the [`allowedMcpServers`](../06-MCP-Tools/General/managed-mcp.md) setting |
 | `disableCommandPluginSources` | Blocks plugins with a `command` source from installing, updating, or loading. A `command` source is one whose plugin directory is produced by running a command on the machine. When unset, it takes the value of `allowManagedHooksOnly` | Doesn’t affect other source types |
@@ -265,7 +265,7 @@ The allowlist and blocklist match a [marketplace hosted on claude.ai](discover-p
 
 #### [](#lock-every-source-out)Lock every source out
 
-An empty allowlist, `[]`, locks every marketplace source out, including the official marketplace. This lockdown doesn’t cover the plugins [synced from claude.ai](plugins-loading.md#synced-plugins), which Claude Code downloads from each user’s account rather than from a marketplace. To stop those as well, set [`syncClaudeAiPlugins`](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiplugins) to `false` in managed settings, or turn off Skills for your organization on claude.ai.
+An empty allowlist, `[]`, locks every marketplace source out, including the official marketplace. This lockdown doesn’t cover the plugins [synced from claude.ai](plugins-loading.md#synced-plugins), which Claude Code downloads from each user’s account rather than from a marketplace. To stop those as well, turn off the **Plugins and skills** setting on claude.ai for your organization. To stop them in terminal sessions and keep that setting on, set [`syncClaudeAiPlugins`](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiplugins) to `false` in managed settings.
 
 ### [](#blocklist-with-blockedmarketplaces)Blocklist with `blockedMarketplaces`
 

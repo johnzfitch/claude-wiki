@@ -2,13 +2,11 @@
 title: "Move from standalone Claude Design to Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-11T06:24:58Z"
+fetched_at: "2026-12-12T06:22:06Z"
 tags: ["claude-ai", "claude-code", "enterprise", "mcp"]
 ---
 
 # Move from standalone Claude Design to Claude
-
-Updated today
 
 
 Claude Design now lives in Claude. The standalone Claude Design site (claude.ai/design) will close on December 14, 2026, and you can still access it until that date. This article explains what's changing and when, how to move your work, and what happens to it.

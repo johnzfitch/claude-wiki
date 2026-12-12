@@ -2,8 +2,8 @@
 title: "Automate actions with hooks - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/hooks-guide"
 category: "07-Hooks"
-fetched_at: "2026-12-11T06:23:43Z"
-last_modified: "Fri, 11 Dec 2026 05:04:56 GMT"
+fetched_at: "2026-12-12T06:20:57Z"
+last_modified: "Sat, 12 Dec 2026 04:36:14 GMT"
 tags: ["agents", "claude-code", "hooks", "prompting"]
 ---
 
@@ -218,7 +218,7 @@ The empty `matcher` fires on all notification types. To fire only on specific ev
 
 | Matcher | Fires when |
 |:---|:---|
-| `permission_prompt` | Claude needs you to approve a tool use or a sandboxed command’s [network request](../02-Claude-Code-CLI/sandboxing.md#network-isolation), and the prompt has waited about six seconds |
+| `permission_prompt` | Claude needs you to approve a tool use or a sandboxed command’s [network request](../02-Claude-Code-CLI/sandbox-setup.md#network-isolation), and the prompt has waited about six seconds |
 | `idle_prompt` | Claude finished responding about 60 seconds ago and you haven’t typed since |
 | `auth_success` | Authentication completes |
 | `auth_storage_failure` | Your sign-in completes, but Claude Code can’t save the new credentials to its [credential storage](../02-Claude-Code-CLI/authentication.md#credential-management). Fires in place of `auth_success` |
@@ -336,7 +336,7 @@ Test the hook
 
 Ask Claude to add a comment to your `.env` file. Claude Code blocks the edit before it runs and passes the script’s `matches protected pattern` message to Claude as feedback.
 
-Claude can still change the protected files with shell commands. To block some of those commands, add an [`Edit` deny rule](../02-Claude-Code-CLI/permissions.md#what-read-and-edit-rules-cover) per path under `permissions.deny` in `.claude/settings.json`, like `Edit(/.env)` for the project root’s `.env`. Even with those rules, Claude can change `.env` in other ways. To limit which files commands can write to, see [Configure sandboxing](../02-Claude-Code-CLI/sandboxing.md#configure-sandboxing).
+Claude can still change the protected files with shell commands. To block some of those commands, add an [`Edit` deny rule](../02-Claude-Code-CLI/permissions.md#what-read-and-edit-rules-cover) per path under `permissions.deny` in `.claude/settings.json`, like `Edit(/.env)` for the project root’s `.env`. Even with those rules, Claude can change `.env` in other ways. To limit which files commands can write to, [configure the sandbox](../02-Claude-Code-CLI/sandbox-setup.md#configure-sandboxing).
 
 ### [](#re-inject-context-after-compaction)Re-inject context after compaction
 
@@ -630,7 +630,7 @@ With `"deny"`, Claude Code cancels the tool call and feeds `permissionDecisionRe
 - Calls to [tools an Agent SDK app marks `always_ask`](../05-Agent-SDK/agent-sdk-custom-tools.md#require-approval-for-specific-tools), unless the [permission mode approves the call](../05-Agent-SDK/agent-sdk-typescript.md#permission-modes-that-can-approve-an-always_ask-call)
 - Connector tools [your organization set to `ask`](../06-MCP-Tools/General/mcp.md#organization-controls-on-connector-tools) in sessions where that setting reaches Claude Code
 
-For what `"allow"` does in plan mode, see [Hook approvals in plan mode](../02-Claude-Code-CLI/permissions.md#hook-approvals-in-plan-mode). A fourth value, `"defer"`, is available in [non-interactive mode](../02-Claude-Code-CLI/headless.md) with the `-p` flag. Returning it ends the turn with the tool call preserved, so an Agent SDK wrapper can collect input and resume. See [Defer a tool call for later](hooks.md#defer-a-tool-call-for-later) in the reference. A `PreModelSwitch` hook returns the same `permissionDecision` field: `"allow"` lets a model switch proceed, and `"deny"` cancels it. `"ask"` has you confirm the switch when you run `/model` in an interactive session; everywhere else, Claude Code treats `"ask"` as a refusal. See [PreModelSwitch decision control](hooks.md#premodelswitch-decision-control). Other events use different decision patterns. For example, `PostToolUse` and `Stop` hooks use a top-level `decision: "block"` field, while `PermissionRequest` uses `hookSpecificOutput.decision.behavior`. See the [summary table](hooks.md#decision-control) in the reference for a full breakdown by event. For `UserPromptSubmit` hooks, use `hookSpecificOutput.additionalContext` instead to inject text into Claude’s context. Nest `additionalContext` inside `hookSpecificOutput`; if you place it at the top level of the JSON, Claude Code silently ignores it. For example, this output adds the current branch state to every prompt:
+For what `"allow"` does in plan mode, see [Hook approvals in plan mode](../02-Claude-Code-CLI/permissions.md#hook-approvals-in-plan-mode). For auto mode, see [Hook approvals in auto mode](../02-Claude-Code-CLI/permissions.md#hook-approvals-in-auto-mode). A fourth value, `"defer"`, is available in [non-interactive mode](../02-Claude-Code-CLI/headless.md) with the `-p` flag. Returning it ends the turn with the tool call preserved, so an Agent SDK wrapper can collect input and resume. See [Defer a tool call for later](hooks.md#defer-a-tool-call-for-later) in the reference. A `PreModelSwitch` hook returns the same `permissionDecision` field: `"allow"` lets a model switch proceed, and `"deny"` cancels it. `"ask"` has you confirm the switch when you run `/model` in an interactive session; everywhere else, Claude Code treats `"ask"` as a refusal. See [PreModelSwitch decision control](hooks.md#premodelswitch-decision-control). Other events use different decision patterns. For example, `PostToolUse` and `Stop` hooks use a top-level `decision: "block"` field, while `PermissionRequest` uses `hookSpecificOutput.decision.behavior`. See the [summary table](hooks.md#decision-control) in the reference for a full breakdown by event. For `UserPromptSubmit` hooks, use `hookSpecificOutput.additionalContext` instead to inject text into Claude’s context. Nest `additionalContext` inside `hookSpecificOutput`; if you place it at the top level of the JSON, Claude Code silently ignores it. For example, this output adds the current branch state to every prompt:
 
 ```python
 {
@@ -798,7 +798,7 @@ Whether your hook command runs depends on the shape of your `if` pattern and the
 | `Bash(git *)` | `echo $(date)` | no | no subcommand matches `git *` |
 | `Bash(git push *)` | `echo $(date)` | yes | patterns that specify more than the command name run the hook anyway on `$()`, backticks, or `$VAR` |
 
-When Claude Code can’t split the Bash input into subcommands, it runs your hook regardless of the pattern. The [Bash matching table](hooks.md#bash-if-matching) covers the command shapes Claude Code can and can’t narrow by subcommand. Because the filter is best-effort, use the [permission system](../02-Claude-Code-CLI/permissions.md) rather than a hook to enforce a hard allow or deny. To match multiple tool names, use separate handlers each with its own `if` value, or match at the `matcher` level where pipe alternation is supported.
+When Claude Code can’t split the Bash input into subcommands, it runs your hook without applying the pattern. The [Bash matching table](hooks.md#bash-if-matching) covers the command shapes Claude Code can and can’t narrow by subcommand. Because the filter is best-effort, use the [permission system](../02-Claude-Code-CLI/permissions.md) rather than a hook to enforce an allow or deny. To match multiple tool names, use separate handlers each with its own `if` value, or match at the `matcher` level where pipe alternation is supported.
 
 `if` only works on `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `PermissionRequest`, `PermissionDenied`, and `PreSkillShellCommand`. If you add it on any other event, the hook doesn’t run.
 
@@ -937,7 +937,7 @@ With a hook in a settings file or a plugin’s `hooks/hooks.json` you can’t lo
   - Calls to [tools an Agent SDK app marks `always_ask`](../05-Agent-SDK/agent-sdk-custom-tools.md#require-approval-for-specific-tools), unless the [permission mode approves the call](../05-Agent-SDK/agent-sdk-typescript.md#permission-modes-that-can-approve-an-always_ask-call)
   - Connector tools [your organization set to `ask`](../06-MCP-Tools/General/mcp.md#organization-controls-on-connector-tools) in sessions where that setting reaches Claude Code
 
-  In [plan mode](../02-Claude-Code-CLI/permissions.md#hook-approvals-in-plan-mode), if your `PreToolUse` hook returns `"allow"` for a file edit, you get the same prompt, block, or approval the edit would get with no hook. To lift this limit on hook approvals, [approve the plan](../02-Claude-Code-CLI/permission-modes.md#review-and-approve-a-plan) or switch to another permission mode.
+  In [plan mode](../02-Claude-Code-CLI/permissions.md#hook-approvals-in-plan-mode), if your `PreToolUse` hook returns `"allow"` for a file edit, you get the same prompt, block, or approval the edit would get with no hook. To lift this limit on hook approvals, [approve the plan](../02-Claude-Code-CLI/permission-modes.md#review-and-approve-a-plan) or switch to another permission mode. If your hook is in a skill, command, or subagent, see [Hook approvals in auto mode](../02-Claude-Code-CLI/permissions.md#hook-approvals-in-auto-mode).
 - **`"deny"` in every permission mode**: a hook that returns `permissionDecision: "deny"` blocks the tool even in `bypassPermissions` mode or with `--dangerously-skip-permissions`. `PreToolUse` hooks fire before any permission-mode check, in every [permission mode](../02-Claude-Code-CLI/permission-modes.md), including `dontAsk`. This lets you enforce policy that users can’t bypass by changing their permission mode.
 
 Your machine might lack [managed settings](../02-Claude-Code-CLI/settings.md#check-what-your-organization-enforces) and a [`managed-mcp.json` file](../06-MCP-Tools/General/managed-mcp.md#deploy-managed-mcp-json), and your session might not use [`/login` credentials](../02-Claude-Code-CLI/authentication.md#authentication-precedence) for a Team or Enterprise plan. In that setup, a [mod](../08-Plugins-Skills/plugins-mods-overview.md) can approve a call your `PreToolUse` hook blocked. A session that runs on an API key or a long-lived [`CLAUDE_CODE_OAUTH_TOKEN`](../02-Claude-Code-CLI/authentication.md#generate-a-long-lived-token) instead isn’t using that login, even when that login is stored.In plan mode, a mod can approve such a blocked call only when it’s read-only, so not a file edit. For the cases where a mod’s approval doesn’t get past your rules and hooks, see [Extend permissions with hooks](../02-Claude-Code-CLI/permissions.md#precedence-among-rules-hooks-and-mods).

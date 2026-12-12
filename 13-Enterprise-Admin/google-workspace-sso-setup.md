@@ -2,13 +2,13 @@
 title: "Google Workspace SSO setup | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917884-google-workspace-sso-setup"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-11T06:24:10Z"
+fetched_at: "2026-12-12T06:21:49Z"
 tags: ["enterprise"]
 ---
 
 # Google Workspace SSO setup
 
-August 6, 2026
+Updated today
 
 
 This guide helps you configure Claude to use Google Workspace as your identity provider for SSO and automated user provisioning. It applies to Team plans, Enterprise plans, and Console organizations.
@@ -86,6 +86,30 @@ Start the SSO setup flow there and keep it open alongside the Google Admin conso
 1.  If you enabled SCIM, check that provisioned people appear in your organization's member list.
 
 2.  Have a test user log in via SSO and confirm they land in your organization's workspace.
+
+------------------------------------------------------------------------
+
+## Change your email domain
+
+When someone signs in with SSO, Google sends the email address from your Claude SAML app's email attribute, and that address determines which Claude account they land in. You can't change the email address on an existing Claude account, so if Google starts sending new addresses, users land in new, empty accounts.
+
+To keep users on their existing accounts, set up Google to keep sending Claude their current addresses.
+
+**Important:** This doesn't work with Google directory sync (SCIM), which always sends the primary email. If you use directory sync, keep the old domain as the primary email for Claude users and add the new domain as an alias.
+
+1.  Verify your new domain in Claude, and keep your old domain verified.
+
+2.  In Google Workspace, create a custom user attribute and fill it in for everyone assigned to the Claude app. Enter the email address on their Claude account, or their own address if they don't have an account yet. Anyone left blank may not be able to sign in.
+
+3.  In your Claude SAML app's attribute mapping, change the source of the email attribute from **Primary email** to your custom attribute. Leave **Name ID** set to **Primary email**.
+
+4.  Change the primary email for two or three test users. Have them sign in with SSO and confirm their chats are there.
+
+5.  Turn on **Require SSO** for both domains. Without it, users who sign in another way with their new address land in a new, empty account.
+
+6.  Change the primary email for everyone else, and keep their old addresses as aliases. Claude still sends account emails, such as data export codes, to the old address.
+
+Keep this mapping in place, and fill in the attribute for each new user you assign to the app. For help with custom attributes, contact Google Workspace support.
 
 ------------------------------------------------------------------------
 

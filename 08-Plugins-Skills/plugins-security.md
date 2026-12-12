@@ -2,8 +2,8 @@
 title: "Plugin security and trust - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/security"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-09T06:23:05Z"
-last_modified: "Wed, 09 Dec 2026 06:21:29 GMT"
+fetched_at: "2026-12-12T06:21:01Z"
+last_modified: "Sat, 12 Dec 2026 04:36:15 GMT"
 tags: ["claude-code", "plugins", "security"]
 ---
 
@@ -168,7 +168,7 @@ With [managed settings](plugins-org.md), an administrator can enforce these plug
 - Force-enable plugins
 - Turn off the `--plugin-dir` and `--plugin-url` flags and the `CLAUDE_CODE_PLUGIN_DIRS` variable
 - Limit hooks to those from managed settings and force-enabled plugins
-- Stop plugins from members’ claude.ai accounts from loading in Claude Code, with [`syncClaudeAiPlugins`](plugins-org.md#control-matrix)
+- Stop plugins from members’ claude.ai accounts from loading in terminal sessions, with [`syncClaudeAiPlugins`](plugins-org.md#control-matrix)
 
 The [control matrix](plugins-org.md#control-matrix) says what each key does and doesn’t cover.
 

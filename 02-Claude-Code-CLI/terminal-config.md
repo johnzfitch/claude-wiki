@@ -2,8 +2,8 @@
 title: "Configure your terminal for Claude Code - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/terminal-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:29:59Z"
-last_modified: "Thu, 03 Dec 2026 06:22:57 GMT"
+fetched_at: "2026-12-12T06:21:20Z"
+last_modified: "Sat, 12 Dec 2026 04:36:10 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -368,7 +368,7 @@ Claude Code includes a Vim-style editing mode for the prompt input. Enable it th
 ## [](#related-resources)Related resources
 
 - [Interactive mode](interactive-mode.md): full keyboard shortcut reference and the Vim key table
-- [Keybindings](keybindings.md): remap any Claude Code shortcut, including Enter and Shift+Enter
+- [Keybindings](keybindings.md): remap Claude Code shortcuts, including Enter and Shift+Enter
 - [Fullscreen rendering](fullscreen.md): details on scrolling, search, and copy in fullscreen mode
 - [Hooks guide](../07-Hooks/hooks-guide.md): more Notification hook examples for Linux and Windows
 - [Troubleshooting](troubleshooting.md): fixes for issues outside terminal configuration

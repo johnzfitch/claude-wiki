@@ -2,8 +2,8 @@
 title: "Get started with Claude Code in the cloud - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/web-quickstart"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:15Z"
-last_modified: "Fri, 11 Dec 2026 05:00:55 GMT"
+fetched_at: "2026-12-12T06:21:22Z"
+last_modified: "Sat, 12 Dec 2026 04:36:36 GMT"
 tags: ["claude-code", "git", "github"]
 ---
 
@@ -142,7 +142,7 @@ In the Claude Code CLI, run:
 /web-setup
 ```
 
-Confirm the prompt to send your `gh` token to your Claude account. On success, Claude Code prints `Connected as <your-github-username>` and opens [claude.ai/code](https://claude.ai/code) in your browser.If you don’t have a cloud environment yet, `/web-setup` creates one with the default **Limited** network access and no setup script. You can [edit the environment or add variables](cloud-environments.md#configure-your-environment) afterward. Once `/web-setup` completes, you can start cloud sessions from your terminal with [`--cloud`](claude-code-on-the-web.md#from-terminal-to-cloud) or set up recurring tasks with [`/schedule`](code-claude-com-web-scheduled-tasks.md).
+Confirm the prompt to send your `gh` token to your Claude account. On success, Claude Code prints `Connected as <your-github-username>` and opens [claude.ai/code](https://claude.ai/code) in your browser.If you don’t have a cloud environment yet, `/web-setup` creates one with the default **Limited** network access and no setup script, unless your organization has [turned off personal environments](cloud-environments.md#if-your-organization-turned-off-personal-environments). You can [edit the environment or add variables](cloud-environments.md#configure-your-environment) afterward. Once `/web-setup` completes, you can start cloud sessions from your terminal with [`--cloud`](claude-code-on-the-web.md#from-terminal-to-cloud) or set up recurring tasks with [`/schedule`](code-claude-com-web-scheduled-tasks.md).
 
 #### [](#remove-the-web-setup-token)Remove the `/web-setup` token
 
@@ -266,7 +266,7 @@ If `/web-setup` says your GitHub CLI token doesn’t have the `workflow` scope, 
 
 ### [](#”could-not-create-a-cloud-environment”-or-“no-cloud-environment-available”-when-using-cloud)”Could not create a cloud environment” or “No cloud environment available” when using `--cloud`
 
-Cloud session features create a default cloud environment automatically if you don’t have one. If you see “Could not create a cloud environment”, automatic creation failed. If you see “No cloud environment available”, your CLI predates automatic creation. In either case, run `/web-setup` in the Claude Code CLI, or add an environment from the [environment selector](cloud-environments.md#configure-your-environment) at [claude.ai/code](https://claude.ai/code).
+If your organization has [turned off personal environments](cloud-environments.md#if-your-organization-turned-off-personal-environments), choose an [organization-shared](cloud-environments.md#organization-shared-environments) or [self-hosted](../13-Enterprise-Admin/self-hosted-environments.md) environment. Otherwise, cloud session features create a default cloud environment automatically if you don’t have one. If you see “Could not create a cloud environment”, automatic creation failed. If you see “No cloud environment available”, your CLI predates automatic creation. In either case, run `/web-setup` in the Claude Code CLI, or add an environment from the [environment selector](cloud-environments.md#configure-your-environment) at [claude.ai/code](https://claude.ai/code).
 
 ### [](#setup-script-failed)Setup script failed
 

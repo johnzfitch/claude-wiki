@@ -2,7 +2,7 @@
 title: "Using PitchBook for investment research · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12621857-using-pitchbook-for-investment-research"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-11T06:24:03Z"
+fetched_at: "2026-12-12T06:21:41Z"
 tags: ["claude-ai", "search"]
 ---
 
@@ -16,7 +16,7 @@ Set up and use PitchBook Premium's integration with Claude for accessing private
 
 The PitchBook Premium integration gives Claude access to proprietary private capital market data and analytical metrics. This article outlines the steps to set up and use PitchBook data for financial research, including financial analysis, competitive benchmarking, network relationship mapping, and investor portfolio analysis.
 
-The PitchBook integration relies on Claude’s ability to use [remote connectors(opens in new tab)](../14-Connectors/use-connectors-to-extend-claude-s-capabilities.md).
+The PitchBook integration relies on Claude’s ability to use [remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
 
 ## What This Integration Provides[](#what-this-integration-provides)
 

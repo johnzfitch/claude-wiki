@@ -2,8 +2,8 @@
 title: "Configure permissions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/permissions"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:06Z"
-last_modified: "Fri, 11 Dec 2026 05:00:53 GMT"
+fetched_at: "2026-12-12T06:21:15Z"
+last_modified: "Sat, 12 Dec 2026 04:36:17 GMT"
 tags: ["claude-code", "hooks"]
 ---
 
@@ -47,6 +47,7 @@ Back to top
 - [Extend permissions with hooks](#extend-permissions-with-hooks)
   - [Precedence among rules, hooks, and mods](#precedence-among-rules-hooks-and-mods)
   - [Hook approvals in plan mode](#hook-approvals-in-plan-mode)
+  - [Hook approvals in auto mode](#hook-approvals-in-auto-mode)
 - [Working directories](#working-directories)
   - [Block file-tool reads and writes outside the working directories](#block-file-tool-reads-and-writes-outside-the-working-directories)
   - [Move the session to another directory](#move-the-session-to-another-directory)
@@ -296,15 +297,17 @@ A Bash rule matches the command text Claude writes, after Claude Code splits [co
 | `Bash(rm *)` | `rm -rf build/` | `/bin/rm -rf build/`, `bash -c 'rm -rf build/'` |
 | `Bash(git push *)` | `git push origin main` | `git -C . push origin main`, `git -c push.default=current push origin main` |
 
-Your other rules and the permission mode decide the commands in the last column. For filesystem and network enforcement that doesn’t depend on the command text, use [sandboxing](sandboxing.md). To inspect the full command text with your own logic before it runs, use a [PreToolUse hook](#extend-permissions-with-hooks).
+Your other rules and the permission mode decide the commands in the last column. Like Bash rules, [PowerShell rules](#powershell) aren’t a security boundary. For filesystem and network enforcement that doesn’t depend on the command text, use [sandboxing](sandboxing.md). To inspect the full command text with your own logic before it runs, use a [PreToolUse hook](#extend-permissions-with-hooks).
 
 #### [](#read-only-commands)Read-only commands
 
-Claude Code recognizes a built-in set of Bash commands as read-only and runs them without a permission prompt in every mode, except as [`permissions.blockReadsOutsideWorkingDirectories`](settings-reference.md#permissions-blockreadsoutsideworkingdirectories) changes for paths outside your working directories. The set includes `ls`, `cat`, `echo`, `pwd`, `head`, `tail`, `grep`, `find`, `wc`, `which`, `diff`, `stat`, `du`, `cd`, and read-only forms of `git`. The set is not configurable; to require a prompt for one of these commands, add an `ask` or `deny` rule for it. In auto mode, these commands can also wait for the classifier’s review; see [how the classifier evaluates actions](permission-modes.md#how-the-classifier-evaluates-actions). A redirect such as `ls > out.txt` adds a check on the target. See [Redirections](#redirections). In Manual mode, commands from this set still prompt in cases such as these:
+A built-in set of read-only Bash commands can run without a prompt on paths in your [working directories](#working-directories). The set includes `ls`, `cat`, `echo`, `pwd`, `head`, `tail`, `grep`, `find`, `wc`, `which`, `diff`, `stat`, `du`, `cd`, and read-only forms of `git`. To require a prompt for one of these commands, add an `ask` rule. In auto mode, these commands can also wait for the [classifier’s review](permission-modes.md#how-the-classifier-evaluates-actions). A redirect such as `ls > out.txt` adds a check on the target. See [Redirections](#redirections). In Manual mode, commands from this set still prompt in cases such as these:
 
+- **Paths outside your working directories**: most of these commands prompt.
 - **Unquoted globs for commands with write-capable flags**: commands with write-capable or exec-capable flags, such as `find`, `sort`, `sed`, and `git`, prompt when an unquoted glob is present, because the glob could expand to a flag like `-delete`. Commands such as `ls *.ts` and `head src/*.py` run without a prompt despite the unquoted glob.
 - **`docker` pointed at another daemon**: read-only forms of `docker` prompt when the command carries a flag that selects a different daemon, such as `-H`, `--context`, or Podman’s `--url` and `--connection`.
 - **`file` with path-opening flags**: `file` prompts when it passes `-m`/`--magic-file` or `-f`/`--files-from`, because those flags make `file` open the paths named in the flag’s value.
+- **`git` in another repository**: after an earlier `cd` into that repository, forms such as `git status` can prompt. This prompt requires Claude Code v2.1.325 or later. Adding the repository to [`permissions.additionalDirectories`](#working-directories) doesn’t stop this prompt.
 - **`ps` that could print environment variables**: `ps` prompts when one of its arguments could act as the `e` option, such as in `ps auxe` or `ps aux -e`, because that option prints process environment variables. `ps aux` and `ps -ef` run without a prompt. The check on dashed forms such as `ps aux -e` requires Claude Code v2.1.290 or later.
 - **`which` with flags beyond lookup and display**: `which` prompts when it passes a flag such as `-i`/`--read-alias` or `--read-functions`. `which node` and `which -a node` run without a prompt.
 - **Network paths on Windows**: a command whose arguments include a network (UNC) path, such as `\\server\share\file`, prompts because accessing a network path can send your Windows credentials to the host it names. The same check applies to [PowerShell tool](tools-reference.md#powershell-tool) commands.
@@ -313,7 +316,7 @@ Claude Code recognizes a built-in set of Bash commands as read-only and runs the
 
 A `cd` into a path inside your working directory or an [additional directory](#working-directories) is also read-only, and a compound command like `cd packages/api && ls` runs without a prompt when each part qualifies on its own. These combinations prompt even when each part is read-only:
 
-- **`cd` with `git`**: prompts when the `cd` changes into a different directory, since running `git` in a new directory can execute that directory’s hooks. A `cd` whose target resolves to the current working directory is a no-op and doesn’t trigger the prompt.
+- **`cd` with `git`**: prompts when the `cd` changes into a different directory, since running `git` in a new directory can execute that directory’s hooks.
 - **`cd` with a redirect**: prompts when Claude Code can’t determine which directory the redirect target resolves against after the `cd` runs. A command whose only redirect target is `/dev/null`, such as `cd app; grep -r pattern . 2>/dev/null`, doesn’t prompt, because `/dev/null` doesn’t depend on the working directory.
 
 Bash permission patterns that try to constrain command arguments are fragile. If you allow `Bash(curl http://github.com/*)`, the rule doesn’t pre-approve some GitHub requests, for example:
@@ -325,7 +328,7 @@ Bash permission patterns that try to constrain command arguments are fragile. If
 
 For more reliable URL filtering, consider:
 
-- **Restrict Bash network tools**: use deny rules to stop `curl`, `wget`, and similar commands, then use the WebFetch tool with `WebFetch(domain:github.com)` permission for allowed domains. A deny rule doesn’t match the same program by path or inside `sh -c`, so pair it with the [sandbox network allowlist](sandboxing.md#network-isolation) when the restriction must hold; see [what a Bash rule doesn’t match](#bash-rule-limits)
+- **Restrict Bash network tools**: use deny rules to stop `curl`, `wget`, and similar commands, then use the WebFetch tool with `WebFetch(domain:github.com)` permission for allowed domains. A deny rule doesn’t match the same program by path or inside `sh -c`, so pair it with the [sandbox network allowlist](sandbox-setup.md#network-isolation); see [what a Bash rule doesn’t match](#bash-rule-limits)
 - **Use PreToolUse hooks**: implement a hook that validates URLs in Bash commands and blocks disallowed domains
 - **Add CLAUDE.md guidance**: describe your allowed curl patterns in `CLAUDE.md`. This shapes what Claude tries but doesn’t enforce a boundary, so pair it with one of the options above
 
@@ -378,7 +381,7 @@ Read and Edit deny rules apply to Claude’s built-in file tools. In a Bash comm
 - A command that reads files without naming them, such as `grep -r pattern .` run from the directory that holds the file
 - A subprocess that reads or writes files indirectly, like a Python or Node script that opens files itself
 
-To add operating system limits on sandboxed shell commands, [enable the sandbox](sandboxing.md) and [turn off the unsandboxed retry](sandboxing.md#turn-off-the-retry-with-strict-sandbox-mode).
+To add operating system limits on sandboxed shell commands, [enable the sandbox](sandboxing.md) and [turn off the unsandboxed retry](sandbox-setup.md#turn-off-the-retry-with-strict-sandbox-mode).
 
 #### [](#path-rules-that-never-match)`Write(path)`, `Glob(path)`, and `Grep(path)` rules don’t match
 
@@ -427,7 +430,7 @@ Bare filenames follow gitignore semantics and match at any depth, so `Read(.env)
 
 | Deny rule | Blocks | Does not block |
 |----|----|----|
-| `Read(.env)` or `Read(**/.env)` | any `.env` at or under the current directory | `.env` in a parent directory or another project |
+| `Read(.env)` or `Read(**/.env)` | any `.env` at or under a directory the rule anchors at, such as the current directory. On Claude Code v2.1.325 or later, anchors include the directory you started in and each [additional directory](#working-directories) | `.env` anywhere else, such as in another project or above the directory you started in |
 | `Read(//**/.env)` | any `.env` anywhere on the filesystem | nothing; the rule is anchored at the filesystem root |
 
 A relative pattern with one directory before `/**`, such as `src/**`, matches deeper in a deny or ask rule than in an allow rule:
@@ -534,7 +537,7 @@ In any position other than a leading `*.` or a bare `*`, the wildcard matches on
 
 #### [](#allow-or-deny-every-fetch)Allow or deny every fetch
 
-A bare `WebFetch` rule is the tool name with no `domain:` part, such as `"deny": ["WebFetch"]`. Both it and `WebFetch(domain:*)` cover every URL, but Claude Code applies them differently, and only the `domain:` form also adds its domain to the sandbox’s [allowed or denied domain list](sandboxing.md#network-isolation). That section lists the wildcard forms the sandbox honors and the version that added bare `*`. Each row shows what a rule does in the `allow` list and in the `deny` list:
+A bare `WebFetch` rule is the tool name with no `domain:` part, such as `"deny": ["WebFetch"]`. Both it and `WebFetch(domain:*)` cover every URL, but Claude Code applies them differently. Only the `domain:` form in your settings also adds its domain to the sandbox’s [allowed or denied domain list](settings-reference.md#sandbox-network-alloweddomains). Each row shows what a rule does in the `allow` list and in the `deny` list:
 
 | Rule | In `allow` | In `deny` |
 |:---|:---|:---|
@@ -551,7 +554,7 @@ The two forms also differ on reads of [artifacts](artifacts.md), the pages the A
 }
 ```
 
-When you ask Claude to fetch a page, it fetches without a prompt. When you ask it to run a [sandboxed](sandboxing.md) `curl` against a host outside the sandbox allowlist, Claude Code still prompts you for that host, because the bare rule didn’t add the host to the allowlist. In [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode), Claude instead names the host in the command’s [per-command allowed domains](sandboxing.md#per-command-allowed-domains-in-auto-mode) for the classifier to review.
+When you ask Claude to fetch a page, it fetches without a prompt. When you ask it to run a [sandboxed](sandboxing.md) `curl` against a host outside the sandbox allowlist, Claude Code still prompts you for that host, because the bare rule didn’t add the host to the allowlist. In [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode), Claude instead names the host in the command’s [per-command allowed domains](sandbox-reference.md#per-command-allowed-domains-in-auto-mode) for the classifier to review.
 
 ### [](#mcp)MCP
 
@@ -623,6 +626,12 @@ See [Decide whether to trust a mod](../08-Plugins-Skills/plugins-mods-overview.m
 
 In [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode), apart from `ExitPlanMode`, your `PreToolUse` hook’s `"allow"` has no effect on a file edit or another call that isn’t read-only. You get the same prompt, block, or approval the call would get with no hook, and Claude Code still applies any `updatedInput` the hook returns. If the hook answers [`ExitPlanMode`](../07-Hooks/hooks.md#allow-with-updatedinput) with `"allow"` and `updatedInput`, that tool still runs without a prompt. In plan mode, a mod that handles `tool.check` also can’t approve a file edit or another call that isn’t read-only, though it can still block such a call. To lift this limit on hook and mod approvals, [approve the plan](permission-modes.md#review-and-approve-a-plan) or switch to another permission mode.
 
+### [](#hook-approvals-in-auto-mode)Hook approvals in auto mode
+
+In [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode), Claude Code ignores an `"allow"` from a `PreToolUse` or `PermissionRequest` hook in a skill, command, or subagent. These hooks can still deny a call, and an [`"allow"` with `updatedInput`](../07-Hooks/hooks.md#allow-with-updatedinput) still works for `AskUserQuestion` and `ExitPlanMode`. This limit requires Claude Code v2.1.345 or later. To lift this limit for a hook you trust, move the hook to a [settings file](../07-Hooks/hooks.md#hook-locations). If your organization blocks your own hooks, ask an administrator to add the hook to managed settings.
+
+After the move, the hook runs on matching calls whether or not its skill, command, or subagent is active, and a call that it allows can skip the [classifier](permission-modes.md#how-the-classifier-evaluates-actions).
+
 ## [](#working-directories)Working directories
 
 By default, Claude has access to files in the directory where you launched it. That directory is the session’s primary working directory until you [move the session with `/cd`](#move-the-session-to-another-directory). You can extend this access:
@@ -655,7 +664,7 @@ To move the session to a different primary working directory, rather than [addin
 - The [plugins](../08-Plugins-Skills/plugins.md) its settings enable, its [skills](../08-Plugins-Skills/skills.md#discovery-from-parent-and-nested-directories), and its [subagents](../09-Agents-Patterns/sub-agents.md)
 - Its [`env`](settings-reference.md#env) values, applied on top of the environment variables from the previous directory’s settings, which stay in effect
 
-Claude Code also disconnects the previous directory’s project and [local-scope](../06-MCP-Tools/General/mcp.md#local-scope) MCP servers, and the servers of [plugins](../06-MCP-Tools/General/mcp.md#plugin-provided-mcp-servers) that are no longer enabled after the move. It takes [additional directories](#working-directories) from the new directory’s settings instead of the previous one’s, and keeps the directories you added with `--add-dir` or `/add-dir`. Hooks the move activates still receive [`${CLAUDE_PROJECT_DIR}`](../07-Hooks/hooks.md#reference-scripts-by-path) set to the project root where the session started. When the new directory isn’t trusted yet, Claude Code lists in the trust prompt the allow rules, additional directories, hooks, and helper commands the directory’s settings would activate, so you can review them before you accept. If you decline, the session stays where it is. Before v2.1.246, `/cd` didn’t apply the new directory’s settings, hooks, MCP servers, or skills until you resumed the session, and its trust prompt didn’t list what the directory’s settings would activate. Restrict or disable `/cd` targets with [`Cd` permission rules](#cd).
+Claude Code also disconnects the previous directory’s project and [local-scope](../06-MCP-Tools/General/mcp.md#local-scope) MCP servers, and the servers of [plugins](../06-MCP-Tools/General/mcp.md#plugin-provided-mcp-servers) that are no longer enabled after the move. It replaces the previous directory’s [additional directories](#working-directories) with the new directory’s, and keeps the directories you added for this session with `--add-dir` or `/add-dir`. When the new directory isn’t trusted yet, Claude Code lists in the trust prompt the allow rules, additional directories, hooks, and helper commands the directory’s settings would activate, so you can review them before you accept. If you decline, the session stays where it is. Before v2.1.246, `/cd` didn’t apply the new directory’s settings, hooks, MCP servers, or skills until you resumed the session, and its trust prompt didn’t list what the directory’s settings would activate. Restrict or disable `/cd` targets with [`Cd` permission rules](#cd).
 
 ### [](#additional-directories-grant-file-access-not-configuration)Additional directories grant file access, not configuration
 
@@ -681,17 +690,17 @@ Claude Code discovers output styles from the current working directory and its p
 
 ## [](#how-permissions-interact-with-sandboxing)How permissions interact with sandboxing
 
-Permissions and [sandboxing](sandboxing.md) are complementary security layers:
+Permissions and [sandboxing](sandboxing.md) work together:
 
 - **Permissions** control which tools Claude Code can use and which files or domains it can access. They apply to Bash, Read, Edit, WebFetch, MCP, and other tools. A deny or ask rule can’t block [`EndConversation`](tools-reference.md#endconversation-tool-behavior) while any other tool remains.
-- **Sandboxing** provides OS-level enforcement that restricts shell commands’ filesystem and network access. It applies to Bash, PowerShell, and [Monitor](tools-reference.md#monitor-tool) tool commands and their child processes.
+- **Sandboxing** provides OS-level enforcement that restricts shell commands’ filesystem and network access. It applies to Bash, PowerShell, and [Monitor](tools-reference.md#monitor-tool) tool commands and their child processes, and it [isn’t a security boundary](sandboxing.md#limitations).
 
-Use both for defense-in-depth, since sandbox restrictions still apply if a prompt injection bypasses Claude’s decision-making. Claude Code merges paths and domains from sandbox settings and from [permission rules in your settings](sandboxing.md#permission-rules) into the final sandbox configuration. When you enable sandboxing and set [`sandbox.autoAllowBashIfSandboxed`](settings-reference.md#sandbox-autoallowbashifsandboxed) to `true`, sandboxed Bash commands run without prompting. That applies even with a bare `Bash` ask rule or the [equivalent `Bash(*)` form](#match-all-uses-of-a-tool): the sandbox boundary substitutes for that whole-tool prompt. In [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode), Claude Code skips this substitution. Without an ask rule, the [built-in read-only commands](#read-only-commands) still run without prompting, and any other shell command goes through the regular permission flow while you are still planning; see [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode) for how Claude Code gates commands there. With a bare `Bash` ask rule, every Bash command prompts, including sandboxed read-only commands, the same as outside sandboxing. These checks still apply:
+Claude Code merges paths and domains from sandbox settings and from [permission rules in your settings](sandbox-reference.md#permission-rules) into the final sandbox configuration. When you enable sandboxing and set [`sandbox.autoAllowBashIfSandboxed`](settings-reference.md#sandbox-autoallowbashifsandboxed) to `true`, sandboxed Bash commands run without prompting. That applies even with a bare `Bash` ask rule or the [equivalent `Bash(*)` form](#match-all-uses-of-a-tool): the sandbox substitutes for that whole-tool prompt. In [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode), Claude Code skips this substitution. Without an ask rule, the [built-in read-only commands](#read-only-commands) still run without prompting, and any other shell command goes through the regular permission flow while you are still planning; see [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode) for how Claude Code gates commands there. With a bare `Bash` ask rule, every Bash command prompts, including sandboxed read-only commands, the same as outside sandboxing. These checks still apply:
 
 - Content-scoped ask rules like `Bash(git push *)` still force a prompt
-- Other sandboxed commands can go through the regular permission flow too, as [Auto-allow mode](sandboxing.md#auto-allow-mode) describes
+- Other sandboxed commands can go through the regular permission flow too, as [Auto-allow mode](sandbox-setup.md#auto-allow-mode) describes
 
-Commands that won’t run sandboxed, such as excluded commands, respect the bare `Bash` ask rule as usual. See [sandbox modes](sandboxing.md#sandbox-modes) to change this behavior.
+Commands that won’t run sandboxed, such as excluded commands, respect the bare `Bash` ask rule as usual. See [sandbox modes](sandbox-setup.md#sandbox-modes) to change this behavior. In [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode), `sandbox.autoAllowBashIfSandboxed` doesn’t approve commands, so a bare `Bash` ask rule applies to every Bash command. This requires Claude Code v2.1.345 or later. To let the [classifier](permission-modes.md#how-the-classifier-evaluates-actions) decide instead, remove the rule or narrow it to specific commands, such as `Bash(git push *)`.
 
 ## [](#managed-settings)Managed settings
 

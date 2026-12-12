@@ -2,8 +2,8 @@
 title: "Review locally with /code-review - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-review-local"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-08T06:25:08Z"
-last_modified: "Tue, 08 Dec 2026 04:44:05 GMT"
+fetched_at: "2026-12-12T06:20:48Z"
+last_modified: "Sat, 12 Dec 2026 04:36:36 GMT"
 tags: ["claude-code"]
 ---
 
@@ -20,6 +20,7 @@ Back to top
 - [Run in the foreground](#run-in-the-foreground)
 - [Let Claude start the review](#let-claude-start-the-review)
 - [Escalate to ultrareview](#escalate-to-ultrareview)
+- [Measure reviews with /eval-builder](#measure-reviews-with-%2Feval-builder)
 - [Change or build on the review](#change-or-build-on-the-review)
 - [Related resources](#related-resources)
 
@@ -33,7 +34,7 @@ Run `/code-review` in a Claude Code session to find bugs in your branch’s chan
 
 Copy pageCopy page
 
-`/code-review` is a command you type at the Claude Code prompt, in the session where you’re working. Claude reviews the changes on your branch, looks for correctness bugs, and reports what it found in your conversation. Depending on your model and effort level, the review also covers reuse, simplification, and efficiency cleanups. The command works on any plan. The review runs in your own session, so it counts toward your plan’s usage or API billing the same way the rest of the session does.
+`/code-review` is a command you type at the Claude Code prompt, in the session where you’re working. Claude reviews the changes on your branch, looks for correctness bugs, and reports what it found in your conversation. The command works on any plan. The review runs in your own session, so it counts toward your plan’s usage or API billing the same way the rest of the session does.
 
 To have every pull request in a repository reviewed automatically on GitHub, see [Code Review](code-review.md), a managed service that an Owner of a Claude organization turns on.
 
@@ -105,7 +106,7 @@ In a host application that requests the findings list, such as the [desktop app]
 Beyond `--fix` and `--comment`, the command takes these flags:
 
 - `--post`: on an `ultra` cloud review of a `github.com` pull request, preselects posting the finished findings to the PR in the launch dialog. See [Post findings to the pull request](ultrareview.md#post-findings-to-the-pull-request). Requires Claude Code v2.1.227 or later.
-- `--max-findings <n>`, `--max-findings all`, or `--max-findings default`: reports up to `n` findings, or every finding with `all`, in place of the review’s usual limit. Where the review reports through the findings tool, the limit is 32. Later reviews reuse the value you typed until you pass `--max-findings default`, but a value passed in a non-interactive `-p` run isn’t remembered. Requires Claude Code v2.1.288 or later.
+- `--max-findings <n>`, `--max-findings all`, or `--max-findings default`: reports up to `n` findings in place of the review’s usual limit, or lifts the limit with `all`. If the review reports through the `ReportFindings` tool, it reports at most 32. Later reviews reuse the value you typed until you pass `--max-findings default`, but a value passed in a non-interactive `-p` run isn’t remembered. Requires Claude Code v2.1.288 or later.
 
 Pass an [effort level](model-config.md#adjust-effort-level) to trade coverage for confidence. At `low`, the review reports the findings it’s most confident in, so you see fewer false positives. From `medium` through `max`, the review broadens coverage. When you don’t type a level, the review reuses the last level from `low` through `max` you typed, even in an earlier session. Claude Code shows a notice such as `Reusing high effort, the level you typed last time`. These rules decide which level a run uses:
 
@@ -166,6 +167,10 @@ Ultrareview requires authentication with a claude.ai account. It isn’t availab
 
 To run a cloud review from a script or CI job, use the [`claude ultrareview` subcommand](ultrareview.md#run-ultrareview-non-interactively), which waits for the findings and prints them to stdout.
 
+## [](#measure-reviews-with-/eval-builder)Measure reviews with `/eval-builder`
+
+To find out which of your repository’s past bugs `/code-review` catches, or to test a `REVIEW.md` change before you merge it, run [`/eval-builder`](eval-builder.md).
+
 ## [](#change-or-build-on-the-review)Change or build on the review
 
 `/code-review` is a [bundled skill](../08-Plugins-Skills/skills.md#bundled-skills): its instructions are built into Claude Code, so there is no `SKILL.md` file on disk to open or edit. To give every review project rules to follow, add them to your `CLAUDE.md`. To go further, start from one of these pages:
@@ -187,4 +192,4 @@ The command was named `/simplify` before v2.1.147, when it applied fixes by defa
 Troubleshooting
 
 
-Ultrareview
+Test reviews with /eval-builder

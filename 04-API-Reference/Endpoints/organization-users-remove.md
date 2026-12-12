@@ -2,7 +2,7 @@
 title: "Remove User - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/users/remove"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-04T06:21:44Z"
+fetched_at: "2026-12-12T06:21:27Z"
 tags: ["api"]
 ---
 
@@ -78,7 +78,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 
 
-error code cannot_remove_last_member⁠HTTP status 400
+HTTP status 400error_code: "cannot_remove_last_member"
 
 
 
@@ -86,7 +86,7 @@ The user is the organization's only member. Add another member before removing t
 
 
 
-error code api_key_requester_unconfirmed⁠HTTP status 403
+HTTP status 403error_code: "api_key_requester_unconfirmed"
 
 
 
@@ -94,7 +94,7 @@ The API could not confirm that this request came from your organization, so it r
 
 
 
-error code sandbox_egress_restricted⁠HTTP status 403
+HTTP status 403error_code: "sandbox_egress_restricted"
 
 
 
@@ -102,7 +102,7 @@ The request came from a Claude sandbox with restricted network access, which is 
 
 
 
-error code concurrent_membership_change⁠HTTP status 409
+HTTP status 409error_code: "concurrent_membership_change"
 
 
 
@@ -134,7 +134,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

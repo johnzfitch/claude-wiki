@@ -2,8 +2,8 @@
 title: "Security - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/security"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-10T06:25:14Z"
-last_modified: "Thu, 10 Dec 2026 05:23:25 GMT"
+fetched_at: "2026-12-12T06:21:03Z"
+last_modified: "Sat, 12 Dec 2026 04:36:11 GMT"
 tags: ["claude-code", "enterprise", "mcp", "prompting", "security"]
 ---
 
@@ -71,7 +71,7 @@ For full details, please review our [Commercial Terms of Service](https://www.an
 - **Trust verification**: In an interactive session, Claude Code shows the workspace trust dialog when you start it in a folder you haven’t trusted. Servers in a project’s `.mcp.json` have their own approval prompt, and [Project scope](../06-MCP-Tools/General/mcp.md#project-scope) lists the sessions that skip it
   - Note: A `-p` session shows neither prompt. [What runs before you trust a folder](../02-Claude-Code-CLI/permissions.md#what-runs-before-you-trust-a-folder) lists what a repository’s files can run there
   - Note: When you start Claude Code directly in your home directory, trust acceptance is held for the current session only and is not written to disk, so the prompt reappears on each launch. There is no setting to persist it. Start Claude Code from a project subdirectory instead, where trust acceptance is saved per directory
-- **Command injection detection**: In Manual mode, Claude Code asks before running a Bash command it can’t fully analyze. An allow rule for part of a command, such as `Bash(git *)`, doesn’t skip that prompt. [Sandboxed commands](../02-Claude-Code-CLI/permissions.md#how-permissions-interact-with-sandboxing) in [auto-allow mode](../02-Claude-Code-CLI/sandboxing.md#auto-allow-mode) can run without it
+- **Prompts for commands Claude Code can’t analyze**: In Manual mode, Claude Code asks before running a Bash command it can’t fully analyze. An allow rule for part of a command, such as `Bash(git *)`, doesn’t skip that prompt. [Sandboxed commands](../02-Claude-Code-CLI/permissions.md#how-permissions-interact-with-sandboxing) in [auto-allow mode](../02-Claude-Code-CLI/sandbox-setup.md#auto-allow-mode) can run without it
 - **Fail-closed matching**: In Manual mode, unmatched commands require approval by default
 - **Secure credential storage**: API keys and tokens are stored in the macOS Keychain when available. On Linux they’re stored in a file with mode `0600`, and on Windows in a file that inherits the access controls of your user profile directory. See [Credential Management](../02-Claude-Code-CLI/authentication.md#credential-management)
 

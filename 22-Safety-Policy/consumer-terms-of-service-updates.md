@@ -2,7 +2,7 @@
 title: "Consumer Terms of Service Updates | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9264813-consumer-terms-of-service-updates"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-11T06:24:26Z"
+fetched_at: "2026-12-12T06:21:21Z"
 tags: ["safety"]
 ---
 

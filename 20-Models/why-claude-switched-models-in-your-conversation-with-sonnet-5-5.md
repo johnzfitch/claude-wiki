@@ -2,7 +2,7 @@
 title: "Why Claude switched models in your conversation with Sonnet 5.5 | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17161993-why-claude-switched-models-in-your-conversation-with-sonnet-5-5"
 category: "20-Models"
-fetched_at: "2026-12-11T06:24:17Z"
+fetched_at: "2026-12-12T06:21:59Z"
 tags: ["billing", "models", "security"]
 ---
 

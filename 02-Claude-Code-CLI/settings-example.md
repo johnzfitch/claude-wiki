@@ -2,8 +2,8 @@
 title: "Example settings files - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/settings-example"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:27Z"
-last_modified: "Fri, 11 Dec 2026 05:00:52 GMT"
+fetched_at: "2026-12-12T06:21:04Z"
+last_modified: "Sat, 12 Dec 2026 04:36:18 GMT"
 tags: ["claude-code"]
 ---
 
@@ -35,7 +35,7 @@ Each one is a plausible file for that reader, so you can see the shape and copy 
 
 ## [](#your-own-settings)Your own settings
 
-One developer’s personal settings. It picks a model and effort, adjusts the terminal, and pre-approves a read-only command and one file read. Everything not listed keeps its default. A file like this goes in `~/.claude/settings.json`, where it applies to every project you open.
+One developer’s personal settings. It picks a model and effort, adjusts the terminal, and pre-approves one file read. Everything not listed keeps its default. A file like this goes in `~/.claude/settings.json`, where it applies to every project you open.
 
 - Copyable settings file
 
@@ -62,7 +62,6 @@ Save this as `~/.claude/settings.json`. It’s valid JSON with no comments, so y
   "preferredNotifChannel": "terminal_bell",
   "permissions": {
     "allow": [
-      "Bash(git diff *)",
       "Read(~/.zshrc)"
     ]
   },
@@ -97,10 +96,9 @@ The same file with a comment above each key. Read it here; copy from the other t
   "spinnerTipsEnabled": false,
   // Ring the terminal bell for notifications, such as a finished task or a waiting permission prompt
   "preferredNotifChannel": "terminal_bell",
-  // Let Claude Code run git diff and read your .zshrc without asking
+  // Let Claude Code read your .zshrc without asking
   "permissions": {
     "allow": [
-      "Bash(git diff *)",
       "Read(~/.zshrc)"
     ]
   },
@@ -265,7 +263,7 @@ A `managed-settings.json` file that shows the shape of the managed keys, with on
 - [`allowManagedPermissionRulesOnly`](settings-reference.md#allowmanagedpermissionrulesonly) and [`allowManagedMcpServersOnly`](settings-reference.md#allowmanagedmcpserversonly) make the managed permission and MCP allowlists the only ones that apply
 - `allowedMcpServers` pins the MCP server by URL
 - `strictKnownMarketplaces` allows one plugin marketplace
-- `sandbox` sandboxes commands with a fixed network allowlist and no unsandboxed retry. Its `failIfUnavailable` key [stops Claude Code from starting where the sandbox can’t run](sandboxing.md#enforce-sandboxing-with-managed-settings), except in an Anthropic-hosted environment
+- `sandbox` sandboxes commands with a fixed network allowlist and no unsandboxed retry. Its `failIfUnavailable` key [stops Claude Code from starting where the sandbox can’t run](sandbox-admin-config.md#enforce-sandboxing-with-managed-settings), except in an Anthropic-hosted environment
 - `requiredMinimumVersion` sets a minimum Claude Code version
 - `cleanupPeriodDays` shortens retention of session transcripts and other local data to seven days
 - `companyAnnouncements` shows a message at startup

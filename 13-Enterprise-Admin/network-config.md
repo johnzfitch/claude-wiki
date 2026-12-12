@@ -2,8 +2,8 @@
 title: "Enterprise network configuration - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/network-config"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-10T06:25:00Z"
-last_modified: "Thu, 10 Dec 2026 05:55:32 GMT"
+fetched_at: "2026-12-12T06:21:14Z"
+last_modified: "Sat, 12 Dec 2026 04:36:38 GMT"
 tags: ["agents", "authentication", "claude-code", "enterprise"]
 ---
 
@@ -26,6 +26,7 @@ Back to top
   - [Cloud provider and LLM gateway routing](#cloud-provider-and-llm-gateway-routing)
   - [Organization IP allowlists and proxy egress](#organization-ip-allowlists-and-proxy-egress)
   - [GitHub allow lists and firewalls](#github-allow-lists-and-firewalls)
+  - [Allow access to GitHub Enterprise Server](#allow-access-to-github-enterprise-server)
   - [Desktop and claude.ai](#desktop-and-claude-ai)
   - [Third-party hosts for artifact fonts and libraries](#third-party-hosts-for-artifact-fonts-and-libraries)
 - [Additional resources](#additional-resources)
@@ -250,7 +251,11 @@ If your organization has [IP allowlisting](restrict-access-to-claude-with-ip-all
 
 ### [](#github-allow-lists-and-firewalls)GitHub allow lists and firewalls
 
-[Cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md) in Anthropic-hosted environments and [Code Review](../02-Claude-Code-CLI/code-review.md) connect to your repositories from Anthropic-managed infrastructure; sessions in a [self-hosted environment](self-hosted-environments.md) connect from inside your network, unless the runner opts into the [Anthropic git proxy](self-hosted-environments-deploy.md#use-the-anthropic-git-proxy), which fetches from Anthropic’s side. If your GitHub Enterprise Cloud organization restricts access by IP address, enable [IP allow list inheritance for installed GitHub Apps](https://docs.github.com/en/enterprise-cloud@latest/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/managing-allowed-ip-addresses-for-your-organization#allowing-access-by-github-apps) and also [add an allow list entry](https://docs.github.com/en/enterprise-cloud@latest/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/managing-allowed-ip-addresses-for-your-organization#adding-an-allowed-ip-address) for Anthropic’s [outbound IP addresses](../04-API-Reference/Endpoints/ip-addresses.md#outbound-ip-addresses). Inheritance covers only the requests the Claude GitHub App makes as an installation, not the requests it makes on your users’ behalf. For other firewalls, see the [Anthropic API IP addresses](../04-API-Reference/Endpoints/ip-addresses.md). For self-hosted [GitHub Enterprise Server](../02-Claude-Code-CLI/github-enterprise-server.md) instances behind a firewall, allowlist Anthropic’s [outbound IP addresses](../04-API-Reference/Endpoints/ip-addresses.md#outbound-ip-addresses) so Anthropic infrastructure can reach your GHES host to clone repositories and post review comments. Sessions in a [self-hosted environment](self-hosted-environments-deploy.md#configure-git) reach your GHES host from inside your network instead, so that exposure applies only to Anthropic-hosted sessions, to hosted pre-session flows such as the repository picker, and to self-hosted runners that opt into the [Anthropic git proxy](self-hosted-environments-deploy.md#use-the-anthropic-git-proxy), which fetches from Anthropic’s side. The [SCM connector](self-hosted-environments-reference.md#scm-connector-flags) isn’t available, so the hosted pre-session flows can’t reach a GHES host that’s only routable inside your network.
+[Cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md) in Anthropic-hosted environments and [Code Review](../02-Claude-Code-CLI/code-review.md) connect to your repositories from Anthropic-managed infrastructure; sessions in a [self-hosted environment](self-hosted-environments.md) connect from inside your network, unless the runner opts into the [Anthropic git proxy](self-hosted-environments-deploy.md#use-the-anthropic-git-proxy), which fetches from Anthropic’s side. If your GitHub Enterprise Cloud organization restricts access by IP address, enable [IP allow list inheritance for installed GitHub Apps](https://docs.github.com/en/enterprise-cloud@latest/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/managing-allowed-ip-addresses-for-your-organization#allowing-access-by-github-apps) and also [add an allow list entry](https://docs.github.com/en/enterprise-cloud@latest/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/managing-allowed-ip-addresses-for-your-organization#adding-an-allowed-ip-address) for Anthropic’s [outbound IP addresses](../04-API-Reference/Endpoints/ip-addresses.md#outbound-ip-addresses). Inheritance covers only the requests the Claude GitHub App makes as an installation, not the requests it makes on your users’ behalf. For other firewalls, see the [Anthropic API IP addresses](../04-API-Reference/Endpoints/ip-addresses.md).
+
+#### [](#allow-access-to-github-enterprise-server)Allow access to GitHub Enterprise Server
+
+For self-hosted [GitHub Enterprise Server](../02-Claude-Code-CLI/github-enterprise-server.md) instances behind a firewall, allowlist Anthropic’s [outbound IP addresses](../04-API-Reference/Endpoints/ip-addresses.md#outbound-ip-addresses) so Anthropic infrastructure can reach your GHES host to clone repositories and post review comments. If you run sessions in a [self-hosted environment](self-hosted-environments-deploy.md#configure-git), keep those addresses allowlisted, because Code Review and [hosted pre-session flows](../02-Claude-Code-CLI/github-enterprise-server.md#network-requirements) such as the repository picker connect from Anthropic’s side.
 
 ### [](#desktop-and-claude-ai)Desktop and claude.ai
 

@@ -2,11 +2,13 @@
 title: "Get started with Claude Compliance API integrations | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15167101-get-started-with-claude-compliance-api-integrations"
 category: "14-Connectors"
-fetched_at: "2026-12-11T06:24:52Z"
+fetched_at: "2026-12-12T06:22:00Z"
 tags: ["api", "connectors"]
 ---
 
 # Get started with Claude Compliance API integrations
+
+Updated today
 
 
 Security and compliance platforms have built integrations on top of the Claude Compliance API, so your team can monitor Claude activity within the tools you already use. Integrations are available from security and compliance providers across the categories enterprises rely on, spanning DLP, SASE, data security, SIEM and security operations, identity, eDiscovery, AI security posture management, and AI observability and telemetry infrastructure.
@@ -97,6 +99,8 @@ For Claude Platform, contact your Anthropic sales team. Review **[Compliance API
 
 - **ClearVector:** ClearVector uses the Compliance API to bring Claude activity metadata into its identity security platform, helping security teams spot compromised accounts, rogue API keys and risky configuration changes. To set up this integration, see the **[ClearVector setup guide](https://help.clearvector.com/en/articles/18482271-anthropic-connection)**.
 
+- **Citadel AI:** Citadel AI uses the Compliance API to check past Claude Code sessions for risks such as data leaks, prompt injection, and malicious skills, helping security teams see what happened and investigate incidents. To set up this integration, see the **[Citadel AI setup guide](https://docs.radar.citadel-ai.com/radar-agents/en/get-started/past-log-diagnosis/claude-code)**.
+
 - **CloudEagle.ai:** CloudEagle.ai integrates with the Compliance API to give IT and security teams first-party visibility into who uses Claude and whether their access is current, pairing activity data with usage and spend analytics and automated provisioning and deprovisioning—so Claude is governed alongside every other SaaS and AI tool. To set up this integration, see the **[CloudEagle.ai setup guide](https://www.cloudeagle.ai/app-integration/claude)**.
 
 - **Cloudflare:** Cloudflare’s CASB integration provides security teams agentless visibility into posture, data, and compliance risks across their organization’s use of Claude. To set up this integration, see the **[Cloudflare setup guide](https://developers.cloudflare.com/changelog/post/2026-05-19-casb-claude-compliance-api/)**.
@@ -173,6 +177,8 @@ For Claude Platform, contact your Anthropic sales team. Review **[Compliance API
 
 - **Mave:** Mave uses the Compliance API to bring Claude Enterprise activity into its AI security operations platform, helping security teams investigate threats and correlate Claude activity with signals across their security stack. Learn more about **[Mave's integration with the Claude Compliance API](https://www.mave.com/resources/mave-integrates-with-claudes-compliance-api)**.
 
+- **Metano:** Metano uses the Compliance API to check Claude Enterprise conversations for prompt injection, sensitive data and credential leaks, and risky agent actions, helping security teams investigate alerts with the evidence behind them. To set up this integration, see the **[Metano setup guide](https://docs.metano.ai/integrations/claude/)**.
+
 - **Microsoft Purview:** Purview's integration with the Claude Compliance API extends Purview's enterprise security and compliance coverage by surfacing insights from Claude activity feed and chat conversations, enabling scenarios within Purview Data Security Posture Management and Audit. It provides centralized visibility of activities across Claude Enterprise and Claude Platform, allowing organizations to understand how data is accessed and used across their Claude systems. Surfacing this signal within Purview helps close a critical governance gap as enterprises rapidly adopt AI across multiple platforms. The same comprehensive visibility Purview provides for Copilot and the broader Microsoft AI ecosystem, is now available for Claude Enterprise users. To set up this integration, see the **[Microsoft Purview setup guide](https://learn.microsoft.com/en-us/purview/ai-microsoft-purview)**.
 
 - **Mimecast:** Mimecast's Governance, Compliance & Insights (GCI) platform now integrates with the Claude Compliance API to bring Claude Enterprise conversations into the same unified governance and compliance experience organizations already use for email and collaboration data, with no new interfaces or workflows required. To set up this integration, see the **[Mimecast setup guide](https://www.mimecast.com/use-cases/ai-governance/)**.
@@ -245,7 +251,7 @@ For Claude Platform, contact your Anthropic sales team. Review **[Compliance API
 
 - **Silverfort:** Silverfort uses the Compliance API to map Claude identities and activity into its unified identity graph, helping security teams investigate access and surface risks such as dormant privileged users, incomplete offboarding, SSO bypass, public artifacts, exposed tunnel secrets, and ungoverned MCP servers. Learn more about **[Silverfort's integration with the Claude Compliance API](https://www.silverfort.com/blog/silverfort-integration-with-anthropic-compliance-api/)**.
 
-- **Skyhigh Security:** Skyhigh Security uses the Compliance API to bring Claude Enterprise conversations, files and activity into its platform, so security teams can apply data security policies, identify sensitive data exposure and investigate policy violations. To set up this integration, see the **[Skyhigh Security setup guide](https://success.skyhighsecurity.com/docs/skyhigh-casb-for-anthropic-claude)**.
+- **Skyhigh Security:** Skyhigh Security uses the Claude Compliance API to deliver data protection and governance through DLP and DSPM, including data fingerprinting, which helps security teams identify sensitive corporate data and intellectual property in AI interactions. Activity monitoring and User and Entity Behavior Analytics (UEBA) further help to detect anomalous behavior and identify potential security threats. To set up this integration, see the **[Skyhigh Security setup guide](https://success.skyhighsecurity.com/docs/skyhigh-casb-for-anthropic-claude)**.
 
 - **Smarsh:** Smarsh Capture helps organizations monitor and retain Claude Enterprise interactions, so you can adopt and govern AI with confidence and support compliance workflows. By connecting directly to the Claude Compliance API, you gain structured access to Claude conversations, consistent complete records, and support for audit and regulatory response. This enables company-wide Claude Enterprise adoption and governance while staying ahead of evolving regulations. To set up this integration, see the **[Smarsh setup guide](https://central.smarsh.com/s/article/From-which-networks-does-cloudcapture-gather-data-from)**.
 

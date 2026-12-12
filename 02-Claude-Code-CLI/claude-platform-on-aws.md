@@ -2,8 +2,8 @@
 title: "Claude Code on Claude Platform on AWS - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-platform-on-aws"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-25T06:24:24Z"
-last_modified: "Wed, 25 Nov 2026 06:23:39 GMT"
+fetched_at: "2026-12-12T06:21:10Z"
+last_modified: "Sat, 12 Dec 2026 04:36:29 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -37,7 +37,7 @@ Configure Claude Code to use the Anthropic-operated Claude API with AWS authenti
 
 Copy pageCopy page
 
-Claude Platform on AWS is the Anthropic-operated Claude API with AWS authentication, IAM access control, and AWS Marketplace billing. Requests reach Anthropic’s API directly, so you get the same models and API features as the [Claude API](../04-API-Reference/Other/home.md) on the same release schedule. You authenticate with AWS credentials or a workspace API key, and you pay through AWS Marketplace. Use this guide to point Claude Code at a workspace you’ve already provisioned through Claude Platform on AWS. For the AWS subscription and workspace setup that comes before this, see the [Claude Platform on AWS documentation](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md).
+Claude Platform on AWS is the Anthropic-operated Claude API with AWS authentication, IAM access control, and AWS Marketplace billing. Requests reach Anthropic’s API directly, so you can use the same models and API features as the [Claude API](../04-API-Reference/Other/home.md) on the same release schedule. You authenticate with AWS credentials or a workspace API key. Use this guide to point Claude Code at a workspace you’ve already provisioned through Claude Platform on AWS. For the AWS subscription and workspace setup that comes before this, see the [Claude Platform on AWS documentation](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md).
 
 Subscribing through AWS Marketplace provisions a new Anthropic organization tied to your AWS account. This organization is separate from any organization you already have with Anthropic, and credentials don’t transfer between them. Use the workspace ID and API keys from the AWS-linked organization, not from a pre-existing Claude Console account.
 

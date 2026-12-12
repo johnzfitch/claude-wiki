@@ -2,8 +2,8 @@
 title: "Use Claude Code features in the SDK - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/claude-code-features"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-09T06:22:52Z"
-last_modified: "Wed, 09 Dec 2026 04:46:03 GMT"
+fetched_at: "2026-12-12T06:20:19Z"
+last_modified: "Sat, 12 Dec 2026 04:36:17 GMT"
 tags: ["agents", "claude-code", "hooks", "sdk", "skills"]
 ---
 
@@ -112,7 +112,7 @@ Omitting `settingSources` is equivalent to `["user", "project", "local"]`. The `
 | `~/.claude.json` global config | Always read | Relocate with `CLAUDE_CONFIG_DIR` in `env` |
 | Auto memory at `~/.claude/projects/<project>/memory/` | Loaded into the system prompt at session start. The agent writes new memories there with the standard `Write` and `Edit` tools rather than a dedicated memory tool, so those tools must be enabled for the agent to save memories | Set `autoMemoryEnabled: false` in settings, or `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` in `env` |
 | [claude.ai MCP connectors](../06-MCP-Tools/General/mcp.md#use-mcp-servers-from-claude-ai) | Loaded when the session authenticates with your claude.ai login. Not loaded when `CLAUDE_CODE_OAUTH_TOKEN` holds a token from [`claude setup-token`](../02-Claude-Code-CLI/authentication.md#generate-a-long-lived-token). Passing `mcpServers: {}` does not suppress the connectors | Set `strictMcpConfig: true`, [`disableClaudeAiConnectors: true`](../06-MCP-Tools/General/mcp.md#disable-claude-ai-connectors) in settings, or `ENABLE_CLAUDEAI_MCP_SERVERS=false` in `env` |
-| [`sandbox.credentials`](../02-Claude-Code-CLI/sandboxing.md#protect-credentials) `deny` entries and file `mask` entries in `~/.claude/settings.json` | When the [command sandbox](../02-Claude-Code-CLI/sandboxing.md) runs, Claude Code applies the `deny` entries and keeps the `credentials.files` `mask` entries as restrictions even when `settingSources` excludes user settings. Claude Code uses these entries only to narrow what sandboxed commands can access | Remove the entries from `~/.claude/settings.json` |
+| [`sandbox.credentials`](../02-Claude-Code-CLI/settings-reference.md#sandbox-credentials) `deny` entries and file `mask` entries in `~/.claude/settings.json` | When the [command sandbox](../02-Claude-Code-CLI/sandboxing.md) runs, Claude Code applies the `deny` entries and keeps the `credentials.files` `mask` entries as restrictions even when `settingSources` excludes user settings. Claude Code uses these entries only to narrow what sandboxed commands can access | Remove the entries from `~/.claude/settings.json` |
 
 Do not rely on default `query()` options for multi-tenant isolation. Because the inputs above are read regardless of `settingSources`, an SDK process can pick up host-level configuration and per-directory memory. For multi-tenant deployments, run each tenant in its own filesystem and set `settingSources: []` plus `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` in `env`. [Server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) are fetched when the process authenticates with an organization credential; filesystem isolation does not remove them. See [Secure deployment](agent-sdk-secure-deployment.md).
 

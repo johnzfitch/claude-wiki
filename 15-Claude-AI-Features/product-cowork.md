@@ -2,8 +2,7 @@
 title: "Claude Cowork | Claude by Anthropic"
 source_url: "https://www.claude.com/product/cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-11T06:25:27Z"
-last_modified: "Fri, 11 Dec 2026 06:18:05 GMT"
+fetched_at: "2026-12-12T06:23:19Z"
 tags: ["claude-ai", "plugins"]
 ---
 
@@ -201,7 +200,7 @@ Claude Cowork takes real actions on your files and in connected tools. Enterpris
 
 You choose the folders and tools. Claude is designed to work only within what you choose. Deleting anything needs your approval.
 
-[Learn more (opens in new tab)](use-cowork-safely.md)
+[Learn more (opens in new tab)](https://support.claude.com/en/articles/13364135-use-cowork-safely)
 
 ### Claude asks before acting
 

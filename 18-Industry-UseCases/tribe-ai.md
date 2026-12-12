@@ -2,13 +2,13 @@
 title: "Tribe AI Q and A | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/tribe-ai"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:26:18Z"
+fetched_at: "2026-12-12T06:23:02Z"
 tags: ["case-studies"]
 ---
 
 # A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software

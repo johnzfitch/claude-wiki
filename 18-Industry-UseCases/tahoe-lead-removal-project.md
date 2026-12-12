@@ -2,7 +2,7 @@
 title: "Tahoe Lead Removal Project Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/tahoe-lead-removal-project"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:25:15Z"
+fetched_at: "2026-12-12T06:22:20Z"
 tags: ["case-studies", "enterprise", "search"]
 ---
 

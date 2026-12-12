@@ -2,7 +2,7 @@
 title: "A look at Anthropic's key processes, programs,"
 source_url: "https://www-cdn.anthropic.com/50384a465da97cce5cbd3abfa752f5b39d7b7f65.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-11T06:24:33Z"
+fetched_at: "2026-12-12T06:22:18Z"
 tags: ["news-research"]
 ---
 

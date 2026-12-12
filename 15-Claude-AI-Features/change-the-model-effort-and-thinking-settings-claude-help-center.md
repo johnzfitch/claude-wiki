@@ -2,7 +2,7 @@
 title: "Change the model, effort, and thinking settings | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10574485-using-extended-thinking"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-11T06:24:49Z"
+fetched_at: "2026-12-12T06:21:21Z"
 tags: ["claude-ai"]
 ---
 

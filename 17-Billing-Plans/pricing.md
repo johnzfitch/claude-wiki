@@ -2,8 +2,8 @@
 title: "Plans & pricing | Claude by Anthropic"
 source_url: "https://www.claude.com/pricing"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-11T06:26:06Z"
-last_modified: "Fri, 11 Dec 2026 06:20:23 GMT"
+fetched_at: "2026-12-12T06:23:07Z"
+last_modified: "Sat, 12 Dec 2026 06:15:14 GMT"
 tags: ["billing"]
 ---
 
@@ -173,7 +173,7 @@ Per seat / month if billed annually. \$125 if billed monthly.
 
 ### Enterprise
 
-For teams of 20+ with security or compliance needs
+For large businesses operating at scale
 
 [Get Enterprise plan](https://claude.ai/create/enterprise)[Chat about your plan](https://claude.ai/account-advisor)
 
@@ -681,7 +681,7 @@ The [Pro plan](what-is-the-pro-plan.md) gives you everything in a Free plan with
 
 #### What are the usage limits on each plan, and what happens when I hit them?
 
-Every plan has [usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work). Most accounts have a limit that resets on a rolling five-hour session window, and paid plans add weekly limits on top. Your activity across Claude on web, desktop, mobile, Claude Code, and Claude Duet all draws from the same pool. How much you can do depends on the length and complexity of your conversations, the model you choose, and the features you use, so there's no fixed message count. Free covers everyday questions. Pro gives you at least 5x more usage per 5-hour session than Free. Max gives you 5x the usage of Pro every 5 hours and every week. Ultra gives you 10x the weekly usage of Pro, with no 5-hour limit for [verified accounts](https://support.claude.com/en/articles/17728952). On Team plans, Standard seats give more than Pro and Premium seats give 5x more than Standard. To manage capacity and make sure all users have fair access, we may limit your usage in other ways, such as weekly and monthly caps or model and feature usage, at our discretion. When you reach a limit, you can wait for it to reset, move to a higher plan, or, on paid plans, turn on [usage credits](manage-usage-credits-for-paid-claude-plans.md) to keep working at standard API rates. You can see where you stand anytime in [Settings \> Usage](https://claude.ai/settings/usage).
+Every plan has [usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work). Most accounts have a limit that resets on a rolling five-hour session window, and paid plans add weekly limits on top. Your activity across Claude on web, desktop, mobile, Claude Code, and Claude Duet all draws from the same pool. How much you can do depends on the length and complexity of your conversations, the model you choose, and the features you use, so there's no fixed message count. Free covers everyday questions. Pro gives you at least 5x more usage per 5-hour session than Free. Max gives you 5x the usage of Pro every 5 hours and every week. Ultra gives you 10x the weekly usage of Pro, with no 5-hour limit for [verified accounts](https://support.claude.com/en/articles/17728952). On Team plans, Standard seats give more than Pro and Premium seats give 5x more than Standard. To manage capacity and make sure all users have fair access, we may limit your usage in other ways, such as weekly and monthly caps or model and feature usage, at our discretion. When you reach a limit, you can wait for it to reset, move to a higher plan, or, on paid plans, turn on [usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans) to keep working at standard API rates. You can see where you stand anytime in [Settings \> Usage](https://claude.ai/settings/usage).
 
 #### Is Claude Code included in my plan?
 
@@ -707,7 +707,7 @@ When you choose to pay annually, you're billed once up front for the year. If yo
 
 Payments are generally non-refundable, except where our [Consumer Terms of Service](https://www.anthropic.com/legal/consumer-terms) say otherwise or where local law requires it.
 
-Customers outside of Europe can follow this process to [request a refund](https://support.claude.com/en/articles/12386328-requesting-a-refund-for-a-paid-claude-plan):
+Customers outside of Europe can follow this process to [request a refund](requesting-a-refund-for-a-paid-claude-plan.md):
 
 - Log in, open Get help from the menu, start a message, and choose Claude Refund Request to check your eligibility.
 - If you subscribed through the App Store, [Apple](https://support.apple.com/billing) handles the refund, so you'll request it from Apple.
@@ -722,7 +722,7 @@ If you're in the European Economic Area and the United Kingdom, and within your 
 You can change your plan any time in Settings.
 
 - For individual plans, go to [Settings \> Billing](https://claude.ai/settings/billing) and choose Manage subscription.
-- On Team plans, an Owner or Primary Owner manages this under Organization settings \> Billing. [See more details here](purchase-and-manage-seats-on-team-plans.md).
+- On Team plans, an Owner or Primary Owner manages this under Organization settings \> Billing. [See more details here](https://support.claude.com/en/articles/12004354-purchase-and-manage-seats-on-team-plans).
 
 Upgrades take effect right away, and any unused time on your current plan is credited toward the new one, so you won't pay twice for the same days.
 

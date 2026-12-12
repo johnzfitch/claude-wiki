@@ -2,17 +2,17 @@
 title: "Home \\ Anthropic"
 source_url: "https://www-cdn.anthropic.com/package.json"
 category: "19-Reference"
-fetched_at: "2026-12-11T06:25:24Z"
+fetched_at: "2026-12-12T06:22:25Z"
 tags: ["news-research"]
 ---
 
 # AI research and products that put safety at the frontier. AI will have a vast impact on the world. Anthropic is a public benefit corporation dedicated to securing its benefits and mitigating its risks.
 
-## Claude Fable 5.2 and Mythos 5.2
+## Inside Anthropic
 
-Our most capable models for daunting technical work, setting a new bar in coding, finance, and the sciences.
+A podcast about making AI, and the questions that come with it.
 
-[Read more](https://www-cdn.anthropic.com/claude-fable-and-mythos-5-2)[Try Claude](https://claude.ai/)
+[Learn more](https://www-cdn.anthropic.com/podcast)
 
 [Announcements](https://www-cdn.anthropic.com/news/announcements)
 

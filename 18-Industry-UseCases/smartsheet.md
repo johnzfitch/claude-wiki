@@ -2,7 +2,7 @@
 title: "Smartsheet Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/smartsheet"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:25:13Z"
+fetched_at: "2026-12-12T06:22:18Z"
 tags: ["api", "case-studies"]
 ---
 

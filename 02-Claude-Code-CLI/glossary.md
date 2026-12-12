@@ -2,8 +2,8 @@
 title: "Glossary - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/glossary"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:24:03Z"
-last_modified: "Fri, 11 Dec 2026 05:02:31 GMT"
+fetched_at: "2026-12-12T06:20:33Z"
+last_modified: "Sat, 12 Dec 2026 04:36:12 GMT"
 tags: ["claude-code"]
 ---
 
@@ -317,7 +317,7 @@ A feature where Claude coordinates a stream of related work from one ongoing con
 
 ### [](#prompt-injection)Prompt injection
 
-Hostile instructions embedded in a file, web page, or tool result that attempt to redirect Claude toward actions you didn’t ask for. Claude Code’s defenses include the permission system, command injection detection, and trust verification. In [auto mode](#auto-mode), a server-side probe scans tool results for suspicious content, and a classifier reviews actions. Learn more: [Protect against prompt injection](../13-Enterprise-Admin/security.md#protect-against-prompt-injection)
+Hostile instructions embedded in a file, web page, or tool result that attempt to redirect Claude toward actions you didn’t ask for. Claude Code’s defenses include the permission system and trust verification. In [auto mode](#auto-mode), a server-side probe scans tool results for suspicious content, and a classifier reviews actions. Learn more: [Protect against prompt injection](../13-Enterprise-Admin/security.md#protect-against-prompt-injection)
 
 ## [](#r)R
 
@@ -333,7 +333,7 @@ Modular instruction files in `.claude/rules/` that load alongside CLAUDE.md. A r
 
 ### [](#sandboxing)Sandboxing
 
-OS-level filesystem and network isolation for the Bash tool. Commands run inside a boundary you define upfront. Sandboxing is a separate layer from [permission rules](#permission-rule). Learn more: [Sandboxing](sandboxing.md)
+OS-level filesystem and network isolation for the Bash tool. Sandboxing is a separate layer from [permission rules](#permission-rule). Learn more: [Sandboxing](sandboxing.md)
 
 ### [](#scheduled-task)Scheduled task
 

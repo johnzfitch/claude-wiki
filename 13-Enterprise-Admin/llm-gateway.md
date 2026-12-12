@@ -2,8 +2,8 @@
 title: "Other LLM gateways - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/llm-gateway"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-14T06:25:10Z"
-last_modified: "Sat, 14 Nov 2026 04:52:05 GMT"
+fetched_at: "2026-12-12T06:20:59Z"
+last_modified: "Sat, 12 Dec 2026 04:36:35 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -14,6 +14,7 @@ Back to top
 - [What a gateway provides](#what-a-gateway-provides)
 - [Roll out a gateway](#roll-out-a-gateway)
 - [Subscriptions and gateways](#subscriptions-and-gateways)
+- [Keep dynamic workflows off in gateway sessions](#keep-dynamic-workflows-off-in-gateway-sessions)
 - [Related pages](#related-pages)
 
 Other gateways
@@ -63,6 +64,15 @@ With Desktop signed in to claude.ai, a Cowork session on the user’s machine co
 
 While a [gateway credential variable](llm-gateway-connect.md#set-the-credential-variable) or `apiKeyHelper` is active, requests carry that credential in place of a developer’s claude.ai subscription login, and the subscription’s usage limits don’t apply to them. Claude Code keeps a saved claude.ai login on the machine but doesn’t send it with those requests. That traffic is billed per token to whoever owns the credential the gateway forwards, such as your organization’s Anthropic Console account, or your Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry account when the gateway routes there. [`ANTHROPIC_BASE_URL`](llm-gateway-connect.md#set-the-base-url-and-credential) is the variable that points Claude Code at the gateway. Setting only that variable, without a gateway credential, doesn’t replace the subscription. Requests still route through the gateway, but a saved claude.ai login remains the active credential, so its usage limits and billing apply. Gateways that pass this traffic on to Anthropic must forward `Authorization` and the OAuth capability in `anthropic-beta`; see the [request headers reference](llm-gateway-protocol.md#request-headers).
 
+## [](#keep-dynamic-workflows-off-in-gateway-sessions)Keep dynamic workflows off in gateway sessions
+
+If you turn off [dynamic workflows](../02-Claude-Code-CLI/workflows.md) on the [Claude Code admin settings](https://claude.ai/admin-settings/claude-code) page, developers can still run them in sessions where `ANTHROPIC_BASE_URL` points at an LLM gateway. In those sessions, the `Organization policy` line in `/status` reads `not fetched with a custom ANTHROPIC_BASE_URL`. The variable can come from a developer’s shell or a settings file, including a repository’s `.claude/settings.json`. To keep workflows off or block gateways, set one of these keys in a [managed settings file or MDM policy](managed-settings.md#delivery-mechanisms):
+
+- **Keep workflows off**: set [`disableWorkflows`](../02-Claude-Code-CLI/settings-reference.md#disableworkflows) to `true`
+- **Block gateways**: set [`allowedProviders`](../02-Claude-Code-CLI/settings-reference.md#allowedproviders) to `["anthropic"]`. Claude Code then refuses to start a session that uses an LLM gateway or a cloud provider such as Amazon Bedrock. Requires Claude Code v2.1.285 or later.
+
+If you deliver managed settings from [more than one source](managed-settings.md#how-claude-code-combines-managed-sources), such as a file and [server-managed settings](server-managed-settings.md), set the same key in each source.
+
 ## [](#related-pages)Related pages
 
 - [Gateway overview](gateways.md): how a gateway works and how to choose between Claude apps gateway and another product
@@ -70,3 +80,9 @@ While a [gateway credential variable](llm-gateway-connect.md#set-the-credential-
 - [Connect Claude Code to an LLM gateway](llm-gateway-connect.md): set the base URL and credential on your own machine, with per-surface configuration and a troubleshooting table
 - [Roll out an LLM gateway for your organization](llm-gateway-rollout.md): the admin checklist for deploying a gateway, issuing developer credentials, and distributing managed settings
 - [Gateway compatibility guide](llm-gateway-protocol.md): what Claude Code sends to a gateway, for operators configuring one, covering endpoints, headers to forward, and feature pass-through
+
+
+Deployment example: Google Cloud
+
+
+Connect to a gateway

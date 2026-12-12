@@ -2,8 +2,8 @@
 title: "Stripe Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/stripe"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:25:14Z"
-last_modified: "Fri, 11 Dec 2026 06:11:44 GMT"
+fetched_at: "2026-12-12T06:22:19Z"
+last_modified: "Sat, 12 Dec 2026 06:13:25 GMT"
 tags: ["agents", "case-studies", "claude-code"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Debug your configuration - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/debug-your-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:02Z"
-last_modified: "Fri, 11 Dec 2026 05:00:52 GMT"
+fetched_at: "2026-12-12T06:20:56Z"
+last_modified: "Sat, 12 Dec 2026 04:36:12 GMT"
 tags: ["claude-code", "hooks", "mcp"]
 ---
 
@@ -48,7 +48,7 @@ The `/context` command shows everything occupying the context window for the cur
 
 If a memory file is missing from the `/context` breakdown, check its location against [how CLAUDE.md files load](memory.md#how-claude-md-files-load). Subdirectory `CLAUDE.md` files load on demand rather than at session start, so they don’t appear in that breakdown. If `/context` confirms the file loaded but Claude still isn’t following a particular instruction, the issue is likely how the instruction is written rather than whether it loaded. CLAUDE.md works well for the kinds of guidance you’d give a new teammate, such as project conventions, build commands, and where files belong. Adherence drops when an instruction is vague enough to interpret multiple ways, when two files give conflicting direction, or when the file has grown long enough that individual rules get less attention. [Write effective instructions](memory.md#write-effective-instructions) covers the specificity, size, and structure patterns that keep adherence high.
 
-CLAUDE.md and permissions solve different problems. CLAUDE.md tells Claude how your project works so it makes good decisions. [Permissions](permissions.md) and [hooks](../07-Hooks/hooks.md) enforce limits regardless of what Claude decides. Use CLAUDE.md for “we do it this way here.” Use permissions or hooks for security boundaries and anything that must never happen, where you need a guarantee instead of guidance.
+CLAUDE.md and permissions solve different problems. CLAUDE.md tells Claude how your project works so it makes good decisions. To block an action, use [permissions](permissions.md) or [hooks](../07-Hooks/hooks.md). A Bash or PowerShell permission rule can miss the same command written another way, so it [isn’t a security boundary](permissions.md#bash-rule-limits).
 
 ## [](#check-resolved-settings)Check resolved settings
 
@@ -182,7 +182,7 @@ Most configuration surprises trace back to a small set of location and syntax ru
 | Project MCP server added but doesn’t appear | The one-time approval prompt was dismissed | Project-scoped servers require approval. Run `claude mcp reset-project-choices`, restart Claude Code, and approve the server. |
 | MCP server fails to start from some directories | `command` or `args` uses a relative file path | Use absolute paths for local scripts. Executables on your `PATH` like `npx` or `uvx` work as-is. |
 | MCP server starts without expected environment variables | The server’s config entry doesn’t set them, and they aren’t in the environment Claude Code passes to stdio servers: its own environment, minus the [variables it strips from subprocesses](../13-Enterprise-Admin/monitoring-usage.md#administrator-configuration) | Set per-server `env` inside the server’s `.mcp.json` entry, which doesn’t depend on the launch environment or workspace trust. |
-| `Bash(rm *)` deny rule doesn’t block `/bin/rm` or `find -delete` | Bash rules match the literal command string, not the underlying executable; see [what a Bash rule doesn’t match](permissions.md#bash-rule-limits) | Use a [PreToolUse hook](../07-Hooks/hooks-guide.md) or the [sandbox](sandboxing.md) for a hard guarantee. |
+| `Bash(rm *)` deny rule doesn’t block `/bin/rm` or `find -delete` | Bash rules match the literal command string, not the underlying executable; see [what a Bash rule doesn’t match](permissions.md#bash-rule-limits) | Use a [PreToolUse hook](../07-Hooks/hooks-guide.md). |
 
 ## [](#related-resources)Related resources
 

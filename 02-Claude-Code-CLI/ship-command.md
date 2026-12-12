@@ -2,8 +2,8 @@
 title: "Get a pull request ready with /ship and /steward - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/ship-command"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-08T06:25:32Z"
-last_modified: "Tue, 08 Dec 2026 04:37:50 GMT"
+fetched_at: "2026-12-12T06:21:04Z"
+last_modified: "Sat, 12 Dec 2026 04:36:18 GMT"
 tags: ["claude-code"]
 ---
 
@@ -262,7 +262,7 @@ Cases such as these can lead to a merge:
 
 ### [](#permission-rules-and-hooks-that-apply-to-/ship-and-/steward)Permission rules and hooks that apply to /ship and /steward
 
-Claude Code runs `/ship`’s own commit, push, and pull request commands itself, [outside the sandbox](sandboxing.md#what-runs-outside-the-sandbox). During a watch, when Claude acts without a message from you, it writes its git fetches, merges, commits, and pushes in the form `git -c core.hooksPath=/dev/null push`. On native Windows, the form is `git -c core.hooksPath=//./NUL push`. Rules and hooks apply this way, whether they’re in your own settings or in managed settings:
+Claude Code runs `/ship`’s own commit, push, and pull request commands itself, [outside the sandbox](sandbox-reference.md#what-runs-outside-the-sandbox). During a watch, when Claude acts without a message from you, it writes its git fetches, merges, commits, and pushes in the form `git -c core.hooksPath=/dev/null push`. On native Windows, the form is `git -c core.hooksPath=//./NUL push`. Rules and hooks apply this way, whether they’re in your own settings or in managed settings:
 
 | Setting | For `/ship`’s own commit and push | During a watch |
 |:---|:---|:---|

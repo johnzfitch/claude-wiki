@@ -2,13 +2,11 @@
 title: "Find your way around Organization settings | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18926031-find-your-way-around-organization-settings"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-11T06:24:13Z"
+fetched_at: "2026-12-12T06:21:16Z"
 tags: ["enterprise"]
 ---
 
 # Find your way around Organization settings
-
-Updated today
 
 
 This article explains how to find your way around the new menu in Organization settings. Your settings, permissions, and saved links don't change.

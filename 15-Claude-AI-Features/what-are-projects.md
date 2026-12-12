@@ -2,7 +2,7 @@
 title: "What are projects? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9517075-what-are-projects"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-11T06:24:20Z"
+fetched_at: "2026-12-12T06:22:11Z"
 tags: ["claude-ai", "enterprise", "rag"]
 ---
 
@@ -23,7 +23,7 @@ We're rolling out a new version of projects in stages. In the new version, a pro
 
 The new version of projects is rolling out in beta on Pro, Max, and Ultra plans in chat, Cowork, and Claude Code. If you don't have access yet, you can **[join the waitlist](https://claude.com/form/projects)**.
 
-The new version is also in beta on Team and Enterprise plans, where owners control whether it's on. If you have it, you'll see a **Project coordinator** switch if you click "New project" in chat or Cowork. Learn more about **[turning on the new version of projects for your organization](../13-Enterprise-Admin/turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization-claude-help.md)**.
+The new version is also in beta on Team and Enterprise plans, where owners control whether it's on. If you have it, you'll see a **Project coordinator** switch if you click "New project" in chat or Cowork. Learn more about **[turning on the new version of projects for your organization](https://support.claude.com/en/articles/18672918)**.
 
 ### Your existing projects
 

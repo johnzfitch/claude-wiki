@@ -2,7 +2,7 @@
 
 32 pages. The full text of every page is in [llms.txt](llms.txt).
 
-- [Access Claude for iOS on your Lock Screen, Control Center, and Action button | Claude Help Center](accessing-claude-app-on-ios-lock-screen-control-center-and-action-button.md) — The features described in this guide are available on iOS 18 and above.
+- [Access Claude for iOS on your Lock Screen, Control Center, and Action button | Claude Help Center](access-claude-for-ios-on-your-lock-screen-control-center-and-action-button.md) — The features described in this guide are available on iOS 18 and above.
 - [Building Desktop Extensions with MCPB | Claude Help Center](building-desktop-extensions-with-mcpb.md) — The MCPB and Desktop Extensions build guide has moved to the Claude developer docs.
 - [Claude Code Desktop in WSL - Claude Code Docs](desktop-wsl.md) — Run Code sessions inside a WSL 2 distribution on Windows
 - [Claude Code on mobile - Claude Code Docs](mobile.md) — Platforms and integrations
@@ -16,7 +16,7 @@
 - [How can I uninstall Claude for Android? | Claude Help Center](how-can-i-uninstall-claude-for-android.md) — 4.  How can I uninstall Claude for Android?
 - [How to update Claude for Android | Claude Help Center](how-to-update-claude-for-android.md) — If you aren’t seeing the latest features on Claude for Android, you may need to update your mobile app manually by following these instructions from Google:
 - [How to update Claude for iOS | Claude Help Center](how-to-update-claude-for-ios.md) — If you aren’t seeing the latest features on Claude for iOS, you may need to update your mobile app manually by following these instructions from Apple:
-- [Install Claude Desktop | Claude Help Center](install-claude-desktop.md) — The Claude desktop apps bring Claude's capabilities directly to your computer, allowing for seamless integration with your workflow.
+- [Install Claude Desktop | Claude Help Center](installing-claude-desktop.md) — The Claude desktop apps bring Claude's capabilities directly to your computer, allowing for seamless integration with your workflow.
 - [Install Claude for Android | Claude Help Center](install-claude-for-android.md) — You can install the Claude app onto your device by navigating to the Play Store and searching for "Claude by Anthropic," or by navigating directly to our Play…
 - [Install Claude for iOS | Claude Help Center](installing-claude-for-ios.md) — You can install the Claude app onto your iOS device by navigating to the App Store and searching for “Claude by Anthropic”, or by navigating directly to our…
 - [Navigating the Claude desktop app · Claude Academy](resources-tutorials-navigating-the-claude-desktop-app.md) — Learn what changes when you use Claude in the desktop app, and what it can do across your computer and tools.
@@ -25,7 +25,7 @@
 - [Schedule recurring tasks in Claude Code Desktop - Claude Code Docs](desktop-scheduled-tasks.md) — Set up scheduled tasks in Claude Code Desktop to run Claude automatically on a recurring basis for daily code reviews, dependency audits, or morning briefings.
 - [Test iOS apps in the simulator - Claude Code Docs](desktop-ios-simulator.md) — Claude Code Desktop opens your app in the iOS Simulator pane when Claude builds, runs, or checks it.
 - [Use Claude app intents, shortcuts, and widgets on iOS | Claude Help Center](using-claude-app-intents-shortcuts-and-widgets-on-ios.md) — The features described in this guide are available on iOS 18 and above.
-- [Use Claude Cowork on web, desktop, and mobile | Claude Help Center](use-claude-cowork-on-web-desktop-and-mobile-claude-help-center.md) — Claude Cowork is available on desktop, web, mobile, and in the Claude in Chrome side panel. Your sessions and files live with your Claude account and go where…
+- [Use Claude Cowork on web, desktop, and mobile | Claude Help Center](use-claude-cowork-on-web-desktop-and-mobile.md) — Claude Cowork is available on desktop, web, mobile, and in the Claude in Chrome side panel. Your sessions and files live with your Claude account and go where…
 - [Use Claude with Android apps | Claude Help Center](using-claude-with-android-apps.md) — Claude can now connect with your Android device's system apps to help you take action directly from your conversations. When you chat with Claude, it can draft…
 - [Use Claude with iOS apps | Claude Help Center](using-claude-with-ios-apps.md) — Claude can now connect with your iOS device's system apps to help you take action directly from your conversations. When you chat with Claude, it can draft…
 - [Use dictation on Claude Mobile | Claude Help Center](using-dictation-on-claude-mobile.md) — Dictation is available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans). Support for languages other than English is in beta.

@@ -2,8 +2,8 @@
 title: "Interactive mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/interactive-mode"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:36Z"
-last_modified: "Thu, 10 Dec 2026 05:21:59 GMT"
+fetched_at: "2026-12-12T06:20:34Z"
+last_modified: "Sat, 12 Dec 2026 04:36:14 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -401,7 +401,7 @@ Shell mode:
 - Exit with `Escape`, `Backspace`, or `Ctrl+U` on an empty prompt
 - Pasting text that starts with `!` into an empty prompt enters shell mode automatically, matching typed `!` behavior
 
-Unless your session is one of those listed under [strict sandbox mode](sandboxing.md#turn-off-the-retry-with-strict-sandbox-mode), commands you type in shell mode run outside the [sandbox](sandboxing.md) even when you’ve enabled sandboxing, because the sandbox applies to the commands Claude runs. Claude responds to the command output automatically once it lands in the transcript, so you can run `! npm test` and get an explanation of the failures without a second prompt. The response costs the same as sending a normal prompt. To add the output to context without a response instead, set [`respondToBashCommands`](settings-reference.md#respondtobashcommands) to `false` in `settings.json`.
+With sandboxing on, commands you type in shell mode run [outside the sandbox](sandbox-reference.md#what-runs-outside-the-sandbox) in most sessions. Claude responds to the command output automatically once it lands in the transcript, so you can run `! npm test` and get an explanation of the failures without a second prompt. The response costs the same as sending a normal prompt. To add the output to context without a response instead, set [`respondToBashCommands`](settings-reference.md#respondtobashcommands) to `false` in `settings.json`.
 
 ## [](#queue-messages-while-claude-works)Queue messages while Claude works
 

@@ -2,7 +2,7 @@
 title: "How can I check connectivity to the Claude API? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13403291-how-can-i-check-connectivity-to-the-claude-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:25:00Z"
+fetched_at: "2026-12-12T06:21:37Z"
 tags: ["api"]
 ---
 

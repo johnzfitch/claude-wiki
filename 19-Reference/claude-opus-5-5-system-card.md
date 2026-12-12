@@ -1,8 +1,8 @@
 ---
-title: "Claude Opus 5 5 System Card B473Df8343"
-source_url: "https://www.anthropic.com/claude-opus-5-5-system-card"
+title: "This system card describes Claude Opus 5.5, the latest Opus-class large…"
+source_url: "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude+Opus+5.5+System+Card.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-11T06:24:46Z"
+fetched_at: "2026-12-12T06:22:22Z"
 tags: ["news-research"]
 ---
 

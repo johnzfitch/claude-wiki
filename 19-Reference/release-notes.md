@@ -2,9 +2,9 @@
 title: "Changelog | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 category: "19-Reference"
-fetched_at: "2026-12-11T06:24:00Z"
-last_modified: "Fri, 11 Dec 2026 06:20:22 GMT"
-tags: ["agents", "api", "authorization", "claude-code", "connectors", "desktop", "enterprise", "git"]
+fetched_at: "2026-12-12T06:21:38Z"
+last_modified: "Sat, 12 Dec 2026 06:19:15 GMT"
+tags: ["agents", "api", "authorization", "connectors", "desktop", "news-research", "search", "security"]
 ---
 
 # Changelog
@@ -140,6 +140,26 @@ Team
 Get updates by RSS
 
 
+Dec 11, 2026
+
+Dec 11, 2026
+
+## [Dispatch in Claude Cowork is now retired](https://support.claude.com/changelog/dispatch-is-now-retired)
+
+Dispatch in Claude Cowork is now retired, and you can still save your Dispatch data from the Claude Desktop app for a limited time.
+
+[Deprecated](https://support.claude.com/changelog?stage=deprecated)[Claude](https://support.claude.com/changelog?product=claude)[Desktop](https://support.claude.com/changelog?surface=desktop)
+
++3
+
+Dec 11, 2026
+
+## [Claude status page uptime now measured by successful requests](https://support.claude.com/changelog/status-page-uptime-from-requests)
+
+Uptime on the Claude status page is now calculated from the share of requests that succeed, reported separately for each Claude API model class, claude.ai, and Claude Code.
+
+[Claude](https://support.claude.com/changelog?product=claude)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Code](https://support.claude.com/changelog?product=claude-code)
+
 Dec 10, 2026
 
 Dec 10, 2026
@@ -159,6 +179,16 @@ Claude Duet, our proactive agent that checks connected tools like your email and
 [Claude](https://support.claude.com/changelog?product=claude)[Claude Duet](https://support.claude.com/changelog?product=claude-duet)[Individual](https://support.claude.com/changelog?account=individual)
 
 +1
+
+Dec 10, 2026
+
+## [Admin API for project tags is now available](https://support.claude.com/changelog/project-tags-admin-api-beta)
+
+Claude Enterprise organizations can now set project tags from their own systems, in beta, so usage and cost reports group by the codes they already track.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)
+
++2
 
 Dec 9, 2026
 
@@ -313,35 +343,5 @@ Admins running Claude Desktop on a third-party cloud can now see usage by Cowork
 [Beta](https://support.claude.com/changelog?stage=beta)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)[Claude](https://support.claude.com/changelog?product=claude)
 
 +2
-
-Dec 8, 2026
-
-## [Admins can now lock effort level in Claude Code](https://support.claude.com/changelog/lock-effort-level)
-
-Admins can now lock the effort level for everyone in their organization in Claude Code through managed settings.
-
-[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude Code](https://support.claude.com/changelog?product=claude-code)[IT and admins](https://support.claude.com/changelog?department=it-and-admins)
-
-Dec 7, 2026
-
-Dec 7, 2026
-
-## [The Plugins page is now available on Enterprise plans](https://support.claude.com/changelog/plugins-page-on-enterprise-plans)
-
-Enterprise plans now get one Plugins page for everything you add to Claude, with your own plugins listed first.
-
-[Plugins](https://support.claude.com/changelog?feature=plugins)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)
-
-+1
-
-Dec 7, 2026
-
-## [Claude Tag now supports read-only GitHub access](https://support.claude.com/changelog/claude-tag-read-only-github-access)
-
-Admins on Team and Enterprise plans can now let people in Slack ask Claude about a GitHub repository without letting Claude change it.
-
-[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)[Claude Tag](https://support.claude.com/changelog?product=claude-tag)
-
-+4
 
 [View more](https://support.claude.com/changelog?page=2)

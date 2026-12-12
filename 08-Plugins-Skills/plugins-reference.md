@@ -1,9 +1,9 @@
 ---
 title: "Plugin manifest reference - Claude Code Docs"
-source_url: "https://code.claude.com/docs/en/plugins-reference"
+source_url: "https://code.claude.com/docs/en/plugins/manifest-reference"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-11T06:24:04Z"
-last_modified: "Fri, 11 Dec 2026 05:05:11 GMT"
+fetched_at: "2026-12-12T06:20:35Z"
+last_modified: "Sat, 12 Dec 2026 04:36:14 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -441,7 +441,7 @@ If a plugin has a default folder such as `commands/` and also sets the manifest 
 | `default` | No | Value used when the user provides nothing: a string, number, boolean, or array of strings |
 | `options` | No | For `string`, the values the field accepts, shown as a picker in `/config`. See [Limit a field to fixed options](#limit-a-field-to-fixed-options). Requires Claude Code v2.1.271 or later |
 | `multiple` | No | For `string`, allows an array of strings |
-| `sensitive` | No | If `true`, masks input and stores the value in secure storage instead of `settings.json` |
+| `sensitive` | No | If `true`, masks input and stores the value in [Claude Code’s credential store](../02-Claude-Code-CLI/settings-reference.md#pluginconfigs) instead of `settings.json` |
 | `min` / `max` | No | Bounds for `number` |
 
 Each option of each enabled plugin also appears as a row in the `/config` panel, except `sensitive` options and `multiple` lists. The `/config` rows require Claude Code v2.1.269 or later. This `userConfig` declares an endpoint and a masked token:
@@ -486,7 +486,7 @@ If you declare `options` on any field, users on Claude Code versions before v2.1
 
 ### [](#where-values-are-stored)Where values are stored
 
-Non-sensitive values are saved under [`pluginConfigs`](../02-Claude-Code-CLI/settings-reference.md#pluginconfigs) in the user’s `settings.json`. Sensitive values go to the platform’s secure credential store instead. The [settings page](../02-Claude-Code-CLI/settings-reference.md#pluginconfigs) lists which settings files `pluginConfigs` is read from.
+Non-sensitive values are saved under [`pluginConfigs`](../02-Claude-Code-CLI/settings-reference.md#pluginconfigs) in the user’s `settings.json`. Sensitive values go to [Claude Code’s credential store](../02-Claude-Code-CLI/settings-reference.md#pluginconfigs) instead.
 
 ### [](#reference-a-saved-value)Reference a saved value
 

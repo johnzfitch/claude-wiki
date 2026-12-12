@@ -2,11 +2,13 @@
 title: "What is the Enterprise plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-11T06:24:29Z"
+fetched_at: "2026-12-12T06:21:25Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
 # What is the Enterprise plan?
+
+Updated today
 
 
 The **[Enterprise plan](../18-Industry-UseCases/enterprise.md)** is designed for organizations that need advanced security, compliance controls, and scalable AI across their teams. It includes everything in the **[Team plan](what-is-the-team-plan.md)**, plus additional security and compliance features. Enterprise plan pricing works differently than Team plans: the seat fee covers access only, and all usage is billed separately at API rates.
@@ -91,7 +93,9 @@ Both self-serve and sales-assisted Enterprise plans include the same features an
 
 †For sales-assisted invoices of \$50,000 or more, only bank transfer (ACH or wire) is available.
 
-**When to contact Sales:** If your organization needs invoicing, dedicated customer success management, or to pay with a currency other than USD, reach out to our **[Sales team](https://claude.com/contact-sales)** to set up a sales-assisted Enterprise plan.
+**When to contact Sales:** If your organization needs invoicing or dedicated customer success management, reach out to our **[Sales team](https://claude.com/contact-sales)** to set up a sales-assisted Enterprise plan.
+
+**Billing currency:** Enterprise is billed in USD on both self-serve and sales-assisted plans. If your Team plan is billed in another currency, **[contact our Sales team](https://claude.com/contact-sales)** to upgrade.
 
 ------------------------------------------------------------------------
 
@@ -137,7 +141,7 @@ Some existing usage-based Enterprise organizations currently have two seat types
 
 Your current seat types and pricing will remain in place until your next contract renewal. At renewal, your plan will automatically transition to the single Enterprise seat model described above—all users will move to the all-inclusive **Enterprise seat** **priced** **per user per month**, which includes Claude Code access.
 
-For details on how seat management works on your current plan, see **[Purchase and manage seats on Enterprise plans](https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans#h_2673e097fb)**.
+For details on how seat management works on your current plan, see **[Purchase and manage seats on Enterprise plans](purchasing-and-managing-seats-on-enterprise-plans.md#h_2673e097fb)**.
 
 ------------------------------------------------------------------------
 

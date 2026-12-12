@@ -2,7 +2,7 @@
 title: "Using Claude Code Remote Control · Claude Academy"
 source_url: "https://www.claude.com/resources/tutorials/using-claude-code-remote-control"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:21Z"
+fetched_at: "2026-12-12T06:20:30Z"
 tags: ["claude-code"]
 ---
 

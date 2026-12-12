@@ -2,8 +2,8 @@
 title: "Error reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/errors"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:42Z"
-last_modified: "Fri, 11 Dec 2026 05:04:17 GMT"
+fetched_at: "2026-12-12T06:20:55Z"
+last_modified: "Sat, 12 Dec 2026 04:36:25 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -728,7 +728,7 @@ The following table lists error messages and the section or step for each.
 | `Output styles are saved to local settings (.claude/settings.local.json), which this session doesn't load` | [Command-line errors](#output-styles-are-saved-to-local-settings-which-this-session-doesnt-load) |
 | `/recap only runs when you ask for it yourself in this session` | [Command-line errors](#recap-only-runs-when-you-ask-for-it-yourself) |
 | `/feedback is disabled by your organization's policy`, or the same for `/bug` or `/share` | [Command-line errors](#feedback-is-disabled-by-your-organizations-policy) |
-| `Sandbox settings not changed: <path> couldn't be updated` | [Sandboxing troubleshooting](sandboxing.md#%2Fsandbox-prints-sandbox-settings-not-changed) |
+| `Sandbox settings not changed: <path> couldn't be updated` | [Troubleshoot Bash sandboxing](sandbox-troubleshooting.md#sandbox-settings-not-changed) |
 | `Voice mode is turned off by` / `Voice mode is turned on by` | [Settings precedence](settings.md#settings-precedence) |
 | `` `plugin eval` is currently in early access `` / `` `plugin eval` is currently unavailable `` | [Plugin errors](#plugin-eval-is-currently-in-early-access) |
 | `credential store on this machine holds a symbolic link inside it` | [Grant tools](../08-Plugins-Skills/plugin-evals.md#grant-tools) |
@@ -818,14 +818,14 @@ The following table lists error messages and the section or step for each.
 | `Error: this write left the memory index at MEMORY.md at ..., over its ... read limit` | [Tool errors](#memory-index-is-over-its-read-limit) |
 | `Working directory "<dir>" no longer exists, so this command was not run` | [What persists between commands](tools-reference.md#what-persists-between-commands) |
 | `the settings passed with --settings or the SDK's settings option configure the sandbox but failed validation` | [Sandbox settings](settings-reference.md#sandbox-settings) |
-| `Sandbox is required but failed to initialize: <reason>` | [Sandboxing troubleshooting](sandboxing.md#commands-refused-with-sandbox-is-required) |
+| `Sandbox is required but failed to initialize: <reason>` | [Troubleshoot Bash sandboxing](sandbox-troubleshooting.md#commands-refused-with-sandbox-is-required) |
 | `too long for macOS, which limits their total size` / `one path in the sandbox's rules is longer than macOS accepts` | Follow the fix in the message, such as shortening a path list or removing unused git worktrees. |
-| `Sandbox is required (sandbox.failIfUnavailable) and stopped being available in this session: <reason>` | [Sandboxing troubleshooting](sandboxing.md#commands-refused-with-sandbox-is-required) |
+| `Sandbox is required (sandbox.failIfUnavailable) and stopped being available in this session: <reason>` | [Troubleshoot Bash sandboxing](sandbox-troubleshooting.md#commands-refused-with-sandbox-is-required) |
 | `could not apply the sandbox's protections to this session's worktree` | [Sandbox settings](settings-reference.md#sandbox-settings) |
 | `Cannot create worktree "<name>": git could write outside this repository` | [Claude Code refuses to use a worktree](worktrees.md#claude-code-refuses-to-use-a-worktree) |
 | `The session was not moved: <path> leads to another folder through a symlink` | [Claude Code refuses to use a worktree](worktrees.md#claude-code-refuses-to-use-a-worktree) |
 | `pkill: refusing to run` | [Tool errors](#pkill-pattern-matches-the-claude-code-process) |
-| `Sandbox settings can't be changed here` / `Sandbox settings are overridden by a higher-priority configuration` | [Sandboxing troubleshooting](sandboxing.md#sandbox-settings-overridden) |
+| `Sandbox settings can't be changed here` / `Sandbox settings are overridden by a higher-priority configuration` | [Troubleshoot Bash sandboxing](sandbox-troubleshooting.md#sandbox-settings-overridden) |
 | `GH_HOST names a host other than github.com` / `GH_REPO names a host other than github.com` | Ask Claude to pass `--hostname <host>` on the `gh api` command, as in `gh api --hostname ghe.example.com repos/my-org/my-repo/pulls`. For `GH_REPO`, also have Claude replace the command’s `{owner}` and `{repo}` with real names. |
 | `Failed to write to <name>'s inbox — nothing was sent` | [Tool errors](#failed-to-write-to-a-teammate-inbox) |
 | `Failed to write the plan approval request to the lead's inbox — plan not submitted` | [Tool errors](#failed-to-write-to-a-teammate-inbox) |
@@ -879,7 +879,7 @@ The following table lists error messages and the section or step for each.
 | `Can't open MCP settings in a background session` | [Background session errors](#commands-refused-in-a-background-session) |
 | `blocked because the path is spelled in a form that cannot be safely resolved` | [Background session errors](#write-or-command-blocked-because-the-path-cannot-be-safely-resolved) |
 | `blocked because the path is network-shaped` | [Background session errors](#write-or-command-blocked-because-the-path-names-a-network-location) |
-| `is isolated in the worktree <path>, but this command <reason>. Refusing to run it` | [Background session errors](#command-blocked-by-the-worktree-isolation-checks) |
+| `is isolated in the worktree <path>, but <reason>. Refusing to run` | [Background session errors](#command-blocked-by-the-worktree-isolation-checks) |
 | `too complex to verify that it stays inside the worktree` | [Background session errors](#command-blocked-by-the-worktree-isolation-checks) |
 | `This session has no saved transcript` | [Background session errors](#this-session-has-no-saved-transcript) |
 | `Can't open — this session is running in another terminal` | [Background session errors](#this-session-is-running-in-another-terminal) |
@@ -913,6 +913,8 @@ The following table lists error messages and the section or step for each.
 | `` Couldn't start the session. Run `claude daemon stop --any`  `` | [Manage sessions from the shell](../09-Agents-Patterns/agent-view.md#manage-sessions-from-the-shell) |
 | `daemon binary was deleted (upgrade in progress)` | [Manage sessions from the shell](../09-Agents-Patterns/agent-view.md#manage-sessions-from-the-shell) |
 | `Claude Code process exited with code N` | [Wrapper and IDE errors](#claude-code-process-exited-with-code-n) |
+| `This session’s branch or tag couldn’t be found`, in a self-hosted environment | [Self-hosted environment troubleshooting](../13-Enterprise-Admin/self-hosted-environments-deploy.md#no-longer-exists-on-the-remote) |
+| `This session’s repository couldn’t be prepared` / `Claude Code couldn’t start in this self-hosted environment` | [Self-hosted environment troubleshooting](../13-Enterprise-Admin/self-hosted-environments-deploy.md#troubleshooting) |
 | `Subprocess initialization did not complete within 60000ms` | [Wrapper and IDE errors](#subprocess-initialization-did-not-complete-within-60000ms) |
 | `Claude Code didn’t finish starting in time` / `Claude Code did not finish starting` | [Wrapper and IDE errors](#subprocess-initialization-did-not-complete-within-60000ms) |
 | `The connection to Claude Code ended. Your message may not have been processed` / `The connection to Claude Code ended before this message completed` | [Wrapper and IDE errors](#the-connection-to-claude-code-ended-before-this-message-completed) |
@@ -920,6 +922,7 @@ The following table lists error messages and the section or step for each.
 | `The last request was refused`, on the VS Code sign-in screen | Select **Cancel**, then look up the conversation’s error in this table. |
 | `Plan not copied: The new session starts without a plan file.`, in VS Code | If you need the plan, ask Claude to write it again in the new session. |
 | `Cloud sessions are unavailable while CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC is set`, in VS Code | Open your cloud sessions at [claude.ai/code](https://claude.ai/code). |
+| `Voice dictation is turned off by your organization`, in VS Code | Ask your administrator whether voice dictation is available for your organization. |
 | `A message is still queued` / `A /clear is still queued`, when you rewind code in VS Code | Stop Claude, then follow the rest of the message. |
 | `Diffs didn’t load` / `Couldn’t load the diff view or code colors`, in VS Code | Click a diff to try again, or reload the window. |
 | `Settings file is empty, and another program may still be writing it: <path>`, in VS Code | Try again in a minute. If the message repeats, put `{}` in the file. |
@@ -1006,8 +1009,8 @@ The following table lists error messages and the section or step for each.
 | `is ignored — managed settings set allowManagedReadPathsOnly` / `is ignored — managed settings set allowManagedDomainsOnly` | [Configuration warnings](#sandbox-allow-entries-are-ignored-under-a-managed-lock) |
 | `Sandbox mask files left behind at write-deny paths` | [Configuration warnings](#stale-sandbox-mask-files-left-by-a-killed-session) |
 | `Stale sandbox mask files left by a killed session` | [Configuration warnings](#stale-sandbox-mask-files-left-by-a-killed-session) |
-| `Ubuntu's AppArmor restriction on user namespaces stops bubblewrap here` | [Sandboxing troubleshooting](sandboxing.md#apparmor-restriction-stops-bubblewrap) |
-| `bwrap: setting up uid map: Permission denied` / `bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted` | [Sandboxing troubleshooting](sandboxing.md#bwrap-uid-map-permission-denied) |
+| `Ubuntu's AppArmor restriction on user namespaces stops bubblewrap here` | [Troubleshoot Bash sandboxing](sandbox-troubleshooting.md#apparmor-restriction-stops-bubblewrap) |
+| `bwrap: setting up uid map: Permission denied` / `bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted` | [Troubleshoot Bash sandboxing](sandbox-troubleshooting.md#bwrap-uid-map-permission-denied) |
 | Responses seem lower quality than usual | [Response quality](#responses-seem-lower-quality-than-usual) |
 
 ## [](#automatic-retries)Automatic retries
@@ -1367,7 +1370,7 @@ Claude Code blocks further requests until the reset time shown in the message. T
 - In the Code tab of the [Desktop app](../16-Mobile-Desktop/desktop.md), the session-limit card offers an **Auto-continue when limits reset** checkbox. When it’s checked, the Desktop app retries the interrupted turn after the reset and shows the retry time on the card. To turn automatic continue off, uncheck the checkbox, and also [turn it off in the CLI](interactive-mode.md#turn-automatic-continue-off).
 - For the Opus or Sonnet limit, run `/model` and switch to a model outside that family to keep working. Each model has its own prompt cache, so the next request re-reads the whole conversation with no cache hits; see [Switching models](prompt-caching.md#switching-models)
 - Run `/usage` to see your plan limits and when they reset
-- Run `/usage-credits` to buy additional usage on Pro, Max, and Ultra, or to request it from your admin on Team and Enterprise. See [usage credits for paid plans](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) for how this is billed.
+- Run `/usage-credits` to buy additional usage on Pro, Max, and Ultra, or to request it from your admin on Team and Enterprise. See [usage credits for paid plans](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) for how this is billed.
 - To upgrade your plan for higher base limits, see [claude.com/pricing](../17-Billing-Plans/pricing.md)
 
 Before a window runs out, Claude Code can warn you that you’ve used most of it, with a message such as `You've used 85% of your session limit · resets 3:45pm`. To watch your remaining allowance, add the `rate_limits` fields to a [custom status line](statusline.md#rate-limit-usage), or in the Desktop app click the [usage ring](../16-Mobile-Desktop/desktop.md#check-usage).
@@ -1436,7 +1439,7 @@ The trailing sentence names where to check service health and varies by provider
 
 ### [](#youve-hit-your-monthly-spend-limit)You’ve hit your monthly spend limit
 
-Your plan’s included usage can’t cover this request, and the [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) that would otherwise pay for it have reached a spend limit. Your plan can’t cover a request when one of its usage windows has run out, or when only usage credits pay for the request. One example is a request to a model that [bills to usage credits](model-config.md#fable-and-usage-credits). The words before the `·` name the limit that blocked you, such as your org’s monthly spend limit, and the text after it says how to get that limit increased. In a cloud session or under [Remote Control](remote-control.md), that text gives no URL, and a message about your own `monthly spend limit` doesn’t say how to raise it. Other sessions show forms like these:
+Your plan’s included usage can’t cover this request, and the [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) that would otherwise pay for it have reached a spend limit. Your plan can’t cover a request when one of its usage windows has run out, or when only usage credits pay for the request. One example is a request to a model that [bills to usage credits](model-config.md#fable-and-usage-credits). The words before the `·` name the limit that blocked you, such as your org’s monthly spend limit, and the text after it says how to get that limit increased. In a cloud session or under [Remote Control](remote-control.md), that text gives no URL, and a message about your own `monthly spend limit` doesn’t say how to raise it. Other sessions show forms like these:
 
 ```python
 You've hit your monthly spend limit · raise it at https://claude.ai/settings/usage?from=cc_cli_limit_message
@@ -1507,7 +1510,7 @@ If a failure such as a dropped connection comes with no reason from the server, 
 
 - If the message includes a reason, choose a limit that satisfies it, such as a lower amount
 - If the message shows only the generic form, retry; the failure may be transient
-- If the change keeps failing, make it from your [claude.ai billing settings](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) in the browser instead
+- If the change keeps failing, make it from your [claude.ai billing settings](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) in the browser instead
 
 ## [](#authentication-errors)Authentication errors
 
@@ -2279,7 +2282,7 @@ Before v2.1.273, a 403 from Agent Platform showed the generic `Please run /login
 
 ### [](#microsoft-foundry-authentication-failed)Microsoft Foundry authentication failed
 
-[Microsoft Foundry](microsoft-foundry.md) returned a 401 or 403: the Azure credential on the request was rejected, or the identity behind it doesn’t have access to the Foundry resource. `/login` can’t mint Azure credentials. The action hint in the middle varies with your setup. The stable part is the leading `Microsoft Foundry authentication failed`:
+[Microsoft Foundry](microsoft-foundry.md) returned a 401 or 403: the Azure credential on the request was rejected, or the identity behind it doesn’t have access to the Foundry resource. The action hint in the middle varies with your setup. The stable part is the leading `Microsoft Foundry authentication failed`:
 
 ```python
 Microsoft Foundry authentication failed · refresh your Foundry credential (ANTHROPIC_FOUNDRY_AUTH_TOKEN, ANTHROPIC_FOUNDRY_API_KEY, Azure sign-in for Entra, or your proxy token) and retry · if credentials are current, check access to the Foundry resource · API Error: 401 ...
@@ -5413,21 +5416,21 @@ A blocked command reports the same cause for its working directory and ends with
 
 ### [](#command-blocked-by-the-worktree-isolation-checks)Command blocked by the worktree isolation checks
 
-Claude ran a Bash, [PowerShell](tools-reference.md#powershell-tool), or [Monitor](tools-reference.md#monitor-tool) command in a [session isolated in a worktree](worktrees.md#how-claude-code-enforces-isolation), and Claude Code refused it for one of these reasons:
-
-- The command would run in the main checkout or in another worktree. The message says its working directory `resolved to the shared checkout` or `is in a different worktree`.
-- A Bash or Monitor command points git at the main checkout.
-- Claude Code can’t verify from a Bash or Monitor command’s text that any git the command runs stays inside the worktree. A command that never names git can still be refused for this reason, because expanding a variable indirection such as `${!name}` or running a Bash function substitution such as `${ command; }` produces a value at runtime that can itself be a command.
-
-The message says `is isolated in the worktree <path>, but this command`, followed by the reason, such as a command whose text Claude Code couldn’t verify:
+Claude ran a Bash, [PowerShell](tools-reference.md#powershell-tool), or [Monitor](tools-reference.md#monitor-tool) command in a [session isolated in a worktree](worktrees.md#how-claude-code-enforces-isolation), and Claude Code refused it. The message says `is isolated in the worktree <path>, but`, followed by the reason, such as git pointed at the main checkout, which the message calls the shared checkout:
 
 ```python
-This session is isolated in the worktree /path/to/worktree, but this command evaluates ${!x@P} arithmetically inside a construct too complex to verify, which can run a command hidden in a variable's value. Refusing to run it — a worktree-isolated session's git operations must target its own worktree. Split it into plain, separate commands and run them from /path/to/worktree.
+This session is isolated in the worktree /path/to/worktree, but this command runs git outside it, in the shared checkout or another worktree (/path/to/main-checkout). Refusing to run it — a worktree-isolated session's git commands must stay in its own worktree. Run the equivalent there, without that path.
 ```
+
+The reasons include:
+
+- The command would run in the main checkout, or in another worktree inside the main checkout. The message says its working directory `resolved to the shared checkout` or `is in a different worktree`.
+- A Bash or Monitor command points git at the main checkout, or at another worktree inside the main checkout. The message says the command `runs git outside it`.
 
 **What to do:**
 
-- **Git pointed at the main checkout, or command text that can’t be verified**: nothing. Claude reads the message and rewrites the command the way its final sentence asks. If a command you asked for keeps being refused over an expansion in its text, spell the flagged value literally and run git as its own plain command from inside the worktree
+- **A command that would run in the main checkout, or points git there**: nothing. The message tells Claude how to proceed
+- If the message contains `verify`, `verified`, `computed at runtime`, or `hands text naming git to a shell`, [update Claude Code](../01-Getting-Started/setup.md#update-claude-code) to v2.1.345 or later. Before v2.1.345, Claude Code also refused a command when it couldn’t tell from the command’s text where git would run
 - To act on the main checkout on purpose, run the command yourself in a terminal outside the session
 
 ### [](#this-session-has-no-saved-transcript)This session has no saved transcript

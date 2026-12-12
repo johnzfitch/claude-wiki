@@ -2,8 +2,8 @@
 title: "Connectors and plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/mcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:26:04Z"
-last_modified: "Fri, 11 Dec 2026 06:16:09 GMT"
+fetched_at: "2026-12-12T06:23:06Z"
+last_modified: "Sat, 12 Dec 2026 06:17:51 GMT"
 tags: ["api", "connectors", "plugins"]
 ---
 
@@ -62,7 +62,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Top connectors
 
-Show all 1299
+Show all 1302
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -174,7 +174,7 @@ Add Linear in Claude (opens in new tab)
 
 ## Top plugins
 
-[Show all 659](https://www.claude.com/marketplace/plugins)
+[Show all 667](https://www.claude.com/marketplace/plugins)
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -214,7 +214,7 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 ## Trending connectors
 
-Show all 5
+Show all 7
 
 ### [Intuit Accountant Suite](https://www.claude.com/marketplace/connectors/intuit-accountant-suite)
 
@@ -261,9 +261,27 @@ Live Indian Railways answers in Claude: train running status, station boards, tr
 
 Add RailCore in Claude (opens in new tab)
 
+### [Taskaid](https://www.claude.com/marketplace/connectors/taskaid)
+
+Anthropic verifiedTrending
+
+Personal workspace for task management and day-planning between you and your agents, so work continues across conversations and assistants
+
+
+Add Taskaid in Claude (opens in new tab)
+
+### [Rampify](https://www.claude.com/marketplace/connectors/rampify)
+
+Anthropic verifiedTrending
+
+SEO and AI search visibility: site audits, keyword research, Search Console insights, and fix-ready specs for your codebase
+
+
+Add Rampify in Claude (opens in new tab)
+
 ## All connectors
 
-1299 connectors
+1302 connectors
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -292,14 +310,14 @@ Manage your schedule and coordinate meetings effortlessly
 
 Add Google Calendar in Claude (opens in new tab)
 
-### [Slack](https://www.claude.com/marketplace/connectors/slack)
+### [Notion](https://www.claude.com/marketplace/connectors/notion)
 
 Anthropic verified
 
-Send messages, create canvases, and fetch Slack data
+Connect your Notion workspace to search, update, and power workflows across tools
 
 
-Add Slack in Claude (opens in new tab)
+Add Notion in Claude (opens in new tab)
 
 ### [Canva](https://www.claude.com/marketplace/connectors/canva)
 
@@ -310,14 +328,14 @@ Search, create, autofill, and export Canva designs
 
 Add Canva in Claude (opens in new tab)
 
-### [Notion](https://www.claude.com/marketplace/connectors/notion)
+### [Slack](https://www.claude.com/marketplace/connectors/slack)
 
 Anthropic verified
 
-Connect your Notion workspace to search, update, and power workflows across tools
+Send messages, create canvases, and fetch Slack data
 
 
-Add Notion in Claude (opens in new tab)
+Add Slack in Claude (opens in new tab)
 
 ### [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
 
@@ -337,15 +355,6 @@ Search, read and update Jira, Confluence, Bitbucket, Loom and other Atlassian ap
 
 Add Atlassian in Claude (opens in new tab)
 
-### [Figma](https://www.claude.com/marketplace/connectors/figma)
-
-Anthropic verified
-
-Generate diagrams and better code from Figma context
-
-
-Add Figma in Claude (opens in new tab)
-
 ### [Shopping by Supraise](https://www.claude.com/marketplace/connectors/shopping)
 
 Anthropic verifiedTrending
@@ -354,6 +363,15 @@ Shop Amazon, Walmart, Target, Best Buy and more in one place: compare prices, fi
 
 
 Add Shopping by Supraise in Claude (opens in new tab)
+
+### [Figma](https://www.claude.com/marketplace/connectors/figma)
+
+Anthropic verified
+
+Generate diagrams and better code from Figma context
+
+
+Add Figma in Claude (opens in new tab)
 
 ### [HubSpot](https://www.claude.com/marketplace/connectors/hubspot)
 
@@ -400,15 +418,6 @@ monday.com project management & CRM for projects, tasks, portfolios, boards, wor
 
 Add monday.com in Claude (opens in new tab)
 
-### [Supabase](https://www.claude.com/marketplace/connectors/supabase)
-
-Anthropic verified
-
-Manage databases, authentication, and storage
-
-
-Add Supabase in Claude (opens in new tab)
-
 ### [Box](https://www.claude.com/marketplace/connectors/box)
 
 Anthropic verified
@@ -418,6 +427,15 @@ Search, edit and get insights on your Box content
 
 Add Box in Claude (opens in new tab)
 
+### [Supabase](https://www.claude.com/marketplace/connectors/supabase)
+
+Anthropic verified
+
+Manage databases, authentication, and storage
+
+
+Add Supabase in Claude (opens in new tab)
+
 ### [Shopify](https://www.claude.com/marketplace/connectors/shopify)
 
 Anthropic verified
@@ -426,15 +444,6 @@ Build, manage, and analyze your Shopify store
 
 
 Add Shopify in Claude (opens in new tab)
-
-### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
-
-Anthropic verified
-
-Manage your ElevenAgents voice agents in your chat
-
-
-Add ElevenLabs in Claude (opens in new tab)
 
 ### [Granola](https://www.claude.com/marketplace/connectors/granola)
 
@@ -454,6 +463,15 @@ Search biomedical literature from PubMed
 
 Add PubMed in Claude (opens in new tab)
 
+### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
+
+Anthropic verified
+
+Manage your ElevenAgents voice agents in your chat
+
+
+Add ElevenLabs in Claude (opens in new tab)
+
 ### [Zoom for Claude](https://www.claude.com/marketplace/connectors/zoom-for-claude)
 
 Anthropic verified
@@ -463,22 +481,22 @@ Search, recap, and act on your Zoom meetings
 
 Add Zoom for Claude in Claude (opens in new tab)
 
-### [Vercel](https://www.claude.com/marketplace/connectors/vercel)
+### [Taskaid](https://www.claude.com/marketplace/connectors/taskaid)
 
-Anthropic verified
+Anthropic verifiedTrending
 
-Analyze, debug, and manage projects and deployments
-
-
-Add Vercel in Claude (opens in new tab)
-
-### [Adobe](https://www.claude.com/marketplace/connectors/adobe-creativity)
-
-Anthropic verified
-
-Design, combine, and edit with Adobe pro tools
+Personal workspace for task management and day-planning between you and your agents, so work continues across conversations and assistants
 
 
-Add Adobe in Claude (opens in new tab)
+Add Taskaid in Claude (opens in new tab)
+
+### [Rampify](https://www.claude.com/marketplace/connectors/rampify)
+
+Anthropic verifiedTrending
+
+SEO and AI search visibility: site audits, keyword research, Search Console insights, and fix-ready specs for your codebase
+
+
+Add Rampify in Claude (opens in new tab)
 
 [View more](https://www.claude.com/marketplace/connectors-plugins?page=2)

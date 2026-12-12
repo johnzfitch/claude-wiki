@@ -1,9 +1,9 @@
 ---
 title: "Claude | The AI assistant for work"
-source_url: "https://www.anthropic.com/product"
+source_url: "https://www.anthropic.com/claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-11T06:25:52Z"
-last_modified: "Fri, 11 Dec 2026 06:17:06 GMT"
+fetched_at: "2026-12-12T06:22:37Z"
+last_modified: "Sat, 12 Dec 2026 06:19:45 GMT"
 tags: ["claude-ai"]
 ---
 
@@ -260,7 +260,7 @@ Learn more
 - [Connectors](https://claude.com/marketplace/connectors-plugins) — Connect the apps you already use, including interactive MCP apps.
 - [Files and folders](https://academy.claude.com/use-cases/organize-files-by-whats-in-them) — Work with the files and folders already on your desktop.
 - [Browser use](https://claude.com/claude-in-chrome) — Browse and act on the web through Claude in Chrome and the built-in browser.
-- [Computer use](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork) — See and use your screen (beta).
+- [Computer use](let-claude-use-your-computer-in-cowork.md) — See and use your screen (beta).
 
 ### Make it yours
 
@@ -286,7 +286,7 @@ Learn more
 
 - [Memory](https://claude.com/import-memory) — Remember context from past conversations.
 - [Projects](what-are-projects.md) — Keep context, instructions, and files organized by project.
-- [Instructions for Claude](understanding-claude-s-personalization-features.md) — Set preferences that apply across every conversation.
+- [Instructions for Claude](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features) — Set preferences that apply across every conversation.
 
 ## I'm in Marketing and I need to make the Campaign readout.
 

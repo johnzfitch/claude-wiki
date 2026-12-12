@@ -2,8 +2,8 @@
 title: "Frontend Design | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/frontend-design"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-11T06:22:54Z"
-last_modified: "Fri, 11 Dec 2026 06:18:34 GMT"
+fetched_at: "2026-12-12T06:20:49Z"
+last_modified: "Sat, 12 Dec 2026 06:15:41 GMT"
 tags: ["plugins"]
 ---
 
@@ -19,7 +19,7 @@ Frontend design skill for UI/UX implementation
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/2129cb698e2d84db817eeb381d24d0c770a4d7fd/plugins/frontend-design)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/frontend-design)
 - 
 
   Installs 1,134,112

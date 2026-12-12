@@ -1,6 +1,6 @@
 # API Reference
 
-2253 pages. The full text of every page is in [llms.txt](llms.txt).
+2257 pages. The full text of every page is in [llms.txt](llms.txt).
 
 ## About
 
@@ -2044,12 +2044,14 @@
 - [Batch Processing with Message Batches API](Other/claude-cookbooks-misc-batch-processing.md) — Message Batches allow you to process large volumes of Messages requests
 - [Build in Console - Claude Platform Docs](Other/managed-agents-onboarding.md) — Create, test, and iterate on agents visually in the Claude Console, then run them from your code with the API.
 - [C# SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-csharp.md) — Install and configure the Anthropic C# SDK for .NET applications with IChatClient integration
-- [Caching | Claude Platform](Other/platform-claude-com-spending-rate-limits.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
+- [Caching | Claude Platform](Other/usage-cache.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
 - [Call the API on a self-hosted server - Claude Platform Docs](Other/managed-agents-self-hosted-call-the-api.md) — Point the official SDK, cURL, or the ant CLI at your self-hosted Claude Managed Agents server, start a session, and read the agent’s reply. Then connect…
 - [Can I use the Claude API for individual use? | Claude Help Center](Other/can-i-use-the-claude-api-for-individual-use.md) — Yes, individuals and hobbyists are welcome to use the Claude API. However, please note that use of the API is subject to our Commercial Terms of Service…
 - [Check stored Security posture events against current results - Claude Platform Docs](Other/manage-claude-compliance-security-posture-check-events-against-results.md) — Once a day, compare the attestation activities your SIEM has stored with the endpoint’s current results and decide which mismatches need a person.
 - [Choosing an agent environment - Claude Platform Docs](Other/managed-agents-choosing-an-environment.md) — Decide whether Claude Managed Agents tools and code run in an Anthropic-managed cloud environment or a self-hosted sandbox, and see what changes if you switch.
 - [Classify Claude Enterprise usage and cost with project tags - Claude Platform Docs](Other/manage-claude-project-tags.md) — Track spend by cost center or any other category. Tag claude.ai projects through the Admin API, and reports group your Claude Enterprise usage and cost by…
+- [Claude API calls that fail from limited sandboxes - Claude Platform Docs](Other/managed-agents-limited-sandbox-api-calls-rejected-calls.md) — The Claude API calls that fail from limited cloud sandboxes, their errors, when the errors apply, and related calls that are not affected.
+- [Claude API restrictions in limited sandboxes - Claude Platform Docs](Other/managed-agents-limited-sandbox-api-calls.md) — Check whether the Claude API rejects calls from your limited cloud sandboxes, how the errors look, and what to do about them.
 - [Claude Code Analytics API - Claude Platform Docs](Other/manage-claude-claude-code-analytics-api.md) — Programmatically access your organization’s Claude Code usage analytics and productivity metrics with the Claude Code Analytics Admin API.
 - [Claude in Microsoft Foundry | Claude by Anthropic](Other/partners-microsoft-foundry.md) — Deploy frontier AI solutions safely and simply, using your existing Azure ecosystem.
 - [Claude Managed Agents for Amazon Bedrock - Claude Platform Docs](Other/managed-agents-amazon-bedrock.md) — Set up the SDK to call Claude Managed Agents on Amazon Bedrock, and see the default permission policies there.
@@ -2102,7 +2104,7 @@
 - [Handle Compliance API errors - Claude Platform Docs](Other/manage-claude-compliance-errors.md) — Compliance API error responses by HTTP status code, with the cause and fix for each.
 - [How can I access the Claude API? | Claude Help Center](Other/how-can-i-access-the-claude-api.md) — Organizations interested in building with the Claude API can create a Claude Console account. The Claude Console is where you can create API keys, add users to…
 - [How can I check connectivity to the Claude API? | Claude Help Center](Other/how-can-i-check-connectivity-to-the-claude-api.md) — You can programmatically verify your connection to the Claude API by following these steps:
-- [How can I get higher rate limits on the Claude API? | Claude Help Center](Other/how-can-i-get-higher-rate-limits-on-the-claude-api.md) — Usage tiers are assigned automatically. There's no deposit or purchase that moves you up, and you don't need to take any action.
+- [How can I get higher rate limits on the Claude API? | Claude Help Center](Other/how-can-i-advance-my-claude-api-usage-to-tier-2.md) — Usage tiers are assigned automatically. There's no deposit or purchase that moves you up, and you don't need to take any action.
 - [How CMEK works - Claude Platform Docs](Other/manage-claude-cmek-how-it-works.md) — How your key protects stored data, what one key covers, when it takes effect, and what you can see.
 - [How do I get access to Claude in Amazon Bedrock? | Claude Help Center](Other/how-do-i-get-access-to-claude-in-amazon-bedrock.md) — Get started with Claude in Amazon Bedrock by visiting the Amazon Bedrock console. For a step-by-step walkthrough on how to request Claude model access in the…
 - [How user profiles work - Claude Platform Docs](Other/manage-claude-user-profiles-how-user-profiles-work.md) — User profiles let Anthropic tell your customers’ traffic apart from yours and from each other, with no identifying information required. Learn when you need…
@@ -2115,7 +2117,7 @@
 - [Inference provider - Claude Platform Docs](Other/managed-agents-self-hosted-inference-provider.md) — Send model calls from your self-hosted Claude Managed Agents server to Amazon Bedrock, Claude Models on Google Cloud (Google managed), Microsoft Foundry, or a…
 - [Inspect sessions and track usage - Claude Platform Docs](Other/managed-agents-session-observability.md) — Inspect a session in the Claude Console, read its token usage and list cost, and debug unexpected agent behavior.
 - [Intro to Claude - Claude Platform Docs](Other/welcome.md) — Claude on cloud platforms
-- [Invite members to the Claude Console | Claude Help Center](Other/inviting-members-to-the-claude-console.md) — The instructions in this article apply to your overall Console organization. If you are working within a specific Console Workspace, see this article: Create…
+- [Invite members to the Claude Console | Claude Help Center](Other/invite-members-to-the-claude-console.md) — The instructions in this article apply to your overall Console organization. If you are working within a specific Console Workspace, see this article: Create…
 - [IP allowlisting - Claude Platform Docs](Other/manage-claude-ip-allowlist.md) — Secure your organization by limiting access to specific IP addresses that you trust.
 - [Java SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-java.md) — Install and configure the Anthropic Java SDK with builder patterns and async support
 - [Legal summarization](Other/build-use-case-legal-summarization.md) — This guide walks through how to leverage Claude's advanced natural language processing capabilities to efficiently summarize legal documents, extracting key…
@@ -2141,6 +2143,7 @@
 - [Model cards - Claude Platform Docs](Other/resources-overview.md) — Model cards with detailed documentation for Claude models.
 - [Models overview - Claude Platform Docs](Other/how-large-is-the-claude-api-s-context-window.md) — Claude is a family of state-of-the-art large language models developed by Anthropic. Compare the current lineup, find the model ID for every platform, and open…
 - [Monitor and troubleshoot self-hosted workers - Claude Platform Docs](Other/managed-agents-self-hosted-sandboxes-operations.md) — Read queue depth, stop sessions and workers without losing work, and fix common self-hosted sandbox failures.
+- [Move Claude API calls out of limited sandboxes - Claude Platform Docs](Other/managed-agents-limited-sandbox-api-calls-migration.md) — Find the keys and Claude API calls in your limited cloud sandboxes, move the calls out, and remove other organizations’ keys.
 - [Multiagent orchestration - Claude Platform Docs](Other/managed-agents-multiagent-orchestration.md) — Coordinate multiple agents within a single session.
 - [Multiagent sessions](Other/managed-agents-multi-agent.md) — Coordinate multiple agents within a single session.
 - [Not Found - Claude Platform Docs](Other/features-adaptive-thinking.md) — The requested page could not be found. These pages are close:
@@ -2221,6 +2224,7 @@
 - [Test and publish your app - Claude Platform Docs](Other/manage-claude-oauth-apps-linked-billing-test-and-publish.md) — Add test users, publish your Linked billing app so that any eligible customer can link it, and change the app once customers depend on it.
 - [Tools](Other/managed-agents-tool-use.md) — Configure tools available to your agent.
 - [Tools - Claude Platform Docs](Other/managed-agents-tools.md) — Configure tools available to your agent.
+- [Troubleshoot Claude API calls from limited sandboxes - Claude Platform Docs](Other/managed-agents-limited-sandbox-api-calls-troubleshooting.md) — Match an error from a Claude API call in a limited cloud sandbox to its cause and fix.
 - [Troubleshoot CMEK - Claude Platform Docs](Other/manage-claude-cmek-troubleshooting.md) — Find the cause and fix for a CMEK error message, a failed verification, or an unexpected log entry.
 - [TypeScript SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-typescript.md) — Install and configure the Anthropic TypeScript SDK for Node.js, Deno, Bun, and browser environments
 - [Understanding your Claude API invoices | Claude Help Center](Other/understanding-your-claude-api-invoices.md) — This article explains the invoices and receipts you'll receive for Claude API and Console usage, where to find them, and how to read the line items on them.

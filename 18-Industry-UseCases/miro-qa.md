@@ -2,13 +2,13 @@
 title: "Miro Claude Cowork case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/miro-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:25:48Z"
+fetched_at: "2026-12-12T06:22:49Z"
 tags: ["case-studies"]
 ---
 
 # How Miro’s champions run their week with Claude Cowork
 
-[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Software

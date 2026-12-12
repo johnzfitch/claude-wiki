@@ -2,7 +2,7 @@
 title: "SK Telecom Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/skt"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:25:17Z"
+fetched_at: "2026-12-12T06:23:09Z"
 tags: ["agents", "api", "case-studies"]
 ---
 

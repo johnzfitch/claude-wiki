@@ -6506,7 +6506,7 @@ Testing with Claude
 npx cloudflared tunnel --url http://localhost:3001
 ```
 
-Copy the generated URL (e.g., `https://random-name.trycloudflare.com`) and add it as a [custom connector](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md) in Claude - click on your profile, go to **Settings**, **Connectors**, and finally **Add custom connector**.
+Copy the generated URL (e.g., `https://random-name.trycloudflare.com`) and add it as a [custom connector](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) in Claude - click on your profile, go to **Settings**, **Connectors**, and finally **Add custom connector**.
 
 Custom connectors are available on paid Claude plans (Pro, Max, or Team).
 
@@ -21586,7 +21586,7 @@ What are Custom Connectors?
 
 Custom Connectors serve as the bridge between Claude and remote MCP servers. They allow you to connect Claude directly to the tools and data sources that matter most to your workflows, enabling Claude to operate within your favorite software and draw insights from the complete context of your external tools. With Custom Connectors, you can:
 
-- [Connect Claude to existing remote MCP servers](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md) provided by third-party developers
+- [Connect Claude to existing remote MCP servers](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) provided by third-party developers
 - [Build your own remote MCP servers to connect with any tool](2025-11-25-develop-build-server.md)
 
 
@@ -25108,7 +25108,7 @@ Remote MCP servers function similarly to local MCP servers but are hosted on the
 
 Custom Connectors serve as the bridge between Claude and remote MCP servers. They allow you to connect Claude directly to the tools and data sources that matter most to your workflows, enabling Claude to operate within your favorite software and draw insights from the complete context of your external tools. With Custom Connectors, you can:
 
-- [Connect Claude to existing remote MCP servers](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md) provided by third-party developers
+- [Connect Claude to existing remote MCP servers](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) provided by third-party developers
 - [Build your own remote MCP servers to connect with any tool](draft-develop-build-server.md)
 
 ## [](#connecting-to-a-remote-mcp-server)Connecting to a Remote MCP Server
@@ -41737,7 +41737,7 @@ npx cloudflared tunnel --url http://localhost:3001
 ```
 
 Copy the generated URL (e.g., `https://random-name.trycloudflare.com`) and add it
-as a [custom connector](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md)
+as a [custom connector](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)
 in Claude - click on your profile, go to **Settings**, **Connectors**, and
 finally **Add custom connector**.
 
@@ -43460,9 +43460,7 @@ Claude Code reconnects a remote server that drops mid-session and retries an HTT
 
 Claude Code first tries to reconnect a dropped remote server up to five times with exponential backoff, starting at a one-second delay and doubling it each time:
 
-- **In an interactive session**: `/mcp` shows the server as pending while Claude Code reconnects. After five failed attempts, Claude Code marks the server as failed, or as needing authentication when the server needs authorizing again. When it marks the server as failed, a notification tells you whether Claude Code is still retrying:
-  - `MCP server "<name>" disconnected · still retrying · open /mcp to reconnect now`: Claude Code can keep retrying the server for up to about a day. In `/mcp`, the failed server shows as `retrying`. You can wait, or reconnect it from `/mcp`. To stop the retries, [disable the server for the project](#disable-a-server-without-removing-it) from `/mcp`.
-  - `MCP server "<name>" disconnected · open /mcp to reconnect`: Claude Code isn’t retrying the server in the background. Reconnect it from `/mcp`.
+- **In an interactive session**: `/mcp` shows the server as pending while Claude Code reconnects. After five failed attempts, Claude Code marks the server as failed, or as needing authentication when the server needs authorizing again. Reconnect a failed server from `/mcp`. If `/mcp` shows the failed server as `retrying`, you can wait. Claude Code can keep retrying for up to about a day. To stop the retries, [disable the server for the project](#disable-a-server-without-removing-it) from `/mcp`.
 - **In [`claude -p`](../../02-Claude-Code-CLI/headless.md) runs and [Agent SDK](../../05-Agent-SDK/agent-sdk-overview.md) sessions**: Claude Code makes the same five attempts, with no `/mcp` panel to show them. If all five fail, the run continues without the server’s tools:
   - **After a transient error, such as a 5xx response or a timeout**: Claude Code keeps retrying an HTTP or SSE server in the background. Retries last up to about half an hour, or about a day for some servers, and the server’s tools become available again when one connects. Until then, an Agent SDK session reports the [status](../../05-Agent-SDK/agent-sdk-mcp.md#error-handling) `failed`, and your code can [reconnect the server](../../05-Agent-SDK/agent-sdk-mcp.md#error-handling). To reconnect it in `claude -p`, start the run again.
   - **When the server [needs you to sign in again](#authenticate-with-remote-mcp-servers)**: an Agent SDK session reports the server’s status as `needs-auth`. If `claude mcp list` shows the server, sign in with [`claude mcp login <name>`](#authenticate-from-the-command-line) in your shell. Then start the run again, or [reconnect the server](../../05-Agent-SDK/agent-sdk-mcp.md#error-handling) from your Agent SDK code.
@@ -43600,12 +43598,11 @@ Any other call is a plain tool call, and [Automatic backgrounding of long tool c
 
 #### [](#mcp-tasks-in-vs-code-and-desktop)MCP tasks in VS Code and the desktop app
 
-MCP tasks can work in the [VS Code extension](../../03-IDE-Integrations/vs-code.md) and in local [desktop app](../../16-Mobile-Desktop/desktop.md) sessions. In both, you need Claude Code v2.1.331 or later and a session that [fetches feature flags](../../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching). Use a terminal session in these cases:
+MCP tasks can work in the [VS Code extension](../../03-IDE-Integrations/vs-code.md) and in local [desktop app](../../16-Mobile-Desktop/desktop.md) sessions. In both, you need Claude Code v2.1.331 or later and a session that [fetches feature flags](../../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching). For a [claude.ai connector](#use-mcp-servers-from-claude-ai) in the desktop app, you also need [Claude Desktop v18.57950.2 or later](../../16-Mobile-Desktop/desktop.md#check-your-version). If a claude.ai connector’s task asks a question in a local desktop app session, answer on the card that appears. If that session can’t show the question at all, the app asks the connector’s server to cancel the task. Use a terminal session in these cases:
 
-- **claude.ai connector in the desktop app**: it gets no tasks in local sessions
-- **Server from `claude_desktop_config.json`**: it gets no tasks either, so [add it to the CLI](#installing-mcp-servers) first
-- **Task that asks questions**: unless you set an [`Elicitation` hook](../../07-Hooks/hooks.md#elicitation) that accepts the request, Claude Code asks the server to cancel the task if you decline or if no form or prompt opens. You can answer without a terminal in these cases:
-  - **VS Code**: a form can open on Claude Code v2.1.339 or later with the [**New Look** setting](../../02-Claude-Code-CLI/vs-code-settings.md#turn-the-new-look-on-or-off) on
+- **Server from `claude_desktop_config.json`**: it doesn’t get tasks, so [add it to the CLI](#installing-mcp-servers) first
+- **Task that asks questions, except a claude.ai connector’s task in the desktop app**: unless you set an [`Elicitation` hook](../../07-Hooks/hooks.md#elicitation) that accepts the request, Claude Code asks the server to cancel the task if you decline or if no form or prompt opens. You can answer without a terminal in these cases:
+  - **VS Code**: a form can open on Claude Code v2.1.346 or later
   - **Desktop app**: a prompt can open if the task asks while Claude is still replying to your message
 
 Once the server accepts the job, you can see or stop the task in VS Code’s [`/tasks`](../../02-Claude-Code-CLI/vs-code-guide.md#monitor-background-processes) or the desktop app’s [**Background tasks** pane](../../16-Mobile-Desktop/desktop.md#watch-background-tasks). If no row appears while Claude waits on the call, or the tool fails, check these causes:
@@ -43622,19 +43619,19 @@ MCP tasks work in the cloud with [claude.ai connectors](#use-mcp-servers-from-cl
 
 - [Cloud sessions](../../02-Claude-Code-CLI/claude-code-on-the-web.md) you start yourself in Anthropic-hosted environments
 - Claude Code’s [cloud scheduled tasks](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) that you create yourself and run in Anthropic-hosted environments
-- New chats in the [unified Claude experience](../../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md) on Pro, Max, Ultra, and Team plans
+- New sessions that you start with the **Cowork** option in the message box and that [run in the cloud](https://support.claude.com/en/articles/15811196-what-to-expect-with-claude-cowork-in-the-cloud)
+- New chats in the [unified Claude experience](../../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md) on Pro, Max, Ultra, Team, and Enterprise plans
 
-Not every existing chat has tasks. If a tool that works only as a task fails in an existing chat on one of those plans, try a new chat. Only some accounts get MCP tasks in these other places:
+Not every existing chat has tasks. If a tool that works only as a task fails in a chat or Cowork session, try a new one. If it also fails in the new chat or session, run the tool from a terminal session. Only some accounts get MCP tasks in these other places:
 
-- New chats in the unified Claude experience on Free and Enterprise plans
-- The **Cowork** option, on accounts without the unified experience, where the message box offers a choice of **Chat** or **Cowork**
-- [Recurring work that you schedule](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork) from a chat or from Cowork
+- New chats in the unified Claude experience on the Free plan
+- [Recurring work that you schedule](../../15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md) from a chat or from Cowork
 
 You can’t turn MCP tasks on for your account in a setting. If a tool that works only as a task fails in one of those places, run it from a terminal session on a paid plan. In cloud sessions, servers from `.mcp.json` or a plugin get no tasks, so a tool that works only as a task returns the server’s error. Add a remote server as a connector instead. Expect calls without tasks in cases such as these, and run a tool that needs tasks from a terminal session:
 
-- [Project](../../02-Claude-Code-CLI/claude-projects.md) threads
-- Incognito chats
+- Incognito chats on Free, Team, and Enterprise plans
 - Claude Code’s cloud scheduled tasks in [self-hosted environments](../../13-Enterprise-Admin/self-hosted-environments.md)
+- Chats and Cowork sessions in organizations with [HIPAA](../../02-Claude-Code-CLI/hipaa-setup.md) or [zero data retention](../../02-Claude-Code-CLI/zero-data-retention.md) enabled
 
 In cloud sessions and chats that have tasks, a [subagent](../../09-Agents-Patterns/sub-agents.md)’s call can become a task too. This needs a subagent that the main conversation started and that isn’t a [fork](../../09-Agents-Patterns/sub-agents.md#fork-the-current-conversation). The subagent gets the result if the task ends within two minutes. For a longer task, [the result](#mcp-task-results-in-the-cloud) goes to the main conversation.
 
@@ -44832,7 +44829,7 @@ MCP Apps UI resources are entries with a `ui://` URI or the `text/html;profile=m
 
 ## [](#use-skills-from-mcp-servers)Use skills from MCP servers
 
-With Skills over MCP, a server can provide [skills](../../08-Plugins-Skills/skills.md) alongside its tools. This works for [claude.ai connectors](#use-mcp-servers-from-claude-ai), [servers you add](#installing-mcp-servers), and [servers from plugins](#plugin-provided-mcp-servers). To serve skills from a server you build, implement the [Skills extension](../Extensions/extensions-skills-overview.md), an extension to MCP that defines how servers list and deliver skills. If you also publish a plugin, see [Choose between plugin skills and MCP skills](#choose-between-plugin-skills-and-mcp-skills) to decide where each skill goes.
+With Skills over MCP, a server can provide [skills](../../08-Plugins-Skills/skills.md) alongside its tools. This works for [claude.ai connectors](#use-mcp-servers-from-claude-ai), [servers you add](#installing-mcp-servers), and [servers from plugins](#plugin-provided-mcp-servers). To serve skills from a server you build, implement the [Skills extension](../Extensions/extensions-skills-overview.md), an extension to MCP that defines how servers list and deliver skills.
 
 MCP skills are in public beta and require Claude Code v2.1.331 or later. In the Desktop app, check the [Code tab’s Claude Code version](../../16-Mobile-Desktop/desktop.md#claude-code-version-in-the-code-tab). See [where they’re supported](#requirements-for-skills-from-mcp-servers).
 
@@ -44877,18 +44874,18 @@ Skills can direct Claude to run code. Servers can change skills at any time. Add
 
 ### [](#requirements-for-skills-from-mcp-servers)MCP skill availability
 
-When you sign in with `/login` on a Pro, Max, or Ultra plan, MCP skills are on. With `/login` on a Team or Enterprise plan, they’re off until your organization [turns them on](#turn-on-skills-for-an-organization). With a [long-lived token](../../02-Claude-Code-CLI/authentication.md#generate-a-long-lived-token) from any of these plans, MCP skills are on. With an API key or a Console login, they’re rolling out: off now, and on by default when the rollout reaches you. For a token, a key, or a Console login, claude.ai connectors don’t load, so you can use skills only from other MCP servers.
+When you sign in with `/login` on a Pro, Max, or Ultra plan, MCP skills are on. With `/login` on a Team or Enterprise plan, they’re off until your organization [turns them on](#turn-on-skills-for-an-organization). With an API key or a Console login, MCP skills are on. They’re also on with a [long-lived token](../../02-Claude-Code-CLI/authentication.md#generate-a-long-lived-token) from a Pro, Max, Ultra, Team, or Enterprise plan. For these sign-ins, claude.ai connectors don’t load, so you can use skills only from other MCP servers.
 
 #### [](#where-mcp-skills-are-supported)Where MCP skills are supported
 
-You can use MCP skills in a terminal, including in JetBrains IDEs, and in local sessions you start in the Desktop app. In the VS Code extension, they’re rolling out and turn on without a setting. You also need a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later, and a direct connection to Anthropic with [feature flag fetching](../../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching) on. If your setup matches one of these, MCP skills aren’t supported:
+You can use MCP skills in the VS Code extension, in local sessions you start in the Desktop app, and in a terminal, including in JetBrains IDEs. You also need a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later, and a direct connection to Anthropic with [feature flag fetching](../../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching) on. If your setup matches one of these, MCP skills aren’t supported:
 
 - **Sessions**: cloud sessions, `claude -p`, `claude remote-control` server mode, [GitHub Actions](../../02-Claude-Code-CLI/github-actions.md), and the Agent SDK
 - **Servers in the Desktop app**: connectors, Desktop extensions, and servers from [`claude_desktop_config.json`](../../16-Mobile-Desktop/desktop.md#mcp-servers-from-the-claude-desktop-chat-app)
 - **Connections**: cloud providers, a custom `ANTHROPIC_BASE_URL`, `apiKeyHelper`, and `ANTHROPIC_AUTH_TOKEN`
 - **Compliance settings**: organizations with a setting such as [HIPAA](../../02-Claude-Code-CLI/hipaa-setup.md) or [zero data retention](../../02-Claude-Code-CLI/zero-data-retention.md). For connectors, this includes [customer-managed encryption keys](../../04-API-Reference/Other/manage-claude-cmek.md).
 
-To use an MCP skill from your phone or browser, connect to an interactive terminal session over [Remote Control](../../02-Claude-Code-CLI/remote-control.md), then ask Claude to use the skill. In Claude Code v2.1.332 or later, you can also send the skill’s command. A command you send needs the same [approval](#approvals-for-mcp-skills) as a skill Claude loads.
+With an API key, a Console login, or a long-lived token, MCP skills are also off if your organization uses customer-managed encryption keys or has product feedback turned off. To use an MCP skill from your phone or browser, connect to an interactive terminal session over [Remote Control](../../02-Claude-Code-CLI/remote-control.md), then ask Claude to use the skill. In Claude Code v2.1.332 or later, you can also send the skill’s command. A command you send needs the same [approval](#approvals-for-mcp-skills) as a skill Claude loads.
 
 ### [](#limitations-of-mcp-skills)MCP skill limitations
 
@@ -44902,7 +44899,7 @@ Each server shows up to 100 skills. [Scanned skills](#safety-of-mcp-skills) have
 
 To turn on MCP skills for Team or Enterprise members who sign in with `/login`:
 
-- **Connectors**: an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) turns on the **Skills over MCP** setting in [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). Your organization’s [**Skills** setting](https://claude.ai/admin-settings/skills?tab=policy) must also be on. In the newer layout, the **Skills** setting is the **Plugins** setting in **Organization settings \> Policy**.
+- **Connectors**: an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) turns on the **Skills over MCP** setting in [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). Your organization’s [**Plugins and skills** setting](https://claude.ai/admin-settings/skills?tab=policy) must also be on.
 - **Other servers, including plugin servers**: set [`disableDirectMcpSkills`](../../02-Claude-Code-CLI/settings-reference.md#disabledirectmcpskills) to `false` in [managed settings](../../13-Enterprise-Admin/managed-settings.md), in the highest-ranked [admin source](../../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) you use
 
 Turn skills on only if you trust your members’ servers: skill instructions or code can make Claude take unintended actions, including through [prompt injection](../../13-Enterprise-Admin/security.md#protect-against-prompt-injection).
@@ -44923,16 +44920,11 @@ Normal [resource reads](#use-mcp-resources) from MCP servers are still allowed w
 
 ### [](#choose-between-plugin-skills-and-mcp-skills)Choose between plugin skills and MCP skills
 
-If you publish both a [plugin](../../08-Plugins-Skills/plugins.md) and an MCP server, put a skill in the plugin when the skill is the same for every user. Serve a skill from the server when the skill’s content depends on the user’s account with your service, such as the account’s organization, role, or settings. To get a plugin skill, users who connect to your server need the plugin too. Before you choose, compare who can use each kind of skill, how you publish and change it, and which features you can use in it:
+If you publish both a [plugin](../../08-Plugins-Skills/plugins.md) and an MCP server, put a skill in the plugin when the skill is the same for every user. Serve a skill from the server when the skill’s content depends on the user’s account with your service, such as the account’s organization, role, or settings. To get a plugin skill, users who connect to your server need the plugin too. Put each skill in either the plugin or the server, because a skill in both can appear twice. For example, if `my-plugin` and a server that users add as `docs` both have a `pdf` skill, users and Claude can see `my-plugin:pdf` and `docs:pdf`. Before you serve an MCP skill, check its requirements and limits, for example:
 
-| Aspect | [Plugin skill](../../08-Plugins-Skills/plugins-components.md#skills) | MCP skill |
-|:---|:---|:---|
-| Who can use it | Users who have your plugin [loaded](../../08-Plugins-Skills/plugins-loading.md#check-which-stage-a-plugin-reached) | Users who connect to your server, if MCP skills are [available to them](#requirements-for-skills-from-mcp-servers) and [your server’s skills load](#troubleshoot-mcp-skills) |
-| How you publish it | Save it in the plugin’s `skills/` directory | List every file with its SHA-256 digest, as the [Skills extension](../Extensions/extensions-skills-overview.md) describes |
-| How you change it | Release a [plugin update](../../08-Plugins-Skills/plugins-publish.md#ship-updates-to-users) | On a server you host, change it there |
-| The `allowed-tools` field and [`!` commands](../../08-Plugins-Skills/skills.md#inject-dynamic-context) | You can use them | You can’t use them. For other limits, see [Skills from MCP servers](../../08-Plugins-Skills/skills.md#skills-from-mcp-servers) |
-
-Put each skill in either the plugin or the server, because a skill in both can appear twice. For example, if `my-plugin` and a server that users add as `docs` both have a `pdf` skill, users and Claude can see `my-plugin:pdf` and `docs:pdf`.
+- **Files**: have the server list every file in the skill with its SHA-256 digest, as the [Skills extension](../Extensions/extensions-skills-overview.md) describes
+- **Features**: you can use the [`allowed-tools` field](../../08-Plugins-Skills/skills.md#pre-approve-tools-for-a-skill) and [`!` commands](../../08-Plugins-Skills/skills.md#inject-dynamic-context) in a [plugin skill](../../08-Plugins-Skills/plugins-components.md#skills), but not in an MCP skill. For other unsupported features, see [Skills from MCP servers](../../08-Plugins-Skills/skills.md#skills-from-mcp-servers).
+- **Availability**: check [which users can use MCP skills](#requirements-for-skills-from-mcp-servers) and [why a server’s skills might not load](#troubleshoot-mcp-skills)
 
 ### [](#troubleshoot-mcp-skills)Troubleshoot MCP skills
 
@@ -45061,7 +45053,7 @@ If a server’s tools should always be visible to Claude without a search step, 
 }
 ```
 
-The `alwaysLoad` field is available on all server types. Setting `alwaysLoad: true` also makes startup wait for the server’s tools, capped at the standard 5-second connect timeout, since they must be present when the first prompt is built. A remote server with a valid [`cached` entry](#server-status-detail) supplies its tools from the cache without connecting, so it doesn’t hold startup. Other servers connect in the background by default; set [`MCP_CONNECTION_NONBLOCKING=0`](../../02-Claude-Code-CLI/env-vars.md) to make startup wait for them too.
+The `alwaysLoad` field is available on all server types.
 
 ### [](#defer-a-servers-tools)Defer a server’s tools
 
@@ -46421,7 +46413,7 @@ The server is built on the MCP Python SDK's high-level `MCPServer`: the tool and
 
 ### Response size
 
-The server reads at most 5 MiB (5,242,880 bytes) of a response body, so a very large or endless response cannot exhaust its memory. The limit is fixed and counts the body after its content encoding is decoded, and decoding itself stops at the limit, so a small compressed body that expands enormously is stopped without being expanded. The server asks for, and decodes, only `gzip` and `deflate` (`Accept-Encoding: gzip, deflate`); a response in any other content encoding (`br`, `zstd`, or more than one encoding applied in turn) is refused with an error. A page whose `Content-Length` is over it is refused before any of the body is read; a page that streams past it is refused once it does. Either way the tool returns an error saying so (and the `fetch` prompt returns that message), rather than part of the page. A robots.txt over the limit is not refused: its rules are read from the first 5 MiB. Each redirect is followed without reading the redirect response's own body. `max_length` and `start_index` page through what was read, so they are not affected by this limit and do not raise it.
+The server reads at most 5 MiB (5,242,880 bytes) of a response body, so a very large or endless response cannot exhaust its memory. The limit is fixed and counts the body after its content encoding is decoded, and decoding itself stops at the limit, so a small compressed body that expands enormously is stopped without being expanded. The encoded body bytes read (before `gzip` or `deflate` decoding) are limited as well, to 64 KiB past the limit (room for the framing of a body sent without compression), so a compressed body that decodes to little or nothing is stopped too. HTTP framing is not counted against the limit: the header of each chunk in a chunked response can carry extensions that the HTTP library reads and discards, so a server can make the fetch read far more bytes than the limit before the body reaches it, without the server's memory growing. The request timeout does not stop this, since it applies to each read rather than the whole transfer, and the same holds for a body sent very slowly; a client that needs to bound a whole fetch should cancel a tool call that runs too long. The server asks for, and decodes, only `gzip` and `deflate` (`Accept-Encoding: gzip, deflate`); a response in any other content encoding (`br`, `zstd`, or more than one encoding applied in turn) is refused with an error. A page whose `Content-Length` is over it is refused before any of the body is read; a page that streams past it is refused once it does. Either way the tool returns an error saying so (and the `fetch` prompt returns that message), rather than part of the page. A robots.txt over the limit is not refused: its rules are read from the first 5 MiB. Each redirect is followed without reading the redirect response's own body. `max_length` and `start_index` page through what was read, so they are not affected by this limit and do not raise it.
 
 ### Content negotiation
 
@@ -46681,24 +46673,57 @@ environment variables (honoring `NO_PROXY`). Both `http(s)://` and SOCKS5 proxie
 installed with the server). A `socks://` proxy URL, as many desktop proxy settings export it, is treated as
 `socks5://`. A proxy setting the server cannot use makes each fetch fail with a tool error that says so.
 
+### Customization - Concurrent extractions
+
+At most 4 pages are simplified at once, across every client the server serves. Simplifying a page is the costly part of
+a fetch (a Node.js process and a Python process, each allowed up to the page's deadline, and the Python one up to 2 GiB
+of memory), so the cap bounds what concurrent requests can take together. A page beyond it waits for a slot; the wait
+counts against its 60 second deadline, and a page that gets no slot in time fails with a tool error saying the server is
+busy. Fetches that simplify nothing (`raw`, Markdown, JSON, plain text) take no slot.
+
+Set the cap, from 1 to 64, with `--max-concurrent-extractions` in the `args` list, or with the
+`FETCH_MAX_CONCURRENT_EXTRACTIONS` environment variable when the flag is not given. An invalid value stops the server at
+startup.
+
+```json
+{
+  "mcpServers": {
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch", "--max-concurrent-extractions", "2"]
+    }
+  }
+}
+```
+
 ### Customization - HTML extraction
 
 HTML is converted to Markdown with [readabilipy](https://github.com/alan-turing-institute/ReadabiliPy). When Node.js 14
 or newer is on the `PATH`, the server runs Mozilla's Readability.js (readabilipy's `ExtractArticle.js`) in a Node.js
-subprocess; otherwise it uses readabilipy's pure-Python extractor, which keeps headings and text but drops link
-targets. The subprocess runs off the server's event loop, so other requests are answered while it works, and under a
-30 second timeout: a Node.js that hangs is killed, together with anything it started, and that page is extracted with
-the pure-Python extractor instead. If Readability.js fails in any other way, the same fallback is used. Every reason
-for a fallback is written to stderr (the server's log), never to stdout, which carries the protocol.
+subprocess; otherwise it uses readabilipy's pure-Python extractor, which keeps headings and text but drops link targets.
+The subprocess runs off the server's event loop, so other requests are answered while it works, and under a timeout of
+30 seconds or half the time left before the page's deadline (below), whichever is shorter: a Node.js that hangs is
+killed, together with anything it started, and that page is extracted with the pure-Python extractor instead. If
+Readability.js fails in any other way, the same fallback is used. Every reason for a fallback is written to stderr (the
+server's log), never to stdout, which carries the protocol.
 
 The rest of the work (the pure-Python extractor, the conversion to Markdown and the page title) runs in a separate
-Python process under a 30 second time limit. If it takes longer, that process is stopped and the tool returns
-`<error>Page failed to be simplified from HTML</error>` for the page; it returns the same when the process fails. On
-Linux that process is also limited to 2 GiB of address space. The Markdown is capped at 10 MiB (twice the HTML the
-server reads); longer Markdown is cut there and ends with a note saying so. Table cells' `colspan` values are limited
-before conversion, so that a table's Markdown stays proportional to its HTML: across a page, cells may span at most as
-many extra columns as the page has cells, or 1000 if that is more. Readability.js's result is read up to 20 MiB; a
-larger one counts as a failure, and that page is extracted with the pure-Python extractor.
+Python process. **Simplifying a page has one deadline, 60 seconds from when the page has been read**, which every stage
+draws from: waiting for an extraction slot (see [Customization - Concurrent
+extractions](#customization---concurrent-extractions)), each Readability.js run, and each run of that process. When the
+deadline passes, the process is stopped and the tool returns `<error>Page failed to be simplified from HTML</error>` for
+the page; it returns the same when the process fails. The deadline does not cover the download, which `timeout_ms`
+bounds (see [Customization - Timeout](#customization---timeout)), nor, on the first page after the server starts, the
+one-time npm install described below. That process is limited to 2 GiB of memory on every platform: on Linux by its
+address-space limit, on Windows by a job object, and on macOS, which refuses both, by the server checking its memory
+footprint every 50 ms and stopping it once it is over, so there the limit holds to within what it can allocate in that
+time. If Windows refuses the job object, that is written to stderr and only the deadline bounds that process's memory.
+The Markdown is capped at 10 MiB (twice the HTML the server reads); longer Markdown is cut there and ends with a note
+saying so. Table cells' `colspan` values are limited before conversion, so that a table's Markdown stays proportional to
+its HTML: across a page, cells may span at most as many extra columns as the page has cells, or 1000 if that is more.
+MathML is written out as linear text (an `<mfrac>` of 17 and 64 as `17/64`, a superscript as `x^2`, a square root as
+`sqrt(2)`), so an equation keeps its meaning in the Markdown; `raw` returns the original MathML. Readability.js's result
+is read up to 20 MiB; a larger one counts as a failure, and that page is extracted with the pure-Python extractor.
 
 The page is passed to that process over a pipe, so the pure-Python extractor writes no files and works on a read-only
 filesystem. Readability.js reads and writes its input and output in a temporary directory; when none can be created,
@@ -46804,7 +46829,9 @@ This addresses character encoding issues that can cause the server to timeout on
 
 Readability.js works on Windows as it does elsewhere: the server finds Node.js and npm (`npm.cmd`) on the `PATH`, and
 installs Readability.js's dependencies on first use as described in
-[Customization - HTML extraction](#customization---html-extraction).
+[Customization - HTML extraction](#customization---html-extraction). Only the absolute directories on the `PATH` are
+searched, on every platform: a `node` or `npm` in the directory the server was started from is never run, as Windows
+would otherwise do, and the `taskkill` that stops a timed-out child is run from `%SystemRoot%\System32`.
 
 ## Debugging
 
@@ -46919,6 +46946,7 @@ mcp-server-filesystem --read-only-dir /path/to/reference /path/to/workspace
 - A read-only directory is an allowed directory too, so it need not also be listed on its own.
 - Every write tool (`write_file`, `append_file`, `edit_file`, `create_directory`, `move_file` and `copy_file`) stays listed, since the other directories are writable, but refuses a target inside a read-only directory with an error such as `Access denied - read-only directory: /path/to/reference/notes.md is in /path/to/reference, which the server was started with --read-only-dir`. `move_file` is refused when either its source or its destination is inside one or contains one, so a protected directory cannot be carried away by moving its parent; `copy_file` may copy out of one, never into it. `edit_file` is refused there even with `dryRun`.
 - The check runs on a path's resolved location, so a symlink in a writable directory cannot route a write into a read-only one, and it follows the directory itself, not only its path. A read-only directory must therefore exist when the server starts: one that cannot be resolved (missing, not a directory, or a dangling symlink) stops the server from starting, rather than leaving a path it could not pin down writable.
+- It also holds when a read-only directory is renamed into the place of a directory the server has already checked, between the check and the write: every write tool compares the directory it is about to write in, and each directory above it, with the read-only directories by identity, and refuses a match with the same error before writing anything. On Windows, where the server cannot anchor a write to the directory it checked (see the Windows limit under How It Works), this narrows the window rather than closing it.
 - The server keeps each read-only directory open while it runs, so the volume it is on cannot be unmounted until the server stops.
 - A path inside any read-only directory is refused, so a directory nested inside a read-only one is read-only too, even if it is also given as a writable directory.
 - The marking is fixed at startup and holds on both protocol eras. A 2025-era client's Roots can replace the allowed directories (see Method 2), but Roots say nothing about writing, so they never lift it: a write into a read-only directory is refused whichever directories are in force, with or without `--confine-roots`.
@@ -46996,9 +47024,10 @@ The server's directory access control follows this flow:
    - On Windows, a name holding an unpaired UTF-16 surrogate, which NTFS permits, comes back with U+FFFD in its place and is refused the same way
    - On Windows, a path naming an NTFS alternate data stream (`file.txt:stream`, `file.txt::$DATA`) is refused with "Access denied - NTFS alternate data stream paths are not supported", even inside an allowed directory: a colon is accepted only as a drive letter's (`C:\`, `\\?\C:\`). A stream holds data that no directory listing or diff of the file shows. On macOS and Linux a colon is an ordinary file-name character and is not refused
    - On Windows, a path any of whose components is a reserved device name (`CON`, `PRN`, `AUX`, `NUL`, `COM1`-`COM9`, `LPT1`-`LPT9`, in any case and with or without an extension, such as `NUL.txt`) is refused with "Access denied - Windows reserved device names ... are not supported", and one any of whose components ends in a dot or a space (`file.txt.`, `dir \file.txt`) with "Access denied - Windows path components ending in a dot or a space are not supported". Windows opens the device rather than a file in the directory, and strips trailing dots and spaces so the name refers to a different file. `.` and `..` are not affected. On macOS and Linux these are ordinary file names and are not refused
+   - **The boundary is path-based, on every platform.** Each call checks the path it is given, at the time of that call. A file is inside the allowed directories whenever a path to it is, however it got there: a file that another local process or user renames, moves or links into an allowed directory is, from that moment, within the server's reach, and the server can read or write it there. So a local process or user that can create, rename or link entries inside an allowed directory can bring other files within the server's reach. **Do not allow a directory that untrusted local users or processes can write to.** Hard links are one case of this (see the hard-link note under `write_file`), and on Windows a junction swapped in during an operation is another (the limit below)
    - **Limit on Windows: a parent directory swapped during an operation.** A path is checked and then used, and a directory on it could be replaced in between. On Linux and macOS the server anchors every write, every read of a file's content or metadata, and every directory listing, to the directory it validated, so a directory replaced with a symlink after the check cannot redirect the operation. **On Windows it cannot do that, and the operation is not protected**: a second local process that can already write inside an allowed directory can replace a parent directory with a junction (or a directory symlink) between the server's check and its open, and so redirect a read, a write or a directory listing outside the allowed directories. The server still checks the final component there (a write refuses a symlink or junction at the file's own name, and the file opened must be the one the directory holds at that name afterwards), which narrows the window without closing it. A directory listing (`list_directory`, `list_directory_with_sizes`, `directory_tree`, `search_files`) is checked on both sides of the read instead: before and after it, the listed path must have no junction or symlink on it and must name the same directory, or the call is refused with "Access denied - a directory on the path changed during the operation". That refuses a replacement still in place when the read starts or when it ends. One made and undone in between is not detected, and returns the entry names of the directory it pointed to, so this too narrows the window without closing it
      - **What it takes**: a concurrent local process with write access inside an allowed directory, winning a race against the server. No tool of this server creates a junction or a symlink, so it cannot be set up through the server alone
-     - **Guidance**: on Windows, do not allow a directory that untrusted local processes or users can write to
+     - **Guidance**: on Windows, do not allow a directory that untrusted local processes or users can write to (the same advice as for the path-based boundary above, which holds on every platform)
      - **Why it is not fixed**: closing the window needs opens relative to a directory handle, which Node does not expose, so it would take native code, and that is out of scope for a reference server ([#5260](https://github.com/modelcontextprotocol/servers/issues/5260)). It may be revisited when Node ships a stable built-in FFI under this package's `engines` floor
 
 **Note**: The server will only allow operations within directories specified either via `args` or, for a 2025-era client, via Roots.
@@ -47083,9 +47112,11 @@ Files inside the allowed directories are also [resources](../Spec/2026-07-28-ser
     - Whitespace normalization with indentation preservation
     - Multiple simultaneous edits with correct positioning
     - Indentation style detection and preservation: when only whitespace differs, each replacement line takes the indentation of the line it replaces
-    - Preserves the file's line endings (LF or CRLF)
+    - Preserves the file's line endings (LF or CRLF), line by line, even in a file with mixed endings: every line the returned diff shows as unchanged keeps its own ending, including context lines repeated in `oldText` and `newText`; lines the diff replaces one for one keep theirs; and any other line an edit adds takes the file's predominant ending. So the diff (and a dry run) shows every line whose ending changes
     - Git-style diff output with context
     - Preview changes with dry run mode
+    - Concurrent calls on one file within one server process are applied one after the other, each to the file as the one before left it, so neither edit is lost. If another process writes the file between a call's read and its write, the call fails with `Refusing to write: <path> changed after it was read, so the edit was not applied` and the file keeps the other write; read the file again and retry
+    - Separate server processes do not coordinate their edits. The check above narrows a race with another process writing at the same moment, but cannot close it: when two servers edit one file at nearly the same instant, both calls can report success while one edit is lost or, with edits of different lengths, the file is left holding parts of both. Edit a file that is changed concurrently through a single server, or do not edit it from two servers at once ([#5903](https://github.com/modelcontextprotocol/servers/issues/5903))
   - Inputs:
     - `path` (string): File to edit
     - `edits` (array): List of edit operations
@@ -47176,7 +47207,8 @@ Files inside the allowed directories are also [resources](../Spec/2026-07-28-ser
   - A subdirectory that cannot be read (no permission, say) is skipped, and the
     result says so: after the matches, a note that the search is incomplete
     lists each unreadable directory with its error code. Paths outside the
-    allowed directories are still skipped silently.
+    allowed directories are still skipped silently, including a subdirectory
+    replaced by a link to one while the search runs.
 
 - **directory_tree**
   - Get recursive JSON tree structure of directory contents
@@ -124056,7 +124088,7 @@ What are Custom Connectors?
 
 Custom Connectors serve as the bridge between Claude and remote MCP servers. They allow you to connect Claude directly to the tools and data sources that matter most to your workflows, enabling Claude to operate within your favorite software and draw insights from the complete context of your external tools. With Custom Connectors, you can:
 
-- [Connect Claude to existing remote MCP servers](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md) provided by third-party developers
+- [Connect Claude to existing remote MCP servers](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) provided by third-party developers
 - [Build your own remote MCP servers to connect with any tool](../../14-Connectors/building-custom-connectors-via-remote-mcp-servers.md)
 
 

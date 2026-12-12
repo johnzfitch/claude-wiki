@@ -2,7 +2,8 @@
 title: "Claude Team plan for scientists | Claude by Anthropic"
 source_url: "https://www.claude.com/programs/team-plan-for-scientists"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-11T06:26:08Z"
+fetched_at: "2026-12-12T06:23:09Z"
+last_modified: "Sat, 12 Dec 2026 06:14:41 GMT"
 tags: ["claude-ai", "search"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Self-hosted environments reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/self-hosted-environments-reference"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-06T06:30:08Z"
-last_modified: "Sun, 06 Dec 2026 00:53:44 GMT"
+fetched_at: "2026-12-12T06:20:36Z"
+last_modified: "Sat, 12 Dec 2026 04:36:12 GMT"
 tags: ["claude-code", "cli", "enterprise"]
 ---
 
@@ -200,8 +200,11 @@ Each runner serves Prometheus metrics at `GET /metrics` on the same port as `/he
 | `claude_code_self_hosted_runner_initializing_sessions` | Sessions currently in the init phase, from assignment until the child’s init event |
 | `claude_code_self_hosted_runner_ready_idle_sessions` | Sessions in the `initializing_sessions` count that have loaded with nothing to run, such as a paused session a user opens without sending a message. Requires v2.1.337 or later on the runner and child. |
 | `claude_code_self_hosted_runner_session_init_duration_seconds` | Histogram of session init durations |
+| `claude_code_self_hosted_runner_session_init_step_duration_seconds{step}` | Histogram of session init durations by step: `connect`, `prepare`, `sources`, `branches`, or `launch`. Requires Claude Code v2.1.345 or later. |
+| `claude_code_self_hosted_runner_checkout_hook_duration_seconds{result}` | Histogram of [`checkout` hook](self-hosted-environments-configuration.md#checkout) durations by result: `ok`, `failed`, or `timeout`. Requires Claude Code v2.1.345 or later. |
 | `claude_code_self_hosted_runner_session_init_errors_total` | Sessions that failed before reaching init: a checkout hook failure, git prep, token issue, or a pre-init child crash |
 | `claude_code_self_hosted_runner_session_start_hook_errors_total` | `SessionStart` hooks that reported an error outcome, one per failing hook execution |
+| `claude_code_self_hosted_runner_hook_no_verdict_total{tier,reason,call_refused}` | `PreToolUse` hook runs that failed without deciding a tool call, by a `reason` label such as `timed_out`. The `tier` label is `managed` for hooks from [managed settings](managed-settings.md), and the `call_refused` label is `true` when the failure blocked the call. Requires v2.1.345 or later on the runner and child. |
 | `claude_code_self_hosted_runner_session_idle_seconds{session_id,client_platform}` | Per-session gauge of seconds since the session went idle. Useful for terminating sessions stuck on an unanswered permission prompt. |
 
 The orchestrator serves its own series at `GET /metrics` on the same port as its `/healthz`:

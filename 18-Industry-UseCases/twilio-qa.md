@@ -2,7 +2,7 @@
 title: "Twilio Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/twilio-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:25:21Z"
+fetched_at: "2026-12-12T06:23:13Z"
 tags: ["case-studies", "claude-code", "mcp", "prompting"]
 ---
 

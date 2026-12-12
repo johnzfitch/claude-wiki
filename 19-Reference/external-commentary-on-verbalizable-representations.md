@@ -2,7 +2,7 @@
 title: "External commentary on Verbalizable Representations"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/cc4be2488d65e54a6ed06492f8968398ddc18ebe.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-11T06:25:48Z"
+fetched_at: "2026-12-12T06:22:32Z"
 tags: ["news-research"]
 ---
 

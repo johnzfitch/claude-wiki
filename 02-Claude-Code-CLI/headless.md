@@ -2,8 +2,8 @@
 title: "Run Claude Code programmatically - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/headless"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:03Z"
-last_modified: "Fri, 11 Dec 2026 05:00:56 GMT"
+fetched_at: "2026-12-12T06:21:12Z"
+last_modified: "Sat, 12 Dec 2026 04:36:12 GMT"
 tags: ["claude-code"]
 ---
 
@@ -145,7 +145,7 @@ If the working directory of a `claude -p` or Agent SDK session is deleted mid-se
 
 ### [](#if-a-sandboxed-command-can’t-find-your-credentials)If a sandboxed command can’t find your credentials
 
-With the [Bash sandbox](sandboxing.md) on, commands such as `aws` or an SSH-signed `git commit` can fail in a `claude -p` run. In Claude Code v2.1.341 or later, the sandbox [hides common credential locations by default](sandboxing.md#credentials-hidden-by-default). If [retrying the command outside the sandbox](sandboxing.md#the-unsandboxed-retry-escape-hatch) needs approval and nobody is there to give it, the retry is denied. To let any sandboxed command read a location such as `~/.aws`, add it to [`sandbox.filesystem.allowRead`](settings-reference.md#sandbox-filesystem-allowread) in `~/.claude/settings.json` on the machine that runs the script. Some tools need a different entry, and your organization can lock this setting. See [A command says you aren’t logged in](sandboxing.md#a-command-says-you-aren%E2%80%99t-logged-in).
+With the [Bash sandbox](sandboxing.md) on, commands such as `aws` or an SSH-signed `git commit` can fail in a `claude -p` run. In Claude Code v2.1.341 or later, the sandbox [hides common credential locations by default](sandbox-reference.md#credentials-hidden-by-default). If [retrying the command outside the sandbox](sandbox-setup.md#the-unsandboxed-retry-escape-hatch) needs approval and nobody is there to give it, the retry is denied. To give the command access to your credentials, follow [A command says you aren’t logged in](sandbox-troubleshooting.md#a-command-says-you-arent-logged-in) on the machine that runs the script.
 
 ## [](#examples)Examples
 
@@ -351,14 +351,14 @@ The `--permission-prompts` flag requires Claude Code v2.1.259 or later. Earlier 
 
 ### [](#create-a-commit)Create a commit
 
-This example reviews staged changes and creates a commit with an appropriate message:
+This example commits your staged changes with only a `git commit` rule in the `--allowedTools` flag, because Claude can run the [read-only command](permissions.md#read-only-commands) `git diff --staged` without one:
 
 ```python
 claude -p "Look at my staged changes and create an appropriate commit" \
-  --allowedTools "Bash(git diff *),Bash(git log *),Bash(git status *),Bash(git commit *)"
+  --allowedTools "Bash(git commit *)"
 ```
 
-The `--allowedTools` flag uses [permission rule syntax](settings-reference.md#permission-rule-syntax). With the trailing ` *`, `Bash(git diff *)` matches `git diff` with or without arguments. The space before `*` is important: without it, `Bash(git diff*)` would also match `git diff-index`.
+The `--allowedTools` flag uses [permission rule syntax](settings-reference.md#permission-rule-syntax). With the trailing ` *`, `Bash(git commit *)` matches `git commit` with or without arguments. The space before `*` is important: without it, `Bash(git commit*)` would also match `git commit-tree`.
 
 Command support differs in `-p` mode:
 

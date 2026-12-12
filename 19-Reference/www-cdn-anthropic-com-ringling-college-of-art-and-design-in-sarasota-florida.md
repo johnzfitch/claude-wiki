@@ -2,7 +2,7 @@
 title: "Ringling College of Art and Design in Sarasota, Florida"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/9ea9e1e39a9cddf7a79b164a0ae5341ae4006f01.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-11T06:25:23Z"
+fetched_at: "2026-12-12T06:22:24Z"
 tags: ["news-research"]
 ---
 

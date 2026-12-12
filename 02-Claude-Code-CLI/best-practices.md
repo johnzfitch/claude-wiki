@@ -2,8 +2,8 @@
 title: "Best practices for Claude Code - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/best-practices"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:30Z"
-last_modified: "Thu, 10 Dec 2026 05:22:03 GMT"
+fetched_at: "2026-12-12T06:21:10Z"
+last_modified: "Sat, 12 Dec 2026 04:36:10 GMT"
 tags: ["claude-code"]
 ---
 
@@ -85,7 +85,7 @@ Most things in Claude Code come in both forms:
 |  | Non-deterministic (Claude decides) | Deterministic (Claude Code enforces) |
 |:---|:---|:---|
 | What to do | Your prompt, `CLAUDE.md`, skills Claude picks up itself | Hooks, and which skills only you can start |
-| What it can touch | Auto mode’s classifier | Deny rules, the sandbox in [strict mode](sandboxing.md#turn-off-the-retry-with-strict-sandbox-mode), managed settings |
+| What it can touch | Auto mode’s classifier | Deny rules, the sandbox in [strict mode](sandbox-setup.md#turn-off-the-retry-with-strict-sandbox-mode), managed settings |
 | When it’s done | A request for evidence, `/goal`, `/code-review` | Tests, typecheck, a `Stop` hook, CI |
 | How much it spends | Effort level, Claude’s own pace | `--max-turns` or [`--max-budget-usd`](cli-reference.md) with `-p`, a [spend limit](../17-Billing-Plans/costs.md) you’ve set |
 | Who has the last word | Claude’s summary of what it did | Branch protection, a person who approves the merge |
@@ -348,7 +348,7 @@ To check the `deny` rules, ask Claude to open `.env` with the `Read` tool. Claud
 - The rule doesn’t apply to a script that opens the file.
 - A `WebFetch` deny rule for a domain does nothing about `curl` to that same domain, unless the sandbox is on.
 
-For an OS-level limit on filesystem or network access, turn on the [sandbox](sandboxing.md) with `/sandbox` in a session. It confines Claude’s shell commands on macOS, Linux, and WSL2 and [picks up your `Read` deny rules and `WebFetch(domain:...)` rules](sandboxing.md#permission-rules) too, so for anything security-related you want both. By default Claude can still ask to retry a blocked command outside the sandbox, and that request goes through the normal permission flow. [Strict sandbox mode](sandboxing.md#turn-off-the-retry-with-strict-sandbox-mode), in the `/sandbox` **Overrides** tab, turns that retry off.
+For an OS-level limit on filesystem or network access, turn on the [sandbox](sandboxing.md) with `/sandbox` in a session. It limits Claude’s shell commands on macOS, Linux, and WSL2 and [picks up your `Read` deny rules and `WebFetch(domain:...)` rules](sandboxing.md#permission-rules) too. By default Claude can still ask to retry a blocked command outside the sandbox, and that request goes through the normal permission flow. [Strict sandbox mode](sandbox-setup.md#turn-off-the-retry-with-strict-sandbox-mode), in the `/sandbox` **Overrides** tab, turns that retry off.
 
 Auto mode is a classifier model that judges actions. It’s good at that, but like any judgment call it can be wrong. You can also tune what it treats as risky, and your org can turn it off entirely, so your “never” rules belong in deny rules or hooks.
 
@@ -390,7 +390,7 @@ Both ends of the permission range have a cost:
 - Sensitive data sent to external endpoints
 - Actions that look driven by content Claude read rather than by you
 
-When auto mode blocks an action, you get a notification and the action shows up under **Recently blocked** in `/permissions`, where you can [approve the action so Claude may retry](auto-mode-config.md#review-denials). After [three blocks in a row](permission-modes.md#when-auto-mode-falls-back) (or twenty in total), auto mode pauses and goes back to asking you. The sandbox still confines the [shell commands it wraps](sandboxing.md#what-runs-outside-the-sandbox).
+When auto mode blocks an action, the action shows up under **Recently blocked** in `/permissions`, where you can [approve the action so Claude may retry](auto-mode-config.md#review-denials). After [three blocks in a row](permission-modes.md#when-auto-mode-falls-back) (or twenty in total), auto mode pauses and goes back to asking you. The sandbox still confines the [shell commands it wraps](sandbox-reference.md#what-runs-outside-the-sandbox).
 
 You can also say `don't push until I've reviewed` in the conversation, and the classifier [treats that as a block signal](permission-modes.md#boundaries-you-state-in-conversation). It’s still a model reading the transcript, and the sentence can get lost when the conversation compacts, so anything that matters belongs in a deny rule.
 

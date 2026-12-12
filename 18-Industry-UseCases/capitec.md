@@ -2,7 +2,7 @@
 title: "Capitec Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/capitec"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:24:56Z"
+fetched_at: "2026-12-12T06:22:48Z"
 tags: ["api", "case-studies", "claude-code", "cli"]
 ---
 

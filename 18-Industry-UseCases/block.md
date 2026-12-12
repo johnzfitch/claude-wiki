@@ -2,8 +2,7 @@
 title: "Block Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/block"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:25:56Z"
-last_modified: "Fri, 11 Dec 2026 06:15:33 GMT"
+fetched_at: "2026-12-12T06:22:40Z"
 tags: ["agents", "api", "case-studies", "security"]
 ---
 

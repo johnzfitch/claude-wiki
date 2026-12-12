@@ -2,7 +2,7 @@
 title: "Claude Fable 5.2 launch offers | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-11T06:24:19Z"
+fetched_at: "2026-12-12T06:22:00Z"
 tags: ["claude-ai"]
 ---
 

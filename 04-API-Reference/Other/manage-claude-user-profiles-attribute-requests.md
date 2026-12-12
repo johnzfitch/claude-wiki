@@ -231,7 +231,7 @@ You can also check in these ways, which don’t need the usage report:
 
 - **Count in your own logs:** Log the ID with each request, and then count the end-customer requests that went out without it. Your logs show what you sent, though, not what arrived.
 - **Test each code path:** Send one request with a malformed ID, such as `not-a-profile`, and the same request with a real ID. If the first returns a `400` and the second succeeds, the API reads the ID on that path. If the first succeeds, it doesn’t.
-- **Spot-check one request:** On the Claude API, open a request on the [**Logs**](platform-claude-com-spending-rate-limits.md) page in the Claude Console. If it carried a user profile ID, it shows the ID as **User profile**. The page lists Messages API requests from the last 30 days, but not batch, Claude Code, Claude Agent SDK, or Claude Managed Agents requests.
+- **Spot-check one request:** On the Claude API, open a request on the [**Logs**](spending-rate-limits-6781ad72.md) page in the Claude Console. If it carried a user profile ID, it shows the ID as **User profile**. The page lists Messages API requests from the last 30 days, but not batch, Claude Code, Claude Agent SDK, or Claude Managed Agents requests.
 - **Ask for confirmation:** Ask your account team what share of your end-customer requests carry a user profile ID.
 
 ## Rules and special cases

@@ -2,7 +2,7 @@
 title: "Claude Code user FAQ | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14554922-claude-code-user-faq"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:25:04Z"
+fetched_at: "2026-12-12T06:21:42Z"
 tags: ["claude-code"]
 ---
 

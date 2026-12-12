@@ -2,7 +2,7 @@
 title: "Understanding your billing address and tax calculation | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12997130-understanding-your-billing-address-and-tax-calculation"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-11T06:23:51Z"
+fetched_at: "2026-12-12T06:20:55Z"
 tags: ["billing"]
 ---
 

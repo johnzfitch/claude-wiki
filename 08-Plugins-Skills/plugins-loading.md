@@ -2,8 +2,8 @@
 title: "Plugin loading reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/loading"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-10T06:25:03Z"
-last_modified: "Thu, 10 Dec 2026 05:55:33 GMT"
+fetched_at: "2026-12-12T06:21:16Z"
+last_modified: "Sat, 12 Dec 2026 04:36:17 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -176,10 +176,10 @@ If you signed in on an earlier version of Claude Code, that sign-in doesn’t co
 
 #### [](#control-which-synced-plugins-load)Control which synced plugins load
 
-You can turn synced plugins off one at a time, except a plugin your organization requires, or turn off every synced plugin on the machine:
+You can turn synced plugins off one at a time, except a plugin your organization requires, or turn off every synced plugin:
 
-- **One plugin**: `claude plugin disable <name>@synced` in your shell and the `/plugin` **Installed** tab in a session both save `"<name>@synced": false` in your user-level [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins). To keep the plugin out of a project in every environment, set the same key in the project’s committed `.claude/settings.json`
-- **Every synced plugin on a machine**: set [`syncClaudeAiPlugins`](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiplugins) to `false` in your user settings, or your organization sets it in [managed settings](../13-Enterprise-Admin/managed-settings.md). Claude Code stops downloading, and the next time you start it, it moves the plugins it already synced to `~/.claude/plugins/.trash/` and no longer loads them. If your organization turns off Skills on claude.ai, plugins stop syncing too
+- **One plugin**: `claude plugin disable <name>@synced` in your shell and the `/plugin` **Installed** tab in a session both save `"<name>@synced": false` in your user-level [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins). To keep the plugin out of a project’s terminal sessions, set the same key in the project’s committed `.claude/settings.json`
+- **Every synced plugin, in a machine’s terminal sessions**: set [`syncClaudeAiPlugins`](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiplugins) to `false` in your user settings, or your organization sets it in [managed settings](../13-Enterprise-Admin/managed-settings.md). Claude Code stops downloading, and the next time you start it, it moves the plugins it already synced to `~/.claude/plugins/.trash/` and no longer loads them. If your organization turns off the **Plugins and skills** setting on claude.ai, plugins stop syncing too
 - **A plugin your organization requires**: a plugin that your organization marks as required on claude.ai loads even if you disabled it earlier. `claude plugin disable` refuses it with `Plugin "<name>@synced" is required by your organization and can't be disabled here. Contact your admin to change it.`, and `claude plugin list` marks it `required by your org`
 
 For removing a plugin on claude.ai, see [Manage installed plugins](discover-plugins.md#manage-installed-plugins). In a cloud Cowork session started from a claude.ai chat, Claude Code ignores [`defaultEnabled: false`](plugins-reference.md#defaultenabled) when it loads a synced plugin. To keep the plugin off there, [turn it off for your account on claude.ai](https://claude.com/docs/plugins/overview#manage-installed-plugins), unless your organization requires it.

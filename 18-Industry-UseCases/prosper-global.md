@@ -2,13 +2,14 @@
 title: "Prosper Global’s Claude for Nonprofits case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/prosper-global"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:25:52Z"
+fetched_at: "2026-12-12T06:22:54Z"
+last_modified: "Sat, 12 Dec 2026 06:15:44 GMT"
 tags: ["case-studies"]
 ---
 
 # Prosper Global accelerates global humanitarian response to community feedback with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments

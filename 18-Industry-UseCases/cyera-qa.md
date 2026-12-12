@@ -2,13 +2,13 @@
 title: "Cyera Claude Cowork case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cyera-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:26:00Z"
+fetched_at: "2026-12-12T06:22:44Z"
 tags: ["agents", "case-studies", "claude-code"]
 ---
 
 # Cyera on making Claude Cowork the front door to 40 tools
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Cybersecurity

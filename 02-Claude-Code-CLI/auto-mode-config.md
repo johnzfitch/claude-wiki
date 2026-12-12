@@ -2,8 +2,8 @@
 title: "Configure auto mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/auto-mode-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:24:55Z"
-last_modified: "Thu, 10 Dec 2026 05:23:53 GMT"
+fetched_at: "2026-12-12T06:20:54Z"
+last_modified: "Sat, 12 Dec 2026 04:36:14 GMT"
 tags: ["claude-code"]
 ---
 
@@ -276,7 +276,7 @@ In the desktop app, `/permissions` has no **Auto mode** tab. In a local, WSL, or
 
 ## [](#route-all-shell-commands-through-the-classifier)Suspend shell allow rules
 
-In auto mode, Claude Code drops [broad allow rules](permission-modes.md#how-the-classifier-evaluates-actions) such as `Bash(*)`. By default, narrow Bash and PowerShell allow rules such as `Bash(npm test)` stay in effect. Claude Code resolves them before the classifier runs, unless the command carries [per-command allowed domains](sandboxing.md#per-command-allowed-domains-in-auto-mode). A narrow rule can still let a destructive argument through without the classifier seeing it, for example a script path or flag the rule’s prefix didn’t anticipate. Set `autoMode.classifyAllShell` to `true` to suspend your Bash and PowerShell allow rules while auto mode is active, and in [plan mode while the classifier reviews commands](permission-modes.md#analyze-before-you-edit-with-plan-mode). In a [Code Mode](code-mode.md#permission-checks) session, the classifier reviews the code that runs the commands, even with this setting on.
+In auto mode, Claude Code drops [broad allow rules](permission-modes.md#how-the-classifier-evaluates-actions) such as `Bash(*)`. By default, narrow Bash and PowerShell allow rules such as `Bash(npm test)` stay in effect. Claude Code resolves them before the classifier runs, unless the command carries [per-command allowed domains](sandbox-reference.md#per-command-allowed-domains-in-auto-mode). A narrow rule can still let a destructive argument through without the classifier seeing it, for example a script path or flag the rule’s prefix didn’t anticipate. Set `autoMode.classifyAllShell` to `true` to suspend your Bash and PowerShell allow rules while auto mode is active, and in [plan mode while the classifier reviews commands](permission-modes.md#analyze-before-you-edit-with-plan-mode). In a [Code Mode](code-mode.md#permission-checks) session, the classifier reviews the code that runs the commands, even with this setting on.
 
 ```python
 {
@@ -345,9 +345,11 @@ The command summarizes what it will remove and asks `Reset auto mode configurati
 
 ## [](#review-denials)Review denials
 
-In the desktop app, `/permissions` has no **Recently blocked** tab. To let Claude retry an action you did intend, [name the action and its specifics](permission-modes.md#approvals-you-state-in-conversation) in your next message.
+If Claude stops and you see a prompt that says `Blocked by auto mode` for an action you intended, allow the action from that prompt so Claude can retry it. If you choose **Always allow** for a shell command, Claude Code can also add a [permission rule](permissions.md#manage-permissions) for that exact command.
 
-To let Claude retry a blocked action, use the **Recently blocked** tab in `/permissions`:
+In the desktop app, `/permissions` has no **Recently blocked** tab. If you don’t see a prompt in the app for a blocked action you intended, [name the action and its specifics](permission-modes.md#approvals-you-state-in-conversation) in your next message to let Claude retry it.
+
+If you don’t see the `Blocked by auto mode` prompt in the terminal, or the prompt offers no way to allow the action, use the **Recently blocked** tab in `/permissions`:
 
 1
 
@@ -373,7 +375,7 @@ Close the dialog
 
 Press `Esc` to close the dialog and apply your approval. If Claude was working when you opened `/permissions`, send a message once Claude finishes to let Claude retry the action. Otherwise, you don’t need to send anything: Claude continues now and may retry it. If it doesn’t, name the action in your next message, as [Approvals you state in conversation](permission-modes.md#approvals-you-state-in-conversation) describes.
 
-Approving an action doesn’t add a permission rule. In auto mode, a retried action goes through the check again, so it can be blocked again. To let a command through from now on, [add an `allow` rule](#fix-a-denial-with-an-allow-rule-an-environment-entry-or-a-retry). If you don’t want Claude to retry right away, you can approve an action for later, take back an approval, or close the dialog and discard your approvals:
+Approving an action on the **Recently blocked** tab doesn’t add a permission rule. In auto mode, a retried action goes through the check again, so it can be blocked again. To let a command through from now on, [add an `allow` rule](#fix-a-denial-with-an-allow-rule-an-environment-entry-or-a-retry). If you don’t want Claude to retry right away, you can approve an action for later, take back an approval, or close the dialog and discard your approvals:
 
 - **Approve for later**: press `Enter` on the row, then `Esc`. The row leaves the tab, and Claude may retry the action after your next message once Claude finishes. If you also pressed `r` on another row, the row where you pressed `Enter` stays on the tab and Claude isn’t told about that action. Approve that row on your next visit, or press `r` on both
 - **Take back an approval**: before you press `Esc`, press `Enter` on the row, whether you approved it with `Enter` or `r`
@@ -433,4 +435,4 @@ Repeated denials for the same destination usually mean the classifier is missing
 Managed MCP configuration
 
 
-Overview
+Require Bash sandboxing

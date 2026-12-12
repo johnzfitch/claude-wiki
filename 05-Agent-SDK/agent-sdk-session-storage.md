@@ -2,8 +2,8 @@
 title: "Persist sessions to external storage - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/session-storage"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-04T06:21:13Z"
-last_modified: "Fri, 04 Dec 2026 06:19:50 GMT"
+fetched_at: "2026-12-12T06:20:54Z"
+last_modified: "Sat, 12 Dec 2026 04:36:19 GMT"
 tags: ["agents", "claude-code", "rag", "sdk"]
 ---
 
@@ -268,7 +268,7 @@ for await (const message of query({
 
 ### [](#validate-your-adapter)Validate your adapter
 
-Both SDKs ship a conformance suite that asserts the behavioral contract `append`, `load`, and the optional methods must satisfy. Tests for optional methods skip automatically when those methods are not implemented. In TypeScript, copy [`shared/conformance.ts`](https://github.com/anthropics/claude-agent-sdk-typescript/blob/main/examples/session-stores/shared/conformance.ts) from the example directory into your test suite. In Python, the suite ships in the package. To run it with pytest, which isn’t an SDK dependency, install pytest first:
+Both SDKs ship a conformance suite that asserts the behavioral contract `append`, `load`, and the optional methods must satisfy. Tests for optional methods skip automatically when those methods are not implemented. To run the TypeScript suite, import the `runSessionStoreConformance` function from `@anthropic-ai/claude-agent-sdk/testing`. Call it in a test file as `runSessionStoreConformance(() => new MyStore(), { test })`. The first argument returns an empty store, and the `test` function comes from your test runner. Requires Agent SDK v0.3.345 or later. To run the Python suite with pytest, install pytest first:
 
 ```python
 pip install pytest

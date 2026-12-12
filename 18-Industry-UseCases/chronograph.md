@@ -2,7 +2,8 @@
 title: "Chronograph Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/chronograph"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:24:57Z"
+fetched_at: "2026-12-12T06:22:50Z"
+last_modified: "Sat, 12 Dec 2026 06:10:13 GMT"
 tags: ["case-studies", "enterprise", "mcp"]
 ---
 

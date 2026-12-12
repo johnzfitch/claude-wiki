@@ -2,13 +2,11 @@
 title: "Get started with Claude Duet | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-11T06:24:08Z"
+fetched_at: "2026-12-12T06:21:12Z"
 tags: ["claude-ai", "claude-code", "search"]
 ---
 
 # Get started with Claude Duet
-
-Updated today
 
 
 # Get started with Claude Duet
@@ -71,7 +69,7 @@ The **Tasks** tab is a to-do list you share with Claude Duet. Your active tasks,
 
 ## Get the app
 
-1.  Go to the **[Claude Duet product page](product-claude-duet.md)** and get the app for iPhone, Android, or Mac. You can also use Claude Duet on the web at **[claude.ai/duet](https://claude.ai/duet)**. On a Mac, see **[Install and use Claude Duet for Mac](install-and-use-claude-duet-for-mac-claude-help-center.md)**.
+1.  Go to the **[Claude Duet product page](product-claude-duet.md)** and get the app for iPhone, Android, or Mac. You can also use Claude Duet on the web at **[claude.ai/duet](https://claude.ai/duet)**. On a Mac, see **[Install and use Claude Duet for Mac](https://support.claude.com/en/articles/18942477)**.
 
 2.  Sign in with your Claude account.
 

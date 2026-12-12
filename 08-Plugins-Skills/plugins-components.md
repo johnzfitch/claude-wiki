@@ -2,8 +2,8 @@
 title: "Add components to a plugin - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/components"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-11T06:23:24Z"
-last_modified: "Fri, 11 Dec 2026 05:00:57 GMT"
+fetched_at: "2026-12-12T06:21:00Z"
+last_modified: "Sat, 12 Dec 2026 04:36:17 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -396,7 +396,7 @@ The `experimental.monitors` manifest key takes the same array inline or a path t
 
 ## [](#user-configuration)Ask the user for configuration values
 
-Declare the values your plugin needs from the user in the `userConfig` manifest key, so users don’t edit `settings.json` themselves. Each option appears in a dialog with its `title` as the label and its `description` beneath it. Set `"sensitive": true` for a token or password. The dialog then masks the input, and the value is stored in secure storage rather than `settings.json`. This manifest asks for an endpoint and a token:
+Declare the values your plugin needs from the user in the `userConfig` manifest key, so users don’t edit `settings.json` themselves. Each option appears in a dialog with its `title` as the label and its `description` beneath it. Set `"sensitive": true` for a token or password. The dialog then masks the input, and the value is stored in [Claude Code’s credential store](../02-Claude-Code-CLI/settings-reference.md#pluginconfigs) rather than `settings.json`. This manifest asks for an endpoint and a token:
 
 .claude-plugin/plugin.json
 

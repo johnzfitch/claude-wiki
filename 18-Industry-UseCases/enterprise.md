@@ -2,7 +2,7 @@
 title: "Claude Enterprise plan | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/enterprise"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:26:09Z"
+fetched_at: "2026-12-12T06:23:10Z"
 tags: ["case-studies", "enterprise"]
 ---
 
@@ -12,7 +12,7 @@ The frontier, on every desk
 
 Put Claude to work across your organization. Help everyone think deeper, do more, and build securely.
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Contact sales](https://www.claude.com/contact-sales)
+[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ## Trusted by the world’s leading organizations
 
@@ -49,22 +49,6 @@ Claude Code
 
 Location:  
 Europe
-
-> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
-
-1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
-
-Industry:  
-Financial services
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
 
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 
@@ -116,6 +100,22 @@ Claude Platform
 Location:  
 North America
 
+> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
+
+1,200x faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
+
+Industry:  
+Financial services
+
+Company size:  
+Large
+
+Product:  
+Claude Platform
+
+Location:  
+North America
+
 > “We saw 12 hours of prototyping work collapse into about 20 minutes. Then your whole team can jump in and refine it together.”
 
 30+ concurrent agent tasks from a single task board
@@ -150,22 +150,6 @@ Claude Code
 Location:  
 Europe
 
-> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
-
-1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
-
-Industry:  
-Financial services
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 
 97 minutes per week saved by the average user through summarization and recap features
@@ -181,6 +165,22 @@ Claude Platform
 
 Location:  
 North America
+
+> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
+
+90% week-over-week growth company-wide deployment, with rapid global adoption
+
+Industry:  
+Insurance
+
+Company size:  
+Large
+
+Product:  
+Claude Platform
+
+Location:  
+EMEA
 
 1 of 6
 
@@ -460,7 +460,7 @@ Customer story
 
 Canva empowers employees across teams with Claude
 
-[Read story](customers-canva.md)
+[Read story](canva.md)
 
 Customer story
 

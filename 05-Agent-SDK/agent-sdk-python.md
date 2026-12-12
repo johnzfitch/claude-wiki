@@ -2,8 +2,8 @@
 title: "Agent SDK reference - Python - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/python"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-11T06:23:57Z"
-last_modified: "Fri, 11 Dec 2026 05:00:54 GMT"
+fetched_at: "2026-12-12T06:21:09Z"
+last_modified: "Sat, 12 Dec 2026 04:36:14 GMT"
 tags: ["agents", "claude-code", "cli", "python", "sdk"]
 ---
 
@@ -3700,7 +3700,7 @@ class SandboxNetworkConfig(TypedDict, total=False):
 
 | Property | Type | Default | Description |
 |:---|:---|:---|:---|
-| `allowedDomains` | `list[str]` | `[]` | Domain names that sandboxed processes can access [without approval](../02-Claude-Code-CLI/sandboxing.md#hosts-outside-your-allowed-domains) |
+| `allowedDomains` | `list[str]` | `[]` | Domain names that sandboxed processes can access [without approval](../02-Claude-Code-CLI/sandbox-reference.md#hosts-outside-your-allowed-domains) |
 | `deniedDomains` | `list[str]` | `[]` | Domain names that sandboxed processes cannot access. Takes precedence over `allowedDomains` |
 | `allowManagedDomainsOnly` | `bool` | `False` | Managed-settings only: when set in managed settings, ignore `allowedDomains` and `WebFetch(domain:...)` allow rules from non-managed settings sources. Has no effect when set via SDK options |
 | `allowUnixSockets` | `list[str]` | `[]` | macOS only: Unix socket paths that processes can access, such as the Docker socket |
@@ -3722,7 +3722,7 @@ SandboxIgnoreViolations = dict[str, list[str]]
 
 ### [](#permissions-fallback-for-unsandboxed-commands)Permissions Fallback for Unsandboxed Commands
 
-When the `allowUnsandboxedCommands` option is enabled, the model can request to run commands outside the sandbox by setting `dangerouslyDisableSandbox: True` in the tool input. Claude Code [evaluates permissions](agent-sdk-permissions.md#how-permissions-are-evaluated) for these requests, and some skip your `can_use_tool` handler. For example, Claude Code skips the handler when an [allow rule like `Bash(curl *)`](../02-Claude-Code-CLI/sandboxing.md#the-unsandboxed-retry-escape-hatch) approves the command. Your `excludedCommands` entries instead take a call out of the sandbox with no model involvement; [`sandbox.excludedCommands`](../02-Claude-Code-CLI/settings-reference.md#sandbox-excludedcommands) covers when an entry applies. This example’s handler denies the unsandboxed Bash requests it receives unless your `is_command_authorized` function approves them:
+When the `allowUnsandboxedCommands` option is enabled, the model can request to run commands outside the sandbox by setting `dangerouslyDisableSandbox: True` in the tool input. Claude Code [evaluates permissions](agent-sdk-permissions.md#how-permissions-are-evaluated) for these requests, and some skip your `can_use_tool` handler. For example, Claude Code skips the handler when an [allow rule like `Bash(curl *)`](../02-Claude-Code-CLI/sandbox-setup.md#the-unsandboxed-retry-escape-hatch) approves the command. Your `excludedCommands` entries instead take a call out of the sandbox with no model involvement; [`sandbox.excludedCommands`](../02-Claude-Code-CLI/settings-reference.md#sandbox-excludedcommands) covers when an entry applies. This example’s handler denies the unsandboxed Bash requests it receives unless your `is_command_authorized` function approves them:
 
 ```python
 import asyncio

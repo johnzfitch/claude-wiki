@@ -2,7 +2,7 @@
 title: "Delete your Claude account | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9028421-delete-your-claude-account"
 category: "21-Account-Support"
-fetched_at: "2026-12-11T06:24:26Z"
+fetched_at: "2026-12-12T06:21:21Z"
 tags: ["account"]
 ---
 
@@ -15,7 +15,7 @@ This article shows you how to permanently delete your account on the web and in 
 
 ## Before you delete a paid account
 
-**Note:** If you use Personal Finance, unlink your banks before your paid plan ends, even if you’ve already canceled it. You can’t open Personal Finance after your plan ends. If your plan has already ended, follow the steps in **[Use Personal Finance in Claude](../15-Claude-AI-Features/use-personal-finance-with-claude.md)** before you delete your account.
+**Note:** If you use Personal Finance, unlink your banks before your paid plan ends, even if you’ve already canceled it. You can’t open Personal Finance after your plan ends. If your plan has already ended, follow the steps in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)** before you delete your account.
 
 If you're on a Pro, Max, or Ultra plan:
 

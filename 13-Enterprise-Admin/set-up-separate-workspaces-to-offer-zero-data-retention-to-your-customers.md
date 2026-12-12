@@ -2,13 +2,11 @@
 title: "Set up separate workspaces to offer zero data retention to your customers | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18938217-set-up-separate-workspaces-to-offer-zero-data-retention-to-your-customers"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-11T06:24:22Z"
+fetched_at: "2026-12-12T06:22:04Z"
 tags: ["enterprise"]
 ---
 
 # Set up separate workspaces to offer zero data retention to your customers
-
-Updated today
 
 
 If you build a product on Claude and offer zero data retention (ZDR) on certain **[Covered Models](../15-Claude-AI-Features/covered-models.md)** to your eligible customers, you need to send those customers' traffic through a separate workspace. This article shows how to set up the workspaces in the Claude Console. These steps apply to Legacy ZDR, not Enterprise Frontier Safeguards (EFS).

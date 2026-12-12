@@ -2,8 +2,8 @@
 title: "Configure server-managed settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/server-managed-settings"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-10T06:25:23Z"
-last_modified: "Thu, 10 Dec 2026 05:22:00 GMT"
+fetched_at: "2026-12-12T06:21:04Z"
+last_modified: "Sat, 12 Dec 2026 04:36:36 GMT"
 tags: ["claude-code", "enterprise", "security"]
 ---
 
@@ -351,7 +351,7 @@ In other interactive sessions that can show the dialog, Claude Code asks the use
 
 - **Shell command settings**: settings that execute shell commands, such as `apiKeyHelper`, `statusLine`, and `otelHeadersHelper`
 - **Sandbox binary settings**: `sandbox.bwrapPath`, `sandbox.socatPath`, and `sandbox.ripgrep`. Each of these settings points at an executable, and Claude Code runs that executable
-- **Sandbox network and isolation settings**: [sandbox](../02-Claude-Code-CLI/sandboxing.md) settings that let the sandbox proxy read, reroute, or authenticate traffic, or that weaken the sandbox’s isolation: `sandbox.network.tlsTerminate`, `sandbox.network.httpProxyPort`, `sandbox.network.socksProxyPort`, `sandbox.credentials`, `sandbox.allowAppleEvents`, `sandbox.allowNestedUserNamespaces`, `sandbox.enableWeakerNestedSandbox`, `sandbox.enableWeakerNetworkIsolation`, `sandbox.filesystem.disabled`, `sandbox.network.allowAllUnixSockets`, `sandbox.network.allowUnixSockets`, and `sandbox.network.allowMachLookup`. A `sandbox.credentials` block that contains only `deny` rules or `"preset": "standard"` doesn’t need approval, since it restricts the sandbox without giving the proxy a credential. Before v2.1.251, Claude Code applied these settings without approval
+- **Sandbox network and isolation settings**: [sandbox](../02-Claude-Code-CLI/sandboxing.md) settings that let the sandbox proxy read, reroute, or authenticate traffic, or that weaken the sandbox’s isolation: `sandbox.network.tlsTerminate`, `sandbox.network.httpProxyPort`, `sandbox.network.socksProxyPort`, `sandbox.credentials`, `sandbox.allowAppleEvents`, `sandbox.allowNestedUserNamespaces`, `sandbox.allowNewRepositories`, `sandbox.enableWeakerNestedSandbox`, `sandbox.enableWeakerNetworkIsolation`, `sandbox.filesystem.disabled`, `sandbox.network.allowAllUnixSockets`, `sandbox.network.allowUnixSockets`, and `sandbox.network.allowMachLookup`. A `sandbox.credentials` block that contains only `deny` rules or `"preset": "standard"` doesn’t need approval, since it restricts the sandbox without giving the proxy a credential
 - **Custom environment variables**: delivered `env` variables that require the user’s approval, such as proxy and base-URL variables; see [Environment variables and the approval dialog](#environment-variables-and-the-approval-dialog)
 - **Hook configurations**: any hook definition
 

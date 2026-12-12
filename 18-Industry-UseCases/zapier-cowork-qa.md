@@ -2,13 +2,13 @@
 title: "Zapier Claude Cowork case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/zapier-cowork-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:26:20Z"
+fetched_at: "2026-12-12T06:23:04Z"
 tags: ["api", "case-studies", "skills"]
 ---
 
 # How Zapier’s marketing and engineering teams use Claude Cowork to delegate real work
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software

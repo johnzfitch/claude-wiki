@@ -2,7 +2,7 @@
 title: "Assessing Claude Opus 4.7 against ChemDraw 25.0.2 and"
 source_url: "https://www-cdn.anthropic.com/07441e654ad3dfeb0cd090e9361511562825d012.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-11T06:25:22Z"
+fetched_at: "2026-12-12T06:21:26Z"
 tags: ["news-research"]
 ---
 

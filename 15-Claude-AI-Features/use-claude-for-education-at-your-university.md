@@ -2,7 +2,7 @@
 title: "Use Claude for Education at your university | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11139144-use-claude-for-education-at-your-university"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-11T06:23:41Z"
+fetched_at: "2026-12-12T06:20:44Z"
 tags: ["claude-ai"]
 ---
 
@@ -151,15 +151,15 @@ Review the following resources to help you get the most out of your usage with C
 
 - **[Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164)**
 
-- **[Use Google Workspace connectors](../13-Enterprise-Admin/use-google-workspace-connectors-claude-help-center.md)**
+- **[Use Google Workspace connectors](https://support.claude.com/en/articles/10166901)**
 
 - **[Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728)**
 
-- **[Enable and use web search](https://support.claude.com/en/articles/10684626)**
+- **[Enable and use web search](enable-and-use-web-search-claude-help-center.md)**
 
 - **[How to use Claude in your preferred language](https://support.claude.com/en/articles/10769299)**
 
-- **[When should I use web search, extended thinking, and Research?](when-should-i-use-web-search-extended-thinking-and-research-claude-help-center.md)**
+- **[When should I use web search, extended thinking, and Research?](https://support.claude.com/en/articles/11095361)**
 
 ------------------------------------------------------------------------
 

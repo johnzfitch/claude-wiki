@@ -2,7 +2,7 @@
 title: "Claude Enterprise Admin API reference guide | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15330651-claude-enterprise-admin-api-reference-guide"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-11T06:25:06Z"
+fetched_at: "2026-12-12T06:21:44Z"
 tags: ["api", "authentication", "enterprise"]
 ---
 

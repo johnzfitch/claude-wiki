@@ -2,7 +2,7 @@
 title: "Formalizing Fermat’s Last Theorem in Lean"
 source_url: "https://www-cdn.anthropic.com/9e431dff043da6538d99d6c2d231b670aa3da263.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-11T06:25:19Z"
+fetched_at: "2026-12-12T06:21:38Z"
 tags: ["news-research"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Amazon Connect Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/amazon-q-in-connect"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:25:54Z"
+fetched_at: "2026-12-12T06:22:37Z"
 tags: ["agents", "api", "case-studies"]
 ---
 

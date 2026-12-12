@@ -2,8 +2,8 @@
 title: "Claude apps gateway for Amazon Bedrock, Claude Platform on AWS, Google Cloud, and Microsoft Foundry - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-11T06:23:02Z"
-last_modified: "Fri, 11 Dec 2026 05:00:54 GMT"
+fetched_at: "2026-12-12T06:20:55Z"
+last_modified: "Sat, 12 Dec 2026 04:36:10 GMT"
 tags: ["bedrock", "claude-code", "enterprise"]
 ---
 
@@ -458,7 +458,7 @@ Setting one lock doesn’t restrict the others; each key is documented in the [s
 
 - **Network domains**: locking with an empty managed domain list blocks all sandboxed outbound traffic.
 - **MCP servers**: the lock blocks servers only when a managed source or the parent-supplied settings include an `allowedMcpServers` list.
-- **Read paths**: `allowRead` entries only re-allow paths that are otherwise denied, such as by a managed `denyRead` or the list of [credentials hidden by default](../02-Claude-Code-CLI/sandboxing.md#credentials-hidden-by-default).
+- **Read paths**: `allowRead` entries only re-allow paths that are otherwise denied, such as by a managed `denyRead` or the list of [credentials hidden by default](../02-Claude-Code-CLI/sandbox-reference.md#credentials-hidden-by-default).
 
 #### [](#settings-the-locks-don’t-cover)Settings the locks don’t cover
 

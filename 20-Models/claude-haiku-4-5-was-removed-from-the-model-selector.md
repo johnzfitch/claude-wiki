@@ -2,7 +2,7 @@
 title: "Claude Haiku 4.5 was removed from the model selector | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17444146-claude-haiku-4-5-was-removed-from-the-model-selector"
 category: "20-Models"
-fetched_at: "2026-12-11T06:24:07Z"
+fetched_at: "2026-12-12T06:21:11Z"
 tags: ["models"]
 ---
 

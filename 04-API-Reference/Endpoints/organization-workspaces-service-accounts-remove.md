@@ -2,7 +2,7 @@
 title: "Delete Service Account Workspace Member - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces/service_accounts/remove"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-04T06:21:47Z"
+fetched_at: "2026-12-12T06:21:30Z"
 tags: ["api"]
 ---
 
@@ -91,7 +91,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 
 
-error code sandbox_egress_restricted⁠HTTP status 403
+HTTP status 403error_code: "sandbox_egress_restricted"
 
 
 
@@ -124,7 +124,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

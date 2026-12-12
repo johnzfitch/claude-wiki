@@ -2,7 +2,7 @@
 title: "Create Workspace Member - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces/members/add"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-04T06:21:45Z"
+fetched_at: "2026-12-12T06:21:28Z"
 tags: ["api"]
 ---
 
@@ -28,8 +28,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/organizations/workspaces/{workspace_id}/members
-
-Create Workspace Member
 
 ##### Path parameters
 
@@ -155,7 +153,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 
 
-error code workspace_member_limit_exceeded⁠HTTP status 400
+HTTP status 400error_code: "workspace_member_limit_exceeded"
 
 
 
@@ -163,7 +161,7 @@ The workspace has reached the member limit that Anthropic set for it.
 
 
 
-error code sandbox_egress_restricted⁠HTTP status 403
+HTTP status 403error_code: "sandbox_egress_restricted"
 
 
 
@@ -201,7 +199,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

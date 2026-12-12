@@ -36,7 +36,7 @@ Copy pageCopy page
 
 You can share a [cloud session](claude-code-on-the-web.md) or a [Remote Control](remote-control.md) session with a link so that other people can read the conversation.
 
-To share a claude.ai chat, see [Share and unshare chats](../15-Claude-AI-Features/share-and-unshare-chats.md).
+To share a claude.ai chat, see [Share and unshare chats](https://support.claude.com/en/articles/10593882-share-and-unshare-chats).
 
 ## [](#what-recipients-see)What recipients see
 

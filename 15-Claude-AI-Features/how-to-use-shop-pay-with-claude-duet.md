@@ -2,13 +2,11 @@
 title: "How to use Shop Pay with Claude Duet | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17666489-how-to-use-shop-pay-with-claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-11T06:24:19Z"
+fetched_at: "2026-12-12T06:22:01Z"
 tags: ["claude-ai"]
 ---
 
 # How to use Shop Pay with Claude Duet
-
-Updated today
 
 
 Connect Shop Pay, Shopify's wallet, to Claude Duet so it can pay for purchases you approve.

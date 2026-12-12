@@ -1,9 +1,9 @@
 ---
 title: "Automate work with scheduled tasks - Claude Code Docs"
-source_url: "https://code.claude.com/docs/en/web-scheduled-tasks"
+source_url: "https://code.claude.com/docs/en/routines"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:24:08Z"
-last_modified: "Fri, 11 Dec 2026 05:00:57 GMT"
+fetched_at: "2026-12-12T06:21:02Z"
+last_modified: "Sat, 12 Dec 2026 04:36:39 GMT"
 tags: ["claude-code"]
 ---
 
@@ -153,7 +153,7 @@ Find **Cloud environment** below **Trigger**, or under **Advanced settings \> Ge
 - **Environment variables**: provide values Claude can use during each run. They’re [visible to anyone who uses the environment](cloud-environments.md#what-carries-over-from-your-setup), so in an Anthropic-hosted environment, store keys for the APIs Claude calls during a run as [network secrets](cloud-environments.md#add-network-secrets) instead. That section also lists the requests that never get a secret
 - **Setup script**: install dependencies and tools the task needs. The result is [cached](cloud-environments.md#environment-caching), so the script doesn’t re-run on every session
 
-A **Default** environment is provided with **Limited** network access and **Allow package managers** checked. Its runs reach the [default allowlist](cloud-environments.md#default-allowed-domains): package registries, cloud provider APIs, container registries, and common development domains. See [Network access](cloud-environments.md#network-access) for when connectors need their hosts allowed.If your task needs to reach your own services directly, or a domain outside that list, edit the environment’s [network access](cloud-environments.md#network-access) before running. To use a separate environment, [create one](cloud-environments.md#configure-your-environment) first.
+The [**Default** environment](cloud-environments.md#the-default-environment) has **Limited** network access and **Allow package managers** checked. Its runs reach the [default allowlist](cloud-environments.md#default-allowed-domains): package registries, cloud provider APIs, container registries, and common development domains. See [Network access](cloud-environments.md#network-access) for when connectors need their hosts allowed.If your task needs to reach your own services directly, or a domain outside that list, edit the environment’s [network access](cloud-environments.md#network-access) before running. To use a separate environment, [create one](cloud-environments.md#configure-your-environment) first.
 
 6
 

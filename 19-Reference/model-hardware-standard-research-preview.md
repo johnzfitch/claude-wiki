@@ -2,9 +2,11 @@
 title: "Previewing the Model Hardware Standard \\ Anthropic"
 source_url: "https://www.anthropic.com/news/model-hardware-standard-research-preview"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:29:54Z"
+fetched_at: "2026-12-12T06:22:28Z"
 tags: ["news-research", "search"]
 ---
+
+### 01How MHS works
 
 # Previewing the Model Hardware Standard
 
@@ -12,24 +14,20 @@ tags: ["news-research", "search"]
 - [02Early examples from MHS](#early-examples-from-mhs)
 - [03Joining the research preview](#joining-the-research-preview)
 
-- Published
+Published  
+Aug 27, 2026
 
-  Aug 27, 2026
+[Announcements](announcements.md)
 
-- Category
+Topics  
+- [Robotics](https://www.anthropic.com/search?topic=robotics)
+- [Discovery](https://www.anthropic.com/search?topic=discovery)
+- [Tool use](https://www.anthropic.com/search?topic=tool-use)
+- [Model Context Protocol](https://www.anthropic.com/search?topic=model-context-protocol)
+- [Partnerships](https://www.anthropic.com/search?topic=partnerships)
+- [Agents](https://www.anthropic.com/search?topic=agents)
 
-  [Announcements](announcements.md)
-
-- Topics
-
-  - [Robotics](https://www.anthropic.com/search?topic=robotics)
-  - [Discovery](https://www.anthropic.com/search?topic=discovery)
-  - [Tool use](https://www.anthropic.com/search?topic=tool-use)
-  - [Model Context Protocol](https://www.anthropic.com/search?topic=model-context-protocol)
-  - [Partnerships](https://www.anthropic.com/search?topic=partnerships)
-  - [Agents](https://www.anthropic.com/search?topic=agents)
-
-  See more...
+See more...
 
 Related articles
 
@@ -46,6 +44,36 @@ We’re opening a research preview of the Model Hardware Standard (MHS), a share
 It typically takes a lab or manufacturing facility weeks, if not months, to set up and integrate their hardware. Most devices don’t communicate with each other, instead requiring specialists to build bespoke integrations. MHS reduces this integration work to hours or minutes. And by incorporating AI into these tools, MHS also helps researchers and engineers more readily orchestrate autonomous, round-the-clock experiments and workflows, with agents able to reason through each step in an experiment, update parameters in real time, and, in some cases, recover from hardware errors without intervention.
 
 We’re sharing an early version of MHS with partners across science, robotics, electronics, and manufacturing so we can collaborate to build safety evaluations and develop best practices for AI systems operating physical equipment, ahead of making the standard open source. MHS works with any device that has a programmable interface. It is also model-agnostic, and any agent harness can access it using standard protocols, such as the [Model Context Protocol](model-context-protocol.md). To apply for access to the research preview, [head here](https://www.modelhardwarestandard.com/).
+
+## How our partners are using MHS
+
+Case study
+
+What they did with MHS
+
+[Genentech](#genentech)
+
+Tested automating a standard protein assay
+
+[University of Washington Baker and Pinglay labs](#university-of-washington-baker-and-pinglay-labs)
+
+Monitored instruments remotely and ran an agent-supervised qPCR
+
+[Carnegie Mellon University](#carnegie-mellon-university)
+
+Ran dose-response experiments about three times faster
+
+[HHMI Janelia](#hhmi-janelia)
+
+Unified a microscopy rig that had relied on seven vendor programs
+
+[QuEra Computing](#quera-computing)
+
+Stabilized lasers inside its quantum computers
+
+[Tetsuwan Scientific](#tetsuwan-scientific)
+
+Ran qPCRs to profile pollution in a California creek
 
 ## How MHS works
 
@@ -130,9 +158,7 @@ We will also use the research preview to build additional safety evaluations wit
 
 We’re inviting stakeholders across industries to join the waitlist for our research preview of MHS. If you’d like to participate, [submit your interest here](https://www.modelhardwarestandard.com/).
 
-## Authors & Acknowledgments
-
-### Acknowledgements
+## Acknowledgments
 
 MHS began as a collaboration between Alek Kemeny on Anthropic’s [Beneficial Deployments team](http://anthropic.com/beneficial-deployments) and Arco Bast, a postdoctoral scientist at HHMI Janelia Research Campus. Bast was running complex brain-imaging experiments on a rig that combined lasers, motorized focusers, and specialized cameras from different vendors with no common interface. To speed up his experiments, he developed a shared memory dictionary that enabled the instruments to communicate with one another at memory speed. Kemeny and Bast worked together to integrate AI models into that interface.
 

@@ -2,7 +2,7 @@
 title: "Asana Claude Managed Agents case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/asana-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:25:54Z"
+fetched_at: "2026-12-12T06:22:38Z"
 tags: ["agents", "case-studies"]
 ---
 

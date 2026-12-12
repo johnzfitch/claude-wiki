@@ -2,7 +2,7 @@
 title: "Juno Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/juno"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:25:02Z"
+fetched_at: "2026-12-12T06:22:07Z"
 tags: ["api", "case-studies", "testing"]
 ---
 

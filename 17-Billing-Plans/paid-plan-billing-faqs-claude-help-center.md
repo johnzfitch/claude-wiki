@@ -2,7 +2,7 @@
 title: "Paid plan billing FAQs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8325618"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-11T06:24:24Z"
+fetched_at: "2026-12-12T06:21:19Z"
 tags: ["api", "billing"]
 ---
 
@@ -86,4 +86,4 @@ If you've paid for a Pro, Max, or Ultra plan but are not seeing this reflected i
 
 ## Where can I see my monthly API credits?
 
-In the Claude Console. All credits appear under **[Settings \> Billing](../04-API-Reference/Other/playground.md)** in your linked Console organization, with their amount and expiry date. Usage is never charged to your Claude plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
+In the Claude Console. All credits appear under **[Settings \> Billing](../04-API-Reference/Other/playground.md)** in your linked Console organization, with their amount and expiry date. Usage is never charged to your Claude plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.

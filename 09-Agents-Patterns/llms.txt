@@ -973,7 +973,7 @@ Run `/background` or its alias `/bg` to move the current conversation into a bac
 
 While a [`/ship` or `/steward` watch](../02-Claude-Code-CLI/ship-command.md) is on, `/bg` leaves the session in the foreground and prints the reason. See [Messages during a watch](../02-Claude-Code-CLI/ship-command-troubleshooting.md#messages-during-a-watch).
 
-If you exit a session while some kinds of background work are running, such as subagents or workflows, a `Background work is running` dialog warns that the work stops. Choose `Move to background and exit` to background the session the same way `/background` does and return to your shell. The option isn’t shown when agent view is [turned off](#turn-off-agent-view). If a background session on the list already has the conversation’s name, Claude Code numbers the new row’s name, such as `my-session (2)`, and leaves the existing row’s name alone. To rename the new row, select it in agent view and press `Ctrl+R`.
+If you exit a session while some kinds of background work are running, such as subagents or workflows, a `Background work is running` dialog warns that the work stops. Choose `Move to background and exit` to background the session the same way `/background` does and return to your shell. The option isn’t shown when agent view is [turned off](#turn-off-agent-view). If a different background session on the list already has the conversation’s name, Claude Code numbers the new row’s name, such as `my-session (2)`, and leaves the existing row’s name alone. To rename the new row, select it in agent view and press `Ctrl+R`.
 
 #### [](#copy-the-session-with-/fork)Copy the session with /fork
 
@@ -1116,6 +1116,7 @@ One reason Claude Code refuses to delete a session is [unpushed commits in its w
 
 - If you created a worktree yourself and started the session from inside it, the worktree stays on disk for you to keep or remove.
 - If a worktree directory Claude created inside your repository no longer has its `.git` file, the directory stays on disk for you to remove. The worktree’s branch stays in the repository, so you keep the commits on that branch.
+- If you see `worktree kept because session <id> also uses it`, another session shares the worktree. The session you deleted leaves the list, and the worktree stays on disk with its uncommitted changes. To remove the worktree, wait until the other session finishes, commit and push what you want to keep, then delete that session too.
 
 ##### Delete a session after Claude Code refuses
 
@@ -1760,6 +1761,15 @@ Learn more about how organizations like Visa, Citi, and NBIM are transforming t
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 11, 2026
+
+### Giving defenders the advantage in the AI transition
+
+Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.
+
+Claude Enterprise
+
+
 Article Dec 8, 2026
 
 ### Our PRs doubled every 45 days. Here's how code review kept up.
@@ -1787,17 +1797,6 @@ Article Dec 7, 2026
 The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.
 
 Claude Platform
-
-
-Article Nov 25, 2026
-
-### Migrating our Messages API to Rust
-
-How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.
-
-Claude Platform
-
-(opens in new tab)
 
 ---
 
@@ -18524,12 +18523,12 @@ You are a code reviewer. When invoked, analyze the code and provide
 specific, actionable feedback on quality, security, and best practices.
 ```
 
-The frontmatter defines the subagent’s metadata and configuration. The body becomes the system prompt that guides the subagent’s behavior. Subagents receive this system prompt plus basic environment details like the working directory, not the Claude Code system prompt. In [non-interactive mode](../02-Claude-Code-CLI/headless.md), pass [`--append-subagent-system-prompt`](../02-Claude-Code-CLI/cli-reference.md#cli-flags) to append your text to the end of every subagent’s system prompt, nested subagents included, apart from a [forked subagent](#fork-the-current-conversation), which reuses the conversation’s own prompt. Requires Claude Code v2.1.205 or later. If your text is too long to pass on the command line, save it to a file and pass the path with `--append-subagent-system-prompt-file` instead. The file flag requires Claude Code v2.1.261 or later. A subagent starts in the main conversation’s current working directory. Within a subagent, `cd` commands don’t persist between Bash or PowerShell tool calls and don’t affect the main conversation’s working directory. To give the subagent an isolated copy of the repository instead, set [`isolation: worktree`](#supported-frontmatter-fields). A subagent with `isolation: worktree` runs its Bash and PowerShell commands inside its worktree. A command whose working directory resolves to your main checkout instead, for example because the worktree directory was removed while the subagent was running, fails with an error. This working-directory check covers the whole repository containing the directory you launched Claude Code from. When your session runs in a linked [worktree](../02-Claude-Code-CLI/worktrees.md) of its own, the check also covers the main checkout that worktree is linked from. For Bash commands, Claude Code also checks the command itself:
+The frontmatter defines the subagent’s metadata and configuration. The body becomes the system prompt that guides the subagent’s behavior. Subagents receive this system prompt plus basic environment details like the working directory, not the Claude Code system prompt. In [non-interactive mode](../02-Claude-Code-CLI/headless.md), pass [`--append-subagent-system-prompt`](../02-Claude-Code-CLI/cli-reference.md#cli-flags) to append your text to the end of every subagent’s system prompt, nested subagents included, apart from a [forked subagent](#fork-the-current-conversation), which reuses the conversation’s own prompt. Requires Claude Code v2.1.205 or later. If your text is too long to pass on the command line, save it to a file and pass the path with `--append-subagent-system-prompt-file` instead. The file flag requires Claude Code v2.1.261 or later. A subagent starts in the main conversation’s current working directory. Within a subagent, `cd` commands don’t persist between Bash or PowerShell tool calls and don’t affect the main conversation’s working directory. To give the subagent an isolated copy of the repository instead, set [`isolation: worktree`](#supported-frontmatter-fields). A subagent with `isolation: worktree` runs its Bash and PowerShell commands inside its worktree. A command whose working directory resolves to your main checkout instead, for example because the worktree directory was removed while the subagent was running, fails with an error. This working-directory check covers the whole repository containing the directory you launched Claude Code from. When your session runs in a linked [worktree](../02-Claude-Code-CLI/worktrees.md) of its own, the check also covers the main checkout that worktree is linked from. Which checks can block a command depends on the tool:
 
-- It blocks a command that redirects git into the main checkout.
-- It refuses a command when it can’t verify from the command text that any git the command runs stays inside the worktree, for example when the command name is computed at runtime.
+- **Bash and [Monitor](../02-Claude-Code-CLI/tools-reference.md#monitor-tool)**: the working directory, and whether the command’s text points git at the main checkout
+- **PowerShell**: only the working directory
 
-The redirect vectors and the shape rules are listed under [How Claude Code enforces isolation](../02-Claude-Code-CLI/worktrees.md#how-claude-code-enforces-isolation). PowerShell commands get only the working-directory check. [Monitor](../02-Claude-Code-CLI/tools-reference.md#monitor-tool) commands go through the same working-directory and command-content checks as Bash commands. When the main conversation itself runs isolated in a worktree, Claude Code applies the same checks to the session and to every subagent it spawns, including subagents without `isolation: worktree`; see [How Claude Code enforces isolation](../02-Claude-Code-CLI/worktrees.md#how-claude-code-enforces-isolation).
+For what the checks look for and what they miss, see [How Claude Code enforces isolation](../02-Claude-Code-CLI/worktrees.md#how-claude-code-enforces-isolation). When the main conversation itself runs isolated in a worktree, Claude Code applies the same checks to the session and to every subagent it spawns, including subagents without `isolation: worktree`; see [How Claude Code enforces isolation](../02-Claude-Code-CLI/worktrees.md#how-claude-code-enforces-isolation).
 
 ### [](#supported-frontmatter-fields)Frontmatter reference
 
@@ -19271,7 +19270,6 @@ Each subagent starts with a fresh, isolated context window. It doesn’t see you
 To launch one of your own subagents without the user, project, and local CLAUDE.md files, set [`omitClaudeMd: true`](#supported-frontmatter-fields) in its frontmatter or `--agents` JSON. For Explore, Plan, and subagents with `omitClaudeMd`, a subdirectory’s `CLAUDE.md` and matching [path-scoped rules](../02-Claude-Code-CLI/memory.md#path-specific-rules) still [load](../02-Claude-Code-CLI/memory.md#how-claude-md-files-load) when the subagent works with files there. The main conversation still has your CLAUDE.md when it reads these subagents’ results, so most rules don’t need to reach the subagent itself. If a rule must, such as “ignore the `vendor/` directory,” restate it in the prompt you give Claude when delegating. Some main-conversation state never reaches a non-fork subagent:
 
 - **Output style**: a subagent runs its own system prompt, so your [output style](../02-Claude-Code-CLI/output-styles.md) doesn’t shape its responses, except in a [fork](#fork-the-current-conversation).
-- **Auto memory**: the main conversation’s [auto memory](../02-Claude-Code-CLI/memory.md#auto-memory) isn’t loaded. To give a subagent persistent memory of its own, use the [`memory` field](#enable-persistent-memory).
 - **Context window size**: a subagent’s context window is sized by its own model, not the parent’s. Delegating to a model with a smaller window gives that subagent the smaller window.
 
 #### [](#resume-subagents)Resume subagents

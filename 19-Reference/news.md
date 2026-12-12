@@ -2,7 +2,7 @@
 title: "Newsroom \\ Anthropic"
 source_url: "https://www.anthropic.com/news"
 category: "19-Reference"
-fetched_at: "2026-12-02T06:26:57Z"
+fetched_at: "2026-12-12T06:22:26Z"
 tags: ["claude-code", "news-research"]
 ---
 
@@ -10,7 +10,7 @@ tags: ["claude-code", "news-research"]
 
 Latest news
 
-December 2, 2026
+December 12, 2026
 
 [Announcements](announcements.md)
 
@@ -21,32 +21,23 @@ Nov 9, 2026
 
 Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences.
 
+[Scaling laws](https://www.anthropic.com/search?topic=scaling-laws)
+
+Dec 4, 2026
+
+
+### Measuring model capabilities for pacing the frontier
+
+Jared Kaplan shares Anthropic’s pretraining loss curve, and weighs the advantages and drawbacks of using loss to pace frontier AI.
+
 [Announcements](announcements.md)
 
-Oct 18, 2026
+Dec 5, 2026
 
 
-### Investing in the public benefit
+### Joint statement from Anthropic and OpenAI on recent advances in cryptography
 
-We’re committing a portion of Anthropic’s shares to the Anthropic Public Benefit Fund, a new entity with a structure that increases the stake as the company grows.
-
-[Announcements](announcements.md)
-
-Oct 26, 2026
-
-
-### Anthropic files S-1 with the SEC for proposed initial public offering
-
-Today, Anthropic, PBC filed a registration statement on Form S-1 with the U.S. Securities and Exchange Commission relating to its proposed initial public offering of its Class A common stock.
-
-[Science](https://www.anthropic.com/science)
-
-Oct 27, 2026
-
-
-### Early progress on accelerating drug development with Claude
-
-We're at the start of a major effort to speed up drug development with Claude. Over the past several months, our scientists have engaged in deep research partnerships with six organizations developing new medicines.
+We're publishing a joint statement with OpenAI on recent advances in cryptography, including weaknesses our researchers separately found while testing unreleased models, and why we support the US government's call to move quickly to post-quantum standards.
 
 [Announcements](announcements.md)
 
@@ -65,6 +56,15 @@ Sep 22, 2026
 ### Introducing Claude Opus 5.5
 
 Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads.
+
+[Science](https://www.anthropic.com/science)
+
+Oct 27, 2026
+
+
+### Early progress on accelerating drug development with Claude
+
+We're at the start of a major effort to speed up drug development with Claude. Over the past several months, our scientists have engaged in deep research partnerships with six organizations developing new medicines.
 
 Features
 
@@ -137,7 +137,7 @@ All
 
 Company
 
-286
+289
 
 ARTICLES
 
@@ -157,6 +157,50 @@ Title
 Description
 
 
+  ### Updating the alignment and AI R&D risk assessments from our August Risk Report
+
+  We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development.
+
+  [Announcements](announcements.md)
+
+  Dec 10, 2026
+
+  Dec 10, 2026
+
+  [Announcements](announcements.md)
+
+  ### Updating the alignment and AI R&D risk assessments from our August Risk Report
+
+  We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development.
+
+  ### Joint statement from Anthropic and OpenAI on recent advances in cryptography
+
+  We're publishing a joint statement with OpenAI on recent advances in cryptography, including weaknesses our researchers separately found while testing unreleased models, and why we support the US government's call to move quickly to post-quantum standards.
+
+  [Announcements](announcements.md)
+
+  Dec 5, 2026
+
+  Dec 5, 2026
+
+  [Announcements](announcements.md)
+
+  ### Joint statement from Anthropic and OpenAI on recent advances in cryptography
+
+  We're publishing a joint statement with OpenAI on recent advances in cryptography, including weaknesses our researchers separately found while testing unreleased models, and why we support the US government's call to move quickly to post-quantum standards.
+
+  ### Joint statement on transition to post-quantum cryptography
+
+  [Security](security.md)
+
+  Dec 2, 2026
+
+  Dec 2, 2026
+
+  [Security](security.md)
+
+  ### Joint statement on transition to post-quantum cryptography
+
   ### Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement
 
   Today Anthropic, PBC announced the closing of its initial public offering of an aggregate of 1,127,000,000 shares of its Class A common stock at a public offering price of \$83.00 per share, including the full exercise by the underwriters of their option to purchase an additional 147,000,000 shares of Class A common stock from Anthropic at the initial public offering price.
@@ -492,54 +536,6 @@ Description
   ### Anthropic invests \$100 million to train 10,000 engineers and tackle the enterprise AI talent gap
 
   Anthropic is investing \$100 million in Claude Frontier Academy to train 10,000 Frontier Deployed Engineers by the end of 2027, with cohorts from Accenture, Bain, CBA, Deloitte, McKinsey, Morgan Stanley and Novo Nordisk already underway.
-
-  ### Barclays scales Claude to upgrade operations and improve client experience
-
-  Barclays, the British universal bank, is expanding its strategic collaboration with Anthropic to integrate secure, enterprise-grade AI systems across its global operations.
-
-  [Announcements](announcements.md)
-
-  Oct 1, 2026
-
-  Oct 1, 2026
-
-  [Announcements](announcements.md)
-
-  ### Barclays scales Claude to upgrade operations and improve client experience
-
-  Barclays, the British universal bank, is expanding its strategic collaboration with Anthropic to integrate secure, enterprise-grade AI systems across its global operations.
-
-  ### Introducing Claude Sonnet 5.5
-
-  Claude Sonnet 5.5 is a clear upgrade over Claude Sonnet 5, runs 30%+ faster, and costs up to 30% less for most work.
-
-  [Announcements](announcements.md)
-
-  Sep 28, 2026
-
-  Sep 28, 2026
-
-  [Announcements](announcements.md)
-
-  ### Introducing Claude Sonnet 5.5
-
-  Claude Sonnet 5.5 is a clear upgrade over Claude Sonnet 5, runs 30%+ faster, and costs up to 30% less for most work.
-
-  ### Introducing Claude Opus 5.5
-
-  Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads.
-
-  [Announcements](announcements.md)
-
-  Sep 22, 2026
-
-  Sep 22, 2026
-
-  [Announcements](announcements.md)
-
-  ### Introducing Claude Opus 5.5
-
-  Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads.
 
 See more
 

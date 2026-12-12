@@ -2,7 +2,8 @@
 title: "Elation Health Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/elation-health"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:26:01Z"
+fetched_at: "2026-12-12T06:22:45Z"
+last_modified: "Sat, 12 Dec 2026 06:19:00 GMT"
 tags: ["api", "case-studies", "cli", "evaluation"]
 ---
 

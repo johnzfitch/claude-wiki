@@ -2,7 +2,7 @@
 title: "Prompting strategies for financial analysis · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12220277-prompting-strategies-for-financial-analysis"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-11T06:24:00Z"
+fetched_at: "2026-12-12T06:21:39Z"
 tags: ["claude-ai", "prompting"]
 ---
 

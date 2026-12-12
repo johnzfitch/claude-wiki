@@ -2,8 +2,8 @@
 title: "Claude Approvals classifiers - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals-classifiers"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:29:41Z"
-last_modified: "Thu, 03 Dec 2026 06:26:13 GMT"
+fetched_at: "2026-12-12T06:20:34Z"
+last_modified: "Sat, 12 Dec 2026 04:36:37 GMT"
 tags: ["claude-code"]
 ---
 
@@ -122,7 +122,7 @@ You can read it in any condition, or list it under [`advisory`](approvals-policy
 
 ## [](#add-a-custom-classifier)Add a custom classifier
 
-With a custom classifier, you write a question about a pull request, and a Claude model answers it. You define the classifier in a file in your repository, then name it in a rule:
+With a custom classifier, you write a question about a pull request, and a Claude model answers it. To check its answers before you merge it, [test it on past pull requests](eval-builder.md#test-a-claude-approvals-classifier). You define the classifier in a file in your repository, then name it in a rule:
 
 1.  **Define the classifier**: create a folder under `.claude/classifiers/`, named in lower-case letters, digits, and `_`. In it, save a [`def.yml`](#classifier-definition-file-keys) that holds the question and the answers to pick from. In a rule, you write the folder `change_risk` as `repo/change_risk`.
 2.  **Name it under `advisory`**: in the root `.claude/approvals.yml`, pick a rule that has a `verdict` and whose `paths` match the files that you want judged, and list the classifier under that rule’s [`advisory`](approvals-policy.md#advisory). Under `advisory`, the classifier runs and [is billed](#what-a-classifier-run-costs), and decides nothing.

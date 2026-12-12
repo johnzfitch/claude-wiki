@@ -2,7 +2,7 @@
 title: "Use Claude Code CLI with a screen reader | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15924927-use-claude-code-cli-with-a-screen-reader"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:25:07Z"
+fetched_at: "2026-12-12T06:21:46Z"
 tags: ["claude-code", "cli"]
 ---
 

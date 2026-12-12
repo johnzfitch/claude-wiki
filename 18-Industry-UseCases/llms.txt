@@ -610,8 +610,6 @@ Path: 18-Industry-UseCases/aig-case-study.md
 
 # Reinventing commercial underwriting
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
-
 ### Results
 
 - 8: AIG business lines using Claude¹
@@ -2340,7 +2338,7 @@ Path: 18-Industry-UseCases/audience-strategies.md
 
 # Audience Strategies expands the electronic music industry’s policy influence with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Entertainment
@@ -4342,8 +4340,6 @@ Source: https://www.claude.com/customers/bristol-myers-squibb
 Path: 18-Industry-UseCases/bristol-myers-squibb.md
 
 # Speeding up new medicine discovery
-
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 ### Results
 
@@ -7945,7 +7941,7 @@ Path: 18-Industry-UseCases/cox-communications-qa.md
 
 # Cox Communications on scaling Claude across largest privately-held telecom company in US
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Telecommunications
@@ -8632,100 +8628,6 @@ Customer stories
 
 ---
 
-## Canva Claude Enterprise case study | Claude by Anthropic
-
-Source: https://www.claude.com/customers/canva
-Path: 18-Industry-UseCases/customers-canva.md
-
-# Canva empowers employees across teams with Claude
-
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
-
-Industry:  
-Software
-
-Company size:  
-Medium
-
-Product:  
-Claude Enterprise
-
-Location:  
-Asia Pacific
-
-5,000 employees
-
-empowered with Claude for Work across all teams
-
-65% adoption
-
-reporting daily AI use for productivity
-
-Canva, a leading design and collaboration platform with over 5,000 employees, empowered their teams with Claude for Work, resulting in rapid demand and widespread adoption across the organization. Claude quickly became a highly popular ‘go-to’ tool, with employees showing remarkable enthusiasm for its capabilities. From engineers to product managers, teams across Canva use Claude to bring their ideas to life.
-
-With Claude, Canva:
-
-- Democratizes prototyping, allowing employees to create designs without specialized tools
-- Boosts engineering productivity with powerful code generation
-- Allows team members to quickly write copy in the correct tone and nuance, ideal for polishing content and allowing brand voice consistency
-- Empowers business teams to create custom solutions independently
-
-## Building an experimental AI ecosystem
-
-When Canva began formalizing and expanding their AI assistant tooling in mid-2024, they approached it differently than traditional technology rollouts. They embraced a top-down philosophy driven by their founders, which aimed to help empower Canva’s workforce through familiarity with the technology. Samantha Garrett, who heads Canva’s internal AI Solutions team within the IT Department explains, “We knew it was up to us to give our team the space and time to test, learn and discover what good prompting looks like.”
-
-Instead of locking in a single AI vendor, Canva deliberately created an ecosystem of AI tools to offer their employees. Garrett explains, “We knew there would be rapid developments in different tools that would benefit different groups. We wanted to provide room for experimentation.”
-
-## Why Claude stood out in Canva’s AI toolbox
-
-In this multi-vendor environment, Claude stood out as a great ‘go-to tool’ for many employees. Garrett notes, “Claude has been an extremely popular choice over the last six months.”
-
-Demand for Claude licenses quickly outpaced supply, creating enthusiasm within the company. As Garrett recalls, “We had people begging for Claude accounts—literally.”
-
-Beyond its technical capabilities, Claude’s approachable interface and communication style were key differentiators. “People can’t pinpoint it, but Claude has this vibe in the way it responds. The way it communicates leaves you feeling warm afterwards.”
-
-Another crucial factor was the enterprise-ready nature of [Claude for Work](enterprise.md). “We felt Claude was built enterprise-first, with all the features we truly care about. Even though it was very early days for Claude for Work, we were impressed by their roadmap and saw it as a product that would continue to evolve in ways that would align with what we needed,” said Garrett.
-
-## How Claude enhances work across Canva
-
-Claude’s integration into Canva employees’ workflows supports several key use cases:
-
-- **Design prototyping**: Designers use Claude to simulate and iterate user testing of Canva templates, with Claude populating templates with content from screenshots.
-- **Component building**: Teams build interactive components that can be tested with real users without developer resources.
-- **Product visualization**: Product managers use Claude to develop prototypes of new features and visually explain concepts to engineers or designers.
-- **Collaboration**: Product managers and designers use Claude’s Projects feature to maintain context about product design styles, principles, and philosophies, creating reusable workspaces for consistent outputs.
-- **Code generation**: Engineers provide “overwhelming feedback about Claude’s excellent capabilities” in writing and optimizing code.
-
-Garrett explains: “One product manager commented, ‘Claude has allowed me to create prototypes I wouldn’t have attempted otherwise, giving me a visual way to communicate my ideas to the team.’” The Projects feature has been valuable, allowing teams to build design knowledge repositories for Claude. “It’s enabling people from non-design backgrounds to express concepts in a completely new way.”
-
-## From AI everywhere to AI impact
-
-Encouragement in testing, learning and experimenting with AI tools has quickly cultivated a culture of collaboration among Canva’s team, with employees regularly sharing their AI successes with one another. Garrett says, “We have internal Slack channels for sharing AI success stories. People regularly post videos showing ‘here’s this cool thing I did with Claude.’” Canva’s internal education team, Canva University, has also put together ‘AI school’ content for employees to learn and implement AI. This has contributed to 65% of team members recounting that they use AI to increase productivity and effectiveness either “everyday” or “often”.
-
-Looking ahead, the company is shifting from “AI everywhere” to “AI impact,” to better quantify the productivity gains and business benefits of their AI investments.
-
-## Navigating the AI future with Claude
-
-Canva’s AI journey represents a shift in technology adoption within organizations. Garrett reflects, “Never before have we seen new technologies adopted so quickly and integrated so meaningfully as part of the day-to-day.”
-
-In this evolving landscape, Canva employees value Claude’s enterprise capabilities, user-friendly interface, and high-quality outputs. Garrett concludes, “It’s key to encourage teams to experiment and learn as they go in a space that’s changing so quickly. Rather than waiting for all the answers, giving people the space to test ideas and adapt helps us grow with the technology—and shape where it goes next, together.”
-
-## Related stories
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
-
-
-### Re-engineering how a global enterprise builds itself
-
-
-### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
----
-
 ## Descript Claude Platform (API) case study | Claude by Anthropic
 
 Source: https://www.anthropic.com/customers/descript
@@ -9018,7 +8920,7 @@ Zoom plans to expand AI Companion features, focusing on cross-cultural communica
 
 ## Customer stories | Claude by Anthropic
 
-Source: https://www.anthropic.com/customers
+Source: https://www.claude.com/customers
 Path: 18-Industry-UseCases/customers.md
 
 # Customer stories
@@ -9093,9 +8995,9 @@ on
 
 Claude
 
-[Contact sales](https://www.anthropic.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)
 
-[Read customer story Stripe](https://www.anthropic.com/customers/stripe)
+[Read customer story Stripe](stripe.md)
 
 ## Browse more customer stories
 
@@ -9271,7 +9173,7 @@ List
 
 Hear from the teams who choose Claude for the work they have to get right.
 
-[Contact sales](https://www.anthropic.com/contact-sales)[Try Claude](https://claude.ai/)
+[Contact sales](https://www.claude.com/contact-sales)[Try Claude](https://claude.ai/)
 
 ---
 
@@ -9661,7 +9563,7 @@ Path: 18-Industry-UseCases/cyera-qa.md
 
 # Cyera on making Claude Cowork the front door to 40 tools
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Cybersecurity
@@ -9999,7 +9901,7 @@ Path: 18-Industry-UseCases/deepgram.md
 
 # Deepgram ships 4–10x more durable code with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -11423,7 +11325,7 @@ The frontier, on every desk
 
 Put Claude to work across your organization. Help everyone think deeper, do more, and build securely.
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Contact sales](https://www.claude.com/contact-sales)
+[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ## Trusted by the world’s leading organizations
 
@@ -11460,22 +11362,6 @@ Claude Code
 
 Location:  
 Europe
-
-> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
-
-1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
-
-Industry:  
-Financial services
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
 
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 
@@ -11527,6 +11413,22 @@ Claude Platform
 Location:  
 North America
 
+> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
+
+1,200x faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
+
+Industry:  
+Financial services
+
+Company size:  
+Large
+
+Product:  
+Claude Platform
+
+Location:  
+North America
+
 > “We saw 12 hours of prototyping work collapse into about 20 minutes. Then your whole team can jump in and refine it together.”
 
 30+ concurrent agent tasks from a single task board
@@ -11561,22 +11463,6 @@ Claude Code
 Location:  
 Europe
 
-> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
-
-1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
-
-Industry:  
-Financial services
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 
 97 minutes per week saved by the average user through summarization and recap features
@@ -11592,6 +11478,22 @@ Claude Platform
 
 Location:  
 North America
+
+> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
+
+90% week-over-week growth company-wide deployment, with rapid global adoption
+
+Industry:  
+Insurance
+
+Company size:  
+Large
+
+Product:  
+Claude Platform
+
+Location:  
+EMEA
 
 1 of 6
 
@@ -11871,7 +11773,7 @@ Customer story
 
 Canva empowers employees across teams with Claude
 
-[Read story](customers-canva.md)
+[Read story](canva.md)
 
 Customer story
 
@@ -12760,7 +12662,7 @@ Path: 18-Industry-UseCases/evenup.md
 
 # EvenUp cuts document drafting from 15 hours to 15 minutes with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Legal
@@ -13074,7 +12976,7 @@ The shift goes deeper than tools—it’s changing how teams approach product de
 
 ## Financial services | Claude by Anthropic
 
-Source: https://www.claude.com/solutions/finance
+Source: https://www.claude.com/solutions/financial-services
 Path: 18-Industry-UseCases/finance.md
 
 # Claude for financial services
@@ -13633,7 +13535,7 @@ Use plugins in Claude
 
 Plugins customize how Claude works for your role, team, and company. Each plugin bundles skills, connectors, and sub-agents into a single package, so you get a ready-to-go setup.
 
-[Learn more](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
+[Learn more](../15-Claude-AI-Features/use-plugins-in-claude.md)
 
 
 ## Connect Claude to your tools
@@ -17120,7 +17022,7 @@ Path: 18-Industry-UseCases/impel.md
 
 # How Impel is building an agent for every job with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Automotive
@@ -17600,7 +17502,7 @@ Path: 18-Industry-UseCases/irc.md
 
 # The International Rescue Committee turns fragmented health data into faster decisions with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Nonprofit
@@ -18934,7 +18836,7 @@ Path: 18-Industry-UseCases/league-qa.md
 
 # How League went all in on Claude in a regulated industry
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Healthcare
@@ -19144,7 +19046,7 @@ Practice better judgment with Claude
 
 Claude’s ready-to-use artifacts are built for legal work, from scanning regulatory change to reviewing contracts to tracking renewals.
 
-[Get started](https://claude.ai/artifacts?templates=legal)[Contact sales](https://www.claude.com/contact-sales)
+[Explore plans](#enterprise-plan)[Contact sales](https://www.claude.com/contact-sales)
 
 > “PI law presents some of the toughest challenges for AI: reasoning across large volumes of medical records and billing data, identifying critical facts, and executing complex workflows with consistency and accuracy. Claude Opus 4.8 delivers a new level of reasoning, reliability, and long-context performance. EvenUp adds proprietary PI data, domain expertise, and purpose-built workflows on top.”
 
@@ -19389,7 +19291,20 @@ Guide
 
 Claude handles the first pass on contracts, regulatory change, and renewals, so your team can spend its time on the decisions that need a lawyer.
 
-[Get started](https://claude.ai/artifacts?templates=legal)[Contact sales](https://www.claude.com/contact-sales)
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ---
 
@@ -22167,8 +22082,6 @@ Path: 18-Industry-UseCases/mercado-libre.md
 
 # Transforming e-commerce in Latin America
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
-
 ### Results
 
 - 100%: Merged code up year over year
@@ -23188,7 +23101,7 @@ Path: 18-Industry-UseCases/miro-qa.md
 
 # How Miro’s champions run their week with Claude Cowork
 
-[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Software
@@ -27018,7 +26931,7 @@ Path: 18-Industry-UseCases/pjmf.md
 
 # The Patrick J. McGovern Foundation standardizes grant evaluation with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 GovernmentBeneficial Deployments
@@ -27768,7 +27681,7 @@ Path: 18-Industry-UseCases/prosper-global.md
 
 # Prosper Global accelerates global humanitarian response to community feedback with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments
@@ -28402,7 +28315,7 @@ Path: 18-Industry-UseCases/quantium-qa.md
 
 # Quantium scales Claude across Australia’s largest enterprises
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services
@@ -28710,7 +28623,7 @@ Path: 18-Industry-UseCases/rainn.md
 
 # RAINN brings crisis support to encrypted messaging platforms with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments
@@ -30125,7 +30038,7 @@ Path: 18-Industry-UseCases/sales.md
 
 Claude handles the tedious work behind every deal, so sales teams spend more time with customers.
 
-[Explore plans](#enterprise-plan)[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)[Try it now](https://claude.ai)
 
 ## Why sales leaders choose Claude
 
@@ -30331,20 +30244,7 @@ Claude comes with enterprise security and full audit trails, and does not train 
 
 Whether you're a sales team that wants every rep prepared for every call or a revenue org rolling Claude out across sales, success, and RevOps, we can help you figure out where to start.
 
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Contact sales](https://www.claude.com/contact-sales)[Try it now](https://claude.ai/)
 
 ---
 
@@ -30399,7 +30299,7 @@ Path: 18-Industry-UseCases/satispay.md
 
 # How Satispay’s engineers write 75% of their code with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Financial services
@@ -32765,7 +32665,7 @@ Path: 18-Industry-UseCases/sourcegraph-claude-for-work.md
 
 # Sourcegraph streamlines product and community insights with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -34734,7 +34634,7 @@ Path: 18-Industry-UseCases/syracuse.md
 
 # How Syracuse University deployed Claude to every student, faculty member, and staff
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 EducationBeneficial Deployments
@@ -36104,8 +36004,6 @@ Path: 18-Industry-UseCases/travelers.md
 
 # Deepening risk expertise through AI
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
-
 ### Results
 
 - Nearly 25K: Employees with Claude assistants
@@ -36244,7 +36142,7 @@ Path: 18-Industry-UseCases/tribe-ai.md
 
 # A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -36425,7 +36323,7 @@ Path: 18-Industry-UseCases/try.md
 
 # TRY accelerates creative excellence with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services
@@ -39754,7 +39652,7 @@ Path: 18-Industry-UseCases/zapier-cowork-qa.md
 
 # How Zapier’s marketing and engineering teams use Claude Cowork to delegate real work
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software

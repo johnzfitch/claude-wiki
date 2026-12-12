@@ -2,7 +2,7 @@
 title: "Advantage Solutions Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/advantage-solutions"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:24:49Z"
+fetched_at: "2026-12-12T06:21:51Z"
 tags: ["case-studies", "enterprise"]
 ---
 

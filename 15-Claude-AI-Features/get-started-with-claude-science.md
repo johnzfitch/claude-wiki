@@ -2,13 +2,11 @@
 title: "Get started with Claude Science | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16563838-get-started-with-claude-science"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-11T06:24:04Z"
+fetched_at: "2026-12-12T06:21:08Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with Claude Science
-
-Updated today
 
 
 Can't sign in to the standalone Claude Science desktop app, or can't find your projects, chats, or files? See the **[Claude Science migration FAQ](https://claude.com/docs/claude-science/migration-faq#get-your-work-after-app-access-ends)** for how to get your app work and add it to Claude.

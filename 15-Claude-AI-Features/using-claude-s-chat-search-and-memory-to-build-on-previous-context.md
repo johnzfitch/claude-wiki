@@ -2,13 +2,11 @@
 title: "Use Claude’s chat search and memory to build on previous context | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-11T06:23:43Z"
+fetched_at: "2026-12-12T06:20:47Z"
 tags: ["claude-ai", "enterprise", "search"]
 ---
 
 # Use Claude’s chat search and memory to build on previous context
-
-Updated today
 
 
 You can prompt Claude to search through your previous conversations to find and reference relevant information in new chats. Claude can also remember context from your chats and carry it into new conversations and Cowork tasks. This article explains how chat search and memory work, what Claude does and doesn't remember, how to review and edit what's saved, and how to turn these features on or off.
@@ -49,7 +47,7 @@ Yes, navigate to **Settings \> Your Claude** (or **Settings \> Memory** in the o
 
 ## Can I exclude a specific past chat from searches?
 
-Incognito chats are available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans). See **[Use incognito chats](https://support.claude.com/en/articles/12260368)** for more information.
+Incognito chats are available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans). See **[Use incognito chats](use-incognito-chats-claude-help-center.md)** for more information.
 
 When starting a new chat with Claude outside of a project, you'll see a ghost icon in the upper right corner of your screen.
 
@@ -101,7 +99,7 @@ Claude Duet also uses and adds to your memory, so what Claude knows about you is
 
 To run a single chat or Cowork task without memory, open a new chat, click the “+” menu, and turn off "Memory." Claude won't use or add to your memory in that chat or task, and your other chats and tasks aren't affected. Your memory setting is set when the task starts and can't be changed later.
 
-**Note:** Memory across Cowork and chat only works when Cowork runs in the cloud. It isn't available in Cowork sessions that run locally on your computer. Learn more about **[Cowork in the cloud](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile)**.
+**Note:** Memory across Cowork and chat only works when Cowork runs in the cloud. It isn't available in Cowork sessions that run locally on your computer. Learn more about **[Cowork in the cloud](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md)**.
 
 ## Turn memory on or off for your account
 
@@ -199,7 +197,7 @@ If you turn off memory in the “+” menu when you start a new chat, Claude doe
 
 ### Chats that used your linked accounts
 
-Once Claude has used your linked accounts in Personal Finance in a chat, it's designed not to save anything from that chat to memory or search that chat later. Learn more in **[Use Personal Finance in Claude](use-personal-finance-with-claude.md)**.
+Once Claude has used your linked accounts in Personal Finance in a chat, it's designed not to save anything from that chat to memory or search that chat later. Learn more in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
 
 ------------------------------------------------------------------------
 
@@ -241,7 +239,7 @@ You maintain control over Claude’s ability to search past chats and use memory
 
 ### Importing your memory from other AI tools
 
-You can now transfer your memory between Claude and other AI services. This feature lets you import memories from other AI assistants or export your Claude memory for backup or migration. This feature is experimental and still in active development, but for best practices, see this article: **[Importing and exporting your memory from Claude](importing-and-exporting-your-memory-from-claude.md)**.
+You can now transfer your memory between Claude and other AI services. This feature lets you import memories from other AI assistants or export your Claude memory for backup or migration. This feature is experimental and still in active development, but for best practices, see this article: **[Importing and exporting your memory from Claude](https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude)**.
 
 ------------------------------------------------------------------------
 
@@ -316,7 +314,7 @@ Yes, navigate to **Settings \> Your Claude** (or **Settings \> Capabilities** in
 
 ### Can I exclude a specific past chat from searches?
 
-Incognito chats are available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans). See **[Use incognito chats](https://support.claude.com/en/articles/12260368)** for more information.
+Incognito chats are available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans). See **[Use incognito chats](use-incognito-chats-claude-help-center.md)** for more information.
 
 When starting a new chat with Claude outside of a project, you'll see a ghost icon in the upper right corner of your screen:
 
@@ -358,7 +356,7 @@ If you want to disable Claude’s memory, click the toggle to see two options:
 
 - **Reset memory:** Permanently deletes all memories including project memories. Once you select this option and click “Reset memory,” this cannot be undone. Upon re-enabling the feature, you’ll start from scratch and Claude will not have its previous memory.
 
-**Note:** Turning memory off also hides your monthly recap. Learn more about **[the monthly recap](https://support.claude.com/en/articles/15672559)**.
+**Note:** Turning memory off also hides your monthly recap. Learn more about **[the monthly recap](see-your-monthly-recap-claude-help-center.md)**.
 
 ### What does Claude remember?
 
@@ -416,7 +414,7 @@ You maintain control over Claude’s ability to search past chats and use memory
 
 **Importing your memory from other AI tools**
 
-You can now transfer your memory between Claude and other AI services. This feature lets you import memories from other AI assistants or export your Claude memory for backup or migration. This feature is experimental and still in active development, but for best practices, see this article: **[Importing and exporting your memory from Claude](importing-and-exporting-your-memory-from-claude.md)**.
+You can now transfer your memory between Claude and other AI services. This feature lets you import memories from other AI assistants or export your Claude memory for backup or migration. This feature is experimental and still in active development, but for best practices, see this article: **[Importing and exporting your memory from Claude](https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude)**.
 
 ------------------------------------------------------------------------
 

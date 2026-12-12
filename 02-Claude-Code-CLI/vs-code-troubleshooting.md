@@ -2,8 +2,8 @@
 title: "Troubleshoot the VS Code extension - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/vs-code-troubleshooting"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:31Z"
-last_modified: "Thu, 10 Dec 2026 05:21:58 GMT"
+fetched_at: "2026-12-12T06:21:11Z"
+last_modified: "Sat, 12 Dec 2026 04:36:12 GMT"
 tags: ["claude-code"]
 ---
 
@@ -109,7 +109,10 @@ If the chat panel opens empty, update the VS Code extension to v2.1.309 or later
 An unexpected request to sign in has a different fix in each of these cases:
 
 - **You see `Not logged in · Please run /login`**: sign in on the screen that opens automatically. If no screen opens, run **Developer: Reload Window** from the Command Palette.
-- **You set `ANTHROPIC_API_KEY` in your shell**: quit VS Code and start it from that shell with `code .` so it inherits the variable, or sign in with your Claude account.
+- **You set `ANTHROPIC_API_KEY` in your shell**: sign in with your Claude account. To use the key instead, follow these steps:
+  1.  Install the [standalone CLI](../01-Getting-Started/setup.md).
+  2.  Run `claude` in that shell and [approve the key](authentication.md#authentication-precedence).
+  3.  Quit VS Code and start it from that shell with `code .` so it inherits the variable.
 
 ### [](#claude-code-never-responds)Claude doesn’t respond
 
@@ -190,7 +193,7 @@ If `Ctrl+J` still adds a line, run **Claude Code: Show Logs**. If the log includ
 
 If your network’s proxy inspects TLS traffic, [voice dictation](voice-dictation.md) and the [**Cloud** tab](vs-code-guide.md#resume-cloud-sessions-from-claude-ai) can fail until Claude Code trusts the proxy’s certificate. You see messages such as these:
 
-- **Dictation**: `Dictation error: Couldn’t connect to the speech service`, or `Dictation error: WebSocket error:` on earlier versions. To confirm the cause, run **Claude Code: Show Logs** from the Command Palette. Check the newest `Speech-to-text error` line for a certificate error such as `unable to get local issuer certificate`.
+- **Dictation**: `Dictation error: Couldn’t connect to the speech service`, or `Dictation error: WebSocket error:` on earlier versions. To confirm the cause, run **Claude Code: Show Logs** from the Command Palette. Check the newest `WebSocket error` line for a certificate error such as `unable to get local issuer certificate`.
 - **Cloud tab**: `Couldn’t load cloud sessions`, `Cloud sessions could not be loaded`, or `Cloud sessions could not be read right now`. You might also see `Your organization's policy could not be checked`. Earlier versions show `Remote server is not connected`.
 - **Extension log**, which **Claude Code: Show Logs** opens: `an authority that Claude Code does not trust`
 

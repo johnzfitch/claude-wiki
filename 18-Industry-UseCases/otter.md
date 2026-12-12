@@ -2,7 +2,7 @@
 title: "Otter Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/otter"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:25:12Z"
+fetched_at: "2026-12-12T06:23:04Z"
 tags: ["api", "case-studies"]
 ---
 

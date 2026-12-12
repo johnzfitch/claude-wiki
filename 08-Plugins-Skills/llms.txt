@@ -8839,7 +8839,7 @@ Claude
 
 Claude Code
 
-659 plugins
+667 plugins
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -12810,6 +12810,15 @@ Start using Skills with Claude to build more powerful applications today.
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 11, 2026
+
+### Giving defenders the advantage in the AI transition
+
+Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.
+
+Claude Enterprise
+
+
 Article Dec 8, 2026
 
 ### Our PRs doubled every 45 days. Here's how code review kept up.
@@ -12837,17 +12846,6 @@ Article Dec 7, 2026
 The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.
 
 Claude Platform
-
-
-Article Nov 25, 2026
-
-### Migrating our Messages API to Rust
-
-How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.
-
-Claude Platform
-
-(opens in new tab)
 
 ---
 
@@ -15826,7 +15824,7 @@ Automated code review for pull requests using multiple specialized agents with c
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/2129cb698e2d84db817eeb381d24d0c770a4d7fd/plugins/code-review)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/code-review)
 - 
 
   Installs 438,525
@@ -15894,7 +15892,7 @@ Agent that simplifies and refines code for clarity, consistency, and maintainabi
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/2129cb698e2d84db817eeb381d24d0c770a4d7fd/plugins/code-simplifier)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/code-simplifier)
 - 
 
   Installs 346,763
@@ -16339,7 +16337,7 @@ The `experimental.monitors` manifest key takes the same array inline or a path t
 
 ## [](#user-configuration)Ask the user for configuration values
 
-Declare the values your plugin needs from the user in the `userConfig` manifest key, so users don’t edit `settings.json` themselves. Each option appears in a dialog with its `title` as the label and its `description` beneath it. Set `"sensitive": true` for a token or password. The dialog then masks the input, and the value is stored in secure storage rather than `settings.json`. This manifest asks for an endpoint and a token:
+Declare the values your plugin needs from the user in the `userConfig` manifest key, so users don’t edit `settings.json` themselves. Each option appears in a dialog with its `title` as the label and its `description` beneath it. Set `"sensitive": true` for a token or password. The dialog then masks the input, and the value is stored in [Claude Code’s credential store](../02-Claude-Code-CLI/settings-reference.md#pluginconfigs) rather than `settings.json`. This manifest asks for an endpoint and a token:
 
 .claude-plugin/plugin.json
 
@@ -16440,7 +16438,7 @@ Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Con
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/098c6f4793a367cb7b41f77de6f4fb5113488352/external_plugins/context7)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/external_plugins/context7)
 - 
 
   Installs 417,801
@@ -17163,7 +17161,7 @@ Comprehensive feature development workflow with specialized agents for codebase 
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/2129cb698e2d84db817eeb381d24d0c770a4d7fd/plugins/feature-dev)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/feature-dev)
 - 
 
   Installs 256,017
@@ -17231,7 +17229,7 @@ Frontend design skill for UI/UX implementation
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/2129cb698e2d84db817eeb381d24d0c770a4d7fd/plugins/frontend-design)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/frontend-design)
 - 
 
   Installs 1,134,112
@@ -17301,7 +17299,7 @@ Official GitHub MCP server for repository management. Create issues, manage pull
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/2129cb698e2d84db817eeb381d24d0c770a4d7fd/external_plugins/github)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/external_plugins/github)
 - 
 
   Installs 319,381
@@ -17944,10 +17942,10 @@ If you signed in on an earlier version of Claude Code, that sign-in doesn’t co
 
 #### [](#control-which-synced-plugins-load)Control which synced plugins load
 
-You can turn synced plugins off one at a time, except a plugin your organization requires, or turn off every synced plugin on the machine:
+You can turn synced plugins off one at a time, except a plugin your organization requires, or turn off every synced plugin:
 
-- **One plugin**: `claude plugin disable <name>@synced` in your shell and the `/plugin` **Installed** tab in a session both save `"<name>@synced": false` in your user-level [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins). To keep the plugin out of a project in every environment, set the same key in the project’s committed `.claude/settings.json`
-- **Every synced plugin on a machine**: set [`syncClaudeAiPlugins`](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiplugins) to `false` in your user settings, or your organization sets it in [managed settings](../13-Enterprise-Admin/managed-settings.md). Claude Code stops downloading, and the next time you start it, it moves the plugins it already synced to `~/.claude/plugins/.trash/` and no longer loads them. If your organization turns off Skills on claude.ai, plugins stop syncing too
+- **One plugin**: `claude plugin disable <name>@synced` in your shell and the `/plugin` **Installed** tab in a session both save `"<name>@synced": false` in your user-level [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins). To keep the plugin out of a project’s terminal sessions, set the same key in the project’s committed `.claude/settings.json`
+- **Every synced plugin, in a machine’s terminal sessions**: set [`syncClaudeAiPlugins`](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiplugins) to `false` in your user settings, or your organization sets it in [managed settings](../13-Enterprise-Admin/managed-settings.md). Claude Code stops downloading, and the next time you start it, it moves the plugins it already synced to `~/.claude/plugins/.trash/` and no longer loads them. If your organization turns off the **Plugins and skills** setting on claude.ai, plugins stop syncing too
 - **A plugin your organization requires**: a plugin that your organization marks as required on claude.ai loads even if you disabled it earlier. `claude plugin disable` refuses it with `Plugin "<name>@synced" is required by your organization and can't be disabled here. Contact your admin to change it.`, and `claude plugin list` marks it `required by your org`
 
 For removing a plugin on claude.ai, see [Manage installed plugins](discover-plugins.md#manage-installed-plugins). In a cloud Cowork session started from a claude.ai chat, Claude Code ignores [`defaultEnabled: false`](plugins-reference.md#defaultenabled) when it loads a synced plugin. To keep the plugin off there, [turn it off for your account on claude.ai](https://claude.com/docs/plugins/overview#manage-installed-plugins), unless your organization requires it.
@@ -19129,7 +19127,7 @@ Mod policies range from no installed mods at all to any mod a user chooses, with
 | No installed mod runs, with settings hooks untouched | In managed settings, set [`allowManagedModsOnly`](#set-options-on-the-built-in-guard) and don’t enable a plugin that contains a mod |
 | No installed mods and no hooks at all, your managed hooks included | Set `disableAllHooks` to `true` |
 | Only your organization’s mods | Set the guard’s [`allowManagedModsOnly` option](#stop-user-installed-mods-from-loading), and [install your mods](#install-your-organizations-mods) so that they count as yours |
-| Any mod from marketplaces you approve outside claude.ai | Set a [marketplace allowlist](plugins-org.md#restrict-what-users-can-install) without `skills-dir`, set `disableSideloadFlags` to `true`, and set [`syncClaudeAiPlugins`](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiplugins) to `false` |
+| Any mod from marketplaces you approve outside claude.ai | Set a [marketplace allowlist](plugins-org.md#restrict-what-users-can-install) without `skills-dir`, set `disableSideloadFlags` to `true`, and [stop plugins synced from claude.ai](plugins-org.md#lock-every-source-out) |
 | Any mod, with your own mod checking the others | [Install your mod](#install-your-organizations-mods), and list it with `sec-default@builtin` in `prependPlugins` |
 
 What each setting does:
@@ -24148,7 +24146,7 @@ A marketplace is a catalog of plugins that Claude Code fetches from a git reposi
 
 Managed settings reach a machine through one of three delivery mechanisms:
 
-- **Server-managed settings**: set the plugin keys as JSON at [**Organization settings \> Claude Code \> Managed settings**](https://claude.ai/admin-settings/claude-code). Requires an [Owner role](../13-Enterprise-Admin/server-managed-settings.md#access-control) in your Claude organization. A cloud session fetches these settings before it installs plugins.
+- **Server-managed settings**: set the plugin keys as JSON at [**Organization settings \> Claude Code \> Managed settings**](https://claude.ai/admin-settings/claude-code). Requires an [Owner role](../13-Enterprise-Admin/server-managed-settings.md#access-control) in your Claude organization.
 - **MDM policies**: on macOS, deliver a plist whose top-level keys are the settings keys. On Windows, store the whole JSON document as a string in a registry value. The plist domain and the registry key are in [Where each mechanism stores the policy](../13-Enterprise-Admin/managed-settings.md#where-each-mechanism-stores-the-policy).
 - **Managed settings file**: place a `managed-settings.json` at the platform’s system path. You can also add files to the `managed-settings.d/` drop-in directory beside it. The file paths per platform are in [Where each mechanism stores the policy](../13-Enterprise-Admin/managed-settings.md#where-each-mechanism-stores-the-policy), and the drop-in merge rules are in [Split a file-based policy across teams](../13-Enterprise-Admin/managed-settings.md#split-a-file-based-policy-across-teams).
 
@@ -24280,7 +24278,7 @@ The table lists each plugin policy key, what it enforces, and what it can’t do
 |:---|:---|:---|
 | `strictKnownMarketplaces` | Allowlist of marketplace sources. `[]` blocks every source, including the official marketplace. Alias: `allowedMarketplaces` | Doesn’t register a marketplace, restrict entries inside an allowed marketplace, or block `--plugin-dir` |
 | `blockedMarketplaces` | Blocklist of marketplace sources, checked before the allowlist | Doesn’t block a marketplace already registered from a source it doesn’t match |
-| `syncClaudeAiPlugins` | Set `false` to stop Claude Code downloading and loading the plugins [synced from claude.ai](plugins-loading.md#synced-plugins) for each user’s account. Requires Claude Code v2.1.273 or later | Doesn’t turn off one synced plugin. For that, set `"<name>@synced": false` in [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins) |
+| `syncClaudeAiPlugins` | Set `false` to stop terminal sessions downloading and loading the plugins [synced from claude.ai](plugins-loading.md#synced-plugins) for each user’s account. Requires Claude Code v2.1.273 or later | Doesn’t turn off one synced plugin. For that, set `"<name>@synced": false` in [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins) |
 | `enabledPlugins` | `true` force-enables, `false` blocks at every scope and hides the plugin | Doesn’t install a plugin whose marketplace isn’t registered or allowed |
 | `disableSideloadFlags` | Rejects `--plugin-dir`, `--plugin-url`, `--agents`, the Agent SDK `plugins` option, and folders named in the [`CLAUDE_CODE_PLUGIN_DIRS`](../02-Claude-Code-CLI/env-vars.md#variables) variable at startup, and `--mcp-config` too unless every server in it is an in-process `type: "sdk"` entry. Refuses plugin folders an Agent SDK application adds mid-session with the [`addPlugins`](../05-Agent-SDK/agent-sdk-typescript.md#load-more-plugin-folders-with-addplugins) option | Doesn’t restrict `.mcp.json`, `claude mcp add`, or servers a local Agent SDK application adds with the [`setMcpServers()`](../05-Agent-SDK/agent-sdk-typescript.md#mcpsetserversresult) method. Pair it with the [`allowedMcpServers`](../06-MCP-Tools/General/managed-mcp.md) setting |
 | `disableCommandPluginSources` | Blocks plugins with a `command` source from installing, updating, or loading. A `command` source is one whose plugin directory is produced by running a command on the machine. When unset, it takes the value of `allowManagedHooksOnly` | Doesn’t affect other source types |
@@ -24342,7 +24340,7 @@ The allowlist and blocklist match a [marketplace hosted on claude.ai](discover-p
 
 #### [](#lock-every-source-out)Lock every source out
 
-An empty allowlist, `[]`, locks every marketplace source out, including the official marketplace. This lockdown doesn’t cover the plugins [synced from claude.ai](plugins-loading.md#synced-plugins), which Claude Code downloads from each user’s account rather than from a marketplace. To stop those as well, set [`syncClaudeAiPlugins`](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiplugins) to `false` in managed settings, or turn off Skills for your organization on claude.ai.
+An empty allowlist, `[]`, locks every marketplace source out, including the official marketplace. This lockdown doesn’t cover the plugins [synced from claude.ai](plugins-loading.md#synced-plugins), which Claude Code downloads from each user’s account rather than from a marketplace. To stop those as well, turn off the **Plugins and skills** setting on claude.ai for your organization. To stop them in terminal sessions and keep that setting on, set [`syncClaudeAiPlugins`](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiplugins) to `false` in managed settings.
 
 ### [](#blocklist-with-blockedmarketplaces)Blocklist with `blockedMarketplaces`
 
@@ -24852,7 +24850,7 @@ Continuous self-referential AI loops for interactive iterative development, impl
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/2129cb698e2d84db817eeb381d24d0c770a4d7fd/plugins/ralph-loop)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/ralph-loop)
 - 
 
   Installs 196,527
@@ -24905,7 +24903,7 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 ## Plugin manifest reference - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/plugins-reference
+Source: https://code.claude.com/docs/en/plugins/manifest-reference
 Path: 08-Plugins-Skills/plugins-reference.md
 
 ## On this page
@@ -25342,7 +25340,7 @@ If a plugin has a default folder such as `commands/` and also sets the manifest 
 | `default` | No | Value used when the user provides nothing: a string, number, boolean, or array of strings |
 | `options` | No | For `string`, the values the field accepts, shown as a picker in `/config`. See [Limit a field to fixed options](#limit-a-field-to-fixed-options). Requires Claude Code v2.1.271 or later |
 | `multiple` | No | For `string`, allows an array of strings |
-| `sensitive` | No | If `true`, masks input and stores the value in secure storage instead of `settings.json` |
+| `sensitive` | No | If `true`, masks input and stores the value in [Claude Code’s credential store](../02-Claude-Code-CLI/settings-reference.md#pluginconfigs) instead of `settings.json` |
 | `min` / `max` | No | Bounds for `number` |
 
 Each option of each enabled plugin also appears as a row in the `/config` panel, except `sensitive` options and `multiple` lists. The `/config` rows require Claude Code v2.1.269 or later. This `userConfig` declares an endpoint and a masked token:
@@ -25387,7 +25385,7 @@ If you declare `options` on any field, users on Claude Code versions before v2.1
 
 ### [](#where-values-are-stored)Where values are stored
 
-Non-sensitive values are saved under [`pluginConfigs`](../02-Claude-Code-CLI/settings-reference.md#pluginconfigs) in the user’s `settings.json`. Sensitive values go to the platform’s secure credential store instead. The [settings page](../02-Claude-Code-CLI/settings-reference.md#pluginconfigs) lists which settings files `pluginConfigs` is read from.
+Non-sensitive values are saved under [`pluginConfigs`](../02-Claude-Code-CLI/settings-reference.md#pluginconfigs) in the user’s `settings.json`. Sensitive values go to [Claude Code’s credential store](../02-Claude-Code-CLI/settings-reference.md#pluginconfigs) instead.
 
 ### [](#reference-a-saved-value)Reference a saved value
 
@@ -25988,7 +25986,7 @@ With [managed settings](plugins-org.md), an administrator can enforce these plug
 - Force-enable plugins
 - Turn off the `--plugin-dir` and `--plugin-url` flags and the `CLAUDE_CODE_PLUGIN_DIRS` variable
 - Limit hooks to those from managed settings and force-enabled plugins
-- Stop plugins from members’ claude.ai accounts from loading in Claude Code, with [`syncClaudeAiPlugins`](plugins-org.md#control-matrix)
+- Stop plugins from members’ claude.ai accounts from loading in terminal sessions, with [`syncClaudeAiPlugins`](plugins-org.md#control-matrix)
 
 The [control matrix](plugins-org.md#control-matrix) says what each key does and doesn’t cover.
 
@@ -26282,7 +26280,7 @@ You ran `/plugin install <plugin>@claude-plugins-official` in a session, and Cla
 - When `CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL` is set
 - After a failed attempt that’s waiting to retry
 
-The `claude plugin` shell commands never register it for you. Add it, then retry the install:
+Add it, then retry the install:
 
 ```python
 /plugin marketplace add anthropics/claude-plugins-official
@@ -28764,6 +28762,7 @@ Back to top
   - [Use skills in Cowork and cloud sessions](#skills-in-cowork-and-cloud-sessions)
   - [Skills synced from claude.ai](#how-synced-skills-behave)
   - [Where synced skills load](#where-synced-skills-load)
+  - [Turn off skill sync](#turn-off-skill-sync)
   - [When a synced skill name matches another command](#when-a-synced-skill-name-matches-another-command)
   - [Names reserved for synced skills](#names-reserved-for-synced-skills)
   - [How Claude Code handles the frontmatter of a synced skill](#how-claude-code-handles-the-frontmatter-of-a-synced-skill)
@@ -29030,7 +29029,7 @@ In a Cowork or cloud session, Claude Code loads the skills enabled for your clau
 - **While you or Claude work in the session**: a check runs about every 10 minutes.
 - **While the session is idle**: a check runs about every 40 minutes. When you type in the session again, Claude Code checks within a few minutes if the last check was more than 10 minutes ago.
 
-The sync never delays startup, because Claude waits for a skill’s download only when it invokes that skill. A short [non-interactive](../02-Claude-Code-CLI/headless.md) run can therefore finish before a newly added skill downloads, in which case a later session downloads it. To make a non-interactive run download your skills and wait for the list before it answers the prompt, set [`CLAUDE_CODE_SYNC_SKILLS`](../02-Claude-Code-CLI/env-vars.md#variables) to `1`. Before v2.1.273, terminal sessions downloaded them only in a `-p` run with this variable set. To sync skills without [`CLAUDE_CODE_SYNC_SKILLS`](../02-Claude-Code-CLI/env-vars.md#variables), a terminal session needs both of these:
+A short [non-interactive](../02-Claude-Code-CLI/headless.md) run can finish before a newly added skill downloads, in which case a later session downloads it. To make a non-interactive run download your skills and wait for the list before it answers the prompt, set [`CLAUDE_CODE_SYNC_SKILLS`](../02-Claude-Code-CLI/env-vars.md#variables) to `1`. To sync skills without [`CLAUDE_CODE_SYNC_SKILLS`](../02-Claude-Code-CLI/env-vars.md#variables), a terminal session needs both of these:
 
 - A `/login` sign-in with your claude.ai account
 - [Feature-flag fetching](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching). If you set only `DISABLE_TELEMETRY` or `DO_NOT_TRACK`, which turn fetching off, you can still sync on v2.1.341 or later. You can’t sync if you also point `ANTHROPIC_BASE_URL` at a host other than Anthropic’s
@@ -29042,9 +29041,11 @@ Without `CLAUDE_CODE_SYNC_SKILLS`, a terminal session doesn’t sync skills when
 - A session in [bare mode](../02-Claude-Code-CLI/headless.md#start-faster-with-bare-mode) or one you start with `--safe-mode`
 - A session where managed settings [lock skills to plugin sources](../02-Claude-Code-CLI/settings-reference.md#strictpluginonlycustomization-skills), or one you start with a [`--setting-sources`](../02-Claude-Code-CLI/cli-reference.md#cli-flags) list that omits `user`
 
-If you sign in with `/login` during a session, restart Claude Code to start syncing. Skills that an earlier session synced stay on disk. Claude Code loads them in later sessions signed in to the same account, even when it can’t reach claude.ai. Claude Code downloads synced skills and never uploads them. If you or Claude edit a file under `~/.claude/skills/synced/`, the change isn’t saved to your claude.ai account, and a later sync can overwrite or remove it. To change a synced skill, update it on claude.ai; the next sync downloads the new version. To see which skills synced, run `/skills`. The menu lists them under `claude.ai sync`. Some of Anthropic’s skills, such as `pdf` and `xlsx`, always sync. For the rest, turn a skill on or off in your skills settings on claude.ai to change whether it syncs. To stop syncing on a machine, set [`syncClaudeAiSkills`](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiskills) to `false` in your user settings. Claude Code stops downloading, and the next time it starts it moves the skills it already synced to `~/.claude/skills/.trash/` and no longer loads them. Your organization can turn syncing off for everyone by turning off Skills on claude.ai. To stop syncing while leaving Skills on, it can set the same key in [managed settings](../13-Enterprise-Admin/managed-settings.md).
+If you sign in with `/login` during a session, restart Claude Code to start syncing. Claude Code downloads synced skills and never uploads them. If you or Claude edit a file under `~/.claude/skills/synced/`, the change isn’t saved to your claude.ai account, and a later sync can overwrite or remove it. To change a synced skill, update it on claude.ai; the next sync downloads the new version. To see which skills synced, run `/skills`. The menu lists them under `claude.ai sync`. Some of Anthropic’s skills, such as `pdf` and `xlsx`, always sync. For the rest, turn a skill on or off in your skills settings on claude.ai to change whether it syncs.
 
-If your organization turns Skills off on claude.ai, Claude Code removes the downloaded skills and they stop loading. The removed skills move to `~/.claude/skills/.trash/`, where you can recover the files until Claude Code [deletes them](../02-Claude-Code-CLI/claude-directory.md#cleaned-up-automatically). Once your organization turns Skills back on, Claude Code downloads the skills you enabled at the next sync.
+#### [](#turn-off-skill-sync)Turn off skill sync
+
+To stop downloading your claude.ai skills in a machine’s terminal sessions, set [`syncClaudeAiSkills`](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiskills) to `false` in your user settings. An organization can set the same key in [managed settings](../13-Enterprise-Admin/managed-settings.md). To stop syncing for everyone, an organization can turn off the **Plugins and skills** setting on claude.ai. The downloaded skills then stop loading and move to `~/.claude/skills/.trash/`, where you can recover the files until Claude Code [deletes them](../02-Claude-Code-CLI/claude-directory.md#cleaned-up-automatically).
 
 #### [](#when-a-synced-skill-name-matches-another-command)When a synced skill name matches another command
 
@@ -29059,11 +29060,7 @@ Claude Code labels synced skills so you can tell where they came from. The `/ski
 
 #### [](#names-reserved-for-synced-skills)Names reserved for synced skills
 
-Claude Code reserves the name `anthropic-skills`, and every name inside that namespace such as `anthropic-skills:pdf`, for skills synced from claude.ai. The name is reserved in every session.
-
-- **A skill folder, a frontmatter `name`, a file or subfolder in `.claude/commands/`, or a [saved workflow](../02-Claude-Code-CLI/workflows.md#save-the-workflow-for-reuse)**: it doesn’t load. A [startup notice](../02-Claude-Code-CLI/errors.md#a-skill-command-or-workflow-wasnt-loaded-because-its-name-is-reserved) names the first item to rename or edit.
-- **A plugin named `anthropic-skills`**: it loads. When one of its skills and a synced skill are both named `<name>`, `/anthropic-skills:<name>` runs the synced skill.
-- **An MCP server named `anthropic-skills`**: it connects and its tools work, but [its prompts don’t appear as commands](../06-MCP-Tools/General/mcp.md#use-mcp-prompts-as-commands). Rename the server in your MCP configuration to list them.
+Claude Code reserves the name `anthropic-skills`, and names that start with `anthropic-skills:`, for skills synced from your claude.ai account. A skill, custom command, or [saved workflow](../02-Claude-Code-CLI/workflows.md#save-the-workflow-for-reuse) that uses one of these names outside a plugin doesn’t load. A [startup notice](../02-Claude-Code-CLI/errors.md#a-skill-command-or-workflow-wasnt-loaded-because-its-name-is-reserved) names the first item to rename or edit.
 
 #### [](#how-claude-code-handles-the-frontmatter-of-a-synced-skill)How Claude Code handles the frontmatter of a synced skill
 

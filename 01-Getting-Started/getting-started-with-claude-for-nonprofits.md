@@ -2,7 +2,7 @@
 title: "Getting started with Claude for nonprofits · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12893767-getting-started-with-claude-for-nonprofits"
 category: "01-Getting-Started"
-fetched_at: "2026-12-11T06:24:40Z"
+fetched_at: "2026-12-12T06:21:50Z"
 tags: ["connectors", "getting-started"]
 ---
 

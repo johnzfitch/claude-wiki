@@ -2,7 +2,7 @@
 title: "Use Salesforce in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16952186-use-salesforce-in-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-11T06:25:09Z"
+fetched_at: "2026-12-12T06:21:48Z"
 tags: ["claude-ai"]
 ---
 

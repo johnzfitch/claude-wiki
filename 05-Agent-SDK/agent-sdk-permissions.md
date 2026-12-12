@@ -2,8 +2,8 @@
 title: "Configure permissions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/permissions"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-11T06:23:25Z"
-last_modified: "Fri, 11 Dec 2026 05:01:59 GMT"
+fetched_at: "2026-12-12T06:20:33Z"
+last_modified: "Sat, 12 Dec 2026 04:36:15 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -137,7 +137,7 @@ You can also configure allow, deny, and ask rules declaratively in `.claude/sett
 
 Scoped rules for `Read` and `Edit` take a path pattern. `Edit(path)` rules govern all built-in tools that write files, including `Write` and `NotebookEdit`, so write a path rule for any of them as `Edit(path)`. If you write a path rule as `Write(path)` or `NotebookEdit(path)`, it [matches no call](../02-Claude-Code-CLI/permissions.md#path-rules-that-never-match) and has no effect. In `allowed_tools` and `disallowed_tools`, start a path pattern with `//` for an absolute path, or with a single `/` for a path inside the session’s working directory:
 
-- **`//path`**: with a deny rule of `Edit(//secrets/**)`, Claude Code blocks Claude’s file tools from writing under `/secrets` on disk. A script that Claude runs and that opens files itself can still write under `/secrets`. To limit where shell commands and scripts can write, see [Configure the sandboxed Bash tool](../02-Claude-Code-CLI/sandboxing.md).
+- **`//path`**: with a deny rule of `Edit(//secrets/**)`, Claude Code blocks Claude’s file tools from writing under `/secrets` on disk. A script that Claude runs and that opens files itself can still write under `/secrets`. To keep sandboxed commands from writing there, turn on [Bash sandboxing](../02-Claude-Code-CLI/sandboxing.md) and add the path to the [`denyWrite` setting](../02-Claude-Code-CLI/settings-reference.md#sandbox-filesystem-denywrite).
 - **`/path`**: `Edit(/secrets/**)` matches the `secrets` directory inside the working directory.
 
 For other ways to start a path pattern, see [Read and Edit rules](../02-Claude-Code-CLI/permissions.md#read-and-edit).

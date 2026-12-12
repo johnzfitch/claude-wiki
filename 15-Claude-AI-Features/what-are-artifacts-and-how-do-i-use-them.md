@@ -1,12 +1,14 @@
 ---
 title: "What are artifacts and how do I use them? | Claude Help Center"
-source_url: "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+source_url: "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-11T06:24:27Z"
+fetched_at: "2026-12-12T06:22:05Z"
 tags: ["claude-ai", "claude-code"]
 ---
 
 # What are artifacts and how do I use them?
+
+Updated today
 
 
 An **[artifact](https://claude.com/features/artifacts)** is anything Claude makes for you that you'd put in front of someone: a design, a deck, a document, a dashboard, or a small interactive tool. It opens beside your conversation, and you can edit it, come back to it, and share it with others. Ask for one in any conversation with Claude, including in Claude Code, or start from a template in the “Artifacts” tab.
@@ -51,7 +53,7 @@ Claude can make an artifact out of almost anything, including documents, code sn
 
 Templates are starting points for work you'll share with others. Ask for one in any chat, select "Output" in the message box and choose a template, or pick one in the **Artifacts** tab. If you have the new look, click the arrow next to **New chat** (or “Create,” if you see it), or click "New" in Library. Learn more about the **[new look in Claude](get-started-with-the-new-look-in-claude.md).**
 
-- **Docs:** Living documents you write with Claude and your team in real time. Learn more in **[Get started with Claude Docs](https://support.claude.com/en/articles/16923645)**.
+- **Docs:** Living documents you write with Claude and your team in real time. Learn more in **[Get started with Claude Docs](get-started-with-claude-docs-claude-help-center.md)**.
 
 - **Slides:** Presentations built from your notes, reports, or the work already in your chat. Edit any slide directly, present without leaving Claude, and export to PowerPoint or PDF. To edit and present with a keyboard or screen reader, see **[Use Claude Slides with a keyboard](#h_11975db891)** below.
 
@@ -67,7 +69,7 @@ Templates are starting points for work you'll share with others. Ask for one in 
 
 Whichever template you start from, the artifact works the same way: edit it by talking to Claude or directly in the artifact, and it updates live as you work. When it's ready, share it or export it.
 
-Designs and decks can use a design system, so new work picks up your colors, fonts, and components. Learn more about **[setting up your design system](https://support.claude.com/en/articles/14604397)**.
+Designs and decks can use a design system, so new work picks up your colors, fonts, and components. Learn more about **[setting up your design system](../21-Account-Support/set-up-your-design-system-in-claude-design-claude-help-center.md)**.
 
 ## Find your artifacts
 
@@ -95,7 +97,7 @@ An artifact opens in its own window beside your conversation. Artifacts made fro
 
 - In a doc or Markdown document, highlight the text you want changed, click "Edit with Claude," and type your request. Claude makes the edit where you marked it, so you don't have to describe which section you mean.
 
-- Edit an earlier message to create a different version of the chat, with its own artifacts, so you can explore another direction without losing previous work.
+- To try another direction and keep your work, send a new message and ask for a new artifact. Editing an earlier message can replace it and everything after it, and you may not be able to get the later messages back.
 
 **Note:** When Claude drafts content across multiple Markdown files, such as a skill or plugin, you can leave edit requests in several files before submitting. Each request is added to your next message, and the file list shows how many are waiting in each file. Send the message and Claude applies the whole batch in one pass.
 
@@ -153,7 +155,7 @@ If an artifact generates an error, look for the "Try fixing with Claude" button 
 
 ## Use Claude Slides with a keyboard
 
-To get into and out of the artifact panel, and to comment from the panel's header, see **[Use artifacts with a keyboard or screen reader](use-artifacts-with-a-keyboard-or-screen-reader-claude-help-center.md)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how the tables show keys.
+To get into and out of the artifact panel, and to comment from the panel's header, see **[Use artifacts with a keyboard or screen reader](https://support.claude.com/en/articles/17457950)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how the tables show keys.
 
 The editor is divided into areas: the toolbar at the top, the slide you're editing, a formatting toolbar that floats over whatever is selected, the list of slide thumbnails, and the properties panel.
 
@@ -203,7 +205,7 @@ While you're presenting, press the Right arrow key or Space for the next slide, 
 
 ### Comment on a slide
 
-To comment on a slide or on something on it, see "Comment on a deck or a design" in **[Use artifacts with a keyboard or screen reader](use-artifacts-with-a-keyboard-or-screen-reader-claude-help-center.md)**.
+To comment on a slide or on something on it, see "Comment on a deck or a design" in **[Use artifacts with a keyboard or screen reader](https://support.claude.com/en/articles/17457950)**.
 
 ### Get an overview of a deck
 
@@ -239,7 +241,7 @@ Describe what you want, Claude writes the code, and the app runs on Anthropic's 
 
 No API keys are required, and there's no cost to you. Whether your artifact helps 10 people or 10,000, sharing is free, and usage counts against each person's own plan limits rather than yours. On Team and Enterprise plans, people in your organization can use what you share without adding cost for you.
 
-New artifacts ask you for permission the first time they want to use Claude.
+Some artifacts ask you for permission the first time they want to use Claude. On Team and Enterprise plans, an owner can turn off Claude in artifacts for your whole organization with the **AI-powered artifacts** setting in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**.
 
 ------------------------------------------------------------------------
 
@@ -247,11 +249,11 @@ New artifacts ask you for permission the first time they want to use Claude.
 
 Available on Pro, Max, Ultra, Team, and Enterprise plans, on Claude on web and desktop.
 
-Artifacts can connect to the apps you've connected to Claude, so they can read from and write to tools like Asana, Google Calendar, and Slack. They can also connect to any **[custom connectors](https://support.claude.com/en/articles/11175166)** you've set up.
+Artifacts can connect to the apps you've connected to Claude, so they can read from and write to tools like Asana, Google Calendar, and Slack. They can also connect to any **[custom connectors](../14-Connectors/get-started-with-custom-connectors-using-remote-mcp-claude-help-center.md)** you've set up.
 
 The first time an artifact needs a connected app, Claude shows which apps and tools it will use and asks you to approve them. You can turn individual tools off, and your choice carries over to later uses of that artifact. If your organization requires approval for a tool, you're asked each time an artifact uses it, unless "Always allow" is offered and you choose it.
 
-**Important:** Everyone connects their own apps, even when using a shared or published artifact. The exception is live sharing, which shows results from the connection of the editor who shared it. On Team and Enterprise plans, an owner can turn this off for your whole organization. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
+**Important:** Everyone connects their own apps, even when using a shared or published artifact. The exception is live sharing, which shows results from the connection of the editor who shared it. On Team and Enterprise plans, an owner can turn this off for your whole organization. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
 ------------------------------------------------------------------------
 
@@ -261,21 +263,21 @@ Available on Pro, Max, Ultra, Team, and Enterprise plans, on Claude on the web a
 
 Artifacts can store data between sessions, so you can build things like journals, trackers, and collaborative tools. Storage is either personal or shared:
 
-- **Personal storage:** Everyone keeps their own private data. In a journal artifact, your entries stay visible only to you.
+- **Personal storage:** Everyone's entries are kept separate. In a journal artifact, other people don't see yours, but the owner or an Editor could change the artifact to read what you've saved.
 
 - **Shared storage:** Everyone sees and works with the same data. In a game leaderboard, everyone sees the same scores.
 
-The first time you use an artifact with shared storage, Claude shows a confirmation explaining that your data will be visible to others using it.
+Legacy artifacts ask you before they change shared data.
 
 **Note:** In legacy artifacts, storage works only after you publish. While you're building and testing, storage operations won't succeed until you publish. New artifacts don't need to be published to store data.
 
 **Storage limits:** By default, an artifact can store up to 100 MB of data and 25,000 documents (saved records), whichever it reaches first.
 
-**Uploaded files:** An artifact can include a control for uploading files, such as images, PDFs, or spreadsheets saved as CSV. The artifact’s owner and people in your organization who can edit it can upload. Each file can be up to 20 MB (2 MB for SVG images), and an artifact can hold up to 5000 files and 1 GB in total.
+**Uploaded files:** An artifact can include a control for uploading files, such as images, PDFs, or spreadsheets saved as CSV. The artifact's owner and people in your organization who can edit it can upload. On Team and Enterprise plans, Contributors in your organization can also upload if the owner or an Editor asks Claude to allow it and publishes the change. This isn't available in organizations with HIPAA-ready configurations. Contributors can list and delete only their own uploads, while Editors in your organization can delete any file. Anyone in your organization who can open the artifact can open files that Contributors upload. People outside your organization can't. Each file can be up to 20 MB (2 MB for SVG images), and an artifact can hold up to 5000 files and 1 GB in total, shared by everyone who uploads.
 
 **Legacy artifacts:** Storage has a 20 MB limit per artifact and accepts text only, no images, files, or binary data. Unpublishing a legacy artifact permanently deletes all its stored data.
 
-**Warning:** Whoever builds an artifact decides which data uses personal storage and which uses shared. Before entering anything sensitive, check whether the artifact uses shared storage.
+**Warning:** Whoever builds an artifact decides which data uses personal storage and which uses shared. Before entering anything sensitive, check whether the artifact uses shared storage and who can edit it.
 
 ------------------------------------------------------------------------
 
@@ -293,7 +295,7 @@ To learn how to create, update, and share artifacts in Claude Code, see the **[a
 
 ## Live artifacts from Claude Cowork
 
-Artifacts made in Claude Cowork before August 19, 2026 are live artifacts. They keep working, but you can't edit them in place. Learn more in **[Use live artifacts in Claude Cowork](use-live-artifacts-in-claude-cowork-claude-help-center.md)**.
+Artifacts made in Claude Cowork before August 19, 2026 are live artifacts. They keep working, but you can't edit them in place. Learn more in **[Use live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
 
 ------------------------------------------------------------------------
 

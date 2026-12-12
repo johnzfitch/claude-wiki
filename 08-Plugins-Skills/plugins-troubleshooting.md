@@ -2,8 +2,8 @@
 title: "Troubleshoot plugins - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/troubleshooting"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-11T06:23:49Z"
-last_modified: "Fri, 11 Dec 2026 05:08:00 GMT"
+fetched_at: "2026-12-12T06:21:02Z"
+last_modified: "Sat, 12 Dec 2026 04:36:14 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -198,7 +198,7 @@ You ran `/plugin install <plugin>@claude-plugins-official` in a session, and Cla
 - When `CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL` is set
 - After a failed attempt that’s waiting to retry
 
-The `claude plugin` shell commands never register it for you. Add it, then retry the install:
+Add it, then retry the install:
 
 ```python
 /plugin marketplace add anthropics/claude-plugins-official

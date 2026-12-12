@@ -2,7 +2,7 @@
 title: "Claude Enterprise consumption guide | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14782391-claude-enterprise-consumption-guide"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-11T06:24:51Z"
+fetched_at: "2026-12-12T06:22:00Z"
 tags: ["enterprise"]
 ---
 
@@ -229,9 +229,9 @@ The calculation currently happens outside the product, but the CSV export makes 
 
 If you need a one-off detailed breakdown, you can export a per-user, per-model spend report as a CSV from the Analytics page: in the spend section ("How much is Claude costing?") on the Overview tab, click "Export spend report" and choose MTD, last month, last 90 days, or a custom range up to 90 days back.
 
-### Spend by project (beta)
+### Spend by tag (beta)
 
-Eligible organizations can add project tags, such as a WBS code or client-matter number, to see spend by tag in **Organization settings \> Usage \> Spend by project**. Project tags only work inside projects, and not every Claude product is covered. Tag names and values are visible to all users in your organization, and amounts may not match your invoice. Learn more about **[tracking spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**.
+Eligible organizations can add tags, such as a WBS code or client-matter number, to see spend by tag in **Organization settings \> Spend \> Usage \> Spend by tag**. Tags work on projects and, if an owner allows it, on chats and sessions outside them. Not every Claude product is covered. Tag names and values are visible to all users in your organization, and amounts may not match your invoice. Learn more about **[tracking spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**.
 
 ### Analytics chat
 
@@ -243,7 +243,7 @@ Use this when you have a specific question and don't want to navigate the dashbo
 
 For programmatic access, use the Claude Enterprise Analytics API. Pull a ranked list of users by tokens used or dollars spent, or look at usage and cost trends over time broken down by product, model, RBAC group, context window, region, or service tier (standard vs. fast). Grouping the cost report by RBAC group gives per-department spend for chargeback without exporting per-user rows. Each request is capped at 31 days wide, starting within the last 365 days, and no earlier than January 1, 2026.
 
-Your Primary Owner can create a key with the read:analytics scope under **Organization settings \> API**. Cost and usage data typically lands within about four hours (occasionally up to 24) and can be revised until seven days after the end of the month it belongs to. For final totals, wait until that window closes before you query a month. Engagement endpoints such as users, skills, plugins, and connectors update daily with roughly a one-day lag. **[Learn more](../04-API-Reference/Other/manage-claude-analytics-api.md)** and review the **[API reference guide](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md)**.
+Your Primary Owner can create a key with the read:analytics scope under **Organization settings \> API**. Cost and usage data typically lands within about four hours (occasionally up to 24) and past months can still be revised. Engagement endpoints such as users, skills, plugins, and connectors update daily with roughly a one-day lag. **[Learn more](../04-API-Reference/Other/manage-claude-analytics-api.md)** and review the **[API reference guide](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md)**.
 
 ### Per-user skills, plugin, and connector usage
 

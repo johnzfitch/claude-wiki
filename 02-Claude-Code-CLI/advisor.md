@@ -2,8 +2,8 @@
 title: "Escalate hard decisions with the advisor tool - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/advisor"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-02T06:25:02Z"
-last_modified: "Wed, 02 Dec 2026 05:07:14 GMT"
+fetched_at: "2026-12-12T06:20:53Z"
+last_modified: "Sat, 12 Dec 2026 04:36:38 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -132,9 +132,9 @@ Claude generally follows the advisor’s guidance, but adapts when its own evide
 
 ## [](#cost)Cost
 
-When Claude calls the advisor, the advisor model reads the conversation, so each call consumes tokens at the advisor model’s rates in addition to your main model’s usage. How those advisor tokens are billed depends on how you pay:
+When Claude calls the advisor, the advisor model reads the conversation, so each call consumes tokens at the advisor model’s rates in addition to your main model’s usage. How those advisor tokens are billed depends on your account type:
 
-- **API billing**: you pay the advisor model’s input and output rates for advisor tokens
+- **API billing**: advisor tokens are billed at the advisor model’s input and output rates
 - **Subscription plans**: advisor usage counts toward your plan’s usage limits, except that a Fable advisor bills to [usage credits](model-config.md#fable-and-usage-credits) on plans where Fable usage does
 
 For how a Fable advisor works with usage credits, see [Fable advisor and usage credits](#fable-advisor-and-usage-credits). Claude calls the advisor at decision points rather than on every turn, so pairing a faster main model with a stronger advisor typically costs less than running the stronger model throughout. Advisor usage counts toward the session totals shown by [`/usage`](../17-Billing-Plans/costs.md#track-your-costs). For how advisor tokens are reported in API responses, see [Usage and billing](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-advisor-tool.md#usage-and-billing) in the Claude API documentation.

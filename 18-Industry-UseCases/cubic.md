@@ -2,7 +2,7 @@
 title: "Cubic Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cubic"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-11T06:24:56Z"
+fetched_at: "2026-12-12T06:21:59Z"
 tags: ["api", "case-studies"]
 ---
 

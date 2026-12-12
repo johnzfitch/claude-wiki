@@ -2,8 +2,8 @@
 title: "Extend Claude with skills - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/skills"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-11T06:23:12Z"
-last_modified: "Fri, 11 Dec 2026 05:00:55 GMT"
+fetched_at: "2026-12-12T06:21:20Z"
+last_modified: "Sat, 12 Dec 2026 04:36:11 GMT"
 tags: ["claude-code", "plugins", "skills"]
 ---
 
@@ -26,6 +26,7 @@ Back to top
   - [Use skills in Cowork and cloud sessions](#skills-in-cowork-and-cloud-sessions)
   - [Skills synced from claude.ai](#how-synced-skills-behave)
   - [Where synced skills load](#where-synced-skills-load)
+  - [Turn off skill sync](#turn-off-skill-sync)
   - [When a synced skill name matches another command](#when-a-synced-skill-name-matches-another-command)
   - [Names reserved for synced skills](#names-reserved-for-synced-skills)
   - [How Claude Code handles the frontmatter of a synced skill](#how-claude-code-handles-the-frontmatter-of-a-synced-skill)
@@ -292,7 +293,7 @@ In a Cowork or cloud session, Claude Code loads the skills enabled for your clau
 - **While you or Claude work in the session**: a check runs about every 10 minutes.
 - **While the session is idle**: a check runs about every 40 minutes. When you type in the session again, Claude Code checks within a few minutes if the last check was more than 10 minutes ago.
 
-The sync never delays startup, because Claude waits for a skill’s download only when it invokes that skill. A short [non-interactive](../02-Claude-Code-CLI/headless.md) run can therefore finish before a newly added skill downloads, in which case a later session downloads it. To make a non-interactive run download your skills and wait for the list before it answers the prompt, set [`CLAUDE_CODE_SYNC_SKILLS`](../02-Claude-Code-CLI/env-vars.md#variables) to `1`. Before v2.1.273, terminal sessions downloaded them only in a `-p` run with this variable set. To sync skills without [`CLAUDE_CODE_SYNC_SKILLS`](../02-Claude-Code-CLI/env-vars.md#variables), a terminal session needs both of these:
+A short [non-interactive](../02-Claude-Code-CLI/headless.md) run can finish before a newly added skill downloads, in which case a later session downloads it. To make a non-interactive run download your skills and wait for the list before it answers the prompt, set [`CLAUDE_CODE_SYNC_SKILLS`](../02-Claude-Code-CLI/env-vars.md#variables) to `1`. To sync skills without [`CLAUDE_CODE_SYNC_SKILLS`](../02-Claude-Code-CLI/env-vars.md#variables), a terminal session needs both of these:
 
 - A `/login` sign-in with your claude.ai account
 - [Feature-flag fetching](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching). If you set only `DISABLE_TELEMETRY` or `DO_NOT_TRACK`, which turn fetching off, you can still sync on v2.1.341 or later. You can’t sync if you also point `ANTHROPIC_BASE_URL` at a host other than Anthropic’s
@@ -304,9 +305,11 @@ Without `CLAUDE_CODE_SYNC_SKILLS`, a terminal session doesn’t sync skills when
 - A session in [bare mode](../02-Claude-Code-CLI/headless.md#start-faster-with-bare-mode) or one you start with `--safe-mode`
 - A session where managed settings [lock skills to plugin sources](../02-Claude-Code-CLI/settings-reference.md#strictpluginonlycustomization-skills), or one you start with a [`--setting-sources`](../02-Claude-Code-CLI/cli-reference.md#cli-flags) list that omits `user`
 
-If you sign in with `/login` during a session, restart Claude Code to start syncing. Skills that an earlier session synced stay on disk. Claude Code loads them in later sessions signed in to the same account, even when it can’t reach claude.ai. Claude Code downloads synced skills and never uploads them. If you or Claude edit a file under `~/.claude/skills/synced/`, the change isn’t saved to your claude.ai account, and a later sync can overwrite or remove it. To change a synced skill, update it on claude.ai; the next sync downloads the new version. To see which skills synced, run `/skills`. The menu lists them under `claude.ai sync`. Some of Anthropic’s skills, such as `pdf` and `xlsx`, always sync. For the rest, turn a skill on or off in your skills settings on claude.ai to change whether it syncs. To stop syncing on a machine, set [`syncClaudeAiSkills`](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiskills) to `false` in your user settings. Claude Code stops downloading, and the next time it starts it moves the skills it already synced to `~/.claude/skills/.trash/` and no longer loads them. Your organization can turn syncing off for everyone by turning off Skills on claude.ai. To stop syncing while leaving Skills on, it can set the same key in [managed settings](../13-Enterprise-Admin/managed-settings.md).
+If you sign in with `/login` during a session, restart Claude Code to start syncing. Claude Code downloads synced skills and never uploads them. If you or Claude edit a file under `~/.claude/skills/synced/`, the change isn’t saved to your claude.ai account, and a later sync can overwrite or remove it. To change a synced skill, update it on claude.ai; the next sync downloads the new version. To see which skills synced, run `/skills`. The menu lists them under `claude.ai sync`. Some of Anthropic’s skills, such as `pdf` and `xlsx`, always sync. For the rest, turn a skill on or off in your skills settings on claude.ai to change whether it syncs.
 
-If your organization turns Skills off on claude.ai, Claude Code removes the downloaded skills and they stop loading. The removed skills move to `~/.claude/skills/.trash/`, where you can recover the files until Claude Code [deletes them](../02-Claude-Code-CLI/claude-directory.md#cleaned-up-automatically). Once your organization turns Skills back on, Claude Code downloads the skills you enabled at the next sync.
+#### [](#turn-off-skill-sync)Turn off skill sync
+
+To stop downloading your claude.ai skills in a machine’s terminal sessions, set [`syncClaudeAiSkills`](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiskills) to `false` in your user settings. An organization can set the same key in [managed settings](../13-Enterprise-Admin/managed-settings.md). To stop syncing for everyone, an organization can turn off the **Plugins and skills** setting on claude.ai. The downloaded skills then stop loading and move to `~/.claude/skills/.trash/`, where you can recover the files until Claude Code [deletes them](../02-Claude-Code-CLI/claude-directory.md#cleaned-up-automatically).
 
 #### [](#when-a-synced-skill-name-matches-another-command)When a synced skill name matches another command
 
@@ -321,11 +324,7 @@ Claude Code labels synced skills so you can tell where they came from. The `/ski
 
 #### [](#names-reserved-for-synced-skills)Names reserved for synced skills
 
-Claude Code reserves the name `anthropic-skills`, and every name inside that namespace such as `anthropic-skills:pdf`, for skills synced from claude.ai. The name is reserved in every session.
-
-- **A skill folder, a frontmatter `name`, a file or subfolder in `.claude/commands/`, or a [saved workflow](../02-Claude-Code-CLI/workflows.md#save-the-workflow-for-reuse)**: it doesn’t load. A [startup notice](../02-Claude-Code-CLI/errors.md#a-skill-command-or-workflow-wasnt-loaded-because-its-name-is-reserved) names the first item to rename or edit.
-- **A plugin named `anthropic-skills`**: it loads. When one of its skills and a synced skill are both named `<name>`, `/anthropic-skills:<name>` runs the synced skill.
-- **An MCP server named `anthropic-skills`**: it connects and its tools work, but [its prompts don’t appear as commands](../06-MCP-Tools/General/mcp.md#use-mcp-prompts-as-commands). Rename the server in your MCP configuration to list them.
+Claude Code reserves the name `anthropic-skills`, and names that start with `anthropic-skills:`, for skills synced from your claude.ai account. A skill, custom command, or [saved workflow](../02-Claude-Code-CLI/workflows.md#save-the-workflow-for-reuse) that uses one of these names outside a plugin doesn’t load. A [startup notice](../02-Claude-Code-CLI/errors.md#a-skill-command-or-workflow-wasnt-loaded-because-its-name-is-reserved) names the first item to rename or edit.
 
 #### [](#how-claude-code-handles-the-frontmatter-of-a-synced-skill)How Claude Code handles the frontmatter of a synced skill
 

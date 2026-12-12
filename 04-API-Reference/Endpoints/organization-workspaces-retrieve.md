@@ -2,7 +2,7 @@
 title: "Get Workspace - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces/retrieve"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-04T06:21:46Z"
+fetched_at: "2026-12-12T06:21:30Z"
 tags: ["api"]
 ---
 
@@ -27,8 +27,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/organizations/workspaces/{workspace_id}
-
-Get Workspace
 
 ##### Path parameters
 
@@ -101,7 +99,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

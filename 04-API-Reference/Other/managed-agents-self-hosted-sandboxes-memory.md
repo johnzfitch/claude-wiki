@@ -2,7 +2,7 @@
 title: "Memory stores in self-hosted sandboxes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-memory"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-04T06:21:26Z"
+fetched_at: "2026-12-12T06:21:17Z"
 tags: ["api"]
 ---
 
@@ -20,27 +20,18 @@ Attach memory stores to Claude Managed Agents sessions that run in self-hosted s
 
 Memory stores in self-hosted sandboxes
 
-Feature of  
-[Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
-
-[Status](#feature-availability)  
-Beta
-
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-
-[Beta header](#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
+- [Status](#feature-availability) Beta
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+- [Beta header](#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Sessions on a self-hosted environment attach [memory stores](managed-agents-memory.md) exactly as sessions on cloud environments do. List them in `resources` when you create the session, as shown in [Attach a memory store to a session](managed-agents-memory.md#attach-a-memory-store-to-a-session). A session accepts up to 8 memory stores.
 
