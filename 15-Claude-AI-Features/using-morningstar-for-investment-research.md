@@ -2,7 +2,7 @@
 title: "Using Morningstar for investment research · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12220057-using-morningstar-for-investment-research"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:21:46Z"
+fetched_at: "2026-12-13T06:21:58Z"
 tags: ["claude-ai", "search"]
 ---
 

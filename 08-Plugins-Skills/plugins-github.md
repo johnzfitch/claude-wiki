@@ -2,8 +2,7 @@
 title: "GitHub | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/github"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-12T06:21:02Z"
-last_modified: "Sat, 12 Dec 2026 06:18:55 GMT"
+fetched_at: "2026-12-13T06:21:43Z"
 tags: ["git", "github", "plugins"]
 ---
 

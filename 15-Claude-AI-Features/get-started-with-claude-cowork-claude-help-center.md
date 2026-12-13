@@ -2,13 +2,11 @@
 title: "Get started with Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13345190"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:20:58Z"
+fetched_at: "2026-12-13T06:21:39Z"
 tags: ["claude-ai", "plugins", "security"]
 ---
 
 # Get started with Claude Cowork
-
-Updated today
 
 
 This article explains how to use **[Claude Cowork](product-cowork.md)**, which brings Claude Code's agentic capabilities to knowledge work beyond coding.

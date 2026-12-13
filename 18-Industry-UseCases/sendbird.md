@@ -157,7 +157,7 @@ Customer story
 
 Customer story
 
-[Descript brings creative taste to agentic video editing with Claude ](customers-descript.md)
+[Descript brings creative taste to agentic video editing with Claude ](descript.md)
 
 Descript brings creative taste to agentic video editing with Claude
 
@@ -165,7 +165,7 @@ Descript brings creative taste to agentic video editing with Claude
 
 Customer story
 
-[Customer story](customers-descript.md)
+[Customer story](descript.md)
 
 Customer story
 
@@ -326,7 +326,7 @@ Products
 
 - Max plan
 
-  [Max plan](../17-Billing-Plans/pricing.md)
+  [Max plan](../17-Billing-Plans/pricing-max.md)
   Max plan
 
 - Team plan

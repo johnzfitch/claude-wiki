@@ -2,7 +2,7 @@
 title: "Why Claude switched models in your conversation with Fable models | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15363606-why-claude-switched-models-in-your-conversation-with-fable-models"
 category: "20-Models"
-fetched_at: "2026-12-12T06:21:54Z"
+fetched_at: "2026-12-13T06:21:56Z"
 tags: ["billing", "models"]
 ---
 

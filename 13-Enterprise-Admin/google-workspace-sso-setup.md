@@ -2,13 +2,11 @@
 title: "Google Workspace SSO setup | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917884-google-workspace-sso-setup"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-12T06:21:49Z"
+fetched_at: "2026-12-13T06:21:52Z"
 tags: ["enterprise"]
 ---
 
 # Google Workspace SSO setup
-
-Updated today
 
 
 This guide helps you configure Claude to use Google Workspace as your identity provider for SSO and automated user provisioning. It applies to Team plans, Enterprise plans, and Console organizations.

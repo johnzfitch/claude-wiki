@@ -2,7 +2,7 @@
 title: "Genspark.ai Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/genspark"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:22:56Z"
+fetched_at: "2026-12-13T06:22:48Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -84,6 +84,21 @@ Users invented use cases nobody at Genspark had planned for. A New York real est
 Where Zhu sees model capability heading in 2026 shapes what Genspark is building next: effectively infinite context built through scaffolding around the model, long-horizon agents that can run for hours or days on complex tasks instead of minutes, and orchestration models capable of driving fleets of sub-agents in parallel. Genspark has internal experiments running against each.
 
 Genspark spells out the bet on a billboard along US-101 in San Francisco: a three-day work week. The premise is that AI can handle the busywork, aligning slide bullets, building pivot tables, formatting documents, so people can spend their time on what they actually value. “We want to bring the Claude Code experience that software engineers have to all white-collar workers,” Zhu said. “The model is so intelligent right now. The distribution is super uneven. Some people experience the latest capability and their lives change totally. A lot of people haven’t experienced that yet. We want to accelerate that transition.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Customize your Console appearance settings | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13346458-customize-your-console-appearance-settings"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:20:58Z"
+fetched_at: "2026-12-13T06:21:40Z"
 tags: ["claude-ai"]
 ---
 

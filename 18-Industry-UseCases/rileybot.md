@@ -2,7 +2,7 @@
 title: "RileyBot Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/rileybot"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:23:08Z"
+fetched_at: "2026-12-13T06:23:01Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -86,6 +86,21 @@ RileyBot aims to transform how schools adopt AI by creating safe, transparent le
 The challenges facing schools extend beyond AI safety. Many schools struggle to find qualified teachers for subjects like physics and computer science, while others face budget constraints limiting individual support. Webster sees AI as part of the solution: “This isn’t about taking jobs—it’s about filling huge gaps in education.”
 
 RileyBot will continue developing tools to help schools stay ahead of AI adoption through their partnership with Anthropic, unlike previous technology waves that caught education off guard. Their goal is to expand access to safe, effective AI learning tools while helping schools navigate the complexity of AI integration. For RileyBot, success means ensuring every student can confidently and responsibly use AI to enhance their learning—skills that will serve them well throughout their academic and professional lives.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

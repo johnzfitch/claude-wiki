@@ -2,7 +2,7 @@
 title: "TECHNICAL REPORT"
 source_url: "https://www-cdn.anthropic.com/52e1f5d50c47ca3818f56704c27cf19e59b62e77.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-12T06:22:18Z"
+fetched_at: "2026-12-13T06:22:14Z"
 tags: ["news-research"]
 ---
 

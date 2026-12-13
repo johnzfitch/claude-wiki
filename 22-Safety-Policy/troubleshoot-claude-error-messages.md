@@ -2,7 +2,7 @@
 title: "Troubleshoot Claude error messages | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12466728-troubleshoot-claude-error-messages"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-12T06:20:51Z"
+fetched_at: "2026-12-13T06:21:34Z"
 tags: ["safety"]
 ---
 

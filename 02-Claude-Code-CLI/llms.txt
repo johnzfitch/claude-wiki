@@ -31699,7 +31699,7 @@ Self-hosted environments
 
 ## Automate work with scheduled tasks - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/routines
+Source: https://code.claude.com/docs/en/web-scheduled-tasks
 Path: 02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md
 
 ## On this page

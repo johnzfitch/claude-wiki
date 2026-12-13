@@ -2,7 +2,7 @@
 title: "This memo is a summary of research conducted at Anthropic. Denison, C., et al.…"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/bed8f247538cdfdd0caf8368f557adb73df0cb16.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-12T06:21:44Z"
+fetched_at: "2026-12-13T06:22:26Z"
 tags: ["news-research", "search"]
 ---
 

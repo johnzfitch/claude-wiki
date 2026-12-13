@@ -2,7 +2,7 @@
 title: "Law&Company Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/law-and-company"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:22:07Z"
+fetched_at: "2026-12-13T06:22:48Z"
 tags: ["api", "case-studies"]
 ---
 

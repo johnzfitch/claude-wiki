@@ -2,13 +2,11 @@
 title: "Cyber Verification Program | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet"
 category: "21-Account-Support"
-fetched_at: "2026-12-12T06:21:52Z"
+fetched_at: "2026-12-13T06:21:55Z"
 tags: ["account"]
 ---
 
 # Cyber Verification Program
-
-Updated today
 
 
 This article explains what the Cyber Verification Program (CVP) is, who can join, how to apply, and how to turn on access after you're approved.

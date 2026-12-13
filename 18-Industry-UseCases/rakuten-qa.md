@@ -2,8 +2,7 @@
 title: "Rakuten Claude Managed Agents case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/rakuten-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:22:55Z"
-last_modified: "Sat, 12 Dec 2026 06:16:01 GMT"
+fetched_at: "2026-12-13T06:22:43Z"
 tags: ["agents", "case-studies", "claude-code"]
 ---
 
@@ -92,6 +91,21 @@ Case Study: Rakuten
 Rakuten uses Claude Code to accelerate software development, achieving 7 hours of autonomous coding and reducing feature delivery time from 24 days to 5 with 99.9% accuracy.
 
 [Read more](rakuten.md)
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

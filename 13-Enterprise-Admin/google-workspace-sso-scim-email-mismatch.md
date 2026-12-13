@@ -2,13 +2,11 @@
 title: "Google Workspace SSO/SCIM email mismatch | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917817-google-workspace-sso-scim-email-mismatch"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-12T06:21:39Z"
+fetched_at: "2026-12-13T06:21:44Z"
 tags: ["enterprise"]
 ---
 
 # Google Workspace SSO/SCIM email mismatch
-
-Updated today
 
 
 Claude uses email as the primary identifier to match SSO logins to provisioned seats. In Google Workspace, SCIM auto-provisioning and SAML SSO can send different email values—especially when people have email aliases—causing a mismatch that blocks access.

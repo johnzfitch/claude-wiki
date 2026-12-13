@@ -2,7 +2,7 @@
 title: "Set a default model for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15330088-set-a-default-model-for-your-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-12T06:21:05Z"
+fetched_at: "2026-12-13T06:21:47Z"
 tags: ["claude-code", "enterprise"]
 ---
 

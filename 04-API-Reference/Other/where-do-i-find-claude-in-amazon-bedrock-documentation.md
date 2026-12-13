@@ -2,7 +2,7 @@
 title: "Where do I find Claude in Amazon Bedrock documentation? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10280783-where-do-i-find-claude-in-amazon-bedrock-documentation"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-12T06:21:31Z"
+fetched_at: "2026-12-13T06:21:34Z"
 tags: ["api", "bedrock"]
 ---
 

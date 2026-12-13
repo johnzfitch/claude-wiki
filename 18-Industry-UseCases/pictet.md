@@ -2,7 +2,7 @@
 title: "Pictet Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/pictet"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:23:05Z"
+fetched_at: "2026-12-13T06:22:59Z"
 tags: ["agents", "case-studies", "claude-code"]
 ---
 
@@ -95,6 +95,21 @@ Outside of compliance, product managers now generate working prototypes in minut
 Claude also reaches into the business’s own systems, so its rollout moves more carefully. Some product managers went first, working with early MCP connections to GitHub, Jira, Figma, and the internal wiki. It also covers Pictet Alternative Advisors, the group’s alternatives arm, where heavy Excel and PowerPoint users report the strongest results. Asset management, where demand runs high, is queued next. The group’s investment teams aren’t waiting for their turn: some have begun using Claude Code to manage machine learning pipelines for portfolio asset allocation. “Our investment teams are especially eager to use this force multiplier,” Blanchet added. The next phase is accompanying business teams as they reinvent their processes, which requires staying close to how they work day to day.
 
 His advice to other firms is the rollout’s own lesson: “Broad impact doesn’t just magically happen,” Blanchet said. “It’s not only about rolling out a tool: it is about building capabilities and bringing people along.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

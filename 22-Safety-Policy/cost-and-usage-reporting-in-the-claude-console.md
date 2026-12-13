@@ -2,7 +2,7 @@
 title: "Cost and usage reporting in the Claude Console | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9534590-cost-and-usage-reporting-in-the-claude-console"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-12T06:22:16Z"
+fetched_at: "2026-12-13T06:22:35Z"
 tags: ["safety"]
 ---
 

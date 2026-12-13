@@ -1,14 +1,12 @@
 ---
 title: "Use Claude's personalization features | Claude Help Center"
-source_url: "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features"
+source_url: "https://support.claude.com/en/articles/10185728"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:21:31Z"
+fetched_at: "2026-12-13T06:21:23Z"
 tags: ["claude-ai", "skills"]
 ---
 
 # Use Claude's personalization features
-
-Updated today
 
 
 Claude offers several ways to personalize your experience. Each serves a different purpose in helping Claude better understand and meet your needs.

@@ -2,8 +2,8 @@
 title: "Claude Code by Anthropic | AI coding agent and assistant"
 source_url: "https://www.claude.com/product/claude-code"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:23:06Z"
-last_modified: "Sat, 12 Dec 2026 06:17:40 GMT"
+fetched_at: "2026-12-13T06:23:48Z"
+last_modified: "Sun, 13 Dec 2026 06:19:51 GMT"
 tags: ["agents", "claude-ai", "claude-code", "slack"]
 ---
 

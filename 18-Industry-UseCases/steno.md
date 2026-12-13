@@ -2,7 +2,7 @@
 title: "Steno Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/steno"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:23:00Z"
+fetched_at: "2026-12-13T06:23:40Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -63,6 +63,21 @@ Steno used prompt engineering to ensure that Transcript Genius gives accurate re
 Transcript Genius streamlines a previously time-consuming, error-prone workflow. Historically, attorneys have been limited by their own capacity to find and read transcripts. Thanks to Claude and the Steno engineering team, attorneys can bypass searching and analysis and focus their attention on building the strongest case possible.
 
 “Most attorneys aren’t following the latest advancements in the AI world,” Dan adds. “For a lot of them, this is their first time being exposed to a model of Claude’s caliber. And it’s kind of mind-blowing for them.”  
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

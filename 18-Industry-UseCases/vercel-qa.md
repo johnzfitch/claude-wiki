@@ -2,7 +2,7 @@
 title: "Vercel Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/vercel-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:22:22Z"
+fetched_at: "2026-12-13T06:23:03Z"
 tags: ["agents", "case-studies", "claude-code", "mcp", "skills"]
 ---
 

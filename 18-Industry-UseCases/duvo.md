@@ -2,7 +2,7 @@
 title: "Duvo Claude Agent SDK case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/duvo"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:22:40Z"
+fetched_at: "2026-12-13T06:22:29Z"
 tags: ["agents", "case-studies", "enterprise", "sdk"]
 ---
 
@@ -89,6 +89,21 @@ Duvo is doubling down on retail and CPG, with manufacturing and logistics next. 
 Introducing Claude Opus 4.6
 
 We’re upgrading our smartest model. The new Claude Opus 4.6 improves on its predecessor’s coding skills. It plans more carefully, sustains agentic tasks for longer, and features a 1M token context window.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

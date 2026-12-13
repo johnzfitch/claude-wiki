@@ -2,7 +2,7 @@
 title: "How can I create and manage projects? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-12T06:21:23Z"
+fetched_at: "2026-12-13T06:22:05Z"
 tags: ["safety"]
 ---
 

@@ -1,6 +1,6 @@
 # Claude Wiki Index
 
-4790 pages in 22 categories. See [TAGS.md](TAGS.md) for pages by topic and [WHATS-NEW.md](WHATS-NEW.md) for recent upstream changes.
+4796 pages in 22 categories. See [TAGS.md](TAGS.md) for pages by topic and [WHATS-NEW.md](WHATS-NEW.md) for recent upstream changes.
 
 | Category | Pages | Full text |
 |----------|------:|-----------|
@@ -20,8 +20,8 @@
 | [Connectors](14-Connectors/INDEX.md) | 32 | [llms.txt](14-Connectors/llms.txt) |
 | [Claude.ai Features](15-Claude-AI-Features/INDEX.md) | 213 | [llms.txt](15-Claude-AI-Features/llms.txt) |
 | [Mobile & Desktop](16-Mobile-Desktop/INDEX.md) | 32 | [llms.txt](16-Mobile-Desktop/llms.txt) |
-| [Billing & Plans](17-Billing-Plans/INDEX.md) | 67 | [llms.txt](17-Billing-Plans/llms.txt) |
-| [Industry Use Cases](18-Industry-UseCases/INDEX.md) | 331 | [llms.txt](18-Industry-UseCases/llms.txt) |
+| [Billing & Plans](17-Billing-Plans/INDEX.md) | 68 | [llms.txt](17-Billing-Plans/llms.txt) |
+| [Industry Use Cases](18-Industry-UseCases/INDEX.md) | 336 | [llms.txt](18-Industry-UseCases/llms.txt) |
 | [News, Research & Reference](19-Reference/INDEX.md) | 830 | [llms.txt](19-Reference/llms.txt) |
 | [Models](20-Models/INDEX.md) | 92 | [llms.txt](20-Models/llms.txt) |
 | [Account & Support](21-Account-Support/INDEX.md) | 41 | [llms.txt](21-Account-Support/llms.txt) |

@@ -2,7 +2,7 @@
 title: "Use interactive connectors in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13454812-using-interactive-connectors-in-claude"
 category: "14-Connectors"
-fetched_at: "2026-12-12T06:21:55Z"
+fetched_at: "2026-12-13T06:22:08Z"
 tags: ["connectors", "enterprise", "mcp", "security"]
 ---
 

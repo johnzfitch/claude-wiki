@@ -2,7 +2,7 @@
 title: "Custom visuals in chat and Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13979539-custom-visuals-in-chat"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:21:02Z"
+fetched_at: "2026-12-13T06:21:44Z"
 tags: ["claude-ai"]
 ---
 

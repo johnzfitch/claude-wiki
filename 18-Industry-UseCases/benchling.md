@@ -2,7 +2,7 @@
 title: "Benchling Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/benchling"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:22:46Z"
+fetched_at: "2026-12-13T06:22:39Z"
 tags: ["api", "bedrock", "case-studies", "search"]
 ---
 
@@ -86,6 +86,21 @@ Benchling envisions a future where AI fundamentally changes how science gets don
 By working with Anthropic and AWS, Benchling aims to build AI systems that truly understand the scientific process and can contribute meaningfully to research. The goal isn’t to replace scientists but to amplify their capabilities—helping them make connections across vast datasets, generate novel hypotheses, and ultimately accelerate the pace of discovery.
 
 Benchling’s mission reflects the urgency of scientific advancement. By transforming how researchers interact with their data and enhancing scientific decision-making, Benchling and Claude aim to help more life-changing treatments reach the patients who need them most.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

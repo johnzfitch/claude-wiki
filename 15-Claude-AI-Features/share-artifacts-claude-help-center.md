@@ -2,13 +2,11 @@
 title: "Share artifacts | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9547008"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:21:24Z"
+fetched_at: "2026-12-13T06:22:06Z"
 tags: ["claude-ai"]
 ---
 
 # Share artifacts
-
-Updated today
 
 
 This article explains how to share an artifact, who can open it, and what people see when they do. It covers every plan and every place you make artifacts: in a chat, from a template, and in Claude Code.
@@ -187,7 +185,7 @@ Legacy artifacts aren't listed there. Only the creator can unshare a legacy arti
 
 ## Open an artifact you were invited to
 
-1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#e98786c49b8c998590c48a85889c8d8ca984888085c788879d819b8699808ac78a8684)). It shows the email address of the person who invited you and what access you'll have.
+1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#9bf5f4b6e9feebf7e2b6f8f7faeefffedbf6faf2f7b5faf5eff3e9f4ebf2f8b5f8f4f6)). It shows the email address of the person who invited you and what access you'll have.
 
 2.  Click "View invitation" and sign in to Claude in a web browser. If you're not sure which plan the artifact's owner has, ask the person who invited you.
 

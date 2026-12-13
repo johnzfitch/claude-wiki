@@ -2,7 +2,7 @@
 title: "Monthly API credits for Max, Ultra, and Team plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17154008"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-12T06:21:10Z"
+fetched_at: "2026-12-13T06:21:52Z"
 tags: ["api", "billing"]
 ---
 

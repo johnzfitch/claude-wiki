@@ -2,7 +2,7 @@
 title: "Get started with Claude Motion | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17454997-get-started-with-claude-motion"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:21:50Z"
+fetched_at: "2026-12-13T06:21:54Z"
 tags: ["claude-ai"]
 ---
 

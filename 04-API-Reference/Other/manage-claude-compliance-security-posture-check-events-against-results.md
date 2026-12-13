@@ -2,7 +2,7 @@
 title: "Check stored Security posture events against current results - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/check-events-against-results"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-05T06:20:18Z"
+fetched_at: "2026-12-13T06:21:24Z"
 tags: ["api", "security"]
 ---
 

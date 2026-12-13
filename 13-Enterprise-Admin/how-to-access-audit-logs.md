@@ -2,7 +2,7 @@
 title: "Access audit logs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9970975-how-to-access-audit-logs"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-12T06:21:26Z"
+fetched_at: "2026-12-13T06:22:08Z"
 tags: ["enterprise"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Buy usage bundles | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14246112-buy-usage-bundles"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-12T06:21:57Z"
+fetched_at: "2026-12-13T06:22:12Z"
 tags: ["safety"]
 ---
 

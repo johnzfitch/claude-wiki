@@ -2,7 +2,7 @@
 title: "Minimum age requirement access restriction | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13117299-minimum-age-requirement-access-restriction"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-12T06:21:34Z"
+fetched_at: "2026-12-13T06:21:40Z"
 tags: ["enterprise"]
 ---
 

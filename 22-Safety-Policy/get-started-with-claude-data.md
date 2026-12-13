@@ -2,7 +2,7 @@
 title: "Get started with Claude Data | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17454700-get-started-with-claude-data"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-12T06:21:11Z"
+fetched_at: "2026-12-13T06:21:53Z"
 tags: ["safety"]
 ---
 

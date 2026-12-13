@@ -2,7 +2,7 @@
 title: "Usage limit best practices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-12T06:22:13Z"
+fetched_at: "2026-12-13T06:22:13Z"
 tags: ["billing", "prompting", "search"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Run one sandbox per session - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-per-session"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-05T06:20:19Z"
+fetched_at: "2026-12-13T06:21:21Z"
 tags: ["api", "sdk"]
 ---
 
@@ -20,28 +20,19 @@ Give each session its own self-hosted sandbox with the Helm chart on Kubernetes,
 
 [Prebuilt self-hosted workers](managed-agents-self-hosted-sandboxes-workers.md)
 
-Feature of  
-[Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
-
-[Status](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
-Beta
-
-[Models](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
-- All models
-
-[APIs](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
-- Managed Agents
-
-[Cloud platforms](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-
-[Beta header](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](managed-agents-self-hosted-sandboxes-workers.md#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
+- [Status](managed-agents-self-hosted-sandboxes-workers.md#feature-availability) Beta
+- [Models](managed-agents-self-hosted-sandboxes-workers.md#feature-availability) 
+  - All models
+- [APIs](managed-agents-self-hosted-sandboxes-workers.md#feature-availability) 
+  - Managed Agents
+- [Cloud platforms](managed-agents-self-hosted-sandboxes-workers.md#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+- [Beta header](managed-agents-self-hosted-sandboxes-workers.md#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](managed-agents-self-hosted-sandboxes-workers.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 In the sandbox-per-session pattern, each session runs in a fresh sandbox, which can have its own filesystem, resource limits, and network controls. To compare it with the other patterns, see [Choose a deployment pattern](managed-agents-self-hosted-sandboxes-workers.md#choose-a-deployment-pattern).
 
@@ -132,7 +123,7 @@ To give your agents more tools, such as Python or Git, build both images from th
 
 By default, the chart’s network policies let a sandbox reach the public IPv4 internet. They block private address ranges, the cloud metadata server, and the addresses in `egress.clusterCIDRs`. A prompt-injected agent can send what it reads to any address that its sandbox can reach. [Network egress](https://github.com/anthropics/anthropic-cli/blob/main/sandboxes/kubernetes/README.md#network-egress) in the install guide has the details.
 
-- **GKE with Dataplane V2:** Set `egress.mode: fqdnGke` to limit connections to port 443 on the hosts in `egress.fqdnGke.hosts`. Keep `api.anthropic.com` in that list, and add every host that your agents’ commands need. Unlike the default, this mode has no list of blocked ranges. It allows whatever address a listed host’s name resolves to, so list only hosts whose DNS you trust. A sandbox can still send data out inside DNS lookups.
+- **GKE with Dataplane V2:** Set `egress.mode` to `fqdnGke` to limit connections to port 443 on the hosts in `egress.fqdnGke.hosts`. Keep `api.anthropic.com` in that list, and add every host that your agents’ commands need. Unlike the default, this mode has no list of blocked ranges. It allows whatever address a listed host’s name resolves to, so list only hosts whose DNS you trust. A sandbox can still send data out inside DNS lookups.
 - **Other clusters and GKE without Dataplane V2:** The default is the only mode.
 - **Every cluster:** Network policies don’t cover the ports that the cluster’s own nodes listen on. See [Node isolation you own](https://github.com/anthropics/anthropic-cli/blob/main/sandboxes/kubernetes/README.md#node-isolation-you-own) in the install guide.
 
@@ -152,7 +143,7 @@ A poller on the host claims work and calls your script once for each work item. 
 
     ``` shiki
     FROM your-base-image
-    ARG ANT_VERSION=2.16.0
+    ARG ANT_VERSION=2.19.0
     ARG TARGETARCH
     RUN ARCH=$([ "$TARGETARCH" = "arm64" ] && echo arm64 || echo amd64) && \
         curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${ANT_VERSION}/ant_${ANT_VERSION}_linux_${ARCH}.tar.gz" \

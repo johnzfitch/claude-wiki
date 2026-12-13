@@ -2,7 +2,7 @@
 title: "Get started with the Team plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9267247-how-do-i-get-started-with-the-team-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-12T06:21:22Z"
+fetched_at: "2026-12-13T06:22:04Z"
 tags: ["api", "billing"]
 ---
 

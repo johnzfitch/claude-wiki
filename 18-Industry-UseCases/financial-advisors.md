@@ -2,7 +2,8 @@
 title: "Claude for Financial Advisors | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/financial-advisors"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:23:20Z"
+fetched_at: "2026-12-13T06:23:14Z"
+last_modified: "Sun, 13 Dec 2026 06:19:11 GMT"
 tags: ["case-studies", "cli"]
 ---
 
@@ -285,4 +286,17 @@ Claude only reaches the systems you connect, with the access you already have in
 
 Streamline work across the systems you already use while protecting client data.
 
-[Install the plugin (opens in new tab)](../08-Plugins-Skills/claude-com-plugins.md)[Contact sales](https://www.claude.com/contact-sales)
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.

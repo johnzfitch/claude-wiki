@@ -2,7 +2,7 @@
 title: "Claude Enterprise plan | Claude by Anthropic"
 source_url: "https://www.claude.com/pricing/enterprise"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-12T06:23:18Z"
+fetched_at: "2026-12-13T06:23:11Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -49,6 +49,22 @@ Claude Code
 
 Location:  
 Europe
+
+> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
+
+1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
+
+Industry:  
+Financial services
+
+Company size:  
+Large
+
+Product:  
+Claude Platform
+
+Location:  
+North America
 
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 
@@ -100,22 +116,6 @@ Claude Platform
 Location:  
 North America
 
-> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
-
-1,200x faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
-
-Industry:  
-Financial services
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
 > “We saw 12 hours of prototyping work collapse into about 20 minutes. Then your whole team can jump in and refine it together.”
 
 30+ concurrent agent tasks from a single task board
@@ -150,6 +150,22 @@ Claude Code
 Location:  
 Europe
 
+> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
+
+1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
+
+Industry:  
+Financial services
+
+Company size:  
+Large
+
+Product:  
+Claude Platform
+
+Location:  
+North America
+
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 
 97 minutes per week saved by the average user through summarization and recap features
@@ -165,22 +181,6 @@ Claude Platform
 
 Location:  
 North America
-
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
-
-90% week-over-week growth company-wide deployment, with rapid global adoption
-
-Industry:  
-Insurance
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-EMEA
 
 1 of 6
 
@@ -377,7 +377,7 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Troubleshoot errors and runtime issues
 - Identify code optimizations and performance improvements
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Claude Code for Enterprise](../15-Claude-AI-Features/product-claude-code-enterprise.md)
+[Claude Code for Enterprise](../15-Claude-AI-Features/product-claude-code-enterprise.md)
 
 ### Marketing
 
@@ -386,16 +386,12 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Develop marketing campaign strategies
 - Create post campaign performance reports
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)
-
 ### Sales
 
 - Analyze sales calls to craft tailored account plans
 - Develop objection handling strategies
 - Build compelling and tailored pitches
 - Interpret sales metrics and KPIs
-
-[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ### Product Management
 
@@ -404,16 +400,12 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Create product specifications and requirements documents
 - Interpret product usage metrics and KPIs
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)
-
 ### Human Resources
 
 - Summarize candidate feedback into hiring recommendations
 - Create performance review templates and calibration summaries
 - Develop learning and development programs
 - Interpret headcount and workforce planning metrics
-
-[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ### Security
 
@@ -422,8 +414,6 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Correlate signals across logs and tools
 - Draft incident reports and post-mortems
 - Build detection rules and tune existing ones
-
-[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ## Get the Enterprise plan
 
@@ -470,7 +460,7 @@ Customer story
 
 Canva empowers employees across teams with Claude
 
-[Read story](../18-Industry-UseCases/canva.md)
+[Read story](../18-Industry-UseCases/customers-canva.md)
 
 Customer story
 

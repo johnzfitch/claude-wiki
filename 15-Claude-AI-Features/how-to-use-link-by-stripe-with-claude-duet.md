@@ -2,7 +2,7 @@
 title: "How to use Link by Stripe with Claude Duet | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17666484-how-to-use-link-by-stripe-with-claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:21:12Z"
+fetched_at: "2026-12-13T06:21:54Z"
 tags: ["claude-ai"]
 ---
 

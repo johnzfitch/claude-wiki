@@ -2,7 +2,8 @@
 title: "Notion Q&A | Claude Managed Agents | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/notion-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:22:11Z"
+fetched_at: "2026-12-13T06:22:52Z"
+last_modified: "Sun, 13 Dec 2026 06:20:33 GMT"
 tags: ["agents", "case-studies", "skills"]
 ---
 

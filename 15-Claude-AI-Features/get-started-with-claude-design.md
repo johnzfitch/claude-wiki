@@ -2,7 +2,7 @@
 title: "Get started with Claude Design | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604416-get-started-with-claude-design"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:21:04Z"
+fetched_at: "2026-12-13T06:21:46Z"
 tags: ["claude-ai"]
 ---
 

@@ -141989,7 +141989,7 @@ If you’re interested in working on developing the science of alignment auditin
 
 ## August 12, 2026
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/169e4adceebbab066b91e0b45127d73cb2bda24b.pdf
+Source: https://www-cdn.anthropic.com/169e4adceebbab066b91e0b45127d73cb2bda24b/WorkerRetraining.pdf
 Path: 19-Reference/august-12-2026.md
 
 Published                                      Authors
@@ -154507,7 +154507,7 @@ Les huit partenariats annoncés aujourd’hui ne sont qu’un commencement pour 
 
 ## Cem Anil 1 2 3 Esin Durmus 1 Mrinank Sharma 1 Joe Benton 1 Sandipan Kundu 1…
 
-Source: https://www-cdn.anthropic.com/af5633c94ed2beb282f6a53c595eb437e8e7b630/Many_Shot_Jailbreaking__2024_04_02_0936.pdf
+Source: https://www-cdn.anthropic.com/af5633c94ed2beb282f6a53c595eb437e8e7b630/Many_Shot_Jailbreaking2024_04_02_0936.pdf
 Path: 19-Reference/cem-anil-1-2-3-esin-durmus-1-mrinank-sharma-1-joe-benton-1-sandipan-kundu-1.md
 
 Cem Anil 1 2 3 Esin Durmus 1 Mrinank Sharma 1 Joe Benton 1 Sandipan Kundu 1 Joshua Batson 1
@@ -174363,9 +174363,9 @@ Claude Opus 4.8 is available everywhere today. Pricing for regular usage is unch
 
 ---
 
-## This system card describes Claude Opus 5.5, the latest Opus-class large…
+## Claude Opus 5 5 System Card B473Df8343
 
-Source: https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude+Opus+5.5+System+Card.pdf
+Source: https://www.anthropic.com/claude-opus-5-5-system-card
 Path: 19-Reference/claude-opus-5-5-system-card.md
 
 This system card describes Claude Opus 5.5, the latest Opus-class large language model
@@ -230620,7 +230620,7 @@ ClaudeBot is our training crawler, and we treat rules that name it directly as m
 
 - **If your robots.txt file doesn’t mention ClaudeBot**, we follow the general setting described above.
 
-You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#32515e53475657505d4672535c465a405d425b511c515d5f)** from an email that includes the domain you’re asking about.
+You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#2a49464b5f4e4f48455e6a4b445e4258455a434904494547)** from an email that includes the domain you’re asking about.
 
 You can be notified of substantial changes to this article by clicking here and completing the form:
 
@@ -269265,7 +269265,7 @@ Path: 19-Reference/his-copy-is-for-reference-purposes-only-and-may-not-be-the-cu
 
 ## Home \ Anthropic
 
-Source: https://www-cdn.anthropic.com/package.json
+Source: https://www-cdn.anthropic.com/robots.txt
 Path: 19-Reference/home-anthropic.md
 
 # AI research and products that put safety at the frontier. AI will have a vast impact on the world. Anthropic is a public benefit corporation dedicated to securing its benefits and mitigating its risks.
@@ -333735,7 +333735,7 @@ As large language models (LLMs) perform more difficult tasks, it becomes harder 
 
 ## Questions
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/e4f69aacd8c0905030172bc6eb480c252ea7d6ad.pdf
+Source: https://www-cdn.anthropic.com/e4f69aacd8c0905030172bc6eb480c252ea7d6ad/model-written-evals.pdf
 Path: 19-Reference/questions.md
 
 Discovering Language Model Behaviors with Model-Written Evaluations
@@ -395149,7 +395149,7 @@ We believe that building out a third-party testing ecosystem is one of the best 
 
 ## This addendum to our Claude 3 Model Card describes Claude 3.5 Sonnet, a new…
 
-Source: https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52.pdf
+Source: https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52/Model_Card_Claude_3_Addendum.pdf
 Path: 19-Reference/this-addendum-to-our-claude-3-model-card-describes-claude-3-5-sonnet-a-new.md
 
 This addendum to our Claude 3 Model Card describes Claude 3.5 Sonnet, a new model which outperforms
@@ -445914,7 +445914,7 @@ blocked. Our blocklist contains the following patterns:
 
 ## This system card introduces Claude 3.7 Sonnet, a hybrid reasoning model. We…
 
-Source: https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e/claude-3-7-sonnet-system-card.pdf
+Source: https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e.pdf
 Path: 19-Reference/this-system-card-introduces-claude-3-7-sonnet-a-hybrid-reasoning-model-we.md
 
 This system card introduces Claude 3.7 Sonnet, a hybrid reasoning model. We focus pri-
@@ -542513,7 +542513,7 @@ Responsible Scaling Policy, Anthropic​ ​   ​      ​        ​       ​
 
 ## ​For more information, see​​w ww.anthropic.com/responsible-scaling-policy​
 
-Source: https://www-cdn.anthropic.com/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf
 Path: 19-Reference/www-cdn-anthropic-com-for-more-information-seew-ww-anthropic-com-responsible-scaling-policy.md
 
 ​For more information, see​​w ww.anthropic.com/responsible-scaling-policy​
@@ -550086,7 +550086,7 @@ References
 
 ## Model family
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/31021aea87c30ccaecbd2e966e49a03834bfd1d2.pdf
+Source: https://www-cdn.anthropic.com/31021aea87c30ccaecbd2e966e49a03834bfd1d2/pricing.pdf
 Path: 19-Reference/www-cdn-anthropic-com-model-family.md
 
 Model family     Best for                     Context window   Standard Pricing
@@ -552844,7 +552844,7 @@ IV.​   Enforcement
 
 ## ●​ Removed a quote from Section 7.9 that was attributed to Claude Mythos…
 
-Source: https://www-cdn.anthropic.com/53566bf5440a10affd749724787c8913a2ae0841.pdf
+Source: https://www-cdn.anthropic.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5.pdf
 Path: 19-Reference/www-cdn-anthropic-com-removed-a-quote-from-section-7-9-that-was-attributed-to-claude-mythos.md
 
 ●​ Removed a quote from Section 7.9 that was attributed to Claude Mythos Preview but
@@ -562255,7 +562255,7 @@ Responsible Scaling Policy, Anthropic                                           
 
 ## ‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬
 
-Source: https://www-cdn.anthropic.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37/Responsible-Scaling-Policy-2024-10-15.pdf
+Source: https://www-cdn.anthropic.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37.pdf
 Path: 19-Reference/www-cdn-anthropic-com-supplementary-info-available-atw-ww-anthropic-com-rsp-updates.md
 
 ‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬
@@ -566070,7 +566070,7 @@ constitution curated by Anthropic.
 
 ## This system card describes Claude Opus 5, the latest large language model from…
 
-Source: https://www-cdn.anthropic.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48/Claude%2520Opus%25205%2520System%2520Card.pdf
+Source: https://www-cdn.anthropic.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48.pdf
 Path: 19-Reference/www-cdn-anthropic-com-this-system-card-describes-claude-opus-5-the-latest-large-language-model-from.md
 
 This system card describes Claude Opus 5, the latest large language model from Anthropic.
@@ -576497,7 +576497,7 @@ blocked. Our blocklist contains the following patterns:
 
 ## This system card introduces Claude Opus 4 and Claude Sonnet 4, two new hybrid…
 
-Source: https://www-cdn.anthropic.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47.pdf
+Source: https://www-cdn.anthropic.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47/Claude_4_System_Card.pdf
 Path: 19-Reference/www-cdn-anthropic-com-this-system-card-introduces-claude-opus-4-and-claude-sonnet-4-two-new-hybrid.md
 
 This system card introduces Claude Opus 4 and Claude Sonnet 4, two new hybrid reasoning

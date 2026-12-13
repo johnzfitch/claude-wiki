@@ -2,7 +2,7 @@
 title: "Claude Managed Agents for Amazon Bedrock - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/amazon-bedrock"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-05T06:20:06Z"
+fetched_at: "2026-12-13T06:21:33Z"
 tags: ["agents", "api", "bedrock", "sdk"]
 ---
 
@@ -90,4 +90,5 @@ On Amazon Bedrock, the agent toolset and MCP toolsets get their own default [per
 - When you read the agent back, the entry shows that policy. If you send those tools back and change only `default_config`, the entry keeps that policy. An entry sent again with no policy takes what `default_config` then holds.
 - Under `always_ask`, no call runs without your approval, and under `auto`, a call can wait for it or be denied. A client written for the Claude API, where the agent toolset’s calls don’t pause by default, should handle confirmation requests here: see [Respond to confirmation requests](managed-agents-permission-policies.md#respond-to-confirmation-requests).
 - Under `auto`, the calls of a tool that an MCP server adds later are evaluated like any others and can run without your approval. If a person must approve a toolset’s calls, set its `default_config.permission_policy` to `always_ask`. Set `always_ask` too on each `configs` entry that shows another policy when you read the agent back, because an entry’s own policy overrides its toolset’s.
+- Set a `permission_policy` on at least one custom tool. Otherwise, `agent.custom_tool_use` events have no [`evaluated_permission` field](managed-agents-permission-policies.md#see-how-each-call-was-evaluated).
 - For agents that you create in the Amazon Bedrock console, see [AWS’s documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html) for the values the console sets.

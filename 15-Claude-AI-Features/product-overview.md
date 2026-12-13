@@ -1,9 +1,9 @@
 ---
 title: "Claude | The AI assistant for work"
-source_url: "https://www.anthropic.com/claude"
+source_url: "https://www.anthropic.com/product"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:22:37Z"
-last_modified: "Sat, 12 Dec 2026 06:19:45 GMT"
+fetched_at: "2026-12-13T06:23:09Z"
+last_modified: "Sun, 13 Dec 2026 06:16:50 GMT"
 tags: ["claude-ai"]
 ---
 

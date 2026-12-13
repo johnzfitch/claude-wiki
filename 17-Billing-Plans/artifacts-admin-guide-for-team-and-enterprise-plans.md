@@ -2,13 +2,11 @@
 title: "Artifacts admin guide for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-12T06:22:05Z"
+fetched_at: "2026-12-13T06:22:20Z"
 tags: ["billing", "enterprise"]
 ---
 
 # Artifacts admin guide for Team and Enterprise plans
-
-Updated today
 
 
 This guide is for Owners and Primary Owners of Team and Enterprise plans, and explains how to turn on artifacts for your organization, choose which templates users can start from, control who has access, and manage whether or not artifacts can be shared outside your organization.

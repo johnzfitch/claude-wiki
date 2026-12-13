@@ -2,7 +2,7 @@
 title: "Organize your tasks with projects in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:21:02Z"
+fetched_at: "2026-12-13T06:21:44Z"
 tags: ["claude-ai"]
 ---
 

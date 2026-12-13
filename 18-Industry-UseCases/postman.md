@@ -2,7 +2,7 @@
 title: "Postman Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/postman"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:22:14Z"
+fetched_at: "2026-12-13T06:22:54Z"
 tags: ["api", "case-studies", "enterprise", "rag"]
 ---
 

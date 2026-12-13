@@ -2,7 +2,7 @@
 title: "Set up separate workspaces to offer zero data retention to your customers | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18938217-set-up-separate-workspaces-to-offer-zero-data-retention-to-your-customers"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-12T06:22:04Z"
+fetched_at: "2026-12-13T06:22:05Z"
 tags: ["enterprise"]
 ---
 

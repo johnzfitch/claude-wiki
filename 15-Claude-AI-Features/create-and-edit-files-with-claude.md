@@ -2,13 +2,11 @@
 title: "Create and edit files with Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:21:38Z"
+fetched_at: "2026-12-13T06:21:40Z"
 tags: ["claude-ai", "enterprise", "security"]
 ---
 
 # Create and edit files with Claude
-
-Updated today
 
 
 Claude can execute code to create and work with files directly in your conversations. Prompt Claude using natural language to generate Excel spreadsheets, PowerPoint presentations, Word documents, and PDF files that you can download and use immediately.

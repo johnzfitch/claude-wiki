@@ -2,7 +2,7 @@
 title: "Using the Candid connector in Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12923235-using-the-candid-connector-in-claude"
 category: "14-Connectors"
-fetched_at: "2026-12-12T06:21:43Z"
+fetched_at: "2026-12-13T06:21:46Z"
 tags: ["connectors"]
 ---
 

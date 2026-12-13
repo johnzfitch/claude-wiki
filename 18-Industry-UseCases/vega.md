@@ -2,7 +2,7 @@
 title: "Vega Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/vega"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:23:02Z"
+fetched_at: "2026-12-13T06:23:43Z"
 tags: ["agents", "api", "bedrock", "case-studies", "security", "skills"]
 ---
 
@@ -90,6 +90,21 @@ Across production deployments, customers reclaim roughly 67% of analyst time, co
 “Scaling frontier reasoning to every detection is the ultimate win for our customers,” Rozen explained. “With adversaries using AI to bypass static rules in legacy SIEMs, we’re bringing the judgement of your best cyber defense engineers to every alert, in real time.” At a leading cybersecurity company, Vega uncovered a live malware infection that signature-based tools had missed entirely. An investment banking firm ran a proof of value and decided to replace its legacy SIEM with Vega’s platform. A Fortune 500 technology manufacturer brought Vega in to monitor a large-scale Claude Code deployment for AI agent-specific risks such as prompt-based privilege escalation and unauthorized MCP installations.
 
 Next, Vega is shipping agentic search, which lets AI agents execute complete multi-step threat hunts across an organization’s entire security environment. “Choose the right model for each task instead of defaulting to the largest model,” Rozen advised. “Rigorously measure quality in production, and build durable platform capabilities that outlast any single foundation model.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

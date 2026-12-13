@@ -2,7 +2,7 @@
 title: "Get started with the new look in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:21:55Z"
+fetched_at: "2026-12-13T06:21:58Z"
 tags: ["claude-ai"]
 ---
 

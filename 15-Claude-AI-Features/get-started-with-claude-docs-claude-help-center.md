@@ -2,13 +2,11 @@
 title: "Get started with Claude Docs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16923645"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:21:09Z"
+fetched_at: "2026-12-13T06:21:51Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with Claude Docs
-
-Updated today
 
 
 Claude Docs lets you write living documents with Claude and the people you work with. Ask for a doc in any conversation, and Claude drafts it in front of you, asks clarifying questions up front, and leaves comments explaining its choices. You can edit the doc yourself, ask Claude for the next pass, and share it by link, without moving your work into another tool.

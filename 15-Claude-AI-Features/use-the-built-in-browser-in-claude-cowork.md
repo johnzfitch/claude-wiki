@@ -2,7 +2,7 @@
 title: "Use the built-in browser in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16607400-use-the-built-in-browser-in-claude-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:21:56Z"
+fetched_at: "2026-12-13T06:21:58Z"
 tags: ["claude-ai", "enterprise"]
 ---
 

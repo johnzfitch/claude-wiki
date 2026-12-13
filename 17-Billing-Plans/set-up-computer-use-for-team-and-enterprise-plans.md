@@ -2,7 +2,7 @@
 title: "Set up computer use for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-12T06:22:03Z"
+fetched_at: "2026-12-13T06:22:04Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 

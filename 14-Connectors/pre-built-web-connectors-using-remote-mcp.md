@@ -2,7 +2,7 @@
 title: "Use connectors to extend Claude's capabilities | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11176164-pre-built-web-connectors-using-remote-mcp"
 category: "14-Connectors"
-fetched_at: "2026-12-12T06:20:45Z"
+fetched_at: "2026-12-13T06:21:28Z"
 tags: ["connectors", "enterprise", "security"]
 ---
 

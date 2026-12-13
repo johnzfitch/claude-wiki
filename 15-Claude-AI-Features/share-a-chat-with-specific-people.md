@@ -2,7 +2,7 @@
 title: "Share a chat with specific people | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16762496-share-a-chat-with-specific-people"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:21:57Z"
+fetched_at: "2026-12-13T06:21:59Z"
 tags: ["claude-ai", "enterprise"]
 ---
 

@@ -2,13 +2,11 @@
 title: "Use Claude Cowork on Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13455879"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-12T06:20:59Z"
+fetched_at: "2026-12-13T06:21:41Z"
 tags: ["billing", "enterprise", "plugins", "security"]
 ---
 
 # Use Claude Cowork on Team and Enterprise plans
-
-Updated today
 
 
 This article explains important limitations and considerations for Team and Enterprise organizations using Claude Cowork.

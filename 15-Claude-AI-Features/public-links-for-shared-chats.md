@@ -2,7 +2,7 @@
 title: "Public links for shared chats | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16762437-public-links-for-shared-chats"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:21:47Z"
+fetched_at: "2026-12-13T06:21:52Z"
 tags: ["claude-ai", "search"]
 ---
 

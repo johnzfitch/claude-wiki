@@ -2,7 +2,7 @@
 title: "MORE THAN TWO THIRDS OF THE ZEROS OF THE RIEMANN ZETA"
 source_url: "https://www-cdn.anthropic.com/564f962e60643842f5fcb4a17c9dbc8f608f1c37.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-12T06:21:35Z"
+fetched_at: "2026-12-13T06:22:18Z"
 tags: ["news-research"]
 ---
 

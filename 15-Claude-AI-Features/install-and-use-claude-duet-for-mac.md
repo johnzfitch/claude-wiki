@@ -2,13 +2,11 @@
 title: "Install and use Claude Duet for Mac | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18942477-install-and-use-claude-duet-for-mac"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:22:05Z"
+fetched_at: "2026-12-13T06:22:05Z"
 tags: ["claude-ai"]
 ---
 
 # Install and use Claude Duet for Mac
-
-Updated today
 
 
 **[Claude Duet](product-claude-duet.md)** for Mac gives Claude Duet its own window with the same account, chats, and tasks as on your phone and the web. This article explains how to install, sign in to, and update the app, and what it can use on your Mac.

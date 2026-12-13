@@ -2,7 +2,7 @@
 title: "Praxis Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/praxis"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:23:06Z"
+fetched_at: "2026-12-13T06:22:59Z"
 tags: ["api", "bedrock", "case-studies", "rag"]
 ---
 
@@ -86,6 +86,21 @@ Praxis believes AI will be pivotal in tackling the most pressing challenges in e
 Praxis is working to expand access to world-class instruction, enable institutions to serve more students effectively, and equip learners with personalized support to succeed through its partnership with Anthropic and AWS. Clarke said, “What Anthropic has created with Claude is extraordinary. Students can now have meaningful, personalized learning interactions anytime, at scale, which is magical. We’re excited to build on that foundation to redefine what’s possible in education,” said Clarke.
 
 As Praxis scales its AI platform, its collaboration with Anthropic and AWS will be crucial. With Claude’s exceptional conversational capabilities, Anthropic’s commitment to beneficial AI, and secure, scalable infrastructure from AWS, they’re poised to lead a new era of AI-powered, universally accessible education—one where every student can unlock their full potential.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

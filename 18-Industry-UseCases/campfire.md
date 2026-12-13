@@ -2,7 +2,7 @@
 title: "Campfire Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/campfire"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:21:56Z"
+fetched_at: "2026-12-13T06:22:38Z"
 tags: ["api", "case-studies"]
 ---
 

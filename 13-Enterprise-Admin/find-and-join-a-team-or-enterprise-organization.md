@@ -2,7 +2,7 @@
 title: "Find and join a Team or Enterprise organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13566435-find-and-join-a-team-or-enterprise-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-12T06:21:55Z"
+fetched_at: "2026-12-13T06:22:09Z"
 tags: ["enterprise"]
 ---
 

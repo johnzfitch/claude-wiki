@@ -2,7 +2,7 @@
 title: "Slack Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/slack"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:22:59Z"
+fetched_at: "2026-12-13T06:23:39Z"
 tags: ["api", "case-studies", "slack"]
 ---
 
@@ -76,6 +76,21 @@ Claude models enhance a range of Slack’s AI features, provide intelligent assi
 
 By focusing on these deep-seated technical and efficiency improvements, Slack and Anthropic are not just accelerating workflows—they are co-inventing the future of work.
 
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

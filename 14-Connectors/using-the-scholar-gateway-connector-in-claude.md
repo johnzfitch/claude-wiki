@@ -2,7 +2,7 @@
 title: "Using the Scholar Gateway Connector in Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12614815-using-the-scholar-gateway-connector-in-claude"
 category: "14-Connectors"
-fetched_at: "2026-12-12T06:21:41Z"
+fetched_at: "2026-12-13T06:21:44Z"
 tags: ["connectors"]
 ---
 

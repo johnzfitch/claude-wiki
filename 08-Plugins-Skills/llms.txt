@@ -8839,7 +8839,7 @@ Claude
 
 Claude Code
 
-667 plugins
+674 plugins
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -24903,7 +24903,7 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 ## Plugin manifest reference - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/plugins/manifest-reference
+Source: https://code.claude.com/docs/en/plugins-reference
 Path: 08-Plugins-Skills/plugins-reference.md
 
 ## On this page

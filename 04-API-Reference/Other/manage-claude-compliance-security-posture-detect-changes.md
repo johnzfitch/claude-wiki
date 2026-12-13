@@ -2,7 +2,7 @@
 title: "Detect changes in Security posture - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/detect-changes"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-05T06:20:05Z"
+fetched_at: "2026-12-13T06:21:31Z"
 tags: ["api", "security"]
 ---
 

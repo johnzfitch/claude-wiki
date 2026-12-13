@@ -2,7 +2,7 @@
 title: "Create surveys for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16764057-create-surveys-for-your-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-12T06:22:04Z"
+fetched_at: "2026-12-13T06:22:19Z"
 tags: ["enterprise"]
 ---
 

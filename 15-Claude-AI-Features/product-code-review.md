@@ -2,8 +2,7 @@
 title: "Claude Code Review | AI code review tool for pull requests"
 source_url: "https://www.claude.com/product/code-review"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:23:08Z"
-last_modified: "Sat, 12 Dec 2026 06:12:19 GMT"
+fetched_at: "2026-12-13T06:22:55Z"
 tags: ["claude-ai", "claude-code"]
 ---
 

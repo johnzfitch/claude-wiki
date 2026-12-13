@@ -2,8 +2,7 @@
 title: "Google Cloud | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/google-cloud"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-12T06:23:05Z"
-last_modified: "Sat, 12 Dec 2026 06:12:20 GMT"
+fetched_at: "2026-12-13T06:23:46Z"
 tags: ["api"]
 ---
 

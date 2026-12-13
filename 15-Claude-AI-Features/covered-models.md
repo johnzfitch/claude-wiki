@@ -2,7 +2,7 @@
 title: "Covered Models | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15425695-covered-models"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:21:54Z"
+fetched_at: "2026-12-13T06:21:56Z"
 tags: ["claude-ai", "enterprise"]
 ---
 

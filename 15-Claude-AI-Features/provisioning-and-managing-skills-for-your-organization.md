@@ -2,7 +2,7 @@
 title: "Provision and manage skills for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13119606-provisioning-and-managing-skills-for-your-organization"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:21:52Z"
+fetched_at: "2026-12-13T06:22:05Z"
 tags: ["claude-ai", "plugins", "skills"]
 ---
 

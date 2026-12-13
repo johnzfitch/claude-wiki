@@ -2,7 +2,7 @@
 title: "Set up multiple identity providers and split domains | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18246779-set-up-multiple-identity-providers-and-split-domains"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:22:08Z"
+fetched_at: "2026-12-13T06:22:24Z"
 tags: ["claude-ai"]
 ---
 

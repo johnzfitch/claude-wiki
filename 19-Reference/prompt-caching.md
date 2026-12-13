@@ -2,8 +2,7 @@
 title: "Prompt caching with Claude | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/prompt-caching"
 category: "19-Reference"
-fetched_at: "2026-12-12T06:22:35Z"
-last_modified: "Sat, 12 Dec 2026 06:16:35 GMT"
+fetched_at: "2026-12-13T06:23:08Z"
 tags: ["news-research", "prompting"]
 ---
 

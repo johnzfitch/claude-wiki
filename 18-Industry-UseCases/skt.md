@@ -2,7 +2,7 @@
 title: "SK Telecom Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/skt"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:23:09Z"
+fetched_at: "2026-12-13T06:23:03Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -88,6 +88,21 @@ SKT’s approach, which Davis calls “IA” for intelligence augmentation, emph
 SKT is working to develop more sophisticated AI solutions that support a human-centered vision. “We’re going to build a way more multilingual, way deeper model,” said Davis. While automation will increase from today’s levels due to workforce shifts, SKT remains committed to using technology to enhance rather than replace the personal connections that distinguish exceptional customer service.
 
 By partnering with Anthropic to pursue this vision, SKT aims to create a blueprint for how companies worldwide can harness AI’s power while preserving the irreplaceable human elements of customer care.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

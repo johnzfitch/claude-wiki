@@ -2,7 +2,7 @@
 title: "BlueFlame Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/blueflame"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:21:55Z"
+fetched_at: "2026-12-13T06:22:36Z"
 tags: ["api", "case-studies", "enterprise"]
 ---
 

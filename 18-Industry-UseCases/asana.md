@@ -2,7 +2,7 @@
 title: "Asana Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/asana"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:22:45Z"
+fetched_at: "2026-12-13T06:22:38Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -89,6 +89,21 @@ Asana’s partnership with Anthropic has accelerated their AI capabilities. Pelz
 Asana is committed to pushing the boundaries of AI-powered work management. Costello says, “We’ve always had an ambitious destination, and knew the technology and tools would evolve along the way.”
 
 By collaborating with Anthropic and leveraging Claude, Asana aims to redefine productivity and make teamwork effortless in the age of AI.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

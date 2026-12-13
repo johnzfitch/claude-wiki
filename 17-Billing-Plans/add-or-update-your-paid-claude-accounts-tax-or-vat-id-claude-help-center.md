@@ -2,7 +2,7 @@
 title: "Add or update your paid Claude account’s tax or VAT ID | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9889408"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-12T06:21:25Z"
+fetched_at: "2026-12-13T06:22:07Z"
 tags: ["billing"]
 ---
 

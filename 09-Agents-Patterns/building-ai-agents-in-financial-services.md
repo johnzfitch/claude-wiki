@@ -2,7 +2,7 @@
 title: "Building AI agents for financial services | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/building-ai-agents-in-financial-services"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-12T06:20:25Z"
+fetched_at: "2026-12-13T06:21:17Z"
 tags: ["agents"]
 ---
 

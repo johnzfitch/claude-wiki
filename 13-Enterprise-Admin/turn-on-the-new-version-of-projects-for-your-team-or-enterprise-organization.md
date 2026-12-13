@@ -2,7 +2,7 @@
 title: "Turn on the new version of projects for your Team or Enterprise organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-12T06:22:10Z"
+fetched_at: "2026-12-13T06:22:26Z"
 tags: ["enterprise"]
 ---
 

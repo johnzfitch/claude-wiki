@@ -2,8 +2,7 @@
 title: "Montgomery County Food Bank Claude case study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/montgomery-county-food-bank"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:22:52Z"
-last_modified: "Sat, 12 Dec 2026 06:13:51 GMT"
+fetched_at: "2026-12-13T06:23:30Z"
 tags: ["case-studies"]
 ---
 

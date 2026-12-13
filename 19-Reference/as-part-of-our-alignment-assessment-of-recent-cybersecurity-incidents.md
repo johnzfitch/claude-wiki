@@ -2,7 +2,7 @@
 title: "As part of our alignment assessment of recent cybersecurity incidents"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/8359003bfb12a2f01ce84ad3df1d3a3e2f15a8eb.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-12T06:22:35Z"
+fetched_at: "2026-12-13T06:23:03Z"
 tags: ["news-research", "security"]
 ---
 

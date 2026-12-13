@@ -2,7 +2,7 @@
 title: "Claude builds interactive visuals right in your conversation | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/claude-builds-visuals"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:21:00Z"
+fetched_at: "2026-12-13T06:21:40Z"
 tags: ["claude-ai"]
 ---
 

@@ -77,8 +77,6 @@ Path: 15-Claude-AI-Features/anthropic-cyber-defender-program-requirements.md
 
 # Anthropic Cyber Defender Program Requirements
 
-Updated today
-
 
 **Version:** 1.0 \| **Effective date:** November 16, 2026
 
@@ -759,7 +757,7 @@ Try searching for your answer or just send us a message.
 
 ## Change the model, effort, and thinking settings | Claude Help Center
 
-Source: https://support.claude.com/en/articles/10574485-using-extended-thinking
+Source: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings
 Path: 15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md
 
 # Change the model, effort, and thinking settings
@@ -23319,7 +23317,7 @@ Your feedback directly shapes how we improve Claude's browser capabilities and s
 
 - **Report suspected prompt injection** if Claude behaves unexpectedly.
 
-  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#4a3f392f38392b2c2f3e330a2b243e2238253a232964292527)** to report any safety issues or unexpected behaviors.
+  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#077274627574666162737e476669736f7568776e642964686a)** to report any safety issues or unexpected behaviors.
 
 - **[Contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)** for technical issues or account problems.
 
@@ -31290,7 +31288,7 @@ Users should not rely on Claude as a singular source of truth and should careful
 
 When working with web search results, users should review Claude's cited sources. Original websites may contain important context or details not included in Claude's synthesis. Additionally, the quality of Claude's responses depends on the underlying sources it references, so checking original content helps you identify any information that might be misinterpreted without the full context.
 
-You can use the thumbs down button to let us know if a particular response was unhelpful, or write to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#a0c6c5c5c4c2c1c3cbe0c1ced4c8d2cfd0c9c38ec3cfcd) with your thoughts or suggestions.
+You can use the thumbs down button to let us know if a particular response was unhelpful, or write to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#57313232333536343c173639233f2538273e347934383a) with your thoughts or suggestions.
 
 To learn more about how Anthropic’s technology works and our research on developing safer, steerable, and more reliable models, we recommend visiting: [https://www.anthropic.com/research](../19-Reference/anthropic-com-research.md)
 
@@ -38405,8 +38403,6 @@ Path: 15-Claude-AI-Features/claude-s-response-to-my-prompt-is-too-brief.md
 
 # Claude’s response to my prompt is too brief.
 
-Updated today
-
 
 If Claude’s responses are too brief or only partially complete, consider retooling your prompts. We recommend giving Claude the previous prompt and response when writing your next prompt to pick up where it left off.
 
@@ -44128,8 +44124,6 @@ Path: 15-Claude-AI-Features/create-and-edit-files-with-claude.md
 
 # Create and edit files with Claude
 
-Updated today
-
 
 Claude can execute code to create and work with files directly in your conversations. Prompt Claude using natural language to generate Excel spreadsheets, PowerPoint presentations, Word documents, and PDF files that you can download and use immediately.
 
@@ -44855,8 +44849,6 @@ Path: 15-Claude-AI-Features/get-started-with-centralized-management.md
 
 # Get started with Centralized Management
 
-Updated today
-
 
 Centralized Management gives your parent organization its own admin console at **[admin.claude.com](https://admin.claude.com)**, where you manage company-wide settings such as single sign-on (SSO), directory sync, verified domains, and groups in one place. This article explains what changes when you enroll, how to enroll your parent organization, and how to use each part of the console.
 
@@ -45070,8 +45062,6 @@ Source: https://support.claude.com/en/articles/13345190
 Path: 15-Claude-AI-Features/get-started-with-claude-cowork-claude-help-center.md
 
 # Get started with Claude Cowork
-
-Updated today
 
 
 This article explains how to use **[Claude Cowork](product-cowork.md)**, which brings Claude Code's agentic capabilities to knowledge work beyond coding.
@@ -45687,8 +45677,6 @@ Source: https://support.claude.com/en/articles/16923645
 Path: 15-Claude-AI-Features/get-started-with-claude-docs-claude-help-center.md
 
 # Get started with Claude Docs
-
-Updated today
 
 
 Claude Docs lets you write living documents with Claude and the people you work with. Ask for a doc in any conversation, and Claude drafts it in front of you, asks clarifying questions up front, and leaves comments explaining its choices. You can edit the doc yourself, ask Claude for the next pass, and share it by link, without moving your work into another tool.
@@ -49334,8 +49322,6 @@ Path: 15-Claude-AI-Features/install-and-use-claude-duet-for-mac.md
 
 # Install and use Claude Duet for Mac
 
-Updated today
-
 
 **[Claude Duet](product-claude-duet.md)** for Mac gives Claude Duet its own window with the same account, chats, and tasks as on your phone and the web. This article explains how to install, sign in to, and update the app, and what it can use on your Mac.
 
@@ -50749,19 +50735,19 @@ August 24, 2026
 
 To help you identify legitimate marketing communications from Anthropic, all our marketing emails are sent from addresses ending in anthropic.com or claude.com. Below are the official email addresses we use for marketing communications:
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#9de9f8fcf0ddf8f0fcf4f1b3fcf3e9f5eff2edf4feb3fef2f0)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#9eeafbfff3defbf3fff7f2b0fff0eaf6ecf1eef7fdb0fdf1f3)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#b5d4c5dcf5d0d8d4dcd99bd4dbc1ddc7dac5dcd69bd6dad8)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#19786970597c747870753778776d716b7669707a377a7674)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5a34352e33393f1a3f373b3336743b342e3228352a333974393537)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#bed0d1cad7dddbfedbd3dfd7d290dfd0cad6ccd1ced7dd90ddd1d3)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#65040b110d170a150c0648110004082508040c094b040b110d170a150c064b060a08)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#0c6d6278647e637c656f2178696d614c616d6560226d6278647e637c656f226f6361)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#3e4d5f525b4d7e535f5752105f504a564c514e575d105d5153)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#80f3e1ece5f3c0ede1e9ecaee1eef4e8f2eff0e9e3aee3efed)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#036d6c2e7166736f7a43666e626a6f2d606f627667662d606c6e)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#ddb3b2f0afb8adb1a49db8b0bcb4b1f3beb1bca8b9b8f3beb2b0)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#95fbfab8e7f0e5f9ecd5e7f0e6f0f4e7f6fdbbf4fbe1fde7fae5fcf6bbf6faf8)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#acc2c381dec9dcc0d5ecdec9dfc9cddecfc482cdc2d8c4dec3dcc5cf82cfc3c1)
 
 Please note that these addresses are outbound only with unmonitored inboxes.
 
@@ -55052,7 +55038,7 @@ Canva empowers employees across teams with Claude
 
 Read story
 
-[Read story](../18-Industry-UseCases/canva.md)
+[Read story](../18-Industry-UseCases/customers-canva.md)
 
 Read story
 
@@ -55724,7 +55710,7 @@ Company
 
 ## Claude | The AI assistant for work
 
-Source: https://www.anthropic.com/claude
+Source: https://www.anthropic.com/product
 Path: 15-Claude-AI-Features/product-overview.md
 
 # Give Claude more
@@ -59046,8 +59032,6 @@ Path: 15-Claude-AI-Features/run-your-endpoint-detection-and-response-edr-sensor-
 
 # Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop
 
-Updated today
-
 
 When Claude Cowork runs on a user's computer, either on its own or as part of the new unified Claude experience that brings chat and Cowork together, it runs shell commands and code in an isolated virtual machine (VM). The endpoint detection and response (EDR) sensor already on that computer can't see inside the VM. This article shows IT and security admins how to run the sensor inside the VM, so activity in the VM reports to the console your security team already uses.
 
@@ -59187,7 +59171,7 @@ Click "Request a review" on the affected organization to ask our Safeguards team
 
 As part of our safety process, we warn users if we believe their prompts are violating our **[Usage Policy](https://www.anthropic.com/legal/aup)**. For API customers, these warnings are linked to ongoing thresholds of violative behavior across their entire API account.
 
-If you believe we’ve made a mistake in issuing you a warning, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#681d1b0d1a1b090e0d1c112809061c001a0718010b460b0705)** with the details of your situation and your account information.
+If you believe we’ve made a mistake in issuing you a warning, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#275254425554464142535e674649534f5548574e440944484a)** with the details of your situation and your account information.
 
 ---
 
@@ -60338,8 +60322,6 @@ Path: 15-Claude-AI-Features/share-artifacts-claude-help-center.md
 
 # Share artifacts
 
-Updated today
-
 
 This article explains how to share an artifact, who can open it, and what people see when they do. It covers every plan and every place you make artifacts: in a chat, from a template, and in Claude Code.
 
@@ -60517,7 +60499,7 @@ Legacy artifacts aren't listed there. Only the creator can unshare a legacy arti
 
 ## Open an artifact you were invited to
 
-1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#e98786c49b8c998590c48a85889c8d8ca984888085c788879d819b8699808ac78a8684)). It shows the email address of the person who invited you and what access you'll have.
+1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#9bf5f4b6e9feebf7e2b6f8f7faeefffedbf6faf2f7b5faf5eff3e9f4ebf2f8b5f8f4f6)). It shows the email address of the person who invited you and what access you'll have.
 
 2.  Click "View invitation" and sign in to Claude in a web browser. If you're not sure which plan the artifact's owner has, ask the person who invited you.
 
@@ -60999,8 +60981,6 @@ Path: 15-Claude-AI-Features/track-spend-by-cost-code-with-project-tags.md
 
 # Track spend by cost code with project tags
 
-Updated today
-
 
 This article explains how to tag projects, chats, and sessions with the codes your organization already uses, such as a work breakdown structure (WBS) code, charge code, or client-matter number. You can then see most spend by tag, in your organization settings or through the API.
 
@@ -61312,7 +61292,7 @@ Scammers regularly attempt to carry out fraudulent investment schemes falsely cl
 
 Before investing in any opportunity claiming to offer Anthropic stock, we strongly encourage individuals to verify the legitimacy of the offering through official regulatory databases and to seek independent legal and financial advice.
 
-If you have concerns about someone claiming to sell Anthropic stock or marketing access to Anthropic equity, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#0e6f607a667c617e676d236b7f7b677a77236f626b7c7a7d4e6f607a667c617e676d206d6163)**. This inbox is only monitored for emails related to stock inquiries.
+If you have concerns about someone claiming to sell Anthropic stock or marketing access to Anthropic equity, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#4e2f203a263c213e272d632b3f3b273a37632f222b3c3a3d0e2f203a263c213e272d602d2123)**. This inbox is only monitored for emails related to stock inquiries.
 
 If you believe you have been targeted by a stock scam:
 
@@ -61607,8 +61587,6 @@ Path: 15-Claude-AI-Features/use-claude-cowork-safely-claude-help-center.md
 
 # Use Claude Cowork safely
 
-Updated today
-
 
 Cowork sessions run in the cloud on Anthropic's servers, and Claude reaches your files, browser, and apps through the Claude Desktop app. These capabilities come with risks worth understanding. This article covers what we've built to keep you safe, what you should watch for, and how to protect yourself when using Cowork.
 
@@ -61774,7 +61752,7 @@ If your organization manages your computer, note that connecting local folders m
 
 **10. Report suspicious behavior immediately**
 
-If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information unprompted, stop the task and report it to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#a8dddbcddadbc9cecddcd1e8c9c6dcc0dac7d8c1cb86cbc7c5) or use the in-app feedback button. Your reports help us improve our defenses.
+If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information unprompted, stop the task and report it to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#057076607776646360717c45646b716d776a756c662b666a68) or use the in-app feedback button. Your reports help us improve our defenses.
 
 ------------------------------------------------------------------------
 
@@ -62068,7 +62046,7 @@ Review the following resources to help you get the most out of your usage with C
 
 - **[Use Google Workspace connectors](https://support.claude.com/en/articles/10166901)**
 
-- **[Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728)**
+- **[Understanding Claude's personalization features](use-claude-s-personalization-features-claude-help-center.md)**
 
 - **[Enable and use web search](enable-and-use-web-search-claude-help-center.md)**
 
@@ -63586,12 +63564,10 @@ Notes, transcripts, and answers that don't use your connected tools are included
 
 ## Use Claude's personalization features | Claude Help Center
 
-Source: https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features
-Path: 15-Claude-AI-Features/use-claude-s-personalization-features.md
+Source: https://support.claude.com/en/articles/10185728
+Path: 15-Claude-AI-Features/use-claude-s-personalization-features-claude-help-center.md
 
 # Use Claude's personalization features
-
-Updated today
 
 
 Claude offers several ways to personalize your experience. Each serves a different purpose in helping Claude better understand and meet your needs.
@@ -65502,7 +65478,7 @@ For your safety, Claude cannot access sensitive, high-risk sites such as:
 
 Claude asks for permission before accessing financial sites.
 
-It’s unlikely that we’ve captured all sites in these categories, so please report any omissions to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#493c3a2c3b3a282f2c3d300928273d213b2639202a672a2624).
+It’s unlikely that we’ve captured all sites in these categories, so please report any omissions to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#cebbbdabbcbdafa8abbab78eafa0baa6bca1bea7ade0ada1a3).
 
 ------------------------------------------------------------------------
 
@@ -67826,8 +67802,6 @@ Path: 15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md
 
 # What are artifacts and how do I use them?
 
-Updated today
-
 
 An **[artifact](https://claude.com/features/artifacts)** is anything Claude makes for you that you'd put in front of someone: a design, a deck, a document, a dashboard, or a small interactive tool. It opens beside your conversation, and you can edit it, come back to it, and share it with others. Ask for one in any conversation with Claude, including in Claude Code, or start from a template in the “Artifacts” tab.
 
@@ -68573,7 +68547,7 @@ Please complete the following application form with details about your team and 
 
 3.  **Please note that given the substantial number of applications we receive (sometimes thousands in a single week), we regret that we cannot provide individual responses to unapproved submissions.** In addition, we reserve the right to reject submissions for any reason and will not be able to provide explanations for each individual applicant. However, we appreciate the time and effort put into each submission and will carefully review all entries. Thank you for your understanding.
 
-If you are having an issue that requires a response urgently (e.g., you’ve suddenly run out of your credits before a major conference), please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f88a9d8b9d998a9b909d8a999b9b9d8b8bb899968c908a9788919bd69b9795). However, please note that we will not be able to respond if your question is already addressed by the following FAQ.
+If you are having an issue that requires a response urgently (e.g., you’ve suddenly run out of your credits before a major conference), please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#3f4d5a4c5a5e4d5c575a4d5e5c5c5a4c4c7f5e514b574d504f565c115c5052). However, please note that we will not be able to respond if your question is already addressed by the following FAQ.
 
 ------------------------------------------------------------------------
 

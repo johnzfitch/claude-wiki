@@ -2,8 +2,7 @@
 title: "Claude Partner Network Directory"
 source_url: "https://www.claude.com/partners/services"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-12T06:22:25Z"
-last_modified: "Sat, 12 Dec 2026 06:19:33 GMT"
+fetched_at: "2026-12-13T06:23:06Z"
 tags: ["api"]
 ---
 

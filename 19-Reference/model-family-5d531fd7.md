@@ -2,7 +2,7 @@
 title: "MODEL FAMILY"
 source_url: "https://www-cdn.anthropic.com/b0d46f8c8e2f4cca2833c17cb68435035c0bb5a9/apr-pricing-tokens_2023-05-10-213025_tnty.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-12T06:22:26Z"
+fetched_at: "2026-12-13T06:22:18Z"
 tags: ["news-research"]
 ---
 

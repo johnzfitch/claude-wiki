@@ -1,6 +1,6 @@
 # Billing & Plans
 
-67 pages. The full text of every page is in [llms.txt](llms.txt).
+68 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [Add or update your Claude Console organization's tax or VAT ID | Claude Help Center](i-need-to-add-or-update-my-claude-console-organization-s-tax-or-vat-id.md) — When create a Claude Console organization, you may have the option to enter your tax or VAT ID depending on your location:
 - [Add or update your paid Claude account’s tax or VAT ID | Claude Help Center](add-or-update-your-paid-claude-accounts-tax-or-vat-id-claude-help-center.md) — When you sign up for a Pro, Max, or Ultra subscription, you may have the option to enter your Tax or VAT ID depending on your location:
@@ -43,6 +43,7 @@
 - [Offer linked billing in your platform | Claude Help Center](offer-linked-billing-in-your-platform.md) — This article explains how to offer linked billing, which lets your customers link their own Claude Console organization to your app. We bill them directly, and…
 - [Paid plan billing FAQs | Claude Help Center](paid-plan-billing-faqs-claude-help-center.md) — This article covers Pro, Max, and Ultra subscriptions purchased on the web. If you subscribed through Claude for iOS or Claude for Android, your payment is…
 - [Plan for restricted models and access programs | Claude Help Center](plan-for-restricted-models-and-access-programs.md) — Some access is granted to your organization through a verification program and then turned on for each platform you use. If your organization relies on a…
+- [Plans & pricing | Claude by Anthropic](pricing-max.md) — - Limited usage every 5 hours and every week\
 - [Plans & pricing | Claude by Anthropic](pricing.md) — - Limited usage every 5 hours and every week\
 - [Pricing - Claude Platform Docs](about-claude-pricing.md) — Learn about Anthropic’s pricing structure for models and features
 - [Purchase and manage seats on Enterprise plans | Claude Help Center](purchasing-and-managing-seats-on-enterprise-plans.md) — This article covers how to add seats, manage your seat allocation, and handle member access on Enterprise plans. For pricing and billing details, see How am I…

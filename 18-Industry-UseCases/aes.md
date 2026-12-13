@@ -2,7 +2,7 @@
 title: "AES Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/aes"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-12T06:22:44Z"
+fetched_at: "2026-12-13T06:22:36Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -78,6 +78,21 @@ The cost savings have been equally impressive, with audit expenses reduced by 99
 AES sees generative AI as a transformative force in the energy industry. Otto emphasized, “The power of GenAI is in process improvement.” By using Claude to automate complex processes like safety audits, AES can redirect their focus to innovation and expansion in renewable energy.
 
 Dr. Otto envisions AI driving positive change in a traditionally conservative industry, explaining, “AI is important because it’s driving innovation and pushing people to question traditional ways of doing things. We’re reimagining processes that have been unchanged for decades.” With Claude’s advanced capabilities on Google Cloud, AES aims to streamline operations, manage more renewable assets efficiently, and ultimately accelerate the world’s transition to sustainable energy.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 
