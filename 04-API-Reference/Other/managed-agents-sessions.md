@@ -2,7 +2,7 @@
 title: "Start a session - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/sessions"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:30:48Z"
+fetched_at: "2026-12-14T06:31:02Z"
 tags: ["api", "authentication", "mcp"]
 ---
 
@@ -22,21 +22,17 @@ Create a session to run your agent and start running tasks.
 
 Beta
 
-[Models](managed-agents-overview.md#feature-availability)  
-- All models
-
-[Cloud platforms](managed-agents-overview.md#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](managed-agents-overview.md#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](managed-agents-overview.md#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- [Models](managed-agents-overview.md#feature-availability) 
+  - All models
+- [Cloud platforms](managed-agents-overview.md#feature-availability) 
+  - Claude API
+  - Amazon Bedrock
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](managed-agents-overview.md#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](managed-agents-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 A session is an agent instance within an environment. Each session references an [agent](managed-agents-agent-setup.md) and an [environment](managed-agents-environments.md) (both created separately), and maintains conversation history across multiple interactions. Sessions follow a two-step lifecycle: first [create the session](#creating-a-session), then [send a user event](#starting-the-session) to start work. You can also collapse both steps into one call with [`initial_events`](#seed-the-session-with-initial-events).
 
@@ -229,7 +225,7 @@ print(f"System: {override_session.agent.system}")
 
 #### Pin the inference geo for a session
 
-Because a `model` override replaces the agent’s `model` object in full, it also sets or clears the model’s [inference geo](../Guides/build-with-claude-data-residency.md) pin for the session. An override that includes `inference_geo` pins the geography that serves the session’s model requests. An override that omits it clears the agent’s pin, so the session follows the workspace’s `default_inference_geo`. The overridden value is validated against the workspace’s `allowed_inference_geos` when the session is created.
+Because a `model` override replaces the agent’s `model` object in full, it also sets or clears the model’s [inference geo](manage-claude-data-residency.md) pin for the session. An override that includes `inference_geo` pins the geography that serves the session’s model requests. An override that omits it clears the agent’s pin, so the session follows the workspace’s `default_inference_geo`. The overridden value is validated against the workspace’s `allowed_inference_geos` when the session is created.
 
 The following example starts a session from an agent whose model has no geo pin, and pins the session’s model requests to US inference by including `inference_geo` in the `model` override. The response echoes the value in `agent.model`:
 
@@ -313,6 +309,12 @@ print(session.id, session.budget.max_list_cost.amount)  # sesn_01... 125
 ```
 
 See [Session budgets](managed-agents-budgets.md) for how enforcement works, what counts toward list cost, and how budgets behave in multiagent sessions.
+
+### Turn on async tools
+
+Async tools let the agent keep working and respond to messages while its tool calls run. They change how your client answers tool calls, so read [Async tools in Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/async-tools) first.
+
+To turn async tools on, set `async_tools` to `{"type": "enabled"}` when you create the session.
 
 ## MCP authentication through vaults
 

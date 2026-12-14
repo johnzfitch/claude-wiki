@@ -2,7 +2,7 @@
 title: "List Models - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/models/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:32:14Z"
+fetched_at: "2026-12-14T06:31:13Z"
 tags: ["api"]
 ---
 
@@ -47,7 +47,7 @@ ID of the object to use as a cursor for pagination. When provided, returns the p
 
 
 
-lifecycle: optional array of "active" or "deprecated" or "retired"
+"lifecycle\[\]": optional array of "active" or "deprecated" or "retired"
 
 
 
@@ -135,7 +135,7 @@ Unique model identifier.
 
 
 
-capabilities: [ModelCapabilities](models.md#model_capabilities) { batch, citations, code_execution, 7 more } or null
+capabilities: [ModelCapabilities](models.md#model_capabilities) { async_tools, batch, citations, 8 more } or null
 
 
 
@@ -313,6 +313,9 @@ Response 200
     {
       "id": "claude-opus-5-5",
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },
@@ -405,7 +408,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -421,6 +424,9 @@ Response 200
     {
       "id": "claude-opus-5-5",
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },

@@ -2,7 +2,7 @@
 title: "SDK middleware - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/middleware"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:30:34Z"
+fetched_at: "2026-12-14T06:30:55Z"
 tags: ["api", "cli", "sdk"]
 ---
 
@@ -20,15 +20,13 @@ Intercept and modify the SDK’s requests and responses.
 
 SDK middleware
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents[\* Beta](#availability-beta-on-claude-api)
-
-[Cloud platforms](#feature-availability)  
-- All platforms
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents[\* Beta](#availability-beta-on-claude-api)
+- [Cloud platforms](#feature-availability) 
+  - All platforms
 
 The Anthropic SDK provides a middleware (or interceptor) hook that runs your code before the SDK sends a request and after it receives the response. Use middleware for cross-cutting concerns such as logging, custom retries, request annotation, and retrying a declined request on a [fallback model](#built-in-middleware).
 

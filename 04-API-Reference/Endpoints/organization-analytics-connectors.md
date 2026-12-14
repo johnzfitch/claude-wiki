@@ -2,7 +2,7 @@
 title: "Connectors - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/analytics/connectors"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:08Z"
+fetched_at: "2026-12-14T06:31:14Z"
 tags: ["api", "connectors"]
 ---
 

@@ -62,7 +62,7 @@ formatdate
 
 
 
-filter: optional array of string
+"filter\[\]": optional array of string
 
 
 
@@ -72,7 +72,7 @@ maxItems100
 
 
 
-group_by: optional array of [AnalyticsProjectGroupBy](https://platform.claude.com/docs/en/api/http/organization/analytics#analytics_project_group_by)
+"group_by\[\]": optional array of [AnalyticsProjectGroupBy](https://platform.claude.com/docs/en/api/http/organization/analytics#analytics_project_group_by)
 
 
 
@@ -124,7 +124,7 @@ order_by: optional string
 
 
 
-Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+Sort field. Supported on this endpoint: `project_id`. An unsupported value returns 400. The default is `project_id`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `rbac_group_id` or `user_id`.
 
 page: optional string
 
@@ -138,7 +138,7 @@ starting_date: optional string
 
 
 
-UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
 formatdate
 
@@ -212,7 +212,7 @@ distinct_user_count: number
 
 
 
-Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+Number of distinct users who used the project on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
 
 message_count: number
 
@@ -300,7 +300,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -482,7 +482,7 @@ formatdate
 
 
 
-filter: optional array of string
+"filter\[\]": optional array of string
 
 
 
@@ -492,7 +492,7 @@ maxItems100
 
 
 
-group_by: optional array of [AnalyticsArtifactGroupBy](https://platform.claude.com/docs/en/api/http/organization/analytics#analytics_artifact_group_by)
+"group_by\[\]": optional array of [AnalyticsArtifactGroupBy](https://platform.claude.com/docs/en/api/http/organization/analytics#analytics_artifact_group_by)
 
 
 
@@ -619,9 +619,10 @@ cURL
 
 
 ```python
-curl https://api.anthropic.com/v1/organizations/analytics/artifacts \
+curl -G https://api.anthropic.com/v1/organizations/analytics/artifacts \
     -H 'anthropic-version: 2026-10-21' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'date=2026-09-01'
 ```
 
 Response 200
@@ -651,7 +652,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -765,7 +766,7 @@ formatdate
 
 
 
-filter: optional array of string
+"filter\[\]": optional array of string
 
 
 
@@ -775,7 +776,7 @@ maxItems100
 
 
 
-group_by: optional array of [AnalyticsConnectorGroupBy](https://platform.claude.com/docs/en/api/http/organization/analytics#analytics_connector_group_by)
+"group_by\[\]": optional array of [AnalyticsConnectorGroupBy](https://platform.claude.com/docs/en/api/http/organization/analytics#analytics_connector_group_by)
 
 
 
@@ -831,7 +832,7 @@ order_by: optional string
 
 
 
-Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+Sort field. Supported on this endpoint: `connector_name`, `distinct_user_count`, `read_call_count`, `unclassified_call_count`, `write_call_count`. An unsupported value returns 400. The default is `connector_name`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `product`, `rbac_group_id`, or `user_id`. `read_call_count`, `write_call_count`, and `unclassified_call_count` return 400 when the requested dates include a day before 2026-05-29.
 
 page: optional string
 
@@ -845,7 +846,7 @@ starting_date: optional string
 
 
 
-UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
 formatdate
 
@@ -881,7 +882,7 @@ distinct_conversation_connector_used_count: number or null
 
 
 
-Number of distinct conversations in which the connector was used. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct conversations in which the connector was used. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -895,7 +896,7 @@ distinct_session_connector_used_count: number or null
 
 
 
-Number of distinct Claude Code sessions in which the connector was used. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Claude Code sessions in which the connector was used. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 connector_display_name: string or null
 
@@ -921,13 +922,13 @@ distinct_session_connector_used_count: number or null
 
 
 
-Number of distinct Cowork sessions in which the connector was used. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Cowork sessions in which the connector was used. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 distinct_user_count: number
 
 
 
-Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+Number of distinct users who used the connector on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
 
 individual_auth_distinct_user_count: number or null
 
@@ -987,7 +988,7 @@ distinct_conversation_connector_used_count: number or null
 
 
 
-Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -1001,7 +1002,7 @@ distinct_session_connector_used_count: number or null
 
 
 
-Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 product: optional string or null
 
@@ -1106,7 +1107,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -1228,7 +1229,13 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 Get per-plugin install + invocation usage for a given day, with pagination.
 
-Returns plugin usage metrics for the organization across Cowork and Claude Code, sorted by plugin name. The `plugin_name` value `third-party` is an aggregate bucket, not a plugin: it collects plugin activity, from either surface, for which the reporting client did not provide a plugin name — so an organization's own plugins can contribute both to their own named rows and to this bucket. Use `group_by[]` to break usage out per member, per RBAC group, or per product surface (Cowork / Claude Code), and `filter[]` to scope results; the parameter descriptions list the supported dimensions. Requires an API key with the `read:analytics` scope. `starting_date` / `ending_date` select range-rollup mode like `/skills`.
+Returns plugin usage metrics for the organization across Claude Code, Cowork, and Chat and Cowork unified (Cowork's features inside claude.ai chat), sorted by plugin name. The `plugin_name` value `third-party` is an aggregate bucket, not a plugin: it collects plugin activity, from any surface, for which the reporting client did not provide a plugin name — so an organization's own plugins can contribute both to their own named rows and to this bucket.
+
+The `plugin_name` value `anthropic-skills` is usually not a plugin that members installed. It collects use of skills that the Claude desktop app adds to some of the Cowork and Claude Code sessions it runs, such as Anthropic's built-in skills and skills enabled on a member's account. Skills used in chat or in cloud sessions almost never add to this row. So it can fall even when skill use does not, for example when work moves to chat or cloud sessions after Chat and Cowork unified is turned on.
+
+Skill use recorded without any plugin is in no `/plugins` row. `third-party` does not collect it, because that row is for plugins whose name was not provided. Outside those desktop sessions, this can include skills enabled on a member's account. Use `/skills` to track skill use.
+
+Use `group_by[]` to break usage out per member, per RBAC group, or per product surface, and `filter[]` to scope results; the parameter descriptions list the supported dimensions. Requires an API key with the `read:analytics` scope. `starting_date` / `ending_date` select range-rollup mode like `/skills`.
 
 ##### Query parameters
 
@@ -1254,7 +1261,7 @@ formatdate
 
 
 
-filter: optional array of string
+"filter\[\]": optional array of string
 
 
 
@@ -1264,7 +1271,7 @@ maxItems100
 
 
 
-group_by: optional array of [AnalyticsPluginGroupBy](https://platform.claude.com/docs/en/api/http/organization/analytics#analytics_plugin_group_by)
+"group_by\[\]": optional array of [AnalyticsPluginGroupBy](https://platform.claude.com/docs/en/api/http/organization/analytics#analytics_plugin_group_by)
 
 
 
@@ -1320,7 +1327,7 @@ order_by: optional string
 
 
 
-Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+Sort field. Supported on this endpoint: `plugin_name`, `distinct_user_count`, `install_count`, `invocation_count`. An unsupported value returns 400. The default is `plugin_name`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `product`, `rbac_group_id`, or `user_id`.
 
 page: optional string
 
@@ -1334,7 +1341,7 @@ starting_date: optional string
 
 
 
-UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
 formatdate
 
@@ -1390,13 +1397,13 @@ distinct_user_count: number
 
 
 
-Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+Number of distinct users with recorded install or invocation activity for the plugin on the requested day (install-only users count), or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
 
 install_count: number or null
 
 
 
-Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values.
+Number of distinct users who installed the plugin on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values.
 
 invocation_count: number
 
@@ -1508,7 +1515,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -1631,7 +1638,7 @@ formatdate
 
 
 
-filter: optional array of string
+"filter\[\]": optional array of string
 
 
 
@@ -1641,7 +1648,7 @@ maxItems100
 
 
 
-group_by: optional array of [AnalyticsSkillGroupBy](https://platform.claude.com/docs/en/api/http/organization/analytics#analytics_skill_group_by)
+"group_by\[\]": optional array of [AnalyticsSkillGroupBy](https://platform.claude.com/docs/en/api/http/organization/analytics#analytics_skill_group_by)
 
 
 
@@ -1697,7 +1704,7 @@ order_by: optional string
 
 
 
-Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+Sort field. Supported on this endpoint: `skill_name`, `attributed_list_price`, `distinct_user_count`, `estimated_overage_spend`, `invocation_count`. An unsupported value returns 400. The default is `skill_name`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]` or a filter on `product`, `rbac_group_id`, or `user_id`.
 
 page: optional string
 
@@ -1711,7 +1718,7 @@ starting_date: optional string
 
 
 
-UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
 formatdate
 
@@ -1753,7 +1760,7 @@ distinct_conversation_skill_used_count: number or null
 
 
 
-Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -1767,7 +1774,7 @@ distinct_session_skill_used_count: number or null
 
 
 
-Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -1781,7 +1788,7 @@ distinct_session_skill_used_count: number or null
 
 
 
-Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 currency: string or null
 
@@ -1793,7 +1800,7 @@ distinct_user_count: number
 
 
 
-Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window's per-member daily rows, never a sum of per-day values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted.
+Number of distinct users who used the skill on the requested day, or, in date-range mode, over the requested window — recomputed as an exact distinct count over the window, never a sum of per-day values. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted.
 
 enable_count: number or null
 
@@ -1881,7 +1888,7 @@ distinct_conversation_skill_used_count: number or null
 
 
 
-Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -1895,7 +1902,7 @@ distinct_session_skill_used_count: number or null
 
 
 
-Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 product: optional string or null
 
@@ -2002,7 +2009,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -2152,7 +2159,7 @@ formatdate
 
 
 
-filter: optional array of string
+"filter\[\]": optional array of string
 
 
 
@@ -2431,9 +2438,10 @@ cURL
 
 
 ```python
-curl https://api.anthropic.com/v1/organizations/analytics/summaries \
+curl -G https://api.anthropic.com/v1/organizations/analytics/summaries \
     -H 'anthropic-version: 2026-10-21' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'starting_date=2026-09-01'
 ```
 
 Response 200
@@ -2489,7 +2497,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -2630,7 +2638,7 @@ formatdate
 
 
 
-filter: optional array of string
+"filter\[\]": optional array of string
 
 
 
@@ -2640,7 +2648,7 @@ maxItems100
 
 
 
-group_by: optional array of [AnalyticsUserGroupBy](https://platform.claude.com/docs/en/api/http/organization/analytics#analytics_user_group_by)
+"group_by\[\]": optional array of [AnalyticsUserGroupBy](https://platform.claude.com/docs/en/api/http/organization/analytics#analytics_user_group_by)
 
 
 
@@ -2682,7 +2690,7 @@ order_by: optional string
 
 
 
-Sort field. Restricted to the endpoint's sort column plus its rankable metrics (metrics default to descending; a few metrics rank in date-range mode only, per the endpoint's documented orderable set).
+Sort field. Supported on this endpoint: `email_address`, `chat_cowork_unified_metrics.chat.message_count`, `chat_cowork_unified_metrics.sessions.action_count`, `chat_cowork_unified_metrics.sessions.artifacts_created_count`, `chat_cowork_unified_metrics.sessions.file_edit_count`, `chat_cowork_unified_metrics.sessions.message_count`, `chat_metrics.distinct_skills_used_count`, `chat_metrics.message_count`, `claude_code_metrics.core_metrics.artifacts_created_count`, `claude_code_metrics.core_metrics.commit_count`, `claude_code_metrics.core_metrics.distinct_session_count`, `claude_code_metrics.core_metrics.lines_of_code.added_count`, `claude_code_metrics.core_metrics.lines_of_code.removed_count`, `claude_code_metrics.core_metrics.pull_request_count`, `cowork_metrics.action_count`, `cowork_metrics.artifacts_created_count`, `cowork_metrics.distinct_connectors_used_count`, `cowork_metrics.distinct_plugins_used_count`, `cowork_metrics.distinct_session_count`, `cowork_metrics.file_edit_count`, `cowork_metrics.message_count`, `design_metrics.distinct_projects_used_count`, `design_metrics.distinct_session_count`, `design_metrics.message_count`, `last_activity_date`, `office_metrics.excel.distinct_session_count`, `office_metrics.excel.message_count`, `office_metrics.outlook.distinct_session_count`, `office_metrics.outlook.message_count`, `office_metrics.powerpoint.distinct_session_count`, `office_metrics.powerpoint.message_count`, `office_metrics.word.distinct_session_count`, `office_metrics.word.message_count`, `web_search_count`. An unsupported value returns 400. The default is `email_address`. Sending it, or `order` without `order_by`, returns 400 if the request also has `group_by[]`. `last_activity_date` can be used only with `starting_date`. The `chat_cowork_unified_metrics` values can be used only where Chat and Cowork unified is available. With a `project_id` filter, the only metrics supported are `chat_metrics.message_count`, `chat_cowork_unified_metrics.chat.message_count`, and `last_activity_date`.
 
 page: optional string
 
@@ -2696,7 +2704,7 @@ starting_date: optional string
 
 
 
-UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate via HLL with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
+UTC date in YYYY-MM-DD format. Start of a date range (inclusive). Enables rollup mode: one row per entity aggregated over the whole range — addable counters are summed across days, and a distinct count is never summed where summing could double-count (a field's range value is recomputed exactly over the window, approximate with typical error under 2%, null, or — for the creation-event counts, whose per-day values cannot overlap — a per-day sum that is itself exact; each field's own description says which). Use either `date` or `starting_date`, not both. Data is typically available with a 1-day lag (varies by query; the error for a too-recent date names the latest available day) and may be revised by a few percent over the following days. No earlier than 2026-01-01.
 
 formatdate
 
@@ -2762,13 +2770,13 @@ distinct_projects_used_count: number or null
 
 
 
-Number of distinct Claude Design projects the user worked in. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Claude Design projects the user worked in. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 distinct_session_count: number or null
 
 
 
-Number of distinct Claude Design sessions. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Claude Design sessions. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 message_count: number
 
@@ -2808,7 +2816,7 @@ distinct_session_count: number or null
 
 
 
-Number of distinct Claude Science sessions. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Claude Science sessions. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 message_count: number
 
@@ -3125,7 +3133,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -3488,7 +3496,7 @@ distinct_conversation_connector_used_count: number or null
 
 
 
-Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -3510,7 +3518,7 @@ distinct_conversation_connector_used_count: number or null
 
 
 
-Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -3524,7 +3532,7 @@ distinct_session_connector_used_count: number or null
 
 
 
-Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -3538,7 +3546,7 @@ distinct_session_connector_used_count: number or null
 
 
 
-Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -3552,7 +3560,7 @@ distinct_conversation_connector_used_count: number or null
 
 
 
-Number of distinct conversations in which the connector was used. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct conversations in which the connector was used. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -3566,7 +3574,7 @@ distinct_session_connector_used_count: number or null
 
 
 
-Number of distinct Claude Code sessions in which the connector was used. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Claude Code sessions in which the connector was used. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -3580,7 +3588,7 @@ distinct_session_connector_used_count: number or null
 
 
 
-Number of distinct Cowork sessions in which the connector was used. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Cowork sessions in which the connector was used. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -3624,7 +3632,7 @@ distinct_session_connector_used_count: number or null
 
 
 
-Number of distinct Office Agent sessions in which the connector was used. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Office Agent sessions in which the connector was used. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -3704,13 +3712,13 @@ distinct_projects_used_count: number or null
 
 
 
-Number of distinct Claude Design projects the user worked in. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Claude Design projects the user worked in. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 distinct_session_count: number or null
 
 
 
-Number of distinct Claude Design sessions. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Claude Design sessions. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 message_count: number
 
@@ -3764,19 +3772,19 @@ distinct_connectors_used_count: number or null
 
 
 
-Number of distinct MCP connectors used. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct MCP connectors used. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 distinct_session_count: number or null
 
 
 
-Number of distinct Office Agent sessions. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Office Agent sessions. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 distinct_skills_used_count: number or null
 
 
 
-Number of distinct skills used. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct skills used. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 message_count: number
 
@@ -3926,7 +3934,7 @@ distinct_session_count: number or null
 
 
 
-Number of distinct Claude Science sessions. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Claude Science sessions. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 message_count: number
 
@@ -3974,7 +3982,7 @@ distinct_conversation_skill_used_count: number or null
 
 
 
-Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -3996,7 +4004,7 @@ distinct_conversation_skill_used_count: number or null
 
 
 
-Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -4010,7 +4018,7 @@ distinct_session_skill_used_count: number or null
 
 
 
-Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -4024,7 +4032,7 @@ distinct_session_skill_used_count: number or null
 
 
 
-Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -4038,7 +4046,7 @@ distinct_conversation_skill_used_count: number or null
 
 
 
-Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -4052,7 +4060,7 @@ distinct_session_skill_used_count: number or null
 
 
 
-Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -4066,7 +4074,7 @@ distinct_session_skill_used_count: number or null
 
 
 
-Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -4110,7 +4118,7 @@ distinct_session_skill_used_count: number or null
 
 
 
-Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -4704,7 +4712,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/spending-rate-limits-6781ad72.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/platform-claude-com-playground.md) in the Claude Console.
 
 ##### Path parameters
 
@@ -5055,7 +5063,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/spending-rate-limits-6781ad72.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/platform-claude-com-playground.md) in the Claude Console.
 
 ##### [Update API Key](https://platform.claude.com/docs/en/api/http/organization/api_keys/update)
 
@@ -13064,7 +13072,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -13221,7 +13229,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -13430,7 +13438,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -13630,7 +13638,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -13820,7 +13828,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -13991,7 +13999,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -14289,7 +14297,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -14506,7 +14514,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -14998,7 +15006,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -15348,7 +15356,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -15660,7 +15668,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -17648,7 +17656,7 @@ Opaque cursor from a previous response's `next_page` field.
 
 
 
-period: optional array of [SpendLimitPeriod](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_limit_period)
+"period\[\]": optional array of [SpendLimitPeriod](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_limit_period)
 
 
 
@@ -17672,7 +17680,7 @@ One of the following:
 
 
 
-user_ids: optional array of string
+"user_ids\[\]": optional array of string
 
 
 
@@ -17696,7 +17704,7 @@ Read more about versioning and our version history [here](versioning.md).
 
 
 
-data: array of [SpendSummary](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_summary) { actor, amount, currency, 5 more }
+data: array of [SpendSummary](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_summary) { actor, amount, auto_raise, 6 more }
 
 
 
@@ -17779,6 +17787,14 @@ amount: string or null
 
 
 Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+
+
+
+auto_raise: [SpendLimitAutoRaise](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_limit_auto_raise) { expires_at, reverts_to, spend_limit_increase_request_id } or null
+
+
+
+The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
 
 currency: string
 
@@ -18152,6 +18168,14 @@ Response 200
         "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
       },
       "amount": "50000",
+      "auto_raise": {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "reverts_to": {
+          "amount": "50000",
+          "type": "amount"
+        },
+        "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+      },
       "currency": "USD",
       "period": "daily",
       "period_to_date_spend": "12050.5",
@@ -18170,7 +18194,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -18192,6 +18216,14 @@ Response 200
         "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
       },
       "amount": "50000",
+      "auto_raise": {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "reverts_to": {
+          "amount": "50000",
+          "type": "amount"
+        },
+        "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+      },
       "currency": "USD",
       "period": "daily",
       "period_to_date_spend": "12050.5",
@@ -18378,6 +18410,70 @@ One of the following:
 
 
 
+resolution: [SpendLimitIncreaseRequestResolution](https://platform.claude.com/docs/en/api/http/organization/spend_limits/increase_requests#spend_limit_increase_request_resolution) or null
+
+
+
+How the request was resolved, or `null` while it is pending.
+
+One of the following:
+
+
+
+SpendLimitIncreaseRequestDecisionResolution object{ type: "decision" }
+
+
+
+The request was resolved in some way other than automatic approval: an approve or deny call to this API, an admin's action in claude.ai, or an action by Anthropic.
+
+
+
+type: "decision"
+
+
+
+Always `decision` for this variant.
+
+defaultdecision
+
+
+
+SpendLimitIncreaseRequestAutoApprovalResolution object{ type: "auto_approval", amount, currency, increase_amount }
+
+
+
+The request was approved automatically under the organization's auto-approval setting. The member's per-user limit for the request's `period` was raised by a fixed amount for the rest of that period. While the raise is in place, that limit's `auto_raise` field says when it expires.
+
+
+
+type: "auto_approval"
+
+
+
+Always `auto_approval` for this variant.
+
+defaultauto_approval
+
+amount: string
+
+
+
+The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+currency: string
+
+
+
+ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+increase_amount: string
+
+
+
+What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
+
+
 resolved_at: string or null
 
 
@@ -18396,7 +18492,7 @@ One of the following:
 
 
 
-spend_limit: [SpendLimit](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_limit) { type: "spend_limit", id, amount, 6 more } or null
+spend_limit: [SpendLimit](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_limit) { type: "spend_limit", id, amount, 7 more } or null
 
 
 
@@ -18404,7 +18500,7 @@ A configured spend limit: a cap on metered spend for one scope and period.
 
 
 
-spend_summary: [SpendSummary](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_summary) { actor, amount, currency, 5 more } or null
+spend_summary: [SpendSummary](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_summary) { actor, amount, auto_raise, 6 more } or null
 
 
 
@@ -18481,6 +18577,9 @@ Response 200
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -18492,6 +18591,14 @@ Response 200
   "spend_limit": {
     "id": "id",
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "created_at": "2019-12-27T18:11:19.117Z",
     "currency": "USD",
     "is_enabled": true,
@@ -18512,6 +18619,14 @@ Response 200
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -18530,7 +18645,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -18552,6 +18667,9 @@ Response 200
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -18563,6 +18681,14 @@ Response 200
   "spend_limit": {
     "id": "id",
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "created_at": "2019-12-27T18:11:19.117Z",
     "currency": "USD",
     "is_enabled": true,
@@ -18583,6 +18709,14 @@ Response 200
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -18663,7 +18797,7 @@ suppress_notification: optional boolean
 
 
 
-SpendLimitIncreaseRequest object{ type: "spend_limit_increase_request", id, actor, 6 more }
+SpendLimitIncreaseRequest object{ type: "spend_limit_increase_request", id, actor, 7 more }
 
 
 
@@ -18715,6 +18849,9 @@ Response 200
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -18732,6 +18869,14 @@ Response 200
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -18750,7 +18895,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -18772,6 +18917,9 @@ Response 200
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -18789,6 +18937,14 @@ Response 200
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -18841,7 +18997,7 @@ Pending requests include a live `spend_summary` for the requester. Requests whos
 
 ##### Query parameters
 
-actor_ids: optional array of string
+"actor_ids\[\]": optional array of string
 
 
 
@@ -18867,7 +19023,7 @@ Opaque cursor from a previous response's `next_page`.
 
 
 
-status: optional array of [SpendLimitIncreaseRequestStatus](https://platform.claude.com/docs/en/api/http/organization/spend_limits/increase_requests#spend_limit_increase_request_status)
+"status\[\]": optional array of [SpendLimitIncreaseRequestStatus](https://platform.claude.com/docs/en/api/http/organization/spend_limits/increase_requests#spend_limit_increase_request_status)
 
 
 
@@ -18903,7 +19059,7 @@ Read more about versioning and our version history [here](versioning.md).
 
 
 
-data: array of [SpendLimitIncreaseRequest](https://platform.claude.com/docs/en/api/http/organization/spend_limits/increase_requests#spend_limit_increase_request) { type: "spend_limit_increase_request", id, actor, 6 more }
+data: array of [SpendLimitIncreaseRequest](https://platform.claude.com/docs/en/api/http/organization/spend_limits/increase_requests#spend_limit_increase_request) { type: "spend_limit_increase_request", id, actor, 7 more }
 
 
 
@@ -18959,6 +19115,70 @@ One of the following:
 
 
 
+resolution: [SpendLimitIncreaseRequestResolution](https://platform.claude.com/docs/en/api/http/organization/spend_limits/increase_requests#spend_limit_increase_request_resolution) or null
+
+
+
+How the request was resolved, or `null` while it is pending.
+
+One of the following:
+
+
+
+SpendLimitIncreaseRequestDecisionResolution object{ type: "decision" }
+
+
+
+The request was resolved in some way other than automatic approval: an approve or deny call to this API, an admin's action in claude.ai, or an action by Anthropic.
+
+
+
+type: "decision"
+
+
+
+Always `decision` for this variant.
+
+defaultdecision
+
+
+
+SpendLimitIncreaseRequestAutoApprovalResolution object{ type: "auto_approval", amount, currency, increase_amount }
+
+
+
+The request was approved automatically under the organization's auto-approval setting. The member's per-user limit for the request's `period` was raised by a fixed amount for the rest of that period. While the raise is in place, that limit's `auto_raise` field says when it expires.
+
+
+
+type: "auto_approval"
+
+
+
+Always `auto_approval` for this variant.
+
+defaultauto_approval
+
+amount: string
+
+
+
+The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+currency: string
+
+
+
+ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+increase_amount: string
+
+
+
+What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
+
+
 resolved_at: string or null
 
 
@@ -18977,7 +19197,7 @@ One of the following:
 
 
 
-spend_summary: [SpendSummary](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_summary) { actor, amount, currency, 5 more } or null
+spend_summary: [SpendSummary](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_summary) { actor, amount, auto_raise, 6 more } or null
 
 
 
@@ -19041,6 +19261,9 @@ Response 200
       },
       "created_at": "2019-12-27T18:11:19.117Z",
       "period": "daily",
+      "resolution": {
+        "type": "decision"
+      },
       "resolved_at": "2019-12-27T18:11:19.117Z",
       "resolved_by": {
         "deleted": true,
@@ -19058,6 +19281,14 @@ Response 200
           "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
         },
         "amount": "50000",
+        "auto_raise": {
+          "expires_at": "2019-12-27T18:11:19.117Z",
+          "reverts_to": {
+            "amount": "50000",
+            "type": "amount"
+          },
+          "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+        },
         "currency": "USD",
         "period": "daily",
         "period_to_date_spend": "12050.5",
@@ -19079,7 +19310,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -19103,6 +19334,9 @@ Response 200
       },
       "created_at": "2019-12-27T18:11:19.117Z",
       "period": "daily",
+      "resolution": {
+        "type": "decision"
+      },
       "resolved_at": "2019-12-27T18:11:19.117Z",
       "resolved_by": {
         "deleted": true,
@@ -19120,6 +19354,14 @@ Response 200
           "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
         },
         "amount": "50000",
+        "auto_raise": {
+          "expires_at": "2019-12-27T18:11:19.117Z",
+          "reverts_to": {
+            "amount": "50000",
+            "type": "amount"
+          },
+          "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+        },
         "currency": "USD",
         "period": "daily",
         "period_to_date_spend": "12050.5",
@@ -19194,7 +19436,7 @@ Read more about versioning and our version history [here](versioning.md).
 
 
 
-SpendLimitIncreaseRequest object{ type: "spend_limit_increase_request", id, actor, 6 more }
+SpendLimitIncreaseRequest object{ type: "spend_limit_increase_request", id, actor, 7 more }
 
 
 
@@ -19230,6 +19472,9 @@ Response 200
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -19247,6 +19492,14 @@ Response 200
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -19265,7 +19518,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -19287,6 +19540,9 @@ Response 200
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -19304,6 +19560,14 @@ Response 200
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -19375,7 +19639,7 @@ Deny a pending spend limit increase request.
 
 
 
-SpendLimitIncreaseRequest object{ type: "spend_limit_increase_request", id, actor, 6 more }
+SpendLimitIncreaseRequest object{ type: "spend_limit_increase_request", id, actor, 7 more }
 
 
 
@@ -19386,6 +19650,70 @@ SpendLimitIncreaseRequestActor = [SpendLimitUserActor](https://platform.claude.c
 
 
 Who submitted the increase request.
+
+One of the following:
+
+
+
+SpendLimitIncreaseRequestAutoApprovalResolution object{ type: "auto_approval", amount, currency, increase_amount }
+
+
+
+The request was approved automatically under the organization's auto-approval setting. The member's per-user limit for the request's `period` was raised by a fixed amount for the rest of that period. While the raise is in place, that limit's `auto_raise` field says when it expires.
+
+
+
+type: "auto_approval"
+
+
+
+Always `auto_approval` for this variant.
+
+defaultauto_approval
+
+amount: string
+
+
+
+The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+currency: string
+
+
+
+ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+increase_amount: string
+
+
+
+What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
+
+
+SpendLimitIncreaseRequestDecisionResolution object{ type: "decision" }
+
+
+
+The request was resolved in some way other than automatic approval: an approve or deny call to this API, an admin's action in claude.ai, or an action by Anthropic.
+
+
+
+type: "decision"
+
+
+
+Always `decision` for this variant.
+
+defaultdecision
+
+
+
+SpendLimitIncreaseRequestResolution = [SpendLimitIncreaseRequestDecisionResolution](https://platform.claude.com/docs/en/api/http/organization/spend_limits/increase_requests#spend_limit_increase_request_decision_resolution) or [SpendLimitIncreaseRequestAutoApprovalResolution](https://platform.claude.com/docs/en/api/http/organization/spend_limits/increase_requests#spend_limit_increase_request_auto_approval_resolution)
+
+
+
+How the request was resolved: `auto_approval` when it was approved automatically under the organization's auto-approval setting, and `decision` for every other resolution (an approve or deny call to this API, an admin's action in claude.ai, or an action by Anthropic).
 
 One of the following:
 
@@ -19421,7 +19749,7 @@ One of the following:
 
 
 
-IncreaseRequestApproveResponse object{ type: "spend_limit_increase_request", id, actor, 7 more }
+IncreaseRequestApproveResponse object{ type: "spend_limit_increase_request", id, actor, 8 more }
 
 ---
 
@@ -19453,11 +19781,113 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-SpendLimit object{ type: "spend_limit", id, amount, 6 more }
+SpendLimit object{ type: "spend_limit", id, amount, 7 more }
 
 
 
 A configured spend limit: a cap on metered spend for one scope and period.
+
+
+
+SpendLimitAutoRaise object{ expires_at, reverts_to, spend_limit_increase_request_id }
+
+
+
+An automatic raise on a per-user limit, set when a member's spend-limit increase request was approved automatically. Anthropic reverts the limit some time after `expires_at`, unless it is set to a different amount first.
+
+
+
+SpendLimitAutoRaiseRevertsTo = [SpendLimitAutoRaiseRevertsToAmount](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_limit_auto_raise_reverts_to_amount) or [SpendLimitAutoRaiseRevertsToInherited](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_limit_auto_raise_reverts_to_inherited)
+
+
+
+What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+One of the following:
+
+
+
+SpendLimitAutoRaiseRevertsToAmount object{ type: "amount", amount }
+
+
+
+The member had a per-user limit before the raise. The revert restores this amount.
+
+
+
+type: "amount"
+
+
+
+Always `amount` for this variant.
+
+defaultamount
+
+amount: string
+
+
+
+The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+
+
+SpendLimitAutoRaiseRevertsToInherited object{ type: "inherited" }
+
+
+
+The member had no per-user limit for this period before the raise. The revert removes this limit, and any inherited limit applies again.
+
+
+
+type: "inherited"
+
+
+
+Always `inherited` for this variant.
+
+defaultinherited
+
+
+
+SpendLimitAutoRaiseRevertsToAmount object{ type: "amount", amount }
+
+
+
+The member had a per-user limit before the raise. The revert restores this amount.
+
+
+
+type: "amount"
+
+
+
+Always `amount` for this variant.
+
+defaultamount
+
+amount: string
+
+
+
+The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+
+
+SpendLimitAutoRaiseRevertsToInherited object{ type: "inherited" }
+
+
+
+The member had no per-user limit for this period before the raise. The revert removes this limit, and any inherited limit applies again.
+
+
+
+type: "inherited"
+
+
+
+Always `inherited` for this variant.
+
+defaultinherited
 
 
 
@@ -19681,7 +20111,7 @@ Tagged ID of the workspace the spend limit applies to.
 
 
 
-SpendSummary object{ actor, amount, currency, 5 more }
+SpendSummary object{ actor, amount, auto_raise, 6 more }
 
 
 
@@ -25924,7 +26354,7 @@ error_code: "change_outcome_unknown"
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/spending-rate-limits-6781ad72.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/platform-claude-com-playground.md) in the Claude Console.
 
 ##### [Update API Key](https://platform.claude.com/docs/en/api/http/organization/api_keys/update)
 

@@ -2,7 +2,7 @@
 title: "Using Agent Skills with the API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/skills-guide"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:32:01Z"
+fetched_at: "2026-12-14T06:30:47Z"
 tags: ["agents", "api", "skills"]
 ---
 
@@ -20,21 +20,17 @@ Learn how to use Agent Skills to extend Claude’s capabilities through the API.
 
 [Agent Skills](../Agents-Tools/agents-and-tools-agent-skills-overview.md)
 
-[Models](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability)  
-- All models
-
-[APIs](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-- Microsoft FoundryHosted on Anthropic
-
-[Data handling](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- [Models](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability) 
+  - All models
+- [APIs](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+  - Microsoft FoundryHosted on Anthropic
+- [Data handling](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Agent Skills extend Claude’s capabilities through organized folders of instructions, scripts, and resources. This guide shows you how to use pre-built and custom Skills through the API and how to create and manage custom Skills.
 

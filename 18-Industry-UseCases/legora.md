@@ -2,7 +2,7 @@
 title: "Legora Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/legora"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:49Z"
+fetched_at: "2026-12-14T06:32:48Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -79,6 +79,21 @@ Looking ahead, Legora sees AI transforming legal practice—with humans at the c
 This philosophy drives their expanding collaboration with Anthropic. Beyond their current platform, Legora now uses Claude Code to accelerate development. “Technology doesn’t stand still—you have to stay at the forefront of innovation to deliver the best services to clients,” Junestrand emphasized. “We are a company that continues to innovate and evolve our solutions, and we require partners that enable us to do this.”
 
 With Claude at their foundation, Legora is building the future of legal technology—where AI enhances rather than replaces the essential human elements of legal work.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

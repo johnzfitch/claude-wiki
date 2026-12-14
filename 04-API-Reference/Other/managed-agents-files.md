@@ -2,7 +2,7 @@
 title: "Adding files - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/files"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:48Z"
+fetched_at: "2026-12-14T06:31:43Z"
 tags: ["api"]
 ---
 
@@ -22,21 +22,17 @@ Upload files and mount them in your sandbox for reading and processing.
 
 Beta
 
-[Models](managed-agents-overview.md#feature-availability)  
-- All models
-
-[Cloud platforms](managed-agents-overview.md#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](managed-agents-overview.md#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](managed-agents-overview.md#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- [Models](managed-agents-overview.md#feature-availability) 
+  - All models
+- [Cloud platforms](managed-agents-overview.md#feature-availability) 
+  - Claude API
+  - Amazon Bedrock
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](managed-agents-overview.md#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](managed-agents-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 You can provide files to your agent by uploading them through the Files API and mounting them in the session’s sandbox.
 

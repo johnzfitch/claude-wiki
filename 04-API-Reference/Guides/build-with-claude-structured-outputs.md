@@ -2,7 +2,7 @@
 title: "Structured outputs - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:31:25Z"
+fetched_at: "2026-12-14T06:31:31Z"
 tags: ["api", "sdk"]
 ---
 
@@ -20,21 +20,15 @@ Get validated JSON results from agent workflows
 
 Structured outputs
 
-Feature of  
-[Messages API](build-with-claude-working-with-messages.md)
-
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRQualifiedZDR eligible (qualified)HIPAAHIPAA eligible
+- Feature of [Messages API](build-with-claude-working-with-messages.md)
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRQualifiedZDR eligible (qualified)HIPAAHIPAA eligible
 
 Structured outputs constrain Claude’s responses to follow a specific schema, ensuring valid, parseable output for downstream processing. Structured outputs provide two complementary features:
 

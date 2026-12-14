@@ -249,7 +249,7 @@ On the API, we’re giving developers better control over model effort and more 
 - **Context compaction (beta).** Long-running conversations and agentic tasks often hit the context window. [Context compaction](../04-API-Reference/Guides/build-with-claude-compaction.md) automatically summarizes and replaces older context when the conversation approaches a configurable threshold, letting Claude perform longer tasks without hitting limits.
 - **1M token context (beta).** Opus 4.6 is our first Opus-class model with 1M token context. Premium pricing applies for prompts exceeding 200k tokens (\$10/\$37.50 per million input/output tokens), available only on the Claude Platform.
 - **128k output tokens.** Opus 4.6 supports outputs of up to 128k tokens, which lets Claude complete larger-output tasks without breaking them into multiple requests.
-- **US-only inference.** For workloads that need to run in the United States, [US-only inference](../04-API-Reference/Guides/build-with-claude-data-residency.md) is available at 1.1× token pricing.
+- **US-only inference.** For workloads that need to run in the United States, [US-only inference](../04-API-Reference/Other/manage-claude-data-residency.md) is available at 1.1× token pricing.
 
 **Product updates**
 

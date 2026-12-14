@@ -2,7 +2,7 @@
 title: "Advisor tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-06T06:30:17Z"
+fetched_at: "2026-12-14T06:30:35Z"
 tags: ["agents", "api", "billing", "prompting"]
 ---
 
@@ -22,24 +22,19 @@ Pair a faster executor model with a higher-intelligence advisor model that provi
 
 Beta
 
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](#feature-availability)  
-- Varies; see details
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAANot HIPAA eligible
+- [Models](#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](#feature-availability) 
+  - Varies; see details
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAANot HIPAA eligible
 
 Usage differs by product
 

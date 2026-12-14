@@ -2,7 +2,7 @@
 title: "PHP SDK - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/php"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:31:29Z"
+fetched_at: "2026-12-14T06:31:35Z"
 tags: ["api", "sdk"]
 ---
 
@@ -22,7 +22,7 @@ The Anthropic PHP library provides convenient access to the Claude API from any 
 
 
 
-For API feature documentation with code examples, see the [API reference](../Endpoints/overview.md). This page covers PHP-specific SDK features and configuration.
+This page covers what’s specific to the PHP SDK. To use Claude’s features, such as tools and structured outputs, see the guides in the [Features overview](../Guides/build-with-claude-overview.md). For every API method and parameter, see the [PHP API Reference](https://platform.claude.com/docs/en/api/php).
 
 ## Installation
 
@@ -88,6 +88,10 @@ foreach ($stream as $event) {
 Streaming requires an HTTP client that returns the response body incrementally. When Guzzle is the discovered PSR-18 client, the SDK configures it for streaming automatically. With a buffering client, the `foreach` loop yields every event at once when the response completes instead of incrementally; if you observe that symptom, install Guzzle or supply a streaming-capable PSR-18 client through the `streamingTransporter` request option:
 
 ```python
+use Anthropic\RequestOptions;
+use GuzzleHttp\Client as GuzzleClient;
+
+$myStreamingClient = new GuzzleClient(['stream' => true]);
 $client = new Client(
     requestOptions: RequestOptions::with(streamingTransporter: $myStreamingClient),
 );
@@ -112,7 +116,7 @@ Use the `maxRetries` request option to configure or disable retries:
 ```python
 use Anthropic\Messages\Model;
 use Anthropic\RequestOptions;
-// ...
+
 // Configure the default for all requests:
 $client = new Client(requestOptions: RequestOptions::with(maxRetries: 0));
 
@@ -126,6 +130,30 @@ $result = $client->messages->create(
 ```
 
 
+
+## Timeouts
+
+By default, non-streaming requests time out after 10 minutes. Use the `timeout` request option (in seconds) to configure this:
+
+```python
+use Anthropic\Messages\Model;
+use Anthropic\RequestOptions;
+
+// Configure the default for all requests:
+$client = new Client(requestOptions: RequestOptions::with(timeout: 20));
+
+// Or, configure per-request:
+$result = $client->messages->create(
+    maxTokens: 1024,
+    messages: [['role' => 'user', 'content' => 'Hello, Claude']],
+    model: Model::CLAUDE_OPUS_5_5,
+    requestOptions: RequestOptions::with(timeout: 60),
+);
+```
+
+
+
+By default, a stream that has started fails after 5 minutes with no data. To change that limit, set the `streamIdleTimeout` request option (in seconds) in the same way.
 
 ## Pagination
 
@@ -162,10 +190,6 @@ When your application registers an OpenTelemetry tracer provider, the SDK emits 
 
 You can send undocumented parameters to any endpoint, and read undocumented response properties, as follows:
 
-
-
-The `extra*` parameters of the same name override the documented parameters.
-
 ```python
 <?php
 // ...
@@ -184,6 +208,15 @@ $message = $client->messages->create(
 ```
 
 
+
+Write keys as the API spells them, such as `max_tokens`. If a body key or header matches a documented parameter, the result depends on the option:
+
+- **`extraBodyParams`:** The extra value replaces the whole parameter, including any nested values.
+- **`extraHeaders`:** The extra value replaces the header, even one that the SDK sets by default.
+
+Some headers are exceptions. For example, if the client gets its token from a CLI sign-in or Workload Identity Federation, the SDK sets `Authorization` itself. To send betas, use a beta method’s `betas` parameter instead of an `anthropic-beta` header (see [Beta headers](../Endpoints/beta-headers.md)).
+
+Set each query parameter in one place: as a documented parameter or in `extraQueryParams`.
 
 ### Undocumented request parameters
 
@@ -279,5 +312,5 @@ Every request to the Claude API uses an API version. With this SDK, your request
 
 - [GitHub repository](https://github.com/anthropics/anthropic-sdk-php)
 - [Packagist](https://packagist.org/packages/anthropic-ai/sdk)
-- [API reference](../Endpoints/overview.md)
+- [PHP API Reference](https://platform.claude.com/docs/en/api/php)
 - [Streaming Messages](../Guides/build-with-claude-streaming.md)

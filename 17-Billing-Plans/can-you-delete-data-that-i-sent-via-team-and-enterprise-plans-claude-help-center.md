@@ -2,7 +2,7 @@
 title: "Can you delete data that I sent via Team and Enterprise plans? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9796617"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-13T06:22:06Z"
+fetched_at: "2026-12-14T06:32:30Z"
 tags: ["billing", "enterprise"]
 ---
 

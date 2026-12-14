@@ -2,7 +2,7 @@
 title: "Tool search tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-06T06:30:47Z"
+fetched_at: "2026-12-14T06:29:54Z"
 tags: ["api", "mcp", "prompting", "search"]
 ---
 
@@ -20,21 +20,15 @@ Scale to hundreds or thousands of tools by letting Claude search your tool catal
 
 Tool search tool
 
-Feature of  
-[Messages API](../Guides/build-with-claude-working-with-messages.md)
-
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Messages API](../Guides/build-with-claude-working-with-messages.md)
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAANot HIPAA eligible
 
 The tool search tool lets Claude work with hundreds or thousands of tools by discovering and loading them on demand. Instead of loading all tool definitions into the context window up front, Claude searches your tool catalog (including tool names, descriptions, argument names, and argument descriptions) and loads only the tools it needs.
 

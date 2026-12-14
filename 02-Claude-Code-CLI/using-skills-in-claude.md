@@ -2,7 +2,7 @@
 title: "Use skills in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12512180-using-skills-in-claude"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-13T06:21:35Z"
+fetched_at: "2026-12-14T06:32:05Z"
 tags: ["claude-code", "security", "skills"]
 ---
 

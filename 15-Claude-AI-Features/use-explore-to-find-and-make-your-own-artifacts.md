@@ -2,7 +2,7 @@
 title: "Use Explore to find and make your own artifacts | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18944521-use-explore-to-find-and-make-your-own-artifacts"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-13T06:21:59Z"
+fetched_at: "2026-12-14T06:32:24Z"
 tags: ["claude-ai"]
 ---
 

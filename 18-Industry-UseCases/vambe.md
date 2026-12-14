@@ -2,7 +2,7 @@
 title: "Vambe Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/vambe"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:23:02Z"
+fetched_at: "2026-12-14T06:33:00Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -98,6 +98,21 @@ Vambe’s immediate focus is Brazil, Latin America’s largest market. Beyond ge
 
 “We don’t see Anthropic as just a model provider,” Chahuán says. “We’re making advanced AI accessible to businesses that have historically been left behind by technology. Latin America represents 650 million people and millions of businesses that have been underserved by enterprise software. With Anthropic, we’re building that future now.”
 
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

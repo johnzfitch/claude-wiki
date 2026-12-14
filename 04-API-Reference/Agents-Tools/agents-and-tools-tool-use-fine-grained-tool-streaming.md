@@ -2,7 +2,7 @@
 title: "Fine-grained tool streaming - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-06T06:30:19Z"
+fetched_at: "2026-12-14T06:30:37Z"
 tags: ["api"]
 ---
 
@@ -20,20 +20,14 @@ Stream tool inputs without server-side JSON buffering for latency-sensitive appl
 
 Fine-grained tool streaming
 
-Feature of  
-[Message streaming](../Guides/build-with-claude-streaming.md)
-
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- Feature of [Message streaming](../Guides/build-with-claude-streaming.md)
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 Fine-grained tool streaming delivers a tool’s input to your client as Claude generates it, without server-side buffering or JSON validation. Skipping the buffering step reduces the time to the first fragment of a large parameter, such as a document or a block of code, and the fragments arrive through the same [Streaming messages](../Guides/build-with-claude-streaming.md) events as standard tool use.
 

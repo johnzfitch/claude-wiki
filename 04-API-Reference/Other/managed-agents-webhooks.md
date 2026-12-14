@@ -2,7 +2,7 @@
 title: "Subscribe to webhooks - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/webhooks"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:31:42Z"
+fetched_at: "2026-12-14T06:31:13Z"
 tags: ["api", "hooks"]
 ---
 
@@ -22,22 +22,16 @@ Webhooks
 
 Beta
 
-Feature of  
-[Managed Agents](managed-agents-overview.md)
-
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-
-[Beta header](#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Managed Agents](managed-agents-overview.md)
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+- [Beta header](#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Sessions are long-running interactions. Although most real-time interactions occur through the [SSE event stream](managed-agents-events-and-streaming.md), webhooks notify you of major state changes.
 
@@ -76,6 +70,8 @@ Some of these events are named differently from the matching events on the sessi
 | `session.outcome_evaluation_ended` | [Outcome evaluation](managed-agents-define-outcomes.md) for a single iteration completed. |
 | `session.updated` | Session properties changed (for example, its name or configuration was updated). |
 | `session.deleted` | Session permanently deleted. There is no object left to fetch, so treat the event itself as final. |
+
+With [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), a call can wait for your answer while the session stays `running`, and `session.status_idled` might not fire for it. [Answer tool calls as they arrive](https://platform.claude.com/docs/en/managed-agents/async-tools-run#answer-tool-calls-as-they-arrive) on the event stream instead.
 
 Vault events
 

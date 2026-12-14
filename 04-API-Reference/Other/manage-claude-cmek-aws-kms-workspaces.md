@@ -24,7 +24,7 @@ Add a workspace’s [compartment ID](manage-claude-cmek-how-it-works.md#what-one
 
 ## Copy the workspace’s compartment ID
 
-In the Claude Console, open the [Data retention](spending-rate-limits-6781ad72.md) page and select the workspace from the dropdown menu at the top. Copy the **Compartment ID** under **Encryption key**. The [Get Workspace](../Endpoints/organization-workspaces-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint returns it as `compartment_id`.
+In the Claude Console, open the [Data retention](platform-claude-com-playground.md) page and select the workspace from the dropdown menu at the top. Copy the **Compartment ID** under **Encryption key**. The [Get Workspace](../Endpoints/organization-workspaces-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint returns it as `compartment_id`.
 
 A Claude Enterprise organization has one compartment ID. Copy it from your key in the **Encryption keys** section of the [Data and privacy](https://claude.ai/admin-settings/data-privacy-controls) page under **Organization settings** in claude.ai.
 

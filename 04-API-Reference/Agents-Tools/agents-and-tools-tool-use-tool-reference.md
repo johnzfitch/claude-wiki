@@ -2,7 +2,7 @@
 title: "Tool reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-06T06:30:21Z"
+fetched_at: "2026-12-14T06:30:39Z"
 tags: ["api"]
 ---
 
@@ -27,6 +27,8 @@ Anthropic provides two kinds of tools: **server tools** that run on Anthropic’
 [TABLE]
 
 For model compatibility, see each tool’s page. Supported models vary by tool and by tool version. To check from your code whether a model accepts web search or code execution, see [Using the Models API](../../20-Models/about-claude-models-overview.md#using-the-models-api).
+
+The wait tool is part of [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools). That page lists its models, and [Make tool calls async](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async) covers its use.
 
 
 
@@ -98,6 +100,8 @@ Every tool in the `tools` array, including user-defined tools, accepts optional 
 | `allowed_callers` | Restrict which callers can call the tool | All tools except `mcp_toolset` (on `computer_toolset_20260801` and `browser_toolset_20260801`, only `["direct"]` is accepted; see [Client toolsets](#client-toolsets)) | [Programmatic tool calling](agents-and-tools-tool-use-programmatic-tool-calling.md#the-allowed-callers-field) |
 | `input_examples` | Provide example input objects to show Claude how to call the tool | User-defined and Anthropic-schema client tools, except `computer_toolset_20260801` and `browser_toolset_20260801`. Not available on server tools. | [Define tools](agents-and-tools-tool-use-implement-tool-use.md#providing-tool-use-examples) |
 | `eager_input_streaming` | Enable fine-grained input streaming (`true`) or keep standard buffered streaming (`false`) for this tool | User-defined tools only | [Fine-grained tool streaming](agents-and-tools-tool-use-fine-grained-tool-streaming.md) |
+
+The wait tool is an exception to this table. Of the properties in it, the wait tool accepts only `cache_control`, and the API returns a 400 error for any of the others.
 
 ### `allowed_callers` values
 

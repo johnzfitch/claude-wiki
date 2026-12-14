@@ -2,7 +2,7 @@
 title: "Claude in Amazon Bedrock (bedrock-mantle) - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:31:56Z"
+fetched_at: "2026-12-14T06:30:42Z"
 tags: ["api", "authentication", "bedrock", "sdk"]
 ---
 
@@ -203,9 +203,9 @@ Model IDs in Claude in Amazon Bedrock carry an `anthropic.` provider prefix. For
 | Model | Model ID | Access |
 |----|----|:---|
 | Claude Fable 5.1 | `anthropic.claude-fable-5-1` | Open |
-| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `anthropic.claude-mythos-5-1` | Active (verification required) |
+| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/articles/14604842)) | `anthropic.claude-mythos-5-1` | Active (verification required) |
 | Claude Fable 5 | `anthropic.claude-fable-5` | Open |
-| Claude Mythos 5 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `anthropic.claude-mythos-5` | Active (verification required) |
+| Claude Mythos 5 ([limited availability(opens in new tab)](https://support.claude.com/articles/14604842)) | `anthropic.claude-mythos-5` | Active (verification required) |
 | Claude Opus 5.5 | `anthropic.claude-opus-5-5` | [See Access](#access) |
 | Claude Opus 5 | `anthropic.claude-opus-5` | [See Access](#access) |
 | Claude Opus 4.8 | `anthropic.claude-opus-4-8` | Open |

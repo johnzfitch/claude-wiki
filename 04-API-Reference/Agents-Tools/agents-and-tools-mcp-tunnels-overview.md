@@ -2,7 +2,7 @@
 title: "MCP tunnels - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-06T06:29:36Z"
+fetched_at: "2026-12-14T06:29:59Z"
 tags: ["api", "mcp", "security"]
 ---
 
@@ -20,24 +20,17 @@ Securely connect Claude to MCP servers running in your private network without o
 
 MCP tunnels
 
-[Status](#feature-availability)  
-Research preview
-
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-
-[Beta header](#feature-availability)  
-- Varies; see details
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- [Status](#feature-availability) Research preview
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+- [Beta header](#feature-availability) 
+  - Varies; see details
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 
 

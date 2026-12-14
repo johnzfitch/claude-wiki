@@ -2,7 +2,7 @@
 title: "Get User Profile - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/user_profiles/retrieve"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:00Z"
+fetched_at: "2026-12-14T06:31:06Z"
 tags: ["api"]
 ---
 
@@ -246,7 +246,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -255,6 +267,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -308,7 +324,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -324,7 +340,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -356,7 +372,7 @@ Only needed for credentials that can act on more than one Workspace. A credentia
 
 
 
-BetaUserProfile object{ type: "user_profile", id, created_at, 8 more }
+BetaUserProfile object{ type: "user_profile", id, access_type, 9 more }
 
 
 
@@ -373,7 +389,6 @@ cURL
 ```python
 curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: user-profiles-2026-08-18' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 
@@ -388,18 +403,10 @@ Response 200
 ```python
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "created_at": "2026-03-15T10:00:00Z",
-  "metadata": {},
-  "name": "Example User",
-  "trust_grants": {
-    "cyber": {
-      "status": "active"
-    }
-  },
-  "type": "user_profile",
-  "updated_at": "2026-03-15T10:00:00Z",
   "access_type": "application",
-  "external_id": "user_12345",
+  "created_at": "2026-03-15T10:00:00Z",
+  "enforcement_actions": [],
+  "enforcement_status": "unrestricted",
   "external_user_details": {
     "account_status": "active",
     "country": "US",
@@ -409,11 +416,33 @@ Response 200
     "onboarded_at": "2024-11-02T08:15:00Z",
     "reference_id": "user_12345"
   },
-  "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+  "metadata": {},
+  "name": "Example User",
+  "policy_attestations": {},
+  "programs": {
+    "cyber": {
+      "requirements": null,
+      "status": "active",
+      "tiers": {
+        "a": {
+          "status": "inactive"
+        },
+        "b": {
+          "status": "inactive"
+        },
+        "c": {
+          "status": "inactive"
+        }
+      }
+    },
+    "efs": null
+  },
+  "type": "user_profile",
+  "updated_at": "2026-03-15T10:00:00Z"
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -426,18 +455,10 @@ Response 200
 ```python
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "created_at": "2026-03-15T10:00:00Z",
-  "metadata": {},
-  "name": "Example User",
-  "trust_grants": {
-    "cyber": {
-      "status": "active"
-    }
-  },
-  "type": "user_profile",
-  "updated_at": "2026-03-15T10:00:00Z",
   "access_type": "application",
-  "external_id": "user_12345",
+  "created_at": "2026-03-15T10:00:00Z",
+  "enforcement_actions": [],
+  "enforcement_status": "unrestricted",
   "external_user_details": {
     "account_status": "active",
     "country": "US",
@@ -447,4 +468,26 @@ Response 200
     "onboarded_at": "2024-11-02T08:15:00Z",
     "reference_id": "user_12345"
   },
-  "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+  "metadata": {},
+  "name": "Example User",
+  "policy_attestations": {},
+  "programs": {
+    "cyber": {
+      "requirements": null,
+      "status": "active",
+      "tiers": {
+        "a": {
+          "status": "inactive"
+        },
+        "b": {
+          "status": "inactive"
+        },
+        "c": {
+          "status": "inactive"
+        }
+      }
+    },
+    "efs": null
+  },
+  "type": "user_profile",
+  "updated_at": "2026-03-15T10:00:00Z"

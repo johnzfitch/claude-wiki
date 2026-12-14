@@ -2,7 +2,7 @@
 title: "CLI quickstart - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:36Z"
+fetched_at: "2026-12-14T06:31:33Z"
 tags: ["api", "authentication", "cli"]
 ---
 
@@ -47,7 +47,7 @@ curl (Linux/WSL)
 For Linux environments, download the release binary directly.
 
 ```python
-VERSION=2.16.0
+VERSION=2.19.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -63,7 +63,7 @@ You can find all releases on the [GitHub releases page](https://github.com/anthr
 
 go install
 
-You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
 ```python
 go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
@@ -137,7 +137,7 @@ Output
 }
 ```
 
-The response is the full API object, pretty-printed because stdout is a terminal.
+The response is the full API object.
 
 ## Shell completion
 
@@ -179,9 +179,9 @@ ant @completion fish > ~/.config/fish/completions/ant.fish
 PowerShell
 
 ```python
-ant @completion powershell | Out-String | Invoke-Expression
+ant '@completion' pwsh | Out-String | Invoke-Expression
 # To persist across sessions:
-# ant @completion powershell >> $PROFILE
+# ant '@completion' pwsh >> $PROFILE
 ```
 
 

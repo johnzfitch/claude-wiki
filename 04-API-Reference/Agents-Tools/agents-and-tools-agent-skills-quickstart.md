@@ -2,7 +2,7 @@
 title: "Get started with Agent Skills in the API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-06T06:30:39Z"
+fetched_at: "2026-12-14T06:29:48Z"
 tags: ["agents", "api", "skills"]
 ---
 
@@ -61,7 +61,7 @@ You need a [client SDK](../Other/cli-sdks-libraries-overview.md) for your langua
     For Linux environments, download the release binary directly.
 
     ``` shiki
-    VERSION=2.16.0
+    VERSION=2.19.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -77,7 +77,7 @@ You need a [client SDK](../Other/cli-sdks-libraries-overview.md) for your langua
 
     go install
 
-    You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+    You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
     ``` shiki
     go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
@@ -152,7 +152,7 @@ curl (Linux/WSL)
 For Linux environments, download the release binary directly.
 
 ```python
-VERSION=2.16.0
+VERSION=2.19.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')
 case $(uname -m) in
   x86_64) ARCH=amd64 ;;
@@ -168,7 +168,7 @@ You can find all releases on the [GitHub releases page](https://github.com/anthr
 
 go install
 
-You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
 ```python
 go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest

@@ -2,7 +2,7 @@
 title: "Security model - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-security"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:31:40Z"
+fetched_at: "2026-12-14T06:31:10Z"
 tags: ["api", "security"]
 ---
 
@@ -20,26 +20,18 @@ Shared responsibility model for self-hosted sandbox environments.
 
 [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
 
-Feature of  
-[Managed Agents](managed-agents-overview.md)
-
-[Status](managed-agents-self-hosted-sandboxes.md#feature-availability)  
-Beta
-
-[Models](managed-agents-self-hosted-sandboxes.md#feature-availability)  
-- All models
-
-[Cloud platforms](managed-agents-self-hosted-sandboxes.md#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](managed-agents-self-hosted-sandboxes.md#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](managed-agents-self-hosted-sandboxes.md#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Managed Agents](managed-agents-overview.md)
+- [Status](managed-agents-self-hosted-sandboxes.md#feature-availability) Beta
+- [Models](managed-agents-self-hosted-sandboxes.md#feature-availability) 
+  - All models
+- [Cloud platforms](managed-agents-self-hosted-sandboxes.md#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](managed-agents-self-hosted-sandboxes.md#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](managed-agents-self-hosted-sandboxes.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 In every environment, Anthropic secures the parts it runs: session and work queue integrity, multitenant isolation, and agent-context minimization. When you self-host sandboxes, the following responsibilities fall to you.
 
@@ -64,13 +56,13 @@ In every environment, Anthropic secures the parts it runs: session and work queu
 - **Know that your key leaked.** Anthropic can detect anomalous usage patterns, but cannot know your key was compromised. If you suspect `ANTHROPIC_ENVIRONMENT_KEY` leaked, revoke it and generate a replacement immediately. Revocation is validated on every request, so it takes effect on the worker’s next call.
 - **Verify your worker build.** Anthropic does not inspect your sandbox image or runtime. A supply-chain compromise in your image is not detectable from Anthropic’s side.
 - **Isolate tools inside your sandbox.** Anthropic’s security boundary stops at the sandbox. How you isolate individual tool executions from each other inside that boundary is entirely your responsibility.
+- **Enforce a permission policy against code on the worker’s host.** A [permission policy](managed-agents-permission-policies.md) determines whether the model’s call to a tool runs. It doesn’t stop code on the same host from reaching a custom tool’s code or credentials directly. That code includes `bash` commands that the agent runs. Serve a custom tool that needs `always_ask` or `auto` from a process that the sandbox can’t reach.
 - **Enforce data retention in your environment.** Once session content reaches your worker, it is outside Anthropic’s data lifecycle controls.
 
 ## Worker credentials on cloud platforms
 
 If you use Managed Agents through a cloud platform, your worker authenticates with that platform’s credentials instead of the environment service key. See [Worker authentication on cloud platforms](managed-agents-self-hosted-sandboxes.md#worker-authentication-on-cloud-platforms).
 
-On Claude Models on Google Cloud (Anthropic managed), take these precautions:
+On every cloud platform, run tool calls where they can’t reach the worker’s cloud credentials or the cloud metadata server.
 
-- **Keep untrusted workloads apart:** The worker’s IAM role applies to every workspace in the Google Cloud project. Separate workspaces in that project don’t limit what the worker can reach. Use a separate project for each untrusted workload. See [Access on cloud platforms](manage-claude-workspaces.md#access-on-cloud-platforms).
-- **Protect the worker’s credentials:** Run tool calls where they can’t reach the worker’s Google Cloud credentials or the cloud metadata server.
+On Claude Models on Google Cloud (Anthropic managed), keep untrusted workloads apart. The worker’s IAM role applies to every workspace in the Google Cloud project. Separate workspaces in that project don’t limit what the worker can reach. Use a separate project for each untrusted workload. See [Access on cloud platforms](manage-claude-workspaces.md#access-on-cloud-platforms).

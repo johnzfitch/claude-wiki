@@ -2,7 +2,7 @@
 title: "Lyft Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/lyft"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:50Z"
+fetched_at: "2026-12-14T06:32:49Z"
 tags: ["api", "case-studies", "testing"]
 ---
 
@@ -92,3 +92,18 @@ Support agents now say they can see a real career path at Lyft, signaling a mean
 Looking ahead, Lyft sees Claude handling increasingly complex issues to give their customers time back, while human agents will stay focused on issues requiring human empathy and understanding. The goal is a support experience that feels personal whether interacting with AI or a human. That means responding fast when speed matters, and deeply attentive when connection matters.
 
 “Using Claude has completely changed my perspective for what we can create in support at Lyft,” said Hovanesian. “There is so much more that we can do to create a better experience for our customers.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.

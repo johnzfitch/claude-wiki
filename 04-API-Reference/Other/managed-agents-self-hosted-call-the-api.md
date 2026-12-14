@@ -2,7 +2,7 @@
 title: "Call the API on a self-hosted server - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/call-the-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:30:46Z"
+fetched_at: "2026-12-14T06:31:00Z"
 tags: ["api", "cli"]
 ---
 

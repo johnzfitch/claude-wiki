@@ -2,7 +2,7 @@
 title: "Spend Limits API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/spend-limits-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:12Z"
+fetched_at: "2026-12-14T06:31:39Z"
 tags: ["api"]
 ---
 

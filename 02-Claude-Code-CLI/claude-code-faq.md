@@ -2,7 +2,7 @@
 title: "Claude Code FAQ | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12386420-claude-code-faq"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-13T06:21:36Z"
+fetched_at: "2026-12-14T06:31:16Z"
 tags: ["agents", "api", "bedrock", "claude-code", "enterprise", "git", "github", "mcp"]
 ---
 

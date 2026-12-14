@@ -63,7 +63,7 @@ For developers interested in building AI solutions that demand frontier intellig
 
 Claude Fable 5.1 is priced at \$10 per million input tokens and \$50 per million output tokens. Cache reads now cost \$0.25 per million tokens, 75% less than Fable 5, which reduces the cost of typical workloads by an estimated 25% and highly agentic workloads by up to approximately 45%. To learn more, check out our pricing page. To get started, use claude-fable-5-1 via the Claude API.
 
-For workloads that need to run in the US, US-only inference is available at 1.1x pricing for input and output tokens. [Learn more](../04-API-Reference/Guides/build-with-claude-data-residency.md).
+For workloads that need to run in the US, US-only inference is available at 1.1x pricing for input and output tokens. [Learn more](../04-API-Reference/Other/manage-claude-data-residency.md).
 
 ### Use cases
 

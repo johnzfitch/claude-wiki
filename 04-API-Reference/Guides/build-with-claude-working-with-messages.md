@@ -2,7 +2,7 @@
 title: "Using the Messages API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/working-with-messages"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:32:03Z"
+fetched_at: "2026-12-14T06:30:49Z"
 tags: ["api"]
 ---
 
@@ -20,14 +20,11 @@ Request patterns for the Messages API: a basic request, multi-turn conversations
 
 Messages API
 
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 This page covers a [basic request](#basic-request-and-response), [multi-turn conversations](#multiple-conversational-turns), [mid-conversation system messages](#system-role-in-messages), [prefilling a response](#putting-words-in-claudes-mouth), [alternatives to a prefill](#alternatives-to-a-prefill), and [images in requests](#vision).
 

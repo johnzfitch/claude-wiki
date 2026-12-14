@@ -2,7 +2,7 @@
 title: "Define success criteria and build evaluations - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
 category: "04-API-Reference/Test-Evaluate"
-fetched_at: "2026-12-06T06:32:29Z"
+fetched_at: "2026-12-14T06:31:54Z"
 tags: ["api", "evaluation"]
 ---
 

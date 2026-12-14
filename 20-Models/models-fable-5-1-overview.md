@@ -2,7 +2,7 @@
 title: "Claude Fable 5.1 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/fable-5-1/overview"
 category: "20-Models"
-fetched_at: "2026-12-06T06:32:22Z"
+fetched_at: "2026-12-14T06:31:48Z"
 tags: ["models"]
 ---
 
@@ -52,85 +52,41 @@ Output pricing
 
 ### Model IDs
 
-Claude API  
-`claude-fable-5-1`
-
-[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)  
-`anthropic.claude-fable-5-1`
-
-[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)  
-`global.anthropic.claude-fable-5-1`
-
-[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
-`claude-fable-5-1`
-
-[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)  
-`claude-fable-5-1`
-
-[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)  
-`claude-fable-5-1`
-
-[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)  
-`claude-fable-5-1`
+- Claude API `claude-fable-5-1`
+- [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md) `anthropic.claude-fable-5-1`
+- [Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md) `global.anthropic.claude-fable-5-1`
+- [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md) `claude-fable-5-1`
+- [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md) `claude-fable-5-1`
+- [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md) `claude-fable-5-1`
+- [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) `claude-fable-5-1`
 
 ### Pricing
 
-Input  
-\$10 / MTok
-
-Output  
-\$50 / MTok
-
-[5m cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md)  
-\$12.50 / MTok
-
-[1h cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md)  
-\$20 / MTok
-
-[Cache read](../04-API-Reference/Guides/build-with-claude-prompt-caching.md)  
-\$0.25 / MTok
-
-[Batch API](../04-API-Reference/Guides/build-with-claude-batch-processing.md)  
-50% discount on input and output
+- Input \$10 / MTok
+- Output \$50 / MTok
+- [5m cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) \$12.50 / MTok
+- [1h cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) \$20 / MTok
+- [Cache read](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) \$0.25 / MTok
+- [Batch API](../04-API-Reference/Guides/build-with-claude-batch-processing.md) 50% discount on input and output
 
 [Full price list](../17-Billing-Plans/about-claude-pricing.md)
 
 ### Capabilities
 
-[Context window](../04-API-Reference/Guides/build-with-claude-context-windows.md)  
-1M tokens
-
-Max output  
-128K tokens
-
-[Thinking](../04-API-Reference/Guides/build-with-claude-thinking.md)  
-Adaptive (always on)
-
-[Default effort](../04-API-Reference/Guides/build-with-claude-effort.md)  
-`high`
-
-Input → output  
-Text and images → text
-
-Reliable knowledge cutoff  
-Jun 2026
-
-Training data cutoff  
-Jun 2026
+- [Context window](../04-API-Reference/Guides/build-with-claude-context-windows.md) 1M tokens
+- Max output 128K tokens
+- [Thinking](../04-API-Reference/Guides/build-with-claude-thinking.md) Adaptive (always on)
+- [Default effort](../04-API-Reference/Guides/build-with-claude-effort.md) `high`
+- Input → output Text and images → text
+- Reliable knowledge cutoff Jun 2026
+- Training data cutoff Jun 2026
 
 ### Availability
 
-[Status](about-claude-model-deprecations.md)  
-Active (legacy)
-
-Released  
-September 1, 2026
-
-Retirement  
-Not sooner than September 1, 2027
-
-Platforms  
-Claude API[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
+- [Status](about-claude-model-deprecations.md) Active (legacy)
+- Released September 1, 2026
+- Retirement Not sooner than September 1, 2027
+- Platforms Claude API[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
 
 ## Resources
 

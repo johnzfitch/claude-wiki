@@ -2,7 +2,7 @@
 title: "Factory Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/factory"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:43Z"
+fetched_at: "2026-12-14T06:32:44Z"
 tags: ["agents", "api", "case-studies", "enterprise"]
 ---
 
@@ -77,6 +77,21 @@ Factory’s commitment to advancing the state of the art in AI-powered software 
 Factory continues to grow and refine their AI-powered droids. Their plans include both deepening the skillset for existing droids while also further transforming the software engineering landscape.
 
 With their innovative use of LLMs and their focus on solving real-world problems for enterprise customers, Factory is well-positioned to lead the way in bringing true autonomy to software engineering.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,9 +2,11 @@
 title: "Count tokens in a Message - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/messages/count_tokens"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:32:14Z"
+fetched_at: "2026-12-14T06:31:12Z"
 tags: ["api"]
 ---
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -22,6 +24,8 @@ A beta version of this method exists and may have additional functionality. [Vie
 
 
 API version 2026-10-21
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -284,23 +288,13 @@ Best combination of speed and intelligence
 
 
 
-"claude-mythos-preview"⁠Deprecated
-
-
-
-New class of intelligence, strongest in coding and cybersecurity
-
-Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-
-
 "claude-opus-4-5"⁠Deprecated
 
 
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 
 
@@ -310,7 +304,7 @@ Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. V
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 string
 
@@ -982,7 +976,7 @@ WebFetchTool20260318 object{ type: "web_fetch_20260318", name, allowed_callers, 
 
 
 
-ToolSearchToolBm25_20251119 object{ type, name, allowed_callers, 3 more }
+ToolSearchToolBM25_20251119 object{ type, name, allowed_callers, 3 more }
 
 
 
@@ -991,6 +985,18 @@ ToolSearchToolBm25_20251119 object{ type, name, allowed_callers, 3 more }
 ToolSearchToolRegex20251119 object{ type, name, allowed_callers, 3 more }
 
 
+
+
+
+WaitTool20261101 object{ type: "wait_20261101", name, cache_control, max_wait_seconds }
+
+
+
+The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call.
+
+The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to.
 
 ##### Returns
 
@@ -1078,6 +1084,22 @@ The `compaction` block's `tool_changes` differs from what was returned with the 
 
 
 
+HTTP status 400error_code: "document_text_limit_exceeded"
+
+
+
+The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+
+
+
+HTTP status 400error_code: "media_processing_failed"
+
+
+
+The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
+
+
 HTTP status 400error_code: "organization_on_hold"
 
 
@@ -1107,6 +1129,14 @@ HTTP status 400error_code: "request_body_encoding_unsupported"
 
 
 The request's `Content-Encoding` is not supported.
+
+
+
+HTTP status 400error_code: "request_json_values_limit_exceeded"
+
+
+
+The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 
 
@@ -1170,3 +1200,20 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
           "system": [
             {
               "text": "Today'\''s date is 2024-06-01.",
+              "type": "text"
+            }
+          ],
+          "thinking": {
+            "type": "adaptive"
+          },
+          "tools": [
+            {
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "location": {
+                    "description": "The city and state, e.g. San Francisco, CA",
+                    "type": "string"
+                  },
+                  "unit": {
+                    "description": "Unit for the output - one of (celsius, fahrenheit)",

@@ -2,7 +2,7 @@
 title: "MCP connector - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-06T06:30:41Z"
+fetched_at: "2026-12-14T06:29:49Z"
 tags: ["api", "authentication", "cli", "mcp"]
 ---
 
@@ -22,24 +22,19 @@ Connect to remote MCP servers directly from the Messages API without an MCP clie
 
 Beta
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-- Microsoft Foundry
-
-[Beta header](#feature-availability)  
-- Varies; see details
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+  - Microsoft Foundry
+- [Beta header](#feature-availability) 
+  - Varies; see details
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Usage differs by product
 

@@ -2,8 +2,8 @@
 title: "Ramp Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/ramp"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:23:01Z"
-last_modified: "Sun, 13 Dec 2026 06:13:48 GMT"
+fetched_at: "2026-12-14T06:32:25Z"
+last_modified: "Mon, 14 Dec 2026 06:20:49 GMT"
 tags: ["case-studies", "claude-code"]
 ---
 
@@ -78,21 +78,6 @@ This natural language interface has empowered non-technical staff in sales, risk
 Rather than just helping engineers work faster, Ramp is focused on optimizing their AI tools’ effectiveness through organization-wide process changes. This approach creates a virtuous cycle where both engineers and AI systems improve together, generating compounding benefits over time.
 
 Ramp is excited about what the future of building will hold, and how the software engineering landscape will evolve as AI capabilities continue to advance. Already, Claude Code Code helps engineers leverage their skills, enabling them to focus on work that matters: building and shipping products that save time and money. Ramp sees a future where engineers focus increasingly on high-level architecture, innovation, and customer-centric problem solving, while AI handles more implementation details. By pioneering these workflows today, Ramp is positioning themselves at the forefront of the AI-powered development revolution, creating new possibilities that benefit both their team and customers.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

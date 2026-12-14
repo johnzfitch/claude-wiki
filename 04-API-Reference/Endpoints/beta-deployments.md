@@ -2,7 +2,7 @@
 title: "Deployments - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/deployments"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:30:24Z"
+fetched_at: "2026-12-14T06:30:42Z"
 tags: ["api"]
 ---
 
@@ -169,7 +169,7 @@ minLength1
 
 
 
-BetaManagedAgentsDeployment object{ type: "deployment", id, agent, 14 more }
+BetaManagedAgentsDeployment object{ type: "deployment", id, agent, 15 more }
 
 
 

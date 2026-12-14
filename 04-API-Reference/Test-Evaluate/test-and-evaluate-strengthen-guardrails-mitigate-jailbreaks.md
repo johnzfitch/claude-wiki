@@ -2,7 +2,7 @@
 title: "Mitigate jailbreaks and prompt injections - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
 category: "04-API-Reference/Test-Evaluate"
-fetched_at: "2026-12-06T06:33:01Z"
+fetched_at: "2026-12-14T06:31:54Z"
 tags: ["api", "prompting"]
 ---
 

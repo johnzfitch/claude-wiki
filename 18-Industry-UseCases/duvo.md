@@ -2,7 +2,7 @@
 title: "Duvo Claude Agent SDK case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/duvo"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:29Z"
+fetched_at: "2026-12-14T06:31:51Z"
 tags: ["agents", "case-studies", "enterprise", "sdk"]
 ---
 

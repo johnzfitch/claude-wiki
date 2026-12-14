@@ -2,7 +2,7 @@
 title: "Use WIF with AWS - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-providers/aws"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:45Z"
+fetched_at: "2026-12-14T06:31:40Z"
 tags: ["api"]
 ---
 

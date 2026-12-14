@@ -2,7 +2,7 @@
 title: "Rocket Money Q&A | Claude Platform (API) | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/rocket-money-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:23:02Z"
+fetched_at: "2026-12-14T06:32:25Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -65,21 +65,6 @@ Read how Rocket Money built its personal finance agent with Claude.
 ‍**Adams:** The best use of AI is carving out the small things you carry in your head and shouldn’t have to. I don’t want to remember that three birthdays land in one month and that my budget should flex for it. We do those things in our heads, we do them badly, and they stress us out. Rowan can take them off your plate.
 
 **Dignan:** The scope within money alone is almost endless, so the discipline is staying focused rather than saying yes to everything. Our hypothesis is that people will eventually hire a handful of specialized agents for the major roles in their life, not have one agent for everything. Even a billionaire wouldn’t hire one person to handle their food, their health, their money, and their business. Specialization is what keeps each one focused and high quality, so we will put real walls around what Rowan is and stay focused.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

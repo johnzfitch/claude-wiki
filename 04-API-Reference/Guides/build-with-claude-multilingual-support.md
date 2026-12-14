@@ -2,7 +2,7 @@
 title: "Multilingual support - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/multilingual-support"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:32:30Z"
+fetched_at: "2026-12-14T06:31:28Z"
 tags: ["api"]
 ---
 
@@ -20,15 +20,13 @@ Claude excels at tasks across multiple languages, maintaining strong cross-lingu
 
 Multilingual support
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- All platforms
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - All platforms
 
 ## Overview
 

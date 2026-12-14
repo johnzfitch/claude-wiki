@@ -2,7 +2,7 @@
 title: "Features overview - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/overview"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:31:58Z"
+fetched_at: "2026-12-14T06:30:44Z"
 tags: ["agents", "api"]
 ---
 
@@ -46,7 +46,7 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | Part of Classifier refusals: [Server-side fallback](build-with-claude-refusals-and-fallback.md#server-side-fallback) | The API retries a refused request on a fallback model within the same call and returns one response. |
 | [Computer use tool](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md) | Gives Claude screenshot, mouse, and keyboard control of a desktop environment. |
 | [Custom tools](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md) | Tools you define with a name, description and input schema. Claude asks to call them; your code runs them and returns the result. |
-| [Data residency](build-with-claude-data-residency.md) | Controls for where model inference runs (inference geo) and where data is stored at rest (workspace geo). |
+| [Data residency](../Other/manage-claude-data-residency.md) | Controls for where model inference runs (inference geo) and where data is stored at rest (workspace geo). |
 | [Effort](build-with-claude-effort.md) | A setting that controls how many tokens Claude spends on a response, trading thoroughness for token efficiency. |
 | Part of Effort: [Per-message effort](build-with-claude-effort-per-message.md) | Changing the effort level for later turns of a conversation with a per-message `output_config`, which keeps the prompt cache. |
 | [Fast mode](build-with-claude-fast-mode.md) | Up to 2.5 times more output tokens per second from supported models, at premium pricing. |
@@ -97,6 +97,7 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | Feature | Description |
 |----|----|
 | [Apple Foundation Models](../Other/cli-sdks-libraries-libraries-apple-foundation-models.md) | A Swift package that makes Claude available as a language model in Apple’s Foundation Models framework. |
+| [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) | Answer a slow tool call right away, let Claude keep working, and send the tool’s result when it’s ready. |
 | [Bash tool](../Agents-Tools/agents-and-tools-tool-use-bash-tool.md) | Lets Claude request shell commands, which run in a bash session that keeps its state between commands. |
 | [Code execution tool](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md) | Lets Claude run Python and Bash code in a sandboxed container. |
 | [Context editing](build-with-claude-context-editing.md) | Clears selected content, such as old tool results or old thinking blocks, from the conversation history as it grows. |
@@ -124,6 +125,7 @@ You can discover which capabilities a model supports programmatically. The [Mode
 |----|----|
 | [Agent configurations](../Other/managed-agents-agent-setup.md) | A reusable, versioned configuration of the model, system prompt, tools, MCP servers and skills that a session runs. |
 | [Agent toolset](../Other/managed-agents-tools.md) | A set of built-in tools (bash, read, write, edit, glob, grep, web fetch and web search) that the agent uses in its sandbox. |
+| [Async tools in Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/async-tools) | Let the agent keep working and respond to your messages while its tool calls run. |
 | [Cloud sandboxes](../Other/managed-agents-environments.md) | Isolated Linux containers on Anthropic-managed infrastructure where a session’s tools and code run. |
 | [Console agent builder](../Other/managed-agents-onboarding.md) | A visual interface in the Claude Console to create, configure and test agents. |
 | [Dreams](../Other/managed-agents-dreams.md) | A job that reads a memory store and past session transcripts and writes a new, reorganized memory store. |
@@ -134,7 +136,7 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | Part of Multiagent orchestration: [Dynamic workflows](../Other/managed-agents-workflow-runs.md) | Programs that an agent writes to run many agents in the background and combine their results. |
 | Part of Multiagent orchestration: [Session threads](../Other/managed-agents-session-threads.md) | The thread in which each agent of a multiagent session works, which you can list, stream, interrupt and archive. |
 | [Outcomes](../Other/managed-agents-define-outcomes.md) | A target result for a session, with a rubric that a separate grader uses to check the agent’s work until the target is met. |
-| [Permission policies](../Other/managed-agents-permission-policies.md) | Settings that control whether the agent’s built-in tools and MCP tools run automatically, wait for your approval, or are checked by the server on each call. |
+| [Permission policies](../Other/managed-agents-permission-policies.md) | Settings that control whether each call to the agent’s built-in, MCP, and custom tools is allowed, waits for your approval, or is checked by the server. |
 | [Scheduled deployments](../Other/managed-agents-scheduled-deployments.md) | Runs an agent on a cron schedule, so that the agent starts sessions by itself. |
 | [Self-hosted Claude Managed Agents](../Other/managed-agents-self-hosted.md) | The whole Managed Agents service on your own infrastructure: you host the API, the agent loop, the storage, and the sandboxes. |
 | [Self-hosted sandboxes](../Other/managed-agents-self-hosted-sandboxes.md) | Sandboxes on your own infrastructure that run the agent’s tool calls, while Claude still runs on Anthropic’s side. |
@@ -142,4 +144,5 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | Part of Self-hosted sandboxes: [Prebuilt self-hosted workers](../Other/managed-agents-self-hosted-sandboxes-workers.md) | Workers in the `ant` CLI and the Python, TypeScript, and Go SDKs that claim sessions from a self-hosted environment and run their tool calls. |
 | [Session viewer](../Other/managed-agents-session-observability.md) | A session viewer in the Claude Console and per-session usage totals, to see what an agent did and what it used. |
 | [Vaults](../Other/managed-agents-vaults.md) | Stores of per-user credentials for third-party services that you register once and reference by ID when you create a session. |
+| Part of Vaults: [Workload authorization grants](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants) | Short-lived signed grants that let an agent call an OAuth-protected MCP server as itself, with no secret for you to store. |
 | [Webhooks](../Other/managed-agents-webhooks.md) | Notifications to your HTTPS endpoint when events happen in your Managed Agents resources, such as a change in a session’s status. |

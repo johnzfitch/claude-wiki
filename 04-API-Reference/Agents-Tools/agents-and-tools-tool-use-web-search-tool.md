@@ -2,7 +2,7 @@
 title: "Web search tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-06T06:30:48Z"
+fetched_at: "2026-12-14T06:29:55Z"
 tags: ["api", "prompting", "search"]
 ---
 
@@ -20,22 +20,18 @@ Give Claude access to current web content with cited sources, optional dynamic f
 
 Web search tool
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+  - Claude Models on Google CloudGoogle managed
+  - Microsoft Foundry
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 Usage differs by product
 
@@ -458,7 +454,7 @@ data: {"type": "content_block_start", "index": 2, "content_block": {"type": "web
 
 You can include the web search tool in the [Message Batches API](../Guides/build-with-claude-batch-processing.md). Web search tool calls through the Message Batches API are priced the same as those in regular Messages API requests.
 
-To protect shared capacity, the Batches API throttles web search requests for each organization, so large batches with many searches might take longer to complete. You can see your organization’s web search rate limit on the [Rate limits](../Other/spending-rate-limits-6781ad72.md) page in the Claude Console. To request a higher limit, contact sales from that page.
+To protect shared capacity, the Batches API throttles web search requests for each organization, so large batches with many searches might take longer to complete. You can see your organization’s web search rate limit on the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. To request a higher limit, contact sales from that page.
 
 ## Usage and pricing
 

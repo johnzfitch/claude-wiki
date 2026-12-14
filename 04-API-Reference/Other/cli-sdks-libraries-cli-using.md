@@ -2,7 +2,7 @@
 title: "Using the CLI - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:31:28Z"
+fetched_at: "2026-12-14T06:31:33Z"
 tags: ["api", "cli"]
 ---
 
@@ -18,7 +18,7 @@ Command structure, output formats, GJSON transforms, request bodies, and debuggi
 
 
 
-This page covers the `ant` CLI’s input and output mechanics that apply across every endpoint. To install and authenticate, see the [Quickstart](cli-sdks-libraries-cli-quickstart.md). To chain commands and version-control resources, see [CLI scripting and automation](cli-sdks-libraries-cli-scripting.md).
+This page covers the `ant` CLI’s input and output mechanics that apply across every endpoint. To install and authenticate, see the [CLI quickstart](cli-sdks-libraries-cli-quickstart.md). To chain commands and version-control resources, see [CLI scripting and automation](cli-sdks-libraries-cli-scripting.md).
 
 ## Command structure
 
@@ -47,7 +47,7 @@ ant beta:sessions:events list --session-id session_01...
 
 | Flag | Description |
 |----|----|
-| `--profile` | Named profile to use for this command (equivalent to setting `ANTHROPIC_PROFILE`). See [Switch between workspaces](cli-sdks-libraries-cli-authentication.md#switch-between-workspaces). |
+| `--profile` | Named profile to use for this command. With the [latest version of `ant`](cli-sdks-libraries-cli-quickstart.md#installation), it takes precedence over `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN`. See [Switch between workspaces](cli-sdks-libraries-cli-authentication.md#switch-between-workspaces) in CLI authentication options. |
 | `--api-key-stdin` | Read the API key from standard input. The flag reads all of standard input, so pass the request body with [flags](#flags). |
 | `--auth-token-stdin` | Read the bearer token from standard input. The flag reads all of standard input, so pass the request body with [flags](#flags). |
 | `--format` | Output format: `auto`, `json`, `jsonl`, `yaml`, `pretty`, `raw`, `explore` |
@@ -56,12 +56,15 @@ ant beta:sessions:events list --session-id session_01...
 | `--base-url` | Override the API base URL |
 | `--workspace-id` | Workspace ID (`wrkspc_...`) to send as the `anthropic-workspace-id` header, for [API keys scoped to the organization](manage-claude-api-keys.md#select-a-workspace). Same as setting `ANTHROPIC_WORKSPACE_ID`. [Admin API](manage-claude-admin-api.md) commands take their own `--workspace-id`, which names the workspace they manage. |
 | `--debug` | Print full HTTP request and response to stderr |
+| `--color`, `--no-color` | Turn colored output on or off. By default, standard output is colored only when it goes to a terminal. Either flag overrides the `NO_COLOR` environment variable, but not `FORCE_COLOR`. |
 | `--format-error`, `--transform-error` | Same as `--format` and `--transform` but applied to [error responses](cli-sdks-libraries-cli-scripting.md#inspect-errors) |
 | `--google-cloud-*` | Settings for [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md). Use them instead of `--workspace-id` and `--base-url`. The flags are `--google-cloud-project`, `--google-cloud-workspace-id`, `--google-cloud-location`, and `--google-cloud-base-url`. For defaults and environment variables, see that page’s [Project, location, and workspace resolution](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#project-location-and-workspace-resolution) section. |
 
 ## Output formats
 
-`auto` pretty-prints JSON and is the default for commands that create or modify resources. List and retrieve commands default to the [interactive explorer](#interactive-explorer) when writing to a terminal, and to pretty-printed JSON when piped. Override either default with `--format`:
+`auto` and `json` print indented JSON. `pretty` draws a box around the response for people to read, and its output isn’t JSON.
+
+Commands that create or modify resources default to `auto`. List and retrieve commands default to the [interactive explorer](#interactive-explorer) when writing to a terminal, and to indented JSON when piped. Override either default with `--format`:
 
 ```python
 ant models retrieve --model-id claude-opus-5-5 --format yaml
@@ -79,7 +82,7 @@ id: claude-opus-5-5
 ...
 ```
 
-List endpoints auto-paginate. In the default formats each item is written separately (one compact JSON object on each line in `jsonl` mode, a stream of YAML documents in `yaml` mode), which streams cleanly into `head`, `grep`, and `--transform` filters.
+List endpoints auto-paginate. To parse list output in a script, use `--format jsonl`. Each item is one line of JSON, so `head` and `grep` return whole items. With `--format yaml`, a list’s items or a stream’s events form one YAML list that a YAML parser can read. With `--format yaml --raw-output`, strings that `--transform` selects print as plain lines instead.
 
 ### Interactive explorer
 
@@ -110,6 +113,11 @@ Output
 {"id": "agent_011CYkVwfaEt...", "name": "Coffee Making Assistant", "model": "claude-opus-5-5"}
 {"id": "agent_011CYixHhtUP...", "name": "Coding Assistant", "model": "claude-opus-5-5"}
 ```
+
+What happens when the expression matches nothing depends on what it runs against:
+
+- **A response body:** The command fails. It prints an error and the body to stderr, prints nothing to stdout, and exits with code 1. The CLI has already sent the request, so a command that creates or changes a resource still does so. This case covers a command that returns one resource and a list command with `--format raw`.
+- **Each item of a list or a stream:** The item prints in full, and the command doesn’t fail.
 
 ### Extract a scalar
 
@@ -159,11 +167,11 @@ ant beta:agents create \
 
 ### Stdin
 
-Pipe a JSON or YAML document to stdin to supply the full request body. Fields from stdin are merged with flags, with flags taking precedence. Here `version` is the optimistic-locking token returned by an earlier `retrieve`, and `$AGENT_ID` was captured as in [Extract a scalar](#extract-a-scalar):
+Pipe a JSON or YAML document to stdin to supply the full request body. The CLI sends every field of the document, including nested fields that no flag matches. It merges the document’s fields with your flags, and flags take precedence. In this example, `version` is the optimistic-locking token that an earlier `retrieve` returned:
 
 ```python
 echo '{"description": "Updated test agent.", "version": 1}' | \
-  ant beta:agents update --agent-id "$AGENT_ID"
+  ant beta:agents update --agent-id agent_011CYm1BLqPXpQRk5khsSXrs
 ```
 
 
@@ -224,7 +232,12 @@ ant messages create \
 
 
 
-The CLI detects the file type and encodes binary files as base64 automatically. To force a specific encoding use `@file://` for plain text or `@data://` for base64. Escape a literal leading `@` with a backslash (`\@username`).
+The CLI detects the file type and encodes binary files as base64 automatically. To force a specific encoding, use `@file://` for plain text or `@data://` for base64.
+
+In a stdin document or a structured flag value, such as the value of `--message`, escape a leading `@` to send it as text. The escape depends on the quotes in the YAML or JSON itself, not on the shell’s quotes:
+
+- **YAML or JSON with double quotes:** `"\\@username"`
+- **YAML with single quotes or no quotes:** `\@username`
 
 ## Custom headers
 
@@ -240,6 +253,8 @@ X-Environment: staging" ant models list
 To see the headers that a command sends, run it with the [`--debug` flag](#debugging).
 
 The CLI sends your API key in the [`Authorization` header](../Endpoints/migration-2026-10-21.md#sdk-authorization-bearer). If a proxy or gateway requires the key in `X-Api-Key`, add the line `X-Api-Key: <key>` to `ANTHROPIC_CUSTOM_HEADERS`. Then, unset `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` so that the CLI doesn’t also send `Authorization`.
+
+With `--profile`, requests ignore `ANTHROPIC_BASE_URL` and any `Authorization` or `X-Api-Key` line in `ANTHROPIC_CUSTOM_HEADERS` unless you pipe a key or token to the command. Name the proxy or gateway with `--base-url` or the profile’s `base_url`. For the other rules, see [Switch between workspaces](cli-sdks-libraries-cli-authentication.md#switch-between-workspaces) in CLI authentication options.
 
 If you export `ANTHROPIC_CUSTOM_HEADERS`, other programs in the same terminal that read it send those headers too. These include Claude Code and programs that use the SDK.
 

@@ -2,7 +2,7 @@
 title: "Context windows - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/context-windows"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:31:17Z"
+fetched_at: "2026-12-14T06:31:23Z"
 tags: ["api"]
 ---
 

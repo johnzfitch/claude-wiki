@@ -2,7 +2,7 @@
 title: "List Models - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/models/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:40Z"
+fetched_at: "2026-12-14T06:30:54Z"
 tags: ["api"]
 ---
 
@@ -44,7 +44,7 @@ ID of the object to use as a cursor for pagination. When provided, returns the p
 
 
 
-lifecycle: optional array of "active" or "deprecated" or "retired"
+"lifecycle\[\]": optional array of "active" or "deprecated" or "retired"
 
 
 
@@ -292,7 +292,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -301,6 +313,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -354,7 +370,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -370,7 +386,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -436,7 +452,7 @@ Model IDs this model accepts as `fallbacks[i].model` on the Messages API. An emp
 
 
 
-capabilities: [BetaModelCapabilities](platform-claude-com-http-beta-models.md#beta_model_capabilities) { batch, citations, code_execution, 8 more } or null
+capabilities: [BetaModelCapabilities](platform-claude-com-http-beta-models.md#beta_model_capabilities) { async_tools, batch, citations, 9 more } or null
 
 
 
@@ -617,6 +633,9 @@ Response 200
         "string"
       ],
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },
@@ -715,7 +734,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -734,6 +753,9 @@ Response 200
         "string"
       ],
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },

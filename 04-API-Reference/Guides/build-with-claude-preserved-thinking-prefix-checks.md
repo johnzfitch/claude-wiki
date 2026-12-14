@@ -2,7 +2,7 @@
 title: "Prefix checks on thinking blocks - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:30:30Z"
+fetched_at: "2026-12-14T06:30:50Z"
 tags: ["api", "prompting"]
 ---
 
@@ -20,19 +20,15 @@ What the prefix check compares, which models run it, what happens when a request
 
 [Preserved thinking](build-with-claude-preserved-thinking.md)
 
-Safeguard of  
-[Thinking](build-with-claude-thinking.md)
-
-[Models](build-with-claude-preserved-thinking.md#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](build-with-claude-preserved-thinking.md#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](build-with-claude-preserved-thinking.md#feature-availability)  
-- All platforms
+- Safeguard of [Thinking](build-with-claude-thinking.md)
+- [Models](build-with-claude-preserved-thinking.md#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](build-with-claude-preserved-thinking.md#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](build-with-claude-preserved-thinking.md#feature-availability) 
+  - All platforms
 
 Each request that sends thinking blocks back to a [model with preserved thinking](#outcomes) gets a prefix check. A prefix check fails if `system`, `tools`, or an earlier message changed after Claude produced a block. It also fails if a thinking block between others was left out or moved.
 
@@ -129,7 +125,7 @@ The prefix check runs on the Claude API and on [some cloud platforms](build-with
 ### What counts as a change
 
 - **Each block is checked against its own record.** The API compares what’s before a block in this request with what its signature recorded when Claude produced it. Your last request plays no part. The prefix check looks only at content, not at sessions, IDs, or users. The same content in a new request or a fork passes it.
-- **The prefix check compares what you sent, not what Claude read.** [Compaction at a token threshold](build-with-claude-compaction-threshold.md) and context editing change only what Claude reads, so they never count. After a threshold compaction block, the API compares only the messages from that block on, plus `system` and `tools`. On-demand compaction has its own conditions: see [Conditions for kept thinking to stay valid](build-with-claude-compaction-thinking-blocks.md#conditions-for-kept-thinking-to-stay-valid). For a file sent by URL and, on the Claude API, [an MCP tool list](../Agents-Tools/agents-and-tools-mcp-connector.md#pin-mcp-tool-list), the API compares what it fetched instead.
+- **The prefix check compares what you sent, not what Claude read.** [Compaction at a token threshold](build-with-claude-compaction-threshold.md) and context editing change only what Claude reads, so they never count. After a threshold compaction block, the API compares only the messages from that block on, plus `system` and `tools`. With [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#preserved-thinking), it also compares each tool call that was still running at that block and the call’s last result before it. On-demand compaction has its own conditions: see [Conditions for kept thinking to stay valid](build-with-claude-compaction-thinking-blocks.md#conditions-for-kept-thinking-to-stay-valid). For a file sent by URL and, on the Claude API, [an MCP tool list](../Agents-Tools/agents-and-tools-mcp-connector.md#pin-mcp-tool-list), the API compares what it fetched instead.
 - **The thinking you send must be an unbroken run.** Thinking blocks aren’t compared as content. But each one you send, apart from the first, must have the same previous thinking block as when Claude produced it. So you can [leave out the oldest, the newest, or all of them](build-with-claude-preserved-thinking-change-tools-or-instructions.md#leave-out-thinking), but not one in between.
 
 A change can be as small as one word of a tool description. Changing, inserting, moving, or deleting an earlier message counts, whatever its role. So does changing text before a thinking block in its own message.

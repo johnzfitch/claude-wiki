@@ -2,9 +2,11 @@
 title: "Create a Message - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/messages/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:46Z"
+fetched_at: "2026-12-14T06:30:34Z"
 tags: ["api"]
 ---
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -22,6 +24,8 @@ A beta version of this method exists and may have additional functionality. [Vie
 
 
 API version 2026-10-21
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -300,23 +304,13 @@ Best combination of speed and intelligence
 
 
 
-"claude-mythos-preview"⁠Deprecated
-
-
-
-New class of intelligence, strongest in coding and cybersecurity
-
-Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-
-
 "claude-opus-4-5"⁠Deprecated
 
 
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 
 
@@ -326,7 +320,7 @@ Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. V
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 string
 
@@ -1164,7 +1158,7 @@ WebFetchTool20260318 object{ type: "web_fetch_20260318", name, allowed_callers, 
 
 
 
-ToolSearchToolBm25_20251119 object{ type, name, allowed_callers, 3 more }
+ToolSearchToolBM25_20251119 object{ type, name, allowed_callers, 3 more }
 
 
 
@@ -1173,6 +1167,18 @@ ToolSearchToolBm25_20251119 object{ type, name, allowed_callers, 3 more }
 ToolSearchToolRegex20251119 object{ type, name, allowed_callers, 3 more }
 
 
+
+
+
+WaitTool20261101 object{ type: "wait_20261101", name, cache_control, max_wait_seconds }
+
+
+
+The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call.
+
+The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to.
 
 ##### Returns
 
@@ -1607,23 +1613,13 @@ Best combination of speed and intelligence
 
 
 
-"claude-mythos-preview"⁠Deprecated
-
-
-
-New class of intelligence, strongest in coding and cybersecurity
-
-Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-
-
 "claude-opus-4-5"⁠Deprecated
 
 
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 
 
@@ -1633,7 +1629,7 @@ Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. V
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 string
 
@@ -1671,7 +1667,7 @@ defaultrefusal
 
 
 
-category: "cyber" or "bio" or "frontier_llm" or 2 more or null
+category: "cyber" or "bio" or "frontier_llm" or 3 more or null
 
 
 
@@ -1710,6 +1706,12 @@ The request asks the model to reproduce its internal reasoning in the response t
 
 
 The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+"cryptanalysis"
+
+
+
+The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
 
 
@@ -1927,6 +1929,30 @@ The longest side of one or more images in the request exceeds the image size lim
 
 
 
+HTTP status 400error_code: "inference_geo_required"
+
+
+
+The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
+
+
+
+HTTP status 400error_code: "media_download_failed"
+
+
+
+One or more images or documents in the request could not be downloaded from their URLs, and trying again is not expected to help. Fix the URL of each block in `paths`, send its content another way, or remove it, then retry.
+
+
+
+HTTP status 400error_code: "media_processing_failed"
+
+
+
+The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
+
+
 HTTP status 400error_code: "organization_on_hold"
 
 
@@ -1956,6 +1982,14 @@ HTTP status 400error_code: "request_body_encoding_unsupported"
 
 
 The request's `Content-Encoding` is not supported.
+
+
+
+HTTP status 400error_code: "request_json_values_limit_exceeded"
+
+
+
+The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 
 
@@ -2028,6 +2062,14 @@ HTTP status 402error_code: "linked_organization_spend_limit_reached"
 
 
 The organization linked to the request's user profile has reached a spend limit that it set, or lacks credit for the request. The response does not say which applies.
+
+
+
+HTTP status 403error_code: "linked_billing_required"
+
+
+
+The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 
 
@@ -2107,7 +2149,7 @@ HTTP status 503error_code: "storage_not_ready"
 
 
 
-This workspace isn't ready yet: it's still being connected to its storage. Try again in a minute.
+This workspace's storage isn't ready. Try again in a minute. If it still isn't ready after 10 minutes, check its status under Storage destinations in the Claude Console, then contact your Anthropic account team.
 
 
 
@@ -2153,8 +2195,14 @@ curl https://api.anthropic.com/v1/messages \
               "input_schema": {
                 "type": "object",
                 "properties": {
-                  "location": "bar",
-                  "unit": "bar"
+                  "location": {
+                    "description": "The city and state, e.g. San Francisco, CA",
+                    "type": "string"
+                  },
+                  "unit": {
+                    "description": "Unit for the output - one of (celsius, fahrenheit)",
+                    "type": "string"
+                  }
                 },
                 "required": [
                   "location"
@@ -2225,7 +2273,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

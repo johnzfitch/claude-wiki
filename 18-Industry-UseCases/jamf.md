@@ -2,13 +2,13 @@
 title: "Jamf Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/jamf"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:51Z"
+fetched_at: "2026-12-14T06:32:17Z"
 tags: ["case-studies", "enterprise"]
 ---
 
 # How Jamf reached 89% active usage in eight weeks with Claude Enterprise in AWS Marketplace
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -101,21 +101,6 @@ The pattern extends to building Claude Cowork, enabled across all Claude Enterpr
 Demand has outpaced supply. The first 1,000 Claude Enterprise licenses were assigned within four weeks. A waitlist of more than 200 employees built up in days. Jamf is now expanding to 2,000 licenses, already past its 2026 goal of 60% active usage across the organization. API-based implementations are underway through Claude on Amazon Bedrock for more deeply embedded use cases, and the 285 use case library serves as a pipeline for identifying which workflows merit deeper integration.
 
 “It’s a completely different mindset we’re trying to cultivate,” Dunham said. “It’s not just ‘go use a new tool.’ It’s thinking differently about how you work, and what your time is actually for.” The company plans to close the year by asking each team a simple question: what did you free up, and what did you do with it?
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Garvan Institute Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/garvan-institute-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:44Z"
+fetched_at: "2026-12-14T06:32:44Z"
 tags: ["case-studies", "search"]
 ---
 
@@ -101,6 +101,21 @@ I’ve spoken to a lot of other research leaders who say they’re just too busy
 For organizations, it’s easy to express excitement and support for AI, but the big test is how fast you can go from having a postdoc who is excited about using agentic coding tools, to the point where they’re actually using those tools to write real software. It’s not just about setting up an enterprise agreement. It’s about figuring out how you can support your teams, build the right guardrails, and get everything cleared out of their way so they can start executing as quickly as possible.
 
 It’s worth noting that this isn’t easy, and may require substantial changes to things like IT governance. But I expect we will see a massive difference over the next couple of years in the output from research organizations that successfully empower their teams to use agentic tools.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

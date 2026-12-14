@@ -2,7 +2,7 @@
 title: "OpenAI SDK compatibility - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:05Z"
+fetched_at: "2026-12-14T06:30:50Z"
 tags: ["api", "sdk"]
 ---
 
@@ -20,14 +20,11 @@ Anthropic provides a compatibility layer that lets you use the OpenAI SDK to tes
 
 OpenAI SDK compatibility
 
-Feature of  
-[Messages API](../Guides/build-with-claude-working-with-messages.md)
-
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- Claude API
+- Feature of [Messages API](../Guides/build-with-claude-working-with-messages.md)
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - Claude API
 
 
 
@@ -48,7 +45,7 @@ To use the OpenAI SDK compatibility feature, you need to:
 1.  Use an official OpenAI SDK.
 2.  Change the following:
     - Update your base URL to point to the Claude API.
-    - Replace your OpenAI key with a [Developer API key](spending-rate-limits-6781ad72.md) from the Claude Console.
+    - Replace your OpenAI key with a [Developer API key](platform-claude-com-playground.md) from the Claude Console.
     - If your key is a [personal or service account key](manage-claude-api-keys.md#key-types) scoped to the organization, also send the `anthropic-workspace-id` header on every request. For example, set it as a default header on the client. See [Select a workspace](manage-claude-api-keys.md#select-a-workspace) on the Developer API keys page.
     - Update your model name to use a [Claude model](../../20-Models/about-claude-models-overview.md).
 3.  Review the following sections for what features are supported.
@@ -102,13 +99,16 @@ Here are the most substantial differences from using OpenAI:
 
 - The `strict` parameter for function calling is ignored, which means the tool use JSON is not guaranteed to follow the supplied schema. For guaranteed schema conformance, use the native [Claude API with structured outputs](../Guides/build-with-claude-structured-outputs.md).
 - `response_format` accepts only `json_schema` with `strict: true`. A request that sets `json_object` or `text` returns a 400 error.
+- On Claude 4.7 and later models and Claude Mythos Preview, a `temperature` below 1 or a `top_p` other than `0.99` returns a 400 error. Omit both fields.
+- On [some models](#simple-fields), a `tool_choice` that forces a tool call (`"required"` or a named function) returns a 400 error. Use `"auto"` instead.
+- `reasoning_effort` is ignored. For how thinking works through the compatibility layer, see [Thinking support](#thinking-support).
 - Audio and file inputs are not supported. A request that includes an `input_audio` or `file` content part returns a 400 error.
 - Prompt caching is not supported, but it is supported in the [Anthropic SDKs](cli-sdks-libraries-overview.md).
 - The API doesn’t emit [OpenTelemetry spans](manage-claude-opentelemetry.md) for requests through the compatibility layer. To get these spans, use the native Claude API.
 - System/developer messages are hoisted and concatenated into the top-level `system` field, wherever they appear in the conversation. To add system instructions partway through a conversation, use [mid-conversation system messages](../Guides/build-with-claude-mid-conversation-system-messages.md) in the native Claude API.
 - Depending on the model, text generated for a request that sets `temperature` or `top_p` to a value other than the Claude API’s default might not carry the [text watermark](../Guides/build-with-claude-text-watermark.md#sampling-settings). If you rely on the watermark, omit both parameters.
 
-Most unsupported fields are silently ignored rather than producing errors. These are all documented in the following sections.
+Most other unsupported fields are ignored without an error. [Request fields](#request-fields) says how each field behaves.
 
 ### Output quality considerations
 

@@ -2,7 +2,7 @@
 title: "Mintlify Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/mintlify"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:50Z"
+fetched_at: "2026-12-14T06:32:50Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -82,6 +82,21 @@ Developer satisfaction scores at one enterprise customer increased from 3.8 to 4
 Documentation quality improved substantially. Customers report saving 8-12 hours per week on documentation maintenance. Engineering velocity accelerated dramatically—Mintlify’s team now ships features at 3-4x their previous rate, and time from feature request to deployment dropped from 3-4 weeks to 1-2 weeks.
 
 Customer retention improved by 15%, with the AI assistant becoming a competitive differentiator that prospects specifically cite when choosing Mintlify. Looking ahead, Mintlify is building multi-repository documentation orchestration to maintain consistency across related codebases, and exploring proactive documentation intelligence to identify gaps before they become support issues.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

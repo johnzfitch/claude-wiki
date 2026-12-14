@@ -2,7 +2,7 @@
 title: "Analytics - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/analytics"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:32:16Z"
+fetched_at: "2026-12-14T06:31:14Z"
 tags: ["api"]
 ---
 
@@ -155,7 +155,7 @@ distinct_conversation_connector_used_count: number or null
 
 
 
-Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -177,7 +177,7 @@ distinct_conversation_connector_used_count: number or null
 
 
 
-Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `chat_metrics.distinct_conversation_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -191,7 +191,7 @@ distinct_session_connector_used_count: number or null
 
 
 
-Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -205,7 +205,7 @@ distinct_session_connector_used_count: number or null
 
 
 
-Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `cowork_metrics.distinct_session_connector_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -219,7 +219,7 @@ distinct_conversation_connector_used_count: number or null
 
 
 
-Number of distinct conversations in which the connector was used. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct conversations in which the connector was used. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -233,7 +233,7 @@ distinct_session_connector_used_count: number or null
 
 
 
-Number of distinct Claude Code sessions in which the connector was used. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Claude Code sessions in which the connector was used. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -247,7 +247,7 @@ distinct_session_connector_used_count: number or null
 
 
 
-Number of distinct Cowork sessions in which the connector was used. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Cowork sessions in which the connector was used. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -291,7 +291,7 @@ distinct_session_connector_used_count: number or null
 
 
 
-Number of distinct Office Agent sessions in which the connector was used. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Office Agent sessions in which the connector was used. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -371,13 +371,13 @@ distinct_projects_used_count: number or null
 
 
 
-Number of distinct Claude Design projects the user worked in. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Claude Design projects the user worked in. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 distinct_session_count: number or null
 
 
 
-Number of distinct Claude Design sessions. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Claude Design sessions. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 message_count: number
 
@@ -431,19 +431,19 @@ distinct_connectors_used_count: number or null
 
 
 
-Number of distinct MCP connectors used. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct MCP connectors used. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 distinct_session_count: number or null
 
 
 
-Number of distinct Office Agent sessions. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Office Agent sessions. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 distinct_skills_used_count: number or null
 
 
 
-Number of distinct skills used. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct skills used. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 message_count: number
 
@@ -593,7 +593,7 @@ distinct_session_count: number or null
 
 
 
-Number of distinct Claude Science sessions. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Claude Science sessions. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 message_count: number
 
@@ -641,7 +641,7 @@ distinct_conversation_skill_used_count: number or null
 
 
 
-Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -663,7 +663,7 @@ distinct_conversation_skill_used_count: number or null
 
 
 
-Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `chat_metrics.distinct_conversation_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -677,7 +677,7 @@ distinct_session_skill_used_count: number or null
 
 
 
-Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -691,7 +691,7 @@ distinct_session_skill_used_count: number or null
 
 
 
-Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Same measure as `cowork_metrics.distinct_session_skill_used_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -705,7 +705,7 @@ distinct_conversation_skill_used_count: number or null
 
 
 
-Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct conversations in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -719,7 +719,7 @@ distinct_session_skill_used_count: number or null
 
 
 
-Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Claude Code sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -733,7 +733,7 @@ distinct_session_skill_used_count: number or null
 
 
 
-Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Cowork sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 
@@ -777,7 +777,7 @@ distinct_session_skill_used_count: number or null
 
 
 
-Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (HLL, typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+Number of distinct Office Agent sessions in which the skill was used. A skill counts as used only when it is explicitly activated — the model (or the user, via the skill's slash command) invokes it, reading its instructions into context as part of that activation. Skills that are merely installed or listed as available, or whose content reaches the context without an activation (preloaded, hook-injected, or read as a plain file), are not counted. Approximate (typical error \<2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
 
 

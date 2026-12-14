@@ -2,7 +2,7 @@
 title: "How do I log out of all active sessions? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10310342-how-do-i-log-out-of-all-active-sessions"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-13T06:21:34Z"
+fetched_at: "2026-12-14T06:31:21Z"
 tags: ["claude-ai", "claude-code"]
 ---
 

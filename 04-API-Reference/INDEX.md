@@ -1,6 +1,6 @@
 # API Reference
 
-2257 pages. The full text of every page is in [llms.txt](llms.txt).
+2258 pages. The full text of every page is in [llms.txt](llms.txt).
 
 ## About
 
@@ -528,6 +528,7 @@
 - [Browser use tool - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-browser-use-tool.md) — Let Claude navigate, read, and interact with webpages in your own browser environment with the browser use tool.
 - [Claude API skill - Claude Platform Docs](Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md) — An open-source Agent Skill that provides Claude with up-to-date API reference material, SDK documentation, and best practices for building applications with…
 - [Code execution tool - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md) — Run Python and Bash code in a sandboxed container to analyze data, generate files, and iterate on solutions.
+- [Code execution tool - Claude Platform Docs](Agents-Tools/platform-claude-com-agents-and-tools-tool-use-code-execution-tool.md) — Run Python and Bash code in a sandboxed container to analyze data, generate files, and iterate on solutions.
 - [Computer use tool - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md) — Give Claude screenshot, mouse, and keyboard control of a desktop environment with the computer use tool, the computertoolset20260801 client toolset.
 - [Define tools - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md) — Specify tool schemas, write effective descriptions, and control when Claude calls your tools.
 - [Define tools - Claude Platform Docs](Agents-Tools/platform-claude-com-agents-and-tools-tool-use-implement-tool-use.md) — Specify tool schemas, write effective descriptions, and control when Claude calls your tools.
@@ -588,7 +589,7 @@
 - [Agents](Endpoints/python-beta-agents.md) — beta.agents.create(AgentCreateParamskwargs)  -> BetaManagedAgentsAgent
 - [Agents](Endpoints/ruby-beta-agents.md) — beta.agents.create(kwargs) -> BetaManagedAgentsAgent
 - [Agents](Endpoints/typescript-beta-agents.md) — client.beta.agents.create(AgentCreateParamsparams, RequestOptionsoptions?): BetaManagedAgentsAgent
-- [Agents - Claude API Reference](Endpoints/beta-agents.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Agents - Claude API Reference](Endpoints/beta-agents.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Analytics - Claude API Reference](Endpoints/organization-analytics.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Api Beta Agents Delete B1F73666B6](Endpoints/beta-agents-delete.md)
 - [Api Cli Beta Agents Archive F66Ba0A22F](Endpoints/cli-beta-agents-archive.md) — $ ant beta:agents archive
@@ -1431,16 +1432,16 @@
 - [Apps - Claude API Reference](Endpoints/organization-analytics-apps.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Archive a Credential - Claude API Reference](Endpoints/beta-vaults-credentials-archive.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Archive a Dream - Claude API Reference](Endpoints/beta-dreams-archive.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Archive a Memory Store - Claude API Reference](Endpoints/beta-memory-stores-archive.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Archive a Memory Store - Claude API Reference](Endpoints/beta-memory-stores-archive.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Archive a Vault - Claude API Reference](Endpoints/beta-vaults-archive.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Archive Agent - Claude API Reference](Endpoints/beta-agents-archive.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Archive Agent - Claude API Reference](Endpoints/beta-agents-archive.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Archive Deployment - Claude API Reference](Endpoints/beta-deployments-archive.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Archive Environment - Claude API Reference](Endpoints/beta-environments-archive.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Archive Federation Issuer - Claude API Reference](Endpoints/organization-federation-issuers-archive.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Archive Federation Rule - Claude API Reference](Endpoints/organization-federation-rules-archive.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Archive Service Account - Claude API Reference](Endpoints/organization-service-accounts-archive.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Archive Session - Claude API Reference](Endpoints/beta-sessions-archive.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Archive Session Thread - Claude API Reference](Endpoints/beta-sessions-threads-archive.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Archive Session - Claude API Reference](Endpoints/beta-sessions-archive.md) — Claude PlatformAmazon BedrockClaude Platform
+- [Archive Session Thread - Claude API Reference](Endpoints/beta-sessions-threads-archive.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Archive Tunnel - Claude API Reference](Endpoints/http-beta-tunnels-archive.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Archive Tunnel - Claude API Reference](Endpoints/platform-claude-com-http-beta-tunnels-archive.md) — Include beta APIsThe API you’re viewing is only available in beta
 - [Archive Tunnel Certificate - Claude API Reference](Endpoints/beta-tunnels-certificates-archive.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1495,17 +1496,17 @@
 - [Compliance API - Claude API Reference](Endpoints/http-compliance.md) — Count tokens in a Message
 - [Compliance Settings - Claude API Reference](Endpoints/organization-compliance-settings.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Connectors - Claude API Reference](Endpoints/organization-analytics-connectors.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Count tokens in a Message - Claude API Reference](Endpoints/http-beta-messages-count-tokens.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Count tokens in a Message - Claude API Reference](Endpoints/http-beta-messages-count-tokens.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Count tokens in a Message - Claude API Reference](Endpoints/messages-count-tokens.md) — Count tokens in a Message
 - [Count tokens in a Message - Claude API Reference](Endpoints/platform-claude-com-http-beta-messages-count-tokens.md) — Count tokens in a Message
-- [Count tokens in a Message - Claude API Reference](Endpoints/platform-claude-com-messages-count-tokens.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Count tokens in a Message - Claude API Reference](Endpoints/platform-claude-com-messages-count-tokens.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Create a Credential - Claude API Reference](Endpoints/beta-vaults-credentials-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create a Dream - Claude API Reference](Endpoints/beta-dreams-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Create a Memory - Claude API Reference](Endpoints/beta-memory-stores-memories-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Create a Memory Store - Claude API Reference](Endpoints/beta-memory-stores-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Create a Memory - Claude API Reference](Endpoints/beta-memory-stores-memories-create.md) — Claude PlatformAmazon BedrockClaude Platform
+- [Create a Memory Store - Claude API Reference](Endpoints/beta-memory-stores-create.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Create a Message - Claude API Reference](Endpoints/beta-messages-create.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Create a Message - Claude API Reference](Endpoints/http-beta-messages-create.md) — Count tokens in a Message
-- [Create a Message - Claude API Reference](Endpoints/messages-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Create a Message - Claude API Reference](Endpoints/messages-create.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Create a Message Batch - Claude API Reference](Endpoints/beta-messages-batches-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create a Message Batch - Claude API Reference](Endpoints/messages-batches-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create a Text Completion - Claude API Reference](Endpoints/http-completions-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1513,7 +1514,7 @@
 - [Create a Vault - Claude API Reference](Endpoints/beta-vaults-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Action URL - Claude API Reference](Endpoints/beta-user-profiles-action-urls-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Action URL - Claude API Reference](Endpoints/user-profiles-action-urls-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Create Agent - Claude API Reference](Endpoints/beta-agents-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Create Agent - Claude API Reference](Endpoints/beta-agents-create.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Create Deployment - Claude API Reference](Endpoints/beta-deployments-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Enrollment URL - Claude API Reference](Endpoints/http-beta-user-profiles-create-enrollment-url.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Enrollment URL - Claude API Reference](Endpoints/platform-claude-com-http-beta-user-profiles-create-enrollment-url.md) — Include beta APIsThe API you’re viewing is only available in beta
@@ -1525,7 +1526,7 @@
 - [Create RBAC Group - Claude API Reference](Endpoints/organization-rbac-groups-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Service Account - Claude API Reference](Endpoints/organization-service-accounts-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Service Account Workspace Member - Claude API Reference](Endpoints/organization-workspaces-service-accounts-add.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Create Session - Claude API Reference](Endpoints/beta-sessions-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Create Session - Claude API Reference](Endpoints/beta-sessions-create.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Create Skill - Claude API Reference](Endpoints/http-beta-skills-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Skill - Claude API Reference](Endpoints/platform-claude-com-http-beta-skills-create.md) — Count tokens in a Message
 - [Create Skill - Claude API Reference](Endpoints/skills-create-skill.md) — Count tokens in a Message
@@ -1550,8 +1551,8 @@
 - [Credentials - Claude API Reference](Endpoints/beta-vaults-credentials.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Data Controls - Claude API Reference](Endpoints/beta-user-profiles-providers-google-data-controls.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete a Credential - Claude API Reference](Endpoints/beta-vaults-credentials-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Delete a Memory - Claude API Reference](Endpoints/beta-memory-stores-memories-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Delete a Memory Store - Claude API Reference](Endpoints/beta-memory-stores-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Delete a Memory - Claude API Reference](Endpoints/beta-memory-stores-memories-delete.md) — Claude PlatformAmazon BedrockClaude Platform
+- [Delete a Memory Store - Claude API Reference](Endpoints/beta-memory-stores-delete.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Delete a Message Batch - Claude API Reference](Endpoints/beta-messages-batches-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete a Message Batch - Claude API Reference](Endpoints/messages-batches-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete a Vault - Claude API Reference](Endpoints/beta-vaults-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1563,7 +1564,7 @@
 - [Delete Invite - Claude API Reference](Endpoints/organization-invites-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete RBAC Group - Claude API Reference](Endpoints/organization-rbac-groups-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete Service Account Workspace Member - Claude API Reference](Endpoints/organization-workspaces-service-accounts-remove.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Delete Session - Claude API Reference](Endpoints/beta-sessions-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Delete Session - Claude API Reference](Endpoints/beta-sessions-delete.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Delete Session Resource - Claude API Reference](Endpoints/beta-sessions-resources-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete Skill - Claude API Reference](Endpoints/http-beta-skills-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete Skill - Claude API Reference](Endpoints/platform-claude-com-http-beta-skills-delete.md) — Count tokens in a Message
@@ -1599,8 +1600,8 @@
 - [Events](Endpoints/python-beta-sessions-events.md) — beta.sessions.events.list(strsessionid, EventListParamskwargs)  -> SyncPageCursor[BetaManagedAgentsSessionEvent]
 - [Events](Endpoints/ruby-beta-sessions-events.md) — beta.sessions.events.list(sessionid, kwargs) -> PageCursor<BetaManagedAgentsSessionEvent>
 - [Events](Endpoints/typescript-beta-sessions-events.md) — client.beta.sessions.events.list(stringsessionID, EventListParamsparams?, RequestOptionsoptions?): PageCursor<BetaManagedAgentsSessionEvent>
-- [Events - Claude API Reference](Endpoints/beta-sessions-events.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Events - Claude API Reference](Endpoints/beta-sessions-threads-events.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Events - Claude API Reference](Endpoints/beta-sessions-events.md) — Claude PlatformAmazon BedrockClaude Platform
+- [Events - Claude API Reference](Endpoints/beta-sessions-threads-events.md) — Claude PlatformAmazon BedrockClaude Platform
 - [External Keys - Claude API Reference](Endpoints/organization-external-keys.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Federation - Claude API Reference](Endpoints/organization-federation.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Files](Endpoints/cli-beta-files.md) — Body param: The file to upload
@@ -1618,7 +1619,7 @@
 - [Get a Model - Claude API Reference](Endpoints/models-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get a Model - Claude API Reference](Endpoints/platform-claude-com-http-beta-models-retrieve.md) — Count tokens in a Message
 - [Get Activity Summaries - Claude API Reference](Endpoints/organization-analytics-summaries-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Get Agent - Claude API Reference](Endpoints/beta-agents-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Get Agent - Claude API Reference](Endpoints/beta-agents-retrieve.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Get Artifact Activity - Claude API Reference](Endpoints/organization-analytics-artifacts-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Chat Project Usage - Claude API Reference](Endpoints/organization-analytics-apps-chat-projects-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Compliance Settings - Claude API Reference](Endpoints/organization-compliance-settings-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1646,9 +1647,9 @@
 - [Get Review Item - Claude API Reference](Endpoints/beta-compliance-review-items-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Service Account - Claude API Reference](Endpoints/organization-service-accounts-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Service Account Workspace Member - Claude API Reference](Endpoints/organization-workspaces-service-accounts-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Get Session - Claude API Reference](Endpoints/beta-sessions-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Get Session - Claude API Reference](Endpoints/beta-sessions-retrieve.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Get Session Resource - Claude API Reference](Endpoints/beta-sessions-resources-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Get Session Thread - Claude API Reference](Endpoints/beta-sessions-threads-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Get Session Thread - Claude API Reference](Endpoints/beta-sessions-threads-retrieve.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Get Skill - Claude API Reference](Endpoints/http-beta-skills-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Skill - Claude API Reference](Endpoints/platform-claude-com-http-beta-skills-retrieve.md) — Count tokens in a Message
 - [Get Skill - Claude API Reference](Endpoints/skills-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1676,12 +1677,12 @@
 - [IAM permissions for Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs](Endpoints/claude-models-on-google-cloud-anthropic-managed-iam-permissions.md) — Look up Google Cloud IAM permissions, predefined roles, and audit log types for Claude Models on Google Cloud (Anthropic managed).
 - [Increase Requests - Claude API Reference](Endpoints/organization-spend-limits-increase-requests.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Invites - Claude API Reference](Endpoints/organization-invites.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [IP addresses - Claude Platform Docs](Endpoints/ip-addresses.md) — Anthropic services use fixed IP addresses for both inbound and outbound connections. You can use these addresses to configure your firewall rules for secure…
+- [IP addresses - Claude Platform Docs](Endpoints/ip-addresses.md) — Anthropic services use fixed IP addresses for outbound and inbound connections. These addresses don’t change without notice.
 - [Issuers - Claude API Reference](Endpoints/organization-federation-issuers.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Items - Claude API Reference](Endpoints/beta-compliance-review-items.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Java SDK](Endpoints/sdks-java.md) — Install and configure the Anthropic Java SDK with builder patterns and async support
-- [List Agent Versions - Claude API Reference](Endpoints/beta-agents-versions-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [List Agents - Claude API Reference](Endpoints/beta-agents-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [List Agent Versions - Claude API Reference](Endpoints/beta-agents-versions-list.md) — Claude PlatformAmazon BedrockClaude Platform
+- [List Agents - Claude API Reference](Endpoints/beta-agents-list.md) — Claude PlatformAmazon BedrockClaude Platform
 - [List API Keys - Claude API Reference](Endpoints/organization-api-keys-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Credentials - Claude API Reference](Endpoints/beta-vaults-credentials-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Deployment Runs - Claude API Reference](Endpoints/beta-deployment-runs-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1690,7 +1691,7 @@
 - [List Effective Spend Limits - Claude API Reference](Endpoints/organization-spend-limits-effective-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Eligibility Lists - Claude API Reference](Endpoints/beta-user-profiles-eligibility-lists-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Environments - Claude API Reference](Endpoints/beta-environments-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [List Events - Claude API Reference](Endpoints/beta-sessions-events-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [List Events - Claude API Reference](Endpoints/beta-sessions-events-list.md) — Claude PlatformAmazon BedrockClaude Platform
 - [List External Keys - Claude API Reference](Endpoints/organization-external-keys-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Federation Issuers - Claude API Reference](Endpoints/organization-federation-issuers-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Federation Rule Workspaces - Claude API Reference](Endpoints/organization-federation-rules-workspaces-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1699,9 +1700,9 @@
 - [List Files - Claude API Reference](Endpoints/http-beta-files-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Files - Claude API Reference](Endpoints/platform-claude-com-http-beta-files-list.md) — Count tokens in a Message
 - [List Invites - Claude API Reference](Endpoints/organization-invites-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [List Memories - Claude API Reference](Endpoints/beta-memory-stores-memories-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [List Memory Stores - Claude API Reference](Endpoints/beta-memory-stores-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [List Memory Versions - Claude API Reference](Endpoints/beta-memory-stores-memory-versions-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [List Memories - Claude API Reference](Endpoints/beta-memory-stores-memories-list.md) — Claude PlatformAmazon BedrockClaude Platform
+- [List Memory Stores - Claude API Reference](Endpoints/beta-memory-stores-list.md) — Claude PlatformAmazon BedrockClaude Platform
+- [List Memory Versions - Claude API Reference](Endpoints/beta-memory-stores-memory-versions-list.md) — Claude PlatformAmazon BedrockClaude Platform
 - [List Message Batches - Claude API Reference](Endpoints/beta-messages-batches-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Message Batches - Claude API Reference](Endpoints/messages-batches-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Models - Claude API Reference](Endpoints/http-beta-models-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1717,9 +1718,9 @@
 - [List Service Account Workspace Members - Claude API Reference](Endpoints/organization-workspaces-service-accounts-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Service Accounts - Claude API Reference](Endpoints/organization-service-accounts-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Session Resources - Claude API Reference](Endpoints/beta-sessions-resources-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [List Session Thread Events - Claude API Reference](Endpoints/beta-sessions-threads-events-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [List Session Threads - Claude API Reference](Endpoints/beta-sessions-threads-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [List Sessions - Claude API Reference](Endpoints/beta-sessions-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [List Session Thread Events - Claude API Reference](Endpoints/beta-sessions-threads-events-list.md) — Claude PlatformAmazon BedrockClaude Platform
+- [List Session Threads - Claude API Reference](Endpoints/beta-sessions-threads-list.md) — Claude PlatformAmazon BedrockClaude Platform
+- [List Sessions - Claude API Reference](Endpoints/beta-sessions-list.md) — Claude PlatformAmazon BedrockClaude Platform
 - [List Skill Versions - Claude API Reference](Endpoints/beta-skills-versions-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Skill Versions - Claude API Reference](Endpoints/skills-versions-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Skills - Claude API Reference](Endpoints/http-beta-skills-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1749,7 +1750,7 @@
 - [Memories](Endpoints/python-beta-memory-stores-memories.md) — beta.memorystores.memories.create(strmemorystoreid, MemoryCreateParamskwargs)  -> BetaManagedAgentsMemory
 - [Memories](Endpoints/ruby-beta-memory-stores-memories.md) — beta.memorystores.memories.create(memorystoreid, kwargs) -> BetaManagedAgentsMemory
 - [Memories](Endpoints/typescript-beta-memory-stores-memories.md) — client.beta.memoryStores.memories.create(stringmemoryStoreID, MemoryCreateParamsparams, RequestOptionsoptions?): BetaManagedAgentsMemory
-- [Memories - Claude API Reference](Endpoints/beta-memory-stores-memories.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Memories - Claude API Reference](Endpoints/beta-memory-stores-memories.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Memory Stores](Endpoints/cli-beta-memory-stores.md) — $ ant beta:memory-stores create
 - [Memory Stores](Endpoints/csharp-beta-memory-stores.md) — BetaManagedAgentsMemoryStore Beta.MemoryStores.Create(MemoryStoreCreateParamsparameters, CancellationTokencancellationToken = default)
 - [Memory Stores](Endpoints/go-beta-memory-stores.md) — client.Beta.MemoryStores.New(ctx, params) (BetaManagedAgentsMemoryStore, error)
@@ -1757,7 +1758,7 @@
 - [Memory Stores](Endpoints/python-beta-memory-stores.md) — beta.memorystores.create(MemoryStoreCreateParamskwargs)  -> BetaManagedAgentsMemoryStore
 - [Memory Stores](Endpoints/ruby-beta-memory-stores.md) — beta.memorystores.create(kwargs) -> BetaManagedAgentsMemoryStore
 - [Memory Stores](Endpoints/typescript-beta-memory-stores.md) — client.beta.memoryStores.create(MemoryStoreCreateParamsparams, RequestOptionsoptions?): BetaManagedAgentsMemoryStore
-- [Memory Stores - Claude API Reference](Endpoints/beta-memory-stores.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Memory Stores - Claude API Reference](Endpoints/beta-memory-stores.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Memory Versions](Endpoints/cli-beta-memory-stores-memory-versions.md) — $ ant beta:memory-stores:memory-versions list
 - [Memory Versions](Endpoints/csharp-beta-memory-stores-memory-versions.md) — MemoryVersionListPageResponse Beta.MemoryStores.MemoryVersions.List(MemoryVersionListParamsparameters, CancellationTokencancellationToken = default)
 - [Memory Versions](Endpoints/go-beta-memory-stores-memory-versions.md) — client.Beta.MemoryStores.MemoryVersions.List(ctx, memoryStoreID, params) (PageCursor[BetaManagedAgentsMemoryVersion], error)
@@ -1765,7 +1766,7 @@
 - [Memory Versions](Endpoints/python-beta-memory-stores-memory-versions.md) — beta.memorystores.memoryversions.list(strmemorystoreid, MemoryVersionListParamskwargs)  -> SyncPageCursor[BetaManagedAgentsMemoryVersion]
 - [Memory Versions](Endpoints/ruby-beta-memory-stores-memory-versions.md) — beta.memorystores.memoryversions.list(memorystoreid, kwargs) -> PageCursor<BetaManagedAgentsMemoryVersion>
 - [Memory Versions](Endpoints/typescript-beta-memory-stores-memory-versions.md) — client.beta.memoryStores.memoryVersions.list(stringmemoryStoreID, MemoryVersionListParamsparams?, RequestOptionsoptions?)…
-- [Memory Versions - Claude API Reference](Endpoints/beta-memory-stores-memory-versions.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Memory Versions - Claude API Reference](Endpoints/beta-memory-stores-memory-versions.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Messages](Endpoints/cli-beta-messages.md) — $ ant beta:messages create
 - [Messages](Endpoints/cli-messages.md) — Send a structured list of input messages with text and/or image content, and the model will generate the next message in the conversation.
 - [Messages](Endpoints/csharp-beta-messages.md) — BetaMessage Beta.Messages.Create(MessageCreateParamsparameters, CancellationTokencancellationToken = default)
@@ -1780,7 +1781,7 @@
 - [Messages](Endpoints/ruby-messages.md) — messages.create(kwargs) -> Message
 - [Messages](Endpoints/typescript-beta-messages.md) — client.beta.messages.create(MessageCreateParamsparams, RequestOptionsoptions?): BetaMessage | Stream<BetaRawMessageStreamEvent>
 - [Messages](Endpoints/typescript-messages.md) — client.messages.create(MessageCreateParamsbody, RequestOptionsoptions?): Message | Stream<RawMessageStreamEvent>
-- [Messages - Claude API Reference](Endpoints/http-beta-messages.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Messages - Claude API Reference](Endpoints/http-beta-messages.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Messages - Claude API Reference](Endpoints/messages.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Messages - Claude API Reference](Endpoints/platform-claude-com-http-beta-messages.md) — Count tokens in a Message
 - [Migrating to API version 2026-10-21 - Claude Platform Docs](Endpoints/migration-2026-10-21.md) — Upgrade a Claude API integration from API version 2023-06-01 to 2026-10-21: the SDK version to install and the code changes to make.
@@ -1801,6 +1802,7 @@
 - [Models - Claude API Reference](Endpoints/http-beta-models.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Models - Claude API Reference](Endpoints/models.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Models - Claude API Reference](Endpoints/platform-claude-com-http-beta-models.md) — Count tokens in a Message
+- [Models - Claude API Reference](Endpoints/platform-claude-com-models.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Notices - Claude API Reference](Endpoints/beta-compliance-review-notices.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [OpenAI SDK compatibility](Endpoints/openai-sdk.md) — Anthropic provides a compatibility layer that enables you to use the OpenAI SDK to test the Claude API. With a few code changes, you can quickly evaluate…
 - [OpenTelemetry span reference - Claude Platform Docs](Endpoints/opentelemetry-spans.md) — The OpenTelemetry spans and span attributes that the Claude API and the Anthropic SDK emit.
@@ -1820,7 +1822,7 @@
 - [RBAC Groups - Claude API Reference](Endpoints/organization-rbac-groups.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [RBAC Roles - Claude API Reference](Endpoints/organization-rbac-roles.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Record Heartbeat - Claude API Reference](Endpoints/beta-environments-work-heartbeat.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Redact a Memory Version - Claude API Reference](Endpoints/beta-memory-stores-memory-versions-redact.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Redact a Memory Version - Claude API Reference](Endpoints/beta-memory-stores-memory-versions-redact.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Remove Federation Rule Workspace - Claude API Reference](Endpoints/organization-federation-rules-workspaces-remove.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Remove RBAC Group Member - Claude API Reference](Endpoints/organization-rbac-groups-members-remove.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Remove User - Claude API Reference](Endpoints/organization-users-remove.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1835,9 +1837,9 @@
 - [Resources - Claude API Reference](Endpoints/beta-sessions-resources.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Respond to Review Case - Claude API Reference](Endpoints/beta-compliance-review-cases-respond.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Retrieve a Credential - Claude API Reference](Endpoints/beta-vaults-credentials-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Retrieve a Memory - Claude API Reference](Endpoints/beta-memory-stores-memories-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Retrieve a Memory Store - Claude API Reference](Endpoints/beta-memory-stores-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Retrieve a Memory Version - Claude API Reference](Endpoints/beta-memory-stores-memory-versions-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Retrieve a Memory - Claude API Reference](Endpoints/beta-memory-stores-memories-retrieve.md) — Claude PlatformAmazon BedrockClaude Platform
+- [Retrieve a Memory Store - Claude API Reference](Endpoints/beta-memory-stores-retrieve.md) — Claude PlatformAmazon BedrockClaude Platform
+- [Retrieve a Memory Version - Claude API Reference](Endpoints/beta-memory-stores-memory-versions-retrieve.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Retrieve a Message Batch - Claude API Reference](Endpoints/beta-messages-batches-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Retrieve a Message Batch - Claude API Reference](Endpoints/messages-batches-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Retrieve a Vault - Claude API Reference](Endpoints/beta-vaults-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1852,7 +1854,7 @@
 - [Ruby SDK](Endpoints/sdks-ruby.md) — Install and configure the Anthropic Ruby SDK with Sorbet types, streaming helpers, and connection pooling
 - [Rules - Claude API Reference](Endpoints/organization-federation-rules.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Run Deployment Now - Claude API Reference](Endpoints/beta-deployments-run.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Send Events - Claude API Reference](Endpoints/beta-sessions-events-send.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Send Events - Claude API Reference](Endpoints/beta-sessions-events-send.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Service Accounts - Claude API Reference](Endpoints/organization-service-accounts.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Service Accounts - Claude API Reference](Endpoints/organization-workspaces-service-accounts.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Service tiers - Claude Platform Docs](Endpoints/service-tiers.md) — Different tiers of service allow you to balance availability, performance, and predictable costs based on your application’s needs.
@@ -1863,7 +1865,7 @@
 - [Sessions](Endpoints/python-beta-sessions.md) — beta.sessions.create(SessionCreateParamskwargs)  -> BetaManagedAgentsSession
 - [Sessions](Endpoints/ruby-beta-sessions.md) — beta.sessions.create(kwargs) -> BetaManagedAgentsSession
 - [Sessions](Endpoints/typescript-beta-sessions.md) — client.beta.sessions.create(SessionCreateParamsparams, RequestOptionsoptions?): BetaManagedAgentsSession
-- [Sessions - Claude API Reference](Endpoints/beta-sessions.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Sessions - Claude API Reference](Endpoints/beta-sessions.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Set Workspace Rate Limits - Claude API Reference](Endpoints/organization-workspaces-rate-limits-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Skills](Endpoints/cli-beta-skills.md) — - --display-title: optional string
 - [Skills](Endpoints/csharp-beta-skills.md) — SkillCreateResponse Beta.Skills.Create(SkillCreateParams?parameters, CancellationTokencancellationToken = default)
@@ -1878,11 +1880,11 @@
 - [Skills - Claude API Reference](Endpoints/skills.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Spend Limits - Claude API Reference](Endpoints/organization-spend-limits.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Stop Work - Claude API Reference](Endpoints/beta-environments-work-stop.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Stream Events - Claude API Reference](Endpoints/beta-sessions-events-stream.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Stream Session Thread Events - Claude API Reference](Endpoints/beta-sessions-threads-events-stream.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Stream Events - Claude API Reference](Endpoints/beta-sessions-events-stream.md) — Claude PlatformAmazon BedrockClaude Platform
+- [Stream Session Thread Events - Claude API Reference](Endpoints/beta-sessions-threads-events-stream.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Summaries - Claude API Reference](Endpoints/organization-analytics-summaries.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Supported regions - Claude Platform Docs](Endpoints/supported-regions.md) — Here are the countries, regions, and territories Anthropic can support access from:
-- [Threads - Claude API Reference](Endpoints/beta-sessions-threads.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Threads - Claude API Reference](Endpoints/beta-sessions-threads.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Trigger a routine through the API - Claude Platform Docs](Endpoints/claude-code-routines-fire.md) — Start a Claude Code routine session on demand by sending an authenticated POST request.
 - [Tunnels - Claude API Reference](Endpoints/http-beta-tunnels.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Tunnels - Claude API Reference](Endpoints/platform-claude-com-http-beta-tunnels.md) — Include beta APIsThe API you’re viewing is only available in beta
@@ -1890,10 +1892,10 @@
 - [Unpause Deployment - Claude API Reference](Endpoints/beta-deployments-unpause.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Unwrap - Claude API Reference](Endpoints/http-beta-webhooks-unwrap.md) — Include beta APIsThe API you’re viewing is only available in beta
 - [Update a Credential - Claude API Reference](Endpoints/beta-vaults-credentials-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Update a Memory - Claude API Reference](Endpoints/beta-memory-stores-memories-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Update a Memory Store - Claude API Reference](Endpoints/beta-memory-stores-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Update a Memory - Claude API Reference](Endpoints/beta-memory-stores-memories-update.md) — Claude PlatformAmazon BedrockClaude Platform
+- [Update a Memory Store - Claude API Reference](Endpoints/beta-memory-stores-update.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Update a Vault - Claude API Reference](Endpoints/beta-vaults-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Update Agent - Claude API Reference](Endpoints/beta-agents-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Update Agent - Claude API Reference](Endpoints/beta-agents-update.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Update API Key - Claude API Reference](Endpoints/organization-api-keys-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update Compliance Settings - Claude API Reference](Endpoints/organization-compliance-settings-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update Deployment - Claude API Reference](Endpoints/beta-deployments-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1905,7 +1907,7 @@
 - [Update RBAC Group - Claude API Reference](Endpoints/organization-rbac-groups-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update Service Account - Claude API Reference](Endpoints/organization-service-accounts-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update Service Account Workspace Member - Claude API Reference](Endpoints/organization-workspaces-service-accounts-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Update Session - Claude API Reference](Endpoints/beta-sessions-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Update Session - Claude API Reference](Endpoints/beta-sessions-update.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Update Session Resource - Claude API Reference](Endpoints/beta-sessions-resources-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update User - Claude API Reference](Endpoints/organization-users-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update User Profile - Claude API Reference](Endpoints/http-beta-user-profiles-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1946,7 +1948,7 @@
 - [Versions](Endpoints/ruby-beta-skills-versions.md) — beta.skills.versions.create(skillid, kwargs) -> VersionCreateResponse
 - [Versions](Endpoints/typescript-beta-agents-versions.md) — client.beta.agents.versions.list(stringagentID, VersionListParamsparams?, RequestOptionsoptions?): PageCursor<BetaManagedAgentsAgent>
 - [Versions](Endpoints/typescript-beta-skills-versions.md) — client.beta.skills.versions.create(stringskillID, VersionCreateParamsparams?, RequestOptionsoptions?): VersionCreateResponse
-- [Versions - Claude API Reference](Endpoints/beta-agents-versions.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Versions - Claude API Reference](Endpoints/beta-agents-versions.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Versions - Claude API Reference](Endpoints/beta-skills-versions.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Versions - Claude API Reference](Endpoints/skills-versions.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Webhooks - Claude API Reference](Endpoints/beta-webhooks.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1985,7 +1987,6 @@
 - [Context windows - Claude Platform Docs](Guides/build-with-claude-context-windows.md) — Understand how the context window works, how extended thinking and tool use count toward it, and how to manage context as conversations grow.
 - [Context windows - Claude Platform Docs](Guides/platform-claude-com-build-with-claude-context-windows.md) — Understand how the context window works, how extended thinking and tool use count toward it, and how to manage context as conversations grow.
 - [Coordinates and bounding boxes - Claude Platform Docs](Guides/build-with-claude-vision-coordinates.md) — How Claude resizes images, and how to work with the pixel coordinates it returns for bounding boxes, points, and UI elements.
-- [Data residency - Claude Platform Docs](Guides/build-with-claude-data-residency.md) — Manage where model inference runs and where data is stored with geographic controls.
 - [Effort - Claude Platform Docs](Guides/build-with-claude-effort.md) — Control how many tokens Claude uses when responding with the effort parameter, trading off between response thoroughness and token efficiency.
 - [Embeddings - Claude Platform Docs](Guides/build-with-claude-embeddings.md) — Text embeddings are numerical representations of text that let you measure semantic similarity. This guide introduces embeddings, their applications, and how…
 - [Extended thinking - Claude Platform Docs](Guides/build-with-claude-extended-thinking.md) — Configure manual extended thinking with a fixed budgettokens budget on Claude models that support it, and migrate to adaptive thinking.
@@ -2080,6 +2081,7 @@
 - [Customer-managed encryption keys - Claude Platform Docs](Other/manage-claude-cmek.md) — Use a key you hold in your own cloud to encrypt data that Claude stores.
 - [Customer-owned storage - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md) — Keep data in a bucket in your own cloud account.
 - [Data and access in self-hosted Claude Managed Agents - Claude Platform Docs](Other/managed-agents-self-hosted-data-and-access.md) — What self-hosted Claude Managed Agents sends outside your network, where its log, traces, and metrics go, how long data is kept, who can reach the server, and…
+- [Data residency - Claude Platform Docs](Other/manage-claude-data-residency.md) — Manage where model inference runs and where data is stored with geographic controls.
 - [Define outcomes](Other/managed-agents-output-patterns.md) — Tell the agent what 'done' looks like, and let it iterate until it gets there.
 - [Define outcomes - Claude Platform Docs](Other/managed-agents-define-outcomes.md) — Tell the agent what ‘done’ looks like, and let it iterate until it gets there.
 - [Define your agent - Claude Platform Docs](Other/managed-agents-agent-setup.md) — Create a reusable, versioned agent configuration.
@@ -2154,7 +2156,7 @@
 - [OpenTelemetry tracing for the Claude API - Claude Platform Docs](Other/manage-claude-opentelemetry.md) — Trace your Messages API requests, tool uses, and Managed Agents sessions with OpenTelemetry spans from the Anthropic SDK and the Claude API.
 - [Organization webhooks - Claude Platform Docs](Other/manage-claude-organization-webhooks.md) — Register webhook endpoints for events about your organization’s user profiles, customer-managed encryption keys, and customer-owned storage, and respond to…
 - [Partners | Claude by Anthropic](Other/partners.md) — Build the enterprise AI practice your customers are asking for — with the training, technical support, and co-investment to back it up.
-- [Permission policies - Claude Platform Docs](Other/managed-agents-permission-policies.md) — Control when agent and MCP tools run.
+- [Permission policies - Claude Platform Docs](Other/managed-agents-permission-policies.md) — Control which agent, MCP, and custom tool calls can run.
 - [PHP SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-php.md) — Install and configure the Anthropic PHP SDK with value objects and builder patterns
 - [Plugins API - Claude Platform Docs](Other/manage-claude-plugins-api.md) — Inventory and manage the plugins in your Claude Enterprise organization: upload plugins and versions, choose the version members are served, control who can…
 - [Powered by Claude | Claude by Anthropic](Other/partners-powered-by-claude.md) — A curated list of businesses that use Claude to build better, faster, and safer.
@@ -2168,7 +2170,6 @@
 - [Python SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-python.md) — Install and configure the Anthropic Python SDK with sync and async client support
 - [Query the Activity Feed - Claude Platform Docs](Other/manage-claude-compliance-activity-feed.md) — Retrieve, filter, and paginate your organization’s Compliance API Activity Feed.
 - [Rate Limits API - Claude Platform Docs](Other/manage-claude-rate-limits-api.md) — Programmatically read your organization’s API rate limits and set workspace rate limits with the Rate Limits API.
-- [Rate limits | Claude Platform](Other/spending-rate-limits-6781ad72.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
 - [Reference - Claude Platform Docs](Other/managed-agents-reference.md) — Event types, self-hosted worker CLI flags, supported MCP server types, rate limits, and branding guidelines for Claude Managed Agents.
 - [Refused saves on the Security posture page - Claude Platform Docs](Other/manage-claude-compliance-security-posture-refused-saves.md) — Learn why the Security posture page refuses to save an attestation and what to do first for each message.
 - [Remote MCP servers](Other/agents-remote-mcp-servers.md) — Several companies have deployed remote MCP servers that developers can connect to via the Anthropic MCP connector API. These servers expand the capabilities…
@@ -2184,7 +2185,7 @@
 - [Safety Cases API - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-safety-cases-api.md) — List, read, and respond to Safety Cases over HTTP with the Compliance API.
 - [Scheduled deployments - Claude Platform Docs](Other/managed-agents-scheduled-deployments.md) — Create and manage deployments with the Claude API: run an agent on a recurring cron schedule and inspect its run history.
 - [SDK middleware - Claude Platform Docs](Other/cli-sdks-libraries-middleware.md) — Intercept and modify the SDK’s requests and responses.
-- [SDKs, CLI, and libraries - Claude Platform Docs](Other/cli-sdks-libraries-overview.md) — Official tools for building with the Claude API: client SDKs in seven languages, the ant CLI, the Terraform provider, and framework-specific libraries.
+- [SDKs, CLI, and libraries - Claude Platform Docs](Other/cli-sdks-libraries-overview.md) — Official tools for building with the Claude API: client SDKs, the ant CLI, the Terraform provider, and framework-specific libraries.
 - [Secure your Managed Agents deployment - Claude Platform Docs](Other/managed-agents-secure-deployment.md) — The settings that limit what your agents can reach and do, and that protect your Claude API credentials, most important first.
 - [Security model - Claude Platform Docs](Other/managed-agents-self-hosted-sandboxes-security.md) — Shared responsibility model for self-hosted sandbox environments.
 - [Security posture events reference - Claude Platform Docs](Other/manage-claude-compliance-security-posture-events-reference.md) — Look up the Activity Feed activities that record changes on the Security posture page: their fields and values, an example of each, and what the feed does not…

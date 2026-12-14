@@ -2,7 +2,7 @@
 title: "Cache diagnostics - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:31:16Z"
+fetched_at: "2026-12-14T06:31:21Z"
 tags: ["api"]
 ---
 
@@ -20,22 +20,16 @@ Diagnose unexpected prompt cache misses by comparing consecutive requests and id
 
 Cache diagnostics
 
-Feature of  
-[Prompt caching](build-with-claude-prompt-caching.md)
-
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Models on Google CloudAnthropic managed
-
-[Data handling](#feature-data-handling)  
-ZDRQualifiedZDR eligible (qualified)HIPAANot HIPAA eligible
+- Feature of [Prompt caching](build-with-claude-prompt-caching.md)
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Models on Google CloudAnthropic managed
+- [Data handling](#feature-data-handling) ZDRQualifiedZDR eligible (qualified)HIPAANot HIPAA eligible
 
 [Prompt caching](build-with-claude-prompt-caching.md) cuts latency and cost significantly, but only when the beginning of your prompt is byte-for-byte identical to a recent request. A reordered tool, a timestamp interpolated into your system prompt, or an edit to an earlier message can silently invalidate the cache. Without cache diagnostics, the only signal is `usage.cache_read_input_tokens` dropping to zero, with no indication of what changed.
 

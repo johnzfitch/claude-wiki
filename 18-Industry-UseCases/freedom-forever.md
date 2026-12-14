@@ -2,7 +2,7 @@
 title: "Freedom Forever Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/freedom-forever"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:44Z"
+fetched_at: "2026-12-14T06:32:44Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -84,6 +84,21 @@ Freedom Forever continues expanding Claude’s role. They recently deployed a fi
 The company also recently migrated their sales support agent from another framework to Claude Agent SDK. This system serves as an inbound support line where over 10,000 sales representatives can call or text to understand their pipeline, navigate company processes, and interact with internal systems.
 
 The internal agent console they built on top of the SDK now serves as a platform for the entire team, with only a handful of developers working directly in the SDK layer while many more use the UI to configure skills and workflows. “We’re going headfirst with Claude and the Agent SDK,” said Richardson. “We see it as the future for a lot of our work and want to be deeply embedded.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

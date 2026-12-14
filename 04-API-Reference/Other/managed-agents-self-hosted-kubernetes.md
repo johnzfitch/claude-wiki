@@ -2,7 +2,7 @@
 title: "Deploy on Kubernetes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:52Z"
+fetched_at: "2026-12-14T06:31:46Z"
 tags: ["api"]
 ---
 

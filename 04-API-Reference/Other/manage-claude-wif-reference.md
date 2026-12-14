@@ -2,7 +2,7 @@
 title: "WIF reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-reference"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:31:34Z"
+fetched_at: "2026-12-14T06:31:05Z"
 tags: ["api", "oauth"]
 ---
 
@@ -81,6 +81,8 @@ The SDK resolves credentials in this order. The first source that yields a crede
 In the `ant` CLI, the settings for [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#authentication) rank after the federation environment variables and before the active profile. The settings are the project, the workspace ID, and the location. You set them with the `--google-cloud-*` flags or the `ANTHROPIC_GOOGLE_CLOUD_*` variables. The CLI uses these settings when any one of them is set. With these settings, the CLI gets its credential from Google Application Default Credentials.
 
 When a profile is loaded, environment variables fill any fields the profile omits but never override fields the profile sets explicitly. For example, `ANTHROPIC_WORKSPACE_ID` fills `workspace_id` only when the active profile does not set it.
+
+The `ant` CLI’s `--profile` flag doesn’t follow the order in the table. With the [latest version of `ant`](cli-sdks-libraries-cli-quickstart.md#installation), API requests that use a profile passed with `--profile` ignore `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, and `ANTHROPIC_BASE_URL`. For details, see [Switch between workspaces](cli-sdks-libraries-cli-authentication.md#switch-between-workspaces) in CLI authentication options.
 
 ## Profile configuration file
 

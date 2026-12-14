@@ -2,7 +2,7 @@
 title: "Tools - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/tools"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:54Z"
+fetched_at: "2026-12-14T06:31:48Z"
 tags: ["api"]
 ---
 
@@ -22,23 +22,17 @@ Agent toolset
 
 Beta
 
-Feature of  
-[Managed Agents](managed-agents-overview.md)
-
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-
-[Beta header](#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Managed Agents](managed-agents-overview.md)
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Amazon Bedrock
+  - Claude Platform on AWS
+- [Beta header](#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Claude Managed Agents provides a set of built-in tools that Claude can use autonomously within a [session](managed-agents-sessions.md). You control which tools are available by specifying them in the agent configuration.
 
@@ -60,6 +54,8 @@ The agent toolset includes the following tools. All are enabled by default when 
 | Web search | `web_search` | Search the web for information |
 
 When a tool output exceeds 100,000 characters (about 25,000 tokens), it is automatically written to a file in the [sandbox](managed-agents-environments.md). The model receives a truncated preview with the file path and can read the full content from there.
+
+In a session with [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), the agent calls its tools from scripts, and several scripts can use the shell. See [Shell commands](https://platform.claude.com/docs/en/managed-agents/async-tools-rules#shell-commands).
 
 ## Configuring the toolset
 
@@ -261,6 +257,8 @@ tools:
 New custom tool names can’t start with `mcp__` or `ant__`, or match the name of a built-in agent tool. A request that breaks this rule returns a 400 error. However, an existing custom tool might start with `ant__`. An agent with such a tool accepts an update only if the update sends `tools` without that name, so rename or remove the tool in your next update. A new session is refused with a 400 error if such a tool is on its agent (after any [overrides](managed-agents-sessions.md#override-agent-configuration-for-a-session)), on an agent in the `predefined_agents` list of `subagents`, or on an agent in the `predefined_agents` list of `workflows`. Sessions that already exist aren’t affected.
 
 The agent calls its custom tools during a session. To receive the calls and return results, see [Answer tool calls that pause the session](managed-agents-events-and-streaming.md#handling-custom-tool-calls).
+
+To have the server check each call to a custom tool, set its `permission_policy` to `{"type": "auto"}` and [run only the calls that are allowed](managed-agents-permission-policies.md#act-on-the-outcome-of-each-call).
 
 For sessions that run in a self-hosted sandbox, the environment worker can [serve custom tools from the sandbox](managed-agents-self-hosted-sandboxes-custom-tools.md). These can include tools that wrap an MCP server inside your network.
 

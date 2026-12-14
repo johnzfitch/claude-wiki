@@ -2,7 +2,7 @@
 title: "Claude API skill - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/claude-api-skill"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-06T06:29:35Z"
+fetched_at: "2026-12-14T06:29:58Z"
 tags: ["agents", "api"]
 ---
 
@@ -42,8 +42,12 @@ When triggered, the skill equips Claude with:
 - **Prompt caching:** Prefix-stability design, breakpoint placement, and silent-invalidator audit
 - **Model migration:** Step-by-step guidance for migrating to newer Claude models (including the breaking changes and behavior shifts on [Claude Opus 5.5](../../20-Models/models-opus-5-5-migration-guide.md#migrating-from-claude-opus-5), [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-migration-guide.md#migrating-from-claude-sonnet-5), [Claude Haiku 5.5](../../20-Models/models-haiku-5-5-migration-guide.md), and [Claude Fable 5.2](../../20-Models/models-fable-5-2-migration-guide.md))
 - **Preserved thinking migration:** Finding, measuring, and fixing the history edits that invalidate `thinking` blocks, available through the `/claude-api preserved-thinking-migration` subcommand
+- **User profile setup:** Changing your code to [create user profiles and attribute requests](../Other/manage-claude-user-profiles-attribute-requests.md) for the end customers who use Claude through your product, available through the `/claude-api user-profiles` subcommand of the skill bundled with the latest version of Claude Code
+- **Customer ZDR eligibility:** Writing code to [check which end customers are eligible](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility) for zero data retention (ZDR), available through the `/claude-api customer-zdr-eligibility` subcommand
 - **Current model information:** Model IDs, context window sizes, and pricing
 - **Common pitfalls:** Detailed guidance on avoiding frequent mistakes when integrating with the API
+
+The `customer-zdr-eligibility` subcommand needs the latest version of Claude Code. It isn’t available when Claude Code runs through a cloud platform or a [Claude apps gateway](../../13-Enterprise-Admin/claude-apps-gateway.md) or when telemetry is off.
 
 **For Managed Agents (beta):**
 

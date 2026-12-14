@@ -2,7 +2,7 @@
 title: "Zencoder Claude Agent SDK case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/zencoder"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:23:04Z"
+fetched_at: "2026-12-14T06:33:02Z"
 tags: ["agents", "case-studies", "sdk"]
 ---
 
@@ -72,6 +72,21 @@ The final touch: cost-efficient access to Opus 4.1, essential for handling huge,
 Zencoder’s roadmap focuses on expanding autonomous capabilities and enterprise features. They’re working on enhanced CI/CD integration for 24/7 autonomous development, remote agents with security-first deployment, and multi-agent pipelines for handling complex workflows. The team also plans to keep building on their testing strengths to push quality assurance further.
 
 As the Claude Code SDK evolves, Zencoder will continually adopt its improvements to keep the developer experience sharp. Filev’s real goal, though, is changing how enterprise teams approach software development, turning AI into a natural extension of what developers already do instead of another system to wrangle: “Zencoder wants to change how software gets built by automating the boring stuff so you can focus on what matters.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/reference"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:30:45Z"
+fetched_at: "2026-12-14T06:30:59Z"
 tags: ["api", "mcp"]
 ---
 
@@ -22,21 +22,17 @@ Event types, self-hosted worker CLI flags, supported MCP server types, rate limi
 
 Beta
 
-[Models](managed-agents-overview.md#feature-availability)  
-- All models
-
-[Cloud platforms](managed-agents-overview.md#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](managed-agents-overview.md#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](managed-agents-overview.md#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- [Models](managed-agents-overview.md#feature-availability) 
+  - All models
+- [Cloud platforms](managed-agents-overview.md#feature-availability) 
+  - Claude API
+  - Amazon Bedrock
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](managed-agents-overview.md#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](managed-agents-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 This page collects reference material for Claude Managed Agents. For task-oriented guides, follow the links in each section. For the operations on the session resource, see [Session operations](managed-agents-session-operations.md).
 
@@ -63,7 +59,7 @@ User events
 | `user.message` | A user message with text, image, or document content. |
 | `user.interrupt` | Stop the agent while it runs. It ends no [workflow run](managed-agents-workflow-runs.md#interrupt-a-session-with-runs-open). |
 | `user.custom_tool_result` | Response to a custom tool call from the agent. |
-| `user.tool_confirmation` | Approve or deny an agent or MCP tool call when a permission policy requires confirmation. |
+| `user.tool_confirmation` | Approve or deny an agent, MCP, or custom tool call when a permission policy requires confirmation. |
 | `user.define_outcome` | Define an [outcome](managed-agents-define-outcomes.md) for the agent to work toward. |
 | `user.tool_result` | For sessions with `self_hosted` [environments](managed-agents-self-hosted-sandboxes.md) only, your integration is responsible for providing `agent_toolset` results. The SDK helpers and CLI do this automatically. |
 
@@ -77,7 +73,7 @@ Agent events
 | `agent.tool_result` | Result of running a prebuilt agent tool. |
 | `agent.mcp_tool_use` | Agent calls an MCP server tool. Carries `evaluated_permission` and, usually, `evaluation` (see [how each call was evaluated](managed-agents-permission-policies.md#see-how-each-call-was-evaluated)). |
 | `agent.mcp_tool_result` | Result of running an MCP tool. |
-| `agent.custom_tool_use` | Agent calls one of your custom tools. Respond with a `user.custom_tool_result` event. |
+| `agent.custom_tool_use` | Agent calls one of your custom tools. If the call is allowed, respond with a `user.custom_tool_result` event. |
 | `agent.thread_context_compacted` | Conversation history was compacted to fit the context window. |
 | `agent.thread_message_received` | In a [multiagent](managed-agents-multiagent-orchestration.md) session, a message from another thread arrived on the thread whose stream carries this event. On the primary thread, an agent sent a report or question to the agent that the session runs. |
 | `agent.thread_message_sent` | In a [multiagent](managed-agents-multiagent-orchestration.md) session, the thread whose stream carries this event sent a message to another thread. On the primary thread, the agent that the session runs sent a task or follow-up message to another agent. |

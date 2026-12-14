@@ -2,7 +2,7 @@
 title: "Multiagent orchestration - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:18Z"
+fetched_at: "2026-12-14T06:31:44Z"
 tags: ["agents", "api", "subagents"]
 ---
 
@@ -20,27 +20,19 @@ Coordinate multiple agents within a single session.
 
 Multiagent orchestration
 
-Feature of  
-[Managed Agents](managed-agents-overview.md)
-
-[Status](#feature-availability)  
-Beta
-
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Managed Agents](managed-agents-overview.md)
+- [Status](#feature-availability) Beta
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Amazon Bedrock
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Multiagent orchestration lets one agent coordinate with others to complete complex work. Agents can act in parallel with their own isolated context, which helps improve output quality and can also improve time to completion.
 
@@ -239,7 +231,7 @@ The following rules apply to the agents you list in the `predefined_agents` list
 - **Pinning:** The agent’s configuration, including the `predefined_agents` list of `subagents`, is snapshotted when the agent is created or updated. Referenced agents stay pinned to the versions resolved then and don’t pick up later updates to their definitions. An update that doesn’t send the list keeps the versions that are already pinned. To delegate to a newer version of a referenced agent, [update the agent](managed-agents-agent-setup.md#update-an-agent) so the `predefined_agents` list of `subagents` references that version.
 - **One level:** The agent can delegate to only one level of agents. Referencing another agent that has `multiagent` set fails the create or update request with a 400 validation error.
 - **Up to 20 agents:** The `predefined_agents` list of `subagents` can list up to 20 unique agents. The limit is for each list: the `predefined_agents` list of `workflows` can also list up to 20. The agent can call multiple copies of each subagent, within the session’s [thread limit](managed-agents-session-threads.md).
-- **Inference geography:** The agent and every agent that you list, in the `predefined_agents` list of `subagents` or of `workflows`, must pin the same [inference geography](../Guides/build-with-claude-data-residency.md) (`inference_geo` in the `model` of the [agent definition](managed-agents-agent-setup.md)), or none of them can pin one. A mismatch in either list is rejected with a 400 validation error. That check runs both when the agent is saved and when a [session-create override](managed-agents-sessions.md#override-agent-configuration-for-a-session) changes any of the pins.
+- **Inference geography:** The agent and every agent that you list, in the `predefined_agents` list of `subagents` or of `workflows`, must pin the same [inference geography](manage-claude-data-residency.md) (`inference_geo` in the `model` of the [agent definition](managed-agents-agent-setup.md)), or none of them can pin one. A mismatch in either list is rejected with a 400 validation error. That check runs both when the agent is saved and when a [session-create override](managed-agents-sessions.md#override-agent-configuration-for-a-session) changes any of the pins.
 
 ### Create the session
 

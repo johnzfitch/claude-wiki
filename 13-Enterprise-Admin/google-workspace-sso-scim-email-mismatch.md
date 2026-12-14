@@ -2,7 +2,7 @@
 title: "Google Workspace SSO/SCIM email mismatch | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917817-google-workspace-sso-scim-email-mismatch"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-13T06:21:44Z"
+fetched_at: "2026-12-14T06:31:22Z"
 tags: ["enterprise"]
 ---
 

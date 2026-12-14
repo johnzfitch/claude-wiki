@@ -2,7 +2,7 @@
 title: "Define tools - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-06T06:29:38Z"
+fetched_at: "2026-12-14T06:30:01Z"
 tags: ["api", "cli"]
 ---
 
@@ -20,15 +20,13 @@ Specify tool schemas, write effective descriptions, and control when Claude call
 
 Custom tools
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- All platforms
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - All platforms
 
 Usage differs by product
 

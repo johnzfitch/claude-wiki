@@ -2,7 +2,7 @@
 title: "Vibecode Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/vibecode"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:50Z"
+fetched_at: "2026-12-14T06:32:07Z"
 tags: ["api", "case-studies", "mobile"]
 ---
 

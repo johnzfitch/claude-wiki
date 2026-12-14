@@ -2,7 +2,7 @@
 title: "Get started with self-hosted Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/quickstart"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:21Z"
+fetched_at: "2026-12-14T06:31:47Z"
 tags: ["agents", "api"]
 ---
 
@@ -41,7 +41,7 @@ Set up self-hosted Claude Managed Agents on this machine by following this page�
 ## Prerequisites
 
 - **The release archive:** To request access to the download, contact your Anthropic account team. If your organization already has access, follow the note at the top of this page.
-- **A Claude API key:** The server uses it for model calls. Create one in the [Claude Console](spending-rate-limits-6781ad72.md).
+- **A Claude API key:** The server uses it for model calls. Create one in the [Claude Console](platform-claude-com-playground.md).
 - **Docker:** The [latest version of Docker Engine](https://docs.docker.com/engine/install/) with the Compose plugin (`docker compose`, not the older `docker-compose`).
 - **A host with at least two CPUs:** x86-64 or Arm. On a smaller host, set `CMA_SANDBOX_CPUS` to its CPU count when you create `.env`.
 - **Network access on first start:** The first build pulls from Docker Hub, the Alpine package repositories, and GitHub releases.
@@ -71,6 +71,7 @@ Set up self-hosted Claude Managed Agents on this machine by following this page�
 
     ``` shiki
     cat > .env <<EOF
+    CMA_PG_USER=cma_server
     CMA_PG_PASSWORD=$(openssl rand -hex 32)
     ANTHROPIC_API_KEY=sk-ant-...
     CMA_SERVER__API_KEY=$(openssl rand -hex 32)
@@ -81,7 +82,7 @@ Set up self-hosted Claude Managed Agents on this machine by following this page�
 
     
 
-    Open `.env` in an editor and replace `sk-ant-...` with your Claude API key. The block generates the rest: the database password, the server API key that your applications send, and the key that encrypts the server’s stored secrets.
+    Open `.env` in an editor and replace `sk-ant-...` with your Developer API key. `CMA_PG_USER` names the database’s role, and the stack doesn’t start without it. The block generates the rest: the database password, the server API key that your applications send, and the key that encrypts the server’s stored secrets.
 
 3.  3
 

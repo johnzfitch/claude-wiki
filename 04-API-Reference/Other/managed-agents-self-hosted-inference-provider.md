@@ -2,7 +2,7 @@
 title: "Inference provider - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:31:41Z"
+fetched_at: "2026-12-14T06:31:12Z"
 tags: ["api", "bedrock"]
 ---
 
@@ -26,7 +26,7 @@ By default, your server sends model calls to the Claude API. This page shows how
 
 1.  Put the sample from your provider’s section of this page in the server’s [settings file](managed-agents-self-hosted-configuration-reference.md#where-settings-go).
 2.  Give the server the provider’s credential, as the same section shows.
-3.  Restart the server, as [Where settings go](managed-agents-self-hosted-configuration-reference.md#where-settings-go) shows. On Docker Compose, if step 2 changed `.env` or `docker-compose.yml`, run `docker compose up -d` instead, because a restart doesn’t reread them.
+3.  [Restart your servers](managed-agents-self-hosted-configuration-reference.md#apply-a-change-to-the-settings-file). On Docker Compose, if step 2 changed `.env` or `docker-compose.yml`, run `docker compose up -d` instead, because a restart doesn’t reread them.
 4.  [Check the provider](#check-the-provider).
 
 The `inference.provider` setting takes these values:
@@ -50,7 +50,7 @@ Some tools and agent settings depend on the provider. See [Differences that depe
 How a cloud provider’s credential reaches the server depends on your install:
 
 - **Docker Compose:** [Pass each variable and file to the server](managed-agents-self-hosted-configuration-reference.md#pass-a-credential-to-the-compose-stack).
-- **Kubernetes:** The server chart passes no AWS, Google Cloud, or Azure variables, so use your cloud’s workload identity. Create a service account with your cloud’s workload identity annotation, and set `server.serviceAccountName` to its name. The chart’s `values.yaml` names the annotation. On Azure Kubernetes Service, also set `server.azureWorkloadIdentity: true`.
+- **Kubernetes:** The server chart passes no AWS, Google Cloud, or Azure variables, so use your cloud’s workload identity. Create a service account with your cloud’s workload identity annotation, and set `server.serviceAccountName` to its name. The chart’s `values.yaml` names the annotation. On Azure Kubernetes Service, also set `server.azureWorkloadIdentity` to `true`.
 
 ## Amazon Bedrock
 
@@ -70,7 +70,7 @@ The server signs its calls with whatever the AWS SDK’s default credential chai
 Enable the models that you use in the account. The AWS identity that the server signs with needs these permissions:
 
 - `bedrock:InvokeModel` and `bedrock:InvokeModelWithResponseStream` on the models and inference profiles that you use.
-- `bedrock:ListFoundationModels` and `bedrock:ListInferenceProfiles` on resource `*`. The server reads Amazon Bedrock’s model lists, so that agents can use a model that’s newer than your server’s release. To skip this, set `inference.list_models: false`.
+- `bedrock:ListFoundationModels` and `bedrock:ListInferenceProfiles` on resource `*`. The server reads Amazon Bedrock’s model lists, so that agents can use a model that’s newer than your server’s release. To skip this, set `inference.list_models` to `false`.
 
 By default, the server puts `us.anthropic.` before each model ID, which names a cross-region inference profile. To use another family of profiles, uncomment `model_id_prefix`.
 
@@ -122,11 +122,11 @@ Your cloud account can have a model under a different ID from the one that the s
 First check which requests your gateway accepts:
 
 - **The same requests as the Claude API, with one long-lived credential:** Keep the default provider. Set `ANTHROPIC_BASE_URL` to the gateway’s address, and set `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` to the credential that the gateway expects.
-- **The same requests as the Claude API, but with short-lived tokens, a credential in another header, or its own model IDs:** Set `inference.provider: gateway` with `format: anthropic-messages`.
-- **Amazon Bedrock’s InvokeModel format:** Set `inference.provider: gateway` with `format: bedrock-invoke`.
-- **The `rawPredict` format of Claude Models on Google Cloud (Google managed):** Set `inference.provider: gateway` with `format: vertex-raw-predict`.
+- **The same requests as the Claude API, but with short-lived tokens, a credential in another header, or its own model IDs:** Set `inference.provider` to `gateway` and `inference.gateway.format` to `anthropic-messages`.
+- **Amazon Bedrock’s InvokeModel format:** Set `inference.provider` to `gateway` and `inference.gateway.format` to `bedrock-invoke`.
+- **The `rawPredict` format of Claude Models on Google Cloud (Google managed):** Set `inference.provider` to `gateway` and `inference.gateway.format` to `vertex-raw-predict`.
 
-This sample sets `inference.provider: gateway` with `format: bedrock-invoke`, for a gateway that takes one long-lived key. Put the key in an environment variable and name the variable, never the value:
+This sample sets `inference.provider` to `gateway` and `inference.gateway.format` to `bedrock-invoke` for a gateway that takes one long-lived key. Put the key in an environment variable and name the variable, never the value:
 
 ```python
 inference:
@@ -275,7 +275,7 @@ The token names that identity and no person, so a gateway that must know which p
 
 ## Check the provider
 
-After you change the settings and restart the server, look for this line in the server log. It says that the server found a credential for the provider:
+After you change the settings and [restart your servers](managed-agents-self-hosted-configuration-reference.md#apply-a-change-to-the-settings-file), look for this line in the server log. It says that the server found a credential for the provider:
 
 ```
 level=INFO msg="upstream credential resolved" provider=bedrock
@@ -285,4 +285,4 @@ level=INFO msg="upstream credential resolved" provider=bedrock
 
 The line doesn’t prove that your account has a model enabled. A missing model shows up as a `session.error` on the first turn that uses it.
 
-A gateway that you name in `ANTHROPIC_BASE_URL` might reject the [server-side fallback](../Guides/build-with-claude-refusals-and-fallback.md#server-side-fallback) field or header. If every turn fails for that reason, set `inference.model_fallback: false` in the [settings file](managed-agents-self-hosted-configuration-reference.md#where-settings-go).
+A gateway that you name in `ANTHROPIC_BASE_URL` might reject the [server-side fallback](../Guides/build-with-claude-refusals-and-fallback.md#server-side-fallback) field or header. If every turn fails for that reason, set `inference.model_fallback` to `false` in the [settings file](managed-agents-self-hosted-configuration-reference.md#where-settings-go).

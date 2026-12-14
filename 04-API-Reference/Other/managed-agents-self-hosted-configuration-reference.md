@@ -2,8 +2,8 @@
 title: "Configuration reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:31:40Z"
-tags: ["agents", "api", "git", "mcp", "skills"]
+fetched_at: "2026-12-14T06:31:11Z"
+tags: ["agents", "api", "authorization", "git", "mcp", "skills"]
 ---
 
 # Configuration reference
@@ -28,14 +28,35 @@ This page shows where the settings of a self-hosted Claude Managed Agents server
 
 The server reads its settings from one YAML file, and its credentials from its environment.
 
-- **Docker Compose:** The file is `compose.config.yaml`, beside `docker-compose.yml` in the extracted archive. Edit it, then run `docker compose restart cma-server` from that directory.
-- **Kubernetes:** The file is the `server.config` value of the server Helm chart. Edit it in your values file, run `helm upgrade`, and then restart the servers with `kubectl -n cma-server rollout restart deployment -l anthropic.com/role=server`. See [Deploy on Kubernetes](managed-agents-self-hosted-kubernetes.md).
+- **Docker Compose:** The file is `compose.config.yaml`, beside `docker-compose.yml` in the extracted archive.
+- **Kubernetes:** The file is the `server.config` value of the server Helm chart. Edit it in your values file. See [Deploy on Kubernetes](managed-agents-self-hosted-kubernetes.md).
 
 If the server rejects a setting that the self-hosted pages show, [upgrade the server](managed-agents-self-hosted-upgrade.md). `cma-server.example.yaml`, at the top of the archive, annotates the common keys.
 
 Credentials never go in the file. The server reads them from environment variables, or from the identity that your cloud attaches to the host.
 
+### Apply a change to the settings file
+
+After you edit the file, restart your servers and check that they started:
+
+Docker Compose
+
+Kubernetes
+
+Docker Compose
+
+1.  From the directory that holds the file, run `docker compose restart cma-server`.
+2.  Check that `docker compose ps cma-server` shows `healthy`. The restart succeeds even if the server can’t start.
+
+Kubernetes
+
+1.  Use the installed release’s archive, not a newer one. Unless your values set `image.tag` or `image.reference`, the chart deploys its own release’s image. A newer archive can therefore upgrade your servers and your database without the backup that [Upgrade self-hosted Claude Managed Agents](managed-agents-self-hosted-upgrade.md) calls for. Helm can also drop any values file or `--set` value that you leave out. From the archive’s top directory, run `helm upgrade cma-server kubernetes/server/chart --namespace cma-server --wait` with every values file and `--set` value that your servers use now.
+2.  Restart the servers with `kubectl -n cma-server rollout restart deployment -l anthropic.com/role=server`.
+3.  Check the result with `kubectl -n cma-server rollout status deployment -l anthropic.com/role=server --timeout=5m`, and fix a failure right away. If the new servers can’t start, the old ones keep the old settings only until they restart.
+
 ### Pass a credential to the Compose stack
+
+Unless a page says to, don’t set a variable for a setting that belongs in the settings file. If the file depends on that setting, `docker compose up` can fail and leave the server down.
 
 In the Compose stack, the server container receives only the variables in the `environment:` list of the `cma-server` service in `docker-compose.yml`. To pass another one:
 
@@ -145,6 +166,19 @@ To set up the gateway, see [Environment variable credentials](managed-agents-sel
 See [MCP servers need an allowlist entry](managed-agents-self-hosted-differences.md#mcp-servers-need-an-allowlist-entry).
 
 [TABLE]
+
+## Workload authorization grant settings
+
+To set up grants, see [Workload authorization grants](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants). They also need the [agent identity settings](#agent-identity) and entries in [`mcp.allowed_hostnames`](#mcp-servers).
+
+The file-only setting `agent_identity.wag.authorization_servers` lists the OAuth authorization servers to ask for an agent’s access token. Without it, your server accepts no new vault credential of type `wag`, and calls under a stored one fail. Each entry takes these fields:
+
+| Field | Default | Description |
+|----|----|----|
+| `issuer` | None | Required. The exact issuer URL in the authorization server’s metadata. |
+| `urls` | None | Required. The URL prefixes of the MCP servers that it protects. A prefix matches whole path segments on the same scheme, host, and port. A prefix with no path covers every path. |
+| `client_id` | None | The OAuth client ID, if the authorization server needs a registered client. The agent identity signing key authenticates the client, so there’s no client secret. |
+| `allowed_step_up_scopes` | None | A list of the values beyond the credential’s scope that an MCP server can request with an `insufficient_scope` error. If the authorization server allows it, any MCP server under the entry can then add them to any agent’s token with no person’s approval. |
 
 ## Git repositories
 

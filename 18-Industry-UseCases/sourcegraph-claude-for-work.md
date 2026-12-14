@@ -2,13 +2,13 @@
 title: "Sourcegraph Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/sourcegraph-claude-for-work"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:46Z"
+fetched_at: "2026-12-14T06:32:04Z"
 tags: ["case-studies", "enterprise"]
 ---
 
 # Sourcegraph streamlines product and community insights with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software

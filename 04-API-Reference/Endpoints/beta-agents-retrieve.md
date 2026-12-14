@@ -2,9 +2,11 @@
 title: "Get Agent - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/agents/retrieve"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:29:42Z"
+fetched_at: "2026-12-14T06:30:06Z"
 tags: ["agents", "api"]
 ---
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -20,13 +22,13 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 API version 2026-10-21
 
+Claude PlatformAmazon BedrockClaude Platform
+
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/agents/{agent_id}
 
 Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
-
-Get Agent
 
 ##### Path parameters
 
@@ -258,7 +260,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -267,6 +281,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -320,7 +338,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -336,7 +354,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -455,7 +473,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

@@ -2,7 +2,7 @@
 title: "HIPAA-ready Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-13T06:21:48Z"
+fetched_at: "2026-12-14T06:31:33Z"
 tags: ["api", "billing", "enterprise"]
 ---
 

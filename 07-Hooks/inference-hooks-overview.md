@@ -2,7 +2,7 @@
 title: "Inference hooks overview | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16059458-inference-hooks-overview"
 category: "07-Hooks"
-fetched_at: "2026-12-13T06:21:50Z"
+fetched_at: "2026-12-14T06:32:17Z"
 tags: ["hooks"]
 ---
 

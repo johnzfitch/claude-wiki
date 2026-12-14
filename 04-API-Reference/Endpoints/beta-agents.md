@@ -2,9 +2,11 @@
 title: "Agents - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/agents"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:29:41Z"
+fetched_at: "2026-12-14T06:30:05Z"
 tags: ["agents", "api"]
 ---
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -18,6 +20,8 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 API version 2026-10-21
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -509,43 +513,11 @@ maxLength64
 
 
 
-BetaManagedAgentsCustomTool object{ type: "custom", description, input_schema, name }
+BetaManagedAgentsCustomTool object{ type: "custom", description, input_schema, 2 more }
 
 
 
 A custom tool as returned in API responses.
-
-type: "custom"
-
-
-
-description: string
-
-
-
-
-
-input_schema: [BetaManagedAgentsCustomToolInputSchema](https://platform.claude.com/docs/en/api/http/beta/agents#beta_managed_agents_custom_tool_input_schema) { type: "object", properties, required }
-
-
-
-JSON Schema for custom tool input parameters.
-
-type: "object"
-
-
-
-properties: optional map\[unknown\] or null
-
-
-
-required: optional array of string or null
-
-
-
-name: string
-
-
 
 
 
@@ -569,59 +541,11 @@ required: optional array of string or null
 
 
 
-BetaManagedAgentsCustomToolParams object{ type: "custom", description, input_schema, name }
+BetaManagedAgentsCustomToolParams object{ type: "custom", description, input_schema, 2 more }
 
 
 
-A custom tool that is executed by the API client rather than the agent. When the agent calls this tool, an `agent.custom_tool_use` event is emitted and the session goes idle, waiting for the client to provide the result via a `user.custom_tool_result` event.
-
-type: "custom"
-
-
-
-
-
-description: string
-
-
-
-Description of what the tool does, shown to the agent to help it decide when to use the tool.
-
-minLength1
-
-
-
-input_schema: [BetaManagedAgentsCustomToolInputSchema](https://platform.claude.com/docs/en/api/http/beta/agents#beta_managed_agents_custom_tool_input_schema) { type: "object", properties, required }
-
-
-
-JSON Schema defining the expected input parameters for the tool.
-
-type: "object"
-
-
-
-properties: optional map\[unknown\] or null
-
-
-
-required: optional array of string or null
-
-
-
-
-
-name: string
-
-
-
-Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
-
-minLength1
-
-maxLength128
-
-pattern^\[a-zA-Z0-9\_-\]{1,128}\$
+A custom tool that the API client runs rather than the agent. Calls reach the client as `agent.custom_tool_use` events, and each event says what the client does next. The tool's `permission_policy` sets how the server decides each call: it allows the call (`always_allow`), asks for a `user.tool_confirmation` first (`always_ask`), or judges each call and can allow it, ask or refuse it (`auto`).
 
 
 
@@ -689,7 +613,7 @@ type: "medium"
 
 
 
-BetaManagedAgentsEffortXhigh object{ type: "xhigh" }
+BetaManagedAgentsEffortXHigh object{ type: "xhigh" }
 
 
 

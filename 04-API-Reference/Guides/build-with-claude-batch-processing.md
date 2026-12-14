@@ -2,7 +2,7 @@
 title: "Batch processing - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:30:23Z"
+fetched_at: "2026-12-14T06:30:43Z"
 tags: ["api", "rag"]
 ---
 
@@ -20,23 +20,17 @@ Process large volumes of Messages requests asynchronously with the Message Batch
 
 Batch processing
 
-Feature of  
-[Messages API](build-with-claude-working-with-messages.md)
-
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Messages API](build-with-claude-working-with-messages.md)
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Batch processing is a powerful approach for handling large volumes of requests efficiently. Instead of processing requests one at a time with immediate responses, batch processing allows you to submit multiple requests together for asynchronous processing. This pattern is particularly useful when:
 
@@ -103,8 +97,7 @@ A small number of Messages API parameters are **not** supported in batch request
 | `speed` ([Fast mode](build-with-claude-fast-mode.md)) | Fast mode tunes synchronous latency, which doesn’t apply to asynchronous batch processing. |
 | `fallbacks` ([Server-side fallback](build-with-claude-refusals-and-fallback.md#server-side-fallback)) | Server-side fallback doesn’t apply to batches. To retry refused requests, see [Refusals in Message Batches](build-with-claude-refusals-and-fallback.md#refusals-in-message-batches). |
 | `max_tokens: 0` | See [Batch limitations](#batch-limitations). |
-
-
+| `status` on a `tool_result` block and the `wait_20261101` tool ([Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools)) | Async tools aren’t available in batch requests. |
 
 Because batches can take longer than 5 minutes to process, consider using the [1-hour cache duration](build-with-claude-prompt-caching.md#1-hour-cache-duration) with prompt caching for better cache hit rates when processing batches with shared context.
 
@@ -741,7 +734,7 @@ See [Supported models](#supported-models) for the list of supported models.
 
 ### Can I use the Message Batches API with other API features?
 
-Yes, the Message Batches API supports nearly all features available in the Messages API, including most beta features. A small number of parameters (`stream`, `speed`, `fallbacks`, and `max_tokens: 0`) are not supported. See [What can be batched](#what-can-be-batched) for the full list.
+Yes, the Message Batches API supports nearly all features available in the Messages API, including most beta features. A small number of parameters (`stream`, `speed`, `fallbacks`, and `max_tokens: 0`) are not supported. [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) aren’t available either. See [What can be batched](#what-can-be-batched) for the full list.
 
 ### How does the Message Batches API affect pricing?
 

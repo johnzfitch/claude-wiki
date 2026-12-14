@@ -2,7 +2,7 @@
 title: "Get Activity Summaries - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/analytics/summaries/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:30:19Z"
+fetched_at: "2026-12-14T06:30:38Z"
 tags: ["api"]
 ---
 
@@ -57,7 +57,7 @@ formatdate
 
 
 
-filter: optional array of string
+"filter\[\]": optional array of string
 
 
 
@@ -336,9 +336,10 @@ cURL
 
 
 ```python
-curl https://api.anthropic.com/v1/organizations/analytics/summaries \
+curl -G https://api.anthropic.com/v1/organizations/analytics/summaries \
     -H 'anthropic-version: 2026-10-21' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'starting_date=2026-09-01'
 ```
 
 Response 200
@@ -394,7 +395,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

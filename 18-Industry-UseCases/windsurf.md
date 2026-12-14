@@ -2,7 +2,7 @@
 title: "Windsurf Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/windsurf"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:23:03Z"
+fetched_at: "2026-12-14T06:33:01Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -79,6 +79,21 @@ Windsurf envisions a future where AI amplifies rather than replaces developers, 
 “Software development isn’t about replacing people—it’s about creating value. When you give organizations the ability to build more, they’ll take full advantage of it,” said Ramachandran. “AI won’t reduce the number of developers. It will create more, working in partnership with AI to build bigger things faster.”
 
 Since launch, Windsurf has continued to enhance their platform and Cascade with more of Claude’s capabilities, such as taking image inputs and leveraging Claude’s multimodal features. Their vision goes beyond just improving coding efficiency—it’s about democratizing software development and unleashing human creativity. By putting powerful AI tools in the hands of developers worldwide, Windsurf is helping build a future where anyone can turn their ideas into reality through code.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

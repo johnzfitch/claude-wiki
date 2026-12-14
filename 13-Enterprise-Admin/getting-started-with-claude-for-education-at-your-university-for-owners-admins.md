@@ -2,7 +2,7 @@
 title: "Get started with Claude for Education at your university (for Owners/Admins) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11139094-getting-started-with-claude-for-education-at-your-university-for-owners-admins"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-13T06:21:37Z"
+fetched_at: "2026-12-14T06:31:23Z"
 tags: ["enterprise"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Super Teacher Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/super-teacher"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:23:40Z"
+fetched_at: "2026-12-14T06:32:57Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -64,21 +64,6 @@ The efficiency gains extend beyond individual projects. Super Teacher has create
 “Our goal with AI is the same as our goal with everything: serving children with high quality private tutoring at home, and differentiated instruction in the classroom,” said Novikoff. “AI is simply a tool to help us achieve this mission.” While other companies sometimes chase hype, haphazardly incorporating AI in ways that backfire when it comes to how children are served, Super Teacher remains focused on using Claude to create real educational value.
 
 The company is now collaborating with Anthropic to transform how AI serves education. Novikoff concludes, “We’re looking forward to working with Anthropic to build an AI tutor that will fulfill the true promise of this technology—not just generating headlines, but delivering meaningful educational experiences that help every child succeed.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

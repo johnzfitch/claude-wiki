@@ -301,7 +301,7 @@ Monitoring
 
 Data & compliance
 
-[Data residency](build-with-claude-data-residency.md)[API and data retention](../Other/manage-claude-api-and-data-retention.md)
+[Data residency](../Other/manage-claude-data-residency.md)[API and data retention](../Other/manage-claude-api-and-data-retention.md)
 
 [Access Transparency](../Other/manage-claude-access-transparency.md)
 
@@ -518,7 +518,7 @@ Each eligibility column uses three values:
 | [Computer use](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md)                            | `/v1/messages` (with `computer` toolset or tool) | Yes             | Yes            | Client-side tool where screenshots and files are captured and stored in your environment, not by Anthropic. See [Computer use](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md#data-retention).                                                                                                                                                                                                                                                                               |
 | [Context editing](build-with-claude-context-editing.md)                                   | `/v1/messages` (with `context_management`)       | Yes             | No             | Context edits (tool use clearing and thinking clearing) are applied in real time.                                                                                                                                                                                                                                                                                                                                                                                                  |
 | [Context management (compaction)](build-with-claude-compaction-threshold.md)              | `/v1/messages` (with `context_management`)       | Yes             | No             | Server-side compaction results are returned and round-tripped statelessly through the API response.                                                                                                                                                                                                                                                                                                                                                                                |
-| [Data residency](build-with-claude-data-residency.md)                                         | `/v1/messages` (with `inference_geo`)            | Yes             | Yes            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| [Data residency](../Other/manage-claude-data-residency.md)                                         | `/v1/messages` (with `inference_geo`)            | Yes             | Yes            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | [Effort](build-with-claude-effort.md)                                                     | `/v1/messages` (with `effort`)                   | Yes             | Yes            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | [Fast mode](build-with-claude-fast-mode.md)                                               | `/v1/messages` (with `speed: "fast"`)            | Yes             | Yes            | Same Messages API endpoint with faster inference. ZDR applies regardless of speed setting.                                                                                                                                                                                                                                                                                                                                                                                         |
 | [Files API](build-with-claude-files.md)                                                   | `/v1/files`                                      | No              | No             | Files retained until explicitly deleted or they reach their configured expiration. See [Files API](build-with-claude-files.md#data-retention).                                                                                                                                                                                                                                                                                                                               |
@@ -641,23 +641,17 @@ Process large volumes of Messages requests asynchronously with the Message Batch
 
 Batch processing
 
-Feature of  
-[Messages API](build-with-claude-working-with-messages.md)
-
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Messages API](build-with-claude-working-with-messages.md)
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Batch processing is a powerful approach for handling large volumes of requests efficiently. Instead of processing requests one at a time with immediate responses, batch processing allows you to submit multiple requests together for asynchronous processing. This pattern is particularly useful when:
 
@@ -724,8 +718,7 @@ A small number of Messages API parameters are **not** supported in batch request
 | `speed` ([Fast mode](build-with-claude-fast-mode.md)) | Fast mode tunes synchronous latency, which doesn’t apply to asynchronous batch processing. |
 | `fallbacks` ([Server-side fallback](build-with-claude-refusals-and-fallback.md#server-side-fallback)) | Server-side fallback doesn’t apply to batches. To retry refused requests, see [Refusals in Message Batches](build-with-claude-refusals-and-fallback.md#refusals-in-message-batches). |
 | `max_tokens: 0` | See [Batch limitations](#batch-limitations). |
-
-
+| `status` on a `tool_result` block and the `wait_20261101` tool ([Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools)) | Async tools aren’t available in batch requests. |
 
 Because batches can take longer than 5 minutes to process, consider using the [1-hour cache duration](build-with-claude-prompt-caching.md#1-hour-cache-duration) with prompt caching for better cache hit rates when processing batches with shared context.
 
@@ -1362,7 +1355,7 @@ See [Supported models](#supported-models) for the list of supported models.
 
 ### Can I use the Message Batches API with other API features?
 
-Yes, the Message Batches API supports nearly all features available in the Messages API, including most beta features. A small number of parameters (`stream`, `speed`, `fallbacks`, and `max_tokens: 0`) are not supported. See [What can be batched](#what-can-be-batched) for the full list.
+Yes, the Message Batches API supports nearly all features available in the Messages API, including most beta features. A small number of parameters (`stream`, `speed`, `fallbacks`, and `max_tokens: 0`) are not supported. [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) aren’t available either. See [What can be batched](#what-can-be-batched) for the full list.
 
 ### How does the Message Batches API affect pricing?
 
@@ -1484,22 +1477,16 @@ Diagnose unexpected prompt cache misses by comparing consecutive requests and id
 
 Cache diagnostics
 
-Feature of  
-[Prompt caching](build-with-claude-prompt-caching.md)
-
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Models on Google CloudAnthropic managed
-
-[Data handling](#feature-data-handling)  
-ZDRQualifiedZDR eligible (qualified)HIPAANot HIPAA eligible
+- Feature of [Prompt caching](build-with-claude-prompt-caching.md)
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Models on Google CloudAnthropic managed
+- [Data handling](#feature-data-handling) ZDRQualifiedZDR eligible (qualified)HIPAANot HIPAA eligible
 
 [Prompt caching](build-with-claude-prompt-caching.md) cuts latency and cost significantly, but only when the beginning of your prompt is byte-for-byte identical to a recent request. A reordered tool, a timestamp interpolated into your system prompt, or an edit to an earlier message can silently invalidate the cache. Without cache diagnostics, the only signal is `usage.cache_read_input_tokens` dropping to zero, with no indication of what changed.
 
@@ -1845,21 +1832,15 @@ Ground Claude’s responses in your source documents. Citations return the exact
 
 Citations
 
-Feature of  
-[Messages API](build-with-claude-working-with-messages.md)
-
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- Feature of [Messages API](build-with-claude-working-with-messages.md)
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 Claude can provide detailed citations when answering questions about documents, helping you track and verify the sources behind each response.
 
@@ -2774,7 +2755,7 @@ Monitoring
 
 Data & compliance
 
-[Data residency](build-with-claude-data-residency.md)[API and data retention](../Other/manage-claude-api-and-data-retention.md)
+[Data residency](../Other/manage-claude-data-residency.md)[API and data retention](../Other/manage-claude-api-and-data-retention.md)
 
 [Access Transparency](../Other/manage-claude-access-transparency.md)
 
@@ -3296,9 +3277,9 @@ Model IDs in Claude in Amazon Bedrock carry an `anthropic.` provider prefix. For
 | Model | Model ID | Access |
 |----|----|:---|
 | Claude Fable 5.1 | `anthropic.claude-fable-5-1` | Open |
-| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `anthropic.claude-mythos-5-1` | Active (verification required) |
+| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/articles/14604842)) | `anthropic.claude-mythos-5-1` | Active (verification required) |
 | Claude Fable 5 | `anthropic.claude-fable-5` | Open |
-| Claude Mythos 5 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `anthropic.claude-mythos-5` | Active (verification required) |
+| Claude Mythos 5 ([limited availability(opens in new tab)](https://support.claude.com/articles/14604842)) | `anthropic.claude-mythos-5` | Active (verification required) |
 | Claude Opus 5.5 | `anthropic.claude-opus-5-5` | [See Access](#access) |
 | Claude Opus 5 | `anthropic.claude-opus-5` | [See Access](#access) |
 | Claude Opus 4.8 | `anthropic.claude-opus-4-8` | Open |
@@ -3710,11 +3691,11 @@ The following Claude models are available through Foundry:
 | Model | Default deployment name | Hosted on Azure | Hosted on Anthropic |
 |----|----|:--:|:--:|
 | Claude Fable 5.2 | `claude-fable-5-2` |  | ✓ |
-| Claude Mythos 5.2 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5-2` |  | ✓ |
+| Claude Mythos 5.2 ([limited availability(opens in new tab)](https://support.claude.com/articles/14604842)) | `claude-mythos-5-2` |  | ✓ |
 | Claude Fable 5.1 | `claude-fable-5-1` |  | ✓ |
-| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5-1` |  | ✓ |
+| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/articles/14604842)) | `claude-mythos-5-1` |  | ✓ |
 | Claude Fable 5 | `claude-fable-5` |  | ✓ |
-| Claude Mythos 5 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5` |  | ✓ |
+| Claude Mythos 5 ([limited availability(opens in new tab)](https://support.claude.com/articles/14604842)) | `claude-mythos-5` |  | ✓ |
 | Claude Opus 5.5 | `claude-opus-5-5` | ✓ | ✓ |
 | Claude Opus 5 | `claude-opus-5` | ✓ | ✓ |
 | Claude Opus 4.8 | `claude-opus-4-8` | ✓ | ✓ |
@@ -4178,7 +4159,7 @@ The client for Claude Models on Google Cloud (Anthropic managed) takes the setti
 | Location | `ANTHROPIC_GOOGLE_CLOUD_LOCATION` | `global` |
 | Base URL | `ANTHROPIC_GOOGLE_CLOUD_BASE_URL` | Derived from the project, location, and workspace ID |
 
-Leave the location at `global`. The location is separate from where inference runs, so for US-only inference, set `inference_geo: "us"` on each request, as described in [Data residency](build-with-claude-data-residency.md#inference-geo).
+Leave the location at `global`. The location is separate from where inference runs, so for US-only inference, set `inference_geo: "us"` on each request, as described in [Data residency](../Other/manage-claude-data-residency.md#inference-geo).
 
 The `ant` CLI takes the same settings as flags:
 
@@ -4296,7 +4277,7 @@ The [Messages API](../Endpoints/messages-create.md)Preview with links to the API
 - [Context editing](build-with-claude-context-editing.md) Beta
 - [Custom tools](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md)
   - [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools)
-- [Data residency](build-with-claude-data-residency.md)
+- [Data residency](../Other/manage-claude-data-residency.md)
 - [Effort](build-with-claude-effort.md)
   - [Per-message effort](build-with-claude-effort-per-message.md) Beta
 - [Enterprise Frontier Safeguards](../Other/manage-claude-enterprise-frontier-safeguards-overview.md) Beta
@@ -4415,7 +4396,7 @@ While the [Compliance API](../Other/manage-claude-compliance-api.md) is off, it 
 To change the Compliance API setting for the Anthropic organization that setup creates, follow these steps:
 
 1.  [Open the Claude Console](#using-the-claude-console).
-2.  Go to [Compliance in the Claude Console](../Other/spending-rate-limits-6781ad72.md) (`platform.claude.com/data-controls/compliance`).
+2.  Go to [Compliance in the Claude Console](../Other/platform-claude-com-playground.md) (`platform.claude.com/data-controls/compliance`).
 3.  Use the **Compliance API** toggle.
 
 #### Customer-managed encryption keys
@@ -4476,7 +4457,7 @@ Anthropic manages rate limits for Claude Models on Google Cloud (Anthropic manag
 
 Claude Models on Google Cloud (Anthropic managed) is also subject to [ramp limits](../Endpoints/rate-limits.md#ramp-limits), which cap how fast your Anthropic organization’s token usage on a model can grow.
 
-To see your organization’s rate limits, [open the Claude Console](#using-the-claude-console) and go to [Rate limits in the Claude Console](../Other/spending-rate-limits-6781ad72.md) (`platform.claude.com/spending/rate-limits`). The badge on that page shows **Custom tier** for every organization on Claude Models on Google Cloud (Anthropic managed), whatever its [usage tier](../Endpoints/rate-limits.md#about-rate-limits).
+To see your organization’s rate limits, [open the Claude Console](#using-the-claude-console) and go to [Rate limits in the Claude Console](../Other/platform-claude-com-playground.md) (`platform.claude.com/spending/rate-limits`). The badge on that page shows **Custom tier** for every organization on Claude Models on Google Cloud (Anthropic managed), whatever its [usage tier](../Endpoints/rate-limits.md#about-rate-limits).
 
 To read your limits from code, use the [Rate Limits API](../Other/manage-claude-rate-limits-api.md).
 
@@ -5238,9 +5219,9 @@ The following table gives each model’s base ID and the prefixes it takes:
 | Model | Base Bedrock model ID | `global` | `us` | `eu` | `jp` | `au` |
 |----|----|:---|:---|:---|:---|:---|
 | Claude Fable 5.2 | `anthropic.claude-fable-5-2` | Yes | Yes | No | No | No |
-| Claude Mythos 5.2 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `anthropic.claude-mythos-5-2` | Yes | Yes | No | No | No |
+| Claude Mythos 5.2 ([limited availability(opens in new tab)](https://support.claude.com/articles/14604842)) | `anthropic.claude-mythos-5-2` | Yes | Yes | No | No | No |
 | Claude Fable 5.1 | `anthropic.claude-fable-5-1` | Yes | Yes | No | No | No |
-| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `anthropic.claude-mythos-5-1` | Yes | Yes | No | No | No |
+| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/articles/14604842)) | `anthropic.claude-mythos-5-1` | Yes | Yes | No | No | No |
 | Claude Fable 5 | `anthropic.claude-fable-5` | Yes | Yes | No | No | No |
 | Claude Opus 5.5 | `anthropic.claude-opus-5-5` | Yes | Yes | Yes | Yes | Yes |
 | Claude Opus 5 | `anthropic.claude-opus-5` | Yes | Yes | Yes | No | Yes |
@@ -5249,7 +5230,7 @@ The following table gives each model’s base ID and the prefixes it takes:
 | Claude Opus 4.6 | `anthropic.claude-opus-4-6-v1` | Yes | Yes | Yes | No | Yes |
 | Claude Opus 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `anthropic.claude-opus-4-5-20251101-v1:0` | Yes | Yes | Yes | No | No |
 | Claude Opus 4.1 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `anthropic.claude-opus-4-1-20250805-v1:0` | No | Yes | No | No | No |
-| Claude Sonnet 5.5 | `anthropic.claude-sonnet-5-5` | Yes | Yes | Yes | No | Yes |
+| Claude Sonnet 5.5 | `anthropic.claude-sonnet-5-5` | Yes | Yes | Yes | Yes | Yes |
 | Claude Sonnet 5 | `anthropic.claude-sonnet-5` | Yes | Yes | Yes | No | Yes |
 | Claude Sonnet 4.6 | `anthropic.claude-sonnet-4-6` | Yes | Yes | Yes | Yes | Yes |
 | Claude Sonnet 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `anthropic.claude-sonnet-4-5-20250929-v1:0` | Yes | Yes | Yes | Yes | Yes |
@@ -6790,7 +6771,7 @@ See the [comparison table](#claude-platform-on-aws-vs-amazon-bedrock) for featur
 
 Sessions and self-hosted workers on Claude Platform on AWS differ from first-party Claude Managed Agents in three ways:
 
-- **Autonomous-session reauthentication:** A session can run autonomously, without any [user events](../Other/managed-agents-reference.md#event-types), for up to 6 hours. After 6 hours, the session requires reauthentication before it continues. To reauthenticate, send any user-role event to the session (see [Session event stream](../Other/managed-agents-events-and-streaming.md)). First-party Claude Managed Agents has no autonomous-session runtime limit.
+- **Autonomous-session reauthentication:** A session can run autonomously, without any [user events](../Other/managed-agents-reference.md#event-types), for up to 6 hours. After 6 hours, the session requires reauthentication before it continues. To reauthenticate, send any user-role event to the session (see [Session event stream](../Other/managed-agents-events-and-streaming.md)).
 - **[Memory stores in self-hosted sandboxes](../Other/managed-agents-self-hosted-sandboxes-memory.md):** A session that runs on a self-hosted environment cannot attach memory stores; a session that includes one is rejected at creation. Sessions on cloud environments attach memory stores as usual. On first-party Claude Managed Agents, sessions on both cloud and self-hosted environments can attach memory stores.
 - **[Worker authentication on self-hosted environments](../Other/managed-agents-self-hosted-sandboxes.md#prerequisites):** A worker authenticates with AWS IAM (SigV4) or an [API key generated in the AWS Console](#api-key-authentication), not an environment key. Environment keys generated in the Claude Console don’t work with the Claude Platform on AWS endpoint.
 
@@ -6829,6 +6810,7 @@ The following capabilities are not currently available on Claude Platform on AWS
 - **OpenAI-compatible API endpoints:** Not available on Claude Platform on AWS.
 - **MCP tunnels:** Only MCP servers exposed over the public internet are supported.
 - **Linked billing (beta):** [Linked billing](../Other/manage-claude-oauth-apps-organization-billing-connections.md) is not available on Claude Platform on AWS.
+- **Workload authorization grants (beta):** [Workload authorization grants](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants) are not available on Claude Platform on AWS.
 
 ## Data residency
 
@@ -6880,9 +6862,9 @@ print(message)
 
 If you omit `inference_geo`, the request uses the workspace’s `default_inference_geo` if one is configured, otherwise `global`.
 
-The `inference_geo` parameter is supported on Claude 4.6 and later models. Requests with `inference_geo` on earlier models return a 400 error. See [Data residency](build-with-claude-data-residency.md#model-availability) for model availability details.
+The `inference_geo` parameter is supported on Claude 4.6 and later models. Requests with `inference_geo` on earlier models return a 400 error. See [Data residency](../Other/manage-claude-data-residency.md#model-availability) for model availability details.
 
-Workspace-level inference geography controls (`allowed_inference_geos` and `default_inference_geo`) are also available on Claude Platform on AWS. See [Workspace-level restrictions](build-with-claude-data-residency.md#workspace-level-restrictions).
+Workspace-level inference geography controls (`allowed_inference_geos` and `default_inference_geo`) are also available on Claude Platform on AWS. See [Workspace-level restrictions](../Other/manage-claude-data-residency.md#workspace-level-restrictions).
 
 ## Workspaces
 
@@ -6939,8 +6921,8 @@ The **Through AWS gateway** column indicates whether the page reads and writes d
 | **Rate limits** | Yes | No (except the **Request higher limits** button) | View rate limits. With the Admin role, you can also request higher limits; see [Rate limits and quotas](#rate-limits-and-quotas). |
 | **Logs** | Yes (Admin role) | No | View per-request metadata such as time, model, workspace, token counts, and status. Log entries do not include prompts or responses. |
 | **Workspaces** | Yes | Yes (except spend limits) | View per-region workspaces. With the Admin role, you can also create, rename, and archive workspaces. |
-| **Encryption keys** | Yes | Yes | A section of the [Data retention](../Other/spending-rate-limits-6781ad72.md#encryption-keys) page (`platform.claude.com/data-controls/retention`) in the Claude Console, shown while **Organization** is selected in the dropdown menu at the top of the page. Register AWS KMS keys there (Admin role), as described in [Set up CMEK on Claude Platform on AWS](../Other/manage-claude-cmek-claude-platform-on-aws.md). To attach a registered key to a workspace, select the workspace from that dropdown menu, then select the key under **Encryption key**. |
-| **HIPAA compliance** | Yes (Admin role) | No | A card in [Data retention in the Claude Console](../Other/spending-rate-limits-6781ad72.md) (`platform.claude.com/data-controls/retention`), for organizations with an active private offer. See [how to enable HIPAA readiness](#hipaa-readiness). |
+| **Encryption keys** | Yes | Yes | A section of the [Data retention](../Other/platform-claude-com-playground.md#encryption-keys) page (`platform.claude.com/data-controls/retention`) in the Claude Console, shown while **Organization** is selected in the dropdown menu at the top of the page. Register AWS KMS keys there (Admin role), as described in [Set up CMEK on Claude Platform on AWS](../Other/manage-claude-cmek-claude-platform-on-aws.md). To attach a registered key to a workspace, select the workspace from that dropdown menu, then select the key under **Encryption key**. |
+| **HIPAA compliance** | Yes (Admin role) | No | A card in [Data retention in the Claude Console](../Other/platform-claude-com-playground.md) (`platform.claude.com/data-controls/retention`), for organizations with an active private offer. See [how to enable HIPAA readiness](#hipaa-readiness). |
 | **Files** | Yes | Yes | View and manage uploaded files. |
 | **Skills** | Yes | Yes | View and manage Agent Skills. |
 | **Batches** | Yes | Yes | View and manage batch processing jobs. |
@@ -6975,7 +6957,7 @@ To request higher limits or a higher tier, use the form in the Claude Console:
 
 1.  [Sign in to the Claude Console](#signing-in) with the Admin role.
 
-2.  Go to [Rate limits in the Claude Console](../Other/spending-rate-limits-6781ad72.md) (`platform.claude.com/spending/rate-limits`) and click **Request higher limits**.
+2.  Go to [Rate limits in the Claude Console](../Other/platform-claude-com-playground.md) (`platform.claude.com/spending/rate-limits`) and click **Request higher limits**.
 
 3.  Fill in every field. Rough estimates are fine for the numbers:
 
@@ -9909,21 +9891,15 @@ Context editing
 
 Beta
 
-Feature of  
-[Messages API](build-with-claude-working-with-messages.md)
-
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Beta header](#feature-availability)  
-- 
-  Copy`context-management-2025-06-27`
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Messages API](build-with-claude-working-with-messages.md)
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Beta header](#feature-availability) 
+  - 
+    Copy`context-management-2025-06-27`
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAANot HIPAA eligible
 
 ## Overview
 
@@ -9952,6 +9928,8 @@ Share feedback on this feature through the [feedback form](https://forms.gle/YXC
 The `clear_tool_uses_20250919` strategy clears tool results when conversation context grows beyond your configured threshold. This is particularly useful for agentic workflows with heavy tool use. Older tool results (such as file contents or search results) are no longer needed once Claude has processed them.
 
 When activated, the API automatically clears the oldest tool results in chronological order. The API replaces each cleared result with placeholder text indicating to Claude that it was removed. By default, only tool results are cleared. You can optionally clear both tool results and tool calls (the tool use parameters) by setting `clear_tool_inputs` to `true`.
+
+With [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), you can answer a tool call with `status: "running"`. The strategy never clears such a call. It also never clears any of that call’s results even after the call has ended. The strategy doesn’t count such a call for `keep` or for a `trigger` in `tool_uses`, and the call’s tokens stay in the prompt.
 
 ### Thinking block clearing
 
@@ -10298,6 +10276,8 @@ print(response)
 ```
 
 ## Configuration options for tool result clearing
+
+None of these options clears a tool call that you answered with `status: "running"`. None clears that call’s results either: see [Tool result clearing](#tool-result-clearing).
 
 | Configuration option | Default | Description |
 |----|----|----|
@@ -11162,322 +11142,6 @@ Give Claude enhanced reasoning for complex tasks and control how thinking conten
 
 ---
 
-## Data residency - Claude Platform Docs
-
-Source: https://platform.claude.com/docs/en/build-with-claude/data-residency
-Path: 04-API-Reference/Guides/build-with-claude-data-residency.md
-
-# Data residency
-
-Copy page
-
-
-
-Manage where model inference runs and where data is stored with geographic controls.
-
-Copy page
-
-
-
-Data residency
-
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
-
-Usage differs by product
-
-Messages API
-
-Set `inference_geo` on each request, or set a default for the workspace.
-
-Managed Agents
-
-Pin `inference_geo` in the agent’s model configuration; override it at session creation.
-
-Data residency controls let you manage where your data is processed and stored. Two independent settings govern this:
-
-- **Inference geo:** Controls where model inference runs, on a per-request basis. Set through the `inference_geo` API parameter or as a workspace default.
-- **Workspace geo:** Controls where data is stored at rest and where endpoint processing (such as image transcoding and code execution) occurs. Configured at the workspace level in the [Claude Console](../Other/platform-claude-com-playground.md).
-
-
-
-[Claude Managed Agents](../Other/managed-agents-overview.md) supports geographic pinning at the agent level: `inference_geo` on an [agent’s model configuration](../Other/managed-agents-agent-setup.md#pin-the-inference-geo) pins the geography that serves model requests for sessions running that agent, with [per-session overrides](../Other/managed-agents-sessions.md#pin-the-inference-geo-for-a-session) at session create. Agents without a pin follow the workspace’s default inference geo on each request. Managed Agents also respects the Workspace geo configured in Console, and with [self-hosted sandboxes](../Other/managed-agents-self-hosted-sandboxes.md), tool execution and the sandbox filesystem stay on infrastructure you control; the contents of attached [memory stores](../Other/managed-agents-self-hosted-sandboxes-memory.md) remain stored by Anthropic and are copied to your sandbox for the session.
-
-## Inference geo
-
-The `inference_geo` parameter controls where model inference runs for a specific API request. Add it to any `POST /v1/messages` call.
-
-| Value | Description |
-|:---|:---|
-| `"global"` | Default. Inference may run in any available geography for optimal performance and availability. |
-| `"us"` | Inference runs only in US-based infrastructure. |
-
-### API usage
-
-cURL
-
-CLI
-
-Python
-
-TypeScript
-
-C#
-
-Go
-
-Java
-
-PHP
-
-Ruby
-
-Python
-
-
-
-```python
-client = anthropic.Anthropic()
-
-response = client.messages.create(
-    model="claude-opus-5-5",
-    max_tokens=1024,
-    inference_geo="us",
-    messages=[
-        {"role": "user", "content": "Summarize the key points of this document."}
-    ],
-)
-
-for block in response.content:
-    if block.type == "text":
-        print(block.text)
-# Check where inference actually ran
-print(f"Inference geo: {response.usage.inference_geo}")
-```
-
-### Response
-
-The response `usage` object includes an `inference_geo` field indicating where inference ran:
-
-Output
-
-
-
-```python
-{
-  "usage": {
-    "input_tokens": 25,
-    "output_tokens": 150,
-    "inference_geo": "us"
-  }
-}
-```
-
-### Model availability
-
-The `inference_geo` parameter is supported on Claude 4.6 and later models. Requests with `inference_geo` on earlier models return a 400 error.
-
-
-
-The `inference_geo` parameter is available on the Claude API (first-party), [Claude Platform on AWS](build-with-claude-claude-platform-on-aws.md), and [Claude Models on Google Cloud (Anthropic managed)](build-with-claude-claude-models-on-google-cloud-anthropic-managed.md). On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the inference region is determined by the endpoint URL or inference profile, so `inference_geo` is not applicable. On [Claude in Microsoft Foundry](build-with-claude-claude-in-microsoft-foundry.md), `inference_geo` is likewise not applicable: deployments hosted on Azure can instead use the US Data Zone Standard deployment type, which keeps inference within the United States. The `inference_geo` parameter is also not available through the [OpenAI SDK compatibility endpoint](../Other/cli-sdks-libraries-libraries-openai-sdk.md).
-
-### Workspace-level restrictions
-
-Workspace settings also support restricting which inference geos are available:
-
-- **`allowed_inference_geos`:** Restricts which geos a workspace can use. If a request specifies an `inference_geo` not in this list, the API returns a 400 error.
-- **`default_inference_geo`:** Sets the fallback geo when `inference_geo` is omitted from a request. It must be one of the allowed geos. A request can override it with any other allowed geo.
-
-To change these settings in the Claude Console:
-
-1.  Go to the [Data residency](../Other/spending-rate-limits-6781ad72.md) page (`platform.claude.com/data-controls/residency`). If the **Data controls** page opens instead, find its **Data residency** section.
-2.  Select the workspace from the dropdown menu beside the **Data residency** heading.
-3.  Under **Inference geo**, select the allowed geos from the **Allowed** dropdown menu and the fallback geo from the **Default** dropdown menu.
-4.  Click **Save**, then click **Confirm**.
-
-If these menus are missing or disabled, your role might not allow the change. Ask an organization admin to make it.
-
-To set them with the [Admin API](../Other/manage-claude-admin-api.md), put both fields inside the `data_residency` object of a [Create Workspace](../Endpoints/organization-workspaces-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. or [Update Workspace](../Endpoints/organization-workspaces-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. request. In an update, a field that you leave out keeps its value.
-
-
-
-**Claude Models on Google Cloud (Anthropic managed):** Every workspace allows all inference geos and uses `"global"` as its default inference geo. The Claude Console shows both settings as read-only. For US-only inference, set `inference_geo: "us"` on each request.
-
-## Workspace geo
-
-Workspace geo is set when you create a workspace and can’t be changed afterward. Currently, `"us"` is the only available workspace geo.
-
-To set workspace geo, create a new workspace in the [Console](../Other/platform-claude-com-playground.md):
-
-1.  Go to [Workspaces in the Claude Console](../Other/settings-users.md) (`platform.claude.com/settings/workspaces`).
-2.  Click **Create workspace** to open the [Create workspace](https://platform.claude.com/settings/workspaces/new) page (`platform.claude.com/settings/workspaces/new`) in the Console.
-3.  Enter a name, confirm the value in the **Workspace geo** field, and click **Create workspace**.
-
-
-
-**Claude Platform on AWS:** Workspace geo is not configurable. Claude Managed Agents sessions on this platform run with an effective Workspace geo of `"us"`, which is currently the only available workspace geo. See [Claude Platform on AWS](build-with-claude-claude-platform-on-aws.md) for data residency considerations specific to that platform.
-
-
-
-**Claude Models on Google Cloud (Anthropic managed):** Workspace geo is not configurable. Every workspace uses `"us"` as its workspace geo, and the **Workspace geo** field doesn’t appear in the Claude Console.
-
-## Pricing
-
-Data residency pricing varies by model generation:
-
-- **Claude 4.6 and later models:** US-only inference (`inference_geo: "us"`) is priced at 1.1x the standard rate across all token pricing categories (input tokens, output tokens, cache writes, and cache reads). On Claude Haiku 5.5, the multiplier also applies to the higher prices for prompts over 100,000 tokens (see [Long context pricing](../../17-Billing-Plans/about-claude-pricing.md#long-context-pricing)).
-- **Global routing (`inference_geo: "global"`):** Standard pricing applies.
-- **Older models:** Don’t support `inference_geo` (see [Model availability](#model-availability)). Standard pricing applies. Requests that include the parameter return a 400 error.
-
-This pricing applies to the Claude API (first-party), Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed). On Claude in Microsoft Foundry, the same 1.1x multiplier applies to deployments hosted on Azure that use the US Data Zone Standard deployment type. Partner-operated platforms, Claude Models on Google Cloud (Google managed) and Bedrock, have their own regional pricing. See [Data residency pricing](../../17-Billing-Plans/about-claude-pricing.md#data-residency-pricing) for details.
-
-The same multiplier applies to [Claude Managed Agents](../Other/managed-agents-overview.md): when an agent’s [model configuration](../Other/managed-agents-agent-setup.md) pins `inference_geo` to `"us"`, model requests in sessions running that agent are priced at 1.1x the standard rate.
-
-
-
-If you have a [Priority Tier](../Endpoints/service-tiers.md) commitment, the 1.1x multiplier for US-only inference also affects how tokens are counted against your Priority Tier capacity. Each token consumed with `inference_geo: "us"` draws down 1.1 tokens from your committed TPM, consistent with how other pricing multipliers (such as prompt caching) affect burndown rates.
-
-## Batch API support
-
-The `inference_geo` parameter is supported on the [Batch API](build-with-claude-batch-processing.md). Each request in a batch can specify its own `inference_geo` value.
-
-## Migration from legacy opt-outs
-
-If your organization previously opted out of global routing to keep inference in the US, your workspace has been automatically configured with `allowed_inference_geos: ["us"]` and `default_inference_geo: "us"`. No code changes are needed. Your existing data residency requirements continue to be enforced through the new geo controls.
-
-### What changed
-
-The legacy opt-out was an organization-level setting that restricted all requests to US-based infrastructure. The new data residency controls replace this with two mechanisms:
-
-- **Per-request control:** The `inference_geo` parameter lets you specify `"us"` or `"global"` on each API call, giving you request-level flexibility.
-- **Workspace controls:** The `default_inference_geo` and `allowed_inference_geos` settings in the Console let you enforce geo policies across all keys in a workspace.
-
-### What happened to your workspace
-
-Your workspace was migrated automatically:
-
-| Legacy setting | New equivalent |
-|:---|:---|
-| Global routing opt-out (US only) | `allowed_inference_geos: ["us"]`, `default_inference_geo: "us"` |
-
-All API requests using keys from your workspace continue to run on US-based infrastructure. No action is needed to maintain your current behavior.
-
-### If you want to use global routing
-
-If your data residency requirements have changed and you want to take advantage of global routing for better performance and availability, update your workspace’s inference geo settings to include `"global"` in the allowed geos and set `default_inference_geo` to `"global"`. See [Workspace-level restrictions](#workspace-level-restrictions) for details.
-
-### Pricing impact
-
-Legacy models are unaffected by this migration. For current pricing on newer models, see [Pricing](#pricing).
-
-## Current limitations
-
-- **Shared rate limits:** Rate limits are shared across all geos.
-- **Inference geo:** Only `"us"` and `"global"` are available.
-- **Workspace geo:** Only `"us"` is currently available. Workspace geo can’t be changed after workspace creation.
-
-## Next steps
-
-
-
-[Data residency pricing](../../17-Billing-Plans/about-claude-pricing.md#data-residency-pricing)
-
-View data residency pricing details.
-
-
-
-[Workspaces](../Other/manage-claude-workspaces.md)
-
-Learn about workspace configuration.
-
-
-
-[Usage and Cost Analytics API](../Other/manage-claude-usage-cost-analytics-api.md)
-
-Track usage and costs by inference geo.
-
-## Availability
-
-Data residency
-
-Cloud platform
-
-Cloud platform: Claude API
-
-Claude API
-
-APIs  
-- Messages API
-- Managed Agents
-
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5, Mythos Preview
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
-
-Claude Platform on AWS
-
-APIs  
-- Messages API
-
-Workspace geo is not configurable.
-
-- Managed Agents
-
-Workspace geo is not configurable; Managed Agents sessions there run with workspace geo “us”.
-
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
-
-Claude Models on Google Cloud (Anthropic managed)
-
-API  
-- Messages API
-
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
-
-Note  
-Workspace geo and the workspace’s inference geo settings are not configurable.
-
-### Data handling
-
-[Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
-
-Applicable endpoints
-
-- `/v1/messages` with `inference_geo`
-
-Zero data retentionEligible
-
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
-
-HIPAAEligible
-
----
-
 ## Per-message effort - Claude Platform Docs
 
 Source: https://platform.claude.com/docs/en/build-with-claude/effort-per-message
@@ -11499,23 +11163,18 @@ Per-message effort
 
 Beta
 
-Feature of  
-[Effort](build-with-claude-effort.md)
-
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Beta header](#feature-availability)  
-- 
-  Copy`mid-conversation-output-config-2026-07-01`
+- Feature of [Effort](build-with-claude-effort.md)
+- [Models](#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Beta header](#feature-availability) 
+  - 
+    Copy`mid-conversation-output-config-2026-07-01`
 
 A per-message effort change sets a new effort level for later turns of a conversation without changing the request’s top-level value, so the cached prefix still matches.
 
@@ -11797,19 +11456,15 @@ Control how many tokens Claude uses when responding with the effort parameter, t
 
 Effort
 
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- [Models](#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 Usage differs by product
 
@@ -12161,8 +11816,9 @@ Models
 
 Amazon Bedrock
 
-API  
+APIs  
 - Messages API
+- Managed Agents
 
 Models  
 - Claude Fable 5.1, Fable 5
@@ -12664,21 +12320,15 @@ Configure manual extended thinking with a fixed budget_tokens budget on Claude m
 
 Extended thinking
 
-Feature of  
-[Thinking](build-with-claude-thinking.md)
-
-[Status](#feature-availability)  
-Legacy
-
-[Models](#feature-availability)  
-- Limited model support; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- All platforms
+- Feature of [Thinking](build-with-claude-thinking.md)
+- [Status](#feature-availability) Legacy
+- [Models](#feature-availability) 
+  - Limited model support; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - All platforms
 
 
 
@@ -13055,29 +12705,19 @@ Fallback credit
 
 Beta
 
-Feature of  
-[Classifier refusals](build-with-claude-refusals-and-fallback.md)
-
-[Models](#feature-availability)  
-- Claude Fable 5.2Includes Mythos
-- Claude Opus 5.5
-- Claude Sonnet 5.5
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
-
-[Beta header](#feature-availability)  
-- Varies; see details
+- Feature of [Classifier refusals](build-with-claude-refusals-and-fallback.md)
+- [Models](#feature-availability) 
+  - Claude Fable 5.2Includes Mythos
+  - Claude Opus 5.5
+  - Claude Sonnet 5.5
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Beta header](#feature-availability) 
+  - Varies; see details
 
 Prompt caches are per-model. When a model declines a request and you retry on another model, the conversation prefix already cached for the first model must be written into the new model’s cache in full. Cache writes cost more than cache reads. Fallback credit removes that extra cost. The refusal carries a credit token, you echo the token on the retry, and the retry is billed as though the conversation had been on the new model from the start.
 
@@ -13212,11 +12852,11 @@ A Claude Haiku 5.5 refusal carries no fallback credit, so a retry after one pays
 
 Refusals in [batch processing](build-with-claude-batch-processing.md) don’t carry a credit token. Batch requests can’t redeem one either: only direct Messages API requests can. The API accepts a token on a batch request but ignores it.
 
-The retry model must be one of the refused model’s permitted fallback targets. For Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, and Claude Opus 5.5, those are Claude Opus 4.8 (`claude-opus-4-8`) and Claude Opus 5 (`claude-opus-5`). For Claude Opus 5, it is Claude Opus 4.8. For Claude Sonnet 5.5, it is Claude Sonnet 5 (`claude-sonnet-5`).
+The retry model must be one of the refused model’s permitted fallback targets. For Claude Fable 5.1, Claude Fable 5, and Claude Opus 5.5, those are Claude Opus 4.8 (`claude-opus-4-8`) and Claude Opus 5 (`claude-opus-5`). For Claude Fable 5.2, they are Claude Fable 5.1 (`claude-fable-5-1`), Claude Opus 5, and Claude Opus 4.8. For Claude Opus 5, it is Claude Opus 4.8. For Claude Sonnet 5.5, it is Claude Sonnet 5 (`claude-sonnet-5`). On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, Claude Fable 5.1 accepts only the credit from a `"cryptanalysis"` refusal.
 
 ### Looking up permitted fallback targets programmatically
 
-On the Claude API and Claude Platform on AWS, the [Models API](../Endpoints/http-beta-models-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. lists each model’s permitted targets in the `allowed_fallback_models` field. To get this field, send the `server-side-fallback-2026-07-01` beta header on the Models API request. With only a `fallback-credit-*` header, the response leaves the field out.
+On the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed), the [Models API](../Endpoints/http-beta-models-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. lists each model’s permitted targets in the `allowed_fallback_models` field. To get this field, send the `server-side-fallback-2026-07-01` beta header on the Models API request. With only a `fallback-credit-*` header, the response leaves the field out.
 
 ## Checking that the credit applied
 
@@ -13401,6 +13041,29 @@ Models
 Note  
 On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the token is bound to your caller identity (there are no workspaces).
 
+Amazon Bedrock (bedrock-runtime)
+
+Status  
+Beta
+
+API  
+- Messages API
+
+Beta headers  
+Requires either
+
+fallback-credit-2026-07-01
+
+or
+
+fallback-credit-2026-06-01
+
+Model  
+- Claude Fable 5.2
+
+Note  
+On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the token is bound to your caller identity (there are no workspaces).
+
 Claude Platform on AWS
 
 Status  
@@ -13557,23 +13220,19 @@ Get up to 2.5x higher output tokens per second from supported Claude models.
 
 Fast mode
 
-[Models](#feature-availability)  
-- Claude Fable 5.2Includes Mythos
-- Claude Opus 5.5
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Models on Google CloudAnthropic managed
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- [Models](#feature-availability) 
+  - Claude Fable 5.2Includes Mythos
+  - Claude Opus 5.5
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Models on Google CloudAnthropic managed
+  - Claude Models on Google CloudGoogle managed
+  - Microsoft Foundry
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 Usage differs by product
 
@@ -13665,7 +13324,7 @@ The response includes headers that indicate your fast mode rate limit status:
 | `anthropic-fast-output-tokens-remaining` | Remaining fast mode output tokens |
 | `anthropic-fast-output-tokens-reset` | Time when the fast mode output token limit resets |
 
-To see your fast mode rate limits, go to the [Rate limits](../Other/spending-rate-limits-6781ad72.md) page in the Claude Console.
+To see your fast mode rate limits, go to the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console.
 
 Fast mode also has its own [ramp limits](../Endpoints/rate-limits.md#ramp-limits). After a sharp increase in fast mode usage, requests can return a `429` error even while you’re under your fast mode rate limit.
 
@@ -13824,7 +13483,7 @@ Fast mode is priced at a multiplier on standard rates across the full context wi
 Fast mode pricing stacks with other pricing modifiers:
 
 - [Prompt caching multipliers](../../17-Billing-Plans/about-claude-pricing.md#prompt-caching) apply on top of fast mode pricing.
-- [Data residency](build-with-claude-data-residency.md) multipliers apply on top of fast mode pricing.
+- [Data residency](../Other/manage-claude-data-residency.md) multipliers apply on top of fast mode pricing.
 
 For complete pricing details, see the [Pricing](../../17-Billing-Plans/about-claude-pricing.md#fast-mode-pricing) page.
 
@@ -13961,21 +13620,17 @@ Upload files once, reference them by file_id in Messages requests, and download 
 
 Files API
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-- Microsoft FoundryHosted on Anthropic
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+  - Microsoft FoundryHosted on Anthropic
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Usage differs by product
 
@@ -14702,7 +14357,7 @@ For the full response schema, see the [Messages API reference](../Endpoints/mess
 
 | Value | When it occurs | What to do |
 |----|----|----|
-| [`end_turn`](#end-turn) | Claude completed its response naturally. | Use the response. |
+| [`end_turn`](#end-turn) | Claude completed its response naturally. | Use the response. With async tools, a tool call can still be running: [send the call’s result when it’s ready](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#continue-after-claude-ends-its-turn). |
 | [`max_tokens`](#max-tokens) | The response reached your `max_tokens` limit. | Raise `max_tokens` or [continue the response](#ensuring-complete-responses). |
 | [`stop_sequence`](#stop-sequence) | Claude emitted one of your `stop_sequences`. | Read `stop_sequence` to see which one fired. |
 | [`tool_use`](#tool-use) | Claude is calling a tool. | Run the tool and return the result. A server tool call still missing its result block completes in a later response. |
@@ -14782,6 +14437,8 @@ if response.stop_reason == "end_turn":
             print(block.text)
 ```
 
+If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), Claude can end its turn while a tool call that you answered with `status: "running"` hasn’t finished. The samples on this page don’t wait for such a call, so follow [Continue after Claude ends its turn](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#continue-after-claude-ends-its-turn) in Make tool calls async instead.
+
 ### Empty responses with end_turn
 
 Sometimes Claude returns an empty response (exactly 2–3 tokens with no content) with `stop_reason: "end_turn"`. This typically occurs when Claude determines that the assistant turn is complete, particularly after tool results.
@@ -14860,6 +14517,8 @@ messages = [
     },  # Only the tool_result, no additional text
 ]
 ```
+
+If you use async tools and a tool call is still running, don’t use the continuation prompt that follows. Instead, see [If the response is empty](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#if-the-response-is-empty) in Make tool calls async.
 
 If you still get empty responses after fixing the message structure, add a continuation prompt in a new user message rather than retrying with the empty response:
 
@@ -15587,6 +15246,8 @@ with client.messages.stream(
 
 
 **Simpler with tool runner:** The following example shows manual tool handling. For most use cases, the [tool runner](../Agents-Tools/agents-and-tools-tool-use-tool-runner.md) automatically handles tool execution with much less code.
+
+Neither the following loop nor the tool runner supports async tools. The loop ends at the first response whose `stop_reason` isn’t `tool_use`, and a tool call can still be running then. For a loop that supports them, see [Build an async tool loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop).
 
 Python
 
@@ -17071,19 +16732,15 @@ Change system instructions or tool availability partway through a conversation w
 
 Mid-conversation system messages
 
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- [Models](#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 Usage differs by product
 
@@ -17964,15 +17621,13 @@ Claude excels at tasks across multiple languages, maintaining strong cross-lingu
 
 Multilingual support
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- All platforms
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - All platforms
 
 ## Overview
 
@@ -18209,7 +17864,7 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | Part of Classifier refusals: [Server-side fallback](build-with-claude-refusals-and-fallback.md#server-side-fallback) | The API retries a refused request on a fallback model within the same call and returns one response. |
 | [Computer use tool](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md) | Gives Claude screenshot, mouse, and keyboard control of a desktop environment. |
 | [Custom tools](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md) | Tools you define with a name, description and input schema. Claude asks to call them; your code runs them and returns the result. |
-| [Data residency](build-with-claude-data-residency.md) | Controls for where model inference runs (inference geo) and where data is stored at rest (workspace geo). |
+| [Data residency](../Other/manage-claude-data-residency.md) | Controls for where model inference runs (inference geo) and where data is stored at rest (workspace geo). |
 | [Effort](build-with-claude-effort.md) | A setting that controls how many tokens Claude spends on a response, trading thoroughness for token efficiency. |
 | Part of Effort: [Per-message effort](build-with-claude-effort-per-message.md) | Changing the effort level for later turns of a conversation with a per-message `output_config`, which keeps the prompt cache. |
 | [Fast mode](build-with-claude-fast-mode.md) | Up to 2.5 times more output tokens per second from supported models, at premium pricing. |
@@ -18260,6 +17915,7 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | Feature | Description |
 |----|----|
 | [Apple Foundation Models](../Other/cli-sdks-libraries-libraries-apple-foundation-models.md) | A Swift package that makes Claude available as a language model in Apple’s Foundation Models framework. |
+| [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) | Answer a slow tool call right away, let Claude keep working, and send the tool’s result when it’s ready. |
 | [Bash tool](../Agents-Tools/agents-and-tools-tool-use-bash-tool.md) | Lets Claude request shell commands, which run in a bash session that keeps its state between commands. |
 | [Code execution tool](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md) | Lets Claude run Python and Bash code in a sandboxed container. |
 | [Context editing](build-with-claude-context-editing.md) | Clears selected content, such as old tool results or old thinking blocks, from the conversation history as it grows. |
@@ -18287,6 +17943,7 @@ You can discover which capabilities a model supports programmatically. The [Mode
 |----|----|
 | [Agent configurations](../Other/managed-agents-agent-setup.md) | A reusable, versioned configuration of the model, system prompt, tools, MCP servers and skills that a session runs. |
 | [Agent toolset](../Other/managed-agents-tools.md) | A set of built-in tools (bash, read, write, edit, glob, grep, web fetch and web search) that the agent uses in its sandbox. |
+| [Async tools in Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/async-tools) | Let the agent keep working and respond to your messages while its tool calls run. |
 | [Cloud sandboxes](../Other/managed-agents-environments.md) | Isolated Linux containers on Anthropic-managed infrastructure where a session’s tools and code run. |
 | [Console agent builder](../Other/managed-agents-onboarding.md) | A visual interface in the Claude Console to create, configure and test agents. |
 | [Dreams](../Other/managed-agents-dreams.md) | A job that reads a memory store and past session transcripts and writes a new, reorganized memory store. |
@@ -18297,7 +17954,7 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | Part of Multiagent orchestration: [Dynamic workflows](../Other/managed-agents-workflow-runs.md) | Programs that an agent writes to run many agents in the background and combine their results. |
 | Part of Multiagent orchestration: [Session threads](../Other/managed-agents-session-threads.md) | The thread in which each agent of a multiagent session works, which you can list, stream, interrupt and archive. |
 | [Outcomes](../Other/managed-agents-define-outcomes.md) | A target result for a session, with a rubric that a separate grader uses to check the agent’s work until the target is met. |
-| [Permission policies](../Other/managed-agents-permission-policies.md) | Settings that control whether the agent’s built-in tools and MCP tools run automatically, wait for your approval, or are checked by the server on each call. |
+| [Permission policies](../Other/managed-agents-permission-policies.md) | Settings that control whether each call to the agent’s built-in, MCP, and custom tools is allowed, waits for your approval, or is checked by the server. |
 | [Scheduled deployments](../Other/managed-agents-scheduled-deployments.md) | Runs an agent on a cron schedule, so that the agent starts sessions by itself. |
 | [Self-hosted Claude Managed Agents](../Other/managed-agents-self-hosted.md) | The whole Managed Agents service on your own infrastructure: you host the API, the agent loop, the storage, and the sandboxes. |
 | [Self-hosted sandboxes](../Other/managed-agents-self-hosted-sandboxes.md) | Sandboxes on your own infrastructure that run the agent’s tool calls, while Claude still runs on Anthropic’s side. |
@@ -18305,6 +17962,7 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | Part of Self-hosted sandboxes: [Prebuilt self-hosted workers](../Other/managed-agents-self-hosted-sandboxes-workers.md) | Workers in the `ant` CLI and the Python, TypeScript, and Go SDKs that claim sessions from a self-hosted environment and run their tool calls. |
 | [Session viewer](../Other/managed-agents-session-observability.md) | A session viewer in the Claude Console and per-session usage totals, to see what an agent did and what it used. |
 | [Vaults](../Other/managed-agents-vaults.md) | Stores of per-user credentials for third-party services that you register once and reference by ID when you create a session. |
+| Part of Vaults: [Workload authorization grants](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants) | Short-lived signed grants that let an agent call an OAuth-protected MCP server as itself, with no secret for you to store. |
 | [Webhooks](../Other/managed-agents-webhooks.md) | Notifications to your HTTPS endpoint when events happen in your Managed Agents resources, such as a change in a session’s status. |
 
 ---
@@ -18328,18 +17986,14 @@ Process PDFs with Claude: extract text, analyze charts, and understand visual co
 
 PDF support
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 You can ask Claude about any text, pictures, charts, and tables in PDFs you provide. Some sample use cases:
 
@@ -18943,19 +18597,15 @@ Send an instruction, tool, reminder, or summary, resume a saved conversation, or
 
 [Preserved thinking](build-with-claude-preserved-thinking.md)
 
-Safeguard of  
-[Thinking](build-with-claude-thinking.md)
-
-[Models](build-with-claude-preserved-thinking.md#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](build-with-claude-preserved-thinking.md#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](build-with-claude-preserved-thinking.md#feature-availability)  
-- All platforms
+- Safeguard of [Thinking](build-with-claude-thinking.md)
+- [Models](build-with-claude-preserved-thinking.md#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](build-with-claude-preserved-thinking.md#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](build-with-claude-preserved-thinking.md#feature-availability) 
+  - All platforms
 
 To update tools, instructions, or other context, leave everything you sent as it was, and add the update at the end, where it stays. On models with preserved thinking, changing what you sent can make the thinking after it invalid, and [the request can fail](build-with-claude-preserved-thinking-prefix-checks.md#outcomes).
 
@@ -19264,19 +18914,15 @@ Get a conversation going again after the 400 error that says a thinking block is
 
 [Preserved thinking](build-with-claude-preserved-thinking.md)
 
-Safeguard of  
-[Thinking](build-with-claude-thinking.md)
-
-[Models](build-with-claude-preserved-thinking.md#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](build-with-claude-preserved-thinking.md#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](build-with-claude-preserved-thinking.md#feature-availability)  
-- All platforms
+- Safeguard of [Thinking](build-with-claude-thinking.md)
+- [Models](build-with-claude-preserved-thinking.md#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](build-with-claude-preserved-thinking.md#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](build-with-claude-preserved-thinking.md#feature-availability) 
+  - All platforms
 
 Sending the same request again can’t work, because your history still holds what your code changed. Send `"drop_block"` to [stop the errors now](#prefix-mismatch-error). The long-term fix is to make your code [append-only](build-with-claude-preserved-thinking-prefix-checks.md#prefix-check).
 
@@ -19570,19 +19216,15 @@ What the prefix check compares, which models run it, what happens when a request
 
 [Preserved thinking](build-with-claude-preserved-thinking.md)
 
-Safeguard of  
-[Thinking](build-with-claude-thinking.md)
-
-[Models](build-with-claude-preserved-thinking.md#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](build-with-claude-preserved-thinking.md#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](build-with-claude-preserved-thinking.md#feature-availability)  
-- All platforms
+- Safeguard of [Thinking](build-with-claude-thinking.md)
+- [Models](build-with-claude-preserved-thinking.md#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](build-with-claude-preserved-thinking.md#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](build-with-claude-preserved-thinking.md#feature-availability) 
+  - All platforms
 
 Each request that sends thinking blocks back to a [model with preserved thinking](#outcomes) gets a prefix check. A prefix check fails if `system`, `tools`, or an earlier message changed after Claude produced a block. It also fails if a thinking block between others was left out or moved.
 
@@ -19679,7 +19321,7 @@ The prefix check runs on the Claude API and on [some cloud platforms](build-with
 ### What counts as a change
 
 - **Each block is checked against its own record.** The API compares what’s before a block in this request with what its signature recorded when Claude produced it. Your last request plays no part. The prefix check looks only at content, not at sessions, IDs, or users. The same content in a new request or a fork passes it.
-- **The prefix check compares what you sent, not what Claude read.** [Compaction at a token threshold](build-with-claude-compaction-threshold.md) and context editing change only what Claude reads, so they never count. After a threshold compaction block, the API compares only the messages from that block on, plus `system` and `tools`. On-demand compaction has its own conditions: see [Conditions for kept thinking to stay valid](build-with-claude-compaction-thinking-blocks.md#conditions-for-kept-thinking-to-stay-valid). For a file sent by URL and, on the Claude API, [an MCP tool list](../Agents-Tools/agents-and-tools-mcp-connector.md#pin-mcp-tool-list), the API compares what it fetched instead.
+- **The prefix check compares what you sent, not what Claude read.** [Compaction at a token threshold](build-with-claude-compaction-threshold.md) and context editing change only what Claude reads, so they never count. After a threshold compaction block, the API compares only the messages from that block on, plus `system` and `tools`. With [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#preserved-thinking), it also compares each tool call that was still running at that block and the call’s last result before it. On-demand compaction has its own conditions: see [Conditions for kept thinking to stay valid](build-with-claude-compaction-thinking-blocks.md#conditions-for-kept-thinking-to-stay-valid). For a file sent by URL and, on the Claude API, [an MCP tool list](../Agents-Tools/agents-and-tools-mcp-connector.md#pin-mcp-tool-list), the API compares what it fetched instead.
 - **The thinking you send must be an unbroken run.** Thinking blocks aren’t compared as content. But each one you send, apart from the first, must have the same previous thinking block as when Claude produced it. So you can [leave out the oldest, the newest, or all of them](build-with-claude-preserved-thinking-change-tools-or-instructions.md#leave-out-thinking), but not one in between.
 
 A change can be as small as one word of a tool description. Changing, inserting, moving, or deleting an earlier message counts, whatever its role. So does changing text before a thinking block in its own message.
@@ -19833,19 +19475,15 @@ On Claude models that run the prefix check, preserved thinking determines whethe
 
 Preserved thinking
 
-Safeguard of  
-[Thinking](build-with-claude-thinking.md)
-
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- All platforms
+- Safeguard of [Thinking](build-with-claude-thinking.md)
+- [Models](#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - All platforms
 
 Claude can build on its reasoning from earlier turns when your code sends the thinking blocks back. *Preserved thinking* determines which of those blocks it can use. On [models with preserved thinking](build-with-claude-preserved-thinking-prefix-checks.md#outcomes), usable blocks stay in context and are billed as input. [Send assistant turns back exactly](build-with-claude-preserved-thinking-change-tools-or-instructions.md#append-assistant-turns-exactly-as-returned) as the API returned them.
 
@@ -20103,18 +19741,14 @@ Cache prompt prefixes with `cache_control` to cut costs and latency, using autom
 
 Prompt caching
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents[\* Beta](#availability-beta-on-claude-api)
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents[\* Beta](#availability-beta-on-claude-api)
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 Usage differs by product
 
@@ -21723,16 +21357,14 @@ How Claude Fable models, Claude Opus models, Claude Sonnet 5.5, and Claude Haiku
 
 Classifier refusals
 
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents[\* Beta](#availability-beta-on-claude-api)
-
-[Cloud platforms](#feature-availability)  
-- All platforms
+- [Models](#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents[\* Beta](#availability-beta-on-claude-api)
+- [Cloud platforms](#feature-availability) 
+  - All platforms
 
 Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, and Claude Haiku 5.5 include safety classifiers that can decline a request. When that happens, you receive a normal response, not an error, with `stop_reason: "refusal"`. Its `stop_details.category` names the policy area (see [What a refusal looks like](#refusal-response)). You can usually still get an answer by sending the same request to another Claude model. This page shows you how to recognize a refusal and how to set up that retry.
 
@@ -21745,7 +21377,7 @@ Related pages:
 - [SDK middleware](../Other/cli-sdks-libraries-middleware.md): the SDK helper that wraps all of this
 - [Fallback and billing recipe](https://platform.claude.com/cookbook/fable-5-fallback-billing-guide): a worked end-to-end example
 
-The simplest setup, in beta on the Claude API and on [Claude Models on Google Cloud (Anthropic managed)](build-with-claude-claude-models-on-google-cloud-anthropic-managed.md): set `fallbacks` to `"default"`, and the API retries a declined request on the fallback model Anthropic recommends for its refusal category. For categories with no recommended fallback, the refusal stands. Claude Haiku 5.5 has no server-side fallback, so for it use [client-side fallback with the SDK middleware](#client-side-fallback) or [write the retry yourself](#manual-retry).
+The simplest setup is in beta on the Claude API and on [Claude Models on Google Cloud (Anthropic managed)](build-with-claude-claude-models-on-google-cloud-anthropic-managed.md). Set `fallbacks` to `"default"`, and the API retries a declined request on the fallback model Anthropic recommends for its refusal category. For categories with no recommended fallback, the refusal stands. It also stands if you don’t have access to the recommended model. Claude Haiku 5.5 has no server-side fallback, so for it use [client-side fallback with the SDK middleware](#client-side-fallback) or [write the retry yourself](#manual-retry).
 
 cURL
 
@@ -21818,13 +21450,7 @@ The `stop_details` object explains the decline:
 - `category` and `explanation` are both `null` when the refusal does not map to a named category. That `null` is a normal, permanent value, not a placeholder.
 - `stop_details` itself is `null` for every stop reason other than `refusal`.
 
-| `category` | What it means | Billed before any output |
-|----|----|----|
-| `"cyber"` | The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category. | No |
-| `"bio"` | The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category. | Yes |
-| `"frontier_llm"` | The request could help with the development of competing AI models, which is restricted under [Anthropic’s commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category. | Yes |
-| `"reasoning_extraction"` | The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](build-with-claude-thinking.md). See [Keep reasoning in thinking blocks](#keep-reasoning-in-thinking-blocks). | Yes |
-| `"general_harms"` | The request falls under a usage-policy area outside the four named categories. Benign work can also trigger this category. | No |
+[TABLE]
 
 A refusal can arrive before any output, or mid-stream after partial output. In either case, treat any partial output as incomplete and discard it.
 
@@ -21875,7 +21501,7 @@ Server-side fallback and the SDK middleware apply fallback credit for you. You o
 
 ## Server-side fallback
 
-Server-side fallback retries a refused request inside a single API call. In the default mode, when the primary model declines and the refusal category has a recommended fallback, the API runs the same request on the model Anthropic recommends for that category. You can instead [name up to three fallback models of your own](#naming-your-own-fallback-models). Either way, you get back one response that names the model that answered, so your user gets an answer in one round trip.
+Server-side fallback retries a refused request inside a single API call. In the default mode, when the primary model declines and the refusal category has a recommended fallback that you have access to, the API runs the same request on the model Anthropic recommends for that category. You can instead [name up to three fallback models of your own](#naming-your-own-fallback-models). Either way, you get back one response that names the model that answered, so your user gets an answer in one round trip.
 
 
 
@@ -22474,18 +22100,14 @@ Get natural citations for RAG applications by providing search results with sour
 
 Search results
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 Usage differs by product
 
@@ -22495,7 +22117,7 @@ Send `search_result` blocks in a tool result or directly in a user message.
 
 Managed Agents
 
-Accepted only in tool results, such as a `user.custom_tool_result` event, not in `user.message` events.
+Accepted only in tool results. Set `citations.enabled` to `true` in each `search_result` block. `agent.message` events don’t include citations.
 
 Search result content blocks let Claude cite your own content the same way it cites web search results: each citation carries the source and title you provided. Use them in RAG (Retrieval-Augmented Generation) applications where Claude needs to attribute answers to your documents.
 
@@ -23269,21 +22891,17 @@ Learn how to use Agent Skills to extend Claude’s capabilities through the API.
 
 [Agent Skills](../Agents-Tools/agents-and-tools-agent-skills-overview.md)
 
-[Models](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability)  
-- All models
-
-[APIs](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-- Microsoft FoundryHosted on Anthropic
-
-[Data handling](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- [Models](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability) 
+  - All models
+- [APIs](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+  - Microsoft FoundryHosted on Anthropic
+- [Data handling](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Agent Skills extend Claude’s capabilities through organized folders of instructions, scripts, and resources. This guide shows you how to use pre-built and custom Skills through the API and how to create and manage custom Skills.
 
@@ -24409,14 +24027,11 @@ Stream Messages API responses incrementally with server-sent events, including t
 
 Message streaming
 
-Feature of  
-[Messages API](build-with-claude-working-with-messages.md)
-
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- All platforms
+- Feature of [Messages API](build-with-claude-working-with-messages.md)
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - All platforms
 
 When creating a Message, you can set `"stream": true` to incrementally stream the response using [server-sent events](https://developer.mozilla.org/en-US/Web/API/Server-sent%5Fevents/Using%5Fserver-sent%5Fevents) (SSE).
 
@@ -25201,21 +24816,15 @@ Get validated JSON results from agent workflows
 
 Structured outputs
 
-Feature of  
-[Messages API](build-with-claude-working-with-messages.md)
-
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRQualifiedZDR eligible (qualified)HIPAAHIPAA eligible
+- Feature of [Messages API](build-with-claude-working-with-messages.md)
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRQualifiedZDR eligible (qualified)HIPAAHIPAA eligible
 
 Structured outputs constrain Claude’s responses to follow a specific schema, ensuring valid, parseable output for downstream processing. Structured outputs provide two complementary features:
 
@@ -26069,27 +25678,22 @@ Task budgets
 
 Beta
 
-Feature of  
-[Messages API](build-with-claude-working-with-messages.md)
-
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
-
-[Beta header](#feature-availability)  
-- 
-  Copy`task-budgets-2026-03-13`
+- Feature of [Messages API](build-with-claude-working-with-messages.md)
+- [Models](#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+  - Claude Models on Google CloudGoogle managed
+  - Microsoft Foundry
+- [Beta header](#feature-availability) 
+  - 
+    Copy`task-budgets-2026-03-13`
 
 Task budgets let you tell Claude how many tokens it has for a full agentic loop, including thinking, tool calls, tool results, and output. The model receives a running countdown and uses it to prioritize work and finish gracefully as the budget is consumed.
 
@@ -27465,6 +27069,9 @@ A replayed thinking block passes the prefix check only while the `system` prompt
 - A per-turn reminder that was injected and later removed
 - A rebuilt `system` prompt or `tools` array
 - Client-side compaction that kept recent turns and their thinking verbatim
+- An [async tool call](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) running during [compaction at a token threshold](build-with-claude-compaction-threshold.md) and later edited or removed (see [Preserved thinking](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#preserved-thinking) in Async tools with other features)
+
+For such a call, the error comes from your edit or removal and not from the compaction. After a summary, Claude still receives both a call that was running at that point and its latest result. Leave the call and that result as they are in `messages`. Send the call’s later results in new blocks.
 
 Server-side [compaction at a token threshold](build-with-claude-compaction-threshold.md) and [context editing](build-with-claude-context-editing.md) never trigger this error. With [on-demand compaction](build-with-claude-compaction-on-demand.md), thinking in the turns you keep after the summary triggers it when one of the [conditions for kept thinking](build-with-claude-compaction-thinking-blocks.md#conditions-for-kept-thinking-to-stay-valid) doesn’t hold. For requests that don’t set `thinking.block_binding.prefix_mismatch_behavior`, see [Which models run the prefix check](build-with-claude-preserved-thinking-prefix-checks.md#enforcement).
 
@@ -27570,18 +27177,14 @@ Understand how Claude’s thinking works: turn it on, read thinking output, stee
 
 Thinking
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 Usage differs by product
 
@@ -28490,21 +28093,15 @@ Count the tokens in a message before you send it to Claude. Use token counts to 
 
 Token counting
 
-Feature of  
-[Messages API](build-with-claude-working-with-messages.md)
-
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- Feature of [Messages API](build-with-claude-working-with-messages.md)
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 Token counting lets you determine the number of tokens in a message before you send it to Claude. This helps you make informed decisions about your prompts and usage. With token counting, you can:
 
@@ -28717,19 +28314,11 @@ Best combination of speed and intelligence
 
 
 
-"claude-mythos-preview"⁠Deprecated
-
-New class of intelligence, strongest in coding and cybersecurity
-
-Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-
-
 "claude-opus-4-5"⁠Deprecated
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 
 
@@ -28737,7 +28326,7 @@ Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. V
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 string
 
@@ -29235,11 +28824,21 @@ WebFetchTool20260318 object{ type: "web_fetch_20260318", name, allowed_callers, 
 
 
 
-ToolSearchToolBm25_20251119 object{ type, name, allowed_callers, 3 more }
+ToolSearchToolBM25_20251119 object{ type, name, allowed_callers, 3 more }
 
 
 
 ToolSearchToolRegex20251119 object{ type, name, allowed_callers, 3 more }
+
+
+
+WaitTool20261101 object{ type: "wait_20261101", name, cache_control, max_wait_seconds }
+
+The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call.
+
+The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to.
 
 ##### Returns `input_tokens`
 
@@ -29789,7 +29388,7 @@ Monitoring
 
 Data & compliance
 
-[Data residency](build-with-claude-data-residency.md)[API and data retention](../Other/manage-claude-api-and-data-retention.md)[Access Transparency](../Other/manage-claude-access-transparency.md)
+[Data residency](../Other/manage-claude-data-residency.md)[API and data retention](../Other/manage-claude-api-and-data-retention.md)[Access Transparency](../Other/manage-claude-access-transparency.md)
 
 [Encryption keys](../Other/manage-claude-cmek.md)
 
@@ -29925,7 +29524,7 @@ Track token consumption across your organization with detailed breakdowns by mod
 
 - **Time buckets:** Aggregate usage data in fixed intervals (`1m`, `1h`, or `1d`)
 - **Token tracking:** Measure uncached input, cached input, cache creation, and output tokens
-- **Filtering & grouping:** Filter by API key, workspace, model, service tier, context window, [data residency](build-with-claude-data-residency.md), or speed (beta), and group results by these dimensions
+- **Filtering & grouping:** Filter by API key, workspace, model, service tier, context window, [data residency](../Other/manage-claude-data-residency.md), or speed (beta), and group results by these dimensions
 - **Server tool usage:** Track usage of server-side tools such as web search
 
 For complete parameter details and response schemas, see the [Usage API reference](https://platform.claude.com/docs/en/api/admin-api/usage-cost/get-messages-usage-report).
@@ -29993,7 +29592,7 @@ To retrieve your organization's workspace IDs, use the [List Workspaces](https:/
 
 #### Data residency
 
-Track your [data residency controls](build-with-claude-data-residency.md) by grouping and filtering usage with the `inference_geo` dimension. This is useful for verifying geographic routing across your organization.
+Track your [data residency controls](../Other/manage-claude-data-residency.md) by grouping and filtering usage with the `inference_geo` dimension. This is useful for verifying geographic routing across your organization.
 
 cURL
 
@@ -30199,7 +29798,7 @@ Use the Usage and Cost APIs to deliver a better experience for your users, manag
 - [Batch processing](build-with-claude-batch-processing.md) - 50% discount on batch requests
 - [Rate limits](../Endpoints/rate-limits.md) - Understand usage tiers
 - [Rate Limits API](../Other/manage-claude-rate-limits-api.md) - Read your configured rate limits
-- [Data residency](build-with-claude-data-residency.md) - Control inference geography
+- [Data residency](../Other/manage-claude-data-residency.md) - Control inference geography
 
 ---
 
@@ -30483,15 +30082,13 @@ Send images to Claude through the API and learn which limits and costs apply.
 
 Vision (images)
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- All platforms
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - All platforms
 
 This guide describes how to send images to Claude, the limits and costs that apply, and where to find guidance for [coordinate-based workflows](build-with-claude-vision-coordinates.md).
 
@@ -30971,7 +30568,7 @@ Models
 - All models
 
 Note  
-Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size.
+Only base64 image sources. A lower [request size limit](../Endpoints/overview.md#request-size-limits) than the Claude API’s.
 
 Microsoft Foundry
 
@@ -31002,14 +30599,11 @@ Request patterns for the Messages API: a basic request, multi-turn conversations
 
 Messages API
 
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 This page covers a [basic request](#basic-request-and-response), [multi-turn conversations](#multiple-conversational-turns), [mid-conversation system messages](#system-role-in-messages), [prefilling a response](#putting-words-in-claudes-mouth), [alternatives to a prefill](#alternatives-to-a-prefill), and [images in requests](#vision).
 
@@ -31608,7 +31202,7 @@ Monitoring
 
 Data & compliance
 
-[Data residency](build-with-claude-data-residency.md)[API and data retention](../Other/manage-claude-api-and-data-retention.md)[Access Transparency](../Other/manage-claude-access-transparency.md)
+[Data residency](../Other/manage-claude-data-residency.md)[API and data retention](../Other/manage-claude-api-and-data-retention.md)[Access Transparency](../Other/manage-claude-access-transparency.md)
 
 [Encryption keys](../Other/manage-claude-cmek.md)
 

@@ -2,7 +2,7 @@
 title: "Vision - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/vision"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:31:27Z"
+fetched_at: "2026-12-14T06:31:32Z"
 tags: ["api"]
 ---
 
@@ -20,15 +20,13 @@ Send images to Claude through the API and learn which limits and costs apply.
 
 Vision (images)
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- All platforms
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - All platforms
 
 This guide describes how to send images to Claude, the limits and costs that apply, and where to find guidance for [coordinate-based workflows](build-with-claude-vision-coordinates.md).
 
@@ -508,7 +506,7 @@ Models
 - All models
 
 Note  
-Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size.
+Only base64 image sources. A lower [request size limit](../Endpoints/overview.md#request-size-limits) than the Claude API’s.
 
 Microsoft Foundry
 

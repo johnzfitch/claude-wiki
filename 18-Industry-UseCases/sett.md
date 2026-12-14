@@ -2,7 +2,7 @@
 title: "Sett Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/sett"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:23:03Z"
+fetched_at: "2026-12-14T06:32:26Z"
 tags: ["api", "case-studies", "evaluation"]
 ---
 
@@ -76,21 +76,6 @@ The real advantage is volume and diversity. When studios can produce massively m
 Looking ahead, Sett is building toward a system that achieves autonomous user acquisition and creative performance. The current architecture already orchestrates creative generation and production. The next evolution connects that to performance data and contextual signals about how players engage with playable ads. Early versions are already in development, with some components in production. The system can already identify when parts of an ad aren’t working, such as a puzzle that’s too difficult for players to complete, and automatically ideate simplifications for the next iteration.
 
 “The trust we’ve built in Claude’s capabilities and consistency has led Sett to make foundational architectural decisions based on its technology,” said Blumenfeld. “We believe that Claude is the way to win.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

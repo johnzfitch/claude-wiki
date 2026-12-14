@@ -2,7 +2,7 @@
 title: "Admin API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/admin-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:30:37Z"
+fetched_at: "2026-12-14T06:30:58Z"
 tags: ["api", "authentication", "claude-code", "hooks"]
 ---
 
@@ -34,7 +34,8 @@ Claude Enterprise (claude.ai) organizations call the Admin API with an Enterpris
 
 - The [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md), which is in beta and takes a key with the `read:analytics` scope.
 - Enterprise-only endpoints: groups, custom-role reads, and the [Spend Limits API](manage-claude-spend-limits-api.md).
-- The [Plugins API](manage-claude-plugins-api.md), the [Claude Tag API](manage-claude-claude-tag-api.md), and the [Claude Code Managed Settings API](../Admin/beta-organization-claude-code-managed-settings.md), which are Enterprise-only and in beta.
+- The [Plugins API](manage-claude-plugins-api.md), the [Claude Tag API](manage-claude-claude-tag-api.md), the [project tag endpoints](manage-claude-project-tags.md), and the [Claude Code Managed Settings API](../Admin/beta-organization-claude-code-managed-settings.md), which are Enterprise-only and in beta.
+- The [IP allowlist endpoints](manage-claude-ip-allowlist-api.md), which are in beta and are also available to Claude Console organizations.
 
 For members, invites, groups, and custom roles, see [User management](manage-claude-user-management.md).
 

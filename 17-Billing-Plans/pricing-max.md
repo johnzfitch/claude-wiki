@@ -2,8 +2,8 @@
 title: "Plans & pricing | Claude by Anthropic"
 source_url: "https://www.claude.com/pricing/max"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-13T06:21:45Z"
-last_modified: "Sun, 13 Dec 2026 06:20:10 GMT"
+fetched_at: "2026-12-14T06:30:25Z"
+last_modified: "Mon, 14 Dec 2026 06:16:57 GMT"
 tags: ["billing"]
 ---
 
@@ -173,7 +173,7 @@ Per seat / month if billed annually. \$125 if billed monthly.
 
 ### Enterprise
 
-For teams of 20+ with security or compliance needs
+For large businesses operating at scale
 
 [Get Enterprise plan](https://claude.ai/create/enterprise)[Chat about your plan](https://claude.ai/account-advisor)
 
@@ -379,7 +379,7 @@ Prompts \> 100K tokens
 
 \$2.50 / MTok
 
-For workloads that need to run in the US, US-only inference is available at 1.1x pricing for input and output tokens. [Learn more](../04-API-Reference/Guides/build-with-claude-data-residency.md).
+For workloads that need to run in the US, US-only inference is available at 1.1x pricing for input and output tokens. [Learn more](../04-API-Reference/Other/manage-claude-data-residency.md).
 
 Get up to 2.5x faster speeds with fast mode for Opus 5.5 and Fable 5.2 at 2x standard pricing. [Learn more](about-claude-pricing.md#fast-mode-pricing).
 

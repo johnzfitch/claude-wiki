@@ -2,7 +2,7 @@
 title: "Create a Message Batch - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/messages/batches/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:06Z"
+fetched_at: "2026-12-14T06:31:12Z"
 tags: ["api"]
 ---
 
@@ -339,23 +339,13 @@ Best combination of speed and intelligence
 
 
 
-"claude-mythos-preview"⁠Deprecated
-
-
-
-New class of intelligence, strongest in coding and cybersecurity
-
-Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-
-
 "claude-opus-4-5"⁠Deprecated
 
 
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 
 
@@ -365,7 +355,7 @@ Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. V
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 string
 
@@ -1203,7 +1193,7 @@ WebFetchTool20260318 object{ type: "web_fetch_20260318", name, allowed_callers, 
 
 
 
-ToolSearchToolBm25_20251119 object{ type, name, allowed_callers, 3 more }
+ToolSearchToolBM25_20251119 object{ type, name, allowed_callers, 3 more }
 
 
 
@@ -1212,6 +1202,18 @@ ToolSearchToolBm25_20251119 object{ type, name, allowed_callers, 3 more }
 ToolSearchToolRegex20251119 object{ type, name, allowed_callers, 3 more }
 
 
+
+
+
+WaitTool20261101 object{ type: "wait_20261101", name, cache_control, max_wait_seconds }
+
+
+
+The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call.
+
+The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to.
 
 ##### Returns
 
@@ -1258,6 +1260,14 @@ HTTP status 400error_code: "workspace_human_review_disabled"
 
 
 The request's Workspace has Human Review turned off, and this operation is not available there. Use a Workspace with Human Review on.
+
+
+
+HTTP status 403error_code: "linked_billing_required"
+
+
+
+The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 
 
@@ -1326,7 +1336,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

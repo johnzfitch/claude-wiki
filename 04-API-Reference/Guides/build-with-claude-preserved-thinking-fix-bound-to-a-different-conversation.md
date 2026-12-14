@@ -2,7 +2,7 @@
 title: "Fix a thinking block bound to a different conversation - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:31:59Z"
+fetched_at: "2026-12-14T06:30:45Z"
 tags: ["api"]
 ---
 
@@ -20,19 +20,15 @@ Get a conversation going again after the 400 error that says a thinking block is
 
 [Preserved thinking](build-with-claude-preserved-thinking.md)
 
-Safeguard of  
-[Thinking](build-with-claude-thinking.md)
-
-[Models](build-with-claude-preserved-thinking.md#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](build-with-claude-preserved-thinking.md#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](build-with-claude-preserved-thinking.md#feature-availability)  
-- All platforms
+- Safeguard of [Thinking](build-with-claude-thinking.md)
+- [Models](build-with-claude-preserved-thinking.md#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](build-with-claude-preserved-thinking.md#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](build-with-claude-preserved-thinking.md#feature-availability) 
+  - All platforms
 
 Sending the same request again can’t work, because your history still holds what your code changed. Send `"drop_block"` to [stop the errors now](#prefix-mismatch-error). The long-term fix is to make your code [append-only](build-with-claude-preserved-thinking-prefix-checks.md#prefix-check).
 

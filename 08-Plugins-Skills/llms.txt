@@ -8839,7 +8839,7 @@ Claude
 
 Claude Code
 
-674 plugins
+690 plugins
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 

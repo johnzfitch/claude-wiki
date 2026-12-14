@@ -2,7 +2,7 @@
 title: "Authenticate with vaults - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/vaults"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:30:48Z"
+fetched_at: "2026-12-14T06:31:03Z"
 tags: ["api"]
 ---
 
@@ -22,23 +22,17 @@ Vaults
 
 Beta
 
-Feature of  
-[Managed Agents](managed-agents-overview.md)
-
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Managed Agents](managed-agents-overview.md)
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Vaults and credentials are authentication primitives that let you register credentials for third-party services once and reference them by ID at session creation. This means you don’t need to run your own secret store, transmit tokens on every call, or lose track of which end user an agent acted on behalf of.
 
@@ -104,7 +98,7 @@ The response is the full vault record:
 
 Two credential categories are supported:
 
-- **MCP credentials** (`mcp_oauth`, `static_bearer`): each credential is keyed by an `mcp_server_url`. When the agent connects to a server at that URL at session runtime, the token is injected automatically.
+- **MCP credentials** (`mcp_oauth`, `static_bearer`, `wag`): each credential is keyed by an `mcp_server_url`. When the agent connects to a server at that URL at session runtime, the token is injected automatically. With `wag`, you store no token, and the agent calls an OAuth-protected server as itself instead of as a user. To set it up, see [Workload authorization grants](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants).
 - **Environment variables** (`environment_variable`): each credential is keyed by a `secret_name` (the environment variable name) and stored in the sandbox as an opaque placeholder. When the agent initiates an outbound request, the opaque placeholder is substituted with the real secret at egress. The agent never sees the secret value. Use this for any service that authenticates through an environment variable, such as CLIs, SDKs, or direct API calls.
 
 The actual credential values you supply (`token`, `access_token`, `refresh_token`, `client_secret`, `secret_value`) are treated as sensitive, write-only fields and never returned in API responses.

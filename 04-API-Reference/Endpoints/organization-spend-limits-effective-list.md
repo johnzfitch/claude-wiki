@@ -2,7 +2,7 @@
 title: "List Effective Spend Limits - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/spend_limits/effective/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:13Z"
+fetched_at: "2026-12-14T06:31:19Z"
 tags: ["api"]
 ---
 
@@ -57,7 +57,7 @@ Opaque cursor from a previous response's `next_page` field.
 
 
 
-period: optional array of [SpendLimitPeriod](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_limit_period)
+"period\[\]": optional array of [SpendLimitPeriod](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_limit_period)
 
 
 
@@ -81,7 +81,7 @@ One of the following:
 
 
 
-user_ids: optional array of string
+"user_ids\[\]": optional array of string
 
 
 
@@ -105,7 +105,7 @@ Read more about versioning and our version history [here](versioning.md).
 
 
 
-data: array of [SpendSummary](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_summary) { actor, amount, currency, 5 more }
+data: array of [SpendSummary](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_summary) { actor, amount, auto_raise, 6 more }
 
 
 
@@ -188,6 +188,14 @@ amount: string or null
 
 
 Effective limit amount as a non-negative integer decimal string in the minor unit of `currency` (cents for USD). `null` means no limit applies for this row's `period` — each period resolves independently, so another period may still cap this member.
+
+
+
+auto_raise: [SpendLimitAutoRaise](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_limit_auto_raise) { expires_at, reverts_to, spend_limit_increase_request_id } or null
+
+
+
+The `auto_raise` of the limit that `spend_limit_id` identifies: `null` unless `source` is the member's own per-user limit (type `user`) and that limit has an automatic raise.
 
 currency: string
 
@@ -561,6 +569,14 @@ Response 200
         "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
       },
       "amount": "50000",
+      "auto_raise": {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "reverts_to": {
+          "amount": "50000",
+          "type": "amount"
+        },
+        "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+      },
       "currency": "USD",
       "period": "daily",
       "period_to_date_spend": "12050.5",
@@ -579,7 +595,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -601,6 +617,14 @@ Response 200
         "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
       },
       "amount": "50000",
+      "auto_raise": {
+        "expires_at": "2019-12-27T18:11:19.117Z",
+        "reverts_to": {
+          "amount": "50000",
+          "type": "amount"
+        },
+        "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+      },
       "currency": "USD",
       "period": "daily",
       "period_to_date_spend": "12050.5",

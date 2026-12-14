@@ -2,11 +2,13 @@
 title: "Set up Claude for Teachers for your school or district | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16559896-set-up-claude-for-teachers-for-your-school-or-district"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-13T06:22:18Z"
+fetched_at: "2026-12-14T06:32:17Z"
 tags: ["claude-ai"]
 ---
 
 # Set up Claude for Teachers for your school or district
+
+November 13, 2026
 
 
 **[Claude for Teachers](../18-Industry-UseCases/teachers.md)** is free for verified US K-12 educators through July 30, 2028, whether you sign up as an individual teacher or your school or district sets up an organization for everyone.

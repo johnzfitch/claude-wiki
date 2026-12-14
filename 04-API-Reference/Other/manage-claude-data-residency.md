@@ -1,8 +1,8 @@
 ---
 title: "Data residency - Claude Platform Docs"
-source_url: "https://platform.claude.com/docs/en/build-with-claude/data-residency"
-category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:32:28Z"
+source_url: "https://platform.claude.com/docs/en/manage-claude/data-residency"
+category: "04-API-Reference/Other"
+fetched_at: "2026-12-14T06:31:37Z"
 tags: ["api"]
 ---
 
@@ -20,21 +20,17 @@ Manage where model inference runs and where data is stored with geographic contr
 
 Data residency
 
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- [Models](#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 Usage differs by product
 
@@ -49,11 +45,11 @@ Pin `inference_geo` in the agent’s model configuration; override it at session
 Data residency controls let you manage where your data is processed and stored. Two independent settings govern this:
 
 - **Inference geo:** Controls where model inference runs, on a per-request basis. Set through the `inference_geo` API parameter or as a workspace default.
-- **Workspace geo:** Controls where data is stored at rest and where endpoint processing (such as image transcoding and code execution) occurs. Configured at the workspace level in the [Claude Console](../Other/platform-claude-com-playground.md).
+- **Workspace geo:** Controls where data is stored at rest and where endpoint processing (such as image transcoding and code execution) occurs. Configured at the workspace level in the [Claude Console](platform-claude-com-playground.md).
 
 
 
-[Claude Managed Agents](../Other/managed-agents-overview.md) supports geographic pinning at the agent level: `inference_geo` on an [agent’s model configuration](../Other/managed-agents-agent-setup.md#pin-the-inference-geo) pins the geography that serves model requests for sessions running that agent, with [per-session overrides](../Other/managed-agents-sessions.md#pin-the-inference-geo-for-a-session) at session create. Agents without a pin follow the workspace’s default inference geo on each request. Managed Agents also respects the Workspace geo configured in Console, and with [self-hosted sandboxes](../Other/managed-agents-self-hosted-sandboxes.md), tool execution and the sandbox filesystem stay on infrastructure you control; the contents of attached [memory stores](../Other/managed-agents-self-hosted-sandboxes-memory.md) remain stored by Anthropic and are copied to your sandbox for the session.
+[Claude Managed Agents](managed-agents-overview.md) supports geographic pinning at the agent level: `inference_geo` on an [agent’s model configuration](managed-agents-agent-setup.md#pin-the-inference-geo) pins the geography that serves model requests for sessions running that agent, with [per-session overrides](managed-agents-sessions.md#pin-the-inference-geo-for-a-session) at session create. Agents without a pin follow the workspace’s default inference geo on each request. Managed Agents also respects the Workspace geo configured in Console, and with [self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md), tool execution and the sandbox filesystem stay on infrastructure you control; the contents of attached [memory stores](managed-agents-self-hosted-sandboxes-memory.md) remain stored by Anthropic and are copied to your sandbox for the session.
 
 ## Inference geo
 
@@ -131,7 +127,7 @@ The `inference_geo` parameter is supported on Claude 4.6 and later models. Reque
 
 
 
-The `inference_geo` parameter is available on the Claude API (first-party), [Claude Platform on AWS](build-with-claude-claude-platform-on-aws.md), and [Claude Models on Google Cloud (Anthropic managed)](build-with-claude-claude-models-on-google-cloud-anthropic-managed.md). On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the inference region is determined by the endpoint URL or inference profile, so `inference_geo` is not applicable. On [Claude in Microsoft Foundry](build-with-claude-claude-in-microsoft-foundry.md), `inference_geo` is likewise not applicable: deployments hosted on Azure can instead use the US Data Zone Standard deployment type, which keeps inference within the United States. The `inference_geo` parameter is also not available through the [OpenAI SDK compatibility endpoint](../Other/cli-sdks-libraries-libraries-openai-sdk.md).
+The `inference_geo` parameter is available on the Claude API (first-party), [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), and [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md). On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the inference region is determined by the endpoint URL or inference profile, so `inference_geo` is not applicable. On [Claude in Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md), `inference_geo` is likewise not applicable: deployments hosted on Azure can instead use the US Data Zone Standard deployment type, which keeps inference within the United States. The `inference_geo` parameter is also not available through the [OpenAI SDK compatibility endpoint](cli-sdks-libraries-libraries-openai-sdk.md).
 
 ### Workspace-level restrictions
 
@@ -142,14 +138,14 @@ Workspace settings also support restricting which inference geos are available:
 
 To change these settings in the Claude Console:
 
-1.  Go to the [Data residency](../Other/spending-rate-limits-6781ad72.md) page (`platform.claude.com/data-controls/residency`). If the **Data controls** page opens instead, find its **Data residency** section.
+1.  Go to the [Data residency](platform-claude-com-playground.md) page (`platform.claude.com/data-controls/residency`). If the **Data controls** page opens instead, find its **Data residency** section.
 2.  Select the workspace from the dropdown menu beside the **Data residency** heading.
 3.  Under **Inference geo**, select the allowed geos from the **Allowed** dropdown menu and the fallback geo from the **Default** dropdown menu.
 4.  Click **Save**, then click **Confirm**.
 
 If these menus are missing or disabled, your role might not allow the change. Ask an organization admin to make it.
 
-To set them with the [Admin API](../Other/manage-claude-admin-api.md), put both fields inside the `data_residency` object of a [Create Workspace](../Endpoints/organization-workspaces-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. or [Update Workspace](../Endpoints/organization-workspaces-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. request. In an update, a field that you leave out keeps its value.
+To set them with the [Admin API](manage-claude-admin-api.md), put both fields inside the `data_residency` object of a [Create Workspace](../Endpoints/organization-workspaces-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. or [Update Workspace](../Endpoints/organization-workspaces-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. request. In an update, a field that you leave out keeps its value.
 
 
 
@@ -159,15 +155,15 @@ To set them with the [Admin API](../Other/manage-claude-admin-api.md), put both 
 
 Workspace geo is set when you create a workspace and can’t be changed afterward. Currently, `"us"` is the only available workspace geo.
 
-To set workspace geo, create a new workspace in the [Console](../Other/platform-claude-com-playground.md):
+To set workspace geo, create a new workspace in the [Console](platform-claude-com-playground.md):
 
-1.  Go to [Workspaces in the Claude Console](../Other/settings-users.md) (`platform.claude.com/settings/workspaces`).
+1.  Go to [Workspaces in the Claude Console](settings-users.md) (`platform.claude.com/settings/workspaces`).
 2.  Click **Create workspace** to open the [Create workspace](https://platform.claude.com/settings/workspaces/new) page (`platform.claude.com/settings/workspaces/new`) in the Console.
 3.  Enter a name, confirm the value in the **Workspace geo** field, and click **Create workspace**.
 
 
 
-**Claude Platform on AWS:** Workspace geo is not configurable. Claude Managed Agents sessions on this platform run with an effective Workspace geo of `"us"`, which is currently the only available workspace geo. See [Claude Platform on AWS](build-with-claude-claude-platform-on-aws.md) for data residency considerations specific to that platform.
+**Claude Platform on AWS:** Workspace geo is not configurable. Claude Managed Agents sessions on this platform run with an effective Workspace geo of `"us"`, which is currently the only available workspace geo. See [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md) for data residency considerations specific to that platform.
 
 
 
@@ -183,7 +179,7 @@ Data residency pricing varies by model generation:
 
 This pricing applies to the Claude API (first-party), Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed). On Claude in Microsoft Foundry, the same 1.1x multiplier applies to deployments hosted on Azure that use the US Data Zone Standard deployment type. Partner-operated platforms, Claude Models on Google Cloud (Google managed) and Bedrock, have their own regional pricing. See [Data residency pricing](../../17-Billing-Plans/about-claude-pricing.md#data-residency-pricing) for details.
 
-The same multiplier applies to [Claude Managed Agents](../Other/managed-agents-overview.md): when an agent’s [model configuration](../Other/managed-agents-agent-setup.md) pins `inference_geo` to `"us"`, model requests in sessions running that agent are priced at 1.1x the standard rate.
+The same multiplier applies to [Claude Managed Agents](managed-agents-overview.md): when an agent’s [model configuration](managed-agents-agent-setup.md) pins `inference_geo` to `"us"`, model requests in sessions running that agent are priced at 1.1x the standard rate.
 
 
 
@@ -191,7 +187,7 @@ If you have a [Priority Tier](../Endpoints/service-tiers.md) commitment, the 1.1
 
 ## Batch API support
 
-The `inference_geo` parameter is supported on the [Batch API](build-with-claude-batch-processing.md). Each request in a batch can specify its own `inference_geo` value.
+The `inference_geo` parameter is supported on the [Batch API](../Guides/build-with-claude-batch-processing.md). Each request in a batch can specify its own `inference_geo` value.
 
 ## Migration from legacy opt-outs
 
@@ -238,13 +234,13 @@ View data residency pricing details.
 
 
 
-[Workspaces](../Other/manage-claude-workspaces.md)
+[Workspaces](manage-claude-workspaces.md)
 
 Learn about workspace configuration.
 
 
 
-[Usage and Cost Analytics API](../Other/manage-claude-usage-cost-analytics-api.md)
+[Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md)
 
 Track usage and costs by inference geo.
 
@@ -303,7 +299,7 @@ Workspace geo and the workspace’s inference geo settings are not configurable.
 
 ### Data handling
 
-[Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
+[Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
 Applicable endpoints
 
@@ -311,6 +307,6 @@ Applicable endpoints
 
 Zero data retentionEligible
 
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+Excludes [Covered Models](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
 
 HIPAAEligible

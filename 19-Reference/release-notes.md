@@ -2,9 +2,9 @@
 title: "Changelog | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 category: "19-Reference"
-fetched_at: "2026-12-13T06:21:41Z"
-last_modified: "Sun, 13 Dec 2026 06:19:26 GMT"
-tags: ["agents", "api", "authorization", "connectors", "desktop", "news-research", "search", "security"]
+fetched_at: "2026-12-14T06:31:27Z"
+last_modified: "Mon, 14 Dec 2026 06:22:11 GMT"
+tags: ["agents", "api", "authorization", "connectors", "news-research", "search", "security", "slack"]
 ---
 
 # Changelog
@@ -140,6 +140,26 @@ Team
 Get updates by RSS
 
 
+Dec 13, 2026
+
+Dec 13, 2026
+
+## [Ask about your VS Code terminal](https://support.claude.com/changelog/vs-code-reads-terminal-and-tabs)
+
+You can now ask Claude why a build failed in VS Code without copying the terminal output into your prompt.
+
+[Claude Code](https://support.claude.com/changelog?product=claude-code)[IDE](https://support.claude.com/changelog?surface=ide)[Engineering](https://support.claude.com/changelog?department=engineering)
+
+Dec 12, 2026
+
+Dec 12, 2026
+
+## [Also shipped this week: December 7–11](https://support.claude.com/changelog/also-shipped-december-7-2026)
+
+Developers can now pick up where they left off in Claude Code, and admins get new controls for Claude Code and Claude Desktop on third-party (3P).
+
+[Claude](https://support.claude.com/changelog?product=claude)
+
 Dec 11, 2026
 
 Dec 11, 2026
@@ -177,6 +197,16 @@ Dec 10, 2026
 Claude Duet, our proactive agent that checks connected tools like your email and calendar and picks up tasks without waiting to be asked, is out of research preview. Available on Pro, Max, Ultra, and Team plans.
 
 [Claude](https://support.claude.com/changelog?product=claude)[Claude Duet](https://support.claude.com/changelog?product=claude-duet)[Individual](https://support.claude.com/changelog?account=individual)
+
++1
+
+Dec 10, 2026
+
+## [Organization settings has a new menu](https://support.claude.com/changelog/new-menu-in-organization-settings)
+
+On Team and Enterprise plans, the Organization settings menu now has collapsible sections, with search and a notifications bell at the top of the page.
+
+[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)[Team](https://support.claude.com/changelog?account=team)
 
 +1
 
@@ -313,35 +343,5 @@ Centralized management is out of beta and now generally available, with support 
 [Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)
 
 +4
-
-Dec 8, 2026
-
-## [Intuit QuickBooks in Claude is now available](https://support.claude.com/changelog/intuit-quickbooks-in-claude)
-
-You can now add Intuit QuickBooks in Claude, a plugin for categorizing transactions, reconciling accounts, and managing bills in QuickBooks.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
-
-Dec 8, 2026
-
-## [Updates to our Usage Policy and cyber safeguards for cryptanalysis](https://support.claude.com/changelog/cyber-safeguards-cryptanalysis)
-
-We're expanding our cyber safeguards and updating our Usage Policy to prevent new or improved ways to break widely used cryptography.
-
-[Safeguards](https://support.claude.com/changelog?feature=safeguards)[Claude](https://support.claude.com/changelog?product=claude)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)
-
-+4
-
-Dec 8, 2026
-
-## [Cowork usage tags are now in beta on third-party clouds](https://support.claude.com/changelog/usage-tags-desktop-third-party-clouds-beta)
-
-Admins running Claude Desktop on a third-party cloud can now see usage by Cowork project tag, such as client, in beta.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)[Claude](https://support.claude.com/changelog?product=claude)
-
-+2
 
 [View more](https://support.claude.com/changelog?page=2)

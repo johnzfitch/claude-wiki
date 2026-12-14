@@ -2,7 +2,7 @@
 title: "Use WIF with Google Cloud - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-providers/gcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:30:41Z"
+fetched_at: "2026-12-14T06:30:55Z"
 tags: ["api"]
 ---
 

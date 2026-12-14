@@ -2,7 +2,7 @@
 title: "Compliance API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:30:40Z"
+fetched_at: "2026-12-14T06:31:01Z"
 tags: ["api"]
 ---
 
@@ -109,7 +109,7 @@ A few adjacent features overlap with the Compliance API; here is how to choose.
 
 ### Export audit logs
 
-The audit log export is a separate feature in [claude.ai \> Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls) that lets owners and primary owners download a CSV of organization events. It’s significantly narrower than the Compliance API: a capped lookback window, CSV download only, and no access to chat, file, or project content. Standardize on the Compliance API for ongoing programmatic use.
+The audit log export is a separate feature on the [Data and privacy](https://claude.ai/admin-settings/data-privacy-controls) page under **Organization settings** in claude.ai. It lets owners and primary owners download a CSV of organization events. It’s significantly narrower than the Compliance API: a capped lookback window, CSV download only, and no access to chat, file, or project content. Standardize on the Compliance API for ongoing programmatic use.
 
 ### Analytics API
 

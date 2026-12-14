@@ -2,7 +2,7 @@
 title: "Law&Company Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/law-and-company"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:48Z"
+fetched_at: "2026-12-14T06:32:48Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -80,6 +80,21 @@ Law&Company sees AI as key to democratizing legal services in South Korea. Build
 Law&Company secured an exclusive supply contract with Park Young Sa, South Korea’s leading legal publishing house, to enhance their AI capabilities. This partnership will improve response quality and reliability by leveraging expert legal content. Furthermore, Law&Company is focused on rapidly advancing their service to reduce AI hallucination. Recently, They’ve implemented a citation appropriateness evaluation feature to mitigate hallucination.
 
 “We believe that introducing generative AI technology to provide essential and valuable solutions within the actual workflows of legal professionals will naturally enhance consumer convenience,” said Kim. Through their expanding partnership with Anthropic, Law&Company aims to innovate in legal technology while maintaining their commitment to accuracy and efficiency in legal services.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Augment Code Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/augment-code"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:39Z"
+fetched_at: "2026-12-14T06:32:07Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -81,21 +81,6 @@ The technology is also valuable during critical incidents. Dietzen explained, �
 Augment envisions a future where AI transforms software development by elevating—not replacing—human developers. Dietzen said, “Our vision from the outset was to augment, not replace human software engineers. Humans have a deep understanding of how software should evolve to meet business needs. We want to accelerate development by removing the technical barriers that slow teams down.”
 
 Augment is a leader for this transformation in software development through their partnership with Anthropic and Google Cloud. “We’re pushing the state of the art on AI capabilities,” said Ostrovsky. “We’re building agents that can accomplish larger tasks independently while gaining deeper understanding of organizational knowledge and data.” By making their platform available to all developers while maintaining enterprise-grade security, Augment aims to give every software team the power to work at the speed and scale previously possible only at the world’s largest tech companies.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

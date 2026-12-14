@@ -2,7 +2,7 @@
 title: "Beta - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:21Z"
+fetched_at: "2026-12-14T06:30:36Z"
 tags: ["api"]
 ---
 
@@ -24,7 +24,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-AnthropicBeta = string or "computer-use-2024-10-22" or "computer-use-2025-01-24" or "output-128k-2025-02-19" or 57 more
+AnthropicBeta = string or "computer-use-2024-10-22" or "computer-use-2025-01-24" or "output-128k-2025-02-19" or 61 more
 
 
 
@@ -119,6 +119,26 @@ BetaCMEKNotApprovedErrorDetails object{ error_code }
 
 
 error_code: "cmek_not_approved"
+
+
+
+
+
+BetaCMEKNotRuledOutErrorDetails object{ error_code }
+
+
+
+error_code: "cmek_not_ruled_out"
+
+
+
+
+
+BetaCMEKOperationUnsupportedErrorDetails object{ error_code }
+
+
+
+error_code: "cmek_operation_unsupported"
 
 
 
@@ -251,6 +271,26 @@ message: string
 A human-readable explanation of the error. Its wording can change, so don't match on it.
 
 defaultInvalid request
+
+
+
+BetaIPNotInAllowedRangeErrorDetails object{ error_code }
+
+
+
+error_code: "ip_not_in_allowed_range"
+
+
+
+
+
+BetaMCPServerNameInvalidErrorDetails object{ error_code }
+
+
+
+error_code: "mcp_server_name_invalid"
+
+
 
 
 
@@ -404,6 +444,16 @@ error_code: "region_not_supported"
 
 
 
+BetaRemoteSessionsNotEnabledErrorDetails object{ error_code }
+
+
+
+error_code: "remote_sessions_not_enabled"
+
+
+
+
+
 BetaRequestBodyTimeoutErrorDetails object{ error_code }
 
 
@@ -464,6 +514,42 @@ error_code: "cmek_not_approved"
 
 
 
+HTTP status 400error_code: "cmek_not_ruled_out"
+
+
+
+The request is not supported for an organization that may use customer-managed encryption keys.
+
+
+
+details: [BetaCMEKNotRuledOutErrorDetails](platform-claude-com-http-beta.md#beta_cmek_not_ruled_out_error_details) { error_code }
+
+
+
+error_code: "cmek_not_ruled_out"
+
+
+
+
+
+HTTP status 400error_code: "cmek_operation_unsupported"
+
+
+
+The request is not supported for an organization that uses customer-managed encryption keys.
+
+
+
+details: [BetaCMEKOperationUnsupportedErrorDetails](platform-claude-com-http-beta.md#beta_cmek_operation_unsupported_error_details) { error_code }
+
+
+
+error_code: "cmek_operation_unsupported"
+
+
+
+
+
 HTTP status 400error_code: "external_key_not_found"
 
 
@@ -513,6 +599,24 @@ details: [BetaGCPProjectNotVerifiedErrorDetails](platform-claude-com-http-beta.m
 
 
 error_code: "gcp_project_not_verified"
+
+
+
+
+
+HTTP status 400error_code: "mcp_server_name_invalid"
+
+
+
+The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
+
+
+details: [BetaMCPServerNameInvalidErrorDetails](platform-claude-com-http-beta.md#beta_mcp_server_name_invalid_error_details) { error_code }
+
+
+
+error_code: "mcp_server_name_invalid"
 
 
 
@@ -603,6 +707,42 @@ details: [BetaUnsupportedCharsetErrorDetails](platform-claude-com-http-beta.md#b
 
 
 error_code: "unsupported_charset"
+
+
+
+
+
+HTTP status 403error_code: "ip_not_in_allowed_range"
+
+
+
+The organization's IP allowlist is enforced, and the request came from an address outside it or from an unknown address.
+
+
+
+details: [BetaIPNotInAllowedRangeErrorDetails](platform-claude-com-http-beta.md#beta_ip_not_in_allowed_range_error_details) { error_code }
+
+
+
+error_code: "ip_not_in_allowed_range"
+
+
+
+
+
+HTTP status 403error_code: "remote_sessions_not_enabled"
+
+
+
+Remote sessions are not enabled for the organization.
+
+
+
+details: [BetaRemoteSessionsNotEnabledErrorDetails](platform-claude-com-http-beta.md#beta_remote_sessions_not_enabled_error_details) { error_code }
+
+
+
+error_code: "remote_sessions_not_enabled"
 
 
 
@@ -1306,6 +1446,32 @@ Create a link that sends the profile's end customer to the Verification Portal f
 
 Create a link that sends the profile's end customer to the Verification Portal.
 
+#### BetaUser Profiles[Eligibility Lists](https://platform.claude.com/docs/en/api/http/beta/user_profiles/eligibility_lists)
+
+##### [List Eligibility Lists](https://platform.claude.com/docs/en/api/http/beta/user_profiles/eligibility_lists/list)
+
+GET/v1/user_profiles/eligibility_lists
+
+Requires `anthropic-beta: ``platform-efs-attestation-2026-11-05`. Learn [how to send beta headers](beta-headers.md).
+
+List the versions of the eligibility list that `policy` names, newest first. To learn whether the newest version has changed from the one you hold, send `limit=1` and compare the `id`. Only platforms that Anthropic has approved for this can call it.
+
+##### [Get Eligibility List](https://platform.claude.com/docs/en/api/http/beta/user_profiles/eligibility_lists/retrieve)
+
+GET/v1/user_profiles/eligibility_lists/{eligibility_list_id}
+
+Requires `anthropic-beta: ``platform-efs-attestation-2026-11-05`. Learn [how to send beta headers](beta-headers.md).
+
+Read one version of an eligibility list. Only platforms that Anthropic has approved for this can call it.
+
+##### [Download Eligibility List](https://platform.claude.com/docs/en/api/http/beta/user_profiles/eligibility_lists/download)
+
+GET/v1/user_profiles/eligibility_lists/{eligibility_list_id}/content
+
+Requires `anthropic-beta: ``platform-efs-attestation-2026-11-05`. Learn [how to send beta headers](beta-headers.md).
+
+Download the file of one version of an eligibility list. Compare the copy's length and SHA-256 with the version's `file.size_bytes` and `file.sha256`, and download again if either differs. Only platforms that Anthropic has approved for this can call it.
+
 #### BetaUser ProfilesProvidersGoogle[Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls)
 
 ##### [Get Google-Managed Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls/retrieve)
@@ -1504,7 +1670,7 @@ Retrieve information about the organization associated with the authenticated AP
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/spending-rate-limits-6781ad72.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/platform-claude-com-playground.md) in the Claude Console.
 
 ##### [Update API Key](https://platform.claude.com/docs/en/api/http/beta/organization/api_keys/update)
 
@@ -1923,6 +2089,24 @@ Retrieve your organization's Compliance Settings.
 POST/v1/organizations/compliance_settings
 
 Update your organization's Compliance Settings.
+
+#### BetaOrganization[IP Allowlist](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist)
+
+##### [Get IP Allowlist](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist/retrieve)
+
+GET/v1/organizations/ip_allowlist
+
+Requires `anthropic-beta: ``admin-ip-allowlist-2026-10-22`. Learn [how to send beta headers](beta-headers.md).
+
+Retrieve the organization's IP allowlist and whether it is enforced.
+
+##### [Replace IP Allowlist](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist/update)
+
+POST/v1/organizations/ip_allowlist
+
+Requires `anthropic-beta: ``admin-ip-allowlist-2026-10-22`. Learn [how to send beta headers](beta-headers.md).
+
+Replace the organization's IP allowlist with a new list, in one atomic write. Ranges the request leaves out are removed. This does not turn enforcement on or off.
 
 #### BetaOrganization[Usage Report](https://platform.claude.com/docs/en/api/http/beta/organization/usage_report)
 
@@ -2446,6 +2630,112 @@ Check whether a plugin marketplace held in a public GitHub repository would sync
 
 Check whether a plugin marketplace, uploaded as a `.zip` of the marketplace directory, would synchronize into claude.ai, without connecting or storing it.
 
+#### BetaOrganization[Connectors](https://platform.claude.com/docs/en/api/http/beta/organization/connectors)
+
+##### [List Connectors](https://platform.claude.com/docs/en/api/http/beta/organization/connectors/list)
+
+GET/v1/organizations/connectors
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+List the organization's Connectors, the most recently added first.
+
+##### [Get Connector](https://platform.claude.com/docs/en/api/http/beta/organization/connectors/retrieve)
+
+GET/v1/organizations/connectors/{connector_id}
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+Retrieve one of the organization's Connectors by ID.
+
+#### BetaOrganizationConnectors[RBAC Roles](https://platform.claude.com/docs/en/api/http/beta/organization/connectors/rbac_roles)
+
+##### [List Connector RBAC Roles](https://platform.claude.com/docs/en/api/http/beta/organization/connectors/rbac_roles/list)
+
+GET/v1/organizations/connectors/{connector_id}/rbac_roles
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+List what each of the organization's RBAC Roles grants for one Connector.
+
+#### BetaOrganization[Connector Requests](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests)
+
+##### [List Connector Requests](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests/list)
+
+GET/v1/organizations/connector_requests
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+List the organization's Connector Requests, the most recently requested first.
+
+##### [Get Connector Request](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests/retrieve)
+
+GET/v1/organizations/connector_requests/{directory_connector_id}
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+Retrieve the organization's Connector Request for one directory connector.
+
+##### [Approve Connector Request](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests/approve)
+
+POST/v1/organizations/connector_requests/{directory_connector_id}/approve
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+Approve the organization's Connector Request for one directory connector: enable the connector for the organization and approve every member waiting on it.
+
+##### [Deny Connector Request](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests/deny)
+
+POST/v1/organizations/connector_requests/{directory_connector_id}/deny
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+Deny the organization's Connector Request for one directory connector: every member waiting on it is denied, and with `block` the connector is also blocked, so that members can no longer ask for it.
+
+#### BetaOrganizationConnector Requests[Requesters](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests/requesters)
+
+##### [List Connector Request Requesters](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests/requesters/list)
+
+GET/v1/organizations/connector_requests/{directory_connector_id}/requesters
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+List the members who asked for one directory connector, one entry per request, newest first.
+
+#### BetaOrganization[Connector Request Blocks](https://platform.claude.com/docs/en/api/http/beta/organization/connector_request_blocks)
+
+##### [List Connector Request Blocks](https://platform.claude.com/docs/en/api/http/beta/organization/connector_request_blocks/list)
+
+GET/v1/organizations/connector_request_blocks
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+List the organization's Connector Request Blocks, the most recently set first.
+
+##### [Get Connector Request Block](https://platform.claude.com/docs/en/api/http/beta/organization/connector_request_blocks/retrieve)
+
+GET/v1/organizations/connector_request_blocks/{directory_connector_id}
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+Retrieve the organization's Connector Request Block for one directory connector.
+
+##### [Set Connector Request Block](https://platform.claude.com/docs/en/api/http/beta/organization/connector_request_blocks/set)
+
+POST/v1/organizations/connector_request_blocks/{directory_connector_id}
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+Block one directory connector for the organization, whether or not any member asked for it.
+
+##### [Delete Connector Request Block](https://platform.claude.com/docs/en/api/http/beta/organization/connector_request_blocks/delete)
+
+DELETE/v1/organizations/connector_request_blocks/{directory_connector_id}
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+Remove the organization's Connector Request Block for one directory connector, so that members can ask for the connector again.
+
 #### BetaOrganization[Telemetry Destinations](https://platform.claude.com/docs/en/api/http/beta/organization/telemetry_destinations)
 
 ##### [Create a Telemetry Destination](https://platform.claude.com/docs/en/api/http/beta/organization/telemetry_destinations/create)
@@ -2571,6 +2861,60 @@ Delete an organization webhook endpoint.
 Requires `anthropic-beta: ``webhooks-2026-10-07`. Learn [how to send beta headers](beta-headers.md).
 
 Replace an organization webhook endpoint's signing secret. The old secret stops working immediately. The new secret is returned only in this response.
+
+#### BetaOrganizationApps[Project Tag Keys](https://platform.claude.com/docs/en/api/http/beta/organization/apps/project_tag_keys)
+
+##### [List Project Tag Keys](https://platform.claude.com/docs/en/api/http/beta/organization/apps/project_tag_keys/list)
+
+GET/v1/organizations/apps/project_tag_keys
+
+Requires `anthropic-beta: ``ce-project-tags-2026-10-09`. Learn [how to send beta headers](beta-headers.md).
+
+List the organization's tag keys, newest first.
+
+##### [Get Project Tag Key](https://platform.claude.com/docs/en/api/http/beta/organization/apps/project_tag_keys/retrieve)
+
+GET/v1/organizations/apps/project_tag_keys/{project_tag_key_id}
+
+Requires `anthropic-beta: ``ce-project-tags-2026-10-09`. Learn [how to send beta headers](beta-headers.md).
+
+Retrieve a tag key, archived or not.
+
+#### BetaOrganizationAppsProject Tag Keys[Values](https://platform.claude.com/docs/en/api/http/beta/organization/apps/project_tag_keys/values)
+
+##### [List Project Tag Values](https://platform.claude.com/docs/en/api/http/beta/organization/apps/project_tag_keys/values/list)
+
+GET/v1/organizations/apps/project_tag_keys/{project_tag_key_id}/values
+
+Requires `anthropic-beta: ``ce-project-tags-2026-10-09`. Learn [how to send beta headers](beta-headers.md).
+
+List the values on a tag key's list, ordered by their lower-case form.
+
+##### [Add Project Tag Value](https://platform.claude.com/docs/en/api/http/beta/organization/apps/project_tag_keys/values/create)
+
+POST/v1/organizations/apps/project_tag_keys/{project_tag_key_id}/values
+
+Requires `anthropic-beta: ``ce-project-tags-2026-10-09`. Learn [how to send beta headers](beta-headers.md).
+
+Add a value to a tag key's list. A value that's already on the list is returned unchanged. If it's archived, it stays archived, so check `archived_at` in the response.
+
+#### BetaOrganizationAppsProjects[Tags](https://platform.claude.com/docs/en/api/http/beta/organization/apps/projects/tags)
+
+##### [Get Project Tags](https://platform.claude.com/docs/en/api/http/beta/organization/apps/projects/tags/retrieve)
+
+GET/v1/organizations/apps/projects/{claude_project_id}/tags
+
+Requires `anthropic-beta: ``ce-project-tags-2026-10-09`. Learn [how to send beta headers](beta-headers.md).
+
+Retrieve a project's tags.
+
+##### [Update Project Tags](https://platform.claude.com/docs/en/api/http/beta/organization/apps/projects/tags/update)
+
+POST/v1/organizations/apps/projects/{claude_project_id}/tags
+
+Requires `anthropic-beta: ``ce-project-tags-2026-10-09`. Learn [how to send beta headers](beta-headers.md).
+
+Set or remove a project's tags, merging the changes into the tags it has. Values for keys you don't name are kept.
 
 #### BetaOrganizationClaude CodeManaged Settings[Configuration](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/configuration)
 
@@ -2726,7 +3070,7 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
 Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](beta-headers.md).
 
-Get one Bundle. What the Bundle grants (connectors, repositories and credentials) is never returned.
+Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and Get Bundle Repositories return its Plugins and repositories.
 
 ##### [Update Bundle](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/update)
 
@@ -2735,6 +3079,42 @@ Get one Bundle. What the Bundle grants (connectors, repositories and credentials
 Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](beta-headers.md).
 
 Change a Bundle's instructions. The update is partial: a field left out is unchanged, and `instructions` sent as null or as an empty string clears them. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
+
+#### BetaOrganizationClaude TagBundles[Plugins](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/plugins)
+
+##### [Get Bundle Plugins](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/plugins/retrieve)
+
+GET/v1/organizations/claude_tag/bundles/{bundle_id}/plugins
+
+Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](beta-headers.md).
+
+Get the identifiers of the Plugins a Bundle holds.
+
+##### [Update Bundle Plugins](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/plugins/update)
+
+POST/v1/organizations/claude_tag/bundles/{bundle_id}/plugins
+
+Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](beta-headers.md).
+
+Replace the Plugins a Bundle holds. `plugin_ids` replaces the whole list, null or an empty list clears it, and leaving it out changes nothing. Each Plugin the update adds must be available to the organization; one the Bundle already holds can always be kept. The later of two updates wins. Some Bundles are managed in claude.ai, and an update of one returns 400.
+
+#### BetaOrganizationClaude TagBundles[Repositories](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/repositories)
+
+##### [Get Bundle Repositories](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/repositories/retrieve)
+
+GET/v1/organizations/claude_tag/bundles/{bundle_id}/repositories
+
+Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](beta-headers.md).
+
+Get the GitHub repositories a Bundle grants Claude read and write access to, by their current names. Read-only access, access to a personal account's repositories, and access that Claude's GitHub App cannot use now are not returned.
+
+##### [Update Bundle Repositories](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/repositories/update)
+
+POST/v1/organizations/claude_tag/bundles/{bundle_id}/repositories
+
+Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](beta-headers.md).
+
+Replace the GitHub repositories a Bundle grants Claude read and write access to. `repositories` left out changes nothing, and null or an empty list clears them. An entry the Bundle does not hold must be available to the organization. Access that a read does not return is left as it is, except that adding `owner/*` removes access to a repository that Claude's GitHub App no longer reaches in that GitHub organization. The later of two updates wins. Some Bundles are managed in claude.ai, and an update of one returns 400.
 
 #### BetaOrganizationClaude TagBundles[Targets](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/targets)
 
@@ -2769,3 +3149,235 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
 Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](beta-headers.md).
 
 Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach returns 404.
+
+#### BetaBedrock[Agents](https://platform.claude.com/docs/en/api/http/beta/bedrock/agents)
+
+To set up the client, see [Claude Managed Agents for Amazon Bedrock](../Other/managed-agents-amazon-bedrock.md).
+
+##### [Create Agent](https://platform.claude.com/docs/en/api/http/beta/bedrock/agents/create)
+
+POST/anthropic/v1/agents
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [List Agents](https://platform.claude.com/docs/en/api/http/beta/bedrock/agents/list)
+
+GET/anthropic/v1/agents
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Get Agent](https://platform.claude.com/docs/en/api/http/beta/bedrock/agents/retrieve)
+
+GET/anthropic/v1/agents/{agent_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Update Agent](https://platform.claude.com/docs/en/api/http/beta/bedrock/agents/update)
+
+POST/anthropic/v1/agents/{agent_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Archive Agent](https://platform.claude.com/docs/en/api/http/beta/bedrock/agents/archive)
+
+POST/anthropic/v1/agents/{agent_id}/archive
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+#### BetaBedrockAgents[Versions](https://platform.claude.com/docs/en/api/http/beta/bedrock/agents/versions)
+
+##### [List Agent Versions](https://platform.claude.com/docs/en/api/http/beta/bedrock/agents/versions/list)
+
+GET/anthropic/v1/agents/{agent_id}/versions
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+#### BetaBedrock[Sessions](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions)
+
+To set up the client, see [Claude Managed Agents for Amazon Bedrock](../Other/managed-agents-amazon-bedrock.md).
+
+##### [Create Session](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/create)
+
+POST/anthropic/v1/sessions
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+Creates a session. In a session that has an `s3_mount` or `s3_object` resource, `initial_events` start the sandbox, and the request does not wait for it: if the sandbox does not start, the session is still created. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. Messages the session accepted in `initial_events` are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, a request with `initial_events` can wait for the sandbox and fail if it does not start.
+
+##### [List Sessions](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/list)
+
+GET/anthropic/v1/sessions
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Get Session](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/retrieve)
+
+GET/anthropic/v1/sessions/{session_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Update Session](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/update)
+
+POST/anthropic/v1/sessions/{session_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Delete Session](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/delete)
+
+DELETE/anthropic/v1/sessions/{session_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Archive Session](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/archive)
+
+POST/anthropic/v1/sessions/{session_id}/archive
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+#### BetaBedrockSessions[Events](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/events)
+
+##### [List Events](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/events/list)
+
+GET/anthropic/v1/sessions/{session_id}/events
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Send Events](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/events/send)
+
+POST/anthropic/v1/sessions/{session_id}/events
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+Sends events to the session. Unless it holds only `user.interrupt` events, the request starts the session's sandbox if none is running. In a session that has an `s3_mount` or `s3_object` resource, the request does not wait for the sandbox: if the sandbox does not start, the request still succeeds. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. Messages the session accepted are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, the request can wait for the sandbox and fail if it does not start.
+
+##### [Stream Events](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/events/stream)
+
+GET/anthropic/v1/sessions/{session_id}/events/stream
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+#### BetaBedrockSessions[Threads](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/threads)
+
+##### [List Session Threads](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/threads/list)
+
+GET/anthropic/v1/sessions/{session_id}/threads
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Get Session Thread](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/threads/retrieve)
+
+GET/anthropic/v1/sessions/{session_id}/threads/{thread_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Archive Session Thread](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/threads/archive)
+
+POST/anthropic/v1/sessions/{session_id}/threads/{thread_id}/archive
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+#### BetaBedrockSessionsThreads[Events](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/threads/events)
+
+##### [List Session Thread Events](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/threads/events/list)
+
+GET/anthropic/v1/sessions/{session_id}/threads/{thread_id}/events
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Stream Session Thread Events](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/threads/events/stream)
+
+GET/anthropic/v1/sessions/{session_id}/threads/{thread_id}/stream
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+#### BetaBedrock[Memory Stores](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores)
+
+To set up the client, see [Claude Managed Agents for Amazon Bedrock](../Other/managed-agents-amazon-bedrock.md).
+
+##### [Create a Memory Store](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/create)
+
+POST/anthropic/v1/memory_stores
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [List Memory Stores](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/list)
+
+GET/anthropic/v1/memory_stores
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Retrieve a Memory Store](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/retrieve)
+
+GET/anthropic/v1/memory_stores/{memory_store_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Update a Memory Store](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/update)
+
+POST/anthropic/v1/memory_stores/{memory_store_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Delete a Memory Store](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/delete)
+
+DELETE/anthropic/v1/memory_stores/{memory_store_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Archive a Memory Store](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/archive)
+
+POST/anthropic/v1/memory_stores/{memory_store_id}/archive
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+#### BetaBedrockMemory Stores[Memories](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memories)
+
+##### [Create a Memory](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memories/create)
+
+POST/anthropic/v1/memory_stores/{memory_store_id}/memories
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [List Memories](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memories/list)
+
+GET/anthropic/v1/memory_stores/{memory_store_id}/memories
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Retrieve a Memory](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memories/retrieve)
+
+GET/anthropic/v1/memory_stores/{memory_store_id}/memories/{memory_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Update a Memory](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memories/update)
+
+POST/anthropic/v1/memory_stores/{memory_store_id}/memories/{memory_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Delete a Memory](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memories/delete)
+
+DELETE/anthropic/v1/memory_stores/{memory_store_id}/memories/{memory_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+#### BetaBedrockMemory Stores[Memory Versions](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memory_versions)
+
+##### [List Memory Versions](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memory_versions/list)
+
+GET/anthropic/v1/memory_stores/{memory_store_id}/memory_versions
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Retrieve a Memory Version](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memory_versions/retrieve)
+
+GET/anthropic/v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Redact a Memory Version](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memory_versions/redact)
+
+POST/anthropic/v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}/redact
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).

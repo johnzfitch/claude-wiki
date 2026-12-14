@@ -2,7 +2,7 @@
 title: "Quillit Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/quillit"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:23:01Z"
+fetched_at: "2026-12-14T06:32:24Z"
 tags: ["api", "case-studies", "search"]
 ---
 
@@ -84,21 +84,6 @@ Quillit plans to leverage Claude to streamline the entire research lifecycle. Th
 “Our work with Anthropic is just starting,” says Deniega. “We’ve had success using Claude for the market research industry, and we’d like more people to know about that!”
 
 By combining Claude’s capabilities with their deep understanding of qualitative research workflows, Quillit is transforming how researchers uncover insights – making the process faster, more thorough, and more accessible while maintaining the highest standards of data security and privacy.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

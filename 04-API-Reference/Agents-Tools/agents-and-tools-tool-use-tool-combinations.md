@@ -2,7 +2,7 @@
 title: "Tool combinations - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-combinations"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-06T06:29:39Z"
+fetched_at: "2026-12-14T06:30:03Z"
 tags: ["agents", "api", "search"]
 ---
 

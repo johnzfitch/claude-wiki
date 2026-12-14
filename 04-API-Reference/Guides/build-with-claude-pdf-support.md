@@ -2,7 +2,7 @@
 title: "PDF support - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:30:29Z"
+fetched_at: "2026-12-14T06:30:49Z"
 tags: ["api"]
 ---
 
@@ -20,18 +20,14 @@ Process PDFs with Claude: extract text, analyze charts, and understand visual co
 
 PDF support
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 You can ask Claude about any text, pictures, charts, and tables in PDFs you provide. Some sample use cases:
 

@@ -2,7 +2,7 @@
 title: "Files API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/files"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:31:19Z"
+fetched_at: "2026-12-14T06:31:25Z"
 tags: ["api", "billing", "rag"]
 ---
 
@@ -20,21 +20,17 @@ Upload files once, reference them by file_id in Messages requests, and download 
 
 Files API
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-- Microsoft FoundryHosted on Anthropic
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+  - Microsoft FoundryHosted on Anthropic
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Usage differs by product
 

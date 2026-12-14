@@ -2,7 +2,7 @@
 title: "Single sign-on - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/configure"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:52Z"
+fetched_at: "2026-12-14T06:31:46Z"
 tags: ["api"]
 ---
 
@@ -64,9 +64,9 @@ This page shows how to add your identity provider, what each role can do, and ho
 
 3.  3
 
-    ### Restart the server and check sign-in
+    ### Restart your servers and check sign-in
 
-    Restart the server. A caller sends the token as `Authorization: Bearer <token>`, on any route that accepts the server API key.
+    [Restart your servers](managed-agents-self-hosted-configuration-reference.md#apply-a-change-to-the-settings-file). A caller sends the token as `Authorization: Bearer <token>` on any route that accepts the server API key.
 
     For every request that a token authenticated, the server logs `auth=oidc`, the issuer’s `name`, and the caller’s subject (`sub=`).
 
@@ -118,7 +118,7 @@ Developers can log in through your identity provider and then use the `ant` CLI 
 
     ### Add the application to the issuer entry
 
-    Add `login_client_id` and `login_scopes` to the issuer entry, and restart the server:
+    Add `login_client_id` and `login_scopes` to the issuer entry:
 
     ``` shiki
     login_client_id: 0oa1b2c3d4e5f6g7h8i9
@@ -128,6 +128,8 @@ Developers can log in through your identity provider and then use the `ant` CLI 
     
 
     `login_scopes` lists the scopes that your provider needs to issue a token whose `aud` claim is in the issuer entry’s `audiences` list.
+
+    Then, [restart your servers](managed-agents-self-hosted-configuration-reference.md#apply-a-change-to-the-settings-file).
 
 3.  3
 

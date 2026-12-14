@@ -2,7 +2,7 @@
 title: "Programmatic tool calling - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-06T06:29:39Z"
+fetched_at: "2026-12-14T06:30:02Z"
 tags: ["api"]
 ---
 
@@ -20,25 +20,19 @@ Let Claude call your tools from code in the code execution container, cutting mo
 
 Programmatic tool calling
 
-Feature of  
-[Messages API](../Guides/build-with-claude-working-with-messages.md)
-
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-- Microsoft FoundryHosted on Anthropic
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Messages API](../Guides/build-with-claude-working-with-messages.md)
+- [Models](#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+  - Microsoft FoundryHosted on Anthropic
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Programmatic tool calling allows Claude to write code that calls your tools programmatically within a [code execution](agents-and-tools-tool-use-code-execution-tool.md) container, rather than requiring round trips through the model for each tool call. This reduces latency for multi-tool workflows and decreases token consumption by allowing Claude to filter or process data before it reaches the model’s context window. On agentic search benchmarks such as [BrowseComp](https://arxiv.org/abs/2504.12516) and [DeepSearchQA](https://github.com/google-deepmind/deepsearchqa), which test multistep web research and complex information retrieval, adding programmatic tool calling on top of basic search tools improved performance by an average of 11 percent while using 24 percent fewer input tokens (see [Improved web search with dynamic filtering](https://claude.com/blog/improved-web-search-with-dynamic-filtering)).
 

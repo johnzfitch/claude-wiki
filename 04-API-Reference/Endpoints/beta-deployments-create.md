@@ -2,7 +2,7 @@
 title: "Create Deployment - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/deployments/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:30:53Z"
+fetched_at: "2026-12-14T06:29:59Z"
 tags: ["api"]
 ---
 
@@ -25,8 +25,6 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 POST/v1/deployments
 
 Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
-
-Create Deployment
 
 ##### Headers
 
@@ -238,7 +236,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -247,6 +257,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -300,7 +314,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -316,7 +330,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -477,6 +491,40 @@ Human-readable name for the deployment.
 minLength1
 
 maxLength256
+
+
+
+async_tools: optional [BetaManagedAgentsSessionAsyncToolsParams](https://platform.claude.com/docs/en/api/http/beta/sessions#beta_managed_agents_session_async_tools_params)
+
+
+
+Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. Defaults to `{"type": "disabled"}`.
+
+One of the following:
+
+
+
+BetaManagedAgentsSessionAsyncToolsEnabledParams object{ type: "enabled" }
+
+
+
+The agent can keep working while its tool calls run.
+
+type: "enabled"
+
+
+
+
+
+BetaManagedAgentsSessionAsyncToolsDisabledParams object{ type: "disabled" }
+
+
+
+The agent waits for the results of its tool calls before resuming work.
+
+type: "disabled"
+
+
 
 
 
@@ -680,7 +728,7 @@ Vault IDs for stored credentials the agent can use during sessions created from 
 
 
 
-BetaManagedAgentsDeployment object{ type: "deployment", id, agent, 14 more }
+BetaManagedAgentsDeployment object{ type: "deployment", id, agent, 15 more }
 
 
 
@@ -741,6 +789,9 @@ Response 200
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "created_at": "2026-03-15T10:00:00Z",
   "description": "Compiles yesterday's orders into a report every weekday morning.",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -785,7 +836,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -804,6 +855,9 @@ Response 200
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "created_at": "2026-03-15T10:00:00Z",
   "description": "Compiles yesterday's orders into a report every weekday morning.",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",

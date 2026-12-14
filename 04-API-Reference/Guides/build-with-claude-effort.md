@@ -2,7 +2,7 @@
 title: "Effort - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/effort"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:31:56Z"
+fetched_at: "2026-12-14T06:30:43Z"
 tags: ["api"]
 ---
 
@@ -20,19 +20,15 @@ Control how many tokens Claude uses when responding with the effort parameter, t
 
 Effort
 
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- [Models](#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 Usage differs by product
 
@@ -384,8 +380,9 @@ Models
 
 Amazon Bedrock
 
-API  
+APIs  
 - Messages API
+- Managed Agents
 
 Models  
 - Claude Fable 5.1, Fable 5

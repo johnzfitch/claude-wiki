@@ -2,7 +2,7 @@
 title: "Task budgets - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/task-budgets"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:32:34Z"
+fetched_at: "2026-12-14T06:31:31Z"
 tags: ["api"]
 ---
 
@@ -22,27 +22,22 @@ Task budgets
 
 Beta
 
-Feature of  
-[Messages API](build-with-claude-working-with-messages.md)
-
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
-
-[Beta header](#feature-availability)  
-- 
-  Copy`task-budgets-2026-03-13`
+- Feature of [Messages API](build-with-claude-working-with-messages.md)
+- [Models](#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+  - Claude Models on Google CloudGoogle managed
+  - Microsoft Foundry
+- [Beta header](#feature-availability) 
+  - 
+    Copy`task-budgets-2026-03-13`
 
 Task budgets let you tell Claude how many tokens it has for a full agentic loop, including thinking, tool calls, tool results, and output. The model receives a running countdown and uses it to prioritize work and finish gracefully as the budget is consumed.
 

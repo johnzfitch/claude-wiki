@@ -2,7 +2,7 @@
 title: "Certificates - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/tunnels/certificates"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:36Z"
+fetched_at: "2026-12-14T06:30:26Z"
 tags: ["api"]
 ---
 

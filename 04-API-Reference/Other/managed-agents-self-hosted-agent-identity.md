@@ -2,7 +2,7 @@
 title: "Agent identity and credentials - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:20Z"
+fetched_at: "2026-12-14T06:31:46Z"
 tags: ["agents", "api"]
 ---
 
@@ -30,9 +30,11 @@ This page shows how to let the systems outside your server trust an agent, and w
 
 ## Agent identity
 
-Your server can sign a short-lived JSON Web Token (JWT) that names an agent, and send it with that agent’s MCP calls. The receiver, an MCP server or gateway, checks the token against public keys that you publish, and can then give each agent its own access.
+Your server can sign a short-lived JSON Web Token (JWT) that names an agent, and send it with that agent’s MCP calls. The receiver, an MCP server or gateway, checks the token against public keys that you publish, and can then give each agent its own access. Have the receiver [accept an agent’s tokens](#what-the-receiver-checks) before the agent [starts to send them](#send-the-token-to-an-mcp-server), or the agent’s calls can fail.
 
 ### Set up the issuer
+
+Repeating steps 2 and 3 can overwrite your key and publish another, and receivers then refuse your servers’ tokens.
 
 1.  **Choose the issuer URL.** You publish your public keys at this URL in step 3, and receivers fetch them from it. A static web host works. Don’t use your server’s address, because the server doesn’t serve the keys at the paths that receivers fetch. Use an `https://` URL with no path or trailing slash, on a hostname that you can keep.
 
@@ -89,9 +91,22 @@ Your server can sign a short-lived JSON Web Token (JWT) that names an agent, and
 
 6.  **Restart the server.** In the Compose stack, run `docker compose up -d` from the Compose file’s directory instead of a restart.
 
+    On Kubernetes, or after a change to the settings or key files alone, follow [Apply a change to the settings file](managed-agents-self-hosted-configuration-reference.md#apply-a-change-to-the-settings-file) instead.
+
+To change the key later, keep to these rules:
+
+- **A planned change:** Publish the new key, and wait until every receiver has it before your servers sign with it. Keep the old one published until its tokens expire (see [`published_key_files`](managed-agents-self-hosted-configuration-reference.md#agent-identity)).
+- **A leak:** Right away, publish a key set that holds only a new key, clear your web host’s cache, and [restart every server](managed-agents-self-hosted-configuration-reference.md#apply-a-change-to-the-settings-file) with the new key. Keep the leaked key out of `published_key_files`, and check that each server logs the new key’s ID as `signing_key_id`.
+- **Receivers after a leak:** They accept the leaked key until they get the new set, so have each owner fetch or paste that set now. Have the owner confirm that every instance dropped the leaked key and then revoke each session or credential issued for your tokens.
+- **A rollback after a change or leak:** When you [roll back an upgrade](managed-agents-self-hosted-upgrade.md#roll-back), the old release starts from its old values files or Compose directory. If they hold or name an earlier key, first replace it with the key in use and its files. In that case, also match `published_key_files` to the settings in use, because the old list can return a leaked key to your key set.
+
+With [workload authorization grants](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants), each authorization server counts as a receiver in a planned key change or leak. So does the client registration for each [`client_id` setting](managed-agents-self-hosted-configuration-reference.md#workload-authorization-grant-settings). Send every authorization server’s administrator each key set that you publish. For a leak, see [If the signing key leaks](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants#if-the-signing-key-leaks).
+
 To keep the private key out of files, use `key_secret` (your [secret manager](#secret-manager)) or `kms_key` (AWS KMS or Google Cloud KMS). [Configuration reference](managed-agents-self-hosted-configuration-reference.md#agent-identity) describes both settings.
 
 ### Send the token to an MCP server
+
+Whoever holds a token can act as the agent at its audience until the token expires. So send tokens only to MCP servers whose operator you trust. The `urls` in step 5 of [Set up the issuer](#set-up-the-issuer) limit where your server sends a token.
 
 [MCP connector](managed-agents-mcp-connector.md) describes the fields of an agent’s MCP server entry. Add an `auth` field to that entry:
 
@@ -107,7 +122,7 @@ mcp_servers:
 
 
 
-For each tool listing or tool call, your server signs a new token. It sends the token as `Authorization: Bearer <token>`, in place of a vault credential. Neither the model nor the worker receives it.
+For each tool listing or tool call, your server signs a new token. It sends the token as `Authorization: Bearer <token>` in place of a vault credential.
 
 To send both the token and a [vault credential](managed-agents-vaults.md), replace the `auth` field with an `agent_token_header` field:
 
@@ -123,6 +138,11 @@ mcp_servers:
 
 
 The vault credential goes in the `Authorization` header, as it does for an entry with neither field. The token goes in an `Agent-Identity-Token` header, with no `Bearer` prefix.
+
+With either field, your Managed Agents server doesn’t give the token to the model or to the worker that runs the agent’s shell and file tools. If the MCP server repeats the token in an answer, your Managed Agents server replaces it with `[agent token removed]`. That has two limits:
+
+- **The token:** It covers only a simple echo of the token, such as in an MCP tool’s error message. An MCP server can still write the token into a tool result, cut into pieces or encoded another way. The model reads that result, and so can anyone who can read the session’s events, the worker included.
+- **Vault secrets:** A secret stored in a vault isn’t removed from a tool result, even for a simple echo.
 
 The SDK doesn’t have the `auth` and `agent_token_header` fields. In SDK code, add the field to the MCP server entry as an extra field, or send the request as plain JSON.
 
@@ -142,6 +162,9 @@ Have the receiver accept a request only if all of these hold:
 - `iss` equals your issuer URL, and `aud` equals the receiver’s audience.
 - `exp` is in the future, and `iat` is not in the future.
 - `typ` in the token’s header is `agent+jwt`, and `token_use` is `agent`.
+- An access rule allows `agent_id`, because any agent’s author can ask for a token for the receiver’s audience. Subagents need rules for their own IDs.
+
+If your server sets [`jwks_uri`](managed-agents-self-hosted-configuration-reference.md#agent-identity), the key set is at that URL instead.
 
 Then apply these rules:
 
@@ -149,9 +172,9 @@ Then apply these rules:
 - Accept a repeated `jti`, because one listing or call can take several requests with the same token.
 - Have a gateway call each tool with its own credential, and never pass the token on.
 
-With [single sign-on](managed-agents-self-hosted-configure.md#single-sign-on), the token of a tool call also names the caller that created the session, in the `actor_sub` and `actor_iss` claims. `actor_sub` doesn’t mean that the caller approved the call. The model chooses each call.
+With [single sign-on](managed-agents-self-hosted-configure.md#single-sign-on), the token of a tool call can also name the caller that created the session, in the `actor_sub` and `actor_iss` claims. `actor_sub` doesn’t mean that the caller approved the call. The model chooses each call.
 
-These tokens have no `actor_sub`:
+Tokens such as these can lack `actor_sub`:
 
 - The token of a tool listing
 - The token of a subagent’s call
@@ -335,7 +358,7 @@ The gateway’s file sets the server’s other `egress` settings, so don’t add
 
 ### Turn on the gateway on Kubernetes
 
-These steps start from the deployment in [Deploy on Kubernetes](managed-agents-self-hosted-kubernetes.md). They use that page’s `REGISTRY`, `TAG`, and `PLATFORM` variables and its two values files. Run the commands from the archive’s top directory, with OpenSSL 3.0 or later. The sandbox chart doesn’t offer the gateway on Azure Kubernetes Service (AKS).
+These steps start from the deployment in [Deploy on Kubernetes](managed-agents-self-hosted-kubernetes.md). They use that page’s `REGISTRY`, `TAG`, and `PLATFORM` variables and its two values files. Run the commands from the top directory of the installed release’s archive, with OpenSSL 3.0 or later. The sandbox chart doesn’t offer the gateway on Azure Kubernetes Service (AKS).
 
 The server chart’s upgrade in these steps also adds a network policy over the servers’ pods. Check two of the ports that it covers before you start:
 
@@ -465,7 +488,7 @@ Your server adds rules of its own. It refuses a request that breaks one with a `
 - `networking` must have the type `limited`, and every host in `allowed_hosts` must be on the server’s `egress.allowed_hostnames` list.
 - `injection_location` must be `{"header": true}` in JSON, and can’t be left out.
 
-After you add a host to the server’s list, apply the change. On Docker Compose, run `docker compose up -d`. On Kubernetes, run the server’s `helm upgrade` command and `kubectl -n cma-server rollout restart deployment -l anthropic.com/role=server`.
+After you add a host to the server’s list, apply the change. On Docker Compose, run `docker compose up -d`. On Kubernetes, follow [Apply a change to the settings file](managed-agents-self-hosted-configuration-reference.md#apply-a-change-to-the-settings-file).
 
 ### Check the egress gateway
 

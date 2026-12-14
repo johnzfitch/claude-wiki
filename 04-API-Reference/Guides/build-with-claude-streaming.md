@@ -2,7 +2,7 @@
 title: "Streaming messages - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/streaming"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:30:32Z"
+fetched_at: "2026-12-14T06:30:52Z"
 tags: ["api", "sdk"]
 ---
 
@@ -20,14 +20,11 @@ Stream Messages API responses incrementally with server-sent events, including t
 
 Message streaming
 
-Feature of  
-[Messages API](build-with-claude-working-with-messages.md)
-
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- All platforms
+- Feature of [Messages API](build-with-claude-working-with-messages.md)
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - All platforms
 
 When creating a Message, you can set `"stream": true` to incrementally stream the response using [server-sent events](https://developer.mozilla.org/en-US/Web/API/Server-sent%5Fevents/Using%5Fserver-sent%5Fevents) (SSE).
 

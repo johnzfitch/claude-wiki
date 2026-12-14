@@ -2,13 +2,11 @@
 title: "Mercado Libre Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/mercado-libre"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:37Z"
+fetched_at: "2026-12-14T06:31:57Z"
 tags: ["case-studies"]
 ---
 
 # Transforming e-commerce in Latin America
-
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 ### Results
 

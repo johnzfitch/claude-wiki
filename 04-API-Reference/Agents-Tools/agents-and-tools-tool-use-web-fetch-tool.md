@@ -2,7 +2,7 @@
 title: "Web fetch tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-06T06:31:19Z"
+fetched_at: "2026-12-14T06:30:34Z"
 tags: ["api", "prompting", "search"]
 ---
 
@@ -20,21 +20,17 @@ Fetch and read content from specific URLs to augment Claude’s context with liv
 
 Web fetch tool
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-- Microsoft Foundry
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAANot HIPAA eligible
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+  - Microsoft Foundry
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAANot HIPAA eligible
 
 Usage differs by product
 

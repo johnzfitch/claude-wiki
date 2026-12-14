@@ -2,7 +2,7 @@
 title: "Set up separate workspaces to offer zero data retention to your customers | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18938217-set-up-separate-workspaces-to-offer-zero-data-retention-to-your-customers"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-13T06:22:05Z"
+fetched_at: "2026-12-14T06:31:50Z"
 tags: ["enterprise"]
 ---
 
@@ -41,7 +41,7 @@ To create your workspaces in the Claude Console:
 
 5.  Repeat these steps for each group.
 
-New workspaces don't copy settings from your other workspaces, so check **[data residency](../04-API-Reference/Guides/build-with-claude-data-residency.md#workspace-level-restrictions)** and **[spend and rate limits](../04-API-Reference/Other/manage-claude-workspaces.md#setting-workspace-limits)** before you send traffic.
+New workspaces don't copy settings from your other workspaces, so check **[data residency](../04-API-Reference/Other/manage-claude-data-residency.md#workspace-level-restrictions)** and **[spend and rate limits](../04-API-Reference/Other/manage-claude-workspaces.md#setting-workspace-limits)** before you send traffic.
 
 ## 2. Turn on 30-day retention for customers who aren't eligible
 
@@ -49,7 +49,7 @@ If your organization has Legacy ZDR, new workspaces follow that setting. After y
 
 To turn on 30-day retention for their workspace:
 
-1.  Go to the **[Data retention page](../04-API-Reference/Other/spending-rate-limits-6781ad72.md)**.
+1.  Go to the **[Data retention page](../04-API-Reference/Other/platform-claude-com-playground.md)**.
 
 2.  Select your "All other customers" workspace from the dropdown.
 
@@ -77,7 +77,7 @@ To send each request through the right workspace:
 
 Before you send customer traffic:
 
-1.  On the **[Data retention page](../04-API-Reference/Other/spending-rate-limits-6781ad72.md)**, confirm that your "All other customers" workspace has 30-day retention and your "Eligible customers" workspace doesn't.
+1.  On the **[Data retention page](../04-API-Reference/Other/platform-claude-com-playground.md)**, confirm that your "All other customers" workspace has 30-day retention and your "Eligible customers" workspace doesn't.
 
 2.  Send a test Covered Model request through both workspaces. The anthropic-workspace-id response header shows which one handled it.
 

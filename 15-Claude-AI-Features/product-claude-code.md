@@ -2,8 +2,7 @@
 title: "Claude Code by Anthropic | AI coding agent and assistant"
 source_url: "https://www.claude.com/product/claude-code"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-13T06:23:48Z"
-last_modified: "Sun, 13 Dec 2026 06:19:51 GMT"
+fetched_at: "2026-12-14T06:33:02Z"
 tags: ["agents", "claude-ai", "claude-code", "slack"]
 ---
 
@@ -11,7 +10,7 @@ tags: ["agents", "claude-ai", "claude-code", "slack"]
 
 Hand Claude a bug fix, test, or multi-day migration. You set its permissions. Steer and review from your desktop, terminal, IDE, Slack, or the web.
 
-[Download for macOS](https://claude.ai/claude-code/desktop-download?platform=mac&utm_source=claude_code&utm_medium=product_page&utm_content=hero)[Read documentation](../02-Claude-Code-CLI/code-home.md)
+[Download for macOS](https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect?utm_source=claude_code&utm_medium=product_page_direct&utm_term=hero)[Read documentation](../02-Claude-Code-CLI/code-home.md)
 
 (opens in new tab)
 
@@ -449,7 +448,7 @@ Quick access from browser, mobile app, or Claude on desktop. Great for parallel 
 
   Fergal Reid, VP of AI
 
-  [Read story](../18-Industry-UseCases/intercom.md)
+  [Read story](../18-Industry-UseCases/customers-intercom.md)
 
 - 
 

@@ -2,7 +2,7 @@
 title: "Designate support contacts for human support | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15263885-designate-support-contacts-for-human-support"
 category: "21-Account-Support"
-fetched_at: "2026-12-13T06:22:15Z"
+fetched_at: "2026-12-14T06:32:14Z"
 tags: ["account"]
 ---
 

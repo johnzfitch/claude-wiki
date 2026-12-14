@@ -2,8 +2,8 @@
 title: "Connectors and plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/mcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-13T06:22:53Z"
-last_modified: "Sun, 13 Dec 2026 06:13:09 GMT"
+fetched_at: "2026-12-14T06:32:09Z"
+last_modified: "Mon, 14 Dec 2026 06:21:55 GMT"
 tags: ["api", "connectors", "plugins"]
 ---
 
@@ -174,7 +174,7 @@ Add Linear in Claude (opens in new tab)
 
 ## Top plugins
 
-[Show all 674](https://www.claude.com/marketplace/plugins)
+[Show all 690](https://www.claude.com/marketplace/plugins)
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -243,15 +243,6 @@ Link your retail accounts, ask about your own purchases at Walmart, Target, Amaz
 
 Add Subtotal: For Shoppers in Claude (opens in new tab)
 
-### [Zoho People](https://www.claude.com/marketplace/connectors/zohopeople)
-
-Anthropic verifiedTrending
-
-Zoho People MCP Server lets AI assistants access and manage employee and HR data using natural language.
-
-
-Add Zoho People in Claude (opens in new tab)
-
 ### [RailCore](https://www.claude.com/marketplace/connectors/railcore)
 
 Anthropic verifiedTrending
@@ -260,6 +251,15 @@ Live Indian Railways answers in Claude: train running status, station boards, tr
 
 
 Add RailCore in Claude (opens in new tab)
+
+### [Zoho People](https://www.claude.com/marketplace/connectors/zohopeople)
+
+Anthropic verifiedTrending
+
+Zoho People MCP Server lets AI assistants access and manage employee and HR data using natural language.
+
+
+Add Zoho People in Claude (opens in new tab)
 
 ### [Taskaid](https://www.claude.com/marketplace/connectors/taskaid)
 
@@ -283,6 +283,15 @@ Add Rampify in Claude (opens in new tab)
 
 1302 connectors
 
+### [Google Calendar](https://www.claude.com/marketplace/connectors/google-calendar)
+
+Anthropic verified
+
+Manage your schedule and coordinate meetings effortlessly
+
+
+Add Google Calendar in Claude (opens in new tab)
+
 ### [Gmail](https://www.claude.com/marketplace/connectors/gmail)
 
 Anthropic verified
@@ -300,15 +309,6 @@ Search, read, and upload files instantly
 
 
 Add Google Drive in Claude (opens in new tab)
-
-### [Google Calendar](https://www.claude.com/marketplace/connectors/google-calendar)
-
-Anthropic verified
-
-Manage your schedule and coordinate meetings effortlessly
-
-
-Add Google Calendar in Claude (opens in new tab)
 
 ### [Notion](https://www.claude.com/marketplace/connectors/notion)
 
@@ -373,14 +373,14 @@ Generate diagrams and better code from Figma context
 
 Add Figma in Claude (opens in new tab)
 
-### [Zoho People](https://www.claude.com/marketplace/connectors/zohopeople)
+### [Asana](https://www.claude.com/marketplace/connectors/asana)
 
-Anthropic verifiedTrending
+Anthropic verified
 
-Zoho People MCP Server lets AI assistants access and manage employee and HR data using natural language.
+Connect to Asana to coordinate tasks, projects, and goals
 
 
-Add Zoho People in Claude (opens in new tab)
+Add Asana in Claude (opens in new tab)
 
 ### [HubSpot](https://www.claude.com/marketplace/connectors/hubspot)
 
@@ -391,14 +391,14 @@ CRM context for every answer, insight, and action
 
 Add HubSpot in Claude (opens in new tab)
 
-### [Asana](https://www.claude.com/marketplace/connectors/asana)
+### [Zoho People](https://www.claude.com/marketplace/connectors/zohopeople)
 
-Anthropic verified
+Anthropic verifiedTrending
 
-Connect to Asana to coordinate tasks, projects, and goals
+Zoho People MCP Server lets AI assistants access and manage employee and HR data using natural language.
 
 
-Add Asana in Claude (opens in new tab)
+Add Zoho People in Claude (opens in new tab)
 
 ### [Linear](https://www.claude.com/marketplace/connectors/linear)
 
@@ -409,6 +409,15 @@ Manage issues, projects & team workflows in Linear
 
 Add Linear in Claude (opens in new tab)
 
+### [Taskaid](https://www.claude.com/marketplace/connectors/taskaid)
+
+Anthropic verifiedTrending
+
+Personal workspace for task management and day-planning between you and your agents, so work continues across conversations and assistants
+
+
+Add Taskaid in Claude (opens in new tab)
+
 ### [monday.com](https://www.claude.com/marketplace/connectors/monday)
 
 Anthropic verified
@@ -417,6 +426,15 @@ monday.com project management & CRM for projects, tasks, portfolios, boards, wor
 
 
 Add monday.com in Claude (opens in new tab)
+
+### [Zoom for Claude](https://www.claude.com/marketplace/connectors/zoom-for-claude)
+
+Anthropic verified
+
+Search, recap, and act on your Zoom meetings
+
+
+Add Zoom for Claude in Claude (opens in new tab)
 
 ### [Supabase](https://www.claude.com/marketplace/connectors/supabase)
 
@@ -436,23 +454,14 @@ Search, edit and get insights on your Box content
 
 Add Box in Claude (opens in new tab)
 
-### [Taskaid](https://www.claude.com/marketplace/connectors/taskaid)
+### [Rampify](https://www.claude.com/marketplace/connectors/rampify)
 
 Anthropic verifiedTrending
 
-Personal workspace for task management and day-planning between you and your agents, so work continues across conversations and assistants
+SEO and AI search visibility: site audits, keyword research, Search Console insights, and fix-ready specs for your codebase
 
 
-Add Taskaid in Claude (opens in new tab)
-
-### [Zoom for Claude](https://www.claude.com/marketplace/connectors/zoom-for-claude)
-
-Anthropic verified
-
-Search, recap, and act on your Zoom meetings
-
-
-Add Zoom for Claude in Claude (opens in new tab)
+Add Rampify in Claude (opens in new tab)
 
 ### [Shopify](https://www.claude.com/marketplace/connectors/shopify)
 
@@ -489,14 +498,5 @@ Manage your ElevenAgents voice agents in your chat
 
 
 Add ElevenLabs in Claude (opens in new tab)
-
-### [Rampify](https://www.claude.com/marketplace/connectors/rampify)
-
-Anthropic verifiedTrending
-
-SEO and AI search visibility: site audits, keyword research, Search Console insights, and fix-ready specs for your codebase
-
-
-Add Rampify in Claude (opens in new tab)
 
 [View more](https://www.claude.com/marketplace/connectors-plugins?page=2)

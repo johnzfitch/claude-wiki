@@ -2,7 +2,7 @@
 title: "Define your agent - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/agent-setup"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:30:43Z"
+fetched_at: "2026-12-14T06:30:57Z"
 tags: ["agents", "api"]
 ---
 
@@ -20,27 +20,19 @@ Create a reusable, versioned agent configuration.
 
 Agent configurations
 
-Feature of  
-[Managed Agents](managed-agents-overview.md)
-
-[Status](#feature-availability)  
-Beta
-
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Managed Agents](managed-agents-overview.md)
+- [Status](#feature-availability) Beta
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Amazon Bedrock
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 An agent is a reusable, versioned configuration that defines persona and capabilities. It bundles the model, system prompt, tools, MCP servers, and skills that shape how Claude behaves during a session.
 
@@ -164,7 +156,7 @@ To set the model’s effort level, pass `model` as an object, for example: `{"id
 
 ### Pin the inference geo
 
-Like `speed` and `effort`, `inference_geo` is set through the object form of `model`: pass `model` as an object and set `inference_geo` alongside `id`. The field accepts `"us"` or `"global"`. When it’s unset, each model request follows the workspace’s default inference geo at the time it’s served. See [Data residency](../Guides/build-with-claude-data-residency.md) for the workspace-level geo controls and pricing.
+Like `speed` and `effort`, `inference_geo` is set through the object form of `model`: pass `model` as an object and set `inference_geo` alongside `id`. The field accepts `"us"` or `"global"`. When it’s unset, each model request follows the workspace’s default inference geo at the time it’s served. See [Data residency](manage-claude-data-residency.md) for the workspace-level geo controls and pricing.
 
 The following example pins an agent to US inference. The response carries the `inference_geo` value in the agent’s `model` object:
 
@@ -215,11 +207,11 @@ You are a helpful assistant.
 
 To change or clear the pin later, update the agent’s `model` object. Supplying `model` without `inference_geo` clears the pin, as described under [Update semantics](#update-semantics).
 
-Setting `inference_geo` on a model that doesn’t support it returns a 400 error. See [Model availability](../Guides/build-with-claude-data-residency.md#model-availability) for the models that do.
+Setting `inference_geo` on a model that doesn’t support it returns a 400 error. See [Model availability](manage-claude-data-residency.md#model-availability) for the models that do.
 
 In a `multiagent` configuration, `subagents` and `workflows` each have a `predefined_agents` list. The agent and every agent in those lists must all pin the same geo, or all have no pin. See [Multiagent orchestration](managed-agents-multiagent-orchestration.md).
 
-The API checks an `inference_geo` pin against the workspace’s [`allowed_inference_geos`](../Guides/build-with-claude-data-residency.md#workspace-level-restrictions) list. The check runs when you set the pin, when you create a session from the agent, and on every turn of that session. If the list changes and no longer allows the pin, you can’t create new sessions from the agent. Running sessions also refuse further turns. This applies even to a pin that was allowed when you set it, because workspaces rely on these checks for compliance and data residency.
+The API checks an `inference_geo` pin against the workspace’s [`allowed_inference_geos`](manage-claude-data-residency.md#workspace-level-restrictions) list. The check runs when you set the pin, when you create a session from the agent, and on every turn of that session. If the list changes and no longer allows the pin, you can’t create new sessions from the agent. Running sessions also refuse further turns. This applies even to a pin that was allowed when you set it, because workspaces rely on these checks for compliance and data residency.
 
 ## Update an agent
 
@@ -315,7 +307,7 @@ print(f"New version: {unconditional_agent.version}")
 
 - **`model`, `system`, `name`, and `description`** are replaced with the new value. To clear `system` or `description`, pass `None`. Every agent needs a `model` and a `name`, so those two can’t be cleared. When you supply `model`, it replaces the stored object as a whole, so `model` fields that you omit aren’t kept. For example, supplying `model` without `inference_geo` clears the agent’s inference geo pin. The one exception to this rule is `effort`. If the model `id` is unchanged, omitting `effort` leaves the stored effort level unchanged. If you change the model `id`, an omitted `effort` resets to the new model’s default.
 
-- **Array fields** (`tools`, `mcp_servers`, `skills`) are fully replaced by the new array. To clear an array field entirely, pass `None` or an empty array.
+- **Array fields** (`tools`, `mcp_servers`, `skills`) take the new array, which fully replaces the stored one. To clear an array field entirely, pass an empty array or null. For example, to clear `tools`, pass `None`. When you update an agent or session, include each custom tool’s `permission_policy`, or the policy goes back to `always_allow`. If you send back tools that you read, check that the request still includes that field.
 
 - **`multiagent`** updates merge or replace, depending on the type:
 

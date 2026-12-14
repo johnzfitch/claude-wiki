@@ -2,7 +2,7 @@
 title: "Set up CMEK with AWS KMS - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-aws-kms"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:30:39Z"
+fetched_at: "2026-12-14T06:31:01Z"
 tags: ["api"]
 ---
 
@@ -33,7 +33,7 @@ If your Claude Console sidebar shows **Account managed by AWS**, follow [Set up 
 In Claude:
 
 - Customer-managed encryption keys (CMEK) are [turned on for your organization](manage-claude-cmek.md#availability).
-- You have your Anthropic organization ID, the UUID without the `org_` prefix. Copy it from [Organization](spending-rate-limits.md) in the Claude Console, or from **Organization settings \> Organization and access** on claude.ai. Whoever creates the key needs it.
+- You have your Anthropic organization ID, the UUID without the `org_` prefix. Copy it from [Organization](spending-rate-limits.md) in the Claude Console or from the **Organization and access** page under **Organization settings** in claude.ai. Whoever creates the key needs it.
 - You’re an Organization Admin on Claude Platform, or an Owner or Primary Owner on Claude Enterprise.
 - On Claude Platform, you have a workspace that [retains data](manage-claude-cmek-data-retention.md#data-retention), ideally a new one, because [existing data stays under Anthropic’s key](manage-claude-cmek-how-it-works.md#when-your-key-takes-effect).
 - On Claude Enterprise, you know [which features turn off or change](manage-claude-cmek-coverage-claude-enterprise.md#turned-off-or-changed).
@@ -198,7 +198,7 @@ Claude Platform
 
     ### Open the encryption key settings
 
-    In the Claude Console, open [Encryption keys](spending-rate-limits-6781ad72.md#encryption-keys) on the Data retention page. If the section isn’t there, select **Organization** from the dropdown menu at the top.
+    In the Claude Console, open [Encryption keys](platform-claude-com-playground.md#encryption-keys) on the Data retention page. If the section isn’t there, select **Organization** from the dropdown menu at the top.
 
 2.  2
 
@@ -247,7 +247,7 @@ Adding the key [turns off or changes some features](manage-claude-cmek-coverage-
 
     ### Open the encryption key settings
 
-    Go to [claude.ai \> Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls) and find **Encryption keys**.
+    Open the [Data and privacy](https://claude.ai/admin-settings/data-privacy-controls) page under **Organization settings** in claude.ai and find **Encryption keys**.
 
 2.  2
 

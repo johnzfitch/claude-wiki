@@ -2,7 +2,7 @@
 title: "Deny Spend Limit Increase Request - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/spend_limits/increase_requests/deny"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:30:23Z"
+fetched_at: "2026-12-14T06:30:42Z"
 tags: ["api"]
 ---
 
@@ -63,7 +63,7 @@ suppress_notification: optional boolean
 
 
 
-SpendLimitIncreaseRequest object{ type: "spend_limit_increase_request", id, actor, 6 more }
+SpendLimitIncreaseRequest object{ type: "spend_limit_increase_request", id, actor, 7 more }
 
 
 
@@ -115,6 +115,9 @@ Response 200
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -132,6 +135,14 @@ Response 200
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -150,7 +161,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -172,6 +183,9 @@ Response 200
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -189,6 +203,14 @@ Response 200
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",

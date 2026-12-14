@@ -2,7 +2,7 @@
 title: "Scribd Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/scribd"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:23:02Z"
+fetched_at: "2026-12-14T06:32:26Z"
 tags: ["api", "case-studies", "rag"]
 ---
 
@@ -77,21 +77,6 @@ As Scribd, Inc. continues to refine and expand its use of AI-generated metadata,
 “As a company, we want to stay on the bleeding edge of AI technology,” Neola emphasizes. “Having a partner that’s at the bleeding edge helps us serve customers today and continually bring new AI capabilities to them as they’re developed.”
 
 With Claude’s ability to process and enhance millions of documents efficiently, Scribd, Inc. is well-positioned to continue improving content discovery and user engagement across its global platforms, making it easier than ever for users to find the information they need.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

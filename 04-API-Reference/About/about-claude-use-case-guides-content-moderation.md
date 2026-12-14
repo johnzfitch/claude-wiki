@@ -2,7 +2,7 @@
 title: "Content moderation - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation"
 category: "04-API-Reference/About"
-fetched_at: "2026-12-06T06:31:05Z"
+fetched_at: "2026-12-14T06:30:22Z"
 tags: ["api"]
 ---
 

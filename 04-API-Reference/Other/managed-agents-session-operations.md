@@ -2,7 +2,7 @@
 title: "Session operations - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/session-operations"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:53Z"
+fetched_at: "2026-12-14T06:31:47Z"
 tags: ["agents", "api"]
 ---
 
@@ -22,21 +22,17 @@ Retrieve, list, update, archive, and delete Claude Managed Agents sessions.
 
 Beta
 
-[Models](managed-agents-overview.md#feature-availability)  
-- All models
-
-[Cloud platforms](managed-agents-overview.md#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](managed-agents-overview.md#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](managed-agents-overview.md#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- [Models](managed-agents-overview.md#feature-availability) 
+  - All models
+- [Cloud platforms](managed-agents-overview.md#feature-availability) 
+  - Claude API
+  - Amazon Bedrock
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](managed-agents-overview.md#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](managed-agents-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Once a session exists, use these operations to read, update, archive, or delete it. See [Start a session](managed-agents-sessions.md) for creating a session and sending it work.
 
@@ -55,9 +51,11 @@ Sessions progress through these statuses. See [Start a session](managed-agents-s
 
 You can update a session’s `agent.tools` and `agent.mcp_servers`, including permission policies and per-tool web settings such as [domain filters](managed-agents-tools-web-restrictions.md#change-the-lists-mid-session), mid-session without creating a new agent version. Updates are session-local and do not apply to the underlying agent. Updated `allowed_domains` and `blocked_domains` apply to the rest of the session.
 
-Only the agent’s `tools` and `mcp_servers` can change after a session is created. To run a session with `model`, `system`, or `skills` values other than the agent’s, use [agent configuration overrides](managed-agents-sessions.md#override-agent-configuration-for-a-session) when you create the session. The agent’s model configuration, including its [`inference_geo`](../Guides/build-with-claude-data-residency.md) pin, also can’t change mid-session: set the pin when you save the agent, or set or clear it for a single session with a `model` override when you create it. The agent’s configured `system` field is fixed for the session’s lifetime. On models that support it, you can still append system-level guidance mid-session by sending a [`system.message` event](managed-agents-events-and-streaming.md#send-system-messages).
+Only the agent’s `tools` and `mcp_servers` can change after a session is created. To run a session with `model`, `system`, or `skills` values other than the agent’s, use [agent configuration overrides](managed-agents-sessions.md#override-agent-configuration-for-a-session) when you create the session. The agent’s model configuration, including its [`inference_geo`](manage-claude-data-residency.md) pin, also can’t change mid-session: set the pin when you save the agent, or set or clear it for a single session with a `model` override when you create it. The agent’s configured `system` field is fixed for the session’s lifetime. On models that support it, you can still append system-level guidance mid-session by sending a [`system.message` event](managed-agents-events-and-streaming.md#send-system-messages).
 
 The semantics of a `tools` or `mcp_servers` update are full replacement: the provided array is the new value. To preserve existing entries, `GET` the session, modify the array, and `POST` it back.
+
+A session with async tools can stay `running` while the agent only waits. If you interrupt it to update the agent, you end the work that the agent waits for. See [how an interrupt works with async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-manage#interrupt-the-agent).
 
 The session must be `idle` to update the agent. To update the agent while the session is running, send a [`user.interrupt` event](managed-agents-events-and-streaming.md#interrupt-the-agent) by itself and wait for the session to become `idle`. If a [workflow run](managed-agents-workflow-runs.md#while-a-run-is-open) is open, whether it’s running or paused, the update returns a 400 error, even when the session is `idle`. An interrupt doesn’t end a run, so the update still fails after you interrupt the session. Send a `user.message` that [asks the agent to stop its runs](managed-agents-workflow-runs.md#interrupt-a-session-with-runs-open), or wait until every run has ended.
 

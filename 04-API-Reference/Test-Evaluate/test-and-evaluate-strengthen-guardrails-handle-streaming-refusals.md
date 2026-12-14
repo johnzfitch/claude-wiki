@@ -2,7 +2,7 @@
 title: "Handle streaming refusals - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals"
 category: "04-API-Reference/Test-Evaluate"
-fetched_at: "2026-12-06T06:30:53Z"
+fetched_at: "2026-12-14T06:31:08Z"
 tags: ["api"]
 ---
 
@@ -20,15 +20,13 @@ Detect and handle refusal stop reasons in streaming responses, and retry refused
 
 Streaming refusals
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents[\* Beta](#availability-beta-on-claude-api)
-
-[Cloud platforms](#feature-availability)  
-- All platforms
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents[\* Beta](#availability-beta-on-claude-api)
+- [Cloud platforms](#feature-availability) 
+  - All platforms
 
 Usage differs by product
 

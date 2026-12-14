@@ -23004,7 +23004,7 @@ For developers interested in building AI solutions that demand frontier intellig
 
 Claude Fable 5.1 is priced at \$10 per million input tokens and \$50 per million output tokens. Cache reads now cost \$0.25 per million tokens, 75% less than Fable 5, which reduces the cost of typical workloads by an estimated 25% and highly agentic workloads by up to approximately 45%. To learn more, check out our pricing page. To get started, use claude-fable-5-1 via the Claude API.
 
-For workloads that need to run in the US, US-only inference is available at 1.1x pricing for input and output tokens. [Learn more](../04-API-Reference/Guides/build-with-claude-data-residency.md).
+For workloads that need to run in the US, US-only inference is available at 1.1x pricing for input and output tokens. [Learn more](../04-API-Reference/Other/manage-claude-data-residency.md).
 
 ### Use cases
 
@@ -23317,7 +23317,7 @@ Your feedback directly shapes how we improve Claude's browser capabilities and s
 
 - **Report suspected prompt injection** if Claude behaves unexpectedly.
 
-  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#077274627574666162737e476669736f7568776e642964686a)** to report any safety issues or unexpected behaviors.
+  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#1e6b6d7b6c6d7f787b6a675e7f706a766c716e777d307d7173)** to report any safety issues or unexpected behaviors.
 
 - **[Contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)** for technical issues or account problems.
 
@@ -31288,7 +31288,7 @@ Users should not rely on Claude as a singular source of truth and should careful
 
 When working with web search results, users should review Claude's cited sources. Original websites may contain important context or details not included in Claude's synthesis. Additionally, the quality of Claude's responses depends on the underlying sources it references, so checking original content helps you identify any information that might be misinterpreted without the full context.
 
-You can use the thumbs down button to let us know if a particular response was unhelpful, or write to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#57313232333536343c173639233f2538273e347934383a) with your thoughts or suggestions.
+You can use the thumbs down button to let us know if a particular response was unhelpful, or write to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#22444747464043414962434c564a504d524b410c414d4f) with your thoughts or suggestions.
 
 To learn more about how Anthropic’s technology works and our research on developing safer, steerable, and more reliable models, we recommend visiting: [https://www.anthropic.com/research](../19-Reference/anthropic-com-research.md)
 
@@ -50735,19 +50735,19 @@ August 24, 2026
 
 To help you identify legitimate marketing communications from Anthropic, all our marketing emails are sent from addresses ending in anthropic.com or claude.com. Below are the official email addresses we use for marketing communications:
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#9eeafbfff3defbf3fff7f2b0fff0eaf6ecf1eef7fdb0fdf1f3)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#2e5a4b4f436e4b434f4742004f405a465c415e474d004d4143)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#19786970597c747870753778776d716b7669707a377a7674)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#a2c3d2cbe2c7cfc3cbce8cc3ccd6cad0cdd2cbc18cc1cdcf)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#bed0d1cad7dddbfedbd3dfd7d290dfd0cad6ccd1ced7dd90ddd1d3)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#355b5a415c5650755058545c591b545b415d475a455c561b565a58)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#0c6d6278647e637c656f2178696d614c616d6560226d6278647e637c656f226f6361)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#e3828d978b918c938a80ce9786828ea38e828a8fcd828d978b918c938a80cd808c8e)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#80f3e1ece5f3c0ede1e9ecaee1eef4e8f2eff0e9e3aee3efed)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f98a98959c8ab994989095d798978d918b9689909ad79a9694)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#ddb3b2f0afb8adb1a49db8b0bcb4b1f3beb1bca8b9b8f3beb2b0)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#630d0c4e1106130f1a23060e020a0f4d000f021607064d000c0e)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#acc2c381dec9dcc0d5ecdec9dfc9cddecfc482cdc2d8c4dec3dcc5cf82cfc3c1)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#fe9091d38c9b8e9287be8c9b8d9b9f8c9d96d09f908a968c918e979dd09d9193)
 
 Please note that these addresses are outbound only with unmonitored inboxes.
 
@@ -51346,7 +51346,7 @@ Path: 15-Claude-AI-Features/product-claude-code.md
 
 Hand Claude a bug fix, test, or multi-day migration. You set its permissions. Steer and review from your desktop, terminal, IDE, Slack, or the web.
 
-[Download for macOS](https://claude.ai/claude-code/desktop-download?platform=mac&utm_source=claude_code&utm_medium=product_page&utm_content=hero)[Read documentation](../02-Claude-Code-CLI/code-home.md)
+[Download for macOS](https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect?utm_source=claude_code&utm_medium=product_page_direct&utm_term=hero)[Read documentation](../02-Claude-Code-CLI/code-home.md)
 
 (opens in new tab)
 
@@ -51784,7 +51784,7 @@ Quick access from browser, mobile app, or Claude on desktop. Great for parallel 
 
   Fergal Reid, VP of AI
 
-  [Read story](../18-Industry-UseCases/intercom.md)
+  [Read story](../18-Industry-UseCases/customers-intercom.md)
 
 - 
 
@@ -55710,7 +55710,7 @@ Company
 
 ## Claude | The AI assistant for work
 
-Source: https://www.anthropic.com/product
+Source: https://www.claude.com/product/overview
 Path: 15-Claude-AI-Features/product-overview.md
 
 # Give Claude more
@@ -59171,7 +59171,7 @@ Click "Request a review" on the affected organization to ask our Safeguards team
 
 As part of our safety process, we warn users if we believe their prompts are violating our **[Usage Policy](https://www.anthropic.com/legal/aup)**. For API customers, these warnings are linked to ongoing thresholds of violative behavior across their entire API account.
 
-If you believe we’ve made a mistake in issuing you a warning, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#275254425554464142535e674649534f5548574e440944484a)** with the details of your situation and your account information.
+If you believe we’ve made a mistake in issuing you a warning, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#add8dec8dfdecccbc8d9d4edccc3d9c5dfc2ddc4ce83cec2c0)** with the details of your situation and your account information.
 
 ---
 
@@ -59925,6 +59925,8 @@ Path: 15-Claude-AI-Features/set-up-claude-for-teachers-for-your-school-or-distri
 
 # Set up Claude for Teachers for your school or district
 
+November 13, 2026
+
 
 **[Claude for Teachers](../18-Industry-UseCases/teachers.md)** is free for verified US K-12 educators through July 30, 2028, whether you sign up as an individual teacher or your school or district sets up an organization for everyone.
 
@@ -60499,7 +60501,7 @@ Legacy artifacts aren't listed there. Only the creator can unshare a legacy arti
 
 ## Open an artifact you were invited to
 
-1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#9bf5f4b6e9feebf7e2b6f8f7faeefffedbf6faf2f7b5faf5eff3e9f4ebf2f8b5f8f4f6)). It shows the email address of the person who invited you and what access you'll have.
+1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#640a0b49160114081d490708051100012409050d084a050a100c160b140d074a070b09)). It shows the email address of the person who invited you and what access you'll have.
 
 2.  Click "View invitation" and sign in to Claude in a web browser. If you're not sure which plan the artifact's owner has, ask the person who invited you.
 
@@ -61292,7 +61294,7 @@ Scammers regularly attempt to carry out fraudulent investment schemes falsely cl
 
 Before investing in any opportunity claiming to offer Anthropic stock, we strongly encourage individuals to verify the legitimacy of the offering through official regulatory databases and to seek independent legal and financial advice.
 
-If you have concerns about someone claiming to sell Anthropic stock or marketing access to Anthropic equity, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#4e2f203a263c213e272d632b3f3b273a37632f222b3c3a3d0e2f203a263c213e272d602d2123)**. This inbox is only monitored for emails related to stock inquiries.
+If you have concerns about someone claiming to sell Anthropic stock or marketing access to Anthropic equity, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#94f5fae0fce6fbe4fdf7b9f1e5e1fde0edb9f5f8f1e6e0e7d4f5fae0fce6fbe4fdf7baf7fbf9)**. This inbox is only monitored for emails related to stock inquiries.
 
 If you believe you have been targeted by a stock scam:
 
@@ -61752,7 +61754,7 @@ If your organization manages your computer, note that connecting local folders m
 
 **10. Report suspicious behavior immediately**
 
-If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information unprompted, stop the task and report it to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#057076607776646360717c45646b716d776a756c662b666a68) or use the in-app feedback button. Your reports help us improve our defenses.
+If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information unprompted, stop the task and report it to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#b2c7c1d7c0c1d3d4d7c6cbf2d3dcc6dac0ddc2dbd19cd1dddf) or use the in-app feedback button. Your reports help us improve our defenses.
 
 ------------------------------------------------------------------------
 
@@ -65478,7 +65480,7 @@ For your safety, Claude cannot access sensitive, high-risk sites such as:
 
 Claude asks for permission before accessing financial sites.
 
-It’s unlikely that we’ve captured all sites in these categories, so please report any omissions to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#cebbbdabbcbdafa8abbab78eafa0baa6bca1bea7ade0ada1a3).
+It’s unlikely that we’ve captured all sites in these categories, so please report any omissions to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#502523352223313635242910313e2438223f2039337e333f3d).
 
 ------------------------------------------------------------------------
 
@@ -67797,7 +67799,7 @@ This content appears at the bottom of the chat. You can still type a response if
 
 ## What are artifacts and how do I use them? | Claude Help Center
 
-Source: https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them
+Source: https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them
 Path: 15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md
 
 # What are artifacts and how do I use them?
@@ -68547,7 +68549,7 @@ Please complete the following application form with details about your team and 
 
 3.  **Please note that given the substantial number of applications we receive (sometimes thousands in a single week), we regret that we cannot provide individual responses to unapproved submissions.** In addition, we reserve the right to reject submissions for any reason and will not be able to provide explanations for each individual applicant. However, we appreciate the time and effort put into each submission and will carefully review all entries. Thank you for your understanding.
 
-If you are having an issue that requires a response urgently (e.g., you’ve suddenly run out of your credits before a major conference), please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#3f4d5a4c5a5e4d5c575a4d5e5c5c5a4c4c7f5e514b574d504f565c115c5052). However, please note that we will not be able to respond if your question is already addressed by the following FAQ.
+If you are having an issue that requires a response urgently (e.g., you’ve suddenly run out of your credits before a major conference), please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#35475046505447565d504754565650464675545b415d475a455c561b565a58). However, please note that we will not be able to respond if your question is already addressed by the following FAQ.
 
 ------------------------------------------------------------------------
 

@@ -2,7 +2,7 @@
 title: "IAM actions for Claude Platform on AWS - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/claude-platform-on-aws-iam-actions"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:30:16Z"
+fetched_at: "2026-12-14T06:30:34Z"
 tags: ["api"]
 ---
 

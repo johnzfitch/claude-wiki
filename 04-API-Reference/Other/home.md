@@ -2,7 +2,7 @@
 title: "Start building with Claude - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/home"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:31:30Z"
+fetched_at: "2026-12-14T06:31:35Z"
 tags: ["api", "sdk"]
 ---
 
@@ -12,7 +12,7 @@ Claude Platform gives you programmatic access to the same Claude models used in 
 
 Search⌘KCtrlK
 
-[Quickstart](../../01-Getting-Started/get-started.md)[API reference](../Endpoints/overview.md)
+[Quickstart](../../01-Getting-Started/get-started.md)[Get API key](platform-claude-com-playground.md)
 
 /claude-api build an agent that triages our support queue nightly. Start a new project for it.
 
@@ -40,15 +40,10 @@ Most capable
 
 `claude-fable-5-2`
 
-
-
 For demanding reasoning and long-horizon agentic work
 
-Input / MTok  
-\$8
-
-Output / MTok  
-\$40
+- Input / MTok \$8
+- Output / MTok \$40
 
 ### [Opus 5.5](../../20-Models/models-opus-5-5-overview.md)
 
@@ -56,15 +51,10 @@ Complex projects
 
 `claude-opus-5-5`
 
-
-
 For long-running agentic coding and knowledge work
 
-Input / MTok  
-\$4
-
-Output / MTok  
-\$20
+- Input / MTok \$4
+- Output / MTok \$20
 
 ### [Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md)
 
@@ -72,15 +62,10 @@ Everyday tasks
 
 `claude-sonnet-5-5`
 
-
-
 The best combination of speed and intelligence
 
-Input / MTok  
-\$2
-
-Output / MTok  
-\$10
+- Input / MTok \$2
+- Output / MTok \$10
 
 ### [Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md)
 
@@ -88,17 +73,12 @@ Fastest
 
 `claude-haiku-5-5`
 
-
-
 For high-volume, latency-sensitive tasks
 
-Input / MTok  
-From \$0.10
+- Input / MTok From \$0.10
+- Output / MTok From \$0.50
 
-Output / MTok  
-From \$0.50
-
-[Compare models](../../20-Models/about-claude-models-overview.md)
+[Compare models](../../20-Models/about-claude-models-overview.md)
 
 ## Choose how you build
 
@@ -106,39 +86,21 @@ Run your own agent loop on the [Messages API](../Guides/build-with-claude-workin
 
 ### Messages API
 
-What it is  
-Direct access to Claude models
-
-Best for  
-Single-turn responses and low-level control
-
-Agent loop  
-You write the tool loop
-
-State  
-You manage the conversation history
-
-Sandbox  
-Bring your own
+- What it is Direct access to Claude models
+- Best for Single-turn responses and low-level control
+- Agent loop You write the tool loop
+- State You manage the conversation history
+- Sandbox Bring your own
 
 [Messages API quickstart](../../01-Getting-Started/get-started.md)
 
 ### Claude Managed Agents
 
-What it is  
-A prebuilt agent harness that runs on managed infrastructure
-
-Best for  
-Complex, long-running agents
-
-Agent loop  
-Anthropic runs the tool loop and multiagent orchestration
-
-State  
-Sessions keep history and files for you
-
-Sandbox  
-Linux container [hosted by Anthropic](managed-agents-environments.md), or a [self-hosted sandbox](managed-agents-self-hosted-sandboxes.md)
+- What it is A prebuilt agent harness that runs on managed infrastructure
+- Best for Complex, long-running agents
+- Agent loop Anthropic runs the tool loop and multiagent orchestration
+- State Sessions keep history and files for you
+- Sandbox Linux container [hosted by Anthropic](managed-agents-environments.md), or a [self-hosted sandbox](managed-agents-self-hosted-sandboxes.md)
 
 [Managed Agents quickstart](managed-agents-quickstart.md)
 
@@ -146,9 +108,9 @@ Linux container [hosted by Anthropic](managed-agents-environments.md), or a [sel
 
 Anthropic offers [client SDKs](cli-sdks-libraries-overview.md) in many popular languages, with built-in streaming, retries, and error handling.
 
-LanguagePython
+[Python SDK docs](cli-sdks-libraries-sdks-python.md)[PyPI(opens in new tab)](https://pypi.org/project/anthropic/)
 
-[Python SDK docs](cli-sdks-libraries-sdks-python.md)[PyPI](https://pypi.org/project/anthropic/)
+LanguagePython
 
 \$
 
@@ -242,23 +204,27 @@ Submit
 
 ## Use Claude on your cloud
 
-Use Claude through the cloud account and billing you already have.
+Keep the account and billing you already have.
 
-### [Amazon Bedrock](../Guides/build-with-claude-claude-in-amazon-bedrock.md)
+- 
+  ### [Amazon Bedrock](../Guides/build-with-claude-claude-in-amazon-bedrock.md)
 
-Operated by AWS, inside the AWS security boundary.
+  Operated by AWS, inside the AWS security boundary.
 
-### [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md)
+- 
+  ### [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md)
 
-Operated by Anthropic and billed through AWS Marketplace.
+  Operated by Anthropic and billed through AWS Marketplace.
 
-### [Claude Models on Google Cloud](../Guides/build-with-claude-claude-models-on-google-cloud-overview.md)
+- 
+  ### [Claude Models on Google Cloud](../Guides/build-with-claude-claude-models-on-google-cloud-overview.md)
 
-Operated by Anthropic or Google and billed through Google Cloud.
+  Operated by Anthropic or Google and billed through Google Cloud.
 
-### [Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md)
+- 
+  ### [Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md)
 
-Azure-native endpoints, billed through the Azure Marketplace.
+  Azure-native endpoints, billed through the Azure Marketplace.
 
 ## Get started
 
@@ -304,49 +270,68 @@ Azure-native endpoints, billed through the Azure Marketplace.
 
 ## What’s new
 
-- Dec 4
-  [File checks for Inference hooks](../../20-Models/release-notes-overview.md#inference-hooks-file-checks)
-  File checks for Inference hooks are in beta for Claude Enterprise organizations.
+- Dec 11
+  [Delete projects in the new projects experience through the Compliance API](../../20-Models/release-notes-overview.md#compliance-api-delete-new-projects)
+  The Compliance API can delete projects in the new projects experience and their files.
 
-- Dec 3
-  [Terraform provider](../../20-Models/release-notes-overview.md#terraform-provider)
-  We’ve launched the Terraform provider in beta, so you can manage Claude Platform resources as code.
+- Dec 10
+  [Admin API project tags](../../20-Models/release-notes-overview.md#admin-api-project-tags)
+  You can now use the Admin API to manage the project tags that classify your Claude Enterprise organization’s usage and cost.
 
-- Dec 1
-  [Claude Managed Agents for Amazon Bedrock](../../20-Models/release-notes-overview.md#claude-managed-agents-for-amazon-bedrock)
-  We’ve launched Claude Managed Agents in beta on Amazon Bedrock.
+- Dec 10
+  [OpenTelemetry spans for Message Batch requests](../../20-Models/release-notes-overview.md#opentelemetry-message-batch-spans)
+  The API emits anthropic.messages.create spans for the requests in a Message Batch when it processes them.
 
-- Nov 30
-  [The new projects experience in the Claude Enterprise Analytics API](../../20-Models/release-notes-overview.md#analytics-api-new-projects-experience)
-  The Claude Enterprise Analytics API now reports daily usage of the new projects experience, in beta for Claude Enterprise organizations, at GET /v1/organizations/analytics/projects.
+- Dec 9
+  [Permission policies on custom tools](../../20-Models/release-notes-overview.md#custom-tool-permission-policies)
+  We’ve added permission policies to custom tools in Claude Managed Agents.
 
-- Nov 30
-  [Claude Sonnet 4.5 retirement](../../20-Models/release-notes-overview.md#claude-sonnet-4-5-retirement)
-  We’ve retired the Claude Sonnet 4.5 model (claude-sonnet-4-5-20250929 and claude-sonnet-4-5) on the Claude API.
+- Dec 9
+  [Admin API IP allowlist](../../20-Models/release-notes-overview.md#admin-api-ip-allowlist)
+  You can now read and replace the IP allowlist of your Claude Console or Claude Enterprise (claude.ai) organization with the Admin API.
 
-- [Release notes](../../20-Models/release-notes-overview.md)
+- [Release notes](../../20-Models/release-notes-overview.md)
 
 ## Additional resources
 
-- [Claude Cookbook(opens in new tab)](https://platform.claude.com/cookbook)Code samples and patterns
-- [Starter apps(opens in new tab)](https://github.com/anthropics/claude-quickstarts)Deployable projects to build on
-- [Courses(opens in new tab)](https://academy.claude.com/courses)Interactive courses to master Claude
-- [Claude Code(opens in new tab)](../../02-Claude-Code-CLI/code-home.md)An agentic coding assistant
+- 
+  ### [Claude Cookbook(opens in new tab)](https://platform.claude.com/cookbook)
+
+  Code samples and patterns
+
+- 
+  ### [Starter apps(opens in new tab)](https://github.com/anthropics/claude-quickstarts)
+
+  Deployable projects to build on
+
+- 
+  ### [Courses(opens in new tab)](https://academy.claude.com/courses)
+
+  Interactive courses to master Claude
+
+- 
+  ### [Claude Code(opens in new tab)](../../02-Claude-Code-CLI/code-home.md)
+
+  An agentic coding assistant
 
 ## Next steps
 
-### [Quickstart](../../01-Getting-Started/get-started.md)
+- 
+  ### [Quickstart](../../01-Getting-Started/get-started.md)
 
-Make your first API call to Claude.
+  Make your first API call to Claude.
 
-### [Features overview](../Guides/build-with-claude-overview.md)
+- 
+  ### [Features overview](../Guides/build-with-claude-overview.md)
 
-Explore Claude’s advanced features and capabilities.
+  Explore Claude’s advanced features and capabilities.
 
-### [API reference](../Endpoints/overview.md)
+- 
+  ### [API reference](../Endpoints/overview.md)
 
-Look up endpoints, headers, and rate limits.
+  Look up endpoints, headers, and rate limits.
 
-### [Pricing](../../17-Billing-Plans/about-claude-pricing.md)
+- 
+  ### [Pricing](../../17-Billing-Plans/about-claude-pricing.md)
 
-See prices for models and features.
+  See prices for models and features.

@@ -2,7 +2,7 @@
 title: "Fast mode - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/fast-mode"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:30:27Z"
+fetched_at: "2026-12-14T06:30:47Z"
 tags: ["api"]
 ---
 
@@ -20,23 +20,19 @@ Get up to 2.5x higher output tokens per second from supported Claude models.
 
 Fast mode
 
-[Models](#feature-availability)  
-- Claude Fable 5.2Includes Mythos
-- Claude Opus 5.5
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Models on Google CloudAnthropic managed
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- [Models](#feature-availability) 
+  - Claude Fable 5.2Includes Mythos
+  - Claude Opus 5.5
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Models on Google CloudAnthropic managed
+  - Claude Models on Google CloudGoogle managed
+  - Microsoft Foundry
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 Usage differs by product
 
@@ -128,7 +124,7 @@ The response includes headers that indicate your fast mode rate limit status:
 | `anthropic-fast-output-tokens-remaining` | Remaining fast mode output tokens |
 | `anthropic-fast-output-tokens-reset` | Time when the fast mode output token limit resets |
 
-To see your fast mode rate limits, go to the [Rate limits](../Other/spending-rate-limits-6781ad72.md) page in the Claude Console.
+To see your fast mode rate limits, go to the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console.
 
 Fast mode also has its own [ramp limits](../Endpoints/rate-limits.md#ramp-limits). After a sharp increase in fast mode usage, requests can return a `429` error even while you’re under your fast mode rate limit.
 
@@ -287,7 +283,7 @@ Fast mode is priced at a multiplier on standard rates across the full context wi
 Fast mode pricing stacks with other pricing modifiers:
 
 - [Prompt caching multipliers](../../17-Billing-Plans/about-claude-pricing.md#prompt-caching) apply on top of fast mode pricing.
-- [Data residency](build-with-claude-data-residency.md) multipliers apply on top of fast mode pricing.
+- [Data residency](../Other/manage-claude-data-residency.md) multipliers apply on top of fast mode pricing.
 
 For complete pricing details, see the [Pricing](../../17-Billing-Plans/about-claude-pricing.md#fast-mode-pricing) page.
 

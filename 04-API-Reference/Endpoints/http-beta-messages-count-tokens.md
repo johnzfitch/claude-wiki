@@ -2,9 +2,11 @@
 title: "Count tokens in a Message - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/messages/count_tokens"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:12Z"
+fetched_at: "2026-12-14T06:30:17Z"
 tags: ["api"]
 ---
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -19,6 +21,8 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 API version 2026-10-21
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -240,7 +244,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -249,6 +265,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -302,7 +322,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -318,7 +338,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -575,23 +595,13 @@ Best combination of speed and intelligence
 
 
 
-"claude-mythos-preview"⁠Deprecated
-
-
-
-New class of intelligence, strongest in coding and cybersecurity
-
-Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-
-
 "claude-opus-4-5"⁠Deprecated
 
 
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 
 
@@ -601,7 +611,7 @@ Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. V
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 string
 
@@ -1139,7 +1149,7 @@ One of the following:
 
 
 
-tools: optional array of [BetaTool](platform-claude-com-http-beta-messages.md#beta_tool) or [BetaToolBash20241022](platform-claude-com-http-beta-messages.md#beta_tool_bash_20241022) or [BetaToolBash20250124](platform-claude-com-http-beta-messages.md#beta_tool_bash_20250124) or 25 more
+tools: optional array of [BetaTool](platform-claude-com-http-beta-messages.md#beta_tool) or [BetaToolBash20241022](platform-claude-com-http-beta-messages.md#beta_tool_bash_20241022) or [BetaToolBash20250124](platform-claude-com-http-beta-messages.md#beta_tool_bash_20250124) or 26 more
 
 
 
@@ -1403,7 +1413,7 @@ BetaAdvisorTool20260301 object{ type: "advisor_20260301", model, name, 7 more }
 
 
 
-BetaToolSearchToolBm25_20251119 object{ type, name, allowed_callers, 3 more }
+BetaToolSearchToolBM25_20251119 object{ type, name, allowed_callers, 3 more }
 
 
 
@@ -1429,13 +1439,25 @@ Allows configuring enabled status and defer_loading for all tools from an MCP se
 
 
 
+BetaWaitTool20261101 object{ type: "wait_20261101", name, cache_control, max_wait_seconds }
+
+
+
+The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call.
+
+The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to.
+
+
+
 output_format: optional [BetaJSONOutputFormat](platform-claude-com-http-beta-messages.md#beta_json_output_format) { type: "json_schema", schema } or null⁠Deprecated
 
 
 
-Deprecated: Use `output_config.format` instead. See [structured outputs](../Guides/build-with-claude-structured-outputs.md)
+A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](../Guides/build-with-claude-structured-outputs.md)
 
-A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+Use `output_config.format` instead. This parameter will be removed in a future release.
 
 type: "json_schema"
 
@@ -1551,6 +1573,30 @@ The `compaction` block's `tool_changes` differs from what was returned with the 
 
 
 
+HTTP status 400error_code: "document_text_limit_exceeded"
+
+
+
+The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+
+
+
+HTTP status 400error_code: "mcp_server_name_invalid"
+
+
+
+The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
+
+
+HTTP status 400error_code: "media_processing_failed"
+
+
+
+The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
+
+
 HTTP status 400error_code: "organization_on_hold"
 
 
@@ -1580,6 +1626,14 @@ HTTP status 400error_code: "request_body_encoding_unsupported"
 
 
 The request's `Content-Encoding` is not supported.
+
+
+
+HTTP status 400error_code: "request_json_values_limit_exceeded"
+
+
+
+The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 
 
@@ -1643,3 +1697,20 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
           "system": [
             {
               "text": "Today'\''s date is 2024-06-01.",
+              "type": "text"
+            }
+          ],
+          "thinking": {
+            "type": "adaptive"
+          },
+          "tools": [
+            {
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "location": {
+                    "description": "The city and state, e.g. San Francisco, CA",
+                    "type": "string"
+                  },
+                  "unit": {
+                    "description": "Unit for the output - one of (celsius, fahrenheit)",

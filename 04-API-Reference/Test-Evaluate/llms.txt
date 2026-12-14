@@ -1289,15 +1289,13 @@ Detect and handle refusal stop reasons in streaming responses, and retry refused
 
 Streaming refusals
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents[\* Beta](#availability-beta-on-claude-api)
-
-[Cloud platforms](#feature-availability)  
-- All platforms
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents[\* Beta](#availability-beta-on-claude-api)
+- [Cloud platforms](#feature-availability) 
+  - All platforms
 
 Usage differs by product
 

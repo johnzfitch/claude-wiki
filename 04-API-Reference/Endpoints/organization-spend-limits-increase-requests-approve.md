@@ -2,7 +2,7 @@
 title: "Approve Spend Limit Increase Request - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/spend_limits/increase_requests/approve"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:53Z"
+fetched_at: "2026-12-14T06:30:41Z"
 tags: ["api"]
 ---
 
@@ -139,6 +139,70 @@ One of the following:
 
 
 
+resolution: [SpendLimitIncreaseRequestResolution](https://platform.claude.com/docs/en/api/http/organization/spend_limits/increase_requests#spend_limit_increase_request_resolution) or null
+
+
+
+How the request was resolved, or `null` while it is pending.
+
+One of the following:
+
+
+
+SpendLimitIncreaseRequestDecisionResolution object{ type: "decision" }
+
+
+
+The request was resolved in some way other than automatic approval: an approve or deny call to this API, an admin's action in claude.ai, or an action by Anthropic.
+
+
+
+type: "decision"
+
+
+
+Always `decision` for this variant.
+
+defaultdecision
+
+
+
+SpendLimitIncreaseRequestAutoApprovalResolution object{ type: "auto_approval", amount, currency, increase_amount }
+
+
+
+The request was approved automatically under the organization's auto-approval setting. The member's per-user limit for the request's `period` was raised by a fixed amount for the rest of that period. While the raise is in place, that limit's `auto_raise` field says when it expires.
+
+
+
+type: "auto_approval"
+
+
+
+Always `auto_approval` for this variant.
+
+defaultauto_approval
+
+amount: string
+
+
+
+The per-user limit the approval set, as a non-negative integer decimal string in the minor unit of `currency`.
+
+currency: string
+
+
+
+ISO 4217 code of the currency of `amount` and `increase_amount`.
+
+increase_amount: string
+
+
+
+What the approval added to the limit that stopped the member, as a non-negative integer decimal string in the minor unit of `currency`.
+
+
+
 resolved_at: string or null
 
 
@@ -157,7 +221,7 @@ One of the following:
 
 
 
-spend_limit: [SpendLimit](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_limit) { type: "spend_limit", id, amount, 6 more } or null
+spend_limit: [SpendLimit](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_limit) { type: "spend_limit", id, amount, 7 more } or null
 
 
 
@@ -165,7 +229,7 @@ A configured spend limit: a cap on metered spend for one scope and period.
 
 
 
-spend_summary: [SpendSummary](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_summary) { actor, amount, currency, 5 more } or null
+spend_summary: [SpendSummary](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_summary) { actor, amount, auto_raise, 6 more } or null
 
 
 
@@ -242,6 +306,9 @@ Response 200
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -253,6 +320,14 @@ Response 200
   "spend_limit": {
     "id": "id",
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "created_at": "2019-12-27T18:11:19.117Z",
     "currency": "USD",
     "is_enabled": true,
@@ -273,6 +348,14 @@ Response 200
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",
@@ -291,7 +374,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -313,6 +396,9 @@ Response 200
   },
   "created_at": "2019-12-27T18:11:19.117Z",
   "period": "daily",
+  "resolution": {
+    "type": "decision"
+  },
   "resolved_at": "2019-12-27T18:11:19.117Z",
   "resolved_by": {
     "deleted": true,
@@ -324,6 +410,14 @@ Response 200
   "spend_limit": {
     "id": "id",
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "created_at": "2019-12-27T18:11:19.117Z",
     "currency": "USD",
     "is_enabled": true,
@@ -344,6 +438,14 @@ Response 200
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
     },
     "amount": "50000",
+    "auto_raise": {
+      "expires_at": "2019-12-27T18:11:19.117Z",
+      "reverts_to": {
+        "amount": "50000",
+        "type": "amount"
+      },
+      "spend_limit_increase_request_id": "spend_limit_increase_request_id"
+    },
     "currency": "USD",
     "period": "daily",
     "period_to_date_spend": "12050.5",

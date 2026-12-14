@@ -4628,41 +4628,75 @@ Path: 04-API-Reference/Endpoints/ip-addresses.md
 
 
 
-Anthropic services use fixed IP addresses for both inbound and outbound connections. You can use these addresses to configure your firewall rules for secure access to the Claude API and Claude Console. These addresses will not change without notice.
+Anthropic services use fixed IP addresses for outbound and inbound connections. These addresses don’t change without notice.
 
 Copy page
 
 
 
+This page groups Anthropic’s IP addresses by the direction of traffic, from Anthropic’s point of view:
+
+- **[Outbound IP addresses](#outbound-ip-addresses):** Anthropic connects to your systems, such as an MCP server, from these addresses.
+- **[Inbound IP addresses](#inbound-ip-addresses):** Your network connects to these addresses to reach the Claude API, Claude Console, and claude.ai (including Team and Enterprise plans).
+
+If you use Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, your API requests go to the cloud provider’s endpoint. See [Cloud platforms](#cloud-platforms).
+
+This page also lists [phased-out outbound addresses](#phased-out-ip-addresses) to remove from your firewall or IP allowlist.
+
+## Outbound IP addresses
+
+Anthropic sends requests to your systems from these fixed IP addresses (for example, tool calls to your MCP server). For your network, these requests are incoming traffic. Allow these addresses only if your firewall or an IP allowlist restricts connections from Anthropic services, such as MCP connectors. Otherwise, you don’t need to change anything.
+
+All Anthropic customers share these outbound addresses. A request from them shows that it came through Anthropic, not which customer sent it, so don’t use them as your only access control.
+
+On Claude Platform on AWS, [OpenTelemetry trace deliveries](../Other/manage-claude-opentelemetry-api.md#delivery-and-health) come from other addresses, which can change.
+
+### IPv4
+
+```
+160.79.104.0/21
+153.61.208.0/20
+```
+
+
+
 ## Inbound IP addresses
 
-These are the IP addresses where Anthropic services receive incoming connections, such as your API requests. If your firewall restricts outgoing traffic, allow it to these addresses.
+To reach the Claude API, Claude Console, and claude.ai (including Team and Enterprise plans), your network connects to these IP addresses. If your network restricts outgoing traffic, allow connections to these addresses.
+
+Claude Console and claude.ai also load resources from other hosts that these addresses don’t cover. For example, sign-in loads a browser check from hCaptcha and can fail if the check is blocked. To let the check load, also allow `hcaptcha.com` and `*.hcaptcha.com`.
 
 If you use Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, these addresses don’t apply to your API requests. See the [Cloud platforms](#cloud-platforms) section.
 
 ### IPv4
 
-`160.79.104.0/23`
+```
+160.79.104.0/23
+153.61.224.0/22
+```
 
-`153.61.224.0/22`
+
+
+The inbound range 160.79.104.0/23 is part of the outbound range 160.79.104.0/21. That’s intended, and a firewall rule for one direction doesn’t cover the other.
 
 ### IPv6
 
-`2607:6bc0::/48`
+```
+2607:6bc0::/48
+```
 
-## Outbound IP addresses
+
 
-These are the stable IP addresses that Anthropic uses for outbound requests (for example, when making MCP tool calls to external servers).
+## Cloud platforms
 
-### IPv4
+On the following platforms, your API requests go to the cloud provider’s endpoint, not to Anthropic’s inbound IP addresses:
 
-`160.79.104.0/21`
+- **[Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md):** The endpoint (`aws-external-anthropic.{region}.api.aws`) resolves to [AWS IP address ranges](https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html). Replace `{region}` with your workspace’s AWS region (see [Workspace scoping](../Guides/build-with-claude-claude-platform-on-aws.md#workspace-scoping)).
+- **[Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md):** Requests go to Google Cloud’s gateway at `claude.googleapis.com`, which forwards them to Anthropic.
 
-`153.61.208.0/20`
+## Phased-out IP addresses
 
-### Phased out IP addresses
-
-The following IP addresses are no longer in use by Anthropic. If you have previously allowlisted these addresses, remove them from your firewall rules.
+Anthropic no longer uses the following outbound IP addresses. If you allowlisted them, remove them from your firewall rules or IP allowlist.
 
 ```
 34.162.46.92/32
@@ -4673,13 +4707,6 @@ The following IP addresses are no longer in use by Anthropic. If you have previo
 ```
 
 
-
-## Cloud platforms
-
-On the following platforms, your API requests go to the cloud provider’s endpoint, not to Anthropic’s inbound IP addresses:
-
-- **[Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md):** The endpoint (`aws-external-anthropic.{region}.api.aws`) resolves to [AWS IP address ranges](https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html).
-- **[Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md):** Requests go to Google Cloud’s gateway at `claude.googleapis.com`, which forwards them to Anthropic.
 
 ---
 
@@ -4872,7 +4899,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -5240,23 +5267,13 @@ Best combination of speed and intelligence
 
 
 
-"claude-mythos-preview"⁠Deprecated
-
-
-
-New class of intelligence, strongest in coding and cybersecurity
-
-Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-
-
 "claude-opus-4-5"⁠Deprecated
 
 
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 
 
@@ -5266,7 +5283,7 @@ Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. V
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 string
 
@@ -6104,7 +6121,7 @@ WebFetchTool20260318 object{ type: "web_fetch_20260318", name, allowed_callers, 
 
 
 
-ToolSearchToolBm25_20251119 object{ type, name, allowed_callers, 3 more }
+ToolSearchToolBM25_20251119 object{ type, name, allowed_callers, 3 more }
 
 
 
@@ -6113,6 +6130,18 @@ ToolSearchToolBm25_20251119 object{ type, name, allowed_callers, 3 more }
 ToolSearchToolRegex20251119 object{ type, name, allowed_callers, 3 more }
 
 
+
+
+
+WaitTool20261101 object{ type: "wait_20261101", name, cache_control, max_wait_seconds }
+
+
+
+The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call.
+
+The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to.
 
 ##### Returns
 
@@ -6159,6 +6188,14 @@ HTTP status 400error_code: "workspace_human_review_disabled"
 
 
 The request's Workspace has Human Review turned off, and this operation is not available there. Use a Workspace with Human Review on.
+
+
+
+HTTP status 403error_code: "linked_billing_required"
+
+
+
+The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 
 
@@ -6227,7 +6264,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -6394,7 +6431,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -6762,7 +6799,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -7064,7 +7101,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -8678,6 +8715,8 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 Source: https://platform.claude.com/docs/en/api/messages/create
 Path: 04-API-Reference/Endpoints/messages-create.md
 
+Claude PlatformAmazon BedrockClaude Platform
+
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
@@ -8694,6 +8733,8 @@ A beta version of this method exists and may have additional functionality. [Vie
 
 
 API version 2026-10-21
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -8972,23 +9013,13 @@ Best combination of speed and intelligence
 
 
 
-"claude-mythos-preview"⁠Deprecated
-
-
-
-New class of intelligence, strongest in coding and cybersecurity
-
-Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-
-
 "claude-opus-4-5"⁠Deprecated
 
 
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 
 
@@ -8998,7 +9029,7 @@ Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. V
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 string
 
@@ -9836,7 +9867,7 @@ WebFetchTool20260318 object{ type: "web_fetch_20260318", name, allowed_callers, 
 
 
 
-ToolSearchToolBm25_20251119 object{ type, name, allowed_callers, 3 more }
+ToolSearchToolBM25_20251119 object{ type, name, allowed_callers, 3 more }
 
 
 
@@ -9845,6 +9876,18 @@ ToolSearchToolBm25_20251119 object{ type, name, allowed_callers, 3 more }
 ToolSearchToolRegex20251119 object{ type, name, allowed_callers, 3 more }
 
 
+
+
+
+WaitTool20261101 object{ type: "wait_20261101", name, cache_control, max_wait_seconds }
+
+
+
+The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call.
+
+The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to.
 
 ##### Returns
 
@@ -10279,23 +10322,13 @@ Best combination of speed and intelligence
 
 
 
-"claude-mythos-preview"⁠Deprecated
-
-
-
-New class of intelligence, strongest in coding and cybersecurity
-
-Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-
-
 "claude-opus-4-5"⁠Deprecated
 
 
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 
 
@@ -10305,7 +10338,7 @@ Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. V
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 string
 
@@ -10343,7 +10376,7 @@ defaultrefusal
 
 
 
-category: "cyber" or "bio" or "frontier_llm" or 2 more or null
+category: "cyber" or "bio" or "frontier_llm" or 3 more or null
 
 
 
@@ -10382,6 +10415,12 @@ The request asks the model to reproduce its internal reasoning in the response t
 
 
 The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+"cryptanalysis"
+
+
+
+The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
 
 
@@ -10599,6 +10638,30 @@ The longest side of one or more images in the request exceeds the image size lim
 
 
 
+HTTP status 400error_code: "inference_geo_required"
+
+
+
+The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
+
+
+
+HTTP status 400error_code: "media_download_failed"
+
+
+
+One or more images or documents in the request could not be downloaded from their URLs, and trying again is not expected to help. Fix the URL of each block in `paths`, send its content another way, or remove it, then retry.
+
+
+
+HTTP status 400error_code: "media_processing_failed"
+
+
+
+The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
+
+
 HTTP status 400error_code: "organization_on_hold"
 
 
@@ -10628,6 +10691,14 @@ HTTP status 400error_code: "request_body_encoding_unsupported"
 
 
 The request's `Content-Encoding` is not supported.
+
+
+
+HTTP status 400error_code: "request_json_values_limit_exceeded"
+
+
+
+The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 
 
@@ -10700,6 +10771,14 @@ HTTP status 402error_code: "linked_organization_spend_limit_reached"
 
 
 The organization linked to the request's user profile has reached a spend limit that it set, or lacks credit for the request. The response does not say which applies.
+
+
+
+HTTP status 403error_code: "linked_billing_required"
+
+
+
+The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 
 
@@ -10779,7 +10858,7 @@ HTTP status 503error_code: "storage_not_ready"
 
 
 
-This workspace isn't ready yet: it's still being connected to its storage. Try again in a minute.
+This workspace's storage isn't ready. Try again in a minute. If it still isn't ready after 10 minutes, check its status under Storage destinations in the Claude Console, then contact your Anthropic account team.
 
 
 
@@ -10825,8 +10904,14 @@ curl https://api.anthropic.com/v1/messages \
               "input_schema": {
                 "type": "object",
                 "properties": {
-                  "location": "bar",
-                  "unit": "bar"
+                  "location": {
+                    "description": "The city and state, e.g. San Francisco, CA",
+                    "type": "string"
+                  },
+                  "unit": {
+                    "description": "Unit for the output - one of (celsius, fahrenheit)",
+                    "type": "string"
+                  }
                 },
                 "required": [
                   "location"
@@ -10897,7 +10982,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -19463,7 +19548,7 @@ ID of the object to use as a cursor for pagination. When provided, returns the p
 
 
 
-lifecycle: optional array of "active" or "deprecated" or "retired"
+"lifecycle\[\]": optional array of "active" or "deprecated" or "retired"
 
 
 
@@ -19551,7 +19636,7 @@ Unique model identifier.
 
 
 
-capabilities: [ModelCapabilities](models.md#model_capabilities) { batch, citations, code_execution, 7 more } or null
+capabilities: [ModelCapabilities](models.md#model_capabilities) { async_tools, batch, citations, 8 more } or null
 
 
 
@@ -19729,6 +19814,9 @@ Response 200
     {
       "id": "claude-opus-5-5",
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },
@@ -19821,7 +19909,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -19837,6 +19925,9 @@ Response 200
     {
       "id": "claude-opus-5-5",
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },
@@ -20037,6 +20128,9 @@ Response 200
 {
   "id": "claude-opus-5-5",
   "capabilities": {
+    "async_tools": {
+      "supported": true
+    },
     "batch": {
       "supported": true
     },
@@ -20124,7 +20218,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -20138,6 +20232,9 @@ Response 200
 {
   "id": "claude-opus-5-5",
   "capabilities": {
+    "async_tools": {
+      "supported": true
+    },
     "batch": {
       "supported": true
     },
@@ -20226,7 +20323,7 @@ Response 200
 
 ## Models - Claude API Reference
 
-Source: https://platform.claude.com/docs/en/api/models
+Source: https://platform.claude.com/docs/en/api/http/models
 Path: 04-API-Reference/Endpoints/models.md
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -21289,7 +21386,7 @@ The API enforces rate limits and spend limits to prevent misuse and manage capac
 
 To check or raise your limits:
 
-- **View rate limits:** Go to [Rate limits in the Claude Console](../Other/spending-rate-limits-6781ad72.md).
+- **View rate limits:** Go to [Rate limits in the Claude Console](../Other/platform-claude-com-playground.md).
 - **View spend limits:** Go to [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits).
 - **Request higher limits:** See [Requesting higher limits](rate-limits.md#requesting-higher-limits).
 
@@ -21360,7 +21457,7 @@ The API enforces service-configured limits at the organization level, but you ca
 - Limits are designed to prevent API abuse, while minimizing impact on common customer usage patterns.
 - Limits are defined by **usage tier**. Organizations are placed on a tier automatically based on usage history and account standing and can move to a higher tier over time as they use the API.
 - New organizations and organizations with limited usage history may start in the Evaluation tier, with limits below the standard limits shown on this page while account history is established. These starting limits are part of how Anthropic prevents fraud and abuse, and they increase automatically as your organization builds usage history.
-- Limits are set at the organization level. You can see your organization’s tier and current limits on the [Rate limits](../Other/spending-rate-limits-6781ad72.md) page (`platform.claude.com/spending/rate-limits`) in the [Claude Console](../Other/platform-claude-com-playground.md). On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, that page shows **Custom tier** for every organization, whatever its usage tier.
+- Limits are set at the organization level. You can see your organization’s tier and current limits on the [Rate limits](../Other/platform-claude-com-playground.md) page (`platform.claude.com/spending/rate-limits`) in the [Claude Console](../Other/platform-claude-com-playground.md). On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, that page shows **Custom tier** for every organization, whatever its usage tier.
 - You might hit rate limits over shorter time intervals. For instance, a rate of 60 requests per minute (RPM) might be enforced as 1 request per second. Short bursts of requests can exceed the limit and trigger rate limit errors.
 - The following limits are the standard limits for each tier. If you need higher limits, see [Requesting higher limits](#requesting-higher-limits).
 - The API uses the [token bucket algorithm](https://en.wikipedia.org/wiki/Token_bucket) to do rate limiting. This means that your capacity is continuously replenished up to your maximum limit, rather than being reset at fixed intervals.
@@ -21466,11 +21563,11 @@ For rate limit purposes, only `input_tokens` + `cache_creation_input_tokens` cou
 
 **Example:** With a 2,000,000 ITPM limit and an 80 percent cache hit rate, you could effectively process 10,000,000 total input tokens per minute (2M uncached + 8M cached), because cached tokens don’t count toward your rate limit. Those cached tokens are billed at the [cache read rate](../Guides/build-with-claude-prompt-caching.md#pricing), a fraction of the base input price.
 
-To get the highest throughput within your rate limits, cache repeated content such as system instructions and prompts, large context documents, tool definitions, and conversation history; see [Prompt caching](../Guides/build-with-claude-prompt-caching.md) for guidance. With effective caching, you can substantially increase your actual throughput without raising your rate limits. Monitor your cache hit rate on the [Usage](../Other/spending-rate-limits-6781ad72.md) page in the Claude Console to tune your caching strategy.
+To get the highest throughput within your rate limits, cache repeated content such as system instructions and prompts, large context documents, tool definitions, and conversation history; see [Prompt caching](../Guides/build-with-claude-prompt-caching.md) for guidance. With effective caching, you can substantially increase your actual throughput without raising your rate limits. Monitor your cache hit rate on the [Usage](../Other/platform-claude-com-playground.md) page in the Claude Console to tune your caching strategy.
 
 OTPM rate limits are evaluated in real time as output tokens are produced, counting only the actual tokens generated. The `max_tokens` parameter does not factor into OTPM rate limit calculations, so there is no rate limit downside to setting a higher `max_tokens` value.
 
-Each row in the following tables has its own RPM, ITPM, and OTPM limits. Some rows cover several models that share one limit; see the notes that follow the tables. You can check your current rate limits and behavior on the [Rate limits](../Other/spending-rate-limits-6781ad72.md) page in the Claude Console, or read the configured limits and set workspace limits programmatically with the [Rate Limits API](../Other/manage-claude-rate-limits-api.md).
+Each row in the following tables has its own RPM, ITPM, and OTPM limits. Some rows cover several models that share one limit; see the notes that follow the tables. You can check your current rate limits and behavior on the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console, or read the configured limits and set workspace limits programmatically with the [Rate Limits API](../Other/manage-claude-rate-limits-api.md).
 
 
 
@@ -21531,7 +21628,7 @@ Scale tier
 
 Custom tier
 
-If you need limits higher than the Scale tier, contact sales through the [Rate limits](../Other/spending-rate-limits-6781ad72.md) page in the Claude Console. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, use **Request higher limits** on that page if you see it.
+If you need limits higher than the Scale tier, contact sales through the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, use **Request higher limits** on that page if you see it.
 
 *^(1 Fable rate limit is a total limit that applies to combined traffic across Claude Fable 5.1 and Claude Fable 5. Claude Fable 5.2 has a separate rate limit and is not part of this combined bucket. Claude Mythos 5.2, Claude Mythos 5.1, and Claude Mythos 5 share a separate combined limit.)*
 
@@ -21589,7 +21686,7 @@ Scale tier
 
 Custom tier
 
-If you need limits higher than the Scale tier, contact sales through the [Rate limits](../Other/spending-rate-limits-6781ad72.md) page in the Claude Console. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, use **Request higher limits** on that page if you see it.
+If you need limits higher than the Scale tier, contact sales through the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, use **Request higher limits** on that page if you see it.
 
 ### Managed Agents
 
@@ -21610,13 +21707,13 @@ When you use [fast mode](../Guides/build-with-claude-fast-mode.md) with `speed: 
 
 Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5 have a default fast mode rate limit. The default limit applies in the Start, Build, and Scale tiers. You don’t need to request fast mode access for these models. Organizations in the Evaluation tier can use fast mode with these models once they move to the Start, Build, or Scale tier.
 
-To see your fast mode rate limits, go to the [Rate limits](../Other/spending-rate-limits-6781ad72.md) page in the Claude Console. When you exceed your fast mode rate limits, the API returns a `429` error with a `retry-after` header.
+To see your fast mode rate limits, go to the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. When you exceed your fast mode rate limits, the API returns a `429` error with a `retry-after` header.
 
 The response includes `anthropic-fast-*` headers that indicate your fast mode rate limit status. See [Fast mode rate limits](../Guides/build-with-claude-fast-mode.md#rate-limits) for details on these headers.
 
 ### Monitoring your rate limits in the Console
 
-You can monitor your rate limit usage on the [Usage](../Other/spending-rate-limits-6781ad72.md) page of the [Claude Console](../Other/platform-claude-com-playground.md).
+You can monitor your rate limit usage on the [Usage](../Other/platform-claude-com-playground.md) page of the [Claude Console](../Other/platform-claude-com-playground.md).
 
 In addition to providing token and request charts, the **Usage** page provides two separate rate limit charts. Use these charts to see what headroom you have to grow, identify when you might be hitting peak use, understand what rate limits to request, and learn how to improve your caching rates. The charts visualize a number of metrics for a given rate limit (for example, for each model):
 
@@ -21630,7 +21727,7 @@ In addition to providing token and request charts, the **Usage** page provides t
 
 ## Requesting higher limits
 
-To request higher rate limits or a higher monthly spend cap, use **Request tier increase** on the [Rate limits](../Other/spending-rate-limits-6781ad72.md) page in the Claude Console. Anthropic support can also raise limits; for urgent needs, contact [Anthropic support](https://support.claude.com).
+To request higher rate limits or a higher monthly spend cap, use **Request tier increase** on the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. Anthropic support can also raise limits; for urgent needs, contact [Anthropic support](https://support.claude.com).
 
 
 
@@ -27333,21 +27430,15 @@ Different tiers of service allow you to balance availability, performance, and p
 
 Service tiers
 
-Feature of  
-[Messages API](../Guides/build-with-claude-working-with-messages.md)
-
-[Status](#feature-availability)  
-Legacy
-
-[Models](#feature-availability)  
-- Limited model support; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- Claude API
+- Feature of [Messages API](../Guides/build-with-claude-working-with-messages.md)
+- [Status](#feature-availability) Legacy
+- [Models](#feature-availability) 
+  - Limited model support; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - Claude API
 
 
 
@@ -27387,12 +27478,12 @@ Anthropic counts usage against Priority Tier capacity as follows:
 - Cache reads as 0.1 tokens per token read from the cache
 - Cache writes as 1.25 tokens per token written to the cache with a 5-minute TTL
 - Cache writes as 2.00 tokens per token written to the cache with a 1-hour TTL
-- For [US-only inference](../Guides/build-with-claude-data-residency.md) (`inference_geo: "us"`) requests on Claude 4.6 and later models, input tokens are 1.1 tokens per token
+- For [US-only inference](../Other/manage-claude-data-residency.md) (`inference_geo: "us"`) requests on Claude 4.6 and later models, input tokens are 1.1 tokens per token
 - All other input tokens are 1 token per token
 
 **Output tokens**
 
-- For [US-only inference](../Guides/build-with-claude-data-residency.md) (`inference_geo: "us"`) requests on Claude 4.6 and later models, output tokens are 1.1 tokens per token
+- For [US-only inference](../Other/manage-claude-data-residency.md) (`inference_geo: "us"`) requests on Claude 4.6 and later models, output tokens are 1.1 tokens per token
 - All other output tokens are 1 token per token
 
 Otherwise, requests proceed at standard tier.

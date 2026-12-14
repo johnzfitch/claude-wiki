@@ -2,7 +2,7 @@
 title: "Yoodli Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/yoodli"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:23:45Z"
+fetched_at: "2026-12-14T06:33:00Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -90,21 +90,6 @@ Beyond enterprise sales, the platform has also found traction with individuals p
 Yoodli’s roadmap focuses on richer simulations, deeper personalization, and new ways for AI to guide learners through complex scenarios in real time. One emerging opportunity: using Yoodli to help people learn how to use AI itself. Sessions sees AI-powered practice as a natural fit for building those skills hands-on.
 
 “The conversational quality is excellent, especially for realistic roleplay scenarios,” Sessions said. “We’re continuing to push the boundaries of what real-time AI learning experiences can look like.”
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

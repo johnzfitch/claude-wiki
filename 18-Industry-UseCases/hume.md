@@ -2,7 +2,7 @@
 title: "Hume Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/hume"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:46Z"
+fetched_at: "2026-12-14T06:32:46Z"
 tags: ["api", "case-studies", "search"]
 ---
 
@@ -85,6 +85,21 @@ Hume envisions a future where voice becomes the primary interface for human-AI i
 As this future approaches, Hume sees personalization as key to building trust. “People will need their own personal AIs,” said Cowen. “From a psychological perspective, it just makes sense for this to have recognizable voices. You recognize this AI as your personal AI based on its voice, and there’s a big psychological impact of that.” This vision of personal, trusted AI assistants will be crucial as AI-powered interactions become more prevalent in daily life.
 
 The alignment between Hume and Anthropic’s core values and long-term vision makes their collaboration powerful. Both are committed to research-driven development and responsible AI prioritizing human wellbeing. “Hume and Anthropic are mission-driven, research-based companies with strong scientific cultures and a long-term focus on AI alignment,” said Cowen. Together, we aim to ensure that as voice AI becomes ubiquitous, it optimizes for human wellbeing and builds genuine trust with users.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Prompting best practices - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
 category: "10-Prompting-Guides"
-fetched_at: "2026-12-06T06:32:32Z"
+fetched_at: "2026-12-14T06:31:29Z"
 tags: ["agents", "prompting"]
 ---
 

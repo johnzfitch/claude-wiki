@@ -2,7 +2,7 @@
 title: "Commitments on model deprecation and preservation \\ Anthropic"
 source_url: "https://www.anthropic.com/research/deprecation-commitments"
 category: "19-Reference"
-fetched_at: "2026-12-13T06:22:20Z"
+fetched_at: "2026-12-14T06:31:43Z"
 tags: ["news-research"]
 ---
 

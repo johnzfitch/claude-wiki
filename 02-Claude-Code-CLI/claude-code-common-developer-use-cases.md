@@ -2,7 +2,7 @@
 title: "Claude Code: Common developer use cases | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14553517-claude-code-common-developer-use-cases"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-13T06:22:13Z"
+fetched_at: "2026-12-14T06:32:13Z"
 tags: ["claude-code"]
 ---
 

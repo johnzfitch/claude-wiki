@@ -2,7 +2,7 @@
 title: "Code execution tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-06T06:31:14Z"
+fetched_at: "2026-12-14T06:30:30Z"
 tags: ["api", "containers"]
 ---
 
@@ -20,20 +20,15 @@ Run Python and Bash code in a sandboxed container to analyze data, generate file
 
 Code execution tool
 
-Feature of  
-[Messages API](../Guides/build-with-claude-working-with-messages.md)
-
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-- Microsoft FoundryHosted on Anthropic
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Messages API](../Guides/build-with-claude-working-with-messages.md)
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+  - Microsoft FoundryHosted on Anthropic
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Claude can analyze data, create visualizations, perform complex calculations, run system commands, create and edit files, and process uploaded files directly within the API conversation. The code execution tool allows Claude to run Bash commands and manipulate files, including writing code, in a secure, sandboxed environment.
 

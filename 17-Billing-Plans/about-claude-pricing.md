@@ -2,7 +2,7 @@
 title: "Pricing - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/pricing"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-06T06:29:34Z"
+fetched_at: "2026-12-14T06:29:57Z"
 tags: ["agents", "billing"]
 ---
 
@@ -69,7 +69,7 @@ For implementation details and code examples:
 
 ### Inference geography
 
-For Claude 4.6 and later models, using `inference_geo: "us"` applies a 1.1x pricing multiplier. `inference_geo: "global"` (default) uses standard pricing. See [Data residency](../04-API-Reference/Guides/build-with-claude-data-residency.md) for details.
+For Claude 4.6 and later models, using `inference_geo: "us"` applies a 1.1x pricing multiplier. `inference_geo: "global"` (default) uses standard pricing. See [Data residency](../04-API-Reference/Other/manage-claude-data-residency.md) for details.
 
 ### Private offers
 
@@ -87,7 +87,7 @@ If you have an existing Amazon Bedrock private offer, contact your Anthropic or 
 
 ### Inference geography
 
-Deployments hosted on Azure can use the US Data Zone Standard deployment type, which keeps inference within the United States. This is equivalent to `inference_geo: "us"` on the Claude API and applies the same 1.1x pricing multiplier. See [Data residency](../04-API-Reference/Guides/build-with-claude-data-residency.md) for details.
+Deployments hosted on Azure can use the US Data Zone Standard deployment type, which keeps inference within the United States. This is equivalent to `inference_geo: "us"` on the Claude API and applies the same 1.1x pricing multiplier. See [Data residency](../04-API-Reference/Other/manage-claude-data-residency.md) for details.
 
 ## Feature-specific pricing
 
@@ -141,7 +141,7 @@ Whether the 1.1x multiplier applies depends on the platform:
 
 Models earlier than Claude 4.6 don’t support the `inference_geo` parameter and always use standard pricing. On these models, a request that includes the parameter returns a 400 error.
 
-For more information, see [Data residency](../04-API-Reference/Guides/build-with-claude-data-residency.md).
+For more information, see [Data residency](../04-API-Reference/Other/manage-claude-data-residency.md).
 
 ### Fast mode pricing
 
@@ -169,7 +169,7 @@ Fast mode for Claude Fable 5.2 is also available on Claude in Microsoft Foundry 
 Fast mode pricing stacks with other pricing modifiers:
 
 - [Prompt caching multipliers](#prompt-caching) apply on top of fast mode pricing.
-- [Data residency](../04-API-Reference/Guides/build-with-claude-data-residency.md) multipliers apply on top of fast mode pricing.
+- [Data residency](../04-API-Reference/Other/manage-claude-data-residency.md) multipliers apply on top of fast mode pricing.
 
 Fast mode is not available with the [Batch API](#batch-processing).
 
@@ -396,7 +396,7 @@ The following Messages API modifiers do **not** apply to Claude Managed Agents s
 |-----------------|-----------------------------|---------------------------|
 | Session runtime | \$0.08 USD per session-hour | `running` status duration |
 
-Runtime is measured to the millisecond and accrues only while the session’s status is `running`. Time spent `idle` (waiting for your next message or a tool confirmation), `rescheduling`, or `terminated` does not count toward runtime.
+Runtime is measured to the millisecond and accrues only while the session’s status is `running`. Time spent `idle` (waiting for your next message or a tool confirmation), `rescheduling`, or `terminated` does not count toward runtime. A session with async tools stays `running` while other work continues, even when a tool call waits for your answer. See the [cost and budgets of async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-run#cost-and-budgets).
 
 
 
@@ -429,7 +429,7 @@ If prompt caching is active and 40,000 of the input tokens are cache reads:
 
 When building agents with Claude:
 
-1.  **Use appropriate models:** Choose Haiku for simple tasks, Sonnet for most production workloads, and Opus for the most complex reasoning.
+1.  **Use appropriate models:** Start with Claude Opus 5.5 for most workloads. Then, try a lower [effort](../04-API-Reference/Guides/build-with-claude-effort.md) level, Claude Sonnet 5.5, or Claude Haiku 5.5, and compare cost per completed task. See [Optimizing for cost and intelligence](../20-Models/about-claude-models-optimizing-for-cost-and-intelligence.md).
 2.  **Implement prompt caching:** Reduce costs for repeated context.
 3.  **Batch operations:** Use the Batch API for non-time-sensitive tasks.
 4.  **Monitor usage patterns:** Track token consumption to identify optimization opportunities.
@@ -467,7 +467,7 @@ For enterprise customers with specific needs:
 - Dedicated support
 - Custom terms
 
-To discuss enterprise pricing options, email <sales@anthropic.com> or [contact sales from the Claude Console](../04-API-Reference/Other/spending-rate-limits-6781ad72.md).
+To discuss enterprise pricing options, email <sales@anthropic.com> or [contact sales from the Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md).
 
 ## Billing and payment
 
@@ -486,7 +486,7 @@ Tokens are pieces of text that models process. How many tokens the same text pro
 
 The Claude API has no free tier or self-serve trial, and new accounts don’t include free credits. To get started, do one of the following:
 
-- Buy credits on the [Billing](../04-API-Reference/Other/spending-rate-limits-6781ad72.md) page (`platform.claude.com/spending/billing`) in the Claude Console. The minimum purchase is \$5 USD.
+- Buy credits on the [Billing](../04-API-Reference/Other/platform-claude-com-playground.md) page (`platform.claude.com/spending/billing`) in the Claude Console. The minimum purchase is \$5 USD.
 - If you have a Claude Max, Ultra, or Team plan, claim the monthly API credits it includes. See [API credits for Max, Ultra, and Team plans](../04-API-Reference/About/about-claude-api-credits-for-subscribers.md).
 - If you’re evaluating the Claude API for enterprise use, [contact sales](https://claude.com/contact-sales) about a trial.
 
@@ -496,6 +496,6 @@ Batch API and prompt caching discounts can be combined. For example, using both 
 
 ### What payment methods are accepted?
 
-Major credit cards are accepted for standard accounts. To buy credits or manage your payment methods, go to the [Billing](../04-API-Reference/Other/spending-rate-limits-6781ad72.md) page (`platform.claude.com/spending/billing`) in the Claude Console. Enterprise customers can arrange invoicing and other payment methods.
+Major credit cards are accepted for standard accounts. To buy credits or manage your payment methods, go to the [Billing](../04-API-Reference/Other/platform-claude-com-playground.md) page (`platform.claude.com/spending/billing`) in the Claude Console. Enterprise customers can arrange invoicing and other payment methods.
 
 For additional questions about pricing, contact <support@anthropic.com>.

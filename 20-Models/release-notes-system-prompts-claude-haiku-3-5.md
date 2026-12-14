@@ -2,7 +2,7 @@
 title: "Claude Haiku 3.5 system prompts - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-haiku-3-5"
 category: "20-Models"
-fetched_at: "2026-12-06T06:32:57Z"
+fetched_at: "2026-12-14T06:31:51Z"
 tags: ["models", "prompting"]
 ---
 

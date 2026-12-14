@@ -2,7 +2,7 @@
 title: "Self-hosted sandboxes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:19Z"
+fetched_at: "2026-12-14T06:31:45Z"
 tags: ["api", "authentication", "mcp"]
 ---
 
@@ -20,26 +20,18 @@ Run Claude Managed Agents sessions in self-hosted sandboxes, keeping tool execut
 
 Self-hosted sandboxes
 
-Feature of  
-[Managed Agents](managed-agents-overview.md)
-
-[Status](#feature-availability)  
-Beta
-
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Managed Agents](managed-agents-overview.md)
+- [Status](#feature-availability) Beta
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Self-hosted sandboxes move the agent’s tool execution from Anthropic-managed cloud sandboxes into infrastructure you control, while Anthropic keeps running the agent. To learn what that means and decide whether it fits your agent, see [Choosing an agent environment](managed-agents-choosing-an-environment.md).
 
@@ -154,7 +146,7 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
     For Linux environments, download the release binary directly.
 
     ``` shiki
-    VERSION=2.16.0
+    VERSION=2.19.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -170,7 +162,7 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
 
     go install
 
-    You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+    You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
     ``` shiki
     go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest

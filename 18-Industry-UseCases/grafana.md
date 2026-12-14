@@ -2,7 +2,7 @@
 title: "Grafana Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/grafana"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:45Z"
+fetched_at: "2026-12-14T06:32:45Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -83,6 +83,21 @@ For customers, this represents a shift from reactive to proactive observability.
 Grafana envisions AI transforming observability in profound ways. “AI will greatly shape the observability space,” Rochau predicted. “The combination of humans and agents is powerful: Agents help sift through relevant incidents and data to give a cohesive map of the situation while you focus on delivering fixes.”
 
 Looking ahead, Grafana plans to explore Model Context Protocol integrations further, seeking deeper capabilities that provide customers more tools for solving observability challenges. Working with Anthropic, they’re pushing the boundaries of what’s possible in observability while ensuring powerful insights remain accessible to organizations of all sizes.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Inscribe Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/inscribe"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:46Z"
+fetched_at: "2026-12-14T06:32:46Z"
 tags: ["api", "case-studies", "security"]
 ---
 
@@ -79,6 +79,21 @@ To realize its vision, Inscribe plans to expand its suite of AI Risk Agents, aut
 “Our journey with Claude is just beginning,” Burke concludes. “We’re inspired by Anthropic’s relentless innovation and confident that together, we’ll continue to push the boundaries of what’s possible in financial risk management. The future of finance is AI-driven, and with Claude, we’re leading that revolution.”
 
 As financial services evolve in a digital world, Inscribe and Claude stand at the forefront, creating more efficient, fair, and secure risk management processes benefiting institutions and consumers alike.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

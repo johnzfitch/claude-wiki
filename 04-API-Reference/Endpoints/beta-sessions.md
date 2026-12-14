@@ -2,9 +2,11 @@
 title: "Sessions - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/sessions"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:56Z"
+fetched_at: "2026-12-14T06:30:56Z"
 tags: ["api"]
 ---
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -18,6 +20,8 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 API version 2026-10-21
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -589,7 +593,7 @@ formatint32
 
 
 
-BetaManagedAgentsSession object{ type: "session", id, agent, 14 more }
+BetaManagedAgentsSession object{ type: "session", id, agent, 15 more }
 
 
 
@@ -610,6 +614,122 @@ BetaManagedAgentsSessionAgentUpdate object{ mcp_servers, tools }
 
 
 Mid-session agent configuration update. Only `tools` and `mcp_servers` are updatable. Full replacement: the provided array becomes the new value. To preserve existing entries, GET the session, modify the array, and POST it back.
+
+
+
+BetaManagedAgentsSessionAsyncTools = [BetaManagedAgentsSessionAsyncToolsEnabled](https://platform.claude.com/docs/en/api/http/beta/sessions#beta_managed_agents_session_async_tools_enabled) or [BetaManagedAgentsSessionAsyncToolsDisabled](https://platform.claude.com/docs/en/api/http/beta/sessions#beta_managed_agents_session_async_tools_disabled)
+
+
+
+Whether the agent can keep working and respond to messages while its tool calls run. Open union: clients must tolerate unknown variants.
+
+One of the following:
+
+
+
+BetaManagedAgentsSessionAsyncToolsEnabled object{ type: "enabled" }
+
+
+
+The agent can keep working while its tool calls run.
+
+type: "enabled"
+
+
+
+
+
+BetaManagedAgentsSessionAsyncToolsDisabled object{ type: "disabled" }
+
+
+
+The agent waits for the results of its tool calls before resuming work.
+
+type: "disabled"
+
+
+
+
+
+BetaManagedAgentsSessionAsyncToolsDisabled object{ type: "disabled" }
+
+
+
+The agent waits for the results of its tool calls before resuming work.
+
+type: "disabled"
+
+
+
+
+
+BetaManagedAgentsSessionAsyncToolsDisabledParams object{ type: "disabled" }
+
+
+
+The agent waits for the results of its tool calls before resuming work.
+
+type: "disabled"
+
+
+
+
+
+BetaManagedAgentsSessionAsyncToolsEnabled object{ type: "enabled" }
+
+
+
+The agent can keep working while its tool calls run.
+
+type: "enabled"
+
+
+
+
+
+BetaManagedAgentsSessionAsyncToolsEnabledParams object{ type: "enabled" }
+
+
+
+The agent can keep working while its tool calls run.
+
+type: "enabled"
+
+
+
+
+
+BetaManagedAgentsSessionAsyncToolsParams = [BetaManagedAgentsSessionAsyncToolsEnabledParams](https://platform.claude.com/docs/en/api/http/beta/sessions#beta_managed_agents_session_async_tools_enabled_params) or [BetaManagedAgentsSessionAsyncToolsDisabledParams](https://platform.claude.com/docs/en/api/http/beta/sessions#beta_managed_agents_session_async_tools_disabled_params)
+
+
+
+Whether the agent can keep working and respond to messages while its tool calls run.
+
+One of the following:
+
+
+
+BetaManagedAgentsSessionAsyncToolsEnabledParams object{ type: "enabled" }
+
+
+
+The agent can keep working while its tool calls run.
+
+type: "enabled"
+
+
+
+
+
+BetaManagedAgentsSessionAsyncToolsDisabledParams object{ type: "disabled" }
+
+
+
+The agent waits for the results of its tool calls before resuming work.
+
+type: "disabled"
+
+
 
 
 

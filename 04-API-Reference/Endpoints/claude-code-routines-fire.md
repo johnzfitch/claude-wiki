@@ -2,7 +2,7 @@
 title: "Trigger a routine through the API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/claude-code/routines-fire"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:32:12Z"
+fetched_at: "2026-12-14T06:31:10Z"
 tags: ["api", "authentication", "sdk"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Tome Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/tome"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:23:02Z"
+fetched_at: "2026-12-14T06:33:00Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -72,6 +72,21 @@ More importantly, Claude’s insights allow reps to reach out with messaging rel
 Tome sees an opportunity to close the loop between research, strategy, and execution. The company envisions starting with deep research capabilities powered by Claude, and expanding to help sales teams through the entire journey—from identifying opportunities to creating compelling presentations and understanding prospect engagement. “We strongly believe that AI isn’t a moment, it’s the future,” said Ves.
 
 Tome is pioneering a new approach that delivers real value to sales teams by focusing on extracting and synthesizing insights rather than just generating content. They’re moving beyond simple intent signals like job changes or website visits to uncover true strategic alignment between companies and products. With their sales domain expertise, technical excellence, and Claude’s advanced capabilities, Tome is poised to transform modern sales teams—making them more strategic, efficient, and ultimately more successful in delivering value to their customers.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

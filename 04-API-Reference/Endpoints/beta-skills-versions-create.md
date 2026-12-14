@@ -2,7 +2,7 @@
 title: "Create Skill Version - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/skills/versions/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:30:08Z"
+fetched_at: "2026-12-14T06:30:25Z"
 tags: ["api"]
 ---
 
@@ -24,8 +24,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/skills/{skill_id}/versions
-
-Create Skill Version
 
 ##### Path parameters
 
@@ -249,7 +247,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -258,6 +268,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -311,7 +325,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -327,7 +341,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -359,7 +373,7 @@ Only needed for credentials that can act on more than one Workspace. A credentia
 
 
 
-files: array of file
+"files\[\]": array of file
 
 
 
@@ -469,6 +483,14 @@ Anthropic has disabled the organization for trust and safety reasons. An organiz
 
 
 
+HTTP status 400error_code: "storage_quota_exceeded"
+
+
+
+The organization's file storage quota is exhausted. Delete files to free up space, then retry the upload.
+
+
+
 HTTP status 503error_code: "cmek_context_unavailable"
 
 
@@ -506,7 +528,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

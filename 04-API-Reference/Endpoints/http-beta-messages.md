@@ -2,9 +2,11 @@
 title: "Messages - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/messages"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:09Z"
+fetched_at: "2026-12-14T06:30:14Z"
 tags: ["api"]
 ---
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -18,6 +20,8 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 API version 2026-10-21
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -1113,7 +1117,7 @@ BetaBrowserHoverToolUseBlock object{ type: "tool_use", id, input, 3 more }
 
 
 
-BetaBrowserJavascriptExecConfig object{ defer_loading, enabled }
+BetaBrowserJavaScriptExecConfig object{ defer_loading, enabled }
 
 
 
@@ -1133,7 +1137,7 @@ Whether this member is offered to the model. Default is per member, per the tool
 
 
 
-BetaBrowserJavascriptExecInput object{ text, tab_id }
+BetaBrowserJavaScriptExecInput object{ text, tab_id }
 
 
 
@@ -1153,7 +1157,7 @@ Tab to act on. Defaults to the active tab when omitted.
 
 
 
-BetaBrowserJavascriptExecToolUseBlock object{ type: "tool_use", id, input, 3 more }
+BetaBrowserJavaScriptExecToolUseBlock object{ type: "tool_use", id, input, 3 more }
 
 
 
@@ -5596,7 +5600,7 @@ defaultrefusal
 
 
 
-category: "cyber" or "bio" or "frontier_llm" or 2 more or null
+category: "cyber" or "bio" or "frontier_llm" or 3 more or null
 
 
 
@@ -5633,6 +5637,12 @@ The request asks the model to reproduce its internal reasoning in the response t
 
 
 The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+"cryptanalysis"
+
+
+
+The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
 
 
@@ -6793,7 +6803,7 @@ An entry of a `compaction` block's `tool_changes`: a tool of the request's `tool
 
 
 
-BetaResponseToolUnion = [BetaResponseTool](platform-claude-com-http-beta-messages.md#beta_response_tool) or [BetaToolBash20241022](platform-claude-com-http-beta-messages.md#beta_tool_bash_20241022) or [BetaToolBash20250124](platform-claude-com-http-beta-messages.md#beta_tool_bash_20250124) or 25 more
+BetaResponseToolUnion = [BetaResponseTool](platform-claude-com-http-beta-messages.md#beta_response_tool) or [BetaToolBash20241022](platform-claude-com-http-beta-messages.md#beta_tool_bash_20241022) or [BetaToolBash20250124](platform-claude-com-http-beta-messages.md#beta_tool_bash_20250124) or 26 more
 
 
 
@@ -8140,13 +8150,13 @@ One of the following:
 
 
 
-BetaToolResultBlockParam object{ type: "tool_result", tool_use_id, cache_control, 3 more }
+BetaToolResultBlockParam object{ type: "tool_result", tool_use_id, cache_control, 4 more }
 
 
 
 
 
-BetaToolSearchToolBm25_20251119 object{ type, name, allowed_callers, 3 more }
+BetaToolSearchToolBM25_20251119 object{ type, name, allowed_callers, 3 more }
 
 
 
@@ -8320,7 +8330,7 @@ BetaToolTextEditor20250728 object{ type: "text_editor_20250728", name, allowed_c
 
 
 
-BetaToolUnion = [BetaTool](platform-claude-com-http-beta-messages.md#beta_tool) or [BetaToolBash20241022](platform-claude-com-http-beta-messages.md#beta_tool_bash_20241022) or [BetaToolBash20250124](platform-claude-com-http-beta-messages.md#beta_tool_bash_20250124) or 25 more
+BetaToolUnion = [BetaTool](platform-claude-com-http-beta-messages.md#beta_tool) or [BetaToolBash20241022](platform-claude-com-http-beta-messages.md#beta_tool_bash_20241022) or [BetaToolBash20250124](platform-claude-com-http-beta-messages.md#beta_tool_bash_20250124) or 26 more
 
 
 
@@ -8551,6 +8561,18 @@ One of the following:
 role: "user"
 
 
+
+
+
+BetaWaitTool20261101 object{ type: "wait_20261101", name, cache_control, max_wait_seconds }
+
+
+
+The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call.
+
+The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to.
 
 
 

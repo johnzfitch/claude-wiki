@@ -2,7 +2,7 @@
 title: "Access Transparency - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/access-transparency"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:39Z"
+fetched_at: "2026-12-14T06:31:35Z"
 tags: ["api"]
 ---
 
@@ -27,7 +27,7 @@ When Access Transparency is enabled for your organization:
 - Each human view of your retained data (see [covered content](#what-access-transparency-covers)) by an Anthropic employee writes an `anthropic_access` activity to your [Compliance API Activity Feed](manage-claude-compliance-activity-feed.md).
 - Access occurs only for safety review or incident response. See [Reason codes](#reason-codes).
 
-Access Transparency is available to eligible customers. For eligibility, refer to your contract terms or contact your Anthropic account representative. Anthropic also enables Access Transparency when it [approves your whole organization for customer-managed keys](#access-transparency-with-customer-managed-keys). On Claude Platform or Claude Models on Google Cloud (Anthropic managed), if you got access through Enterprise Frontier Safeguards or Enterprise Data Controls, attaching your first key turns on Access Transparency instead, unless it’s already on. You can’t turn Access Transparency off in the Claude Console or through the API.
+Access Transparency is available to eligible customers. For eligibility, refer to your contract terms or contact your Anthropic account representative. You can’t turn Access Transparency off in the Claude Console or through the API.
 
 ## How Access Transparency works
 
@@ -53,10 +53,13 @@ Anthropic personnel access customer content only under defined conditions. Acces
 - **Partner-operated platforms:** Claude Models on Google Cloud (Google managed) and Amazon Bedrock. Refer to those platforms’ transparency controls.
 - **Anything ZDR does not cover:** Products that are not covered by ZDR (for example, the Files API, Anthropic-hosted stateful applications, and the Batch API) are not covered by Access Transparency. See [Legacy zero data retention (Legacy ZDR)](manage-claude-api-and-data-retention.md#zero-data-retention-zdr-scope) for additional details.
 - **Data in customer-owned storage:** On Claude Platform (the Claude API), Access Transparency has no record for data in [customer-owned storage](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md).
+- **Workspaces without Access Transparency:** If Access Transparency is on for only some of your workspaces, your other workspaces get no records.
 
 ## Getting started
 
 If your organization has [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md) or Enterprise Data Controls and doesn’t already have Access Transparency, you don’t need to request it. On Claude Platform or Claude Models on Google Cloud (Anthropic managed), it turns on automatically the first time you start connecting customer-owned storage, attach a customer-managed key, or turn off Anthropic Human Review.
+
+On Claude Platform on AWS, it turns on for one workspace at a time, when you turn on Enterprise Frontier Safeguards or attach a key.
 
 To enable Access Transparency:
 
@@ -76,13 +79,15 @@ To enable Access Transparency:
 
     ### Receive events through the Compliance API
 
-    `anthropic_access` activities appear in your existing Activity Feed under your existing Compliance Access Key; no new endpoint or credentials are required.
+    `anthropic_access` activities appear in your existing Activity Feed under your existing Compliance Access Key; no new endpoint or credentials are required. If the Compliance API is off for your organization, see [Set up the Compliance API](manage-claude-compliance-api-access.md#set-up-the-compliance-api) to turn it on and create a key.
 
-Access Transparency is enabled at the organization level and covers all workspaces. Per-workspace enrollment is not currently available.
+When Anthropic enables Access Transparency for your organization, it covers all workspaces.
 
 ### Access Transparency with customer-managed keys
 
 When Anthropic approves your whole organization for [customer-managed encryption keys](manage-claude-cmek.md) (CMEK), it also enables Access Transparency for the organization. This happens at approval, before you attach a key. On Claude Platform or Claude Models on Google Cloud (Anthropic managed), if you got access through Enterprise Frontier Safeguards or Enterprise Data Controls, attaching your first key turns on Access Transparency instead, unless it’s already on. You don’t need to request Access Transparency separately. Access Transparency still doesn’t cover content in claude.ai. See [What Access Transparency does not cover](#what-access-transparency-does-not-cover).
+
+On Claude Platform on AWS, with access through Enterprise Frontier Safeguards, attaching a key to a workspace turns on Access Transparency for that workspace only.
 
 Note the following about the approval:
 
@@ -94,7 +99,7 @@ The approval doesn’t change your Compliance API setting. Anthropic records Acc
 1.  [Turn on the Compliance API](manage-claude-compliance-api-access.md#set-up-the-compliance-api).
 2.  Read the [Activity Feed](manage-claude-compliance-activity-feed.md) with a [Compliance Access Key or an Admin API key](manage-claude-compliance-api-access.md#which-key-do-you-need). Create an Admin API key after you turn on the Compliance API, because a key created earlier can’t read the feed.
 
-On Claude Platform on AWS, sign in to the Claude Console from the AWS Console with the Admin role. Turn on the **Compliance API** toggle on the [Compliance](spending-rate-limits-6781ad72.md) page. Then, read the feed. Your IAM policy must allow `UpdateComplianceSettings` for the toggle and [`ListComplianceActivities`](../Endpoints/claude-platform-on-aws-iam-actions.md#compliance) for the feed. The `AnthropicFullAccess` policy includes both.
+On Claude Platform on AWS, sign in to the Claude Console from the AWS Console with the Admin role. Turn on the **Compliance API** toggle on the [Compliance](platform-claude-com-playground.md) page. Then, read the feed. Your IAM policy must allow `UpdateComplianceSettings` for the toggle and [`ListComplianceActivities`](../Endpoints/claude-platform-on-aws-iam-actions.md#compliance) for the feed. The `AnthropicFullAccess` policy includes both.
 
 Not every organization that uses CMEK has Access Transparency. For example, it might not be enabled in these cases:
 
@@ -238,7 +243,7 @@ The following table lists which surfaces are covered by Access Transparency. Cov
 
 ### Coverage timing
 
-Access Transparency applies from the time it is enabled for your organization. Content already in your retention window at enablement might also generate events when accessed, but Anthropic does not guarantee coverage for content written before enablement. Treat your enablement date as the start of reliable coverage. There might be a delay of up to 2 hours between enabling Access Transparency and your content being covered.
+Access Transparency applies from the time it is enabled for your organization or workspace. Content already in your retention window at enablement might also generate events when accessed, but Anthropic does not guarantee coverage for content written before enablement. Treat your enablement date as the start of reliable coverage. There might be a delay of up to 2 hours between enabling Access Transparency and your content being covered.
 
 ### Notification timing
 
@@ -281,10 +286,6 @@ Within 2 business days of the access. Configure any SIEM alerting or scheduled e
 ### How do I know which request an anthropic_access event refers to?
 
 Use the `resource_details.id` field. It contains the same message ID (`msg_...`) that the [Messages API](../Endpoints/messages-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. returns in the `id` field of every response body. To make this useful, log `id` in your own systems alongside your internal metadata, such as the application, end user, or conversation that produced the request. When an event arrives, join its `resource_details.id` against your logs to identify exactly which request was viewed.
-
-### Can I enable Access Transparency for a single workspace?
-
-Access Transparency is enabled at the organization level and covers all workspaces.
 
 ### How does Access Transparency relate to CMEK?
 

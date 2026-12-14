@@ -2,7 +2,7 @@
 title: "Strict tool use - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-06T06:31:17Z"
+fetched_at: "2026-12-14T06:30:32Z"
 tags: ["agents", "api"]
 ---
 
@@ -20,20 +20,14 @@ Enforce JSON Schema compliance on Claude’s tool inputs with grammar-constraine
 
 Strict tool use
 
-Feature of  
-[Structured outputs](../Guides/build-with-claude-structured-outputs.md)
-
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRQualifiedZDR eligible (qualified)HIPAAHIPAA eligible
+- Feature of [Structured outputs](../Guides/build-with-claude-structured-outputs.md)
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRQualifiedZDR eligible (qualified)HIPAAHIPAA eligible
 
 Setting `strict: true` on a tool definition guarantees Claude’s tool inputs match your JSON Schema by constraining the model’s token sampling to schema-valid outputs (a technique called grammar-constrained sampling). This page covers why strict mode matters for agents, how to enable it, and common use cases. For the supported JSON Schema subset, see [JSON Schema limitations](../Guides/build-with-claude-structured-outputs.md#json-schema-limitations). For non-strict schema guidance, see [Define tools](agents-and-tools-tool-use-implement-tool-use.md).
 

@@ -2,7 +2,7 @@
 title: "What are customer-managed encryption keys (CMEK)? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15505325"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-13T06:21:48Z"
+fetched_at: "2026-12-14T06:32:15Z"
 tags: ["safety"]
 ---
 

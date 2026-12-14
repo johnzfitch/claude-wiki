@@ -2,7 +2,7 @@
 title: "Thinking in tool and multi-turn workflows - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:32:35Z"
+fetched_at: "2026-12-14T06:31:32Z"
 tags: ["api"]
 ---
 

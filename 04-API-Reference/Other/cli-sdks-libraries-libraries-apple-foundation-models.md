@@ -2,7 +2,7 @@
 title: "Apple Foundation Models - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/apple-foundation-models"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:37Z"
+fetched_at: "2026-12-14T06:31:33Z"
 tags: ["api", "authentication"]
 ---
 
@@ -20,17 +20,12 @@ Use Claude on Apple platforms through the Foundation Models framework with the C
 
 Apple Foundation Models
 
-Feature of  
-[Messages API](../Guides/build-with-claude-working-with-messages.md)
-
-[Status](#feature-availability)  
-Beta
-
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- Claude API
+- Feature of [Messages API](../Guides/build-with-claude-working-with-messages.md)
+- [Status](#feature-availability) Beta
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - Claude API
 
 [Claude for Foundation Models](https://github.com/anthropics/ClaudeForFoundationModels) is a Swift package that makes Claude available as a server-side language model in Apple’s [Foundation Models](https://developer.apple.com/documentation/foundationmodels) framework. The package conforms Claude to the framework’s `LanguageModel` protocol, so you drive it with the same `LanguageModelSession` API you use for Apple’s on-device model: `respond(to:)`, streaming, guided generation, and tool calling all work the same way.
 

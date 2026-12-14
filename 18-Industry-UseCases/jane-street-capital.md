@@ -2,7 +2,7 @@
 title: "Jane Street Capital Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/jane-street-capital"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:47Z"
+fetched_at: "2026-12-14T06:32:47Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -28,6 +28,21 @@ Claude Fable enables agents to take on longer, multi-step tasks. A researcher al
 For Jane Street, what sets Fable apart is “research taste”—the judgment to pursue reasonable strategies and produce thoughtful work. Its agents check their own work, take on more complex projects, and stay focused on long-term goals. As their results become more reliable, Jane Street is bringing agents deeper into its research. Use has spread well beyond the research teams. Designers now often write production-ready code for features and hand it directly to developers to merge.
 
 Jane Street has watched model capability climb quickly on its internal evaluations, which grade an agent’s work on quality, accuracy, and trustworthiness against work its own engineers have already done. Models that once passed just 1% of those tests eventually outgrew them, so Jane Street built a harder agentic coding evaluation. On it, Claude Fable 5.1 improved on Fable 5’s score by 32%. “In internal benchmarks, Claude Fable 5.1 solves more of our coding problems than Fable 5 or Opus 5, and achieves state of the art on trading intuition,” said Craig Falls, Head of Quantitative Research at Jane Street. “While prior models became hard to follow the longer they worked, Fable 5.1 remains readable over long, multi-step tasks.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

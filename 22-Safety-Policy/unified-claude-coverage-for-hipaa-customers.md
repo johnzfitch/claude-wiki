@@ -2,7 +2,7 @@
 title: "Unified Claude Coverage for HIPAA customers | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-13T06:22:01Z"
+fetched_at: "2026-12-14T06:31:45Z"
 tags: ["claude-code", "rag", "safety"]
 ---
 

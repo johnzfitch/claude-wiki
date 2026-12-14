@@ -2,7 +2,7 @@
 title: "API and data retention - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:30:38Z"
+fetched_at: "2026-12-14T06:30:59Z"
 tags: ["api"]
 ---
 
@@ -34,7 +34,7 @@ Different APIs and features have different storage needs. Where a feature does n
 - Only what is technically necessary for the feature to work is retained. Conversation content (your prompts and Claude’s outputs) is not retained by default; the exception is [Covered Models](#model-specific-data-retention-requirements), which require 30-day retention.
 - Retained data is purged on the shortest practical time to live (TTL), and Anthropic aims to give customers control over how long data is retained. What is held, and the retention duration where a specific TTL applies, is documented on each feature’s page.
 
-Several retention models sit outside the Legacy ZDR and HIPAA arrangements described on this page. Data accessible through the [Compliance API](manage-claude-compliance-api.md) follows its own retention model. The [Activity Feed](manage-claude-compliance-activity-feed.md) retains data for 6 years. Chat, file, and project content from claude.ai follows your organization’s retention policy set in [claude.ai \> Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls), unless a user deletes it sooner. [Local session transcripts](manage-claude-compliance-sessions.md#retrieve-local-sessions) come from sessions on users’ machines, in apps such as Cowork and Claude Code. These transcripts are stored for 6 years by default, or for your organization’s custom conversation retention period when a finite one is set (the same claude.ai setting). [Remote session transcripts](manage-claude-compliance-sessions.md#retrieve-remote-sessions) (Cowork in the cloud and Claude Tag) have no default retention period. See [Retention and deletion](manage-claude-compliance-sessions.md#retention-and-deletion). The Compliance API does not capture local sessions for which ZDR is in effect. For organizations with HIPAA readiness enabled, it captures Cowork and Claude Code local sessions only and stores their transcripts for 30 days.
+Several retention models sit outside the Legacy ZDR and HIPAA arrangements described on this page. Data accessible through the [Compliance API](manage-claude-compliance-api.md) follows its own retention model. The [Activity Feed](manage-claude-compliance-activity-feed.md) retains data for 6 years. Chat, file, and project content from claude.ai follows your organization’s retention policy unless a user deletes it sooner. The policy is set on the [Data and privacy](https://claude.ai/admin-settings/data-privacy-controls) page under **Organization settings** in claude.ai. [Local session transcripts](manage-claude-compliance-sessions.md#retrieve-local-sessions) come from sessions on users’ machines, in apps such as Cowork and Claude Code. These transcripts are stored for 6 years by default. If your organization sets a finite custom conversation retention period (the same claude.ai setting), they’re stored for that period instead. [Remote session transcripts](manage-claude-compliance-sessions.md#retrieve-remote-sessions) (Cowork in the cloud and Claude Tag) have no default retention period. See [Retention and deletion](manage-claude-compliance-sessions.md#retention-and-deletion). The Compliance API does not capture local sessions for which ZDR is in effect. For organizations with HIPAA readiness enabled, it captures Cowork and Claude Code local sessions only and stores their transcripts for 30 days.
 
 ## Legacy zero data retention (Legacy ZDR)
 
@@ -82,11 +82,21 @@ This page covers HIPAA readiness for the Claude API. For the full HIPAA Implemen
 ### What HIPAA readiness does not cover
 
 - **Claude consumer products:** Claude Free, Pro, Max, and Ultra plans.
+
 - **Claude Console:** Usage through the Claude Console interface (enabling HIPAA readiness from Console settings is supported; processing PHI through the Console is not covered).
+
 - **Partner-operated platforms:** Claude Models on Google Cloud (Google managed) and Amazon Bedrock. Refer to those platforms’ compliance documentation.
+
 - **Third-party integrations:** Data processed by external tools or services connected to your application.
+
 - **Claude Code:** Claude Code is not covered under HIPAA readiness.
+
+- **[Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md) (EFS):**
+
+  EFS is not a [HIPAA-eligible service](manage-claude-api-and-data-retention.md#hipaa-readiness) and is not covered under your Business Associate Agreement (BAA). Do not send protected health information (PHI) to a workspace that uses EFS.
+
 - **Beta features:** Features in beta are generally not covered under the BAA unless explicitly listed as eligible in the [feature eligibility table](#feature-eligibility).
+
 - **Flagged content and legal holds:** See [Retention regardless of arrangement](#retention-regardless-of-arrangement).
 
 ### PHI handling guidelines
@@ -127,7 +137,7 @@ For more requirements on cloud platforms, see [HIPAA readiness on Claude Models 
 
     ### Open your organization’s HIPAA settings
 
-    In the Claude Console, go to the [Data privacy](spending-rate-limits-6781ad72.md) page (`platform.claude.com/data-controls/privacy`). Organization admins with the HIPAA management permission see a **HIPAA compliance** card there. If the address opens a different page, the card is on that page. If that page has a dropdown menu at the top and you don’t see the card, select **Organization** from it. If your organization is eligible but you can’t open the page or find the option, ask an organization admin to complete these steps.
+    In the Claude Console, go to the [Data privacy](platform-claude-com-playground.md) page (`platform.claude.com/data-controls/privacy`). Organization admins with the HIPAA management permission see a **HIPAA compliance** card there. If the address opens a different page, the card is on that page. If that page has a dropdown menu at the top and you don’t see the card, select **Organization** from it. If your organization is eligible but you can’t open the page or find the option, ask an organization admin to complete these steps.
 
 2.  2
 
@@ -189,7 +199,7 @@ Organizations with a Legacy ZDR arrangement can make these models available in a
 
     ### Open the workspace’s data retention settings
 
-    In the Claude Console, go to the [Data retention](spending-rate-limits-6781ad72.md) page (`platform.claude.com/data-controls/retention`) and select the workspace from the dropdown menu at the top of the page.
+    In the Claude Console, go to the [Data retention](platform-claude-com-playground.md) page (`platform.claude.com/data-controls/retention`) and select the workspace from the dropdown menu at the top of the page.
 
 2.  2
 
@@ -279,7 +289,7 @@ No. HIPAA readiness is enforced at the organization level and automatically bloc
 
 ### How do I request HIPAA-ready API access?
 
-Eligible organizations can enable HIPAA readiness directly in the Claude Console: an organization admin reviews and executes Anthropic’s standard BAA on the [Data privacy](spending-rate-limits-6781ad72.md) page (`platform.claude.com/data-controls/privacy`). If you can’t open that page or find the option, ask an organization admin to enable HIPAA readiness for you. For the steps, see [Getting started with HIPAA readiness](#getting-started-with-hipaa-readiness). If your organization requires a negotiated BAA, contact the [Anthropic sales team](https://claude.com/contact-sales). If an organization admin can’t enable HIPAA readiness in the Console, see [Get help enabling in the Console](#get-help-enabling-in-the-console).
+Eligible organizations can enable HIPAA readiness directly in the Claude Console: an organization admin reviews and executes Anthropic’s standard BAA on the [Data privacy](platform-claude-com-playground.md) page (`platform.claude.com/data-controls/privacy`). If you can’t open that page or find the option, ask an organization admin to enable HIPAA readiness for you. For the steps, see [Getting started with HIPAA readiness](#getting-started-with-hipaa-readiness). If your organization requires a negotiated BAA, contact the [Anthropic sales team](https://claude.com/contact-sales). If an organization admin can’t enable HIPAA readiness in the Console, see [Get help enabling in the Console](#get-help-enabling-in-the-console).
 
 ### Does this apply to Amazon Bedrock or Google Cloud?
 

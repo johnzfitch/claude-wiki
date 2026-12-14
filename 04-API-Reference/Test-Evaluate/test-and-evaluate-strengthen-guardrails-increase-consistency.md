@@ -2,7 +2,7 @@
 title: "Increase output consistency - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
 category: "04-API-Reference/Test-Evaluate"
-fetched_at: "2026-12-06T06:31:48Z"
+fetched_at: "2026-12-14T06:31:19Z"
 tags: ["api", "prompting"]
 ---
 

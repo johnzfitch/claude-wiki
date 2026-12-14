@@ -2,7 +2,7 @@
 title: "CLI authentication options - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:31:27Z"
+fetched_at: "2026-12-14T06:31:33Z"
 tags: ["api", "authentication", "cli"]
 ---
 
@@ -107,7 +107,7 @@ The `unset` and `export` commands changed environment variables only in the shel
 
 ## API key
 
-The CLI also reads your API key from the `ANTHROPIC_API_KEY` environment variable. Get a key from the [Claude Console](spending-rate-limits-6781ad72.md).
+The CLI also reads your API key from the `ANTHROPIC_API_KEY` environment variable. Get a key from the [Claude Console](platform-claude-com-playground.md).
 
 zsh
 
@@ -224,7 +224,14 @@ Run [`ant auth status`](#check-authentication-status) to confirm which profile a
 
 
 
-An `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` in your environment takes precedence over every profile (see [Credential precedence](manage-claude-wif-reference.md#credential-precedence)). Until you unset it, API requests use that credential, whichever profile you select, and `ant` prints a message to stderr that says so.
+An `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` in your environment takes precedence over the active profile and over a profile named by `ANTHROPIC_PROFILE` (see [Credential precedence](manage-claude-wif-reference.md#credential-precedence)). API requests then use that credential, and `ant` prints a note on stderr that says so.
+
+With the [latest version of `ant`](cli-sdks-libraries-cli-quickstart.md#installation), API requests follow these rules unless you pipe a key or token to the command:
+
+- **`--profile` and credentials:** Requests ignore `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN`, so pass `--profile` to use a profile while either variable is set. They also drop any `Authorization` or `X-Api-Key` line in `ANTHROPIC_CUSTOM_HEADERS`. See [Custom headers](cli-sdks-libraries-cli-using.md#custom-headers) in Using the CLI.
+- **`--profile` and the base URL:** Requests ignore `ANTHROPIC_BASE_URL`. They go to `--base-url` if you pass it. Otherwise, they go to the profile’s `base_url`. If the profile has none, they go to `https://api.anthropic.com`.
+- **A signed-out profile:** Requests fail if you pass the profile with `--profile` and it holds no federation settings.
+- **A profile that doesn’t exist:** Requests fail if `--profile` names the profile. If `ANTHROPIC_PROFILE` names it, they fail unless `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` is set.
 
 ## Manage profiles
 

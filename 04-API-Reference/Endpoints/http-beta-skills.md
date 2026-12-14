@@ -2,7 +2,7 @@
 title: "Skills - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/skills"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:32:02Z"
+fetched_at: "2026-12-14T06:31:02Z"
 tags: ["api", "skills"]
 ---
 

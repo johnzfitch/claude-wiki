@@ -2,7 +2,7 @@
 title: "Use analytics chat to ask Claude about usage | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14729354-use-analytics-chat-to-ask-claude-about-usage"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-13T06:21:48Z"
+fetched_at: "2026-12-14T06:31:26Z"
 tags: ["safety"]
 ---
 

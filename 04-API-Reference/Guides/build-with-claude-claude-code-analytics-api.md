@@ -46,7 +46,7 @@ Monitoring
 
 Data & compliance
 
-[Data residency](build-with-claude-data-residency.md)[API and data retention](../Other/manage-claude-api-and-data-retention.md)
+[Data residency](../Other/manage-claude-data-residency.md)[API and data retention](../Other/manage-claude-api-and-data-retention.md)
 
 [Access Transparency](../Other/manage-claude-access-transparency.md)
 

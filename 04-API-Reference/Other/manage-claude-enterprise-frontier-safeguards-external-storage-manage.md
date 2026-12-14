@@ -38,7 +38,7 @@ Use this page after a workspace uses [customer-owned storage](manage-claude-ente
 
 ## Bucket statuses
 
-Find each bucket’s status under **Storage destinations** on the [Data retention](spending-rate-limits-6781ad72.md) page in the Claude Console, with **Organization** selected at the top:
+Find each bucket’s status under **Storage destinations** on the [Data retention](platform-claude-com-playground.md) page in the Claude Console, with **Organization** selected at the top:
 
 | Status | Meaning |
 |:---|:---|
@@ -173,7 +173,7 @@ To stop using your bucket, take it off each workspace first, and remove Anthropi
 
     ### Take your bucket off each workspace
 
-    On the workspace’s [Data retention](spending-rate-limits-6781ad72.md) page, select a card other than **Enterprise Frontier Safeguards**, and save. By default, the **Anthropic managed** card turns [Anthropic Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review) back on. The [Glossary](manage-claude-enterprise-frontier-safeguards-faq.md#glossary) describes each card.
+    On the workspace’s [Data retention](platform-claude-com-playground.md) page, select a card other than **Enterprise Frontier Safeguards**, and save. By default, the **Anthropic managed** card turns [Anthropic Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review) back on. The [Glossary](manage-claude-enterprise-frontier-safeguards-faq.md#glossary) describes each card.
 
     To stop only Transcripts and Safety Cases, select **Not copied to your storage** under **Safety Case and Transcript storage** instead. If the bucket still receives Sealed Safety Data, don’t follow the rest of these steps.
 
@@ -355,7 +355,7 @@ Before you delete it, do the following:
 
 Deleting a storage destination removes nothing from your bucket. Transcripts, Safety Cases, and your team’s responses can still be there, and anyone with access to the bucket and its key can read them. Empty the bucket, including earlier file versions, before anyone uses it for customer-owned storage again.
 
-Under **Storage destinations** on the [Data retention](spending-rate-limits-6781ad72.md) page, select **Delete** in the row’s menu. If the Claude Console refuses the delete, its message says why. If the row is still listed after a few minutes, select **Finish deleting** in its menu. If it’s still listed after an hour, contact your Anthropic account team. Once the row has gone, follow the last step of [Stop using your bucket](#stop-using-your-bucket) to remove Anthropic’s access. You can then delete your bucket.
+Under **Storage destinations** on the [Data retention](platform-claude-com-playground.md) page, select **Delete** in the row’s menu. If the Claude Console refuses the delete, its message says why. If the row is still listed after a few minutes, select **Finish deleting** in its menu. If it’s still listed after an hour, contact your Anthropic account team. Once the row has gone, follow the last step of [Stop using your bucket](#stop-using-your-bucket) to remove Anthropic’s access. You can then delete your bucket.
 
 Send the delete request, as [Stop using your bucket](#api-stop) describes. It takes more than one call. Once it succeeds, [remove Anthropic’s access](#api-remove-access). You can then delete your bucket.
 

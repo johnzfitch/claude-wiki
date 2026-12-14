@@ -2,7 +2,7 @@
 title: "Claude Managed Agents overview - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/overview"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:31:38Z"
+fetched_at: "2026-12-14T06:31:08Z"
 tags: ["agents", "api"]
 ---
 
@@ -22,21 +22,17 @@ Pre-built, configurable agent harness that runs in managed infrastructure. Best 
 
 Beta
 
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Amazon Bedrock
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Anthropic offers two ways to build with Claude, each suited to different use cases:
 
@@ -143,7 +139,7 @@ Claude Managed Agents is in beta. All Managed Agents endpoints require the `mana
 
 To get started, you need:
 
-1.  A [Claude API key](spending-rate-limits-6781ad72.md) from the Claude Console.
+1.  A [Claude API key](platform-claude-com-playground.md) from the Claude Console.
 2.  The `managed-agents-2026-04-01` beta header on all requests.
 3.  Access to Claude Managed Agents (enabled by default for all API accounts).
 

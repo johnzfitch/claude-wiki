@@ -2,9 +2,11 @@
 title: "Create Session - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/sessions/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:30:03Z"
+fetched_at: "2026-12-14T06:30:20Z"
 tags: ["api"]
 ---
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -20,13 +22,13 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 API version 2026-10-21
 
+Claude PlatformAmazon BedrockClaude Platform
+
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/sessions
 
 Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
-
-Create Session
 
 ##### Headers
 
@@ -238,7 +240,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -247,6 +261,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -300,7 +318,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -316,7 +334,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -413,6 +431,40 @@ ID of the `environment` defining the container configuration for this session.
 minLength1
 
 maxLength128
+
+
+
+async_tools: optional [BetaManagedAgentsSessionAsyncToolsParams](https://platform.claude.com/docs/en/api/http/beta/sessions#beta_managed_agents_session_async_tools_params)
+
+
+
+Whether the agent can keep working and respond to messages while its tool calls run. Defaults to disabled. Supported on select models; with `enabled`, session creation fails with an error if the model does not support async tools.
+
+One of the following:
+
+
+
+BetaManagedAgentsSessionAsyncToolsEnabledParams object{ type: "enabled" }
+
+
+
+The agent can keep working while its tool calls run.
+
+type: "enabled"
+
+
+
+
+
+BetaManagedAgentsSessionAsyncToolsDisabledParams object{ type: "disabled" }
+
+
+
+The agent waits for the results of its tool calls before resuming work.
+
+type: "disabled"
+
+
 
 
 
@@ -608,7 +660,7 @@ Vault IDs for stored credentials the agent can use during the session.
 
 
 
-BetaManagedAgentsSession object{ type: "session", id, agent, 14 more }
+BetaManagedAgentsSession object{ type: "session", id, agent, 15 more }
 
 
 
@@ -707,6 +759,9 @@ Response 200
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "budget": null,
   "created_at": "2026-03-15T10:00:00Z",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -777,7 +832,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -842,6 +897,9 @@ Response 200
     "version": 1
   },
   "archived_at": null,
+  "async_tools": {
+    "type": "disabled"
+  },
   "budget": null,
   "created_at": "2026-03-15T10:00:00Z",
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",

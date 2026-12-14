@@ -2,7 +2,7 @@
 title: "List User Profiles - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/user_profiles/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:39Z"
+fetched_at: "2026-12-14T06:30:28Z"
 tags: ["api"]
 ---
 
@@ -29,6 +29,32 @@ List the user profiles in your organization, newest first by default.
 See the [User profiles guide](../Other/manage-claude-user-profiles.md) for how to set up and manage profiles.
 
 ##### Query parameters
+
+
+
+"enforcement_status\[\]": optional array of [BetaUserProfileEnforcementStatus](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_enforcement_status)
+
+
+
+Return only the user profiles whose `enforcement_status` is one of these values: `unrestricted`, `pending`, `restricted` or `banned`. Repeat the parameter to match any of several. With it set, a page may hold fewer than `limit` profiles, or none, and still carry a `next_page`: the service examines a bounded number of profiles per request, and only a null `next_page` means the listing is complete. Rejected with `invalid_request_error` under the `user-profiles-2026-09-04` and earlier beta headers. Fails with `overloaded_error` when a profile's enforcement actions cannot be read for the moment.
+
+One of the following:
+
+"unrestricted"
+
+
+
+"pending"
+
+
+
+"restricted"
+
+
+
+"banned"
+
+
 
 
 
@@ -304,7 +330,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -313,6 +351,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -366,7 +408,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -382,7 +424,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -414,7 +456,7 @@ Only needed for credentials that can act on more than one Workspace. A credentia
 
 
 
-data: array of [BetaUserProfile](platform-claude-com-http-beta-user-profiles.md#beta_user_profile) { type: "user_profile", id, created_at, 8 more }
+data: array of [BetaUserProfile](platform-claude-com-http-beta-user-profiles.md#beta_user_profile) { type: "user_profile", id, access_type, 9 more }
 
 
 
@@ -434,73 +476,7 @@ Unique identifier for this user profile, prefixed `uprof_`.
 
 
 
-created_at: string
-
-
-
-When this user profile was created, in RFC 3339 format.
-
-formatdate-time
-
-metadata: map\[string\]
-
-
-
-Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
-
-name: string or null
-
-
-
-Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one.
-
-
-
-trust_grants: map\[[BetaUserProfileTrustGrant](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_trust_grant) { status }\]
-
-⁠
-
-
-
-
-
-Trust grants for this profile, keyed by grant name. Key omitted when no grant is active or in flight.
-
-
-
-status: "active" or "pending" or "rejected"
-
-
-
-Status of the trust grant.
-
-One of the following:
-
-"active"
-
-
-
-"pending"
-
-
-
-"rejected"
-
-
-
-
-
-updated_at: string
-
-
-
-When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp.
-
-formatdate-time
-
-
-
-access_type: optional "application" or "passthrough"
+access_type: "application" or "passthrough"
 
 
 
@@ -520,35 +496,225 @@ The user profile represents an individual end-user of a product that the platfor
 
 The user profile represents a company that the platform resells Claude access to.
 
-external_id: optional string or null
+
 
-⁠
-
-
+created_at: string
 
 
 
-Platform's own identifier for this user. Not enforced unique. Legacy field, present only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, the value is `external_user_details.reference_id`.
+When this user profile was created, in RFC 3339 format.
+
+formatdate-time
 
 
 
-external_user_details: optional [BetaUserProfileExternalUserDetails](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_external_user_details) { account_status, country, email_hash, 4 more }
+enforcement_actions: array of [BetaUserProfileEnforcementAction](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_enforcement_action)
+
+
+
+The enforcement actions open on this profile; empty when none is open. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+One of the following:
+
+
+
+BetaUserProfileEnforcementActionRestriction object{ type: "restriction", id, action, 3 more }
+
+
+
+Anthropic has limited how it serves the end user until the action is resolved. The end user may still be served in part.
+
+
+
+BetaUserProfileEnforcementActionBan object{ type: "ban", id, action, 3 more }
+
+
+
+Anthropic has stopped serving the end user where the ban applies and does not plan to serve them there again.
+
+type: "ban"
+
+
+
+id: string
+
+
+
+The action's ID (`enac_...`), stable while the action is open.
+
+action: [BetaUserProfileEnforcementActionNextStep](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_enforcement_action_next_step) or null
+
+
+
+Always `null`: the end user cannot clear a ban.
+
+
+
+expires_at: string or null
+
+
+
+Always `null`: a ban has no end date.
+
+formatdate-time
+
+
+
+opened_at: string
+
+
+
+When Anthropic opened the action, in RFC 3339 format.
+
+formatdate-time
+
+
+
+reason: [BetaUserProfileEnforcementActionReason](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_enforcement_action_reason)
+
+
+
+Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`.
+
+One of the following:
+
+"unsupported_region"
+
+
+
+"fraud_or_abuse"
+
+
+
+"high_harm"
+
+
+
+"usage_policy_violation"
+
+
+
+"account_compromise"
+
+
+
+"unspecified"
+
+
+
+
+
+enforcement_status: [BetaUserProfileEnforcementStatus](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_enforcement_status)
+
+
+
+Anthropic's enforcement status of this profile, from its open enforcement actions and any identity check under review, by the first rule that applies: `banned` while any open action is a `ban`; `pending` while a restriction that an identity check can clear is open, the end user has submitted that check, Anthropic's review of it has not ended, and no open action's `reason` is `account_compromise`; `restricted` while any action is open; `unrestricted` while none is. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+One of the following:
+
+"unrestricted"
+
+
+
+"pending"
+
+
+
+"restricted"
+
+
+
+"banned"
+
+
+
+
+
+external_user_details: [BetaUserProfileExternalUserDetails](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_external_user_details) { account_status, country, email_hash, 4 more }
 
 
 
 Details about the entity this profile represents, as the platform states them; not verified by Anthropic. Every field is present, `null` until the platform supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`.
 
-
-
-external_user_onboarded_at: optional string or null
-
-⁠
-
-
+metadata: map\[string\]
 
 
 
-When the entity this profile represents opened its account with the platform, as stated by the platform, in RFC 3339 format (UTC). `null` until the platform supplies one. Legacy field, present only under the `user-profiles-2026-08-18` beta header; without a legacy header, the value is `external_user_details.onboarded_at`.
+Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
+
+name: string or null
+
+
+
+Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one.
+
+
+
+policy_attestations: map\[[BetaUserProfilePolicyAttestation](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_policy_attestation)\]
+
+
+
+Policy attestations recorded on this profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. Send the `platform-efs-attestation-2026-11-05` beta header to read these; without that header this can be `{}` whatever the profile holds.
+
+One of the following:
+
+
+
+BetaUserProfilePolicyAttestationListMatch object{ type: "list", eligibility_list_id }
+
+
+
+The platform found the end customer in a version of the attestation key's eligibility list.
+
+type: "list"
+
+
+
+eligibility_list_id: string
+
+
+
+ID of the version of the attestation key's eligibility list in which the platform found the end customer, prefixed `elst_`.
+
+
+
+BetaUserProfilePolicyAttestationDefinition object{ type: "policy" }
+
+
+
+The platform itself applied the definition in the attestation key's policy. Only platforms that Anthropic has approved to apply the definition themselves may use this type. Others use `list`.
+
+type: "policy"
+
+
+
+
+
+BetaUserProfilePolicyAttestationUnspecified object{ type: "unspecified" }
+
+
+
+The attestation was recorded without saying how it was established.
+
+type: "unspecified"
+
+
+
+
+
+programs: [BetaUserProfilePrograms](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_programs) { cyber, efs }
+
+
+
+The profile's standing in each Anthropic program, such as the Cyber Verification Program. Present when the request sends no user-profiles beta header; absent under the `user-profiles-2026-09-04` and earlier beta headers, which serve `trust_grants` instead.
+
+
+
+updated_at: string
+
+
+
+When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp.
 
 formatdate-time
 
@@ -567,7 +733,6 @@ cURL
 ```python
 curl https://api.anthropic.com/v1/user_profiles \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: user-profiles-2026-08-18' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 
@@ -584,18 +749,10 @@ Response 200
   "data": [
     {
       "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-      "created_at": "2026-03-15T10:00:00Z",
-      "metadata": {},
-      "name": "Example User",
-      "trust_grants": {
-        "cyber": {
-          "status": "active"
-        }
-      },
-      "type": "user_profile",
-      "updated_at": "2026-03-15T10:00:00Z",
       "access_type": "application",
-      "external_id": "user_12345",
+      "created_at": "2026-03-15T10:00:00Z",
+      "enforcement_actions": [],
+      "enforcement_status": "unrestricted",
       "external_user_details": {
         "account_status": "active",
         "country": "US",
@@ -605,14 +762,26 @@ Response 200
         "onboarded_at": "2024-11-02T08:15:00Z",
         "reference_id": "user_12345"
       },
-      "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+      "metadata": {},
+      "name": "Example User",
+      "policy_attestations": {},
+      "programs": {
+        "cyber": {
+          "requirements": null,
+          "status": "active",
+          "tiers": {}
+        },
+        "efs": null
+      },
+      "type": "user_profile",
+      "updated_at": "2026-03-15T10:00:00Z"
     }
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -627,18 +796,10 @@ Response 200
   "data": [
     {
       "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-      "created_at": "2026-03-15T10:00:00Z",
-      "metadata": {},
-      "name": "Example User",
-      "trust_grants": {
-        "cyber": {
-          "status": "active"
-        }
-      },
-      "type": "user_profile",
-      "updated_at": "2026-03-15T10:00:00Z",
       "access_type": "application",
-      "external_id": "user_12345",
+      "created_at": "2026-03-15T10:00:00Z",
+      "enforcement_actions": [],
+      "enforcement_status": "unrestricted",
       "external_user_details": {
         "account_status": "active",
         "country": "US",
@@ -648,7 +809,19 @@ Response 200
         "onboarded_at": "2024-11-02T08:15:00Z",
         "reference_id": "user_12345"
       },
-      "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+      "metadata": {},
+      "name": "Example User",
+      "policy_attestations": {},
+      "programs": {
+        "cyber": {
+          "requirements": null,
+          "status": "active",
+          "tiers": {}
+        },
+        "efs": null
+      },
+      "type": "user_profile",
+      "updated_at": "2026-03-15T10:00:00Z"
     }
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="

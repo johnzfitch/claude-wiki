@@ -2,7 +2,7 @@
 title: "Mid-conversation system messages and tool changes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:31:20Z"
+fetched_at: "2026-12-14T06:31:25Z"
 tags: ["api", "prompting"]
 ---
 
@@ -20,19 +20,15 @@ Change system instructions or tool availability partway through a conversation w
 
 Mid-conversation system messages
 
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- [Models](#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 Usage differs by product
 

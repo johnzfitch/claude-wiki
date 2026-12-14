@@ -2,7 +2,7 @@
 title: "Get Artifact Activity - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/analytics/artifacts/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:30:18Z"
+fetched_at: "2026-12-14T06:30:37Z"
 tags: ["api"]
 ---
 
@@ -47,7 +47,7 @@ formatdate
 
 
 
-filter: optional array of string
+"filter\[\]": optional array of string
 
 
 
@@ -57,7 +57,7 @@ maxItems100
 
 
 
-group_by: optional array of [AnalyticsArtifactGroupBy](https://platform.claude.com/docs/en/api/http/organization/analytics#analytics_artifact_group_by)
+"group_by\[\]": optional array of [AnalyticsArtifactGroupBy](https://platform.claude.com/docs/en/api/http/organization/analytics#analytics_artifact_group_by)
 
 
 
@@ -184,9 +184,10 @@ cURL
 
 
 ```python
-curl https://api.anthropic.com/v1/organizations/analytics/artifacts \
+curl -G https://api.anthropic.com/v1/organizations/analytics/artifacts \
     -H 'anthropic-version: 2026-10-21' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'date=2026-09-01'
 ```
 
 Response 200
@@ -216,7 +217,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

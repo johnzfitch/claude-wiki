@@ -2,7 +2,7 @@
 title: "Use the console on your server - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/console"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:21Z"
+fetched_at: "2026-12-14T06:31:47Z"
 tags: ["agents", "api"]
 ---
 
@@ -95,7 +95,16 @@ An agent or session that was created with the server API key, such as the quicks
 
 ## Turn off the console
 
-The server serves the console by default. To turn it off, set `console.serve: false` in the [settings file](managed-agents-self-hosted-configuration-reference.md#where-settings-go), and restart the server. The server then stops serving the console. Agents and sessions keep working through the API.
+The server serves the console by default. To turn it off, add `serve: false` to the `console` section of the [settings file](managed-agents-self-hosted-configuration-reference.md#where-settings-go), or add the section if the file has none:
+
+```python
+console:
+  serve: false
+```
+
+
+
+Then, [restart your servers](managed-agents-self-hosted-configuration-reference.md#apply-a-change-to-the-settings-file). The server stops serving the console, but agents and sessions keep working through the API.
 
 ## Next steps
 

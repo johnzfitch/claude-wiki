@@ -2,7 +2,7 @@
 title: "Self-hosted Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:31:39Z"
+fetched_at: "2026-12-14T06:31:10Z"
 tags: ["agents", "api", "security"]
 ---
 

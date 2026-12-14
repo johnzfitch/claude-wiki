@@ -2,7 +2,7 @@
 title: "Brand.ai Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/brand-ai"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:40Z"
+fetched_at: "2026-12-14T06:32:08Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -79,21 +79,6 @@ Brand.ai sees AI transforming not just brand management, but entire organization
 Their vision goes beyond just maintaining brand consistency. Instead of enforcing static guidelines, brand.ai aims to create living brand ecosystems that evolve naturally. “We want to build something that makes traditional brand books obsolete,” said Kantor. “A dynamic system where brands can grow and adapt while staying true to their core identity.”
 
 With Claude’s intelligent automation, brand.ai is unleashing the full potential of creative teams to shape stronger, more resonant brands. “The brand is the soul of the company,” says Kantor, and this soul now shines brighter as AI amplifies human creativity rather than constraining it.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

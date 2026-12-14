@@ -2,7 +2,7 @@
 title: "Define outcomes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/define-outcomes"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:31:35Z"
+fetched_at: "2026-12-14T06:31:06Z"
 tags: ["api"]
 ---
 
@@ -22,23 +22,17 @@ Outcomes
 
 Beta
 
-Feature of  
-[Managed Agents](managed-agents-overview.md)
-
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Managed Agents](managed-agents-overview.md)
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 An outcome tells the session what the end result should look like and how to measure its quality. The agent works toward that target, self-evaluating and iterating until the outcome is met.
 

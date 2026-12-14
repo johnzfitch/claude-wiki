@@ -2,7 +2,7 @@
 title: "Preserved thinking - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:31:20Z"
+fetched_at: "2026-12-14T06:31:26Z"
 tags: ["agents", "api"]
 ---
 
@@ -20,19 +20,15 @@ On Claude models that run the prefix check, preserved thinking determines whethe
 
 Preserved thinking
 
-Safeguard of  
-[Thinking](build-with-claude-thinking.md)
-
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- All platforms
+- Safeguard of [Thinking](build-with-claude-thinking.md)
+- [Models](#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - All platforms
 
 Claude can build on its reasoning from earlier turns when your code sends the thinking blocks back. *Preserved thinking* determines which of those blocks it can use. On [models with preserved thinking](build-with-claude-preserved-thinking-prefix-checks.md#outcomes), usable blocks stay in context and are billed as input. [Send assistant turns back exactly](build-with-claude-preserved-thinking-change-tools-or-instructions.md#append-assistant-turns-exactly-as-returned) as the API returned them.
 

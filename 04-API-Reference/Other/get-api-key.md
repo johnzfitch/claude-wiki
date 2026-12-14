@@ -2,7 +2,7 @@
 title: "Get your Claude API key - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/get-api-key"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:07Z"
+fetched_at: "2026-12-14T06:30:52Z"
 tags: ["api"]
 ---
 
@@ -40,7 +40,7 @@ Your role must allow you to create a key. To check which roles can, see [Who can
 
     ### Open the API keys page
 
-    In the Claude Console, open the [API keys](spending-rate-limits-6781ad72.md) page (`platform.claude.com/keys/api-keys`).
+    In the Claude Console, open the [API keys](platform-claude-com-playground.md) page (`platform.claude.com/keys/api-keys`).
 
 3.  3
 

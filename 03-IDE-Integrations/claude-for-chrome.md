@@ -2,8 +2,7 @@
 title: "Claude in Chrome | Claude by Anthropic"
 source_url: "https://www.claude.com/claude-for-chrome"
 category: "03-IDE-Integrations"
-fetched_at: "2026-12-13T06:21:42Z"
-last_modified: "Sun, 13 Dec 2026 06:20:22 GMT"
+fetched_at: "2026-12-14T06:30:23Z"
 tags: ["claude-code", "ide"]
 ---
 

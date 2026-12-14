@@ -2,7 +2,7 @@
 title: "Manage tool context - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-06T06:29:38Z"
+fetched_at: "2026-12-14T06:30:02Z"
 tags: ["api"]
 ---
 

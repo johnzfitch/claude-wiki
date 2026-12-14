@@ -2,7 +2,7 @@
 title: "Models - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/models"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:30:37Z"
+fetched_at: "2026-12-14T06:30:54Z"
 tags: ["api"]
 ---
 
@@ -143,7 +143,7 @@ Effort (reasoning_effort) capability details.
 
 
 
-BetaModelCapabilities object{ batch, citations, code_execution, 8 more }
+BetaModelCapabilities object{ async_tools, batch, citations, 9 more }
 
 
 

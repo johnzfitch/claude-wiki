@@ -2,7 +2,7 @@
 title: "Delete or rename a conversation | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8230524-how-can-i-delete-or-rename-a-conversation"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-13T06:22:00Z"
+fetched_at: "2026-12-14T06:32:25Z"
 tags: ["claude-ai"]
 ---
 

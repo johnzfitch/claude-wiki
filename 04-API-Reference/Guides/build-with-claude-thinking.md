@@ -2,7 +2,7 @@
 title: "Thinking - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/thinking"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:30:33Z"
+fetched_at: "2026-12-14T06:30:53Z"
 tags: ["api", "prompting"]
 ---
 
@@ -20,18 +20,14 @@ Understand how Claude’s thinking works: turn it on, read thinking output, stee
 
 Thinking
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 Usage differs by product
 

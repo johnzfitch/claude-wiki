@@ -2,7 +2,7 @@
 title: "Get a Model - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/models/retrieve"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:47Z"
+fetched_at: "2026-12-14T06:30:34Z"
 tags: ["api"]
 ---
 
@@ -115,6 +115,9 @@ Response 200
 {
   "id": "claude-opus-5-5",
   "capabilities": {
+    "async_tools": {
+      "supported": true
+    },
     "batch": {
       "supported": true
     },
@@ -202,7 +205,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -216,6 +219,9 @@ Response 200
 {
   "id": "claude-opus-5-5",
   "capabilities": {
+    "async_tools": {
+      "supported": true
+    },
     "batch": {
       "supported": true
     },

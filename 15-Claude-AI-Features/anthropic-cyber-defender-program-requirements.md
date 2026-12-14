@@ -2,7 +2,7 @@
 title: "Anthropic Cyber Defender Program Requirements | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18991323-anthropic-cyber-defender-program-requirements"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-13T06:22:27Z"
+fetched_at: "2026-12-14T06:32:24Z"
 tags: ["claude-ai"]
 ---
 

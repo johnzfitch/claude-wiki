@@ -2,7 +2,7 @@
 title: "BlueFlame Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/blueflame"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:36Z"
+fetched_at: "2026-12-14T06:32:38Z"
 tags: ["api", "case-studies", "enterprise"]
 ---
 
@@ -72,6 +72,21 @@ This capability has proven transformative for both clients and BlueFlame’s bus
 BlueFlame sees AI as key to leveling the playing field in investment analysis. “As teams get more comfortable with the technology and it improves, we see AI playing a bigger role in the investment decision process itself,” said Chu.
 
 The company views their partnership with Anthropic as crucial to realizing their long term vision. “The partnership between Anthropic’s horizontal technology and BlueFlame’s vertical application delivers the best of both worlds to clients,” said Lindemann. Together, they’re democratizing institutional-grade analysis capabilities, enabling lean teams to compete effectively in an increasingly sophisticated investment landscape.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

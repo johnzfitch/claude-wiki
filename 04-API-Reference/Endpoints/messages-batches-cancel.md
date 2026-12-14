@@ -2,7 +2,7 @@
 title: "Cancel a Message Batch - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/messages/batches/cancel"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:30:16Z"
+fetched_at: "2026-12-14T06:30:35Z"
 tags: ["api"]
 ---
 
@@ -136,7 +136,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

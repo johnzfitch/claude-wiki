@@ -2,7 +2,7 @@
 title: "Per-message effort - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/effort-per-message"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:30:27Z"
+fetched_at: "2026-12-14T06:30:46Z"
 tags: ["api"]
 ---
 
@@ -22,23 +22,18 @@ Per-message effort
 
 Beta
 
-Feature of  
-[Effort](build-with-claude-effort.md)
-
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Beta header](#feature-availability)  
-- 
-  Copy`mid-conversation-output-config-2026-07-01`
+- Feature of [Effort](build-with-claude-effort.md)
+- [Models](#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Beta header](#feature-availability) 
+  - 
+    Copy`mid-conversation-output-config-2026-07-01`
 
 A per-message effort change sets a new effort level for later turns of a conversation without changing the request’s top-level value, so the cached prefix still matches.
 

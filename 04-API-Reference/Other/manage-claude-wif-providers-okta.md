@@ -2,7 +2,7 @@
 title: "Use WIF with Okta - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-providers/okta"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:14Z"
+fetched_at: "2026-12-14T06:31:40Z"
 tags: ["api"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Assign a program to workspaces in Claude Console | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16764810"
 category: "21-Account-Support"
-fetched_at: "2026-12-13T06:21:51Z"
+fetched_at: "2026-12-14T06:32:18Z"
 tags: ["account"]
 ---
 

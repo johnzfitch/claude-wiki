@@ -2,7 +2,7 @@
 title: "Extended thinking - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:32:29Z"
+fetched_at: "2026-12-14T06:31:26Z"
 tags: ["api", "prompting"]
 ---
 
@@ -20,21 +20,15 @@ Configure manual extended thinking with a fixed budget_tokens budget on Claude m
 
 Extended thinking
 
-Feature of  
-[Thinking](build-with-claude-thinking.md)
-
-[Status](#feature-availability)  
-Legacy
-
-[Models](#feature-availability)  
-- Limited model support; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- All platforms
+- Feature of [Thinking](build-with-claude-thinking.md)
+- [Status](#feature-availability) Legacy
+- [Models](#feature-availability) 
+  - Limited model support; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - All platforms
 
 
 

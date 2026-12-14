@@ -2,7 +2,7 @@
 title: "C# SDK - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/csharp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:38Z"
+fetched_at: "2026-12-14T06:31:34Z"
 tags: ["api", "cli", "sdk"]
 ---
 
@@ -22,7 +22,7 @@ The Anthropic C# SDK provides convenient access to the Claude API from applicati
 
 
 
-For API feature documentation with code examples, see the [API reference](../Endpoints/overview.md). This page covers C#-specific SDK features and configuration.
+This page covers what’s specific to the C# SDK. To use Claude’s features, such as tools and structured outputs, see the guides in the [Features overview](../Guides/build-with-claude-overview.md). For every API method and parameter, see the [C# API Reference](https://platform.claude.com/docs/en/api/csharp).
 
 
 
@@ -98,13 +98,17 @@ AnthropicClient client = new() { ApiKey = "my-anthropic-api-key" };
 
 Or using a combination of the two approaches.
 
-See this table for the available options:
+The options in this table set the credential and the base URL. Other sections cover more options, such as [request timeouts](#timeouts) and [retry settings](#retries).
 
-| Property    | Environment variable   | Required | Default value                 |
-|-------------|------------------------|----------|-------------------------------|
-| `ApiKey`    | `ANTHROPIC_API_KEY`    | false    | \-                            |
-| `AuthToken` | `ANTHROPIC_AUTH_TOKEN` | false    | \-                            |
-| `BaseUrl`   | `ANTHROPIC_BASE_URL`   | true     | `"https://api.anthropic.com"` |
+| Property    | Environment variable   | Default value                 |
+|-------------|------------------------|-------------------------------|
+| `ApiKey`    | `ANTHROPIC_API_KEY`    | None                          |
+| `AuthToken` | `ANTHROPIC_AUTH_TOKEN` | None                          |
+| `BaseUrl`   | `ANTHROPIC_BASE_URL`   | `"https://api.anthropic.com"` |
+
+To call the API, the client needs a credential. Without one, the API returns a 401 error. The client can find one from a [CLI sign-in](cli-sdks-libraries-cli-authentication.md) or [Workload Identity Federation](manage-claude-workload-identity-federation.md), so you don’t have to set one with these options.
+
+To pass a credential yourself, set `AuthToken` to an access token, such as one that federation issues, or set `ApiKey` to a [Developer API key](manage-claude-api-keys.md). For which source wins, see the SDK’s [credential precedence](manage-claude-wif-reference.md#credential-precedence).
 
 ### Modifying configuration
 
@@ -208,7 +212,7 @@ Console.WriteLine(message);
 
 ## Timeouts
 
-Requests time out after 10 minutes by default.
+By default, non-streaming requests time out after 10 minutes. If `MaxTokens` is below 20,000, the timeout is shorter, down to 30 seconds.
 
 To set a custom timeout, configure the client using the `Timeout` option:
 
@@ -236,6 +240,8 @@ Console.WriteLine(message);
 ```
 
 
+
+By default, a stream that has started fails after 5 minutes with no data. To change that limit, set `StreamIdleTimeout` on the client or in `WithOptions` (`Timeout.InfiniteTimeSpan` for no limit).
 
 ## Pagination
 
@@ -377,10 +383,17 @@ To save the response content to a file, or any [`Stream`](https://learn.microsof
 
 ```python
 using System.IO;
+using Anthropic;
+using Anthropic.Models.Files;
+
+AnthropicClient client = new();
+
+FileDownloadParams parameters = new() { FileID = "file_011CNha8iCJcU1wXNR6q4V8w" };
+var path = "/home/user/documents/report.pdf";
 
 using var response = await client.Files.Download(parameters);
 using var contentStream = await response.ReadAsStream();
-using var fileStream = File.Open(path, FileMode.OpenOrCreate);
+using var fileStream = File.Open(path, FileMode.Create);
 await contentStream.CopyToAsync(fileStream); // Or any other Stream
 ```
 
@@ -429,17 +442,7 @@ await foreach (var item in response.Enumerate())
 
 ### Logging
 
-
-
-All log messages are intended for debugging only. The format and content of log messages may change between releases.
-
-Enable debug logging by setting an environment variable:
-
-```python
-export ANTHROPIC_LOG=debug
-```
-
-
+The SDK has no logging option. To log requests, write a middleware with `Handler.Create()` and set it in `Handlers` when you create the client. For an example, see the [Registering middleware](cli-sdks-libraries-middleware.md#registering-middleware) section of the SDK middleware page.
 
 ### OpenTelemetry tracing
 
@@ -489,5 +492,5 @@ Every request to the Claude API uses an API version. With this SDK, your request
 
 - [GitHub repository](https://github.com/anthropics/anthropic-sdk-csharp)
 - [NuGet package](https://www.nuget.org/packages/Anthropic)
-- [API reference](../Endpoints/overview.md)
+- [C# API Reference](https://platform.claude.com/docs/en/api/csharp)
 - [Streaming Messages](../Guides/build-with-claude-streaming.md)

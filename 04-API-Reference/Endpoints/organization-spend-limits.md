@@ -2,7 +2,7 @@
 title: "Spend Limits - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/spend_limits"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:53Z"
+fetched_at: "2026-12-14T06:30:40Z"
 tags: ["api"]
 ---
 
@@ -29,11 +29,113 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-SpendLimit object{ type: "spend_limit", id, amount, 6 more }
+SpendLimit object{ type: "spend_limit", id, amount, 7 more }
 
 
 
 A configured spend limit: a cap on metered spend for one scope and period.
+
+
+
+SpendLimitAutoRaise object{ expires_at, reverts_to, spend_limit_increase_request_id }
+
+
+
+An automatic raise on a per-user limit, set when a member's spend-limit increase request was approved automatically. Anthropic reverts the limit some time after `expires_at`, unless it is set to a different amount first.
+
+
+
+SpendLimitAutoRaiseRevertsTo = [SpendLimitAutoRaiseRevertsToAmount](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_limit_auto_raise_reverts_to_amount) or [SpendLimitAutoRaiseRevertsToInherited](https://platform.claude.com/docs/en/api/http/organization/spend_limits#spend_limit_auto_raise_reverts_to_inherited)
+
+
+
+What the revert does: restore the member's earlier per-user amount, or remove this limit so an inherited one applies again.
+
+One of the following:
+
+
+
+SpendLimitAutoRaiseRevertsToAmount object{ type: "amount", amount }
+
+
+
+The member had a per-user limit before the raise. The revert restores this amount.
+
+
+
+type: "amount"
+
+
+
+Always `amount` for this variant.
+
+defaultamount
+
+amount: string
+
+
+
+The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+
+
+SpendLimitAutoRaiseRevertsToInherited object{ type: "inherited" }
+
+
+
+The member had no per-user limit for this period before the raise. The revert removes this limit, and any inherited limit applies again.
+
+
+
+type: "inherited"
+
+
+
+Always `inherited` for this variant.
+
+defaultinherited
+
+
+
+SpendLimitAutoRaiseRevertsToAmount object{ type: "amount", amount }
+
+
+
+The member had a per-user limit before the raise. The revert restores this amount.
+
+
+
+type: "amount"
+
+
+
+Always `amount` for this variant.
+
+defaultamount
+
+amount: string
+
+
+
+The per-user limit the member had before the raise, as a non-negative integer decimal string in the minor unit of the limit's `currency`.
+
+
+
+SpendLimitAutoRaiseRevertsToInherited object{ type: "inherited" }
+
+
+
+The member had no per-user limit for this period before the raise. The revert removes this limit, and any inherited limit applies again.
+
+
+
+type: "inherited"
+
+
+
+Always `inherited` for this variant.
+
+defaultinherited
 
 
 
@@ -257,7 +359,7 @@ Tagged ID of the workspace the spend limit applies to.
 
 
 
-SpendSummary object{ actor, amount, currency, 5 more }
+SpendSummary object{ actor, amount, auto_raise, 6 more }
 
 
 

@@ -2,7 +2,7 @@
 title: "Context editing - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/context-editing"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:30:26Z"
+fetched_at: "2026-12-14T06:30:46Z"
 tags: ["api", "cli", "sdk"]
 ---
 
@@ -22,21 +22,15 @@ Context editing
 
 Beta
 
-Feature of  
-[Messages API](build-with-claude-working-with-messages.md)
-
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Beta header](#feature-availability)  
-- 
-  Copy`context-management-2025-06-27`
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Messages API](build-with-claude-working-with-messages.md)
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Beta header](#feature-availability) 
+  - 
+    Copy`context-management-2025-06-27`
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAANot HIPAA eligible
 
 ## Overview
 
@@ -65,6 +59,8 @@ Share feedback on this feature through the [feedback form](https://forms.gle/YXC
 The `clear_tool_uses_20250919` strategy clears tool results when conversation context grows beyond your configured threshold. This is particularly useful for agentic workflows with heavy tool use. Older tool results (such as file contents or search results) are no longer needed once Claude has processed them.
 
 When activated, the API automatically clears the oldest tool results in chronological order. The API replaces each cleared result with placeholder text indicating to Claude that it was removed. By default, only tool results are cleared. You can optionally clear both tool results and tool calls (the tool use parameters) by setting `clear_tool_inputs` to `true`.
+
+With [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), you can answer a tool call with `status: "running"`. The strategy never clears such a call. It also never clears any of that call’s results even after the call has ended. The strategy doesn’t count such a call for `keep` or for a `trigger` in `tool_uses`, and the call’s tokens stay in the prompt.
 
 ### Thinking block clearing
 
@@ -411,6 +407,8 @@ print(response)
 ```
 
 ## Configuration options for tool result clearing
+
+None of these options clears a tool call that you answered with `status: "running"`. None clears that call’s results either: see [Tool result clearing](#tool-result-clearing).
 
 | Configuration option | Default | Description |
 |----|----|----|

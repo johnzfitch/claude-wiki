@@ -27,8 +27,6 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 DELETE/v1/files/{file_id}
 
-Delete File
-
 ##### Path parameters
 
 file_id: string
@@ -247,7 +245,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -256,6 +266,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -309,7 +323,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -325,7 +339,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -443,7 +457,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -479,8 +493,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/files/{file_id}/content
-
-Download File
 
 ##### Path parameters
 
@@ -700,7 +712,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -709,6 +733,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -762,7 +790,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -778,7 +806,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -896,11 +924,9 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/files
 
-List Files
-
 ##### Query parameters
 
-ids: optional array of string
+"ids\[\]": optional array of string
 
 
 
@@ -1144,7 +1170,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -1153,6 +1191,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -1206,7 +1248,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -1222,7 +1264,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -1450,7 +1492,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -1497,8 +1539,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/files/{file_id}
-
-Get File Metadata
 
 ##### Path parameters
 
@@ -1718,7 +1758,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -1727,6 +1779,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -1780,7 +1836,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -1796,7 +1852,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -1907,7 +1963,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -1952,8 +2008,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/files
-
-Upload File
 
 ##### Headers
 
@@ -2165,7 +2219,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -2174,6 +2240,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -2227,7 +2297,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -2243,7 +2313,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -2388,7 +2458,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -2508,6 +2578,8 @@ The ID of the scoping resource (e.g., the session ID).
 Source: https://platform.claude.com/docs/en/api/beta/messages/count_tokens
 Path: 04-API-Reference/Endpoints/http-beta-messages-count-tokens.md
 
+Claude PlatformAmazon BedrockClaude Platform
+
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 1.  [API reference](http.md)
@@ -2521,6 +2593,8 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 API version 2026-10-21
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -2742,7 +2816,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -2751,6 +2837,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -2804,7 +2894,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -2820,7 +2910,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -3077,23 +3167,13 @@ Best combination of speed and intelligence
 
 
 
-"claude-mythos-preview"⁠Deprecated
-
-
-
-New class of intelligence, strongest in coding and cybersecurity
-
-Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-
-
 "claude-opus-4-5"⁠Deprecated
 
 
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 
 
@@ -3103,7 +3183,7 @@ Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. V
 
 Powerful intelligence for long-running agents and coding
 
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
+Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
 
 string
 
@@ -3641,7 +3721,7 @@ One of the following:
 
 
 
-tools: optional array of [BetaTool](platform-claude-com-http-beta-messages.md#beta_tool) or [BetaToolBash20241022](platform-claude-com-http-beta-messages.md#beta_tool_bash_20241022) or [BetaToolBash20250124](platform-claude-com-http-beta-messages.md#beta_tool_bash_20250124) or 25 more
+tools: optional array of [BetaTool](platform-claude-com-http-beta-messages.md#beta_tool) or [BetaToolBash20241022](platform-claude-com-http-beta-messages.md#beta_tool_bash_20241022) or [BetaToolBash20250124](platform-claude-com-http-beta-messages.md#beta_tool_bash_20250124) or 26 more
 
 
 
@@ -3905,7 +3985,7 @@ BetaAdvisorTool20260301 object{ type: "advisor_20260301", model, name, 7 more }
 
 
 
-BetaToolSearchToolBm25_20251119 object{ type, name, allowed_callers, 3 more }
+BetaToolSearchToolBM25_20251119 object{ type, name, allowed_callers, 3 more }
 
 
 
@@ -3931,13 +4011,25 @@ Allows configuring enabled status and defer_loading for all tools from an MCP se
 
 
 
+BetaWaitTool20261101 object{ type: "wait_20261101", name, cache_control, max_wait_seconds }
+
+
+
+The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call.
+
+The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to.
+
+
+
 output_format: optional [BetaJSONOutputFormat](platform-claude-com-http-beta-messages.md#beta_json_output_format) { type: "json_schema", schema } or null⁠Deprecated
 
 
 
-Deprecated: Use `output_config.format` instead. See [structured outputs](../Guides/build-with-claude-structured-outputs.md)
+A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](../Guides/build-with-claude-structured-outputs.md)
 
-A schema to specify Claude's output format in responses. This parameter will be removed in a future release.
+Use `output_config.format` instead. This parameter will be removed in a future release.
 
 type: "json_schema"
 
@@ -4053,6 +4145,30 @@ The `compaction` block's `tool_changes` differs from what was returned with the 
 
 
 
+HTTP status 400error_code: "document_text_limit_exceeded"
+
+
+
+The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+
+
+
+HTTP status 400error_code: "mcp_server_name_invalid"
+
+
+
+The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
+
+
+HTTP status 400error_code: "media_processing_failed"
+
+
+
+The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
+
+
 HTTP status 400error_code: "organization_on_hold"
 
 
@@ -4082,6 +4198,14 @@ HTTP status 400error_code: "request_body_encoding_unsupported"
 
 
 The request's `Content-Encoding` is not supported.
+
+
+
+HTTP status 400error_code: "request_json_values_limit_exceeded"
+
+
+
+The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
 
 
@@ -4145,6 +4269,23 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
           "system": [
             {
               "text": "Today'\''s date is 2024-06-01.",
+              "type": "text"
+            }
+          ],
+          "thinking": {
+            "type": "adaptive"
+          },
+          "tools": [
+            {
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "location": {
+                    "description": "The city and state, e.g. San Francisco, CA",
+                    "type": "string"
+                  },
+                  "unit": {
+                    "description": "Unit for the output - one of (celsius, fahrenheit)",
 
 ---
 
@@ -7444,6 +7585,8 @@ Response 200
 Source: https://platform.claude.com/docs/en/api/beta/messages
 Path: 04-API-Reference/Endpoints/http-beta-messages.md
 
+Claude PlatformAmazon BedrockClaude Platform
+
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 1.  [API reference](http.md)
@@ -7456,6 +7599,8 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 API version 2026-10-21
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -8551,7 +8696,7 @@ BetaBrowserHoverToolUseBlock object{ type: "tool_use", id, input, 3 more }
 
 
 
-BetaBrowserJavascriptExecConfig object{ defer_loading, enabled }
+BetaBrowserJavaScriptExecConfig object{ defer_loading, enabled }
 
 
 
@@ -8571,7 +8716,7 @@ Whether this member is offered to the model. Default is per member, per the tool
 
 
 
-BetaBrowserJavascriptExecInput object{ text, tab_id }
+BetaBrowserJavaScriptExecInput object{ text, tab_id }
 
 
 
@@ -8591,7 +8736,7 @@ Tab to act on. Defaults to the active tab when omitted.
 
 
 
-BetaBrowserJavascriptExecToolUseBlock object{ type: "tool_use", id, input, 3 more }
+BetaBrowserJavaScriptExecToolUseBlock object{ type: "tool_use", id, input, 3 more }
 
 
 
@@ -13034,7 +13179,7 @@ defaultrefusal
 
 
 
-category: "cyber" or "bio" or "frontier_llm" or 2 more or null
+category: "cyber" or "bio" or "frontier_llm" or 3 more or null
 
 
 
@@ -13071,6 +13216,12 @@ The request asks the model to reproduce its internal reasoning in the response t
 
 
 The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+"cryptanalysis"
+
+
+
+The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
 
 
@@ -14231,7 +14382,7 @@ An entry of a `compaction` block's `tool_changes`: a tool of the request's `tool
 
 
 
-BetaResponseToolUnion = [BetaResponseTool](platform-claude-com-http-beta-messages.md#beta_response_tool) or [BetaToolBash20241022](platform-claude-com-http-beta-messages.md#beta_tool_bash_20241022) or [BetaToolBash20250124](platform-claude-com-http-beta-messages.md#beta_tool_bash_20250124) or 25 more
+BetaResponseToolUnion = [BetaResponseTool](platform-claude-com-http-beta-messages.md#beta_response_tool) or [BetaToolBash20241022](platform-claude-com-http-beta-messages.md#beta_tool_bash_20241022) or [BetaToolBash20250124](platform-claude-com-http-beta-messages.md#beta_tool_bash_20250124) or 26 more
 
 
 
@@ -15578,13 +15729,13 @@ One of the following:
 
 
 
-BetaToolResultBlockParam object{ type: "tool_result", tool_use_id, cache_control, 3 more }
+BetaToolResultBlockParam object{ type: "tool_result", tool_use_id, cache_control, 4 more }
 
 
 
 
 
-BetaToolSearchToolBm25_20251119 object{ type, name, allowed_callers, 3 more }
+BetaToolSearchToolBM25_20251119 object{ type, name, allowed_callers, 3 more }
 
 
 
@@ -15758,7 +15909,7 @@ BetaToolTextEditor20250728 object{ type: "text_editor_20250728", name, allowed_c
 
 
 
-BetaToolUnion = [BetaTool](platform-claude-com-http-beta-messages.md#beta_tool) or [BetaToolBash20241022](platform-claude-com-http-beta-messages.md#beta_tool_bash_20241022) or [BetaToolBash20250124](platform-claude-com-http-beta-messages.md#beta_tool_bash_20250124) or 25 more
+BetaToolUnion = [BetaTool](platform-claude-com-http-beta-messages.md#beta_tool) or [BetaToolBash20241022](platform-claude-com-http-beta-messages.md#beta_tool_bash_20241022) or [BetaToolBash20250124](platform-claude-com-http-beta-messages.md#beta_tool_bash_20250124) or 26 more
 
 
 
@@ -15989,6 +16140,18 @@ One of the following:
 role: "user"
 
 
+
+
+
+BetaWaitTool20261101 object{ type: "wait_20261101", name, cache_control, max_wait_seconds }
+
+
+
+The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call.
+
+The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to.
 
 
 
@@ -16661,7 +16824,7 @@ ID of the object to use as a cursor for pagination. When provided, returns the p
 
 
 
-lifecycle: optional array of "active" or "deprecated" or "retired"
+"lifecycle\[\]": optional array of "active" or "deprecated" or "retired"
 
 
 
@@ -16909,7 +17072,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -16918,6 +17093,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -16971,7 +17150,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -16987,7 +17166,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -17053,7 +17232,7 @@ Model IDs this model accepts as `fallbacks[i].model` on the Messages API. An emp
 
 
 
-capabilities: [BetaModelCapabilities](platform-claude-com-http-beta-models.md#beta_model_capabilities) { batch, citations, code_execution, 8 more } or null
+capabilities: [BetaModelCapabilities](platform-claude-com-http-beta-models.md#beta_model_capabilities) { async_tools, batch, citations, 9 more } or null
 
 
 
@@ -17234,6 +17413,9 @@ Response 200
         "string"
       ],
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },
@@ -17332,7 +17514,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -17351,6 +17533,9 @@ Response 200
         "string"
       ],
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },
@@ -17688,7 +17873,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -17697,6 +17894,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -17750,7 +17951,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -17766,7 +17967,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -17851,6 +18052,9 @@ Response 200
     "string"
   ],
   "capabilities": {
+    "async_tools": {
+      "supported": true
+    },
     "batch": {
       "supported": true
     },
@@ -17944,7 +18148,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -17961,6 +18165,9 @@ Response 200
     "string"
   ],
   "capabilities": {
+    "async_tools": {
+      "supported": true
+    },
     "batch": {
       "supported": true
     },
@@ -18195,7 +18402,7 @@ Effort (reasoning_effort) capability details.
 
 
 
-BetaModelCapabilities object{ batch, citations, code_execution, 8 more }
+BetaModelCapabilities object{ async_tools, batch, citations, 9 more }
 
 
 
@@ -18333,8 +18540,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/skills
-
-Create Skill
 
 ##### Headers
 
@@ -18546,7 +18751,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -18555,6 +18772,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -18608,7 +18829,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -18624,7 +18845,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -18656,7 +18877,7 @@ Only needed for credentials that can act on more than one Workspace. A credentia
 
 
 
-files: array of file
+"files\[\]": array of file
 
 
 
@@ -18718,6 +18939,14 @@ Anthropic has disabled the organization for trust and safety reasons. An organiz
 
 
 
+HTTP status 400error_code: "storage_quota_exceeded"
+
+
+
+The organization's file storage quota is exhausted. Delete files to free up space, then retry the upload.
+
+
+
 HTTP status 503error_code: "cmek_context_unavailable"
 
 
@@ -18760,7 +18989,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -18806,8 +19035,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 DELETE/v1/skills/{skill_id}
-
-Delete Skill
 
 ##### Path parameters
 
@@ -19031,7 +19258,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -19040,6 +19279,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -19093,7 +19336,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -19109,7 +19352,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -19215,7 +19458,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -19251,8 +19494,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/skills
-
-List Skills
 
 ##### Query parameters
 
@@ -19505,7 +19746,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -19514,6 +19767,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -19567,7 +19824,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -19583,7 +19840,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -19794,7 +20051,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -19842,8 +20099,6 @@ API version 2026-10-21
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 GET/v1/skills/{skill_id}
-
-Get Skill
 
 ##### Path parameters
 
@@ -20067,7 +20322,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -20076,6 +20343,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -20129,7 +20400,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -20145,7 +20416,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -20237,7 +20508,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -20645,7 +20916,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -20654,6 +20937,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -20707,7 +20994,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -20723,7 +21010,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -20834,7 +21121,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -21090,7 +21377,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -21099,6 +21398,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -21152,7 +21455,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -21168,7 +21471,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -21296,7 +21599,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -21576,7 +21879,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -21585,6 +21900,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -21638,7 +21957,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -21654,7 +21973,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -21777,7 +22096,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -22045,7 +22364,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -22054,6 +22385,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -22107,7 +22442,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -22123,7 +22458,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -22233,7 +22568,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -22497,7 +22832,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -22506,6 +22853,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -22559,7 +22910,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -22575,7 +22926,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -22657,7 +23008,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -22919,7 +23270,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -22928,6 +23291,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -22981,7 +23348,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -22997,7 +23364,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -23092,7 +23459,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -23532,7 +23899,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -23541,6 +23920,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -23594,7 +23977,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -23610,7 +23993,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -23680,7 +24063,6 @@ cURL
 curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID/enrollment_url \
     -X POST \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: user-profiles-2026-08-18' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 
@@ -23698,7 +24080,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -23951,7 +24333,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -23960,6 +24354,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -24013,7 +24411,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -24029,7 +24427,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -24083,41 +24481,11 @@ The user profile represents a company that the platform resells Claude access to
 
 
 
-external_id: optional string or null
-
-⁠
-
-
-
-
-
-Platform's own identifier for this user. Not enforced unique. Maximum 255 characters. Legacy field, accepted only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, send `external_user_details.reference_id`.
-
-minLength1
-
-maxLength255
-
-
-
 external_user_details: optional [BetaUserProfileExternalUserDetailsParams](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_external_user_details_params) { account_status, country, email_hash, 4 more }
 
 
 
 Details about the entity this profile represents, as the platform states them. Every field is optional. Not accepted under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which take the top-level `external_id` (and, under `user-profiles-2026-08-18`, `external_user_onboarded_at`) instead.
-
-
-
-external_user_onboarded_at: optional string
-
-⁠
-
-
-
-
-
-When the entity this profile represents opened its account with the platform, in RFC 3339 format: for an `application` profile, when the end-user signed up; for a `passthrough` profile, when the company became the platform's customer. Must be a complete timestamp no more than 1 minute in the future. Optional. Legacy field, accepted only under the `user-profiles-2026-08-18` beta header; without a legacy header, send `external_user_details.onboarded_at`.
-
-formatdate-time
 
 metadata: optional map\[string\]
 
@@ -24137,11 +24505,51 @@ minLength1
 
 maxLength255
 
+
+
+policy_attestations: optional map\[[BetaUserProfilePolicyAttestationParams](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_policy_attestation_params)\]
+
+
+
+Policy attestations to record on the new profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. A key sent with `null` records nothing. Keys must be attestation keys that Anthropic has published; any other key is rejected. Needs the `platform-efs-attestation-2026-11-05` beta header, and only platforms that Anthropic has approved for this can send it.
+
+One of the following:
+
+
+
+BetaUserProfilePolicyAttestationListMatch object{ type: "list", eligibility_list_id }
+
+
+
+The platform found the end customer in a version of the attestation key's eligibility list.
+
+type: "list"
+
+
+
+eligibility_list_id: string
+
+
+
+ID of the version of the attestation key's eligibility list in which the platform found the end customer, prefixed `elst_`.
+
+
+
+BetaUserProfilePolicyAttestationDefinition object{ type: "policy" }
+
+
+
+The platform itself applied the definition in the attestation key's policy. Only platforms that Anthropic has approved to apply the definition themselves may use this type. Others use `list`.
+
+type: "policy"
+
+
+
 ##### Returns
 
 
 
-BetaUserProfile object{ type: "user_profile", id, created_at, 8 more }
+BetaUserProfile object{ type: "user_profile", id, access_type, 9 more }
 
 
 
@@ -24159,7 +24567,6 @@ cURL
 curl https://api.anthropic.com/v1/user_profiles \
     -H 'Content-Type: application/json' \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: user-profiles-2026-08-18' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
           "external_user_details": {
@@ -24185,18 +24592,10 @@ Response 200
 ```python
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "created_at": "2026-03-15T10:00:00Z",
-  "metadata": {},
-  "name": "Example User",
-  "trust_grants": {
-    "cyber": {
-      "status": "active"
-    }
-  },
-  "type": "user_profile",
-  "updated_at": "2026-03-15T10:00:00Z",
   "access_type": "application",
-  "external_id": "user_12345",
+  "created_at": "2026-03-15T10:00:00Z",
+  "enforcement_actions": [],
+  "enforcement_status": "unrestricted",
   "external_user_details": {
     "account_status": "active",
     "country": "US",
@@ -24206,11 +24605,33 @@ Response 200
     "onboarded_at": "2024-11-02T08:15:00Z",
     "reference_id": "user_12345"
   },
-  "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+  "metadata": {},
+  "name": "Example User",
+  "policy_attestations": {},
+  "programs": {
+    "cyber": {
+      "requirements": null,
+      "status": "active",
+      "tiers": {
+        "a": {
+          "status": "inactive"
+        },
+        "b": {
+          "status": "inactive"
+        },
+        "c": {
+          "status": "inactive"
+        }
+      }
+    },
+    "efs": null
+  },
+  "type": "user_profile",
+  "updated_at": "2026-03-15T10:00:00Z"
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -24223,18 +24644,10 @@ Response 200
 ```python
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "created_at": "2026-03-15T10:00:00Z",
-  "metadata": {},
-  "name": "Example User",
-  "trust_grants": {
-    "cyber": {
-      "status": "active"
-    }
-  },
-  "type": "user_profile",
-  "updated_at": "2026-03-15T10:00:00Z",
   "access_type": "application",
-  "external_id": "user_12345",
+  "created_at": "2026-03-15T10:00:00Z",
+  "enforcement_actions": [],
+  "enforcement_status": "unrestricted",
   "external_user_details": {
     "account_status": "active",
     "country": "US",
@@ -24244,7 +24657,29 @@ Response 200
     "onboarded_at": "2024-11-02T08:15:00Z",
     "reference_id": "user_12345"
   },
-  "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+  "metadata": {},
+  "name": "Example User",
+  "policy_attestations": {},
+  "programs": {
+    "cyber": {
+      "requirements": null,
+      "status": "active",
+      "tiers": {
+        "a": {
+          "status": "inactive"
+        },
+        "b": {
+          "status": "inactive"
+        },
+        "c": {
+          "status": "inactive"
+        }
+      }
+    },
+    "efs": null
+  },
+  "type": "user_profile",
+  "updated_at": "2026-03-15T10:00:00Z"
 
 ---
 
@@ -24276,6 +24711,32 @@ List the user profiles in your organization, newest first by default.
 See the [User profiles guide](../Other/manage-claude-user-profiles.md) for how to set up and manage profiles.
 
 ##### Query parameters
+
+
+
+"enforcement_status\[\]": optional array of [BetaUserProfileEnforcementStatus](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_enforcement_status)
+
+
+
+Return only the user profiles whose `enforcement_status` is one of these values: `unrestricted`, `pending`, `restricted` or `banned`. Repeat the parameter to match any of several. With it set, a page may hold fewer than `limit` profiles, or none, and still carry a `next_page`: the service examines a bounded number of profiles per request, and only a null `next_page` means the listing is complete. Rejected with `invalid_request_error` under the `user-profiles-2026-09-04` and earlier beta headers. Fails with `overloaded_error` when a profile's enforcement actions cannot be read for the moment.
+
+One of the following:
+
+"unrestricted"
+
+
+
+"pending"
+
+
+
+"restricted"
+
+
+
+"banned"
+
+
 
 
 
@@ -24551,7 +25012,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -24560,6 +25033,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -24613,7 +25090,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -24629,7 +25106,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -24661,7 +25138,7 @@ Only needed for credentials that can act on more than one Workspace. A credentia
 
 
 
-data: array of [BetaUserProfile](platform-claude-com-http-beta-user-profiles.md#beta_user_profile) { type: "user_profile", id, created_at, 8 more }
+data: array of [BetaUserProfile](platform-claude-com-http-beta-user-profiles.md#beta_user_profile) { type: "user_profile", id, access_type, 9 more }
 
 
 
@@ -24681,73 +25158,7 @@ Unique identifier for this user profile, prefixed `uprof_`.
 
 
 
-created_at: string
-
-
-
-When this user profile was created, in RFC 3339 format.
-
-formatdate-time
-
-metadata: map\[string\]
-
-
-
-Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
-
-name: string or null
-
-
-
-Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one.
-
-
-
-trust_grants: map\[[BetaUserProfileTrustGrant](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_trust_grant) { status }\]
-
-⁠
-
-
-
-
-
-Trust grants for this profile, keyed by grant name. Key omitted when no grant is active or in flight.
-
-
-
-status: "active" or "pending" or "rejected"
-
-
-
-Status of the trust grant.
-
-One of the following:
-
-"active"
-
-
-
-"pending"
-
-
-
-"rejected"
-
-
-
-
-
-updated_at: string
-
-
-
-When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp.
-
-formatdate-time
-
-
-
-access_type: optional "application" or "passthrough"
+access_type: "application" or "passthrough"
 
 
 
@@ -24767,35 +25178,225 @@ The user profile represents an individual end-user of a product that the platfor
 
 The user profile represents a company that the platform resells Claude access to.
 
-external_id: optional string or null
+
 
-⁠
-
-
+created_at: string
 
 
 
-Platform's own identifier for this user. Not enforced unique. Legacy field, present only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, the value is `external_user_details.reference_id`.
+When this user profile was created, in RFC 3339 format.
+
+formatdate-time
 
 
 
-external_user_details: optional [BetaUserProfileExternalUserDetails](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_external_user_details) { account_status, country, email_hash, 4 more }
+enforcement_actions: array of [BetaUserProfileEnforcementAction](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_enforcement_action)
+
+
+
+The enforcement actions open on this profile; empty when none is open. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+One of the following:
+
+
+
+BetaUserProfileEnforcementActionRestriction object{ type: "restriction", id, action, 3 more }
+
+
+
+Anthropic has limited how it serves the end user until the action is resolved. The end user may still be served in part.
+
+
+
+BetaUserProfileEnforcementActionBan object{ type: "ban", id, action, 3 more }
+
+
+
+Anthropic has stopped serving the end user where the ban applies and does not plan to serve them there again.
+
+type: "ban"
+
+
+
+id: string
+
+
+
+The action's ID (`enac_...`), stable while the action is open.
+
+action: [BetaUserProfileEnforcementActionNextStep](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_enforcement_action_next_step) or null
+
+
+
+Always `null`: the end user cannot clear a ban.
+
+
+
+expires_at: string or null
+
+
+
+Always `null`: a ban has no end date.
+
+formatdate-time
+
+
+
+opened_at: string
+
+
+
+When Anthropic opened the action, in RFC 3339 format.
+
+formatdate-time
+
+
+
+reason: [BetaUserProfileEnforcementActionReason](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_enforcement_action_reason)
+
+
+
+Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`.
+
+One of the following:
+
+"unsupported_region"
+
+
+
+"fraud_or_abuse"
+
+
+
+"high_harm"
+
+
+
+"usage_policy_violation"
+
+
+
+"account_compromise"
+
+
+
+"unspecified"
+
+
+
+
+
+enforcement_status: [BetaUserProfileEnforcementStatus](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_enforcement_status)
+
+
+
+Anthropic's enforcement status of this profile, from its open enforcement actions and any identity check under review, by the first rule that applies: `banned` while any open action is a `ban`; `pending` while a restriction that an identity check can clear is open, the end user has submitted that check, Anthropic's review of it has not ended, and no open action's `reason` is `account_compromise`; `restricted` while any action is open; `unrestricted` while none is. Absent under the `user-profiles-2026-09-04` and earlier beta headers.
+
+One of the following:
+
+"unrestricted"
+
+
+
+"pending"
+
+
+
+"restricted"
+
+
+
+"banned"
+
+
+
+
+
+external_user_details: [BetaUserProfileExternalUserDetails](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_external_user_details) { account_status, country, email_hash, 4 more }
 
 
 
 Details about the entity this profile represents, as the platform states them; not verified by Anthropic. Every field is present, `null` until the platform supplies a value. Absent under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers, which serve `reference_id` as the top-level `external_id` and, under `user-profiles-2026-08-18`, `onboarded_at` as `external_user_onboarded_at`.
 
-
-
-external_user_onboarded_at: optional string or null
-
-⁠
-
-
+metadata: map\[string\]
 
 
 
-When the entity this profile represents opened its account with the platform, as stated by the platform, in RFC 3339 format (UTC). `null` until the platform supplies one. Legacy field, present only under the `user-profiles-2026-08-18` beta header; without a legacy header, the value is `external_user_details.onboarded_at`.
+Arbitrary key-value metadata. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
+
+name: string or null
+
+
+
+Real-world name of the entity this profile represents (company or individual). For a company the platform resells Claude access to (`access_type` `passthrough`) this is that company's name. `null` until the platform supplies one.
+
+
+
+policy_attestations: map\[[BetaUserProfilePolicyAttestation](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_policy_attestation)\]
+
+
+
+Policy attestations recorded on this profile, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation. Send the `platform-efs-attestation-2026-11-05` beta header to read these; without that header this can be `{}` whatever the profile holds.
+
+One of the following:
+
+
+
+BetaUserProfilePolicyAttestationListMatch object{ type: "list", eligibility_list_id }
+
+
+
+The platform found the end customer in a version of the attestation key's eligibility list.
+
+type: "list"
+
+
+
+eligibility_list_id: string
+
+
+
+ID of the version of the attestation key's eligibility list in which the platform found the end customer, prefixed `elst_`.
+
+
+
+BetaUserProfilePolicyAttestationDefinition object{ type: "policy" }
+
+
+
+The platform itself applied the definition in the attestation key's policy. Only platforms that Anthropic has approved to apply the definition themselves may use this type. Others use `list`.
+
+type: "policy"
+
+
+
+
+
+BetaUserProfilePolicyAttestationUnspecified object{ type: "unspecified" }
+
+
+
+The attestation was recorded without saying how it was established.
+
+type: "unspecified"
+
+
+
+
+
+programs: [BetaUserProfilePrograms](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_programs) { cyber, efs }
+
+
+
+The profile's standing in each Anthropic program, such as the Cyber Verification Program. Present when the request sends no user-profiles beta header; absent under the `user-profiles-2026-09-04` and earlier beta headers, which serve `trust_grants` instead.
+
+
+
+updated_at: string
+
+
+
+When this user profile was last modified, in RFC 3339 format. It normally also updates shortly after Anthropic gives the profile an approval or withdraws one. Other changes to the statuses that Anthropic reports do not always update it, so read the status itself rather than watching this timestamp.
 
 formatdate-time
 
@@ -24814,7 +25415,6 @@ cURL
 ```python
 curl https://api.anthropic.com/v1/user_profiles \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: user-profiles-2026-08-18' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 
@@ -24831,18 +25431,10 @@ Response 200
   "data": [
     {
       "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-      "created_at": "2026-03-15T10:00:00Z",
-      "metadata": {},
-      "name": "Example User",
-      "trust_grants": {
-        "cyber": {
-          "status": "active"
-        }
-      },
-      "type": "user_profile",
-      "updated_at": "2026-03-15T10:00:00Z",
       "access_type": "application",
-      "external_id": "user_12345",
+      "created_at": "2026-03-15T10:00:00Z",
+      "enforcement_actions": [],
+      "enforcement_status": "unrestricted",
       "external_user_details": {
         "account_status": "active",
         "country": "US",
@@ -24852,14 +25444,26 @@ Response 200
         "onboarded_at": "2024-11-02T08:15:00Z",
         "reference_id": "user_12345"
       },
-      "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+      "metadata": {},
+      "name": "Example User",
+      "policy_attestations": {},
+      "programs": {
+        "cyber": {
+          "requirements": null,
+          "status": "active",
+          "tiers": {}
+        },
+        "efs": null
+      },
+      "type": "user_profile",
+      "updated_at": "2026-03-15T10:00:00Z"
     }
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -24874,18 +25478,10 @@ Response 200
   "data": [
     {
       "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-      "created_at": "2026-03-15T10:00:00Z",
-      "metadata": {},
-      "name": "Example User",
-      "trust_grants": {
-        "cyber": {
-          "status": "active"
-        }
-      },
-      "type": "user_profile",
-      "updated_at": "2026-03-15T10:00:00Z",
       "access_type": "application",
-      "external_id": "user_12345",
+      "created_at": "2026-03-15T10:00:00Z",
+      "enforcement_actions": [],
+      "enforcement_status": "unrestricted",
       "external_user_details": {
         "account_status": "active",
         "country": "US",
@@ -24895,7 +25491,19 @@ Response 200
         "onboarded_at": "2024-11-02T08:15:00Z",
         "reference_id": "user_12345"
       },
-      "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+      "metadata": {},
+      "name": "Example User",
+      "policy_attestations": {},
+      "programs": {
+        "cyber": {
+          "requirements": null,
+          "status": "active",
+          "tiers": {}
+        },
+        "efs": null
+      },
+      "type": "user_profile",
+      "updated_at": "2026-03-15T10:00:00Z"
     }
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
@@ -25147,7 +25755,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -25156,6 +25776,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -25209,7 +25833,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -25225,7 +25849,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -25257,7 +25881,7 @@ Only needed for credentials that can act on more than one Workspace. A credentia
 
 
 
-BetaUserProfile object{ type: "user_profile", id, created_at, 8 more }
+BetaUserProfile object{ type: "user_profile", id, access_type, 9 more }
 
 
 
@@ -25274,7 +25898,6 @@ cURL
 ```python
 curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: user-profiles-2026-08-18' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 
@@ -25289,18 +25912,10 @@ Response 200
 ```python
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "created_at": "2026-03-15T10:00:00Z",
-  "metadata": {},
-  "name": "Example User",
-  "trust_grants": {
-    "cyber": {
-      "status": "active"
-    }
-  },
-  "type": "user_profile",
-  "updated_at": "2026-03-15T10:00:00Z",
   "access_type": "application",
-  "external_id": "user_12345",
+  "created_at": "2026-03-15T10:00:00Z",
+  "enforcement_actions": [],
+  "enforcement_status": "unrestricted",
   "external_user_details": {
     "account_status": "active",
     "country": "US",
@@ -25310,11 +25925,33 @@ Response 200
     "onboarded_at": "2024-11-02T08:15:00Z",
     "reference_id": "user_12345"
   },
-  "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+  "metadata": {},
+  "name": "Example User",
+  "policy_attestations": {},
+  "programs": {
+    "cyber": {
+      "requirements": null,
+      "status": "active",
+      "tiers": {
+        "a": {
+          "status": "inactive"
+        },
+        "b": {
+          "status": "inactive"
+        },
+        "c": {
+          "status": "inactive"
+        }
+      }
+    },
+    "efs": null
+  },
+  "type": "user_profile",
+  "updated_at": "2026-03-15T10:00:00Z"
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -25327,18 +25964,10 @@ Response 200
 ```python
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "created_at": "2026-03-15T10:00:00Z",
-  "metadata": {},
-  "name": "Example User",
-  "trust_grants": {
-    "cyber": {
-      "status": "active"
-    }
-  },
-  "type": "user_profile",
-  "updated_at": "2026-03-15T10:00:00Z",
   "access_type": "application",
-  "external_id": "user_12345",
+  "created_at": "2026-03-15T10:00:00Z",
+  "enforcement_actions": [],
+  "enforcement_status": "unrestricted",
   "external_user_details": {
     "account_status": "active",
     "country": "US",
@@ -25348,7 +25977,29 @@ Response 200
     "onboarded_at": "2024-11-02T08:15:00Z",
     "reference_id": "user_12345"
   },
-  "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+  "metadata": {},
+  "name": "Example User",
+  "policy_attestations": {},
+  "programs": {
+    "cyber": {
+      "requirements": null,
+      "status": "active",
+      "tiers": {
+        "a": {
+          "status": "inactive"
+        },
+        "b": {
+          "status": "inactive"
+        },
+        "c": {
+          "status": "inactive"
+        }
+      }
+    },
+    "efs": null
+  },
+  "type": "user_profile",
+  "updated_at": "2026-03-15T10:00:00Z"
 
 ---
 
@@ -25597,7 +26248,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -25606,6 +26269,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -25659,7 +26326,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -25675,7 +26342,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -25729,41 +26396,11 @@ The user profile represents a company that the platform resells Claude access to
 
 
 
-external_id: optional string or null
-
-⁠
-
-
-
-
-
-If present, replaces the stored external_id. Omit to leave unchanged. Maximum 255 characters. Legacy field, accepted only under the `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers; without one of them, send `external_user_details.reference_id`.
-
-minLength1
-
-maxLength255
-
-
-
 external_user_details: optional [BetaUserProfileExternalUserDetailsParams](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_external_user_details_params) { account_status, country, email_hash, 4 more }
 
 
 
 Details about the entity this profile represents, as the platform states them. Each field sent replaces the stored value; omit a field to leave it unchanged. Once set, a value cannot be cleared and `null` is rejected. Not accepted under the legacy `user-profiles-2026-03-24` and `user-profiles-2026-08-18` beta headers.
-
-
-
-external_user_onboarded_at: optional string
-
-⁠
-
-
-
-
-
-If present, replaces the stored account creation time. Omit to leave unchanged; once set, the value cannot be cleared and `null` is rejected. Must be a complete RFC 3339 timestamp no more than 1 minute in the future. Legacy field, accepted only under the `user-profiles-2026-08-18` beta header; without a legacy header, send `external_user_details.onboarded_at`.
-
-formatdate-time
 
 metadata: optional map\[string\]
 
@@ -25783,11 +26420,51 @@ minLength1
 
 maxLength255
 
+
+
+policy_attestations: optional map\[[BetaUserProfilePolicyAttestationParams](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_policy_attestation_params)\]
+
+
+
+Policy attestations to merge into the stored set, keyed by attestation key (for example `efs_edc_20261119`). Each value says how the platform established the attestation, and replaces the stored value whole. A key sent with `null` is withdrawn. Keys not provided are left unchanged. Keys must be attestation keys that Anthropic has published; any other key is rejected. Needs the `platform-efs-attestation-2026-11-05` beta header, and only platforms that Anthropic has approved for this can send it.
+
+One of the following:
+
+
+
+BetaUserProfilePolicyAttestationListMatch object{ type: "list", eligibility_list_id }
+
+
+
+The platform found the end customer in a version of the attestation key's eligibility list.
+
+type: "list"
+
+
+
+eligibility_list_id: string
+
+
+
+ID of the version of the attestation key's eligibility list in which the platform found the end customer, prefixed `elst_`.
+
+
+
+BetaUserProfilePolicyAttestationDefinition object{ type: "policy" }
+
+
+
+The platform itself applied the definition in the attestation key's policy. Only platforms that Anthropic has approved to apply the definition themselves may use this type. Others use `list`.
+
+type: "policy"
+
+
+
 ##### Returns
 
 
 
-BetaUserProfile object{ type: "user_profile", id, created_at, 8 more }
+BetaUserProfile object{ type: "user_profile", id, access_type, 9 more }
 
 
 
@@ -25805,7 +26482,6 @@ cURL
 curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID \
     -H 'Content-Type: application/json' \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: user-profiles-2026-08-18' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
           "external_user_details": {
@@ -25825,18 +26501,10 @@ Response 200
 ```python
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "created_at": "2026-03-15T10:00:00Z",
-  "metadata": {},
-  "name": "Example User",
-  "trust_grants": {
-    "cyber": {
-      "status": "active"
-    }
-  },
-  "type": "user_profile",
-  "updated_at": "2026-03-15T10:00:00Z",
   "access_type": "application",
-  "external_id": "user_12345",
+  "created_at": "2026-03-15T10:00:00Z",
+  "enforcement_actions": [],
+  "enforcement_status": "unrestricted",
   "external_user_details": {
     "account_status": "active",
     "country": "US",
@@ -25846,11 +26514,33 @@ Response 200
     "onboarded_at": "2024-11-02T08:15:00Z",
     "reference_id": "user_12345"
   },
-  "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+  "metadata": {},
+  "name": "Example User",
+  "policy_attestations": {},
+  "programs": {
+    "cyber": {
+      "requirements": null,
+      "status": "active",
+      "tiers": {
+        "a": {
+          "status": "inactive"
+        },
+        "b": {
+          "status": "inactive"
+        },
+        "c": {
+          "status": "inactive"
+        }
+      }
+    },
+    "efs": null
+  },
+  "type": "user_profile",
+  "updated_at": "2026-03-15T10:00:00Z"
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 
@@ -25863,18 +26553,10 @@ Response 200
 ```python
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "created_at": "2026-03-15T10:00:00Z",
-  "metadata": {},
-  "name": "Example User",
-  "trust_grants": {
-    "cyber": {
-      "status": "active"
-    }
-  },
-  "type": "user_profile",
-  "updated_at": "2026-03-15T10:00:00Z",
   "access_type": "application",
-  "external_id": "user_12345",
+  "created_at": "2026-03-15T10:00:00Z",
+  "enforcement_actions": [],
+  "enforcement_status": "unrestricted",
   "external_user_details": {
     "account_status": "active",
     "country": "US",
@@ -25884,7 +26566,29 @@ Response 200
     "onboarded_at": "2024-11-02T08:15:00Z",
     "reference_id": "user_12345"
   },
-  "external_user_onboarded_at": "2024-11-02T08:15:00Z"
+  "metadata": {},
+  "name": "Example User",
+  "policy_attestations": {},
+  "programs": {
+    "cyber": {
+      "requirements": null,
+      "status": "active",
+      "tiers": {
+        "a": {
+          "status": "inactive"
+        },
+        "b": {
+          "status": "inactive"
+        },
+        "c": {
+          "status": "inactive"
+        }
+      }
+    },
+    "efs": null
+  },
+  "type": "user_profile",
+  "updated_at": "2026-03-15T10:00:00Z"
 
 ---
 
@@ -25968,13 +26672,317 @@ Identifier of the deleted user profile, prefixed `uprof_`.
 
 
 
-BetaUserProfile object{ type: "user_profile", id, created_at, 8 more }
+BetaUserProfile object{ type: "user_profile", id, access_type, 9 more }
 
 
 
 A record of an entity that the platform serves through the API, such as an end-user of the platform's product or a company that the platform resells Claude access to.
 
 A Messages, Message Batches or token counting request can send a profile's `id` in the `anthropic-user-profile-id` header to attribute the request to that entity.
+
+
+
+BetaUserProfileCyberProgram object{ requirements, status, tiers }
+
+
+
+A user profile's standing in the Cyber Verification Program, which relaxes cyber safeguards for requests that name the profile.
+
+
+
+BetaUserProfileCyberRequirements object{ data_retention, human_review }
+
+
+
+What a request that names the profile must allow to get the relaxed safeguards of the profile's `active` tiers. A field reads `true` when at least one of those tiers has the requirement and Anthropic has not waived it on that tier for the profile. A request that does not meet a requirement is still served, without the relaxed safeguards of the tiers that have it. The values differ between profiles and can change, so read them rather than assuming them.
+
+data_retention: boolean
+
+
+
+Whether Anthropic must be able to retain the request's inference data.
+
+human_review: boolean
+
+
+
+Whether Anthropic personnel must be allowed to review the data retained from the request.
+
+
+
+BetaUserProfileCyberTier object{ status }
+
+
+
+One tier of the Cyber Verification Program.
+
+
+
+status: "active" or "inactive"
+
+
+
+`active` when the tier applies to the profile, otherwise `inactive`. The response does not say why a tier is `inactive`: it can be in review, declined, withdrawn, never applied for, or approved but not applied to this profile.
+
+One of the following:
+
+"active"
+
+
+
+"inactive"
+
+
+
+
+
+BetaUserProfileEfsFeature object{ status }
+
+
+
+One feature of Enterprise Frontier Safeguards.
+
+
+
+status: "active" or "inactive"
+
+
+
+`active` when Anthropic has approved the entity the profile represents to use the feature, otherwise `inactive`. `active` does not mean that the feature is set up or switched on, which is a separate step.
+
+One of the following:
+
+"active"
+
+
+
+"inactive"
+
+
+
+
+
+BetaUserProfileEfsProgram object{ features, status }
+
+
+
+A user profile's standing in Enterprise Frontier Safeguards, a program under which Anthropic approves the entity the profile represents and may approve any of the program's features.
+
+
+
+features: map\[[BetaUserProfileEfsFeature](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_efs_feature) { status }\]
+
+
+
+The program's features, keyed by feature: `data_retention_exemption` (use of models that normally require data retention, without the data being retained), `cmek` (customer-managed encryption keys) and `storage` (customer-owned storage). Every feature that the caller's organization may read has a key, whether or not it is approved; a missing key does not mean that the feature is inactive. Anthropic may add features; ignore a key you do not recognize.
+
+
+
+status: "active" or "inactive"
+
+
+
+`active` when Anthropic has approved the entity the profile represents to use the feature, otherwise `inactive`. `active` does not mean that the feature is set up or switched on, which is a separate step.
+
+One of the following:
+
+"active"
+
+
+
+"inactive"
+
+
+
+
+
+status: [BetaUserProfileProgramStatus](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_program_status)
+
+
+
+Anthropic's decision on the entity the profile represents: `pending` while it is awaited, `active` once Anthropic has approved the entity for the program, or `rejected` once Anthropic has declined or has removed the entity from the program. `active` does not mean that any one feature is approved: read the feature you need in `features`.
+
+One of the following:
+
+"active"
+
+
+
+The profile is in the program.
+
+"pending"
+
+
+
+The profile is not in the program yet, and something is still awaited.
+
+"rejected"
+
+
+
+The profile is not in the program and nothing is awaited: Anthropic has declined, or has withdrawn an earlier approval.
+
+
+
+BetaUserProfileEnforcementAction = [BetaUserProfileEnforcementActionRestriction](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_enforcement_action_restriction) or [BetaUserProfileEnforcementActionBan](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_enforcement_action_ban)
+
+
+
+A limit Anthropic has placed on the entity this profile represents and not yet resolved, discriminated by `type`: `restriction` or `ban`. More types may be added; read a `type` you do not recognize as `restriction`.
+
+One of the following:
+
+
+
+BetaUserProfileEnforcementActionBan object{ type: "ban", id, action, 3 more }
+
+
+
+Anthropic has stopped serving the end user where the ban applies and does not plan to serve them there again.
+
+type: "ban"
+
+
+
+id: string
+
+
+
+The action's ID (`enac_...`), stable while the action is open.
+
+action: [BetaUserProfileEnforcementActionNextStep](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_enforcement_action_next_step) or null
+
+
+
+Always `null`: the end user cannot clear a ban.
+
+
+
+expires_at: string or null
+
+
+
+Always `null`: a ban has no end date.
+
+formatdate-time
+
+
+
+opened_at: string
+
+
+
+When Anthropic opened the action, in RFC 3339 format.
+
+formatdate-time
+
+
+
+reason: [BetaUserProfileEnforcementActionReason](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_enforcement_action_reason)
+
+
+
+Why Anthropic placed the limit: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`.
+
+One of the following:
+
+"unsupported_region"
+
+
+
+"fraud_or_abuse"
+
+
+
+"high_harm"
+
+
+
+"usage_policy_violation"
+
+
+
+"account_compromise"
+
+
+
+"unspecified"
+
+
+
+BetaUserProfileEnforcementActionNextStep = "verify"
+
+
+
+The next step on this enforcement action: `verify` means the end user can clear the action by passing an identity check. More values may be added; read a value you do not recognize as `null`.
+
+
+
+BetaUserProfileEnforcementActionReason = "unsupported_region" or "fraud_or_abuse" or "high_harm" or 3 more
+
+
+
+Why Anthropic placed this enforcement action: `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise` or `unspecified`. More values may be added; read a value you do not recognize as `unspecified`.
+
+One of the following:
+
+"unsupported_region"
+
+
+
+"fraud_or_abuse"
+
+
+
+"high_harm"
+
+
+
+"usage_policy_violation"
+
+
+
+"account_compromise"
+
+
+
+"unspecified"
+
+
+
+
+
+BetaUserProfileEnforcementActionRestriction object{ type: "restriction", id, action, 3 more }
+
+
+
+Anthropic has limited how it serves the end user until the action is resolved. The end user may still be served in part.
+
+
+
+BetaUserProfileEnforcementStatus = "unrestricted" or "pending" or "restricted" or "banned"
+
+
+
+Anthropic's enforcement status of this profile: `unrestricted`, `pending`, `restricted` or `banned`. More values may be added; read a value you do not recognize as `restricted`.
+
+One of the following:
+
+"unrestricted"
+
+
+
+"pending"
+
+
+
+"restricted"
+
+
+
+"banned"
+
+
 
 
 
@@ -26022,19 +27030,103 @@ BetaUserProfileExternalUserDetailsParams object{ account_status, country, email_
 
 
 
-BetaUserProfileTrustGrant object{ status }
+BetaUserProfilePolicyAttestation = [BetaUserProfilePolicyAttestationListMatch](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_policy_attestation_list_match) or [BetaUserProfilePolicyAttestationDefinition](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_policy_attestation_definition) or [BetaUserProfilePolicyAttestationUnspecified](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_policy_attestation_unspecified)
 
 
 
-The status of one trust grant on a user profile, listed in the profile's `trust_grants` map under the grant's name.
+A recorded policy attestation and how the platform established it, discriminated by `type`: `list`, `policy` or `unspecified`. Treat a `type` you do not recognize as `unspecified`; more may be added.
+
+One of the following:
 
 
 
-status: "active" or "pending" or "rejected"
+BetaUserProfilePolicyAttestationDefinition object{ type: "policy" }
 
 
 
-Status of the trust grant.
+The platform itself applied the definition in the attestation key's policy. Only platforms that Anthropic has approved to apply the definition themselves may use this type. Others use `list`.
+
+type: "policy"
+
+
+
+
+
+BetaUserProfilePolicyAttestationListMatch object{ type: "list", eligibility_list_id }
+
+
+
+The platform found the end customer in a version of the attestation key's eligibility list.
+
+type: "list"
+
+
+
+eligibility_list_id: string
+
+
+
+ID of the version of the attestation key's eligibility list in which the platform found the end customer, prefixed `elst_`.
+
+
+
+BetaUserProfilePolicyAttestationParams = [BetaUserProfilePolicyAttestationListMatch](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_policy_attestation_list_match) or [BetaUserProfilePolicyAttestationDefinition](platform-claude-com-http-beta-user-profiles.md#beta_user_profile_policy_attestation_definition)
+
+
+
+A policy attestation to record and how the platform established it, discriminated by `type`: `list` or `policy`.
+
+One of the following:
+
+
+
+BetaUserProfilePolicyAttestationListMatch object{ type: "list", eligibility_list_id }
+
+
+
+The platform found the end customer in a version of the attestation key's eligibility list.
+
+type: "list"
+
+
+
+eligibility_list_id: string
+
+
+
+ID of the version of the attestation key's eligibility list in which the platform found the end customer, prefixed `elst_`.
+
+
+
+BetaUserProfilePolicyAttestationDefinition object{ type: "policy" }
+
+
+
+The platform itself applied the definition in the attestation key's policy. Only platforms that Anthropic has approved to apply the definition themselves may use this type. Others use `list`.
+
+type: "policy"
+
+
+
+
+
+BetaUserProfilePolicyAttestationUnspecified object{ type: "unspecified" }
+
+
+
+The attestation was recorded without saying how it was established.
+
+type: "unspecified"
+
+
+
+
+
+BetaUserProfileProgramStatus = "active" or "pending" or "rejected"
+
+
+
+A user profile's status in a program. Each program's `status` field says what the values mean there.
 
 One of the following:
 
@@ -26042,13 +27134,27 @@ One of the following:
 
 
 
+The profile is in the program.
+
 "pending"
 
 
 
+The profile is not in the program yet, and something is still awaited.
+
 "rejected"
 
 
+
+The profile is not in the program and nothing is awaited: Anthropic has declined, or has withdrawn an earlier approval.
+
+
+
+BetaUserProfilePrograms object{ cyber, efs }
+
+
+
+A user profile's standing in each program. A program is a set of capabilities or exemptions that Anthropic approves for the entity the profile represents. A program reads `null` when the profile has no status in it, when the caller's organization is not entitled to read programs, or when the response does not report that program. Retrieving the profile reports every program. Anthropic may add programs; ignore a key you do not recognize.
 
 #### User Profiles[Action URLs](https://platform.claude.com/docs/en/api/http/beta/user_profiles/action_urls)
 
@@ -26057,6 +27163,32 @@ One of the following:
 POST/v1/user_profiles/{user_profile_id}/action_urls
 
 Create a link that sends the profile's end customer to the Verification Portal.
+
+#### User Profiles[Eligibility Lists](https://platform.claude.com/docs/en/api/http/beta/user_profiles/eligibility_lists)
+
+##### [List Eligibility Lists](https://platform.claude.com/docs/en/api/http/beta/user_profiles/eligibility_lists/list)
+
+GET/v1/user_profiles/eligibility_lists
+
+Requires `anthropic-beta: ``platform-efs-attestation-2026-11-05`. Learn [how to send beta headers](beta-headers.md).
+
+List the versions of the eligibility list that `policy` names, newest first. To learn whether the newest version has changed from the one you hold, send `limit=1` and compare the `id`. Only platforms that Anthropic has approved for this can call it.
+
+##### [Get Eligibility List](https://platform.claude.com/docs/en/api/http/beta/user_profiles/eligibility_lists/retrieve)
+
+GET/v1/user_profiles/eligibility_lists/{eligibility_list_id}
+
+Requires `anthropic-beta: ``platform-efs-attestation-2026-11-05`. Learn [how to send beta headers](beta-headers.md).
+
+Read one version of an eligibility list. Only platforms that Anthropic has approved for this can call it.
+
+##### [Download Eligibility List](https://platform.claude.com/docs/en/api/http/beta/user_profiles/eligibility_lists/download)
+
+GET/v1/user_profiles/eligibility_lists/{eligibility_list_id}/content
+
+Requires `anthropic-beta: ``platform-efs-attestation-2026-11-05`. Learn [how to send beta headers](beta-headers.md).
+
+Download the file of one version of an eligibility list. Compare the copy's length and SHA-256 with the version's `file.size_bytes` and `file.sha256`, and download again if either differs. Only platforms that Anthropic has approved for this can call it.
 
 #### User ProfilesProvidersGoogle[Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls)
 
@@ -28019,7 +29151,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-AnthropicBeta = string or "computer-use-2024-10-22" or "computer-use-2025-01-24" or "output-128k-2025-02-19" or 57 more
+AnthropicBeta = string or "computer-use-2024-10-22" or "computer-use-2025-01-24" or "output-128k-2025-02-19" or 61 more
 
 
 
@@ -28114,6 +29246,26 @@ BetaCMEKNotApprovedErrorDetails object{ error_code }
 
 
 error_code: "cmek_not_approved"
+
+
+
+
+
+BetaCMEKNotRuledOutErrorDetails object{ error_code }
+
+
+
+error_code: "cmek_not_ruled_out"
+
+
+
+
+
+BetaCMEKOperationUnsupportedErrorDetails object{ error_code }
+
+
+
+error_code: "cmek_operation_unsupported"
 
 
 
@@ -28246,6 +29398,26 @@ message: string
 A human-readable explanation of the error. Its wording can change, so don't match on it.
 
 defaultInvalid request
+
+
+
+BetaIPNotInAllowedRangeErrorDetails object{ error_code }
+
+
+
+error_code: "ip_not_in_allowed_range"
+
+
+
+
+
+BetaMCPServerNameInvalidErrorDetails object{ error_code }
+
+
+
+error_code: "mcp_server_name_invalid"
+
+
 
 
 
@@ -28399,6 +29571,16 @@ error_code: "region_not_supported"
 
 
 
+BetaRemoteSessionsNotEnabledErrorDetails object{ error_code }
+
+
+
+error_code: "remote_sessions_not_enabled"
+
+
+
+
+
 BetaRequestBodyTimeoutErrorDetails object{ error_code }
 
 
@@ -28459,6 +29641,42 @@ error_code: "cmek_not_approved"
 
 
 
+HTTP status 400error_code: "cmek_not_ruled_out"
+
+
+
+The request is not supported for an organization that may use customer-managed encryption keys.
+
+
+
+details: [BetaCMEKNotRuledOutErrorDetails](platform-claude-com-http-beta.md#beta_cmek_not_ruled_out_error_details) { error_code }
+
+
+
+error_code: "cmek_not_ruled_out"
+
+
+
+
+
+HTTP status 400error_code: "cmek_operation_unsupported"
+
+
+
+The request is not supported for an organization that uses customer-managed encryption keys.
+
+
+
+details: [BetaCMEKOperationUnsupportedErrorDetails](platform-claude-com-http-beta.md#beta_cmek_operation_unsupported_error_details) { error_code }
+
+
+
+error_code: "cmek_operation_unsupported"
+
+
+
+
+
 HTTP status 400error_code: "external_key_not_found"
 
 
@@ -28508,6 +29726,24 @@ details: [BetaGCPProjectNotVerifiedErrorDetails](platform-claude-com-http-beta.m
 
 
 error_code: "gcp_project_not_verified"
+
+
+
+
+
+HTTP status 400error_code: "mcp_server_name_invalid"
+
+
+
+The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
+
+
+details: [BetaMCPServerNameInvalidErrorDetails](platform-claude-com-http-beta.md#beta_mcp_server_name_invalid_error_details) { error_code }
+
+
+
+error_code: "mcp_server_name_invalid"
 
 
 
@@ -28598,6 +29834,42 @@ details: [BetaUnsupportedCharsetErrorDetails](platform-claude-com-http-beta.md#b
 
 
 error_code: "unsupported_charset"
+
+
+
+
+
+HTTP status 403error_code: "ip_not_in_allowed_range"
+
+
+
+The organization's IP allowlist is enforced, and the request came from an address outside it or from an unknown address.
+
+
+
+details: [BetaIPNotInAllowedRangeErrorDetails](platform-claude-com-http-beta.md#beta_ip_not_in_allowed_range_error_details) { error_code }
+
+
+
+error_code: "ip_not_in_allowed_range"
+
+
+
+
+
+HTTP status 403error_code: "remote_sessions_not_enabled"
+
+
+
+Remote sessions are not enabled for the organization.
+
+
+
+details: [BetaRemoteSessionsNotEnabledErrorDetails](platform-claude-com-http-beta.md#beta_remote_sessions_not_enabled_error_details) { error_code }
+
+
+
+error_code: "remote_sessions_not_enabled"
 
 
 
@@ -29301,6 +30573,32 @@ Create a link that sends the profile's end customer to the Verification Portal f
 
 Create a link that sends the profile's end customer to the Verification Portal.
 
+#### BetaUser Profiles[Eligibility Lists](https://platform.claude.com/docs/en/api/http/beta/user_profiles/eligibility_lists)
+
+##### [List Eligibility Lists](https://platform.claude.com/docs/en/api/http/beta/user_profiles/eligibility_lists/list)
+
+GET/v1/user_profiles/eligibility_lists
+
+Requires `anthropic-beta: ``platform-efs-attestation-2026-11-05`. Learn [how to send beta headers](beta-headers.md).
+
+List the versions of the eligibility list that `policy` names, newest first. To learn whether the newest version has changed from the one you hold, send `limit=1` and compare the `id`. Only platforms that Anthropic has approved for this can call it.
+
+##### [Get Eligibility List](https://platform.claude.com/docs/en/api/http/beta/user_profiles/eligibility_lists/retrieve)
+
+GET/v1/user_profiles/eligibility_lists/{eligibility_list_id}
+
+Requires `anthropic-beta: ``platform-efs-attestation-2026-11-05`. Learn [how to send beta headers](beta-headers.md).
+
+Read one version of an eligibility list. Only platforms that Anthropic has approved for this can call it.
+
+##### [Download Eligibility List](https://platform.claude.com/docs/en/api/http/beta/user_profiles/eligibility_lists/download)
+
+GET/v1/user_profiles/eligibility_lists/{eligibility_list_id}/content
+
+Requires `anthropic-beta: ``platform-efs-attestation-2026-11-05`. Learn [how to send beta headers](beta-headers.md).
+
+Download the file of one version of an eligibility list. Compare the copy's length and SHA-256 with the version's `file.size_bytes` and `file.sha256`, and download again if either differs. Only platforms that Anthropic has approved for this can call it.
+
 #### BetaUser ProfilesProvidersGoogle[Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls)
 
 ##### [Get Google-Managed Data Controls](https://platform.claude.com/docs/en/api/http/beta/user_profiles/providers/google/data_controls/retrieve)
@@ -29499,7 +30797,7 @@ Retrieve information about the organization associated with the authenticated AP
 
 GET/v1/organizations/api_keys/{api_key_id}
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/spending-rate-limits-6781ad72.md) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](../Other/platform-claude-com-playground.md) in the Claude Console.
 
 ##### [Update API Key](https://platform.claude.com/docs/en/api/http/beta/organization/api_keys/update)
 
@@ -29918,6 +31216,24 @@ Retrieve your organization's Compliance Settings.
 POST/v1/organizations/compliance_settings
 
 Update your organization's Compliance Settings.
+
+#### BetaOrganization[IP Allowlist](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist)
+
+##### [Get IP Allowlist](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist/retrieve)
+
+GET/v1/organizations/ip_allowlist
+
+Requires `anthropic-beta: ``admin-ip-allowlist-2026-10-22`. Learn [how to send beta headers](beta-headers.md).
+
+Retrieve the organization's IP allowlist and whether it is enforced.
+
+##### [Replace IP Allowlist](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist/update)
+
+POST/v1/organizations/ip_allowlist
+
+Requires `anthropic-beta: ``admin-ip-allowlist-2026-10-22`. Learn [how to send beta headers](beta-headers.md).
+
+Replace the organization's IP allowlist with a new list, in one atomic write. Ranges the request leaves out are removed. This does not turn enforcement on or off.
 
 #### BetaOrganization[Usage Report](https://platform.claude.com/docs/en/api/http/beta/organization/usage_report)
 
@@ -30441,6 +31757,112 @@ Check whether a plugin marketplace held in a public GitHub repository would sync
 
 Check whether a plugin marketplace, uploaded as a `.zip` of the marketplace directory, would synchronize into claude.ai, without connecting or storing it.
 
+#### BetaOrganization[Connectors](https://platform.claude.com/docs/en/api/http/beta/organization/connectors)
+
+##### [List Connectors](https://platform.claude.com/docs/en/api/http/beta/organization/connectors/list)
+
+GET/v1/organizations/connectors
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+List the organization's Connectors, the most recently added first.
+
+##### [Get Connector](https://platform.claude.com/docs/en/api/http/beta/organization/connectors/retrieve)
+
+GET/v1/organizations/connectors/{connector_id}
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+Retrieve one of the organization's Connectors by ID.
+
+#### BetaOrganizationConnectors[RBAC Roles](https://platform.claude.com/docs/en/api/http/beta/organization/connectors/rbac_roles)
+
+##### [List Connector RBAC Roles](https://platform.claude.com/docs/en/api/http/beta/organization/connectors/rbac_roles/list)
+
+GET/v1/organizations/connectors/{connector_id}/rbac_roles
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+List what each of the organization's RBAC Roles grants for one Connector.
+
+#### BetaOrganization[Connector Requests](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests)
+
+##### [List Connector Requests](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests/list)
+
+GET/v1/organizations/connector_requests
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+List the organization's Connector Requests, the most recently requested first.
+
+##### [Get Connector Request](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests/retrieve)
+
+GET/v1/organizations/connector_requests/{directory_connector_id}
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+Retrieve the organization's Connector Request for one directory connector.
+
+##### [Approve Connector Request](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests/approve)
+
+POST/v1/organizations/connector_requests/{directory_connector_id}/approve
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+Approve the organization's Connector Request for one directory connector: enable the connector for the organization and approve every member waiting on it.
+
+##### [Deny Connector Request](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests/deny)
+
+POST/v1/organizations/connector_requests/{directory_connector_id}/deny
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+Deny the organization's Connector Request for one directory connector: every member waiting on it is denied, and with `block` the connector is also blocked, so that members can no longer ask for it.
+
+#### BetaOrganizationConnector Requests[Requesters](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests/requesters)
+
+##### [List Connector Request Requesters](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests/requesters/list)
+
+GET/v1/organizations/connector_requests/{directory_connector_id}/requesters
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+List the members who asked for one directory connector, one entry per request, newest first.
+
+#### BetaOrganization[Connector Request Blocks](https://platform.claude.com/docs/en/api/http/beta/organization/connector_request_blocks)
+
+##### [List Connector Request Blocks](https://platform.claude.com/docs/en/api/http/beta/organization/connector_request_blocks/list)
+
+GET/v1/organizations/connector_request_blocks
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+List the organization's Connector Request Blocks, the most recently set first.
+
+##### [Get Connector Request Block](https://platform.claude.com/docs/en/api/http/beta/organization/connector_request_blocks/retrieve)
+
+GET/v1/organizations/connector_request_blocks/{directory_connector_id}
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+Retrieve the organization's Connector Request Block for one directory connector.
+
+##### [Set Connector Request Block](https://platform.claude.com/docs/en/api/http/beta/organization/connector_request_blocks/set)
+
+POST/v1/organizations/connector_request_blocks/{directory_connector_id}
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+Block one directory connector for the organization, whether or not any member asked for it.
+
+##### [Delete Connector Request Block](https://platform.claude.com/docs/en/api/http/beta/organization/connector_request_blocks/delete)
+
+DELETE/v1/organizations/connector_request_blocks/{directory_connector_id}
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](beta-headers.md).
+
+Remove the organization's Connector Request Block for one directory connector, so that members can ask for the connector again.
+
 #### BetaOrganization[Telemetry Destinations](https://platform.claude.com/docs/en/api/http/beta/organization/telemetry_destinations)
 
 ##### [Create a Telemetry Destination](https://platform.claude.com/docs/en/api/http/beta/organization/telemetry_destinations/create)
@@ -30566,6 +31988,60 @@ Delete an organization webhook endpoint.
 Requires `anthropic-beta: ``webhooks-2026-10-07`. Learn [how to send beta headers](beta-headers.md).
 
 Replace an organization webhook endpoint's signing secret. The old secret stops working immediately. The new secret is returned only in this response.
+
+#### BetaOrganizationApps[Project Tag Keys](https://platform.claude.com/docs/en/api/http/beta/organization/apps/project_tag_keys)
+
+##### [List Project Tag Keys](https://platform.claude.com/docs/en/api/http/beta/organization/apps/project_tag_keys/list)
+
+GET/v1/organizations/apps/project_tag_keys
+
+Requires `anthropic-beta: ``ce-project-tags-2026-10-09`. Learn [how to send beta headers](beta-headers.md).
+
+List the organization's tag keys, newest first.
+
+##### [Get Project Tag Key](https://platform.claude.com/docs/en/api/http/beta/organization/apps/project_tag_keys/retrieve)
+
+GET/v1/organizations/apps/project_tag_keys/{project_tag_key_id}
+
+Requires `anthropic-beta: ``ce-project-tags-2026-10-09`. Learn [how to send beta headers](beta-headers.md).
+
+Retrieve a tag key, archived or not.
+
+#### BetaOrganizationAppsProject Tag Keys[Values](https://platform.claude.com/docs/en/api/http/beta/organization/apps/project_tag_keys/values)
+
+##### [List Project Tag Values](https://platform.claude.com/docs/en/api/http/beta/organization/apps/project_tag_keys/values/list)
+
+GET/v1/organizations/apps/project_tag_keys/{project_tag_key_id}/values
+
+Requires `anthropic-beta: ``ce-project-tags-2026-10-09`. Learn [how to send beta headers](beta-headers.md).
+
+List the values on a tag key's list, ordered by their lower-case form.
+
+##### [Add Project Tag Value](https://platform.claude.com/docs/en/api/http/beta/organization/apps/project_tag_keys/values/create)
+
+POST/v1/organizations/apps/project_tag_keys/{project_tag_key_id}/values
+
+Requires `anthropic-beta: ``ce-project-tags-2026-10-09`. Learn [how to send beta headers](beta-headers.md).
+
+Add a value to a tag key's list. A value that's already on the list is returned unchanged. If it's archived, it stays archived, so check `archived_at` in the response.
+
+#### BetaOrganizationAppsProjects[Tags](https://platform.claude.com/docs/en/api/http/beta/organization/apps/projects/tags)
+
+##### [Get Project Tags](https://platform.claude.com/docs/en/api/http/beta/organization/apps/projects/tags/retrieve)
+
+GET/v1/organizations/apps/projects/{claude_project_id}/tags
+
+Requires `anthropic-beta: ``ce-project-tags-2026-10-09`. Learn [how to send beta headers](beta-headers.md).
+
+Retrieve a project's tags.
+
+##### [Update Project Tags](https://platform.claude.com/docs/en/api/http/beta/organization/apps/projects/tags/update)
+
+POST/v1/organizations/apps/projects/{claude_project_id}/tags
+
+Requires `anthropic-beta: ``ce-project-tags-2026-10-09`. Learn [how to send beta headers](beta-headers.md).
+
+Set or remove a project's tags, merging the changes into the tags it has. Values for keys you don't name are kept.
 
 #### BetaOrganizationClaude CodeManaged Settings[Configuration](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/configuration)
 
@@ -30721,7 +32197,7 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
 Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](beta-headers.md).
 
-Get one Bundle. What the Bundle grants (connectors, repositories and credentials) is never returned.
+Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and Get Bundle Repositories return its Plugins and repositories.
 
 ##### [Update Bundle](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/update)
 
@@ -30730,6 +32206,42 @@ Get one Bundle. What the Bundle grants (connectors, repositories and credentials
 Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](beta-headers.md).
 
 Change a Bundle's instructions. The update is partial: a field left out is unchanged, and `instructions` sent as null or as an empty string clears them. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
+
+#### BetaOrganizationClaude TagBundles[Plugins](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/plugins)
+
+##### [Get Bundle Plugins](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/plugins/retrieve)
+
+GET/v1/organizations/claude_tag/bundles/{bundle_id}/plugins
+
+Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](beta-headers.md).
+
+Get the identifiers of the Plugins a Bundle holds.
+
+##### [Update Bundle Plugins](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/plugins/update)
+
+POST/v1/organizations/claude_tag/bundles/{bundle_id}/plugins
+
+Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](beta-headers.md).
+
+Replace the Plugins a Bundle holds. `plugin_ids` replaces the whole list, null or an empty list clears it, and leaving it out changes nothing. Each Plugin the update adds must be available to the organization; one the Bundle already holds can always be kept. The later of two updates wins. Some Bundles are managed in claude.ai, and an update of one returns 400.
+
+#### BetaOrganizationClaude TagBundles[Repositories](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/repositories)
+
+##### [Get Bundle Repositories](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/repositories/retrieve)
+
+GET/v1/organizations/claude_tag/bundles/{bundle_id}/repositories
+
+Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](beta-headers.md).
+
+Get the GitHub repositories a Bundle grants Claude read and write access to, by their current names. Read-only access, access to a personal account's repositories, and access that Claude's GitHub App cannot use now are not returned.
+
+##### [Update Bundle Repositories](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/repositories/update)
+
+POST/v1/organizations/claude_tag/bundles/{bundle_id}/repositories
+
+Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](beta-headers.md).
+
+Replace the GitHub repositories a Bundle grants Claude read and write access to. `repositories` left out changes nothing, and null or an empty list clears them. An entry the Bundle does not hold must be available to the organization. Access that a read does not return is left as it is, except that adding `owner/*` removes access to a repository that Claude's GitHub App no longer reaches in that GitHub organization. The later of two updates wins. Some Bundles are managed in claude.ai, and an update of one returns 400.
 
 #### BetaOrganizationClaude TagBundles[Targets](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/targets)
 
@@ -30764,6 +32276,238 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
 Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](beta-headers.md).
 
 Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach returns 404.
+
+#### BetaBedrock[Agents](https://platform.claude.com/docs/en/api/http/beta/bedrock/agents)
+
+To set up the client, see [Claude Managed Agents for Amazon Bedrock](../Other/managed-agents-amazon-bedrock.md).
+
+##### [Create Agent](https://platform.claude.com/docs/en/api/http/beta/bedrock/agents/create)
+
+POST/anthropic/v1/agents
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [List Agents](https://platform.claude.com/docs/en/api/http/beta/bedrock/agents/list)
+
+GET/anthropic/v1/agents
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Get Agent](https://platform.claude.com/docs/en/api/http/beta/bedrock/agents/retrieve)
+
+GET/anthropic/v1/agents/{agent_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Update Agent](https://platform.claude.com/docs/en/api/http/beta/bedrock/agents/update)
+
+POST/anthropic/v1/agents/{agent_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Archive Agent](https://platform.claude.com/docs/en/api/http/beta/bedrock/agents/archive)
+
+POST/anthropic/v1/agents/{agent_id}/archive
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+#### BetaBedrockAgents[Versions](https://platform.claude.com/docs/en/api/http/beta/bedrock/agents/versions)
+
+##### [List Agent Versions](https://platform.claude.com/docs/en/api/http/beta/bedrock/agents/versions/list)
+
+GET/anthropic/v1/agents/{agent_id}/versions
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+#### BetaBedrock[Sessions](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions)
+
+To set up the client, see [Claude Managed Agents for Amazon Bedrock](../Other/managed-agents-amazon-bedrock.md).
+
+##### [Create Session](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/create)
+
+POST/anthropic/v1/sessions
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+Creates a session. In a session that has an `s3_mount` or `s3_object` resource, `initial_events` start the sandbox, and the request does not wait for it: if the sandbox does not start, the session is still created. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. Messages the session accepted in `initial_events` are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, a request with `initial_events` can wait for the sandbox and fail if it does not start.
+
+##### [List Sessions](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/list)
+
+GET/anthropic/v1/sessions
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Get Session](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/retrieve)
+
+GET/anthropic/v1/sessions/{session_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Update Session](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/update)
+
+POST/anthropic/v1/sessions/{session_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Delete Session](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/delete)
+
+DELETE/anthropic/v1/sessions/{session_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Archive Session](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/archive)
+
+POST/anthropic/v1/sessions/{session_id}/archive
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+#### BetaBedrockSessions[Events](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/events)
+
+##### [List Events](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/events/list)
+
+GET/anthropic/v1/sessions/{session_id}/events
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Send Events](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/events/send)
+
+POST/anthropic/v1/sessions/{session_id}/events
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+Sends events to the session. Unless it holds only `user.interrupt` events, the request starts the session's sandbox if none is running. In a session that has an `s3_mount` or `s3_object` resource, the request does not wait for the sandbox: if the sandbox does not start, the request still succeeds. In such a session, `session.error` events report a failed mount or copy, or a `working_directory` that cannot be created, and can report other causes. Messages the session accepted are kept if the sandbox does not start, so do not send them again. In a session with no S3 resource and no S3 skills folder, the request can wait for the sandbox and fail if it does not start.
+
+##### [Stream Events](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/events/stream)
+
+GET/anthropic/v1/sessions/{session_id}/events/stream
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+#### BetaBedrockSessions[Threads](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/threads)
+
+##### [List Session Threads](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/threads/list)
+
+GET/anthropic/v1/sessions/{session_id}/threads
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Get Session Thread](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/threads/retrieve)
+
+GET/anthropic/v1/sessions/{session_id}/threads/{thread_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Archive Session Thread](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/threads/archive)
+
+POST/anthropic/v1/sessions/{session_id}/threads/{thread_id}/archive
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+#### BetaBedrockSessionsThreads[Events](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/threads/events)
+
+##### [List Session Thread Events](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/threads/events/list)
+
+GET/anthropic/v1/sessions/{session_id}/threads/{thread_id}/events
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Stream Session Thread Events](https://platform.claude.com/docs/en/api/http/beta/bedrock/sessions/threads/events/stream)
+
+GET/anthropic/v1/sessions/{session_id}/threads/{thread_id}/stream
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+#### BetaBedrock[Memory Stores](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores)
+
+To set up the client, see [Claude Managed Agents for Amazon Bedrock](../Other/managed-agents-amazon-bedrock.md).
+
+##### [Create a Memory Store](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/create)
+
+POST/anthropic/v1/memory_stores
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [List Memory Stores](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/list)
+
+GET/anthropic/v1/memory_stores
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Retrieve a Memory Store](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/retrieve)
+
+GET/anthropic/v1/memory_stores/{memory_store_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Update a Memory Store](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/update)
+
+POST/anthropic/v1/memory_stores/{memory_store_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Delete a Memory Store](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/delete)
+
+DELETE/anthropic/v1/memory_stores/{memory_store_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Archive a Memory Store](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/archive)
+
+POST/anthropic/v1/memory_stores/{memory_store_id}/archive
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+#### BetaBedrockMemory Stores[Memories](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memories)
+
+##### [Create a Memory](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memories/create)
+
+POST/anthropic/v1/memory_stores/{memory_store_id}/memories
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [List Memories](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memories/list)
+
+GET/anthropic/v1/memory_stores/{memory_store_id}/memories
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Retrieve a Memory](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memories/retrieve)
+
+GET/anthropic/v1/memory_stores/{memory_store_id}/memories/{memory_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Update a Memory](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memories/update)
+
+POST/anthropic/v1/memory_stores/{memory_store_id}/memories/{memory_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Delete a Memory](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memories/delete)
+
+DELETE/anthropic/v1/memory_stores/{memory_store_id}/memories/{memory_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+#### BetaBedrockMemory Stores[Memory Versions](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memory_versions)
+
+##### [List Memory Versions](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memory_versions/list)
+
+GET/anthropic/v1/memory_stores/{memory_store_id}/memory_versions
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Retrieve a Memory Version](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memory_versions/retrieve)
+
+GET/anthropic/v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+##### [Redact a Memory Version](https://platform.claude.com/docs/en/api/http/beta/bedrock/memory_stores/memory_versions/redact)
+
+POST/anthropic/v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}/redact
+
+Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
 
 ---
 

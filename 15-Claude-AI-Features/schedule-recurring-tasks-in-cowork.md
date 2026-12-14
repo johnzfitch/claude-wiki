@@ -2,7 +2,7 @@
 title: "Schedule recurring tasks in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-13T06:21:42Z"
+fetched_at: "2026-12-14T06:32:11Z"
 tags: ["claude-ai"]
 ---
 

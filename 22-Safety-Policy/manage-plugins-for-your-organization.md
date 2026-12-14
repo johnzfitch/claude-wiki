@@ -2,7 +2,7 @@
 title: "Manage plugins for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-13T06:21:51Z"
+fetched_at: "2026-12-14T06:31:36Z"
 tags: ["plugins", "safety"]
 ---
 

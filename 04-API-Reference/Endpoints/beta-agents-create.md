@@ -2,9 +2,11 @@
 title: "Create Agent - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/agents/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:22Z"
+fetched_at: "2026-12-14T06:30:37Z"
 tags: ["agents", "api"]
 ---
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -20,13 +22,13 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 API version 2026-10-21
 
+Claude PlatformAmazon BedrockClaude Platform
+
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 POST/v1/agents
 
 Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
-
-Create Agent
 
 ##### Headers
 
@@ -238,7 +240,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -247,6 +261,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -300,7 +318,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
 
 
 
@@ -316,7 +334,7 @@ This value is no longer needed. Remove it from your requests.
 
 
 
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
+Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
 
 
 
@@ -630,59 +648,11 @@ Configuration for tools from an MCP server defined in `mcp_servers`.
 
 
 
-BetaManagedAgentsCustomToolParams object{ type: "custom", description, input_schema, name }
+BetaManagedAgentsCustomToolParams object{ type: "custom", description, input_schema, 2 more }
 
 
 
-A custom tool that is executed by the API client rather than the agent. When the agent calls this tool, an `agent.custom_tool_use` event is emitted and the session goes idle, waiting for the client to provide the result via a `user.custom_tool_result` event.
-
-type: "custom"
-
-
-
-
-
-description: string
-
-
-
-Description of what the tool does, shown to the agent to help it decide when to use the tool.
-
-minLength1
-
-
-
-input_schema: [BetaManagedAgentsCustomToolInputSchema](https://platform.claude.com/docs/en/api/http/beta/agents#beta_managed_agents_custom_tool_input_schema) { type: "object", properties, required }
-
-
-
-JSON Schema defining the expected input parameters for the tool.
-
-type: "object"
-
-
-
-properties: optional map\[unknown\] or null
-
-
-
-required: optional array of string or null
-
-
-
-
-
-name: string
-
-
-
-Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens.
-
-minLength1
-
-maxLength128
-
-pattern^\[a-zA-Z0-9\_-\]{1,128}\$
+A custom tool that the API client runs rather than the agent. Calls reach the client as `agent.custom_tool_use` events, and each event says what the client does next. The tool's `permission_policy` sets how the server decides each call: it allows the call (`always_allow`), asks for a `user.tool_confirmation` first (`always_ask`), or judges each call and can allow it, ask or refuse it (`auto`).
 
 ##### Returns
 
@@ -800,7 +770,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

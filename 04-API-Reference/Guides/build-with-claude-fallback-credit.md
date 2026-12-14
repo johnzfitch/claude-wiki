@@ -2,7 +2,7 @@
 title: "Fallback credit - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/fallback-credit"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:31:57Z"
+fetched_at: "2026-12-14T06:30:44Z"
 tags: ["api"]
 ---
 
@@ -22,29 +22,19 @@ Fallback credit
 
 Beta
 
-Feature of  
-[Classifier refusals](build-with-claude-refusals-and-fallback.md)
-
-[Models](#feature-availability)  
-- Claude Fable 5.2Includes Mythos
-- Claude Opus 5.5
-- Claude Sonnet 5.5
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
-
-[Beta header](#feature-availability)  
-- Varies; see details
+- Feature of [Classifier refusals](build-with-claude-refusals-and-fallback.md)
+- [Models](#feature-availability) 
+  - Claude Fable 5.2Includes Mythos
+  - Claude Opus 5.5
+  - Claude Sonnet 5.5
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Beta header](#feature-availability) 
+  - Varies; see details
 
 Prompt caches are per-model. When a model declines a request and you retry on another model, the conversation prefix already cached for the first model must be written into the new model’s cache in full. Cache writes cost more than cache reads. Fallback credit removes that extra cost. The refusal carries a credit token, you echo the token on the retry, and the retry is billed as though the conversation had been on the new model from the start.
 
@@ -179,11 +169,11 @@ A Claude Haiku 5.5 refusal carries no fallback credit, so a retry after one pays
 
 Refusals in [batch processing](build-with-claude-batch-processing.md) don’t carry a credit token. Batch requests can’t redeem one either: only direct Messages API requests can. The API accepts a token on a batch request but ignores it.
 
-The retry model must be one of the refused model’s permitted fallback targets. For Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, and Claude Opus 5.5, those are Claude Opus 4.8 (`claude-opus-4-8`) and Claude Opus 5 (`claude-opus-5`). For Claude Opus 5, it is Claude Opus 4.8. For Claude Sonnet 5.5, it is Claude Sonnet 5 (`claude-sonnet-5`).
+The retry model must be one of the refused model’s permitted fallback targets. For Claude Fable 5.1, Claude Fable 5, and Claude Opus 5.5, those are Claude Opus 4.8 (`claude-opus-4-8`) and Claude Opus 5 (`claude-opus-5`). For Claude Fable 5.2, they are Claude Fable 5.1 (`claude-fable-5-1`), Claude Opus 5, and Claude Opus 4.8. For Claude Opus 5, it is Claude Opus 4.8. For Claude Sonnet 5.5, it is Claude Sonnet 5 (`claude-sonnet-5`). On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, Claude Fable 5.1 accepts only the credit from a `"cryptanalysis"` refusal.
 
 ### Looking up permitted fallback targets programmatically
 
-On the Claude API and Claude Platform on AWS, the [Models API](../Endpoints/http-beta-models-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. lists each model’s permitted targets in the `allowed_fallback_models` field. To get this field, send the `server-side-fallback-2026-07-01` beta header on the Models API request. With only a `fallback-credit-*` header, the response leaves the field out.
+On the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed), the [Models API](../Endpoints/http-beta-models-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. lists each model’s permitted targets in the `allowed_fallback_models` field. To get this field, send the `server-side-fallback-2026-07-01` beta header on the Models API request. With only a `fallback-credit-*` header, the response leaves the field out.
 
 ## Checking that the credit applied
 
@@ -364,6 +354,29 @@ Models
 - Claude Mythos 5.1
 - Claude Opus 5.5, Opus 5
 - Claude Sonnet 5.5
+
+Note  
+On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the token is bound to your caller identity (there are no workspaces).
+
+Amazon Bedrock (bedrock-runtime)
+
+Status  
+Beta
+
+API  
+- Messages API
+
+Beta headers  
+Requires either
+
+fallback-credit-2026-07-01
+
+or
+
+fallback-credit-2026-06-01
+
+Model  
+- Claude Fable 5.2
 
 Note  
 On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the token is bound to your caller identity (there are no workspaces).

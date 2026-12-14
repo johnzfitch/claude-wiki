@@ -2,7 +2,7 @@
 title: "A conversation with IRC on frontline health data | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/irc-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:47Z"
+fetched_at: "2026-12-14T06:32:47Z"
 tags: ["case-studies", "testing"]
 ---
 
@@ -95,6 +95,21 @@ The other advice I’d give is where you can get a cross-functional team togethe
 ## Anthropic: How should the sector be talking about AI?
 
 **Crabtree:** Having these visualizations made for better health outcomes in Burkina Faso—that’s the story that we need to share. The STI prevention and response worked, and the reason we know it worked is because we had better visualizations, and we had better visualizations because we were able to address this really unique challenge that was also really huge at scale, in the data visualization. Instead of “AI did this thing,” it’s “health outcomes changed in this way, and AI was a part of that.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

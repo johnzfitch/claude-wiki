@@ -2,7 +2,7 @@
 title: "IP addresses - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/ip-addresses"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:05Z"
+fetched_at: "2026-12-14T06:31:11Z"
 tags: ["api"]
 ---
 
@@ -12,41 +12,75 @@ tags: ["api"]
 
 
 
-Anthropic services use fixed IP addresses for both inbound and outbound connections. You can use these addresses to configure your firewall rules for secure access to the Claude API and Claude Console. These addresses will not change without notice.
+Anthropic services use fixed IP addresses for outbound and inbound connections. These addresses don’t change without notice.
 
 Copy page
 
 
 
+This page groups Anthropic’s IP addresses by the direction of traffic, from Anthropic’s point of view:
+
+- **[Outbound IP addresses](#outbound-ip-addresses):** Anthropic connects to your systems, such as an MCP server, from these addresses.
+- **[Inbound IP addresses](#inbound-ip-addresses):** Your network connects to these addresses to reach the Claude API, Claude Console, and claude.ai (including Team and Enterprise plans).
+
+If you use Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, your API requests go to the cloud provider’s endpoint. See [Cloud platforms](#cloud-platforms).
+
+This page also lists [phased-out outbound addresses](#phased-out-ip-addresses) to remove from your firewall or IP allowlist.
+
+## Outbound IP addresses
+
+Anthropic sends requests to your systems from these fixed IP addresses (for example, tool calls to your MCP server). For your network, these requests are incoming traffic. Allow these addresses only if your firewall or an IP allowlist restricts connections from Anthropic services, such as MCP connectors. Otherwise, you don’t need to change anything.
+
+All Anthropic customers share these outbound addresses. A request from them shows that it came through Anthropic, not which customer sent it, so don’t use them as your only access control.
+
+On Claude Platform on AWS, [OpenTelemetry trace deliveries](../Other/manage-claude-opentelemetry-api.md#delivery-and-health) come from other addresses, which can change.
+
+### IPv4
+
+```
+160.79.104.0/21
+153.61.208.0/20
+```
+
+
+
 ## Inbound IP addresses
 
-These are the IP addresses where Anthropic services receive incoming connections, such as your API requests. If your firewall restricts outgoing traffic, allow it to these addresses.
+To reach the Claude API, Claude Console, and claude.ai (including Team and Enterprise plans), your network connects to these IP addresses. If your network restricts outgoing traffic, allow connections to these addresses.
+
+Claude Console and claude.ai also load resources from other hosts that these addresses don’t cover. For example, sign-in loads a browser check from hCaptcha and can fail if the check is blocked. To let the check load, also allow `hcaptcha.com` and `*.hcaptcha.com`.
 
 If you use Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, these addresses don’t apply to your API requests. See the [Cloud platforms](#cloud-platforms) section.
 
 ### IPv4
 
-`160.79.104.0/23`
+```
+160.79.104.0/23
+153.61.224.0/22
+```
 
-`153.61.224.0/22`
+
+
+The inbound range 160.79.104.0/23 is part of the outbound range 160.79.104.0/21. That’s intended, and a firewall rule for one direction doesn’t cover the other.
 
 ### IPv6
 
-`2607:6bc0::/48`
+```
+2607:6bc0::/48
+```
 
-## Outbound IP addresses
+
 
-These are the stable IP addresses that Anthropic uses for outbound requests (for example, when making MCP tool calls to external servers).
+## Cloud platforms
 
-### IPv4
+On the following platforms, your API requests go to the cloud provider’s endpoint, not to Anthropic’s inbound IP addresses:
 
-`160.79.104.0/21`
+- **[Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md):** The endpoint (`aws-external-anthropic.{region}.api.aws`) resolves to [AWS IP address ranges](https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html). Replace `{region}` with your workspace’s AWS region (see [Workspace scoping](../Guides/build-with-claude-claude-platform-on-aws.md#workspace-scoping)).
+- **[Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md):** Requests go to Google Cloud’s gateway at `claude.googleapis.com`, which forwards them to Anthropic.
 
-`153.61.208.0/20`
+## Phased-out IP addresses
 
-### Phased out IP addresses
-
-The following IP addresses are no longer in use by Anthropic. If you have previously allowlisted these addresses, remove them from your firewall rules.
+Anthropic no longer uses the following outbound IP addresses. If you allowlisted them, remove them from your firewall rules or IP allowlist.
 
 ```
 34.162.46.92/32
@@ -57,10 +91,3 @@ The following IP addresses are no longer in use by Anthropic. If you have previo
 ```
 
 
-
-## Cloud platforms
-
-On the following platforms, your API requests go to the cloud provider’s endpoint, not to Anthropic’s inbound IP addresses:
-
-- **[Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md):** The endpoint (`aws-external-anthropic.{region}.api.aws`) resolves to [AWS IP address ranges](https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html).
-- **[Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md):** Requests go to Google Cloud’s gateway at `claude.googleapis.com`, which forwards them to Anthropic.

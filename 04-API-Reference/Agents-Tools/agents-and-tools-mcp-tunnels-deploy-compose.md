@@ -2,7 +2,7 @@
 title: "Deploy MCP tunnels with Docker Compose - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/deploy-compose"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-06T06:31:06Z"
+fetched_at: "2026-12-14T06:30:24Z"
 tags: ["api", "docker", "mcp"]
 ---
 

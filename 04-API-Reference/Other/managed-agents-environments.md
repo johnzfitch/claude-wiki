@@ -2,7 +2,7 @@
 title: "Cloud environment setup - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/environments"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:16Z"
+fetched_at: "2026-12-14T06:31:42Z"
 tags: ["api"]
 ---
 
@@ -22,23 +22,17 @@ Cloud sandboxes
 
 Beta
 
-Feature of  
-[Managed Agents](managed-agents-overview.md)
-
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Managed Agents](managed-agents-overview.md)
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Environments define the sandbox configuration where your agent runs. You create an environment once, then reference its ID each time you start a session. Multiple sessions can share the same environment, but each session gets its own isolated sandbox (a fresh Linux container).
 
@@ -273,6 +267,10 @@ When using `limited` networking:
 
 #### Package manager hosts
 
+
+
+If the agent processes untrusted input, a successful prompt injection could use an allowed host to copy files out of the sandbox. See [Risks of allowed hosts](#risks-of-allowed-hosts).
+
 When `allow_package_managers` is `true`, the sandbox can reach the following hosts in addition to those in `allowed_hosts`. Anthropic maintains this list and can change it.
 
 | Ecosystem | Hosts |
@@ -281,16 +279,45 @@ When `allow_package_managers` is `true`, the sandbox can reach the following hos
 | Node.js | `registry.npmjs.org`, `registry.yarnpkg.com`, `nodejs.org` |
 | Python | `pypi.org`, `files.pythonhosted.org` |
 | Rust | `crates.io`, `index.crates.io`, `static.crates.io`, `static.rust-lang.org` |
-| Go | `proxy.golang.org`, `sum.golang.org` |
+| Go | `proxy.golang.org`, `sum.golang.org` (see [Go modules](#go-modules)) |
 | Java | `repo1.maven.org`, `repo.maven.apache.org`, `services.gradle.org`, `plugins.gradle.org`, `plugins-artifacts.gradle.org` |
 | Ruby | `rubygems.org`, `index.rubygems.org` |
 | PHP | `packagist.org`, `repo.packagist.org` |
 | Ubuntu (apt) | `archive.ubuntu.com`, `security.ubuntu.com`, `ppa.launchpad.net` |
 | Containers | `registry-1.docker.io`, `auth.docker.io`, `production.cloudflare.docker.com`, `download.docker.com`, `ghcr.io` |
 
-
+#### Risks of allowed hosts
 
-Network access is granted by host, not by operation. The sandbox can send any request to an allowed host, including uploads such as `git push` and package publishing, with any credential the command supplies. If the agent processes untrusted input (repository files, fetched web content, or third-party tool output), a successful prompt injection could use an allowed host to copy files out of the sandbox. To reduce this risk, set the `bash` tool’s [permission policy](managed-agents-permission-policies.md) to `always_ask` or `auto`. If the environment does not specify `packages`, you can instead leave `allow_package_managers` set to `false` and list only the hosts your agent needs in `allowed_hosts`.
+The environment grants network access by host, not by operation. The sandbox can send any request to an allowed host, including uploads such as `git push` and package publishing, with any credential the command supplies. Go’s module services, such as `proxy.golang.org`, are the exception: they accept [only some `GET` and `HEAD` requests](#go-modules).
+
+A prompt injection in repository files, fetched web content, third-party tool output, or other untrusted input could use this access to copy files out. To reduce this risk:
+
+- Set the `bash` tool’s [permission policy](managed-agents-permission-policies.md) to `always_ask` or `auto`.
+- If the environment does not specify `packages`, leave `allow_package_managers` set to `false` and list only the hosts your agent needs in `allowed_hosts`.
+
+For more ways to limit the agent, see [Limit the network](managed-agents-secure-deployment.md#limit-the-network).
+
+#### Go modules
+
+With `limited` networking, Go’s module services and sites, such as `proxy.golang.org`, `goproxy.io`, and `go.dev`, accept only some `GET` and `HEAD` requests, even if you add them to `allowed_hosts`. `proxy.golang.org` and `sum.golang.org` fully serve most modules whose host is a well-known public one, such as `github.com`, `golang.org`, or `k8s.io`. Anthropic maintains that list of module hosts, and `allowed_hosts` does not change it.
+
+For any other module, including a dependency:
+
+- `proxy.golang.org` returns only versions it has already cached.
+- `sum.golang.org` returns a 404 error, so Go can’t add the module to `go.sum`. A version already in `go.sum` needs no checksum lookup.
+
+The following settings, `GOPRIVATE` and `GONOSUMDB`, stop Go from verifying a module against `sum.golang.org`, so use them only for hosts you trust. To use a module from another host:
+
+1.  Add its host, such as `go.example.com`, to `allowed_hosts`. If another host stores the module’s code, add that host too.
+2.  In each session, have the agent run `go env -w GOPRIVATE=go.example.com` before it fetches the module. Separate several hosts with commas.
+
+If the version is already cached, only the checksum lookup fails. In that case, skip both steps and have the agent run `go env -w GONOSUMDB=go.example.com`. If you set both, list every `GOPRIVATE` host in `GONOSUMDB` too. Go modules in `packages` install before the agent can set either one, so install modules from other hosts during the session.
+
+#### Claude API calls from a limited sandbox
+
+Code in a `limited` sandbox can call the Claude API if `allowed_hosts` lets it reach `api.anthropic.com`. The API rejects some of these calls, depending on what the call does and which organization owns its key. Before December 14, 2026, it rejects fewer of them. For the calls, their errors, and how to move them, see [Claude API restrictions in limited sandboxes](managed-agents-limited-sandbox-api-calls.md).
+
+In any environment, do not give the agent an API key or access token for the Claude API, even in a vault. For the reasons, see the security guide’s [Keep credentials in vaults](managed-agents-secure-deployment.md#keep-credentials-in-vaults) section.
 
 #### Risks of unrestricted networking
 

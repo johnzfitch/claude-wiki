@@ -2,7 +2,7 @@
 title: "Choosing the right model - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
 category: "20-Models"
-fetched_at: "2026-12-06T06:30:36Z"
+fetched_at: "2026-12-14T06:29:45Z"
 tags: ["models"]
 ---
 
@@ -81,7 +81,7 @@ Most workloads start with Claude Opus 5.5.
 |----|----|----|
 | The highest available capability | Claude Fable 5.2 | Agent sessions that run for hours, multistep deep research, analysis carried through to a finished document, spreadsheet, or deck |
 | Complex agentic coding and enterprise work | Claude Opus 5.5 | Multihour autonomous coding agents, large-scale refactoring, complex systems engineering, vision-heavy workflows, computer use |
-| Speed and capability for everyday coding, agent, and enterprise workloads | Claude Sonnet 5.5 | Code generation, data analysis, content creation, visual understanding, agentic tool use |
+| Speed and capability for well-scoped coding, agent, and enterprise workloads | Claude Sonnet 5.5 | Bug fixes, targeted code generation, data analysis, content creation, visual understanding, agentic tool use |
 | The lowest latency and price | Claude Haiku 5.5 | Real-time applications, high-volume intelligent processing, cost-sensitive deployments needing strong reasoning, subagent tasks |
 
 ------------------------------------------------------------------------
@@ -110,17 +110,25 @@ Multimodel strategies pair a lower-cost model with a frontier model so that most
 
 See detailed specifications and pricing for the latest Claude models
 
+
+
 [What’s new in Claude Fable 5.2](models-fable-5-2-whats-new-fable-5-2.md)
 
 The latest Fable model: breaking changes, feature support, and pricing
+
+
 
 [What’s new in Claude Opus 5.5](models-opus-5-5-whats-new-opus-5-5.md)
 
 The latest Opus model: breaking changes, new features, and behavior differences
 
+
+
 [What’s new in Claude Sonnet 5.5](models-sonnet-5-5-whats-new-sonnet-5-5.md)
 
 The latest Sonnet model: breaking changes, new features, and behavior differences
+
+
 
 [What’s new in Claude Haiku 5.5](models-haiku-5-5-whats-new-haiku-5-5.md)
 

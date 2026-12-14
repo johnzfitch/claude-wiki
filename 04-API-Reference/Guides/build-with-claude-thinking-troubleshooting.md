@@ -2,7 +2,7 @@
 title: "Troubleshooting thinking - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:32:02Z"
+fetched_at: "2026-12-14T06:30:48Z"
 tags: ["api"]
 ---
 
@@ -208,6 +208,9 @@ A replayed thinking block passes the prefix check only while the `system` prompt
 - A per-turn reminder that was injected and later removed
 - A rebuilt `system` prompt or `tools` array
 - Client-side compaction that kept recent turns and their thinking verbatim
+- An [async tool call](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) running during [compaction at a token threshold](build-with-claude-compaction-threshold.md) and later edited or removed (see [Preserved thinking](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#preserved-thinking) in Async tools with other features)
+
+For such a call, the error comes from your edit or removal and not from the compaction. After a summary, Claude still receives both a call that was running at that point and its latest result. Leave the call and that result as they are in `messages`. Send the call’s later results in new blocks.
 
 Server-side [compaction at a token threshold](build-with-claude-compaction-threshold.md) and [context editing](build-with-claude-context-editing.md) never trigger this error. With [on-demand compaction](build-with-claude-compaction-on-demand.md), thinking in the turns you keep after the summary triggers it when one of the [conditions for kept thinking](build-with-claude-compaction-thinking-blocks.md#conditions-for-kept-thinking-to-stay-valid) doesn’t hold. For requests that don’t set `thinking.block_binding.prefix_mismatch_behavior`, see [Which models run the prefix check](build-with-claude-preserved-thinking-prefix-checks.md#enforcement).
 

@@ -2,7 +2,7 @@
 title: "Pelanor Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/pelanor"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:58Z"
+fetched_at: "2026-12-14T06:32:23Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -75,21 +75,6 @@ In fact, Claude-powered features account for nearly half of their new business, 
 Pelanor envisions a future where cost management happens automatically through intelligent agents. Their Agent Composer, launching in August, will let customers define monitoring goals in plain English and have Claude create the complete automation.
 
 As Pelanor continues to scale, Claude will become even more critical. The Agent Composer will use Claude Opus for complex workflow creation, then faster models like Haiku for real-time execution. This partnership has been foundational to Pelanor’s growth and will deepen as they transform how enterprises understand and manage cloud costs.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Claude Enterprise plan | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/enterprise"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:57Z"
+fetched_at: "2026-12-14T06:32:13Z"
 tags: ["case-studies", "enterprise"]
 ---
 
@@ -12,7 +12,7 @@ The frontier, on every desk
 
 Put Claude to work across your organization. Help everyone think deeper, do more, and build securely.
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Contact sales](https://www.claude.com/contact-sales)
+[Get Enterprise plan](https://claude.ai/create/enterprise)[Build on Claude Platform](https://www.claude.com/platform/api)
 
 ## Trusted by the world’s leading organizations
 
@@ -50,12 +50,12 @@ Claude Code
 Location:  
 Europe
 
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
+> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
 
-90% week-over-week growth company-wide deployment, with rapid global adoption
+1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
 
 Industry:  
-Insurance
+Financial services
 
 Company size:  
 Large
@@ -64,7 +64,7 @@ Product:
 Claude Platform
 
 Location:  
-EMEA
+North America
 
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 
@@ -82,14 +82,12 @@ Claude Platform
 Location:  
 North America
 
-> “Through using Claude, we’ve saved millions, which we have reinvested in upskilling our customer support agents. We’ve empowered our agents to focus on those more complex issues that really require human care.”
+> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
 
-87% reduction in customer support time
-
-30% more accurate teams making sharper calls
+90% week-over-week growth company-wide deployment, with rapid global adoption
 
 Industry:  
-Transportation
+Insurance
 
 Company size:  
 Large
@@ -98,14 +96,16 @@ Product:
 Claude Platform
 
 Location:  
-North America
+EMEA
 
-> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
+> “Through using Claude, we’ve saved millions, which we have reinvested in upskilling our customer support agents. We’ve empowered our agents to focus on those more complex issues that really require human care.”
 
-1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
+87% reduction in customer support time
+
+30% more accurate teams making sharper calls
 
 Industry:  
-Financial services
+Transportation
 
 Company size:  
 Large
@@ -150,12 +150,12 @@ Claude Code
 Location:  
 Europe
 
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
+> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
 
-90% week-over-week growth company-wide deployment, with rapid global adoption
+1,200× faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
 
 Industry:  
-Insurance
+Financial services
 
 Company size:  
 Large
@@ -164,7 +164,7 @@ Product:
 Claude Platform
 
 Location:  
-EMEA
+North America
 
 > “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
 

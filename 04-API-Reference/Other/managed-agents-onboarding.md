@@ -2,7 +2,7 @@
 title: "Build in Console - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/onboarding"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:30:44Z"
+fetched_at: "2026-12-14T06:30:59Z"
 tags: ["agents", "api", "testing"]
 ---
 
@@ -20,25 +20,17 @@ Create, test, and iterate on agents visually in the Claude Console, then run the
 
 Console agent builder
 
-Feature of  
-[Managed Agents](managed-agents-overview.md)
-
-[Status](#feature-availability)  
-Beta
-
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-
-[Beta header](#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Managed Agents](managed-agents-overview.md)
+- [Status](#feature-availability) Beta
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+- [Beta header](#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 The [Claude Console](https://platform.claude.com/workspaces/default/agents/create) provides a visual interface for creating and configuring agents. It lets you iterate on configuration interactively before writing code.
 

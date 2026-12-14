@@ -2,7 +2,7 @@
 title: "Rate Limits API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/rate-limits-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:43Z"
+fetched_at: "2026-12-14T06:31:38Z"
 tags: ["api"]
 ---
 
@@ -24,7 +24,7 @@ The Admin API isn’t available to organizations on the claude.ai Team plan, and
 
 If your company has a Claude Console organization, you can use the Admin API with that organization; see the [Admin API keys and tokens](manage-claude-admin-api-keys.md) page. An individual Console account must first set up an organization on the [Organization settings](spending-rate-limits.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
 
-The Rate Limits API provides programmatic access to the rate limits configured for your organization and its workspaces. This is the same information shown on the [Rate limits page in the Claude Console](spending-rate-limits-6781ad72.md). You can also use it to set and clear a workspace’s rate limits.
+The Rate Limits API provides programmatic access to the rate limits configured for your organization and its workspaces. This is the same information shown on the [Rate limits page in the Claude Console](platform-claude-com-playground.md). You can also use it to set and clear a workspace’s rate limits.
 
 Use this API to:
 
@@ -642,7 +642,7 @@ By default, the workspace response lists only overrides, so a missing group has 
 
 ### Can you update rate limits with this API?
 
-**For a workspace:** Yes. The [Set Workspace Rate Limits](../Endpoints/organization-workspaces-rate-limits-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint sets or clears a workspace’s overrides for one rate limit group. Pass the top-level `id` of the matching entry in the [organization endpoint’s response](#list-all-organization-rate-limits) as `rate_limit_id`, not the `rlg_` `id` inside its `group`. The lower of the workspace override and the organization-level limit applies, and a change takes effect within about an hour. For the request body and an example, see [Set workspace rate limits](#set-workspace-rate-limits). You can also set workspace rate limits on the [Rate limits page in the Claude Console](spending-rate-limits-6781ad72.md): select the workspace from the **Workspace** dropdown menu, and click **Edit** next to a model.
+**For a workspace:** Yes. The [Set Workspace Rate Limits](../Endpoints/organization-workspaces-rate-limits-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint sets or clears a workspace’s overrides for one rate limit group. Pass the top-level `id` of the matching entry in the [organization endpoint’s response](#list-all-organization-rate-limits) as `rate_limit_id`, not the `rlg_` `id` inside its `group`. The lower of the workspace override and the organization-level limit applies, and a change takes effect within about an hour. For the request body and an example, see [Set workspace rate limits](#set-workspace-rate-limits). You can also set workspace rate limits on the [Rate limits page in the Claude Console](platform-claude-com-playground.md): select the workspace from the **Workspace** dropdown menu, and click **Edit** next to a model.
 
 **For an organization:** No. To request higher limits, see [Requesting higher limits](../Endpoints/rate-limits.md#requesting-higher-limits).
 

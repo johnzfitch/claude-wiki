@@ -2,7 +2,7 @@
 title: "Environments - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/environments"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:29:45Z"
+fetched_at: "2026-12-14T06:30:09Z"
 tags: ["api"]
 ---
 

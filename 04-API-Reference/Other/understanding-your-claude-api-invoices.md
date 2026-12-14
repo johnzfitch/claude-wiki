@@ -2,7 +2,7 @@
 title: "Understanding your Claude API invoices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16608069-understanding-your-claude-api-invoices"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-13T06:21:51Z"
+fetched_at: "2026-12-14T06:31:28Z"
 tags: ["api", "billing"]
 ---
 

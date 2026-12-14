@@ -2,7 +2,7 @@
 title: "Manage model access for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15694740-manage-model-access-for-your-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-13T06:22:17Z"
+fetched_at: "2026-12-14T06:32:16Z"
 tags: ["claude-code", "enterprise"]
 ---
 

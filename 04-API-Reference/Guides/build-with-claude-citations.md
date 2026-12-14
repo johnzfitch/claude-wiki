@@ -2,7 +2,7 @@
 title: "Citations - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/citations"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:32:26Z"
+fetched_at: "2026-12-14T06:31:24Z"
 tags: ["api"]
 ---
 
@@ -20,21 +20,15 @@ Ground Claude’s responses in your source documents. Citations return the exact
 
 Citations
 
-Feature of  
-[Messages API](build-with-claude-working-with-messages.md)
-
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- Feature of [Messages API](build-with-claude-working-with-messages.md)
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents Not supported
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 Claude can provide detailed citations when answering questions about documents, helping you track and verify the sources behind each response.
 

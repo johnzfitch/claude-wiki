@@ -2,7 +2,7 @@
 title: "Pacific Community Ventures Q&A | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/pacific-community-ventures-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:53Z"
+fetched_at: "2026-12-14T06:32:52Z"
 tags: ["case-studies", "search"]
 ---
 

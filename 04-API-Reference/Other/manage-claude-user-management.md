@@ -2,7 +2,7 @@
 title: "User management - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/user-management"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:45Z"
+fetched_at: "2026-12-14T06:31:40Z"
 tags: ["api"]
 ---
 
@@ -35,12 +35,13 @@ The Admin API is a single set of endpoints under `https://api.anthropic.com/v1/o
 
 | Endpoints | Claude Console (Claude Platform) | Claude Enterprise (claude.ai) |
 |----|----|----|
-| [Members](#members) and [invites](#invites) | Available; see the [Admin API](manage-claude-admin-api.md) page | Available (this page) |
+| [Members](#members) and [invites](#invites) | Available (see the [Admin API](manage-claude-admin-api.md) page) | Available (this page) |
 | [Groups](#groups) | Not available | Available (this page) |
 | [Custom roles](#custom-roles) | Not available | Available, read-only (this page) |
-| [Plugins](manage-claude-plugins-api.md) and [Claude Tag](manage-claude-claude-tag-api.md) | Not available | Available in beta |
+| [Plugins](manage-claude-plugins-api.md), [project tags](manage-claude-project-tags.md), and [Claude Tag](manage-claude-claude-tag-api.md) | Not available | Available in beta |
+| [IP allowlist](manage-claude-ip-allowlist-api.md) | Available in beta | Available in beta |
 | [Spend limits](manage-claude-spend-limits-api.md) | Not available | Available |
-| Usage and cost reports | Available; see the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) | Available through the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) and the [Claude Enterprise Analytics API](manage-claude-analytics-api.md#get-access-to-the-claude-enterprise-analytics-api) |
+| Usage and cost reports | Available through the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) | Available through the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) and the [Claude Enterprise Analytics API](manage-claude-analytics-api.md#get-access-to-the-claude-enterprise-analytics-api) |
 | [Workspaces](manage-claude-workspaces.md), [API keys](manage-claude-admin-api.md#api-keys), [rate limits](manage-claude-rate-limits-api.md), and the other endpoints on the [Admin API](manage-claude-admin-api.md) page | Available | Not available |
 
 Members and invites are the same endpoints for both organization types; this page documents their Claude Enterprise behavior, including the Claude Enterprise [organization roles](#organization-roles). The group and custom-role endpoints exist only for Claude Enterprise.
@@ -151,7 +152,7 @@ If your organization’s plan draws members from a finite pool of purchased seat
 
 ### Groups and roles
 
-Groups connect members to custom roles (role-based access control, the `rbac` in the endpoint paths and scope names). Groups belong to your parent organization and every organization under it, not to a single organization. So the group scopes (`read:rbac_groups` and `write:rbac_groups`) require a key created for all linked organizations. Each group carries a `source_type`: `direct` for groups created in claude.ai, `scim` for groups provisioned by your identity provider. A group’s `role_ids` field lists the IDs of the custom roles attached to it. Resolve them to names and permissions with the [custom role endpoints](#custom-roles). Each organization has its own role catalog, but groups are shared across your parent organization. So fetching a role that belongs to a different organization under your parent organization returns 404 for your key. The `role_ids` field is `null` (rather than `[]`) when role data was temporarily unavailable, so retry to distinguish a degraded read from a group with no roles.
+Groups connect members to custom roles (role-based access control, the `rbac` in the endpoint paths and scope names). Groups belong to your parent organization and every organization under it, not to a single organization. A key for one organization can hold the group scopes (`read:rbac_groups` and `write:rbac_groups`) and reaches the groups available to that organization. A key that works across all organizations reaches every group. Each group carries a `source_type`: `direct` for groups created in claude.ai, `scim` for groups provisioned by your identity provider. A group’s `role_ids` field lists the IDs of the custom roles attached to it. Resolve them to names and permissions with the [custom role endpoints](#custom-roles). Each organization has its own role catalog, but groups are shared across your parent organization. So fetching a role that belongs to a different organization under your parent organization returns 404 for your key. The `role_ids` field is `null` (rather than `[]`) when role data was temporarily unavailable, so retry to distinguish a degraded read from a group with no roles.
 
 ## Versioning
 
@@ -159,7 +160,7 @@ Send the `anthropic-version` header on every request; see [API versions](../Endp
 
 ## Rate limits
 
-Admin API endpoints share a per-organization limit of **100 requests per minute**; invite creation has its own limit of **1,200 requests per hour** instead. Requests over a limit return **429 Too Many Requests**.
+Admin API endpoints share one limit of **100 requests per minute** for each organization; invite creation has its own limit of **1,200 requests per hour** instead. Requests over a limit return **429 Too Many Requests**.
 
 ## Pagination
 
@@ -413,7 +414,7 @@ The request doesn’t delete anything that is already stored on a device.
 
 The request doesn’t end any of the following:
 
-- **API keys:** They keep working, including Admin API keys that the person created. To stop an Enterprise Admin API key, delete it in the **Keys** section of the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**Organization settings** \> **API**).
+- **API keys:** They keep working, including Admin API keys that the person created. To stop an Enterprise Admin API key, delete it in the **Keys** section of the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**API** under **Organization settings**). If the key isn’t listed there, delete it on the [API keys page of admin.claude.com](https://admin.claude.com/api-keys).
 - **OAuth tokens for other organizations:** To end them, send the request in each organization with that organization’s key. The person has the same `id` in every organization. OAuth tokens issued to the person’s account and not to an organization also keep working, and this request can’t end them.
 - **Claude Code cloud sessions and routines:** Sessions that run on Anthropic’s infrastructure or in one of your [self-hosted environments](../../13-Enterprise-Admin/self-hosted-environments.md) keep running. Work that’s in progress when you send the request or that starts soon after can fail, but the session continues. The person’s [routines](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) that run on a schedule or on GitHub events keep starting new sessions. The **Sign out everywhere** action leaves these running too.
 - **Computers linked to Cowork:** They stay linked.
@@ -1289,7 +1290,7 @@ No. [Signing a member out](#sign-a-member-out-everywhere) ends their sign-in ses
 
 The key keeps working. Admin API keys belong to the organization, not to individual users, and a key created in claude.ai does not expire. Removing the creator from the organization or deprovisioning them through your identity provider ends their own access, but not the keys they created. Downgrading their role does not change the keys either: each key stays active with its original scopes.
 
-A key’s secret still works for anyone who has a copy. When you offboard someone who created Admin API keys, create replacement keys and switch your integrations to them, as [Replace an Admin API key](manage-claude-admin-api-keys.md#replace-an-admin-api-key) describes. Then delete the old keys in the **Keys** section of the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**Organization settings** \> **API**).
+A key’s secret still works for anyone who has a copy. When you offboard someone who created Admin API keys, create replacement keys and switch your integrations to them, as [Replace an Admin API key](manage-claude-admin-api-keys.md#replace-an-admin-api-key) describes. Then, delete the old keys in the **Keys** section of the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai or on the [API keys page of admin.claude.com](https://admin.claude.com/api-keys). The claude.ai page is **API** under **Organization settings**.
 
 ## See also
 

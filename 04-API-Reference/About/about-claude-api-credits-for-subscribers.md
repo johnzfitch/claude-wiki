@@ -83,7 +83,7 @@ If you don’t have a Claude Console organization, create one in the Console at 
 
     ### Start building
 
-    Your credits appear in the **Promotional credits** section of the [Billing](../Other/spending-rate-limits-6781ad72.md) page (`platform.claude.com/spending/billing`) in the Console. Make your first request in the linked organization. See [Get started with Claude](../../01-Getting-Started/get-started.md).
+    Your credits appear in the **Promotional credits** section of the [Billing](../Other/platform-claude-com-playground.md) page (`platform.claude.com/spending/billing`) in the Console. Make your first request in the linked organization. See [Get started with Claude](../../01-Getting-Started/get-started.md).
 
 
 
@@ -111,7 +111,7 @@ These API credits can only be used on the Claude Platform. The following table s
 - **Order.** Included credits are spent first, then any credits you’ve purchased. Auto-reload is based only on your purchased balance. It reloads when that balance reaches your threshold, even if included credits remain.
 - **Expiry.** Unused credits expire at the end of each billing cycle (or monthly for annual plans) and don’t roll over.
 - **Sharing.** All usage of the [covered products](#what-the-credits-cover) in the linked organization draws from the same balance. To cap spending on a project, give it its own workspace and set that workspace’s [spend limit](../Other/manage-claude-workspaces.md#setting-workspace-limits).
-- **Visibility.** Your credits appear in the **Promotional credits** section of the [Billing](../Other/spending-rate-limits-6781ad72.md) page (`platform.claude.com/spending/billing`) in the Console, with the amount and expiry date.
+- **Visibility.** Your credits appear in the **Promotional credits** section of the [Billing](../Other/platform-claude-com-playground.md) page (`platform.claude.com/spending/billing`) in the Console, with the amount and expiry date.
 - **Your Claude plan.** Credits don’t change your usage limits in Claude or Claude Code.
 
 ## Spend limits and rate limits
@@ -125,7 +125,7 @@ Credits don’t change how [rate limits and spend limits](../Endpoints/rate-limi
 ### When credits run out
 
 - **If the organization has other credits**, requests continue using purchased credits. Auto-reload, if it’s turned on, adds credits to the purchased balance.
-- **If the organization has no credits left**, API requests stop until your next monthly API credits arrive. Usage is never charged to your Claude plan. To keep building, purchase credits or turn on auto-reload on the [Billing](../Other/spending-rate-limits-6781ad72.md) page (`platform.claude.com/spending/billing`) in the Console.
+- **If the organization has no credits left**, API requests stop until your next monthly API credits arrive. Usage is never charged to your Claude plan. To keep building, purchase credits or turn on auto-reload on the [Billing](../Other/platform-claude-com-playground.md) page (`platform.claude.com/spending/billing`) in the Console.
 - **If your organization is invoiced through Anthropic sales**, usage beyond the API credits is billed as usual.
 
 When the balance is exhausted, requests return:
@@ -160,7 +160,7 @@ Your monthly cost depends mainly on the model you choose and how often your appl
 - Choose a model that fits each task. To learn how, see [Choosing the right model](../../20-Models/about-claude-models-choosing-a-model.md).
 - Use [prompt caching](../Guides/build-with-claude-prompt-caching.md) for repeated context.
 - Use the [Message Batches API](../Guides/build-with-claude-batch-processing.md) for work that doesn’t need an immediate response. It costs 50 percent less.
-- Check [pricing](../../17-Billing-Plans/about-claude-pricing.md) and track spend on the [Cost](../Other/spending-rate-limits-6781ad72.md) page in the Claude Console.
+- Check [pricing](../../17-Billing-Plans/about-claude-pricing.md) and track spend on the [Cost](../Other/platform-claude-com-playground.md) page in the Claude Console.
 
 ## Related
 

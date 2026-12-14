@@ -2,7 +2,7 @@
 title: "Charm Industrial Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/charm-industrial"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:41Z"
+fetched_at: "2026-12-14T06:32:09Z"
 tags: ["api", "case-studies", "cli"]
 ---
 
@@ -85,21 +85,6 @@ Looking ahead, Charm sees AI as essential to scaling climate solutions globally.
 As Charm expands their fleet of pyrolyzers and develops new carbon storage sites nationwide, Claude will continue powering the operational improvements needed to scale carbon removal technology. “AI models like Claude are enabling climate tech companies to scale at the pace required to address climate change effectively,” reflected Niparko.
 
 With Claude accelerating operations, Charm is demonstrating how AI can amplify human efforts to reverse climate change, allowing more companies to join the carbon removal movement and create measurable impact on our planet’s future.
-
-### Enterprise
-
-Security, compliance and admin controls for your whole team.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
-
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

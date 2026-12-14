@@ -2,7 +2,7 @@
 title: "Cloud sandbox reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/cloud-sandboxes-reference"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:30:43Z"
+fetched_at: "2026-12-14T06:30:57Z"
 tags: ["api"]
 ---
 
@@ -22,23 +22,17 @@ Pre-installed packages, databases, and utilities available in cloud sandboxes.
 
 Beta
 
-Feature of  
-[Managed Agents](managed-agents-overview.md)
-
-[Models](managed-agents-environments.md#feature-availability)  
-- All models
-
-[Cloud platforms](managed-agents-environments.md#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](managed-agents-environments.md#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](managed-agents-environments.md#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Managed Agents](managed-agents-overview.md)
+- [Models](managed-agents-environments.md#feature-availability) 
+  - All models
+- [Cloud platforms](managed-agents-environments.md#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](managed-agents-environments.md#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](managed-agents-environments.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Cloud sandboxes run as isolated Linux containers on Anthropic-managed infrastructure. They come pre-installed with a comprehensive set of programming languages, databases, and utilities. The agent can use these immediately without any installation steps.
 

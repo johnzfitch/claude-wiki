@@ -2,7 +2,7 @@
 title: "Get RBAC Role - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/rbac_roles/retrieve"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:52Z"
+fetched_at: "2026-12-14T06:30:39Z"
 tags: ["api"]
 ---
 
@@ -123,7 +123,7 @@ Response 200
 }
 ```
 
-##### Returns Examples
+##### Response examples
 
 Response 200
 

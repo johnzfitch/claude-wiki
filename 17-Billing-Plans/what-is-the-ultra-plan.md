@@ -2,7 +2,7 @@
 title: "What is the Ultra plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-13T06:21:54Z"
+fetched_at: "2026-12-14T06:32:21Z"
 tags: ["billing"]
 ---
 

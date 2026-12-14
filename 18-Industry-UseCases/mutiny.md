@@ -2,7 +2,7 @@
 title: "Mutiny Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/mutiny"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:51Z"
+fetched_at: "2026-12-14T06:32:50Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -87,6 +87,21 @@ Since making Claude Opus the default model in late January 2026, Mutiny has meas
 The product quality translated directly into business traction: since launch, Mutiny’s monthly recurring revenue (MRR) has grown 120% week over week. “Opus is what allowed us to connect all of those dots,” Mathew added. “Being able to one-shot assets in your visual language is what opens up the next level of automation.”
 
 That next step is proactive preparation: generating the right materials before the rep even opens the app. “The next piece is to actually create those for you automatically,” Mathew added, “so that they’re just prepared for you when you need them.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

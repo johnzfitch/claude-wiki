@@ -2,7 +2,7 @@
 title: "Claude Code on Console to Enterprise migration | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14128775-claude-code-on-console-to-enterprise-migration"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-13T06:21:46Z"
+fetched_at: "2026-12-14T06:31:24Z"
 tags: ["authentication", "claude-code", "enterprise"]
 ---
 

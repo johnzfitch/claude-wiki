@@ -2,7 +2,7 @@
 title: "Export your organization's data | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13346720-how-can-i-export-my-organization-s-data"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-13T06:22:07Z"
+fetched_at: "2026-12-14T06:32:08Z"
 tags: ["enterprise"]
 ---
 

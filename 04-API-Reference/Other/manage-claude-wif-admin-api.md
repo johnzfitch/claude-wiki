@@ -2,7 +2,7 @@
 title: "Manage WIF with the Admin API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-admin-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:31:33Z"
+fetched_at: "2026-12-14T06:31:04Z"
 tags: ["api", "authentication"]
 ---
 

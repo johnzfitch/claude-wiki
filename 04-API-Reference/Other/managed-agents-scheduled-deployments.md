@@ -2,7 +2,7 @@
 title: "Scheduled deployments - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/scheduled-deployments"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:31:38Z"
+fetched_at: "2026-12-14T06:31:09Z"
 tags: ["api"]
 ---
 
@@ -20,26 +20,18 @@ Create and manage deployments with the Claude API: run an agent on a recurring c
 
 Scheduled deployments
 
-Feature of  
-[Managed Agents](managed-agents-overview.md)
-
-[Status](#feature-availability)  
-Beta
-
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Managed Agents](managed-agents-overview.md)
+- [Status](#feature-availability) Beta
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 A **scheduled deployment** allows an [agent](managed-agents-agent-setup.md) to start [sessions](managed-agents-sessions.md) autonomously, so the agent can complete tasks on a predictable cadence. You create and manage deployments with the Deployments API, part of the Claude API.
 
@@ -210,6 +202,12 @@ budget:
 
 Run the weekly compliance scan.
 ```
+
+### Run sessions with async tools
+
+[Async tools](https://platform.claude.com/docs/en/managed-agents/async-tools) can add [runtime and token costs](https://platform.claude.com/docs/en/managed-agents/async-tools-run#cost-and-budgets) to each run. To run the deployment’s sessions with them, set `async_tools` to `{"type": "enabled"}` when you create or update the deployment. Each session copies the value when it starts, so a change applies from the next run. To turn them off, set `{"type": "disabled"}`. A request that sends `null` gets a 400 error.
+
+The API [checks the agent’s models](https://platform.claude.com/docs/en/managed-agents/async-tools-errors#while-you-create-a-session) when you turn async tools on and when you change the agent while they’re on. If a model doesn’t support them, the request gets a 400 error.
 
 ## Deployment runs
 
@@ -407,6 +405,8 @@ To move a deployment off an archived subagent or a retiring or retired model, fo
 3.  If the deployment is paused, unpause it, as [Managing deployment lifecycle](#managing-deployment-lifecycle) describes.
 
 If you use Claude Platform on AWS and the model is retired, complete steps 1 and 2. Until you do, the deployment stays active and each scheduled trigger records a `session_creation_rejected_error` run.
+
+If the deployment [runs sessions with async tools](#run-sessions-with-async-tools) and a run’s session can’t use them, the run fails with `session_creation_rejected_error`. The deployment doesn’t pause. If its runs keep failing this way, [update the deployment](../Endpoints/beta-deployments-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. to turn async tools off.
 
 ## Trigger a manual run
 

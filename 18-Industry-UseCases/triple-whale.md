@@ -2,7 +2,7 @@
 title: "Triple Whale Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/triple-whale"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:23:02Z"
+fetched_at: "2026-12-14T06:33:00Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -82,6 +82,21 @@ Initially optimized for ecommerce and retail, Triple Whale plans to expand to br
 “Our long-term vision is to expand beyond ecommerce and retail, powering more efficient growth for businesses in any vertical,” explains DelPizzo.
 
 Together, Triple Whale and Anthropic are democratizing sophisticated business intelligence—transforming complex data into growth opportunities for companies of any size.  
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Lokalise Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/lokalise"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-13T06:22:49Z"
+fetched_at: "2026-12-14T06:32:49Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -80,6 +80,21 @@ Lokalise envisions a future where AI transforms the localization industry, makin
 Additionally, Lokalise plans to use Claude to evaluate translation quality through the Multidimensional Quality Metrics (MQM) framework. This will help customers decide which translations need review and which are ready for immediate publication.
 
 As AI technology evolves, Lokalise remains committed to advancing localization technology, empowering global businesses to connect with their audiences in every language and culture. They continue to enhance their AI capabilities through their work with Anthropic, ensuring customers can deliver exceptional multilingual content with unprecedented efficiency and quality.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Summaries - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/analytics/summaries"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-06T06:31:49Z"
+fetched_at: "2026-12-14T06:30:37Z"
 tags: ["api"]
 ---
 

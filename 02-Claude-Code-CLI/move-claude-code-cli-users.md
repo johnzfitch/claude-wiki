@@ -2,7 +2,7 @@
 title: "Move Claude Code CLI users | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18466061-move-claude-code-cli-users"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-13T06:21:56Z"
+fetched_at: "2026-12-14T06:32:22Z"
 tags: ["claude-code", "cli"]
 ---
 

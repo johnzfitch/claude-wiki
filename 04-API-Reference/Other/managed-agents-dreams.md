@@ -2,7 +2,7 @@
 title: "Dreams - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/dreams"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:48Z"
+fetched_at: "2026-12-14T06:31:42Z"
 tags: ["api", "billing"]
 ---
 
@@ -20,29 +20,22 @@ Let Claude review past sessions to curate an agent’s memory and surface new in
 
 Dreams
 
-Feature of  
-[Managed Agents](managed-agents-overview.md)
-
-[Status](#feature-availability)  
-Research preview
-
-[Models](#feature-availability)  
-- Claude Fable 5.2
-- Claude Opus 5.5
-- Claude Sonnet 5.5
-- Limited support for other models; see details
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-
-[Beta headers](#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-- 
-  Copy`dreaming-2026-04-21`
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Managed Agents](managed-agents-overview.md)
+- [Status](#feature-availability) Research preview
+- [Models](#feature-availability) 
+  - Claude Fable 5.2
+  - Claude Opus 5.5
+  - Claude Sonnet 5.5
+  - Claude Haiku 5.5
+  - Limited support for other models; see details
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+- [Beta headers](#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+  - 
+    Copy`dreaming-2026-04-21`
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 
 
@@ -391,6 +384,7 @@ Models
 - Claude Fable 5.2, Fable 5.1, Fable 5
 - Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7
 - Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
+- Claude Haiku 5.5
 
 Dream endpoints require the `dreaming-2026-04-21` beta header. The `managed-agents-2026-04-01` header on its own doesn’t grant access to dreams. Session calls use `managed-agents-2026-04-01`, and memory store calls use `agent-memory-2026-07-22`. The SDK sets the right header on each call.
 

@@ -2,7 +2,7 @@
 title: "Search results - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/search-results"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:32:33Z"
+fetched_at: "2026-12-14T06:31:30Z"
 tags: ["api", "search"]
 ---
 
@@ -20,18 +20,14 @@ Get natural citations for RAG applications by providing search results with sour
 
 Search results
 
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- All platforms
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAAHIPAA eligible
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - All platforms
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
 
 Usage differs by product
 
@@ -41,7 +37,7 @@ Send `search_result` blocks in a tool result or directly in a user message.
 
 Managed Agents
 
-Accepted only in tool results, such as a `user.custom_tool_result` event, not in `user.message` events.
+Accepted only in tool results. Set `citations.enabled` to `true` in each `search_result` block. `agent.message` events don’t include citations.
 
 Search result content blocks let Claude cite your own content the same way it cites web search results: each citation carries the source and title you provided. Use them in RAG (Retrieval-Augmented Generation) applications where Claude needs to attribute answers to your documents.
 

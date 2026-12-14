@@ -2,7 +2,7 @@
 title: "Retrieve and delete chats, files, and projects - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-content-data"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:41Z"
+fetched_at: "2026-12-14T06:31:37Z"
 tags: ["api"]
 ---
 
@@ -40,7 +40,7 @@ Use [List chats](../Admin/compliance-apps-chats-list.md)Preview with links to th
 
 These endpoints return chats in the unified Claude experience like any other chat: a chat that continues in a session in the cloud comes back as one chat. The work Claude does there appears in each message’s `content` as `tool_use` blocks (the tool’s `name` and `input`) and `tool_result` blocks (its output, matched by `tool_use_id`). For exceptions, see [What chat messages do not return](#what-chat-messages-do-not-return).
 
-The chat list endpoint defaults to organization-wide scope: leave off `user_ids[]` to include every chat under your parent organization. Add `order_by=updated_at` to sort by last update time. This combination is the recommended way to export chats and keep an export current, because one paginated loop picks up new chats, chats with new messages, and chats deleted in claude.ai for every user without enumerating users first. The following request lists chats updated since a given date.
+The chat list endpoint defaults to organization-wide scope: leave off `user_ids[]` to include every chat that your key covers. Add `order_by=updated_at` to sort by last update time. This combination is the recommended way to export chats and keep an export current, because one paginated loop picks up new chats, chats with new messages, and chats deleted in claude.ai for every user without enumerating users first. The following request lists chats updated since a given date.
 
 cURL
 
@@ -265,6 +265,60 @@ Unlike the file content endpoint, the artifact content endpoint returns a JSON o
 
 Claude Docs documents are listed separately, by [List code artifacts](../Admin/compliance-apps-code-artifacts-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., with `artifact_type` set to `claude_docs`. A document’s `versions` list is empty and its `published_version_id` is `null`. To download a document’s current text, call `GET /v1/compliance/apps/code/artifacts/{artifact_id}/content?multi_file_format=zip`. It returns a ZIP archive with one Word (.docx) file for each tab that holds text. Comments, uploaded files, and edit history aren’t included. Downloading Claude Docs through the Compliance API is in beta.
 
+### Microsoft Purview sensitivity labels (MIP labels)
+
+These places in the Compliance API can return the sensitivity labels that a file had at upload:
+
+- [Get file metadata](../Admin/compliance-apps-chats-files-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., for files in chats
+- The `files` entries of [Get chat messages](../Admin/compliance-apps-chats-messages-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.
+- `claude_file_uploaded`, `claude_project_file_uploaded`, and `claude_project_document_uploaded` activities in the [Activity Feed](manage-claude-compliance-activity-feed.md)
+
+Organizations use Microsoft Purview Information Protection to classify files with [sensitivity labels](https://learn.microsoft.com/purview/sensitivity-labels) (MIP labels), such as Confidential. The Compliance API shows the sensitivity labels of Word, Excel, PowerPoint, and PDF files that members upload to a chat or project. Anthropic reads them from the file, so Microsoft Purview needs no setup.
+
+Labels are in beta for Claude Enterprise organizations, with nothing to turn on. Some organizations, such as those on a HIPAA-ready Enterprise plan or with zero data retention, don’t get them.
+
+Some content that reaches Claude only as text has no labels in these places. Examples are connector text, and Word and PowerPoint files in a project on claude.ai or a chat with code execution off.
+
+Each place can have this field:
+
+```python
+{
+  "purview_sensitivity_labels": {
+    "type": "found",
+    "labels": [
+      {
+        "label_id": "1e5447a7-0548-4856-b1af-4c253c3ad016",
+        "entra_tenant_id": "f44a5b26-9898-45b5-9cf1-e62a1a758d3c",
+        "set_at": "2026-09-30T14:02:11Z",
+        "has_protection": false
+      }
+    ]
+  }
+}
+```
+
+
+
+The `type` field says whether Anthropic read the labels:
+
+| `type` | What it means |
+|:---|:---|
+| `found` | `labels` lists up to 16 labels that Anthropic found. The list can be empty or incomplete. |
+| `unreadable` | Anthropic couldn’t read a label, for example from a damaged, password-protected, or older-format Office file. |
+| `not_applicable` | Anthropic doesn’t read labels from this kind of file, such as an image. |
+| `not_checked` | Anthropic didn’t read the labels, as with files over 30 MiB, or the read didn’t finish. |
+| No field, or `null` | Anthropic recorded no answer. Causes include an organization that doesn’t get labels, an upload from before labels were on, and some ways of adding a file. |
+
+Treat a `type` that isn’t in this table as `not_checked`.
+
+In file metadata and chat messages, the field is always absent or `null` for project files. A file without the field can still have a label, and the Activity Feed might show it.
+
+`label_id`, the label’s GUID, is always present. The other fields can be null or absent. Anyone who can edit the file can change or remove these values.
+
+The Compliance API returns no label names. To map GUIDs to names, [list your labels in Microsoft Purview](https://learn.microsoft.com/purview/create-sensitivity-labels).
+
+To allow or deny uploads by label, see [label checks in Inference hooks](manage-claude-inference-hooks-configuration.md#check-labels-only).
+
 ## Retrieve projects and attachments
 
 Projects bundle related chats together with custom instructions, knowledge base content, and attached files or text documents. The Compliance API exposes project metadata, project details, and the list of attachments belonging to a project.
@@ -341,20 +395,20 @@ A project in the new projects experience differs from a classic project as follo
 - **Conversations:** It holds remote sessions instead of chats. Its `chats_count` counts those sessions, up to 5,000. To retrieve them, see [List a project’s sessions](manage-claude-compliance-sessions.md#list-a-projects-sessions).
 - **Files:** Each save of a file gives it a new ID, and the previous ID then returns 404. That 404 does not mean the file is gone. To get the current ID, call [List project attachments](../Admin/compliance-apps-projects-attachments-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. again.
 - **Deleted projects:** When a user deletes a project in the new projects experience, the API stops returning the project and its files, and its sessions are deleted with it. See [Retention and deletion](manage-claude-compliance-sessions.md#retention-and-deletion). A classic project that a user deletes stays listed, with `deleted_at` set.
-- **Delete requests:** [Delete project](../Admin/compliance-apps-projects-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. and [Delete file](../Admin/compliance-apps-chats-files-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. cannot delete a project in the new projects experience or its files. See [Delete not run](manage-claude-compliance-errors.md#delete-not-run).
+- **Delete requests:** See [Delete a project or file in the new projects experience](#delete-a-project-or-file-in-the-new-projects-experience).
 
 ## Delete content
 
 
 
-Every successful delete is permanent and immediate. There is no recovery window. A delete does not always remove all related content. See [Content that remains after a delete](#content-that-remains-after-a-delete).
+Every successful delete is permanent. There is no recovery window. A delete does not always remove all related content. See [Content that remains after a delete](#content-that-remains-after-a-delete).
 
-The Compliance API exposes hard-delete endpoints for chats, files, project documents, and entire projects. A hard-deleted chat cannot be restored, and it stops appearing in list responses afterward. These endpoints cannot delete a project in the [new projects experience](#the-new-projects-experience) or its files.
+The Compliance API has delete endpoints for chats, files, project documents, and entire projects. A chat deleted with Delete chat cannot be restored, and it stops appearing in list responses afterward.
 
 - [Delete chat](../Admin/compliance-apps-chats-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.: also deletes the chat’s messages and any files attached to those messages.
 - [Delete file](../Admin/compliance-apps-chats-files-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.: handles both chat files and project files.
 - [Delete project document](../Admin/compliance-apps-projects-documents-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.: deletes a single project document by ID.
-- [Delete project](../Admin/compliance-apps-projects-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.: see [Detach chats before deleting a project](#detach-chats-before-deleting-a-project).
+- [Delete project](../Admin/compliance-apps-projects-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.: for a classic project, see [Detach chats before deleting a project](#detach-chats-before-deleting-a-project). For a project in the new projects experience, see [Delete a project or file in the new projects experience](#delete-a-project-or-file-in-the-new-projects-experience).
 
 For a chat in the unified Claude experience, [Delete chat](../Admin/compliance-apps-chats-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. also deletes the sessions in the cloud that were started for the chat. It does not delete sessions that those sessions started.
 
@@ -368,8 +422,8 @@ cURL
 
 ```python
 # WARNING: This operation PERMANENTLY deletes the chat, all of its messages,
-# and any attached files. Deletion is immediate and cannot be undone. It
-# requires the `delete:compliance_user_data` scope, which is granted separately
+# and any attached files. Deletion cannot be undone. It requires the
+# `delete:compliance_user_data` scope, which is granted separately
 # from `read:compliance_user_data` when the Compliance Access Key is created.
 # Ensure you have explicit authorization before running this.
 
@@ -400,7 +454,8 @@ Some content can remain after a delete:
 - **Code artifacts:** Deleting a chat does not delete the code artifacts that Claude created in it. Delete them with [Delete code artifact](../Admin/compliance-apps-code-artifacts-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return..
 - **File copies in the cloud:** [Delete file](../Admin/compliance-apps-chats-files-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. does not delete a copy of the file in a chat’s session in the cloud. Deleting the chat deletes the sessions that were started for it, but not sessions that those sessions started.
 - **File copies for code execution:** For a file uploaded to a chat with code execution on, [Delete file](../Admin/compliance-apps-chats-files-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. does not delete the copy that the chat keeps for running code. To delete that copy, delete each chat that uses the file.
-- **Scheduled tasks:** [Delete project](../Admin/compliance-apps-projects-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. does not delete the Cowork scheduled tasks in the project, and no Compliance API endpoint deletes them. The user who owns a task can delete it in claude.ai.
+- **Scheduled tasks:** [Delete project](../Admin/compliance-apps-projects-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. does not delete the Cowork scheduled tasks in a classic project, and no Compliance API endpoint deletes them. The user who owns a task can delete it in claude.ai.
+- **Projects in the new projects experience:** Deleting one of these projects or its files can leave some content. See [Content the delete can leave](#content-the-delete-can-leave).
 
 After a chat is deleted, no endpoint lists the remaining files by chat. To delete files that Claude gave a user:
 
@@ -409,7 +464,7 @@ After a chat is deleted, no endpoint lists the remaining files by chat. To delet
 
 ### Detach chats before deleting a project
 
-A project cannot be deleted while any chats remain attached to it. The API returns 409 with this body:
+A classic project cannot be deleted while any chats remain attached to it. The API returns 409 with this body:
 
 ```python
 {
@@ -423,6 +478,86 @@ A project cannot be deleted while any chats remain attached to it. The API retur
 
 
 To resolve, list the project’s chats with `GET /v1/compliance/apps/chats?user_ids[]={user_id}&project_ids[]={project_id}` (the `project_ids[]` filter requires at least one `user_ids[]` value; enumerate IDs through [List organization users](manage-claude-compliance-org-data.md#list-organization-users)), delete each one with `DELETE /v1/compliance/apps/chats/{claude_chat_id}` (or move it out of the project from claude.ai), and then retry the project delete.
+
+### Delete a project or file in the new projects experience
+
+These endpoints delete a project in the new projects experience or one of its attachments:
+
+- [Delete project](../Admin/compliance-apps-projects-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. deletes a project together with its remote sessions, its attachments, and the memory that Claude keeps for it. A session that is running stops.
+- [Delete file](../Admin/compliance-apps-chats-files-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. deletes one of the project’s attachments, given the file’s current ID. Export the file first if you must keep it.
+
+Once either call succeeds, the Compliance API no longer returns what it deleted. The stored content is then erased. For what can remain, see [Content the delete can leave](#content-the-delete-can-leave).
+
+To delete a project:
+
+1.  1
+
+    ### Export what you must keep
+
+    Export from these sources:
+
+    - The [project’s sessions](manage-claude-compliance-sessions.md#list-a-projects-sessions). The session list can leave out some older sessions, and the delete can still remove them.
+    - The [project’s attachments](#retrieve-projects-and-attachments).
+    - The chats of the project’s owner. To find them, call [List chats](../Admin/compliance-apps-chats-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. with the owner’s ID in `user_ids[]` and no `project_ids[]`. See [Chats the delete can affect](#chats-the-delete-can-affect).
+
+2.  2
+
+    ### Delete the project
+
+    Call Delete project. If the call fails, see the section for its response:
+
+    - **403:** [Delete refused by organization settings](manage-claude-compliance-errors.md#delete-refused-by-organization-settings)
+    - **409:** [Sessions that block the delete](#sessions-that-block-the-delete)
+    - **Timeout, 429, or 5xx:** [Partial deletes and retries](#partial-deletes-and-retries)
+
+3.  3
+
+    ### Confirm the delete
+
+    A 200 from the delete means the project is gone. If your last delete call didn’t return 200, call [Get project details](../Admin/compliance-apps-projects-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.. Use a key that has the read scope and covers the project’s organization.
+
+    | Get project details returns | Meaning |
+    |----|----|
+    | The project | The project is not deleted yet. |
+    | 404, if a read such as [List projects](../Admin/compliance-apps-projects-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. returned the project just before the delete | The project is usually gone. |
+    | 403 or any other 404 | The response doesn’t show whether the project is gone. |
+
+#### Chats the delete can affect
+
+Delete project can affect two kinds of chats. They can be in any project or none, and the delete response does not name them.
+
+- **Chats of an upgraded classic project:** These chats can continue in sessions in the cloud. [Upgrading a classic project](../../02-Claude-Code-CLI/claude-projects.md#members-keep-classic-projects) moves most of the owner’s sessions in it to the new project. Delete project can delete some of those sessions.
+
+  A chat whose session is deleted stays, and [Get chat messages](../Admin/compliance-apps-chats-messages-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. still returns its messages. It can stop taking new messages and lose [content that only its session held](#what-chat-messages-do-not-return). To delete it, use [Delete chat](../Admin/compliance-apps-chats-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return..
+
+- **Chats opened from a Cowork session:** If the project’s owner opened a chat from a Cowork session that the delete removes, the chat can stop taking messages. Don’t rely on such a chat remaining after the call.
+
+#### Content the delete can leave
+
+Delete project can leave the following content:
+
+- **Remote sessions:** Some of the project’s remote sessions can remain.
+- **Sessions from before an upgrade:** Sessions from before [an upgrade from a classic project](../../02-Claude-Code-CLI/claude-projects.md#members-keep-classic-projects) can remain. Until the delete, the API lists these sessions under the new project.
+- **Scheduled tasks:** The delete ends some of the project’s scheduled tasks, and others can keep running. The user who owns a task can delete it in claude.ai.
+- **Published artifacts and local files:** Artifacts that the sessions published remain. So do files that the sessions left on users’ computers or on self-hosted runners.
+- **Uploads:** When a user attaches a file to a message in a project, the project holds its own copy. Deleting the project or that copy can leave the file that the user uploaded.
+- **Chats:** Some chats can remain. See [Chats the delete can affect](#chats-the-delete-can-affect).
+
+#### Partial deletes and retries
+
+Deleting a project with many sessions can take several calls. A 503 with no error code or a 429 can come after some of its sessions are deleted. Those sessions stay deleted.
+
+After a call that doesn’t return 200, use the first row that matches:
+
+| Result | What to do |
+|----|----|
+| `x-should-retry: false` header | Don’t repeat the call. |
+| A timeout or a 5xx response | Repeat the call with backoff. |
+| 429 | Wait at least `retry-after` seconds, then repeat the call. Back off if the 429 repeats. |
+
+#### Sessions that block the delete
+
+Delete project returns 409 Conflict and deletes nothing when the project has a session that blocks the delete. One example is the session of a thread connected to the owner’s computer. A project with more than 5,000 sessions can also be refused this way. See [Project has sessions this API cannot delete](manage-claude-compliance-errors.md#project-has-sessions-this-api-cannot-delete).
 
 ## Next steps
 

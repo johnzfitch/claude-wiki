@@ -2,7 +2,7 @@
 title: "Log in to your Console account | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13371040-log-in-to-your-console-account"
 category: "21-Account-Support"
-fetched_at: "2026-12-13T06:21:40Z"
+fetched_at: "2026-12-14T06:32:09Z"
 tags: ["account"]
 ---
 

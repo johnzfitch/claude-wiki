@@ -2,8 +2,8 @@
 title: "List organizations, users, roles, groups, and settings - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-org-data"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:32:42Z"
-tags: ["api", "plugins"]
+fetched_at: "2026-12-14T06:31:38Z"
+tags: ["api", "connectors", "plugins"]
 ---
 
 # List organizations, users, roles, groups, and settings
@@ -26,15 +26,15 @@ To enable the Compliance API, see [Set up the Compliance API](manage-claude-comp
 
 **Required scope:** `read:compliance_org_data` on the Compliance Access Key. The user, user-preference, and group-member endpoints require `read:compliance_user_data` instead.
 
-Compliance Access Keys (`sk-ant-api01-...`) created in claude.ai are the only key type accepted. See [Set up the Compliance API](manage-claude-compliance-api-access.md) to provision one. Calls authenticated with an Admin API key (`sk-ant-admin01-...`) return [403 Forbidden](manage-claude-compliance-errors.md#403-forbidden).
+Compliance Access Keys (`sk-ant-api01-...`) created in claude.ai, or at [admin.claude.com](https://admin.claude.com) if your parent organization is enrolled in Centralized Management, are the only key type accepted. See [Set up the Compliance API](manage-claude-compliance-api-access.md) to provision one. Calls authenticated with an Admin API key (`sk-ant-admin01-...`) return [403 Forbidden](manage-claude-compliance-errors.md#403-forbidden).
 
 The endpoints on this page expose the directory side of a Claude Enterprise organization: its linked organizations, the users in each one, the roles defined on each, and its role-based access control (RBAC) or SCIM (System for Cross-domain Identity Management)-provisioned groups and their members. Use them to seed eDiscovery user lists, build reporting dashboards, and reconcile group membership against an external system of record. A Compliance Access Key that covers the parent organization returns data from every linked organization underneath, so a single key reaches the entire tree. The [effective-settings endpoint](#get-effective-organization-settings) complements the directory: it returns the data-privacy, security, and capability settings actually in force for one organization.
 
 ## List organizations
 
-The [List organizations](../Admin/compliance-organizations-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint returns every organization under the parent the key is bound to.
+The [List organizations](../Admin/compliance-organizations-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint returns every organization that the key covers.
 
-The following call lists every organization under your parent. The response is a `data` array of organization records sorted by `created_at` ascending, plus `has_more` and `next_page` for pagination. When `has_more` is `true`, pass the returned `next_page` token back unchanged as the `page` query parameter on your next request. See [List organizations](../Admin/compliance-organizations-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. in the API reference for the `limit` and `page` parameter defaults and ranges.
+The response is a `data` array of organization records sorted by `created_at` ascending, plus `has_more` and `next_page` for pagination. When `has_more` is `true`, pass the returned `next_page` token back unchanged as the `page` query parameter on your next request. See [List organizations](../Admin/compliance-organizations-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. in the API reference for the `limit` and `page` parameter defaults and ranges.
 
 cURL
 
@@ -368,7 +368,7 @@ Response
 
 Each row carries `name`, `type`, and `value`; the `type` field (`boolean`, `integer`, `string_list`, `provisioning_mode`, or `data_retention`) tells you the shape of `value`. The full list of setting names, and the `value` schema for each type, is in [Get effective organization settings](../Admin/compliance-organizations-settings-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. in the API reference.
 
-The `api_keys` array lists every Compliance Access Key configured for your parent organization, so the same list is returned regardless of which linked organization you query. Each entry carries the key’s `type` (`compliance_api_key`), `id`, `name`, `scopes`, `is_active` flag, `created_at` and `expires_at` timestamps, and `created_by_id` (the ID of the user who created the key, or `null`). The key’s secret value is never returned. Deactivated keys are included with `is_active: false` so you can review keys that previously had access, and keys that carry only the retired `read:compliance_org_settings` scope remain in the list for audit and cleanup visibility even though that scope no longer grants access.
+The `api_keys` array lists every Compliance Access Key configured for your parent organization, so the same list is returned regardless of which linked organization you query. The exception is a key for one organization, which lists only that organization’s keys. Each entry carries the key’s `type` (`compliance_api_key`), `id`, `name`, `scopes`, `is_active` flag, `created_at` and `expires_at` timestamps, and `created_by_id` (the ID of the user who created the key, or `null`). The key’s secret value is never returned. Deactivated keys are included with `is_active: false` so you can review keys that previously had access, and keys that carry only the retired `read:compliance_org_settings` scope remain in the list for audit and cleanup visibility even though that scope no longer grants access.
 
 The top-level `organization_id` is the organization’s bare UUID: the same value as `uuid` in the organizations list, not the `org_`-prefixed form that `organization_id` carries on Activity Feed, chat, and project records (see the [organization identifier table](#list-organizations)).
 
@@ -389,9 +389,36 @@ Your organization’s plugins and plugin marketplaces are part of the Admin API�
 - List a plugin’s installation settings and its shares
 - List plugin marketplaces and retrieve a marketplace
 
-Send the `anthropic-beta: ce-plugins-2026-09-01` header on every request; without it these endpoints return 404 Not Found (see the Plugins API’s [Error responses](manage-claude-plugins-api.md#error-responses)). Each call reads one organization. A key that covers the parent organization reads the linked organization it was created in. To [read a different organization](manage-claude-plugins-api.md#reading-another-organization-under-the-same-parent), pass the `organization_id` query parameter (a linked organization’s UUID or its `org_`-prefixed ID). A key restricted to one organization reads only that organization. These calls count against the Admin API’s [rate limits](manage-claude-plugins-api.md#rate-limiting), not the Compliance API’s.
+Send the `anthropic-beta: ce-plugins-2026-09-01` header on every request; without it, these endpoints return 404 Not Found (see the Plugins API’s [Error responses](manage-claude-plugins-api.md#error-responses)). Each call reads one organization. A key that covers the parent organization reads the linked organization it was created in. To [read a different organization](manage-claude-plugins-api.md#reading-another-organization-under-the-same-parent), pass the `organization_id` query parameter (a linked organization’s UUID or its `org_`-prefixed ID). A key restricted to one organization reads only that organization. A key with no organization of its own must always pass `organization_id`. These calls count against the Admin API’s [rate limits](manage-claude-plugins-api.md#rate-limiting), not the Compliance API’s.
 
 Creating or changing plugins, their installation settings, or a marketplace’s settings requires an Admin API key with `write:plugins`. Of the read calls, only downloading the files of a plugin in a member’s personal marketplace records an [Activity Feed](manage-claude-compliance-activity-feed.md) event (`claude_plugin_archive_accessed`). See the [Plugins API](manage-claude-plugins-api.md) guide for each endpoint, request examples, and the [events the API records](manage-claude-plugins-api.md#activity-feed-events).
+
+## Read connectors and connector requests
+
+Your organization’s connectors and its members’ requests for connectors are part of the Admin API’s Connectors API rather than the Compliance API. A Compliance Access Key with `read:compliance_org_data` can call the Connectors API’s read endpoints directly. The Connectors API is in beta for Claude Enterprise organizations, and it isn’t available to organizations with HIPAA readiness enabled.
+
+Each path in this table starts with `/v1/organizations`:
+
+[TABLE]
+
+Wherever an entry names a member, it carries their user ID, name, and email address. `{connector_id}` is a connector’s `id`, and `{directory_connector_id}` is the `directory_connector.id` of a request or block.
+
+Send the `anthropic-beta: ce-connectors-2026-09-16` header on every request; without it, these endpoints return 404 Not Found. The `organization_id` query parameter works as it does for [plugins and plugin marketplaces](#read-plugins-and-plugin-marketplaces).
+
+### Connector request activities in the Activity Feed
+
+A Compliance Access Key can’t approve or deny requests or set or remove blocks. Those writes need an Enterprise Admin API key with the [write scope for connector requests](manage-claude-enterprise-admin-api-key-scopes.md#connectors-api). The [Activity Feed](manage-claude-compliance-activity-feed.md) records them in the key’s organization, with the key as an `api_actor`. Reads record no activity, and neither do writes that change nothing. To read the feed, a key needs `read:compliance_activities` or `read:org_audit`.
+
+| Activity | Recorded when |
+|----|----|
+| `admin_request_created` | A member asks for a connector in claude.ai. The actor is the member, the `request_type` is `enable_connector`, and the activity doesn’t name the connector. |
+| `admin_connector_request_resolved` | A key approves a request (`decision` is `approved`), or a key or an owner denies one (`decision` is `dismissed`). `resolved_count` is the number of waiting members that the decision answered. |
+| `mcp_server_created` | A key’s approval adds the connector, or an owner adds it in claude.ai. An owner approves a request that way, which normally records only this activity. |
+
+Watch for two things in `admin_connector_request_resolved`:
+
+- **Blocks:** The activity doesn’t say whether a block was set or removed. Setting a block records `dismissed`. Removing one on its own records `approved` with a `resolved_count` of `0`.
+- **IDs:** Its `mcp_server_id` identifies the directory connector that the request was for. It isn’t a connector’s `id`, and for a decision made in claude.ai it can be an older identifier.
 
 ## Next steps
 

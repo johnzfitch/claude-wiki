@@ -2,7 +2,7 @@
 title: "Session event stream - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/events-and-streaming"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-06T06:31:36Z"
+fetched_at: "2026-12-14T06:31:07Z"
 tags: ["agents", "api"]
 ---
 
@@ -22,21 +22,17 @@ Send events, stream responses, and interrupt or redirect your session while it r
 
 Beta
 
-[Models](managed-agents-overview.md#feature-availability)  
-- All models
-
-[Cloud platforms](managed-agents-overview.md#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](managed-agents-overview.md#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](managed-agents-overview.md#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- [Models](managed-agents-overview.md#feature-availability) 
+  - All models
+- [Cloud platforms](managed-agents-overview.md#feature-availability) 
+  - Claude API
+  - Amazon Bedrock
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](managed-agents-overview.md#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](managed-agents-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Communication with Claude Managed Agents is event-based. You open a stream to follow a session, send events to direct it, and answer it when it pauses for input.
 
@@ -115,6 +111,8 @@ To reconnect to an existing session without missing events, combine a new stream
 1.  Open a new stream.
 2.  [List the full event history](#list-past-events) to seed a set of seen event IDs.
 3.  Tail the live stream, skipping any events already returned by the history list.
+
+In a session with [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), also answer the calls in the history that still wait for your answer. See [how to reconnect with async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-manage#reconnect-to-a-session).
 
 cURL
 
@@ -220,24 +218,29 @@ No event you send resumes a session paused at its budget. The work that the budg
 
 ## Answer tool calls that pause the session
 
-A session pauses when the agent calls a [custom tool](managed-agents-tools.md#custom-tools), and when a tool call needs your confirmation under a [permission policy](managed-agents-permission-policies.md). Both pauses follow the same sequence:
+A session can pause when the agent calls a [custom tool](managed-agents-tools.md#custom-tools) or when a tool call needs your confirmation under a [permission policy](managed-agents-permission-policies.md). Both pauses follow the same sequence:
 
 1.  The session emits the tool call as an `agent.custom_tool_use`, `agent.tool_use`, or `agent.mcp_tool_use` event.
-2.  The session pauses with a `session.status_idle` event whose `stop_reason.type` is `requires_action`. The blocking event IDs are in the `stop_reason.event_ids` array.
-3.  For each blocking event ID, send a [`user.custom_tool_result`](#return-a-custom-tool-result) or a [`user.tool_confirmation`](#confirm-a-tool-call) event. A custom tool result doesn’t have to wait for step 2.
-4.  Once all blocking events are resolved, the session transitions back to `running`.
+2.  Check the call’s [`evaluated_permission` value](managed-agents-permission-policies.md#see-how-each-call-was-evaluated). If it’s `ask`, send a [`user.tool_confirmation` event](#confirm-a-tool-call). Once a custom tool call is allowed, run the tool and send a [`user.custom_tool_result` event](#return-a-custom-tool-result).
+3.  Once you resolve every blocking call, the session continues.
+
+If a call is still waiting when the session has nothing else to do, the session emits a `session.status_idle` event whose `stop_reason.type` is `requires_action`. Its `stop_reason.event_ids` lists the calls still waiting on you.
+
+In a session with [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), the agent can continue while a call waits for your answer. The idle event can come much later or never. Answer each call when its event arrives, as step 2 says. Several idle events can list the same call, so run each call only once.
 
 In a multiagent session, the server cross-posts a subagent’s blocking events to the primary thread. See [Tool permissions and custom tools](managed-agents-session-threads.md#tool-permissions-and-custom-tools).
 
 ### Return a custom tool result
 
-The `agent.custom_tool_use` event contains the tool name and input. Run the tool in your system. Then send a `user.custom_tool_result` event, passing the event ID in the `custom_tool_use_id` parameter along with the result content.
+The `agent.custom_tool_use` event contains the tool’s name, input, and [`evaluated_permission` outcome](managed-agents-permission-policies.md#act-on-the-outcome-of-each-call). If the call is allowed, run the tool in your system. Then, send a `user.custom_tool_result` event, passing the event ID in the `custom_tool_use_id` parameter along with the result content.
 
-You can send the result as soon as the `agent.custom_tool_use` event arrives, without waiting for `session.status_idle`. The session still emits `session.status_idle` with a `requires_action` stop reason for the call, and your client can ignore it. The server accepts a second result for the same call, but that result has no effect.
+Without waiting for `session.status_idle`, you can send the result for an allowed call as soon as the `agent.custom_tool_use` event arrives. Without async tools, the session still emits `session.status_idle` with a `requires_action` stop reason for the call, and your client can ignore it. The server accepts a second result for the same call, but that result has no effect.
 
-When you [reconnect to a paused session](#reconnect-without-missing-events), `stop_reason.event_ids` on the latest `session.status_idle` event lists the calls to answer.
+When you [reconnect to a paused session](#reconnect-without-missing-events), `stop_reason.event_ids` on the latest `session.status_idle` event lists the calls to answer. A call that you already approved still shows `ask`, so check the session’s events for your confirmation before you send another. Skip a call if its [session thread](managed-agents-session-threads.md#session-thread-events) has terminated or already shows an `agent.tool_result` or `user.custom_tool_result` for it that you didn’t send.
 
-The following example answers each call as it arrives:
+In a session with async tools, the idle event’s list can be incomplete. See [how to reconnect with async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-manage#reconnect-to-a-session).
+
+The following example handles each custom tool call by its `evaluated_permission`:
 
 cURL
 
@@ -266,30 +269,67 @@ with client.beta.sessions.events.stream(session.id) as stream:
     for event in stream:
         match event.type:
             case "agent.custom_tool_use":
-                result = call_tool(event.name, event.input)
-
-                client.beta.sessions.events.send(
-                    session.id,
-                    events=[
-                        {
-                            "type": "user.custom_tool_result",
-                            "custom_tool_use_id": event.id,
-                            "content": [{"type": "text", "text": result}],
-                        },
-                    ],
-                )
-            case "session.status_idle":
-                if event.stop_reason and event.stop_reason.type == "end_turn":
-                    break
+                match event.evaluated_permission:
+                    case "allow":
+                        client.beta.sessions.events.send(
+                            session.id,
+                            events=[
+                                {
+                                    "type": "user.custom_tool_result",
+                                    "custom_tool_use_id": event.id,
+                                    "content": [
+                                        {
+                                            "type": "text",
+                                            "text": call_tool(event.name, event.input),
+                                        }
+                                    ],
+                                },
+                            ],
+                        )
+                    case "ask":
+                        approved = approved_by_user(event.name, event.input)
+                        client.beta.sessions.events.send(
+                            session.id,
+                            events=[
+                                {
+                                    "type": "user.tool_confirmation",
+                                    "tool_use_id": event.id,
+                                    "result": "allow" if approved else "deny",
+                                },
+                            ],
+                        )
+                        if approved:
+                            client.beta.sessions.events.send(
+                                session.id,
+                                events=[
+                                    {
+                                        "type": "user.custom_tool_result",
+                                        "custom_tool_use_id": event.id,
+                                        "content": [
+                                            {
+                                                "type": "text",
+                                                "text": call_tool(
+                                                    event.name, event.input
+                                                ),
+                                            }
+                                        ],
+                                    },
+                                ],
+                            )
+                # On deny, do nothing: the server answers the call itself.
+            case "session.status_idle" if event.stop_reason.type != "requires_action":
+                break
 ```
 
-If the agent has [workflow runs](managed-agents-workflow-runs.md) open, a custom tool call can arrive while the session stays `running`. The `requires_action` idle event arrives only when none of the [session’s threads](managed-agents-session-threads.md) is working. Don’t wait for it: answer each call when its `agent.custom_tool_use` event arrives. The sample in [Follow a run](managed-agents-workflow-runs.md#follow-a-run) shows how.
+This example doesn’t handle dropped streams or restarts. If a call closes while someone is approving it, such as after an interrupt or another client’s denial, the example still runs the tool. It also doesn’t answer confirmations for built-in or MCP tools. For production in Python, TypeScript, or Go, consider the SDK’s [tool runners](managed-agents-self-hosted-sandboxes-reference.md#session-tool-runner), which reconnect for you. To reconnect in your own code, see [Reconnect without missing events](#reconnect-without-missing-events).
 
 ### Confirm a tool call
 
 Send a `user.tool_confirmation` event, passing the event ID in the `tool_use_id` parameter. Set `result` to `"allow"` or `"deny"`. See [Respond to confirmation requests](managed-agents-permission-policies.md#respond-to-confirmation-requests) for which calls wait for a confirmation and how to explain a denial.
 
-The following example approves every pending call:
+A custom tool call whose `evaluated_permission` is `ask` takes the same `user.tool_confirmation`. Once you allow it, run the tool and [return a custom tool result](#return-a-custom-tool-result).
+
+The following example approves every pending call. Use it only in a session that has no custom tools and doesn’t run in a self-hosted sandbox.
 
 cURL
 
@@ -334,7 +374,7 @@ with client.beta.sessions.events.stream(session.id) as stream:
                     break
 ```
 
-The previous example approves each call after the session goes idle. If the agent has [workflow runs](managed-agents-workflow-runs.md) open, a tool call can wait for your confirmation while the session stays `running`. Don’t wait for the idle event: when an `agent.tool_use` or `agent.mcp_tool_use` event arrives whose [`evaluated_permission`](managed-agents-permission-policies.md#see-how-each-call-was-evaluated) is `ask`, answer it. The sample in [Follow a run](managed-agents-workflow-runs.md#follow-a-run) answers custom tool calls this way, and its introduction says how to add confirmations.
+The previous example approves each call after the session goes idle. If the agent has [workflow runs](managed-agents-workflow-runs.md) open or the session has async tools, a tool call can wait for your confirmation while the session stays `running`. Don’t wait for the idle event: when an `agent.tool_use`, `agent.mcp_tool_use`, or `agent.custom_tool_use` event arrives whose [`evaluated_permission` value](managed-agents-permission-policies.md#see-how-each-call-was-evaluated) is `ask`, answer it. For custom tool calls, see [Act on the outcome of each call](managed-agents-permission-policies.md#act-on-the-outcome-of-each-call).
 
 ## Resume an idle session
 
@@ -440,6 +480,8 @@ The call returns as soon as the events are queued. The interrupt then takes effe
 3.  The agent starts its next turn with the `user.message` you sent after the interrupt.
 
 The idle event’s `stop_reason.type` is `end_turn`, the same value as a turn that completes on its own. If workflow runs are open, the interrupt ends none of them. A run that’s running can keep the session `running`, so the `session.status_idle` event in step 2 might not arrive. See [Interrupt a session with runs open](managed-agents-workflow-runs.md#interrupt-a-session-with-runs-open).
+
+In a session with async tools, the agent calls its tools from scripts that it writes. The interrupt also ends the unfinished scripts on the threads that it reaches and closes their calls. See [how an interrupt works with async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-manage#interrupt-the-agent).
 
 ## List past events
 
@@ -571,7 +613,7 @@ If the agent’s primary model does not support mid-conversation system injectio
 
 ### System messages while a tool call is pending
 
-While the session is idle with a `requires_action` stop reason, a `system.message` must trail a tool result event in the same request. Sent on its own or with a `user.message`, it is rejected until the pending tool events are resolved.
+While the session is idle with a `requires_action` stop reason, a `system.message` must trail a tool result event in the same request. If you send it on its own or with a `user.message`, the API rejects it until you resolve the pending tool events. In this state, a session with async tools can accept a `user.message` with a `system.message` after it. See [Send a message while calls are open](https://platform.claude.com/docs/en/managed-agents/async-tools-manage#send-a-message-while-calls-are-open).
 
 ## Next steps
 

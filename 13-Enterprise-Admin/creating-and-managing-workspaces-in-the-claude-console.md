@@ -2,7 +2,7 @@
 title: "Create and manage Workspaces in the Claude Console | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9796807-creating-and-managing-workspaces-in-the-claude-console"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-13T06:22:35Z"
+fetched_at: "2026-12-14T06:32:30Z"
 tags: ["api", "enterprise"]
 ---
 

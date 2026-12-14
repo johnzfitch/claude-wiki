@@ -2,7 +2,7 @@
 title: "Change tools or instructions without failing the prefix check - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-06T06:32:31Z"
+fetched_at: "2026-12-14T06:31:28Z"
 tags: ["api"]
 ---
 
@@ -20,19 +20,15 @@ Send an instruction, tool, reminder, or summary, resume a saved conversation, or
 
 [Preserved thinking](build-with-claude-preserved-thinking.md)
 
-Safeguard of  
-[Thinking](build-with-claude-thinking.md)
-
-[Models](build-with-claude-preserved-thinking.md#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](build-with-claude-preserved-thinking.md#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](build-with-claude-preserved-thinking.md#feature-availability)  
-- All platforms
+- Safeguard of [Thinking](build-with-claude-thinking.md)
+- [Models](build-with-claude-preserved-thinking.md#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](build-with-claude-preserved-thinking.md#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](build-with-claude-preserved-thinking.md#feature-availability) 
+  - All platforms
 
 To update tools, instructions, or other context, leave everything you sent as it was, and add the update at the end, where it stays. On models with preserved thinking, changing what you sent can make the thinking after it invalid, and [the request can fail](build-with-claude-preserved-thinking-prefix-checks.md#outcomes).
 
