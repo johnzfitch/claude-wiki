@@ -318,7 +318,7 @@ Some programs can’t be assigned to the default workspace. If your program is o
 
 **Important:** Some programs have a seat cap. If your organization goes over the cap, assigned workspaces lose access until it’s back under the limit.
 
-Learn more about **[creating and managing Workspaces in the Claude Console](../13-Enterprise-Admin/creating-and-managing-workspaces-in-the-claude-console.md)**.
+Learn more about **[creating and managing Workspaces in the Claude Console](https://support.claude.com/en/articles/9796807-creating-and-managing-workspaces-in-the-claude-console)**.
 
 **Note:** If support asks for your workspace ID, go to the **Workspaces** page (platform.claude.com/settings/workspaces) and select your workspace. Workspace IDs start with `wrkspc_`. Your organization ID is on the **Organization** page (platform.claude.com/settings/organization).
 
@@ -385,6 +385,8 @@ Path: 21-Account-Support/can-individuals-with-pro-or-max-plan-accounts-migrate-t
 
 # Move your personal Claude account to a Team or Enterprise organization
 
+Updated today
+
 
 If you're using Claude with a personal account (Free, Pro, Max, or Ultra) on the same email address you use with your organization, you may be able to bring much of your work into your organization's Team or Enterprise workspace. Not everything can move. There are two paths: you can start a migration yourself (Team and Enterprise) or your admin can claim accounts on your domain (Enterprise only).
 
@@ -412,7 +414,7 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Claude Docs, if your organization has it. Some docs may not move, or may move without their charts or pictures. Each copy is private, and comments and version history don't come with it. Docs from Claude for Teachers don't move yet.
 
-- Projects, project instructions, and files, including projects created through or used with Cowork. Projects on the **[new version of projects (beta)](../15-Claude-AI-Features/what-are-projects.md#h_e9fb2a161e)** don't move.
+- Projects, project instructions, and files, including projects created through or used with Cowork. Most projects on the **[new version of projects (beta)](../15-Claude-AI-Features/what-are-projects.md#h_e9fb2a161e)** move too, with their messages, instructions, memory, and most files. To use your computer or its folders in a moved project, link them again.
 
 - Uploaded files and attachments
 
@@ -434,7 +436,17 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Claude Data artifacts, other artifacts that [**store data**](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_97446f855f), and a few other kinds of artifacts.
 
-- Projects on the new version of projects (beta), and the chats in them. If we've switched a project of yours to the new version, only its earlier version moves: an archived project with the chats from before the switch.
+- Some projects on the new version of projects (beta), and the chats in them. If we switched one of these to the new version, only its earlier version moves: an archived project with the chats from before the switch. None move if your organization uses the Compliance API or has settings that don't allow them. Otherwise, examples of projects that don't move include:
+
+  - Very large projects
+
+  - Projects Claude is still working in, or that change during the move
+
+  - Projects where Claude used a browser, a task list, or a bank or health connection
+
+  - Projects where Claude searched your other chats and projects
+
+- Some parts of a project, even if the project itself moves: tool activity, scheduled tasks, connectors, files over 11 MB, and memory about sensitive topics.
 
 - Chats that are too large to move. The last screen says how many. Your other chats still move.
 
@@ -470,19 +482,23 @@ Before you migrate, do the following in **[your personal account](#h_c20f7490d4)
 
 2.  Export any Claude Docs or Claude Sheets you want to keep. You can **[export a doc](https://support.claude.com/en/articles/16923645-get-started-with-claude-docs#h_9920271284)** as Word, PDF, Markdown, HTML, plain text, or Google Docs.
 
-3.  Download any custom skills you want to keep: go to **[Customize \> Skills](https://claude.ai/customize/skills)**, click the skill to open it, then click "..." and select "Download."
+3.  Download any custom skills you want to keep: go to **[your skills](https://claude.ai/customize/skills/yours)**, click the skill to open it, then click "..." and select "Download."
 
 4.  Download any files you want from **[Cowork tasks in the cloud](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md#h_fd499216c4)**.
 
 5.  If your organization has code execution and file creation turned off, files Claude created in your chats move but can't be opened. Download them first.
 
-6.  **[Save a copy](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_1403132eb8)** of anything you've published as an artifact, since published artifacts won't be available afterward.
+6.  **[Save a copy](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_1403132eb8)** of anything you've published as an artifact, since published artifacts won't be available afterward. A download or export may not include the artifact's saved data.
 
 7.  Share any content you've sent out as a public link another way, because most of those links will stop working.
 
 8.  Make a note of the apps you've connected so you can reconnect them.
 
-9.  Some shared links may keep working, so **[turn off sharing](https://support.claude.com/en/articles/9547008-share-artifacts#h_93fcc84306)** on any artifact you don't want left shared. You can't change it once your personal account closes.
+9.  Some shared links may keep working, so **[turn off sharing](../15-Claude-AI-Features/share-artifacts.md#h_93fcc84306)** on any artifact you don't want left shared. You can't change it once your personal account closes.
+
+10. Save anything you need from your projects, in case a project or some of its files don't move.
+
+11. Let Claude finish working in your projects, and don't change them until the move is done.
 
 **Note:** A migration usually takes a few minutes. When it's done, you're signed out on all your devices. Sign in again with the same email address. After a migration, your chat list can take a little while to fill in. Searching by chat title works right away. The first time Claude searches your past chats in your new organization, it rebuilds its search index, so Claude might not find everything at first. If chats still seem to be missing, sign out, sign back in, and search again.
 
@@ -524,7 +540,7 @@ If you’ve claimed monthly API credits on your Max or Ultra plan:
 
 - **Moving to an Enterprise organization:** New credits stop. Credits you already have stay usable until they expire. Enterprise plans aren’t eligible for monthly API credits.
 
-Credits you bought directly from us are refunded too, but credits bought in the mobile apps aren't. For cancellation instructions, see **[Cancel your Pro, Max, or Ultra subscription](../17-Billing-Plans/cancel-your-pro-max-or-ultra-subscription-claude-help-center.md)**.
+Credits you bought directly from us are refunded too, but credits bought in the mobile apps aren't. For cancellation instructions, see **[Cancel your Pro, Max, or Ultra subscription](https://support.claude.com/en/articles/8325617)**.
 
 ### How to start a migration
 
@@ -550,7 +566,7 @@ If you don't see it:
 
 If you still don't see it, your organization's settings may be the reason. Ask your admin.
 
-If a move fails, try again. If it fails again, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)**, and don't choose "Start fresh" in the meantime: what hasn't moved yet wouldn't move at all.
+If a move fails, try again. If it fails again, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)**, and don't choose "Start fresh" in the meantime: what hasn't moved yet wouldn't move at all.
 
 ### If you own both accounts
 
@@ -609,13 +625,13 @@ If you're in a Team or Enterprise organization and want to close your personal a
 
 1.  From your organization account, go to **[Settings \> Account \> Close your personal account](https://claude.ai/settings/account)** and choose "Start fresh." If you bought a paid plan directly from us, it's canceled for you. If you bought it through Google Play, we ask Google Play to cancel it. Check Google Play, and cancel there if your plan is still active (see **[How do refunds work for migrated accounts?](#h_c0aa7afb70)**).
 
-2.  On the next step, choose "Download your data" to get a copy of your chats, projects, and memory, or "Delete your data" if you don't want one. Either way, your personal account closes and its data will be deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. We'll email you the download link after that. The download doesn't include your artifacts or the original files you uploaded. Download the file right away: the link expires after 24 hours and may work only once. If it has expired or won't open, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** (an Owner of your organization may need to reach out for you). If you don't see "Download your data," a download isn't available for your account.
+2.  On the next step, choose "Download your data" to get a copy of your chats, projects, and memory, or "Delete your data" if you don't want one. Either way, your personal account closes and its data will be deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. We'll email you the download link after that. The download doesn't include copies of your artifacts or the original files you uploaded. Even if it lists artifacts as links, don't rely on the links to open. Download the file right away: the link expires after 24 hours and may work only once. If it has expired or won't open, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** (an Owner of your organization may need to reach out for you). If you don't see "Download your data," a download isn't available for your account.
 
 3.  Confirm and click "Delete account." This can't be undone. Your organization account isn't affected.
 
 If you don't see **Close your personal account**, see **[How to start a migration](#h_13d479a758)**.
 
-If you're not in an organization, or your personal account is on a different email address from your organization, log in to your personal account and see **[Delete your Claude account](delete-your-claude-account.md)**.
+If you're not in an organization, or your personal account is on a different email address from your organization, log in to your personal account and see **[Delete your Claude account](https://support.claude.com/en/articles/9028421-delete-your-claude-account)**.
 
 ---
 
@@ -697,7 +713,7 @@ During this window, each person on the domain can sign in and choose how to migr
 
 - Once all accounts are migrated or closed, no personal accounts exist on your domain. App Store subscribers’ accounts stay open for a few weeks after they move.
 
-- People who don’t choose before the deadline are emailed a link to download their data. The link only opens if they can sign in, so before the deadline, make sure anyone who needs their data is in your IdP and can be added to your organization, with a seat available (see **[SSO and provisioning sequencing](#h_3eceece083)** below). To use Claude in your organization, they'll sign in with single sign-on (SSO). Ask people to export and download their data before the deadline: Claude for Teachers and FERPA-covered accounts don’t get a download link. For Claude for Teachers, they go to **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. For FERPA-covered accounts, they go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**. If they can’t export, they should **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** before the deadline.
+- People who don’t choose before the deadline are emailed a link to download their data. The link only opens if they can sign in, so before the deadline, make sure anyone who needs their data is in your IdP and can be added to your organization, with a seat available (see **[SSO and provisioning sequencing](#h_3eceece083)** below). To use Claude in your organization, they'll sign in with single sign-on (SSO). Ask people to export and download their data before the deadline: Claude for Teachers and FERPA-covered accounts don’t get a download link. For Claude for Teachers, they go to **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. For FERPA-covered accounts, they go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**. If they can’t export, they should **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** before the deadline.
 
 New accounts created on the domain after domain capture is enabled go directly through SSO and your Enterprise workspace—no personal account is created.
 
@@ -754,14 +770,14 @@ Path: 21-Account-Support/claude-design-admin-guide-for-team-and-enterprise-plans
 
 # Claude Design admin guide for Team and Enterprise plans
 
-October 30, 2026
+Updated today
 
 
 Claude Design lets your team create on-brand designs, prototypes, and interactive microsites through conversation with Claude. Presentations now have their own tool, Claude Slides.
 
-Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans. It's on by default on Team plans. On Enterprise plans, it turns on by default on October 15, 2026, and owners can turn it on before then.
+Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans. It's on by default on Team and Enterprise plans.
 
-**Note:** Settings for artifacts, templates (including **Design**), design systems, and sharing live in one place now. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**. This guide covers how to roll out Claude Design with a design system in place, and what to do before standalone Claude Design at **claude.ai/design** closes.
+**Note:** Settings for artifacts, templates (including **Design**), design systems, and sharing live in one place now. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**. This guide covers how to roll out Claude Design with a design system in place.
 
 Claude Design works best when a **design system** is set up for your organization first. This ensures every project your team creates stays true to your brand, typography, color palette, and component patterns. This guide walks you through enabling Claude Design, setting up the right foundation, and rolling it out to your team.
 
@@ -771,21 +787,25 @@ Claude Design works best when a **design system** is set up for your organizatio
 
 ## Turn on Claude Design for your organization
 
-Your team can use Claude Design in two places, and each has its own setting. Turning one on doesn't turn on the other.
-
 ### Claude Design in conversations and the Artifacts tab
 
 To turn on the **Design** template, see the instructions in **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
-### Standalone Claude Design at claude.ai/design
+### Projects from the standalone version
 
-1.  Go to **[Organization settings \> Claude Design](https://claude.ai/admin-settings/claude-design)**.
+The standalone version of Claude Design closed on December 14, 2026. People use the **Artifacts** page in Claude to move or download projects that haven't moved. For that to work, keep these settings on:
 
-2.  Find the **Enable for your organization** toggle under **Claude Design \[standalone\]** and switch it on.
+- **Claude Design \[standalone\]** in **[Organization settings \> Claude Design](https://claude.ai/admin-settings/claude-design)**
 
-On Enterprise plans, you can control access to standalone Claude Design with **[custom roles](https://support.claude.com/en/articles/13930452)**.
+- **Artifacts** in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**
 
-**Important:** Standalone Claude Design closes on December 14, 2026. Before then, check that **Artifacts** and **Design systems** are on in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, so users can move their projects and design systems. On Enterprise plans, **Design systems** is off by default. If your organization has a retention period that covers artifacts, a project or design system that moves, or has already moved, to Claude can be permanently deleted if nobody opens it for that period. Learn more in [**Move from standalone Claude Design to Claude**](https://support.claude.com/en/articles/17440474) and **[Configure custom data retention controls for Enterprise plans](https://support.claude.com/en/articles/10440198)**.
+- **Design systems** in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, to move design systems. It's off by default on Enterprise plans.
+
+On Enterprise plans with custom roles, each user's role needs these capabilities too.
+
+With the HIPAA-ready configuration, moved projects and design systems aren't covered under your BAA, so keep protected health information (PHI) out of them.
+
+**Important:** If your organization has a retention period that covers artifacts, a project or design system that moves, or has already moved, to Claude can be permanently deleted if nobody opens it for that period. Learn more in [**Move from standalone Claude Design to Claude**](https://support.claude.com/en/articles/17440474) and **[Configure custom data retention controls for Enterprise plans](https://support.claude.com/en/articles/10440198)**.
 
 Before you turn on broad access, read through the rollout approach below. Turning on Claude Design without a design system in place means your team gets functional but generic output.
 
@@ -803,21 +823,21 @@ For best results, we recommend pulling in designers across both brand and produc
 
 ### What they’ll do
 
-1.  Create your organization in Claude Design (see **[Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)**).
+1.  Ask an Owner to turn on **Design systems** in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, if it's off.
 
-2.  Complete the onboarding flow.
+2.  Gather brand assets, such as codebases, slide decks, or other design references.
 
-3.  Upload brand assets (codebases, slide decks, or other design references).
+3.  Create the design system from a chat or from Claude Code. See **[Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)**.
 
 4.  Validate that Claude generates designs consistent with your brand.
 
-Any member with Claude Design access can create and edit design systems. On the Enterprise plan, you can restrict who can publish design systems, set the organization default, and delete design systems.
+Anyone with access to design systems can create one. Only an Owner or Primary Owner can share a design system with everyone in your organization or set the default.
 
 ------------------------------------------------------------------------
 
 ## Recommended rollout phases
 
-On Enterprise plans, you can phase access to standalone Claude Design using **[custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**, with the Design capability (under **Artifacts**).
+On Enterprise plans, you can phase access to Claude Design using **[custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**, with the **Design** capability (under **Artifacts**).
 
 ### Phase 1: Design system setup
 
@@ -879,19 +899,11 @@ Once set up, your team can use Claude Design to:
 
 ------------------------------------------------------------------------
 
-## Preview sandbox isolation
-
-Claude Design project previews run inside a sandboxed iframe on a separate content domain that Anthropic operates. These sandboxed iframes help each project preview stay in its own space, separate from others. The code in a preview can't reach your Claude account, your login, or the editor.  
-​  
-Access to a preview is controlled by signed tokens—short-lived passes that prove someone's allowed in. Claude re-checks these tokens against your sharing permissions every time someone opens the preview, so when you remove someone's access, they're locked out right away.
-
-------------------------------------------------------------------------
-
 ## Frequently asked questions
 
 ### Do all team members need to upload brand assets?
 
-No. Once a designer sets up your organization’s design system, all projects created within that organization automatically use it. Team members just start creating.
+No. Once an Owner or Primary Owner sets your design system as the default, it's preselected when people start a new design. Team members just start creating.
 
 ### Can we have multiple design systems for different brands or sub-teams?
 
@@ -939,7 +951,7 @@ Customer must meet and maintain the following security requirements for each Cyb
 
 1.  **Security Contact.** Customer must provide Anthropic with a named security contact who may receive security and misuse alerts and is able to act on them.
 
-2.  **Incident Reporting.** Customer must report suspected breaches or misuse involving the grant to Anthropic within 72 hours, or within 24 hours for a security incident. Reporting can be done at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#daa9bfb9afa8b3aea39abbb4aeb2a8b5aab3b9f4b9b5b7) or your Account team contact.
+2.  **Incident Reporting.** Customer must report suspected breaches or misuse involving the grant to Anthropic within 72 hours, or within 24 hours for a security incident. Reporting can be done at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#d4a7b1b7a1a6bda0ad94b5baa0bca6bba4bdb7fab7bbb9) or your Account team contact.
 
 3.  **Cooperation.** Customer must investigate any abuse that Anthropic identifies within 48 hours, work with Anthropic to remediate it, and respond to misuse inquiries within seven (7) days.
 
@@ -1061,84 +1073,6 @@ Customer must meet and maintain the following security requirements for each Cyb
 
 ---
 
-## Delete your Claude account | Claude Help Center
-
-Source: https://support.claude.com/en/articles/9028421-delete-your-claude-account
-Path: 21-Account-Support/delete-your-claude-account.md
-
-# Delete your Claude account
-
-
-This article shows you how to permanently delete your account on the web and in the Claude mobile apps, and explains what happens to your data when you do.
-
-**Important:** Deleting your account is permanent. You'll lose access to your conversations, projects, and other saved data, and you can't recover the account afterward. If you want to keep your data, export it on web or desktop before you delete. Exports list artifacts as links, so save a separate copy of any artifact you want to keep. Learn more about **[exporting your Claude data](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data)**.
-
-## Before you delete a paid account
-
-**Note:** If you use Personal Finance, unlink your banks before your paid plan ends, even if you’ve already canceled it. You can’t open Personal Finance after your plan ends. If your plan has already ended, follow the steps in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)** before you delete your account.
-
-If you're on a Pro, Max, or Ultra plan:
-
-1.  Cancel your subscription from your **[Billing settings](https://claude.ai/settings/billing)**.
-
-2.  Wait until the end of your current subscription period.
-
-3.  Once the subscription lapses, delete your account using the steps below.
-
-For detailed cancellation instructions, including for Claude for iOS and Android, see **[Cancel your Pro, Max, or Ultra subscription](../17-Billing-Plans/cancel-your-pro-max-or-ultra-subscription-claude-help-center.md)**.
-
-## Delete your account on the web
-
-1.  Go to **[claude.ai](https://claude.ai/)** and click your initials or name in the lower left corner.
-
-2.  Select "Settings," or navigate directly to **[Settings \> Account](https://claude.ai/settings/account)**.
-
-3.  Click "Delete account" and follow the prompts.
-
-## Delete your account on Claude for iOS
-
-These steps apply to Claude for iOS, listed on the App Store as Claude by Anthropic.
-
-1.  Open the Claude app and open the side menu.
-
-2.  Tap the gear (or your initials or photo) at the bottom left to open Settings.
-
-3.  Tap "Profile" (or "Account," if you don't see Profile).
-
-4.  Tap "Delete account."
-
-5.  Tap "Delete" to confirm.
-
-## Delete your account on Claude for Android
-
-These steps apply to Claude for Android, listed on Google Play as Claude by Anthropic.
-
-1.  Open the Claude app and tap the menu button in the upper left corner.
-
-2.  Tap the gear (or your initials or photo) at the bottom of the menu.
-
-3.  Tap "Profile" (or "Account," if you don't see Profile).
-
-4.  Tap “Delete account.”
-
-5.  Tap “I understand,” then tap “Delete” to confirm.
-
-## What happens when you delete your account
-
-When you delete your account, you’ll no longer have access to your conversations, projects, account information, or any remaining usage credits. Learn more about **[how long Anthropic stores your data](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
-
-Deleting your account also removes your Claude profile. Closing only your personal account while you stay in a Team or Enterprise organization keeps your username and profile, but the artifacts from that account come off it. Copies other people made of your artifacts may remain.
-
-## When you need to contact support
-
-In some scenarios you'll need to contact our team to delete your account. If this applies to you, it'll be noted in your account settings. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
-
-If you're in a Team or Enterprise organization and only want to close your personal account, you can usually do it yourself. Switch to your organization, go to **[Settings \> Account \> Close your personal account](https://claude.ai/settings/account)**, and see **[Close your personal account without moving your work](can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md#h_ca32360002)**.
-
-If you have multiple accounts associated with the same email address, you'll need to specify which accounts you want to delete when you contact us.
-
----
-
 ## Designate support contacts for human support | Claude Help Center
 
 Source: https://support.claude.com/en/articles/15263885-designate-support-contacts-for-human-support
@@ -1203,7 +1137,7 @@ Path: 21-Account-Support/designated-point-of-contact-for-users-in-the-eu.md
 
 Users in the EU can open a support inquiry from this page via the chat tool, which serves as our single point of contact for EU users under the DSA.
 
-Follow these **[instructions](https://support.claude.com/en/articles/9015913-how-to-get-support)** to get support.
+Follow these **[instructions](../15-Claude-AI-Features/how-to-get-support.md)** to get support.
 
 ## European Union monthly active recipients
 
@@ -1230,6 +1164,86 @@ March 16, 2026
 
 
 Please refer to our [Privacy Center](https://privacy.anthropic.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team) for more information about this.
+
+---
+
+## Delete your Claude account | Claude Help Center
+
+Source: https://support.claude.com/en/articles/9028421-how-can-i-delete-my-claude-account
+Path: 21-Account-Support/how-can-i-delete-my-claude-account.md
+
+# Delete your Claude account
+
+Updated today
+
+
+This article shows you how to permanently delete your account on the web and in the Claude mobile apps, and explains what happens to your data when you do.
+
+**Important:** Deleting your account is permanent. You'll lose access to your conversations, projects, and other saved data, and you can't recover the account afterward. If you want to keep your data, export it on web or desktop before you delete. Exports list artifacts as links, so save a separate copy of any artifact you want to keep. A download or export may not include the artifact's saved data. Learn more about **[exporting your Claude data](../22-Safety-Policy/how-can-i-export-my-claude-data.md)**.
+
+## Before you delete a paid account
+
+**Note:** If you use Personal Finance, unlink your banks before your paid plan ends, even if you’ve already canceled it. You can’t open Personal Finance after your plan ends. If your plan has already ended, follow the steps in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)** before you delete your account.
+
+If you're on a Pro, Max, or Ultra plan:
+
+1.  Cancel your subscription from your **[Billing settings](https://claude.ai/settings/billing)**.
+
+2.  Wait until the end of your current subscription period.
+
+3.  Once the subscription lapses, delete your account using the steps below.
+
+For detailed cancellation instructions, including for Claude for iOS and Android, see **[Cancel your Pro, Max, or Ultra subscription](https://support.claude.com/en/articles/8325617)**.
+
+## Delete your account on the web
+
+1.  Go to **[claude.ai](https://claude.ai/)** and click your initials or name in the lower left corner.
+
+2.  Select "Settings," or navigate directly to **[Settings \> Account](https://claude.ai/settings/account)**.
+
+3.  Click "Delete account" and follow the prompts.
+
+## Delete your account on Claude for iOS
+
+These steps apply to Claude for iOS, listed on the App Store as Claude by Anthropic.
+
+1.  Open the Claude app and open the side menu.
+
+2.  Tap the gear (or your initials or photo) at the bottom left to open Settings.
+
+3.  Tap "Profile" (or "Account," if you don't see Profile).
+
+4.  Tap "Delete account."
+
+5.  Tap "Delete" to confirm.
+
+## Delete your account on Claude for Android
+
+These steps apply to Claude for Android, listed on Google Play as Claude by Anthropic.
+
+1.  Open the Claude app and tap the menu button in the upper left corner.
+
+2.  Tap the gear (or your initials or photo) at the bottom of the menu.
+
+3.  Tap "Profile" (or "Account," if you don't see Profile).
+
+4.  Tap “Delete account.”
+
+5.  Tap “I understand,” then tap “Delete” to confirm.
+
+## What happens when you delete your account
+
+When you delete your account, you’ll no longer have access to your conversations, projects, account information, or any remaining usage credits. Learn more about **[how long Anthropic stores your data](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
+
+Deleting your account also removes your Claude profile. Closing only your personal account while you stay in a Team or Enterprise organization keeps your username and profile, but the artifacts from that account come off it. Copies other people made of your artifacts may remain.
+
+## When you need to contact support
+
+In some scenarios you'll need to contact our team to delete your account. If this applies to you, it'll be noted in your account settings. Learn more about **[how to get support](../15-Claude-AI-Features/how-to-get-support.md)**.
+
+If you're in a Team or Enterprise organization and only want to close your personal account, you can usually do it yourself. Switch to your organization, go to **[Settings \> Account \> Close your personal account](https://claude.ai/settings/account)**, and see **[Close your personal account without moving your work](can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md#h_ca32360002)**.
+
+If you have multiple accounts associated with the same email address, you'll need to specify which accounts you want to delete when you contact us.
 
 ---
 
@@ -1275,7 +1289,7 @@ Only Console Admins can request deletion. For a full overview of your role's cap
 
 ### I accidentally deleted my Console organization – what should I do?
 
-If you followed the steps above to delete your Console organization but want to revert this action, our Support team can restore your account data within seven days of deletion. Please **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)** for further assistance.
+If you followed the steps above to delete your Console organization but want to revert this action, our Support team can restore your account data within seven days of deletion. Please **[contact Support](../15-Claude-AI-Features/how-to-get-support.md)** for further assistance.
 
 ### I have an outstanding balance; how can I delete my Console organization?
 
@@ -1327,10 +1341,10 @@ If you want to use the same phone number to verify your new Claude account, you 
 
 ### 3. Delete the old account
 
-After cancelling your previous subscription and unlinking your phone number, you can delete your account by navigating to **[Settings \> Account](https://claude.ai/settings/account)**, clicking "Delete Account," and following the prompts. **Please note that deleting your account is permanent** and you will no longer have access to saved chats. If you wish to keep your data, we recommend exporting it before deletion by following the steps in **[How can I export my Claude data?](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data)**
+After cancelling your previous subscription and unlinking your phone number, you can delete your account by navigating to **[Settings \> Account](https://claude.ai/settings/account)**, clicking "Delete Account," and following the prompts. **Please note that deleting your account is permanent** and you will no longer have access to saved chats. If you wish to keep your data, we recommend exporting it before deletion by following the steps in **[How can I export my Claude data?](../22-Safety-Policy/how-can-i-export-my-claude-data.md)**
 
   
-If you see "Contact support" instead of a "Delete account" button, you'll need to **[reach out to our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** to request assistance with deletion.
+If you see "Contact support" instead of a "Delete account" button, you'll need to **[reach out to our Support team](../15-Claude-AI-Features/how-to-get-support.md)** to request assistance with deletion.
 
 ---
 
@@ -1636,7 +1650,7 @@ If an organization you want to invite doesn’t appear in the invite list, check
 
 - **Every member needs a verified-domain email address.** If any member has an email address outside your parent organization’s verified domains, the organization doesn’t appear.
 
-- **The organization may already belong to another parent organization** with separate verified domains and SSO. **[Contact support](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** to have it detached. Detaching clears that organization’s existing domain verification and SSO/SCIM configuration, so confirm its admins are aware before you request it.
+- **The organization may already belong to another parent organization** with separate verified domains and SSO. **[Contact support](https://support.claude.com/en/articles/9015913)** to have it detached. Detaching clears that organization’s existing domain verification and SSO/SCIM configuration, so confirm its admins are aware before you request it.
 
 ### To initiate a merge proposal
 
@@ -1726,7 +1740,7 @@ To view or download information about your verified domains and their usage acro
 
 - Provide a clear timeline for when the change will occur.
 
-- Advise employees who won't be added to the SSO application to save or **[export their conversation history](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data)** if SSO will be enforced.
+- Advise employees who won't be added to the SSO application to save or **[export their conversation history](../22-Safety-Policy/how-can-i-export-my-claude-data.md)** if SSO will be enforced.
 
 ### Plan for a smooth transition
 
@@ -1915,7 +1929,7 @@ If you requested a login email but you haven’t received it yet, do the followi
 
 ### I received the email but I'm still having trouble logging in.
 
-If you received the login email but can’t log in with the link or code, take note of the error message you’re seeing. If you’re creating an account or logging in for the first time and seeing a message about your phone number, please refer to **[Verifying your phone number](https://support.claude.com/en/articles/8287232-verifying-your-phone-number)**.
+If you received the login email but can’t log in with the link or code, take note of the error message you’re seeing. If you’re creating an account or logging in for the first time and seeing a message about your phone number, please refer to **[Verifying your phone number](verifying-your-phone-number.md)**.
 
 Otherwise, visit the **[Claude status page](https://status.claude.com/)** to check if there are any known service disruptions or maintenance activities. If the status page shows an ongoing system-wide incident, it's best to wait for service restoration before attempting further troubleshooting.
 
@@ -2101,7 +2115,7 @@ OneLogin's Email field is the most reliable source for both SCIM and SAML, as it
 
 After correcting the attribute mapping and completing the full sync:
 
-- **Rogue free accounts:** If organization creation was not restricted before the fix, some people may have inadvertently created free personal Claude accounts. Contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** to have these removed.
+- **Rogue free accounts:** If organization creation was not restricted before the fix, some people may have inadvertently created free personal Claude accounts. Contact **[our Support team](https://support.claude.com/en/articles/9015913)** to have these removed.
 
 - **Ghost accounts (wrong-email seats):** The originally provisioned accounts with the incorrect email may still exist in your organization, occupying seats that can never be used. Contact our Support team to deprovision these.
 
@@ -2133,7 +2147,7 @@ After correcting the attribute mapping and completing the full sync:
 
 ## When to contact Support
 
-Contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** with your organization's domain, the affected person's email, and screenshots of your attribute mappings when:
+Contact **[our Support team](https://support.claude.com/en/articles/9015913)** with your organization's domain, the affected person's email, and screenshots of your attribute mappings when:
 
 - SCIM and SSO attributes appear identical but people still cannot access their seats.
 
@@ -2233,7 +2247,7 @@ In the **Users** tab, assign individual people or use **Rules** to automatically
 
 ## Need help?
 
-See **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full end-to-end flow including domain verification and choosing a provisioning approach. If you run into issues, contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** with your OneLogin domain and a screenshot of your SAML configuration.
+See **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full end-to-end flow including domain verification and choosing a provisioning approach. If you run into issues, contact **[our Support team](https://support.claude.com/en/articles/9015913)** with your OneLogin domain and a screenshot of your SAML configuration.
 
 ---
 
@@ -2249,7 +2263,7 @@ A Claude Desktop on 3P deployment has several separate sign-ins, and most can us
 
 This guide is for admins of organizations on Claude Enterprise plans.
 
-This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](../13-Enterprise-Admin/move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider-claude-help-center.md)**, which defines the terms wave, overlap period, and cutoff date.
+This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](https://support.claude.com/en/articles/18426225)**, which defines the terms wave, overlap period, and cutoff date.
 
 ## Sign-ins your users will see
 
@@ -2269,7 +2283,7 @@ Each provider's setup guide explains how to connect your IdP.
 
 ## If you're changing IdPs
 
-- **By default, claude.ai takes one IdP.** **[Each parent organization links to one IdP](important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)**, and **[all verified domains must use it](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**. The exception is parent organizations enrolled in Centralized Management that have a Claude Enterprise organization or an eligible Claude Platform organization. They can **[connect more than one IdP](../15-Claude-AI-Features/set-up-multiple-identity-providers-and-split-domains.md)**. A domain can't get a second IdP while any organization uses JIT provisioning, or while Microsoft Login is turned on for that domain. Parent organizations outside that exception can't run the old and new IdPs side by side on claude.ai.
+- **By default, claude.ai takes one IdP.** **[Each parent organization links to one IdP](important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)**, and **[all verified domains must use it](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**. The exception is parent organizations enrolled in Centralized Management that have a Claude Enterprise organization or an eligible Claude Platform organization. They can **[connect more than one IdP](https://support.claude.com/en/articles/18246779-set-up-multiple-identity-providers-and-split-domains)**. A domain can't get a second IdP while any organization uses JIT provisioning, or while Microsoft Login is turned on for that domain. Parent organizations outside that exception can't run the old and new IdPs side by side on claude.ai.
 
 - **Follow our steps for switching IdPs.** See **[Switching to a different Identity Provider (IdP)](../15-Claude-AI-Features/switching-to-a-different-identity-provider-idp.md)**. Resetting the SSO connection signs out all users. They can sign in by email link until you turn on Require SSO. For Entra ID, see **[Microsoft Entra ID SSO setup](../13-Enterprise-Admin/microsoft-entra-id-sso-setup.md)**.
 
@@ -2574,7 +2588,7 @@ If you're applying for Specialized Access, ensure your organization can attest i
 
 ### External use: what to prepare
 
-Each service or product you offer needs its own approval. You can apply in the **[Verification Portal](https://portal.anthropic.com/programs)** once your organization is approved for a CVP tier. Services and products approved under the Anthropic Cyber Defender Partner Addendum must meet the **[Anthropic Cyber Defender Program Requirements](https://support.claude.com/en/articles/18991323)**.
+Each service or product you offer needs its own approval. You can apply in the **[Verification Portal](https://portal.anthropic.com/programs)** once your organization is approved for a CVP tier. Services and products approved under the Anthropic Cyber Defender Partner Addendum must meet the **[Anthropic Cyber Defender Program Requirements](../15-Claude-AI-Features/anthropic-cyber-defender-program-requirements-claude-help-center.md)**.
 
 [TABLE]
 
@@ -2658,7 +2672,7 @@ Then, follow these steps with your cloud provider account:
 
 You must be an Owner or Primary Owner of a Claude account or an Admin of a Claude Console account that’s approved for CVP. Then you can:
 
-1.  Review the **[Anthropic Cyber Defender Program Requirements](https://support.claude.com/en/articles/18991323)** that apply to your offering and access tier.
+1.  Review the **[Anthropic Cyber Defender Program Requirements](../15-Claude-AI-Features/anthropic-cyber-defender-program-requirements-claude-help-center.md)** that apply to your offering and access tier.
 
 2.  Open Cyber Productization in the Verification Portal.
 
@@ -2830,6 +2844,8 @@ Path: 21-Account-Support/respond-to-an-enterprise-domain-claim-on-your-claude-ac
 
 # Respond to an Enterprise domain claim on your Claude account
 
+Updated today
+
 
 If your organization has set up Claude Enterprise, they may claim your existing personal Claude account (Free, Pro, Max, or Ultra). This article explains what to expect and what your options are.
 
@@ -2861,7 +2877,7 @@ If you want a copy, you can get one in two ways:
 
 - Before you choose "Start fresh," sign in to your personal account, go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**, export your data, and download the file.
 
-- After you choose "Start fresh," pick "Download your data." We’ll email you a link after your personal account closes. The link expires after 24 hours and may work only once, so download the file right away. Claude for Teachers and FERPA-covered accounts don’t get a download link. Export and download your data before you choose **Start fresh**. For Claude for Teachers, go to **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. For FERPA-covered accounts, go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**. If you can’t export, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** before you choose **Start fresh**.
+- After you choose "Start fresh," pick "Download your data." We’ll email you a link after your personal account closes. The link expires after 24 hours and may work only once, so download the file right away. Claude for Teachers and FERPA-covered accounts don’t get a download link. Export and download your data before you choose **Start fresh**. For Claude for Teachers, go to **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. For FERPA-covered accounts, go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**. If you can’t export, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** before you choose **Start fresh**.
 
 Note that exported data can’t be imported into your organization’s workspace, and it’s for your personal records only. Neither copy includes the files in your artifacts or the original files you uploaded.
 
@@ -2869,11 +2885,11 @@ Whichever option you pick, you keep your Claude username, and a public profile s
 
 ## What happens if you don’t choose
 
-**If you don’t make a choice before the deadline, your personal account closes and will be deleted, along with its data**, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data).** You’ll get an email with a link to download your data. The download doesn’t include your artifacts or the original files you uploaded.
+**If you don’t make a choice before the deadline, your personal account closes and will be deleted, along with its data**, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data).** You’ll get an email with a link to download your data. The download doesn’t include copies of your artifacts or the original files you uploaded. Even if it lists artifacts as links, don’t rely on the links to open.
 
-Download the file right away: the link expires after 24 hours and may work only once. It opens only when you’re signed in to Claude with the same email address. If it has expired or won’t open, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** (an Owner of your organization may need to reach out for you). Claude for Teachers and FERPA-covered accounts don’t get a download link. Export and download your data before the deadline.
+Download the file right away: the link expires after 24 hours and may work only once. It opens only when you’re signed in to Claude with the same email address. If it has expired or won’t open, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** (an Owner of your organization may need to reach out for you). Claude for Teachers and FERPA-covered accounts don’t get a download link. Export and download your data before the deadline.
 
-For Claude for Teachers, go to **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. For FERPA-covered accounts, go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**. If you can’t export, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** before the deadline. To use Claude in your organization, sign in with single sign-on (SSO). If you can't sign in or don’t see your organization after you sign in, ask your admin to add you. The download link won’t open until you can sign in.
+For Claude for Teachers, go to **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. For FERPA-covered accounts, go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**. If you can’t export, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** before the deadline. To use Claude in your organization, sign in with single sign-on (SSO). If you can't sign in or don’t see your organization after you sign in, ask your admin to add you. The download link won’t open until you can sign in.
 
 Sign in before the deadline to make your choice.
 
@@ -2986,16 +3002,18 @@ Path: 21-Account-Support/set-up-your-design-system-in-claude-design-claude-help-
 
 # Set up your design system in Claude Design
 
+Updated today
+
 
 A design system captures your colors, typography, components, and layout patterns, so Claude applies them to every new design and deck. Claude extracts them from the assets you provide, like codebases, slide decks, or other design references.
 
-Design systems are available in beta on Pro, Max, Ultra, Team, and Enterprise plans. They're on by default on Pro, Max, Ultra, and Team plans. On Enterprise plans, they're off until an owner turns on **Design systems** in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**. Standalone Claude Design at claude.ai/design has its own separate setting.
+Design systems are available in beta on Pro, Max, Ultra, Team, and Enterprise plans. They're on by default on Pro, Max, Ultra, and Team plans. On Enterprise plans, they're off until an owner turns on **Design systems** in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**.
 
 This guide is for the designer or brand owner who will set up the design system. On Team and Enterprise plans, you only need to do this once, and everyone's work picks it up after that.
 
 ## Before you start
 
-- On Team and Enterprise plans, **Design systems** needs to be on for your organization, and an owner may limit who can publish or set the default.
+- On Team and Enterprise plans, **Design systems** needs to be on for your organization, and only an Owner or Primary Owner can share one with everyone or set the default.
 
 - You’ll need at least one of the following as source material:
 
@@ -3015,13 +3033,13 @@ Ask Claude to build a design system from your connected apps, uploaded files, Fi
 
 ### From Claude Code
 
-If your design system already exists as React components, run /design-sync in Claude Code. It reads your tokens and components directly, and works best for product design systems in code.
+If your design system already exists as React components, run /design-sync in Claude Code. It reads your tokens and components directly, and works best for product design systems in code. `/design-sync` needs Claude Code version 2.1.329 or later.
 
-### Bring over a design system from claude.ai/design
+### Move a design system from the standalone version
 
-To move a design system you own:
+The standalone version of Claude Design closed on December 14, 2026. To move a design system you own:
 
-1.  Open the Artifacts page (called Library for some accounts) in Claude on the web.
+1.  Open the Artifacts page (called "Your library" for some accounts) in Claude on the web.
 
 2.  Open the "…" menu on the design system's row.
 
@@ -3037,7 +3055,7 @@ If your organization has a retention period that covers artifacts, a design syst
 
 Manage your design systems in **Settings \> Capabilities** by selecting "Manage" next to **Design systems**. If **Design systems** isn't there, go to **Settings \> Design systems**.
 
-On Enterprise plans, admins can reserve publishing, setting the organization default, and deleting design systems for specific users. This applies only to the standalone version of Claude Design, which closes on December 14, 2026. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
 While the **Design systems** setting is off, no one can pick a design system for new decks, designs, or chats, and no default applies. Nothing is deleted, and existing design systems still open from their links. If your organization uses the HIPAA-ready configuration, existing design systems don't open until the setting is turned back on. Custom roles control who can create and move design systems. Custom roles don't hide design systems that are shared with everyone in your organization.
 
@@ -3053,47 +3071,9 @@ A design system opens as a list of sections beside the section you're reading. R
 
 ------------------------------------------------------------------------
 
-## Set up a design system at claude.ai/design
+## Test and share your design system
 
-These steps use standalone Claude Design.
-
-### Create or switch to your organization
-
-1.  Open **[Claude Design](https://claude.ai/design)**.
-
-2.  In the lower left corner of the project picker, click the current organization name.
-
-3.  Select your organization, or create a new one.
-
-4.  Complete the onboarding flow you're redirected to.
-
-### Upload your brand and product assets
-
-During onboarding, or afterward from your organization settings, upload the assets that define your brand and product. Claude analyzes them and extracts a reusable design system.
-
-- **Codebases:** If your design system lives in code, like a React component library, link or upload the repository. Claude reads the components and styles.
-
-- **Prototypes:** Screenshots, web flows, and existing design files.
-
-- **Slide decks or documents:** Even a well-designed PowerPoint or PDF that reflects your brand can work. Claude extracts colors, layout patterns, and typographic choices.
-
-- **Individual assets:** Logos, color palette files, typography specimens.
-
-You only need one source to get started, but more sources give Claude more to work with.
-
-### Review the generated design system
-
-After uploading, Claude generates a design system for your organization. This typically includes:
-
-- **Color palette:** Primary, secondary, and accent colors extracted from your assets.
-
-- **Typography:** Font families, sizes, and weights.
-
-- **Components:** Buttons, cards, navigation elements, and other reusable UI patterns.
-
-- **Layout patterns:** Spacing, grid systems, and page structures.
-
-To validate it, create a test project and check whether the output matches your brand. Try prompts like:
+To test your design system, start a design with it and check that the result matches your brand. Try prompts like:
 
 - "Create a landing page for \[your product\]."
 
@@ -3101,13 +3081,11 @@ To validate it, create a test project and check whether the output matches your 
 
 - "Make a one-pager about \[a topic your team commonly presents on\]."
 
-### Make it available to your team
-
-When you're happy with the design system, turn on the "Published" toggle. After publishing, projects created from the Claude Design home screen in your organization use your design system instead of the default.
+On Team and Enterprise plans, ask an Owner to share it with everyone in your organization and set it as the default. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
 ## Update your design system
 
-When your design system changes, you can update it within Claude Design. From your Claude Design organization settings, click the “Open” button next to the design system you want to edit. Click the “Remix” button in the upper right corner to open the chat interface on the left side of the window. From here, you can work with Claude to change your design system.
+To update a design system, open it from the list in **Settings**. Then edit it on its page or ask Claude to make the changes. If you sync it from Claude Code, its page is read-only. Change the code, then run `/design-sync` again.
 
 ------------------------------------------------------------------------
 
@@ -3308,7 +3286,7 @@ When your Identity Provider’s X.509 signing certificate (SAML) or client secre
 
 5.  Click "Test sign-in" on the same page to confirm everything is working.
 
-**Important:** If **Require SSO** is turned on and your certificate or client secret has already expired, no one in your organization can sign in to update it, because every sign-in option routes through SSO. **[Contact Support](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** from an Owner’s or Primary Owner’s email address and we’ll help you regain access so an Owner can update it. To avoid this, note the expiry date of your certificate or client secret in your Identity Provider and rotate it ahead of time.
+**Important:** If **Require SSO** is turned on and your certificate or client secret has already expired, no one in your organization can sign in to update it, because every sign-in option routes through SSO. **[Contact Support](https://support.claude.com/en/articles/9015913)** from an Owner’s or Primary Owner’s email address and we’ll help you regain access so an Owner can update it. To avoid this, note the expiry date of your certificate or client secret in your Identity Provider and rotate it ahead of time.
 
 ------------------------------------------------------------------------
 
@@ -3454,14 +3432,14 @@ Not during the beta. Linked requests run in the app's organization, so your orga
 
 ## Get help
 
-For questions about the app, contact the app's team. For questions about your organization or your bill, contact **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+For questions about the app, contact the app's team. For questions about your organization or your bill, contact **[our support team](../15-Claude-AI-Features/how-to-get-support.md)**.
 
 ---
 
 ## Verify your phone number | Claude Help Center
 
-Source: https://support.claude.com/en/articles/8287232-verify-your-phone-number
-Path: 21-Account-Support/verify-your-phone-number.md
+Source: https://support.claude.com/en/articles/8287232-verifying-your-phone-number
+Path: 21-Account-Support/verifying-your-phone-number.md
 
 # Verify your phone number
 
@@ -3692,7 +3670,7 @@ On Claude for Education, by default, the following capabilities are disabled by 
 
 - Thumbs Feedback
 
-These settings reflect Anthropic’s default approach to Claude for Education, but we understand that universities may have legitimate needs to access data. In these situations, the Primary Owner will need to reach out to [Anthropic support](https://support.anthropic.com/en/articles/9015913-how-to-get-support) to request and enable access.
+These settings reflect Anthropic’s default approach to Claude for Education, but we understand that universities may have legitimate needs to access data. In these situations, the Primary Owner will need to reach out to [Anthropic support](../15-Claude-AI-Features/how-to-get-support.md) to request and enable access.
 
 This includes the ability to request access to your user data through data exports, which may contain your conversations with Claude, uploaded files, and usage patterns. Primary Owners can also remove your access to the Claude for Education account if necessary.
 

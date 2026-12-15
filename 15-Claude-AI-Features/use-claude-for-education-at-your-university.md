@@ -2,7 +2,7 @@
 title: "Use Claude for Education at your university | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11139144-use-claude-for-education-at-your-university"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:31:59Z"
+fetched_at: "2026-12-15T06:24:42Z"
 tags: ["claude-ai"]
 ---
 
@@ -197,7 +197,7 @@ Review these resources and visit the **[Privacy Center](https://privacy.claude.c
 
 - **[How long do you store my organization’s data?](https://privacy.claude.com/en/articles/7996866)**
 
-- **[Can you delete data that I sent via Claude?](../17-Billing-Plans/can-you-delete-data-that-i-sent-via-team-and-enterprise-plans-claude-help-center.md)**
+- **[Can you delete data that I sent via Claude?](https://support.claude.com/en/articles/9796617)**
 
 - **[How can I delete or rename a conversation?](https://privacy.claude.com/en/articles/11117329)**
 

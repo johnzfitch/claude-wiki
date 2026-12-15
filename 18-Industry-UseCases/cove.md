@@ -2,7 +2,7 @@
 title: "Cove Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cove"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:11Z"
+fetched_at: "2026-12-15T06:25:54Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -89,7 +89,25 @@ Cove envisions a future where AI is integral to complex thinking and problem-sol
 
 As Cove evolves, the team remains focused on their core mission: empowering people to think brilliantly. Chau emphasizes, “We are excited to see models like Claude continue to advance their capabilities in reasoning and thinking. We hope Cove will be the user interface that complements these model advances so that people can get the most out of AI.” With Claude’s advanced capabilities at its core, Cove is poised to redefine human-AI collaboration, ensuring that in the future, no one has to think alone.
 
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
 ## Related stories
+
+
+### How Doppel is building phishing defenses that repair themselves with Claude
 
 
 ### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
@@ -99,6 +117,3 @@ As Cove evolves, the team remains focused on their core mission: empowering peop
 
 
 ### Re-engineering how a global enterprise builds itself
-
-
-### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks

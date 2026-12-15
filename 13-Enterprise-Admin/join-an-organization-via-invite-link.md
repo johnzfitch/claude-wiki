@@ -2,7 +2,7 @@
 title: "Join an organization via invite link | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13776697-join-an-organization-via-invite-link"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-14T06:32:10Z"
+fetched_at: "2026-12-15T06:24:57Z"
 tags: ["enterprise"]
 ---
 

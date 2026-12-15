@@ -1,105 +1,126 @@
 ---
-title: "Harvey Claude Platform (API) case study | Claude by Anthropic"
+title: "How Harvey builds on Claude for legal work | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/harvey"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:31:53Z"
-tags: ["api", "case-studies", "enterprise", "security"]
+fetched_at: "2026-12-15T06:26:08Z"
+tags: ["agents", "case-studies"]
 ---
 
-# Harvey transforms legal work with Claude
+# How Harvey builds on Claude for legal outcomes lawyers can trust
 
-[Try Claude](https://claude.ai)
+A lawyer answers for everything they sign off on, so AI only saves time if it delivers work that lawyers can trust. Since the release of Claude Opus 4.5, Harvey’s agents have taken on more complex legal work and each Claude release raises this bar.
 
-Industry:  
-Legal
+[Try Claude](https://claude.ai/)[Contact sales](https://www.claude.com/contact-sales)
 
-Company size:  
-Small
+## In legal work, mostly right is still wrong
 
-Product:  
-Claude Platform
+Hundreds of thousands of lawyers work in Harvey, including lawyers at 80% of the Am Law 100 and the legal teams at five of the Fortune 10. Claude is a key part of its agent platform, and Harvey has brought in each new Claude release. The turning point was Opus 4.5, which arrived in late 2025 and let Harvey’s agents take on more complex work. Each release since has raised how much of that work agents get fully right, freeing lawyers to spend more time on strategy, negotiation, and client engagement.
 
-Location:  
-North America
+“Harvey sits on top of frontier models, and Anthropic is one of its biggest partners,” says Anique Drumright, Harvey’s Chief Product Officer. “As Claude models get better, one of our major KPIs is how quickly we can bring its new capabilities into the Harvey platform, and how well we can tailor Claude models for legal work.”
 
-Under 1 month
+**10 to 12 workstreams**How a partner splits one acquisition.
 
-deployment across enterprise platform
+Take an acquisition. The partner splits the matter into 10 to 12 workstreams, such as tax, financial diligence, and employment contracts, says Niko Grupen, Harvey’s Head of Applied Research. Each of those splits again into smaller pieces of work. Junior associates handle the pieces, senior associates review and aggregate them, and the partner reviews and frames the whole before it goes to the client, who negotiates and signs.
 
-Highest performance
+Work that goes back to the client has to carry the full weight of that relationship, Drumright says, which is why everyone in the chain checks the work below them. In most fields, a small error rate is a cost of doing business. “Legal is really different in the sense of if you are 98% right, you are still wrong,” says Drumright. Harvey holds every model, including its own, to that standard.
 
-on BigLaw Bench evaluation
+The same standard applies to Harvey’s benchmarks: a task passes only if every one of its criteria does too. And because each document feeds the one above it, Grupen says, errors compound all the way up to the outcome the client is relying on, whether that’s a negotiation or a strategy.
 
-Harvey helps law firms and Fortune 500 enterprises revolutionize their approach to contract analysis, due diligence, and litigation by integrating Claude’s advanced reasoning into their domain-specific AI platform.
+## Every model is tested to a lawyer’s standard
 
-## Key results with Claude:
+Harvey is multi-model by design and routes each task to the model it judges best for the job. Whichever that is, lawyers want the same thing, Drumright says: “Being right and being effective. For lawyers, output quality matters above all else.”
 
-- Deployed Claude across the platform in under one month
-- Achieved one of the highest performance scores on Harvey’s proprietary BigLaw Bench evaluation
-- Delivered statistically significant improvements on complex workflows requiring long-context reasoning
-- Deployed Claude at enterprise scale and with enterprise-grade security and privacy.
+Harvey leans on its Product, Engineering, and Applied Research teams to test new models. Before a new model joins the mix, Harvey’s teams run it through:
 
-## Legal AI demands exceptional accuracy and deep reasoning
+1.  Critical journeys across the Harvey platform
+2.  Legal Agent Bench, Harvey’s open-source benchmark, which tests the capabilities of partner-level legal tasks
+3.  Proprietary research datasets to evaluate relative performance across practice areas, task types, and preference drivers
+4.  Real-world legal tasks in collaboration with Harvey’s Legal Engineering and Legal teams, comparing its output against other frontier models, judging behavior as much as accuracy
 
-Building AI for legal professionals requires processing thousands of documents with deep reasoning while maintaining the precision that legal work demands. With customers ranging from global law firms to Fortune 500 enterprises, Harvey needs AI models that excel at contract analysis, due diligence, compliance, and litigation support.
+The hardest tests involve long, multi-step legal work, where an agent plans its own steps and pulls the results back together. That is where Claude stands out, Grupen says, “Claude has outperformed in \[this\] area time and time again.”
 
-“Our secret sauce is this environment where we have domain experts embedded into teams and processes,” said Niko Grupen, Head of Applied AI at Harvey. “We have legal researchers who are former Big Law attorneys sitting alongside AI researchers and engineers. They whiteboard together from concept, mapping legal problems to model problems.”
+## Claude Opus 4.5 was a turning point for Harvey
 
-This deep domain expertise drives Harvey’s rigorous approach to model selection. “Evaluation of models for domain-specific tasks is one of our core strengths at Harvey,” said Grupen. The company tests every model through [BigLaw Bench](https://www.harvey.ai/blog/expanding-harveys-model-offerings), their proprietary benchmark that measures AI’s ability to complete real-world legal tasks. These outputs are graded for both substance—including accuracy, materiality, and hallucination rates—and form, such as tone, length, and formatting.
+For most of Harvey’s history, the models set the limits. Grupen’s team spent much of their time compensating for what models couldn’t do with “a lot of elbow grease,” such as stitching a few model calls into a rigid automation. Then came Claude Opus 4.5.
 
-## Harvey chose Claude for superior long-context performance
+1.  Before Opus 4.5
 
-When Harvey evaluated models for their platform expansion, Claude delivered exceptional performance. “We found that Claude is one of the highest performing models on our evaluations,” said Grupen.
+    An engineer defined every step up front
 
-What distinguished Claude was its ability to handle long-context reasoning—critical for legal work involving extensive documents. “We’ve seen it perform really well on complex workflows that require long-context reasoning,” Grupen explained. “The ability to effectively reason over a maximally-utilized context window remains a significant challenge, and Claude performs really well at upper token thresholds.”
+    Agents answered one question at a time, or engineers scripted a fixed sequence of calls. Engineering time went into working around model limits.
 
-Harvey’s three-pillar evaluation process tested models through BigLaw Bench, real-world product environments, and unstructured assessments by both AI and legal researchers. Claude delivered statistically significant improvements on complex workflows where long-context reasoning proves essential. This performance, combined with Harvey’s commitment to offering their customers choice, made Claude an ideal addition to their platform.
+2.  Late 2025
 
-## Claude available across Harvey’s platform
+    Then came Claude Opus 4.5
 
-Harvey customers can select Claude models across key product surfaces — including [Assistant](https://www.harvey.ai/platform/assistant), [Vault](https://www.harvey.ai/platform/vault), and [Workflows](https://www.harvey.ai/platform/vault) — to help review and draft documents faster, more efficiently, and in the voice and tone of their organization or end customers. The Workflows product, in particular, is well-suited for Claude’s instruction-following capabilities and ripe for customization.
+    “And we actually re-architected the core pieces of our platform around its agent capabilities.”
 
-“We’re taking complex legal tasks and turning them into end-to-end, interactive journeys. Instead of wrestling with natural-language prompts, you can engage with a Harvey agent that guides the process — proactively asking for input, asking the right follow-up questions, handling the heavy lifting behind the scenes, and surfacing intermediate work product for review.”
+3.  After Opus 4.5
 
-This human-in-the-loop approach is pivotal: “At every checkpoint you can step in—add, edit, delete, or reshape content—before giving it your stamp of approval.” Grupen explains, “The Harvey system then comes up with the final work product from there.”
+    Claude lets Harvey’s agents plan the work
 
-## Rapid deployment meets enterprise security demands
+    Harvey sets the goals and the rules. The agents plan their own steps, adjust course as they go, and pull the results back together.
 
-Harvey integrated Claude into their platform in under a month—remarkable speed for an enterprise deployment. “Initial feedback from beta testers has been quite strong,” Grupen noted.
+Lawyers noticed, too. Until late 2025, Drumright says, Harvey still lived in a “chat world.” Now Harvey is no longer an assistant, but a “colleague that you can delegate work to and who can serve as a thought partner for you.”
 
-The successful deployment required meeting stringent enterprise requirements: security and privacy standards, strict compliance protocols, and rolling out significant capacity across multiple regions (in accordance with local data processing requirements). This swift implementation reflected both Harvey’s technical capabilities and Anthropic’s support throughout the process. “Working with the Anthropic team has been a real delight. We’ve had support from day one—from leadership all the way to the implementation team,” Grupen shared. “We’re a company that moves at the speed of light, and having a partner that’s in the trenches with us goes a long way.”
+“Where we’ve really seen Claude excel is in core agentic and long horizon legal reasoning,” Grupen says.
 
-With the addition of Claude to Harvey’s platform, legal teams can tackle their most complex matters with enhanced capabilities. Whether conducting due diligence on massive data rooms, drafting sophisticated agreements, or navigating intricate regulatory requirements, lawyers across Harvey’s global customer base have AI that understands the nuances their work demands.
+**Four layers of Harvey**Security and permissionsConnectivityOrchestrationThe Harvey agent
 
-## Building the future of AI-powered legal services
+Drumright describes Harvey as four layers. Security and permissions sit at the foundation, including the ethical walls that keep lawyers from seeing what they shouldn’t. Above them is connectivity, which links Harvey to a legal team’s own documents, other knowledge sources and third-party data, and models. Then comes orchestration: the citation engine, model routing, and the infrastructure to process hundreds of thousands of documents in the cloud. On top is the product, a single Harvey agent that runs across the whole platform, including the custom agents that legal teams build. The Claude models sit in that stack, Grupen says, and are a very important part of the intelligence layer that underpins Harvey.
 
-Looking ahead, Harvey plans to expand Claude’s role in areas where deep reasoning matters most. They’re particularly excited about the growing interplay between models and agents, especially as they’re manifested in products like Workflows. “This ecosystem of models and their instruction-following capabilities become really important as we innovate,” said Grupen. “We’re optimistic about how we can evolve and grow together.”
+## Lawyers can now do more complex work with Harvey and Claude
 
-### Enterprise
+With Claude as a key part of its agent platform, Harvey can take on more complex work for lawyers. Firms that once used Harvey as a research companion now ask how it can take on entire workstreams in deals like fund closes and M&A transactions. In-house teams now ask how custom agents can help with month-end close, procurement, internal investigations, and more. The work keeps getting more complex.
 
-Security, compliance and admin controls for your whole team.
+For the individual lawyer, Grupen describes a shift in how time is spent, away from manual, rote tasks and toward strategy, negotiation, risk mitigation, and relationships.
 
-US\$20 + tax
+## The results
 
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+- 20x
 
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
+  more files processed monthly since Opus 4.5, as customers trust agents with larger document sets
 
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+  Claude can work through large document sets in a single task, so customers can lean on agents for more of the work and get to answers faster.
 
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+- +50%
+
+  increase in average number of Harvey products used per user since Opus 4.5
+
+  Claude lets one agent carry a long, multi-step task across the platform so users can do more with Harvey. Each new release builds on this foundation.
+
+- ~3x
+
+  rise in all-pass accuracy score for Claude Opus on Legal Agent Bench, from Opus 4.6 to Opus 5
+
+  All-pass accuracy gives no partial credit: a model passes only if it gets every criterion right. That’s the standard lawyers need to trust an output.
+
+## Each Claude release raises what Harvey can hand to agents
+
+**4.2% to 11.7%**Partner-level tasks Claude Opus got fully right, across four releases.
+
+Every new frontier model goes through the same loop: Harvey tests what it can do, benchmarks it, then changes the software around it to get the most from it. Legal Agent Bench is a demanding test: it is made up of partner-level tasks, and a task passes only if every rubric criterion does. On it, the share of tasks that Claude got fully right rose from 4.2% with Opus 4.6 to 11.7% with Opus 5, and Claude Fable 5 pushed it to 13.3%. Each jump means a larger share of the work can go to agents.
+
+Grupen judges each new model partly by how much less Harvey has to build around it. With Fable, the elaborate system instructions his team once wrote could be dialed back to something much simpler, freeing them to work on the legal context the model lacks.
+
+When models saturate a benchmark, Harvey builds a harder one, and the next test is whether an agent can tell when a decision belongs to the lawyer. His team is now testing how well frontier models can reason about uncertainty and handle missing information: when to go and gather more, and when to flag that a judgment call is needed instead of making one. “We’re starting to get there.”
 
 ## Related stories
 
 
-### Solve Intelligence delivers quality and efficiency gains in patent work with Claude
+### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
 
 
-### Spellbook runs 530,000 contract reviews a month with Claude
+### Thomson Reuters enhances tax guidance with Claude in Amazon Bedrock
 
 
-### EvenUp cuts document drafting from 15 hours to 15 minutes with Claude
+### Law&Company transforms legal services in South Korea with Claude
 
 
-### Eve Legal helps plaintiff law firms settle cases 60 days faster with Claude
+### Steno helps attorneys find the critical insights in legal transcripts with Claude
+
+## Count on  Claude
+
+Hear from the teams who count on Claude for their most important work.
+
+[Contact sales](https://www.claude.com/contact-sales)[Try Claude](https://claude.ai/)

@@ -2,11 +2,13 @@
 title: "Migrate your organization from Team to Enterprise | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13779868-migrate-your-organization-from-team-to-enterprise"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-14T06:31:35Z"
+fetched_at: "2026-12-15T06:25:09Z"
 tags: ["enterprise"]
 ---
 
 # Migrate your organization from Team to Enterprise
+
+Updated today
 
 
 When upgrading from a Team plan to an Enterprise plan, we recommend you keep the same Team organization and follow the upgrade path to change it to Enterprise. This will allow you to preserve your data (memberships/roles, conversations, and projects) and some of the settings from your Team plan organization. If you create a brand new Enterprise organization, then you'll need to set up everything from scratch.
@@ -69,7 +71,7 @@ The following capabilities are default-off for Enterprise plans:
 
 - Explore (in **Organization settings \> Artifacts**)
 
-- Standalone Claude Design at claude.ai/design
+- **Claude Design \[standalone\]** (in **Organization settings \> Claude Design**). Users need it on to move or download projects from the standalone version, which closed on December 14, 2026.
 
 ### Per-user spend limits
 

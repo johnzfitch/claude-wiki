@@ -2,7 +2,7 @@
 title: "Use Claude’s chat search and memory to build on previous context | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:32:01Z"
+fetched_at: "2026-12-15T06:24:44Z"
 tags: ["claude-ai", "enterprise", "search"]
 ---
 
@@ -81,7 +81,7 @@ This is rolling out gradually on Pro, Max, and Ultra plans. It doesn't apply in 
 
 From time to time, Claude reviews your memory in the background on Pro, Max, and Ultra plans. It links related notes, merges duplicates, and moves outdated lines under a History heading in the same note. It doesn't add new facts.
 
-Lines it removes are kept for up to 30 days and may be restored, then deleted. To ask for a restore, contact **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** within 14 days.
+Lines it removes are kept for up to 30 days and may be restored, then deleted. To ask for a restore, contact **[our support team](how-to-get-support.md)** within 14 days.
 
 You can review and edit your memory any time in Settings. Pausing or resetting memory stops this, and the lines that are kept are usually deleted within a week.
 

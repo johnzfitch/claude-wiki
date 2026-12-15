@@ -2,16 +2,18 @@
 title: "Use live artifacts in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14729249-use-live-artifacts-in-claude-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:32:14Z"
+fetched_at: "2026-12-15T06:25:19Z"
 tags: ["claude-ai"]
 ---
 
 # Use live artifacts in Claude Cowork
 
+Updated today
+
 
 Live artifacts are artifacts made in Claude Cowork before August 19, 2026. They stay in your **Artifacts** view and keep working, and you can still open and share them, but you can't edit them in place. This article explains what you can do with a live artifact and how to republish one so you can keep editing it.
 
-Artifacts made in Cowork on or after August 19, 2026 work like any other artifact. Learn more about **[creating and working with artifacts](https://support.claude.com/en/articles/9487310)** and **[sharing artifacts](share-artifacts-claude-help-center.md)**.
+Artifacts made in Cowork on or after August 19, 2026 work like any other artifact. Learn more about **[creating and working with artifacts](https://support.claude.com/en/articles/9487310)** and **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
 If your organization uses customer-managed encryption keys (CMEK), zero data retention (ZDR), or a HIPAA-ready configuration, you'll keep using live artifacts.
 
@@ -21,7 +23,7 @@ The new Claude experience, which combines chat and Cowork, is available on Pro, 
 
 ## Find your live artifacts
 
-Select "Artifacts" from the sidebar. Live artifacts are marked with a "Cowork" label. Use the "Filter by" dropdown at the top right to narrow the view.
+Select "Artifacts" from the sidebar. If you see your library instead, open it and select the "Artifacts" tab, or choose **Type \> Artifacts \> All types** if you don't see tabs. Live artifacts are marked with a "Cowork" label. Use the "Filter by" dropdown at the top right to narrow the view.
 
 ## Update a live artifact
 

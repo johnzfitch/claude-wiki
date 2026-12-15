@@ -2,8 +2,8 @@
 title: "Claude apps gateway deployment and operations - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway-deploy"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-11T06:23:13Z"
-last_modified: "Fri, 11 Dec 2026 05:00:55 GMT"
+fetched_at: "2026-12-15T06:24:17Z"
+last_modified: "Tue, 15 Dec 2026 00:59:52 GMT"
 tags: ["claude-code", "enterprise", "security"]
 ---
 
@@ -82,7 +82,7 @@ For private PKI, set `oidc.ca_cert_pem`. A few providers handle email and group 
 - **Microsoft Entra ID**: `issuer` = `https://login.microsoftonline.com/<tenant-id>/v2.0`. Entra emits group Object IDs rather than names, so use the GUIDs in `managed.policies.match.groups`, or use App Roles for human-readable names. If your tenant emits roles under `roles` instead of `groups`, set `oidc.groups_claim: roles`.
 - **Google Workspace**: `issuer` = `https://accounts.google.com`. Google’s id_token doesn’t carry groups. To use group-based `allowed_groups` or `managed.policies` with Google as the IdP, configure [`oidc.google_groups`](claude-apps-gateway-config.md#oidc), which looks up each user’s groups through the Admin SDK Directory API using a service account with domain-wide delegation. Without it, use `oidc.allowed_email_domains` for membership gating and `managed.policies.match.email_domain` for policy assignment. Google also ignores the standard `offline_access` scope. For refresh tokens, set `oidc.scopes: [openid, profile, email]` and `oidc.extra_auth_params: { access_type: offline, prompt: consent }`.
 
-Refresh tokens let the gateway renew a developer’s session silently, without sending the developer back to the browser. They also drive deprovisioning, because when the IdP disables a user, the next refresh fails and the session ends within `ttl_hours`. The gateway requests `offline_access` by default to get a refresh token. If your IdP requires explicit consent for offline access, configure the OAuth client to allow it.If your IdP can’t issue refresh tokens at all, the gateway still works, but there is no silent renewal, so developers re-run the browser login when their session expires. To keep that from happening every hour, raise [`session.ttl_hours`](claude-apps-gateway-config.md#session) to `8` or `12`. The tradeoff is deprovisioning latency, because without refresh tokens a disabled user keeps access until the longer TTL elapses.
+Refresh tokens let the gateway renew a developer’s session silently. When the IdP disables a user and refuses the next refresh, the session ends within [`ttl_hours`](claude-apps-gateway-config.md#session). The gateway requests `offline_access` by default to get a refresh token. If your IdP requires explicit consent for offline access, configure the OAuth client to allow it.If your IdP can’t issue refresh tokens at all, the gateway still works, but there is no silent renewal, so developers re-run the browser login when their session expires. To keep that from happening every hour, raise [`session.ttl_hours`](claude-apps-gateway-config.md#session) to `8` or `12`. The tradeoff is deprovisioning latency, because without refresh tokens a disabled user keeps access until the longer TTL elapses.
 
 ## [](#deployment)Deployment
 

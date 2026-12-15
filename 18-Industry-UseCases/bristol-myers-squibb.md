@@ -2,7 +2,7 @@
 title: "Bristol Myers Squib Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/bristol-myers-squibb"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:31:47Z"
+fetched_at: "2026-12-15T06:25:57Z"
 tags: ["case-studies"]
 ---
 

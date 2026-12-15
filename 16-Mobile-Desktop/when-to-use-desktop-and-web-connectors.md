@@ -2,13 +2,13 @@
 title: "When to use desktop and web connectors | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11725091-when-to-use-desktop-and-web-connectors"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-14T06:31:24Z"
+fetched_at: "2026-12-15T06:24:56Z"
 tags: ["connectors", "desktop", "plugins"]
 ---
 
 # When to use desktop and web connectors
 
-October 23, 2026
+Updated today
 
 
 Claude can connect to your tools in two ways: through the web (remote connectors) or through the Claude Desktop app (desktop extensions). Most connectors are remote—they're the default choice and work everywhere you use Claude.
@@ -43,7 +43,7 @@ A plugin can bundle either remote or local MCP servers (or both). Adding a plugi
 
 ## Get started
 
-- Browse and add remote connectors: **Customize → Connectors** or the **Connectors Directory**
+- Browse and add remote connectors: Go to **[the connectors page](https://claude.ai/customize/connectors)** or the Connectors Directory
 
 - Install a desktop extension: Open Claude Desktop → Settings → Desktop app → "Manage" next to Extensions (or Settings → Extensions in the older Settings layout)
 

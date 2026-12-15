@@ -2,13 +2,13 @@
 title: "Tribe AI Q and A | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/tribe-ai"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:58Z"
+fetched_at: "2026-12-15T06:26:27Z"
 tags: ["case-studies"]
 ---
 
 # A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -68,7 +68,25 @@ One of the largest privately held companies in America has a deeply codified set
   
 *Watch the [full video interview](https://www.tribe.ai/articles/how-tribe-scales-with-Claude) with Tribe AI’s Jaclyn Rice Nelson and Pooja Brown to hear how they’re scaling with Claude, in their own words.*
 
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
 ## Related stories
+
+
+### How Doppel is building phishing defenses that repair themselves with Claude
 
 
 ### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
@@ -78,6 +96,3 @@ One of the largest privately held companies in America has a deeply codified set
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

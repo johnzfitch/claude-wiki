@@ -57,7 +57,7 @@ With the skills installed, ask your agent to help you build an MCP server. The e
 - **What it connects to** — a cloud API, a local process, the filesystem, hardware
 - **Who will use it** — just you, your team, or anyone who installs it
 - **Action surface size** — a handful of operations versus wrapping a large API
-- **User interaction needs** — plain text results, structured input via [elicitation](../Spec/2026-07-28-client-elicitation.md), or rich UI widgets
+- **User interaction needs** — plain text results, structured input via [elicitation](../Spec/draft-client-elicitation.md), or rich UI widgets
 - **Upstream auth** — API keys, OAuth 2.0, or none
 
 If your opening message already covers these, the agent skips ahead to the recommendation.
@@ -67,7 +67,7 @@ If your opening message already covers these, the agent skips ahead to the recom
 
 Deployment paths
 
-Based on discovery, the skill recommends one of four paths and scaffolds accordingly: **Remote [Streamable HTTP](../Spec/draft-basic-transports-streamable-http.md)** is the default for anything wrapping a cloud API. Zero install friction, one deployment serves all users, and OAuth flows work properly because the server can handle redirects and token storage. The reference skill includes scaffolds for Cloudflare Workers and portable Express/FastMCP setups. **[MCP apps](../Extensions/extensions-apps-overview.md)** extend a server with interactive widgets rendered in chat, such as searchable pickers, charts, and live dashboards. The skill hands off to `build-mcp-app` when [elicitation’s](../Spec/2026-07-28-client-elicitation.md) flat-form constraints don’t fit. **[MCP Bundles (MCPB)](https://github.com/modelcontextprotocol/mcpb)** package a local server together with its runtime as a single `.mcpb` archive, so users can install it without setting up Node or Python. Use this path when the server must touch the user’s machine: reading local files, driving desktop apps, or talking to localhost services. The skill hands off to `build-mcpb`. **Local [stdio](../Spec/2026-07-28-basic-transports-stdio.md)** remains available for prototyping, with a noted upgrade path to MCPB when you’re ready to distribute.
+Based on discovery, the skill recommends one of four paths and scaffolds accordingly: **Remote [Streamable HTTP](../Spec/draft-basic-transports-streamable-http.md)** is the default for anything wrapping a cloud API. Zero install friction, one deployment serves all users, and OAuth flows work properly because the server can handle redirects and token storage. The reference skill includes scaffolds for Cloudflare Workers and portable Express/FastMCP setups. **[MCP apps](../Extensions/extensions-apps-overview.md)** extend a server with interactive widgets rendered in chat, such as searchable pickers, charts, and live dashboards. The skill hands off to `build-mcp-app` when [elicitation’s](../Spec/draft-client-elicitation.md) flat-form constraints don’t fit. **[MCP Bundles (MCPB)](https://github.com/modelcontextprotocol/mcpb)** package a local server together with its runtime as a single `.mcpb` archive, so users can install it without setting up Node or Python. Use this path when the server must touch the user’s machine: reading local files, driving desktop apps, or talking to localhost services. The skill hands off to `build-mcpb`. **Local [stdio](../Spec/2026-07-28-basic-transports-stdio.md)** remains available for prototyping, with a noted upgrade path to MCPB when you’re ready to distribute.
 
 
 [​](#next-steps)

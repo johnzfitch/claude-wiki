@@ -2,13 +2,13 @@
 title: "Use the Claude widget on Android | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10534883-using-the-claude-widget-on-android"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-14T06:31:57Z"
+fetched_at: "2026-12-15T06:24:40Z"
 tags: ["desktop"]
 ---
 
 # Use the Claude widget on Android
 
-July 9, 2026
+Updated today
 
 
 The Claude Android widget is available on Android 8.0 Oreo and above.
@@ -40,6 +40,8 @@ The widget offers three quick-access buttons:
 - A camera button for capturing and sharing images with Claude
 
 - A microphone button for voice dictation
+
+You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs Android 12 or later. Learn more about **[making your own home screen widgets with Claude for Android](https://support.claude.com/en/articles/18999073)**.
 
 ## Use the widget
 

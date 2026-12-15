@@ -2,7 +2,7 @@
 title: "Previewing the Model Hardware Standard \\ Anthropic"
 source_url: "https://www.anthropic.com/news/model-hardware-standard-research-preview"
 category: "19-Reference"
-fetched_at: "2026-12-12T06:22:28Z"
+fetched_at: "2026-12-15T06:25:54Z"
 tags: ["news-research", "search"]
 ---
 

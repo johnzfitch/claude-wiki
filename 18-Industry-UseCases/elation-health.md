@@ -2,7 +2,7 @@
 title: "Elation Health Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/elation-health"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:42Z"
+fetched_at: "2026-12-15T06:26:06Z"
 tags: ["api", "case-studies", "cli", "evaluation"]
 ---
 
@@ -54,9 +54,9 @@ Claude helps healthcare organizations move faster without sacrificing accuracy, 
 
 Primary care physicians face an administrative burden that cuts into patient time. Before each visit, clinicians must review dense, longitudinal patient charts—stitching together notes, labs, vitals, medications, and problem lists to reconstruct a patient’s health story. For complex patients with multiple conditions managed over years, this chart prep consumed valuable time that could otherwise be spent on patient care.
 
-Elation’s Clinical Insights feature first launched in September 2025with another model provider, and already helped clinicians search and summarize chart data, but three challenges limited its effectiveness. Speed was the first barrier: the median time to first results was 26 seconds, too slow for tightly scheduled primary care visits. Trust was the second concern—clinicians needed summaries with clear citations back to source chart data so they could verify every statement at a glance. And the third requirement was fit for regulated healthcare workflows, where models must operate within HIPAA-compliant environments and strict governance frameworks.
+Elation’s Clinical Insights feature first launched in September 2025 with another model provider, and already helped clinicians search and summarize chart data, but three challenges limited its effectiveness. Speed was the first barrier: the median time to first results was 26 seconds, too slow for tightly scheduled primary care visits. Trust was the second concern—clinicians needed summaries with clear citations back to source chart data so they could verify every statement at a glance. And the third requirement was fit for regulated healthcare workflows, where models must operate within HIPAA-compliant environments and strict governance frameworks.
 
-“Clinical Insights was built to tackle the hardest part of chart review in primary care, pre-visit prep and in-visit review, when clinicians need instant clarity on what’s changed and why it matters,” said Kyna Fong CEO & Co-Founder of Elation Health.
+“Clinical Insights was built to tackle the hardest part of chart review in primary care, pre-visit prep and in-visit review, when clinicians need instant clarity on what’s changed and why it matters,” said Kyna Fong, CEO & Co-Founder of Elation Health.
 
 ## Choosing Claude through rigorous evaluation
 
@@ -64,7 +64,7 @@ Elation selected Claude after evaluating it against real primary care workflows 
 
 “We chose Claude by Anthropic for the strength of its model and its reputation for responsible AI,” said Fong. “That balance of performance plus trust was a decisive factor.”
 
-Claude also performed well at following complex instructions, essential for supporting physician decision-making while analyzing large amounts of clinical data..
+Claude also performed well at following complex instructions, essential for supporting physician decision-making while analyzing large amounts of clinical data.
 
 “Claude delivers higher accuracy on chart-based evaluation tasks while operating at a fraction of the latency,” Fong shared. “Claude’s long‑context and instruction‑following performance was strong enough that we didn’t need to re‑engineer our pipeline or extensively rewrite prompts.”
 
@@ -88,6 +88,21 @@ Looking ahead, Elation is exploring how Claude can help reconcile external docum
 
 “We see our relationship with Anthropic as a long-term, strategic partnership centered on bringing clinician-focused AI to primary care,” said Fong. “Looking ahead, we expect to deepen collaboration around evaluation frameworks, domain-specific prompting patterns, and emerging model capabilities that can further reduce primary care burden.”
 
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

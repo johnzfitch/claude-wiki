@@ -2,7 +2,7 @@
 title: "Gradial Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/gradial"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:15Z"
+fetched_at: "2026-12-15T06:26:08Z"
 tags: ["api", "case-studies", "enterprise"]
 ---
 
@@ -93,7 +93,25 @@ Internally, Claude has also changed how Gradial operates as a company. Claude Co
 
 Gradial is expanding Claude’s role across its execution stack, particularly in campaign execution, cross-channel content optimization, and Generative Engine Optimization, where the company helps brands structure web content for both human visitors and the AI models that reference it, with execution built in. “The broader direction is toward more intelligent execution,” Chadalavada said. “Today, a marketer assigns a job and Gradial executes it. Tomorrow, marketers lay out the strategy and vision, and agents proactively execute it, recommend optimizations, and make improvements continuously.”
 
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
 ## Related stories
+
+
+### How Doppel is building phishing defenses that repair themselves with Claude
 
 
 ### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
@@ -103,6 +121,3 @@ Gradial is expanding Claude’s role across its execution stack, particularly in
 
 
 ### Re-engineering how a global enterprise builds itself
-
-
-### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks

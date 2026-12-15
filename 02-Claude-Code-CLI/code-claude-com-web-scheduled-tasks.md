@@ -2,8 +2,8 @@
 title: "Automate work with scheduled tasks - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/web-scheduled-tasks"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-14T06:30:20Z"
-last_modified: "Sat, 12 Dec 2026 19:40:29 GMT"
+fetched_at: "2026-12-15T06:24:48Z"
+last_modified: "Tue, 15 Dec 2026 01:06:59 GMT"
 tags: ["claude-code"]
 ---
 
@@ -430,7 +430,11 @@ In every other case, including a run that an API or GitHub trigger starts, Claud
 
 ### [](#environments-and-network-access)Environments and network access
 
-Each scheduled task uses a [cloud environment](cloud-environments.md) that controls network access, environment variables, and setup scripts. The task inherits the environment’s network policy on every run. The **Default** environment uses **Limited** access with **Allow package managers** checked, so its runs reach the [default allowlist](cloud-environments.md#default-allowed-domains). A request to a blocked host fails with [an error such as a `403` or `ENOTFOUND`](errors.md#host-not-allowed-in-a-cloud-session). To allow additional domains on one of your own environments, follow these steps. An [organization-shared environment](cloud-environments.md#organization-shared-environments) opens read-only here, so an Owner changes its network access from the **Cloud environments** page in [admin settings](https://claude.ai/admin-settings) instead.
+Each scheduled task uses a [cloud environment](cloud-environments.md) that controls network access, environment variables, and setup scripts. The task inherits the environment’s network policy on every run.
+
+If your organization has the unified HIPAA configuration applied, the default allowlist and the steps in this section don’t apply. Follow [Network access with the unified HIPAA configuration](cloud-environments.md#network-access-with-the-unified-hipaa-configuration). A run that starts a new session uses the change you make there.
+
+The **Default** environment uses **Limited** access with **Allow package managers** checked, so its runs reach the [default allowlist](cloud-environments.md#default-allowed-domains). A request to a blocked host fails with [an error such as a `403` or `ENOTFOUND`](errors.md#host-not-allowed-in-a-cloud-session). To allow additional domains on one of your own environments, follow these steps. An [organization-shared environment](cloud-environments.md#organization-shared-environments) opens read-only here, so an Owner changes its network access from the **Cloud environments** page in [admin settings](https://claude.ai/admin-settings) instead.
 
 1
 

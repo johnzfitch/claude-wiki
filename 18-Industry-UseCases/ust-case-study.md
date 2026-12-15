@@ -2,7 +2,7 @@
 title: "UST Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/ust-case-study"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:58Z"
+fetched_at: "2026-12-15T06:26:27Z"
 tags: ["case-studies"]
 ---
 
@@ -26,7 +26,25 @@ UST now embeds Claude into the systems it builds and runs for clients. In health
 
 UST is training 20,000 of its engineers, architects, consultants, and industry specialists on Claude worldwide, and building specialized teams to deploy Claude for its clients. With this partnership, UST is bringing Claude to physical AI—intelligence built into the equipment and engineering processes that produce the things people use.
 
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
 ## Related stories
+
+
+### How Doppel is building phishing defenses that repair themselves with Claude
 
 
 ### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
@@ -36,6 +54,3 @@ UST is training 20,000 of its engineers, architects, consultants, and industry s
 
 
 ### Re-engineering how a global enterprise builds itself
-
-
-### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks

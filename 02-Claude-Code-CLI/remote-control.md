@@ -2,8 +2,8 @@
 title: "Continue local sessions from any device with Remote Control - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/remote-control"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:21:18Z"
-last_modified: "Sat, 12 Dec 2026 04:36:12 GMT"
+fetched_at: "2026-12-15T06:24:41Z"
+last_modified: "Tue, 15 Dec 2026 01:12:39 GMT"
 tags: ["claude-code", "mobile", "security"]
 ---
 
@@ -22,6 +22,7 @@ Back to top
   - [Resume sessions after stopping the server](#resume-sessions-after-stopping-the-server)
   - [Set the default spawn mode for a project](#set-the-default-spawn-mode-for-a-project)
 - [Connection and security](#connection-and-security)
+  - [Remote Control availability](#remote-control-availability)
 - [Trusted Devices](#trusted-devices)
   - [Enable Trusted Devices for a Team or Enterprise organization](#enable-trusted-devices-for-your-organization)
   - [What members see](#what-members-see)
@@ -261,7 +262,11 @@ If `claude remote-control` prints a `Spawn mode` line with `saved for this folde
 
 ## [](#connection-and-security)Connection and security
 
-Your local Claude Code session makes outbound HTTPS requests only and never opens inbound ports on your machine. When you start Remote Control, it registers with the Anthropic API and polls for work. When you connect from another device, the server routes messages between the web or mobile client and your local session over a streaming connection. All traffic travels through the Anthropic API over TLS, the same transport security as any Claude Code session. The connection uses multiple short-lived credentials, each scoped to a single purpose and expiring independently. While Remote Control is connected, the session transcript, including your messages, Claude’s responses, and tool activity, is stored on Anthropic servers. The stored transcript keeps the conversation in sync across your devices and lets the session reconnect after a network drop. Execution and filesystem access stay on your machine, and stored transcripts are retained under the [Data usage](../13-Enterprise-Admin/data-usage.md) policy. To turn Remote Control off entirely, use the [`disableRemoteControl`](settings-reference.md#disableremotecontrol) setting. Organizations with [Zero Data Retention](zero-data-retention.md) enabled, or with the [HIPAA configuration](hipaa-setup.md) applied, can’t enable Remote Control.
+Your local Claude Code session makes outbound HTTPS requests only and never opens inbound ports on your machine. When you start Remote Control, it registers with the Anthropic API and polls for work. When you connect from another device, the server routes messages between the web or mobile client and your local session over a streaming connection. All traffic travels through the Anthropic API over TLS, the same transport security as any Claude Code session. The connection uses multiple short-lived credentials, each scoped to a single purpose and expiring independently. While Remote Control is connected, the session transcript, including your messages, Claude’s responses, and tool activity, is stored on Anthropic servers. The stored transcript keeps the conversation in sync across your devices and lets the session reconnect after a network drop. Execution and filesystem access stay on your machine, and stored transcripts are retained under the [Data usage](../13-Enterprise-Admin/data-usage.md) policy.
+
+### [](#remote-control-availability)Remote Control availability
+
+Organizations with [Zero Data Retention](zero-data-retention.md) enabled can’t enable Remote Control. Organizations with the [HIPAA configuration](hipaa-setup.md) applied can enable it once they have the [unified HIPAA configuration](hipaa-setup.md#cloud-sessions-and-remote-control-under-the-hipaa-configuration). To turn Remote Control off, use the [`disableRemoteControl`](settings-reference.md#disableremotecontrol) setting.
 
 ## [](#trusted-devices)Trusted Devices
 
@@ -468,7 +473,9 @@ A policy blocks Remote Control. Check these causes in order:
 
 - **The error mentions `disableRemoteControl`**: remove the key from your settings files. If it’s in [managed settings](../13-Enterprise-Admin/managed-settings.md), ask your administrator. Changing your sign-in or the organization toggle won’t help.
 - **Your claude.ai plan is Pro, Max, or Ultra**: Claude Code is still signed in under a Team or Enterprise organization from an earlier login, so it checks that organization’s Remote Control policy. Run `/status` to see which plan and organization your sign-in uses. Run `claude auth logout` then `claude auth login` to sign in again under your current plan.
-- **The message doesn’t say to contact your organization admin**: your organization has the [HIPAA configuration](hipaa-setup.md) applied, which turns Remote Control off. To confirm, run `/status` and look for `HIPAA` on the `Organization configuration` line. An Owner sees the **Remote Control** toggle grayed out in [admin settings](https://claude.ai/admin-settings/claude-code) and can’t turn it on. If you have questions about the configuration, ask an Owner, who can contact your organization’s Anthropic account team. Before v2.1.267, this case showed “Remote Control isn’t available for your organization due to its compliance policy” instead.
+- **The message doesn’t say to contact your organization admin**: with the [HIPAA configuration](hipaa-setup.md) applied, Remote Control is off by default, and an Owner can turn it on once the unified HIPAA configuration is applied. Before v2.1.267, this case showed “Remote Control isn’t available for your organization due to its compliance policy” instead.
+  - **To check**: run `/status` and look for `HIPAA` on the `Organization configuration` line
+  - **To turn it on**: ask an Owner to follow [Cloud sessions and Remote Control under the HIPAA configuration](hipaa-setup.md#cloud-sessions-and-remote-control-under-the-hipaa-configuration), then restart Claude Code
 - **Remote Control works for others in your organization but not for you**: if your Enterprise organization manages your access with [custom roles](https://support.claude.com/en/articles/13930452), your roles can be the cause. Remote Control needs both the cloud sessions permission and the **Claude Code remote control** permission. Ask an Owner to check whether your roles include both and add what’s missing at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
 - **An Owner sees a [Zero Data Retention](zero-data-retention.md) banner in [admin settings](https://claude.ai/admin-settings/claude-code)**: Remote Control isn’t available for your organization, and an Owner can’t turn it on.
 - **Otherwise, an Owner hasn’t enabled it for your organization**: Remote Control is off by default on Team and Enterprise plans. An Owner can enable it at [claude.ai/admin-settings/claude-code](https://claude.ai/admin-settings/claude-code) by turning on the **Remote Control** toggle. This toggle is a server-side organization setting.

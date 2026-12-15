@@ -2,8 +2,8 @@
 title: "Error reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/errors"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:20:55Z"
-last_modified: "Sat, 12 Dec 2026 04:36:25 GMT"
+fetched_at: "2026-12-15T06:24:26Z"
+last_modified: "Tue, 15 Dec 2026 00:59:50 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -542,6 +542,7 @@ The following table lists error messages and the section or step for each.
 | `403` with `x-deny-reason: host_not_allowed` in a cloud session or cloud scheduled task | [Network](#host-not-allowed-in-a-cloud-session) |
 | `proxy refused the connection` | [Network](#the-proxy-refused-the-connection) |
 | `403` with `GitHub GraphQL is not available from Claude Code sessions` in a cloud session | [GitHub proxy](cloud-environments.md#github-proxy) |
+| `403` with `Access restricted by network policy. Contact IT Administrator.` in a cloud session or cloud scheduled task | [Fix blocked Claude API calls](cloud-environments.md#call-the-claude-api) |
 | `ENOTFOUND` with `In this cloud session a host fails to resolve like this` | [Network](#host-not-allowed-in-a-cloud-session) |
 | `The cloud environments service returned an empty response` / `The cloud environments service returned a response in an unexpected format` | [Network](#the-cloud-environments-service-returned-an-empty-or-unexpected-response) |
 | `Failed to fetch session from Sessions API: Failed to fetch session logs` | [Network](#failed-to-fetch-session-from-sessions-api) |
@@ -2529,7 +2530,7 @@ You may also see a TLS certificate that doesn’t match the destination’s real
 - **GitHub and connector traffic**: [GitHub operations](cloud-environments.md#github-proxy) and MCP connector traffic use separate channels, which is why they can keep working while other hosts are blocked
 - **Default environment**: the **Default** environment uses **Limited** access with **Allow package managers** checked. Its sessions reach the [default allowlist](cloud-environments.md#default-allowed-domains) of package registries, cloud provider APIs, container registries, and common development domains.
 
-**What to do:** These steps change one of your own environments. An [organization-shared environment](cloud-environments.md#organization-shared-environments) opens read-only in the selector, so ask an Owner to change its network access from the **Cloud environments** page in [admin settings](https://claude.ai/admin-settings).
+**What to do:** If your organization has the unified HIPAA configuration applied, skip these steps and follow [Network access with that configuration](cloud-environments.md#network-access-with-the-unified-hipaa-configuration). These steps change one of your own environments. An [organization-shared environment](cloud-environments.md#organization-shared-environments) opens read-only in the selector, so ask an Owner to change its network access from the **Cloud environments** page in [admin settings](https://claude.ai/admin-settings).
 
 - Open your environment for editing, either from the [cloud scheduled task’s form](code-claude-com-web-scheduled-tasks.md#environments-and-network-access) or from the [environment selector](cloud-environments.md#configure-your-environment) where you start cloud sessions.
 - In the **Edit cloud environment** dialog, select **Limited** under **Network access**, then add the blocked domain to **Allowed domains**. Enter one domain per line. Check **Allow package managers** to allow the [default allowlist](cloud-environments.md#default-allowed-domains) alongside your own domains. Select **Full** instead if you want unrestricted access.
@@ -3436,7 +3437,7 @@ Your organization’s `allow_remote_sessions` policy is off, so [cloud sessions]
 Cloud sessions are disabled by your organization's policy. Contact your organization admin to enable them.
 ```
 
-The message appears when you [create a cloud session from the terminal](claude-code-on-the-web.md#from-terminal-to-cloud) and when you submit a command that needs cloud sessions, such as `/teleport`, `/remote-env`, or `/web-setup`. Before v2.1.268, submitting one of those commands returned [`Unknown command`](#unknown-command) instead. If the message instead names a credential this session is using and ends with `Cloud sessions use your claude.ai login.`, see [Cloud sessions use your claude.ai login](#cloud-sessions-use-your-claude-ai-login). If Claude Code couldn’t load your organization’s policy at all, you see [a different message](#couldnt-verify-your-organizations-policy-for-cloud-sessions) instead. **What to do:**
+The message appears when you [create a cloud session from the terminal](claude-code-on-the-web.md#from-terminal-to-cloud) and when you submit a command that needs cloud sessions, such as `/teleport`, `/remote-env`, or `/web-setup`. Before v2.1.268, submitting one of those commands returned [`Unknown command`](#unknown-command) instead. If your organization has the [HIPAA configuration](hipaa-setup.md) applied, see [Cloud sessions and Remote Control under the HIPAA configuration](hipaa-setup.md#cloud-sessions-and-remote-control-under-the-hipaa-configuration). If the message instead names a credential this session is using and ends with `Cloud sessions use your claude.ai login.`, see [Cloud sessions use your claude.ai login](#cloud-sessions-use-your-claude-ai-login). If Claude Code couldn’t load your organization’s policy at all, you see [a different message](#couldnt-verify-your-organizations-policy-for-cloud-sessions) instead. **What to do:**
 
 - Keep working in a local session
 

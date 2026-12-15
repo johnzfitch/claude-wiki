@@ -2,8 +2,8 @@
 title: "Model configuration - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/model-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:10Z"
-last_modified: "Thu, 10 Dec 2026 05:23:25 GMT"
+fetched_at: "2026-12-15T06:24:29Z"
+last_modified: "Tue, 15 Dec 2026 00:59:49 GMT"
 tags: ["claude-code"]
 ---
 
@@ -284,7 +284,12 @@ Every surface enforces the allowlist it receives. Which delivery mechanism reach
 
 #### [](#when-the-allowlist-limits-cowork)When the allowlist limits Cowork
 
-On Team plans, claude.ai applies a non-empty `availableModels` list from your [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) to Cowork. On an Enterprise plan, you can’t use the list to limit members’ Cowork sessions or their conversations in the [new unified Claude experience](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md). claude.ai stopped applying it to them on November 30, 2026. Claude Code outside Cowork still follows the list. To keep a model out of Cowork and those conversations on an Enterprise plan, disable it in [**Organization settings \> Models**](https://claude.ai/admin-settings/models), which sets [organization model restrictions](#organization-model-restrictions). The Models page has no switch for Haiku models or for a model that isn’t generally available. You can’t disable a model there for one product alone, so members lose it in Claude Code and chat as well as Cowork. On a Team plan, members meet the list in Cowork’s picker and in sessions that run remotely:
+On Team plans, claude.ai applies a non-empty `availableModels` list from your [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) to Cowork. On an Enterprise plan, you can’t use the list to limit members’ Cowork sessions or their conversations in the [new unified Claude experience](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md). claude.ai stopped applying it to them on November 30, 2026. Claude Code outside Cowork still follows the list. To keep a model out of Cowork and those conversations on an Enterprise plan, disable it in [**Organization settings \> Models**](https://claude.ai/admin-settings/models), which sets [organization model restrictions](#organization-model-restrictions). If you turn on **Auto model for unified Chat and Cowork** there, members who get it can still use disabled [models it covers](https://support.claude.com/en/articles/18415222) in Cowork and unified conversations. The Models page has these limits:
+
+- It has no switch for Haiku models or for a model that isn’t generally available.
+- You can’t disable a model there for one product alone.
+
+On a Team plan, members meet the `availableModels` list in Cowork’s picker and in sessions that run remotely:
 
 - **Model picker**: Cowork’s picker normally hides or greys out the models outside the list, wherever the session runs
 - **Remote Cowork sessions**: the server also checks the model a user picks, and rejects one outside the list
@@ -369,12 +374,12 @@ If none of those is permitted, a session starting on the Default option [refuses
 
 Organization admins on Claude Enterprise plans restrict which models members can run by disabling individual models in the claude.ai admin console. This restriction is delivered with the account’s entitlements when Claude Code authenticates, separate from any `availableModels` list in settings, and the server enforces the same restriction independently when a session is created. Requires Claude Code v2.1.187 or later. The restriction applies when a member signs in or uses their own API key. Organization-scoped credentials, such as organization service keys, are not tied to a user, so the restriction does not apply to them. The Claude Console has no model restriction control. Organizations without a Claude Enterprise plan, including those whose members authenticate through the Anthropic API, restrict models with [`availableModels`](#restrict-model-selection) in [managed settings](../13-Enterprise-Admin/managed-settings.md) instead, adding [`enforceAvailableModels`](#enforce-the-allowlist-for-the-default-model) to cover the Default option. [Surface coverage](#surface-coverage) says how each surface receives and enforces these settings. A restricted model is hidden from the `/model` picker. Selecting it by name with `--model`, the `ANTHROPIC_MODEL` environment variable, or the `model` setting shows the notice `Model "<name>" is restricted by your organization's settings. Using <model> instead.` and the session starts on an allowed model. Typing `/model <name>` for a restricted model is rejected with `Model '<name>' is restricted by your organization's settings. Run /model to choose a different model.` and the session keeps its current model. A [model family alias](#restrict-model-selection) such as `opus` resolves to its usual model when the organization permits it. When the organization restricts that model, Claude Code substitutes the newest version of the family that the organization permits, with the same substitution notice. `/model <alias>` is rejected only when every version of its family is restricted; an alias set with `--model`, `ANTHROPIC_MODEL`, or the `model` setting is still replaced at startup in that case. Before v2.1.205, a family alias was substituted or rejected based on its newest released version alone, even when an older version was allowed. Restrictions apply org-wide or per role:
 
-- Disabling a model at the organization level removes it for every member.
+- Disabling a model at the organization level removes it for every member, except in Cowork and unified conversations where the [Auto model setting](#when-the-allowlist-limits-cowork) covers it.
 - Role-level access grants different models to different custom roles, and a member who holds several roles can use any model that one of their roles grants.
 - Haiku models are always available and can’t be disabled, so every member keeps at least one usable model.
 - An access change takes effect on new requests within about a minute; the `/model` picker reflects it the next time a session starts.
 
-Both restrictions apply together: a model is selectable only when it is permitted by `availableModels` and not restricted by the organization. Organization restrictions reach sessions on the Anthropic API and [LLM gateway](../13-Enterprise-Admin/llm-gateway.md) deployments only; with a [gateway credential](../13-Enterprise-Admin/llm-gateway.md#subscriptions-and-gateways) or on any other provider, use `availableModels` instead.
+Both restrictions apply together: a model is selectable only when it is permitted by `availableModels` and not restricted by the organization. Organization restrictions reach sessions on the Anthropic API and [LLM gateway](../13-Enterprise-Admin/llm-gateway.md) deployments only. With a [gateway credential](../13-Enterprise-Admin/llm-gateway.md#subscriptions-and-gateways), with [company sign-in](../13-Enterprise-Admin/llm-gateway-rollout.md#set-up-sign-in-with-company-accounts), or on any other provider, use `availableModels` instead.
 
 ## [](#organization-default-model)Organization default model
 

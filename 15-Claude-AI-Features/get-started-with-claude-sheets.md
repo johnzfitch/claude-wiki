@@ -2,11 +2,13 @@
 title: "Get started with Claude Sheets | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:31:47Z"
+fetched_at: "2026-12-15T06:25:28Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with Claude Sheets
+
+Updated today
 
 
 Claude Sheets is a spreadsheet built into Claude. Ask for a tracker, budget, or model, and Claude builds a working sheet that you, your team, and Claude can edit together. This guide covers creating a sheet, working in it with Claude, importing and exporting data, and sharing it.
@@ -41,7 +43,7 @@ Ask Claude for a sheet in any chat. For example:
 
 ### From the Artifacts tab
 
-1.  Go to the **Artifacts** tab. If you have the new look, open "Library" and click "New" instead.
+1.  Go to the **Artifacts** tab. If you see your library instead, open it and select "Artifacts" if you see tabs. If there are no templates on the page, click "New" in the top right.
 
 2.  Select the “Sheets” tile.
 
@@ -129,7 +131,7 @@ Pasting from Excel or Google Sheets is also available. To download a sheet, expo
 
 ## Share a sheet
 
-Sheets start private to you. To share one, open it and click "Share." People you share it with who have “Can edit” access can work on it alongside you and Claude. People from outside your organization can’t add comments. With “Anyone with the link,” the sheet opens only for people signed in to Claude, who can only view it. Learn more about **[sharing artifacts](share-artifacts-claude-help-center.md)**.
+Sheets start private to you. To share one, open it and click "Share." People you share it with who have “Can edit” access can work on it alongside you and Claude. People from outside your organization can’t add comments. With “Anyone with the link,” the sheet opens only for people signed in to Claude, who can only view it. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
 ## Usage
 

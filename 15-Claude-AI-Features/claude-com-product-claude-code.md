@@ -447,7 +447,7 @@ Quick access from browser, mobile app, or Claude on desktop. Great for parallel 
 
   Fergal Reid, VP of AI
 
-  [Read story](../18-Industry-UseCases/intercom.md)
+  [Read story](../18-Industry-UseCases/customers-intercom.md)
 
 - 
 

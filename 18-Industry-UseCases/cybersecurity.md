@@ -2,7 +2,7 @@
 title: "Claude for Cybersecurity | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/cybersecurity"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:33:06Z"
+fetched_at: "2026-12-15T06:26:19Z"
 tags: ["case-studies", "security"]
 ---
 

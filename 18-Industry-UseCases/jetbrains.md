@@ -2,7 +2,7 @@
 title: "JetBrains Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/jetbrains"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:31:55Z"
+fetched_at: "2026-12-15T06:26:11Z"
 tags: ["agents", "api", "bedrock", "case-studies"]
 ---
 
@@ -115,6 +115,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### How Doppel is building phishing defenses that repair themselves with Claude
+
+
 ### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
 
 
@@ -122,6 +125,3 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### Re-engineering how a global enterprise builds itself
-
-
-### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks

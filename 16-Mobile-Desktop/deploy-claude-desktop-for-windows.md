@@ -2,7 +2,7 @@
 title: "Deploy Claude Desktop for Windows | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12622703-deploy-claude-desktop-for-windows"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-14T06:31:17Z"
+fetched_at: "2026-12-15T06:25:00Z"
 tags: ["desktop"]
 ---
 
@@ -113,7 +113,7 @@ To resolve it:
 
 2.  Run the current installer elevated.
 
-3.  If the install fails again with the same error, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)** and include the `ClaudeSetup.log` file from the user’s Temp folder. IT needs to recover the device in system context, and Support will provide the steps.
+3.  If the install fails again with the same error, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md)** and include the `ClaudeSetup.log` file from the user’s Temp folder. IT needs to recover the device in system context, and Support will provide the steps.
 
 ### Cowork reports missing HCS services or virtualization errors
 

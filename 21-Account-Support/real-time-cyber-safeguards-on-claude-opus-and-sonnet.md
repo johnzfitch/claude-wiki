@@ -2,7 +2,7 @@
 title: "Cyber Verification Program | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet"
 category: "21-Account-Support"
-fetched_at: "2026-12-14T06:31:39Z"
+fetched_at: "2026-12-15T06:25:14Z"
 tags: ["account"]
 ---
 
@@ -129,7 +129,7 @@ If you're applying for Specialized Access, ensure your organization can attest i
 
 ### External use: what to prepare
 
-Each service or product you offer needs its own approval. You can apply in the **[Verification Portal](https://portal.anthropic.com/programs)** once your organization is approved for a CVP tier. Services and products approved under the Anthropic Cyber Defender Partner Addendum must meet the **[Anthropic Cyber Defender Program Requirements](https://support.claude.com/en/articles/18991323)**.
+Each service or product you offer needs its own approval. You can apply in the **[Verification Portal](https://portal.anthropic.com/programs)** once your organization is approved for a CVP tier. Services and products approved under the Anthropic Cyber Defender Partner Addendum must meet the **[Anthropic Cyber Defender Program Requirements](../15-Claude-AI-Features/anthropic-cyber-defender-program-requirements-claude-help-center.md)**.
 
 [TABLE]
 
@@ -213,7 +213,7 @@ Then, follow these steps with your cloud provider account:
 
 You must be an Owner or Primary Owner of a Claude account or an Admin of a Claude Console account that’s approved for CVP. Then you can:
 
-1.  Review the **[Anthropic Cyber Defender Program Requirements](https://support.claude.com/en/articles/18991323)** that apply to your offering and access tier.
+1.  Review the **[Anthropic Cyber Defender Program Requirements](../15-Claude-AI-Features/anthropic-cyber-defender-program-requirements-claude-help-center.md)** that apply to your offering and access tier.
 
 2.  Open Cyber Productization in the Verification Portal.
 

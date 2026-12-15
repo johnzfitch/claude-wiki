@@ -2,7 +2,7 @@
 title: "Recursive Self-Improvement and the Pace of AI Progress \\ Anthropic"
 source_url: "https://www.anthropic.com/research/working-papers/2026-04"
 category: "19-Reference"
-fetched_at: "2026-12-11T06:24:49Z"
+fetched_at: "2026-12-15T06:25:55Z"
 tags: ["news-research"]
 ---
 
@@ -52,6 +52,6 @@ Copy
 
 ## Acknowledgements
 
-We are grateful to Joel Becker, Brian Calvert, Francesco Mosconi, Jun Shern Chan, and the economics team at Anthropic for helpful discussions and comments. We used Claude extensively as a research and writing assistant. The views expressed in this paper are those of the authors and do not necessarily represent the views of Anthropic or The Anthropic Institute. Any remaining errors are ours.
+We are grateful to Joel Becker, Brian Calvert, Francesco Mosconi, Jun Shern Chan, and the economics team at Anthropic for helpful discussions and comments. We used Claude extensively as a research and writing assistant. Any remaining errors are ours.
 
 The views expressed in this paper are those of the authors and do not necessarily represent the views of Anthropic or The Anthropic Institute.

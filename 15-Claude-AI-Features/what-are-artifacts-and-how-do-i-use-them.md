@@ -2,11 +2,13 @@
 title: "What are artifacts and how do I use them? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:32:29Z"
+fetched_at: "2026-12-15T06:25:33Z"
 tags: ["claude-ai", "claude-code"]
 ---
 
 # What are artifacts and how do I use them?
+
+Updated today
 
 
 An **[artifact](https://claude.com/features/artifacts)** is anything Claude makes for you that you'd put in front of someone: a design, a deck, a document, a dashboard, or a small interactive tool. It opens beside your conversation, and you can edit it, come back to it, and share it with others. Ask for one in any conversation with Claude, including in Claude Code, or start from a template in the “Artifacts” tab.
@@ -45,11 +47,11 @@ Claude can make an artifact out of almost anything, including documents, code sn
 
 - **Claude Code:** Publish session output as an artifact, or make designs and docs. See **[Artifacts in Claude Code](what-are-artifacts-and-how-do-i-use-them.md#h_dca5623bec)** below.
 
-- **Claude for iOS and Claude for Android:** Ask for a design, deck, or doc in any chat, view the result in the **Artifacts** tab, and edit the artifact. To change sharing settings, use Claude on the web or Claude Desktop.
+- **Claude for iOS and Claude for Android:** Ask for a design, deck, or doc in any chat, view the result in the **Artifacts** tab, and edit the artifact. To change sharing settings, use Claude on the web or Claude Desktop. On Pro, Max, and Ultra plans, you can also ask for a home screen widget (beta). Learn more about making widgets on **[iPhone and iPad](https://support.claude.com/en/articles/18999074)** or **[Android](https://support.claude.com/en/articles/18999073)**.
 
 ## Start from a template
 
-Templates are starting points for work you'll share with others. Ask for one in any chat, select "Output" in the message box and choose a template, or pick one in the **Artifacts** tab. If you have the new look, click the arrow next to **New chat** (or “Create,” if you see it), or click "New" in Library. Learn more about the **[new look in Claude](get-started-with-the-new-look-in-claude.md).**
+Templates are starting points for work you'll share with others. Ask for one in any chat, select "Output" in the message box and choose a template, or pick one in the **Artifacts** tab. If you see your library instead, open it and pick one there, or click "New" in the top right of the page. If you have the new look, you can also click "Create" under **New chat**. Learn more about the **[new look in Claude](get-started-with-the-new-look-in-claude.md).**
 
 - **Docs:** Living documents you write with Claude and your team in real time. Learn more in **[Get started with Claude Docs](get-started-with-claude-docs-claude-help-center.md)**.
 
@@ -61,7 +63,7 @@ Templates are starting points for work you'll share with others. Ask for one in 
 
 - **Sheets (beta):** Spreadsheets Claude builds with you, with formulas across tabs, that you and Claude edit in the same cells. Learn more in **[Get started with Claude Sheets](https://support.claude.com/en/articles/18324300)**.
 
-- **Whiteboards (beta):** A shared board for thinking through ideas with Claude and your team. Learn more in **[Get started with Claude Whiteboards](https://support.claude.com/en/articles/18324319)**.
+- **Whiteboards (beta):** A shared board for thinking through ideas with Claude and your team. Learn more in **[Get started with Claude Whiteboards](get-started-with-claude-whiteboards-claude-help-center.md)**.
 
 - **Motion (beta):** Animated explainers, charts, and walkthroughs built from your content. Ask Claude to change any detail, like a word, a number, or the timing, and the rest stays as it was. Export the result as an MP4 video. Available on Team and Enterprise plans. Learn more in **Get started with Claude Motion**.
 
@@ -71,7 +73,7 @@ Designs and decks can use a design system, so new work picks up your colors, fon
 
 ## Find your artifacts
 
-Everything you make is saved to Artifacts (**[claude.ai/artifacts](https://claude.ai/artifacts)**), so you can find it again from any conversation. From there you can view all your artifacts in one place, start a new one from a template, and organize what you've made.
+Everything you make is saved to Artifacts (**[claude.ai/artifacts](https://claude.ai/artifacts)**), so you can find it again from any conversation. On Free, Pro, Max, and Ultra plans on the web and Claude Desktop, this page is called "Your library." If it has tabs, select "Artifacts." From there you can view all your artifacts in one place, start a new one from a template, and organize what you've made.
 
 On Pro, Max, and Ultra plans, this includes interactive animations (beta) that Claude shows in your chats. Learn more about **[interactive animations](use-interactive-animations-in-chat-claude-help-center.md)**.
 
@@ -245,7 +247,7 @@ Some artifacts ask you for permission the first time they want to use Claude. On
 
 ## Connect your apps to an artifact
 
-Available on Pro, Max, Ultra, Team, and Enterprise plans, on Claude on web and desktop.
+Available on Pro, Max, Ultra, Team, and Enterprise plans, on Claude on web and desktop. Home screen widgets (beta) can also use connected apps, in Claude for iOS and Claude for Android.
 
 Artifacts can connect to the apps you've connected to Claude, so they can read from and write to tools like Asana, Google Calendar, and Slack. They can also connect to any **[custom connectors](../14-Connectors/get-started-with-custom-connectors-using-remote-mcp-claude-help-center.md)** you've set up.
 
@@ -257,7 +259,7 @@ The first time an artifact needs a connected app, Claude shows which apps and to
 
 ## Store data in an artifact
 
-Available on Pro, Max, Ultra, Team, and Enterprise plans, on Claude on the web and Claude Desktop.
+Available on Pro, Max, Ultra, Team, and Enterprise plans, on Claude on the web and Claude Desktop. Home screen widgets (beta) save what you enter on your phone or tablet instead, and can send it to Claude, a connected app, or a site you allowed.
 
 Artifacts can store data between sessions, so you can build things like journals, trackers, and collaborative tools. Storage is either personal or shared:
 
@@ -299,4 +301,4 @@ Artifacts made in Claude Cowork before August 19, 2026 are live artifacts. They 
 
 ## Share an artifact
 
-Artifacts start private to you. Learn more about **[sharing artifacts](share-artifacts-claude-help-center.md)**, including who can open them and what they see.
+Artifacts start private to you. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**, including who can open them and what they see.

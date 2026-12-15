@@ -2,13 +2,13 @@
 title: "How Claude suggests connected apps | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14730684-how-claude-suggests-connected-apps"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:31:40Z"
+fetched_at: "2026-12-15T06:25:14Z"
 tags: ["claude-ai"]
 ---
 
 # How Claude suggests connected apps
 
-April 23, 2026
+Updated today
 
 
 When you connect an app like Spotify or Instacart to Claude, you don’t have to ask for it by name every time. Claude can bring up a connected app on its own when it fits what you’re doing. This article covers when that happens, how Claude picks between apps, and how you stay in control.
@@ -49,6 +49,6 @@ You control which of your connected apps Claude can bring into a conversation.
 
 **Disable an app for one conversation**: Click the “+” in the lower left of the chat, hover over Connectors, and toggle the app off. Claude won’t use it for that conversation.
 
-**Disconnect an app entirely**: Go to **[Customize \> Connectors](https://claude.ai/customize/connectors)**, find the app, and disconnect it. Claude stops accessing it immediately.
+**Disconnect an app entirely**: Go to **[your connectors](https://claude.ai/customize/connectors/yours)**, find the app, and disconnect it. Claude stops accessing it immediately.
 
 For more on managing connected apps, see **[Use connectors to extend Claude’s capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)**.

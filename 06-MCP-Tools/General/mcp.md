@@ -2,8 +2,8 @@
 title: "Connect Claude Code to tools via MCP - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/mcp"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-12-12T06:21:14Z"
-last_modified: "Sat, 12 Dec 2026 04:36:36 GMT"
+fetched_at: "2026-12-15T06:24:39Z"
+last_modified: "Tue, 15 Dec 2026 01:00:02 GMT"
 tags: ["claude-code", "desktop", "mcp", "prompting", "search", "skills"]
 ---
 
@@ -124,6 +124,7 @@ Back to top
   - [Where MCP skills are supported](#where-mcp-skills-are-supported)
   - [MCP skill limitations](#limitations-of-mcp-skills)
   - [Turn on MCP skills for organizations](#turn-on-skills-for-an-organization)
+  - [Turn on MCP skills on cloud providers](#mcp-skills-on-cloud-providers)
   - [Restrict MCP skills for organizations](#restrict-mcp-skills-for-organizations)
   - [Choose between plugin skills and MCP skills](#choose-between-plugin-skills-and-mcp-skills)
   - [Troubleshoot MCP skills](#troubleshoot-mcp-skills)
@@ -1860,7 +1861,7 @@ Connector and plugin servers add a prefix, such as `claude_ai_Docs:pdf` for a co
 
 ### [](#approvals-for-mcp-skills)Approvals for MCP skills
 
-When Claude loads an MCP skill in [auto mode](../../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), the default, you don’t see a prompt. The classifier decides whether the skill loads, without reading it. In Manual or `acceptEdits` mode, you see a prompt. Select **Allow this version** to skip the prompt and the classifier until the server changes the skill’s files. To remove that approval in the terminal, delete its rule in `/permissions`. With an [ask rule](#block-a-servers-skills-or-ask-first) or a connector set to [**Restrict to Always ask**](#restrict-mcp-skills-for-organizations), Claude needs your approval each time, including in auto and `bypassPermissions` modes. In plan mode, you see the prompt even for a version you allowed, unless your terminal session has [bypass available](../../02-Claude-Code-CLI/permission-modes.md#skip-all-checks-with-bypasspermissions-mode). Typing a skill’s command at the prompt doesn’t need approval. For Remote Control, see [Where MCP skills are supported](#where-mcp-skills-are-supported).
+When Claude tries to load an MCP skill in [auto mode](../../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), the classifier replaces [most prompts](../../02-Claude-Code-CLI/permission-modes.md#when-auto-mode-falls-back) and decides without reading the skill. In Manual or `acceptEdits` mode, you see a prompt. In the terminal, select **Allow this version**, if shown, to skip the prompt and the classifier until the skill’s files change. To remove the approval, delete its rule in `/permissions`. With an [ask rule](#block-a-servers-skills-or-ask-first) or the [**Restrict to Always ask**](#restrict-mcp-skills-for-organizations) option, Claude needs your approval each time it loads a skill, including in auto, plan, and `bypassPermissions` modes. In plan mode without either, you see the prompt for allowed versions too, but the skill can load without a prompt in terminal sessions with [bypass available](../../02-Claude-Code-CLI/permission-modes.md#skip-all-checks-with-bypasspermissions-mode). Typing a skill’s command at the prompt doesn’t need approval. For Remote Control, see [supported setups](#where-mcp-skills-are-supported).
 
 #### [](#block-a-servers-skills-or-ask-first)Set rules for a server’s skills
 
@@ -1889,16 +1890,16 @@ Skills can direct Claude to run code. Servers can change skills at any time. Add
 
 ### [](#requirements-for-skills-from-mcp-servers)MCP skill availability
 
-When you sign in with `/login` on a Pro, Max, or Ultra plan, MCP skills are on. With `/login` on a Team or Enterprise plan, they’re off until your organization [turns them on](#turn-on-skills-for-an-organization). With an API key or a Console login, MCP skills are on. They’re also on with a [long-lived token](../../02-Claude-Code-CLI/authentication.md#generate-a-long-lived-token) from a Pro, Max, Ultra, Team, or Enterprise plan. For these sign-ins, claude.ai connectors don’t load, so you can use skills only from other MCP servers.
+When you sign in with `/login` on a Pro, Max, or Ultra plan, MCP skills are on. With `/login` on a Team or Enterprise plan, they’re off until your organization [turns them on](#turn-on-skills-for-an-organization). On a cloud provider such as Amazon Bedrock, MCP skills are off until your administrator [turns them on](#mcp-skills-on-cloud-providers). With an API key or a Console login, MCP skills are on. They’re also on with a [long-lived token](../../02-Claude-Code-CLI/authentication.md#generate-a-long-lived-token) from a Pro, Max, Ultra, Team, or Enterprise plan. For these sign-ins, claude.ai connectors don’t load, so you can use skills only from other MCP servers.
 
 #### [](#where-mcp-skills-are-supported)Where MCP skills are supported
 
-You can use MCP skills in the VS Code extension, in local sessions you start in the Desktop app, and in a terminal, including in JetBrains IDEs. You also need a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later, and a direct connection to Anthropic with [feature flag fetching](../../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching) on. If your setup matches one of these, MCP skills aren’t supported:
+You can use MCP skills in the VS Code extension, in local sessions you start in the Desktop app, and in a terminal, including in JetBrains IDEs. You also need a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later. Unless you use a [cloud provider](#mcp-skills-on-cloud-providers), you need a direct connection to Anthropic with [feature flag fetching](../../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching) on. If your setup matches one of these, MCP skills aren’t supported:
 
 - **Sessions**: cloud sessions, `claude -p`, `claude remote-control` server mode, [GitHub Actions](../../02-Claude-Code-CLI/github-actions.md), and the Agent SDK
 - **Servers in the Desktop app**: connectors, Desktop extensions, and servers from [`claude_desktop_config.json`](../../16-Mobile-Desktop/desktop.md#mcp-servers-from-the-claude-desktop-chat-app)
-- **Connections**: cloud providers, a custom `ANTHROPIC_BASE_URL`, `apiKeyHelper`, and `ANTHROPIC_AUTH_TOKEN`
-- **Compliance settings**: organizations with a setting such as [HIPAA](../../02-Claude-Code-CLI/hipaa-setup.md) or [zero data retention](../../02-Claude-Code-CLI/zero-data-retention.md). For connectors, this includes [customer-managed encryption keys](../../04-API-Reference/Other/manage-claude-cmek.md).
+- **Connections**: a custom `ANTHROPIC_BASE_URL`, `apiKeyHelper`, and `ANTHROPIC_AUTH_TOKEN`. On a cloud provider, see the [endpoint requirement](#mcp-skills-on-cloud-providers) instead.
+- **Compliance settings**: organizations with a setting such as [HIPAA](../../02-Claude-Code-CLI/hipaa-setup.md) or [zero data retention](../../02-Claude-Code-CLI/zero-data-retention.md). For connectors, this includes [customer-managed encryption keys](../../04-API-Reference/Other/manage-claude-cmek.md). On a cloud provider, [your administrator decides](#mcp-skills-on-cloud-providers) instead.
 
 With an API key, a Console login, or a long-lived token, MCP skills are also off if your organization uses customer-managed encryption keys or has product feedback turned off. To use an MCP skill from your phone or browser, connect to an interactive terminal session over [Remote Control](../../02-Claude-Code-CLI/remote-control.md), then ask Claude to use the skill. In Claude Code v2.1.332 or later, you can also send the skill’s command. A command you send needs the same [approval](#approvals-for-mcp-skills) as a skill Claude loads.
 
@@ -1907,7 +1908,7 @@ With an API key, a Console login, or a long-lived token, MCP skills are also off
 Each server shows up to 100 skills. [Scanned skills](#safety-of-mcp-skills) have limits:
 
 - **Size**: 100 KB per text file, 400 KB per skill
-- **Unscanned files**: PNG, JPEG, GIF, BMP, ICO, SVG, PDF, WOFF, WOFF2, TTF, EOT, MP3, MP4, WAV, AVI, MOV, and dependency lock files aren’t scanned or counted
+- **Files the scan and these size limits skip**: PNG, JPEG, GIF, BMP, ICO, SVG, PDF, WOFF, WOFF2, TTF, EOT, MP3, MP4, WAV, AVI, MOV, and common dependency lock files
 - **Unsupported files**: skills with an archive, another binary file such as WebP or OTF, or text in folders such as `dist/` don’t load
 
 ### [](#turn-on-skills-for-an-organization)Turn on MCP skills for organizations
@@ -1919,6 +1920,14 @@ To turn on MCP skills for Team or Enterprise members who sign in with `/login`:
 
 Turn skills on only if you trust your members’ servers: skill instructions or code can make Claude take unintended actions, including through [prompt injection](../../13-Enterprise-Admin/security.md#protect-against-prompt-injection).
 
+#### [](#mcp-skills-on-cloud-providers)Turn on MCP skills on cloud providers
+
+To turn on MCP skills on a cloud provider, set [`disableDirectMcpSkills`](../../02-Claude-Code-CLI/settings-reference.md#disabledirectmcpskills) to `false` in [managed settings](../../13-Enterprise-Admin/managed-settings.md), in the highest-ranked [admin source](../../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) that [reaches cloud provider sessions](../../13-Enterprise-Admin/server-managed-settings.md#platform-availability). If that source already sets `disableDirectMcpSkills` to `false` for Team or Enterprise members, MCP skills turn on for cloud provider sessions too. These cloud providers support MCP skills: Amazon Bedrock, Claude Platform on AWS, Google Cloud’s Agent Platform, Claude Models on Google Cloud (Anthropic managed), and Microsoft Foundry. Your developers need Claude Code v2.1.347 or later and a [supported model and session type](#where-mcp-skills-are-supported). Before you set `disableDirectMcpSkills` to `false`, check your MCP servers, endpoints, and compliance requirements:
+
+- **MCP servers**: turn skills on only if you trust the servers that your developers add. Anthropic [doesn’t scan these skills](#safety-of-mcp-skills).
+- **Endpoints**: connect Claude Code to your cloud provider’s endpoint. MCP skills stay off when Claude Code connects through a [Claude apps gateway](../../13-Enterprise-Admin/claude-apps-gateway.md), or when `ANTHROPIC_BEDROCK_BASE_URL` or a similar variable points at a proxy or [LLM gateway](../../13-Enterprise-Admin/llm-gateway.md).
+- **Compliance**: decide whether your HIPAA or zero data retention requirements allow MCP skills. On a cloud provider, Claude Code doesn’t check the compliance settings of your Anthropic organization.
+
 #### [](#restrict-mcp-skills-for-organizations)Restrict MCP skills for organizations
 
 To restrict one connector’s skills, open the connector in [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors) and change **Default restriction for unconfigured tools**:
@@ -1926,7 +1935,7 @@ To restrict one connector’s skills, open the connector in [**Organization sett
 - **Restrict to Always ask**: Claude needs approval each time it loads a skill
 - **Restrict to Blocked**: no skill loads, including typed commands
 
-Either way, you also restrict the connector’s tools that have no restriction of their own. [Per-tool controls](#organization-controls-on-connector-tools) don’t apply to skills. On devices you manage, people can also sign in with a personal plan, an API key, or a long-lived token, where your organization’s defaults don’t apply. To turn skills off on those devices, set these keys to `true` in a [managed settings file or MDM policy](../../13-Enterprise-Admin/server-managed-settings.md#platform-availability):
+Either way, you also restrict the connector’s unconfigured tools. [Per-tool controls](#organization-controls-on-connector-tools) don’t apply to skills. On devices you manage, people can also sign in with a personal plan, an API key, or a long-lived token, where your organization’s defaults don’t apply. To turn skills off on those devices, set these keys to `true` in a [managed settings file or MDM policy](../../13-Enterprise-Admin/server-managed-settings.md#platform-availability):
 
 - **`disableDirectMcpSkills`**: turns off skills from servers other than connectors
 - **[`disableClaudeAiConnectors`](#disable-claude-ai-connectors)**: turns off the connectors Claude Code fetches, including their skills and tools
@@ -1952,7 +1961,7 @@ If skills from MCP servers are missing, check the [supported setups](#requiremen
 | `Claude Code could not read whether your organization limits this connector` in a prompt | Restart Claude Code |
 | `scan of this skill has no result yet` | Retry in a minute, then tell the server’s owner. Some [unsupported files](#limitations-of-mcp-skills) get no result. |
 | `scan cannot take it` or `scan stopped this version` | Tell the server’s owner |
-| A connector shows tools but no skills | Ask its provider whether it serves skills to Claude Code. During the beta, Anthropic keeps skills off for some connectors, and no setting changes that. |
+| A connector or server shows tools but no skills | Ask its provider whether it serves skills to Claude Code. During the beta, Anthropic keeps skills off for some connectors. |
 | No **Protocol** row on a connected server’s `/mcp` page | Confirm the server supports [MCP revision](#mcp-client-runtimes) 2026-07-28 or later, over HTTP or stdio. If a stdio server takes over 3 seconds to start, change its command from `npx` to the installed program, then select **Reconnect**. |
 | On v2.1.331, a **Protocol** row but no **View skills** option on a connected server’s `/mcp` page | Update to Claude Code v2.1.332 or later. Some servers don’t list skills to earlier versions. |
 

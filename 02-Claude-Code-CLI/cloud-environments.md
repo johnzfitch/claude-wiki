@@ -2,8 +2,8 @@
 title: "Configure cloud environments - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/cloud-environments"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:20:27Z"
-last_modified: "Sat, 12 Dec 2026 04:36:14 GMT"
+fetched_at: "2026-12-15T06:24:19Z"
+last_modified: "Tue, 15 Dec 2026 01:00:03 GMT"
 tags: ["claude-code"]
 ---
 
@@ -29,6 +29,10 @@ Back to top
 - [Network access](#network-access)
   - [Access levels](#access-levels)
   - [Allow specific domains](#allow-specific-domains)
+  - [Network access with the unified HIPAA configuration](#network-access-with-the-unified-hipaa-configuration)
+  - [Allow a domain for personal environments](#allow-a-domain-for-personal-environments)
+  - [Allow a domain in a shared environment](#allow-a-domain-in-a-shared-environment)
+  - [Fix blocked Claude API calls](#call-the-claude-api)
   - [GitHub proxy](#github-proxy)
   - [Security proxy](#security-proxy)
 - [What’s available in cloud sessions](#what%E2%80%99s-available-in-cloud-sessions)
@@ -187,14 +191,14 @@ If you have the [Admin or User role](#requirements) on a Team or Enterprise plan
 
 #### [](#which-requests-get-the-credential)Which requests get the secret
 
-The agent proxy attaches a secret to a request when the request’s host matches one you listed on that secret. Sessions can reach those hosts even when the environment’s [network access level](#access-levels) wouldn’t otherwise allow them, except the [hosts that don’t get the secret](#requests-that-never-get-the-credential). The secret applies to the environment’s sessions, whoever started them.
+The agent proxy attaches a secret to a request when the request’s host matches one you listed on that secret. Sessions can reach those hosts even when the environment’s [network access level](#access-levels) wouldn’t otherwise allow them, except the [hosts that don’t get the secret](#requests-that-never-get-the-credential). The secret applies to the environment’s sessions, whoever started them. With the [unified HIPAA configuration](#network-access-with-the-unified-hipaa-configuration) applied, an Owner has to allow the host first.
 
 #### [](#requests-that-never-get-the-credential)Requests that never get the secret
 
 The agent proxy never attaches a secret you add to these requests:
 
 - **GitHub**: the [GitHub proxy](#github-proxy) authenticates requests to GitHub instead, so you don’t need a network secret for it
-- **The Anthropic API and public package registries**: `api.anthropic.com`, `registry.npmjs.org`, `jsr.io`, `npm.jsr.io`, `pypi.org`, `files.pythonhosted.org`, `index.crates.io`, and `proxy.golang.org`
+- **The Anthropic API and public package registries**: `api.anthropic.com`, `registry.npmjs.org`, `jsr.io`, `npm.jsr.io`, `pypi.org`, `files.pythonhosted.org`, `index.crates.io`, and `proxy.golang.org`. If your program calls the Claude API with a Console API key, see [Fix blocked Claude API calls](#call-the-claude-api)
 - **Setup script requests**: Claude Code connects to the agent proxy when it launches, after the [setup script](#setup-scripts) has run
 - **Claude Code’s telemetry export**: Claude Code sends its [telemetry export](../13-Enterprise-Admin/monitoring-usage.md#telemetry-from-cloud-sessions-and-claude-tag) itself rather than through a command it runs, and that request doesn’t go through the agent proxy
 
@@ -258,7 +262,7 @@ In [Claude Tag](https://claude.com/docs/claude-tag/overview) channels, Claude wo
 
 ## [](#network-access)Network access
 
-Each environment sets one network access level, which controls the outbound connections its sessions can make. A new environment starts at **Limited** with **Allow package managers** checked, so its sessions reach package registries and other [allowlisted domains](#default-allowed-domains). To change an environment’s network access, [open it for editing](#configure-your-environment) and use the **Network access** selector in the dialog. A [shared environment](#organization-shared-environments) opens read-only there, so an Owner changes its network access from the **Cloud environments** page in [admin settings](https://claude.ai/admin-settings) instead. The control that opens the selector appears on the app surfaces listed under [The Default environment](#the-default-environment) and in the [cloud scheduled task editor](code-claude-com-web-scheduled-tasks.md#environments-and-network-access).
+Each environment sets one network access level, which controls the outbound connections its sessions can make. A new environment starts at **Limited** with **Allow package managers** checked, so its sessions reach package registries and other [allowlisted domains](#default-allowed-domains). If your organization has the unified HIPAA configuration applied, read [Network access with the unified HIPAA configuration](#network-access-with-the-unified-hipaa-configuration) first. To change an environment’s network access, [open it for editing](#configure-your-environment) and use the **Network access** selector in the dialog. A [shared environment](#organization-shared-environments) opens read-only there, so an Owner changes its network access from the **Cloud environments** page in [admin settings](https://claude.ai/admin-settings) instead. The control that opens the selector appears on the app surfaces listed under [The Default environment](#the-default-environment) and in the [cloud scheduled task editor](code-claude-com-web-scheduled-tasks.md#environments-and-network-access).
 
 In your own environments, the MCP connectors you enable work without adding their hosts to the **Allowed domains** field, because connector traffic travels through Anthropic’s servers. Turn off any connector you don’t need to limit which tools Claude can reach.In a [shared environment](#organization-shared-environments) set to **None**, or ever saved at **Limited** with the **Allow package managers** checkbox cleared, sessions can start without the connectors whose hosts aren’t listed. To keep a connector that a member enables on a session or scheduled task, an Owner selects **Limited** and adds its server URL’s host to the **Allowed domains** field. Sessions that start afterward get the connector.
 
@@ -279,7 +283,9 @@ Whichever level you pick, sessions can still reach these, because each one takes
 - GitHub, through its [separate proxy](#github-proxy)
 - [MCP connectors](#network-access) you enable in your own environments, through Anthropic’s servers
 - The hosts you listed on the environment’s [network secrets](#add-network-secrets), except the [hosts that never get the secret](#requests-that-never-get-the-credential)
+  - With the [unified HIPAA configuration](#network-access-with-the-unified-hipaa-configuration) applied, an Owner has to allow the host first
 - The Anthropic API, for Claude Code’s own requests, even at **None**, as noted under [Security and isolation](claude-code-on-the-web.md#security-and-isolation)
+- The Anthropic API, for calls your code makes, except the [blocked calls](#call-the-claude-api)
 
 An environment saved as **Trusted** or **Custom** keeps reaching the same hosts and opens this way:
 
@@ -288,7 +294,7 @@ An environment saved as **Trusted** or **Custom** keeps reaching the same hosts 
 
 ### [](#allow-specific-domains)Allow specific domains
 
-To allow domains that aren’t in the [default allowlist](#default-allowed-domains), select **Limited** in the environment’s **Network access** selector, then list one domain per line in the **Allowed domains** field. A leading `*.` matches every subdomain. This example allows three hosts an internal project might need.
+With the unified HIPAA configuration applied, follow [Network access with the unified HIPAA configuration](#network-access-with-the-unified-hipaa-configuration) instead. To allow domains that aren’t in the [default allowlist](#default-allowed-domains), select **Limited** in the environment’s **Network access** selector, then list one domain per line in the **Allowed domains** field. A leading `*.` matches every subdomain. This example allows three hosts an internal project might need.
 
 ```python
 api.example.com
@@ -301,7 +307,79 @@ While the **Allow package managers** checkbox is checked, sessions in this envir
 - **Sessions in this environment open another organization’s public artifacts**: Claude Code fetches those from the host directly, so add it to this list.
 - **You’re configuring the local CLI or a self-hosted runner**: keep the host in that allowlist. See [network access requirements](../13-Enterprise-Admin/network-config.md#network-access-requirements) and the self-hosted [network requirements](../13-Enterprise-Admin/self-hosted-environments-deploy.md#network-requirements).
 
-Each environment has its own allowed-domains list; there’s no organization-level allowlist that admins can push to every member’s environments. No [server-managed setting](../13-Enterprise-Admin/server-managed-settings.md) adds domains to an environment’s network allowlist either. To give a team one standard list, an Owner can create an [organization-shared environment](#organization-shared-environments) with **Limited** network access and that list. To stop members from using their own lists, an Owner can [turn off personal environments](#turn-off-personal-environments).
+Outside the [unified HIPAA configuration](#network-access-with-the-unified-hipaa-configuration), each environment has its own allowed-domains list, and there’s no organization-level allowlist that admins can push to every member’s environments. No [server-managed setting](../13-Enterprise-Admin/server-managed-settings.md) adds domains to an environment’s network allowlist either. To give a team one standard list, an Owner can create an [organization-shared environment](#organization-shared-environments) with **Limited** network access and that list. To stop members from using their own lists, an Owner can [turn off personal environments](#turn-off-personal-environments).
+
+### [](#network-access-with-the-unified-hipaa-configuration)Network access with the unified HIPAA configuration
+
+If your organization has the [unified HIPAA configuration](hipaa-setup.md#cloud-sessions-and-remote-control-under-the-hipaa-configuration) applied and a cloud session [can’t reach a domain](errors.md#host-not-allowed-in-a-cloud-session), such as a package registry, ask an Owner to allow it. Send the Owner the domain, the environment your sessions run in, and the procedure below that matches it. To check whether the configuration is applied, open the [environment dialog](#configure-your-environment) for **Default** or another personal environment and select **Network access**. It’s applied if the dialog shows “Your organization’s policy sets which domains cloud sessions can reach.”
+
+#### [](#allow-a-domain-for-personal-environments)Allow a domain for personal environments
+
+With the unified HIPAA configuration applied, an Owner does the first two steps and the developer does the third, for sessions in **Default** and in members’ other personal environments:
+
+1
+
+Turn on network egress
+
+Go to [**Organization settings \> Capabilities**](https://claude.ai/admin-settings/capabilities), turn on the **Allow network egress** toggle, and accept the notice if one appears. Code execution in chat and Cowork can also reach the domains you allow under it.Values saved earlier apply again as soon as the toggle is on, so check the rows in the next step right away, and change any values you no longer want.
+
+2
+
+Allow the domains
+
+Set the rows that appear under the **Allow network egress** toggle:
+
+- **Domain allowlist**: select **Package managers only** to allow the npm, Yarn, PyPI, and crates.io registries and a few other hosts, such as Ubuntu’s package archives and `raw.githubusercontent.com`. Sessions don’t get the whole [default allowlist](#default-allowed-domains). Select **None** to allow only the hosts listed under **Additional allowed domains**.
+- **Additional allowed domains**: add each other host by its exact name, such as `registry.example.com`. Cloud sessions skip wildcard entries such as `*.example.com` and internal names such as those that end in `.internal` or `.local`.
+
+While **Domain allowlist** is set to **All domains**, cloud sessions can’t reach any domain you allow here, so select **Package managers only** or **None**. Accept the notice if one appears after a change.
+
+3
+
+Select Limited and start a new session
+
+In your environment’s dialog, select **Limited** in the **Network access** selector, which stays active. Then save and start a new session. **Full** can’t be saved, and an Owner still has to allow the host of a [network secret](#add-network-secrets) before sessions can reach it.
+
+#### [](#allow-a-domain-in-a-shared-environment)Allow a domain in a shared environment
+
+Sessions in a [shared environment](#organization-shared-environments) don’t get the domains allowed for personal environments. To allow a domain for sessions in one shared environment with the unified HIPAA configuration applied, an Owner follows these steps:
+
+1
+
+Select Limited in the shared environment
+
+Go to the **Cloud environments** page in [admin settings](https://claude.ai/admin-settings) and open the environment for editing. Select **Limited** under **Network access**. Leave **Allow network egress** at **Organization settings \> Capabilities** as it is.
+
+2
+
+Allow the domains
+
+Use either or both of the fields that appear under **Limited**:
+
+- **Allow package managers**: check it to allow the npm, Yarn, PyPI, and crates.io registries and a few other hosts, such as Ubuntu’s package archives and `raw.githubusercontent.com`. Sessions don’t get the whole [default allowlist](#default-allowed-domains).
+- **Allowed domains**: add each other host by its exact name.
+
+3
+
+Save the environment
+
+Save the environment and accept the notice if one appears. If everything was already set, save anyway, because sessions get none of its domains until an Owner saves it with the unified HIPAA configuration applied.
+
+After the Owner saves, the developer starts a new session in the shared environment.
+
+### [](#call-the-claude-api)Fix blocked Claude API calls
+
+Starting December 14, 2026, some Claude API calls your code makes with another organization’s credential fail in Anthropic-hosted sessions with **None** or **Limited** [network access](#access-levels). Your Claude Console API keys count as another organization’s, because sessions run in your claude.ai organization. Blocked calls include Messages, Files, and [Managed Agents](../04-API-Reference/Other/managed-agents-overview.md) requests, and [scheduled task triggers](code-claude-com-web-scheduled-tasks.md#trigger-a-scheduled-task). With an API key, most blocked calls return HTTP 403 with this message:
+
+```python
+Access restricted by network policy. Contact IT Administrator.
+```
+
+File uploads and downloads return HTTP 404. Some Managed Agents errors start with `Requests sent from a sandbox with restricted network access` or `The organization that sent this request is not allowed from this sandbox`. To keep using a Console API key, run your program on your machine, in CI, or on your servers. Then remove the key from these places so sessions stop using it:
+
+- The environment’s [variables](#set-environment-variables) and [setup script](#setup-scripts). For a [shared environment](#organization-shared-environments), ask an Owner.
+- The prompts of your [cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md)
+- The `.env` files and repositories that sessions use
 
 ### [](#github-proxy)GitHub proxy
 
@@ -567,7 +645,7 @@ To customize the base image, use a setup script to install what you need on top 
 
 ## [](#default-allowed-domains)Default allowed domains
 
-When **Allow package managers** is checked under **Limited** network access, as it is in a new environment, sessions can reach the following domains. Domains marked with `*` indicate wildcard subdomain matching, so `*.gcr.io` allows any subdomain of `gcr.io`.
+If your organization has the unified HIPAA configuration applied, see [Network access with the unified HIPAA configuration](#network-access-with-the-unified-hipaa-configuration) for the domains that sessions can reach. When **Allow package managers** is checked under **Limited** network access, as it is in a new environment, sessions can reach the following domains. Domains marked with `*` indicate wildcard subdomain matching, so `*.gcr.io` allows any subdomain of `gcr.io`.
 
 Anthropic services
 

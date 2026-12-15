@@ -2,7 +2,7 @@
 title: "Claude Enterprise consumption guide | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14782391-claude-enterprise-consumption-guide"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-14T06:32:14Z"
+fetched_at: "2026-12-15T06:25:19Z"
 tags: ["enterprise"]
 ---
 
@@ -343,4 +343,4 @@ When you onboard users, share the following:
 
 - **[Anthropic Academy](https://www.anthropic.com/learn)**
 
-- **[Change the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**
+- **[Change the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)**

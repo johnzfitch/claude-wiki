@@ -2,7 +2,7 @@
 title: "PayPal Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/paypal"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:00Z"
+fetched_at: "2026-12-15T06:26:16Z"
 tags: ["case-studies"]
 ---
 

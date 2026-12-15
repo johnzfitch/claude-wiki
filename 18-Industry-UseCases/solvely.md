@@ -2,7 +2,7 @@
 title: "Solvely.ai Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/solvely"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:56Z"
+fetched_at: "2026-12-15T06:26:23Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -87,6 +87,21 @@ Most importantly, Solvely has made quality education accessible to underserved s
 Solvely envisions a future where educational AI makes learning globally accessible while restoring its inherent joy. “Learning is a fundamentally enjoyable human experience. We’re born to learn,” Zhang reflected. As Claude advances and becomes more affordable, the startup plans to expand their platform globally, with the ambitious goal of eventually offering it free to users worldwide.
 
 Through their collaboration with Anthropic, Solvely is realizing their vision that education should be a right, not a privilege—available to everyone regardless of circumstances. With Claude, they see the opportunity to provide personalized, adaptive, and genuinely enjoyable education to every child—restoring the natural joy of discovery that makes us human.
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

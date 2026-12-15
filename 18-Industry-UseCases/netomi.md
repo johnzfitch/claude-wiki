@@ -2,7 +2,7 @@
 title: "Netomi Claude Platform Q & A | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/netomi"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:49Z"
+fetched_at: "2026-12-15T06:26:14Z"
 tags: ["case-studies", "git"]
 ---
 
@@ -104,6 +104,9 @@ Imagine something closer to stepping into a video game, a digital world that res
 ## Related stories
 
 
+### How Doppel is building phishing defenses that repair themselves with Claude
+
+
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 
@@ -111,6 +114,3 @@ Imagine something closer to stepping into a video game, a digital world that res
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

@@ -506,7 +506,7 @@ Turn on Project coordinator
 
 Go to [**Organization settings \> Projects**](https://claude.ai/admin-settings/projects) and turn on the **Project coordinator** setting. [Project coordinator](#how-a-project-is-organized) is the role Claude takes in a project.
 
-To confirm Projects are on, go to [claude.ai/code/projects/browse](https://claude.ai/code/projects/browse) and check that it has a **New project** button. For billing and data exports, see the Help Center article [Turn on the new version of projects for your Team or Enterprise organization](../13-Enterprise-Admin/turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization.md).
+To confirm Projects are on, go to [claude.ai/code/projects/browse](https://claude.ai/code/projects/browse) and check that it has a **New project** button. For billing and data exports, see the Help Center article [Turn on the new version of projects for your Team or Enterprise organization](https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization).
 
 ### [](#organization-and-seat-requirements)Organization and seat requirements
 

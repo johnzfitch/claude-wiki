@@ -2,8 +2,8 @@
 title: "Choose a sandbox environment - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sandbox-environments"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:21:18Z"
-last_modified: "Sat, 12 Dec 2026 04:36:18 GMT"
+fetched_at: "2026-12-15T06:24:42Z"
+last_modified: "Tue, 15 Dec 2026 02:17:08 GMT"
 tags: ["claude-code", "containers"]
 ---
 
@@ -55,7 +55,7 @@ The first two approaches in the table below run on the host operating system wit
 
 The [sandboxed Bash tool](sandboxing.md) is built into Claude Code and restricts Bash commands. Built-in file tools, MCP servers, and hooks still run directly on your host. The sandbox runtime and your own container or VM put the whole Claude Code process inside the isolation boundary, so file tools, MCP servers, and hooks are restricted too.
 
-Sandbox isolation reduces the impact of a breach, but it does not eliminate risk. Any approach that allows network egress can still leak data the agent can read, and any approach that mounts your project directory writable can still modify that code. Review the [security limitations](sandboxing.md#security-limitations) before relying on a sandbox as a hard control.Isolation also does not change what is sent to the model. Your prompts and the files Claude reads are transmitted to the Anthropic API or your configured provider with or without a sandbox. See [Data usage](../13-Enterprise-Admin/data-usage.md) for what Claude Code sends and how to reduce it.
+Anyone who can choose the commands Claude runs, for example through a malicious repository, can [get around the sandboxed Bash tool](sandboxing.md). With any approach, a session that can reach the network can leak data Claude can read. A session that can write to your project directory can change the code in it.Isolation also does not change what is sent to the model. Your prompts and the files Claude reads are transmitted to the Anthropic API or your configured provider with or without a sandbox. See [Data usage](../13-Enterprise-Admin/data-usage.md) for what Claude Code sends and how to reduce it.
 
 ## [](#choose-an-approach)Choose an approach
 

@@ -72,8 +72,8 @@ Please contact your Anthropic account executive to see if you are eligible for t
 
 ## Anthropic Cyber Defender Program Requirements | Claude Help Center
 
-Source: https://support.claude.com/en/articles/18991323-anthropic-cyber-defender-program-requirements
-Path: 15-Claude-AI-Features/anthropic-cyber-defender-program-requirements.md
+Source: https://support.claude.com/en/articles/18991323
+Path: 15-Claude-AI-Features/anthropic-cyber-defender-program-requirements-claude-help-center.md
 
 # Anthropic Cyber Defender Program Requirements
 
@@ -475,6 +475,8 @@ Path: 15-Claude-AI-Features/available-beta-and-research-preview-features.md
 
 # Available beta and research preview features
 
+Updated today
+
 
 Claude offers some features in beta or research preview before they become generally available. This article explains what those labels mean, which features they apply to, and what to expect when you use them.
 
@@ -514,7 +516,7 @@ This table below lists the beta and research preview features currently availabl
 
 ## Share feedback
 
-Feedback on beta and research preview features helps inform our decisions. You can share feedback with **[our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+Feedback on beta and research preview features helps inform our decisions. You can share feedback with **[our Support team](how-to-get-support.md)**.
 
 ---
 
@@ -755,136 +757,6 @@ Try searching for your answer or just send us a message.
 
 ---
 
-## Change the model, effort, and thinking settings | Claude Help Center
-
-Source: https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings
-Path: 15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md
-
-# Change the model, effort, and thinking settings
-
-
-The model menu next to the send button controls three settings: which Claude model you're chatting with, how much effort it puts into each response, and whether it uses thinking. This article explains how to change each one and when to use them.
-
-## Change the model
-
-1.  Start chatting with Claude or open an existing chat.
-
-2.  The selected model and effort level appear next to the send button.
-
-3.  To change the model, click on the model name and choose which Claude model you'd like to chat with instead.
-
-4.  Click "More models" to view additional options.
-
-If you're on an Enterprise plan and a model or effort level you expect is missing, your administrator may have turned it off for your role. If every new chat starts on the same model and effort level, your administrator may have configured it this way. You can still change both within a chat.
-
-**Note:** You can change the model, effort level, or thinking setting at any point in a conversation. Changes apply starting with Claude's next response.
-
-### Change the model on Claude Mobile
-
-Tap the model name in the message box. If you don't see it, tap the message box first. Then tap the model you want, or tap "More models" for others.
-
-To change effort, tap "Effort" in the same list, then choose a level. Some models don't have effort levels.
-
-------------------------------------------------------------------------
-
-## Choose an effort level
-
-The effort level controls how much thinking Claude applies to a response. Higher effort means more thorough responses, but they take longer and use more tokens, so you'll reach your usage limits faster.
-
-The effort selector is available for Claude Fable 5.2, Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.1, Opus 5, Sonnet 5, Fable 5, Opus 4.7, Opus 4.6, and Sonnet 4.6.
-
-To change the effort level:
-
-1.  Click the model name next to the send button.
-
-2.  Click "Effort."
-
-3.  Choose a level.
-
-Each model has a recommended effort level, marked as "Default" in the menu:
-
-- **Low** and **Medium** work well for routine tasks and stretch your usage further.
-
-- **High** offers the best overall balance of quality and speed.
-
-- **Extra high** (xhigh) is designed for long-running coding and agentic tasks, offering deeper reasoning than high without the full token cost of max. Available on Opus 4.7 and newer models.
-
-- **Max** is the most thorough option, best for tasks requiring the deepest possible reasoning and most thorough analysis.
-
-Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)**.
-
-------------------------------------------------------------------------
-
-## Use thinking
-
-Thinking lets Claude spend more time breaking down problems, planning solutions, and exploring different approaches before responding.
-
-Thinking and effort are separate settings, and you can use any combination of the two. The effort level controls how thorough Claude is with every response. The thinking toggle controls whether Claude works through its reasoning in an expandable section before responding.
-
-Thinking cannot be turned off in Claude when using Claude Fable 5.2, Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5, Claude Fable 5.1, or Claude Opus 5.
-
-On Fable 5.2, Opus 5.5 and Fable 5.1, thinking is always on at every effort level, including on the Claude API. On the Claude API, these models return an error for requests that set thinking to disabled or set a manual thinking budget (`budget_tokens`). Use adaptive thinking and set the effort level instead.
-
-For Haiku 5.5 and Opus 5 on the Claude API, thinking can be turned off at effort levels high and below, but attempting to disable thinking at xhigh or max effort returns an error. If you run Sonnet 5.5 on the Claude API with thinking turned off, use the new `between_tools` setting to turn upfront thinking off. With `between_tools`, thinking only happens between tool calls, and total response time is the same or faster. Sonnet 5.5 returns an error for requests that set thinking to disabled, so make this change before you switch models.
-
-### Turn thinking on or off
-
-For models with effort levels:
-
-1.  Click the model name next to the send button.
-
-2.  Mouse over "Effort."
-
-3.  Switch the "Thinking" (or “Extended”) toggle on or off.
-
-The thinking toggle doesn’t appear for models where thinking is always on. To make Claude think less on these models, choose a lower effort level.
-
-For other models:
-
-1.  Click the model name next to the send button.
-
-2.  Switch the "Extended" toggle on or off.
-
-### View Claude's thought process
-
-When thinking is enabled, you'll see:
-
-- A "Thinking" indicator with a timer showing how long Claude has been processing.
-
-- An expandable "Thinking" section above Claude's response.
-
-Click the "Thinking" section to view Claude's thought process summary and problem-solving approach. Reviewing it can be valuable for verifying how Claude arrived at its conclusion.
-
-### Incomplete thought processes
-
-Occasionally, you may notice that Claude's thinking stops before it's complete, with a message stating that the rest of Claude's thought process is not available.
-
-This happens when Claude's thinking involves information our safety systems have identified as potentially posing an elevated risk of harm or misuse per our **[Usage Policy](https://www.anthropic.com/legal/aup)**.
-
-If the incomplete thought process affects Claude's ability to help with your request, you can try reframing your prompt to help Claude approach the problem from a different angle.
-
-### Choose the right settings for your task
-
-For everyday tasks, the defaults work well. Simple questions, basic information requests, and general writing don't need extra effort or thinking, and lower effort stretches your usage further.
-
-For complex tasks, raise the effort level, turn on thinking, or both. These settings help most with:
-
-- Mathematical calculations and proofs
-
-- Competition-level coding challenges
-
-- Comprehensive project planning
-
-- Detailed document analysis
-
-- Multi-step technical problems
-
-For complex coding and agentic tasks on Opus 4.7 or newer, try Extra high (xhigh) first. For the most difficult, correctness-critical work, choose Max effort and expect longer response times.
-
-Whichever settings you choose, be specific about your problem or question. Clear prompts help Claude use its effort and thinking time effectively.
-
----
-
 ## Claude 4 Invite Contest | Claude Help Center
 
 Source: https://support.claude.com/en/articles/11408405-claude-4-invite-contest
@@ -1085,6 +957,22 @@ Try it today. This feature is available on all plan types.
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 14, 2026
+
+### Introducing a model router for Claude Enterprise
+
+Claude Enterprise Claude apps
+
+
+Article Dec 14, 2026
+
+### Make your own phone widgets with Claude
+
+You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
+
+Claude apps
+
+
 Article Dec 10, 2026
 
 ### Work has a new rhythm with Claude Duet
@@ -1099,22 +987,6 @@ Article Dec 9, 2026
 ### Keep agents working while they wait for tools
 
 Claude Platform Claude Managed Agents
-
-
-Article Dec 9, 2026
-
-### Find and build on artifacts your coworkers share
-
-A new Explore page helps your team find what coworkers share, plus a public page for ideas
-
-Claude apps
-
-
-Article Dec 9, 2026
-
-### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
-
-Claude Enterprise Claude apps
 
 ---
 
@@ -2133,7 +2005,7 @@ Quick access from browser, mobile app, or Claude on desktop. Great for parallel 
 
   Fergal Reid, VP of AI
 
-  [Read story](../18-Industry-UseCases/intercom.md)
+  [Read story](../18-Industry-UseCases/customers-intercom.md)
 
 - 
 
@@ -3556,6 +3428,8 @@ Path: 15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md
 
 # Claude Cowork and chat are one Claude
 
+Updated today
+
 
 We’re introducing a new way to use Claude that removes the distinction between Cowork and chat. In the new experience, Cowork and chat are merged into a single entry point so you don’t need to decide which option suits your task before getting started. Ask Claude for what you need, and it can decide which tool to use. Claude can answer a quick question, and it can also take on more complex work, like research, reports, spreadsheets, and presentations, and hand it back as finished files you can edit.
 
@@ -3595,7 +3469,7 @@ Claude can build charts, diagrams, and interactive visuals right in the conversa
 
 ### Use the apps you've connected
 
-Apps you've connected to Claude (like Google Drive, Gmail, Microsoft 365, or Slack) work while Claude carries out a task, so it can pull what it needs as it goes. Connect apps in **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+Apps you've connected to Claude (like Google Drive, Gmail, Microsoft 365, or Slack) work while Claude carries out a task, so it can pull what it needs as it goes. To connect apps, go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 *Try: "Find last quarter's board deck in my Drive and summarize what changed since."*
 
@@ -3691,7 +3565,7 @@ Not sure where to start? Ask Claude what it can help with.
 
 - **Incognito chats** still work, but Claude can't create files or run code in them.
 
-- **Search** doesn't include older Cowork tasks. It covers your chats and new conversations, and you can still find older tasks by name in **[Recents](https://claude.ai/chats)**. If you have the new look, you can find them in **Library**.
+- **Search** doesn't include older Cowork tasks. It covers your chats and new conversations, and you can still find older tasks by name in **Recents** or in your library.
 
 ---
 
@@ -23317,9 +23191,9 @@ Your feedback directly shapes how we improve Claude's browser capabilities and s
 
 - **Report suspected prompt injection** if Claude behaves unexpectedly.
 
-  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#1e6b6d7b6c6d7f787b6a675e7f706a766c716e777d307d7173)** to report any safety issues or unexpected behaviors.
+  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#acd9dfc9dedfcdcac9d8d5eccdc2d8c4dec3dcc5cf82cfc3c1)** to report any safety issues or unexpected behaviors.
 
-- **[Contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)** for technical issues or account problems.
+- **[Contact Support](how-to-get-support.md)** for technical issues or account problems.
 
 ### What we're learning
 
@@ -31288,7 +31162,7 @@ Users should not rely on Claude as a singular source of truth and should careful
 
 When working with web search results, users should review Claude's cited sources. Original websites may contain important context or details not included in Claude's synthesis. Additionally, the quality of Claude's responses depends on the underlying sources it references, so checking original content helps you identify any information that might be misinterpreted without the full context.
 
-You can use the thumbs down button to let us know if a particular response was unhelpful, or write to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#22444747464043414962434c564a504d524b410c414d4f) with your thoughts or suggestions.
+You can use the thumbs down button to let us know if a particular response was unhelpful, or write to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#b1d7d4d4d5d3d0d2daf1d0dfc5d9c3dec1d8d29fd2dedc) with your thoughts or suggestions.
 
 To learn more about how Anthropic’s technology works and our research on developing safer, steerable, and more reliable models, we recommend visiting: [https://www.anthropic.com/research](../19-Reference/anthropic-com-research.md)
 
@@ -43403,7 +43277,7 @@ Claude Desktop on 3P works with Amazon Bedrock, Google Cloud, and Microsoft Foun
 
 This guide is for admins of organizations on Claude Enterprise plans.
 
-This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](../13-Enterprise-Admin/move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider-claude-help-center.md)**, which defines the terms wave, overlap period, and cutoff date.
+This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](https://support.claude.com/en/articles/18426225)**, which defines the terms wave, overlap period, and cutoff date.
 
 [TABLE]
 
@@ -43850,10 +43724,12 @@ This arrangement affects only the retention and review of stored data. The Usage
 
 ## Create a Claude profile and choose a username | Claude Help Center
 
-Source: https://support.claude.com/en/articles/18519800
-Path: 15-Claude-AI-Features/create-a-claude-profile-and-choose-a-username-claude-help-center.md
+Source: https://support.claude.com/en/articles/18519800-create-a-claude-profile-and-choose-a-username
+Path: 15-Claude-AI-Features/create-a-claude-profile-and-choose-a-username.md
 
 # Create a Claude profile and choose a username
+
+Updated today
 
 
 This article explains what Claude usernames are, how to choose one, and the rules for your username and Claude profile.
@@ -43896,7 +43772,7 @@ If you don't see the option to create a profile, or you see that your account ca
 
 If a username isn't available, it may be in use, previously used, reserved, too similar to another username, or against our rules. Choose a different one. Some usernames need a quick check so they go to the right person. If you're asked to verify one, follow the steps shown or contact support.
 
-If you can't get a username you think you should have, such as your own name, your brand, or a fan or parody name, **[contact support](https://support.claude.com/en/articles/9015913-how-to-get-support)**. We'll review your request, but we can't promise any username.
+If you can't get a username you think you should have, such as your own name, your brand, or a fan or parody name, **[contact support](how-to-get-support.md)**. We'll review your request, but we can't promise any username.
 
 ## Make your profile public or private
 
@@ -43904,7 +43780,7 @@ Your profile starts private unless you choose to make it public. If public profi
 
 If you're in a Team or Enterprise organization and don't see "Private" or "Public," click the globe icon first, or switch to your personal account. Without a Pro, Max, or Ultra plan, your profile may not have this option.
 
-When your profile is public, other people can see your username, name, profile photo, bio, links, achievements, your collections, and the artifacts you've added, with their view, reuse, and heart counts. People who aren't signed in can see it too, but the page doesn’t show them your name or heart counts. Profiles can't be viewed in some regions. To hide an achievement, open your achievements, then select "Hide from your profile."
+When your profile is public, other people can see your username, name, profile photo, bio, links, achievements, your collections, and the artifacts you've added, with their view, reuse, and heart counts. People who aren't signed in can see it too, but the page doesn’t show them your name or heart counts. Profiles can't be viewed in some regions. To hide an achievement, open your achievements, then select "Hide from your profile." To hide all of them, turn off "Show achievements on your profile."
 
 When someone shares a link to your public profile, the preview can show your name, username, view and artifact counts, and up to two of your artifacts. It can show your profile photo too. Other apps may keep that preview after you change your profile or make it private.
 
@@ -43924,7 +43800,7 @@ Open your profile, click "Edit" or the pencil icon, make your changes, then clic
 
 - **Photo:** Click your picture to upload a PNG, JPEG, or WebP file up to 10MB, or choose an avatar. This is also your Claude account photo.
 
-We check names, bios, links, photos, and collection names against our rules. If you see a message that something can't be shown on your profile, try something different. If you think it's a mistake, **[contact support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+We check names, bios, links, photos, and collection names against our rules. If you see a message that something can't be shown on your profile, try something different. If you think it's a mistake, **[contact support](how-to-get-support.md)**.
 
 ## Add artifacts to your profile
 
@@ -43942,7 +43818,7 @@ You can't add:
 
 If you change what's in an artifact after you add it, click "Update to latest version" in **Share** to show the change. Until then, people see the earlier version. Artifacts made from a template, like decks and designs, come off your profile until you update them. Updates go through the same check. Until an update passes, people keep seeing the earlier version, but decks and designs stay off your profile.
 
-To remove an artifact, select "Remove from profile" in its three-dot menu on your profile.
+To remove an artifact, select "Remove from profile" in its three-dot menu on your profile. To keep up to three artifacts at the top, select "Pin to profile" in the same menu. To change the order of the rest, select "Reorder artifacts."
 
 If your artifact saves data, like tasks in a tracker, anyone signed in to Claude can see its shared data, which may include data the page doesn't show. They see it as it is now, so check it before you add the artifact and whenever you save more. Visitors can't add, change, or delete it. Editors you invite can, what they add can show on your profile, and they can invite other Editors. People who aren't signed in don't see it. If someone makes their own copy, it starts with no saved data. Live features, like shared cursors or multiplayer, don't work for visitors, and you can't see who's visiting.
 
@@ -44000,9 +43876,9 @@ We may email you if we change or remove your username, change your name, bio, or
 
 - **If we turn off your profile,** you'll see "Anthropic has turned off your profile for now." If we lift the restriction, your profile stays private until you make it public again.
 
-If you think we made a mistake or you've fixed the problem, reply to our email and tell us, or **[contact support](https://support.claude.com/en/articles/9015913-how-to-get-support)**. If your Claude account was suspended, learn more about **[Safeguards warnings and appeals](safeguards-warnings-and-appeals.md)**.
+If you think we made a mistake or you've fixed the problem, reply to our email and tell us, or **[contact support](how-to-get-support.md)**. If your Claude account was suspended, learn more about **[Safeguards warnings and appeals](safeguards-warnings-and-appeals.md)**.
 
-If you made a mistake in your username, **[contact support](https://support.claude.com/en/articles/9015913-how-to-get-support)**. We can't promise a change.
+If you made a mistake in your username, **[contact support](how-to-get-support.md)**. We can't promise a change.
 
 ## What happens when your plan changes
 
@@ -44745,6 +44621,8 @@ Path: 15-Claude-AI-Features/get-started-with-1password-for-claude.md
 
 # Get started with 1Password for Claude
 
+Updated today
+
 
 1Password for Claude lets Claude complete browser tasks that require signing in, using logins you've stored in 1Password. 1Password fills the credential directly on the page, so Claude never sees your password or one-time code.
 
@@ -44784,7 +44662,7 @@ Once the requirements are in place, you can set up 1Password from a few places i
 
 - An in-chat prompt that appears when a task needs a login
 
-- By navigating to **Settings \> Connectors** (under **Customize**) in Claude Desktop and clicking “Connect” next to 1Password.
+- By going to the connectors page in Claude Desktop and clicking “Connect” next to 1Password.
 
 ## Enable 1Password for Claude for your organization
 
@@ -44849,6 +44727,8 @@ Path: 15-Claude-AI-Features/get-started-with-centralized-management.md
 
 # Get started with Centralized Management
 
+Updated today
+
 
 Centralized Management gives your parent organization its own admin console at **[admin.claude.com](https://admin.claude.com)**, where you manage company-wide settings such as single sign-on (SSO), directory sync, verified domains, and groups in one place. This article explains what changes when you enroll, how to enroll your parent organization, and how to use each part of the console.
 
@@ -44888,7 +44768,7 @@ Centralized Management also adds controls that didn't exist before:
 
 [TABLE]
 
-Learn more about **[setting up multiple identity providers and split domains](https://support.claude.com/en/articles/18246779)**.
+Learn more about **[setting up multiple identity providers and split domains](set-up-multiple-identity-providers-and-split-domains-claude-help-center.md)**.
 
 Group availability, which will let you choose which child organizations can see and use each group, isn’t available yet. Until it is, every Enterprise child organization admin can see every group under the parent.
 
@@ -44988,13 +44868,13 @@ This page lists each SSO and SCIM configuration connected to the parent, with it
 
 - **Domains:** Shows the verified domains that sign in here. Turn on **Require SSO for Claude** and **Require SSO for Console** to force SSO for those users. These settings apply per domain, and you can also change them on the **Domains** page.
 
-To add, route, or remove an identity provider, learn more about **[setting up multiple identity providers and split domains](https://support.claude.com/en/articles/18246779)**.
+To add, route, or remove an identity provider, learn more about **[setting up multiple identity providers and split domains](set-up-multiple-identity-providers-and-split-domains-claude-help-center.md)**.
 
 ### API keys
 
 This page shows parent-level keys, with each key's scopes, organization, creator, and creation date. Keys belong to the parent organization and stay active after the person who created them is removed from it. Keys scoped to a single child organization don't appear here. They stay in that organization's admin settings.
 
-The **Compliance API** switch above the keys turns the Compliance API on or off for every organization under the parent. Only parent Owners can change this switch. While it's off, existing API keys can't use compliance scopes.
+The **Compliance API** switch above the keys turns the Compliance API on or off for every Claude Enterprise and Claude Platform organization under the parent. The Activity Feed doesn't record most activity in Team organizations, but a key for the parent organization can still read chats and files in Team organizations. Only parent Owners can change this switch. While it's off, existing API keys can't use compliance scopes.
 
 **Create a key**
 
@@ -45002,7 +44882,7 @@ Creating keys requires at least one Claude Enterprise organization under the par
 
 1.  Select "Create key.”
 
-2.  Name the key and select its scopes. Compliance scopes, such as read:compliance_activities, give the key access to the Compliance API. Only parent Owners see them. If you're an Owner and don't see them, turn on the **Compliance API** switch first, which also turns on compliance event logging for every organization under the parent. Group scopes (read:rbac_groups and write:rbac_groups) let the key read or manage groups and their members.
+2.  Name the key and select its scopes. Compliance scopes, such as read:compliance_activities, give the key access to the Compliance API. Only parent Owners see them. If you're an Owner or Primary Owner and don't see them, turn on the **Compliance API** switch first, which also turns on compliance event logging for every Claude Enterprise and Claude Platform organization under the parent. Group scopes (read:rbac_groups and write:rbac_groups) let the key read or manage groups and their members.
 
 3.  Select "Create.” A key with delete:compliance_user_data can permanently delete data in any organization under the parent, so you confirm it first.
 
@@ -45062,6 +44942,8 @@ Source: https://support.claude.com/en/articles/13345190
 Path: 15-Claude-AI-Features/get-started-with-claude-cowork-claude-help-center.md
 
 # Get started with Claude Cowork
+
+Updated today
 
 
 This article explains how to use **[Claude Cowork](product-cowork.md)**, which brings Claude Code's agentic capabilities to knowledge work beyond coding.
@@ -45206,7 +45088,7 @@ Cowork has three modes that control when Claude asks your permission before taki
 
 [TABLE]
 
-In Auto mode, an automated check reviews actions before they run, except as noted in the table. It can miss risky actions. To approve every "Needs approval" action yourself, use Manual. As a reminder, you control which connectors Claude can use via the "+" menu in the chat box or the **[Customize \> Connectors](https://claude.ai/customize/connectors)** page.
+In Auto mode, an automated check reviews actions before they run, except as noted in the table. It can miss risky actions. To approve every "Needs approval" action yourself, use Manual. As a reminder, you control which connectors Claude can use via the "+" menu in the chat box or from **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 **Note:** On Team and Enterprise plans, your admin controls whether "Automatically approve" is available to your organization and whether new tasks start in it. If your admin turns it off, the mode doesn't appear in your mode selector. Your organization may also require per-task approval for write-capable connector tools, so "Always allow" preferences may not apply. See **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans#h_1bd1fa754d)**.
 
@@ -45226,7 +45108,7 @@ Auto mode applies to all of your existing connectors, plugins, the built-in brow
 
 To approve a specific connector tool yourself, such as one that sends email, set it to "Always ask." Claude is built to ask before each use of that tool, in chat and Cowork, in every mode. It isn't fully supported in research yet.
 
-1.  On the web or in Claude Desktop, navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  On the web or in Claude Desktop, go to **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 2.  Select the connector.
 
@@ -45398,10 +45280,12 @@ Path: 15-Claude-AI-Features/get-started-with-claude-design.md
 
 # Get started with Claude Design
 
+Updated today
+
 
 **[Claude Design](product-design.md)** lets you create designs, interactive prototypes, one-pagers, and other visual work by chatting with Claude. It's one of the templates you can start an artifact from, so you can use it in any chat, in Claude Code, and from the **Artifacts** tab, with on-canvas editing and your design system included. This guide walks you through creating your first design, iterating on it, and getting the most out of it. Learn more about **[what artifacts are and how to use them](https://support.claude.com/en/articles/9487310)**.
 
-Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans, and it's on by default. On Enterprise plans, it turns on by default on October 15, 2026, and owners can turn it on before then in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**. The standalone version at claude.ai/design closes on December 14, 2026. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
+Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans, and it's on by default. The standalone version of Claude Design closed on December 14, 2026. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 
 This guide assumes your organization’s design system has already been set up, so everything you create will automatically use your brand’s colors, typography, and component patterns. If you’re a design lead who needs to set up or modify the design system itself, see **[Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)**.
 
@@ -45411,13 +45295,11 @@ This guide assumes your organization’s design system has already been set up, 
 
 - **In a conversation:** Ask Claude for a design, like "Make a one-pager from this proposal" or "Mock up the onboarding flow we just discussed." Claude builds it beside your conversation, and you refine it there. You can also select **Output** \> **Design** in the message box.
 
-- **In the Artifacts tab:** Go to the **Artifacts** tab and pick a Design template. If you have the new look, open "Library" and click "New" instead.
+- **In the Artifacts tab:** Go to the **Artifacts** tab and pick a Design template. If you see your library instead, open it and select "Artifacts" if you see tabs. If there are no templates on the page, click "New" in the top right.
 
-- **In Claude Code:** Ask Claude to turn your idea into a design, or use /design to create, edit, and sync designs, on desktop or in the terminal.
+- **In Claude Code:** Ask Claude to turn your idea into a design, or use `/design` to create a design, on desktop or in the terminal.
 
 - **In the Claude app for iOS and Android:** Ask for a design in any conversation and check back later for the result, then view it full screen in the **Artifacts** tab. You can also edit a design. To change sharing settings, use Claude on web or desktop.
-
-- **At claude.ai/design:** The standalone version keeps working until it closes on December 14, 2026. Your existing projects stay there until then. You can move them to Claude on any plan, including the Free plan. Move your design systems to Claude before it closes. On paid plans, you can move design systems you own. When an Owner or Primary Owner moves everything for your organization, its design systems move too. With the HIPAA-ready configuration, that's the only way to move them. The Free plan doesn't include design systems in Claude, but you can download any design system you own. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 
 ------------------------------------------------------------------------
 
@@ -45443,9 +45325,9 @@ The typical flow is:
 
 ### Move between Claude Design and Claude Code
 
-You can move between working in Claude Design and Claude Code while keeping your work synced. Use /design-sync to pull in your design system, so everything you build in Claude Design starts from your existing components. When a design is ready to become software, you can hand it off to Claude Code, which continues from your existing work instead of starting over from a screenshot.
+You can move between working in Claude Design and Claude Code while keeping your work synced. Use `/design-sync` to pull in your design system, so everything you build in Claude Design starts from your existing components. When a design is ready to become software, you can hand it off to Claude Code, which continues from your existing work instead of starting over from a screenshot.
 
-From Claude Code, use /design to import a design into your codebase, export your code as a live prototype, or let Claude build the whole thing from start to finish.
+From Claude Code, use `/design` to create a new design. To build a design in your codebase, open the menu under the design's name and choose "Hand off to Claude Code."
 
 ------------------------------------------------------------------------
 
@@ -45457,11 +45339,11 @@ When you create a project, it automatically inherits your organization’s desig
 
 Bring in one or several design systems from a GitHub repo, design files, raw uploads, or your local codebase using the /design-sync command in Claude Code. Claude builds with your real design system components, checks its own output against your design system, and makes corrections before you see them.
 
-On Enterprise plans, admins can reserve publishing, setting the default, and deleting design systems for specific users. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+On Team and Enterprise plans, only an Owner or Primary Owner can share a design system with everyone in your organization or set the default. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
-### Bring over a design system from claude.ai/design
+### Move a design system from the standalone version
 
-On paid plans, design systems you made in the standalone version at claude.ai/design can move over. Claude can then use them in any chat, including in Claude Code. Move them before the standalone version closes on December 14, 2026. With the HIPAA-ready configuration, design systems move only when an Owner or Primary Owner uses "Move everything." The Free plan doesn't include design systems in Claude, but you can download ones you own. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
+On paid plans, you can move design systems you made in the standalone version from the **Artifacts** page in Claude. Claude can then use them in any chat, including in Claude Code. With the HIPAA-ready configuration, design systems move only when an Owner or Primary Owner uses "Move everything." The Free plan doesn't include design systems in Claude, but you can download ones you own. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
 
 ### Add context to your project
 
@@ -45609,13 +45491,7 @@ Use the “Export” button in the upper right corner when viewing your project 
 
 - Send to the tools you already use: Adobe Experience Manager, Adobe for Creativity, Adobe Journey Optimizer, Base44, Canva, Gamma, HubSpot, Hyperframes, Lovable, Miro, Netlify, Replit, v0, Vercel, and Wix
 
-- Handoff to Claude Code
-
-  - Send to local coding agent
-
-  - Send to Claude Code Web
-
-Designs start private to you. To share one, click "Share" and choose who can open it and what they can do. People you share a design with can view, comment on, or edit it. Learn more about **[sharing artifacts](share-artifacts-claude-help-center.md)**.
+Designs start private to you. To share one, click "Share" and choose who can open it and what they can do. People you share a design with can view, comment on, or edit it. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
 ------------------------------------------------------------------------
 
@@ -45655,8 +45531,6 @@ A few things to be aware of:
 
 - **Large codebases:** Consider linking very large repositories from Claude Code to avoid lag or browser issues. To sync a design system, use /design-sync from Claude Code.
 
-- **Chat errors:** If you hit a "chat upstream error," try starting a new chat tab within the same project.
-
 - **Mobile:** It's not possible to change sharing settings on the Claude app for iOS and Android, so you'll need to use Claude on web or desktop for this.
 
 - **Multi-person editing:** Two or more people editing a design project at the same time is still basic and may not work reliably.
@@ -45677,6 +45551,8 @@ Source: https://support.claude.com/en/articles/16923645
 Path: 15-Claude-AI-Features/get-started-with-claude-docs-claude-help-center.md
 
 # Get started with Claude Docs
+
+Updated today
 
 
 Claude Docs lets you write living documents with Claude and the people you work with. Ask for a doc in any conversation, and Claude drafts it in front of you, asks clarifying questions up front, and leaves comments explaining its choices. You can edit the doc yourself, ask Claude for the next pass, and share it by link, without moving your work into another tool.
@@ -45715,7 +45591,7 @@ Claude asks a few questions before it starts, then drafts the doc on screen. You
 
 ### From the Artifacts tab
 
-1.  Go to the **[Artifacts](https://claude.ai/artifacts)** tab. If you have the new look, open "Library" and click "New" instead.
+1.  Go to the **[Artifacts](https://claude.ai/artifacts)** tab. If you see your library instead, open it and select "Artifacts" if you see tabs. If there are no templates on the page, click "New" in the top right.
 
 2.  Select a Docs template from the gallery.
 
@@ -45837,15 +45713,15 @@ In an open comment, Return moves into its reply field, and Escape closes it.
 
 ## Share a doc
 
-Docs start private to you. Share a doc the way you share any artifact: open it and click "Share." Learn more about **[sharing artifacts](share-artifacts-claude-help-center.md)**.
+Docs start private to you. Share a doc the way you share any artifact: open it and click "Share." Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
 A few things are different for docs:
 
 - **Access levels:** People you share a doc with can view, comment on, or edit it. Viewers can read the doc. Commenters can read and comment on it. Editors can read, edit, and comment on it. People can export most docs you share with them, at any access level. That includes people you invite from outside your organization.
 
-- **Outside your organization:** Where your plan and your organization's settings allow it, you can invite people by email or turn on "Anyone with the link." People you invite sign in to Claude to open the doc. Learn more about **[opening an artifact you were invited to](https://support.claude.com/en/articles/9547008-share-artifacts#h_d1cba1a299)**. People who use the link sign in to Claude and can only view the doc. Free plans can't send invitations, and email invitations are off by default on Enterprise plans.
+- **Outside your organization:** Where your plan and your organization's settings allow it, you can invite people by email or turn on "Anyone with the link." People you invite sign in to Claude to open the doc. Learn more about **[opening an artifact you were invited to](share-artifacts.md#h_d1cba1a299)**. People who use the link can only view the doc. Most docs created after 4 PM PT on December 14, 2026 open for them without signing in, and older docs need sign-in. People who aren't signed in won't see comments, charts, diagrams, or some other parts. Free plans can't send invitations, and email invitations are off by default on Enterprise plans.
 
-- **People you invite from outside your organization:** They can ask their own Claude to work on the doc, within the access you gave them. Learn more about **[what people you invite can do](https://support.claude.com/en/articles/9547008-share-artifacts#h_13ad8c9c2c)**.
+- **People you invite from outside your organization:** They can ask their own Claude to work on the doc, within the access you gave them. Learn more about **[what people you invite can do](share-artifacts.md#h_13ad8c9c2c)**.
 
 - **Renaming and deleting:** Only the owner can rename or delete a doc.
 
@@ -45855,7 +45731,7 @@ A few things are different for docs:
 
   **Free, Pro, Max, and Ultra plans:** Share with anyone who has the link. On Pro, Max, and Ultra plans, you can also invite people by email.
 
-Opening a shared doc requires a Claude account.
+People you invite, and people in your organization, need a Claude account to open a doc. Most docs created after 4 PM PT on December 14, 2026 and shared with "Anyone with the link" open without one.
 
 ### Access levels
 
@@ -46165,7 +46041,7 @@ Your Claude Duet scheduled tasks stop, but scheduled tasks in projects keep runn
 
 Your other connectors and the memory saved to your Claude account aren't deleted. Some artifacts and files may be kept.
 
-If you no longer have access to Claude Duet, go to **Settings \> Privacy** on claude.ai. If you don't see the option there, **[contact Support](how-to-get-support-claude-help-center.md)**.
+If you no longer have access to Claude Duet, go to **Settings \> Privacy** on claude.ai. If you don't see the option there, **[contact Support](https://support.claude.com/en/articles/9015913)**.
 
 ## Delete your organization's data
 
@@ -46179,7 +46055,7 @@ On Team plans, owners can delete their organization's Claude Duet data, although
 
 4.  Type your organization's name. The dialog lists what's kept.
 
-Deletion starts after seven days and can't be undone, and you'll need to keep Claude Duet off for 30 days. To cancel the deletion, **[contact Support](how-to-get-support-claude-help-center.md)** with the request ID by the date in our email.
+Deletion starts after seven days and can't be undone, and you'll need to keep Claude Duet off for 30 days. To cancel the deletion, **[contact Support](https://support.claude.com/en/articles/9015913)** with the request ID by the date in our email.
 
 ------------------------------------------------------------------------
 
@@ -46193,7 +46069,7 @@ Where to get help with a purchase depends on the problem:
 
 - **A Shop Pay charge or Shop Pay account problem:** Contact **[Shop support](https://help.shop.app/en/shop/report-issue/contact-the-shop-support-team)**.
 
-- **Claude Duet chose a different product, store, or option than you intended:** Contact us. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+- **Claude Duet chose a different product, store, or option than you intended:** Contact us. Learn more about **[how to get support](how-to-get-support.md)**.
 
 ------------------------------------------------------------------------
 
@@ -46522,7 +46398,7 @@ Path: 15-Claude-AI-Features/get-started-with-claude-in-chrome.md
 
 # Get started with Claude in Chrome
 
-October 30, 2026
+Updated today
 
 
 Claude in Chrome is a browser extension that allows Claude to read, click, and navigate websites alongside you. You can launch Claude in Chrome tasks from the side panel in your Chrome browser, or through Claude Cowork or Claude Code.
@@ -46559,7 +46435,7 @@ Follow these steps to connect Claude in Chrome in your desktop app:
 
 1.  Click your initials in the lower left corner, then select “Settings.”
 
-2.  Navigate to "Customize," then "Connectors."
+2.  Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 3.  Find **Claude in Chrome** in the list and click “Configure.”
 
@@ -46776,7 +46652,7 @@ Say who will watch it, where it will play, and roughly how long it should be. At
 
 ## Export and share
 
-To download an animation, click "Export" and choose MP4. Animations start private to you. To share one, open it and click "Share." Learn more about **[sharing artifacts](share-artifacts-claude-help-center.md)**.
+To download an animation, click "Export" and choose MP4. Animations start private to you. To share one, open it and click "Share." Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
 ## Usage
 
@@ -46815,6 +46691,8 @@ Path: 15-Claude-AI-Features/get-started-with-claude-sheets.md
 
 # Get started with Claude Sheets
 
+Updated today
+
 
 Claude Sheets is a spreadsheet built into Claude. Ask for a tracker, budget, or model, and Claude builds a working sheet that you, your team, and Claude can edit together. This guide covers creating a sheet, working in it with Claude, importing and exporting data, and sharing it.
 
@@ -46848,7 +46726,7 @@ Ask Claude for a sheet in any chat. For example:
 
 ### From the Artifacts tab
 
-1.  Go to the **Artifacts** tab. If you have the new look, open "Library" and click "New" instead.
+1.  Go to the **Artifacts** tab. If you see your library instead, open it and select "Artifacts" if you see tabs. If there are no templates on the page, click "New" in the top right.
 
 2.  Select the “Sheets” tile.
 
@@ -46936,7 +46814,7 @@ Pasting from Excel or Google Sheets is also available. To download a sheet, expo
 
 ## Share a sheet
 
-Sheets start private to you. To share one, open it and click "Share." People you share it with who have “Can edit” access can work on it alongside you and Claude. People from outside your organization can’t add comments. With “Anyone with the link,” the sheet opens only for people signed in to Claude, who can only view it. Learn more about **[sharing artifacts](share-artifacts-claude-help-center.md)**.
+Sheets start private to you. To share one, open it and click "Share." People you share it with who have “Can edit” access can work on it alongside you and Claude. People from outside your organization can’t add comments. With “Anyone with the link,” the sheet opens only for people signed in to Claude, who can only view it. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
 ## Usage
 
@@ -46970,10 +46848,12 @@ Claude Sheets is in beta and covers common spreadsheet work. We’re adding more
 
 ## Get started with Claude Whiteboards | Claude Help Center
 
-Source: https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards
-Path: 15-Claude-AI-Features/get-started-with-claude-whiteboards.md
+Source: https://support.claude.com/en/articles/18324319
+Path: 15-Claude-AI-Features/get-started-with-claude-whiteboards-claude-help-center.md
 
 # Get started with Claude Whiteboards
+
+Updated today
 
 
 Claude Whiteboards is a shared board for thinking through ideas with Claude. Talk, type, or sketch, and Claude organizes your ideas into diagrams, flows, and groups on the board. This guide covers starting a whiteboard, working on it with Claude and your team, using it in a call, and turning it into a doc or deck.
@@ -47004,7 +46884,7 @@ Ask Claude for a whiteboard in any chat. For example:
 
 ### From the Artifacts tab
 
-1.  Go to the **Artifacts** tab. If you have the new look, open "Library," click "New," and select "More."
+1.  Go to the **Artifacts** tab. If you see your library instead, open it and select "Artifacts" if you see tabs. If there are no templates on the page, click "New" in the top right, then select "More templates" or "More."
 
 2.  Select the Whiteboards tile. The tile is labeled “Whiteboard.”
 
@@ -47028,7 +46908,7 @@ Dictation follows your browser’s language and works in Amharic, Chinese (Simpl
 
 Everyone on a board works on it live and can rearrange what’s there. To see what a teammate is looking at, follow them around the board.
 
-To bring people onto a board, open it and click "Share." People outside your organization can join if you invite them by email. On Team and Enterprise plans, **Email invitations outside your organization** needs to be on in **Organization settings \> Artifacts**. Learn more about **[sharing artifacts](share-artifacts-claude-help-center.md)**.
+To bring people onto a board, open it and click "Share." People outside your organization can join if you invite them by email. On Team and Enterprise plans, **Email invitations outside your organization** needs to be on in **Organization settings \> Artifacts**. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
 ## Turn your board into something else
 
@@ -47426,6 +47306,8 @@ Path: 15-Claude-AI-Features/get-started-with-the-new-look-in-claude.md
 
 # Get started with the new look in Claude
 
+Updated today
+
 
 This article explains how to find your way around the new look for Claude on the web and in Claude Desktop, and how to switch back to the old look. Your chats, projects, artifacts, plan, and models stay the same.
 
@@ -47435,23 +47317,23 @@ If your account menu shows "Try the new look," select it. Otherwise there's noth
 
 ## Check if you have the new look
 
-Click your initials or name in the lower left corner. If you see "Back to the old look," you have the new look.
+Click your initials or name in the lower left corner. If you see "Back to the old look," you have the new look. Seeing your library in your sidebar doesn't by itself mean you have it.
 
 ## What's in the sidebar
 
 The sidebar includes:
 
-- **New chat:** Start a chat. To start a project, doc, deck, or design, hover over "New chat" and click the arrow (or “Create,” if you see it).
+- **New chat:** Start a chat. To start a project, doc, deck, or design, click "Create" under "New chat."
 
-- **Pinned:** Find your pins at the top. To pin a chat, hover over it, click the three-dot menu "···," and select "Pin." To pin a connector app, hover over Library, click "+," and select "Pin to sidebar."
+- **Pinned:** Find your pins at the top. To pin a chat, hover over it, click the three-dot menu "···," and select "Pin." To pin a connector app, hover over your library, click "+," and select "Pin to sidebar."
 
 - **Sections:** Group chats, artifacts, projects, and apps under your own headings. Drag an item into a section, or click the three-dot menu "···" on the item and select "Move to section."
 
-- **Recents:** See chats from the last day, or your most recent chats. Click "Show all" to see the rest in Library. Hover over Recents and click the filter icon to show the last week or "All chats."
+- **Recents:** See chats from the last day, or your most recent chats. Click "Show more," then "Show all," to see the rest in your library. Hover over Recents and click the filter icon to show the last week or "All time."
 
-- **Projects:** Find all your projects.
+- **Projects:** Find all your projects. If you don't see it in the sidebar, open your library and select the Projects tab.
 
-- **Library:** Find your chats and artifacts, organized by day. To find a chat in a project, open the project.
+- **Your library:** Find your chats and artifacts. To find a chat in a project, open the project. If you see tabs there, right-click one and select "Pin to sidebar."
 
 - **Explore:** Find plugins, connectors, and skills, plus scheduled tasks and other features on your plan. You can also find artifacts people made with Claude and make your own versions. Learn more in **[Use Explore to find and make your own artifacts](https://support.claude.com/en/articles/18944521)**.
 
@@ -47876,12 +47758,144 @@ If the first answer is off, you do not need to rephrase the whole request. Simpl
 
 ---
 
+## Change the model, effort, and thinking settings | Claude Help Center
+
+Source: https://support.claude.com/en/articles/8664678-how-can-i-change-the-model-version-that-i-m-chatting-with
+Path: 15-Claude-AI-Features/how-can-i-change-the-model-version-that-i-m-chatting-with.md
+
+# Change the model, effort, and thinking settings
+
+
+The model menu next to the send button controls three settings: which Claude model you're chatting with, how much effort it puts into each response, and whether it uses thinking. This article explains how to change each one and when to use them.
+
+## Change the model
+
+1.  Start chatting with Claude or open an existing chat.
+
+2.  The selected model and effort level appear next to the send button.
+
+3.  To change the model, click on the model name and choose which Claude model you'd like to chat with instead.
+
+4.  Click "More models" to view additional options.
+
+If you're on an Enterprise plan and a model or effort level you expect is missing, your administrator may have turned it off for your role. If every new chat starts on the same model and effort level, your administrator may have configured it this way. You can still change both within a chat.
+
+**Note:** You can change the model, effort level, or thinking setting at any point in a conversation. Changes apply starting with Claude's next response.
+
+### Change the model on Claude Mobile
+
+Tap the model name in the message box. If you don't see it, tap the message box first. Then tap the model you want, or tap "More models" for others.
+
+To change effort, tap "Effort" in the same list, then choose a level. Some models don't have effort levels.
+
+------------------------------------------------------------------------
+
+## Choose an effort level
+
+The effort level controls how much thinking Claude applies to a response. Higher effort means more thorough responses, but they take longer and use more tokens, so you'll reach your usage limits faster.
+
+The effort selector is available for Claude Fable 5.2, Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.1, Opus 5, Sonnet 5, Fable 5, Opus 4.7, Opus 4.6, and Sonnet 4.6.
+
+To change the effort level:
+
+1.  Click the model name next to the send button.
+
+2.  Click "Effort."
+
+3.  Choose a level.
+
+Each model has a recommended effort level, marked as "Default" in the menu:
+
+- **Low** and **Medium** work well for routine tasks and stretch your usage further.
+
+- **High** offers the best overall balance of quality and speed.
+
+- **Extra high** (xhigh) is designed for long-running coding and agentic tasks, offering deeper reasoning than high without the full token cost of max. Available on Opus 4.7 and newer models.
+
+- **Max** is the most thorough option, best for tasks requiring the deepest possible reasoning and most thorough analysis.
+
+Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)**.
+
+------------------------------------------------------------------------
+
+## Use thinking
+
+Thinking lets Claude spend more time breaking down problems, planning solutions, and exploring different approaches before responding.
+
+Thinking and effort are separate settings, and you can use any combination of the two. The effort level controls how thorough Claude is with every response. The thinking toggle controls whether Claude works through its reasoning in an expandable section before responding.
+
+Thinking cannot be turned off in Claude when using Claude Fable 5.2, Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5, Claude Fable 5.1, or Claude Opus 5.
+
+On Fable 5.2, Opus 5.5 and Fable 5.1, thinking is always on at every effort level, including on the Claude API. On the Claude API, these models return an error for requests that set thinking to disabled or set a manual thinking budget (`budget_tokens`). Use adaptive thinking and set the effort level instead.
+
+For Haiku 5.5 and Opus 5 on the Claude API, thinking can be turned off at effort levels high and below, but attempting to disable thinking at xhigh or max effort returns an error. If you run Sonnet 5.5 on the Claude API with thinking turned off, use the new `between_tools` setting to turn upfront thinking off. With `between_tools`, thinking only happens between tool calls, and total response time is the same or faster. Sonnet 5.5 returns an error for requests that set thinking to disabled, so make this change before you switch models.
+
+### Turn thinking on or off
+
+For models with effort levels:
+
+1.  Click the model name next to the send button.
+
+2.  Mouse over "Effort."
+
+3.  Switch the "Thinking" (or “Extended”) toggle on or off.
+
+The thinking toggle doesn’t appear for models where thinking is always on. To make Claude think less on these models, choose a lower effort level.
+
+For other models:
+
+1.  Click the model name next to the send button.
+
+2.  Switch the "Extended" toggle on or off.
+
+### View Claude's thought process
+
+When thinking is enabled, you'll see:
+
+- A "Thinking" indicator with a timer showing how long Claude has been processing.
+
+- An expandable "Thinking" section above Claude's response.
+
+Click the "Thinking" section to view Claude's thought process summary and problem-solving approach. Reviewing it can be valuable for verifying how Claude arrived at its conclusion.
+
+### Incomplete thought processes
+
+Occasionally, you may notice that Claude's thinking stops before it's complete, with a message stating that the rest of Claude's thought process is not available.
+
+This happens when Claude's thinking involves information our safety systems have identified as potentially posing an elevated risk of harm or misuse per our **[Usage Policy](https://www.anthropic.com/legal/aup)**.
+
+If the incomplete thought process affects Claude's ability to help with your request, you can try reframing your prompt to help Claude approach the problem from a different angle.
+
+### Choose the right settings for your task
+
+For everyday tasks, the defaults work well. Simple questions, basic information requests, and general writing don't need extra effort or thinking, and lower effort stretches your usage further.
+
+For complex tasks, raise the effort level, turn on thinking, or both. These settings help most with:
+
+- Mathematical calculations and proofs
+
+- Competition-level coding challenges
+
+- Comprehensive project planning
+
+- Detailed document analysis
+
+- Multi-step technical problems
+
+For complex coding and agentic tasks on Opus 4.7 or newer, try Extra high (xhigh) first. For the most difficult, correctness-critical work, choose Max effort and expect longer response times.
+
+Whichever settings you choose, be specific about your problem or question. Clear prompts help Claude use its effort and thinking time effectively.
+
+---
+
 ## Delete or rename a conversation | Claude Help Center
 
 Source: https://support.claude.com/en/articles/8230524-how-can-i-delete-or-rename-a-conversation
 Path: 15-Claude-AI-Features/how-can-i-delete-or-rename-a-conversation.md
 
 # Delete or rename a conversation
+
+Updated today
 
 
 *This article is about our consumer products (e.g. Claude Free, Claude Pro). For our commercial products (e.g. Claude for Work, Claude API), see **[here](https://privacy.claude.com/en/articles/11117329-how-can-i-delete-or-rename-a-conversation)**.*
@@ -47904,11 +47918,11 @@ You can delete or rename your conversations with Claude at any time. This articl
 
 **To delete multiple conversations at once:**
 
-1.  Go to your recent chats (**[claude.ai/recents](https://claude.ai/recents)**).
+1.  Go to **[your recent chats](https://claude.ai/recents)**. In your library, select the "Chats" tab, or set **Type** to "Chats" (on **Recents** if you see tabs), so that "Select all" doesn't pick artifacts too.
 
 2.  Hover over the conversation you want to delete and click the "⋮" button on the right side.
 
-3.  Click "Select." If you don't see it, click the filter icon first.
+3.  Click "Select." If you don't see it, click the filter icon first. If your library has a **Chats** tab, hover over a chat, click "···," then "Select." If your library has tabs but no **Chats** tab, hover over a chat in **Recents** and select its checkbox.
 
 4.  Click the checkbox on the left side of additional conversations you want to delete, or click "Select all" at the top.
 
@@ -47963,7 +47977,7 @@ Learn more about **[how Anthropic deletes your data](https://privacy.claude.com/
 
 To delete all data associated with your Claude account, delete your account. Account deletion is permanent, and you won't be able to recover your account or conversation data.
 
-Learn more about **[deleting your Claude account](https://support.claude.com/en/articles/9028421-how-can-i-delete-my-claude-account)**.
+Learn more about **[deleting your Claude account](../21-Account-Support/how-can-i-delete-my-claude-account.md)**.
 
 ---
 
@@ -48047,7 +48061,7 @@ On Enterprise plans, you can turn project sharing on or off for specific roles.
 
 - Existing sharing settings and permissions don't change.
 
-To learn how users share projects, see **[Manage project visibility and sharing](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing)**.
+To learn how users share projects, see **[Manage project visibility and sharing](manage-project-visibility-and-sharing.md)**.
 
 ---
 
@@ -48156,7 +48170,7 @@ Path: 15-Claude-AI-Features/how-claude-suggests-connected-apps.md
 
 # How Claude suggests connected apps
 
-April 23, 2026
+Updated today
 
 
 When you connect an app like Spotify or Instacart to Claude, you don’t have to ask for it by name every time. Claude can bring up a connected app on its own when it fits what you’re doing. This article covers when that happens, how Claude picks between apps, and how you stay in control.
@@ -48197,7 +48211,7 @@ You control which of your connected apps Claude can bring into a conversation.
 
 **Disable an app for one conversation**: Click the “+” in the lower left of the chat, hover over Connectors, and toggle the app off. Claude won’t use it for that conversation.
 
-**Disconnect an app entirely**: Go to **[Customize \> Connectors](https://claude.ai/customize/connectors)**, find the app, and disconnect it. Claude stops accessing it immediately.
+**Disconnect an app entirely**: Go to **[your connectors](https://claude.ai/customize/connectors/yours)**, find the app, and disconnect it. Claude stops accessing it immediately.
 
 For more on managing connected apps, see **[Use connectors to extend Claude’s capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)**.
 
@@ -48306,7 +48320,7 @@ If you used your Claude account to authenticate into Claude Code, your sign-ins 
 
 ## Unable to access your account?
 
-If you're unable to sign into your account to log out of all sessions, contact our Support team by clicking on the message icon in the bottom right of any Help Center page. For additional information, refer to **[How to get support](how-to-get-support-claude-help-center.md)**.
+If you're unable to sign into your account to log out of all sessions, contact our Support team by clicking on the message icon in the bottom right of any Help Center page. For additional information, refer to **[How to get support](https://support.claude.com/en/articles/9015913)**.
 
 ---
 
@@ -48523,10 +48537,32 @@ These are executable code files that Claude can run to handle complex operations
 
 ---
 
+## How to get support for Claude for Government | Claude Help Center
+
+Source: https://support.claude.com/en/articles/13047024-how-to-get-support-for-claude-for-government
+Path: 15-Claude-AI-Features/how-to-get-support-for-claude-for-government.md
+
+# How to get support for Claude for Government
+
+October 8, 2026
+
+
+**Please note:** This page is hosted outside of Claude for Government's FedRAMP boundary. Don't share sensitive information with our AI support bot.
+
+This article explains how Claude for Government Admins can contact Anthropic Support. We've designed a specialized process to ensure your sensitive information remains secure while providing you with the help you need. Learn more about setting up and managing your agency’s deployment in the **[Claude for Government documentation](https://claude.com/docs/government/overview)**.
+
+## How to get started
+
+Claude for Government Desktop Org Admins or Tenant Admins can click "Support" at the bottom of the Claude for Government admin portal. This will open a help center article with a messenger icon in the lower right corner. Click "Send us a message" to initiate the support process.
+
+**Note:** Only Claude for Government Desktop Org Admins and Tenant Admins can access this prioritized support path. If you have a different role and need to contact Support, please have an Org Admin or Tenant Admin submit the request on your behalf.
+
+---
+
 ## How to get support | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9015913
-Path: 15-Claude-AI-Features/how-to-get-support-claude-help-center.md
+Source: https://support.claude.com/en/articles/9015913-how-to-get-support
+Path: 15-Claude-AI-Features/how-to-get-support.md
 
 # How to get support
 
@@ -48725,28 +48761,6 @@ No. Chatting with Fin will not impact Claude usage or spend limits.
 
 ---
 
-## How to get support for Claude for Government | Claude Help Center
-
-Source: https://support.claude.com/en/articles/13047024-how-to-get-support-for-claude-for-government
-Path: 15-Claude-AI-Features/how-to-get-support-for-claude-for-government.md
-
-# How to get support for Claude for Government
-
-October 8, 2026
-
-
-**Please note:** This page is hosted outside of Claude for Government's FedRAMP boundary. Don't share sensitive information with our AI support bot.
-
-This article explains how Claude for Government Admins can contact Anthropic Support. We've designed a specialized process to ensure your sensitive information remains secure while providing you with the help you need. Learn more about setting up and managing your agency’s deployment in the **[Claude for Government documentation](https://claude.com/docs/government/overview)**.
-
-## How to get started
-
-Claude for Government Desktop Org Admins or Tenant Admins can click "Support" at the bottom of the Claude for Government admin portal. This will open a help center article with a messenger icon in the lower right corner. Click "Send us a message" to initiate the support process.
-
-**Note:** Only Claude for Government Desktop Org Admins and Tenant Admins can access this prioritized support path. If you have a different role and need to contact Support, please have an Org Admin or Tenant Admin submit the request on your behalf.
-
----
-
 ## How to use Claude in your preferred language | Claude Help Center
 
 Source: https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language
@@ -48885,7 +48899,7 @@ No. The Stripe connector lets Claude work in your Stripe account, for example to
 
 - Contact **[Link Support](https://support.link.com/topics/link-agent-wallet)** for Link account problems, approval problems, payment-method issues, duplicate or incorrect payment amounts, an unrecognized Link payment, or a payment authorization that remains pending after a failed purchase.
 
-- Contact **[our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** if Claude Duet selected a different product, store, quantity, or option than you requested, or if Claude Duet itself didn't work correctly. You can tell Claude Duet what happened directly in the chat and it will pass your report to our team.
+- Contact **[our Support team](how-to-get-support.md)** if Claude Duet selected a different product, store, quantity, or option than you requested, or if Claude Duet itself didn't work correctly. You can tell Claude Duet what happened directly in the chat and it will pass your report to our team.
 
 - If you don't recognize a purchase, deny any pending approval requests, disconnect Link from Claude Duet, and contact Link Support promptly.
 
@@ -49664,7 +49678,7 @@ Once you have one artifact, build the next from it without explaining the work a
 
 You can share an artifact and edit it directly with your team, on a page that Claude hosts. Everyone opens the same page and sees the artifact and its comments, not your conversation with Claude. In a doc, deck, design, sheet, or whiteboard, people with edit access can work at the same time and see each other's changes as they happen. Claude keeps working on it too, whenever you or a teammate with edit access asks for a change.
 
-Other people can't open an artifact until you share it. To share, click **Share** at the top right of the artifact and choose what each person can do. People you invite need a Claude account. For every sharing setting and the options on each plan, see [Share artifacts(opens in new tab)](https://support.claude.com/en/articles/9547008-share-artifacts) in the Help Center.
+Other people can't open an artifact until you share it. To share, click **Share** at the top right of the artifact and choose what each person can do. People you invite need a Claude account. For every sharing setting and the options on each plan, see [Share artifacts(opens in new tab)](share-artifacts.md) in the Help Center.
 
 On Team and Enterprise plans, you can also share with everyone in your organization. Anyone there can then open the artifact, even people you didn't send the link to, so check what's in it first. If only a few people should see it, share it with just those people.
 
@@ -50127,6 +50141,163 @@ If something doesn’t work as expected, use the in-app feedback button.
 
 ---
 
+## Manage project visibility and sharing | Claude Help Center
+
+Source: https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing
+Path: 15-Claude-AI-Features/manage-project-visibility-and-sharing.md
+
+# Manage project visibility and sharing
+
+
+Project visibility and sharing features are available to users on Team or Enterprise plans. This article assumes that public projects and project sharing are enabled for your organization. Admins can turn either off. For more information, see **[Control project sharing for your organization](https://support.claude.com/en/articles/9927533)**. This article covers classic projects. The new version of projects (beta) are private to the user who creates them and can't be shared.
+
+Sharing a project with a group requires an Enterprise plan and is currently in beta.
+
+## Understand the two project visibility options
+
+When creating a project on a Team or Enterprise plan, you can choose between two initial visibility options:
+
+- **Public:** Everyone in your organization can view and use the project.
+
+- **Private:** Only invited members can view and use the project.
+
+## What are public projects?
+
+If you choose to share a project with the rest of your organization upon creation, this means that any other member of your team can find it by browsing or searching the **[Organization tab in the Projects section](https://claude.ai/projects?category=team)**, and use it to start a chat. Even if a project is public, your chats within that project will be private and inaccessible to other members of your organization unless you manually share them.
+
+### Can I change a project from public to private?
+
+Yes, you can switch the visibility of a project you created as public to private at any time by opening the project and clicking the “Share” button to the right of the project name.
+
+Click “Everyone at \[your organization\]” under **General access** and select “Only people invited” to change the project from public to private.
+
+## What are private projects?
+
+Choosing “Only people invited” keeps your project private so that you are the only user with access by default. All content within the project (chats, project knowledge, and artifacts) remains inaccessible to other members unless they are explicitly invited.
+
+### Can I change a project from private to public?
+
+Yes, you can switch the visibility of a project you created as private to public at any time by opening the project and clicking the “Share” button to the right of the project name.
+
+Click “Only people invited” under General access and select “Everyone at \[your organization\]” to change the project from private to public.
+
+## Add and remove access to private projects
+
+### To add members to a private project
+
+1.  Click the "Share" button to the right of the project name.
+
+2.  In the window that appears, add people from your organization by name or email address. On Enterprise plans, you can also add a group if its visibility settings allow project sharing. Groups appear in the results with a group icon and the label **Group**.
+
+3.  Select the appropriate permission level:
+
+    - **Can view:** Members can see project contents, knowledge, and instructions, and chat within the project, but cannot edit it.
+
+    - **Can edit:** Members can modify project instructions and knowledge, update member settings, add project tags (beta) on Enterprise plans, and actively contribute to the project. Tag names and values are visible to all users in your organization, so keep sensitive information out of them.
+
+This will share the project and knowledge base with the member, but your chats will remain private unless you choose to share them.
+
+### To remove members from a private project
+
+1.  A project member with "Can edit" permissions can open the project's "Share" menu.
+
+2.  Click on the role to the right of the member's name.
+
+3.  Select "Remove access."
+
+4.  After being removed, they will no longer be able to access this project or its content.
+
+### Add members in bulk
+
+You can add multiple users at once by copying and pasting a list of email addresses into the **Add people or groups** field after clicking “Share."
+
+### Share a project with a group
+
+Sharing a project with a group is currently in beta for Enterprise plans.
+
+On Enterprise plans, you can share a project with a group instead of adding each member individually. Access follows group membership, so members who join the group later get access automatically, and members who leave lose it.
+
+Before you can share with a group, an admin needs to turn on **Share resources with this group** in the group's visibility settings. See **[Manage groups and group spend limits on Enterprise plans](../17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)**.
+
+1.  Click the "Share" button to the right of the project name.
+
+2.  Type the group name in the **Add people or groups** field.
+
+3.  Select the group from the results.
+
+4.  Select "Can view" or "Can edit."
+
+5.  Click "Share."
+
+A few things to know:
+
+- A newly visible group can take a few minutes to appear in the picker.
+
+- Access changes can take up to five minutes to apply.
+
+- Group members only get access if they're also members of the organization the project belongs to. A group can span child organizations, but a shared project stays scoped to its own organization.
+
+- Once a project is shared with a group, every member of that group can open it, even if the group isn't visible to their organization. Visibility controls who can find a group in the picker, not who can reach a project that's already shared.
+
+- If a member leaves a group, they lose access to projects shared through it unless they have access another way.
+
+- Deleting a group removes its access to any projects shared with it.
+
+### Email notifications
+
+When someone shares a project with you, you'll receive an email notification letting you know about the new shared project and your permission level.  
+​
+
+### “Shared with you” tab
+
+Projects that have been shared with you will appear in a "Shared with you" tab on your **[Projects section](https://claude.ai/projects?category=shared_with_me)**, making it easy to find and access collaborative work.
+
+### What happens when archiving a shared project?
+
+Archiving a project doesn't reset its sharing permissions or remove members. All members, permission levels, and project knowledge are preserved, and everything is restored exactly as it was when you unarchive the project. To revoke someone's access, remove them in the project's sharing settings before or after archiving.
+
+## If you can't share projects
+
+Owners can turn off project sharing for your organization. On Enterprise plans, they can also turn it off for specific roles. When sharing is off for you:
+
+- You can still open a project's “Share” menu, but you'll see "Project sharing is turned off by your administrator." You can't add new users or groups.
+
+- You can still change or remove existing access.
+
+- Projects that are already shared stay shared, and users who already have access keep it.
+
+- If sharing is off for your whole organization, public projects become private, so people who only had access because a project was public lose it. They stay private if your admin turns sharing back on.
+
+Contact your admin if you need to share a project.
+
+## Share and unshare chats
+
+Chats within a project are not shared by default.
+
+### To share a chat
+
+1.  Click the "Share" button in the upper right corner of your chat.
+
+2.  Click the "Share" button in the pop-up to create a shareable link.
+
+The chat snapshot includes all messages that were sent prior to sharing the chat, including any artifacts. All messages sent after sharing a chat will remain private by default. However, you can choose to update the shared snapshot to include new messages.
+
+### To update a shared chat
+
+1.  Open the "Share" menu.
+
+2.  Click “Update" next to “New messages since last shared” to include any new messages in the shared snapshot.
+
+### To unshare a chat
+
+1.  Navigate to the "Share" menu.
+
+2.  Click the visibility dropdown.
+
+3.  Change the chat from "Shared" to "Private" to disable the direct link.
+
+---
+
 ## Manage your active sessions | Claude Help Center
 
 Source: https://support.claude.com/en/articles/13124001-managing-your-active-sessions
@@ -50169,7 +50340,7 @@ If you see a session you don't recognize or no longer need, you can terminate it
 
 4.  Confirm your choice in the modal that appears.
 
-**Note:** Once a session is terminated, that device will need to log in again to access your account, except in Claude Code. An Apple Watch signs in again by itself when it's near your iPhone. Learn more about **[signing out of Claude for Apple Watch](use-claude-for-apple-watch-claude-help-center.md)**.
+**Note:** Once a session is terminated, that device will need to log in again to access your account, except in Claude Code. An Apple Watch signs in again by itself when it's near your iPhone. Learn more about **[signing out of Claude for Apple Watch](https://support.claude.com/en/articles/18637277)**.
 
 ## Log out of your current session
 
@@ -50312,30 +50483,30 @@ Path: 15-Claude-AI-Features/move-from-standalone-claude-design-to-claude.md
 
 # Move from standalone Claude Design to Claude
 
+Updated today
 
-Claude Design now lives in Claude. The standalone Claude Design site (claude.ai/design) will close on December 14, 2026, and you can still access it until that date. This article explains what's changing and when, how to move your work, and what happens to it.
+
+Claude Design is now built into Claude. You can start a design in any conversation, in Claude Code, or from the **Artifacts** page (called "Your library" on Free, Pro, Max, and Ultra plans). You no longer have to go to a separate site to design, so we closed claude.ai/design on December 14, 2026. If you still have projects from that site, this article explains how to move or download them.
 
 Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans.
 
-## What's changing and when
+**Important:** The standalone version closed on December 14, 2026. You can no longer open your projects there, fix their files, or read their chats and comments. To move or download a project, open the **Artifacts** page in Claude (called "Your library" on Free, Pro, Max, and Ultra plans), open the "…" menu on the project's row, and choose "Move to Claude" or "Download project."
 
-You can keep using the standalone version until it closes on December 14, 2026. Move or download your projects before then.
+## What changed
 
-When you start a new design, design system, or slide deck in Claude, it's created as an artifact.
+Going to claude.ai/design now opens Claude. You can make new designs there, on a full canvas.
+
+Projects you move will work a little differently. They open one page at a time, without the canvas. To edit a page by hand, choose "Convert to Artboards." This counts toward your usage limits.
 
 ## What happens to your work
 
-When you move a design system, the original stays in the standalone version. Your chats and comments can't move to Claude, so they stay in the standalone version and are deleted some time after it closes.
-
-**Important:** Design systems that have already moved are read-only for everyone in the standalone version. If you've kept editing one there, those changes didn't move, so make them again in Claude.
+Projects and design systems you move become artifacts in Claude. Chats and comments don't move.
 
 ## What you need to do
 
-- Move your design systems now.
+- Move or download the projects and design systems you want to keep. See **[What happens to your projects](#h_1d425b60a1)**.
 
 - On Team and Enterprise plans, ask your organization's owner to set a default design system to get the most out of artifacts.
-
-- Move the projects you want to keep. See **[What happens to your projects](#h_1d425b60a1)**.
 
 - If you're a Team or Enterprise owner, check that artifacts and design systems are turned on. On Enterprise plans, design systems are off by default.
 
@@ -50353,15 +50524,13 @@ When you move a design system, the original stays in the standalone version. You
 
 If the setting is off during the move, what moves arrives shared only with its owner and the people added by name. Turning the setting on later doesn't share it.
 
-To keep one design system from being shared with everyone, turn off "Published" in the standalone version before the design system moves. Once it moves, the design system is shared only with its owner and the people added to it by name. Turning off "Published" after the move doesn't change anything in Claude. Keep your organization's default design system published.
-
 If a design system moved while the setting was on, it stays shared after you turn the setting off. It stays shared until someone who manages it stops sharing it.
 
 If a design system isn't shared with everyone after the move, an Owner or Primary Owner can share it. If that Owner didn't create the design system, its creator must first invite them in the Share dialog at the highest access level.
 
 ## After the move
 
-Your moved design systems appear in the design system menu when you make designs and slide decks in Claude. To see them all, choose "View design systems" from the Claude Design menu on the **Artifacts** page (called **Library** for some accounts).
+Your moved design systems appear in the design system menu when you make designs and slide decks in Claude. To see them all, choose "View design systems" from the Claude Design menu on the **Artifacts** page or your library.
 
 Owners can set your organization's default design system here. Open a design system's menu and choose "Set as default." Click a design system's name to open it.
 
@@ -50369,7 +50538,7 @@ A moved design system keeps its files as they were, and Claude can use it right 
 
 People who can edit it see "Finish setting up," which asks Claude to reorganize the files so you can preview and edit sections.
 
-**Important:** You can't undo "Finish setting up," and your own navigation or interactive pages may not come back as they were. Download a copy from the standalone version first.
+**Important:** You can't undo "Finish setting up," and your own navigation or interactive pages may not come back as they were. To keep a copy, duplicate the design system first.
 
 Learn more about **[getting started with Claude Design](get-started-with-claude-design.md)**.
 
@@ -50377,55 +50546,31 @@ Learn more about **[getting started with Claude Design](get-started-with-claude-
 
 The results of the move list the design system with a short reason.
 
-Anyone who can edit the design system can fix problems with its files or size. If you can't edit it, ask its owner.
-
 If you can't open a design system, it shows as "Private," with no name or owner. This applies to Owners too. Ask the people in your organization to check their own design systems.
 
 "View last move" in the Claude Design menu shows the most recent organization-wide move, however long ago it ran. A reason listed there may be out of date.
 
-**To fix a design system:**
+You can no longer fix files in a design system that hasn't moved.
 
-1.  Open the design system in the standalone version.
+If a design system can move without some of its files, the review offers that option. Download the design system first, because you can't move those files later.
 
-2.  Click "Check" on the **Check whether this design system can move to Claude** card.
-
-3.  Fix the files the check lists, using the table below.
-
-4.  Click "Check again" until it says "Nothing found in the way."
-
-5.  Move the design system the same way you move a project. See **[What happens to your projects](#h_1d425b60a1)**.
-
-[TABLE]
-
-If the whole design system is too large, the card says "It's too large. Make it smaller." instead of listing files. Remove files you don't need, then check again.
-
-**Note:** The `uploads` folder often contains duplicate files, so it's an easy place to start trimming down a design system.
+If it can't move, choose "Download project" from the "…" menu on its row to keep a copy of its files.
 
 Some reasons need an Owner of your organization to fix them. For example, **Design systems** is off for your organization, or the design system owner's role doesn't include design systems. Once they're fixed, move the design system again.
 
-Sometimes the card says "Can't move this design system" without saying why. If this happens, click "Download design system" to keep a copy of its files. You can click "Check again" later, and if it still can't move, let us know. See **[Get help](#h_5acf964297)**.
+If a design system can't move and you don't know why, let us know. See **[Get help](#h_5acf964297)**.
 
 ### If a design system has already moved
 
 A later move doesn't update a design system that has already moved. Moving many projects at once, including with "Move everything," skips it, even after its artifact is deleted.
 
-**Important:** Deleting a moved design system's artifact in Claude removes its link, version history, comments, and any changes or sharing made in Claude. Don't delete the artifact in any of these cases. If you do, the design system can't be moved again.
-
-- The design system's owner has left your organization.
-
-- Someone other than the owner would do it. An admin or the Primary Owner can delete the artifact but can't move the design system.
-
-- **Artifacts**, **Design systems**, or **Claude Design** is off for your organization or for the owner's role, or a payment is past due.
-
-- You're on the Free plan.
-
-- Your organization has the HIPAA-ready configuration.
+**Important:** Deleting a moved design system's artifact in Claude removes its link, version history, comments, and any changes or sharing made in Claude. Don't delete the artifact to move the design system again, because you might not be able to move it.
 
 If you're not sure, contact us before you delete anything.
 
 ## What happens to your projects
 
-Until they're moved, your projects stay in the standalone version and keep working until it closes. The **Artifacts** page in Claude also lists up to 300 of your most recent ones, and they open in the standalone version.
+The **Artifacts** page or your library in Claude lists up to 300 of your most recent projects from the standalone version.
 
 When you move a project to Claude, it becomes an artifact.
 
@@ -50435,29 +50580,33 @@ When you move a project to Claude, it becomes an artifact.
 
 - Organizations with the HIPAA-ready configuration can move projects once an owner turns on **Artifacts** and **Design**. Moved projects and design systems aren't covered under your Business Associate Agreement (BAA), so keep protected health information (PHI) out of them. See **[For Team and Enterprise owners](#h_821522af39)**.
 
-- Organizations with zero data retention (ZDR) for Claude Code can move projects once an owner turns on artifacts. ZDR doesn’t cover artifacts. If artifacts stay off there, download your projects before the standalone version closes.
+- Organizations with zero data retention (ZDR) for Claude Code can move projects once an owner turns on artifacts. ZDR doesn’t cover artifacts. While artifacts are off for your organization, people can't move or download their projects.
 
-To move a project:
+To move a project you own:
 
-1.  Open the project in the standalone version at claude.ai/design. Only the project's owner can move it.
+1.  Open the **Artifacts** page in Claude on the web. If you see your library instead, open it, and select "Artifacts" if you see tabs.
 
-2.  Start the review from the pop-up or from the banner at the top of the project.
+2.  Open the "…" menu on the project's row.
 
-3.  Read the review. It lists what moves, anything that will work differently, and what stays behind. You can also download a copy as a .zip file. Then confirm the move.
+3.  Choose "Move to Claude."
 
-4.  Keep the tab open until the move finishes.
+4.  Read the review.
 
-5.  Open the project in Claude. It's now an artifact on the Artifacts page.
+5.  Click "Move project."
 
-After the move, the copy in the standalone version is read-only for everyone, and this can't be undone. Your chats and comments stay in that copy, where you can read them until the standalone version closes. Most sharing carries over.
+6.  Keep the tab open until the move finishes.
+
+A move can't be undone. Chats and comments don't move, and you can no longer read them. Most sharing carries over.
 
 To move several projects at once:
 
-1.  Open the **Artifacts** page in Claude on the web. If you belong to more than one Claude organization, make sure the right one is selected first.
+1.  Open the **Artifacts** page in Claude on the web. If you see your library instead, open it, and select "Artifacts" if you see tabs.
 
-2.  Click "Move" in the **Claude Design lives here now** banner, or "Move your projects" above your list.
+2.  If you belong to more than one Claude organization, make sure the right one is selected first.
 
-3.  If you see neither, open the Claude Design menu and choose "Move from standalone…" or "Move." To open the menu, click the "…" button on the **Design** tile. If there's no Design tile, click the "…" button at the top right of the page.
+3.  Click "Move" in the **Claude Design lives here now** banner, or "Move your projects" above your list.
+
+4.  If you see neither, open the Claude Design menu and choose "Move from standalone…" or "Move." To open the menu, click the "…" button on the **Design** tile. If there's no Design tile, click the "…" button at the top right of the page.
 
 Most people get a list of their own projects, templates, and design systems to choose from.
 
@@ -50469,7 +50618,7 @@ On Team and Enterprise plans, Owners and the Primary Owner see three choices:
 
 If you don't see "Move everything," check that you're an Owner or the Primary Owner, and that **Claude Design** and **Artifacts** are both turned on in **Organization settings**. Only an Owner or the Primary Owner can start it, not an Admin.
 
-Most projects keep their owner, and private projects stay private. If a project's owner has left your organization, it goes to an owner of your organization, usually the Primary Owner, and Claude shows that person a list called "Projects moved to you." Anything that can't move stays in the standalone version, and the results say why. Before December 14, 2026, download anything that can't move. As with any move, the standalone copies of moved projects become read-only for everyone.
+Most projects keep their owner, and private projects stay private. If a project's owner has left your organization, it goes to an owner of your organization, usually the Primary Owner, and Claude shows that person a list called "Projects moved to you." If something can't move, the results say why.
 
 **Important:** If your organization has a retention period that covers artifacts, a project or design system that moves, or has already moved, to Claude can be permanently deleted if nobody opens it for that period. The period starts on the day of the move and restarts when someone opens or edits the artifact. Learn more in **[Configure custom data retention controls for Enterprise plans](https://support.claude.com/en/articles/10440198)**.
 
@@ -50477,7 +50626,7 @@ Most projects keep their owner, and private projects stay private. If a project'
 
 If you delete a moved project's artifact in Claude, links to it stop working. Anything that existed only in the artifact is lost, including changes, comments, and sharing set in Claude.
 
-If someone else owns the artifact, such as your Primary Owner when the project's owner has left, deleting it means the project can't be moved again. Only the read-only copy in the standalone version and its download are left.
+Don't delete the artifact to move the project again, because you might not be able to move it.
 
 Moving several projects at once, including with "Move everything," skips a project that has already moved, even after its artifact is deleted.
 
@@ -50487,45 +50636,29 @@ Most projects move whole. If something is in the way, that project doesn't move,
 
 **If some files can't move**
 
-The review says how many files can't move. To see each file and the reason, open "Stays here." If you started the move from the Artifacts page in Claude, open "Left out" instead.
+The review says how many files can't move. To see each file and the reason, open "Left out."
 
-Then choose one:
+You can no longer fix files in a project that hasn't moved.
 
-- **Fix the files first.** Click "Cancel," fix the files in the standalone version, then start the review again. Fixing files requires a paid plan.
+If a project can move without some of its files, the review offers that option. Download the project first, because you can't move those files later. Then click the button with the file count, such as "Move without 3 files." Everything else in the project moves.
 
-- **Move without them.** Click the button with the file count, such as "Move without 3 files." Everything else in the project moves.
+**Important:** Files you leave behind can't be moved later. If you've already moved the project and need them, choose "Download original files" from the artifact's menu. To see which files were left out, open the moved project in Claude and look under "Left out" in its "Move report." See **[What happens to my originals after the standalone version closes?](#h_4178c05253)**
 
-**Important:** Files you leave behind can't be moved later. They stay in the read-only copy in the standalone version and are deleted some time after it closes. They're included when you download the project as a .zip file. If you need them, download the project from the standalone version before it closes. To see which files were left out, open the moved project in Claude and look under "Left out" in its "Move report." See **[What happens to my originals after the standalone version closes?](#h_4178c05253)**
+A file can be up to 32 MB. If a project is too large, the list can show files in your uploads folder marked "Duplicate." Each is an exact copy of another file that moves, so you can move without it.
 
-Before you fix files, download the project so you keep a copy of anything you remove. Then use this table:
-
-[TABLE]
-
-A file can be up to 32 MB. If a file and a folder have the same name, rename or delete the file. The project can't move until you do. If a project is too large, the list can show files in your uploads folder marked "Duplicate." Each is an exact copy of another file that moves, so you can move without it.
-
-If the project can't move even without those files, the banner at the top of the project says "This project can't move yet." To fix it:
-
-1.  Click "See what's in the way."
-
-2.  Fix what's listed.
-
-3.  Click "Check again."
+If the project can't move, choose "Download project" from the "…" menu on its row to keep a copy of its files.
 
 **If you're moving several projects**
 
-Projects with files in the way stay in the standalone version, and the rest move. The results list them under **Can move without some files**.
+Projects with files in the way don't move, and the rest do. The results list them under **Can move without some files**. To move them without those files, check which projects are selected, then click "Move without those files."
 
-- To keep those files, open each project in the standalone version and fix the files first.
-
-- To move without those files, check which projects are selected, then click "Move without those files."
-
-If you've closed the results, look for the notice about projects that didn't move. You'll find it on the **Artifacts** page in Claude and on the home page of the standalone version, with a button such as "Review 3 projects."
+If you've closed the results, look for the notice about projects that didn't move. You'll find it on the **Artifacts** page or your library in Claude, with a button such as "Review 3 projects."
 
 After "Move everything," an Owner or the Primary Owner can move everyone's projects without those files. Use this last.
 
-**Important:** This leaves those files out for good, including in private projects. The projects' owners aren't asked and don't get a message. They may want to fix their files first, so tell them first.
+**Important:** This leaves those files out for good, including in private projects. The projects' owners aren't asked and don't get a message. They may want to download their projects first, so tell them first.
 
-1.  After people fix their files, click "Move what's left" in the banner or in the Claude Design menu on the Artifacts page, and let that move finish.
+1.  After people download what they need, click "Move what's left" in the banner or in the Claude Design menu on the **Artifacts** page, and let that move finish.
 
 2.  In the results, open "Can't move in full yet."
 
@@ -50537,7 +50670,7 @@ The review or the results say what's wrong and what to do next. For example:
 
 - **Artifacts**, **Design**, or **Design systems** are off for your organization, or your role doesn't include them. Ask an owner of your organization. See **[For Team and Enterprise owners](#h_821522af39)**.
 
-- The whole project is too large: it has more than about 4000 files or 1 GB. Download a copy, remove files you don't need, then start the move again.
+- The whole project is too large: it has more than about 4000 files or 1 GB. You can no longer remove files from it, so download a copy.
 
 - You've reached a limit on artifacts in Claude. Deleting artifacts you don't need may make room, but everything in them is lost. Then start the move again.
 
@@ -50547,7 +50680,7 @@ The review or the results say what's wrong and what to do next. For example:
 
 - Nothing has been made in the project yet. Empty projects don't move.
 
-If there's nothing you can fix, click "Download project" to keep a copy of its files. Then let us know. See **[Get help](#h_5acf964297)**.
+If there's nothing you can fix, choose "Download project" from the "…" menu on the project's row to keep a copy of its files. Then let us know. See **[Get help](#h_5acf964297)**.
 
 ## What isn't carried over
 
@@ -50557,9 +50690,7 @@ These stay in the standalone version and are deleted some time after it closes, 
 
 - Comments on your projects and design systems
 
-Pages you published with "Publish as artifact" are artifacts in Claude, so closing the standalone version doesn't affect their links. Temporary public links expire on their own in about an hour.
-
-**Important:** Downloads don't include your chats or comments. Save anything you need from them before the standalone version closes.
+Pages you published with "Publish as artifact" are artifacts in Claude, so their links still work. Temporary public links have expired.
 
 ## What works differently after a move
 
@@ -50595,7 +50726,7 @@ Your files come with a moved project, but some things work differently in Claude
 
 ## Claude Code and the MCP server
 
-After the standalone version closes on December 14, 2026, you can't read or change its projects through any of these:
+The standalone version closed on December 14, 2026, so you can no longer read or change its projects through any of these:
 
 - Its MCP server
 
@@ -50603,7 +50734,7 @@ After the standalone version closes on December 14, 2026, you can't read or chan
 
 - `/design-sync`
 
-`/design-sync` can publish your design system to Claude instead. It needs Claude Code version 2.1.329 or later, running on your own computer.
+`/design-sync` can publish your design system to Claude instead. It needs Claude Code version 2.1.329 or later, running on your own computer. If `/design-sync` asks for a link, move the design system in Claude first, then give it the artifact's link.
 
 The close doesn't affect using `/design` in Claude Code to create new designs as artifacts in Claude.
 
@@ -50627,25 +50758,25 @@ While the **Design systems** setting is off, no one can pick a design system for
 
 If your organization's default design system moves and is shared with everyone, it also becomes the default in Claude. This doesn't apply if you've already set a default there.
 
-Organizations with zero data retention (ZDR) for Claude Code can move projects once an owner turns on artifacts, which are off until then. ZDR doesn’t cover artifacts, so moved projects are kept until deleted unless your organization has a retention period that covers artifacts. If you leave artifacts off, people can download their projects before the standalone version closes. See **[Can I download all my projects?](#h_a676b76d76)**
+Organizations with zero data retention (ZDR) for Claude Code can move projects once an owner turns on artifacts, which are off until then. ZDR doesn’t cover artifacts, so moved projects are kept until deleted unless your organization has a retention period that covers artifacts. While artifacts are off, people can't move or download their projects.
 
 Organizations with the HIPAA-ready configuration can move projects once an owner turns on **Artifacts** and **Design**. Projects arrive private to their owner, and design systems move only when an owner also turns on **Design systems** and moves everything. For these organizations, this replaces what the rest of this article says about sharing and about who can move design systems. An owner can turn on Claude Docs, Slides, Design, Dashboards, and Motion in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)** after accepting the terms. These artifact types, moved projects and design systems, and standalone Claude Design aren't covered under your BAA, so keep PHI out of them.
 
-If the standalone version of Claude Design is off, an Owner turns it on in **Organization settings \> Claude Design**. While it's off, no one can move or download projects. If your organization uses custom roles, each person's role also needs **Claude Design \[standalone\]**.
+If **Claude Design \[standalone\]** is off, an Owner turns it on in **[Organization settings \> Claude Design](https://claude.ai/admin-settings/claude-design)**. While it's off, no one can move or download projects. If your organization uses custom roles, each person's role also needs **Claude Design \[standalone\]**.
 
 ### Before you click "Move everything"
 
 A move can't be undone. Check these first:
 
-- **Roles:** On Enterprise plans with custom roles, each project owner's role needs **Artifacts**. If they own a design system, their role also needs **Design systems**. With the HIPAA-ready configuration, each project owner's role needs **Design** too. If a role is missing something, that person's projects and design systems stay in the standalone version until the role is fixed.
+- **Roles:** On Enterprise plans with custom roles, each project owner's role needs **Artifacts**. If they own a design system, their role also needs **Design systems**. With the HIPAA-ready configuration, each project owner's role needs **Design** too. If a role is missing something, that person's projects and design systems don't move until the role is fixed.
 
 - **Design systems:** Turn on **Design systems** if you want design systems to move.
 
-- **Sharing:** Review **Organization-wide sharing**. If it's off when the move runs, work arrives shared only with its owner and the people added by name. If it's on, a published design system that isn't private can arrive shared with everyone. To review these first, open the **Design systems** tab in the standalone version in list view and check the **Published** column.
+- **Sharing:** Review **Organization-wide sharing**. If it's off when the move runs, work arrives shared only with its owner and the people added by name. If it's on, a published design system that isn't private can arrive shared with everyone.
 
-- **Your organization:** Tell people before you start. Their standalone copies become read-only, including private ones. While the move runs, they can't move several projects at once.
+- **Your organization:** Tell people before you start. While the move runs, they can't move several projects at once.
 
-After you fix roles or files, click "Move what's left" in the banner or in the Claude Design menu on the **Artifacts** page. It skips anything that's already moved. If someone rebuilt a project by hand in Claude, the original still moves as a separate artifact, and the rebuilt one doesn't change.
+After you fix roles, click "Move what's left" in the banner or in the Claude Design menu on the **Artifacts** page. It skips anything that's already moved. If someone rebuilt a project by hand in Claude, the original still moves as a separate artifact, and the rebuilt one doesn't change.
 
 If someone's role loses **Artifacts** after the move, nothing is deleted. They can still open their projects from a link, export them, and delete them. They can't edit them, change sharing, or use Claude on them until their role has **Artifacts** again.
 
@@ -50653,37 +50784,9 @@ If someone's role loses **Artifacts** after the move, nothing is deleted. They c
 
 ## Frequently asked questions
 
-### Why is a project read-only in the standalone version?
-
-It has most likely moved to Claude. If so, the banner at the top of the project says it moved. Its owner may have moved it, or someone may have moved it with other projects, for example with "Move everything." After a move, the copy in the standalone version is read-only for everyone, and work continues in Claude.
-
-To keep working, click "Open in Claude" in the banner:
-
-- If Claude says "This artifact is private," click "Request access." If there's no "Request access" button, ask an admin in your organization.
-
-- If the banner names someone to ask, ask that person to share the artifact with you.
-
-If there's no banner, you may only have view access, or your individual plan may have ended. If your plan has ended, you can still move your own projects to Claude, download them, or delete them. To download them, see **[Can I download all my projects?](#h_a676b76d76)**
-
-In the read-only copy, you can still:
-
-- **Read its chats and comments.** Open the project from the home page of the standalone version. A link to the project usually opens the artifact in Claude instead.
-
-- **Download its files.** Click "Export," or click "Share" if you own the project and it's still shared. Then choose "Project HTML." For a slide deck, it's under "More formats." You get a .zip file with every file in the project, including any that didn't move.
-
-If you own the project, you can also:
-
-- **Change sharing (Team and Enterprise plans).** Use "Share" to remove people, lower their access, or turn off its link. This isn't available for design systems. To add someone, share the artifact in Claude.
-
-- **Delete the copy.** This also deletes everyone's chats and comments in it and any files that didn't move. It can't be undone, and you can't move the project to Claude again later. The artifact in Claude isn't affected.
-
-Nobody can edit the copy, chat with Claude in it, upload files, add comments, or duplicate it.
-
-Everything you can still do in the copy keeps working until the standalone version closes. See **[What happens to my originals after the standalone version closes?](#h_4178c05253)**
-
 ### What happens to my originals after the standalone version closes?
 
-Your originals stay in the standalone version until it closes on December 14, 2026, and moved ones are read-only. Anything left there is deleted some time after it closes, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**, so move or download what you want to keep before December 14.
+The standalone version closed on December 14, 2026. Anything left there is deleted some time after it closes, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. Moving and downloading won't be available forever, so move or download what you want to keep as soon as you can.
 
 ### What if the owner of a design system or project has left my organization?
 
@@ -50691,35 +50794,47 @@ When it moves to Claude, your organization's Primary Owner becomes its owner.
 
 ### What if a project's owner is away, such as on leave?
 
-Only the owner can move the original project on its own, and it can't be given to someone else. If you can open the project in the standalone version, you can move a copy instead. Open the menu next to the project's name, choose "Duplicate project," and then move your copy. You own the copy, so share it again in Claude. Make the copy before the original moves, because a moved project can't be duplicated in the standalone version.
+Only the owner can move the project on its own, and it can't be given to someone else.
 
-"Move everything" also moves the original. It stays with its owner as long as they're still a member of your organization and their role includes **Artifacts**. If they were removed by mistake, add them back with the same email before the move. If they've left your organization, the project usually goes to the Primary Owner.
+"Move everything" also moves the project. It stays with its owner as long as they're still a member of your organization and their role includes **Artifacts**. If they were removed by mistake, add them back with the same email before the move. If they've left your organization, the project usually goes to the Primary Owner.
 
 ### Can an owner of my organization see everyone's projects and who owns them?
 
-Not in the standalone version or the move results. In the results of a move, work you can't open shows as "Private," and project rows don't name an owner.
+Not in the move results. In the results of a move, work you can't open shows as "Private," and project rows don't name an owner.
 
-"Move everything" still moves private work. But downloads don't include other people's private projects. To reach everyone, ask people in your organization to check their own projects in the standalone version before December 14, 2026.
+"Move everything" still moves private work. But downloads don't include other people's private projects. To reach everyone, ask people in your organization to check their own projects on the **Artifacts** page in Claude.
 
-### Why can't I open the standalone version before December 14?
+### Why don't I see my projects from the standalone version?
 
-The standalone version may be off for your organization or missing from your role. This can happen after your organization upgrades from a Team plan to an Enterprise plan. An Owner can turn it on in **Organization settings \> Claude Design**. If your organization uses custom roles, the Owner also adds **Claude Design \[standalone\]** to your role. While it's off, you can't move or download your projects.
+**Claude Design \[standalone\]** may be off for your organization or missing from your role. This can happen after your organization upgrades from a Team plan to an Enterprise plan. An Owner can turn it on in **[Organization settings \> Claude Design](https://claude.ai/admin-settings/claude-design)**. If your organization uses custom roles, the Owner also adds **Claude Design \[standalone\]** to your role. While it's off, you can't move or download your projects.
 
 ### Can I download all my projects?
 
-To download every project you own, click "Download" on the home page of the standalone version, then click "Download everything." The download includes your files but not your chats or comments. With the HIPAA-ready configuration, download projects one at a time instead:
+Not all at once. You can download them one at a time from the **Artifacts** page or your library in Claude:
 
-1.  Open the project in the standalone version.
+1.  Open the "…" menu on the project's row.
 
-2.  Click "Share" (or "Export," if the project has already moved), then choose "Project HTML." For a slide deck, it's under "More formats."
+2.  Choose "Download project."
 
-3.  Keep "Project archive" selected and click "Export."
+You'll get a .zip file with the project's files, but not its chats or comments.
 
-You get a .zip file with every file in the project. It's free and doesn't count toward your usage limits.
+If a project has already moved, its owner can choose "Download original files" from the artifact's menu. The .zip file includes any files the move left out, but not changes made in Claude.
+
+People who don't own a project can also download it from its row if it hasn't moved and it's in their list.
+
+### Can I delete a project I never moved?
+
+Yes, if you own it. This can't be undone.
+
+1.  Open the **Artifacts** page in Claude. If you see your library instead, open it, and select "Artifacts" if you see tabs.
+
+2.  Open the "…" menu on the project's row.
+
+3.  Choose "Delete project," then confirm.
 
 ## Get help
 
-If something didn't come over right, your original is still in the standalone version. Please let us know if your design system can't move and there's no way for you to fix it. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+If something didn't move correctly, let us know. Please also let us know if your design system can't move. Learn more about **[how to get support](how-to-get-support.md)**.
 
 ---
 
@@ -50735,23 +50850,23 @@ August 24, 2026
 
 To help you identify legitimate marketing communications from Anthropic, all our marketing emails are sent from addresses ending in anthropic.com or claude.com. Below are the official email addresses we use for marketing communications:
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#2e5a4b4f436e4b434f4742004f405a465c415e474d004d4143)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5d29383c301d38303c3431733c3329352f322d343e733e3230)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#a2c3d2cbe2c7cfc3cbce8cc3ccd6cad0cdd2cbc18cc1cdcf)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5637263f16333b373f3a783738223e2439263f357835393b)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#355b5a415c5650755058545c591b545b415d475a455c561b565a58)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#8de3e2f9e4eee8cde8e0ece4e1a3ece3f9e5ffe2fde4eea3eee2e0)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#e3828d978b918c938a80ce9786828ea38e828a8fcd828d978b918c938a80cd808c8e)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#03626d776b716c736a602e7766626e436e626a6f2d626d776b716c736a602d606c6e)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f98a98959c8ab994989095d798978d918b9689909ad79a9694)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#94e7f5f8f1e7d4f9f5fdf8baf5fae0fce6fbe4fdf7baf7fbf9)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#630d0c4e1106130f1a23060e020a0f4d000f021607064d000c0e)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#6c0203411e091c00152c09010d0500420f000d190809420f0301)
 
-- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#fe9091d38c9b8e9287be8c9b8d9b9f8c9d96d09f908a968c918e979dd09d9193)
+- [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#1d7372306f786d71645d6f786e787c6f7e75337c7369756f726d747e337e7270)
 
 Please note that these addresses are outbound only with unmonitored inboxes.
 
-Concerned about an email you received? Visit our **[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)** guide to understand your options for further assistance.
+Concerned about an email you received? Visit our **[How to get support](how-to-get-support.md)** guide to understand your options for further assistance.
 
 ---
 
@@ -50761,6 +50876,8 @@ Source: https://support.claude.com/en/articles/14116274-organize-your-tasks-with
 Path: 15-Claude-AI-Features/organize-your-tasks-with-projects-in-claude-cowork.md
 
 # Organize your tasks with projects in Claude Cowork
+
+Updated today
 
 
 Projects in Claude Cowork let you group related tasks into dedicated workspaces with their own files, context, instructions, and memory. Projects work the same way in Cowork and in Claude. New projects you create in Cowork are saved to your Claude account, so you can pick them up from your other devices. Claude Desktop also moves projects you created from a folder on your computer into your Claude account, and their folders and files stay on your computer. Learn more about **[local projects moved to your Claude account](#h_6a11f1ee1d)**.
@@ -50779,7 +50896,7 @@ The new Claude experience, which combines chat and Cowork, is available on Pro, 
 
 ## Create a project
 
-Find **Projects** in the left navigation panel and click the “+” button (or "New," if you see it) to see the three different ways to create a project:
+Find **Projects** in the left navigation panel. If you have the new look and don't see it, open your library and select the "Projects" tab. Then click the "+" button (or "New," if you see it) to see the three different ways to create a project:
 
 
 ### Start from scratch
@@ -50837,7 +50954,7 @@ Project sharing is available on Team and Enterprise plans. Projects on the new v
 
 Cowork projects share the same way as projects in Claude. You can give people in your organization “Can view” or “Can edit” access, and change or remove that access later. Learn more about **[sharing projects](../22-Safety-Policy/how-can-i-create-and-manage-projects.md#h_551239a4d4)**.
 
-Group sharing is also in beta for Enterprise plans; for more information, see **[Manage project visibility and sharing](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing#h_ee7fbc143e)**.
+Group sharing is also in beta for Enterprise plans; for more information, see **[Manage project visibility and sharing](manage-project-visibility-and-sharing.md#h_ee7fbc143e)**.
 
 ------------------------------------------------------------------------
 
@@ -51346,7 +51463,7 @@ Path: 15-Claude-AI-Features/product-claude-code.md
 
 Hand Claude a bug fix, test, or multi-day migration. You set its permissions. Steer and review from your desktop, terminal, IDE, Slack, or the web.
 
-[Download for macOS](https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect?utm_source=claude_code&utm_medium=product_page_direct&utm_term=hero)[Read documentation](../02-Claude-Code-CLI/code-home.md)
+[Download for macOS](https://claude.ai/claude-code/desktop-download?platform=mac&utm_source=claude_code&utm_medium=product_page&utm_content=hero)[Read documentation](../02-Claude-Code-CLI/code-home.md)
 
 (opens in new tab)
 
@@ -52895,7 +53012,7 @@ Claude Duet comes to you first and picks up tasks before you ask. Give it a bigg
 
 [Get the mobile app](https://www.claude.com/download)[Download for macOS](https://www.claude.com/download#desktop)
 
-Included with Pro, Max, Ultra, and Team plans. Enterprises can request private beta access. [See where it’s available](#get)
+Included with Pro, Max, Ultra, and Team plans. Enterprises can request private beta access. [See where it’s available (opens in new tab)](get-started-with-claude-duet.md)
 
 1.  8:30 AM
 
@@ -53026,7 +53143,7 @@ Gazi Ruhel, Senior Manager, Systems Engineering, Snyk
 
 Included with Pro, Max, Ultra, and Team plans. Enterprises can request the private beta through our sales team. Available in more than 150 countries.
 
-[Download Claude Duet](https://www.claude.com/download)[Download for macOS](https://www.claude.com/download#desktop)
+[Download Claude Duet](https://www.claude.com/download)[Download for macOS](https://www.claude.com/download#desktop)[Open on web](https://claude.ai/duet)
 
 ## FAQ
 
@@ -54375,7 +54492,7 @@ You can now use Claude Design in any conversation with Claude, including in Clau
 
 ### I already use Claude Design. Does anything change for me?
 
-Claude Design now works in every conversation with Claude. The standalone site at claude.ai/design stays open until December 14, 2026, so you have time to move over.
+The standalone site at [claude.ai/design](https://claude.ai/design) closed on December 14, 2026. [Learn how to move your work](https://support.claude.com/en/articles/17440474).
 
 ### What can I bring in and where can I send my work?
 
@@ -58061,163 +58178,6 @@ No. Claude does not train on your conversations, uploaded files, or research dat
 
 ---
 
-## Manage project visibility and sharing | Claude Help Center
-
-Source: https://support.claude.com/en/articles/9519189-project-visibility-and-sharing
-Path: 15-Claude-AI-Features/project-visibility-and-sharing.md
-
-# Manage project visibility and sharing
-
-
-Project visibility and sharing features are available to users on Team or Enterprise plans. This article assumes that public projects and project sharing are enabled for your organization. Admins can turn either off. For more information, see **[Control project sharing for your organization](https://support.claude.com/en/articles/9927533)**. This article covers classic projects. The new version of projects (beta) are private to the user who creates them and can't be shared.
-
-Sharing a project with a group requires an Enterprise plan and is currently in beta.
-
-## Understand the two project visibility options
-
-When creating a project on a Team or Enterprise plan, you can choose between two initial visibility options:
-
-- **Public:** Everyone in your organization can view and use the project.
-
-- **Private:** Only invited members can view and use the project.
-
-## What are public projects?
-
-If you choose to share a project with the rest of your organization upon creation, this means that any other member of your team can find it by browsing or searching the **[Organization tab in the Projects section](https://claude.ai/projects?category=team)**, and use it to start a chat. Even if a project is public, your chats within that project will be private and inaccessible to other members of your organization unless you manually share them.
-
-### Can I change a project from public to private?
-
-Yes, you can switch the visibility of a project you created as public to private at any time by opening the project and clicking the “Share” button to the right of the project name.
-
-Click “Everyone at \[your organization\]” under **General access** and select “Only people invited” to change the project from public to private.
-
-## What are private projects?
-
-Choosing “Only people invited” keeps your project private so that you are the only user with access by default. All content within the project (chats, project knowledge, and artifacts) remains inaccessible to other members unless they are explicitly invited.
-
-### Can I change a project from private to public?
-
-Yes, you can switch the visibility of a project you created as private to public at any time by opening the project and clicking the “Share” button to the right of the project name.
-
-Click “Only people invited” under General access and select “Everyone at \[your organization\]” to change the project from private to public.
-
-## Add and remove access to private projects
-
-### To add members to a private project
-
-1.  Click the "Share" button to the right of the project name.
-
-2.  In the window that appears, add people from your organization by name or email address. On Enterprise plans, you can also add a group if its visibility settings allow project sharing. Groups appear in the results with a group icon and the label **Group**.
-
-3.  Select the appropriate permission level:
-
-    - **Can view:** Members can see project contents, knowledge, and instructions, and chat within the project, but cannot edit it.
-
-    - **Can edit:** Members can modify project instructions and knowledge, update member settings, add project tags (beta) on Enterprise plans, and actively contribute to the project. Tag names and values are visible to all users in your organization, so keep sensitive information out of them.
-
-This will share the project and knowledge base with the member, but your chats will remain private unless you choose to share them.
-
-### To remove members from a private project
-
-1.  A project member with "Can edit" permissions can open the project's "Share" menu.
-
-2.  Click on the role to the right of the member's name.
-
-3.  Select "Remove access."
-
-4.  After being removed, they will no longer be able to access this project or its content.
-
-### Add members in bulk
-
-You can add multiple users at once by copying and pasting a list of email addresses into the **Add people or groups** field after clicking “Share."
-
-### Share a project with a group
-
-Sharing a project with a group is currently in beta for Enterprise plans.
-
-On Enterprise plans, you can share a project with a group instead of adding each member individually. Access follows group membership, so members who join the group later get access automatically, and members who leave lose it.
-
-Before you can share with a group, an admin needs to turn on **Share resources with this group** in the group's visibility settings. See **[Manage groups and group spend limits on Enterprise plans](../17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)**.
-
-1.  Click the "Share" button to the right of the project name.
-
-2.  Type the group name in the **Add people or groups** field.
-
-3.  Select the group from the results.
-
-4.  Select "Can view" or "Can edit."
-
-5.  Click "Share."
-
-A few things to know:
-
-- A newly visible group can take a few minutes to appear in the picker.
-
-- Access changes can take up to five minutes to apply.
-
-- Group members only get access if they're also members of the organization the project belongs to. A group can span child organizations, but a shared project stays scoped to its own organization.
-
-- Once a project is shared with a group, every member of that group can open it, even if the group isn't visible to their organization. Visibility controls who can find a group in the picker, not who can reach a project that's already shared.
-
-- If a member leaves a group, they lose access to projects shared through it unless they have access another way.
-
-- Deleting a group removes its access to any projects shared with it.
-
-### Email notifications
-
-When someone shares a project with you, you'll receive an email notification letting you know about the new shared project and your permission level.  
-​
-
-### “Shared with you” tab
-
-Projects that have been shared with you will appear in a "Shared with you" tab on your **[Projects section](https://claude.ai/projects?category=shared_with_me)**, making it easy to find and access collaborative work.
-
-### What happens when archiving a shared project?
-
-Archiving a project doesn't reset its sharing permissions or remove members. All members, permission levels, and project knowledge are preserved, and everything is restored exactly as it was when you unarchive the project. To revoke someone's access, remove them in the project's sharing settings before or after archiving.
-
-## If you can't share projects
-
-Owners can turn off project sharing for your organization. On Enterprise plans, they can also turn it off for specific roles. When sharing is off for you:
-
-- You can still open a project's “Share” menu, but you'll see "Project sharing is turned off by your administrator." You can't add new users or groups.
-
-- You can still change or remove existing access.
-
-- Projects that are already shared stay shared, and users who already have access keep it.
-
-- If sharing is off for your whole organization, public projects become private, so people who only had access because a project was public lose it. They stay private if your admin turns sharing back on.
-
-Contact your admin if you need to share a project.
-
-## Share and unshare chats
-
-Chats within a project are not shared by default.
-
-### To share a chat
-
-1.  Click the "Share" button in the upper right corner of your chat.
-
-2.  Click the "Share" button in the pop-up to create a shareable link.
-
-The chat snapshot includes all messages that were sent prior to sharing the chat, including any artifacts. All messages sent after sharing a chat will remain private by default. However, you can choose to update the shared snapshot to include new messages.
-
-### To update a shared chat
-
-1.  Open the "Share" menu.
-
-2.  Click “Update" next to “New messages since last shared” to include any new messages in the shared snapshot.
-
-### To unshare a chat
-
-1.  Navigate to the "Share" menu.
-
-2.  Click the visibility dropdown.
-
-3.  Change the chat from "Shared" to "Private" to disable the direct link.
-
----
-
 ## Prompting strategies for financial analysis · Claude Academy
 
 Source: https://support.claude.com/en/articles/12220277-prompting-strategies-for-financial-analysis
@@ -58471,7 +58431,7 @@ Claude has named kinds of artifacts for common work, like documents, presentatio
 | [Claude Slides(opens in new tab)](https://support.claude.com/tutorials/using-claude-design-for-presentations-and-slide-decks) | A deck built from your conversation, to edit slide by slide and present from inside Claude |
 | [Claude Design(opens in new tab)](https://support.claude.com/tutorials/using-claude-design-for-prototypes-and-ux) | A design or clickable prototype in your brand's colors and type |
 | [Claude Sheets(opens in new tab)](get-started-with-claude-sheets.md) (beta, paid plans) | A spreadsheet with formulas that you, your teammates, and Claude edit together, like a budget or a forecast |
-| [Claude Whiteboards(opens in new tab)](get-started-with-claude-whiteboards.md) (beta, paid plans) | A shared board for mapping out ideas with your team and Claude, like planning a launch or running a retro |
+| [Claude Whiteboards(opens in new tab)](https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards) (beta, paid plans) | A shared board for mapping out ideas with your team and Claude, like planning a launch or running a retro |
 | [Claude Data(opens in new tab)](../22-Safety-Policy/get-started-with-claude-data.md) (paid plans) | A dashboard of charts and numbers from your data, for quick, exploratory questions |
 | [Claude Motion(opens in new tab)](get-started-with-claude-motion.md) (beta, Team and Enterprise) | An animated explainer, chart, or product walkthrough |
 | **Custom artifact** | An interactive page built for your request, like a tracker or an intake form, that can save what people enter |
@@ -58556,7 +58516,7 @@ Loading
 
 People you invite need a Claude account. When you share an artifact with **Anyone with the link**, people outside your organization and people who aren't signed in to Claude can open it. Some parts, like the ones that use connected tools, don't work for them. On Team and Enterprise plans, everyone in your organization can usually change the saved entries in an artifact shared this way. It can also show on Explore for your coworkers.
 
-To learn more, see [Share artifacts(opens in new tab)](https://support.claude.com/en/articles/9547008-share-artifacts) in the Help Center.
+To learn more, see [Share artifacts(opens in new tab)](share-artifacts.md) in the Help Center.
 
 ## Inspiration for your first custom artifact[](#inspiration-for-your-first-custom-artifact)
 
@@ -58586,8 +58546,8 @@ When the work has to leave Claude, export your artifact as a file, or build it a
 - Read [Collaborate with your team in Claude artifacts(opens in new tab)](https://support.claude.com/tutorials/collaborate-with-your-team-in-claude-artifacts) for the other kinds of artifact.
 - To make the same kind of artifact again for each project, see [how to create a skill through conversation(opens in new tab)](https://support.claude.com/tutorials/how-to-create-a-skill-with-claude-through-conversation).
 - Read [connecting your tools to Claude(opens in new tab)](https://support.claude.com/tutorials/getting-started-with-connectors) to set up the tools your artifacts use.
-- Visit the Help Center for more on [artifacts(opens in new tab)](what-are-artifacts-and-how-do-i-use-them.md) and [sharing(opens in new tab)](https://support.claude.com/en/articles/9547008-share-artifacts).
-- Artifacts you made in a chat before September 16, 2026 still work, and their published links still open. The Help Center explains [how to share or unpublish one(opens in new tab)](https://support.claude.com/en/articles/9547008-share-artifacts#h_a5750b9176).
+- Visit the Help Center for more on [artifacts(opens in new tab)](what-are-artifacts-and-how-do-i-use-them.md) and [sharing(opens in new tab)](share-artifacts.md).
+- Artifacts you made in a chat before September 16, 2026 still work, and their published links still open. The Help Center explains [how to share or unpublish one(opens in new tab)](share-artifacts.md#h_a5750b9176).
 
 - [What are custom artifacts and when would you use them?](#what-are-custom-artifacts-and-when-would-you-use-them)
 - [Create your first custom artifact](#create-your-first-custom-artifact)
@@ -58606,6 +58566,8 @@ Path: 15-Claude-AI-Features/provisioning-and-managing-skills-for-your-organizati
 
 # Provision and manage skills for your organization
 
+Updated today
+
 
 This article explains how organization owners can provision skills for everyone in their organization, and how to scope skills to specific groups using plugins. Provisioning skills lets you distribute approved workflows and capabilities across your organization from one place.
 
@@ -58619,7 +58581,7 @@ Before you can provision skills for your organization, navigate to **[Organizati
 
 ## Provision skills for everyone
 
-When you upload a skill through organization settings, it becomes available to everyone in your organization in **[Customize \> Skills](https://claude.ai/customize/skills)**. Individual users no longer need to upload the same skill themselves. Provisioned skills also load in Claude Code for users who sign in with their Claude account. To stop skills from syncing to Claude Code, set `syncClaudeAiSkills` to `false` in Claude Code managed settings.
+When you upload a skill through organization settings, it becomes available in everyone's skills list in your organization. Individual users no longer need to upload the same skill themselves. Provisioned skills also load in Claude Code for users who sign in with their Claude account. To stop skills from syncing to Claude Code, set `syncClaudeAiSkills` to `false` in Claude Code managed settings.
 
 **To provision a skill:**
 
@@ -58799,7 +58761,7 @@ The audit log doesn't capture the contents of shared skills or plugins—only th
 
 ## How users see provisioned and shared skills
 
-Skills appear for each user in **[Customize \> Skills](https://claude.ai/customize/skills)**, organized into three sections:
+Skills appear in each user's skills list, organized into three sections:
 
 - **Personal skills:** Skills the user has created or uploaded.
 
@@ -58815,7 +58777,7 @@ For more on how users browse and install from the directory, see **[Browse skill
 
 ## Manage and remove provisioned skills
 
-The “Inventory” tab in **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** lists all skills provisioned for your organization. Set **Source** to “Your organization” and **Type** to “Skills,” or search by name. To remove a skill, click the menu button at the end of its row and select “Remove from library.” Once removed, the skill will no longer appear in users' skills lists in **[Customize \> Skills](https://claude.ai/customize/skills)**.
+The “Inventory” tab in **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** lists all skills provisioned for your organization. Set **Source** to “Your organization” and **Type** to “Skills,” or search by name. To remove a skill, click the menu button at the end of its row and select “Remove from library.” Once removed, the skill will no longer appear in users' skills lists.
 
 **Note:** Owners, and on Enterprise plans, anyone whose role has Libraries set to "Can manage," can add or remove organization-wide skills. Individual users cannot delete provisioned skills, though they can toggle them off for their own use.
 
@@ -59159,7 +59121,7 @@ If your Free, Pro, Max, or Ultra account has been banned for violating our Usage
 
 All banned users can delete their own account. Self-serve data exports are available to all banned users, but the data you’re able to access and export may be restricted depending upon the Usage Policy violation associated with your account.
 
-For more information on exporting and deleting your Claude data, see **[Export your Claude data](../22-Safety-Policy/export-your-claude-data-claude-help-center.md)** and **[How can I delete my Claude account?](https://support.claude.com/en/articles/9028421)**
+For more information on exporting and deleting your Claude data, see **[Export your Claude data](https://support.claude.com/en/articles/9450526)** and **[How can I delete my Claude account?](https://support.claude.com/en/articles/9028421)**
 
 ## If your organization is on hold
 
@@ -59171,7 +59133,7 @@ Click "Request a review" on the affected organization to ask our Safeguards team
 
 As part of our safety process, we warn users if we believe their prompts are violating our **[Usage Policy](https://www.anthropic.com/legal/aup)**. For API customers, these warnings are linked to ongoing thresholds of violative behavior across their entire API account.
 
-If you believe we’ve made a mistake in issuing you a warning, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#add8dec8dfdecccbc8d9d4edccc3d9c5dfc2ddc4ce83cec2c0)** with the details of your situation and your account information.
+If you believe we’ve made a mistake in issuing you a warning, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#d4a1a7b1a6a7b5b2b1a0ad94b5baa0bca6bba4bdb7fab7bbb9)** with the details of your situation and your account information.
 
 ---
 
@@ -59181,6 +59143,8 @@ Source: https://support.claude.com/en/articles/13854387-schedule-recurring-tasks
 Path: 15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md
 
 # Schedule recurring tasks in Claude Cowork
+
+Updated today
 
 
 Scheduled tasks allow you to delegate work to Claude Cowork by creating tasks that run automatically on a recurring basis, or on demand. Instead of starting each task from scratch, you describe it once and Claude handles it on your schedule—delivering finished outputs like reports, briefings, and summaries every time.
@@ -59219,7 +59183,7 @@ Each scheduled task runs as its own Cowork session. You can review the results w
 
 If you've set a connector tool to "Always ask," or your organization requires approval for it, a scheduled task that uses it may wait for your answer or finish without the tool. When your organization requires approval for a tool, you can't allow it for all scheduled runs. Learn more in **[Have Claude always ask before using a connector tool](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_b24dec5b5a)**.
 
-Scheduled tasks run remotely, so they run on their cadence even when your computer is asleep or the Claude Desktop app is closed. Review upcoming and past runs by clicking "Scheduled" in the left sidebar on any surface. If you don't see it, go to your scheduled tasks (**[claude.ai/scheduled-task](https://claude.ai/scheduled-task)**).
+Scheduled tasks run remotely, so they run on their cadence even when your computer is asleep or the Claude Desktop app is closed. Review upcoming and past runs by clicking "Scheduled" in the left sidebar on any surface. If you don't see it, go to your scheduled tasks (**[claude.ai/scheduled-task](https://claude.ai/scheduled-task)**). If you don't see **Scheduled** in your sidebar, open your library and select "Scheduled."
 
 **Note:** Scheduled tasks use the built-in schedule options and work with your connectors and the files saved to your Claude account. On Pro, Max, and Ultra plans, and on Team and Enterprise plans with Cowork in the cloud turned on, scheduled tasks you created on your computer move to the cloud automatically.
 
@@ -59944,7 +59908,7 @@ Your organization gets one set of **[K-12 terms and a data processing agreement]
 
 US K-12 schools and districts qualify. The person applying must be authorized to set up technology for the school or district, and must apply with a school or district email address.
 
-**Important:** Only one application can be open per email domain at a time, so coordinate within your district so the right person applies. This should be an administrator who can accept the K-12 terms on behalf of all district staff. If you have any issues with your application, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+**Important:** Only one application can be open per email domain at a time, so coordinate within your district so the right person applies. This should be an administrator who can accept the K-12 terms on behalf of all district staff. If you have any issues with your application, **[contact Support](how-to-get-support.md)**.
 
 ## Set up your organization
 
@@ -59958,7 +59922,7 @@ You'll need your school or district email, a document showing your role (such as
 
 4.  **Set up SSO and automatic account creation.** Connect your identity provider, turn on Require SSO, turn on just-in-time or SCIM provisioning, and turn on Restrict organization creation so district emails can't create personal Claude accounts. Once automatic account creation is on, email invitations are disabled. See **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)**.
 
-5.  **Bring your teachers in.** Before you start the migration, make sure you have enough seats for everyone you expect to migrate. Your organization starts with a limit of 500 seats. To ask for more, go to **[Organization settings \> Members](https://claude.ai/admin-settings/members)** and click "Request more seats." Click "Migrate accounts" using your domains to start a 30-day window. Every existing Claude account on your domain, including individual Claude for Teachers accounts, is notified and chooses to bring what they can, start fresh, or do nothing. Not everything can move. If they do nothing, the account closes at the deadline and will be deleted, along with its data, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. Ask teachers to export and download their data before the deadline, from **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. If they can't export, they should **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** before the deadline. Teachers who join later sign in with SSO and land in your organization directly. For more information, see **[Claim and migrate accounts on your domain](../21-Account-Support/claim-and-migrate-accounts-on-your-domain.md)**. Teachers can read **[Respond to an Enterprise domain claim on your Claude account](../21-Account-Support/respond-to-an-enterprise-domain-claim-on-your-claude-account.md)**.
+5.  **Bring your teachers in.** Before you start the migration, make sure you have enough seats for everyone you expect to migrate. Your organization starts with a limit of 500 seats. To ask for more, go to **[Organization settings \> Members](https://claude.ai/admin-settings/members)** and click "Request more seats." Click "Migrate accounts" using your domains to start a 30-day window. Every existing Claude account on your domain, including individual Claude for Teachers accounts, is notified and chooses to bring what they can, start fresh, or do nothing. Not everything can move. If they do nothing, the account closes at the deadline and will be deleted, along with its data, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. Ask teachers to export and download their data before the deadline, from **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. If they can't export, they should **[contact Support](how-to-get-support.md#h_d6fc679aa4)** before the deadline. Teachers who join later sign in with SSO and land in your organization directly. For more information, see **[Claim and migrate accounts on your domain](../21-Account-Support/claim-and-migrate-accounts-on-your-domain.md)**. Teachers can read **[Respond to an Enterprise domain claim on your Claude account](../21-Account-Support/respond-to-an-enterprise-domain-claim-on-your-claude-account.md)**.
 
 ## Manage your organization
 
@@ -59968,14 +59932,14 @@ For the full set of admin articles, see the **[Admin management](https://support
 
 ## Get help
 
-For setup questions, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)**. Districts working with an Anthropic account team can also reach out to their contact for procurement paperwork, security reviews, or multi-organization setups.
+For setup questions, **[contact Support](how-to-get-support.md)**. Districts working with an Anthropic account team can also reach out to their contact for procurement paperwork, security reviews, or multi-organization setups.
 
 ---
 
 ## Set up multiple identity providers and split domains | Claude Help Center
 
-Source: https://support.claude.com/en/articles/18246779-set-up-multiple-identity-providers-and-split-domains
-Path: 15-Claude-AI-Features/set-up-multiple-identity-providers-and-split-domains.md
+Source: https://support.claude.com/en/articles/18246779
+Path: 15-Claude-AI-Features/set-up-multiple-identity-providers-and-split-domains-claude-help-center.md
 
 # Set up multiple identity providers and split domains
 
@@ -60319,15 +60283,17 @@ Not yet. Sharing with specific people is available on claude.ai on the web. You 
 
 ## Share artifacts | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9547008
-Path: 15-Claude-AI-Features/share-artifacts-claude-help-center.md
+Source: https://support.claude.com/en/articles/9547008-share-artifacts
+Path: 15-Claude-AI-Features/share-artifacts.md
 
 # Share artifacts
+
+Updated today
 
 
 This article explains how to share an artifact, who can open it, and what people see when they do. It covers every plan and every place you make artifacts: in a chat, from a template, and in Claude Code.
 
-Artifacts start private to you. Nothing is shared until you share it.
+Artifacts start private to you, and nothing is shared until you share it. You can't share home screen widgets (beta).
 
 [TABLE]
 
@@ -60459,7 +60425,7 @@ People don't need a Claude account to get an invitation email. If someone didn't
 
 ## Who can open a shared artifact
 
-- **Who needs a Claude account:** To open an artifact shared with them or with your organization, people sign in to Claude. Most artifacts shared with "Anyone with the link" open without a Claude account or sign-in. Docs and sheets open only for people signed in to Claude, who can only view them. Some other artifacts show part or all of their content only after the visitor signs in. Legacy artifacts have their own rules, described in **[Publish or share a legacy artifact](#h_a5750b9176)**.
+- **Who needs a Claude account:** To open an artifact shared with them or with your organization, people sign in to Claude. Most artifacts shared with "Anyone with the link" open without a Claude account or sign-in. Most docs created after 4 PM PT on December 14, 2026 do too. Older docs and all sheets open only for people signed in to Claude. Anyone with the link can only view a doc or sheet, and people who aren't signed in won't see comments, charts, diagrams, or some other parts. Some other artifacts show part or all of their content only after the visitor signs in. Legacy artifacts have their own rules, described in **[Publish or share a legacy artifact](#h_a5750b9176)**.
 
 - **Everyone in your organization:** Only people signed in to your organization can open it.
 
@@ -60491,7 +60457,7 @@ On Team and Enterprise plans, owners can also remove outside access to individua
 
 ### When an artifact's creator leaves your organization
 
-Artifacts shared with your organization stay shared after their creator leaves. On Enterprise plans, they stay on Explore only if someone turned on "Show on Explore," an owner added them, or they're featured. On Team plans, they stay on Explore. An owner or Admin can remove them.
+Artifacts shared with your organization stay shared after their creator leaves. On Enterprise plans, they stay on Explore only if someone turned on "Show on Explore," an owner added them, or they're featured. On Team plans, any that were showing stay on Explore. An owner or Admin can remove them.
 
 To stop sharing an artifact, an Owner or Primary Owner can open **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, find it by name under **Published artifacts**, and choose "Stop sharing with \[organization name\]" or "Delete" from its menu.
 
@@ -60501,7 +60467,7 @@ Legacy artifacts aren't listed there. Only the creator can unshare a legacy arti
 
 ## Open an artifact you were invited to
 
-1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#640a0b49160114081d490708051100012409050d084a050a100c160b140d074a070b09)). It shows the email address of the person who invited you and what access you'll have.
+1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f59b9ad8879085998cd8969994809190b598949c99db949b819d879a859c96db969a98)). It shows the email address of the person who invited you and what access you'll have.
 
 2.  Click "View invitation" and sign in to Claude in a web browser. If you're not sure which plan the artifact's owner has, ask the person who invited you.
 
@@ -60531,7 +60497,7 @@ Legacy artifacts show "Publish" (Free, Pro, Max, and Ultra plans) or "Share & co
 
 3.  Copy the public link and send it.
 
-Publishing adds the artifact to Artifacts (**[claude.ai/artifacts](https://claude.ai/artifacts)**), so you can find it again outside the original chat.
+Publishing adds the artifact to Artifacts or your library (**[claude.ai/artifacts](https://claude.ai/artifacts)**), so you can find it again outside the original chat.
 
 **Who can open a published chat artifact:**
 
@@ -60669,7 +60635,7 @@ To share a chat:
 
 If you share a chat with a public link, anyone with the link can view the chat snapshot. To invite only certain people by email, see **[Share a chat with specific people](share-a-chat-with-specific-people.md)**. The chat snapshot includes all messages that were sent before you shared the chat, including any artifacts. Messages you send afterward stay private unless you open the share dialog and click "Update shared chat."
 
-**Note:** Users on Team and Enterprise plans can't share chats publicly. By default, they can share only with other members of the same organization. An admin can also allow them to invite specific people outside it. Learn more in **[Share a chat with specific people](share-a-chat-with-specific-people.md#h_c3551baed0)** and **[Project visibility and sharing](project-visibility-and-sharing.md)**.
+**Note:** Users on Team and Enterprise plans can't share chats publicly. By default, they can share only with other members of the same organization. An admin can also allow them to invite specific people outside it. Learn more in **[Share a chat with specific people](share-a-chat-with-specific-people.md#h_c3551baed0)** and **[Project visibility and sharing](https://support.claude.com/en/articles/9519189-project-visibility-and-sharing)**.
 
 ### Share chats with files or MCP integrations
 
@@ -61294,7 +61260,7 @@ Scammers regularly attempt to carry out fraudulent investment schemes falsely cl
 
 Before investing in any opportunity claiming to offer Anthropic stock, we strongly encourage individuals to verify the legitimacy of the offering through official regulatory databases and to seek independent legal and financial advice.
 
-If you have concerns about someone claiming to sell Anthropic stock or marketing access to Anthropic equity, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#94f5fae0fce6fbe4fdf7b9f1e5e1fde0edb9f5f8f1e6e0e7d4f5fae0fce6fbe4fdf7baf7fbf9)**. This inbox is only monitored for emails related to stock inquiries.
+If you have concerns about someone claiming to sell Anthropic stock or marketing access to Anthropic equity, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#7918170d110b1609101a541c080c100d005418151c0b0d0a3918170d110b1609101a571a1614)**. This inbox is only monitored for emails related to stock inquiries.
 
 If you believe you have been targeted by a stock scam:
 
@@ -61312,8 +61278,8 @@ If you believe you have been targeted by a stock scam:
 
 ## Upload files to Claude | Claude Help Center
 
-Source: https://support.claude.com/en/articles/8241126-uploading-files-to-claude
-Path: 15-Claude-AI-Features/uploading-files-to-claude.md
+Source: https://support.claude.com/en/articles/8241126-upload-files-to-claude
+Path: 15-Claude-AI-Features/upload-files-to-claude.md
 
 # Upload files to Claude
 
@@ -61433,6 +61399,8 @@ Path: 15-Claude-AI-Features/use-artifacts-with-a-keyboard-or-screen-reader.md
 
 # Use artifacts with a keyboard or screen reader
 
+Updated today
+
 
 This article shows you how to move in and out of an artifact, comment on it, and use the keys that Claude Docs, Claude Slides, and Claude Design share, with a keyboard alone or with a screen reader. Each template's own article covers the keys for its editor.
 
@@ -61494,7 +61462,7 @@ Escape moves you outward one step at a time.
 
 The last step works when focus is on the panel itself. On one of the header's buttons, Escape acts on that button instead.
 
-**Note:** Legacy artifacts, the ones with controls at the top of the panel to view the code, copy the content, or download it, don't have the Escape route out of the artifact's content. An artifact opened on its own page, from the Artifacts tab or Library tab, has no panel to close.
+**Note:** Legacy artifacts, the ones with controls at the top of the panel to view the code, copy the content, or download it, don't have the Escape route out of the artifact's content. An artifact opened on its own page, from the **Artifacts** tab or your library, has no panel to close.
 
 ------------------------------------------------------------------------
 
@@ -61578,7 +61546,7 @@ One thing to be aware of in any artifact:
 
 - **Web page artifacts:** If an artifact that Claude wrote as a web page has no links or buttons, Tab skips it and the arrow keys don't scroll it.
 
-If something doesn't work with your keyboard or screen reader, we'd like to hear about it. Learn more about **[how to get support](how-to-get-support-claude-help-center.md)**.
+If something doesn't work with your keyboard or screen reader, we'd like to hear about it. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913)**.
 
 ---
 
@@ -61754,7 +61722,7 @@ If your organization manages your computer, note that connecting local folders m
 
 **10. Report suspicious behavior immediately**
 
-If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information unprompted, stop the task and report it to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#b2c7c1d7c0c1d3d4d7c6cbf2d3dcc6dac0ddc2dbd19cd1dddf) or use the in-app feedback button. Your reports help us improve our defenses.
+If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information unprompted, stop the task and report it to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#8df8fee8fffeecebe8f9f4cdece3f9e5ffe2fde4eea3eee2e0) or use the in-app feedback button. Your reports help us improve our defenses.
 
 ------------------------------------------------------------------------
 
@@ -61780,8 +61748,8 @@ For more information about using AI agents safely, please review our **[Acceptab
 
 ## Use Claude for Apple Watch | Claude Help Center
 
-Source: https://support.claude.com/en/articles/18637277
-Path: 15-Claude-AI-Features/use-claude-for-apple-watch-claude-help-center.md
+Source: https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch
+Path: 15-Claude-AI-Features/use-claude-for-apple-watch.md
 
 # Use Claude for Apple Watch
 
@@ -62092,7 +62060,7 @@ Review these resources and visit the **[Privacy Center](https://privacy.claude.c
 
 - **[How long do you store my organization’s data?](https://privacy.claude.com/en/articles/7996866)**
 
-- **[Can you delete data that I sent via Claude?](../17-Billing-Plans/can-you-delete-data-that-i-sent-via-team-and-enterprise-plans-claude-help-center.md)**
+- **[Can you delete data that I sent via Claude?](https://support.claude.com/en/articles/9796617)**
 
 - **[How can I delete or rename a conversation?](https://privacy.claude.com/en/articles/11117329)**
 
@@ -63657,6 +63625,8 @@ Path: 15-Claude-AI-Features/use-explore-to-find-and-make-your-own-artifacts.md
 
 # Use Explore to find and make your own artifacts
 
+Updated today
+
 
 This article explains how to use Explore to get ideas from artifacts that people made with Claude, make your own versions of them, and share your work with others in your organization.
 
@@ -63718,7 +63688,7 @@ If Your org is empty, Explore may open on Everyone.
 
 ### What doesn't work in public artifacts
 
-On Everyone, you can't ask Claude, use connected apps, download files, use live features, save changes, or comment. If you're signed in, you can see saved information in most artifacts but can't change it. To use what your plan includes, make your own version. Before a link opens another site, you may see its full address so you can check it.
+On Everyone, you can't use connected apps, download files, use live features, save changes, or comment. If you're signed in, you can see saved information in most artifacts but can't change it. Some let you use Claude, too. You'll be asked first, and it counts toward your Claude usage. To use what your plan includes, make your own version. Before a link opens another site, you may see its full address so you can check it.
 
 For example, if you sign in and open a public task tracker, you can see the saved tasks but you can't add, check off, or delete any, even if the buttons look like they work. If you try in the preview, you may see "Changes aren't saved here." If you make your own version, it starts with no tasks and saves the ones you add.
 
@@ -63742,7 +63712,7 @@ You can open public artifacts without a Claude account, but you can't see saved 
 
 ## Claude's picks for you
 
-On Team and Enterprise plans, Claude may pick artifacts for you in Your org. They show under "Claude picked for you." Point to one to see a short reason, like "Trending" or "Fits your work." You may also see sections that start with "Because you worked on." Your coworkers don't see your picks.
+On Team and Enterprise plans, Claude may pick artifacts for you in Your org. They show under "Claude picked for you." They may show a short reason, like "Trending" or "Fits your work." You may also see sections that start with "Because you worked on." Your coworkers don't see your picks.
 
 Picks refresh about once a day when you visit. Each refresh counts toward your Claude usage. Select "Uses Claude" next to your picks to see how they work. If you reach your usage limit, your picks won't update until it resets. Automatic refreshes don't use usage credits unless your organization is on usage-based billing.
 
@@ -63828,7 +63798,7 @@ Artifacts shared with a group show only to that group. Artifacts shared only wit
 
 ### How "Show on Explore" works
 
-- It may already be on, depending on your organization's settings. It may be off by default for older artifacts or for your role.
+- It may already be on, depending on your organization's settings. It may be off by default for older artifacts or for your role. To choose several at once, go to **Your org**, select your photo at the top, then select "Manage your artifacts." If you don't see your photo, select the three dots instead.
 
 - If it was off by default, people you shared with can still see the artifact in their Artifacts lists.
 
@@ -63856,7 +63826,7 @@ Your organization's artifacts don't appear on Explore or on Claude profiles for 
 
 - If your profile is public, the page may also show your bio, links, and a switch to that profile.
 
-**Organization settings** don't make your profile public or private, because it belongs to your own account. Learn more about **[Claude profiles and usernames](create-a-claude-profile-and-choose-a-username-claude-help-center.md)**.
+**Organization settings** don't make your profile public or private, because it belongs to your own account. Learn more about **[Claude profiles and usernames](https://support.claude.com/en/articles/18519800)**.
 
 Profiles are available on Ultra plans.
 
@@ -64011,7 +63981,7 @@ To go deeper, keep asking Claude in the chat.
 
 Each animation is saved as an artifact, so you can find it again in your Artifacts list. It's your own copy, so later updates to that animation don't change it, and it's kept like any other artifact. Deleting a chat doesn't delete its animation. To remove one, delete it from your Artifacts list. Animations count toward your plan's artifact limits.
 
-Animations are private until you share them. You can share one like any other artifact, by invite or link. Sharing the chat shows a link to the animation, which plays only if you also share the animation. Animations don't take comments. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008-share-artifacts)**.
+Animations are private until you share them. You can share one like any other artifact, by invite or link. Sharing the chat shows a link to the animation, which plays only if you also share the animation. Animations don't take comments. Learn more about **[sharing artifacts](share-artifacts.md)**.
 
 ## Usage
 
@@ -64175,7 +64145,7 @@ Compare them with what you see in QuickBooks. If the data is wrong there too, co
 
 - **Contact Intuit** about your Intuit sign-in, QuickBooks subscription, or data in QuickBooks. Visit **[QuickBooks support](https://quickbooks.intuit.com/learn-support/en-us)**.
 
-- **Contact us** about your Claude account, your Claude plan, or installing the plugin. Learn more about **[how to get support](how-to-get-support-claude-help-center.md)**.
+- **Contact us** about your Claude account, your Claude plan, or installing the plugin. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913)**.
 
 ---
 
@@ -64186,10 +64156,12 @@ Path: 15-Claude-AI-Features/use-live-artifacts-in-claude-cowork.md
 
 # Use live artifacts in Claude Cowork
 
+Updated today
+
 
 Live artifacts are artifacts made in Claude Cowork before August 19, 2026. They stay in your **Artifacts** view and keep working, and you can still open and share them, but you can't edit them in place. This article explains what you can do with a live artifact and how to republish one so you can keep editing it.
 
-Artifacts made in Cowork on or after August 19, 2026 work like any other artifact. Learn more about **[creating and working with artifacts](https://support.claude.com/en/articles/9487310)** and **[sharing artifacts](share-artifacts-claude-help-center.md)**.
+Artifacts made in Cowork on or after August 19, 2026 work like any other artifact. Learn more about **[creating and working with artifacts](https://support.claude.com/en/articles/9487310)** and **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
 If your organization uses customer-managed encryption keys (CMEK), zero data retention (ZDR), or a HIPAA-ready configuration, you'll keep using live artifacts.
 
@@ -64199,7 +64171,7 @@ The new Claude experience, which combines chat and Cowork, is available on Pro, 
 
 ## Find your live artifacts
 
-Select "Artifacts" from the sidebar. Live artifacts are marked with a "Cowork" label. Use the "Filter by" dropdown at the top right to narrow the view.
+Select "Artifacts" from the sidebar. If you see your library instead, open it and select the "Artifacts" tab, or choose **Type \> Artifacts \> All types** if you don't see tabs. Live artifacts are marked with a "Cowork" label. Use the "Filter by" dropdown at the top right to narrow the view.
 
 ## Update a live artifact
 
@@ -64441,7 +64413,7 @@ When you delete your account, Claude unlinks your banks automatically. This happ
 
 ## Get help
 
-On the web, click your initials or name in the lower left corner, click "Help," and then click "Get help." Learn **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+On the web, click your initials or name in the lower left corner, click "Help," and then click "Get help." Learn **[how to get support](how-to-get-support.md)**.
 
 **Important:** Don’t share your bank login or full account numbers with anyone, including Support.
 
@@ -65480,7 +65452,7 @@ For your safety, Claude cannot access sensitive, high-risk sites such as:
 
 Claude asks for permission before accessing financial sites.
 
-It’s unlikely that we’ve captured all sites in these categories, so please report any omissions to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#502523352223313635242910313e2438223f2039337e333f3d).
+It’s unlikely that we’ve captured all sites in these categories, so please report any omissions to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#d1a4a2b4a3a2b0b7b4a5a891b0bfa5b9a3bea1b8b2ffb2bebc).
 
 ------------------------------------------------------------------------
 
@@ -66036,7 +66008,7 @@ This is rolling out gradually on Pro, Max, and Ultra plans. It doesn't apply in 
 
 From time to time, Claude reviews your memory in the background on Pro, Max, and Ultra plans. It links related notes, merges duplicates, and moves outdated lines under a History heading in the same note. It doesn't add new facts.
 
-Lines it removes are kept for up to 30 days and may be restored, then deleted. To ask for a restore, contact **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** within 14 days.
+Lines it removes are kept for up to 30 days and may be restored, then deleted. To ask for a restore, contact **[our support team](how-to-get-support.md)** within 14 days.
 
 You can review and edit your memory any time in Settings. Pausing or resetting memory stops this, and the lines that are kept are usually deleted within a week.
 
@@ -67488,7 +67460,7 @@ Path: 15-Claude-AI-Features/using-voice-mode-on-claude-mobile-apps.md
 
 Voice mode allows you to have complete spoken conversations with Claude. Instead of typing a prompt and reading a written response, you can speak to Claude and listen to its responses, making it easier to use when your hands are busy but your mind isn't.
 
-Voice mode is available to all plans (Free, Pro, Max, Ultra, Team, and Enterprise) on Claude Mobile (iOS and Android), Claude Desktop, and the web, but is built to work best from your phone. You can also talk with Claude from your Apple Watch. Learn more about **[Claude for Apple Watch](use-claude-for-apple-watch-claude-help-center.md)**.
+Voice mode is available to all plans (Free, Pro, Max, Ultra, Team, and Enterprise) on Claude Mobile (iOS and Android), Claude Desktop, and the web, but is built to work best from your phone. You can also talk with Claude from your Apple Watch. Learn more about **[Claude for Apple Watch](https://support.claude.com/en/articles/18637277)**.
 
 ## What is voice mode?
 
@@ -67676,7 +67648,7 @@ In the new Claude experience, voice mode works in any conversation, including on
 
 ### Can Enterprise Admins disable voice mode for their organizations?
 
-If you are an Enterprise owner and would like to disable voice mode for your organization, please **[reach out to Support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+If you are an Enterprise owner and would like to disable voice mode for your organization, please **[reach out to Support](how-to-get-support.md)**.
 
 ---
 
@@ -67804,6 +67776,8 @@ Path: 15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md
 
 # What are artifacts and how do I use them?
 
+Updated today
+
 
 An **[artifact](https://claude.com/features/artifacts)** is anything Claude makes for you that you'd put in front of someone: a design, a deck, a document, a dashboard, or a small interactive tool. It opens beside your conversation, and you can edit it, come back to it, and share it with others. Ask for one in any conversation with Claude, including in Claude Code, or start from a template in the “Artifacts” tab.
 
@@ -67841,11 +67815,11 @@ Claude can make an artifact out of almost anything, including documents, code sn
 
 - **Claude Code:** Publish session output as an artifact, or make designs and docs. See **[Artifacts in Claude Code](what-are-artifacts-and-how-do-i-use-them.md#h_dca5623bec)** below.
 
-- **Claude for iOS and Claude for Android:** Ask for a design, deck, or doc in any chat, view the result in the **Artifacts** tab, and edit the artifact. To change sharing settings, use Claude on the web or Claude Desktop.
+- **Claude for iOS and Claude for Android:** Ask for a design, deck, or doc in any chat, view the result in the **Artifacts** tab, and edit the artifact. To change sharing settings, use Claude on the web or Claude Desktop. On Pro, Max, and Ultra plans, you can also ask for a home screen widget (beta). Learn more about making widgets on **[iPhone and iPad](https://support.claude.com/en/articles/18999074)** or **[Android](https://support.claude.com/en/articles/18999073)**.
 
 ## Start from a template
 
-Templates are starting points for work you'll share with others. Ask for one in any chat, select "Output" in the message box and choose a template, or pick one in the **Artifacts** tab. If you have the new look, click the arrow next to **New chat** (or “Create,” if you see it), or click "New" in Library. Learn more about the **[new look in Claude](get-started-with-the-new-look-in-claude.md).**
+Templates are starting points for work you'll share with others. Ask for one in any chat, select "Output" in the message box and choose a template, or pick one in the **Artifacts** tab. If you see your library instead, open it and pick one there, or click "New" in the top right of the page. If you have the new look, you can also click "Create" under **New chat**. Learn more about the **[new look in Claude](get-started-with-the-new-look-in-claude.md).**
 
 - **Docs:** Living documents you write with Claude and your team in real time. Learn more in **[Get started with Claude Docs](get-started-with-claude-docs-claude-help-center.md)**.
 
@@ -67857,7 +67831,7 @@ Templates are starting points for work you'll share with others. Ask for one in 
 
 - **Sheets (beta):** Spreadsheets Claude builds with you, with formulas across tabs, that you and Claude edit in the same cells. Learn more in **[Get started with Claude Sheets](https://support.claude.com/en/articles/18324300)**.
 
-- **Whiteboards (beta):** A shared board for thinking through ideas with Claude and your team. Learn more in **[Get started with Claude Whiteboards](https://support.claude.com/en/articles/18324319)**.
+- **Whiteboards (beta):** A shared board for thinking through ideas with Claude and your team. Learn more in **[Get started with Claude Whiteboards](get-started-with-claude-whiteboards-claude-help-center.md)**.
 
 - **Motion (beta):** Animated explainers, charts, and walkthroughs built from your content. Ask Claude to change any detail, like a word, a number, or the timing, and the rest stays as it was. Export the result as an MP4 video. Available on Team and Enterprise plans. Learn more in **Get started with Claude Motion**.
 
@@ -67867,7 +67841,7 @@ Designs and decks can use a design system, so new work picks up your colors, fon
 
 ## Find your artifacts
 
-Everything you make is saved to Artifacts (**[claude.ai/artifacts](https://claude.ai/artifacts)**), so you can find it again from any conversation. From there you can view all your artifacts in one place, start a new one from a template, and organize what you've made.
+Everything you make is saved to Artifacts (**[claude.ai/artifacts](https://claude.ai/artifacts)**), so you can find it again from any conversation. On Free, Pro, Max, and Ultra plans on the web and Claude Desktop, this page is called "Your library." If it has tabs, select "Artifacts." From there you can view all your artifacts in one place, start a new one from a template, and organize what you've made.
 
 On Pro, Max, and Ultra plans, this includes interactive animations (beta) that Claude shows in your chats. Learn more about **[interactive animations](use-interactive-animations-in-chat-claude-help-center.md)**.
 
@@ -68041,7 +68015,7 @@ Some artifacts ask you for permission the first time they want to use Claude. On
 
 ## Connect your apps to an artifact
 
-Available on Pro, Max, Ultra, Team, and Enterprise plans, on Claude on web and desktop.
+Available on Pro, Max, Ultra, Team, and Enterprise plans, on Claude on web and desktop. Home screen widgets (beta) can also use connected apps, in Claude for iOS and Claude for Android.
 
 Artifacts can connect to the apps you've connected to Claude, so they can read from and write to tools like Asana, Google Calendar, and Slack. They can also connect to any **[custom connectors](../14-Connectors/get-started-with-custom-connectors-using-remote-mcp-claude-help-center.md)** you've set up.
 
@@ -68053,7 +68027,7 @@ The first time an artifact needs a connected app, Claude shows which apps and to
 
 ## Store data in an artifact
 
-Available on Pro, Max, Ultra, Team, and Enterprise plans, on Claude on the web and Claude Desktop.
+Available on Pro, Max, Ultra, Team, and Enterprise plans, on Claude on the web and Claude Desktop. Home screen widgets (beta) save what you enter on your phone or tablet instead, and can send it to Claude, a connected app, or a site you allowed.
 
 Artifacts can store data between sessions, so you can build things like journals, trackers, and collaborative tools. Storage is either personal or shared:
 
@@ -68095,7 +68069,7 @@ Artifacts made in Claude Cowork before August 19, 2026 are live artifacts. They 
 
 ## Share an artifact
 
-Artifacts start private to you. Learn more about **[sharing artifacts](share-artifacts-claude-help-center.md)**, including who can open them and what they see.
+Artifacts start private to you. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**, including who can open them and what they see.
 
 ---
 
@@ -68121,7 +68095,7 @@ We're rolling out a new version of projects in stages. In the new version, a pro
 
 The new version of projects is rolling out in beta on Pro, Max, and Ultra plans in chat, Cowork, and Claude Code. If you don't have access yet, you can **[join the waitlist](https://claude.com/form/projects)**.
 
-The new version is also in beta on Team and Enterprise plans, where owners control whether it's on. If you have it, you'll see a **Project coordinator** switch if you click "New project" in chat or Cowork. Learn more about **[turning on the new version of projects for your organization](https://support.claude.com/en/articles/18672918)**.
+The new version is also in beta on Team and Enterprise plans, where owners control whether it's on. If you have it, you'll see a **Project coordinator** switch if you click "New project" in chat or Cowork. Learn more about **[turning on the new version of projects for your organization](../13-Enterprise-Admin/turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization-claude-help.md)**.
 
 ### Your existing projects
 
@@ -68192,7 +68166,7 @@ Multiple members can contribute documents, create chats, and work together withi
 
 For more information on getting started with projects, see **[How can I create and manage projects?](../22-Safety-Policy/how-can-i-create-and-manage-projects.md)**
 
-For more information on private projects and visibility settings on Team and Enterprise plans, see **[Project visibility and sharing](project-visibility-and-sharing.md)**.
+For more information on private projects and visibility settings on Team and Enterprise plans, see **[Project visibility and sharing](https://support.claude.com/en/articles/9519189-project-visibility-and-sharing)**.
 
 ---
 
@@ -68549,7 +68523,7 @@ Please complete the following application form with details about your team and 
 
 3.  **Please note that given the substantial number of applications we receive (sometimes thousands in a single week), we regret that we cannot provide individual responses to unapproved submissions.** In addition, we reserve the right to reject submissions for any reason and will not be able to provide explanations for each individual applicant. However, we appreciate the time and effort put into each submission and will carefully review all entries. Thank you for your understanding.
 
-If you are having an issue that requires a response urgently (e.g., you’ve suddenly run out of your credits before a major conference), please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#35475046505447565d504754565650464675545b415d475a455c561b565a58). However, please note that we will not be able to respond if your question is already addressed by the following FAQ.
+If you are having an issue that requires a response urgently (e.g., you’ve suddenly run out of your credits before a major conference), please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#63110610060211000b061102000006101023020d170b110c130a004d000c0e). However, please note that we will not be able to respond if your question is already addressed by the following FAQ.
 
 ------------------------------------------------------------------------
 
@@ -68634,7 +68608,7 @@ For more information on availability, enabling, and using each feature, explore 
 
 - **[Web search](enable-and-use-web-search-claude-help-center.md)**
 
-- **[Extended thinking](change-the-model-effort-and-thinking-settings-claude-help-center.md#h_fe39272335)**
+- **[Extended thinking](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings#h_fe39272335)**
 
 - **[Research](https://support.claude.com/en/articles/11088861)**
 

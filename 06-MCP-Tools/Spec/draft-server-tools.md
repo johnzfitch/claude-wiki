@@ -172,7 +172,7 @@ To invoke a tool, clients send a `tools/call` request: **Request:**
 
 ### [](#input-required-tool-results)Input Required Tool Results
 
-Servers **MAY** respond to `tools/call` with an [`InputRequiredResult`](draft-basic-patterns-mrtr.md#inputrequiredresult) to indicate that additional input is needed before the tool call can be completed. This follows the [multi round-trip requests](draft-basic-patterns-mrtr.md#multi-round-trip-requests) mechanism. When retrying the request with input responses, clients include `inputResponses` and, if provided by the server, `requestState` in the request parameters: **Input Required Response:**
+Servers **MAY** respond to `tools/call` with an [`InputRequiredResult`](specification-draft-basic-patterns-mrtr.md#inputrequiredresult) to indicate that additional input is needed before the tool call can be completed. This follows the [multi round-trip requests](specification-draft-basic-patterns-mrtr.md#multi-round-trip-requests) mechanism. When retrying the request with input responses, clients include `inputResponses` and, if provided by the server, `requestState` in the request parameters: **Input Required Response:**
 
 ```python
 {

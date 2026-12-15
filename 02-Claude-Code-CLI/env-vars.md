@@ -2,8 +2,8 @@
 title: "Environment variables - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/env-vars"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:20:32Z"
-last_modified: "Sat, 12 Dec 2026 04:36:13 GMT"
+fetched_at: "2026-12-15T06:24:44Z"
+last_modified: "Tue, 15 Dec 2026 00:59:52 GMT"
 tags: ["claude-code"]
 ---
 
@@ -622,7 +622,7 @@ With fetching off, you can’t:
 - Send files to a connector with [file transfers](../06-MCP-Tools/General/mcp.md#send-files-to-a-connector) in a local session
 - Use [the advisor tool](advisor.md#requirements), except with Claude Code v2.1.300 or later on Claude Platform on AWS or [Claude Models on Google Cloud (Anthropic managed)](feature-availability.md#availability-by-model-provider)
 - Use [MCP tasks](../06-MCP-Tools/General/mcp.md#requirements-for-mcp-tasks) outside an interactive terminal session, or from a subagent
-- Use [skills from MCP servers](../06-MCP-Tools/General/mcp.md#use-skills-from-mcp-servers)
+- Use [skills from MCP servers](../06-MCP-Tools/General/mcp.md#use-skills-from-mcp-servers), except with Claude Code v2.1.347 or later on a cloud provider where an administrator [turned them on](../06-MCP-Tools/General/mcp.md#mcp-skills-on-cloud-providers)
 - Run [`claude mcp add --web`](../06-MCP-Tools/General/mcp.md#add-a-connector-from-your-terminal)
 - Have Claude read [another organization’s public artifact](artifacts.md#read-an-artifact-shared-with-you)
 - Publish a design system as an artifact with `/design-sync`, unless you’re on v2.1.334 or later and turned fetching off with `DISABLE_TELEMETRY`, `DO_NOT_TRACK`, or `CLAUDE_CODE_DISABLE_FEATURE_FLAGS`. In that case, check the other [`/design-sync` requirements](artifacts.md#design-sync-requirements)

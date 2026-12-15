@@ -2,11 +2,13 @@
 title: "Business Associate Agreements (BAA) for Commercial Customers | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-14T06:31:35Z"
+fetched_at: "2026-12-15T06:25:33Z"
 tags: ["enterprise", "rag"]
 ---
 
 # Business Associate Agreements (BAA) for Commercial Customers
+
+Updated today
 
 
 *This article is about our commercial products such as Claude for Work and the Anthropic API. For our consumer products such as Claude Free, Pro, Max, Ultra and when accounts from those plans use Claude Code, see **[here](https://privacy.claude.com/en/collections/10663362-consumers)**.*
@@ -99,7 +101,7 @@ The table lists the three places that count as local mode, and the other ways me
 
 **Cloud and remote features**
 
-The table lists the features that run a session in the cloud or control a session remotely. None of them are available while the HIPAA configuration is applied.
+The table lists the features that run a session in the cloud or control a session remotely.
 
 [TABLE]
 

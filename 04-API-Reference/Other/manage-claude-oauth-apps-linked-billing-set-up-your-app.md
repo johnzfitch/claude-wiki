@@ -178,7 +178,7 @@ After you change or archive the operator service account, `auth.claude.com` refu
 
 To recover, make sure that your back end authenticates as the new operator service account. The account must be a member of the app’s default workspace. Then, link again each customer whose tokens you use. Customers whom you bill only as the operator service account need nothing more.
 
-**If you archived it:** Nothing can bill as your app, and `auth.claude.com` refuses every code exchange, until the app has a new operator service account. The Console says that the service account no longer exists and displays a **Delete app** button, but you don’t need to delete the app. If the app’s default workspace is archived too, the Console can’t select a new service account: contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+**If you archived it:** Nothing can bill as your app, and `auth.claude.com` refuses every code exchange, until the app has a new operator service account. The Console says that the service account no longer exists and displays a **Delete app** button, but you don’t need to delete the app. If the app’s default workspace is archived too, the Console can’t select a new service account: contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 A person with the Admin or Billing role at each customer has to link again, so agree on a time with them first. Then:
 

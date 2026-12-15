@@ -2,8 +2,8 @@
 title: "Claude | The AI assistant for work"
 source_url: "https://www.claude.com/product/overview"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:33:05Z"
-last_modified: "Mon, 14 Dec 2026 06:16:14 GMT"
+fetched_at: "2026-12-15T06:26:18Z"
+last_modified: "Tue, 15 Dec 2026 06:15:47 GMT"
 tags: ["claude-ai"]
 ---
 

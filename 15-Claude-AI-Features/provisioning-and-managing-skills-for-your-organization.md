@@ -2,11 +2,13 @@
 title: "Provision and manage skills for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13119606-provisioning-and-managing-skills-for-your-organization"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:32:07Z"
+fetched_at: "2026-12-15T06:25:10Z"
 tags: ["claude-ai", "plugins", "skills"]
 ---
 
 # Provision and manage skills for your organization
+
+Updated today
 
 
 This article explains how organization owners can provision skills for everyone in their organization, and how to scope skills to specific groups using plugins. Provisioning skills lets you distribute approved workflows and capabilities across your organization from one place.
@@ -21,7 +23,7 @@ Before you can provision skills for your organization, navigate to **[Organizati
 
 ## Provision skills for everyone
 
-When you upload a skill through organization settings, it becomes available to everyone in your organization in **[Customize \> Skills](https://claude.ai/customize/skills)**. Individual users no longer need to upload the same skill themselves. Provisioned skills also load in Claude Code for users who sign in with their Claude account. To stop skills from syncing to Claude Code, set `syncClaudeAiSkills` to `false` in Claude Code managed settings.
+When you upload a skill through organization settings, it becomes available in everyone's skills list in your organization. Individual users no longer need to upload the same skill themselves. Provisioned skills also load in Claude Code for users who sign in with their Claude account. To stop skills from syncing to Claude Code, set `syncClaudeAiSkills` to `false` in Claude Code managed settings.
 
 **To provision a skill:**
 
@@ -201,7 +203,7 @@ The audit log doesn't capture the contents of shared skills or plugins—only th
 
 ## How users see provisioned and shared skills
 
-Skills appear for each user in **[Customize \> Skills](https://claude.ai/customize/skills)**, organized into three sections:
+Skills appear in each user's skills list, organized into three sections:
 
 - **Personal skills:** Skills the user has created or uploaded.
 
@@ -217,7 +219,7 @@ For more on how users browse and install from the directory, see **[Browse skill
 
 ## Manage and remove provisioned skills
 
-The “Inventory” tab in **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** lists all skills provisioned for your organization. Set **Source** to “Your organization” and **Type** to “Skills,” or search by name. To remove a skill, click the menu button at the end of its row and select “Remove from library.” Once removed, the skill will no longer appear in users' skills lists in **[Customize \> Skills](https://claude.ai/customize/skills)**.
+The “Inventory” tab in **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** lists all skills provisioned for your organization. Set **Source** to “Your organization” and **Type** to “Skills,” or search by name. To remove a skill, click the menu button at the end of its row and select “Remove from library.” Once removed, the skill will no longer appear in users' skills lists.
 
 **Note:** Owners, and on Enterprise plans, anyone whose role has Libraries set to "Can manage," can add or remove organization-wide skills. Individual users cannot delete provisioned skills, though they can toggle them off for their own use.
 

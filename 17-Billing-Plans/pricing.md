@@ -2,8 +2,7 @@
 title: "Plans & pricing | Claude by Anthropic"
 source_url: "https://www.claude.com/pricing"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-14T06:32:10Z"
-last_modified: "Mon, 14 Dec 2026 06:22:16 GMT"
+fetched_at: "2026-12-15T06:26:30Z"
 tags: ["billing"]
 ---
 
@@ -711,7 +710,7 @@ Customers outside of Europe can follow this process to [request a refund](reques
 
 - Log in, open Get help from the menu, start a message, and choose Claude Refund Request to check your eligibility.
 - If you subscribed through the App Store, [Apple](https://support.apple.com/billing) handles the refund, so you'll request it from Apple.
-- If you subscribed through Google Play, [contact our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support) to check eligibility for an active subscription.
+- If you subscribed through Google Play, [contact our Support team](../15-Claude-AI-Features/how-to-get-support.md) to check eligibility for an active subscription.
 
 If you're in the European Economic Area and the United Kingdom, and within your 14-day withdrawal period, you can request a refund directly in the app.
 

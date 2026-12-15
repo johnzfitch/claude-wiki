@@ -2,8 +2,8 @@
 title: "Authentication - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/authentication"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:13Z"
-last_modified: "Fri, 11 Dec 2026 05:00:52 GMT"
+fetched_at: "2026-12-15T06:24:17Z"
+last_modified: "Tue, 15 Dec 2026 01:15:53 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -287,7 +287,7 @@ You can check for an expired login before a request fails: [`/status`](commands.
 
 ### [](#authentication-precedence)Authentication precedence
 
-When multiple credentials are present, Claude Code chooses one in this order:
+When multiple credentials are present, Claude Code chooses one in this order. If your organization has you [sign in to its LLM gateway with your company account](../13-Enterprise-Admin/llm-gateway-rollout.md#set-up-sign-in-with-company-accounts), that sign-in replaces items 2 through 7:
 
 1.  Cloud provider credentials, when `CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX`, or `CLAUDE_CODE_USE_FOUNDRY` is set. See [third-party integrations](third-party-integrations.md) for setup.
 2.  `ANTHROPIC_AUTH_TOKEN` environment variable. Sent as the `Authorization: Bearer` header. Use this when routing through an [LLM gateway or proxy](../13-Enterprise-Admin/llm-gateway.md) that authenticates with bearer tokens rather than Anthropic API keys.

@@ -2,7 +2,7 @@
 title: "Claude can now connect to your world | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/integrations"
 category: "14-Connectors"
-fetched_at: "2026-12-14T06:29:42Z"
+fetched_at: "2026-12-15T06:24:24Z"
 tags: ["connectors"]
 ---
 
@@ -65,6 +65,22 @@ Integrations and Research are now available on the Pro, Max, Ultra, Team, and En
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 14, 2026
+
+### Introducing a model router for Claude Enterprise
+
+Claude Enterprise Claude apps
+
+
+Article Dec 14, 2026
+
+### Make your own phone widgets with Claude
+
+You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
+
+Claude apps
+
+
 Article Dec 10, 2026
 
 ### Work has a new rhythm with Claude Duet
@@ -79,19 +95,3 @@ Article Dec 9, 2026
 ### Keep agents working while they wait for tools
 
 Claude Platform Claude Managed Agents
-
-
-Article Dec 9, 2026
-
-### Find and build on artifacts your coworkers share
-
-A new Explore page helps your team find what coworkers share, plus a public page for ideas
-
-Claude apps
-
-
-Article Dec 9, 2026
-
-### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
-
-Claude Enterprise Claude apps

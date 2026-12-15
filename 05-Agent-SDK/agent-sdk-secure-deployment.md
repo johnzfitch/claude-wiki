@@ -2,8 +2,8 @@
 title: "Securely deploying AI agents - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/secure-deployment"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-10T06:24:58Z"
-last_modified: "Thu, 10 Dec 2026 05:22:02 GMT"
+fetched_at: "2026-12-15T06:24:28Z"
+last_modified: "Tue, 15 Dec 2026 00:59:52 GMT"
 tags: ["agents", "claude-code", "sdk", "security"]
 ---
 
@@ -114,7 +114,7 @@ For lightweight isolation without containers, [sandbox-runtime](https://github.c
 **Setup:** For the install, configuration, and launch steps, see [Set up and launch the runtime](../02-Claude-Code-CLI/sandbox-environments.md#set-up-and-launch-the-runtime). **Security considerations:**
 
 1.  **Same-host kernel**: Unlike VMs, sandboxed processes share the host kernel. A kernel vulnerability could theoretically enable escape. For some threat models this is acceptable, but if you need kernel-level isolation, use gVisor or a separate VM.
-2.  **No TLS inspection**: By default, the proxy enforces the allowlist based on the client-supplied hostname and doesn’t terminate or inspect encrypted traffic. Code running inside the sandbox can potentially reach hosts outside the allowlist through traffic-shaping techniques. If your threat model requires stronger guarantees, use a TLS-terminating proxy that inspects traffic, as [Traffic forwarding](#traffic-forwarding) describes. For more information, see the [sandboxing security limitations](../02-Claude-Code-CLI/sandboxing.md#security-limitations).
+2.  **No TLS inspection**: By default, the proxy enforces the allowlist based on the client-supplied hostname and doesn’t terminate or inspect encrypted traffic. Code running inside the sandbox can potentially reach hosts outside the allowlist through traffic-shaping techniques. If your threat model requires stronger guarantees, use a TLS-terminating proxy that inspects traffic, as [Traffic forwarding](#traffic-forwarding) describes. For more information, see the [sandboxing security limitations](../02-Claude-Code-CLI/sandbox-reference.md#sandbox-network-proxy).
 3.  **Credentials for allowed domains**: If the agent has permissive credentials for an allowed domain, ensure it cannot use that domain to trigger other network requests or to exfiltrate data.
 
 For many single-developer and CI/CD use cases, sandbox-runtime raises the bar significantly with minimal setup. The sections below cover containers and VMs for deployments requiring stronger isolation.

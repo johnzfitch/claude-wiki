@@ -2,7 +2,7 @@
 title: "Monthly API credits for Max, Ultra, and Team plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17154008"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-14T06:32:19Z"
+fetched_at: "2026-12-15T06:25:08Z"
 tags: ["api", "billing"]
 ---
 
@@ -55,7 +55,7 @@ To claim your credit:
 
 Your credits appear in that organization's balance, ready to use.
 
-**Important:** You can link only one Console organization, and each Console organization can receive credits from only one plan. You can't change the linked organization yourself, so choose the one you plan to build in. To change it later, **[contact support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+**Important:** You can link only one Console organization, and each Console organization can receive credits from only one plan. You can't change the linked organization yourself, so choose the one you plan to build in. To change it later, **[contact support](../15-Claude-AI-Features/how-to-get-support.md)**.
 
 **Tip:** Sign in to the Claude Console with the same email you use on claude.ai. If you’re seeing errors during the linking flow, please try again in a few hours.
 
@@ -129,7 +129,7 @@ The credits are for building your own apps and agents on the Claude Platform. Th
 
 ### Why don't I see the offer yet?
 
-We’re rolling out API credits over a few days so we might not have gotten to you yet. The offer appears after you've been on an eligible plan for seven days. If you're past seven days and still don't see it, check that you're on a Max, Ultra, or Team plan and that you have one of the required roles. If you think you should be eligible but don’t see the API credits, **[contact support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+We’re rolling out API credits over a few days so we might not have gotten to you yet. The offer appears after you've been on an eligible plan for seven days. If you're past seven days and still don't see it, check that you're on a Max, Ultra, or Team plan and that you have one of the required roles. If you think you should be eligible but don’t see the API credits, **[contact support](../15-Claude-AI-Features/how-to-get-support.md)**.
 
 ### Is this the same as the Agent SDK credits announced in June?
 

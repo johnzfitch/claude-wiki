@@ -2,7 +2,7 @@
 title: "Restrict access to Claude Mobile apps | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18704443-restrict-access-to-claude-mobile-apps"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-14T06:31:49Z"
+fetched_at: "2026-12-15T06:25:14Z"
 tags: ["api", "enterprise", "mobile"]
 ---
 

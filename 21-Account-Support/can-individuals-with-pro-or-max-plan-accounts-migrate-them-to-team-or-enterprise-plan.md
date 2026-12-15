@@ -2,11 +2,13 @@
 title: "Move your personal Claude account to a Team or Enterprise organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization"
 category: "21-Account-Support"
-fetched_at: "2026-12-14T06:32:28Z"
+fetched_at: "2026-12-15T06:25:24Z"
 tags: ["account", "enterprise"]
 ---
 
 # Move your personal Claude account to a Team or Enterprise organization
+
+Updated today
 
 
 If you're using Claude with a personal account (Free, Pro, Max, or Ultra) on the same email address you use with your organization, you may be able to bring much of your work into your organization's Team or Enterprise workspace. Not everything can move. There are two paths: you can start a migration yourself (Team and Enterprise) or your admin can claim accounts on your domain (Enterprise only).
@@ -35,7 +37,7 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Claude Docs, if your organization has it. Some docs may not move, or may move without their charts or pictures. Each copy is private, and comments and version history don't come with it. Docs from Claude for Teachers don't move yet.
 
-- Projects, project instructions, and files, including projects created through or used with Cowork. Projects on the **[new version of projects (beta)](../15-Claude-AI-Features/what-are-projects.md#h_e9fb2a161e)** don't move.
+- Projects, project instructions, and files, including projects created through or used with Cowork. Most projects on the **[new version of projects (beta)](../15-Claude-AI-Features/what-are-projects.md#h_e9fb2a161e)** move too, with their messages, instructions, memory, and most files. To use your computer or its folders in a moved project, link them again.
 
 - Uploaded files and attachments
 
@@ -57,7 +59,17 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Claude Data artifacts, other artifacts that [**store data**](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_97446f855f), and a few other kinds of artifacts.
 
-- Projects on the new version of projects (beta), and the chats in them. If we've switched a project of yours to the new version, only its earlier version moves: an archived project with the chats from before the switch.
+- Some projects on the new version of projects (beta), and the chats in them. If we switched one of these to the new version, only its earlier version moves: an archived project with the chats from before the switch. None move if your organization uses the Compliance API or has settings that don't allow them. Otherwise, examples of projects that don't move include:
+
+  - Very large projects
+
+  - Projects Claude is still working in, or that change during the move
+
+  - Projects where Claude used a browser, a task list, or a bank or health connection
+
+  - Projects where Claude searched your other chats and projects
+
+- Some parts of a project, even if the project itself moves: tool activity, scheduled tasks, connectors, files over 11 MB, and memory about sensitive topics.
 
 - Chats that are too large to move. The last screen says how many. Your other chats still move.
 
@@ -93,19 +105,23 @@ Before you migrate, do the following in **[your personal account](#h_c20f7490d4)
 
 2.  Export any Claude Docs or Claude Sheets you want to keep. You can **[export a doc](https://support.claude.com/en/articles/16923645-get-started-with-claude-docs#h_9920271284)** as Word, PDF, Markdown, HTML, plain text, or Google Docs.
 
-3.  Download any custom skills you want to keep: go to **[Customize \> Skills](https://claude.ai/customize/skills)**, click the skill to open it, then click "..." and select "Download."
+3.  Download any custom skills you want to keep: go to **[your skills](https://claude.ai/customize/skills/yours)**, click the skill to open it, then click "..." and select "Download."
 
 4.  Download any files you want from **[Cowork tasks in the cloud](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md#h_fd499216c4)**.
 
 5.  If your organization has code execution and file creation turned off, files Claude created in your chats move but can't be opened. Download them first.
 
-6.  **[Save a copy](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_1403132eb8)** of anything you've published as an artifact, since published artifacts won't be available afterward.
+6.  **[Save a copy](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_1403132eb8)** of anything you've published as an artifact, since published artifacts won't be available afterward. A download or export may not include the artifact's saved data.
 
 7.  Share any content you've sent out as a public link another way, because most of those links will stop working.
 
 8.  Make a note of the apps you've connected so you can reconnect them.
 
-9.  Some shared links may keep working, so **[turn off sharing](https://support.claude.com/en/articles/9547008-share-artifacts#h_93fcc84306)** on any artifact you don't want left shared. You can't change it once your personal account closes.
+9.  Some shared links may keep working, so **[turn off sharing](../15-Claude-AI-Features/share-artifacts.md#h_93fcc84306)** on any artifact you don't want left shared. You can't change it once your personal account closes.
+
+10. Save anything you need from your projects, in case a project or some of its files don't move.
+
+11. Let Claude finish working in your projects, and don't change them until the move is done.
 
 **Note:** A migration usually takes a few minutes. When it's done, you're signed out on all your devices. Sign in again with the same email address. After a migration, your chat list can take a little while to fill in. Searching by chat title works right away. The first time Claude searches your past chats in your new organization, it rebuilds its search index, so Claude might not find everything at first. If chats still seem to be missing, sign out, sign back in, and search again.
 
@@ -147,7 +163,7 @@ If you’ve claimed monthly API credits on your Max or Ultra plan:
 
 - **Moving to an Enterprise organization:** New credits stop. Credits you already have stay usable until they expire. Enterprise plans aren’t eligible for monthly API credits.
 
-Credits you bought directly from us are refunded too, but credits bought in the mobile apps aren't. For cancellation instructions, see **[Cancel your Pro, Max, or Ultra subscription](../17-Billing-Plans/cancel-your-pro-max-or-ultra-subscription-claude-help-center.md)**.
+Credits you bought directly from us are refunded too, but credits bought in the mobile apps aren't. For cancellation instructions, see **[Cancel your Pro, Max, or Ultra subscription](https://support.claude.com/en/articles/8325617)**.
 
 ### How to start a migration
 
@@ -173,7 +189,7 @@ If you don't see it:
 
 If you still don't see it, your organization's settings may be the reason. Ask your admin.
 
-If a move fails, try again. If it fails again, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)**, and don't choose "Start fresh" in the meantime: what hasn't moved yet wouldn't move at all.
+If a move fails, try again. If it fails again, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)**, and don't choose "Start fresh" in the meantime: what hasn't moved yet wouldn't move at all.
 
 ### If you own both accounts
 
@@ -232,10 +248,10 @@ If you're in a Team or Enterprise organization and want to close your personal a
 
 1.  From your organization account, go to **[Settings \> Account \> Close your personal account](https://claude.ai/settings/account)** and choose "Start fresh." If you bought a paid plan directly from us, it's canceled for you. If you bought it through Google Play, we ask Google Play to cancel it. Check Google Play, and cancel there if your plan is still active (see **[How do refunds work for migrated accounts?](#h_c0aa7afb70)**).
 
-2.  On the next step, choose "Download your data" to get a copy of your chats, projects, and memory, or "Delete your data" if you don't want one. Either way, your personal account closes and its data will be deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. We'll email you the download link after that. The download doesn't include your artifacts or the original files you uploaded. Download the file right away: the link expires after 24 hours and may work only once. If it has expired or won't open, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** (an Owner of your organization may need to reach out for you). If you don't see "Download your data," a download isn't available for your account.
+2.  On the next step, choose "Download your data" to get a copy of your chats, projects, and memory, or "Delete your data" if you don't want one. Either way, your personal account closes and its data will be deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. We'll email you the download link after that. The download doesn't include copies of your artifacts or the original files you uploaded. Even if it lists artifacts as links, don't rely on the links to open. Download the file right away: the link expires after 24 hours and may work only once. If it has expired or won't open, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** (an Owner of your organization may need to reach out for you). If you don't see "Download your data," a download isn't available for your account.
 
 3.  Confirm and click "Delete account." This can't be undone. Your organization account isn't affected.
 
 If you don't see **Close your personal account**, see **[How to start a migration](#h_13d479a758)**.
 
-If you're not in an organization, or your personal account is on a different email address from your organization, log in to your personal account and see **[Delete your Claude account](delete-your-claude-account.md)**.
+If you're not in an organization, or your personal account is on a different email address from your organization, log in to your personal account and see **[Delete your Claude account](https://support.claude.com/en/articles/9028421-delete-your-claude-account)**.

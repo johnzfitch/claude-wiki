@@ -2,8 +2,8 @@
 title: "PR Steward - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/pr-steward"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-03T06:29:56Z"
-last_modified: "Thu, 03 Dec 2026 06:22:55 GMT"
+fetched_at: "2026-12-15T06:24:40Z"
+last_modified: "Tue, 15 Dec 2026 01:43:08 GMT"
 tags: ["claude-code"]
 ---
 
@@ -45,7 +45,7 @@ While PR Steward watches a pull request, it pushes commits and replies to commen
 
 ### [](#when-pr-steward-starts)When PR Steward starts
 
-In a repository where an Owner set PR Steward to **On**, it starts when you open a pull request, reopen one, or mark a draft as ready for review. It also starts at the next push to an open pull request that it hasn’t started on before. PR Steward skips drafts, pull requests from forks, and pull requests opened by a bot or by someone without write access to the repository. An Owner can [change the repository’s setting](pr-steward-setup.md#choose-when-pr-steward-starts-in-each-repository) so that PR Steward includes drafts, or normally starts only when someone asks it to.
+In a repository where an Owner set PR Steward to **On**, it starts when you open a pull request, reopen one, or mark a draft as ready for review. It also starts at the next push to an open pull request that it hasn’t started on before. On a bot’s pull request, it starts by itself only [after a check fails](pr-steward-setup.md#when-pr-steward-starts-on-pull-requests-from-bots). PR Steward skips drafts, pull requests from forks, and pull requests opened by someone without write access to the repository. It skips a bot’s pull requests unless the repository is on github.com, is set to **On**, and [lists the bot](pr-steward-setup.md#run-pr-steward-on-pull-requests-from-bots). An Owner can [change the repository’s setting](pr-steward-setup.md#choose-when-pr-steward-starts-in-each-repository) so that PR Steward includes drafts, or normally starts only when someone asks it to.
 
 ### [](#what-pr-steward-fixes)What PR Steward fixes
 

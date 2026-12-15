@@ -2,11 +2,13 @@
 title: "Configure custom data retention controls for Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-14T06:31:57Z"
+fetched_at: "2026-12-15T06:24:39Z"
 tags: ["enterprise"]
 ---
 
 # Configure custom data retention controls for Enterprise plans
+
+Updated today
 
 
 *This article is about our commercial products, specifically Claude Enterprise. For our consumer products such as Claude Free, Pro, Max, Ultra, and when accounts from those plans use Claude Code, see **[here](https://privacy.claude.com/en/collections/10663362-consumers)**.*
@@ -91,7 +93,7 @@ To set custom retention periods:
 
 4.  Save your changes.
 
-**Important:** Custom retention periods apply to content in chats, projects, artifacts, and most Cowork scheduled task runs. They don't apply to standalone **[Claude Design](../15-Claude-AI-Features/get-started-with-claude-design.md)** at claude.ai/design, **[Claude Tag](../15-Claude-AI-Features/what-is-claude-tag.md)**, **[Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md)**, Claude Code routines, or any other feature that runs **[Claude Code in the cloud](https://support.claude.com/en/articles/12618689)**. Cloud sessions Claude starts from a chat are deleted with that chat. A Claude Design project or design system that moves, or has already moved, to Claude becomes an artifact. If your organization has a retention period that covers artifacts (a single period for all data, or the private or shared artifact period if you use separate periods), that artifact can be permanently deleted if nobody opens it for that period. The period starts on the day of the move and restarts when someone opens or edits the artifact.
+**Important:** Custom retention periods apply to content in chats, projects, artifacts, and most Cowork scheduled task runs. They don't apply to standalone **[Claude Design](../15-Claude-AI-Features/get-started-with-claude-design.md)**, **[Claude Tag](../15-Claude-AI-Features/what-is-claude-tag.md)**, **[Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md)**, Claude Code routines, or any other feature that runs **[Claude Code in the cloud](https://support.claude.com/en/articles/12618689)**. Cloud sessions Claude starts from a chat are deleted with that chat. A Claude Design project or design system that moves, or has already moved, to Claude becomes an artifact. If your organization has a retention period that covers artifacts (a single period for all data, or the private or shared artifact period if you use separate periods), that artifact can be permanently deleted if nobody opens it for that period. The period starts on the day of the move and restarts when someone opens or edits the artifact.
 
 ## Example retention calculation
 

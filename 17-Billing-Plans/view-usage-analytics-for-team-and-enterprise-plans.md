@@ -2,11 +2,13 @@
 title: "View usage analytics for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-14T06:31:30Z"
+fetched_at: "2026-12-15T06:25:04Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
 # View usage analytics for Team and Enterprise plans
+
+Updated today
 
 
 This article explains how to view and export usage analytics for your organization.
@@ -267,7 +269,7 @@ Navigate to **[Analytics \> Claude Design](https://claude.ai/analytics/claude-de
 
 Data is shown in UTC and refreshes daily.
 
-**Note:** Claude Design must be enabled for your organization. On Enterprise plans with the Analytics API enabled, Claude Design analytics are also available in the **[Analytics API](../04-API-Reference/Other/manage-claude-analytics-api.md#get-access-to-the-claude-enterprise-analytics-api)**.
+**Note:** Claude Design must be enabled for your organization. On Enterprise plans with the Analytics API enabled, Claude Design analytics are also available in the **[Analytics API](../04-API-Reference/Other/manage-claude-analytics-api.md#get-access-to-the-claude-enterprise-analytics-api)**. These analytics cover only the standalone version, which closed on December 14, 2026. They don't include designs made in conversations or the **Artifacts** tab.
 
 ------------------------------------------------------------------------
 

@@ -2,8 +2,7 @@
 title: "Plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-14T06:29:43Z"
-last_modified: "Mon, 14 Dec 2026 06:15:48 GMT"
+fetched_at: "2026-12-15T06:24:25Z"
 tags: ["plugins"]
 ---
 
@@ -21,7 +20,7 @@ Claude
 
 Claude Code
 
-690 plugins
+712 plugins
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 

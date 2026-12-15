@@ -2,7 +2,7 @@
 title: "Garvan Institute Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/garvan-institute-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:44Z"
+fetched_at: "2026-12-15T06:25:58Z"
 tags: ["case-studies", "search"]
 ---
 

@@ -2,9 +2,8 @@
 title: "Changelog | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 category: "19-Reference"
-fetched_at: "2026-12-14T06:31:27Z"
-last_modified: "Mon, 14 Dec 2026 06:22:11 GMT"
-tags: ["agents", "api", "authorization", "connectors", "news-research", "search", "security", "slack"]
+fetched_at: "2026-12-15T06:24:59Z"
+tags: ["api", "desktop", "news-research", "plugins", "search"]
 ---
 
 # Changelog
@@ -140,6 +139,68 @@ Team
 Get updates by RSS
 
 
+Dec 14, 2026
+
+Dec 14, 2026
+
+## [Claude Design is now built into Claude](https://support.claude.com/changelog/claude-design-built-into-claude)
+
+You can now go from an idea to a design in the same Claude conversation, so we closed the separate site at claude.ai/design on December 14, 2026.
+
+[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Design](https://support.claude.com/changelog?feature=design)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
+Dec 14, 2026
+
+## [Home is now available in Organization settings](https://support.claude.com/changelog/home-in-organization-settings)
+
+Home puts next steps for your organization on one page.
+
+[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)[Team](https://support.claude.com/changelog?account=team)
+
++1
+
+Dec 14, 2026
+
+## [Plugins API is now generally available](https://support.claude.com/changelog/plugins-api-is-generally-available)
+
+Claude Enterprise admins can now manage their organization's plugins from their own tools and release pipelines with the generally available Plugins API.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Plugins](https://support.claude.com/changelog?feature=plugins)
+
++2
+
+Dec 14, 2026
+
+## [Move chats into projects](https://support.claude.com/changelog/move-chats-into-projects)
+
+You can now move your own chats into your private projects, in beta on Pro, Max, and Ultra plans.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Projects](https://support.claude.com/changelog?feature=projects)[Claude](https://support.claude.com/changelog?product=claude)
+
++1
+
+Dec 14, 2026
+
+## [Ask Claude for a Home Screen widget](https://support.claude.com/changelog/home-screen-widgets-from-claude)
+
+In the Claude app for iPhone, iPad, and Android, you can now ask Claude for a personal Home Screen widget, in beta on Pro, Max, and Ultra plans.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)[Mobile](https://support.claude.com/changelog?surface=mobile)
+
++1
+
+Dec 14, 2026
+
+## [Model router now available in beta](https://support.claude.com/changelog/auto-model-router-beta)
+
+Admins at eligible Claude Enterprise organizations can now turn on Auto, a model router in beta that picks the model and effort level for each new chat in the unified Claude experience.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)
+
++2
+
 Dec 13, 2026
 
 Dec 13, 2026
@@ -180,6 +241,26 @@ Uptime on the Claude status page is now calculated from the share of requests th
 
 [Claude](https://support.claude.com/changelog?product=claude)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Code](https://support.claude.com/changelog?product=claude-code)
 
+Dec 11, 2026
+
+## [Request full Microsoft 365 files](https://support.claude.com/changelog/request-full-microsoft-365-files)
+
+In Claude apps that can save files, Claude can now ask for the full file from Microsoft 365, not just its text.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
+Dec 11, 2026
+
+## [Tags on chats and sessions are now in beta](https://support.claude.com/changelog/tags-on-chats-and-sessions-beta)
+
+Claude Enterprise users can now tag a chat, Claude Code session, or Cowork task with a cost code, in beta.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)
+
++4
+
 Dec 10, 2026
 
 Dec 10, 2026
@@ -212,6 +293,24 @@ On Team and Enterprise plans, the Organization settings menu now has collapsible
 
 Dec 10, 2026
 
+## [SharePoint lists and OneNote now in Claude Desktop on third-party (3P)](https://support.claude.com/changelog/desktop-sharepoint-onenote)
+
+For organizations that route Claude Desktop through their own inference provider, the built-in Microsoft 365 connector now works with SharePoint lists and HTML pages, OneNote, and sharing links, as its permission settings allow.
+
+[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)[Desktop](https://support.claude.com/changelog?surface=desktop)
+
++1
+
+Dec 10, 2026
+
+## [Claude Desktop adds new AWS and Google Cloud providers](https://support.claude.com/changelog/desktop-two-new-inference-providers)
+
+Organizations that run Claude Desktop on third-party (3P) can now choose Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed) as their inference provider.
+
+[Claude](https://support.claude.com/changelog?product=claude)[Desktop](https://support.claude.com/changelog?surface=desktop)[IT and admins](https://support.claude.com/changelog?department=it-and-admins)
+
+Dec 10, 2026
+
 ## [Admin API for project tags is now available](https://support.claude.com/changelog/project-tags-admin-api-beta)
 
 Claude Enterprise organizations can now set project tags from their own systems, in beta, so usage and cost reports group by the codes they already track.
@@ -241,107 +340,5 @@ Your app can now tell Claude a tool is still running and send the result later, 
 [Generally available](https://support.claude.com/changelog?stage=ga)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Managed Agents](https://support.claude.com/changelog?product=claude-managed-agents)
 
 +2
-
-Dec 9, 2026
-
-## [Auto mode for custom tools in Claude Managed Agents](https://support.claude.com/changelog/auto-mode-for-custom-tools)
-
-Custom tools on Claude Managed Agents can now take any permission policy, auto included, in beta.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)
-
-+4
-
-Dec 9, 2026
-
-## [IP Allowlist API is now available in beta](https://support.claude.com/changelog/ip-allowlist-api-beta)
-
-Claude Enterprise and Claude Console organizations can now manage their IP allowlist with the Admin API, in beta.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)
-
-+6
-
-Dec 9, 2026
-
-## [Explore is now in beta](https://support.claude.com/changelog/explore-is-now-in-beta)
-
-Find and build on artifacts your coworkers share with the new Explore page, now in beta on web and desktop.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)
-
-+2
-
-Dec 9, 2026
-
-## [Manage connector requests through the APIs](https://support.claude.com/changelog/admins-can-now-audit-connectors)
-
-In beta, admins on Enterprise plans can now manage connector requests and list their organization's connectors with the Admin API.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Plugins](https://support.claude.com/changelog?feature=plugins)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)
-
-+5
-
-Dec 9, 2026
-
-## [Security Center is now generally available](https://support.claude.com/changelog/security-center-is-generally-available)
-
-Security Center is now generally available, so Claude Enterprise Owners and members they choose can review chat, Cowork, and Claude Code security settings.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)
-
-+4
-
-Dec 9, 2026
-
-## [Compliance API now shows Microsoft Purview sensitivity labels in beta](https://support.claude.com/changelog/compliance-api-sensitivity-labels-beta)
-
-In beta, eligible Claude Enterprise organizations can now get the Microsoft Purview sensitivity labels of uploaded files through the Compliance API.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
-
-Dec 9, 2026
-
-## [Microsoft 365 connector write tools turning on by default](https://support.claude.com/changelog/microsoft-365-write-tools-turning-on)
-
-Starting December 9, off-by-default Microsoft 365 write tools will gradually turn on with Always ask where the connector was first added before November 9.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)
-
-+4
-
-Dec 8, 2026
-
-Dec 8, 2026
-
-## [Claude Tag in Slack is now generally available](https://support.claude.com/changelog/claude-tag-in-slack-is-generally-available)
-
-Claude Tag in Slack is now generally available on Team and Enterprise plans, so people can tag Claude in a channel it's been added to and hand it work.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Claude](https://support.claude.com/changelog?product=claude)[Claude Tag](https://support.claude.com/changelog?product=claude-tag)
-
-+3
-
-Dec 8, 2026
-
-## [Workload Authorization Grant is now available in beta](https://support.claude.com/changelog/workload-authorization-grant-beta)
-
-Give each agent in Claude Tag its own short-lived credential for your systems, in place of a shared API key.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)[Claude Tag](https://support.claude.com/changelog?product=claude-tag)
-
-+2
-
-Dec 8, 2026
-
-## [Centralized management is now generally available](https://support.claude.com/changelog/centralized-management-is-generally-available)
-
-Centralized management is out of beta and now generally available, with support for more than one identity provider per company.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)
-
-+4
 
 [View more](https://support.claude.com/changelog?page=2)

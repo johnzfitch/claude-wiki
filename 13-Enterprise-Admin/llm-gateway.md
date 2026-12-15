@@ -2,8 +2,8 @@
 title: "Other LLM gateways - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/llm-gateway"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-12T06:20:59Z"
-last_modified: "Sat, 12 Dec 2026 04:36:35 GMT"
+fetched_at: "2026-12-15T06:24:27Z"
+last_modified: "Tue, 15 Dec 2026 01:05:06 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -62,7 +62,7 @@ With Desktop signed in to claude.ai, a Cowork session on the user’s machine co
 
 ## [](#subscriptions-and-gateways)Subscriptions and gateways
 
-While a [gateway credential variable](llm-gateway-connect.md#set-the-credential-variable) or `apiKeyHelper` is active, requests carry that credential in place of a developer’s claude.ai subscription login, and the subscription’s usage limits don’t apply to them. Claude Code keeps a saved claude.ai login on the machine but doesn’t send it with those requests. That traffic is billed per token to whoever owns the credential the gateway forwards, such as your organization’s Anthropic Console account, or your Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry account when the gateway routes there. [`ANTHROPIC_BASE_URL`](llm-gateway-connect.md#set-the-base-url-and-credential) is the variable that points Claude Code at the gateway. Setting only that variable, without a gateway credential, doesn’t replace the subscription. Requests still route through the gateway, but a saved claude.ai login remains the active credential, so its usage limits and billing apply. Gateways that pass this traffic on to Anthropic must forward `Authorization` and the OAuth capability in `anthropic-beta`; see the [request headers reference](llm-gateway-protocol.md#request-headers).
+While a [gateway credential variable](llm-gateway-connect.md#set-the-credential-variable) or `apiKeyHelper` is active, requests carry that credential in place of a developer’s claude.ai subscription login, and the subscription’s usage limits don’t apply to them. Claude Code keeps a saved claude.ai login on the machine but doesn’t send it with those requests. That traffic is billed per token to whoever owns the credential the gateway forwards, such as your organization’s Anthropic Console account, or your Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry account when the gateway routes there. [`ANTHROPIC_BASE_URL`](llm-gateway-connect.md#set-the-base-url-and-credential) is the variable that points Claude Code at the gateway. Setting only that variable, without a gateway credential or [company sign-in](llm-gateway-rollout.md#set-up-sign-in-with-company-accounts), doesn’t replace the subscription. Requests still route through the gateway, but a saved claude.ai login remains the active credential, so its usage limits and billing apply. Gateways that pass this traffic on to Anthropic must forward `Authorization` and the OAuth capability in `anthropic-beta`; see the [request headers reference](llm-gateway-protocol.md#request-headers).
 
 ## [](#keep-dynamic-workflows-off-in-gateway-sessions)Keep dynamic workflows off in gateway sessions
 

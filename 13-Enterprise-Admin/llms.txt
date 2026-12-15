@@ -123,7 +123,7 @@ None of these controls reach sessions on Amazon Bedrock, Google Cloud’s Agent 
 - **Git providers page**: see [Connected GitHub accounts](#connected-github-accounts) for the GitHub accounts linked to your organization.
 - **Projects page**: Owners [turn Projects on or off](../02-Claude-Code-CLI/claude-projects.md#turn-projects-on-for-your-organization) for the organization.
 
-Permission rules and sandboxing cover different layers. Denying WebFetch blocks Claude’s fetch tool, but if Bash is allowed, `curl` and `wget` can still reach any URL. Bash sandboxing can limit which hosts those commands reach, but it [isn’t a security boundary](../02-Claude-Code-CLI/sandboxing.md#limitations). For the threat model these controls defend against, see [Security](security.md).
+Permission rules and sandboxing cover different layers. Denying WebFetch blocks Claude’s fetch tool, but if Bash is allowed, `curl` and `wget` can still reach any URL. Bash sandboxing can limit which hosts those commands reach, but it [isn’t a security boundary](../02-Claude-Code-CLI/sandboxing.md). For the threat model these controls defend against, see [Security](security.md).
 
 ### [](#connected-github-accounts)Connected GitHub accounts
 
@@ -195,7 +195,7 @@ On Team, Enterprise, Claude API, and cloud provider plans, Anthropic doesn’t t
 |:---|:---|:---|
 | Data usage policy | What Anthropic collects, how long it’s retained, what’s never used for training | [Data usage](data-usage.md) |
 | Zero Data Retention (ZDR) | Nothing stored after the request completes. Available to qualified accounts on Claude for Enterprise | [Zero data retention](../02-Claude-Code-CLI/zero-data-retention.md) |
-| HIPAA configuration | For Claude for Enterprise organizations that have HIPAA enabled. Some Claude Code (local mode) features are turned off and others are off by default | [Set up Claude Code (local mode) for a HIPAA-ready organization](../02-Claude-Code-CLI/hipaa-setup.md) |
+| HIPAA configuration | For Claude for Enterprise organizations that have HIPAA enabled. Some Claude Code features are turned off and others are off by default | [Set up Claude Code for a HIPAA-ready organization](../02-Claude-Code-CLI/hipaa-setup.md) |
 | Security architecture | Network model, encryption, authentication, audit trail | [Security](security.md) |
 
 If you need request-level audit logging or to route traffic by data sensitivity, we recommend you place a gateway between developers and your provider: a self-hosted [Claude apps gateway](claude-apps-gateway.md) records a per-request audit log with IdP identity, or you can use another [LLM gateway](llm-gateway.md). Sessions that go through a gateway aren’t eligible for the HIPAA configuration. [Check how developers sign in and connect](../02-Claude-Code-CLI/hipaa-setup.md#check-how-developers-sign-in-and-connect) lists which sign-in and connection methods are. For regulatory requirements and certifications, see [Legal and compliance](legal-and-compliance.md).
@@ -472,6 +472,8 @@ Path: 13-Enterprise-Admin/business-associate-agreements-baa-for-commercial-custo
 
 # Business Associate Agreements (BAA) for Commercial Customers
 
+Updated today
+
 
 *This article is about our commercial products such as Claude for Work and the Anthropic API. For our consumer products such as Claude Free, Pro, Max, Ultra and when accounts from those plans use Claude Code, see **[here](https://privacy.claude.com/en/collections/10663362-consumers)**.*
 
@@ -563,7 +565,7 @@ The table lists the three places that count as local mode, and the other ways me
 
 **Cloud and remote features**
 
-The table lists the features that run a session in the cloud or control a session remotely. None of them are available while the HIPAA configuration is applied.
+The table lists the features that run a session in the cloud or control a session remotely.
 
 [TABLE]
 
@@ -1856,7 +1858,7 @@ A `match: {}` catch-all, conventionally listed last, is treated as a base layer.
 
 An authenticated user who matches no policy gets the gateway’s defaults, which means every model in the catalog and no managed settings. Add a `match: {}` catch-all last if you want a guaranteed default policy. Put organization-wide deny rules in the `match: {}` policy, because a group policy matches only users whose token carries that group.
 
-The gateway keeps no user directory of its own. It authorizes each request from the user’s IdP token, reading group membership from the token’s `groups` claim and evaluating policies against it. There is no roster to enumerate and no accounts to pre-create, and therefore no SCIM endpoint, because there is nothing for SCIM to sync into.Run user and group lifecycle management at the source of truth, which is your IdP’s native SCIM provisioning or a dedicated identity-governance platform. Membership and deprovisioning governed there flow into the gateway automatically through the token. If you want SCIM provisioning of Claude accounts themselves, that is a [Claude for Enterprise](admin-setup.md) capability.Two propagation clocks apply:
+The gateway keeps no user directory of its own. It authorizes each request from the user’s IdP token, reading group membership from the token’s `groups` claim and evaluating policies against it. There is no roster to enumerate and no accounts to pre-create, and therefore no SCIM endpoint, because there is nothing for SCIM to sync into.Run user and group lifecycle management at the source of truth, which is your IdP’s native SCIM provisioning or a dedicated identity-governance platform. SCIM provisioning of Claude accounts themselves is a [Claude for Enterprise](admin-setup.md) capability.Policy edits and group changes take different amounts of time to reach developers:
 
 - **Policy contents**: editing a policy and redeploying reaches connected Claude Code clients on their next managed-settings poll, within an hour, apart from the [changes that apply only at the next launch](server-managed-settings.md#fetch-and-caching-behavior)
 - **Group membership**: changing a user’s group changes which policy matches them at the next [silent refresh](#session), within `session.ttl_hours`. A running Claude Code session gets the new policy’s permission rules on its next managed-settings poll, up to an hour after that refresh.
@@ -2653,7 +2655,7 @@ For private PKI, set `oidc.ca_cert_pem`. A few providers handle email and group 
 - **Microsoft Entra ID**: `issuer` = `https://login.microsoftonline.com/<tenant-id>/v2.0`. Entra emits group Object IDs rather than names, so use the GUIDs in `managed.policies.match.groups`, or use App Roles for human-readable names. If your tenant emits roles under `roles` instead of `groups`, set `oidc.groups_claim: roles`.
 - **Google Workspace**: `issuer` = `https://accounts.google.com`. Google’s id_token doesn’t carry groups. To use group-based `allowed_groups` or `managed.policies` with Google as the IdP, configure [`oidc.google_groups`](claude-apps-gateway-config.md#oidc), which looks up each user’s groups through the Admin SDK Directory API using a service account with domain-wide delegation. Without it, use `oidc.allowed_email_domains` for membership gating and `managed.policies.match.email_domain` for policy assignment. Google also ignores the standard `offline_access` scope. For refresh tokens, set `oidc.scopes: [openid, profile, email]` and `oidc.extra_auth_params: { access_type: offline, prompt: consent }`.
 
-Refresh tokens let the gateway renew a developer’s session silently, without sending the developer back to the browser. They also drive deprovisioning, because when the IdP disables a user, the next refresh fails and the session ends within `ttl_hours`. The gateway requests `offline_access` by default to get a refresh token. If your IdP requires explicit consent for offline access, configure the OAuth client to allow it.If your IdP can’t issue refresh tokens at all, the gateway still works, but there is no silent renewal, so developers re-run the browser login when their session expires. To keep that from happening every hour, raise [`session.ttl_hours`](claude-apps-gateway-config.md#session) to `8` or `12`. The tradeoff is deprovisioning latency, because without refresh tokens a disabled user keeps access until the longer TTL elapses.
+Refresh tokens let the gateway renew a developer’s session silently. When the IdP disables a user and refuses the next refresh, the session ends within [`ttl_hours`](claude-apps-gateway-config.md#session). The gateway requests `offline_access` by default to get a refresh token. If your IdP requires explicit consent for offline access, configure the OAuth client to allow it.If your IdP can’t issue refresh tokens at all, the gateway still works, but there is no silent renewal, so developers re-run the browser login when their session expires. To keep that from happening every hour, raise [`session.ttl_hours`](claude-apps-gateway-config.md#session) to `8` or `12`. The tradeoff is deprovisioning latency, because without refresh tokens a disabled user keeps access until the longer TTL elapses.
 
 ## [](#deployment)Deployment
 
@@ -3330,8 +3332,8 @@ oidc:
 
 session:
   jwt_secret: ${GATEWAY_JWT_SECRET}              # EKS: ${file:/secrets/jwt-secret}
-  ttl_hours: 8                                   # bounds deprovision latency; lower
-                                                 # toward 1 for tighter revocation
+  ttl_hours: 8                                   # session lifetime; lower toward 1
+                                                 # for tighter revocation
 
 store:
   postgres_url: ${GATEWAY_POSTGRES_URL}          # EKS: ${file:/secrets/postgres-url}
@@ -4298,8 +4300,8 @@ Companion pages go deeper. The [configuration reference](claude-apps-gateway-con
 
 The [gateway overview](gateways.md) covers what a gateway does and why you’d run one. Claude apps gateway is Anthropic’s own gateway, built into the `claude` binary and tested alongside each Claude Code release, so it forwards the `anthropic-beta` values and request fields Claude Code sends without operators maintaining a separate allowlist. Once deployed it gives you:
 
-- **Credentials**: the upstream API key or cloud credential lives only in your infrastructure. Developers authenticate with corporate SSO and receive short-lived bearer tokens, so offboarding happens in your IdP. Deprovision a user and their gateway access expires within the session lifetime, one hour by default.
-- **Access control**: your IdP groups map to model allowlists, [managed settings](managed-settings.md) policies, and [upstreams](claude-apps-gateway-config.md#send-each-team-to-its-own-upstream). The gateway enforces model access server-side, rejecting requests for non-granted models, and selects each group’s managed settings policy, which the CLI applies at the [managed settings tier](../02-Claude-Code-CLI/settings.md#settings-precedence). Different teams get different models, tools, and permissions, and a developer can’t override what their policy locks.
+- **Credentials**: the upstream API key or cloud credential lives only in your infrastructure. Developers authenticate with corporate SSO and receive [short-lived bearer tokens](claude-apps-gateway-config.md#session).
+- **Access control**: your IdP groups map to model allowlists, [managed settings](managed-settings.md) policies, and [upstreams](claude-apps-gateway-config.md#send-each-team-to-its-own-upstream). The gateway enforces model access server-side, rejecting requests for non-granted models, and selects each group’s managed settings policy, which the CLI applies at the [managed settings tier](../02-Claude-Code-CLI/settings.md#settings-precedence). Different teams get different models, tools, and permissions.
 - **Settings delivery**: the gateway delivers managed settings to signed-in clients itself, taking the place of [server-managed settings](server-managed-settings.md) from the claude.ai admin console.
 - **Telemetry**: each configured destination receives [OpenTelemetry Protocol (OTLP) metrics](monitoring-usage.md) with token counts, model, user identity, and latency by default, with logs and traces as per-destination opt-ins.
 - **Upstream routing**: clients speak the Anthropic Messages API to the gateway, and the gateway translates for each upstream, whether Amazon Bedrock, [Claude Platform on AWS](../02-Claude-Code-CLI/claude-platform-on-aws.md), Google Cloud’s Agent Platform, Microsoft Foundry, or the Anthropic API, with failover between them. You can change regions, providers, or failover order without developers noticing or reconfiguring.
@@ -4375,7 +4377,7 @@ oidc:
 
 session:
   jwt_secret: ${GATEWAY_JWT_SECRET}        # openssl rand -base64 32
-  ttl_hours: 1                             # also bounds revocation latency on IdP deprovision
+  ttl_hours: 1                             # session lifetime
 
 store:
   postgres_url: ${GATEWAY_POSTGRES_URL}    # add ?sslmode=require for managed Postgres
@@ -4737,7 +4739,7 @@ There is no service-token flow for unattended pipelines. Gateway sign-in always 
 
 ### [](#whats-enforced-on-developers)What’s enforced on developers
 
-These guarantees apply to every session signed in through `/login`. The embedded sessions Claude Desktop launches get their policy as described in [Deliver policy to Claude Desktop sessions](#deliver-policy-to-claude-desktop-sessions), and the telemetry bullet says where their exports go.
+The following controls apply to sessions signed in through `/login`. The embedded sessions Claude Desktop launches get their policy as described in [Deliver policy to Claude Desktop sessions](#deliver-policy-to-claude-desktop-sessions), and the telemetry bullet says where their exports go.
 
 - **Model access**: requests for models the policy doesn’t grant return 400, and the `/model` picker is filtered to the policy’s `availableModels` allowlist. This includes the model a session starts on before the developer picks one; see [Start sessions on a model the policy allows](claude-apps-gateway-config.md#start-sessions-on-a-model-the-policy-allows).
 - **Telemetry destination**: in sessions signed in through `/login`, the CLI sends its OTLP/HTTP exports to the gateway rather than to a locally set `OTEL_EXPORTER_OTLP_ENDPOINT`, unless a policy [names your collector as the endpoint](claude-apps-gateway-config.md#export-directly-to-your-collector). The gateway relays the exports it receives to the destinations in [`telemetry.forward_to`](claude-apps-gateway-config.md#telemetry).
@@ -4745,10 +4747,10 @@ These guarantees apply to every session signed in through `/login`. The embedded
   - With no destination configured for a signal, the gateway accepts and discards it.
   - If you already collect Claude Code telemetry directly, add your collector as a `forward_to` destination, or name it in a policy to skip the relay.
 - **Credentials**: Claude Code authenticates model requests with the gateway token instead of [Anthropic profiles](../02-Claude-Code-CLI/authentication.md#anthropic-profiles-and-federation-credentials) or an earlier claude.ai login. For a configured `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, or `apiKeyHelper` credential, or an API key saved by an earlier Claude Console login, see [Administrator policy requires a Cloud gateway sign-in](../02-Claude-Code-CLI/errors.md#administrator-policy-requires-a-cloud-gateway-sign-in).
-- **Managed settings**: locked keys can’t be overridden locally. The CLI applies the policy at startup and applies changes on each hourly poll, apart from the [changes that apply only at the next launch](server-managed-settings.md#fetch-and-caching-behavior).
-- **Startup with the gateway unreachable**: signed-in sessions exit at startup with an error after about 10 seconds rather than starting without their settings.
+- **Managed settings**: the CLI applies the policy at the [managed settings tier](../02-Claude-Code-CLI/settings.md#settings-precedence) when it starts. It then applies changes on each hourly poll, apart from the [changes that apply only at the next launch](server-managed-settings.md#fetch-and-caching-behavior).
+- **Startup with the gateway unreachable**: signed-in sessions exit at startup with an error.
 - **Startup after the gateway ends the session**: see [Enforce fail-closed startup](server-managed-settings.md#enforce-fail-closed-startup) for the launches that open signed out of the gateway and the ones that exit when the gateway answers with a `401`.
-- **Deprovisioning**: a session whose user is disabled in the IdP expires within `ttl_hours` when the next refresh fails.
+- **Deprovisioning**: if the IdP refuses a disabled user’s next refresh, their session expires within [`ttl_hours`](claude-apps-gateway-config.md#session).
 - **Sign-out**: `/logout` deletes the gateway credential from the developer’s machine.
   - When the gateway’s discovery document advertises a `revocation_endpoint` on the gateway URL’s own scheme, host, and port, `/logout` also sends the stored tokens to that endpoint so the gateway can end the session on its side. The request is best effort, so sign-out completes on the developer’s machine whether or not the endpoint answers. The revocation requires Claude Code v2.1.275 or later on the developer’s machine.
   - The gateway server in the `claude` binary advertises none, so a sign-out from it ends the session on the developer’s machine only. To force sessions out server-side, see [JWT secret rotation](claude-apps-gateway-deploy.md#jwt-secret-rotation).
@@ -5073,7 +5075,7 @@ The Claude Console uses a role-based access system with five organization roles:
 
 - Removing an Admin or Billing role does not automatically update the billing email in our payment processor.
 
-- To modify the primary billing email address or add additional billing contact emails, please **[contact our Support Team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+- To modify the primary billing email address or add additional billing contact emails, please **[contact our Support Team](../15-Claude-AI-Features/how-to-get-support.md)**.
 
 ---
 
@@ -6195,7 +6197,7 @@ When you onboard users, share the following:
 
 - **[Anthropic Academy](https://www.anthropic.com/learn)**
 
-- **[Change the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**
+- **[Change the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)**
 
 ---
 
@@ -6529,7 +6531,7 @@ Yes. All billing types are in scope, including legacy contracts, AWS Marketplace
 
 ### Where can I get help?
 
-Contact your account team, or **[reach out to Support](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)**.
+Contact your account team, or **[reach out to Support](https://support.claude.com/en/articles/9015913)**.
 
 ---
 
@@ -7097,6 +7099,8 @@ Path: 13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterpris
 
 # Configure custom data retention controls for Enterprise plans
 
+Updated today
+
 
 *This article is about our commercial products, specifically Claude Enterprise. For our consumer products such as Claude Free, Pro, Max, Ultra, and when accounts from those plans use Claude Code, see **[here](https://privacy.claude.com/en/collections/10663362-consumers)**.*
 
@@ -7180,7 +7184,7 @@ To set custom retention periods:
 
 4.  Save your changes.
 
-**Important:** Custom retention periods apply to content in chats, projects, artifacts, and most Cowork scheduled task runs. They don't apply to standalone **[Claude Design](../15-Claude-AI-Features/get-started-with-claude-design.md)** at claude.ai/design, **[Claude Tag](../15-Claude-AI-Features/what-is-claude-tag.md)**, **[Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md)**, Claude Code routines, or any other feature that runs **[Claude Code in the cloud](https://support.claude.com/en/articles/12618689)**. Cloud sessions Claude starts from a chat are deleted with that chat. A Claude Design project or design system that moves, or has already moved, to Claude becomes an artifact. If your organization has a retention period that covers artifacts (a single period for all data, or the private or shared artifact period if you use separate periods), that artifact can be permanently deleted if nobody opens it for that period. The period starts on the day of the move and restarts when someone opens or edits the artifact.
+**Important:** Custom retention periods apply to content in chats, projects, artifacts, and most Cowork scheduled task runs. They don't apply to standalone **[Claude Design](../15-Claude-AI-Features/get-started-with-claude-design.md)**, **[Claude Tag](../15-Claude-AI-Features/what-is-claude-tag.md)**, **[Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md)**, Claude Code routines, or any other feature that runs **[Claude Code in the cloud](https://support.claude.com/en/articles/12618689)**. Cloud sessions Claude starts from a chat are deleted with that chat. A Claude Design project or design system that moves, or has already moved, to Claude becomes an artifact. If your organization has a retention period that covers artifacts (a single period for all data, or the private or shared artifact period if you use separate periods), that artifact can be permanently deleted if nobody opens it for that period. The period starts on the day of the move and restarts when someone opens or edits the artifact.
 
 ## Example retention calculation
 
@@ -7389,98 +7393,10 @@ Related resources
 
 ---
 
-## Create surveys for your organization | Claude Help Center
-
-Source: https://support.claude.com/en/articles/16764057-create-surveys-for-your-organization
-Path: 13-Enterprise-Admin/create-surveys-for-your-organization.md
-
-# Create surveys for your organization
-
-November 10, 2026
-
-
-**[Surveys](https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets)** let admins ask users short, in-product questions about how they're using Claude and review the aggregated answers in the Admin console. This article explains how to create a survey, choose who sees it, and review the results.
-
-Surveys are available for Enterprise plans. Primary Owners, Owners, and Admins can create and view surveys, along with users on **[custom roles that grant Analytics view access](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md#h_536123d968)**. Surveys aren't available to organizations with a HIPAA configuration.
-
-## How surveys work
-
-Surveys appear in the **Analytics** section. Usage analytics show how much your team uses Claude; surveys tell you what people are doing with it and what's getting in their way.
-
-Users see a survey as a small card in chat, Cowork, or Claude Code at a natural break in their work. The card shows your organization's name, and each user sees a given survey once. A survey takes about 90 seconds to complete.
-
-## Create a survey
-
-To create and schedule a survey:
-
-1.  Navigate to **[Analytics \> Surveys](https://claude.ai/analytics/surveys)**.
-
-2.  Click the “New survey” button in the upper right corner.
-
-3.  Name your survey. The name is internal only, so users never see it.
-
-4.  Set a start and end date. The survey runs for that window and closes automatically.
-
-5.  Choose your audience: all members, or one or more groups. Groups are how you narrow a survey to a specific department or team: select the group that matches the department you want to hear from. You can select more than one. Click "Manage groups" to open your organization's group settings.
-
-6.  Choose where the survey appears: chat, Cowork, or Claude Code.
-
-7.  Review the questions. You can add or remove questions before the survey goes live.
-
-8.  Schedule the survey, or save it as a draft.
-
-The following questions are included by default:
-
-1.  “What’s the most valuable thing you’ve done with Claude recently? How could you tell the outcome was better than it would have been without Claude?” (text)
-
-2.  “For the work you described, what (if anything) did Claude change about the time it took?” (multi-select)
-
-3.  “What’s one way you use Claude that a teammate should copy? Describe it so they could start tomorrow: the setup, habit, or way of prompting they wouldn’t know to do.” (text)
-
-4.  “If your team lost access to Claude tomorrow, what would break or slow down first?” (text)
-
-## What users see
-
-When a survey is live, users in the audience see the survey at a natural break in their work: after a reply in chat, between tasks in Cowork, or after Claude finishes responding in Claude Code. A survey never interrupts a running task.
-
-- The card shows your organization's name and explains that answers go to your organization's admins, not to Anthropic.
-
-- Users answer one question at a time.
-
-- Dismissing the card declines the survey.
-
-## Review results
-
-The **Surveys** table lists every survey by status (Live, Scheduled, or Closed), along with its audience, window, response count, and response rate.
-
-Open a survey to see results, which aggregate while the survey is live:
-
-- Total responses and response rate
-
-- Total surveys shown to your organization
-
-- Bar charts for multi-select questions
-
-- A feed of written responses
-
-You can also close a survey early from the results page.
-
-## Export responses
-
-Each survey can be exported as a CSV file from **[Analytics \> Surveys](https://claude.ai/analytics/surveys)**. The export includes one row per response, with the submission time, the user's email, their group, the surface where they responded, and one column per question. Multi-select answers are separated by semicolons.
-
-## Privacy and data handling
-
-Surveys run under your organization's name, and responses go to your organization's admins. Your surveys are treated as your data so Anthropic accesses them only as necessary to operate the service. Surveys support customer-managed encryption keys (CMEK), and survey data follows your organization's data retention setting. If your organization adds a customer-managed key, survey data from about the first day after you add it stays encrypted with Anthropic’s key instead of yours. Regulated customers should not put regulated data, such as PHI, into survey responses.
-
-Learn more about **[viewing usage analytics for Team and Enterprise plans](https://support.claude.com/en/articles/12883420)**.
-
----
-
 ## Create and manage Workspaces in the Claude Console | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9796807-creating-and-managing-workspaces-in-the-claude-console
-Path: 13-Enterprise-Admin/creating-and-managing-workspaces-in-the-claude-console.md
+Source: https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console
+Path: 13-Enterprise-Admin/create-and-manage-workspaces-in-the-claude-console.md
 
 # Create and manage Workspaces in the Claude Console
 
@@ -7659,6 +7575,94 @@ The Primary Owner can:
 - Invite members and assign roles (such as Admin, Billing, and Developer) on the **Members** page (platform.claude.com/settings/members).
 
 - Add a payment method on the **Billing** page (platform.claude.com/settings/billing).
+
+---
+
+## Create surveys for your organization | Claude Help Center
+
+Source: https://support.claude.com/en/articles/16764057-create-surveys-for-your-organization
+Path: 13-Enterprise-Admin/create-surveys-for-your-organization.md
+
+# Create surveys for your organization
+
+November 10, 2026
+
+
+**[Surveys](https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets)** let admins ask users short, in-product questions about how they're using Claude and review the aggregated answers in the Admin console. This article explains how to create a survey, choose who sees it, and review the results.
+
+Surveys are available for Enterprise plans. Primary Owners, Owners, and Admins can create and view surveys, along with users on **[custom roles that grant Analytics view access](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md#h_536123d968)**. Surveys aren't available to organizations with a HIPAA configuration.
+
+## How surveys work
+
+Surveys appear in the **Analytics** section. Usage analytics show how much your team uses Claude; surveys tell you what people are doing with it and what's getting in their way.
+
+Users see a survey as a small card in chat, Cowork, or Claude Code at a natural break in their work. The card shows your organization's name, and each user sees a given survey once. A survey takes about 90 seconds to complete.
+
+## Create a survey
+
+To create and schedule a survey:
+
+1.  Navigate to **[Analytics \> Surveys](https://claude.ai/analytics/surveys)**.
+
+2.  Click the “New survey” button in the upper right corner.
+
+3.  Name your survey. The name is internal only, so users never see it.
+
+4.  Set a start and end date. The survey runs for that window and closes automatically.
+
+5.  Choose your audience: all members, or one or more groups. Groups are how you narrow a survey to a specific department or team: select the group that matches the department you want to hear from. You can select more than one. Click "Manage groups" to open your organization's group settings.
+
+6.  Choose where the survey appears: chat, Cowork, or Claude Code.
+
+7.  Review the questions. You can add or remove questions before the survey goes live.
+
+8.  Schedule the survey, or save it as a draft.
+
+The following questions are included by default:
+
+1.  “What’s the most valuable thing you’ve done with Claude recently? How could you tell the outcome was better than it would have been without Claude?” (text)
+
+2.  “For the work you described, what (if anything) did Claude change about the time it took?” (multi-select)
+
+3.  “What’s one way you use Claude that a teammate should copy? Describe it so they could start tomorrow: the setup, habit, or way of prompting they wouldn’t know to do.” (text)
+
+4.  “If your team lost access to Claude tomorrow, what would break or slow down first?” (text)
+
+## What users see
+
+When a survey is live, users in the audience see the survey at a natural break in their work: after a reply in chat, between tasks in Cowork, or after Claude finishes responding in Claude Code. A survey never interrupts a running task.
+
+- The card shows your organization's name and explains that answers go to your organization's admins, not to Anthropic.
+
+- Users answer one question at a time.
+
+- Dismissing the card declines the survey.
+
+## Review results
+
+The **Surveys** table lists every survey by status (Live, Scheduled, or Closed), along with its audience, window, response count, and response rate.
+
+Open a survey to see results, which aggregate while the survey is live:
+
+- Total responses and response rate
+
+- Total surveys shown to your organization
+
+- Bar charts for multi-select questions
+
+- A feed of written responses
+
+You can also close a survey early from the results page.
+
+## Export responses
+
+Each survey can be exported as a CSV file from **[Analytics \> Surveys](https://claude.ai/analytics/surveys)**. The export includes one row per response, with the submission time, the user's email, their group, the surface where they responded, and one column per question. Multi-select answers are separated by semicolons.
+
+## Privacy and data handling
+
+Surveys run under your organization's name, and responses go to your organization's admins. Your surveys are treated as your data so Anthropic accesses them only as necessary to operate the service. Surveys support customer-managed encryption keys (CMEK), and survey data follows your organization's data retention setting. If your organization adds a customer-managed key, survey data from about the first day after you add it stays encrypted with Anthropic’s key instead of yours. Regulated customers should not put regulated data, such as PHI, into survey responses.
+
+Learn more about **[viewing usage analytics for Team and Enterprise plans](https://support.claude.com/en/articles/12883420)**.
 
 ---
 
@@ -8199,697 +8203,6 @@ Claude Desktop reads this setting when it launches. After you change it, quit an
 
 ---
 
-## Claude Enterprise plan | Claude by Anthropic
-
-Source: https://www.claude.com/enterprise
-Path: 13-Enterprise-Admin/enterprise.md
-
-# Claude enterprise solutions
-
-The frontier, on every desk
-
-Put Claude to work across your organization. Help everyone think deeper, do more, and build securely.
-
-[Get Enterprise plan](https://claude.ai/create/enterprise)
-
-## Trusted by the world’s leading organizations
-
-> “We saw 12 hours of prototyping work collapse into about 20 minutes. Then your whole team can jump in and refine it together.”
-
-30+ concurrent agent tasks from a single task board
-
-97% reduction in prototyping time
-
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Managed Agents
-
-Location:  
-North America
-
-> “In a highly regulated industry, we can't just throw our data and information into a large language model and hope for the best. Our conversations with Anthropic really guided in the ways we can securely use Claude for planning, for strategic tasks, for code generation.”
-
-1000x clinical study documentation down from 10 weeks to 10 minutes
-
-Industry:  
-Life sciences
-
-Company size:  
-Large
-
-Product:  
-Claude Code
-
-Location:  
-Europe
-
-> “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
-
-97 minutes per week saved by the average user through summarization and recap features
-
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
-
-90% week-over-week growth company-wide deployment, with rapid global adoption
-
-Industry:  
-Insurance
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-EMEA
-
-> “Through using Claude, we’ve saved millions, which we have reinvested in upskilling our customer support agents. We’ve empowered our agents to focus on those more complex issues that really require human care.”
-
-87% reduction in customer support time
-
-30% more accurate teams making sharper calls
-
-Industry:  
-Transportation
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
-
-1,200x faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
-
-Industry:  
-Financial services
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-> “We saw 12 hours of prototyping work collapse into about 20 minutes. Then your whole team can jump in and refine it together.”
-
-30+ concurrent agent tasks from a single task board
-
-97% reduction in prototyping time
-
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Managed Agents
-
-Location:  
-North America
-
-> “In a highly regulated industry, we can't just throw our data and information into a large language model and hope for the best. Our conversations with Anthropic really guided in the ways we can securely use Claude for planning, for strategic tasks, for code generation.”
-
-1000x clinical study documentation down from 10 weeks to 10 minutes
-
-Industry:  
-Life sciences
-
-Company size:  
-Large
-
-Product:  
-Claude Code
-
-Location:  
-Europe
-
-> “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
-
-97 minutes per week saved by the average user through summarization and recap features
-
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
-
-90% week-over-week growth company-wide deployment, with rapid global adoption
-
-Industry:  
-Insurance
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-EMEA
-
-1 of 6
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-## Built for enterprise
-
-### Built on leading models
-
-Claude is a leader on reasoning, coding, and analysis benchmarks. The same frontier models power every surface, from business apps to developer tools.
-
-### No model training by default
-
-Your prompts, data, and results are not used to train our models by default. Review our data practices at the Trust Center.
-
-### Flexible by design
-
-Pick the products and platform that are right for your teams, whether you’re collaborating with Claude at work or building your own products and offerings.
-
-### Made to pass security review
-
-The security, compliance, and admin controls your organization needs.
-
-[Learn more (opens in new tab)](https://trust.anthropic.com/)
-
-\*Data retention controls and audit logs are currently available on Claude Enterprise only.
-
-- 
-
-  Single sign-on (SSO/SAML) and domain capture
-- 
-
-  SOC 2, ISO 27001, GDPR, and CCPA compliance
-- 
-
-  Usage analytics and reporting
-- 
-
-  Directory sync (SCIM)
-- 
-
-  Spend controls
-- 
-
-  Data retention controls\*
-- 
-
-  Compliance API
-- 
-
-  HIPAA-ready offering
-- 
-
-  Audit logs and OpenTelemetry monitoring\*
-- 
-
-  Role-based access control
-
-## Bring Claude to your enterprise two ways
-
-Deploy Claude to your workforce or build it into your products.
-
-### Claude Enterprise
-
-Give every employee secure access to Chat, Claude Cowork, Claude Code, and your company's connectors. Get the admin controls, management, and visibility your IT and security teams need.
-
-[See plans](#pricing)
-
-### Claude Platform
-
-Access the Claude API to power new experiences, ship production-grade agents, and integrate Claude into the workflows and applications you're building.
-
-[Explore the platform](https://www.claude.com/platform/api)
-
-Results with Claude Code
-
-90%
-
-less time spent on complex code migrations
-
-## Secure products for employees, everywhere your teams work
-
-Claude Code
-
-Claude Cowork
-
-Claude Chat
-
-Claude Security
-
-### Code faster across your enterprise stack
-
-Build, debug, and ship using natural language from your terminal, IDE, Slack, or the web. Claude Code works wherever your team does.
-
-[Learn more](../15-Claude-AI-Features/product-claude-code-enterprise.md)
-
-### Delegate tasks to Claude with Cowork
-
-Connect your files and tools, then hand off research, documents, and repetitive work. Get polished deliverables back while you focus on the work that needs your judgment.
-
-[Learn more](../15-Claude-AI-Features/product-cowork.md)
-
-### Chat: A thinking partner for everyday work
-
-Chat with Claude to develop ideas, draft content, tighten reports, work through hard problems, and more.
-
-[Learn more](../15-Claude-AI-Features/product-overview.md)
-
-### Find and fix vulnerabilities with Claude Security
-
-Claude helps security teams and developers by reviewing code for security issues, drafts patches, and explains the risk in language your whole team can act on.
-
-[Learn more](../15-Claude-AI-Features/product-claude-security.md)
-
-Tailor Claude to your business
-
-Connect to Gmail, Google Drive, Slack and more to give Claude context from across your stack. Use Claude directly inside Microsoft 365 or with Google Chrome.
-
-[Learn more](../04-API-Reference/Other/partners-mcp.md)
-
-## Real work, across every function
-
-Engineering
-
-Marketing
-
-Sales
-
-Product Management
-
-Human Resources
-
-Security
-
-Prompt
-
-Audit our use of the deprecated legacy-auth library across the monorepo. Generate a migration plan to move all 47 services to auth-v2, prioritized by risk and ordered by dependencies.
-
-``` CodePanel-module-scss-module__SPquYW__terminalBody
-✻ Migration plan: legacy-auth → auth-v2
-
-  Audited 47 services, 312 call sites, 8 distinct usage patterns.
-
-  Recommended order
-
-    Phase 1 — Low risk (weeks 1–2, 12 services)
-      Internal admin tools with no external dependencies. Safe to validate the auth-v2 codemod and surface unknown patterns.
-    Phase 2 — Leaf services (weeks 3–5, 18 services)
-      No downstream consumers in the dependency graph. Failures stay contained; single staged rollout per service.
-    Phase 3 — Core services (weeks 6–9, 17 services)
-      Auth-critical paths with downstream impact. Requires feature flags, shadow traffic comparison, and per-team rollback plans.
-
-  Risk callouts
-
-    payments-api — blocker
-      Uses undocumented legacy-auth.signWithRotation() not present in auth-v2. Needs design discussion before migration.
-    mobile-bff — needs review
-      Integration tests pinned to legacy-auth response format. Token envelope changed (token.claims → token.payload); 23 fixtures to update.
-    identity-gateway — coordinated cutover
-      Sits in front of 31 of 47 services. Recommend cutover at the Phase 2 → 3 boundary with a 48-hour dual-write window.
-
-  Suggested next steps
-
-    1. Open an RFC for the signWithRotation equivalent in auth-v2.
-    2. Run the codemod against Phase 1 services, one PR per service.
-    3. Add a CI check that fails on new legacy-auth imports in week 2.
-    4. Schedule identity-gateway cutover with platform for week 5.
-```
-
-### Engineering
-
-- Convert project requirements into technical specifications
-- Design system architecture and component interactions
-- Troubleshoot errors and runtime issues
-- Identify code optimizations and performance improvements
-
-[Claude Code for Enterprise](../15-Claude-AI-Features/product-claude-code-enterprise.md)
-
-### Marketing
-
-- Interpret market trends and consumer behavior patterns
-- Brainstorm multi-platform content items
-- Develop marketing campaign strategies
-- Create post campaign performance reports
-
-### Sales
-
-- Analyze sales calls to craft tailored account plans
-- Develop objection handling strategies
-- Build compelling and tailored pitches
-- Interpret sales metrics and KPIs
-
-### Product Management
-
-- Define product vision and objectives
-- Analyze user feedback and usage data
-- Create product specifications and requirements documents
-- Interpret product usage metrics and KPIs
-
-### Human Resources
-
-- Summarize candidate feedback into hiring recommendations
-- Create performance review templates and calibration summaries
-- Develop learning and development programs
-- Interpret headcount and workforce planning metrics
-
-### Security
-
-- Triage alerts and prioritize real threats
-- Investigate incidents and trace attack paths
-- Correlate signals across logs and tools
-- Draft incident reports and post-mortems
-- Build detection rules and tune existing ones
-
-## Get the Enterprise plan
-
-[Explore features](../17-Billing-Plans/pricing.md#team-enterprise-features)
-
-### Enterprise
-
-Get started today. Includes Enterprise security and compliance, chat, Claude Code, Cowork, connectors, SSO, directory sync (SCIM), audit logs, and more.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise)[Chat about your plan](https://claude.ai/account-advisor)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-## Build on the Claude Platform
-
-Give developers access to the API to build AI-enabled products, services, and agents.
-
-[View documentation](../04-API-Reference/Other/home.md)
-
-### Primitives
-
-Building blocks to integrate Claude, including the Messages API and tools, with full control over every layer.
-
-[Learn more](../04-API-Reference/Other/home.md)
-
-### Harnesses and infrastructure
-
-Everything you need to ship production-grade agents, including Claude Managed Agents.
-
-[Learn more](https://www.claude.com/resources/articles/claude-managed-agents)
-
-### Operating system
-
-Controls to deploy and manage agents across your organization, including authorization, governance, and observability.
-
-[Learn more](../04-API-Reference/Other/platform-claude-com-playground.md)
-
-Customer story
-
-Canva empowers employees across teams with Claude
-
-[Read story](../18-Industry-UseCases/customers-canva.md)
-
-Customer story
-
-GitLab enhances productivity with Claude
-
-[Read story](../18-Industry-UseCases/gitlab-enterprise.md)
-
-1 of 2
-
-Code modernization
-
-Modernize legacy code without starting over. Claude Code handles large-scale refactoring while keeping your existing business logic intact.
-
-[Learn more](../18-Industry-UseCases/code-modernization.md)
-
-### Build on your own
-
-Launch your own generative AI-enabled products with:
-
-------------------------------------------------------------------------
-
-- 
-
-  Access to all Claude models
-
-- 
-
-  Usage-based tiers
-
-- 
-
-  Automatically increasing rate limits
-
-- 
-
-  Pay-as-you-go pricing
-
-- 
-
-  Self-serve deployment through the Claude Console
-
-- 
-
-  [Prompting guides and developer docs](../04-API-Reference/Other/home.md)
-
-[Start building](https://www.claude.com/platform/api)
-
-### Get extra support
-
-Need custom rate limits or hands-on help? Contact our sales team for:
-
-------------------------------------------------------------------------
-
-- 
-
-  Anthropic-supported onboarding
-
-- 
-
-  Custom rate limits
-
-- 
-
-  Billing via monthly invoices
-
-- 
-
-  Prompting support
-
-- 
-
-  Deployment support
-
-[Contact sales](https://www.claude.com/contact-sales)
-
-## FAQ
-
-Security and compliance
-
-Products and capabilities
-
-Getting started
-
-### Security and compliance
-
-### Does Anthropic train on our data?
-
-No. Your inputs and outputs are not used to train our models by default. Review our data practices at the [Trust Center (opens in new tab)](https://trust.anthropic.com/).
-
-### What security and compliance controls does Claude Enterprise include?
-
-Enterprise is built for organizations with real compliance obligations:
-
-- **Identity and access** — SSO and domain capture, directory sync (SCIM) and JIT provisioning, and role-based access control. Admins define groups, roles, and capabilities to govern exactly which people can use which products and connectors.
-- **Visibility and logging** — audit logs, a Compliance API for programmatic access to activity logs, chats, files, and projects, OpenTelemetry, and an Analytics API for aggregated adoption and engagement data. Both feed the DLP, SIEM, and monitoring tools your security team already runs.
-- **Data controls** — custom data retention, customer-managed encryption keys, and US-only inference.
-- **Network controls** — IP allowlisting and network-level access control, which prevents access to personal or non-corporate Claude instances from enterprise networks.
-- **Connector governance** — admins approve which connectors are available org-wide and set per-tool permissions. Connectors respect the permissions users already have in the underlying systems.
-
-### Do you support HIPAA? Can we get a BAA?
-
-Yes, for both the Claude Platform and Claude Enterprise. Claude Platform: Healthcare customers can sign a BAA with no Zero Data Retention requirement. The HIPAA-ready feature set in the Messages API includes prompt caching, web search, and structured outputs, with coverage expanding over time. Claude Enterprise: HIPAA-ready configuration is available with a BAA from Anthropic. Once enabled, your organization can process Protected Health Information (PHI) through Claude in accordance with HIPAA.
-
-### Products and capabilities
-
-### What is the Claude Enterprise plan?
-
-Claude Enterprise is Anthropic's complete offering for organizations deploying Claude at scale. One seat gives every employee the full suite: Chat for everyday thinking work, Claude Code for engineering, Claude Cowork for delegating multi-step knowledge work, Claude Design for turning a prompt into polished visuals, and Claude in the tools your teams already use including Microsoft 365, Chrome, and Slack.
-
-Underneath all of it sits one identity, one policy, and one set of admin controls. Connectors bring in your organization's data, skills encode how your teams actually work, and enterprise-grade security, governance, and analytics give IT and security teams the visibility they need. Please reference [pricing](../17-Billing-Plans/pricing.md#team-&-enterprise) for a full feature breakdown.
-
-### What’s included in the Enterprise plan?
-
-The Claude Enterprise plan supports deep, cross-functional workflows and provides one seat for every surface:
-
-**One seat, every surface**
-
-- **Chat** — a thinking partner for everyday work, on web, desktop, and mobile
-- **Claude Code** — agentic coding in the terminal, IDE, Slack, and on the web
-- **Claude Cowork** — delegate your tasks such as research, analysis, and documents; get finished deliverables back
-- **Claude Design** — go from prompt to polished visuals, prototypes, and slides
-- **Claude for Microsoft 365** — Work with Claude in Excel, PowerPoint, Word, and Outlook
-- **Claude in Chrome** — Claude navigates, clicks, and fills out forms across your tabs
-
-**Context from your organization**
-
-- Pre-built connectors, plus custom connectors via MCP for internal systems
-- Skills that capture your templates, standards, and workflows so every team runs them the same way
-- Memory across conversations, so Claude carries context forward
-
-**Security, governance, and administration**
-
-- Single sign-on (SSO), domain capture, directory sync (SCIM) and JIT provisioning
-- Role-based access control for fine-grained user, feature, and spend management
-- Audit logs, Compliance API, and Analytics API
-- Custom data retention, customer-managed encryption keys, IP allowlisting, network-level access control
-
-### What's the difference between Chat, Claude Code, and Claude Cowork?
-
-Chat is meant for research, brainstorming, writing, and analysis. Claude Code is for software development from your terminal, desktop app, or the web. Claude Cowork is for delegating complex tasks that run in the background. All three are included in every Enterprise plan and entitlements are managed with role-based access controls from organization settings.
-
-### Can we connect Claude to the tools we already use?
-
-Yes. Connectors bring context from Google Drive, Gmail, Slack, Microsoft 365 and many more into Claude. You can also use Claude directly inside Excel, PowerPoint, Outlook, Slack, and Chrome. See the [Enterprise administrator guide (opens in new tab)](https://academy.claude.com/tutorials/claude-enterprise-administrator-guide) for setup.
-
-### What is Claude for Work?
-
-Claude for Work was the earlier name for our business plans — what are now the Team and Enterprise plans. The name has been retired, but the plans still exist: Team for collaboration across smaller organizations, and Enterprise for organizations operating at scale that need advanced security, compliance, and administrative controls.
-
-### Getting started
-
-### Can we buy Claude through AWS Marketplace, Google Cloud, or Azure?
-
-Claude Enterprise is available directly from Anthropic and through AWS Marketplace, where it can draw down from your existing AWS commit. Claude Platform (the API) is also available on Amazon Bedrock, Gemini Enterprise Agent Platform, and Microsoft Foundry.
-
-### Do you support invoice billing on Claude Enterprise?
-
-Yes. Sales-assisted Claude Enterprise plans include invoice billing. Self-serve Enterprise plans accept credit card or ACH bank transfer.
-
-### How can I integrate Claude into my own products or services?
-
-If you're a developer building user-facing experiences or new products with Claude, the Claude Platform is the right starting point. It gives you direct access to our models, the Claude Agent SDK, and the building blocks for production agents.
-
-[Explore the developer docs](https://docs.claude.com/en/home) to get started, or [contact our Sales team](https://claude.com/contact-sales) to talk through platform plans and volume commitments.
-
-### Where do I get an API key for Claude Platform and how does billing work?
-
-Create an API key in the [Claude Console (opens in new tab)](../04-API-Reference/Other/playground.md). For production workloads, you can use [Workload Identity Federation (opens in new tab)](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) to exchange your cloud provider's identity for short-lived tokens instead of managing static keys. Self-serve accounts are prepaid: add a payment method, purchase credits, and optionally enable auto-reload. Credits cover API usage, the Workbench, and Claude Code (when authenticated with an API key). Enterprise customers can use monthly invoicing instead, [contact sales (opens in new tab)](https://claude.com/contact-sales) to set this up.
-
-## Enterprise resources
-
-Everything you need to integrate AI thoughtfully into your organization.
-
-
-Claude Enterprise administrator guide
-
-Tutorial
-
-
-Claude Academy
-
-Resource
-
-
-Zero trust AI agents
-
-Guide
-
-
-Deploying Claude across your organization
-
-Guide
-
-
-The Enterprise AI transformation guide
-
-Guide
-
-
-The 2026 state of AI agents report
-
-Report
-
-## Ready to bring Claude to your organization?
-
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Build on Claude Platform](https://www.claude.com/platform/api)
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
-- 
-
--
-
----
-
 ## Find and join a Console organization | Claude Help Center
 
 Source: https://support.claude.com/en/articles/14793921-find-and-join-a-console-organization
@@ -9075,6 +8388,8 @@ Path: 13-Enterprise-Admin/find-your-way-around-organization-settings.md
 
 # Find your way around Organization settings
 
+Updated today
+
 
 This article explains how to find your way around the new menu in Organization settings. Your settings, permissions, and saved links don't change.
 
@@ -9094,7 +8409,7 @@ The menu groups pages into sections: **Organization**, **Spend**, **People**, **
 
 - To find a setting by name, use **Search**. On most pages, Cmd+K (Ctrl+K on Windows) opens it.
 
-- To see notifications and requests, select the bell. If your organization has **Home**, they're on **Home** instead.
+- To see notifications and requests, select **Notifications** in the menu. If your organization has **Home**, they're on **Home** instead.
 
 - To invite members, select the plus button.
 
@@ -9140,50 +8455,32 @@ A gateway is a proxy your organization runs between Claude Code and a model prov
 - [How gateways interact with claude.ai subscriptions](#subscriptions-and-gateways)
 - [What’s configured separately from the gateway](#configure-separately-from-the-gateway)
 
+## [](#how-a-gateway-works)How a gateway works
 
-[​](#how-a-gateway-works)
-
-How a gateway works
-
-Each developer’s Claude Code sends its requests to the gateway’s address and authenticates with a gateway-issued credential. The gateway authenticates the developer, applies whatever access and budget rules you configure, and forwards the request to your provider with the organization’s credential. The provider can be Anthropic’s API or a [cloud provider](../02-Claude-Code-CLI/third-party-integrations.md) such as Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry; the gateway’s configuration decides. With Claude apps gateway, or another gateway that exposes a single Anthropic-format endpoint, changing provider doesn’t require touching developer machines.
+Each developer’s Claude Code sends its requests to the gateway’s address and authenticates with a gateway-issued credential or the developer’s [company sign-in](llm-gateway-rollout.md#set-up-sign-in-with-company-accounts). The gateway authenticates the developer, applies whatever access and budget rules you configure, and forwards the request to your provider with the organization’s credential. The provider can be Anthropic’s API or a [cloud provider](../02-Claude-Code-CLI/third-party-integrations.md) such as Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry; the gateway’s configuration decides. With Claude apps gateway, or another gateway that exposes a single Anthropic-format endpoint, changing provider doesn’t require touching developer machines.
 
 Two kinds of credential are involved:
 
-- **Developer credential**: each developer holds their own, issued by the gateway. It authenticates them to the gateway and identifies them in usage tracking
+- **Developer credential**: each developer has their own, issued by the gateway or your identity provider. It authenticates them to the gateway and identifies them in usage tracking
 - **Provider credential**: the gateway holds one credential for your provider account, shared by all forwarded traffic
 
-
-[​](#choose-a-gateway)
-
-Choose a gateway
+## [](#choose-a-gateway)Choose a gateway
 
 Claude Code works with Anthropic’s own gateway or with a gateway your organization already runs.
 
-
-[​](#claude-apps-gateway)
-
-Claude apps gateway
+### [](#claude-apps-gateway)Claude apps gateway
 
 Claude apps gateway is Anthropic’s self-hosted gateway, included in the `claude` binary. It routes to Amazon Bedrock, Claude Platform on AWS, Google Cloud, Microsoft Foundry, or the Anthropic API as the upstream. Developers sign in with your corporate identity provider through `/login`, the gateway enforces model access and [managed settings](managed-settings.md) by IdP group, and it emits [OpenTelemetry Protocol (OTLP)](monitoring-usage.md) usage metrics to your own observability stack. Because it is built and tested alongside each Claude Code release, it forwards the `anthropic-beta` values and request fields Claude Code sends. A gateway maintained separately needs its [forwarding rules updated](llm-gateway-protocol.md#forward-as-open-lists) as those change with each release; Claude apps gateway releases with the CLI, so there is no list to keep current. See [Availability and limitations](claude-apps-gateway.md#availability-and-limitations) for the small set of features that behave differently on a gateway session. The gateway sign-in is a browser SSO step, and there is no service-token flow, so a CI pipeline with no developer to approve the sign-in can’t authenticate through it; configure those against your provider directly. Agent SDK sessions and `claude -p` runs on a machine where a developer has signed in use that machine’s gateway session and are governed by its policies. See [CI pipelines and remote machines](claude-apps-gateway.md#ci-pipelines-and-remote-machines). See [Claude apps gateway](claude-apps-gateway.md) to deploy it.
 
-
-[​](#other-gateways)
-
-Other gateways
+### [](#other-gateways)Other gateways
 
 If your organization already runs an LLM gateway or API gateway, you can use it instead. Anthropic doesn’t endorse, maintain, or audit other gateway products, and doesn’t support routing Claude Code to non-Claude models through any gateway. See [Other LLM gateways](llm-gateway.md) for the admin rollout checklist, what a gateway must implement, and how to point Claude Code at it.
 
+## [](#subscriptions-and-gateways)Subscriptions and gateways
 
-[​](#subscriptions-and-gateways)
+When developers connect through a gateway with a gateway credential, usage is billed to your organization’s provider account at API rates, and their claude.ai subscriptions aren’t used or charged. Every request forwarded under that credential is charged to the account behind the gateway’s provider credential. If you set only `ANTHROPIC_BASE_URL`, with no gateway credential or [company sign-in](llm-gateway-rollout.md#set-up-sign-in-with-company-accounts), a saved claude.ai login stays the active credential. Requests still route through the gateway, but the subscription’s usage limits and billing apply. [Other LLM gateways](llm-gateway.md#subscriptions-and-gateways) covers that configuration and what the gateway has to forward for it to work.
 
-Subscriptions and gateways
-
-When developers connect through a gateway with a gateway credential, usage is billed to your organization’s provider account at API rates, and their claude.ai subscriptions aren’t used or charged. Every request forwarded under that credential is charged to the account behind the gateway’s provider credential. The exception is setting only `ANTHROPIC_BASE_URL`, with no gateway credential. Requests still route through the gateway, but a saved claude.ai login stays the active credential, so the subscription’s usage limits and billing apply. [Other LLM gateways](llm-gateway.md#subscriptions-and-gateways) covers that configuration and what the gateway has to forward for it to work.
-
-
-[​](#configure-separately-from-the-gateway)
-
-Configure separately from the gateway
+## [](#configure-separately-from-the-gateway)Configure separately from the gateway
 
 A gateway routes model API requests. A few things you might expect it to handle are configured elsewhere:
 
@@ -9194,16 +8491,19 @@ A gateway routes model API requests. A few things you might expect it to handle 
 - **Telemetry destinations**: where Claude Code sends a gateway session’s telemetry depends on how the session signed in, and [What’s enforced on developers](claude-apps-gateway.md#whats-enforced-on-developers) says where each kind of session’s exports go.
 - **Corporate HTTP proxies**: Claude Code sends its requests, including those to the gateway, through the proxy in `HTTPS_PROXY`. If your network requires a proxy, [configure it](network-config.md). If the proxy applies to a Claude apps gateway you host, [sign-in](claude-apps-gateway.md#prerequisites) needs the proxy’s hostname to resolve to private addresses, or the gateway host in `NO_PROXY`.
 
-
-[​](#next-steps)
-
-Next steps
+## [](#next-steps)Next steps
 
 The next page depends on who runs the gateway. Anthropic’s gateway runs from the `claude` binary and has its own setup guide; a gateway your organization already runs has a compatibility guide to follow and an admin rollout checklist.
 
 - [Claude apps gateway](claude-apps-gateway.md) to deploy Anthropic’s self-hosted gateway with SSO sign-in and OTLP telemetry
 - [Other LLM gateways](llm-gateway.md) for what a gateway your organization already runs must implement, and how to point Claude Code at it
 - [Set up Claude Code for your organization](admin-setup.md) for the wider rollout decisions a gateway is one part of
+
+
+Development containers
+
+
+Claude apps gateway
 
 ---
 
@@ -9256,7 +8556,7 @@ When enforcing SSO on your Education account, there are two distinct categories 
 
 After getting started with your plan, choose which Education features you’d like use and configure them in your account:
 
-- **[Project visibility and sharing](../15-Claude-AI-Features/project-visibility-and-sharing.md)**
+- **[Project visibility and sharing](https://support.claude.com/en/articles/9519189-project-visibility-and-sharing)**
 
 - **[Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164)**
 
@@ -9276,7 +8576,7 @@ Familiarize yourself with audit logs, data retention controls, and other adminis
 
 ## Set up support paths
 
-Anthropic Support assists Primary Owners and Owners directly. See **[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)** for more information on your support options.
+Anthropic Support assists Primary Owners and Owners directly. See **[How to get support](../15-Claude-AI-Features/how-to-get-support.md)** for more information on your support options.
 
 Individual users should follow one of two paths to receive support:
 
@@ -9427,7 +8727,7 @@ Google Workspace's primaryEmail is the most reliable source for both SCIM and SA
 
 After correcting the attribute mapping and completing the full sync:
 
-- **Rogue free accounts:** If organization creation was not restricted before the fix, some people may have inadvertently created free personal Claude accounts. Contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** to have these removed.
+- **Rogue free accounts:** If organization creation was not restricted before the fix, some people may have inadvertently created free personal Claude accounts. Contact **[our Support team](https://support.claude.com/en/articles/9015913)** to have these removed.
 
 - **Ghost accounts (wrong-email seats):** The originally provisioned accounts with the incorrect email may still exist in your organization, occupying seats. Contact our Support team to deprovision these.
 
@@ -9459,7 +8759,7 @@ After correcting the attribute mapping and completing the full sync:
 
 ## When to contact Support
 
-Contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** with your organization's domain, the affected person's email, and screenshots of your attribute mappings when:
+Contact **[our Support team](https://support.claude.com/en/articles/9015913)** with your organization's domain, the affected person's email, and screenshots of your attribute mappings when:
 
 - SCIM and SSO attributes appear identical but people still cannot access their seats.
 
@@ -9583,7 +8883,7 @@ Keep this mapping in place, and fill in the attribute for each new user you assi
 
 ## Need help?
 
-See **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full end-to-end flow including domain verification and choosing a provisioning approach. If you run into issues, contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** with your organization's domain and a screenshot of your SAML configuration.
+See **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full end-to-end flow including domain verification and choosing a provisioning approach. If you run into issues, contact **[our Support team](https://support.claude.com/en/articles/9015913)** with your organization's domain and a screenshot of your SAML configuration.
 
 ---
 
@@ -9594,12 +8894,14 @@ Path: 13-Enterprise-Admin/how-can-i-access-the-compliance-api.md
 
 # Access the Compliance API
 
+Updated today
+
 
 The Compliance API lets your organization programmatically pull activity feed events, chat data, and file content across all your Claude deployments. Use it to monitor, audit, and meet compliance requirements with your own tools.
 
 The Compliance API is available to Enterprise plan organizations and to Claude Platform customers in Claude chats. Organizations on Anthropic’s dedicated government deployments, such as Claude for Government, use **[a separate Compliance API](https://claude.com/docs/government/org-admin/compliance-api)**.
 
-**Important:** For Claude Enterprise organizations, only your organization's Primary Owner can enable the Compliance API, from **[Organization settings \> API](https://claude.ai/admin-settings/api-access)**. You can create a key on the same page by clicking "+Create key" under **Keys**. Owners can create keys limited to their own organization. If your parent organization is enrolled in Centralized Management, a parent Owner creates keys that cover every linked organization at **admin.claude.com \> API keys**. Owners see this page but not the **Compliance API** toggle—only the Primary Owner can turn the API on or off. Admins don't see the page at all. If your organization is linked to a parent organization, the parent organization's Primary Owner enables it and the setting applies to every linked organization. If your parent organization is enrolled in Centralized Management, a parent Owner turns it on at **admin.claude.com \> API keys**.
+To turn on the Compliance API and create keys, see **[Set up the Compliance API](../04-API-Reference/Other/manage-claude-compliance-api-access.md)**.
 
 ## Compliance API technical documentation
 
@@ -9622,10 +8924,12 @@ Path: 13-Enterprise-Admin/how-can-i-export-my-organization-s-data.md
 
 # Export your organization's data
 
+Updated today
+
 
 Organization data exports are only available to Team and Enterprise plan Primary Owners and, on Enterprise plans, to users with a **[custom role](https://support.claude.com/en/articles/13930452)** that has the Privacy permission set to "Can manage." Data exports include conversation data and the user data for your organization. Exports list artifacts as links. Primary Owners and Owners can also let users export their own data. Learn more in the **[Let users export their own data](#h_68f7c2a1e0)** section below.
 
-If you're an individual Claude user on a Free, Pro, Max, or Ultra plan looking to export your data, see **[Export your Claude data](../22-Safety-Policy/export-your-claude-data-claude-help-center.md)**.
+If you're an individual Claude user on a Free, Pro, Max, or Ultra plan looking to export your data, see **[Export your Claude data](https://support.claude.com/en/articles/9450526)**.
 
 Primary Owners of Team and Enterprise plans can export organization data from **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)** on the web app or Claude Desktop.
 
@@ -9669,7 +8973,7 @@ The export also includes each shared artifact's Explore status and labels, what 
 
 The export doesn’t include artifacts' text, files, saved data, comments, or earlier versions. It also doesn’t include files uploaded to artifacts. The list doesn’t include deleted artifacts or legacy artifacts (made in a chat before September 16, 2026). The text of a legacy artifact is usually in its chat.
 
-To open a link, sign in with an active Claude account that has access to the artifact. A link won’t open if the artifact is no longer available. To keep your own copy, open the artifact, then export or download it, if that’s available. Learn more about **[viewing and exporting artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_1403132eb8)**.
+To open a link, sign in with an active Claude account that has access to the artifact. A link won’t open if the artifact is no longer available. To keep your own copy, open the artifact, then export or download it, if that’s available. A download or export may not include the artifact’s saved data. Learn more about **[viewing and exporting artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_1403132eb8)**.
 
 A large export may split the list across several ZIP files. Unzip each file into its own folder, because the parts may overwrite each other.
 
@@ -9689,7 +8993,7 @@ To turn this on:
 
 2.  In the “Data management” section, turn on “Allow members to export their own data."
 
-Once the setting is on, users export their data from **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)** in Claude on the web or Claude Desktop. Exports aren’t available in Claude for iOS or Claude for Android. Each export covers the user’s own chats and links to artifacts they own. It doesn’t include the contents of uploaded files. Learn more about **[exporting your Claude data](../22-Safety-Policy/export-your-claude-data-claude-help-center.md)**.
+Once the setting is on, users export their data from **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)** in Claude on the web or Claude Desktop. Exports aren’t available in Claude for iOS or Claude for Android. Each export covers the user’s own chats and links to artifacts they own. It doesn’t include the contents of uploaded files. Learn more about **[exporting your Claude data](https://support.claude.com/en/articles/9450526)**.
 
 **Note:** Primary Owners don’t see the personal "Export data" button, even when this setting is on. These roles export the whole organization’s data using the steps above.
 
@@ -9876,7 +9180,7 @@ Organization Owners and Primary Owners can export data within **[Organization se
 
 If your organization runs Claude Desktop on a third-party provider (3P) and manages it from the Enterprise Admin Console, it doesn't have the Data and Privacy page. Instead, open Organization settings, go to the Telemetry & updates page under Desktop 3P, and click the "Export logs" button under Compliance. In that case, the file leaves out some administrator changes, such as new API keys and saves of the Claude Desktop configuration and permission policies. The Compliance API's Activity Feed records these changes, starting when the Primary Owner turns on the Compliance API switch.
 
-Please note that title and content of chats and projects are not available to be exported in audit logs (only their unique identifiers will be exported). However, chat inputs/outputs will be exportable by Primary Owners via **[data exports](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data)**.
+Please note that title and content of chats and projects are not available to be exported in audit logs (only their unique identifiers will be exported). However, chat inputs/outputs will be exportable by Primary Owners via **[data exports](../22-Safety-Policy/how-can-i-export-my-claude-data.md)**.
 
 **Note:**
 
@@ -10347,32 +9651,20 @@ Legal agreements, compliance certifications, and security information for Claude
 
 Copy pageCopy page
 
+## [](#legal-agreements)Legal agreements
 
-[​](#legal-agreements)
-
-Legal agreements
-
-
-[​](#license)
-
-License
+### [](#license)License
 
 Your use of Claude Code is subject to:
 
 - [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) - for Team, Enterprise, and Claude API users
 - [Consumer Terms of Service](https://www.anthropic.com/legal/consumer-terms) - for Free, Pro, Max, and Ultra users
 
-
-[​](#commercial-agreements)
-
-Commercial agreements
+### [](#commercial-agreements)Commercial agreements
 
 Whether you’re using the Claude API directly (1P) or accessing it through Amazon Bedrock or Google Cloud’s Agent Platform (3P), your existing commercial agreement will apply to Claude Code usage, unless we’ve mutually agreed otherwise.
 
-
-[​](#can-customers-offer-claude-code-in-their-products)
-
-Can customers offer Claude Code in their products?
+### [](#can-customers-offer-claude-code-in-their-products)Can customers offer Claude Code in their products?
 
 Unless we’ve mutually agreed otherwise, preinstalling or running Claude Code in your products or services (e.g. in hosted sandboxes or other agent infrastructure) requires agreeing to our [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and complying with the conditions below:
 
@@ -10381,39 +9673,24 @@ Unless we’ve mutually agreed otherwise, preinstalling or running Claude Code i
 
 **Using the Claude Code name and logo.** You can accurately say, in plain text, that your product has Claude Code preinstalled or that it runs Claude Code. But you can’t use the Claude Code or Anthropic names or logos as part of your own product, feature, or company name, in your own logo, or in a way that suggests Anthropic built, endorses, or is partnered with your product. Any other use of Anthropic’s names or logos is governed by our [Trademark Guidelines](https://www.anthropic.com/legal/trademark-guidelines) and requires our written permission. Claude Code remains governed by Anthropic’s standard terms (see the License and Commercial agreements sections above) regardless of the platform through which it is accessed.
 
+## [](#compliance)Compliance
 
-[​](#compliance)
-
-Compliance
-
-
-[​](#healthcare-compliance-baa)
-
-Healthcare compliance (BAA)
+### [](#healthcare-compliance-baa)Healthcare compliance (BAA)
 
 If a customer has executed a Business Associate Agreement (BAA) with Anthropic, that BAA extends to Claude Code in two configurations, depending on what is available for your organization:
 
-- **HIPAA configuration**: the Claude Code CLI or the Code tab in Claude Desktop, used with a Claude for Enterprise account. The organization must have HIPAA enabled and the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode). See [Set up Claude Code (local mode) for a HIPAA-ready organization](../02-Claude-Code-CLI/hipaa-setup.md).
+- **HIPAA configuration**: local sessions in the Claude Code CLI or the Code tab in Claude Desktop, used with a Claude for Enterprise account. The organization must have HIPAA enabled and the unified HIPAA configuration applied, or the earlier configuration for Claude Code (local mode) and Cowork (local mode). See [Set up Claude Code for a HIPAA-ready organization](../02-Claude-Code-CLI/hipaa-setup.md).
 - **Zero Data Retention**: Claude Code with [Zero Data Retention (ZDR)](../02-Claude-Code-CLI/zero-data-retention.md) enabled for the relevant organization. ZDR isn’t available for all organizations.
 
-Under the HIPAA configuration, cloud sessions, Remote Control, Claude Code in the Claude mobile app, and Claude Code routed through a third-party cloud provider or a gateway aren’t covered. Review the [Implementation Guide](https://trust.anthropic.com/resources?s=l1wrssd9hsbi4gak0tp5a6&name=%5Banthropic%5D-hipaa-ready-offering-implementation-guide) for a full list of Eligible Services.
+The BAA covers cloud sessions and Remote Control only after the unified HIPAA configuration is applied and an Owner has the feature turned on. Under the HIPAA configuration, Claude Code in the Claude mobile app and Claude Code routed through a third-party cloud provider or a gateway aren’t covered. Review the [Implementation Guide](https://trust.anthropic.com/resources?s=l1wrssd9hsbi4gak0tp5a6&name=%5Banthropic%5D-hipaa-ready-offering-implementation-guide) for a full list of Eligible Services.
 
+## [](#usage-policy)Usage policy
 
-[​](#usage-policy)
-
-Usage policy
-
-
-[​](#acceptable-use)
-
-Acceptable use
+### [](#acceptable-use)Acceptable use
 
 Claude Code usage is subject to the [Anthropic Usage Policy](https://www.anthropic.com/legal/aup). Advertised usage limits for Pro, Max, and Ultra plans assume ordinary, individual usage of Claude Code and the Agent SDK.
 
-
-[​](#authentication-and-credential-use)
-
-Authentication and credential use
+### [](#authentication-and-credential-use)Authentication and credential use
 
 Claude Code authenticates with Anthropic’s servers using OAuth tokens or API keys. These authentication methods serve different purposes:
 
@@ -10422,22 +9699,13 @@ Claude Code authenticates with Anthropic’s servers using OAuth tokens or API k
 
 This does not restrict how customers provision and manage their own API keys or third-party inference provider credentials — for example, configuring an API key in a development environment, secrets manager, or machine image for use by the customer’s own authorized users — provided the resulting usage is billed to the key owner under their agreement with Anthropic (or the applicable provider) and is not resold or intermediated as described above. Nor does it prevent an end user from signing in to the unmodified Claude Code binary with their own Claude subscription, including where a platform hosts Claude Code as described under *Can customers offer Claude Code in their products?* above. Anthropic reserves the right to take measures to enforce these restrictions and may do so without prior notice. For questions about permitted authentication methods for your use case, please [contact sales](https://www.anthropic.com/contact-sales?utm_source=claude_code&utm_medium=docs&utm_content=legal_compliance_contact_sales).
 
+## [](#security-and-trust)Security and trust
 
-[​](#security-and-trust)
-
-Security and trust
-
-
-[​](#trust-and-safety)
-
-Trust and safety
+### [](#trust-and-safety)Trust and safety
 
 You can find more information in the [Anthropic Trust Center](https://trust.anthropic.com) and [Transparency Hub](https://www.anthropic.com/transparency).
 
-
-[​](#security-vulnerability-reporting)
-
-Security vulnerability reporting
+### [](#security-vulnerability-reporting)Security vulnerability reporting
 
 Anthropic manages our security program through HackerOne. [Use this form to report vulnerabilities](https://hackerone.com/4f1f16ba-10d3-4d09-9ecc-c721aad90f24/embedded_submissions/new).
 
@@ -10638,16 +9906,17 @@ Administrators can distribute the gateway address and credential through [manage
 
 Start Claude Code
 
-Run `claude`. If it opens to the login screen instead of a session, no gateway credential was distributed; [configure it yourself](#configure-claude-code-yourself) below.
+Run `claude`. If it opens on the **Sign in to your organization’s gateway** screen, press Enter and sign in with your company account. If it opens to another login screen, no gateway credential was distributed; [configure it yourself](#configure-claude-code-yourself) below.
 
 2
 
 Check the Status tab
 
-If Claude Code started a session without showing the login screen, run `/status`, which opens on the **Status** tab, and check two lines:
+Once you’re in a session, run `/status`, which opens on the **Status** tab, and check these lines:
 
 - `Anthropic base URL`: this line only appears when a gateway address is set. If it isn’t there, Claude Code isn’t pointed at the gateway; [configure it yourself](#configure-claude-code-yourself) below.
 - `Auth token` or `API key`: a line naming `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_API_KEY`, or an `apiKeyHelper` confirms a gateway credential is active. A `Login method` line naming a claude.ai account instead means the credential wasn’t distributed; [set it yourself](#set-the-credential-variable).
+- `Gateway sign-in`: this line appears when your organization has you sign in with your company account. If it says `not signed in`, run `/login`.
 
 3
 
@@ -10655,7 +9924,7 @@ Send a test message
 
 Close the `/status` menu and send any prompt in Claude Code. A normal response from Claude, with no error, confirms the gateway connection works.
 
-If both lines in the `/status` menu look right but the message to Claude fails, see the [troubleshooting table](#troubleshoot-gateway-errors).
+If the lines in the `/status` menu look right but the message to Claude fails, see the [troubleshooting table](#troubleshoot-gateway-errors).
 
 ## [](#configure-claude-code-yourself)Configure Claude Code yourself
 
@@ -10866,6 +10135,8 @@ options = ClaudeAgentOptions(
 
 - Voice dictation: unset the gateway credential
 - Remote Control: unset the gateway credential and `ANTHROPIC_BASE_URL`
+
+Both features stay unavailable with [company sign-in](llm-gateway-rollout.md#set-up-sign-in-with-company-accounts).
 
 ## [](#additional-configuration)Additional configuration
 
@@ -11154,6 +10425,8 @@ Back to top
   - [fallback_check in metadata.user_id](#fallback_check-in-metadata-user_id)
   - [cc_entrypoint in metadata.user_id](#cc_entrypoint-in-metadata-user_id)
   - [Disable pre-release capabilities](#disable-pre-release-capabilities)
+- [Debug auto mode checks](#debug-auto-mode-checks)
+  - [Compare a logged auto mode request](#compare-a-logged-auto-mode-request)
 - [Model discovery](#model-discovery)
   - [When discovery runs](#when-discovery-runs)
   - [Request and response](#request-and-response)
@@ -11269,14 +10542,14 @@ Claude Code includes these headers on API requests. Header names are case-insens
 
 | Header | Description |
 |:---|:---|
-| `Authorization`, `x-api-key` | The developer’s gateway credential, in one or both headers depending on which [credential variable](llm-gateway-connect.md#set-the-credential-variable) they set. With a claude.ai login and no gateway credential, `Authorization` carries the login’s token |
+| `Authorization`, `x-api-key` | The developer’s gateway credential, in one or both headers depending on which [credential variable](llm-gateway-connect.md#set-the-credential-variable) they set. With [company sign-in](llm-gateway-rollout.md#set-up-sign-in-with-company-accounts), `Authorization` carries that sign-in’s token. With a claude.ai login and no gateway credential or company sign-in, `Authorization` carries the login’s token |
 | `anthropic-version` | API version, currently `2023-06-01`. Amazon Bedrock- and Google Cloud’s Agent Platform-format requests also carry the `anthropic_version` body field, whose value is the provider dialect string, not this header’s value |
-| `anthropic-beta` | Comma-separated capability values for the request. Forward the header verbatim; don’t allowlist individual values, because the set changes with Claude Code releases. When the developer authenticates with a claude.ai login, which is possible when `ANTHROPIC_BASE_URL` is set without a gateway credential variable, this header also carries an OAuth capability that the upstream requires, and stripping it fails those requests with `401` |
+| `anthropic-beta` | Comma-separated capability values for the request. Forward the header verbatim; don’t allowlist individual values, because the set changes with Claude Code releases. When the developer authenticates with a claude.ai login, this header also carries an OAuth capability that the upstream requires, and stripping it fails those requests with `401` |
 | `x-claude-code-session-id` | A unique identifier for the current Claude Code session. Use it to aggregate all requests from one session without parsing request bodies |
 | `x-claude-code-agent-id` | Identifier of the [subagent](../09-Agents-Patterns/sub-agents.md) that issued the request, present only on requests from an agent Claude Code spawned inside the session. Use it with the session ID to attribute cost to parallel agents |
 | `x-claude-code-parent-agent-id` | Identifier of the agent that spawned the requesting agent, present only for nested agents |
 
-Subagent IDs are generated fresh each time Claude Code spawns a subagent. Teammate agents, the named members of an [agent team](../09-Agents-Patterns/agent-teams.md), reuse a stable name-based ID across reconnections. In both cases the ID identifies an agent, not a person or a device, so don’t treat the agent ID header as a user identifier. If your developers set `ANTHROPIC_CUSTOM_HEADERS`, those headers appear on requests as well.
+Subagent IDs are generated fresh each time Claude Code spawns a subagent. Teammate agents, the named members of an [agent team](../09-Agents-Patterns/agent-teams.md), reuse a stable name-based ID across reconnections. In both cases the ID identifies an agent, not a person or a device, so don’t treat the agent ID header as a user identifier. If your developers set `ANTHROPIC_CUSTOM_HEADERS`, those headers appear on requests as well. With [company sign-in](llm-gateway-rollout.md#set-up-sign-in-with-company-accounts), Claude Code drops a custom `Authorization` or `x-api-key` header.
 
 ### [](#gateway-hint-headers)Gateway hint headers
 
@@ -11460,6 +10733,28 @@ When a host platform that embeds Claude Code sets [`CLAUDE_CODE_PROVIDER_MANAGED
 
 The set of capabilities Claude Code sends grows over releases. For current beta header strings, see the [beta headers reference](../04-API-Reference/Endpoints/beta-headers.md); test your gateway against new Claude Code releases rather than pinning to an observed list.
 
+## [](#debug-auto-mode-checks)Debug auto mode checks
+
+If developers behind your gateway see messages such as [`this session isn't eligible`](../17-Billing-Plans/auto-mode-classifier-billing.md) or [`Auto mode can't check actions in this session`](../17-Billing-Plans/auto-mode-classifier-billing.md#stop-approval-prompts-behind-a-gateway), check whether auto mode’s [server-side checks](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review) reach them. To test a session, use Claude Code v2.1.319 or later in an affected developer’s usual shell. Run `claude --permission-mode auto` through the gateway. Read the **Auto mode server** row in `/status` before the first prompt. Then ask Claude to run a shell command, and read the row again after the reply. The two values tell you what to check next:
+
+- **`Enabled` both times, and the command ran**: your gateway is returning [`safeguard_results`](#beta-header-and-body-field-pairs). To check tool-use IDs too, [compare a logged request](#compare-a-logged-auto-mode-request).
+- **`Enabled` both times, but the session shows `auto mode's check had no usable answer` or [`gave no verdict`](../02-Claude-Code-CLI/errors.md#the-server-returned-no-safety-verdict)**: check for timeouts or buffering that cut responses short. Then check anything that rewrites the response body. For causes outside the gateway, such as a hook, see the linked entry.
+- **`not offered here` in the value**: the checks aren’t available to this session, so contact support.
+- **`Disabled` as soon as the session starts**: Claude Code sends requests without the checks. For the session you’re testing, remove [`CLAUDE_CODE_AUTO_MODE_SERVER=0`](../02-Claude-Code-CLI/env-vars.md) from settings files and the shell. If your gateway accepts beta features, remove [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](#disable-pre-release-capabilities) too. If your `ANTHROPIC_BASE_URL` gateway needs `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`, keep it and set `CLAUDE_CODE_AUTO_MODE_SERVER=1` in the shell or user settings. If managed settings set `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`, set `CLAUDE_CODE_AUTO_MODE_SERVER=1` there too.
+- **A change to `Disabled` or `Not reaching this session` after Claude replies**: [compare a logged request](#compare-a-logged-auto-mode-request).
+
+After each change, restart Claude Code and check again.
+
+### [](#compare-a-logged-auto-mode-request)Compare a logged auto mode request
+
+To find which header value or field your gateway removes or changes, use its logs from the [session you tested](#debug-auto-mode-checks). Find the first request that reached the gateway with a `safeguards` field, because a session can stop sending that field after a failure. Compare that request and its response on both sides of the gateway, and [pass through](#beta-header-and-body-field-pairs) any of these that are missing or have a different value:
+
+- The `safeguards` field and the `dangerous-tool-use-2026-09-03` beta value in the request
+- `safeguard_results` in the response’s final `message_delta` event
+- The `tool_use` IDs in the response. Check these first if developers see `Auto mode couldn't check this action`.
+
+If the upstream’s response has no `safeguard_results` field, check that the route ends at a Claude model in a [format the upstream accepts](#format-mismatch-with-the-upstream). The checks also might not [have reached that platform yet](../17-Billing-Plans/auto-mode-classifier-billing.md#why-the-notice-appears). If developers see `Request too large` or another size error, check your request size limits, because requests with `safeguards` can be up to about 1 MB larger.
+
 ## [](#model-discovery)Model discovery
 
 When `ANTHROPIC_BASE_URL` points at a gateway that exposes the Anthropic Messages format, Claude Code can query the gateway’s `/v1/models` endpoint at startup and add the returned models to the `/model` picker. If you or your administrator set `replaceBuiltInOptions` in a [`modelPicker`](../02-Claude-Code-CLI/settings-reference.md#modelpicker) lineup, Claude Code hides the discovered models from the picker. Developers enable it by setting [`CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1`](../02-Claude-Code-CLI/env-vars.md), in their own environment or through managed settings. Discovery is off by default so that gateways backed by a shared API key don’t surface every model the key can access to every user.
@@ -11477,10 +10772,10 @@ Discovery still runs when [nonessential traffic is turned off](llm-gateway-conne
 
 The request is `GET /v1/models?limit=1000` with a timeout of 3 seconds by default, and any redirect is treated as failure so the credential can’t leak to a redirect target. A gateway that responds slower than the timeout, or one that redirects `/v1/models`, even `http` to `https`, fails discovery silently; serve the endpoint directly at the configured base URL. To give a slow gateway longer, set [`CLAUDE_CODE_GATEWAY_MODEL_DISCOVERY_TIMEOUT_MS`](../02-Claude-Code-CLI/env-vars.md#variables). The variable requires Claude Code v2.1.269 or later. Claude Code sends the discovery request with both credential headers below and omits a header whose value doesn’t resolve. Sending both headers requires Claude Code v2.1.248 or later. Earlier versions send only `Authorization` when `ANTHROPIC_AUTH_TOKEN` is set and only `x-api-key` otherwise.
 
-- `Authorization`: `ANTHROPIC_AUTH_TOKEN` as a bearer token, otherwise the [`apiKeyHelper`](llm-gateway-connect.md#rotate-credentials-with-apikeyhelper) value as a bearer token.
-- `x-api-key`: the API key Claude Code resolved, such as `ANTHROPIC_API_KEY`. When a helper value is the only credential, this header carries it too, so the value arrives in both headers.
+- `Authorization`: `ANTHROPIC_AUTH_TOKEN` as a bearer token, otherwise the [`apiKeyHelper`](llm-gateway-connect.md#rotate-credentials-with-apikeyhelper) value as a bearer token. With [company sign-in](llm-gateway-rollout.md#set-up-sign-in-with-company-accounts), the sign-in’s token instead.
+- `x-api-key`: the API key Claude Code resolved, such as `ANTHROPIC_API_KEY`. When a helper value is the only credential, this header carries it too, so the value arrives in both headers. With company sign-in, Claude Code omits this header.
 
-Claude Code also sends any headers from `ANTHROPIC_CUSTOM_HEADERS`. When a custom header has a non-empty value, Claude Code sends it in place of a built-in header of the same name, matching names case-insensitively. When neither credential header’s value resolves, Claude Code skips discovery and writes a `[gatewayDiscovery] skipped` line to the debug log of a `claude --debug` session. If you supply a credential only through `ANTHROPIC_CUSTOM_HEADERS`, Claude Code still skips discovery. Claude Code reads `id`, the optional `display_name`, and the optional `description` from each entry in the response’s `data` array:
+Claude Code also sends any headers from `ANTHROPIC_CUSTOM_HEADERS`. When a custom header has a non-empty value, Claude Code sends it in place of a built-in header of the same name, matching names case-insensitively. With company sign-in, it drops a custom `Authorization` or `x-api-key` header. When neither credential header’s value resolves, Claude Code skips discovery and writes a `[gatewayDiscovery] skipped` line to the debug log of a `claude --debug` session. If you supply a credential only through `ANTHROPIC_CUSTOM_HEADERS`, Claude Code still skips discovery. Claude Code reads `id`, the optional `display_name`, and the optional `description` from each entry in the response’s `data` array:
 
 ```python
 {
@@ -11543,6 +10838,7 @@ Back to top
   - [Distribute the configuration](#distribute-the-configuration)
   - [What to distribute](#what-to-distribute)
   - [Distribute through managed settings](#distribute-through-managed-settings)
+  - [Set up sign-in with company accounts](#set-up-sign-in-with-company-accounts)
   - [The HIPAA configuration behind a gateway](#the-hipaa-configuration-behind-a-gateway)
   - [Hand developers the values to set themselves](#hand-developers-the-values-to-set-themselves)
   - [Verify the rollout](#verify-the-rollout)
@@ -11639,7 +10935,7 @@ Avoid serving the gateway behind a redirect. A redirect can drop the request bod
 
 ### [](#issue-developer-credentials)Issue developer credentials
 
-Each developer needs their own gateway key to authenticate. Create a credential per developer at the gateway, following your product’s credential management documentation. Confirm a freshly issued key works against the gateway with the same request as [Confirm the gateway routes your models](#confirm-the-gateway-routes-your-models), replacing `<gateway-key>` with the new `<developer-key>`:
+If developers will [sign in with their company accounts](#set-up-sign-in-with-company-accounts), issue one key to test the gateway with. Otherwise, each developer needs their own gateway key to authenticate. Create a credential per developer at the gateway, following your product’s credential management documentation. Confirm a freshly issued key works against the gateway with the same request as [Confirm the gateway routes your models](#confirm-the-gateway-routes-your-models), replacing `<gateway-key>` with the new `<developer-key>`:
 
 - Bash or Zsh
 
@@ -11704,7 +11000,8 @@ The same set of variables applies whichever path you choose. Most rollouts only 
 | Variable or setting | What it does | Include when |
 |:---|:---|:---|
 | `ANTHROPIC_BASE_URL` | Sends Claude Code’s API requests to the gateway instead of `api.anthropic.com` | Always |
-| `apiKeyHelper`, or a credential in `ANTHROPIC_AUTH_TOKEN` or `ANTHROPIC_API_KEY` | Authenticates each request to the gateway. The helper runs a command to fetch the key; the variables hold a static key, sent as `Authorization: Bearer` and `x-api-key` respectively | Always; one of the three |
+| `apiKeyHelper`, or a credential in `ANTHROPIC_AUTH_TOKEN` or `ANTHROPIC_API_KEY` | Authenticates each request to the gateway. The helper runs a command to fetch the key; the variables hold a static key, sent as `Authorization: Bearer` and `x-api-key` respectively | One of the three, unless developers sign in with their company accounts |
+| [`inferenceIdpOidc`](../02-Claude-Code-CLI/settings-reference.md#inferenceidpoidc) | Lets developers [sign in with their company accounts](#set-up-sign-in-with-company-accounts). Requires Claude Code v2.1.347 or later | You distribute through managed settings, and your gateway accepts tokens from your identity provider |
 | `ANTHROPIC_CUSTOM_HEADERS` | Adds extra HTTP headers to every API request | Your gateway requires a tenant or routing header on every request |
 | `CLAUDE_CODE_GATEWAY_HINT_HEADERS` | Sends the [gateway hint headers](llm-gateway-protocol.md#gateway-hint-headers), which classify each request for routing and scheduling decisions at the gateway. Requires Claude Code v2.1.273 or later | Your gateway reads the hint headers |
 | `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY` | Queries the gateway’s `/v1/models` at startup and adds the returned names to the `/model` picker | Your gateway serves `/v1/models` and you want developers’ pickers populated from it |
@@ -11732,6 +11029,85 @@ Add the conditional variables from the table to the same `env` block. Don’t in
 - CI runners need `ANTHROPIC_BASE_URL` and the credential set in the [runner’s environment](llm-gateway-connect.md#configure-each-surface)
 - WSL on managed Windows machines reads the Windows managed settings only when [`wslInheritsWindowsSettings`](../02-Claude-Code-CLI/settings-reference.md#wslinheritswindowssettings) is `true`
 
+#### [](#set-up-sign-in-with-company-accounts)Set up sign-in with company accounts
+
+If developers reach your gateway through `ANTHROPIC_BASE_URL` and it accepts tokens from your identity provider, they can sign in to it with their company accounts instead of a gateway key. This works with Microsoft Entra ID, Okta, and other OpenID Connect providers that don’t require a client secret. Requires Claude Code v2.1.347 or later. To set up the sign-in, follow these steps:
+
+1
+
+Register Claude Code with your identity provider
+
+Register Claude Code as a native or public client, and copy the client ID. Assign the application to the users or groups who can use your gateway. Microsoft Entra ID lets everyone in your tenant sign in until you [restrict the application](https://learn.microsoft.com/entra/identity-platform/howto-restrict-your-app-to-a-set-of-users).
+
+2
+
+Add the redirect address
+
+Add the address that your identity provider sends developers back to after they sign in:
+
+- **Microsoft Entra ID**: under **Mobile and desktop applications**, add `http://127.0.0.1/gateway-sign-in/callback`. If the portal refuses the address, add it in the app manifest as a redirect URI for a public client
+- **Okta, or another provider that requires an exact port**: choose a port, such as `53180`, and add `http://127.0.0.1:53180/gateway-sign-in/callback`
+
+3
+
+Have your gateway check each token
+
+Configure your gateway to accept your identity provider’s tokens only when their audience, the `aud` claim, is your client ID. Without that check, the gateway also accepts tokens that your identity provider issued for other applications.
+
+4
+
+Write the sign-in settings
+
+To point Claude Code at your gateway and identity provider, set the gateway’s address and [`inferenceIdpOidc`](../02-Claude-Code-CLI/settings-reference.md#inferenceidpoidc), as in this example:
+
+managed-settings.json
+
+```python
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://llm-gateway.example.com"
+  },
+  "inferenceIdpOidc": {
+    "clientId": "YOUR_CLIENT_ID",
+    "issuer": "https://YOUR_ORG.okta.com",
+    "redirectPort": 53180
+  }
+}
+```
+
+For Microsoft Entra ID, omit `redirectPort` and set `issuer` to `https://login.microsoftonline.com/YOUR_TENANT_ID/v2.0`.
+
+5
+
+Choose which token to send
+
+Claude Code sends the gateway an ID token in the `Authorization: Bearer` header. If your gateway needs an access token, add [`bearerTokenType` and `scopes`](../02-Claude-Code-CLI/settings-reference.md#inferenceidpoidc) to `inferenceIdpOidc`, and have the gateway check for its own audience.
+
+6
+
+Deploy the sign-in settings
+
+To turn on the sign-in, deploy the settings in one [managed settings file or device-wide MDM policy](managed-settings.md#delivery-mechanisms). These cases decide which:
+
+- **If you already have a device-wide MDM policy for Claude Code**: add them to it, because Claude Code then reads `inferenceIdpOidc` only from there
+- **If you use a [policy helper](../02-Claude-Code-CLI/settings-reference.md#policyhelper)**: add them to the MDM policy or managed settings file that names it
+
+7
+
+Tell developers how to sign in
+
+On each computer, developers sign in as follows:
+
+- **Terminal**: run `claude`, then run `/login` if the sign-in screen doesn’t open by itself. Press Enter, and sign in on the page that opens in the browser
+- **VS Code**: send a message. On the sign-in screen that opens, click **Cloud gateway**, then **Sign in**
+
+Use different settings on the following machines:
+
+- **CI runners, [self-hosted runners](self-hosted-environments.md), and other machines where nobody can sign in**: omit `inferenceIdpOidc`. For CI runners, set a [credential](llm-gateway-connect.md#configure-each-surface) in its place.
+- **Machines with a Claude Code version before v2.1.347**: keep the credential they use now, such as an [`apiKeyHelper`](../02-Claude-Code-CLI/settings-reference.md#apikeyhelper), until they update. Earlier versions ignore `inferenceIdpOidc`.
+
+**Checkpoint**: have a developer sign in and run `/status`. The `Gateway sign-in` line names their account.
+
 #### [](#the-hipaa-configuration-behind-a-gateway)The HIPAA configuration behind a gateway
 
 Sessions that go through a gateway aren’t eligible for the HIPAA configuration. [Check how developers sign in and connect](../02-Claude-Code-CLI/hipaa-setup.md#check-how-developers-sign-in-and-connect) lists which sign-in and connection methods are. To restrict features for those sessions in the managed settings file, use the keys in [Map egress paths to managed controls and events](monitoring-usage.md#map-egress-paths-to-managed-controls-and-events). These keys don’t make a session eligible for the HIPAA configuration, and they don’t cover everything the configuration changes. For example:
@@ -11750,7 +11126,12 @@ If you don’t have managed-settings distribution in place, send each developer 
 - **Which variable to put the credential in**: `ANTHROPIC_AUTH_TOKEN` for a bearer-token gateway, or `ANTHROPIC_API_KEY` for an `x-api-key` gateway. Telling developers which one saves them the trial-and-error described on the [connect page](llm-gateway-connect.md#set-the-credential-variable)
 - Any conditional variables from the [What to distribute table](#what-to-distribute), with their values
 
-The [connect page](llm-gateway-connect.md#configure-claude-code-yourself) walks developers through setting each one. **Checkpoint**: on a developer machine, `claude` starts a session without showing the login screen, since the distributed credential satisfies authentication. Then run `/status` and open the **Status** tab: the `Anthropic base URL` line shows the gateway address, and for managed distribution the `Setting sources` line includes managed settings. A login screen, or a missing `Anthropic base URL` line, means the configuration didn’t reach the machine.
+The [connect page](llm-gateway-connect.md#configure-claude-code-yourself) walks developers through setting each one. **Checkpoint**: on a developer machine, check that the configuration arrived:
+
+- `claude` starts a session without showing the login screen, since the distributed credential satisfies authentication. With [company sign-in](#set-up-sign-in-with-company-accounts), developers see the **Sign in to your organization’s gateway** screen during first-run setup, or when they run `/login`
+- On the **Status** tab of `/status`, a base URL line, such as `Anthropic base URL`, shows the gateway address. For managed distribution, the `Setting sources` line includes managed settings
+
+If you see a login screen other than the company sign-in screen, or no base URL line, the configuration didn’t reach the machine.
 
 ### [](#verify-the-rollout)Verify the rollout
 
@@ -11779,6 +11160,7 @@ $body | curl.exe -N -X POST "https://llm-gateway.example.com/v1/messages" `
 
 You should see `data:` lines arrive incrementally. The whole response arriving at once after a pause means the gateway is buffering, which stalls Claude Code; a `404` means the model name isn’t routed. Repeat per model name. Then start `claude`, send a message, and match what you see:
 
+- The **Sign in to your organization’s gateway** screen, or `You are not signed in to your organization's gateway`: sign in with your [company account](#set-up-sign-in-with-company-accounts). Press Enter on the screen, or run `/login` if you’re in a session
 - A login screen, or `Not logged in` with nothing new in the gateway log, means a credential gap. Run `/status` and open the **Status** tab: when the `Setting sources` line doesn’t include managed settings, the distribution didn’t reach the machine; when it does, the developer credential wasn’t delivered, so set `ANTHROPIC_AUTH_TOKEN` or the `apiKeyHelper`
 - `Please run /login · API Error: 401`, `Not logged in`, or `Invalid API key` with a `401` in the gateway log: check who wrote the `401`. Fix the developer key or its header if the gateway wrote it, or the provider credential it holds if it came from `api.anthropic.com` or your provider’s endpoint
 - A one-time approval prompt for the key is expected on first use when the gateway expects keys in the `x-api-key` header, set as `ANTHROPIC_API_KEY`
@@ -11814,6 +11196,12 @@ Some Claude Code behavior is built into the installed version rather than set at
 - [Which value Claude Code uses](../02-Claude-Code-CLI/settings.md#which-value-claude-code-uses): how managed, project, and user settings combine
 - [Delivery mechanisms](managed-settings.md#delivery-mechanisms): where the managed file goes on each platform
 - [Set up Claude Code for your organization](admin-setup.md): the wider rollout this gateway is one part of, including policy enforcement, usage visibility, and data handling
+
+
+Connect to a gateway
+
+
+Compatibility guide
 
 ---
 
@@ -11877,7 +11265,7 @@ With Desktop signed in to claude.ai, a Cowork session on the user’s machine co
 
 ## [](#subscriptions-and-gateways)Subscriptions and gateways
 
-While a [gateway credential variable](llm-gateway-connect.md#set-the-credential-variable) or `apiKeyHelper` is active, requests carry that credential in place of a developer’s claude.ai subscription login, and the subscription’s usage limits don’t apply to them. Claude Code keeps a saved claude.ai login on the machine but doesn’t send it with those requests. That traffic is billed per token to whoever owns the credential the gateway forwards, such as your organization’s Anthropic Console account, or your Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry account when the gateway routes there. [`ANTHROPIC_BASE_URL`](llm-gateway-connect.md#set-the-base-url-and-credential) is the variable that points Claude Code at the gateway. Setting only that variable, without a gateway credential, doesn’t replace the subscription. Requests still route through the gateway, but a saved claude.ai login remains the active credential, so its usage limits and billing apply. Gateways that pass this traffic on to Anthropic must forward `Authorization` and the OAuth capability in `anthropic-beta`; see the [request headers reference](llm-gateway-protocol.md#request-headers).
+While a [gateway credential variable](llm-gateway-connect.md#set-the-credential-variable) or `apiKeyHelper` is active, requests carry that credential in place of a developer’s claude.ai subscription login, and the subscription’s usage limits don’t apply to them. Claude Code keeps a saved claude.ai login on the machine but doesn’t send it with those requests. That traffic is billed per token to whoever owns the credential the gateway forwards, such as your organization’s Anthropic Console account, or your Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry account when the gateway routes there. [`ANTHROPIC_BASE_URL`](llm-gateway-connect.md#set-the-base-url-and-credential) is the variable that points Claude Code at the gateway. Setting only that variable, without a gateway credential or [company sign-in](llm-gateway-rollout.md#set-up-sign-in-with-company-accounts), doesn’t replace the subscription. Requests still route through the gateway, but a saved claude.ai login remains the active credential, so its usage limits and billing apply. Gateways that pass this traffic on to Anthropic must forward `Authorization` and the OAuth capability in `anthropic-beta`; see the [request headers reference](llm-gateway-protocol.md#request-headers).
 
 ## [](#keep-dynamic-workflows-off-in-gateway-sessions)Keep dynamic workflows off in gateway sessions
 
@@ -12145,7 +11533,7 @@ On one machine, run `/status` inside Claude Code. The `Setting sources` line sho
 The file in the steps above is one of four ways to get managed settings onto a machine. Every mechanism carries the same policy keys as a `settings.json` file, so the [settings reference](../02-Claude-Code-CLI/settings-reference.md) applies to all of them. A few keys are tied to particular sources, and each entry’s Scope line says which:
 
 - **Delivery controls**: [`policyHelper`](../02-Claude-Code-CLI/settings-reference.md#policyhelper), [`wslInheritsWindowsSettings`](../02-Claude-Code-CLI/settings-reference.md#wslinheritswindowssettings), and [`managedSourcesBehavior`](../02-Claude-Code-CLI/settings-reference.md#managedsourcesbehavior)
-- **Gateway login keys**: [`forceLoginGatewayUrl`](../02-Claude-Code-CLI/settings-reference.md#forcelogingatewayurl), [`gatewayInternalNetworks`](../02-Claude-Code-CLI/settings-reference.md#gatewayinternalnetworks), and the `"gateway"` value of [`forceLoginMethod`](../02-Claude-Code-CLI/settings-reference.md#forceloginmethod)
+- **Gateway login keys**: [`forceLoginGatewayUrl`](../02-Claude-Code-CLI/settings-reference.md#forcelogingatewayurl), [`gatewayInternalNetworks`](../02-Claude-Code-CLI/settings-reference.md#gatewayinternalnetworks), [`inferenceIdpOidc`](../02-Claude-Code-CLI/settings-reference.md#inferenceidpoidc), and the `"gateway"` value of [`forceLoginMethod`](../02-Claude-Code-CLI/settings-reference.md#forceloginmethod)
 - **Sign-in keys**: [`enforceAnthropicSignIn`](../02-Claude-Code-CLI/settings-reference.md#enforceanthropicsignin) and [`allowedAdminConsoleOrgUUIDs`](../02-Claude-Code-CLI/settings-reference.md#allowedadminconsoleorguuids)
 
 With a managed settings file or an MDM profile, everyone it reaches gets one policy. To give one group of developers a different policy, deploy a different file or profile to that group. On an Enterprise plan, you can also [give each group its own configuration](server-managed-settings.md#give-groups-different-settings) in server-managed settings. A self-hosted [Claude apps gateway](claude-apps-gateway.md) delivers managed settings per IdP group. When more than one mechanism delivers a policy to the same machine, Claude Code by default uses one and ignores the others. [How Claude Code combines managed sources](#how-claude-code-combines-managed-sources) gives the order and the opt-in that applies every source. The MDM and file rows are together called endpoint-managed settings, because the policy is stored on the developer’s device, as opposed to the server-managed row, where Claude Code fetches it. The following table compares the mechanisms by how you deliver them, when Claude Code reads them, and when each one fits:
@@ -12454,7 +11842,7 @@ Claude Code reads the following keys only from a managed source; placing them in
 | [`blockedMarketplaces`](../02-Claude-Code-CLI/settings-reference.md#blockedmarketplaces) | Blocklist of marketplace sources. Blocked sources are checked before downloading, so they never touch the filesystem. See [managed marketplace restrictions](../08-Plugins-Skills/plugins-org.md#restrict-what-users-can-install) |
 | [`channelsEnabled`](../02-Claude-Code-CLI/settings-reference.md#channelsenabled) | Allow [channels](../02-Claude-Code-CLI/channels.md) for the organization. See [enterprise controls](../02-Claude-Code-CLI/channels.md#enterprise-controls) for the default on each plan |
 | [`disableCommandPluginSources`](../02-Claude-Code-CLI/settings-reference.md#disablecommandpluginsources) | When `true`, blocks [`command` plugin sources](../08-Plugins-Skills/plugins-marketplace-reference.md#command-plugin-source) entirely, so the marketplace-declared command never runs. Also blocks marketplace [`headersHelper` commands](../08-Plugins-Skills/plugins-host-marketplace.md#authenticate-archive-downloads), except for a marketplace that managed settings themselves declare. When unset, follows `allowManagedHooksOnly`. Requires Claude Code v2.1.229 or later, and the `headersHelper` block requires v2.1.238 or later |
-| [`disableDirectMcpSkills`](../02-Claude-Code-CLI/settings-reference.md#disabledirectmcpskills) | Controls [skills from MCP servers other than claude.ai connectors](../06-MCP-Tools/General/mcp.md#turn-on-skills-for-an-organization). Set to `false` to turn them on for Team and Enterprise plans, or to `true` to turn them off. Skills from MCP servers require Claude Code v2.1.331 or later |
+| [`disableDirectMcpSkills`](../02-Claude-Code-CLI/settings-reference.md#disabledirectmcpskills) | Controls [skills from MCP servers other than claude.ai connectors](../06-MCP-Tools/General/mcp.md#turn-on-skills-for-an-organization). Set to `false` to turn them on for Team and Enterprise plans or a [cloud provider](../06-MCP-Tools/General/mcp.md#mcp-skills-on-cloud-providers), or to `true` to turn them off. Skills from MCP servers require Claude Code v2.1.331 or later, or v2.1.347 or later on a cloud provider |
 | [`disableSideloadFlags`](../02-Claude-Code-CLI/settings-reference.md#disablesideloadflags) | Reject the `--plugin-dir`, `--plugin-url`, `--agents`, and `--mcp-config` flags at startup. In cloud sessions, Claude Code instead starts the session and drops the server-delivered `--mcp-config` servers, apart from the exceptions its [reference entry](../02-Claude-Code-CLI/settings-reference.md#disablesideloadflags) lists. Requires Claude Code v2.1.193 or later |
 | [`forceRemoteSettingsRefresh`](../02-Claude-Code-CLI/settings-reference.md#forceremotesettingsrefresh) | When `true`, blocks CLI startup until remote managed settings are freshly fetched and exits if the fetch fails. See [fail-closed enforcement](server-managed-settings.md#enforce-fail-closed-startup) |
 | [`managedMcpServers`](../02-Claude-Code-CLI/settings-reference.md#managedmcpservers) | Remote MCP servers provided to every user alongside their own. It provides servers rather than locking anything down. See [Provide servers through managed settings](../06-MCP-Tools/General/managed-mcp.md#provide-servers-through-managed-settings). Requires Claude Code v2.1.259 or later |
@@ -12607,7 +11995,7 @@ Navigate to the **SCIM provisioning app** — not the SSO/OIDC app:
 
 After correcting the attribute mapping and completing the full sync:
 
-- **Rogue free accounts:** If organization creation wasn't restricted before the fix, some people may have created free personal Claude accounts. Contact **[our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** for removal.
+- **Rogue free accounts:** If organization creation wasn't restricted before the fix, some people may have created free personal Claude accounts. Contact **[our Support team](../15-Claude-AI-Features/how-to-get-support.md)** for removal.
 
 - **Ghost accounts (wrong-email seats):** The originally provisioned accounts with the incorrect email may still exist in your organization, occupying seats that can never be used. Contact our Support team to deprovision these.
 
@@ -12639,7 +12027,7 @@ After correcting the attribute mapping and completing the full sync:
 
 ## When to contact Support
 
-Contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** with your organization's domain, the affected person's email, and attribute mapping screenshots when:
+Contact **[our Support team](https://support.claude.com/en/articles/9015913)** with your organization's domain, the affected person's email, and attribute mapping screenshots when:
 
 - SCIM and SSO attributes appear identical but people still cannot access their seats.
 
@@ -12741,7 +12129,7 @@ Start the SSO setup flow there and keep it open alongside the Entra Admin Center
 
 ## Need help?
 
-See **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full end-to-end flow including domain verification and choosing a provisioning approach. If you run into issues, contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** with your Entra tenant ID and a screenshot of your SAML configuration.
+See **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full end-to-end flow including domain verification and choosing a provisioning approach. If you run into issues, contact **[our Support team](https://support.claude.com/en/articles/9015913)** with your Entra tenant ID and a screenshot of your SAML configuration.
 
 ---
 
@@ -12751,6 +12139,8 @@ Source: https://support.claude.com/en/articles/13779868-migrate-your-organizatio
 Path: 13-Enterprise-Admin/migrate-your-organization-from-team-to-enterprise.md
 
 # Migrate your organization from Team to Enterprise
+
+Updated today
 
 
 When upgrading from a Team plan to an Enterprise plan, we recommend you keep the same Team organization and follow the upgrade path to change it to Enterprise. This will allow you to preserve your data (memberships/roles, conversations, and projects) and some of the settings from your Team plan organization. If you create a brand new Enterprise organization, then you'll need to set up everything from scratch.
@@ -12813,7 +12203,7 @@ The following capabilities are default-off for Enterprise plans:
 
 - Explore (in **Organization settings \> Artifacts**)
 
-- Standalone Claude Design at claude.ai/design
+- **Claude Design \[standalone\]** (in **Organization settings \> Claude Design**). Users need it on to move or download projects from the standalone version, which closed on December 14, 2026.
 
 ### Per-user spend limits
 
@@ -14626,10 +14016,12 @@ Costs
 
 ## Move from Claude Enterprise to Claude Desktop on a cloud provider | Claude Help Center
 
-Source: https://support.claude.com/en/articles/18426225
-Path: 13-Enterprise-Admin/move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider-claude-help-center.md
+Source: https://support.claude.com/en/articles/18426225-move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider
+Path: 13-Enterprise-Admin/move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider.md
 
 # Move from Claude Enterprise to Claude Desktop on a cloud provider
+
+Updated today
 
 
 This guide explains how to move, or migrate, from Claude Enterprise to Claude Desktop on your own cloud provider. It covers what moves, what changes for users and admins, and the steps to take for Chat, Claude Cowork, and Claude Code.
@@ -14735,7 +14127,7 @@ Share this checklist with each wave of users before they move. For the full walk
 
 - Copy your memory and your **Instructions for Claude** (called Instructions in the newer Settings layout) into a local file.
 
-- Download the skills you built from **Customize \> Skills**.
+- Download the skills you built from **[your skills list](https://claude.ai/customize/skills/yours)**.
 
 - Make a note of the connectors you use, so you can ask for any that are missing.
 
@@ -15359,7 +14751,7 @@ The safest fix is to use `user.email` for both SCIM and SSO, as this field conta
 
 After correcting the attribute mapping and completing the full sync:
 
-- **Rogue free accounts:** If organization creation wasn't restricted before the fix, some people may have created free personal Claude accounts. Contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** for removal.
+- **Rogue free accounts:** If organization creation wasn't restricted before the fix, some people may have created free personal Claude accounts. Contact **[our Support team](https://support.claude.com/en/articles/9015913)** for removal.
 
 - **Ghost accounts (wrong-email seats):** The originally provisioned accounts with the incorrect email may still exist in your organization, occupying seats that can never be used. Contact our Support team for deprovisioning.
 
@@ -15393,7 +14785,7 @@ After completing the fix and any cleanup:
 
 ## When to contact Support
 
-Contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** with your organization's domain, the affected person's email, and attribute mapping screenshots when:
+Contact **[our Support team](https://support.claude.com/en/articles/9015913)** with your organization's domain, the affected person's email, and attribute mapping screenshots when:
 
 - SCIM and SSO attributes appear identical but people still cannot access their seats.
 
@@ -15489,7 +14881,7 @@ Start the SSO setup flow there and keep it open alongside the Okta Admin console
 
 ## Need help?
 
-For the full end-to-end flow including domain verification and choosing a provisioning approach, see **[Set up single sign-on](https://support.claude.com/en/articles/13132885)**. If you run into issues, contact **[our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** with your organization's domain and a screenshot of your Okta SAML configuration.
+For the full end-to-end flow including domain verification and choosing a provisioning approach, see **[Set up single sign-on](https://support.claude.com/en/articles/13132885)**. If you run into issues, contact **[our Support team](../15-Claude-AI-Features/how-to-get-support.md)** with your organization's domain and a screenshot of your Okta SAML configuration.
 
 ---
 
@@ -15605,7 +14997,7 @@ Claude requires an exact string match between the SCIM-provisioned email and the
 
 After correcting the attribute mapping and completing the full sync:
 
-- **Rogue free accounts:** If organization creation was not restricted before the fix, some people may have inadvertently created free personal Claude accounts. Contact **[our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** to have these removed.
+- **Rogue free accounts:** If organization creation was not restricted before the fix, some people may have inadvertently created free personal Claude accounts. Contact **[our Support team](../15-Claude-AI-Features/how-to-get-support.md)** to have these removed.
 
 - **Ghost accounts (wrong-email seats):** Contact our Support team to deprovision these.
 
@@ -15637,7 +15029,7 @@ After correcting the attribute mapping and completing the full sync:
 
 ## When to contact Support
 
-Contact **[our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** with your organization's domain, the affected person's email, and screenshots of your attribute mappings when:
+Contact **[our Support team](../15-Claude-AI-Features/how-to-get-support.md)** with your organization's domain, the affected person's email, and screenshots of your attribute mappings when:
 
 - SCIM and SSO attributes appear identical but people still cannot access their seats.
 
@@ -15733,13 +15125,13 @@ PingFederate configurations vary significantly by version and deployment. The ge
 
 4.  For SCIM (Enterprise plans and eligible Console organizations only), configure an outbound provisioning channel targeting the SCIM endpoint from the WorkOS setup flow.
 
-Contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** for PingFederate-specific guidance.
+Contact **[our Support team](https://support.claude.com/en/articles/9015913)** for PingFederate-specific guidance.
 
 ------------------------------------------------------------------------
 
 ## Need help?
 
-See **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full end-to-end flow including domain verification and choosing a provisioning approach. If you run into issues, contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** with your Ping environment details.
+See **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full end-to-end flow including domain verification and choosing a provisioning approach. If you run into issues, contact **[our Support team](https://support.claude.com/en/articles/9015913)** with your Ping environment details.
 
 ---
 
@@ -15975,7 +15367,7 @@ This setting applies to the following connectors:
 
 - ZoomInfo
 
-You can also view the current list in **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**. Contact **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** to request additional connectors.
+You can also view the current list in **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**. Contact **[our support team](../15-Claude-AI-Features/how-to-get-support.md)** to request additional connectors.
 
 For example, someone has two Claude accounts: a personal account using their personal email, and a work account using their work email. The work email is on a domain your Enterprise organization has verified.
 
@@ -20139,7 +19531,7 @@ Alongside the default model, you can set a default effort level. New conversatio
 
 For member-facing CLI instructions, see **[Claude Code model configuration](https://support.claude.com/en/articles/11940350)**.
 
-For member-facing instructions on switching models, see **[Change the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
+For member-facing instructions on switching models, see **[Change the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)**.
 
 ------------------------------------------------------------------------
 
@@ -20351,7 +19743,7 @@ To remove instructions entirely, clear the text area and click “Save changes.�
 
 **Domain context.** “Our team works in healthcare claims processing. When users mention ‘claims,’ they’re referring to insurance claims, not legal claims.”
 
-**Referral guidance.** “When users ask about HR policies, direct them to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f79f85b796949a92d994989a) rather than giving specific policy advice.”
+**Referral guidance.** “When users ask about HR policies, direct them to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#98f0ead8f9fbf5fdb6fbf7f5) rather than giving specific policy advice.”
 
 **Data handling reminders.** “Don’t include customer names, account numbers, or other personally identifiable information in responses or generated artifacts.”
 
@@ -21165,8 +20557,8 @@ You can turn retention off again from the **Data retention** page (platform.clau
 
 ## Turn on the new version of projects for your Team or Enterprise organization | Claude Help Center
 
-Source: https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization
-Path: 13-Enterprise-Admin/turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization.md
+Source: https://support.claude.com/en/articles/18672918
+Path: 13-Enterprise-Admin/turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization-claude-help.md
 
 # Turn on the new version of projects for your Team or Enterprise organization
 
@@ -21579,6 +20971,8 @@ Path: 13-Enterprise-Admin/using-the-google-drive-integration.md
 
 # Use Google Workspace connectors
 
+Updated today
+
 
 Connect your Gmail, Google Calendar, and Google Drive to Claude so you can search and send emails, manage your calendar, work with documents, and save files, all without leaving the conversation.
 
@@ -21768,7 +21162,7 @@ During authentication, Google's OAuth screen mentions email sending permissions.
 
 If you see the error "*Please try again. You may need to reconnect with your Google Drive account,"* follow these steps:
 
-1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  Go to **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 2.  Find your Google connector and click on it to view the details.
 
@@ -21920,7 +21314,7 @@ It's likely associated with a different organization (try switching organization
 
 ### Can I open a new ticket from the portal?
 
-Not directly. Use the chat messenger in Claude or the Console, and tickets opened there appear in the portal automatically. Learn more about **[how to get support](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)**.
+Not directly. Use the chat messenger in Claude or the Console, and tickets opened there appear in the portal automatically. Learn more about **[how to get support](../15-Claude-AI-Features/how-to-get-support.md)**.
 
 ---
 
@@ -21930,6 +21324,8 @@ Source: https://support.claude.com/en/articles/12053672-what-happens-to-a-user-s
 Path: 13-Enterprise-Admin/what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md
 
 # What happens to a user's data when they are removed from a Team or Enterprise organization?
+
+Updated today
 
 
 This article explains what happens to projects, chats, and skills when a member is removed from your Team or Enterprise plan organization.
@@ -21944,13 +21340,13 @@ Removing a user from your organization doesn’t delete their account or data. I
 
 2.  If your organization provisions users through SCIM, remove the user in your identity provider (IdP). Otherwise, they may be provisioned again.
 
-3.  **[Contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)** from your own email address. Include the user’s email address, and confirm in writing that their account and data should be deleted.
+3.  **[Contact Support](../15-Claude-AI-Features/how-to-get-support.md)** from your own email address. Include the user’s email address, and confirm in writing that their account and data should be deleted.
 
 **Important:** Deletion is permanent and can’t be undone.
 
 ## Delete organization-level accounts
 
-For help with deleting your organization’s Team or Enterprise plan, please **[reach out to our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**. Note that organization level account deletion requests must be made by your account's Primary Owner.
+For help with deleting your organization’s Team or Enterprise plan, please **[reach out to our Support team](../15-Claude-AI-Features/how-to-get-support.md)**. Note that organization level account deletion requests must be made by your account's Primary Owner.
 
 ## Will a user’s projects still be accessible after removing them?
 
@@ -21970,13 +21366,13 @@ If a deleted team member shared their project with the entire organization, it w
 
 When a user is removed from your Team or Enterprise organization, remaining members will no longer be able to access their chats. This applies to chat snapshots that are shared with the organization. After the user who created the chat is removed, remaining members will see this message when they try to access any shared chat URLs: "Conversation not found. The requested conversation either doesn't exist or you don't have permission to access it."
 
-Note that the removed user’s data will still be included in any **[data exports](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data)** run by your organization’s Primary Owner. For Enterprise organizations specifically, the removed user’s data will still be subject to any configured **[custom data retention settings](https://support.claude.com/en/articles/10440198-custom-data-retention-controls-for-enterprise-plans)**. Custom data retention doesn’t cover memory of members who have left your organization.
+Note that the removed user’s data will still be included in any **[data exports](../22-Safety-Policy/how-can-i-export-my-claude-data.md)** run by your organization’s Primary Owner. For Enterprise organizations specifically, the removed user’s data will still be subject to any configured **[custom data retention settings](https://support.claude.com/en/articles/10440198-custom-data-retention-controls-for-enterprise-plans)**. Custom data retention doesn’t cover memory of members who have left your organization.
 
 Data exports don't include the new version of projects (beta) yet.
 
 ## Will a user's skills still be accessible after removing them?
 
-Removing a user from your Team or Enterprise organization doesn't delete the skills they uploaded to their own account. Skills the user uploaded and never shared stay on their account and remain recoverable. If the user is later added back to the organization with the same email address, those skills will reappear under **[Customize \> Skills](https://claude.ai/new#settings/customize-skills)**, where they can download them.
+Removing a user from your Team or Enterprise organization doesn't delete the skills they uploaded to their own account. Skills the user uploaded and never shared stay on their account and remain recoverable. If the user is later added back to the organization with the same email address, those skills will reappear in **[their skills list](https://claude.ai/customize/skills/yours)**, where they can download them.
 
 ## Will a user’s artifacts still be accessible after removing them?
 

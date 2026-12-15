@@ -2,8 +2,8 @@
 title: "Set up Bash sandboxing - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sandbox-setup"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:21:03Z"
-last_modified: "Sat, 12 Dec 2026 04:36:17 GMT"
+fetched_at: "2026-12-15T06:24:31Z"
+last_modified: "Tue, 15 Dec 2026 01:11:34 GMT"
 tags: ["claude-code"]
 ---
 
@@ -40,7 +40,7 @@ Choose a sandbox mode, turn on Bash sandboxing, check that it works, and change 
 
 Copy pageCopy page
 
-[Bash sandboxing](sandboxing.md) limits where Claude’s shell commands can write and which websites and servers they can connect to. Use this page to turn it on and change those limits. Bash sandboxing [isn’t a security boundary](sandboxing.md#limitations).
+[Bash sandboxing](sandboxing.md) limits where Claude’s shell commands can write and which websites and servers they can connect to. Use this page to turn it on and change those limits. Bash sandboxing [isn’t a security boundary](sandboxing.md).
 
 ## [](#set-up-linux-and-wsl2)Prerequisites
 

@@ -2,7 +2,7 @@
 title: "Atlassian Claude and Google Cloud case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/atlassian"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:36Z"
+fetched_at: "2026-12-15T06:25:57Z"
 tags: ["agents", "case-studies"]
 ---
 
@@ -91,7 +91,25 @@ What that looks like in practice came through in an internal Rovo Max demo. Some
 
 Where Atlassian takes this next rests on two problems it wants to keep solving for customers: their workflows and their context. The workflows already exist. “Our customers run billions, with a B, of workflows in Jira and Confluence,” Mansour said, and the opportunity is finding the steps inside them where an agent can deflect a ticket, surface a lead, or cut the time a task takes. Context is the more durable problem, and the one Teamwork Graph is built to solve. “If you assume that every customer, including ourselves, has access to more and more intelligence every year, and the cost also drops at the same time, then what is the most sustainable differentiation any company can have?” Mansour asked. “It’s just the context. It sounds like an abstract term, but the context is really just the knowledge they have everywhere.”
 
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
 ## Related stories
+
+
+### How Doppel is building phishing defenses that repair themselves with Claude
 
 
 ### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
@@ -101,6 +119,3 @@ Where Atlassian takes this next rests on two problems it wants to keep solving f
 
 
 ### Re-engineering how a global enterprise builds itself
-
-
-### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks

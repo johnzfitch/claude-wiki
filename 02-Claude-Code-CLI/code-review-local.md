@@ -2,8 +2,8 @@
 title: "Review locally with /code-review - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-review-local"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:20:48Z"
-last_modified: "Sat, 12 Dec 2026 04:36:36 GMT"
+fetched_at: "2026-12-15T06:24:38Z"
+last_modified: "Tue, 15 Dec 2026 00:59:54 GMT"
 tags: ["claude-code"]
 ---
 
@@ -14,6 +14,7 @@ Back to top
 - [Choose what to review](#choose-what-to-review)
 - [What the review reads and edits](#what-the-review-reads-and-edits)
 - [How findings are reported](#how-findings-are-reported)
+  - [Show nits and pre-existing bugs](#show-nits-and-pre-existing-bugs)
 - [Tune effort and arguments](#tune-effort-and-arguments)
   - [Post findings to a GitLab merge request](#post-findings-to-a-gitlab-merge-request)
   - [Text after the effort level and flags](#text-after-the-effort-level-and-flags)
@@ -99,7 +100,17 @@ Claude reports the findings as text in the reply in both of these runs:
 - In a terminal session, where `/code-review` runs the review as a [forked subagent](../08-Plugins-Skills/skills.md#run-skills-in-a-subagent)
 - In a `-p` run with text or JSON output
 
-In a host application that requests the findings list, such as the [desktop app](../16-Mobile-Desktop/desktop.md#review-your-code), Claude reports the review’s findings through the [`ReportFindings` tool](tools-reference.md) instead. The report appears as a findings list, and each entry shows the file location, a one-sentence summary, and a category tag such as `correctness` when the finding carries one. A host request applies at every effort level. When Claude fixes reported findings later in the session, it reports them again. Claude Code then marks each finding in the updated findings list as fixed, skipped, or no change needed.
+In a host application that requests the findings list, such as the [desktop app](../16-Mobile-Desktop/desktop.md#review-your-code), Claude reports the review’s findings through the [`ReportFindings` tool](tools-reference.md) instead. A host request applies at every effort level. When Claude fixes reported findings later in the session, it reports them again. Claude Code then marks each finding in the updated findings list as fixed, skipped, or no change needed. A finding can have one of these severities, from most to least severe:
+
+| Severity | Meaning |
+|:---|:---|
+| Important | A bug that should be fixed before merging, because the reviewed change adds it or makes it worse |
+| Pre-existing | A bug already in the codebase that the change leaves as it was |
+| Nit | A minor issue worth fixing: code that breaks a `CLAUDE.md` rule, or a bug that harms nobody, such as a misleading log message |
+
+### [](#show-nits-and-pre-existing-bugs)Show nits and pre-existing bugs
+
+On Claude Opus 5.5 and [Fable models](model-config.md#work-with-fable) below `max` [effort](#tune-effort-and-arguments), `/code-review` hides pre-existing bugs and minor issues called nits by default. To include those findings, run `/code-review --include-nits --include-pre-existing`. This default applies in the terminal, and from Claude Code v2.1.347 with [`claude -p`](headless.md) and the [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md). A nit or pre-existing bug still appears if Claude marks it as a security problem or a [`REVIEW.md`](code-review-customize.md#use-review-md-for-review-only-rules) violation. In a `claude -p` run with text or JSON output, Claude marks these findings in the reply text with a `category` of `security` or `review-md`.
 
 ## [](#tune-effort-and-arguments)Tune effort and arguments
 
@@ -107,6 +118,7 @@ Beyond `--fix` and `--comment`, the command takes these flags:
 
 - `--post`: on an `ultra` cloud review of a `github.com` pull request, preselects posting the finished findings to the PR in the launch dialog. See [Post findings to the pull request](ultrareview.md#post-findings-to-the-pull-request). Requires Claude Code v2.1.227 or later.
 - `--max-findings <n>`, `--max-findings all`, or `--max-findings default`: reports up to `n` findings in place of the review’s usual limit, or lifts the limit with `all`. If the review reports through the `ReportFindings` tool, it reports at most 32. Later reviews reuse the value you typed until you pass `--max-findings default`, but a value passed in a non-interactive `-p` run isn’t remembered. Requires Claude Code v2.1.288 or later.
+- `--include-nits` and `--include-pre-existing`: show the [nits and pre-existing bugs](#show-nits-and-pre-existing-bugs) that a review hides by default. Pass one or both. Requires Claude Code v2.1.339 or later.
 
 Pass an [effort level](model-config.md#adjust-effort-level) to trade coverage for confidence. At `low`, the review reports the findings it’s most confident in, so you see fewer false positives. From `medium` through `max`, the review broadens coverage. When you don’t type a level, the review reuses the last level from `low` through `max` you typed, even in an earlier session. Claude Code shows a notice such as `Reusing high effort, the level you typed last time`. These rules decide which level a run uses:
 

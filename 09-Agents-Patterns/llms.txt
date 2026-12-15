@@ -137,7 +137,7 @@ Agent teams support two display modes:
 - **In-process**: all teammates run inside your main terminal. Use the up and down arrow keys in the agent panel to select a teammate, then press Enter to view it and type to message it directly. Works in any terminal.
 - **Split panes**: each teammate gets its own pane. You can see everyone’s output at once and click into a pane to interact directly. Requires tmux, or iTerm2.
 
-`tmux` has known limitations on certain operating systems and traditionally works best on macOS. Using `tmux -CC` in iTerm2 is the suggested entrypoint into `tmux`.
+`tmux` has known limitations on certain operating systems and traditionally works best on macOS. Using `tmux -CC` in iTerm2 is the suggested entrypoint into `tmux`.If you use split panes and set usage tags with [`/tags`](../02-Claude-Code-CLI/commands.md), use tmux, including `tmux -CC` in iTerm2. Usage from teammates in iTerm2 panes without tmux isn’t tagged.
 
 With agent teams [enabled](#enable-agent-teams), follow these steps to give each teammate its own pane:
 
@@ -1761,6 +1761,15 @@ Learn more about how organizations like Visa, Citi, and NBIM are transforming t
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 14, 2026
+
+### Don't let infrastructure slow down your agent build
+
+Enterprise agent projects are rarely delayed because the agent is too hard to build. More often, they are blocked on data, access, and infrastructure.
+
+Claude Platform
+
+
 Article Dec 11, 2026
 
 ### Giving defenders the advantage in the AI transition
@@ -1788,15 +1797,7 @@ Common harness anti-patterns that hobble frontier models, and two commands in th
 
 Claude Platform Claude Code
 
-(opens in new tab)[](https://www.claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents)
-
-Article Dec 7, 2026
-
-### How Anthropic's engineers turn ideas into AI agents
-
-The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.
-
-Claude Platform
+(opens in new tab)
 
 ---
 

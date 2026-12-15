@@ -572,6 +572,8 @@ Path: 14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md
 
 # Browse skills, connectors, and plugins in one directory
 
+Updated today
+
 
 Our unified directory brings skills, connectors, and plugins together in one place so you can find and install everything that customizes Claude without switching between separate menus. On Team and Enterprise plans, the directory is also where skills and plugins published to your organization appear.
 
@@ -589,7 +591,7 @@ Our unified directory brings skills, connectors, and plugins together in one pla
 
 ### Skills
 
-To open the Skills directory, go to **[Customize \> Skills](https://claude.ai/customize/skills)**, click the “+” button, then “Browse skills.” Click the “Add” button on any skill to add it to your skills list. Once installed, the skill appears in **[Customize \> Skills](https://claude.ai/customize/skills)** and is enabled by default, so Claude can use it automatically when relevant. You can toggle it off at any time, but the skill stays in the directory so you can re-enable it later.
+To open the Skills directory, go to **[the skills page](https://claude.ai/customize/skills)**, click the "+" button, then "Browse skills." Click the "Add" button on any skill to add it to your skills list. Once installed, the skill appears in **[your skills list](https://claude.ai/customize/skills/yours)** and is enabled by default, so Claude can use it automatically when relevant. You can toggle it off at any time, but the skill stays in the directory so you can re-enable it later.
 
 Skills you install from the directory are view-only. You can use them, but you can't edit their contents. If you want to change how a skill works, download a copy, modify it, and upload it as your own.
 
@@ -842,6 +844,22 @@ Get started with Claude and Slack.
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 14, 2026
+
+### Introducing a model router for Claude Enterprise
+
+Claude Enterprise Claude apps
+
+
+Article Dec 14, 2026
+
+### Make your own phone widgets with Claude
+
+You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
+
+Claude apps
+
+
 Article Dec 10, 2026
 
 ### Work has a new rhythm with Claude Duet
@@ -857,27 +875,11 @@ Article Dec 9, 2026
 
 Claude Platform Claude Managed Agents
 
-
-Article Dec 9, 2026
-
-### Find and build on artifacts your coworkers share
-
-A new Explore page helps your team find what coworkers share, plus a public page for ideas
-
-Claude apps
-
-
-Article Dec 9, 2026
-
-### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
-
-Claude Enterprise Claude apps
-
 ---
 
 ## Claude for Microsoft 365 | Claude by Anthropic
 
-Source: https://www.claude.com/claude-for-excel
+Source: https://www.claude.com/claude-for-powerpoint
 Path: 14-Connectors/claude-for-excel.md
 
 # Claude for Microsoft 365
@@ -1071,6 +1073,8 @@ Path: 14-Connectors/connect-to-microsoft-365.md
 
 # Connect to Microsoft 365
 
+Updated today
+
 
 Connecting Microsoft 365 lets Claude search, analyze, and act on your Outlook email, calendar, and your OneDrive files, plus SharePoint and Teams with a work or school account. Ask Claude for what you need, and it pulls the right information or takes the action.
 
@@ -1096,7 +1100,7 @@ Before anyone in your organization can connect, an admin needs to set up Microso
 
 Once your admin has finished setup:
 
-1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2.  Find **Microsoft 365** in the list and click “Add.”
 
@@ -1168,7 +1172,7 @@ For the full list of permissions the integration requests, see **[Set up the Mic
 
 Disconnecting removes Claude's access to your Microsoft 365 data. Reconnecting later doesn't require admin reapproval as long as your admin's consent is still active.
 
-1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  Go to **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 2.  Find Microsoft 365 in your connected services.
 
@@ -1240,7 +1244,7 @@ On Free, Pro, Max, and Ultra plans, you can connect a personal Microsoft account
 
 ### Connect your account
 
-1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2.  Find **Microsoft 365** in the list and click “Connect.”
 
@@ -1294,7 +1298,7 @@ For the full list of permissions a personal account requests, see **[Personal Mi
 
 ### Disconnect your account
 
-1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  Go to **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 2.  Find Microsoft 365 in your connected services.
 
@@ -1372,7 +1376,7 @@ Files in any other format can't be read. They still appear in search results bec
 
 You can selectively turn off specific tools within Microsoft 365. For example, you might keep document search on but turn off email access. To do this:
 
-1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  Go to **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 2.  Click on “Microsoft 365.”
 
@@ -1477,6 +1481,8 @@ Path: 14-Connectors/get-started-with-claude-compliance-api-integrations.md
 
 # Get started with Claude Compliance API integrations
 
+Updated today
+
 
 Security and compliance platforms have built integrations on top of the Claude Compliance API, so your team can monitor Claude activity within the tools you already use. Integrations are available from security and compliance providers across the categories enterprises rely on, spanning DLP, SASE, data security, SIEM and security operations, identity, eDiscovery, AI security posture management, and AI observability and telemetry infrastructure.
 
@@ -1508,13 +1514,11 @@ The Compliance API provides access to different data depending on the product:
 
 For Claude Enterprise customers, using an integration is straightforward:
 
-1.  Ask your organization's Primary Owner to enable the Compliance API (only the Primary Owner can do this), then create an access key—Owners can create keys limited to their own organization. Learn how to **[access the Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)**.
+1.  Turn on the Compliance API and create an access key. Learn how to **[set up the Compliance API](../04-API-Reference/Other/manage-claude-compliance-api-access.md)**.
 
 2.  Connect your instance to a supported security platform. Setup guides are available in the **[Available integrations section](#h_7ff9e34f8e)**.
 
 Claude activity will flow into the same dashboards and workflows your team uses for every other application.
-
-**Important**: For Claude Enterprise organizations, only your organization's Primary Owner can enable the Compliance API, from **[Organization settings \> API](https://claude.ai/admin-settings/api-access)**. You can create a key on the same page by clicking "+Create key" under **Keys**. Owners can create keys limited to their own organization. If your parent organization is enrolled in Centralized Management, a parent Owner creates keys that cover every linked organization at **admin.claude.com \> API keys**. Owners see this page but not the **Compliance API** toggle—only the Primary Owner can turn the API on or off. Admins don't see the page at all. If your organization is linked to a parent organization, the parent organization's Primary Owner enables it and the setting applies to every linked organization. If your parent organization is enrolled in Centralized Management, a parent Owner turns it on at **admin.claude.com \> API keys**.
 
 For Claude Platform, contact your Anthropic sales team. Review **[Compliance API documentation](../04-API-Reference/Other/manage-claude-compliance-api.md)** on Claude API Docs.
 
@@ -1791,6 +1795,8 @@ Path: 14-Connectors/get-started-with-custom-connectors-using-remote-mcp-claude-h
 
 # Get started with custom connectors using remote MCP
 
+Updated today
+
 
 Custom connectors using remote MCP are available on Claude, Cowork, and Claude Desktop for users on Free, Pro, Max, Ultra, Team, and Enterprise plans. Free users are limited to one custom connector.
 
@@ -1866,7 +1872,7 @@ Before members of Team and Enterprise plans can configure custom connectors, an 
 
 **Steps for members after connector is configured:**
 
-1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2.  Find the custom connector your Owner added in the list. It usually has a "Custom" label.
 
@@ -1878,7 +1884,7 @@ Before members of Team and Enterprise plans can configure custom connectors, an 
 
 If you are using an individual Pro or Max plan, follow these steps to add a custom connector:
 
-1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2.  Click "+ Add" then “Add custom connector.”
 
@@ -1906,7 +1912,7 @@ You can enable connectors for individual conversations via the “+” button on
 
 You can remove a custom connector by following these steps:
 
-1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  Go to **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
     1.  Team and Enterprise Owners and Primary Owners can do this on their organization's behalf in **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**. On Enterprise plans, people with a custom role that includes Manage access to Libraries can too.
 
@@ -2235,6 +2241,22 @@ Integrations and Research are now available on the Pro, Max, Ultra, Team, and En
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 14, 2026
+
+### Introducing a model router for Claude Enterprise
+
+Claude Enterprise Claude apps
+
+
+Article Dec 14, 2026
+
+### Make your own phone widgets with Claude
+
+You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
+
+Claude apps
+
+
 Article Dec 10, 2026
 
 ### Work has a new rhythm with Claude Duet
@@ -2249,22 +2271,6 @@ Article Dec 9, 2026
 ### Keep agents working while they wait for tools
 
 Claude Platform Claude Managed Agents
-
-
-Article Dec 9, 2026
-
-### Find and build on artifacts your coworkers share
-
-A new Explore page helps your team find what coworkers share, plus a public page for ideas
-
-Claude apps
-
-
-Article Dec 9, 2026
-
-### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
-
-Claude Enterprise Claude apps
 
 ---
 
@@ -2317,6 +2323,8 @@ Source: https://support.claude.com/en/articles/12684923-microsoft-365-connector-
 Path: 14-Connectors/microsoft-365-connector-security-guide.md
 
 # Microsoft 365 connector security guide
+
+Updated today
 
 
 The Microsoft 365 connector is an **Anthropic-hosted integration** that enables Claude to securely access Microsoft 365 services (Outlook, SharePoint, OneDrive, Teams) through user-delegated permissions. Anthropic has completed Microsoft's publisher verification process, associating our verified Microsoft Partner Network account with these applications to confirm our organizational identity.
@@ -2679,7 +2687,7 @@ Yes. All Graph API calls made by the connector are logged in your organization's
 
 There are multiple revocation methods:
 
-- **Individual:** Users disconnect via **Customize \> Connectors**
+- **Individual:** Users disconnect from their connectors
 
 - **Admin-level**: On Team and Enterprise plans, Owners disable the connector in Claude organization settings (all team members affected).
 
@@ -2705,7 +2713,7 @@ On Free, Pro, Max, and Ultra plans, people can connect a personal Microsoft acco
 
 - **Terms:** On Free, Pro, Max, and Ultra plans, this connection falls under Anthropic's **[Consumer Terms of Service](https://www.anthropic.com/legal/consumer-terms)** and **[Privacy Policy](https://www.anthropic.com/legal/privacy)**.
 
-- **Access removal:** People disconnect in Customize \> Connectors and can remove the permission in their Microsoft account.
+- **Access removal:** People disconnect from their connectors and can remove the permission in their Microsoft account.
 
 - **Data handling:** The connector retrieves data on demand and doesn't cache file content. For some files and email attachments, Claude can request the original through the connector and save a copy outside Microsoft 365, in the cloud environment or on the computer where Claude is running. This is rolling out gradually and isn't available to everyone. Your original email and files stay in your Microsoft account, but content Claude retrieves becomes part of your chat. Credentials are encrypted and managed by Anthropic's backend infrastructure, and the connector doesn’t see or store passwords. Tool call results in stored chats are retained.
 
@@ -2743,6 +2751,8 @@ Source: https://support.claude.com/en/articles/11176164-pre-built-web-connectors
 Path: 14-Connectors/pre-built-web-connectors-using-remote-mcp.md
 
 # Use connectors to extend Claude's capabilities
+
+Updated today
 
 
 This guide explains how to enable and use connectors with Claude to enhance its capabilities.
@@ -2783,7 +2793,7 @@ You can browse the directory from two areas:
 
 **From settings**
 
-1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2.  Click the “+” button next to **Connectors**.
 
@@ -2921,7 +2931,7 @@ Learn more about tool access modes: **[Manage Claude's tool access](../22-Safety
 
 To manage your connected services:
 
-1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  Go to **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 2.  View all your connected services in the **Connectors** section.
 
@@ -2937,7 +2947,7 @@ Custom connectors using remote MCP are available on Claude, Cowork, and Claude D
 
 In addition to directory connectors, you can add custom connectors:
 
-1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2.  Click “Add.”
 
@@ -3016,6 +3026,8 @@ Path: 14-Connectors/set-up-the-microsoft-365-connector.md
 
 # Set up the Microsoft 365 connector
 
+Updated today
+
 
 This article walks admins through enabling the Microsoft 365 connector for their organization in Claude—including granting Microsoft Entra consent, restricting access, and managing permissions. Once setup is complete, people in your tenant can connect Microsoft 365 to their own Claude accounts to search across SharePoint, OneDrive, Outlook, and Teams from Claude. You can also enable write tools, which let Claude send email, manage calendar events, create and update files, and send Teams messages on a member's behalf.
 
@@ -3059,7 +3071,7 @@ A Microsoft Entra Global Administrator in your tenant needs to authorize the int
 
 If your Microsoft Entra Global Administrator has a Claude account, they can grant consent during the standard connection flow:
 
-1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2.  Find **Microsoft 365** and click “Connect.”
 
@@ -3109,7 +3121,7 @@ When you visit each URL, you'll be prompted to consent to the delegated permissi
 
 - **Team and Enterprise plans:** A Claude organization Owner needs to enable the connector in **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**. Then members can connect individually.
 
-- **Free, Pro, Max, and Ultra plans:** Members can connect by navigating to **[Customize \> Connectors](https://claude.ai/customize/connectors)**, finding **Microsoft 365**, and clicking “Connect.” They choose “Work or school account,” if they're asked.
+- **Free, Pro, Max, and Ultra plans:** Members can connect by going to **[the connectors page](https://claude.ai/customize/connectors)**, finding **Microsoft 365**, and clicking "Connect." They choose “Work or school account,” if they're asked.
 
 ### Restrict who can use the connector
 
@@ -3345,7 +3357,7 @@ The Microsoft 365 connector searches SharePoint across the entire tenant using t
 
 - **On your request.** Claude accesses Microsoft 365 when you ask, or when a scheduled task you set up needs it.
 
-- **Revocable access:** Members can disconnect their own integration through **[Customize \> Connectors](https://claude.ai/customize/connectors)**. Team and Enterprise plan Owners can also remove the connector for the entire organization in **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**.
+- **Revocable access:** Members can disconnect their own integration from **[their connectors](https://claude.ai/customize/connectors/yours)**. Team and Enterprise plan Owners can also remove the connector for the entire organization in **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**.
 
 For more detail, see the **[Microsoft 365 connector security guide](https://support.claude.com/en/articles/12684923-)**.
 
@@ -3379,7 +3391,7 @@ The connector’s permission set now includes `Team.ReadBasic.All`, which Claude
 
 2.  Confirm write tools are enabled in the Microsoft 365 connector configuration, or that the member is covered by a role-based access policy that grants them.
 
-3.  Have the member disconnect and reconnect Microsoft 365 in **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+3.  Have the member disconnect and reconnect Microsoft 365 from **[their connectors](https://claude.ai/customize/connectors/yours)**.
 
 ### Claude doesn’t find files that SharePoint search finds
 
@@ -3447,13 +3459,13 @@ The error code tells you what kind of policy it is:
 
 **Exclude Anthropic’s IP ranges from sign-in frequency and location policies**
 
-Because the server-side requests come from Anthropic’s IP ranges, a policy that limits sign-ins to your own network, or that enforces a sign-in frequency, blocks them for every member. Excluding the two Claude applications from the policy isn’t enough on its own. We recommend excluding Anthropic’s IP ranges from the policy as well.
+Because the server-side requests come from Anthropic’s IP ranges, a policy that limits sign-ins to your own network, or that enforces a sign-in frequency, blocks them for every member. Excluding the two Claude applications from the policy isn’t enough on its own. We recommend excluding the two IP ranges in step 1 below from the policy as well.
 
 **Note:** Don't use this exclusion for a device compliance policy. The server-side requests carry the device recorded when the member connected, so a device policy still applies to them, and excluding Anthropic’s IP ranges would turn the device check off for the connector. Members blocked by a device policy need to reconnect from a device that meets it. Learn more in the **[Microsoft 365 connector security guide](microsoft-365-connector-security-guide.md)**.
 
 If the policy that blocked the request is a sign-in frequency or location policy:
 
-1.  In the Microsoft Entra admin center, go to **Conditional Access \> Named locations** and create an IP range location. Add every current IPv4 range, in full, from Anthropic’s **[Outbound IP addresses](../04-API-Reference/Endpoints/ip-addresses.md#outbound-ip-addresses)** list. Leave **Mark as trusted location** unchecked so the exclusion doesn’t affect other policies that use trusted locations. If Anthropic adds a range to that list, add it to this location too.
+1.  In the Microsoft Entra admin center, go to **Conditional Access \> Named locations** and create an IP range location. Add these two IPv4 ranges: `160.79.104.0/21` and `153.61.216.0/21`. Leave **Mark as trusted location** unchecked so the exclusion doesn’t affect other policies that use trusted locations.
 
 2.  Open the policy that blocked the request and go to **Conditions \> Locations \> Exclude**.
 
@@ -3461,9 +3473,9 @@ If the policy that blocked the request is a sign-in frequency or location policy
 
 4.  Save the policy and wait a few minutes for the change to apply.
 
-5.  Have an affected member disconnect and reconnect Microsoft 365 in **Customize \> Connectors**.
+5.  Have an affected member disconnect and reconnect Microsoft 365 from **[their connectors](https://claude.ai/customize/connectors/yours)**.
 
-**Note:** Excluding the ranges lifts the policy for every request that comes from Anthropic's addresses, which means all Microsoft 365 connector activity for all of your members. For a sign-in frequency policy, this also means the connector's background requests are no longer subject to it, so a connection stays signed in until it expires after 90 days of inactivity. If you'd rather keep the periodic reconnects, leave the policy as it is. Members who are asked to reconnect can sign out of Microsoft in their browser, or use a private browsing window, before reconnecting. If you want to check the effect of a change before making it, clone the policy in report-only mode first.
+**Note:** Excluding the ranges lifts the policy for every request that Entra sees as coming from them, including all Microsoft 365 connector activity for all of your members. For a sign-in frequency policy, this also means the connector's background requests are no longer subject to it, so a connection stays signed in until it expires after 90 days of inactivity. If you'd rather keep the periodic reconnects, leave the policy as it is. Members who are asked to reconnect can sign out of Microsoft in their browser, or use a private browsing window, before reconnecting. If you want to check the effect of a change before making it, clone the policy in report-only mode first.
 
 ------------------------------------------------------------------------
 
@@ -4527,6 +4539,8 @@ Path: 14-Connectors/using-interactive-connectors-in-claude.md
 
 # Use interactive connectors in Claude
 
+Updated today
+
 
 Interactive connectors are available for all users on Claude, Cowork, Claude Desktop, and Claude for iOS/Android. The side panel, full-site views, and opening or pinning interactive connectors from Claude’s navigation are rolling out on the web and in Claude Desktop to accounts with the new Claude experience. They aren’t available on Claude Mobile yet.
 
@@ -4574,7 +4588,23 @@ If you need to ask Claude to modify something, refine a result, or navigate to a
 
 ## Open and pin interactive connectors
 
-You can open a supported interactive connector from Claude’s navigation without asking Claude first, and pin it to your sidebar. If you have the new look, hover over "Library," click "+," and select "Pin to sidebar." Some Free accounts don't have the "+," and health and banking apps can't be pinned yet. When an interactive connector is open full page, ask Claude about it in the box at the bottom, or work in it yourself.
+You can open a supported interactive connector from Claude's navigation without asking Claude first, and pin it to your sidebar. If you see your library in the sidebar, follow these steps:
+
+**To open an interactive connector:**
+
+1.  Open your library. If you see tabs, select "Artifacts."
+
+2.  Select the connector's tile. If it doesn't have one, click "New" in the top right, then "More templates" or "More," and select the connector.
+
+When an interactive connector is open full page, ask Claude about it in the box at the bottom, or work in it yourself.
+
+**To pin an interactive connector:**
+
+1.  Hover over your library in the sidebar and click "+."
+
+2.  Select "Pin to sidebar."
+
+Some Free accounts don't have the "+," and health and banking apps can't be pinned yet.
 
 **Note:** Pins are saved per browser, so a pin you add on the web doesn’t appear in Claude Desktop.
 
@@ -4654,7 +4684,7 @@ No. Purchases through a connector's in-chat views aren't supported.
 
 - Try refreshing the page or restarting Claude Desktop.
 
-- If the issue persists, disconnect and reconnect the connector in **Customize \> Connectors**.
+- If the issue persists, disconnect and reconnect it from **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 ### I want to disable interactive connectors
 
@@ -6506,7 +6536,7 @@ All data comes from official NCBI sources, but may not reflect the most current/
 
 ## Need More Help?[](#need-more-help)
 
-If you're experiencing issues with the PubMed integration or have questions not covered here, please [contact Claude support(opens in new tab)](https://support.claude.com/en/articles/9015913-how-to-get-support) or visit our help center for additional troubleshooting guides.
+If you're experiencing issues with the PubMed integration or have questions not covered here, please [contact Claude support(opens in new tab)](../15-Claude-AI-Features/how-to-get-support.md) or visit our help center for additional troubleshooting guides.
 
 - [What this integration provides](#what-this-integration-provides)
 - [Setting up the PubMed integration](#setting-up-the-pubmed-integration)

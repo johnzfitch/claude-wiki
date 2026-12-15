@@ -2,7 +2,7 @@
 title: "Get started with skill and plugin scanning | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:32:16Z"
+fetched_at: "2026-12-15T06:25:05Z"
 tags: ["claude-ai"]
 ---
 

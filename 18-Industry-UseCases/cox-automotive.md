@@ -2,7 +2,7 @@
 title: "Cox Automotive Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cox-automotive"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:41Z"
+fetched_at: "2026-12-15T06:26:03Z"
 tags: ["api", "case-studies"]
 ---
 

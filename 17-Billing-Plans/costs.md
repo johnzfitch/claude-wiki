@@ -403,7 +403,7 @@ Claude Code regularly receives updates that may change how features work, includ
 - **Subscription plans** (Pro, Max, Ultra, Team, Enterprise): sign in at [claude.ai](https://claude.ai), click your initials in the lower left, and select **Get help**
 - **Console (API) billing**: sign in at [platform.claude.com](../04-API-Reference/Other/platform-claude-com-playground.md), click your initials, and select **Get help**
 
-See [How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support) for the full flow, including who can reach a human agent on each plan.
+See [How to get support](../15-Claude-AI-Features/how-to-get-support.md) for the full flow, including who can reach a human agent on each plan.
 
 
 Monitoring

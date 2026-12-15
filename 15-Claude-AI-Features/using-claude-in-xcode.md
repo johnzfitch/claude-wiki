@@ -2,7 +2,7 @@
 title: "Use Claude in Xcode | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12293051-using-claude-in-xcode"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:32:03Z"
+fetched_at: "2026-12-15T06:24:47Z"
 tags: ["claude-ai"]
 ---
 

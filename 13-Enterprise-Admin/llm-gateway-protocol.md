@@ -2,8 +2,8 @@
 title: "Claude Code gateway compatibility guide - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/llm-gateway-protocol"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-12T06:21:12Z"
-last_modified: "Sat, 12 Dec 2026 04:36:09 GMT"
+fetched_at: "2026-12-15T06:24:37Z"
+last_modified: "Tue, 15 Dec 2026 01:11:54 GMT"
 tags: ["api", "claude-code", "cli", "enterprise", "prompting"]
 ---
 
@@ -34,6 +34,8 @@ Back to top
   - [fallback_check in metadata.user_id](#fallback_check-in-metadata-user_id)
   - [cc_entrypoint in metadata.user_id](#cc_entrypoint-in-metadata-user_id)
   - [Disable pre-release capabilities](#disable-pre-release-capabilities)
+- [Debug auto mode checks](#debug-auto-mode-checks)
+  - [Compare a logged auto mode request](#compare-a-logged-auto-mode-request)
 - [Model discovery](#model-discovery)
   - [When discovery runs](#when-discovery-runs)
   - [Request and response](#request-and-response)
@@ -149,14 +151,14 @@ Claude Code includes these headers on API requests. Header names are case-insens
 
 | Header | Description |
 |:---|:---|
-| `Authorization`, `x-api-key` | The developer’s gateway credential, in one or both headers depending on which [credential variable](llm-gateway-connect.md#set-the-credential-variable) they set. With a claude.ai login and no gateway credential, `Authorization` carries the login’s token |
+| `Authorization`, `x-api-key` | The developer’s gateway credential, in one or both headers depending on which [credential variable](llm-gateway-connect.md#set-the-credential-variable) they set. With [company sign-in](llm-gateway-rollout.md#set-up-sign-in-with-company-accounts), `Authorization` carries that sign-in’s token. With a claude.ai login and no gateway credential or company sign-in, `Authorization` carries the login’s token |
 | `anthropic-version` | API version, currently `2023-06-01`. Amazon Bedrock- and Google Cloud’s Agent Platform-format requests also carry the `anthropic_version` body field, whose value is the provider dialect string, not this header’s value |
-| `anthropic-beta` | Comma-separated capability values for the request. Forward the header verbatim; don’t allowlist individual values, because the set changes with Claude Code releases. When the developer authenticates with a claude.ai login, which is possible when `ANTHROPIC_BASE_URL` is set without a gateway credential variable, this header also carries an OAuth capability that the upstream requires, and stripping it fails those requests with `401` |
+| `anthropic-beta` | Comma-separated capability values for the request. Forward the header verbatim; don’t allowlist individual values, because the set changes with Claude Code releases. When the developer authenticates with a claude.ai login, this header also carries an OAuth capability that the upstream requires, and stripping it fails those requests with `401` |
 | `x-claude-code-session-id` | A unique identifier for the current Claude Code session. Use it to aggregate all requests from one session without parsing request bodies |
 | `x-claude-code-agent-id` | Identifier of the [subagent](../09-Agents-Patterns/sub-agents.md) that issued the request, present only on requests from an agent Claude Code spawned inside the session. Use it with the session ID to attribute cost to parallel agents |
 | `x-claude-code-parent-agent-id` | Identifier of the agent that spawned the requesting agent, present only for nested agents |
 
-Subagent IDs are generated fresh each time Claude Code spawns a subagent. Teammate agents, the named members of an [agent team](../09-Agents-Patterns/agent-teams.md), reuse a stable name-based ID across reconnections. In both cases the ID identifies an agent, not a person or a device, so don’t treat the agent ID header as a user identifier. If your developers set `ANTHROPIC_CUSTOM_HEADERS`, those headers appear on requests as well.
+Subagent IDs are generated fresh each time Claude Code spawns a subagent. Teammate agents, the named members of an [agent team](../09-Agents-Patterns/agent-teams.md), reuse a stable name-based ID across reconnections. In both cases the ID identifies an agent, not a person or a device, so don’t treat the agent ID header as a user identifier. If your developers set `ANTHROPIC_CUSTOM_HEADERS`, those headers appear on requests as well. With [company sign-in](llm-gateway-rollout.md#set-up-sign-in-with-company-accounts), Claude Code drops a custom `Authorization` or `x-api-key` header.
 
 ### [](#gateway-hint-headers)Gateway hint headers
 
@@ -340,6 +342,28 @@ When a host platform that embeds Claude Code sets [`CLAUDE_CODE_PROVIDER_MANAGED
 
 The set of capabilities Claude Code sends grows over releases. For current beta header strings, see the [beta headers reference](../04-API-Reference/Endpoints/beta-headers.md); test your gateway against new Claude Code releases rather than pinning to an observed list.
 
+## [](#debug-auto-mode-checks)Debug auto mode checks
+
+If developers behind your gateway see messages such as [`this session isn't eligible`](../17-Billing-Plans/auto-mode-classifier-billing.md) or [`Auto mode can't check actions in this session`](../17-Billing-Plans/auto-mode-classifier-billing.md#stop-approval-prompts-behind-a-gateway), check whether auto mode’s [server-side checks](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review) reach them. To test a session, use Claude Code v2.1.319 or later in an affected developer’s usual shell. Run `claude --permission-mode auto` through the gateway. Read the **Auto mode server** row in `/status` before the first prompt. Then ask Claude to run a shell command, and read the row again after the reply. The two values tell you what to check next:
+
+- **`Enabled` both times, and the command ran**: your gateway is returning [`safeguard_results`](#beta-header-and-body-field-pairs). To check tool-use IDs too, [compare a logged request](#compare-a-logged-auto-mode-request).
+- **`Enabled` both times, but the session shows `auto mode's check had no usable answer` or [`gave no verdict`](../02-Claude-Code-CLI/errors.md#the-server-returned-no-safety-verdict)**: check for timeouts or buffering that cut responses short. Then check anything that rewrites the response body. For causes outside the gateway, such as a hook, see the linked entry.
+- **`not offered here` in the value**: the checks aren’t available to this session, so contact support.
+- **`Disabled` as soon as the session starts**: Claude Code sends requests without the checks. For the session you’re testing, remove [`CLAUDE_CODE_AUTO_MODE_SERVER=0`](../02-Claude-Code-CLI/env-vars.md) from settings files and the shell. If your gateway accepts beta features, remove [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](#disable-pre-release-capabilities) too. If your `ANTHROPIC_BASE_URL` gateway needs `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`, keep it and set `CLAUDE_CODE_AUTO_MODE_SERVER=1` in the shell or user settings. If managed settings set `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`, set `CLAUDE_CODE_AUTO_MODE_SERVER=1` there too.
+- **A change to `Disabled` or `Not reaching this session` after Claude replies**: [compare a logged request](#compare-a-logged-auto-mode-request).
+
+After each change, restart Claude Code and check again.
+
+### [](#compare-a-logged-auto-mode-request)Compare a logged auto mode request
+
+To find which header value or field your gateway removes or changes, use its logs from the [session you tested](#debug-auto-mode-checks). Find the first request that reached the gateway with a `safeguards` field, because a session can stop sending that field after a failure. Compare that request and its response on both sides of the gateway, and [pass through](#beta-header-and-body-field-pairs) any of these that are missing or have a different value:
+
+- The `safeguards` field and the `dangerous-tool-use-2026-09-03` beta value in the request
+- `safeguard_results` in the response’s final `message_delta` event
+- The `tool_use` IDs in the response. Check these first if developers see `Auto mode couldn't check this action`.
+
+If the upstream’s response has no `safeguard_results` field, check that the route ends at a Claude model in a [format the upstream accepts](#format-mismatch-with-the-upstream). The checks also might not [have reached that platform yet](../17-Billing-Plans/auto-mode-classifier-billing.md#why-the-notice-appears). If developers see `Request too large` or another size error, check your request size limits, because requests with `safeguards` can be up to about 1 MB larger.
+
 ## [](#model-discovery)Model discovery
 
 When `ANTHROPIC_BASE_URL` points at a gateway that exposes the Anthropic Messages format, Claude Code can query the gateway’s `/v1/models` endpoint at startup and add the returned models to the `/model` picker. If you or your administrator set `replaceBuiltInOptions` in a [`modelPicker`](../02-Claude-Code-CLI/settings-reference.md#modelpicker) lineup, Claude Code hides the discovered models from the picker. Developers enable it by setting [`CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY=1`](../02-Claude-Code-CLI/env-vars.md), in their own environment or through managed settings. Discovery is off by default so that gateways backed by a shared API key don’t surface every model the key can access to every user.
@@ -357,10 +381,10 @@ Discovery still runs when [nonessential traffic is turned off](llm-gateway-conne
 
 The request is `GET /v1/models?limit=1000` with a timeout of 3 seconds by default, and any redirect is treated as failure so the credential can’t leak to a redirect target. A gateway that responds slower than the timeout, or one that redirects `/v1/models`, even `http` to `https`, fails discovery silently; serve the endpoint directly at the configured base URL. To give a slow gateway longer, set [`CLAUDE_CODE_GATEWAY_MODEL_DISCOVERY_TIMEOUT_MS`](../02-Claude-Code-CLI/env-vars.md#variables). The variable requires Claude Code v2.1.269 or later. Claude Code sends the discovery request with both credential headers below and omits a header whose value doesn’t resolve. Sending both headers requires Claude Code v2.1.248 or later. Earlier versions send only `Authorization` when `ANTHROPIC_AUTH_TOKEN` is set and only `x-api-key` otherwise.
 
-- `Authorization`: `ANTHROPIC_AUTH_TOKEN` as a bearer token, otherwise the [`apiKeyHelper`](llm-gateway-connect.md#rotate-credentials-with-apikeyhelper) value as a bearer token.
-- `x-api-key`: the API key Claude Code resolved, such as `ANTHROPIC_API_KEY`. When a helper value is the only credential, this header carries it too, so the value arrives in both headers.
+- `Authorization`: `ANTHROPIC_AUTH_TOKEN` as a bearer token, otherwise the [`apiKeyHelper`](llm-gateway-connect.md#rotate-credentials-with-apikeyhelper) value as a bearer token. With [company sign-in](llm-gateway-rollout.md#set-up-sign-in-with-company-accounts), the sign-in’s token instead.
+- `x-api-key`: the API key Claude Code resolved, such as `ANTHROPIC_API_KEY`. When a helper value is the only credential, this header carries it too, so the value arrives in both headers. With company sign-in, Claude Code omits this header.
 
-Claude Code also sends any headers from `ANTHROPIC_CUSTOM_HEADERS`. When a custom header has a non-empty value, Claude Code sends it in place of a built-in header of the same name, matching names case-insensitively. When neither credential header’s value resolves, Claude Code skips discovery and writes a `[gatewayDiscovery] skipped` line to the debug log of a `claude --debug` session. If you supply a credential only through `ANTHROPIC_CUSTOM_HEADERS`, Claude Code still skips discovery. Claude Code reads `id`, the optional `display_name`, and the optional `description` from each entry in the response’s `data` array:
+Claude Code also sends any headers from `ANTHROPIC_CUSTOM_HEADERS`. When a custom header has a non-empty value, Claude Code sends it in place of a built-in header of the same name, matching names case-insensitively. With company sign-in, it drops a custom `Authorization` or `x-api-key` header. When neither credential header’s value resolves, Claude Code skips discovery and writes a `[gatewayDiscovery] skipped` line to the debug log of a `claude --debug` session. If you supply a credential only through `ANTHROPIC_CUSTOM_HEADERS`, Claude Code still skips discovery. Claude Code reads `id`, the optional `display_name`, and the optional `description` from each entry in the response’s `data` array:
 
 ```python
 {

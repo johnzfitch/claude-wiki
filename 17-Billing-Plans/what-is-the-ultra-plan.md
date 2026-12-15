@@ -2,7 +2,7 @@
 title: "What is the Ultra plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-14T06:32:21Z"
+fetched_at: "2026-12-15T06:25:10Z"
 tags: ["billing"]
 ---
 
@@ -27,7 +27,7 @@ This article is about paid Ultra plans for individual consumers. If you're part 
 
 - **Monthly API credits:** Ultra plans include monthly credits for the Claude API. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
 
-- **Claude profile (beta):** Choose a username and add artifacts you've made to your profile. Profiles can't be public in the EU or UK. Learn more about **[creating a Claude profile and choosing a username](../15-Claude-AI-Features/create-a-claude-profile-and-choose-a-username-claude-help-center.md)**.
+- **Claude profile (beta):** Choose a username and add artifacts you've made to your profile. Profiles can't be public in the EU or UK. Learn more about **[creating a Claude profile and choosing a username](https://support.claude.com/en/articles/18519800)**.
 
 ## What changed from Max 20x?
 

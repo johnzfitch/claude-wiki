@@ -2,8 +2,8 @@
 title: "Bash sandboxing overview - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sandboxing"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:21:18Z"
-last_modified: "Sat, 12 Dec 2026 04:36:14 GMT"
+fetched_at: "2026-12-15T06:24:42Z"
+last_modified: "Tue, 15 Dec 2026 01:03:28 GMT"
 tags: ["claude-code"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["claude-code"]
 
 Back to top
 
-- [When to use Bash sandboxing](#limitations)
+- [When to use Bash sandboxing](#when-to-use-bash-sandboxing)
 - [Commands that Bash sandboxing covers](#commands-that-bash-sandboxing-covers)
   - [Tools and programs that run outside the sandbox](#tools-and-programs-that-run-outside-the-sandbox)
 - [How permissions and sandboxing work together](#how-sandboxing-relates-to-permissions-and-permission-modes)
@@ -27,19 +27,21 @@ Understand what Bash sandboxing is, which commands it limits, how it works with 
 
 Copy pageCopy page
 
-Claude runs shell commands on your computer to do things like install packages and run tests. By default, these commands can change any file you can edit and connect to any website or server you can reach. Bash sandboxing runs Claude’s shell commands in a sandbox. A sandbox is a set of limits that your operating system puts on a running program. Sandboxing is off until you [turn it on](sandbox-setup.md). With sandboxing on, Claude’s shell commands have the following access by default:
+Claude runs shell commands on your computer to do things like install packages and run tests. By default, these commands can change any file you can edit and connect to any website or server you can reach. Bash sandboxing runs Claude’s shell commands in a sandbox. A sandbox is a set of limits that your operating system puts on a running program. Sandboxing is off until you [turn it on](sandbox-setup.md).
+
+Bash sandboxing isn’t a security boundary. Anyone who can choose the commands Claude runs, for example through a malicious repository, can get around it. One way is to have Claude rerun a command outside the sandbox. To limit what Claude Code itself can reach, run it in a [container or virtual machine](sandbox-environments.md).
+
+With sandboxing on, Claude’s shell commands have the following access by default:
 
 - **Writing files**: commands can write to the folder you started Claude Code in and to a temporary folder that Claude Code creates. Writes anywhere else, such as directly in your home folder, can fail.
 - **Connecting to the network**: Claude Code can ask you before a command connects to a website or server you haven’t allowed, such as a package registry.
 - **Reading files**: commands can read most of your files, including many credentials. You can [deny access](sandbox-setup.md#protect-credentials) to specific files.
 
-## [](#limitations)When to use Bash sandboxing
+Bash sandboxing runs on macOS, Linux, and WSL2. On Windows, run Claude Code in [WSL2](../01-Getting-Started/setup.md#install-in-wsl) to use it. To require sandboxing for a team, see [Require Bash sandboxing for your organization](sandbox-admin-config.md).
+
+## [](#when-to-use-bash-sandboxing)When to use Bash sandboxing
 
 A command that Claude runs can inadvertently do something you didn’t intend, such as deleting files in the wrong folder or downloading a script from an unfamiliar website. Bash sandboxing can catch these mistakes. With sandboxing on, such a command can fail instead of changing files outside the folder you started Claude Code in or connecting to a website you haven’t allowed. The limits apply to sandboxed commands whether you approve them yourself or use [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode).
-
-Bash sandboxing isn’t a security boundary. Anyone who can choose the commands Claude runs, for example through a malicious repository, can get around it. One way is to have Claude rerun a command outside the sandbox. To limit what Claude Code itself can reach, run it in a [container or virtual machine](sandbox-environments.md).
-
-Bash sandboxing runs on macOS, Linux, and WSL2. On Windows, run Claude Code in [WSL2](../01-Getting-Started/setup.md#install-in-wsl) to use it. To require sandboxing for a team, see [Require Bash sandboxing for your organization](sandbox-admin-config.md).
 
 ## [](#commands-that-bash-sandboxing-covers)Commands that Bash sandboxing covers
 

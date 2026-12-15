@@ -2,11 +2,13 @@
 title: "Get started with Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13345190"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:32:08Z"
+fetched_at: "2026-12-15T06:24:55Z"
 tags: ["claude-ai", "plugins", "security"]
 ---
 
 # Get started with Claude Cowork
+
+Updated today
 
 
 This article explains how to use **[Claude Cowork](product-cowork.md)**, which brings Claude Code's agentic capabilities to knowledge work beyond coding.
@@ -151,7 +153,7 @@ Cowork has three modes that control when Claude asks your permission before taki
 
 [TABLE]
 
-In Auto mode, an automated check reviews actions before they run, except as noted in the table. It can miss risky actions. To approve every "Needs approval" action yourself, use Manual. As a reminder, you control which connectors Claude can use via the "+" menu in the chat box or the **[Customize \> Connectors](https://claude.ai/customize/connectors)** page.
+In Auto mode, an automated check reviews actions before they run, except as noted in the table. It can miss risky actions. To approve every "Needs approval" action yourself, use Manual. As a reminder, you control which connectors Claude can use via the "+" menu in the chat box or from **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 **Note:** On Team and Enterprise plans, your admin controls whether "Automatically approve" is available to your organization and whether new tasks start in it. If your admin turns it off, the mode doesn't appear in your mode selector. Your organization may also require per-task approval for write-capable connector tools, so "Always allow" preferences may not apply. See **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans#h_1bd1fa754d)**.
 
@@ -171,7 +173,7 @@ Auto mode applies to all of your existing connectors, plugins, the built-in brow
 
 To approve a specific connector tool yourself, such as one that sends email, set it to "Always ask." Claude is built to ask before each use of that tool, in chat and Cowork, in every mode. It isn't fully supported in research yet.
 
-1.  On the web or in Claude Desktop, navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  On the web or in Claude Desktop, go to **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 2.  Select the connector.
 

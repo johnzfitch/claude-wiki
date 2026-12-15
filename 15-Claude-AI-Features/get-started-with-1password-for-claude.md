@@ -2,11 +2,13 @@
 title: "Get started with 1Password for Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15936181-get-started-with-1password-for-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:31:42Z"
+fetched_at: "2026-12-15T06:25:17Z"
 tags: ["agents", "claude-ai"]
 ---
 
 # Get started with 1Password for Claude
+
+Updated today
 
 
 1Password for Claude lets Claude complete browser tasks that require signing in, using logins you've stored in 1Password. 1Password fills the credential directly on the page, so Claude never sees your password or one-time code.
@@ -47,7 +49,7 @@ Once the requirements are in place, you can set up 1Password from a few places i
 
 - An in-chat prompt that appears when a task needs a login
 
-- By navigating to **Settings \> Connectors** (under **Customize**) in Claude Desktop and clicking “Connect” next to 1Password.
+- By going to the connectors page in Claude Desktop and clicking “Connect” next to 1Password.
 
 ## Enable 1Password for Claude for your organization
 

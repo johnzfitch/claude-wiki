@@ -161,7 +161,7 @@ Client and server capabilities establish which optional protocol features will b
 |----|----|----|
 | Client | `roots` | Ability to provide filesystem [roots](specification-draft-client-roots.md) |
 | Client | `sampling` | Support for LLM [sampling](draft-client-sampling.md) requests |
-| Client | `elicitation` | Support for server [elicitation](2026-07-28-client-elicitation.md) requests |
+| Client | `elicitation` | Support for server [elicitation](draft-client-elicitation.md) requests |
 | Client | `tasks` | Support for [task-augmented](draft-basic-utilities-tasks.md) client requests |
 | Client | `extensions` | Support for optional [extensions](https://modelcontextprotocol.io/docs/extensions/overview) beyond the core protocol |
 | Client | `experimental` | Describes support for non-standard experimental features |

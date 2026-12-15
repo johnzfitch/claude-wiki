@@ -2,8 +2,8 @@
 title: "Tools reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/tools-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:21:11Z"
-last_modified: "Sat, 12 Dec 2026 04:36:22 GMT"
+fetched_at: "2026-12-15T06:24:46Z"
+last_modified: "Tue, 15 Dec 2026 00:59:54 GMT"
 tags: ["agents", "claude-code", "git", "hooks", "search"]
 ---
 
@@ -123,7 +123,7 @@ In [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode), a classifi
 | `ReadMcpResourceTool` | Reads a specific MCP resource by URI | No |
 | `RemoteTrigger` | Creates, updates, runs, and lists [cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md), formerly routines, on claude.ai. Backs the `/schedule` command. Creating, changing, or running a task needs permission on Claude Code v2.1.317 or later. The [`RemoteTrigger` input reference](../05-Agent-SDK/agent-sdk-typescript.md#remotetrigger) documents its actions and the organization policies that remove the tool. Requires a Pro, Max, Ultra, Team, or Enterprise plan. Not available on Amazon Bedrock, Claude Platform on AWS, Google Cloud’s Agent Platform, or Microsoft Foundry | Some actions |
 | `REPL` | Runs the JavaScript that Claude writes in [Code Mode](code-mode.md). Available only when Code Mode is on. For how Claude Code checks the tool calls in that code, see [Permission checks](code-mode.md#permission-checks) | No |
-| `ReportFindings` | Reports code-review findings as a structured list, with a file, summary, and failure scenario per finding, so Claude Code can render them instead of printing them as text. Claude calls it when active code-review instructions tell it to. A finding can also carry an optional `category` slug, such as `correctness` or `test-coverage`, shown next to the file location in the rendered list | No |
+| `ReportFindings` | Reports code-review findings as a structured list, with a file, summary, and failure scenario per finding, so Claude Code can render them. Claude calls it when active code-review instructions tell it to. Claude can also give a finding an optional `category` slug, such as `correctness` or `test-coverage` | No |
 | `ScheduleWakeup` | Reschedules the next iteration of a [self-paced `/loop`](scheduled-tasks.md#let-claude-choose-the-interval). Claude calls this at the end of each iteration to pick when the next one runs, between one minute and one hour out; you don’t call it directly. To end the loop instead, Claude calls it with `stop: true`, which cancels the pending wakeup. The pending wakeup appears in `session_crons` in [Stop hook input](../07-Hooks/hooks.md#stop-input) | No |
 | `SearchPlugins` | Searches your claude.ai plugin catalog. Available in the same sessions as `ListPlugins` | No |
 | `SearchSkills` | Searches claude.ai skills. Available in the same sessions as `ListPlugins` | No |

@@ -2,7 +2,7 @@
 title: "Claude Docs keyboard shortcuts | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17458093-claude-docs-keyboard-shortcuts"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:32:20Z"
+fetched_at: "2026-12-15T06:25:09Z"
 tags: ["claude-ai"]
 ---
 

@@ -2,11 +2,13 @@
 title: "Microsoft 365 connector security guide | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide"
 category: "14-Connectors"
-fetched_at: "2026-12-14T06:32:05Z"
+fetched_at: "2026-12-15T06:25:08Z"
 tags: ["connectors", "security"]
 ---
 
 # Microsoft 365 connector security guide
+
+Updated today
 
 
 The Microsoft 365 connector is an **Anthropic-hosted integration** that enables Claude to securely access Microsoft 365 services (Outlook, SharePoint, OneDrive, Teams) through user-delegated permissions. Anthropic has completed Microsoft's publisher verification process, associating our verified Microsoft Partner Network account with these applications to confirm our organizational identity.
@@ -369,7 +371,7 @@ Yes. All Graph API calls made by the connector are logged in your organization's
 
 There are multiple revocation methods:
 
-- **Individual:** Users disconnect via **Customize \> Connectors**
+- **Individual:** Users disconnect from their connectors
 
 - **Admin-level**: On Team and Enterprise plans, Owners disable the connector in Claude organization settings (all team members affected).
 
@@ -395,7 +397,7 @@ On Free, Pro, Max, and Ultra plans, people can connect a personal Microsoft acco
 
 - **Terms:** On Free, Pro, Max, and Ultra plans, this connection falls under Anthropic's **[Consumer Terms of Service](https://www.anthropic.com/legal/consumer-terms)** and **[Privacy Policy](https://www.anthropic.com/legal/privacy)**.
 
-- **Access removal:** People disconnect in Customize \> Connectors and can remove the permission in their Microsoft account.
+- **Access removal:** People disconnect from their connectors and can remove the permission in their Microsoft account.
 
 - **Data handling:** The connector retrieves data on demand and doesn't cache file content. For some files and email attachments, Claude can request the original through the connector and save a copy outside Microsoft 365, in the cloud environment or on the computer where Claude is running. This is rolling out gradually and isn't available to everyone. Your original email and files stay in your Microsoft account, but content Claude retrieves becomes part of your chat. Credentials are encrypted and managed by Anthropic's backend infrastructure, and the connector doesn’t see or store passwords. Tool call results in stored chats are retained.
 

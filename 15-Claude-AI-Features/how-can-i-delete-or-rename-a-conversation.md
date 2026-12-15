@@ -2,11 +2,13 @@
 title: "Delete or rename a conversation | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8230524-how-can-i-delete-or-rename-a-conversation"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:32:25Z"
+fetched_at: "2026-12-15T06:25:28Z"
 tags: ["claude-ai"]
 ---
 
 # Delete or rename a conversation
+
+Updated today
 
 
 *This article is about our consumer products (e.g. Claude Free, Claude Pro). For our commercial products (e.g. Claude for Work, Claude API), see **[here](https://privacy.claude.com/en/articles/11117329-how-can-i-delete-or-rename-a-conversation)**.*
@@ -29,11 +31,11 @@ You can delete or rename your conversations with Claude at any time. This articl
 
 **To delete multiple conversations at once:**
 
-1.  Go to your recent chats (**[claude.ai/recents](https://claude.ai/recents)**).
+1.  Go to **[your recent chats](https://claude.ai/recents)**. In your library, select the "Chats" tab, or set **Type** to "Chats" (on **Recents** if you see tabs), so that "Select all" doesn't pick artifacts too.
 
 2.  Hover over the conversation you want to delete and click the "⋮" button on the right side.
 
-3.  Click "Select." If you don't see it, click the filter icon first.
+3.  Click "Select." If you don't see it, click the filter icon first. If your library has a **Chats** tab, hover over a chat, click "···," then "Select." If your library has tabs but no **Chats** tab, hover over a chat in **Recents** and select its checkbox.
 
 4.  Click the checkbox on the left side of additional conversations you want to delete, or click "Select all" at the top.
 
@@ -88,4 +90,4 @@ Learn more about **[how Anthropic deletes your data](https://privacy.claude.com/
 
 To delete all data associated with your Claude account, delete your account. Account deletion is permanent, and you won't be able to recover your account or conversation data.
 
-Learn more about **[deleting your Claude account](https://support.claude.com/en/articles/9028421-how-can-i-delete-my-claude-account)**.
+Learn more about **[deleting your Claude account](../21-Account-Support/how-can-i-delete-my-claude-account.md)**.

@@ -2,8 +2,8 @@
 title: "Plugin security and trust - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/security"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-12T06:21:01Z"
-last_modified: "Sat, 12 Dec 2026 04:36:15 GMT"
+fetched_at: "2026-12-15T06:24:30Z"
+last_modified: "Tue, 15 Dec 2026 00:59:50 GMT"
 tags: ["claude-code", "plugins", "security"]
 ---
 
@@ -93,7 +93,7 @@ These marketplace names make up the official tier:
 - `first-party-plugins`
 - `claude-tag-plugins`
 
-For how the official and community marketplaces differ and where to browse what each one lists, see [Anthropic’s marketplaces](plugins-anthropic-marketplaces.md).
+To browse the official marketplace or move off a deprecated one, see [Anthropic’s marketplaces](plugins-anthropic-marketplaces.md).
 
 ## [](#review-a-plugin-before-you-install)Review a plugin before you install
 

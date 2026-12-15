@@ -2,8 +2,7 @@
 title: "Improving frontend design through Skills | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/improving-frontend-design-through-skills"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-14T06:30:15Z"
-last_modified: "Mon, 14 Dec 2026 06:16:27 GMT"
+fetched_at: "2026-12-15T06:24:06Z"
 tags: ["plugins", "prompting", "skills"]
 ---
 
@@ -216,6 +215,15 @@ Start using Skills with Claude to build more powerful applications today.
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 14, 2026
+
+### Don't let infrastructure slow down your agent build
+
+Enterprise agent projects are rarely delayed because the agent is too hard to build. More often, they are blocked on data, access, and infrastructure.
+
+Claude Platform
+
+
 Article Dec 11, 2026
 
 ### Giving defenders the advantage in the AI transition
@@ -243,12 +251,4 @@ Common harness anti-patterns that hobble frontier models, and two commands in th
 
 Claude Platform Claude Code
 
-(opens in new tab)[](https://www.claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents)
-
-Article Dec 7, 2026
-
-### How Anthropic's engineers turn ideas into AI agents
-
-The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.
-
-Claude Platform
+(opens in new tab)

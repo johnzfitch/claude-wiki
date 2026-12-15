@@ -2,7 +2,7 @@
 title: "Manage your active sessions | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13124001-managing-your-active-sessions"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:31:32Z"
+fetched_at: "2026-12-15T06:25:06Z"
 tags: ["claude-ai"]
 ---
 
@@ -43,7 +43,7 @@ If you see a session you don't recognize or no longer need, you can terminate it
 
 4.  Confirm your choice in the modal that appears.
 
-**Note:** Once a session is terminated, that device will need to log in again to access your account, except in Claude Code. An Apple Watch signs in again by itself when it's near your iPhone. Learn more about **[signing out of Claude for Apple Watch](use-claude-for-apple-watch-claude-help-center.md)**.
+**Note:** Once a session is terminated, that device will need to log in again to access your account, except in Claude Code. An Apple Watch signs in again by itself when it's near your iPhone. Learn more about **[signing out of Claude for Apple Watch](https://support.claude.com/en/articles/18637277)**.
 
 ## Log out of your current session
 

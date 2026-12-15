@@ -242,7 +242,7 @@ To resolve it:
 
 2.  Run the current installer elevated.
 
-3.  If the install fails again with the same error, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)** and include the `ClaudeSetup.log` file from the user’s Temp folder. IT needs to recover the device in system context, and Support will provide the steps.
+3.  If the install fails again with the same error, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md)** and include the `ClaudeSetup.log` file from the user’s Temp folder. IT needs to recover the device in system context, and Support will provide the steps.
 
 ### Cowork reports missing HCS services or virtualization errors
 
@@ -3409,7 +3409,7 @@ These settings are configured through the [admin settings console](https://claud
 - **Cloud sessions**: enable or disable [cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md) for your organization
 - **Remote Control**: enable or disable [Remote Control](../02-Claude-Code-CLI/remote-control.md) for your organization
 
-In Enterprise organizations that have HIPAA enabled, the **Desktop** toggle is off by default and an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) can turn it on. Applying the [HIPAA configuration](../02-Claude-Code-CLI/hipaa-setup.md) turns it off, even if it was on, so an Owner has to turn it on afterward. **Cloud sessions** and **Remote Control** are also off by default, and an Owner can’t turn them on once the organization has the HIPAA configuration applied.
+In Enterprise organizations that have HIPAA enabled, the **Desktop** toggle is off by default and an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) can turn it on. Applying the [HIPAA configuration](../02-Claude-Code-CLI/hipaa-setup.md) can turn the **Desktop** toggle off. If it’s off, ask an Owner to turn it on. **Cloud sessions** and **Remote Control** are also off by default in Enterprise organizations that have HIPAA enabled. With the HIPAA configuration applied, an Owner can turn them on once the organization has the [unified HIPAA configuration](../02-Claude-Code-CLI/hipaa-setup.md#cloud-sessions-and-remote-control-under-the-hipaa-configuration).
 
 The OpenTelemetry form for Cowork under **Monitoring** in the admin console’s [Data and privacy settings](https://claude.ai/admin-settings/data-privacy-controls) applies to Cowork sessions only. In a Cowork session on this machine, the desktop app passes that collector to Claude Code as `OTEL_*` environment variables, so the form takes effect even though Claude Code in that session [never fetches admin-console settings](#managed-settings).To export telemetry from Code tab sessions, set `CLAUDE_CODE_ENABLE_TELEMETRY` and the `OTEL_*` variables in the `env` block of your Claude Code managed settings, as shown in [administrator configuration for monitoring](../13-Enterprise-Admin/monitoring-usage.md#administrator-configuration). Local, cloud, and SSH sessions each read [managed settings from different sources](#managed-settings). For the hosts a cloud session can reach, see [network access](../02-Claude-Code-CLI/cloud-environments.md#network-access). For the `service.name` that Code tab sessions report, see [service information](../13-Enterprise-Admin/monitoring-usage.md#service-information).To find out which remote machine an SSH session ran on, see [Attribute telemetry to Desktop SSH sessions](../13-Enterprise-Admin/monitoring-usage.md#attribute-telemetry-to-desktop-ssh-sessions).
 
@@ -4201,7 +4201,7 @@ For more in-depth information on building your own MCP clients and servers, we r
 
 - [Guide to debugging MCP integrations](https://modelcontextprotocol.io/docs/tools/debugging) - Troubleshooting tips and solutions for common implementation challenges.
 
-If you need further guidance, visit our guide on [How to Get Support](https://support.claude.com/en/articles/9015913-how-to-get-support) for additional support options.
+If you need further guidance, visit our guide on [How to Get Support](../15-Claude-AI-Features/how-to-get-support.md) for additional support options.
 
 ---
 
@@ -4295,7 +4295,7 @@ We currently support Android 8.0 Oreo and above.
 
 To uninstall the Claude app from your Android device, hold down on the app from your screen until you see the menu options. Click on "App Info." From the next series of options, select "Uninstall."
 
-Note that if you have an active paid subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription, follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription on Claude for Android](https://support.claude.com/en/articles/8325617-cancel-your-pro-or-max-subscription#h_916bc20742)**.
+Note that if you have an active paid subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription, follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription on Claude for Android](../17-Billing-Plans/cancel-your-pro-or-max-subscription.md#h_916bc20742)**.
 
 ---
 
@@ -4535,7 +4535,413 @@ We currently support iOS version 18.0 and above, and iPadOS 18.0 and above. This
 
 To uninstall the Claude for iOS from your device, hold down on the app from your home screen until you see the menu options. Click on “Remove App.” From the next series of options, select “Delete App.”
 
-Note that if you have an active paid Claude subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription](../17-Billing-Plans/cancel-your-pro-max-or-ultra-subscription-claude-help-center.md)**.
+Note that if you have an active paid Claude subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription](https://support.claude.com/en/articles/8325617)**.
+
+---
+
+## Make your own home screen widgets with Claude for Android | Claude Help Center
+
+Source: https://support.claude.com/en/articles/18999073-make-your-own-home-screen-widgets-with-claude-for-android
+Path: 16-Mobile-Desktop/make-your-own-home-screen-widgets-with-claude-for-android.md
+
+# Make your own home screen widgets with Claude for Android
+
+Updated today
+
+
+You can ask Claude to make a widget in a chat, then add it to the home screen of your Android phone or tablet. This article explains how to make, change, and delete a widget, what it can access, and where its data is saved.
+
+Widgets are in beta on the Pro, Max, and Ultra plans.
+
+These widgets are separate from the Claude widget that starts a new chat. Learn more about **[using the Claude widget on Android](https://support.claude.com/en/articles/10534883-use-the-claude-widget-on-android)**.
+
+## Before you begin
+
+- You need the latest version of the Claude app on Android 12 or later, and Android System WebView 140 or later.
+
+- Claude makes the best widgets with the newest Opus or Sonnet model.
+
+## Make a widget
+
+Ask Claude for a widget in a chat. For example, "Make me a home screen widget that tracks my water." You can also start from a template in **Settings \> Widgets** in the Claude app.
+
+You can't make a widget in an incognito chat.
+
+## Add a widget to your home screen
+
+### Add it from the chat
+
+1.  On the widget's card in the chat, tap "Allow" if it asks.
+
+2.  Pick a size.
+
+3.  Tap "Add to home screen."
+
+4.  Confirm when your home screen asks.
+
+### Add it from your home screen
+
+1.  Touch and hold your home screen, then tap "Widgets."
+
+2.  Find **Claude**, then add **Widget** in the size you want.
+
+3.  Choose your widget from the list.
+
+Widgets work in your default home app, and aren't made for the lock screen.
+
+### Change the size
+
+Touch and hold the widget, then drag its edges. Widget text grows with your font size where it has room. If the text is too small, ask Claude for larger text, or use a larger size.
+
+### Open the widget's page
+
+To open the widget's page, tap the widget outside its buttons, or tap it in Artifacts.
+
+## Change or fix a widget
+
+To change or fix a widget, ask Claude in the chat where you made it, or use the **Tell Claude what to change** box on the widget's page. If a widget can't load or a new version can't be installed, you may see "Fix with Claude."
+
+Changes to widgets usually install by themselves. If the widget shows "Update," the old version runs until you update it. You'll see the option to update your widget when:
+
+- It has a scheduled task
+
+- You asked for the change on another device, and the widget uses a connected app or Claude, or sends your text to a website
+
+If a new version needs more access, it asks before updating.
+
+## Sharing
+
+You can't share a widget. Another person can ask Claude for their own.
+
+## What a widget can access
+
+### Allow access
+
+A widget that uses a connected app (a connector), Claude, or an outside website waits until you tap "Allow" in the Claude app. After that, it can use them even while the app is closed. Each widget can use one connected app, and a scheduled task can combine content from more.
+
+A widget that gets an app's content from a scheduled task doesn't ask. A scheduled task can use most apps you've connected to Claude, including ones you connect later.
+
+To stop new content, delete the task. Deleting a widget removes its content from the widget, but copies may still be in other places, for example, the chat where you made the widget.
+
+For some sites that ask for a credit, the widget's page names the source of the data. You're responsible for following the terms of the services your widget uses, including any limits on automated access.
+
+- **Changes:** A widget normally changes things in a connected app only after you tap it. To delete or take a similar action, it usually shows "Tap again," and a second tap runs it. In some cases, the app shows the details and asks first, for example before it sends an email or a message, or when the widget also uses Claude.
+
+- **Safety checks:** Claude can check what a widget sends out, including between your taps. These checks count toward your usage limits.
+
+- **Links:** The app usually shows the address and asks before it opens a link. A link to a site you allowed can open right away.
+
+- **Your home screen app:** This app shows the widget, so it can read what the widget shows and press its buttons.
+
+## Take back access
+
+To take back access to Claude or a connected app:
+
+1.  Open the widget's page.
+
+2.  Tap the menu at the top, then tap "Permissions."
+
+3.  Turn off the switch.
+
+The widget pauses until you tap "Allow" again. If it uses a connected app or a scheduled task's data, the Claude app asks first, because the widget's saved data is deleted.
+
+You can also delete the widget, or disconnect its app in **Settings**. A widget that uses the app then loses its saved data. So does a widget whose scheduled task was set up to read that app, but the task keeps running. Data that a task took from your other connected apps can stay until you delete the widget. To take back a website's access, delete the widget.
+
+## Type or share text
+
+Some widgets take text, up to 500 characters at a time. You can type it in a sheet that the Claude app shows, or choose "Send to widget" in another app's share or text menu. What you type or share can go to Claude, a connected app, or a site you allowed, and the sheet says where. Be mindful of the content you enter, and avoid sharing sensitive information like passwords or verification codes.
+
+## Apps and sites a widget can't use
+
+A widget can't use:
+
+- Most apps for finance, health, or fitness. This kind of information can still reach a widget through a connector you add yourself, a website, an email, or text that you type or share
+
+- Some other connectors that the directory lists under finance or health
+
+- Claude Docs (Google Sheets works), Claude Data, and the connector that starts Claude Code sessions
+
+- Sites that need a key
+
+- Your location. Tell Claude the city instead
+
+A timer or reminder on a widget doesn't ring or send a notification.
+
+## How often a widget updates
+
+A widget usually loads new data every 15 to 60 minutes, even while the screen is off. It loads less often when the phone isn't being used. With Battery Saver on, it updates only when you tap a button on it or open Claude.
+
+Open the Claude app while you're online at least once a week. Otherwise, the widget can stop getting new content from connected apps, Claude, or a scheduled task, and say "Update in Claude." A scheduled task keeps running until you delete it.
+
+## Usage and limits
+
+Making or changing a widget counts toward your plan's usage limits. So does each answer a widget gets from Claude. Each widget can ask Claude 30 times a day on each device. After that, it says "Daily limit reached."
+
+Past your plan's limit, new widgets, changes, answers, task runs, and safety checks use your usage credits if they're on, even while the app is closed. If you turned on auto-reload, it can buy more credits. To stop this, open the widget's page in the Claude app and delete the widget, or turn off usage credits. Deleting the widget usually stops its scheduled task too. If it doesn't, delete the task under **Scheduled**. Learn more about **[managing usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)**.
+
+Without credits, a widget that asks Claude says "Usage limit reached," and that can stay for 30 minutes or more after you add credits.
+
+## Widgets with a scheduled task
+
+For content such as a morning digest, Claude sets up a scheduled task in the chat, and each run counts toward your usage limits. Claude is told not to send email or messages from a widget's task. It can save a Gmail draft, or show the text on the widget.
+
+The task keeps running if you remove the widget from the home screen, sign out, or uninstall the app. To stop it, delete the task under **Scheduled**. Deleting the widget in the app usually does that too. Learn more about **[scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)**.
+
+## Your widget's data
+
+Counts, lists, and other things you enter are saved on the device where you entered them. They don't sync to another device, and they aren't in your backups. A widget can send them to a site you allowed, a connected app, or Claude.
+
+You lose them when you:
+
+- Sign out of Claude, or your session ends (for example, it expires or you use **Log out of all devices**)
+
+- Uninstall Claude, or clear its storage
+
+- Move to a new phone
+
+- Switch to another account or organization, if the widget uses a connected app or a scheduled task
+
+- Delete the widget or its artifact
+
+- Disconnect or turn off an app the widget uses
+
+- Take back the widget's access under **Permissions**, if it uses a connected app or a scheduled task's data
+
+- Ask Claude to change which services or actions the widget uses
+
+If you get signed out and sign back in to the same account within 30 days, your widgets usually come back by themselves, without what you entered. Otherwise, open each widget in Artifacts, tap "Allow" if it asks, and choose it again on your home screen.
+
+### Sensitive information
+
+Claude is told not to show passwords or bank, card, or government ID numbers in a widget. Text from a connected app can still show one.
+
+## If a widget shows a notice
+
+- **"Couldn't update":** Tap it. If it stays, open the widget's page and tap "Fix with Claude" or "Ask Claude" if one shows.
+
+- **"Couldn't load widget":** Tap it, or ask Claude to fix it.
+
+- **"Update the Claude app" or "Update Android System WebView":** Update it in Google Play.
+
+- **"This widget isn't available for this account":** Your plan doesn't include widgets. If the widget has a scheduled task, delete the task under **Scheduled**.
+
+## Report a widget
+
+Open the widget's page, tap the menu at the top, then tap "Report content."
+
+## Remove or delete a widget
+
+To remove a widget, drag it to **Remove** on your home screen. This doesn't delete the widget or stop its scheduled task.
+
+To delete a widget, open its page, tap the menu at the top, then tap "Delete widget." This also deletes its artifact, its copies on your other devices, and usually its scheduled task with the past runs and their chats. It can't be undone. If you delete the artifact somewhere else, delete its task under **Scheduled** too.
+
+Requests the widget already sent to Claude, including safety checks, are kept according to our data retention practices, even after you delete it. Learn more in **[How long do you store my data?](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**
+
+---
+
+## Make your own Home Screen widgets with Claude for iOS | Claude Help Center
+
+Source: https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios
+Path: 16-Mobile-Desktop/make-your-own-home-screen-widgets-with-claude-for-ios.md
+
+# Make your own Home Screen widgets with Claude for iOS
+
+Updated today
+
+
+You can ask Claude to make a widget in a chat, then add it to the Home Screen on your iPhone or iPad. This article explains how to make, change, and delete a widget, what it can access, and where its data is saved.
+
+Widgets are in beta on the Pro, Max, and Ultra plans.
+
+These widgets are separate from the Claude widget that starts a new chat, dictation, or a photo. Learn more about **[using the Claude widget on iOS](https://support.claude.com/en/articles/10263469-use-claude-app-intents-shortcuts-and-widgets-on-ios)**.
+
+## Before you begin
+
+- You need the latest version of the Claude app on an iPhone or iPad with iOS 26.4 or iPadOS 26.4 or later. On older versions, Widgets isn't in the Add Widget list.
+
+- The extra large size needs an iPhone with iOS 27.
+
+- Claude makes the best widgets with the newest Opus or Sonnet model.
+
+## Make a widget
+
+Ask Claude for a widget in a chat. For example, "Make me a water tracker widget." You can also start from a template in **Settings \> Widgets** in the Claude app.
+
+You can't make a widget in an incognito chat.
+
+## Add a widget to your Home Screen
+
+On iPhone or iPad:
+
+1.  Open the Claude app once so your device gets the widget.
+
+2.  Touch and hold the Home Screen, then tap "Edit."
+
+3.  Tap "Add Widget."
+
+4.  Choose Claude, then swipe to **Widgets** in the size you want.
+
+5.  Tap "Add Widget." A sheet opens.
+
+6.  Tap "Choose," then tap your widget.
+
+7.  Tap outside the sheet to close it.
+
+A small widget can also show in StandBy, CarPlay, and on an iPad Lock Screen.
+
+### Show another widget
+
+Touch and hold the widget, tap "Edit Widget," and choose another.
+
+### Change the size
+
+Touch and hold the widget, then tap a size.
+
+If your device's text size is above the default, widget text gets larger where it has room. At accessibility text sizes, a large widget shows less content in larger text.
+
+### If you can't find or use Widgets
+
+- **Claude isn't in the Add Widget list:** iOS hides the widgets of apps that require Face ID or Touch ID. Touch and hold the Claude icon, then tap "Don't Require Face ID."
+
+- **Claude is in the Add Widget list, but Widgets isn't:** Update to iOS 26.4 or iPadOS 26.4 or later, and update the Claude app.
+
+- **You see "This widget isn't available for this account":** Your plan doesn't include widgets.
+
+## Change or fix a widget
+
+To change or fix a widget, ask Claude in the chat where you made the widget. For example, "Set the goal to 10." You can also open the widget in Artifacts and type the change in the box at the bottom. This starts a new chat. If the widget fails to load, you may see "Fix with Claude." If colors are hard to tell apart, ask Claude to add words or symbols.
+
+A new version usually installs by itself. If it needs more access, or changes a widget that gets its content from a scheduled task or a chat, the widget shows "Update." Tap it, then tap "Allow" or "Update" in the Claude app.
+
+## Sharing
+
+You can't share a widget, in the app or on the web. If you copy its link, the link opens only for you. Another person can ask Claude for their own widget.
+
+## What a widget can access
+
+### Allow access
+
+A widget that uses a connected app (a connector), your location, Claude, or an outside website waits until you tap "Allow" in the Claude app. After that, it can use them even while the app is closed. Each widget can use one connected app, and a scheduled task can combine content from more. You're responsible for following the terms of the services your widget uses, including any limits on automated access.
+
+A widget that gets an app's content from a scheduled task or a chat doesn't ask. A scheduled task can use most apps you've connected to Claude, including ones you connect later.
+
+To stop new content, delete the task. Deleting a widget removes its content from the widget, but copies may still be in other places, for example, the chat where you made the widget.
+
+If the sheet where you tap "Allow" says "Can read and make changes," tapping a button in the widget can change things in the connected app, such as archiving an email. For some sites that ask for a credit, the widget's page names the source of the data.
+
+Claude can check a widget's actions for safety. These checks count toward your usage limits.
+
+### Take back access
+
+- **For a connected app or Claude:** Open the widget in Artifacts, tap "···," then "Permissions," and turn off the switch. For a connected app, tap "Pause widget and delete data." On the web, open the menu on its title, then "Details," then "Permissions." The widget stops at once on the device you use, and on others the next time it tries to use the app or Claude, or when you open the Claude app. It then says "Update in Claude." If you take back access to a connected app, the widget also loses its saved data.
+
+- **For websites or your location:** Delete the widget. Turning off location for Claude in your iOS Settings stops new location readings.
+
+### If you disconnect an app
+
+If you disconnect an app or turn off its connector, a widget that uses the app or connector loses its saved data. A widget that gets the app's content from a scheduled task loses its data if Claude also listed that app in the widget. The task keeps running, and its last content comes back when you connect again and open the Claude app.
+
+### Apps and sites a widget can't use
+
+A widget can't use:
+
+- Claude Docs, including documents and sheets (Google Sheets works)
+
+- Claude Data
+
+- Most apps for finance, health, or fitness, such as QuickBooks, TurboTax, Credit Karma, Stripe, and Strava. This kind of information can still reach a widget through a connector you add yourself, a website, or an email.
+
+- Some other connectors that the directory lists under finance or health
+
+- Connectors that start Claude Code sessions
+
+A widget that needs one of these apps says so, for example, "Can't use Stripe."
+
+Some widgets can't use sites that need a key.
+
+If the card says it "Can't reach" a connector you added yourself, give it a short, plain name and try again.
+
+### Use your location
+
+Add the widget like any other, then tap "Allow." iOS asks for location access once for Claude widgets. The request may appear on a widget that doesn't use your location. If the Claude app has no location access yet, iOS asks for that too.
+
+If the widget shows "Tap to use location," "Turn on location," or "Allow location for widgets," tap it. A widget that uses your location can send it to Claude and to the sites you allowed, even while the app is closed. By default, the location is rounded to about one kilometer.
+
+To give a widget your exact location, turn on **Exact location** on its page. To update a widget as you move, turn on **Update when you move**. iOS then asks to always allow location. Turning it on applies to all your location widgets, and will allow the widget to access your location in the background. You can change this permission at any time in iOS Settings.
+
+## How often a widget updates
+
+iOS decides when a widget loads new data. For a widget you look at often, expect new data every 15 to 60 minutes. This may take longer at certain times of day, for example at night.
+
+Open the Claude app at least once a week if the widget uses a connected app, Claude, or your location, or gets its content from a scheduled task or a chat. After about seven days without the app, the widget can stop getting new content and say "Update in Claude." It stops reading your location after seven days. A scheduled task keeps running until you delete it.
+
+## Usage and limits
+
+Making or changing a widget counts toward your plan's usage limits. So does each answer a widget gets from Claude. Each widget can ask Claude 30 times a day on each device. After that, it can say "Daily limit reached."
+
+Past your plan's limit, new widgets, changes, answers, and safety checks use your usage credits if they're on, even while the app is closed. If you turned on auto-reload, it can buy more credits. To stop this, delete the widget and check **Scheduled** for its task, or turn off usage credits in **Settings \> Usage**. Without credits, a widget that asks Claude says "Usage limit reached." Learn more about **[managing usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)**.
+
+## Widgets with a scheduled task
+
+For content such as a morning digest, Claude sets up a scheduled task. Each run counts toward your usage limits, and past them it uses usage credits if you have them on.
+
+The task keeps running if you remove the widget from the Home Screen, sign out, or delete the app. To stop it, ask Claude, delete the task under **Scheduled**, or delete the widget. Deleting the widget doesn't stop a task in a project or a task you made yourself. Learn more about **[scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)**.
+
+## Report a widget
+
+Open the widget in Artifacts, or tap it on the Home Screen outside its buttons. Then tap "···" and "Report content."
+
+## If you change to a plan without widgets
+
+The next time you open the Claude app, the widget says "This widget isn't available for this account." If your new plan has no scheduled tasks, the widget's task is saved but won't run. If it has them, delete the task under **Scheduled**.
+
+## Your widget's data
+
+Counts, streaks, lists, and other things you enter are saved on the device where you entered them. They don't sync to another device, and they aren't in your device's backups. A widget can send them to a site you allowed, a connected app, or Claude.
+
+You lose them when you:
+
+- Sign out of Claude, or your session ends (for example, it expires or you use **Log out of all devices**)
+
+- Switch to another account or organization, if the widget uses a connected app or your location, or gets its content from a scheduled task or a chat (other widgets keep them until you switch back)
+
+- Delete the Claude app
+
+- Move to a new device
+
+- Delete the widget or its artifact
+
+- Disconnect or turn off an app the widget uses
+
+- Disconnect or turn off an app the widget's scheduled task uses, if Claude listed that app in the widget
+
+- Take back the widget's access to an app
+
+- Ask Claude for a change that adds a site or more access, or that removes a connected app, your location, Claude, or content from a scheduled task or a chat
+
+After you sign in again, reinstall the app, or move to a new device, your widgets come back when you open the Claude app. What you entered is gone. You may need to add the widgets to the Home Screen and tap "Allow" again.
+
+### Hide private values on a locked device
+
+Claude tries to mark values such as money, health, and messages as private, and it can miss some. iOS hides them only if you turn off **Lock Screen Widgets** in **Settings \> Face ID & Passcode**.
+
+Claude is told not to show passwords or bank, card, or government ID numbers in a widget. Text from a connected app can still show one.
+
+## Remove or delete a widget
+
+To remove a widget from your Home Screen, touch and hold it, tap "Remove Widget," then tap "Remove." This doesn't delete the widget or stop its scheduled task.
+
+To delete a widget:
+
+1.  Open the widget in Artifacts.
+
+2.  Tap the three-dot menu "···."
+
+3.  Tap "Delete."
+
+If the alert names a scheduled task, that task and its past runs are deleted too. Chats from those runs can be deleted too.
+
+Requests that the widget already sent to Claude, including safety checks, are kept according to our data retention practices, even after you delete it. Learn more in **[How long do you store my data?](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**
 
 ---
 
@@ -5143,7 +5549,7 @@ Path: 16-Mobile-Desktop/use-quick-entry-with-claude-desktop-on-mac.md
 
 # Use quick entry with Claude Desktop on Mac
 
-November 2, 2026
+Updated today
 
 
 Quick entry is a redesigned experience for Claude Desktop on Mac that lets you access Claude instantly from anywhere on your computer. With quick entry, you can start chats, capture screenshots, share application windows, and use voice dictation to interact with Claude without navigating away from your current task.
@@ -5187,7 +5593,7 @@ When you first open the updated version of Claude Desktop, you'll see a prompt t
 Once enabled, double-tapping Option will open a text box where you can type your message and start a new chat. You can also click "New chat" to see your five most recent conversations.
 
 
-### Enable the voice shortcut (optional)
+### Enable the Dictate a new chat message shortcut (optional)
 
 The voice dictation shortcut is disabled by default because it takes over your Caps Lock key.
 
@@ -5263,7 +5669,7 @@ You can customize quick entry shortcuts in your Claude Desktop settings.
 
     - Custom keyboard shortcut
 
-4.  Click the dropdown next to **Voice shortcut** to:
+4.  Click the dropdown next to **Dictate a new chat message** to:
 
     - Enable Caps Lock for voice input
 
@@ -5311,11 +5717,11 @@ Voice dictation transcribes your speech to text in real-time. The transcribed te
 
 ### Can I disable quick entry after enabling it?
 
-Yes. You can disable quick entry shortcuts at any time in **Settings \> Desktop app** (or **Settings \> System**, under **This computer**, in the older Settings layout). You can turn off the quick access shortcut, voice shortcut, or both.
+Yes. You can disable quick entry shortcuts at any time in **Settings \> Desktop app** (or **Settings \> System**, under **This computer**, in the older Settings layout). You can turn off the quick access shortcut, the **Dictate a new chat message** shortcut, or both.
 
 ### What if the shortcuts conflict with other apps?
 
-You can customize the quick access shortcut to use Option + Space or create a custom keyboard shortcut that doesn't conflict with your other applications. The voice shortcut can use Caps Lock or a custom keyboard shortcut, or be disabled.
+You can customize the quick access shortcut to use Option + Space or create a custom keyboard shortcut that doesn't conflict with your other applications. The **Dictate a new chat message** shortcut can use Caps Lock or a custom keyboard shortcut, or be disabled.
 
 ---
 
@@ -5326,7 +5732,7 @@ Path: 16-Mobile-Desktop/using-claude-app-intents-shortcuts-and-widgets-on-ios.md
 
 # Use Claude app intents, shortcuts, and widgets on iOS
 
-July 9, 2026
+Updated today
 
 
 The features described in this guide are available on iOS 18 and above.
@@ -5400,6 +5806,8 @@ The Claude widget provides quick access to chat and voice features directly from
 - Instantly opening the app in dictation mode
 
 - Taking a photo to share with Claude
+
+You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs iOS 26.4 or later. Learn more about **[making your own Home Screen widgets with Claude](https://support.claude.com/en/articles/18999074)**.
 
 ### Add the Claude widget to your Home Screen
 
@@ -5812,7 +6220,7 @@ Claude can help you:
 
 - **Read and analyze your health data** to help you understand fitness patterns, track progress toward goals, and visualize trends with native charts (Pro, Max, and Ultra plans only).
 
-**Note:** On Apple Watch, Claude can read your location, calendar, and reminders but can't create or change them. Learn more about **[Claude for Apple Watch](../15-Claude-AI-Features/use-claude-for-apple-watch-claude-help-center.md)**.
+**Note:** On Apple Watch, Claude can read your location, calendar, and reminders but can't create or change them. Learn more about **[Claude for Apple Watch](https://support.claude.com/en/articles/18637277)**.
 
 ### Limitations
 
@@ -6159,7 +6567,7 @@ Path: 16-Mobile-Desktop/using-the-claude-widget-on-android.md
 
 # Use the Claude widget on Android
 
-July 9, 2026
+Updated today
 
 
 The Claude Android widget is available on Android 8.0 Oreo and above.
@@ -6191,6 +6599,8 @@ The widget offers three quick-access buttons:
 - A camera button for capturing and sharing images with Claude
 
 - A microphone button for voice dictation
+
+You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs Android 12 or later. Learn more about **[making your own home screen widgets with Claude for Android](https://support.claude.com/en/articles/18999073)**.
 
 ## Use the widget
 
@@ -6231,7 +6641,7 @@ Path: 16-Mobile-Desktop/when-to-use-desktop-and-web-connectors.md
 
 # When to use desktop and web connectors
 
-October 23, 2026
+Updated today
 
 
 Claude can connect to your tools in two ways: through the web (remote connectors) or through the Claude Desktop app (desktop extensions). Most connectors are remote—they're the default choice and work everywhere you use Claude.
@@ -6266,7 +6676,7 @@ A plugin can bundle either remote or local MCP servers (or both). Adding a plugi
 
 ## Get started
 
-- Browse and add remote connectors: **Customize → Connectors** or the **Connectors Directory**
+- Browse and add remote connectors: Go to **[the connectors page](https://claude.ai/customize/connectors)** or the Connectors Directory
 
 - Install a desktop extension: Open Claude Desktop → Settings → Desktop app → "Manage" next to Extensions (or Settings → Extensions in the older Settings layout)
 

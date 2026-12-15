@@ -2,7 +2,7 @@
 title: "Deploy Claude Desktop for macOS | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12611117-deploy-claude-desktop-for-macos"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-14T06:32:04Z"
+fetched_at: "2026-12-15T06:25:06Z"
 tags: ["desktop"]
 ---
 

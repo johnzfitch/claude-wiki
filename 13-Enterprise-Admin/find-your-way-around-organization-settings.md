@@ -2,11 +2,13 @@
 title: "Find your way around Organization settings | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18926031-find-your-way-around-organization-settings"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-14T06:32:24Z"
+fetched_at: "2026-12-15T06:25:25Z"
 tags: ["enterprise"]
 ---
 
 # Find your way around Organization settings
+
+Updated today
 
 
 This article explains how to find your way around the new menu in Organization settings. Your settings, permissions, and saved links don't change.
@@ -27,7 +29,7 @@ The menu groups pages into sections: **Organization**, **Spend**, **People**, **
 
 - To find a setting by name, use **Search**. On most pages, Cmd+K (Ctrl+K on Windows) opens it.
 
-- To see notifications and requests, select the bell. If your organization has **Home**, they're on **Home** instead.
+- To see notifications and requests, select **Notifications** in the menu. If your organization has **Home**, they're on **Home** instead.
 
 - To invite members, select the plus button.
 

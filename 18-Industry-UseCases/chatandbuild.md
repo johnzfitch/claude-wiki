@@ -2,7 +2,7 @@
 title: "ChatAndBuild Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/chatandbuild"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:39Z"
+fetched_at: "2026-12-15T06:26:00Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -72,7 +72,25 @@ ChatAndBuild’s vision extends far beyond current achievements. The company is 
 
 “Linguistic diversity is becoming a competitive advantage, challenging English dominance in AI,” Buchanan explained. “We’re creating cognitive derivatives—financial instruments based on agent performance. Imagine AI agent futures markets, or insurance products for cognitive assets.” As ChatAndBuild scales to millions of NFAs, they’re pushing Claude’s capabilities in novel directions: persistent learning, cross-agent collaboration, and complex reasoning chains.
 
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
 ## Related stories
+
+
+### How Doppel is building phishing defenses that repair themselves with Claude
 
 
 ### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
@@ -82,6 +100,3 @@ ChatAndBuild’s vision extends far beyond current achievements. The company is 
 
 
 ### Re-engineering how a global enterprise builds itself
-
-
-### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks

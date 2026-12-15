@@ -2,7 +2,7 @@
 title: "CRED Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cred"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:11Z"
+fetched_at: "2026-12-15T06:25:55Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -89,7 +89,25 @@ CRED envisions a future where AI transforms not just individual coding tasks but
 
 Their roadmap includes implementing repository-level knowledge indexing, enabling the system to deeply understand and leverage the context of complex, multi-repository environments. The ultimate vision involves training Claude Code to make coordinated changes across multiple repositories using different programming languages, allowing developers to work end-to-end with greater efficiency and deliver larger impact across CRED’s platform. CRED’s transformative results underscore why Anthropic is growing it’s investments in India this year, enabling deeper partnerships with the country’s most innovative enterprises.
 
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
 ## Related stories
+
+
+### How Doppel is building phishing defenses that repair themselves with Claude
 
 
 ### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
@@ -99,6 +117,3 @@ Their roadmap includes implementing repository-level knowledge indexing, enablin
 
 
 ### Re-engineering how a global enterprise builds itself
-
-
-### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks

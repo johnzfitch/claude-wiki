@@ -2,7 +2,8 @@
 title: "Claude Design | More than an AI design assistant"
 source_url: "https://www.claude.com/product/design"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:33:03Z"
+fetched_at: "2026-12-15T06:26:33Z"
+last_modified: "Tue, 15 Dec 2026 06:20:24 GMT"
 tags: ["claude-ai"]
 ---
 
@@ -153,7 +154,7 @@ You can now use Claude Design in any conversation with Claude, including in Clau
 
 ### I already use Claude Design. Does anything change for me?
 
-Claude Design now works in every conversation with Claude. The standalone site at claude.ai/design stays open until December 14, 2026, so you have time to move over.
+The standalone site at [claude.ai/design](https://claude.ai/design) closed on December 14, 2026. [Learn how to move your work](https://support.claude.com/en/articles/17440474).
 
 ### What can I bring in and where can I send my work?
 

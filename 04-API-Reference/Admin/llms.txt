@@ -52588,6 +52588,138 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 ---
 
+## Delete Admin API Key - Claude API Reference
+
+Source: https://platform.claude.com/docs/en/api/beta/organization/api_keys/delete
+Path: 04-API-Reference/Admin/beta-organization-api-keys-delete.md
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+
+
+Looking for a key to call Claude? You might not need one: see [Choose your path](../Other/manage-claude-authentication.md#choose-your-path) on the Authentication page. To create a key, see [Get your Claude API key](../Other/get-api-key.md).
+
+1.  [API reference](../Endpoints/http.md)
+2.  [Beta](../Endpoints/platform-claude-com-http-beta.md)
+3.  [Organization](platform-claude-com-http-beta-organization.md)
+4.  [API Keys](https://platform.claude.com/docs/en/api/http/beta/organization/api_keys)
+
+# Delete Admin API Key
+
+Copy page
+
+
+
+API version 2026-10-21
+
+cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+
+DELETE/v1/organizations/api_keys/{api_key_id}
+
+Only an Admin API key can be deleted. Archive any other API key instead.
+
+Requires an API key that acts as a user or service account.
+
+##### Path parameters
+
+api_key_id: string
+
+
+
+ID of the API key.
+
+##### Headers
+
+
+
+"anthropic-version": optional string
+
+
+
+The version of the Claude API you want to use.
+
+Read more about versioning and our version history [here](../Endpoints/versioning.md).
+
+##### Returns
+
+
+
+BetaDeletedAPIKey object{ type: "api_key_deleted", api_key_id }
+
+
+
+A deleted Admin API key.
+
+
+
+type: "api_key_deleted"
+
+
+
+Deleted object type. Always `"api_key_deleted"`.
+
+defaultapi_key_deleted
+
+api_key_id: string
+
+
+
+ID of the deleted API key.
+
+##### Errors
+
+Any method can also return the general [HTTP errors](../Endpoints/errors.md).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+
+
+HTTP status 403error_code: "sandbox_egress_restricted"
+
+
+
+The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+Delete Admin API Key
+
+cURL
+
+
+
+```python
+curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
+    -X DELETE \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+Response 200
+
+
+
+
+
+```python
+{
+  "api_key_id": "admin_api_key_01BcDeFgHjKmNpQrStUvWxYz",
+  "type": "api_key_deleted"
+}
+```
+
+##### Response examples
+
+Response 200
+
+
+
+
+
+```python
+{
+  "api_key_id": "admin_api_key_01BcDeFgHjKmNpQrStUvWxYz",
+
+---
+
 ## List API Keys - Claude API Reference
 
 Source: https://platform.claude.com/docs/en/api/beta/organization/api_keys/list

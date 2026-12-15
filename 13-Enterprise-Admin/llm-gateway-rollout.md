@@ -2,8 +2,8 @@
 title: "Roll out an LLM gateway for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/llm-gateway-rollout"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-20T06:25:38Z"
-last_modified: "Fri, 20 Nov 2026 06:24:54 GMT"
+fetched_at: "2026-12-15T06:24:45Z"
+last_modified: "Tue, 15 Dec 2026 00:59:57 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -20,6 +20,7 @@ Back to top
   - [Distribute the configuration](#distribute-the-configuration)
   - [What to distribute](#what-to-distribute)
   - [Distribute through managed settings](#distribute-through-managed-settings)
+  - [Set up sign-in with company accounts](#set-up-sign-in-with-company-accounts)
   - [The HIPAA configuration behind a gateway](#the-hipaa-configuration-behind-a-gateway)
   - [Hand developers the values to set themselves](#hand-developers-the-values-to-set-themselves)
   - [Verify the rollout](#verify-the-rollout)
@@ -116,7 +117,7 @@ Avoid serving the gateway behind a redirect. A redirect can drop the request bod
 
 ### [](#issue-developer-credentials)Issue developer credentials
 
-Each developer needs their own gateway key to authenticate. Create a credential per developer at the gateway, following your product’s credential management documentation. Confirm a freshly issued key works against the gateway with the same request as [Confirm the gateway routes your models](#confirm-the-gateway-routes-your-models), replacing `<gateway-key>` with the new `<developer-key>`:
+If developers will [sign in with their company accounts](#set-up-sign-in-with-company-accounts), issue one key to test the gateway with. Otherwise, each developer needs their own gateway key to authenticate. Create a credential per developer at the gateway, following your product’s credential management documentation. Confirm a freshly issued key works against the gateway with the same request as [Confirm the gateway routes your models](#confirm-the-gateway-routes-your-models), replacing `<gateway-key>` with the new `<developer-key>`:
 
 - Bash or Zsh
 
@@ -181,7 +182,8 @@ The same set of variables applies whichever path you choose. Most rollouts only 
 | Variable or setting | What it does | Include when |
 |:---|:---|:---|
 | `ANTHROPIC_BASE_URL` | Sends Claude Code’s API requests to the gateway instead of `api.anthropic.com` | Always |
-| `apiKeyHelper`, or a credential in `ANTHROPIC_AUTH_TOKEN` or `ANTHROPIC_API_KEY` | Authenticates each request to the gateway. The helper runs a command to fetch the key; the variables hold a static key, sent as `Authorization: Bearer` and `x-api-key` respectively | Always; one of the three |
+| `apiKeyHelper`, or a credential in `ANTHROPIC_AUTH_TOKEN` or `ANTHROPIC_API_KEY` | Authenticates each request to the gateway. The helper runs a command to fetch the key; the variables hold a static key, sent as `Authorization: Bearer` and `x-api-key` respectively | One of the three, unless developers sign in with their company accounts |
+| [`inferenceIdpOidc`](../02-Claude-Code-CLI/settings-reference.md#inferenceidpoidc) | Lets developers [sign in with their company accounts](#set-up-sign-in-with-company-accounts). Requires Claude Code v2.1.347 or later | You distribute through managed settings, and your gateway accepts tokens from your identity provider |
 | `ANTHROPIC_CUSTOM_HEADERS` | Adds extra HTTP headers to every API request | Your gateway requires a tenant or routing header on every request |
 | `CLAUDE_CODE_GATEWAY_HINT_HEADERS` | Sends the [gateway hint headers](llm-gateway-protocol.md#gateway-hint-headers), which classify each request for routing and scheduling decisions at the gateway. Requires Claude Code v2.1.273 or later | Your gateway reads the hint headers |
 | `CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY` | Queries the gateway’s `/v1/models` at startup and adds the returned names to the `/model` picker | Your gateway serves `/v1/models` and you want developers’ pickers populated from it |
@@ -209,6 +211,85 @@ Add the conditional variables from the table to the same `env` block. Don’t in
 - CI runners need `ANTHROPIC_BASE_URL` and the credential set in the [runner’s environment](llm-gateway-connect.md#configure-each-surface)
 - WSL on managed Windows machines reads the Windows managed settings only when [`wslInheritsWindowsSettings`](../02-Claude-Code-CLI/settings-reference.md#wslinheritswindowssettings) is `true`
 
+#### [](#set-up-sign-in-with-company-accounts)Set up sign-in with company accounts
+
+If developers reach your gateway through `ANTHROPIC_BASE_URL` and it accepts tokens from your identity provider, they can sign in to it with their company accounts instead of a gateway key. This works with Microsoft Entra ID, Okta, and other OpenID Connect providers that don’t require a client secret. Requires Claude Code v2.1.347 or later. To set up the sign-in, follow these steps:
+
+1
+
+Register Claude Code with your identity provider
+
+Register Claude Code as a native or public client, and copy the client ID. Assign the application to the users or groups who can use your gateway. Microsoft Entra ID lets everyone in your tenant sign in until you [restrict the application](https://learn.microsoft.com/entra/identity-platform/howto-restrict-your-app-to-a-set-of-users).
+
+2
+
+Add the redirect address
+
+Add the address that your identity provider sends developers back to after they sign in:
+
+- **Microsoft Entra ID**: under **Mobile and desktop applications**, add `http://127.0.0.1/gateway-sign-in/callback`. If the portal refuses the address, add it in the app manifest as a redirect URI for a public client
+- **Okta, or another provider that requires an exact port**: choose a port, such as `53180`, and add `http://127.0.0.1:53180/gateway-sign-in/callback`
+
+3
+
+Have your gateway check each token
+
+Configure your gateway to accept your identity provider’s tokens only when their audience, the `aud` claim, is your client ID. Without that check, the gateway also accepts tokens that your identity provider issued for other applications.
+
+4
+
+Write the sign-in settings
+
+To point Claude Code at your gateway and identity provider, set the gateway’s address and [`inferenceIdpOidc`](../02-Claude-Code-CLI/settings-reference.md#inferenceidpoidc), as in this example:
+
+managed-settings.json
+
+```python
+{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://llm-gateway.example.com"
+  },
+  "inferenceIdpOidc": {
+    "clientId": "YOUR_CLIENT_ID",
+    "issuer": "https://YOUR_ORG.okta.com",
+    "redirectPort": 53180
+  }
+}
+```
+
+For Microsoft Entra ID, omit `redirectPort` and set `issuer` to `https://login.microsoftonline.com/YOUR_TENANT_ID/v2.0`.
+
+5
+
+Choose which token to send
+
+Claude Code sends the gateway an ID token in the `Authorization: Bearer` header. If your gateway needs an access token, add [`bearerTokenType` and `scopes`](../02-Claude-Code-CLI/settings-reference.md#inferenceidpoidc) to `inferenceIdpOidc`, and have the gateway check for its own audience.
+
+6
+
+Deploy the sign-in settings
+
+To turn on the sign-in, deploy the settings in one [managed settings file or device-wide MDM policy](managed-settings.md#delivery-mechanisms). These cases decide which:
+
+- **If you already have a device-wide MDM policy for Claude Code**: add them to it, because Claude Code then reads `inferenceIdpOidc` only from there
+- **If you use a [policy helper](../02-Claude-Code-CLI/settings-reference.md#policyhelper)**: add them to the MDM policy or managed settings file that names it
+
+7
+
+Tell developers how to sign in
+
+On each computer, developers sign in as follows:
+
+- **Terminal**: run `claude`, then run `/login` if the sign-in screen doesn’t open by itself. Press Enter, and sign in on the page that opens in the browser
+- **VS Code**: send a message. On the sign-in screen that opens, click **Cloud gateway**, then **Sign in**
+
+Use different settings on the following machines:
+
+- **CI runners, [self-hosted runners](self-hosted-environments.md), and other machines where nobody can sign in**: omit `inferenceIdpOidc`. For CI runners, set a [credential](llm-gateway-connect.md#configure-each-surface) in its place.
+- **Machines with a Claude Code version before v2.1.347**: keep the credential they use now, such as an [`apiKeyHelper`](../02-Claude-Code-CLI/settings-reference.md#apikeyhelper), until they update. Earlier versions ignore `inferenceIdpOidc`.
+
+**Checkpoint**: have a developer sign in and run `/status`. The `Gateway sign-in` line names their account.
+
 #### [](#the-hipaa-configuration-behind-a-gateway)The HIPAA configuration behind a gateway
 
 Sessions that go through a gateway aren’t eligible for the HIPAA configuration. [Check how developers sign in and connect](../02-Claude-Code-CLI/hipaa-setup.md#check-how-developers-sign-in-and-connect) lists which sign-in and connection methods are. To restrict features for those sessions in the managed settings file, use the keys in [Map egress paths to managed controls and events](monitoring-usage.md#map-egress-paths-to-managed-controls-and-events). These keys don’t make a session eligible for the HIPAA configuration, and they don’t cover everything the configuration changes. For example:
@@ -227,7 +308,12 @@ If you don’t have managed-settings distribution in place, send each developer 
 - **Which variable to put the credential in**: `ANTHROPIC_AUTH_TOKEN` for a bearer-token gateway, or `ANTHROPIC_API_KEY` for an `x-api-key` gateway. Telling developers which one saves them the trial-and-error described on the [connect page](llm-gateway-connect.md#set-the-credential-variable)
 - Any conditional variables from the [What to distribute table](#what-to-distribute), with their values
 
-The [connect page](llm-gateway-connect.md#configure-claude-code-yourself) walks developers through setting each one. **Checkpoint**: on a developer machine, `claude` starts a session without showing the login screen, since the distributed credential satisfies authentication. Then run `/status` and open the **Status** tab: the `Anthropic base URL` line shows the gateway address, and for managed distribution the `Setting sources` line includes managed settings. A login screen, or a missing `Anthropic base URL` line, means the configuration didn’t reach the machine.
+The [connect page](llm-gateway-connect.md#configure-claude-code-yourself) walks developers through setting each one. **Checkpoint**: on a developer machine, check that the configuration arrived:
+
+- `claude` starts a session without showing the login screen, since the distributed credential satisfies authentication. With [company sign-in](#set-up-sign-in-with-company-accounts), developers see the **Sign in to your organization’s gateway** screen during first-run setup, or when they run `/login`
+- On the **Status** tab of `/status`, a base URL line, such as `Anthropic base URL`, shows the gateway address. For managed distribution, the `Setting sources` line includes managed settings
+
+If you see a login screen other than the company sign-in screen, or no base URL line, the configuration didn’t reach the machine.
 
 ### [](#verify-the-rollout)Verify the rollout
 
@@ -256,6 +342,7 @@ $body | curl.exe -N -X POST "https://llm-gateway.example.com/v1/messages" `
 
 You should see `data:` lines arrive incrementally. The whole response arriving at once after a pause means the gateway is buffering, which stalls Claude Code; a `404` means the model name isn’t routed. Repeat per model name. Then start `claude`, send a message, and match what you see:
 
+- The **Sign in to your organization’s gateway** screen, or `You are not signed in to your organization's gateway`: sign in with your [company account](#set-up-sign-in-with-company-accounts). Press Enter on the screen, or run `/login` if you’re in a session
 - A login screen, or `Not logged in` with nothing new in the gateway log, means a credential gap. Run `/status` and open the **Status** tab: when the `Setting sources` line doesn’t include managed settings, the distribution didn’t reach the machine; when it does, the developer credential wasn’t delivered, so set `ANTHROPIC_AUTH_TOKEN` or the `apiKeyHelper`
 - `Please run /login · API Error: 401`, `Not logged in`, or `Invalid API key` with a `401` in the gateway log: check who wrote the `401`. Fix the developer key or its header if the gateway wrote it, or the provider credential it holds if it came from `api.anthropic.com` or your provider’s endpoint
 - A one-time approval prompt for the key is expected on first use when the gateway expects keys in the `x-api-key` header, set as `ANTHROPIC_API_KEY`
@@ -291,3 +378,9 @@ Some Claude Code behavior is built into the installed version rather than set at
 - [Which value Claude Code uses](../02-Claude-Code-CLI/settings.md#which-value-claude-code-uses): how managed, project, and user settings combine
 - [Delivery mechanisms](managed-settings.md#delivery-mechanisms): where the managed file goes on each platform
 - [Set up Claude Code for your organization](admin-setup.md): the wider rollout this gateway is one part of, including policy enforcement, usage visibility, and data handling
+
+
+Connect to a gateway
+
+
+Compatibility guide

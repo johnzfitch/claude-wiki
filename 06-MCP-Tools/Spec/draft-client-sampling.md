@@ -2,8 +2,8 @@
 title: "Sampling - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/specification/draft/client/sampling"
 category: "06-MCP-Tools/Spec"
-fetched_at: "2026-11-25T06:24:51Z"
-last_modified: "Wed, 25 Nov 2026 05:33:53 GMT"
+fetched_at: "2026-12-15T06:24:44Z"
+last_modified: "Mon, 14 Dec 2026 19:40:49 GMT"
 tags: ["api", "mcp", "mcp-spec", "security"]
 ---
 
@@ -117,7 +117,7 @@ The `includeContext` parameter values `"thisServer"` and `"allServers"` are depr
 
 ### [](#creating-messages)Creating Messages
 
-To request a language model generation during the processing of a client request, servers send an `InputRequiredResult` containing a `sampling/createMessage` request: **Input request (delivered inside [`InputRequiredResult.inputRequests`](draft-basic-patterns-mrtr.md#inputrequests)):**
+To request a language model generation during the processing of a client request, servers send an `InputRequiredResult` containing a `sampling/createMessage` request: **Input request (delivered inside [`InputRequiredResult.inputRequests`](specification-draft-basic-patterns-mrtr.md#inputrequests)):**
 
 ```python
 {
@@ -524,11 +524,11 @@ For example:
 {
   "hints": [
     { "name": "claude-3-sonnet" }, // Prefer Sonnet-class models
-    { "name": "claude" } // Fall back to any Claude model
+    { "name": "claude" }, // Fall back to any Claude model
   ],
   "costPriority": 0.3, // Cost is less important
   "speedPriority": 0.8, // Speed is very important
-  "intelligencePriority": 0.5 // Moderate capability needs
+  "intelligencePriority": 0.5, // Moderate capability needs
 }
 ```
 

@@ -2,11 +2,13 @@
 title: "Salesforce Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/salesforce"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:56Z"
+fetched_at: "2026-12-15T06:26:09Z"
 tags: ["case-studies"]
 ---
 
 # Re-engineering how a global enterprise builds itself
+
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 ### Results
 
@@ -47,6 +49,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### How Doppel is building phishing defenses that repair themselves with Claude
+
+
 ### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
 
 
@@ -54,6 +59,3 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
-
-### Supermetrics lets marketers manage ad campaigns from a conversation with Claude

@@ -2,8 +2,8 @@
 title: "Orchestrate teams of Claude Code sessions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-teams"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-03T06:28:23Z"
-last_modified: "Thu, 03 Dec 2026 06:26:06 GMT"
+fetched_at: "2026-12-15T06:24:38Z"
+last_modified: "Tue, 15 Dec 2026 00:59:54 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -135,7 +135,7 @@ Agent teams support two display modes:
 - **In-process**: all teammates run inside your main terminal. Use the up and down arrow keys in the agent panel to select a teammate, then press Enter to view it and type to message it directly. Works in any terminal.
 - **Split panes**: each teammate gets its own pane. You can see everyone’s output at once and click into a pane to interact directly. Requires tmux, or iTerm2.
 
-`tmux` has known limitations on certain operating systems and traditionally works best on macOS. Using `tmux -CC` in iTerm2 is the suggested entrypoint into `tmux`.
+`tmux` has known limitations on certain operating systems and traditionally works best on macOS. Using `tmux -CC` in iTerm2 is the suggested entrypoint into `tmux`.If you use split panes and set usage tags with [`/tags`](../02-Claude-Code-CLI/commands.md), use tmux, including `tmux -CC` in iTerm2. Usage from teammates in iTerm2 panes without tmux isn’t tagged.
 
 With agent teams [enabled](#enable-agent-teams), follow these steps to give each teammate its own pane:
 

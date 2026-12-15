@@ -2,11 +2,13 @@
 title: "Use Google Workspace connectors | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10166901-using-the-google-drive-integration"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-14T06:31:55Z"
+fetched_at: "2026-12-15T06:24:54Z"
 tags: ["connectors", "enterprise"]
 ---
 
 # Use Google Workspace connectors
+
+Updated today
 
 
 Connect your Gmail, Google Calendar, and Google Drive to Claude so you can search and send emails, manage your calendar, work with documents, and save files, all without leaving the conversation.
@@ -197,7 +199,7 @@ During authentication, Google's OAuth screen mentions email sending permissions.
 
 If you see the error "*Please try again. You may need to reconnect with your Google Drive account,"* follow these steps:
 
-1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  Go to **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 2.  Find your Google connector and click on it to view the details.
 

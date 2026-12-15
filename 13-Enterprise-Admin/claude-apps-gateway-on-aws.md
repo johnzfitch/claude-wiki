@@ -2,8 +2,8 @@
 title: "Deploy Claude apps gateway on AWS - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway-on-aws"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-03T06:29:49Z"
-last_modified: "Thu, 03 Dec 2026 06:22:59 GMT"
+fetched_at: "2026-12-15T06:24:37Z"
+last_modified: "Tue, 15 Dec 2026 00:59:53 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -258,8 +258,8 @@ oidc:
 
 session:
   jwt_secret: ${GATEWAY_JWT_SECRET}              # EKS: ${file:/secrets/jwt-secret}
-  ttl_hours: 8                                   # bounds deprovision latency; lower
-                                                 # toward 1 for tighter revocation
+  ttl_hours: 8                                   # session lifetime; lower toward 1
+                                                 # for tighter revocation
 
 store:
   postgres_url: ${GATEWAY_POSTGRES_URL}          # EKS: ${file:/secrets/postgres-url}

@@ -2,11 +2,13 @@
 title: "Use interactive connectors in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13454812-using-interactive-connectors-in-claude"
 category: "14-Connectors"
-fetched_at: "2026-12-14T06:32:09Z"
+fetched_at: "2026-12-15T06:25:13Z"
 tags: ["connectors", "enterprise", "mcp", "security"]
 ---
 
 # Use interactive connectors in Claude
+
+Updated today
 
 
 Interactive connectors are available for all users on Claude, Cowork, Claude Desktop, and Claude for iOS/Android. The side panel, full-site views, and opening or pinning interactive connectors from Claude’s navigation are rolling out on the web and in Claude Desktop to accounts with the new Claude experience. They aren’t available on Claude Mobile yet.
@@ -55,7 +57,23 @@ If you need to ask Claude to modify something, refine a result, or navigate to a
 
 ## Open and pin interactive connectors
 
-You can open a supported interactive connector from Claude’s navigation without asking Claude first, and pin it to your sidebar. If you have the new look, hover over "Library," click "+," and select "Pin to sidebar." Some Free accounts don't have the "+," and health and banking apps can't be pinned yet. When an interactive connector is open full page, ask Claude about it in the box at the bottom, or work in it yourself.
+You can open a supported interactive connector from Claude's navigation without asking Claude first, and pin it to your sidebar. If you see your library in the sidebar, follow these steps:
+
+**To open an interactive connector:**
+
+1.  Open your library. If you see tabs, select "Artifacts."
+
+2.  Select the connector's tile. If it doesn't have one, click "New" in the top right, then "More templates" or "More," and select the connector.
+
+When an interactive connector is open full page, ask Claude about it in the box at the bottom, or work in it yourself.
+
+**To pin an interactive connector:**
+
+1.  Hover over your library in the sidebar and click "+."
+
+2.  Select "Pin to sidebar."
+
+Some Free accounts don't have the "+," and health and banking apps can't be pinned yet.
 
 **Note:** Pins are saved per browser, so a pin you add on the web doesn’t appear in Claude Desktop.
 
@@ -135,7 +153,7 @@ No. Purchases through a connector's in-chat views aren't supported.
 
 - Try refreshing the page or restarting Claude Desktop.
 
-- If the issue persists, disconnect and reconnect the connector in **Customize \> Connectors**.
+- If the issue persists, disconnect and reconnect it from **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 ### I want to disable interactive connectors
 

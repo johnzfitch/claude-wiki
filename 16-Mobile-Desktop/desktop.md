@@ -2,8 +2,8 @@
 title: "Desktop application - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-12T06:20:30Z"
-last_modified: "Sat, 12 Dec 2026 04:36:18 GMT"
+fetched_at: "2026-12-15T06:24:43Z"
+last_modified: "Tue, 15 Dec 2026 00:59:59 GMT"
 tags: ["claude-code", "cli", "desktop", "enterprise"]
 ---
 
@@ -2241,7 +2241,7 @@ These settings are configured through the [admin settings console](https://claud
 - **Cloud sessions**: enable or disable [cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md) for your organization
 - **Remote Control**: enable or disable [Remote Control](../02-Claude-Code-CLI/remote-control.md) for your organization
 
-In Enterprise organizations that have HIPAA enabled, the **Desktop** toggle is off by default and an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) can turn it on. Applying the [HIPAA configuration](../02-Claude-Code-CLI/hipaa-setup.md) turns it off, even if it was on, so an Owner has to turn it on afterward. **Cloud sessions** and **Remote Control** are also off by default, and an Owner can’t turn them on once the organization has the HIPAA configuration applied.
+In Enterprise organizations that have HIPAA enabled, the **Desktop** toggle is off by default and an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) can turn it on. Applying the [HIPAA configuration](../02-Claude-Code-CLI/hipaa-setup.md) can turn the **Desktop** toggle off. If it’s off, ask an Owner to turn it on. **Cloud sessions** and **Remote Control** are also off by default in Enterprise organizations that have HIPAA enabled. With the HIPAA configuration applied, an Owner can turn them on once the organization has the [unified HIPAA configuration](../02-Claude-Code-CLI/hipaa-setup.md#cloud-sessions-and-remote-control-under-the-hipaa-configuration).
 
 The OpenTelemetry form for Cowork under **Monitoring** in the admin console’s [Data and privacy settings](https://claude.ai/admin-settings/data-privacy-controls) applies to Cowork sessions only. In a Cowork session on this machine, the desktop app passes that collector to Claude Code as `OTEL_*` environment variables, so the form takes effect even though Claude Code in that session [never fetches admin-console settings](#managed-settings).To export telemetry from Code tab sessions, set `CLAUDE_CODE_ENABLE_TELEMETRY` and the `OTEL_*` variables in the `env` block of your Claude Code managed settings, as shown in [administrator configuration for monitoring](../13-Enterprise-Admin/monitoring-usage.md#administrator-configuration). Local, cloud, and SSH sessions each read [managed settings from different sources](#managed-settings). For the hosts a cloud session can reach, see [network access](../02-Claude-Code-CLI/cloud-environments.md#network-access). For the `service.name` that Code tab sessions report, see [service information](../13-Enterprise-Admin/monitoring-usage.md#service-information).To find out which remote machine an SSH session ran on, see [Attribute telemetry to Desktop SSH sessions](../13-Enterprise-Admin/monitoring-usage.md#attribute-telemetry-to-desktop-ssh-sessions).
 

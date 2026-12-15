@@ -2,11 +2,13 @@
 title: "Claude Cowork and chat are one Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:32:17Z"
+fetched_at: "2026-12-15T06:25:07Z"
 tags: ["claude-ai"]
 ---
 
 # Claude Cowork and chat are one Claude
+
+Updated today
 
 
 We’re introducing a new way to use Claude that removes the distinction between Cowork and chat. In the new experience, Cowork and chat are merged into a single entry point so you don’t need to decide which option suits your task before getting started. Ask Claude for what you need, and it can decide which tool to use. Claude can answer a quick question, and it can also take on more complex work, like research, reports, spreadsheets, and presentations, and hand it back as finished files you can edit.
@@ -47,7 +49,7 @@ Claude can build charts, diagrams, and interactive visuals right in the conversa
 
 ### Use the apps you've connected
 
-Apps you've connected to Claude (like Google Drive, Gmail, Microsoft 365, or Slack) work while Claude carries out a task, so it can pull what it needs as it goes. Connect apps in **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+Apps you've connected to Claude (like Google Drive, Gmail, Microsoft 365, or Slack) work while Claude carries out a task, so it can pull what it needs as it goes. To connect apps, go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 *Try: "Find last quarter's board deck in my Drive and summarize what changed since."*
 
@@ -143,4 +145,4 @@ Not sure where to start? Ask Claude what it can help with.
 
 - **Incognito chats** still work, but Claude can't create files or run code in them.
 
-- **Search** doesn't include older Cowork tasks. It covers your chats and new conversations, and you can still find older tasks by name in **[Recents](https://claude.ai/chats)**. If you have the new look, you can find them in **Library**.
+- **Search** doesn't include older Cowork tasks. It covers your chats and new conversations, and you can still find older tasks by name in **Recents** or in your library.

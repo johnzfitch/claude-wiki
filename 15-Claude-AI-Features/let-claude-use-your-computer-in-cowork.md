@@ -2,7 +2,7 @@
 title: "Let Claude use your computer in Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:32:12Z"
+fetched_at: "2026-12-15T06:25:00Z"
 tags: ["claude-ai", "enterprise"]
 ---
 

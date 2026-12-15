@@ -2,7 +2,8 @@
 title: "Partners | Claude by Anthropic"
 source_url: "https://www.claude.com/partners"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:33:03Z"
+fetched_at: "2026-12-15T06:26:16Z"
+last_modified: "Tue, 15 Dec 2026 06:22:50 GMT"
 tags: ["api", "connectors", "mcp"]
 ---
 
@@ -36,9 +37,9 @@ Many of the world's leading companies access frontier Claude models on AWS, Goog
 
 [AWS](partners-claude-on-aws.md)[Google Cloud](partners-google-cloud.md)[Microsoft](partners-microsoft-foundry.md)
 
-### Services partner directory
+### Services and reseller partner directory
 
-Looking for expert partners to help with your AI strategy, consulting, or Claude implementation? Explore our network of services partners who have successfully delivered Claude solutions for enterprise customers.
+Explore our network of services partners and resellers who help businesses buy, deploy and build with Claude.
 
 [Learn more](https://www.claude.com/marketplace/service-partners)
 

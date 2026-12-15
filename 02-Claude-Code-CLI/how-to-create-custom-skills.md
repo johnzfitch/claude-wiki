@@ -2,13 +2,13 @@
 title: "How to create custom skills | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-14T06:31:17Z"
+fetched_at: "2026-12-15T06:25:00Z"
 tags: ["claude-code", "security", "skills"]
 ---
 
 # How to create custom skills
 
-October 30, 2026
+Updated today
 
 
 Skills are available for users on Free, Pro, Max, Ultra, Team, and Enterprise plans. This feature requires **[code execution to be enabled](../15-Claude-AI-Features/create-and-edit-files-with-claude.md#h_1c99382190)**. Skills are also available in beta for Claude Code users and for all API users using the code execution tool.
@@ -53,7 +53,7 @@ Instead of writing a skill by hand, you can record yourself doing a task and let
 
     1.  Click the "+" button in the composer, then select "Record a skill."
 
-    2.  Go to **[Customize \> Skills](https://claude.ai/customize/skills)**, click "Add," then select "Record your screen."
+    2.  Go to **[your skills](https://claude.ai/customize/skills/yours)**, click "Add," then select "Record your screen."
 
 3.  Click "Start recording." To narrate as you work, leave the microphone on. Use the microphone control to mute it or choose a different input.
 
@@ -75,7 +75,7 @@ Claude starts a Cowork task and reviews the recording, then proposes a skill. De
 
 Expand **Content** on the proposal card to read the skill before you decide.
 
-Skills you save from a recording appear in **[Customize \> Skills](https://claude.ai/customize/skills)** and work like any other skill. You can edit them, share them, and delete them on the same terms.
+Skills you save from a recording appear in **[your skills list](https://claude.ai/customize/skills/yours)** and work like any other skill. You can edit them, share them, and delete them on the same terms.
 
 ### What's kept from a recording
 
@@ -209,23 +209,23 @@ my-skill.zip
 
 ### Before uploading
 
-1\. Review your skill.md for clarity.
+1.  Review your skill.md for clarity.
 
-2\. Check that the description accurately reflects when Claude should use the skill.
+2.  Check that the description accurately reflects when Claude should use the skill.
 
-3\. Verify all referenced files exist in the correct locations.
+3.  Verify all referenced files exist in the correct locations.
 
-4\. Test with example prompts to ensure Claude invokes it appropriately.
+4.  Test with example prompts to ensure Claude invokes it appropriately.
 
 ### After uploading to Claude
 
-1\. Enable the skill in **[Customize \> Skills](https://claude.ai/customize/skills)**.
+1.  Enable the skill in **[your skills list](https://claude.ai/customize/skills/yours).**
 
-2\. Try several different prompts that should trigger it.
+2.  Try several different prompts that should trigger it.
 
-3\. Review Claude's thinking to confirm it's loading the skill.
+3.  Review Claude's thinking to confirm it's loading the skill.
 
-4\. Iterate on the description if Claude isn't using it when expected.
+4.  Iterate on the description if Claude isn't using it when expected.
 
 When you're iterating on a skill with Claude in chat, you can edit the skill files directly where they open beside the conversation. Highlight the text you want changed, click "Edit with Claude," and type your request. For skills with multiple files, leave edit requests across the files and send them together, and Claude applies them in one pass. Learn more about **[editing artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_9cbf05e668)**.
 

@@ -2,11 +2,13 @@
 title: "Manage Explore on Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18944548-manage-explore-on-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-14T06:31:34Z"
+fetched_at: "2026-12-15T06:25:32Z"
 tags: ["billing", "enterprise"]
 ---
 
 # Manage Explore on Team and Enterprise plans
+
+Updated today
 
 
 Explore has two sections: **Your org**, for artifacts shared in your organization, and **Everyone**, an optional public collection that Anthropic picked. You choose which sections users see. This article explains how owners and admins can set up and manage Explore (beta) on Team and Enterprise plans.
@@ -53,7 +55,7 @@ You need to be an Owner or Primary Owner, or in a custom role (Enterprise plans)
 
 2.  Turn on **Organization artifacts in Explore**. This lets users see Your org.
 
-3.  In **Choose what shows on Explore**, choose the artifacts to include. Everything shared with your whole organization or publicly is already selected.
+3.  Choose the artifacts to include. Everything shared with your whole organization or publicly is already selected.
 
     1.  To limit by date, use the **Shared** menu. It ranges from the last seven days to all time.
 
@@ -81,7 +83,7 @@ Only artifacts shared with your whole organization, with a group, or by public l
 
 [TABLE]
 
-Team plans start on "All artifacts." Enterprise plans start on "New artifacts" if you keep "Add new ones automatically" checked when you turn on Explore, or on "Only what members add" if you uncheck it. A person's own choice in Share always wins, unless an owner locked the artifact.
+Team plans start on "New artifacts," which shows artifacts made on or after December 11, 2026. Enterprise plans start on "New artifacts" if you keep "Add new ones automatically" checked when you turn on Explore, or on "Only what members add" if you uncheck it. A person's own choice in Share always wins, unless an owner locked the artifact.
 
 Keep these in mind when you choose a default:
 
@@ -227,7 +229,7 @@ To do this, Claude reads each artifact's title and description and, for many art
 
 Your own list needs at least six artifacts on Explore and can take a day or more to appear. Until then, Claude uses standard categories, departments, and topics. Everyone with Explore sees the list, and labels may name your teams or projects. Labeling doesn't count toward usage.
 
-To remove a label, Owners, Primary Owners, and Admins can select the filters icon at the top of Your org, open Labels, select only that label, then select "Remove label." It's removed from every artifact, and Claude won't use it again. This can't be undone. An artifact's owner can also remove the label from their own artifact in "Edit details."
+To remove a label, Owners, Primary Owners, and Admins can select the filters icon at the top of Your org, open Labels, select only that label, then select "Remove label for everyone." It's removed from every artifact, and Claude won't use it again. This can't be undone. An artifact's owner can also remove the label from their own artifact in "Edit details."
 
 ### Turn off labels and Claude's picks
 
@@ -245,7 +247,7 @@ Custom roles that manage members can do what Admins can.
 
 ### When someone leaves your organization
 
-When someone leaves your organization, their artifacts stay shared. On Enterprise plans, they stay on Explore only if someone turned on "Show on Explore," an owner added them, or they're featured. On Team plans, they stay on Explore.
+When someone leaves your organization, their artifacts stay shared. On Enterprise plans, they stay on Explore only if someone turned on "Show on Explore," an owner added them, or they're featured. On Team plans, any that were showing stay on Explore.
 
 **Organization settings \> Artifacts** shows the owner as "Former member." Owners, Primary Owners, and Admins can remove them from Explore. Owners can also stop sharing or delete artifacts, but can't give them to someone else. If you stop sharing one, no one may be able to open or share it again.
 
@@ -297,6 +299,6 @@ Only if they already could. Users with Contributor access or higher can usually 
 
 ### Do these settings control Claude profiles?
 
-No. A Claude profile belongs to a person's own account, so organization settings don't make it public or private. Your organization's artifacts can't be added to one. If "Email invitations outside your organization" is on, anyone invited as an Editor, including a user's own personal account, can make a copy and add it to their profile. The copy includes uploaded files but no saved data, and it stays if you remove their access. Anyone signed in can do the same with an artifact shared by public link. Learn more in **[Create a Claude profile and choose a username](../15-Claude-AI-Features/create-a-claude-profile-and-choose-a-username-claude-help-center.md)**.
+No. A Claude profile belongs to a person's own account, so organization settings don't make it public or private. Your organization's artifacts can't be added to one. If "Email invitations outside your organization" is on, anyone invited as an Editor, including a user's own personal account, can make a copy and add it to their profile. The copy includes uploaded files but no saved data, and it stays if you remove their access. Anyone signed in can do the same with an artifact shared by public link. Learn more in **[Create a Claude profile and choose a username](https://support.claude.com/en/articles/18519800)**.
 
 Learn more about the steps users follow in **[Use Explore to find and make your own artifacts](https://support.claude.com/en/articles/18944521)**.

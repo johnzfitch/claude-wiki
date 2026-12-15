@@ -2,7 +2,7 @@
 title: "Getting started with Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12997377-getting-started-with-claude-ai"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:21:33Z"
+fetched_at: "2026-12-15T06:25:02Z"
 tags: ["claude-ai", "prompting"]
 ---
 

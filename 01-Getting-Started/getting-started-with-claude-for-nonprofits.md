@@ -2,7 +2,7 @@
 title: "Getting started with Claude for nonprofits · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12893767-getting-started-with-claude-for-nonprofits"
 category: "01-Getting-Started"
-fetched_at: "2026-12-12T06:21:50Z"
+fetched_at: "2026-12-15T06:25:08Z"
 tags: ["connectors", "getting-started"]
 ---
 
@@ -72,7 +72,7 @@ The nonprofit discount remains active as long as your organization maintains its
 
 #### What if I already have a full-priced account?
 
-Approval alone doesn't lower your price. On a Team plan, an owner also needs to [apply nonprofit pricing(opens in new tab)](https://claude.ai/upgrade/nonprofit), signed in with the email address used for verification. If the person who verified isn't an owner, make them one first. For an Enterprise plan, or if you need help, [reach out to our support team(opens in new tab)](https://support.claude.com/en/articles/9015913-how-to-get-support).
+Approval alone doesn't lower your price. On a Team plan, an owner also needs to [apply nonprofit pricing(opens in new tab)](https://claude.ai/upgrade/nonprofit), signed in with the email address used for verification. If the person who verified isn't an owner, make them one first. For an Enterprise plan, or if you need help, [reach out to our support team(opens in new tab)](../15-Claude-AI-Features/how-to-get-support.md).
 
 #### Is my data used for training?
 
@@ -80,7 +80,7 @@ Approval alone doesn't lower your price. On a Team plan, an owner also needs to 
 
 #### Can I get a tax exemption?
 
-Submit your tax exemption certificate through [support(opens in new tab)](https://support.claude.com/en/articles/9015913-how-to-get-support) to receive a refund and apply the exemption to future invoices.
+Submit your tax exemption certificate through [support(opens in new tab)](../15-Claude-AI-Features/how-to-get-support.md) to receive a refund and apply the exemption to future invoices.
 
 #### What about organizations with fewer than five employees?
 
@@ -92,7 +92,7 @@ Visit the [use case library(opens in new tab)](https://support.claude.com/all?ki
 
 ## Troubleshooting[](#troubleshooting)
 
-- **Discount link not working:** Once you're approved, [apply nonprofit pricing(opens in new tab)](https://claude.ai/upgrade/nonprofit), signed in with the email address used for verification. If that doesn't work, clear your browser cache and try again in an incognito window, or [contact support(opens in new tab)](https://support.claude.com/en/articles/9015913-how-to-get-support).
+- **Discount link not working:** Once you're approved, [apply nonprofit pricing(opens in new tab)](https://claude.ai/upgrade/nonprofit), signed in with the email address used for verification. If that doesn't work, clear your browser cache and try again in an incognito window, or [contact support(opens in new tab)](../15-Claude-AI-Features/how-to-get-support.md).
 - **Team plan option greyed out:** Make sure you're signed in to the correct account and have admin permissions
 - **Email domain questions:** All team members don't need the same domain. Learn about [allowed email domains(opens in new tab)](../21-Account-Support/account-management-faqs.md#h_b54c41c86c).
 - **Connecting tools:** Learn how to [browse and connect tools from the directory(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).

@@ -2,11 +2,13 @@
 title: "Get started with Centralized Management | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18232924-get-started-with-centralized-management"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:32:21Z"
+fetched_at: "2026-12-15T06:25:28Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with Centralized Management
+
+Updated today
 
 
 Centralized Management gives your parent organization its own admin console at **[admin.claude.com](https://admin.claude.com)**, where you manage company-wide settings such as single sign-on (SSO), directory sync, verified domains, and groups in one place. This article explains what changes when you enroll, how to enroll your parent organization, and how to use each part of the console.
@@ -47,7 +49,7 @@ Centralized Management also adds controls that didn't exist before:
 
 [TABLE]
 
-Learn more about **[setting up multiple identity providers and split domains](https://support.claude.com/en/articles/18246779)**.
+Learn more about **[setting up multiple identity providers and split domains](set-up-multiple-identity-providers-and-split-domains-claude-help-center.md)**.
 
 Group availability, which will let you choose which child organizations can see and use each group, isn’t available yet. Until it is, every Enterprise child organization admin can see every group under the parent.
 
@@ -147,13 +149,13 @@ This page lists each SSO and SCIM configuration connected to the parent, with it
 
 - **Domains:** Shows the verified domains that sign in here. Turn on **Require SSO for Claude** and **Require SSO for Console** to force SSO for those users. These settings apply per domain, and you can also change them on the **Domains** page.
 
-To add, route, or remove an identity provider, learn more about **[setting up multiple identity providers and split domains](https://support.claude.com/en/articles/18246779)**.
+To add, route, or remove an identity provider, learn more about **[setting up multiple identity providers and split domains](set-up-multiple-identity-providers-and-split-domains-claude-help-center.md)**.
 
 ### API keys
 
 This page shows parent-level keys, with each key's scopes, organization, creator, and creation date. Keys belong to the parent organization and stay active after the person who created them is removed from it. Keys scoped to a single child organization don't appear here. They stay in that organization's admin settings.
 
-The **Compliance API** switch above the keys turns the Compliance API on or off for every organization under the parent. Only parent Owners can change this switch. While it's off, existing API keys can't use compliance scopes.
+The **Compliance API** switch above the keys turns the Compliance API on or off for every Claude Enterprise and Claude Platform organization under the parent. The Activity Feed doesn't record most activity in Team organizations, but a key for the parent organization can still read chats and files in Team organizations. Only parent Owners can change this switch. While it's off, existing API keys can't use compliance scopes.
 
 **Create a key**
 
@@ -161,7 +163,7 @@ Creating keys requires at least one Claude Enterprise organization under the par
 
 1.  Select "Create key.”
 
-2.  Name the key and select its scopes. Compliance scopes, such as read:compliance_activities, give the key access to the Compliance API. Only parent Owners see them. If you're an Owner and don't see them, turn on the **Compliance API** switch first, which also turns on compliance event logging for every organization under the parent. Group scopes (read:rbac_groups and write:rbac_groups) let the key read or manage groups and their members.
+2.  Name the key and select its scopes. Compliance scopes, such as read:compliance_activities, give the key access to the Compliance API. Only parent Owners see them. If you're an Owner or Primary Owner and don't see them, turn on the **Compliance API** switch first, which also turns on compliance event logging for every Claude Enterprise and Claude Platform organization under the parent. Group scopes (read:rbac_groups and write:rbac_groups) let the key read or manage groups and their members.
 
 3.  Select "Create.” A key with delete:compliance_user_data can permanently delete data in any organization under the parent, so you confirm it first.
 

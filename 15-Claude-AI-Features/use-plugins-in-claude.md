@@ -2,7 +2,7 @@
 title: "Use plugins in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13837440-use-plugins-in-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:32:10Z"
+fetched_at: "2026-12-15T06:24:58Z"
 tags: ["claude-ai", "plugins", "skills"]
 ---
 

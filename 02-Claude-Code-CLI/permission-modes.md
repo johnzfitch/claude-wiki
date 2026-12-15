@@ -2,8 +2,8 @@
 title: "Choose a permission mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/permission-modes"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:21:01Z"
-last_modified: "Sat, 12 Dec 2026 04:36:16 GMT"
+fetched_at: "2026-12-15T06:24:40Z"
+last_modified: "Tue, 15 Dec 2026 00:59:54 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -585,7 +585,7 @@ For the [`web-fetch` subagent](tools-reference.md#web-fetch-subagent), Claude Co
 
 Cost and latency
 
-Claude Code’s classifier requests can run on a model other than your `/model` selection. See [which model they run on](#default-classifier-model).[Claude Code’s own classifier requests](#server-side-classifier-review) count toward your token usage on Enterprise plans. They also count on accounts that use the Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry. Each request sends a portion of the transcript plus the pending action, adding a round-trip before execution.The classifier judges [the hosts a sandboxed command names](sandboxing.md#per-command-allowed-domains-in-auto-mode) together with the command in one review. Claude Code then checks that command’s connections against the approved hosts without calling the classifier again.
+Claude Code’s classifier requests can run on a model other than your `/model` selection. See [which model they run on](#default-classifier-model).[Claude Code’s own classifier requests](#server-side-classifier-review) count toward your token usage on Enterprise plans. They also count on accounts that use the Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry. Each request sends a portion of the transcript plus the pending action, adding a round-trip before execution.The classifier judges [the hosts a sandboxed command names](sandbox-reference.md#per-command-allowed-domains-in-auto-mode) together with the command in one review. Claude Code then checks that command’s connections against the approved hosts without calling the classifier again.
 
 ## [](#allow-only-pre-approved-tools-with-dontask-mode)Deny tool calls that need approval with dontAsk mode
 
@@ -802,7 +802,7 @@ This reason means the shell may read the command differently than Claude Code di
 This command could not be checked for dangerous rm operations: the shell may read it differently than it was parsed.
 ```
 
-Claude Code handles the command as a critical-path removal [in your permission mode](#critical-path-removals-in-each-permission-mode). You can’t approve the command with a `Bash` or `Bash(*)` allow rule, sandbox [auto-allow mode](sandboxing.md#auto-allow-mode), or a `PreToolUse` hook returning `"allow"`. Read the command, then approve the prompt. After a denial, you can run it in your shell.
+Claude Code handles the command as a critical-path removal [in your permission mode](#critical-path-removals-in-each-permission-mode). You can’t approve the command with a `Bash` or `Bash(*)` allow rule, sandbox [auto-allow mode](sandbox-setup.md#auto-allow-mode), or a `PreToolUse` hook returning `"allow"`. Read the command, then approve the prompt. After a denial, you can run it in your shell.
 
 ### [](#the-mounted-drive-prompt)The mounted drive prompt
 

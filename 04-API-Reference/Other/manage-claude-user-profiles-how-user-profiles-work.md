@@ -72,6 +72,6 @@ Whether you need user profiles depends on who the requests are for:
 
 An end customer’s approval for an Anthropic program, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842), belongs to them, not to your platform. For how it might apply through your platform, see [Send an end customer a link to the Verification Portal](manage-claude-user-profiles-verification-portal.md).
 
-If Anthropic hasn’t told you that your platform needs user profiles, or you aren’t sure about part of your product, ask your account team. If you don’t have one, ask [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+If Anthropic hasn’t told you that your platform needs user profiles, or you aren’t sure about part of your product, ask your account team. If you don’t have one, ask [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 End users are the people outside your company who use your product or service. If your end users cannot prompt the model, ask your account team before you create any user profiles.

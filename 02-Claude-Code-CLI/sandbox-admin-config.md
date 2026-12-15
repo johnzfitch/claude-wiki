@@ -2,8 +2,8 @@
 title: "Require Bash sandboxing for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sandbox-admin-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:21:03Z"
-last_modified: "Sat, 12 Dec 2026 04:36:36 GMT"
+fetched_at: "2026-12-15T06:24:42Z"
+last_modified: "Tue, 15 Dec 2026 01:16:15 GMT"
 tags: ["claude-code"]
 ---
 
@@ -56,7 +56,7 @@ If you set the `enabled` key and omit the `failIfUnavailable` key, Bash commands
 
 To require Bash sandboxing, [deliver a policy as managed settings](../13-Enterprise-Admin/managed-settings.md#delivery-mechanisms). Start with [one test computer per platform](#test-your-policy-on-one-machine-per-platform).
 
-Some tools and commands [run unsandboxed](#plan-for-what-runs-outside-the-sandbox) under your policy, and developers can exclude more commands with the [`excludedCommands`](settings-reference.md#sandbox-excludedcommands) key. Bash sandboxing [isn’t a security boundary](sandboxing.md#limitations).
+Some tools and commands [run unsandboxed](#plan-for-what-runs-outside-the-sandbox) under your policy, and developers can exclude more commands with the [`excludedCommands`](settings-reference.md#sandbox-excludedcommands) key. Bash sandboxing [isn’t a security boundary](sandboxing.md).
 
 This example policy requires Bash sandboxing, sets a managed list of allowed hosts, and denies two credential paths and one environment variable. Replace the hosts and credential entries with your own.
 

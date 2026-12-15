@@ -58,7 +58,7 @@ Clients that support roots **MUST** declare the `roots` capability in `_meta.io.
 
 ### [](#listing-roots)Listing Roots
 
-To retrieve roots during the processing of a client request, servers send an `InputRequiredResult` containing a `roots/list` request: **Input request (delivered inside [`InputRequiredResult.inputRequests`](draft-basic-patterns-mrtr.md#inputrequests)):**
+To retrieve roots during the processing of a client request, servers send an `InputRequiredResult` containing a `roots/list` request: **Input request (delivered inside [`InputRequiredResult.inputRequests`](specification-draft-basic-patterns-mrtr.md#inputrequests)):**
 
 ```python
 {

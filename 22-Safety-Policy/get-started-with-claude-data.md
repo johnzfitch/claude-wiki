@@ -2,11 +2,13 @@
 title: "Get started with Claude Data | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17454700-get-started-with-claude-data"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-14T06:32:19Z"
+fetched_at: "2026-12-15T06:25:09Z"
 tags: ["safety"]
 ---
 
 # Get started with Claude Data
+
+Updated today
 
 
 Claude Data turns questions about your company’s data into dashboards, data stories, narrated short videos, and letters. Connect a data warehouse or another app, ask a question in plain language, and Claude writes the queries and builds the result.
@@ -55,7 +57,7 @@ Ask Claude in any chat. For example:
 
 ### From the Artifacts tab
 
-1.  Go to the "Artifacts" tab. If you have the new look, open "Library," click "New," and select "More."
+1.  Go to the **Artifacts** tab. If you see your library instead, open it and select "Artifacts" if you see tabs. If there are no templates on the page, click "New" in the top right. If you don't see **Data** in the menu, select "More templates" or "More."
 
 2.  Select "Data."
 
@@ -113,7 +115,7 @@ The query shows as certified after a check finishes.
 
 ## Share and send your work
 
-Everything you make in Claude Data starts private to you. To share it, open it and click "Share." They can also be shared outside your organization. Learn more about **[sharing artifacts](../15-Claude-AI-Features/share-artifacts-claude-help-center.md)**.
+Everything you make in Claude Data starts private to you. To share it, open it and click "Share." They can also be shared outside your organization. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
 ## Share live results with your organization (beta)
 

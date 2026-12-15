@@ -2,7 +2,7 @@
 title: "Claude Partner Network Directory"
 source_url: "https://www.claude.com/partners/services"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:33:03Z"
+fetched_at: "2026-12-15T06:26:17Z"
 tags: ["api"]
 ---
 
@@ -278,6 +278,14 @@ Global Premier
 Preferred
 
 Select
+
+Partner Track
+
+All
+
+Reseller
+
+Services
 
 Remote Service Coverage
 

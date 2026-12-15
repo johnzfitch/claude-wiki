@@ -2,7 +2,7 @@
 title: "Collaborate with your team in Claude artifacts · Claude Academy"
 source_url: "https://support.claude.com/en/articles/9945615-intro-to-artifacts"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-12T06:22:04Z"
+fetched_at: "2026-12-15T06:25:40Z"
 tags: ["claude-ai"]
 ---
 
@@ -70,7 +70,7 @@ Once you have one artifact, build the next from it without explaining the work a
 
 You can share an artifact and edit it directly with your team, on a page that Claude hosts. Everyone opens the same page and sees the artifact and its comments, not your conversation with Claude. In a doc, deck, design, sheet, or whiteboard, people with edit access can work at the same time and see each other's changes as they happen. Claude keeps working on it too, whenever you or a teammate with edit access asks for a change.
 
-Other people can't open an artifact until you share it. To share, click **Share** at the top right of the artifact and choose what each person can do. People you invite need a Claude account. For every sharing setting and the options on each plan, see [Share artifacts(opens in new tab)](https://support.claude.com/en/articles/9547008-share-artifacts) in the Help Center.
+Other people can't open an artifact until you share it. To share, click **Share** at the top right of the artifact and choose what each person can do. People you invite need a Claude account. For every sharing setting and the options on each plan, see [Share artifacts(opens in new tab)](share-artifacts.md) in the Help Center.
 
 On Team and Enterprise plans, you can also share with everyone in your organization. Anyone there can then open the artifact, even people you didn't send the link to, so check what's in it first. If only a few people should see it, share it with just those people.
 

@@ -2,7 +2,7 @@
 title: "Lotte Homeshopping Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/lotte-homeshopping"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:19Z"
+fetched_at: "2026-12-15T06:26:13Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -80,6 +80,21 @@ Lotte Homeshopping is moving beyond traditional retail automation with an expans
 “We’re transforming AI from a support tool to the primary engine of our quality systems,” explained Oh Ju-young. “What begins in QA will soon enhance everything from broadcast production to customer service.”
 
 This bold expansion leverages Claude’s intelligence and Sendbird’s infrastructure to reimagine retail operations across the enterprise. Oh Ju-young concluded, “We’re just beginning to explore the possibilities. The combination of Claude and Sendbird is opening doors we hadn’t even considered before.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

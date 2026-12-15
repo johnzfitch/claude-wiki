@@ -2,11 +2,13 @@
 title: "Get started with the new look in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:31:34Z"
+fetched_at: "2026-12-15T06:25:31Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with the new look in Claude
+
+Updated today
 
 
 This article explains how to find your way around the new look for Claude on the web and in Claude Desktop, and how to switch back to the old look. Your chats, projects, artifacts, plan, and models stay the same.
@@ -17,23 +19,23 @@ If your account menu shows "Try the new look," select it. Otherwise there's noth
 
 ## Check if you have the new look
 
-Click your initials or name in the lower left corner. If you see "Back to the old look," you have the new look.
+Click your initials or name in the lower left corner. If you see "Back to the old look," you have the new look. Seeing your library in your sidebar doesn't by itself mean you have it.
 
 ## What's in the sidebar
 
 The sidebar includes:
 
-- **New chat:** Start a chat. To start a project, doc, deck, or design, hover over "New chat" and click the arrow (or “Create,” if you see it).
+- **New chat:** Start a chat. To start a project, doc, deck, or design, click "Create" under "New chat."
 
-- **Pinned:** Find your pins at the top. To pin a chat, hover over it, click the three-dot menu "···," and select "Pin." To pin a connector app, hover over Library, click "+," and select "Pin to sidebar."
+- **Pinned:** Find your pins at the top. To pin a chat, hover over it, click the three-dot menu "···," and select "Pin." To pin a connector app, hover over your library, click "+," and select "Pin to sidebar."
 
 - **Sections:** Group chats, artifacts, projects, and apps under your own headings. Drag an item into a section, or click the three-dot menu "···" on the item and select "Move to section."
 
-- **Recents:** See chats from the last day, or your most recent chats. Click "Show all" to see the rest in Library. Hover over Recents and click the filter icon to show the last week or "All chats."
+- **Recents:** See chats from the last day, or your most recent chats. Click "Show more," then "Show all," to see the rest in your library. Hover over Recents and click the filter icon to show the last week or "All time."
 
-- **Projects:** Find all your projects.
+- **Projects:** Find all your projects. If you don't see it in the sidebar, open your library and select the Projects tab.
 
-- **Library:** Find your chats and artifacts, organized by day. To find a chat in a project, open the project.
+- **Your library:** Find your chats and artifacts. To find a chat in a project, open the project. If you see tabs there, right-click one and select "Pin to sidebar."
 
 - **Explore:** Find plugins, connectors, and skills, plus scheduled tasks and other features on your plan. You can also find artifacts people made with Claude and make your own versions. Learn more in **[Use Explore to find and make your own artifacts](https://support.claude.com/en/articles/18944521)**.
 

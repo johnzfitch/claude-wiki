@@ -2,7 +2,7 @@
 title: "Contextual retrieval in AI systems \\ Anthropic"
 source_url: "https://www.anthropic.com/news/contextual-retrieval"
 category: "19-Reference"
-fetched_at: "2026-12-14T06:31:41Z"
+fetched_at: "2026-12-15T06:25:53Z"
 tags: ["news-research", "rag"]
 ---
 

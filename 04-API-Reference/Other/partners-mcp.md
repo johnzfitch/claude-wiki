@@ -2,8 +2,7 @@
 title: "Connectors and plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/mcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:32:09Z"
-last_modified: "Mon, 14 Dec 2026 06:21:55 GMT"
+fetched_at: "2026-12-15T06:26:29Z"
 tags: ["api", "connectors", "plugins"]
 ---
 
@@ -62,7 +61,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Top connectors
 
-Show all 1302
+Show all 1305
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -174,7 +173,7 @@ Add Linear in Claude (opens in new tab)
 
 ## Top plugins
 
-[Show all 690](https://www.claude.com/marketplace/plugins)
+[Show all 712](https://www.claude.com/marketplace/plugins)
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -279,9 +278,40 @@ SEO and AI search visibility: site audits, keyword research, Search Console insi
 
 Add Rampify in Claude (opens in new tab)
 
+## New connectors
+
+Show all 3
+
+### [Modal](https://www.claude.com/marketplace/connectors/modal)
+
+Anthropic verifiedNew
+
+Train models, build agents, and serve AI applications at scale on Modal
+
+
+Add Modal in Claude (opens in new tab)
+
+### [Intuit Accountant Suite](https://www.claude.com/marketplace/connectors/intuit-accountant-suite)
+
+Anthropic verifiedTrending
+
+Categorize, reconcile, close and report on QuickBooks client books, built for accounting and bookkeeping firms.
+
+
+Add Intuit Accountant Suite in Claude (opens in new tab)
+
+### [Katana Cloud Inventory](https://www.claude.com/marketplace/connectors/katana-cloud-inventory)
+
+Anthropic verifiedNew
+
+Run inventory, orders and production in Katana from Claude
+
+
+Add Katana Cloud Inventory in Claude (opens in new tab)
+
 ## All connectors
 
-1302 connectors
+1305 connectors
 
 ### [Google Calendar](https://www.claude.com/marketplace/connectors/google-calendar)
 
@@ -310,15 +340,6 @@ Search, read, and upload files instantly
 
 Add Google Drive in Claude (opens in new tab)
 
-### [Notion](https://www.claude.com/marketplace/connectors/notion)
-
-Anthropic verified
-
-Connect your Notion workspace to search, update, and power workflows across tools
-
-
-Add Notion in Claude (opens in new tab)
-
 ### [Canva](https://www.claude.com/marketplace/connectors/canva)
 
 Anthropic verified
@@ -327,6 +348,15 @@ Search, create, autofill, and export Canva designs
 
 
 Add Canva in Claude (opens in new tab)
+
+### [Notion](https://www.claude.com/marketplace/connectors/notion)
+
+Anthropic verified
+
+Connect your Notion workspace to search, update, and power workflows across tools
+
+
+Add Notion in Claude (opens in new tab)
 
 ### [Slack](https://www.claude.com/marketplace/connectors/slack)
 
@@ -382,15 +412,6 @@ Connect to Asana to coordinate tasks, projects, and goals
 
 Add Asana in Claude (opens in new tab)
 
-### [HubSpot](https://www.claude.com/marketplace/connectors/hubspot)
-
-Anthropic verified
-
-CRM context for every answer, insight, and action
-
-
-Add HubSpot in Claude (opens in new tab)
-
 ### [Zoho People](https://www.claude.com/marketplace/connectors/zohopeople)
 
 Anthropic verifiedTrending
@@ -399,6 +420,15 @@ Zoho People MCP Server lets AI assistants access and manage employee and HR data
 
 
 Add Zoho People in Claude (opens in new tab)
+
+### [HubSpot](https://www.claude.com/marketplace/connectors/hubspot)
+
+Anthropic verified
+
+CRM context for every answer, insight, and action
+
+
+Add HubSpot in Claude (opens in new tab)
 
 ### [Linear](https://www.claude.com/marketplace/connectors/linear)
 
@@ -427,15 +457,6 @@ monday.com project management & CRM for projects, tasks, portfolios, boards, wor
 
 Add monday.com in Claude (opens in new tab)
 
-### [Zoom for Claude](https://www.claude.com/marketplace/connectors/zoom-for-claude)
-
-Anthropic verified
-
-Search, recap, and act on your Zoom meetings
-
-
-Add Zoom for Claude in Claude (opens in new tab)
-
 ### [Supabase](https://www.claude.com/marketplace/connectors/supabase)
 
 Anthropic verified
@@ -444,6 +465,15 @@ Manage databases, authentication, and storage
 
 
 Add Supabase in Claude (opens in new tab)
+
+### [Zoom for Claude](https://www.claude.com/marketplace/connectors/zoom-for-claude)
+
+Anthropic verified
+
+Search, recap, and act on your Zoom meetings
+
+
+Add Zoom for Claude in Claude (opens in new tab)
 
 ### [Box](https://www.claude.com/marketplace/connectors/box)
 
@@ -463,15 +493,6 @@ SEO and AI search visibility: site audits, keyword research, Search Console insi
 
 Add Rampify in Claude (opens in new tab)
 
-### [Shopify](https://www.claude.com/marketplace/connectors/shopify)
-
-Anthropic verified
-
-Build, manage, and analyze your Shopify store
-
-
-Add Shopify in Claude (opens in new tab)
-
 ### [PubMed](https://www.claude.com/marketplace/connectors/pubmed)
 
 Anthropic verified
@@ -480,6 +501,15 @@ Search biomedical literature from PubMed
 
 
 Add PubMed in Claude (opens in new tab)
+
+### [Shopify](https://www.claude.com/marketplace/connectors/shopify)
+
+Anthropic verified
+
+Build, manage, and analyze your Shopify store
+
+
+Add Shopify in Claude (opens in new tab)
 
 ### [Granola](https://www.claude.com/marketplace/connectors/granola)
 
@@ -490,13 +520,13 @@ The AI notepad for meetings, now in Claude. Ask about your notes, transcripts an
 
 Add Granola in Claude (opens in new tab)
 
-### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
+### [Vercel](https://www.claude.com/marketplace/connectors/vercel)
 
 Anthropic verified
 
-Manage your ElevenAgents voice agents in your chat
+Analyze, debug, and manage projects and deployments
 
 
-Add ElevenLabs in Claude (opens in new tab)
+Add Vercel in Claude (opens in new tab)
 
 [View more](https://www.claude.com/marketplace/connectors-plugins?page=2)

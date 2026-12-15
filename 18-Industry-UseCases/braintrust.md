@@ -2,7 +2,7 @@
 title: "Braintrust Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/braintrust"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:31:46Z"
+fetched_at: "2026-12-15T06:25:57Z"
 tags: ["api", "case-studies"]
 ---
 

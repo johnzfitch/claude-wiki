@@ -2,7 +2,7 @@
 title: "Assign a program to workspaces in Claude Console | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16764810"
 category: "21-Account-Support"
-fetched_at: "2026-12-14T06:32:18Z"
+fetched_at: "2026-12-15T06:25:07Z"
 tags: ["account"]
 ---
 
@@ -63,7 +63,7 @@ Some programs can’t be assigned to the default workspace. If your program is o
 
 **Important:** Some programs have a seat cap. If your organization goes over the cap, assigned workspaces lose access until it’s back under the limit.
 
-Learn more about **[creating and managing Workspaces in the Claude Console](../13-Enterprise-Admin/creating-and-managing-workspaces-in-the-claude-console.md)**.
+Learn more about **[creating and managing Workspaces in the Claude Console](https://support.claude.com/en/articles/9796807-creating-and-managing-workspaces-in-the-claude-console)**.
 
 **Note:** If support asks for your workspace ID, go to the **Workspaces** page (platform.claude.com/settings/workspaces) and select your workspace. Workspace IDs start with `wrkspc_`. Your organization ID is on the **Organization** page (platform.claude.com/settings/organization).
 

@@ -177,11 +177,11 @@ When you change a live app, the Console asks you to prove a domain only if you c
 
 - **The domain still reads Not proven:** The DNS change hasn’t taken effect. Close the dialog box and come back later. If you were publishing, click **Publish app** again. If you were changing a live app, make the same edit again: the Console gives you the same record until it expires.
 - **Check says that the record has expired:** A record works for 30 days from when the Console first displays it. Click **Get a new record** and add the new record.
-- **The dialog box displays a message in place of a record:** The message might say, for example, that your organization already has 20 domain names. You can’t continue until that’s resolved. For help, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+- **The dialog box displays a message in place of a record:** The message might say, for example, that your organization already has 20 domain names. You can’t continue until that’s resolved. For help, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 ### If the app isn’t approved
 
-You can’t publish the app again yourself, and a change doesn’t start a new review. To ask for another review, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support). After a rejected change to a live app, the change stays in effect, and new connections stay limited to your test users.
+You can’t publish the app again yourself, and a change doesn’t start a new review. To ask for another review, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md). After a rejected change to a live app, the change stays in effect, and new connections stay limited to your test users.
 
 ### While a change is in review or not approved
 

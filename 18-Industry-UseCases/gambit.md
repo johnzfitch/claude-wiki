@@ -2,7 +2,7 @@
 title: "Gambit Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/gambit"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:14Z"
+fetched_at: "2026-12-15T06:26:07Z"
 tags: ["api", "case-studies", "claude-code"]
 ---
 
@@ -97,7 +97,25 @@ Gambit already goes beyond simple step-by-step instructions, handling timing, he
 Gambit sees hardware as the next big wave for AI. As models get cheaper and more capable, the physical devices around them matter more. “If you’re building hardware that operates in the real world, you need a model that can reason under uncertainty, maintain long-running context, and communicate clearly with humans,” said Maffeo. “That’s where Claude stands out.”
 
 
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
 ## Related stories
+
+
+### How Doppel is building phishing defenses that repair themselves with Claude
 
 
 ### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
@@ -107,6 +125,3 @@ Gambit sees hardware as the next big wave for AI. As models get cheaper and more
 
 
 ### Re-engineering how a global enterprise builds itself
-
-
-### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks

@@ -2,7 +2,7 @@
 title: "Qonto Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/qonto"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:24Z"
+fetched_at: "2026-12-15T06:26:20Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -86,6 +86,21 @@ Transfers now get sent 2x faster: the user uploads an invoice and the operator a
 One solo entrepreneur hands over two or three new clients a day; the operator agent does client creation and invoice drafting in one go, giving him back half a day of admin every month. Another manages 500-plus invoices a month for 550 clients. He tried the operator on his whole billing file to see if it could produce the batch in one shot. It could. He’s now weighing moving his entire client base to Qonto.
 
 Banking reconciliation, one of customers’ most painful tasks, is next on the roadmap. The medium-term ambition changes who starts the conversation. “The next step is moving to proactivity,” Cornay said. “We start to pull the user when their attention is required, when there is an alert, versus having the user go into the app to perform tasks. This, we believe, at some point may disappear.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -1,6 +1,6 @@
 # Models
 
-92 pages. The full text of every page is in [llms.txt](llms.txt).
+93 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [Adapt to new model personas after deprecations | Claude Help Center](adapting-to-new-model-personas-after-deprecations.md) — Model deprecations and retirements are routine parts of the model lifecycle. While we would like to keep past models publicly available as we continue to…
 - [Applying Claude Opus 4.5's strengths to your everyday work | Claude by Anthropic](applying-claude-opus-4-5-s-strengths-to-your-everyday-work.md) — Learn how Claude Opus 4.5 excels at complex multi-step work including long conversations, polished document creation, and sophisticated coding.
@@ -73,6 +73,7 @@
 - [Migration guides - Claude Platform Docs](about-claude-models-migration-guide.md) — Guides for migrating to the latest Claude models from previous Claude versions
 - [Model deprecations - Claude Platform Docs](about-claude-model-deprecations.md) — See which Claude models are active, deprecated, or retired, and find retirement dates and recommended replacements for models and API parameters.
 - [Model IDs and versioning - Claude Platform Docs](about-claude-models-model-ids-and-versions.md) — How Claude model IDs are structured and versioned, including the dateless format introduced with the Claude 4.6 generation and what it means for stability.
+- [Model router in unified Claude (beta) | Claude Help Center](model-router-in-unified-claude-beta.md) — Learn how the model router in unified Claude picks a model and effort level for each chat, and how to turn it on.
 - [Models overview - Claude Platform Docs](about-claude-models-overview.md) — Claude is a family of state-of-the-art large language models developed by Anthropic. Compare the current lineup, find the model ID for every platform, and open…
 - [Models overview - Claude Platform Docs](platform-claude-com-about-claude-models-overview.md) — Claude is a family of state-of-the-art large language models developed by Anthropic. Compare the current lineup, find the model ID for every platform, and open…
 - [Optimizing for cost and intelligence - Claude Platform Docs](about-claude-models-optimizing-for-cost-and-intelligence.md) — Balance cost and intelligence on the Claude Platform, with measured results for prompt caching, effort, model choice, output caps, and multimodel strategies.

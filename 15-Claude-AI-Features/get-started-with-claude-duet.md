@@ -2,7 +2,7 @@
 title: "Get started with Claude Duet | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:32:20Z"
+fetched_at: "2026-12-15T06:25:10Z"
 tags: ["claude-ai", "claude-code", "search"]
 ---
 
@@ -243,7 +243,7 @@ Your Claude Duet scheduled tasks stop, but scheduled tasks in projects keep runn
 
 Your other connectors and the memory saved to your Claude account aren't deleted. Some artifacts and files may be kept.
 
-If you no longer have access to Claude Duet, go to **Settings \> Privacy** on claude.ai. If you don't see the option there, **[contact Support](how-to-get-support-claude-help-center.md)**.
+If you no longer have access to Claude Duet, go to **Settings \> Privacy** on claude.ai. If you don't see the option there, **[contact Support](https://support.claude.com/en/articles/9015913)**.
 
 ## Delete your organization's data
 
@@ -257,7 +257,7 @@ On Team plans, owners can delete their organization's Claude Duet data, although
 
 4.  Type your organization's name. The dialog lists what's kept.
 
-Deletion starts after seven days and can't be undone, and you'll need to keep Claude Duet off for 30 days. To cancel the deletion, **[contact Support](how-to-get-support-claude-help-center.md)** with the request ID by the date in our email.
+Deletion starts after seven days and can't be undone, and you'll need to keep Claude Duet off for 30 days. To cancel the deletion, **[contact Support](https://support.claude.com/en/articles/9015913)** with the request ID by the date in our email.
 
 ------------------------------------------------------------------------
 
@@ -271,7 +271,7 @@ Where to get help with a purchase depends on the problem:
 
 - **A Shop Pay charge or Shop Pay account problem:** Contact **[Shop support](https://help.shop.app/en/shop/report-issue/contact-the-shop-support-team)**.
 
-- **Claude Duet chose a different product, store, or option than you intended:** Contact us. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+- **Claude Duet chose a different product, store, or option than you intended:** Contact us. Learn more about **[how to get support](how-to-get-support.md)**.
 
 ------------------------------------------------------------------------
 

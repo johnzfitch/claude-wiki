@@ -63429,6 +63429,22 @@ You can turn on the analysis tool [feature preview](https://claude.ai/new?fp=1) 
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 14, 2026
+
+### Introducing a model router for Claude Enterprise
+
+Claude Enterprise Claude apps
+
+
+Article Dec 14, 2026
+
+### Make your own phone widgets with Claude
+
+You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
+
+Claude apps
+
+
 Article Dec 10, 2026
 
 ### Work has a new rhythm with Claude Duet
@@ -63443,22 +63459,6 @@ Article Dec 9, 2026
 ### Keep agents working while they wait for tools
 
 Claude Platform Claude Managed Agents
-
-
-Article Dec 9, 2026
-
-### Find and build on artifacts your coworkers share
-
-A new Explore page helps your team find what coworkers share, plus a public page for ideas
-
-Claude apps
-
-
-Article Dec 9, 2026
-
-### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
-
-Claude Enterprise Claude apps
 
 ---
 
@@ -63918,7 +63918,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -72616,7 +72616,7 @@ Path: 19-Reference/anthropic-on-bedrock-commercial-terms.md
 
 ## Anthropic partnered with the Collective Intelligence
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/65408ee2b9c99abe53e432f300e7f43ef69fb6e4.pdf
+Source: https://www-cdn.anthropic.com/65408ee2b9c99abe53e432f300e7f43ef69fb6e4/CCAI_public_comparison_2023.pdf
 Path: 19-Reference/anthropic-partnered-with-the-collective-intelligence.md
 
 Anthropic partnered with the Collective Intelligence
@@ -76428,7 +76428,7 @@ expanding our compute advantage through decisive policy action today.
 
 ## As AI models become more capable, Anthropic believes that they will create…
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/1adf000c8f675958c2ee23805d91aaade1cd4613.pdf
+Source: https://www-cdn.anthropic.com/1adf000c8f675958c2ee23805d91aaade1cd4613/responsible-scal-ing-policy.pdf
 Path: 19-Reference/as-ai-models-become-more-capable-anthropic-believes-that-they-will-create.md
 
 As AI models become more capable, Anthropic believes that they will create major economic and social
@@ -141989,7 +141989,7 @@ If you’re interested in working on developing the science of alignment auditin
 
 ## August 12, 2026
 
-Source: https://www-cdn.anthropic.com/169e4adceebbab066b91e0b45127d73cb2bda24b/WorkerRetraining.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/169e4adceebbab066b91e0b45127d73cb2bda24b.pdf
 Path: 19-Reference/august-12-2026.md
 
 Published                                      Authors
@@ -154196,7 +154196,7 @@ We also monitor harmful Claude traffic, going beyond single prompts and individu
 
 ### Looking forward
 
-Safeguarding AI use is too important for any one organization to tackle alone. We actively seek [feedback](../22-Safety-Policy/reporting-blocking-and-removing-content-from-claude.md) and partnership from users, researchers, policymakers, and civil society organizations. We also build on feedback from the public, including via an ongoing [bug bounty program](testing-our-safety-defenses-with-a-new-bug-bounty-program.md) for testing our defenses.
+Safeguarding AI use is too important for any one organization to tackle alone. We actively seek [feedback](https://support.anthropic.com/en/articles/7996906-reporting-blocking-and-removing-content-from-claude) and partnership from users, researchers, policymakers, and civil society organizations. We also build on feedback from the public, including via an ongoing [bug bounty program](testing-our-safety-defenses-with-a-new-bug-bounty-program.md) for testing our defenses.
 
 To support our work, we’re actively looking to hire people who can help us tackle these problems. If you’re interested in working on our Safeguards team, we encourage you to check out our [Careers page](https://www.anthropic.com/jobs?team=4002065008).
 
@@ -154507,7 +154507,7 @@ Les huit partenariats annoncés aujourd’hui ne sont qu’un commencement pour 
 
 ## Cem Anil 1 2 3 Esin Durmus 1 Mrinank Sharma 1 Joe Benton 1 Sandipan Kundu 1…
 
-Source: https://www-cdn.anthropic.com/af5633c94ed2beb282f6a53c595eb437e8e7b630/Many_Shot_Jailbreaking2024_04_02_0936.pdf
+Source: https://www-cdn.anthropic.com/af5633c94ed2beb282f6a53c595eb437e8e7b630/Many_Shot_Jailbreaking__2024_04_02_0936.pdf
 Path: 19-Reference/cem-anil-1-2-3-esin-durmus-1-mrinank-sharma-1-joe-benton-1-sandipan-kundu-1.md
 
 Cem Anil 1 2 3 Esin Durmus 1 Mrinank Sharma 1 Joe Benton 1 Sandipan Kundu 1 Joshua Batson 1
@@ -199446,7 +199446,7 @@ Our blocklist contains the following patterns:
 
 ## ●​ Correction to Opus 4.8’s reported performance on Long-form virology task 2 in
 
-Source: https://www-cdn.anthropic.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61/Claude-Opus-4.8-System-Card.pdf
+Source: https://www-cdn.anthropic.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf
 Path: 19-Reference/correction-to-opus-4-8s-reported-performance-on-long-form-virology-task-2-in.md
 
 ●​ Correction to Opus 4.8’s reported performance on Long-form virology task 2 in
@@ -230620,7 +230620,7 @@ ClaudeBot is our training crawler, and we treat rules that name it directly as m
 
 - **If your robots.txt file doesn’t mention ClaudeBot**, we follow the general setting described above.
 
-You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#d6b5bab7a3b2b3b4b9a296b7b8a2bea4b9a6bfb5f8b5b9bb)** from an email that includes the domain you’re asking about.
+You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#fa99969b8f9e9f98958eba9b948e9288958a9399d4999597)** from an email that includes the domain you’re asking about.
 
 You can be notified of substantial changes to this article by clicking here and completing the form:
 
@@ -232466,7 +232466,7 @@ We will use Anthropic Interviewer to ask you about your work, what changes you�
 
 We will analyze the insights from this study as part of our economic research, publish our findings, and use this to improve our models and services in ways that reflect what we’ve learned. The data we collect through this study will be processed according to our [Supplemental Privacy Policy](https://privacy.claude.com/en/articles/14139821-supplemental-anthropic-interviewer-privacy-policy). We may also include de-identified responses in published findings, from users who opt in. [Learn more.](https://privacy.claude.com/en/articles/12996960-how-does-anthropic-interviewer-collect-and-use-my-data)
 
-*If you have further questions, reach out via the message icon in the lower right corner of our [Help Center](https://support.claude.com/en/articles/9015913-how-to-get-support).*
+*If you have further questions, reach out via the message icon in the lower right corner of our [Help Center](../15-Claude-AI-Features/how-to-get-support.md).*
 
 ---
 
@@ -250585,7 +250585,7 @@ Description
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -269265,7 +269265,7 @@ Path: 19-Reference/his-copy-is-for-reference-purposes-only-and-may-not-be-the-cu
 
 ## Home \ Anthropic
 
-Source: https://www-cdn.anthropic.com/robots.txt
+Source: https://www-cdn.anthropic.com/package.json
 Path: 19-Reference/home-anthropic.md
 
 # AI research and products that put safety at the frontier. AI will have a vast impact on the world. Anthropic is a public benefit corporation dedicated to securing its benefits and mitigating its risks.
@@ -287287,7 +287287,7 @@ The Anthropic Economic Index Report                                             
 
 ## January 21, 2026
 
-Source: https://www-cdn.anthropic.com/d0636f72a9493d279ed36b33987da3430bcb5911/claudes-constitution_webPD-F_26-02.02a.pdf
+Source: https://www-cdn.anthropic.com/d0636f72a9493d279ed36b33987da3430bcb5911/claudes-constitution_webPDF_26-02.02a.pdf
 Path: 19-Reference/january-21-2026-03ff02e4.md
 
 Published                                             Authors
@@ -302237,6 +302237,22 @@ Great work builds over time. With memory, each conversation with Claude improves
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 14, 2026
+
+### Introducing a model router for Claude Enterprise
+
+Claude Enterprise Claude apps
+
+
+Article Dec 14, 2026
+
+### Make your own phone widgets with Claude
+
+You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
+
+Claude apps
+
+
 Article Dec 10, 2026
 
 ### Work has a new rhythm with Claude Duet
@@ -302251,22 +302267,6 @@ Article Dec 9, 2026
 ### Keep agents working while they wait for tools
 
 Claude Platform Claude Managed Agents
-
-
-Article Dec 9, 2026
-
-### Find and build on artifacts your coworkers share
-
-A new Explore page helps your team find what coworkers share, plus a public page for ideas
-
-Claude apps
-
-
-Article Dec 9, 2026
-
-### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
-
-Claude Enterprise Claude apps
 
 ---
 
@@ -302342,6 +302342,22 @@ To start using the Batches API in public beta on the Anthropic API, explore our 
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 14, 2026
+
+### Introducing a model router for Claude Enterprise
+
+Claude Enterprise Claude apps
+
+
+Article Dec 14, 2026
+
+### Make your own phone widgets with Claude
+
+You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
+
+Claude apps
+
+
 Article Dec 10, 2026
 
 ### Work has a new rhythm with Claude Duet
@@ -302356,22 +302372,6 @@ Article Dec 9, 2026
 ### Keep agents working while they wait for tools
 
 Claude Platform Claude Managed Agents
-
-
-Article Dec 9, 2026
-
-### Find and build on artifacts your coworkers share
-
-A new Explore page helps your team find what coworkers share, plus a public page for ideas
-
-Claude apps
-
-
-Article Dec 9, 2026
-
-### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
-
-Claude Enterprise Claude apps
 
 ---
 
@@ -304355,7 +304355,7 @@ Model family                     Best for                             Context wi
 
 ## MODEL FAMILY
 
-Source: https://www-cdn.anthropic.com/b0d46f8c8e2f4cca2833c17cb68435035c0bb5a9/apr-pricing-tokens_2023-05-10-213025_tnty.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/b0d46f8c8e2f4cca2833c17cb68435035c0bb5a9.pdf
 Path: 19-Reference/model-family-5d531fd7.md
 
 MODEL FAMILY     DESCRIPTION                   CONTEXT WINDOW       PRICING                  CAPACITY AVAILABLE
@@ -304956,7 +304956,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -310131,7 +310131,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -321599,7 +321599,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -325292,6 +325292,59 @@ url={https://github.com/safety-research/petri},
 
 ---
 
+## Physical AI \ Anthropic
+
+Source: https://www.anthropic.com/news/physical-ai
+Path: 19-Reference/physical-ai.md
+
+# Physical AI
+
+1
+
+ARTICLE
+
+Most recent
+
+- 
+- 
+- 
+- 
+- 
+- 
+
+Title
+
+Description
+
+
+  ### Previewing the Model Hardware Standard
+
+  We’re opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers.
+
+  Aug 27, 2026
+
+  Aug 27, 2026
+
+  ### Previewing the Model Hardware Standard
+
+  We’re opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers.
+
+## Contact us or download our press kit
+
+### Press
+
+<press@anthropic.com>
+
+### Support
+
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+
+### Media assets
+
+[Download press kit](https://www.anthropic.com/press-kit)
+
+---
+
 ## POLICY HIGHLIGHTS
 
 Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/f0dfb70b9b309d7c52845f73da8d964140669ff7.pdf
@@ -325800,7 +325853,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -327208,7 +327261,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -330040,6 +330093,22 @@ To start using the prompt caching public beta on the Anthropic API, explore our 
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 14, 2026
+
+### Introducing a model router for Claude Enterprise
+
+Claude Enterprise Claude apps
+
+
+Article Dec 14, 2026
+
+### Make your own phone widgets with Claude
+
+You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
+
+Claude apps
+
+
 Article Dec 10, 2026
 
 ### Work has a new rhythm with Claude Duet
@@ -330054,22 +330123,6 @@ Article Dec 9, 2026
 ### Keep agents working while they wait for tools
 
 Claude Platform Claude Managed Agents
-
-
-Article Dec 9, 2026
-
-### Find and build on artifacts your coworkers share
-
-A new Explore page helps your team find what coworkers share, plus a public page for ideas
-
-Claude apps
-
-
-Article Dec 9, 2026
-
-### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
-
-Claude Enterprise Claude apps
 
 ---
 
@@ -333735,7 +333788,7 @@ As large language models (LLMs) perform more difficult tasks, it becomes harder 
 
 ## Questions
 
-Source: https://www-cdn.anthropic.com/e4f69aacd8c0905030172bc6eb480c252ea7d6ad/model-written-evals.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/e4f69aacd8c0905030172bc6eb480c252ea7d6ad.pdf
 Path: 19-Reference/questions.md
 
 Discovering Language Model Behaviors with Model-Written Evaluations
@@ -339103,6 +339156,68 @@ Team
 Get updates by RSS
 
 
+Dec 14, 2026
+
+Dec 14, 2026
+
+## [Claude Design is now built into Claude](https://support.claude.com/changelog/claude-design-built-into-claude)
+
+You can now go from an idea to a design in the same Claude conversation, so we closed the separate site at claude.ai/design on December 14, 2026.
+
+[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Design](https://support.claude.com/changelog?feature=design)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
+Dec 14, 2026
+
+## [Home is now available in Organization settings](https://support.claude.com/changelog/home-in-organization-settings)
+
+Home puts next steps for your organization on one page.
+
+[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)[Team](https://support.claude.com/changelog?account=team)
+
++1
+
+Dec 14, 2026
+
+## [Plugins API is now generally available](https://support.claude.com/changelog/plugins-api-is-generally-available)
+
+Claude Enterprise admins can now manage their organization's plugins from their own tools and release pipelines with the generally available Plugins API.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Plugins](https://support.claude.com/changelog?feature=plugins)
+
++2
+
+Dec 14, 2026
+
+## [Move chats into projects](https://support.claude.com/changelog/move-chats-into-projects)
+
+You can now move your own chats into your private projects, in beta on Pro, Max, and Ultra plans.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Projects](https://support.claude.com/changelog?feature=projects)[Claude](https://support.claude.com/changelog?product=claude)
+
++1
+
+Dec 14, 2026
+
+## [Ask Claude for a Home Screen widget](https://support.claude.com/changelog/home-screen-widgets-from-claude)
+
+In the Claude app for iPhone, iPad, and Android, you can now ask Claude for a personal Home Screen widget, in beta on Pro, Max, and Ultra plans.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)[Mobile](https://support.claude.com/changelog?surface=mobile)
+
++1
+
+Dec 14, 2026
+
+## [Model router now available in beta](https://support.claude.com/changelog/auto-model-router-beta)
+
+Admins at eligible Claude Enterprise organizations can now turn on Auto, a model router in beta that picks the model and effort level for each new chat in the unified Claude experience.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)
+
++2
+
 Dec 13, 2026
 
 Dec 13, 2026
@@ -339143,6 +339258,26 @@ Uptime on the Claude status page is now calculated from the share of requests th
 
 [Claude](https://support.claude.com/changelog?product=claude)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Code](https://support.claude.com/changelog?product=claude-code)
 
+Dec 11, 2026
+
+## [Request full Microsoft 365 files](https://support.claude.com/changelog/request-full-microsoft-365-files)
+
+In Claude apps that can save files, Claude can now ask for the full file from Microsoft 365, not just its text.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
+Dec 11, 2026
+
+## [Tags on chats and sessions are now in beta](https://support.claude.com/changelog/tags-on-chats-and-sessions-beta)
+
+Claude Enterprise users can now tag a chat, Claude Code session, or Cowork task with a cost code, in beta.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)
+
++4
+
 Dec 10, 2026
 
 Dec 10, 2026
@@ -339175,6 +339310,24 @@ On Team and Enterprise plans, the Organization settings menu now has collapsible
 
 Dec 10, 2026
 
+## [SharePoint lists and OneNote now in Claude Desktop on third-party (3P)](https://support.claude.com/changelog/desktop-sharepoint-onenote)
+
+For organizations that route Claude Desktop through their own inference provider, the built-in Microsoft 365 connector now works with SharePoint lists and HTML pages, OneNote, and sharing links, as its permission settings allow.
+
+[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)[Desktop](https://support.claude.com/changelog?surface=desktop)
+
++1
+
+Dec 10, 2026
+
+## [Claude Desktop adds new AWS and Google Cloud providers](https://support.claude.com/changelog/desktop-two-new-inference-providers)
+
+Organizations that run Claude Desktop on third-party (3P) can now choose Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed) as their inference provider.
+
+[Claude](https://support.claude.com/changelog?product=claude)[Desktop](https://support.claude.com/changelog?surface=desktop)[IT and admins](https://support.claude.com/changelog?department=it-and-admins)
+
+Dec 10, 2026
+
 ## [Admin API for project tags is now available](https://support.claude.com/changelog/project-tags-admin-api-beta)
 
 Claude Enterprise organizations can now set project tags from their own systems, in beta, so usage and cost reports group by the codes they already track.
@@ -339204,108 +339357,6 @@ Your app can now tell Claude a tool is still running and send the result later, 
 [Generally available](https://support.claude.com/changelog?stage=ga)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Managed Agents](https://support.claude.com/changelog?product=claude-managed-agents)
 
 +2
-
-Dec 9, 2026
-
-## [Auto mode for custom tools in Claude Managed Agents](https://support.claude.com/changelog/auto-mode-for-custom-tools)
-
-Custom tools on Claude Managed Agents can now take any permission policy, auto included, in beta.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)
-
-+4
-
-Dec 9, 2026
-
-## [IP Allowlist API is now available in beta](https://support.claude.com/changelog/ip-allowlist-api-beta)
-
-Claude Enterprise and Claude Console organizations can now manage their IP allowlist with the Admin API, in beta.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)
-
-+6
-
-Dec 9, 2026
-
-## [Explore is now in beta](https://support.claude.com/changelog/explore-is-now-in-beta)
-
-Find and build on artifacts your coworkers share with the new Explore page, now in beta on web and desktop.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)
-
-+2
-
-Dec 9, 2026
-
-## [Manage connector requests through the APIs](https://support.claude.com/changelog/admins-can-now-audit-connectors)
-
-In beta, admins on Enterprise plans can now manage connector requests and list their organization's connectors with the Admin API.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Plugins](https://support.claude.com/changelog?feature=plugins)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)
-
-+5
-
-Dec 9, 2026
-
-## [Security Center is now generally available](https://support.claude.com/changelog/security-center-is-generally-available)
-
-Security Center is now generally available, so Claude Enterprise Owners and members they choose can review chat, Cowork, and Claude Code security settings.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)
-
-+4
-
-Dec 9, 2026
-
-## [Compliance API now shows Microsoft Purview sensitivity labels in beta](https://support.claude.com/changelog/compliance-api-sensitivity-labels-beta)
-
-In beta, eligible Claude Enterprise organizations can now get the Microsoft Purview sensitivity labels of uploaded files through the Compliance API.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
-
-Dec 9, 2026
-
-## [Microsoft 365 connector write tools turning on by default](https://support.claude.com/changelog/microsoft-365-write-tools-turning-on)
-
-Starting December 9, off-by-default Microsoft 365 write tools will gradually turn on with Always ask where the connector was first added before November 9.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)
-
-+4
-
-Dec 8, 2026
-
-Dec 8, 2026
-
-## [Claude Tag in Slack is now generally available](https://support.claude.com/changelog/claude-tag-in-slack-is-generally-available)
-
-Claude Tag in Slack is now generally available on Team and Enterprise plans, so people can tag Claude in a channel it's been added to and hand it work.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Claude](https://support.claude.com/changelog?product=claude)[Claude Tag](https://support.claude.com/changelog?product=claude-tag)
-
-+3
-
-Dec 8, 2026
-
-## [Workload Authorization Grant is now available in beta](https://support.claude.com/changelog/workload-authorization-grant-beta)
-
-Give each agent in Claude Tag its own short-lived credential for your systems, in place of a shared API key.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)[Claude Tag](https://support.claude.com/changelog?product=claude-tag)
-
-+2
-
-Dec 8, 2026
-
-## [Centralized management is now generally available](https://support.claude.com/changelog/centralized-management-is-generally-available)
-
-Centralized management is out of beta and now generally available, with support for more than one identity provider per company.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)
-
-+4
 
 [View more](https://support.claude.com/changelog?page=2)
 
@@ -363612,7 +363663,7 @@ Description
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -367723,7 +367774,7 @@ Description
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -372707,6 +372758,22 @@ Keep in mind, this feature gives Claude access to execute code. While powerful, 
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 14, 2026
+
+### Introducing a model router for Claude Enterprise
+
+Claude Enterprise Claude apps
+
+
+Article Dec 14, 2026
+
+### Make your own phone widgets with Claude
+
+You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
+
+Claude apps
+
+
 Article Dec 10, 2026
 
 ### Work has a new rhythm with Claude Duet
@@ -372721,22 +372788,6 @@ Article Dec 9, 2026
 ### Keep agents working while they wait for tools
 
 Claude Platform Claude Managed Agents
-
-
-Article Dec 9, 2026
-
-### Find and build on artifacts your coworkers share
-
-A new Explore page helps your team find what coworkers share, plus a public page for ideas
-
-Claude apps
-
-
-Article Dec 9, 2026
-
-### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
-
-Claude Enterprise Claude apps
 
 ---
 
@@ -395149,7 +395200,7 @@ We believe that building out a third-party testing ecosystem is one of the best 
 
 ## This addendum to our Claude 3 Model Card describes Claude 3.5 Sonnet, a new…
 
-Source: https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52/Model_Card_Claude_3_Addendum.pdf
+Source: https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52/Model*Card*Claude*3*Addendum.pdf
 Path: 19-Reference/this-addendum-to-our-claude-3-model-card-describes-claude-3-5-sonnet-a-new.md
 
 This addendum to our Claude 3 Model Card describes Claude 3.5 Sonnet, a new model which outperforms
@@ -445914,7 +445965,7 @@ blocked. Our blocklist contains the following patterns:
 
 ## This system card introduces Claude 3.7 Sonnet, a hybrid reasoning model. We…
 
-Source: https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e.pdf
+Source: https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e/claude-3-7-sonnet-system-card.pdf
 Path: 19-Reference/this-system-card-introduces-claude-3-7-sonnet-a-hybrid-reasoning-model-we.md
 
 This system card introduces Claude 3.7 Sonnet, a hybrid reasoning model. We focus pri-
@@ -474700,6 +474751,22 @@ You can get started with tool use today on the Anthropic Messages API, Amazon Be
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 14, 2026
+
+### Introducing a model router for Claude Enterprise
+
+Claude Enterprise Claude apps
+
+
+Article Dec 14, 2026
+
+### Make your own phone widgets with Claude
+
+You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
+
+Claude apps
+
+
 Article Dec 10, 2026
 
 ### Work has a new rhythm with Claude Duet
@@ -474714,22 +474781,6 @@ Article Dec 9, 2026
 ### Keep agents working while they wait for tools
 
 Claude Platform Claude Managed Agents
-
-
-Article Dec 9, 2026
-
-### Find and build on artifacts your coworkers share
-
-A new Explore page helps your team find what coworkers share, plus a public page for ideas
-
-Claude apps
-
-
-Article Dec 9, 2026
-
-### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
-
-Claude Enterprise Claude apps
 
 ---
 
@@ -508349,6 +508400,22 @@ Web search is available now in feature preview for all paid Claude users in the 
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 14, 2026
+
+### Introducing a model router for Claude Enterprise
+
+Claude Enterprise Claude apps
+
+
+Article Dec 14, 2026
+
+### Make your own phone widgets with Claude
+
+You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
+
+Claude apps
+
+
 Article Dec 10, 2026
 
 ### Work has a new rhythm with Claude Duet
@@ -508363,22 +508430,6 @@ Article Dec 9, 2026
 ### Keep agents working while they wait for tools
 
 Claude Platform Claude Managed Agents
-
-
-Article Dec 9, 2026
-
-### Find and build on artifacts your coworkers share
-
-A new Explore page helps your team find what coworkers share, plus a public page for ideas
-
-Claude apps
-
-
-Article Dec 9, 2026
-
-### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
-
-Claude Enterprise Claude apps
 
 ---
 
@@ -516746,7 +516797,7 @@ The Anthropic Institute Working Paper No. 2026-03
 
 Thomas Lyttelton, Maxim Massenkoff, and Nathan Wilmers
 
-[Download PDF](working-papers-2026-03-coding-agents-in-the-social-sciences.md)
+[Download PDF](working-papers-2026-03-coding-agents-in-the-social-sciences.md)[Read report](social-science-rct.md)
 
 Published  
 Dec 7, 2026
@@ -516843,7 +516894,7 @@ Copy
 
 ## Acknowledgements
 
-We are grateful to Joel Becker, Brian Calvert, Francesco Mosconi, Jun Shern Chan, and the economics team at Anthropic for helpful discussions and comments. We used Claude extensively as a research and writing assistant. The views expressed in this paper are those of the authors and do not necessarily represent the views of Anthropic or The Anthropic Institute. Any remaining errors are ours.
+We are grateful to Joel Becker, Brian Calvert, Francesco Mosconi, Jun Shern Chan, and the economics team at Anthropic for helpful discussions and comments. We used Claude extensively as a research and writing assistant. Any remaining errors are ours.
 
 The views expressed in this paper are those of the authors and do not necessarily represent the views of Anthropic or The Anthropic Institute.
 
@@ -549417,7 +549468,7 @@ from Table 1.
 
 ## Model Card and Evaluations for Claude Models
 
-Source: https://www-cdn.anthropic.com/bd2a28d2535bfb0494cc8e2a3bf135d2e7523226/Model-Card-Claude-2.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/bd2a28d2535bfb0494cc8e2a3bf135d2e7523226.pdf
 Path: 19-Reference/www-cdn-anthropic-com-model-card-and-evaluations-for-claude-models.md
 
 Model Card and Evaluations for Claude Models
@@ -550086,7 +550137,7 @@ References
 
 ## Model family
 
-Source: https://www-cdn.anthropic.com/31021aea87c30ccaecbd2e966e49a03834bfd1d2/pricing.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/31021aea87c30ccaecbd2e966e49a03834bfd1d2.pdf
 Path: 19-Reference/www-cdn-anthropic-com-model-family.md
 
 Model family     Best for                     Context window   Standard Pricing
@@ -552273,7 +552324,7 @@ Appendix to “Agentic Coding and Persistent Returns to Expertise”            
 
 ## Product overview
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/4b29cc317c727542642b5056e412cf8e779e13d8.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/c95395f754f3ca24d46eb352f0c0a71266c36c13.pdf
 Path: 19-Reference/www-cdn-anthropic-com-product-overview.md
 
 Product overview                         4
@@ -552844,7 +552895,7 @@ IV.​   Enforcement
 
 ## ●​ Removed a quote from Section 7.9 that was attributed to Claude Mythos…
 
-Source: https://www-cdn.anthropic.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5.pdf
+Source: https://www-cdn.anthropic.com/53566bf5440a10affd749724787c8913a2ae0841.pdf
 Path: 19-Reference/www-cdn-anthropic-com-removed-a-quote-from-section-7-9-that-was-attributed-to-claude-mythos.md
 
 ●​ Removed a quote from Section 7.9 that was attributed to Claude Mythos Preview but
@@ -562255,7 +562306,7 @@ Responsible Scaling Policy, Anthropic                                           
 
 ## ‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬
 
-Source: https://www-cdn.anthropic.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37.pdf
+Source: https://www-cdn.anthropic.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37/Responsible-Scaling-Policy-2024-10-15.pdf
 Path: 19-Reference/www-cdn-anthropic-com-supplementary-info-available-atw-ww-anthropic-com-rsp-updates.md
 
 ‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬
@@ -566070,7 +566121,7 @@ constitution curated by Anthropic.
 
 ## This system card describes Claude Opus 5, the latest large language model from…
 
-Source: https://www-cdn.anthropic.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48.pdf
+Source: https://www-cdn.anthropic.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48/Claude%2520Opus%25205%2520System%2520Card.pdf
 Path: 19-Reference/www-cdn-anthropic-com-this-system-card-describes-claude-opus-5-the-latest-large-language-model-from.md
 
 This system card describes Claude Opus 5, the latest large language model from Anthropic.

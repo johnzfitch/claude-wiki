@@ -2,8 +2,8 @@
 title: "Use Claude Code in the cloud - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-code-on-the-web"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:20:27Z"
-last_modified: "Sat, 12 Dec 2026 04:36:19 GMT"
+fetched_at: "2026-12-15T06:24:18Z"
+last_modified: "Tue, 15 Dec 2026 01:03:02 GMT"
 tags: ["authentication", "claude-code", "git", "github", "security"]
 ---
 
@@ -108,7 +108,7 @@ These features depend on the Claude GitHub App being installed on the repository
 
 In Anthropic-hosted environments, your GitHub credentials stay encrypted on Anthropic’s servers and never enter a session’s VM. GitHub operations from the VM go through the [GitHub proxy](cloud-environments.md#github-proxy), which attaches the credential on the server side. See [Connect from your terminal](web-quickstart.md#connect-from-your-terminal) for the `/web-setup` walkthrough, including what `/web-setup` stores and how to remove it.
 
-Organizations with [Zero Data Retention](zero-data-retention.md) enabled, or with the [HIPAA configuration](hipaa-setup.md) applied, can’t use `/web-setup` or other cloud session features. Organizations that use [customer-managed encryption keys](../04-API-Reference/Other/manage-claude-cmek.md) (CMEK) can’t start cloud sessions either.
+Organizations with [Zero Data Retention](zero-data-retention.md) enabled can’t use `/web-setup` or other cloud session features. Organizations that use [customer-managed encryption keys](../04-API-Reference/Other/manage-claude-cmek.md) (CMEK) can’t start cloud sessions either.If your organization has the [HIPAA configuration](hipaa-setup.md) applied, you can’t use `/web-setup`. An Owner can turn on cloud sessions once the [unified HIPAA configuration](hipaa-setup.md#cloud-sessions-and-remote-control-under-the-hipaa-configuration) is applied, so ask an Owner whether it’s applied and cloud sessions are on.
 
 ### [](#quick-setup-for-team-and-enterprise)Quick setup for Team and Enterprise
 
@@ -162,7 +162,11 @@ When a session completes, you can create a PR from claude.ai/code or [teleport](
 
 #### [](#send-local-repositories-without-github)Send local repositories without GitHub
 
-When you run `claude --cloud` with [feature-flag fetching](env-vars.md#features-that-need-feature-flag-fetching) on, Claude Code can bundle your local repository and upload it for the cloud session. For example, it uploads a repository that has no git remote, or a github.com repository without the Claude GitHub App, even if you connected GitHub with `/web-setup`. For a full clone, the bundle includes your repository history across all branches, plus uncommitted changes to tracked files. What happens to uncommitted changes in sensitive files depends on your platform:
+When you run `claude --cloud` with [feature-flag fetching](env-vars.md#features-that-need-feature-flag-fetching) on, Claude Code can bundle your local repository and upload it for the cloud session. For example, it uploads a repository that has no git remote, or a github.com repository without the Claude GitHub App, even if you connected GitHub with `/web-setup`.
+
+With the [HIPAA configuration](hipaa-setup.md) applied, Claude Code refuses to upload a local repository.
+
+For a full clone, the bundle includes your repository history across all branches, plus uncommitted changes to tracked files. What happens to uncommitted changes in sensitive files depends on your platform:
 
 - **macOS, Linux, and WSL**: Claude Code leaves uncommitted changes to files named like credentials or keys out of the upload. This includes `.env` files, Terraform `*.tfvars` files, and key files such as `id_rsa` and `*.pem`. It also leaves out uncommitted changes to files that a git filter such as Git LFS manages. A `Left on this machine:` notice names the files left out, and the session starts with the committed version of each, or without the file if none is committed.
 - **Native Windows**: uncommitted changes to tracked files upload as they are, whatever the file’s name. Stash or revert an edit you don’t want in the cloud session before you start it.

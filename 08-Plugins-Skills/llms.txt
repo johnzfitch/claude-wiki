@@ -8839,7 +8839,7 @@ Claude
 
 Claude Code
 
-690 plugins
+712 plugins
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -12155,7 +12155,7 @@ Specification
 
 ## Install and manage plugins - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/discover-plugins
+Source: https://code.claude.com/docs/en/plugins/install
 Path: 08-Plugins-Skills/discover-plugins.md
 
 ## On this page
@@ -12385,7 +12385,7 @@ In a terminal, the command prints `Installed plugin: formatter@your-org (scope: 
 
 ## [](#add-a-marketplace)Add a marketplace
 
-You only need this section when the plugin you want isn’t in Anthropic’s official marketplace, for example one a coworker published or one from Anthropic’s community marketplace. A marketplace is a catalog of plugins, and Claude Code has to know about a marketplace before you can install from it. You add a marketplace once. After that, its plugins appear on the **Discover** tab and install with `/plugin install <plugin>@<marketplace>` in a session or `claude plugin install <plugin>@<marketplace>` in your shell, where `<marketplace>` is the name the marketplace registered under. To do both in one step, see [Add a marketplace and install in one command](#add-a-marketplace-and-install-in-one-command). In a Claude Code session, run `/plugin marketplace add` followed by the marketplace’s source: a GitHub repository, a git repository on any host, a local directory or file, or a hosted `marketplace.json`.
+You only need this section when the plugin you want isn’t in Anthropic’s official marketplace, for example one a coworker published. A marketplace is a catalog of plugins, and Claude Code has to know about a marketplace before you can install from it. You add a marketplace once. After that, its plugins appear on the **Discover** tab and install with `/plugin install <plugin>@<marketplace>` in a session or `claude plugin install <plugin>@<marketplace>` in your shell, where `<marketplace>` is the name the marketplace registered under. To do both in one step, see [Add a marketplace and install in one command](#add-a-marketplace-and-install-in-one-command). In a Claude Code session, run `/plugin marketplace add` followed by the marketplace’s source: a GitHub repository, a git repository on any host, a local directory or file, or a hosted `marketplace.json`.
 
 | Source | What you type | Example |
 |:---|:---|:---|
@@ -12582,7 +12582,7 @@ To add, update, or remove a marketplace, type `/plugins` and open the **Marketpl
 
 ## [](#next-steps)Next steps
 
-- [Anthropic’s marketplaces](plugins-anthropic-marketplaces.md): how the official and community marketplaces differ and where to browse each one
+- [Anthropic’s marketplaces](plugins-anthropic-marketplaces.md): where to browse the official marketplace’s plugins
 - [Plugin loading reference](plugins-loading.md): why a plugin loaded, didn’t load, or didn’t change after an update
 - [Plugin security and trust](plugins-security.md): what to review before you install a plugin from a marketplace you don’t know
 - [Troubleshoot plugins](plugins-troubleshooting.md): install and marketplace error messages with their fixes
@@ -12810,6 +12810,15 @@ Start using Skills with Claude to build more powerful applications today.
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 14, 2026
+
+### Don't let infrastructure slow down your agent build
+
+Enterprise agent projects are rarely delayed because the agent is too hard to build. More often, they are blocked on data, access, and infrastructure.
+
+Claude Platform
+
+
 Article Dec 11, 2026
 
 ### Giving defenders the advantage in the AI transition
@@ -12837,15 +12846,7 @@ Common harness anti-patterns that hobble frontier models, and two commands in th
 
 Claude Platform Claude Code
 
-(opens in new tab)[](https://www.claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents)
-
-Article Dec 7, 2026
-
-### How Anthropic's engineers turn ideas into AI agents
-
-The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.
-
-Claude Platform
+(opens in new tab)
 
 ---
 
@@ -14518,10 +14519,10 @@ Path: 08-Plugins-Skills/plugins-anthropic-marketplaces.md
 Back to top
 
 - [Anthropic’s marketplaces](#anthropic%E2%80%99s-marketplaces)
+  - [Deprecated claude-community marketplace](#add-the-community-marketplace)
   - [Deprecated claude-code-plugins marketplace](#deprecated-claude-code-plugins-marketplace)
 - [Find plugins in the official marketplace](#find-plugins-in-the-official-marketplace)
 - [Browse and install from Anthropic’s marketplaces](#browse-and-install-from-anthropic%E2%80%99s-marketplaces)
-  - [Add the community marketplace](#add-the-community-marketplace)
 - [Third-party marketplaces](#third-party-marketplaces)
 - [Next steps](#next-steps)
 
@@ -14531,11 +14532,11 @@ Use plugins
 
 Copy pageCopy page
 
-Anthropic’s official and community plugin marketplaces for Claude Code: their names, repositories, how you add each, and where to browse their plugins.
+Get Anthropic’s official plugin marketplace for Claude Code, browse its plugins, and move off the deprecated marketplaces.
 
 Copy pageCopy page
 
-Anthropic publishes two general-purpose plugin marketplaces for Claude Code: [official](https://github.com/anthropics/claude-plugins-official) and [community](https://github.com/anthropics/claude-plugins-community). Each is a catalog of plugins in its own GitHub repository. When you install a plugin from one of them in a Claude Code session, you type the marketplace’s name after `@`, as in `/plugin install commit-commands@claude-plugins-official`. Use this page to distinguish the two marketplaces and to find where to check whether the official one holds a given plugin.
+Anthropic’s official plugin marketplace for Claude Code is a catalog of plugins in the [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official) GitHub repository. When you install a plugin from it in a Claude Code session, you type the marketplace’s name after `@`, as in `/plugin install commit-commands@claude-plugins-official`.
 
 These cases are covered on other pages:
 
@@ -14544,21 +14545,22 @@ These cases are covered on other pages:
 
 Go to the part of the page you need:
 
-- To distinguish the two marketplaces by repository, marketplace name, and how you get each one, see [Anthropic’s marketplaces](#anthropic%E2%80%99s-marketplaces).
+- To keep using a plugin from the community marketplace, see [Deprecated `claude-community` marketplace](#add-the-community-marketplace).
 - To find a plugin in the official marketplace, see [Find plugins in the official marketplace](#find-plugins-in-the-official-marketplace).
 
 ## [](#anthropic’s-marketplaces)Anthropic’s marketplaces
 
-A marketplace is a catalog of plugins that a repository defines in its `.claude-plugin/marketplace.json` file. The official and community marketplaces each come from their own GitHub repository. Anthropic also publishes topic-specific marketplaces, such as `anthropics/skills` and `anthropics/knowledge-work-plugins`, which you add in a Claude Code session with `/plugin marketplace add <owner>/<repo>`. This table gives each marketplace’s repository and marketplace name, which is what you type after `@` when you install a plugin from that marketplace. The community marketplace’s name is `claude-community`, not its repository name.
+A marketplace is a catalog of plugins that a repository defines in its `.claude-plugin/marketplace.json` file. Besides the official `claude-plugins-official` marketplace, Anthropic publishes topic-specific marketplaces, such as `anthropics/skills` and `anthropics/knowledge-work-plugins`, which you add in a Claude Code session with `/plugin marketplace add <owner>/<repo>`. Claude Code adds the official marketplace the first time you start an interactive terminal session, unless a [managed policy](plugins-org.md#allow-the-official-marketplace-and-your-own) or the `CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL` variable blocks it. If the official marketplace is missing, see [Marketplace `claude-plugins-official` not found](plugins-troubleshooting.md#marketplace-claude-plugins-official-not-found).
 
-|  | Official | Community |
-|:---|:---|:---|
-| Repository | [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official) | [`anthropics/claude-plugins-community`](https://github.com/anthropics/claude-plugins-community) |
-| Marketplace name | `claude-plugins-official` | `claude-community` |
-| What’s in it | Plugins Anthropic maintains, plus plugins from partners and other authors | Third-party plugins that their authors submitted to Anthropic |
-| How you get it | Claude Code adds it the first time you start an interactive terminal session, unless a [managed policy](plugins-org.md#allow-the-official-marketplace-and-your-own) or `CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL` blocks it. See [Marketplace `claude-plugins-official` not found](plugins-troubleshooting.md#marketplace-claude-plugins-official-not-found) if it’s missing | You add it in a Claude Code session with `/plugin marketplace add anthropics/claude-plugins-community` |
+### [](#add-the-community-marketplace)Deprecated `claude-community` marketplace
 
-If you wrote a plugin and want other people to install it, see [Publish a plugin](plugins-publish.md), which covers your own marketplace and submitting to Anthropic’s directory.
+The community marketplace, `claude-community` in [`anthropics/claude-plugins-community`](https://github.com/anthropics/claude-plugins-community), is deprecated, and plugins you installed from it may stop loading. If you [sign in to Claude Code with a claude.ai account](plugins-loading.md#sign-in-requirements-for-terminal-sync), switch to the plugin’s copy on claude.ai to keep using it:
+
+1.  Add the plugin to your account at [claude.ai/plugins](https://claude.ai/plugins), then start Claude Code again, which [downloads it in the background](plugins-loading.md#sync-timing-in-terminal-sessions).
+2.  To confirm the download, run `claude plugin list` in your shell and look for `<plugin>@synced` under `Synced from claude.ai`. It can show as not loaded until you disable the community copy.
+3.  In your shell, run `claude plugin disable <plugin>@claude-community` so that your next session [loads the claude.ai copy](plugins-loading.md#name-conflicts). For a plugin installed at project scope, run it in the project with `--scope local` to disable it for you alone.
+
+If you sign in another way, or the plugin isn’t on claude.ai or doesn’t sync, look for it in the [official marketplace](#find-plugins-in-the-official-marketplace) or [its author’s marketplace](#third-party-marketplaces). After you install it, disable the community copy with the command in step 3.
 
 ### [](#deprecated-claude-code-plugins-marketplace)Deprecated `claude-code-plugins` marketplace
 
@@ -14585,10 +14587,6 @@ You can search Anthropic’s marketplaces for a plugin in Claude Code, on the we
 - **On GitHub**: open `.claude-plugin/marketplace.json` in the marketplace’s repository, such as [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official). That file is the catalog itself.
 
 Anthropic’s directory is separate from these marketplaces. The directory is the catalog on claude.ai. A plugin you add from the directory on claude.ai reaches Claude Code through [account sync](plugins-loading.md#synced-plugins). To list your own plugin there, see [Submit to Anthropic’s directory](plugins-publish.md#submit-to-anthropics-directory). To install from the desktop app or from a script, or to see what a cloud session loads, see [Install plugins](discover-plugins.md).
-
-### [](#add-the-community-marketplace)Add the community marketplace
-
-The community marketplace isn’t registered until you add it. In a Claude Code session, run `/plugin marketplace add anthropics/claude-plugins-community`, then install with the `@claude-community` suffix. If `claude-plugins-official` isn’t on the **Marketplaces** tab of `/plugin`, add it the same way with `/plugin marketplace add anthropics/claude-plugins-official`. For `not found` errors and marketplaces that won’t add, see [Troubleshoot plugins](plugins-troubleshooting.md#install-a-plugin).
 
 ## [](#third-party-marketplaces)Third-party marketplaces
 
@@ -15824,7 +15822,7 @@ Automated code review for pull requests using multiple specialized agents with c
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/code-review)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/13c93bde72a6e3b1d001eab1bec73f9177f4fe1c/plugins/code-review)
 - 
 
   Installs 438,525
@@ -15892,7 +15890,7 @@ Agent that simplifies and refines code for clarity, consistency, and maintainabi
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/code-simplifier)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/13c93bde72a6e3b1d001eab1bec73f9177f4fe1c/plugins/code-simplifier)
 - 
 
   Installs 346,763
@@ -16438,7 +16436,7 @@ Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Con
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/external_plugins/context7)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/b0128d0087f8ba1c019f5eb68be4484c415c0e0f/external_plugins/context7)
 - 
 
   Installs 417,801
@@ -17161,7 +17159,7 @@ Comprehensive feature development workflow with specialized agents for codebase 
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/feature-dev)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/13c93bde72a6e3b1d001eab1bec73f9177f4fe1c/plugins/feature-dev)
 - 
 
   Installs 256,017
@@ -17229,7 +17227,7 @@ Frontend design skill for UI/UX implementation
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/frontend-design)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/13c93bde72a6e3b1d001eab1bec73f9177f4fe1c/plugins/frontend-design)
 - 
 
   Installs 1,134,112
@@ -17299,7 +17297,7 @@ Official GitHub MCP server for repository management. Create issues, manage pull
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/external_plugins/github)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/13c93bde72a6e3b1d001eab1bec73f9177f4fe1c/external_plugins/github)
 - 
 
   Installs 319,381
@@ -24850,7 +24848,7 @@ Continuous self-referential AI loops for interactive iterative development, impl
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/ralph-loop)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/13c93bde72a6e3b1d001eab1bec73f9177f4fe1c/plugins/ralph-loop)
 - 
 
   Installs 196,527
@@ -25911,7 +25909,7 @@ These marketplace names make up the official tier:
 - `first-party-plugins`
 - `claude-tag-plugins`
 
-For how the official and community marketplaces differ and where to browse what each one lists, see [Anthropic’s marketplaces](plugins-anthropic-marketplaces.md).
+To browse the official marketplace or move off a deprecated one, see [Anthropic’s marketplaces](plugins-anthropic-marketplaces.md).
 
 ## [](#review-a-plugin-before-you-install)Review a plugin before you install
 
@@ -27178,7 +27176,7 @@ Loading reference
 
 ## Plugins overview - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/plugins
+Source: https://code.claude.com/docs/en/plugins/overview
 Path: 08-Plugins-Skills/plugins.md
 
 ## On this page
@@ -27256,7 +27254,7 @@ A marketplace is a repository or directory with a `.claude-plugin/marketplace.js
 
 A plugin marketplace isn’t [Claude Marketplace](https://claude.com/marketplace). Claude Marketplace is the website at claude.com/marketplace where you browse plugins, connectors, partner products, and service partners. It isn’t a marketplace you add with `/plugin marketplace add`.
 
-Claude Code adds Anthropic’s official marketplace the first time you start an interactive terminal session, unless a [managed policy](plugins-org.md#allow-the-official-marketplace-and-your-own) blocks it. Claude Code doesn’t add Anthropic’s community marketplace on its own. To distinguish Anthropic’s marketplaces, read [Anthropic’s marketplaces](plugins-anthropic-marketplaces.md). To see what the official one lists, open the **Discover** tab of `/plugin` in a session or browse [Claude Marketplace](https://claude.com/marketplace/plugins). This diagram shows the path from a marketplace to your session. A marketplace lists a plugin, you install that plugin, and Claude Code loads its components.
+Claude Code adds Anthropic’s official marketplace the first time you start an interactive terminal session, unless a [managed policy](plugins-org.md#allow-the-official-marketplace-and-your-own) blocks it. For topic-specific and deprecated marketplaces, see [Anthropic’s marketplaces](plugins-anthropic-marketplaces.md). To see what the official one lists, open the **Discover** tab of `/plugin` in a session or browse [Claude Marketplace](https://claude.com/marketplace/plugins). This diagram shows the path from a marketplace to your session. A marketplace lists a plugin, you install that plugin, and Claude Code loads its components.
 
 [Install and manage plugins](discover-plugins.md#install-a-plugin) has the install steps for each place you run Claude Code. While you’re developing a plugin, load it straight from its folder with `--plugin-dir`, as [Develop without a marketplace](plugins-create.md#develop-without-a-marketplace) shows.
 
@@ -28768,7 +28766,7 @@ Back to top
   - [How Claude Code handles the frontmatter of a synced skill](#how-claude-code-handles-the-frontmatter-of-a-synced-skill)
   - [How Claude Code handles the body of a synced skill](#how-claude-code-handles-the-body-of-a-synced-skill)
   - [Skills from MCP servers](#skills-from-mcp-servers)
-  - [Skill features that don’t apply](#skill-features-that-don%E2%80%99t-apply)
+  - [Features Claude Code ignores in MCP skills](#features-claude-code-ignores-in-mcp-skills)
   - [Edit a skill during a session](#live-change-detection)
   - [Remove a skill](#remove-a-skill)
 - [Configure skills](#configure-skills)
@@ -29083,14 +29081,14 @@ In a terminal or VS Code session, a synced skill’s `!` lines, `@` file referen
 
 [MCP servers can provide skills](../06-MCP-Tools/General/mcp.md#use-skills-from-mcp-servers). Using them requires Claude Code v2.1.331 or later. Claude reads a skill’s supporting files from the server as [MCP resources](../06-MCP-Tools/General/mcp.md#use-mcp-resources). For prompts and rules, see [Approvals for MCP skills](../06-MCP-Tools/General/mcp.md#approvals-for-mcp-skills).
 
-#### [](#skill-features-that-don’t-apply)Skill features that don’t apply
+#### [](#features-claude-code-ignores-in-mcp-skills)Features Claude Code ignores in MCP skills
 
 Because the server supplies the content, you can’t use these features of [local skills](#where-skills-live) in an MCP skill:
 
-- **Frontmatter fields**: Claude Code ignores `allowed-tools`, `disallowed-tools`, `hooks`, `model`, `effort`, `context`, `agent`, `background`, `shell`, `paths`, and `metadata`
-- **[`!` commands](#inject-dynamic-context)**: they don’t run
-- **`@` references**: the files aren’t attached
-- **`${CLAUDE_PROJECT_DIR}` and `${CLAUDE_SESSION_ID}`**: they aren’t substituted
+- **Frontmatter fields**: `allowed-tools`, `disallowed-tools`, `hooks`, `model`, `effort`, `context`, `agent`, `background`, `shell`, `paths`, and `metadata`
+- [`!` commands](#inject-dynamic-context)
+- `@` file references
+- `${CLAUDE_PROJECT_DIR}` and `${CLAUDE_SESSION_ID}` substitution
 
 ### [](#live-change-detection)Edit a skill during a session
 

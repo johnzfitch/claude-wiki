@@ -2,11 +2,13 @@
 title: "Set up Code Review for Claude Code | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14233555-set-up-code-review-for-claude-code"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-14T06:31:37Z"
+fetched_at: "2026-12-15T06:25:12Z"
 tags: ["claude-code"]
 ---
 
 # Set up Code Review for Claude Code
+
+Updated today
 
 
 Code Review analyzes your GitHub pull requests and posts findings as inline comments on the lines of code where it found issues. A fleet of specialized agents examine the code changes in the context of your full codebase, looking for logic errors, security vulnerabilities, broken edge cases, and regressions.
@@ -161,9 +163,9 @@ If you’ve installed the Claude GitHub App but your repositories don’t appear
 
 2.  If your organization uses GitHub Enterprise Cloud with Enterprise Managed Users (EMU), authorize Claude while you're signed in with your managed account and have an active SSO session. There's no separate enterprise-level approval step.
 
-3.  Try disconnecting and reconnecting your GitHub account in Claude. Go to **[Customize \> Connectors](https://claude.ai/customize/connectors)**, disconnect GitHub, and connect it again. Which repositories the App can access is managed on GitHub's side, covered in step 1.
+3.  Try disconnecting and reconnecting your GitHub account in Claude. Go to **[your connectors](https://claude.ai/customize/connectors/yours)**, disconnect GitHub, and connect it again. Which repositories the App can access is managed on GitHub's side, covered in step 1.
 
-4.  If the issue persists, **[contact our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** with your organization name and GitHub organization name so we can investigate.
+4.  If the issue persists, **[contact our Support team](../15-Claude-AI-Features/how-to-get-support.md)** with your organization name and GitHub organization name so we can investigate.
 
 ### Code Review doesn’t start on a new PR
 

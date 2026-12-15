@@ -2,7 +2,7 @@
 title: "Control project sharing for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9927533-how-can-i-disable-public-projects"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:31:57Z"
+fetched_at: "2026-12-15T06:25:24Z"
 tags: ["claude-ai"]
 ---
 
@@ -81,4 +81,4 @@ On Enterprise plans, you can turn project sharing on or off for specific roles.
 
 - Existing sharing settings and permissions don't change.
 
-To learn how users share projects, see **[Manage project visibility and sharing](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing)**.
+To learn how users share projects, see **[Manage project visibility and sharing](manage-project-visibility-and-sharing.md)**.

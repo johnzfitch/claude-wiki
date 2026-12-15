@@ -2,11 +2,13 @@
 title: "Use artifacts with a keyboard or screen reader | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17457950-use-artifacts-with-a-keyboard-or-screen-reader"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:32:20Z"
+fetched_at: "2026-12-15T06:25:26Z"
 tags: ["claude-ai"]
 ---
 
 # Use artifacts with a keyboard or screen reader
+
+Updated today
 
 
 This article shows you how to move in and out of an artifact, comment on it, and use the keys that Claude Docs, Claude Slides, and Claude Design share, with a keyboard alone or with a screen reader. Each template's own article covers the keys for its editor.
@@ -69,7 +71,7 @@ Escape moves you outward one step at a time.
 
 The last step works when focus is on the panel itself. On one of the header's buttons, Escape acts on that button instead.
 
-**Note:** Legacy artifacts, the ones with controls at the top of the panel to view the code, copy the content, or download it, don't have the Escape route out of the artifact's content. An artifact opened on its own page, from the Artifacts tab or Library tab, has no panel to close.
+**Note:** Legacy artifacts, the ones with controls at the top of the panel to view the code, copy the content, or download it, don't have the Escape route out of the artifact's content. An artifact opened on its own page, from the **Artifacts** tab or your library, has no panel to close.
 
 ------------------------------------------------------------------------
 
@@ -153,4 +155,4 @@ One thing to be aware of in any artifact:
 
 - **Web page artifacts:** If an artifact that Claude wrote as a web page has no links or buttons, Tab skips it and the arrow keys don't scroll it.
 
-If something doesn't work with your keyboard or screen reader, we'd like to hear about it. Learn more about **[how to get support](how-to-get-support-claude-help-center.md)**.
+If something doesn't work with your keyboard or screen reader, we'd like to hear about it. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913)**.

@@ -2,7 +2,7 @@
 title: "This appendix contains additional details and results for “Enabling independent…"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/8a665c85eec3a63b4d86287b9255657016f50e29.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-13T06:22:15Z"
+fetched_at: "2026-12-15T06:25:51Z"
 tags: ["news-research"]
 ---
 

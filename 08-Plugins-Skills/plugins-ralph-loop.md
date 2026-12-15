@@ -2,8 +2,7 @@
 title: "Ralph Loop | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/ralph-loop"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-14T06:29:44Z"
-last_modified: "Mon, 14 Dec 2026 06:19:07 GMT"
+fetched_at: "2026-12-15T06:24:26Z"
 tags: ["plugins"]
 ---
 
@@ -19,7 +18,7 @@ Continuous self-referential AI loops for interactive iterative development, impl
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/plugins/ralph-loop)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/13c93bde72a6e3b1d001eab1bec73f9177f4fe1c/plugins/ralph-loop)
 - 
 
   Installs 196,527

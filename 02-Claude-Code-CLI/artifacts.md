@@ -2,8 +2,8 @@
 title: "Share session output as artifacts - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/artifacts"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:21:09Z"
-last_modified: "Sat, 12 Dec 2026 04:36:14 GMT"
+fetched_at: "2026-12-15T06:24:39Z"
+last_modified: "Tue, 15 Dec 2026 01:00:36 GMT"
 tags: ["claude-code", "connectors", "mcp"]
 ---
 
@@ -39,7 +39,7 @@ Back to top
   - [Draft a design canvas](#draft-a-design-canvas)
   - [Write a document with Claude Docs](#write-a-document-with-claude-docs)
 - [Sync a design system from your repository](#sync-a-design-system-from-your-repository)
-  - [Move a design system from standalone Claude Design](#move-a-design-system-from-standalone-claude-design)
+  - [Sync to a design system that moved from standalone Claude Design](#move-a-design-system-from-standalone-claude-design)
   - [Check why /design-sync didn’t publish an artifact](#design-sync-requirements)
 - [Page constraints](#page-constraints)
 - [Availability](#availability)
@@ -108,7 +108,7 @@ Claude picks the artifact’s title and a browser-tab icon that matches what the
 
 ### [](#when-claude-code-asks-before-publishing)When Claude Code asks before publishing
 
-A new artifact that Claude publishes in response to a prompt you type can go through without a permission prompt or classifier review. Outside `bypassPermissions` mode, the publish needs your approval in cases such as these, or the classifier’s review in [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode):
+Depending on your permission mode, a new artifact that Claude publishes in response to a prompt you type can go through without a permission prompt. Outside `bypassPermissions` mode, the publish needs your approval in cases such as these, or the classifier’s review in [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode):
 
 | When | What Claude Code does |
 |:---|:---|
@@ -363,29 +363,38 @@ If the repository has no earlier sync, Claude asks you to confirm a name, create
 - **Commit `.design-sync/artifact.json`**: Claude records the artifact’s link in this file, so you and your teammates update the same artifact on later syncs.
 - **Let teammates sync**: on Team and Enterprise plans, make them [editors](#let-someone-edit-with-you) of the artifact so their syncs can publish to it.
 
-### [](#move-a-design-system-from-standalone-claude-design)Move a design system from standalone Claude Design
+### [](#move-a-design-system-from-standalone-claude-design)Sync to a design system that moved from standalone Claude Design
 
-If your repository synced to standalone Claude Design, the separate site at claude.ai/design, move the design system to an artifact. The site closes by December 14, 2026. If the design system has already moved, `/design-sync` follows it without asking about the move, so go to step 4.
+If your repository synced to standalone Claude Design at claude.ai/design, which has closed, find the artifact that your design system moved to and give `/design-sync` its link.
 
 1
 
-Get the design system's link
+Find the artifact's link
 
-When `/design-sync` asks “Move this design system to Claude now?”, select **Move it to Claude**. Claude gives you the link to the design system’s page in standalone Claude Design and waits for you to say how the move went. To send this sync to standalone Claude Design and get the question again next time, select **Not now**.
+Open [**Settings \> Design systems**](https://claude.ai/settings/design-systems) on claude.ai, select the design system, and copy the artifact’s link. If the design system is missing or tagged **Standalone**, your next step depends on who owns it:
+
+- **You own it**: check [whether and how you can move it](../15-Claude-AI-Features/move-from-standalone-claude-design-to-claude.md), then repeat this step.
+- **Someone else owns it**: ask for the link. If it hasn’t moved, send them the [move guide](../15-Claude-AI-Features/move-from-standalone-claude-design-to-claude.md).
 
 2
 
-Start the move
+Get edit access to the artifact
 
-If you own the design system, open the link and [start the move](../15-Claude-AI-Features/move-from-standalone-claude-design-to-claude.md). If someone else owns it, send them the link. Ask them to tell you when the move finishes and to make you an [editor](#let-someone-edit-with-you) of the artifact.
+If someone else owns the artifact, ask them to make you an [editor](#let-someone-edit-with-you).
 
 3
 
-Sync to the moved design system
+Start the sync
 
-After the move finishes, tell Claude it’s done or run `/design-sync` again.
+Run `/design-sync`. Claude looks up the old design system first, so complete any sign-in or consent step it asks for, such as typing `/design-login`.
 
 4
+
+Give Claude the artifact's link
+
+When Claude reports that it can’t reach standalone projects and asks where to sync, answer with the artifact’s link. If the sync stops without asking, check the [`/design-sync` requirements](#design-sync-requirements).
+
+5
 
 Check the files and confirm
 
@@ -394,9 +403,11 @@ You can’t undo this sync’s changes to the artifact. When Claude shows the ar
 - **You don’t need them**: confirm.
 - **You need them or aren’t sure**: decline, open the artifact’s link, and select **Duplicate** in the title menu to keep a backup. If **Duplicate** is unavailable, ask the owner to duplicate the artifact. Then run `/design-sync` again and confirm.
 
+To sync to a new artifact instead, ask for a new Design System artifact when Claude asks where to sync. If the old design system has moved or moves later, you have two artifacts for one design system.
+
 ### [](#design-sync-requirements)Check why `/design-sync` didn’t publish an artifact
 
-If `/design-sync` says it can’t publish, offers only to build locally, or uploads to standalone Claude Design when you didn’t choose that, find the requirement you’re missing in this table. Fix it, start a new session, and run `/design-sync` again.
+If `/design-sync` says it can’t publish, offers only to build locally, or ends by saying it can’t reach standalone projects, fix whichever of these requirements you’re missing. Then start a new session and run `/design-sync` again.
 
 | Check | What you need |
 |:---|:---|

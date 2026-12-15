@@ -2,8 +2,8 @@
 title: "Claude Duet | Proactive AI agent for work"
 source_url: "https://www.claude.com/product/claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-14T06:32:11Z"
-last_modified: "Mon, 14 Dec 2026 06:21:58 GMT"
+fetched_at: "2026-12-15T06:26:31Z"
+last_modified: "Tue, 15 Dec 2026 06:20:07 GMT"
 tags: ["agents", "claude-ai"]
 ---
 
@@ -15,7 +15,7 @@ Claude Duet comes to you first and picks up tasks before you ask. Give it a bigg
 
 [Get the mobile app](https://www.claude.com/download)[Download for macOS](https://www.claude.com/download#desktop)
 
-Included with Pro, Max, Ultra, and Team plans. Enterprises can request private beta access. [See where it’s available](#get)
+Included with Pro, Max, Ultra, and Team plans. Enterprises can request private beta access. [See where it’s available (opens in new tab)](get-started-with-claude-duet.md)
 
 1.  8:30 AM
 
@@ -146,7 +146,7 @@ Gazi Ruhel, Senior Manager, Systems Engineering, Snyk
 
 Included with Pro, Max, Ultra, and Team plans. Enterprises can request the private beta through our sales team. Available in more than 150 countries.
 
-[Download Claude Duet](https://www.claude.com/download)[Download for macOS](https://www.claude.com/download#desktop)
+[Download Claude Duet](https://www.claude.com/download)[Download for macOS](https://www.claude.com/download#desktop)[Open on web](https://claude.ai/duet)
 
 ## FAQ
 

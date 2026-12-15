@@ -2,7 +2,7 @@
 title: "TELUS Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/telus"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:28Z"
+fetched_at: "2026-12-15T06:26:25Z"
 tags: ["api", "case-studies", "enterprise"]
 ---
 
@@ -89,7 +89,25 @@ As TELUS expands Claude’s integration into operational areas like finance, pla
 
 Looking ahead, TELUS envisions Claude enabling seamless information flow across their complex organization, creating unprecedented opportunities for collaboration and empowering team members to be more productive and find new, innovative ways to solve business challenges. With 13,000 custom AI solutions already deployed and growing, the vision is to create a workforce where AI amplifies human creativity at every level, proving that large organizations can embrace transformative technology without compromising on their fundamental values.
 
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
 ## Related stories
+
+
+### How Doppel is building phishing defenses that repair themselves with Claude
 
 
 ### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
@@ -99,6 +117,3 @@ Looking ahead, TELUS envisions Claude enabling seamless information flow across 
 
 
 ### Re-engineering how a global enterprise builds itself
-
-
-### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks

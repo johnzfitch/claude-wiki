@@ -2,11 +2,13 @@
 title: "Use connectors to extend Claude's capabilities | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11176164-pre-built-web-connectors-using-remote-mcp"
 category: "14-Connectors"
-fetched_at: "2026-12-14T06:31:59Z"
+fetched_at: "2026-12-15T06:24:43Z"
 tags: ["connectors", "enterprise", "security"]
 ---
 
 # Use connectors to extend Claude's capabilities
+
+Updated today
 
 
 This guide explains how to enable and use connectors with Claude to enhance its capabilities.
@@ -47,7 +49,7 @@ You can browse the directory from two areas:
 
 **From settings**
 
-1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2.  Click the “+” button next to **Connectors**.
 
@@ -185,7 +187,7 @@ Learn more about tool access modes: **[Manage Claude's tool access](../22-Safety
 
 To manage your connected services:
 
-1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  Go to **[your connectors](https://claude.ai/customize/connectors/yours)**.
 
 2.  View all your connected services in the **Connectors** section.
 
@@ -201,7 +203,7 @@ Custom connectors using remote MCP are available on Claude, Cowork, and Claude D
 
 In addition to directory connectors, you can add custom connectors:
 
-1.  Navigate to **[Customize \> Connectors](https://claude.ai/customize/connectors)**.
+1.  Go to **[the connectors page](https://claude.ai/customize/connectors)**.
 
 2.  Click “Add.”
 

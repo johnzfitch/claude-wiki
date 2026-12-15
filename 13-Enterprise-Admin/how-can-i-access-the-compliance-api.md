@@ -2,18 +2,20 @@
 title: "Access the Compliance API | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13015708-how-can-i-access-the-compliance-api"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-14T06:32:06Z"
+fetched_at: "2026-12-15T06:24:53Z"
 tags: ["api", "enterprise", "security"]
 ---
 
 # Access the Compliance API
+
+Updated today
 
 
 The Compliance API lets your organization programmatically pull activity feed events, chat data, and file content across all your Claude deployments. Use it to monitor, audit, and meet compliance requirements with your own tools.
 
 The Compliance API is available to Enterprise plan organizations and to Claude Platform customers in Claude chats. Organizations on Anthropic’s dedicated government deployments, such as Claude for Government, use **[a separate Compliance API](https://claude.com/docs/government/org-admin/compliance-api)**.
 
-**Important:** For Claude Enterprise organizations, only your organization's Primary Owner can enable the Compliance API, from **[Organization settings \> API](https://claude.ai/admin-settings/api-access)**. You can create a key on the same page by clicking "+Create key" under **Keys**. Owners can create keys limited to their own organization. If your parent organization is enrolled in Centralized Management, a parent Owner creates keys that cover every linked organization at **admin.claude.com \> API keys**. Owners see this page but not the **Compliance API** toggle—only the Primary Owner can turn the API on or off. Admins don't see the page at all. If your organization is linked to a parent organization, the parent organization's Primary Owner enables it and the setting applies to every linked organization. If your parent organization is enrolled in Centralized Management, a parent Owner turns it on at **admin.claude.com \> API keys**.
+To turn on the Compliance API and create keys, see **[Set up the Compliance API](../04-API-Reference/Other/manage-claude-compliance-api-access.md)**.
 
 ## Compliance API technical documentation
 

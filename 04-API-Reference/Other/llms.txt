@@ -905,8 +905,8 @@ For more information about using remote MCP servers with the Claude API, see the
 
 ## API key best practices: keep your keys safe and secure | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure
-Path: 04-API-Reference/Other/api-key-best-practices-keeping-your-keys-safe-and-secure.md
+Source: https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure
+Path: 04-API-Reference/Other/api-key-best-practices-keep-your-keys-safe-and-secure.md
 
 # API key best practices: keep your keys safe and secure
 
@@ -12755,7 +12755,7 @@ The following runtimes are supported:
 - Vercel Edge Runtime.
 - Jest 28 or greater with the `"node"` environment (`"jsdom"` is not supported at this time).
 - Nitro v2.6 or greater.
-- Web browsers: disabled by default to avoid exposing your secret API credentials (see [API key best practices](api-key-best-practices-keeping-your-keys-safe-and-secure.md)). Enable browser support by explicitly setting `dangerouslyAllowBrowser` to `true`.
+- Web browsers: disabled by default to avoid exposing your secret API credentials (see [API key best practices](https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure)). Enable browser support by explicitly setting `dangerouslyAllowBrowser` to `true`.
 
 Note that React Native is not supported at this time.
 
@@ -14295,7 +14295,7 @@ This error usually indicates an issue on your end, potentially related to your f
 
 - Ensure you're not using a VPN when running the request.
 
-If you need to [contact our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support) for further assistance, you can do so by clicking on the message icon in the bottom right of our Help Center, or by clicking your initials in the lower left corner of your Claude Console account, then "Get help."
+If you need to [contact our Support team](../../15-Claude-AI-Features/how-to-get-support.md) for further assistance, you can do so by clicking on the message icon in the bottom right of our Help Center, or by clicking your initials in the lower left corner of your Claude Console account, then "Get help."
 
 ---
 
@@ -32156,7 +32156,7 @@ While Anthropic reviews the app, its status is **In review**. For the outcomes, 
 
 - **The domain still shows Not proven yet:** A DNS change can take up to 48 hours to take effect. You can close the dialog box and come back later. If you were publishing, click **Publish app** again. If you were changing a live app, make the same edit again, and the Console gives you the same record until it expires.
 - **Check says that the record has expired:** The DNS record works for 30 days from when the Console first shows it. After that, click **Get a new record** and add the new record. A domain that shows **Proven** stays proven.
-- **The dialog box shows a message in place of a record:** For example, the message can say that your organization already has 20 domain names. You can’t continue until that is resolved. If you need help, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+- **The dialog box shows a message in place of a record:** For example, the message can say that your organization already has 20 domain names. You can’t continue until that is resolved. If you need help, [contact support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 ### Domain rules
 
@@ -32178,7 +32178,7 @@ During the review and after a **Not approved** result, your test users keep thei
 
 ### If the app isn’t approved
 
-You can’t publish the app again yourself. To ask about the decision, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support). You can still [change the app](#change-an-app-that-isnt-live), but a change doesn’t start a new review.
+You can’t publish the app again yourself. To ask about the decision, [contact support](../../15-Claude-AI-Features/how-to-get-support.md). You can still [change the app](#change-an-app-that-isnt-live), but a change doesn’t start a new review.
 
 ## Change a live app
 
@@ -32748,7 +32748,7 @@ For most refusals, the revocation endpoint returns HTTP 400 and a JSON body with
 | `invalid_request` | A parameter is missing or invalid: none or more than one of `token`, `connection_id`, and `user_profile_id`, a malformed ID, or a credential in the URL query string |
 | `invalid_request` | The user profile has too many connections for one request. It might have ended some, so end the rest with each `connection_id`. |
 | `invalid_client` | `auth.claude.com` couldn’t authenticate your app. Check your client assertion against [Client assertion claims](#client-assertion-claims). Your app’s **Client authentication history** doesn’t record this endpoint. |
-| `unauthorized_client` | Your app isn’t set up for this request. Contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or your Anthropic account team if you have one. |
+| `unauthorized_client` | Your app isn’t set up for this request. Contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or your Anthropic account team if you have one. |
 
 Other refusals carry only a status, and their body might not be JSON. When such a body is JSON, its `error` is an object, not a string:
 
@@ -33109,7 +33109,7 @@ If you changed or archived the operator service account, every refresh of a work
 
 **Stop sending it:** Stop refreshing that customer. `invalid_grant` usually means one of these, and the response doesn’t say which, so check the first two before you link anyone again:
 
-- The customer’s organization is suspended. Don’t unlink the customer, and keep the refresh token: it works again after the suspension ends. To find out, ask [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or your Anthropic account team if you have one.
+- The customer’s organization is suspended. Don’t unlink the customer, and keep the refresh token: it works again after the suspension ends. To find out, ask [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or your Anthropic account team if you have one.
 - Every customer’s refresh got `invalid_grant` at the same time. Look for a cause on your side, such as an [archived workspace](manage-claude-oauth-apps-linked-billing-set-up-your-app.md#if-you-move-to-another-workspace).
 - The token expired or was already used, the connection ended, or its workspace was archived. [Link the customer again](manage-claude-oauth-apps-linked-billing-manage-customers.md#link-a-customer-again).
 
@@ -33536,7 +33536,7 @@ Check your app’s setup in the Claude Console, fix what’s missing, and exchan
 
 A saved change can take a few minutes to reach `auth.claude.com`, so if the exchange is refused again, wait and retry. If the code expires first, send the customer to approve again.
 
-If the Console says that the service account no longer exists, see [If you change the service account](manage-claude-oauth-apps-linked-billing-set-up-your-app.md#if-you-change-the-service-account). For any other cause, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or your Anthropic account team if you have one.
+If the Console says that the service account no longer exists, see [If you change the service account](manage-claude-oauth-apps-linked-billing-set-up-your-app.md#if-you-change-the-service-account). For any other cause, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or your Anthropic account team if you have one.
 
 ## While billing
 
@@ -33597,7 +33597,7 @@ Check these causes in order:
 4.  **The connection status reads `connected`, and the request is still refused.**
     - **A new connection:** A new connection usually works at once, but it can take about 10 seconds after the code exchange. If the connection is that new, wait until about 10 seconds have passed since the exchange and then send the request once more.
     - **An earlier connection’s access token:** A customer’s access token works only for the connection that issued it. After that connection ends, a request with its token can get this error or a [`401 authentication_error`](#authentication-error), even if the customer has linked again. Use the new connection’s access token.
-    - **Neither:** Send a refused request’s ID to [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or to your Anthropic account team if you have one.
+    - **Neither:** Send a refused request’s ID to [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or to your Anthropic account team if you have one.
 
 ### 403 `user_profile_not_billable`
 
@@ -33612,7 +33612,7 @@ Check these causes in order:
 3.  **The customer’s organization.** You can’t see its status from your side, so ask the customer how their organization pays for its Claude API usage.
     - **It isn’t eligible:** It must [pay Anthropic directly](manage-claude-oauth-apps-organization-billing-connections.md#eligible-customers). Some organizations billed through a cloud marketplace can link, and then every request that you bill to them gets this error.
     - **It has no billing set up:** A new organization can link before it has billing set up. Until then, it gets this error, not the out-of-credit `402`. Ask the customer to buy credits on their [Billing page](platform-claude-com-playground.md) and then send the request again. A purchase can take some time to apply, so if you still get this error or [`linked_organization_spend_limit_reached`](#linked-organization-spend-limit-reached), try again later.
-4.  **Something only Anthropic can see.** The customer shows as **Linked**, and your request is correct. Send a refused request’s ID to [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or to your Anthropic account team if you have one.
+4.  **Something only Anthropic can see.** The customer shows as **Linked**, and your request is correct. Send a refused request’s ID to [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or to your Anthropic account team if you have one.
 
 ### 403 `linked_billing_required`
 
@@ -34697,7 +34697,7 @@ After you change or archive the operator service account, `auth.claude.com` refu
 
 To recover, make sure that your back end authenticates as the new operator service account. The account must be a member of the app’s default workspace. Then, link again each customer whose tokens you use. Customers whom you bill only as the operator service account need nothing more.
 
-**If you archived it:** Nothing can bill as your app, and `auth.claude.com` refuses every code exchange, until the app has a new operator service account. The Console says that the service account no longer exists and displays a **Delete app** button, but you don’t need to delete the app. If the app’s default workspace is archived too, the Console can’t select a new service account: contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+**If you archived it:** Nothing can bill as your app, and `auth.claude.com` refuses every code exchange, until the app has a new operator service account. The Console says that the service account no longer exists and displays a **Delete app** button, but you don’t need to delete the app. If the app’s default workspace is archived too, the Console can’t select a new service account: contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 A person with the Admin or Billing role at each customer has to link again, so agree on a time with them first. Then:
 
@@ -34931,11 +34931,11 @@ When you change a live app, the Console asks you to prove a domain only if you c
 
 - **The domain still reads Not proven:** The DNS change hasn’t taken effect. Close the dialog box and come back later. If you were publishing, click **Publish app** again. If you were changing a live app, make the same edit again: the Console gives you the same record until it expires.
 - **Check says that the record has expired:** A record works for 30 days from when the Console first displays it. Click **Get a new record** and add the new record.
-- **The dialog box displays a message in place of a record:** The message might say, for example, that your organization already has 20 domain names. You can’t continue until that’s resolved. For help, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+- **The dialog box displays a message in place of a record:** The message might say, for example, that your organization already has 20 domain names. You can’t continue until that’s resolved. For help, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 ### If the app isn’t approved
 
-You can’t publish the app again yourself, and a change doesn’t start a new review. To ask for another review, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support). After a rejected change to a live app, the change stays in effect, and new connections stay limited to your test users.
+You can’t publish the app again yourself, and a change doesn’t start a new review. To ask for another review, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md). After a rejected change to a live app, the change stays in effect, and new connections stay limited to your test users.
 
 ### While a change is in review or not approved
 
@@ -35569,7 +35569,7 @@ When nothing on that organization’s account can pay for a request, the Claude 
 | [Message Batches](#if-you-use-message-batches) | No |
 | Claude Managed Agents | No |
 
-To ask for another endpoint, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+To ask for another endpoint, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 ## Whose terms and limits apply
 
@@ -35611,7 +35611,7 @@ An organization that is *limited to billing customers* must bill every model req
 - **Features that can’t bill a customer:** You can’t use anything that the [endpoint table](#which-endpoints-can-bill-a-customer) lists as unable to bill a customer.
 - **Testing:** While your app’s status is **Testing**, you can bill a user profile that is linked to the organization that owns the app. With any other status, those requests get `linked_billing_required`.
 
-To ask about the limit, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or your Anthropic account team if you have one.
+To ask about the limit, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or your Anthropic account team if you have one.
 
 ### If you use Message Batches
 
@@ -37311,6 +37311,183 @@ A request returns a `409` if:
 
 - It would make two enabled organization webhook endpoints share a URL.
 - Another request changed your organization’s endpoints at the same time. Retry the request.
+
+---
+
+## Troubleshoot the Plugins API - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting
+Path: 04-API-Reference/Other/manage-claude-plugins-api-troubleshooting.md
+
+# Troubleshoot the Plugins API
+
+Copy page
+
+
+
+What to do when a content scan blocks a plugin version, when a scan ends errored, or when an upload through the Plugins API fails and you need to know whether it was stored.
+
+Copy page
+
+
+
+Use this page when a content scan blocks a plugin version or an upload through the [Plugins API](manage-claude-plugins-api.md) fails. Start with the section that fits what you see:
+
+- **Members lost a plugin, or you cannot serve a version, because of its scan:** [If the scan blocks a version](#if-the-scan-blocks-a-version)
+- **`content_scan.status` is `errored`:** [If the scan ends in an error](#errored-scans)
+- **An upload failed, or its response was lost:** [If an upload fails](#retrying-uploads)
+- **An upload returned `registration_pending`, or members cannot use a plugin’s skills:** [If an upload returns `registration_pending`](#run-the-registration-again)
+
+For what each HTTP status and `error_code` means, see [Error responses](manage-claude-plugins-api.md#error-responses) in the Plugins API guide.
+
+## If the scan blocks a version
+
+Use this section when a version’s [content scan](manage-claude-plugins-api.md#content-scanning) has a result other than `pass` or `warn`, or is still `processing` at a time limit of your own, such as 15 minutes.
+
+No field of this API shows whether content scanning is on, so follow this section unless you know that it is off. While it is off, a scan normally blocks nothing and you can go on with the version. If someone turns it on later, the stored result counts from then on.
+
+If the withheld plugin is [organization-owned](manage-claude-plugins-api.md#organization-owned-and-member-owned-plugins) and in a `manual` marketplace, you can give it back to members first. To do so, make an earlier version the [served version](manage-claude-plugins-api.md#versions-and-the-served-version). This [pins](manage-claude-plugins-api.md#pins) the plugin permanently, so your fix is served only when someone chooses it. [Set `served_version_id`](manage-claude-plugins-api.md#change-the-served-version) to an earlier version whose scan does not withhold the plugin. After your fixed version’s scan reads `pass` or `warn`, set `served_version_id` to that version.
+
+| Result | What to do |
+|----|----|
+| Still `processing` | Do not upload the same files again. Check the scan again later. If it is still `processing` after you have reached your time limit several times, contact support. |
+| `errored` | Follow [If the scan ends in an error](#errored-scans), which says whether to upload the same files, changed files, or nothing. |
+| `completed` with `fail` | Read `reason` for the main concern (see the [`content_scan` object](manage-claude-plugins-api.md#content-scan-object)). Change the files and [store a new version](#store-a-new-version). To accept the concern instead, see [Failed scans allowed in claude.ai](manage-claude-plugins-api.md#failed-scans-allowed-in-claude-ai). |
+| `completed` with `unknown` | [Store a new version](#store-a-new-version). If it also reads `unknown` and you have nothing to change in the files, contact support. |
+
+If a later read shows a different result, act on that result instead.
+
+In a [release pipeline](manage-claude-plugins-api.md#publish-each-build-from-a-release-pipeline), how you check again and how you upload depend on where you are: [during the setup](#during-the-setup) or at [a new build](#for-a-new-build).
+
+### During the setup
+
+To check again, repeat the pipeline’s step **Check the scan of the version you want served**. While the scan is `processing`, you can also move to another version, but not by uploading the same files.
+
+If the plugin is not pinned yet, members can lose it after an upload (see [Content scanning](manage-claude-plugins-api.md#content-scanning)). To move to another version, take the first of these cases that fits. The version you move to becomes the version you want served.
+
+1.  **Another stored version has the content that you want served:** Repeat the step for that version.
+2.  **The plugin is not pinned, and the scan does not withhold its served version:** Complete the setup with the served version. Then, upload the new version through the pipeline’s steps for each new build.
+3.  **Any other case:** [Upload a new version](manage-claude-plugins-api.md#create-a-version) and repeat the step for it. If it gets the same result and you have nothing more to change in the files, do not upload again. Contact support.
+
+### For a new build
+
+The plugin is pinned, so members keep the served version in the meantime. Make any upload as the next build.
+
+To check again, skip the upload in a later run and start at the pipeline’s step **Check the new version’s scan** with the ID you kept. You can still upload later builds. Stop checking this build after you promote a later one.
+
+## If the scan ends in an error
+
+When `status` is `errored`, the [`content_scan` object](manage-claude-plugins-api.md#content-scan-object) has no `assessment`, and `reason` says why. That `reason` is not a concern that the scan found, so read `status` before you act on it.
+
+| `reason` | Meaning | What to do |
+|----|----|----|
+| `scan_invalid_archive` | The scan refused or could not process the version’s archive, so it never checked what the files say. Running the scan again does not help. | [Fix the archive](#fix-an-archive-that-the-scan-refused). |
+| `scan_did_not_finish` | The scan did not finish, or its result is no longer available. | [Get a new scan](#get-a-new-scan). |
+| `scan_unavailable` | The scan could not run, or its result is unavailable at the moment. | [Check the unavailable result](#check-an-unavailable-result) before you do anything else. |
+| `null` | A compliance configuration, such as customer-managed encryption keys or zero data retention, prevented the scan. | While the configuration is in place, no new scan can run: [store a new version](#store-a-new-version), which is not scanned and reads `content_scan: null`. After it is gone, [get a new scan](#get-a-new-scan). |
+
+A request that sends the `ce-plugins-2026-09-01` beta gets these values with hyphens in place of underscores (see [Plugins API prerequisites](manage-claude-plugins-api.md#prerequisites)).
+
+If a new scan of the same files ends `errored` with the same `reason`, do not upload those files again. Contact support.
+
+### Fix an archive that the scan refused
+
+Change the files and then [store a new version](#store-a-new-version). Causes of `scan_invalid_archive` include the following:
+
+- **Very repetitive content:** See [Repetitive files](manage-claude-plugins-api.md#repetitive-files) for the limit and the fix.
+- **Two file paths that differ only in letter case, Unicode normalization, or trailing dots and spaces:** Rename one of the files. This can happen in a plugin synchronized from Git, for example with `Read.md` and `read.md`.
+
+### Store a new version
+
+Where you store the new version depends on the plugin’s owner and [marketplace](manage-claude-plugins-api.md#marketplaces):
+
+- **An organization-owned plugin in a `manual` marketplace:** [Upload a version](manage-claude-plugins-api.md#create-a-version). If the plugin is not pinned, members can lose it (see [Content scanning](manage-claude-plugins-api.md#content-scanning)).
+- **A member-owned plugin in a `manual` marketplace:** Its owner stores new versions in claude.ai. This API cannot upload to it.
+- **A plugin in a marketplace synchronized from Git:** Change the files in the repository. The next synchronization stores the new version. Someone who manages the marketplace can start one in claude.ai, but this API cannot.
+
+### Get a new scan
+
+This API has no request for a new scan, and reading a version through it never starts one. There are two ways to get a new scan of the same files:
+
+- **Upload the same files again:** For an organization-owned plugin in a `manual` marketplace, [upload them as a new version](manage-claude-plugins-api.md#create-a-version). The new version gets its own scan.
+- **Retry the scan in claude.ai:** If claude.ai offers a retry, it scans the [waiting version](manage-claude-plugins-api.md#versions-and-the-served-version) or, if there is none, the served version. It cannot scan any other version, such as a pipeline’s new build.
+
+If neither way is open to you, contact support.
+
+### Check an unavailable result
+
+When scan results are unavailable, every scanned version in the response reads `scan_unavailable`, even one whose scan is `completed`. To find out whether that is the case or this version’s scan could not run, follow these steps:
+
+1.  Read the version again after a few minutes. If the result has changed, act on the new result.
+2.  Otherwise, [list the plugin’s versions](manage-claude-plugins-api.md#list-a-plugins-versions). If this version shows a different result there, act on that result.
+3.  If another scanned version in that response does not read `scan_unavailable`, this version’s scan could not run. [Get a new scan](#get-a-new-scan).
+4.  Otherwise, results might still be unavailable, so do not upload. Go back to step 1.
+
+Stop at a limit of your own, such as 1 hour. If no version of the plugin has ever had a `pass` or `warn` scan, get a new scan then. Otherwise, try again later.
+
+## If an upload fails
+
+This section applies to [Create a plugin](manage-claude-plugins-api.md#create-a-plugin) and [Create a version](manage-claude-plugins-api.md#create-a-version). No endpoint accepts an `Idempotency-Key`. A repeated upload can therefore store the same files twice, and a single version cannot be deleted. Before you send a failed upload again, use the response to tell whether it was stored:
+
+| Response to the upload | Was it stored? | What to do |
+|----|----|----|
+| `400`, `401`, `403`, or `413` | No | Fix the cause (see the endpoint’s section and [Error responses](manage-claude-plugins-api.md#error-responses)). |
+| `409` | Almost never | For `plugin_name_taken`, first [check whether your own earlier attempt made the plugin](#find-out-whether-an-upload-was-stored). Otherwise, follow the failure table in [Create a plugin](manage-claude-plugins-api.md#create-a-plugin) or [Create a version](manage-claude-plugins-api.md#create-a-version). |
+| `429` | No | Wait for the time in `retry-after` and then send the upload again (see [Rate limiting](manage-claude-plugins-api.md#rate-limiting)). |
+| `503` with `error_code: "registration_pending"` | Yes | [Run the registration again](#run-the-registration-again). |
+| `404` | Almost never | Check the IDs that you sent and the other causes of a `404` in [Error responses](manage-claude-plugins-api.md#error-responses). If none fits, treat the response as a `5xx`. |
+| Any other `5xx` or no response | It might have been | [Find out whether an upload was stored](#find-out-whether-an-upload-was-stored). |
+
+The table covers one request, and the SDK can send several (see [Retries by the SDK](#retries-by-the-sdk)). The checks in this section are reads, so the key needs a read scope and `write:plugins` (see [Scopes](manage-claude-plugins-api.md#scopes)).
+
+### Retries by the SDK
+
+By default, the SDK and the [`ant` CLI](cli-sdks-libraries-cli-quickstart.md) send a failed request again by themselves (see [Retries](../Endpoints/errors.md#retries) in Claude API errors). One call can send the upload up to three times, and your code sees only the last response. An earlier attempt might have stored the upload, even when the last response means that nothing was stored. If the last response is a `429` or a `409` with no `error_code`, [find out whether an upload was stored](#find-out-whether-an-upload-was-stored) before you send it again.
+
+To send one request for each call, set `max_retries` to `0` on the client that uploads. The CLI has no option that turns retries off.
+
+### If an upload returns `registration_pending`
+
+`registration_pending` means that the files were stored, but the server did not finish registering the new version’s skills with claude.ai. That step makes them usable by members. Only an upload to a plugin that is not [pinned](manage-claude-plugins-api.md#pins) can return this error.
+
+Uploading the same files once more runs the registration again. It also stores one more identical version, which is normally served at once. Members can then lose the plugin (see [Content scanning](manage-claude-plugins-api.md#content-scanning)).
+
+1.  Upload the same files again. Do this even if the response has `x-should-retry: false`, and even if the first version’s scan is still `processing`. How you upload depends on the endpoint that returned the error:
+    - **Create a plugin:** The plugin was created, so do not send the create again. A resend returns `409 plugin_name_taken`. Instead, upload the files as a version of `details.plugin_id`.
+    - **Create a version:** The version was stored as `details.plugin_version_id`. Send the same request again. If the response has a `retry-after` header, wait that long first.
+2.  If the new upload succeeds, go on with the version in its response.
+3.  If the new upload also returns `registration_pending`, read that response’s `x-should-retry` header:
+    - **`true`:** The server treats the failure as temporary. Wait for the time in `retry-after` and then repeat step 1. Each upload stores one more version, so stop at a limit of your own.
+    - **`false`:** Stop and contact support with the `request_id`.
+
+If you stop and an earlier version worked, you can serve that version again. This pins the plugin, which cannot be undone. [Set `served_version_id`](manage-claude-plugins-api.md#change-the-served-version) to that version, and the server registers its skills again.
+
+No field shows whether a stored upload completed its registration. An upload that failed in another way can also leave it incomplete. If members cannot use the plugin’s skills, first rule out the version’s scan and the plugin’s [installation settings](manage-claude-plugins-api.md#installation-settings). What to do next depends on the pin:
+
+- **The plugin is not pinned:** Follow the steps in this section.
+- **The plugin is pinned:** Upload the files as a new version and then set `served_version_id` to that version. While the plugin is pinned, neither an upload nor setting the version already served registers anything.
+
+### Find out whether an upload was stored
+
+After a `5xx`, a lost response, or an error that might follow your own retry, check what the first attempt stored.
+
+A plugin or a version is yours if its `created_by` is an `api_actor` with your key’s `api_key_id`. You can read that ID on an earlier upload with the same key. If you do not know the ID, or several runs share the key, also compare the version’s `release_notes` with what you uploaded. Give each build its own value there. For a plugin, read the version that its `latest_version_id` names. If `release_notes` is `null` or you cannot tell for another reason, treat the plugin or version as not yours.
+
+**After Create a plugin**, send the create again. A marketplace normally holds only one plugin with a given name, so the response is the check:
+
+- **Success:** The first attempt almost certainly stored nothing. Go on with this response.
+- **`409 plugin_name_taken`:** If the response has a `details.plugin_id`, [get that plugin](manage-claude-plugins-api.md#get-a-plugin). If it is yours and its `created_at` is not earlier than your first attempt, go on with it. Allow for a difference between your clock and the server’s. In any other case, see `plugin_name_taken` in [Error responses](manage-claude-plugins-api.md#error-responses).
+- **Any other response:** Go back to the table in [If an upload fails](#retrying-uploads).
+
+**After Create a version**, compare the plugin’s versions with the `latest_version_id` that you recorded before the upload:
+
+1.  [List the plugin’s versions](manage-claude-plugins-api.md#list-a-plugins-versions) and look at those that are newer than the one you recorded. If you recorded none, look at those created since your first attempt.
+2.  If one of them is yours, go on with it.
+3.  Otherwise, send the upload again. If the first attempt is stored after all, the plugin ends up with two identical versions.
+
+If your upload was stored but members cannot use the plugin’s skills, see [If an upload returns `registration_pending`](#run-the-registration-again).
+
+Both checks apply even if the response has `x-should-retry: false`, which only warns against repeating the request without a check. Wait with backoff between uploads. At a limit of your own, stop and contact support with the `request_id`.
 
 ---
 
@@ -43606,7 +43783,7 @@ Let Claude Code add user profiles to your code
 
 You need the following:
 
-- **An organization for end-customer traffic:** You create user profiles in the organization that serves your end customers. To find out whether your own usage needs an organization of its own, ask your account team or, if you don’t have one, [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+- **An organization for end-customer traffic:** You create user profiles in the organization that serves your end customers. To find out whether your own usage needs an organization of its own, ask your account team or, if you don’t have one, [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 - **Credentials for that organization:** To create and manage user profiles, use a [workload identity federation](manage-claude-workload-identity-federation.md) or OAuth token with the `workspace:developer` scope, or a Developer API key. A workload identity federation token is a short-lived Anthropic token that you get in exchange for one from your own identity provider. The credential also needs [the developer role or higher](#which-role-a-credential-needs). A person needs it in the organization, because a workspace role isn’t enough. To send user profile IDs, any credential from that organization that can call the Messages API works. You don’t need an Admin API key.
 - **On a Microsoft Foundry deployment hosted on Anthropic, a linked organization:** The organization that holds your Foundry resource has to be linked to the one that holds your user profiles. Until then, your Foundry requests can’t carry those user profile IDs. See [If you use Microsoft Foundry](manage-claude-user-profiles-platforms.md#microsoft-foundry).
 
@@ -43919,7 +44096,7 @@ Whether you need user profiles depends on who the requests are for:
 
 An end customer’s approval for an Anthropic program, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842), belongs to them, not to your platform. For how it might apply through your platform, see [Send an end customer a link to the Verification Portal](manage-claude-user-profiles-verification-portal.md).
 
-If Anthropic hasn’t told you that your platform needs user profiles, or you aren’t sure about part of your product, ask your account team. If you don’t have one, ask [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+If Anthropic hasn’t told you that your platform needs user profiles, or you aren’t sure about part of your product, ask your account team. If you don’t have one, ask [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 End users are the people outside your company who use your product or service. If your end users cannot prompt the model, ask your account team before you create any user profiles.
 
@@ -69961,7 +70138,7 @@ A feature-rich way to put Claude in every employee's hands, billed through AWS.
 
 ## Google Cloud | Claude by Anthropic
 
-Source: https://www.claude.com/partners/google-cloud-vertex-ai
+Source: https://www.claude.com/partners/google-cloud
 Path: 04-API-Reference/Other/partners-google-cloud.md
 
 # Claude on Google Cloud
@@ -70167,7 +70344,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Top connectors
 
-Show all 1302
+Show all 1305
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -70279,7 +70456,7 @@ Add Linear in Claude (opens in new tab)
 
 ## Top plugins
 
-[Show all 690](https://www.claude.com/marketplace/plugins)
+[Show all 712](https://www.claude.com/marketplace/plugins)
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -70384,9 +70561,40 @@ SEO and AI search visibility: site audits, keyword research, Search Console insi
 
 Add Rampify in Claude (opens in new tab)
 
+## New connectors
+
+Show all 3
+
+### [Modal](https://www.claude.com/marketplace/connectors/modal)
+
+Anthropic verifiedNew
+
+Train models, build agents, and serve AI applications at scale on Modal
+
+
+Add Modal in Claude (opens in new tab)
+
+### [Intuit Accountant Suite](https://www.claude.com/marketplace/connectors/intuit-accountant-suite)
+
+Anthropic verifiedTrending
+
+Categorize, reconcile, close and report on QuickBooks client books, built for accounting and bookkeeping firms.
+
+
+Add Intuit Accountant Suite in Claude (opens in new tab)
+
+### [Katana Cloud Inventory](https://www.claude.com/marketplace/connectors/katana-cloud-inventory)
+
+Anthropic verifiedNew
+
+Run inventory, orders and production in Katana from Claude
+
+
+Add Katana Cloud Inventory in Claude (opens in new tab)
+
 ## All connectors
 
-1302 connectors
+1305 connectors
 
 ### [Google Calendar](https://www.claude.com/marketplace/connectors/google-calendar)
 
@@ -70415,15 +70623,6 @@ Search, read, and upload files instantly
 
 Add Google Drive in Claude (opens in new tab)
 
-### [Notion](https://www.claude.com/marketplace/connectors/notion)
-
-Anthropic verified
-
-Connect your Notion workspace to search, update, and power workflows across tools
-
-
-Add Notion in Claude (opens in new tab)
-
 ### [Canva](https://www.claude.com/marketplace/connectors/canva)
 
 Anthropic verified
@@ -70432,6 +70631,15 @@ Search, create, autofill, and export Canva designs
 
 
 Add Canva in Claude (opens in new tab)
+
+### [Notion](https://www.claude.com/marketplace/connectors/notion)
+
+Anthropic verified
+
+Connect your Notion workspace to search, update, and power workflows across tools
+
+
+Add Notion in Claude (opens in new tab)
 
 ### [Slack](https://www.claude.com/marketplace/connectors/slack)
 
@@ -70487,15 +70695,6 @@ Connect to Asana to coordinate tasks, projects, and goals
 
 Add Asana in Claude (opens in new tab)
 
-### [HubSpot](https://www.claude.com/marketplace/connectors/hubspot)
-
-Anthropic verified
-
-CRM context for every answer, insight, and action
-
-
-Add HubSpot in Claude (opens in new tab)
-
 ### [Zoho People](https://www.claude.com/marketplace/connectors/zohopeople)
 
 Anthropic verifiedTrending
@@ -70504,6 +70703,15 @@ Zoho People MCP Server lets AI assistants access and manage employee and HR data
 
 
 Add Zoho People in Claude (opens in new tab)
+
+### [HubSpot](https://www.claude.com/marketplace/connectors/hubspot)
+
+Anthropic verified
+
+CRM context for every answer, insight, and action
+
+
+Add HubSpot in Claude (opens in new tab)
 
 ### [Linear](https://www.claude.com/marketplace/connectors/linear)
 
@@ -70532,15 +70740,6 @@ monday.com project management & CRM for projects, tasks, portfolios, boards, wor
 
 Add monday.com in Claude (opens in new tab)
 
-### [Zoom for Claude](https://www.claude.com/marketplace/connectors/zoom-for-claude)
-
-Anthropic verified
-
-Search, recap, and act on your Zoom meetings
-
-
-Add Zoom for Claude in Claude (opens in new tab)
-
 ### [Supabase](https://www.claude.com/marketplace/connectors/supabase)
 
 Anthropic verified
@@ -70549,6 +70748,15 @@ Manage databases, authentication, and storage
 
 
 Add Supabase in Claude (opens in new tab)
+
+### [Zoom for Claude](https://www.claude.com/marketplace/connectors/zoom-for-claude)
+
+Anthropic verified
+
+Search, recap, and act on your Zoom meetings
+
+
+Add Zoom for Claude in Claude (opens in new tab)
 
 ### [Box](https://www.claude.com/marketplace/connectors/box)
 
@@ -70568,15 +70776,6 @@ SEO and AI search visibility: site audits, keyword research, Search Console insi
 
 Add Rampify in Claude (opens in new tab)
 
-### [Shopify](https://www.claude.com/marketplace/connectors/shopify)
-
-Anthropic verified
-
-Build, manage, and analyze your Shopify store
-
-
-Add Shopify in Claude (opens in new tab)
-
 ### [PubMed](https://www.claude.com/marketplace/connectors/pubmed)
 
 Anthropic verified
@@ -70585,6 +70784,15 @@ Search biomedical literature from PubMed
 
 
 Add PubMed in Claude (opens in new tab)
+
+### [Shopify](https://www.claude.com/marketplace/connectors/shopify)
+
+Anthropic verified
+
+Build, manage, and analyze your Shopify store
+
+
+Add Shopify in Claude (opens in new tab)
 
 ### [Granola](https://www.claude.com/marketplace/connectors/granola)
 
@@ -70595,14 +70803,14 @@ The AI notepad for meetings, now in Claude. Ask about your notes, transcripts an
 
 Add Granola in Claude (opens in new tab)
 
-### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
+### [Vercel](https://www.claude.com/marketplace/connectors/vercel)
 
 Anthropic verified
 
-Manage your ElevenAgents voice agents in your chat
+Analyze, debug, and manage projects and deployments
 
 
-Add ElevenLabs in Claude (opens in new tab)
+Add Vercel in Claude (opens in new tab)
 
 [View more](https://www.claude.com/marketplace/connectors-plugins?page=2)
 
@@ -71392,6 +71600,14 @@ Preferred
 
 Select
 
+Partner Track
+
+All
+
+Reseller
+
+Services
+
 Remote Service Coverage
 
 All
@@ -71581,9 +71797,9 @@ Many of the world's leading companies access frontier Claude models on AWS, Goog
 
 [AWS](partners-claude-on-aws.md)[Google Cloud](partners-google-cloud.md)[Microsoft](partners-microsoft-foundry.md)
 
-### Services partner directory
+### Services and reseller partner directory
 
-Looking for expert partners to help with your AI strategy, consulting, or Claude implementation? Explore our network of services partners who have successfully delivered Claude solutions for enterprise customers.
+Explore our network of services partners and resellers who help businesses buy, deploy and build with Claude.
 
 [Learn more](https://www.claude.com/marketplace/service-partners)
 
@@ -71723,7 +71939,7 @@ This keeps the account safe. You’ll need a government-issued photo ID. When yo
 
 This account needs an identity check before it can sign in. You can try again later or contact support.
 
-[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](../../15-Claude-AI-Features/how-to-get-support.md)
 
 Back to sign-in
 
@@ -71731,7 +71947,7 @@ Continue with GoogleContinue with AppleReloadView statusDismissorEmailEnter your
   
 It’s linked to another account or was used too recently. Sign up with a different email address.Your organization requires single sign-on (SSO), so you can’t sign in by email. Ask your admin to set up SSO for your email address.Incorrect code entered. Check that the code matches what you received in your other browser or device and try again.There was an error verifying your code. If the problem persists [contact support](https://support.anthropic.com/) for assistance.Popup was blocked. Allow popups for this site and try again.Access restricted by network policy. Contact IT Administrator.This email can’t be used  
   
-It’s linked to another account or was used too recently. Sign up with a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.One-tap sign-in failed. Please try another method.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.SSO is not configured for this email domain. Try a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Couldn’t send a code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. You can still try a recent code that you haven’t used, or wait and sign in again.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or sign in later.Couldn’t send a code because a limit on text message codes was reached. You can wait and sign in again, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can sign in later, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can wait a few minutes and send a new code, or try a recent code if you have one that you haven’t used.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or wait a few minutes and send a new code.Couldn’t send a code to your phone number right now. You can sign in again later, or [contact support](https://support.anthropic.com/) if it keeps happening.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.This browser or password manager can’t use passkeys or security keys here. You can update it or try another browser.This browser or password manager can’t use passkeys or security keys here. You can try another browser or select “Text me a code”.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.There was an error logging in. If you believe you received this message in error, please [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
+It’s linked to another account or was used too recently. Sign up with a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.One-tap sign-in failed. Please try another method.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.SSO is not configured for this email domain. Try a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Couldn’t send a code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. You can still try a recent code that you haven’t used, or wait and sign in again.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or sign in later.Couldn’t send a code because a limit on text message codes was reached. You can wait and sign in again, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can sign in later, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can wait a few minutes and send a new code, or try a recent code if you have one that you haven’t used.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or wait a few minutes and send a new code.Couldn’t send a code to your phone number right now. You can sign in again later, or [contact support](https://support.anthropic.com/) if it keeps happening.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.This browser or password manager can’t use passkeys or security keys here. You can update it or try another browser.This browser or password manager can’t use passkeys or security keys here. You can try another browser or select “Text me a code”.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](../../15-Claude-AI-Features/how-to-get-support.md).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.There was an error logging in. If you believe you received this message in error, please [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
 
 ---
 
@@ -72092,7 +72308,7 @@ This keeps the account safe. You’ll need a government-issued photo ID. When yo
 
 This account needs an identity check before it can sign in. You can try again later or contact support.
 
-[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](../../15-Claude-AI-Features/how-to-get-support.md)
 
 Back to sign-in
 
@@ -72100,7 +72316,7 @@ Continue with GoogleContinue with AppleReloadView statusDismissorEmailEnter your
   
 It’s linked to another account or was used too recently. Sign up with a different email address.Your organization requires single sign-on (SSO), so you can’t sign in by email. Ask your admin to set up SSO for your email address.Incorrect code entered. Check that the code matches what you received in your other browser or device and try again.There was an error verifying your code. If the problem persists [contact support](https://support.anthropic.com/) for assistance.Popup was blocked. Allow popups for this site and try again.Access restricted by network policy. Contact IT Administrator.This email can’t be used  
   
-It’s linked to another account or was used too recently. Sign up with a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.One-tap sign-in failed. Please try another method.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.SSO is not configured for this email domain. Try a different email address.That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.There was an error logging in. If you believe you received this message in error, please [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
+It’s linked to another account or was used too recently. Sign up with a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.One-tap sign-in failed. Please try another method.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.SSO is not configured for this email domain. Try a different email address.That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](../../15-Claude-AI-Features/how-to-get-support.md).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.There was an error logging in. If you believe you received this message in error, please [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
 
 ---
 
@@ -72209,7 +72425,7 @@ This keeps the account safe. You’ll need a government-issued photo ID. When yo
 
 This account needs an identity check before it can sign in. You can try again later or contact support.
 
-[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](../../15-Claude-AI-Features/how-to-get-support.md)
 
 Back to sign-in
 
@@ -72217,7 +72433,7 @@ Continue with GoogleContinue with AppleReloadView statusDismissorEmailEnter your
   
 It’s linked to another account or was used too recently. Sign up with a different email address.Your organization requires single sign-on (SSO), so you can’t sign in by email. Ask your admin to set up SSO for your email address.Incorrect code entered. Check that the code matches what you received in your other browser or device and try again.There was an error verifying your code. If the problem persists [contact support](https://support.anthropic.com/) for assistance.Popup was blocked. Allow popups for this site and try again.Access restricted by network policy. Contact IT Administrator.This email can’t be used  
   
-It’s linked to another account or was used too recently. Sign up with a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.One-tap sign-in failed. Please try another method.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.SSO is not configured for this email domain. Try a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Couldn’t send a code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. You can still try a recent code that you haven’t used, or wait and sign in again.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or sign in later.Couldn’t send a code because a limit on text message codes was reached. You can wait and sign in again, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can sign in later, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can wait a few minutes and send a new code, or try a recent code if you have one that you haven’t used.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or wait a few minutes and send a new code.Couldn’t send a code to your phone number right now. You can sign in again later, or [contact support](https://support.anthropic.com/) if it keeps happening.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.There was an error logging in. If you believe you received this message in error, please [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
+It’s linked to another account or was used too recently. Sign up with a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.One-tap sign-in failed. Please try another method.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.SSO is not configured for this email domain. Try a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Couldn’t send a code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. You can still try a recent code that you haven’t used, or wait and sign in again.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or sign in later.Couldn’t send a code because a limit on text message codes was reached. You can wait and sign in again, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can sign in later, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can wait a few minutes and send a new code, or try a recent code if you have one that you haven’t used.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or wait a few minutes and send a new code.Couldn’t send a code to your phone number right now. You can sign in again later, or [contact support](https://support.anthropic.com/) if it keeps happening.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](../../15-Claude-AI-Features/how-to-get-support.md).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.There was an error logging in. If you believe you received this message in error, please [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
 
 ---
 
@@ -72255,7 +72471,7 @@ Invoices are also available in the Console to users with the Admin or Billing ro
 
 4.  Click "Download" to save the invoice directly, or click "View" to open it in a new Stripe tab and download it from there.
 
-Expired credit grants also appear in **Invoice history**, even though they aren't charges. For help accessing older receipts and invoices that aren't available in the Console, **[contact our Support team](../../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)**.
+Expired credit grants also appear in **Invoice history**, even though they aren't charges. For help accessing older receipts and invoices that aren't available in the Console, **[contact our Support team](https://support.claude.com/en/articles/9015913)**.
 
 ## Read your invoice
 
@@ -72382,7 +72598,7 @@ This keeps the account safe. You’ll need a government-issued photo ID. When yo
 
 This account needs an identity check before it can sign in. You can try again later or contact support.
 
-[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](../../15-Claude-AI-Features/how-to-get-support.md)
 
 Back to sign-in
 
@@ -72390,7 +72606,7 @@ Continue with GoogleContinue with AppleReloadView statusDismissorEmailEnter your
   
 It’s linked to another account or was used too recently. Sign up with a different email address.Your organization requires single sign-on (SSO), so you can’t sign in by email. Ask your admin to set up SSO for your email address.Incorrect code entered. Check that the code matches what you received in your other browser or device and try again.There was an error verifying your code. If the problem persists [contact support](https://support.anthropic.com/) for assistance.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.Access restricted by network policy. Contact IT Administrator.This email can’t be used  
   
-It’s linked to another account or was used too recently. Sign up with a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.One-tap sign-in failed. Please try another method.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.SSO is not configured for this email domain. Try a different email address.That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.There was an error logging in. If you believe you received this message in error, please [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
+It’s linked to another account or was used too recently. Sign up with a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.One-tap sign-in failed. Please try another method.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.SSO is not configured for this email domain. Try a different email address.That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](../../15-Claude-AI-Features/how-to-get-support.md).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.There was an error logging in. If you believe you received this message in error, please [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
 
 ---
 
@@ -72680,7 +72896,7 @@ Path: 04-API-Reference/Other/what-should-i-do-if-i-suspect-my-api-key-has-been-c
 
 If you suspect that your API key may be compromised, we recommend revoking the key immediately. You can do so by logging into your Claude Console account, going to the **API keys** page (platform.claude.com/settings/keys), clicking the menu (i.e. the three horizontal dots) next to the key in question, and selecting "Delete API key." If you don't see the key, check each of your Workspaces on the API keys page, and any other Console organizations you belong to.
 
-You can generate a new API key by clicking on the "Create key" button on the same page; make sure to save this key somewhere secure, such as a secrets management system and avoid keeping the key in version control. If the key was stored with a service that had a breach, also rotate any other secrets you stored there. If you continue to see any suspicious API activity or have other concerns, please **[contact our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+You can generate a new API key by clicking on the "Create key" button on the same page; make sure to save this key somewhere secure, such as a secrets management system and avoid keeping the key in version control. If the key was stored with a service that had a breach, also rotate any other secrets you stored there. If you continue to see any suspicious API activity or have other concerns, please **[contact our Support team](../../15-Claude-AI-Features/how-to-get-support.md)**.
 
 ---
 
@@ -72748,7 +72964,7 @@ For our API users, we currently maintain three main resources:
 
 - Our community [Discord](https://anthropic.com/discord) where developers can share ideas and exchange tips.
 
-If you need to [contact our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support), you can do so by clicking on the message icon in the bottom right of our Help Center, or by clicking your initials in the lower left corner of your Claude Console account, then "Get help."
+If you need to [contact our Support team](../../15-Claude-AI-Features/how-to-get-support.md), you can do so by clicking on the message icon in the bottom right of our Help Center, or by clicking your initials in the lower left corner of your Claude Console account, then "Get help."
 
 ---
 

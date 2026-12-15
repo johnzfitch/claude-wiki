@@ -2,13 +2,13 @@
 title: "Vercel Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/vercel-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:33:01Z"
+fetched_at: "2026-12-15T06:26:14Z"
 tags: ["agents", "case-studies", "claude-code", "mcp", "skills"]
 ---
 
 # How Vercel built an ecosystem on the open skills standard
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -114,6 +114,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### How Doppel is building phishing defenses that repair themselves with Claude
+
+
 ### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
 
 
@@ -121,6 +124,3 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### Re-engineering how a global enterprise builds itself
-
-
-### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks

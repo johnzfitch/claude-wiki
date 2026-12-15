@@ -2,8 +2,8 @@
 title: "Configure permissions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/permissions"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:21:15Z"
-last_modified: "Sat, 12 Dec 2026 04:36:17 GMT"
+fetched_at: "2026-12-15T06:24:40Z"
+last_modified: "Tue, 15 Dec 2026 01:07:44 GMT"
 tags: ["claude-code", "hooks"]
 ---
 
@@ -693,7 +693,7 @@ Claude Code discovers output styles from the current working directory and its p
 Permissions and [sandboxing](sandboxing.md) work together:
 
 - **Permissions** control which tools Claude Code can use and which files or domains it can access. They apply to Bash, Read, Edit, WebFetch, MCP, and other tools. A deny or ask rule can’t block [`EndConversation`](tools-reference.md#endconversation-tool-behavior) while any other tool remains.
-- **Sandboxing** provides OS-level enforcement that restricts shell commands’ filesystem and network access. It applies to Bash, PowerShell, and [Monitor](tools-reference.md#monitor-tool) tool commands and their child processes, and it [isn’t a security boundary](sandboxing.md#limitations).
+- **Sandboxing** provides OS-level enforcement that restricts shell commands’ filesystem and network access. It applies to Bash, PowerShell, and [Monitor](tools-reference.md#monitor-tool) tool commands and their child processes, and it [isn’t a security boundary](sandboxing.md).
 
 Claude Code merges paths and domains from sandbox settings and from [permission rules in your settings](sandbox-reference.md#permission-rules) into the final sandbox configuration. When you enable sandboxing and set [`sandbox.autoAllowBashIfSandboxed`](settings-reference.md#sandbox-autoallowbashifsandboxed) to `true`, sandboxed Bash commands run without prompting. That applies even with a bare `Bash` ask rule or the [equivalent `Bash(*)` form](#match-all-uses-of-a-tool): the sandbox substitutes for that whole-tool prompt. In [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode), Claude Code skips this substitution. Without an ask rule, the [built-in read-only commands](#read-only-commands) still run without prompting, and any other shell command goes through the regular permission flow while you are still planning; see [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode) for how Claude Code gates commands there. With a bare `Bash` ask rule, every Bash command prompts, including sandboxed read-only commands, the same as outside sandboxing. These checks still apply:
 

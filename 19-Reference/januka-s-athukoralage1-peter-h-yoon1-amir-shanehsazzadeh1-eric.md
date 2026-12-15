@@ -2,7 +2,7 @@
 title: "Januka S. Athukoralage1, Peter H. Yoon1, Amir Shanehsazzadeh1, Eric…"
 source_url: "https://www-cdn.anthropic.com/76e55fbe85697afbaae16b839498dc00797dec30.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-13T06:22:15Z"
+fetched_at: "2026-12-15T06:25:40Z"
 tags: ["news-research"]
 ---
 

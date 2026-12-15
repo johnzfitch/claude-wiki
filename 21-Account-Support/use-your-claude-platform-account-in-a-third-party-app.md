@@ -2,7 +2,7 @@
 title: "Use your Claude Platform account in a third-party app | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18467148-use-your-claude-platform-account-in-a-third-party-app"
 category: "21-Account-Support"
-fetched_at: "2026-12-14T06:31:33Z"
+fetched_at: "2026-12-15T06:25:30Z"
 tags: ["account", "billing"]
 ---
 
@@ -121,4 +121,4 @@ Not during the beta. Linked requests run in the app's organization, so your orga
 
 ## Get help
 
-For questions about the app, contact the app's team. For questions about your organization or your bill, contact **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+For questions about the app, contact the app's team. For questions about your organization or your bill, contact **[our support team](../15-Claude-AI-Features/how-to-get-support.md)**.

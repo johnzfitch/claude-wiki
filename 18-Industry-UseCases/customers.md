@@ -1,8 +1,9 @@
 ---
 title: "Customer stories | Claude by Anthropic"
-source_url: "https://www.anthropic.com/customers"
+source_url: "https://www.claude.com/customers"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:32:31Z"
+fetched_at: "2026-12-15T06:25:49Z"
+last_modified: "Tue, 15 Dec 2026 06:23:32 GMT"
 tags: ["case-studies"]
 ---
 
@@ -10,9 +11,41 @@ tags: ["case-studies"]
 
 [Skip to stories](#countOnHero-skip)
 
+The world’s top lawyers count on Harvey Harvey counts on Claude
+
 \$1.9 trillion a year counts on Stripe Stripe counts on Claude
 
-Over 75,000 organizations count on Palo Alto Networks Palo Alto Networks counts on Claude
+The world’s
+
+top lawyers
+
+count
+
+on
+
+Harvey
+
+counts
+
+on
+
+Claude
+
+The world’s
+
+top lawyers
+
+count
+
+on
+
+Harvey
+
+counts
+
+on
+
+Claude
 
 \$1.9 trillion
 
@@ -46,41 +79,9 @@ on
 
 Claude
 
-Over 75,000
+[Contact sales](https://www.claude.com/contact-sales)
 
-organizations
-
-count
-
-on
-
-Palo Alto Networks
-
-counts
-
-on
-
-Claude
-
-Over 75,000
-
-organizations
-
-count
-
-on
-
-Palo Alto Networks
-
-counts
-
-on
-
-Claude
-
-[Contact sales](https://www.anthropic.com/contact-sales)
-
-[Read customer story Stripe](https://www.anthropic.com/customers/stripe)
+[Read customer story Harvey](harvey.md)
 
 ## Browse more customer stories
 
@@ -123,6 +124,8 @@ Life sciences
 Marketing and advertising
 
 Nonprofit
+
+Private equity
 
 Professional services
 
@@ -203,7 +206,10 @@ Grid
 
 List
 
-301 stories
+303 stories
+
+
+### How Doppel is building phishing defenses that repair themselves with Claude
 
 
 ### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
@@ -247,13 +253,23 @@ List
 
 ### Montgomery County Food Bank extends a small team’s reach across the county with Claude
 
-
-### Zendesk built custom agents on Claude and reached 1 million agent executions in 7 weeks
-
 [View more](customers.md)
 
 ## Count on Claude
 
 Hear from the teams who choose Claude for the work they have to get right.
 
-[Contact sales](https://www.anthropic.com/contact-sales)[Try Claude](https://claude.ai/)
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.

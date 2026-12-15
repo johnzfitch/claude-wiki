@@ -1,6 +1,6 @@
 # API Reference
 
-2258 pages. The full text of every page is in [llms.txt](llms.txt).
+2284 pages. The full text of every page is in [llms.txt](llms.txt).
 
 ## About
 
@@ -111,6 +111,7 @@
 - [Create Workspace Member - Claude API Reference](Admin/beta-organization-workspaces-members-add.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Data Controls - Claude API Reference](Admin/beta-organization-providers-google-projects-data-controls.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete a Telemetry Destination - Claude API Reference](Admin/beta-organization-telemetry-destinations-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Delete Admin API Key - Claude API Reference](Admin/beta-organization-api-keys-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete chat - Claude API Reference](Admin/compliance-apps-chats-delete.md) — To enable the Compliance API, see the setup guide.
 - [Delete Code Artifact - Claude API Reference](Admin/compliance-apps-code-artifacts-delete.md) — To enable the Compliance API, see the setup guide.
 - [Delete Code Artifact - Claude API Reference](Admin/compliance-code-artifacts-delete.md) — Count tokens in a Message
@@ -1523,6 +1524,8 @@
 - [Create Federation Issuer - Claude API Reference](Endpoints/organization-federation-issuers-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Federation Rule - Claude API Reference](Endpoints/organization-federation-rules-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Invite - Claude API Reference](Endpoints/organization-invites-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Create Plugin - Claude API Reference](Endpoints/organization-plugins-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Create Plugin Version - Claude API Reference](Endpoints/organization-plugins-versions-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create RBAC Group - Claude API Reference](Endpoints/organization-rbac-groups-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Service Account - Claude API Reference](Endpoints/organization-service-accounts-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Service Account Workspace Member - Claude API Reference](Endpoints/organization-workspaces-service-accounts-add.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1556,12 +1559,14 @@
 - [Delete a Message Batch - Claude API Reference](Endpoints/beta-messages-batches-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete a Message Batch - Claude API Reference](Endpoints/messages-batches-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete a Vault - Claude API Reference](Endpoints/beta-vaults-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Delete Admin API Key - Claude API Reference](Endpoints/organization-api-keys-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete Environment - Claude API Reference](Endpoints/beta-environments-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete External Key - Claude API Reference](Endpoints/organization-external-keys-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete File - Claude API Reference](Endpoints/files-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete File - Claude API Reference](Endpoints/http-beta-files-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete File - Claude API Reference](Endpoints/platform-claude-com-http-beta-files-delete.md) — Count tokens in a Message
 - [Delete Invite - Claude API Reference](Endpoints/organization-invites-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Delete Plugin - Claude API Reference](Endpoints/organization-plugins-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete RBAC Group - Claude API Reference](Endpoints/organization-rbac-groups-delete.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete Service Account Workspace Member - Claude API Reference](Endpoints/organization-workspaces-service-accounts-remove.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Delete Session - Claude API Reference](Endpoints/beta-sessions-delete.md) — Claude PlatformAmazon BedrockClaude Platform
@@ -1581,6 +1586,7 @@
 - [Download File - Claude API Reference](Endpoints/files-download.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Download File - Claude API Reference](Endpoints/http-beta-files-download.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Download File - Claude API Reference](Endpoints/platform-claude-com-http-beta-files-download.md) — Count tokens in a Message
+- [Download Plugin Version Archive - Claude API Reference](Endpoints/organization-plugins-versions-download.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Download Skill Version Content - Claude API Reference](Endpoints/beta-skills-versions-download.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Dreams - Claude API Reference](Endpoints/beta-dreams.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Effective - Claude API Reference](Endpoints/organization-spend-limits-effective.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1639,7 +1645,10 @@
 - [Get Google-Managed Data Controls - Claude API Reference](Endpoints/beta-user-profiles-providers-google-data-controls-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Invite - Claude API Reference](Endpoints/admin-api-invites-get-invite.md) — Include beta APIsThe API you’re viewing is only available in beta
 - [Get Invite - Claude API Reference](Endpoints/organization-invites-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Get Plugin - Claude API Reference](Endpoints/organization-plugins-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Get Plugin Marketplace - Claude API Reference](Endpoints/organization-plugin-marketplaces-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Plugin Usage - Claude API Reference](Endpoints/organization-analytics-plugins-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Get Plugin Version - Claude API Reference](Endpoints/organization-plugins-versions-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get Queue Statistics - Claude API Reference](Endpoints/beta-environments-work-stats.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get RBAC Group - Claude API Reference](Endpoints/organization-rbac-groups-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Get RBAC Role - Claude API Reference](Endpoints/organization-rbac-roles-retrieve.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1676,6 +1685,7 @@
 - [IAM actions for Claude Platform on AWS - Claude Platform Docs](Endpoints/claude-platform-on-aws-iam-actions.md) — IAM action reference for controlling access to Claude Platform on AWS through AWS policies.
 - [IAM permissions for Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs](Endpoints/claude-models-on-google-cloud-anthropic-managed-iam-permissions.md) — Look up Google Cloud IAM permissions, predefined roles, and audit log types for Claude Models on Google Cloud (Anthropic managed).
 - [Increase Requests - Claude API Reference](Endpoints/organization-spend-limits-increase-requests.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Installation Settings - Claude API Reference](Endpoints/organization-plugins-installation-settings.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Invites - Claude API Reference](Endpoints/organization-invites.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [IP addresses - Claude Platform Docs](Endpoints/ip-addresses.md) — Anthropic services use fixed IP addresses for outbound and inbound connections. These addresses don’t change without notice.
 - [Issuers - Claude API Reference](Endpoints/organization-federation-issuers.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1709,6 +1719,11 @@
 - [List Models - Claude API Reference](Endpoints/models-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List Models - Claude API Reference](Endpoints/platform-claude-com-http-beta-models-list.md) — Count tokens in a Message
 - [List Organization Rate Limits - Claude API Reference](Endpoints/organization-rate-limits-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [List Plugin Installation Settings - Claude API Reference](Endpoints/organization-plugins-installation-settings-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [List Plugin Marketplaces - Claude API Reference](Endpoints/organization-plugin-marketplaces-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [List Plugin Shares - Claude API Reference](Endpoints/organization-plugins-shares-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [List Plugin Versions - Claude API Reference](Endpoints/organization-plugins-versions-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [List Plugins - Claude API Reference](Endpoints/organization-plugins-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List RBAC Group Members - Claude API Reference](Endpoints/organization-rbac-groups-members-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List RBAC Groups - Claude API Reference](Endpoints/organization-rbac-groups-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [List RBAC Role Permissions - Claude API Reference](Endpoints/organization-rbac-roles-permissions-list.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1811,7 +1826,9 @@
 - [Pause Deployment - Claude API Reference](Endpoints/beta-deployments-pause.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Permissions - Claude API Reference](Endpoints/organization-rbac-roles-permissions.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [PHP SDK](Endpoints/sdks-php.md) — Install and configure the Anthropic PHP SDK with value objects and builder patterns
+- [Plugin Marketplaces - Claude API Reference](Endpoints/organization-plugin-marketplaces.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Plugins - Claude API Reference](Endpoints/organization-analytics-plugins.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Plugins - Claude API Reference](Endpoints/organization-plugins.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Poll for Work - Claude API Reference](Endpoints/beta-environments-work-poll.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Projects - Claude API Reference](Endpoints/organization-analytics-apps-chat-projects.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Providers - Claude API Reference](Endpoints/beta-user-profiles-providers.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1824,6 +1841,7 @@
 - [Record Heartbeat - Claude API Reference](Endpoints/beta-environments-work-heartbeat.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Redact a Memory Version - Claude API Reference](Endpoints/beta-memory-stores-memory-versions-redact.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Remove Federation Rule Workspace - Claude API Reference](Endpoints/organization-federation-rules-workspaces-remove.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Remove Plugin Installation Setting - Claude API Reference](Endpoints/organization-plugins-installation-settings-remove.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Remove RBAC Group Member - Claude API Reference](Endpoints/organization-rbac-groups-members-remove.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Remove User - Claude API Reference](Endpoints/organization-users-remove.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Remove Workspace From Service Account - Claude API Reference](Endpoints/organization-service-accounts-workspaces-remove.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1866,7 +1884,9 @@
 - [Sessions](Endpoints/ruby-beta-sessions.md) — beta.sessions.create(kwargs) -> BetaManagedAgentsSession
 - [Sessions](Endpoints/typescript-beta-sessions.md) — client.beta.sessions.create(SessionCreateParamsparams, RequestOptionsoptions?): BetaManagedAgentsSession
 - [Sessions - Claude API Reference](Endpoints/beta-sessions.md) — Claude PlatformAmazon BedrockClaude Platform
+- [Set Plugin Installation Setting - Claude API Reference](Endpoints/organization-plugins-installation-settings-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Set Workspace Rate Limits - Claude API Reference](Endpoints/organization-workspaces-rate-limits-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Shares - Claude API Reference](Endpoints/organization-plugins-shares.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Skills](Endpoints/cli-beta-skills.md) — - --display-title: optional string
 - [Skills](Endpoints/csharp-beta-skills.md) — SkillCreateResponse Beta.Skills.Create(SkillCreateParams?parameters, CancellationTokencancellationToken = default)
 - [Skills](Endpoints/go-beta-skills.md) — client.Beta.Skills.New(ctx, params) (BetaSkillNewResponse, error)
@@ -1904,6 +1924,8 @@
 - [Update Federation Issuer - Claude API Reference](Endpoints/organization-federation-issuers-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update Federation Rule - Claude API Reference](Endpoints/organization-federation-rules-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update Google-Managed Data Controls - Claude API Reference](Endpoints/beta-user-profiles-providers-google-data-controls-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Update Plugin - Claude API Reference](Endpoints/organization-plugins-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Update Plugin Marketplace - Claude API Reference](Endpoints/organization-plugin-marketplaces-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update RBAC Group - Claude API Reference](Endpoints/organization-rbac-groups-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update Service Account - Claude API Reference](Endpoints/organization-service-accounts-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Update Service Account Workspace Member - Claude API Reference](Endpoints/organization-workspaces-service-accounts-update.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1926,6 +1948,8 @@
 - [Users - Claude API Reference](Endpoints/organization-users.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Validate an MCP OAuth Credential - Claude API Reference](Endpoints/beta-vaults-credentials-mcp-oauth-validate.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Validate External Key - Claude API Reference](Endpoints/organization-external-keys-validate.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Validate Plugin Marketplace Archive - Claude API Reference](Endpoints/organization-plugin-marketplaces-validate-archive.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Validate Plugin Marketplace Repository - Claude API Reference](Endpoints/organization-plugin-marketplaces-validate-repository.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Vaults](Endpoints/cli-beta-vaults.md) — Body param: Human-readable name for the vault. 1-255 characters.
 - [Vaults](Endpoints/csharp-beta-vaults.md) — BetaManagedAgentsVault Beta.Vaults.Create(VaultCreateParamsparameters, CancellationTokencancellationToken = default)
 - [Vaults](Endpoints/go-beta-vaults.md) — client.Beta.Vaults.New(ctx, params) (BetaManagedAgentsVault, error)
@@ -1950,6 +1974,7 @@
 - [Versions](Endpoints/typescript-beta-skills-versions.md) — client.beta.skills.versions.create(stringskillID, VersionCreateParamsparams?, RequestOptionsoptions?): VersionCreateResponse
 - [Versions - Claude API Reference](Endpoints/beta-agents-versions.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Versions - Claude API Reference](Endpoints/beta-skills-versions.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+- [Versions - Claude API Reference](Endpoints/organization-plugins-versions.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Versions - Claude API Reference](Endpoints/skills-versions.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Webhooks - Claude API Reference](Endpoints/beta-webhooks.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Webhooks - Claude API Reference](Endpoints/http-beta-webhooks.md) — Include beta APIsThe API you’re viewing is only available in beta
@@ -2034,7 +2059,7 @@
 - [Agent identity and credentials - Claude Platform Docs](Other/managed-agents-self-hosted-agent-identity.md) — Have your self-hosted Claude Managed Agents server sign a short-lived token that names each agent, keep vault credentials in your secret manager, and keep…
 - [Analytics APIs - Claude Platform Docs](Other/manage-claude-analytics-api.md) — Understand which analytics API and API key your organization needs, then provision access to Claude Code productivity metrics or Claude Enterprise engagement…
 - [API and data retention - Claude Platform Docs](Other/manage-claude-api-and-data-retention.md) — Learn about how Anthropic’s APIs and associated features retain data, including information about zero data retention (ZDR) and HIPAA-ready API access.
-- [API key best practices: keep your keys safe and secure | Claude Help Center](Other/api-key-best-practices-keeping-your-keys-safe-and-secure.md) — API keys enable access to the Claude API, but they can pose significant security risks if not handled properly. Your API key is a digital key to your account…
+- [API key best practices: keep your keys safe and secure | Claude Help Center](Other/api-key-best-practices-keep-your-keys-safe-and-secure.md) — API keys enable access to the Claude API, but they can pose significant security risks if not handled properly. Your API key is a digital key to your account…
 - [API Safeguards Tools | Claude Help Center](Other/api-safeguards-tools.md) — Whether you are just starting the process of setting up safeguards for your API deployment of Claude, or your deployment is already running, here are some…
 - [API usage primer for Claude - Claude Platform Docs](Other/claude-api-primer.md) — This guide is designed to give Claude the basics of using the Claude API. It gives explanation and examples of model IDs/the basic messages API, tool use…
 - [App Attest for iOS and macOS apps - Claude Platform Docs](Other/manage-claude-app-attest.md) — Let genuine installations of your iOS or macOS app call the Claude API without shipping an API key or running a proxy, using Apple’s App Attest service.
@@ -2227,6 +2252,7 @@
 - [Tools - Claude Platform Docs](Other/managed-agents-tools.md) — Configure tools available to your agent.
 - [Troubleshoot Claude API calls from limited sandboxes - Claude Platform Docs](Other/managed-agents-limited-sandbox-api-calls-troubleshooting.md) — Match an error from a Claude API call in a limited cloud sandbox to its cause and fix.
 - [Troubleshoot CMEK - Claude Platform Docs](Other/manage-claude-cmek-troubleshooting.md) — Find the cause and fix for a CMEK error message, a failed verification, or an unexpected log entry.
+- [Troubleshoot the Plugins API - Claude Platform Docs](Other/manage-claude-plugins-api-troubleshooting.md) — What to do when a content scan blocks a plugin version, when a scan ends errored, or when an upload through the Plugins API fails and you need to know whether…
 - [TypeScript SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-typescript.md) — Install and configure the Anthropic TypeScript SDK for Node.js, Deno, Bun, and browser environments
 - [Understanding your Claude API invoices | Claude Help Center](Other/understanding-your-claude-api-invoices.md) — This article explains the invoices and receipts you'll receive for Claude API and Console usage, where to find them, and how to read the line items on them.
 - [Upgrade self-hosted Claude Managed Agents - Claude Platform Docs](Other/managed-agents-self-hosted-upgrade.md) — Upgrade a self-hosted Claude Managed Agents deployment on Kubernetes or Docker Compose, and roll back if the new release doesn’t work.

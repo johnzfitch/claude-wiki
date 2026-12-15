@@ -2,8 +2,8 @@
 title: "Extend Claude with skills - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/skills"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-12T06:21:20Z"
-last_modified: "Sat, 12 Dec 2026 04:36:11 GMT"
+fetched_at: "2026-12-15T06:24:43Z"
+last_modified: "Tue, 15 Dec 2026 01:03:21 GMT"
 tags: ["claude-code", "plugins", "skills"]
 ---
 
@@ -32,7 +32,7 @@ Back to top
   - [How Claude Code handles the frontmatter of a synced skill](#how-claude-code-handles-the-frontmatter-of-a-synced-skill)
   - [How Claude Code handles the body of a synced skill](#how-claude-code-handles-the-body-of-a-synced-skill)
   - [Skills from MCP servers](#skills-from-mcp-servers)
-  - [Skill features that don’t apply](#skill-features-that-don%E2%80%99t-apply)
+  - [Features Claude Code ignores in MCP skills](#features-claude-code-ignores-in-mcp-skills)
   - [Edit a skill during a session](#live-change-detection)
   - [Remove a skill](#remove-a-skill)
 - [Configure skills](#configure-skills)
@@ -347,14 +347,14 @@ In a terminal or VS Code session, a synced skill’s `!` lines, `@` file referen
 
 [MCP servers can provide skills](../06-MCP-Tools/General/mcp.md#use-skills-from-mcp-servers). Using them requires Claude Code v2.1.331 or later. Claude reads a skill’s supporting files from the server as [MCP resources](../06-MCP-Tools/General/mcp.md#use-mcp-resources). For prompts and rules, see [Approvals for MCP skills](../06-MCP-Tools/General/mcp.md#approvals-for-mcp-skills).
 
-#### [](#skill-features-that-don’t-apply)Skill features that don’t apply
+#### [](#features-claude-code-ignores-in-mcp-skills)Features Claude Code ignores in MCP skills
 
 Because the server supplies the content, you can’t use these features of [local skills](#where-skills-live) in an MCP skill:
 
-- **Frontmatter fields**: Claude Code ignores `allowed-tools`, `disallowed-tools`, `hooks`, `model`, `effort`, `context`, `agent`, `background`, `shell`, `paths`, and `metadata`
-- **[`!` commands](#inject-dynamic-context)**: they don’t run
-- **`@` references**: the files aren’t attached
-- **`${CLAUDE_PROJECT_DIR}` and `${CLAUDE_SESSION_ID}`**: they aren’t substituted
+- **Frontmatter fields**: `allowed-tools`, `disallowed-tools`, `hooks`, `model`, `effort`, `context`, `agent`, `background`, `shell`, `paths`, and `metadata`
+- [`!` commands](#inject-dynamic-context)
+- `@` file references
+- `${CLAUDE_PROJECT_DIR}` and `${CLAUDE_SESSION_ID}` substitution
 
 ### [](#live-change-detection)Edit a skill during a session
 

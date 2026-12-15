@@ -2,7 +2,7 @@
 title: "Context7 | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/context7"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-14T06:30:16Z"
+fetched_at: "2026-12-15T06:24:08Z"
 tags: ["plugins"]
 ---
 
@@ -18,7 +18,7 @@ Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Con
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/c976f697a0dd0ea98e9836908c6954f490674239/external_plugins/context7)
+  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/b0128d0087f8ba1c019f5eb68be4484c415c0e0f/external_plugins/context7)
 - 
 
   Installs 417,801

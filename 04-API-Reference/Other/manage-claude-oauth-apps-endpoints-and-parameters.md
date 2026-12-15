@@ -267,7 +267,7 @@ For most refusals, the revocation endpoint returns HTTP 400 and a JSON body with
 | `invalid_request` | A parameter is missing or invalid: none or more than one of `token`, `connection_id`, and `user_profile_id`, a malformed ID, or a credential in the URL query string |
 | `invalid_request` | The user profile has too many connections for one request. It might have ended some, so end the rest with each `connection_id`. |
 | `invalid_client` | `auth.claude.com` couldn’t authenticate your app. Check your client assertion against [Client assertion claims](#client-assertion-claims). Your app’s **Client authentication history** doesn’t record this endpoint. |
-| `unauthorized_client` | Your app isn’t set up for this request. Contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or your Anthropic account team if you have one. |
+| `unauthorized_client` | Your app isn’t set up for this request. Contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or your Anthropic account team if you have one. |
 
 Other refusals carry only a status, and their body might not be JSON. When such a body is JSON, its `error` is an object, not a string:
 

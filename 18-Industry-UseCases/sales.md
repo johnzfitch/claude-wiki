@@ -2,8 +2,7 @@
 title: "Claude for Sales | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/sales"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-14T06:29:45Z"
-last_modified: "Mon, 14 Dec 2026 06:20:29 GMT"
+fetched_at: "2026-12-15T06:24:28Z"
 tags: ["agents", "case-studies"]
 ---
 
@@ -13,7 +12,7 @@ tags: ["agents", "case-studies"]
 
 Claude handles the tedious work behind every deal, so sales teams spend more time with customers.
 
-[Contact sales](https://www.claude.com/contact-sales)[Try it now](https://claude.ai)
+[Explore plans](#enterprise-plan)[Contact sales](https://www.claude.com/contact-sales)
 
 ## Why sales leaders choose Claude
 
@@ -219,4 +218,17 @@ Claude comes with enterprise security and full audit trails, and does not train 
 
 Whether you're a sales team that wants every rep prepared for every call or a revenue org rolling Claude out across sales, success, and RevOps, we can help you figure out where to start.
 
-[Contact sales](https://www.claude.com/contact-sales)[Try it now](https://claude.ai/)
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.

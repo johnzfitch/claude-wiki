@@ -2,7 +2,7 @@
 title: "Access Claude for iOS on your Lock Screen, Control Center, and Action button | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10302511-access-claude-for-ios-on-your-lock-screen-control-center-and-action-button"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-14T06:31:56Z"
+fetched_at: "2026-12-15T06:24:39Z"
 tags: ["desktop"]
 ---
 

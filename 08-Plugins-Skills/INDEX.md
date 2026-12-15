@@ -4,7 +4,7 @@
 
 - [Add components to a plugin - Claude Code Docs](plugins-components.md) — Add skills, hooks, MCP servers, and other component types to a Claude Code plugin, with an example that validates for each.
 - [Advanced Plugin Example](claude-code-plugins-plugin-dev-skills-plugin-structure-examples-advanced-plugin.md) — A complex, enterprise-grade plugin with MCP integration and advanced organization.
-- [Anthropic's marketplaces - Claude Code Docs](plugins-anthropic-marketplaces.md) — Anthropic’s official and community plugin marketplaces for Claude Code: their names, repositories, how you add each, and where to browse their plugins.
+- [Anthropic's marketplaces - Claude Code Docs](plugins-anthropic-marketplaces.md) — Get Anthropic’s official plugin marketplace for Claude Code, browse its plugins, and move off the deprecated marketplaces.
 - [Best practices for skill creators - Agent Skills](skill-creation-best-practices.md) — How to write skills that are well-scoped and calibrated to the task.
 - [Building Custom Skills for Claude](claude-cookbooks-skills-notebooks-03-skills-custom-development.md) — Learn how to create, deploy, and manage custom skills to extend
 - [Claude Skills for Financial Applications](claude-cookbooks-skills-notebooks-02-skills-financial-applications.md) — Build real-world financial dashboards, portfolio analytics, and

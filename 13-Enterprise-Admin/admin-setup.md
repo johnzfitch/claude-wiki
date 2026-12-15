@@ -2,8 +2,8 @@
 title: "Set up Claude Code for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/admin-setup"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-12T06:20:33Z"
-last_modified: "Sat, 12 Dec 2026 04:36:11 GMT"
+fetched_at: "2026-12-15T06:24:28Z"
+last_modified: "Tue, 15 Dec 2026 01:02:45 GMT"
 tags: ["api", "claude-code", "enterprise"]
 ---
 
@@ -121,7 +121,7 @@ None of these controls reach sessions on Amazon Bedrock, Google Cloud’s Agent 
 - **Git providers page**: see [Connected GitHub accounts](#connected-github-accounts) for the GitHub accounts linked to your organization.
 - **Projects page**: Owners [turn Projects on or off](../02-Claude-Code-CLI/claude-projects.md#turn-projects-on-for-your-organization) for the organization.
 
-Permission rules and sandboxing cover different layers. Denying WebFetch blocks Claude’s fetch tool, but if Bash is allowed, `curl` and `wget` can still reach any URL. Bash sandboxing can limit which hosts those commands reach, but it [isn’t a security boundary](../02-Claude-Code-CLI/sandboxing.md#limitations). For the threat model these controls defend against, see [Security](security.md).
+Permission rules and sandboxing cover different layers. Denying WebFetch blocks Claude’s fetch tool, but if Bash is allowed, `curl` and `wget` can still reach any URL. Bash sandboxing can limit which hosts those commands reach, but it [isn’t a security boundary](../02-Claude-Code-CLI/sandboxing.md). For the threat model these controls defend against, see [Security](security.md).
 
 ### [](#connected-github-accounts)Connected GitHub accounts
 
@@ -193,7 +193,7 @@ On Team, Enterprise, Claude API, and cloud provider plans, Anthropic doesn’t t
 |:---|:---|:---|
 | Data usage policy | What Anthropic collects, how long it’s retained, what’s never used for training | [Data usage](data-usage.md) |
 | Zero Data Retention (ZDR) | Nothing stored after the request completes. Available to qualified accounts on Claude for Enterprise | [Zero data retention](../02-Claude-Code-CLI/zero-data-retention.md) |
-| HIPAA configuration | For Claude for Enterprise organizations that have HIPAA enabled. Some Claude Code (local mode) features are turned off and others are off by default | [Set up Claude Code (local mode) for a HIPAA-ready organization](../02-Claude-Code-CLI/hipaa-setup.md) |
+| HIPAA configuration | For Claude for Enterprise organizations that have HIPAA enabled. Some Claude Code features are turned off and others are off by default | [Set up Claude Code for a HIPAA-ready organization](../02-Claude-Code-CLI/hipaa-setup.md) |
 | Security architecture | Network model, encryption, authentication, audit trail | [Security](security.md) |
 
 If you need request-level audit logging or to route traffic by data sensitivity, we recommend you place a gateway between developers and your provider: a self-hosted [Claude apps gateway](claude-apps-gateway.md) records a per-request audit log with IdP identity, or you can use another [LLM gateway](llm-gateway.md). Sessions that go through a gateway aren’t eligible for the HIPAA configuration. [Check how developers sign in and connect](../02-Claude-Code-CLI/hipaa-setup.md#check-how-developers-sign-in-and-connect) lists which sign-in and connection methods are. For regulatory requirements and certifications, see [Legal and compliance](legal-and-compliance.md).
