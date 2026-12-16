@@ -2,7 +2,8 @@
 title: "Introducing Agent Skills | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/skills"
 category: "19-Reference"
-fetched_at: "2026-12-15T06:25:51Z"
+fetched_at: "2026-12-16T06:22:34Z"
+last_modified: "Wed, 16 Dec 2026 06:14:52 GMT"
 tags: ["agents", "news-research", "skills"]
 ---
 
@@ -131,11 +132,29 @@ Skills extend Claude Code with your team's expertise and workflows. Install skil
 
 We're working toward simplified skill creation workflows and enterprise-wide deployment capabilities, making it easier for organizations to distribute skills across teams.
 
-Keep in mind, this feature gives Claude access to execute code. While powerful, it means being mindful about which skills you use—stick to trusted sources to keep your data safe. [Learn more](../02-Claude-Code-CLI/using-skills-in-claude.md#h_2746475e70).
+Keep in mind, this feature gives Claude access to execute code. While powerful, it means being mindful about which skills you use—stick to trusted sources to keep your data safe. [Learn more](https://support.claude.com/en/articles/12512180-using-skills-in-claude#h_2746475e70).
 
 ## Related articles
 
 Explore more product news and best practices for teams building with Claude.
+
+
+Article Dec 15, 2026
+
+### Making Claude Science easier to use and share
+
+Researchers can now use Claude Science alongside their other projects and tools in Claude.
+
+Claude Science
+
+
+Article Dec 15, 2026
+
+### Bringing Salesforce into Claude
+
+Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
+
+Claude Enterprise
 
 
 Article Dec 14, 2026
@@ -152,19 +171,3 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
-
-
-Article Dec 10, 2026
-
-### Work has a new rhythm with Claude Duet
-
-Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
-
-Claude Duet
-
-
-Article Dec 9, 2026
-
-### Keep agents working while they wait for tools
-
-Claude Platform Claude Managed Agents

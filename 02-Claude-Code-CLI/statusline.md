@@ -2,8 +2,8 @@
 title: "Customize your status line - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/statusline"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-04T06:20:41Z"
-last_modified: "Fri, 04 Dec 2026 04:40:58 GMT"
+fetched_at: "2026-12-16T06:21:06Z"
+last_modified: "Wed, 16 Dec 2026 05:48:54 GMT"
 tags: ["claude-code"]
 ---
 
@@ -217,7 +217,7 @@ Claude Code sends the following JSON fields to your script via stdin:
 | `workspace.project_dir` | Directory where Claude Code was launched, which may differ from `cwd` if the working directory changes during a session |
 | `workspace.added_dirs` | Additional directories added via `/add-dir` or `--add-dir`. Empty array if none have been added |
 | `workspace.git_worktree` | Git worktree name when the current directory is inside a linked worktree created with `git worktree add`. Absent in the main working tree. Populated for any git worktree, unlike `worktree.*`, which is present only while the session is in a [worktree session](worktrees.md) |
-| `workspace.repo.host`, `workspace.repo.owner`, `workspace.repo.name` | Repository identity parsed from the `origin` remote, for example, `"github.com"`, `"anthropics"`, `"claude-code"`. Absent outside a git repository or when no `origin` remote is configured. For a gitlab.com project nested in subgroups, `owner` is the full namespace path with slashes, such as `"group/subgroup"`. Before v2.1.260, `workspace.repo` was absent for these projects |
+| `workspace.repo.host`, `workspace.repo.owner`, `workspace.repo.name` | Repository identity parsed from the `origin` remote, for example, `"github.com"`, `"anthropics"`, `"claude-code"`. Absent outside a git repository or when no `origin` remote is configured. For a gitlab.com project nested in subgroups, `owner` is the full namespace path with slashes, such as `"group/subgroup"` |
 | `cost.total_cost_usd` | Estimated session cost in USD, computed client-side at list price unless a [`modelPricing`](settings-reference.md#modelpricing) table is in effect. May differ from your actual bill. Resets to \$0 when `/clear` starts a new session |
 | `cost.total_duration_ms` | Total wall-clock time the session has been running, in milliseconds. Accumulates across resumes and doesn’t include time while the session isn’t running |
 | `cost.total_api_duration_ms` | Total time spent waiting for API responses in milliseconds |

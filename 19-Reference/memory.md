@@ -2,7 +2,7 @@
 title: "Bringing memory to teams | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/memory"
 category: "19-Reference"
-fetched_at: "2026-12-15T06:25:46Z"
+fetched_at: "2026-12-16T06:22:33Z"
 tags: ["news-research"]
 ---
 
@@ -56,13 +56,31 @@ Memory introduces new safety considerations and we've designed the feature to be
 
 ### Getting started
 
-To see memory in action, enable the feature in Settings, and let Claude generate memory with your past chats at initial set-up. Ask Claude questions like “what were we working on last week?” to see what Claude remembers across your existing chats and connected tools. If you would like to bring your memory details over from a different AI tool or export your memory from Claude for backup or migration, you can [follow these instructions](https://support.anthropic.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude).
+To see memory in action, enable the feature in Settings, and let Claude generate memory with your past chats at initial set-up. Ask Claude questions like “what were we working on last week?” to see what Claude remembers across your existing chats and connected tools. If you would like to bring your memory details over from a different AI tool or export your memory from Claude for backup or migration, you can [follow these instructions](../15-Claude-AI-Features/importing-and-exporting-your-memory-from-claude.md).
 
 Great work builds over time. With memory, each conversation with Claude improves the next.
 
 ## Related articles
 
 Explore more product news and best practices for teams building with Claude.
+
+
+Article Dec 15, 2026
+
+### Making Claude Science easier to use and share
+
+Researchers can now use Claude Science alongside their other projects and tools in Claude.
+
+Claude Science
+
+
+Article Dec 15, 2026
+
+### Bringing Salesforce into Claude
+
+Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
+
+Claude Enterprise
 
 
 Article Dec 14, 2026
@@ -79,19 +97,3 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
-
-
-Article Dec 10, 2026
-
-### Work has a new rhythm with Claude Duet
-
-Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
-
-Claude Duet
-
-
-Article Dec 9, 2026
-
-### Keep agents working while they wait for tools
-
-Claude Platform Claude Managed Agents

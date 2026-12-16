@@ -2,7 +2,7 @@
 title: "User profiles for platforms FAQ | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18938226-user-profiles-for-platforms-faq"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-15T06:25:19Z"
+fetched_at: "2026-12-16T06:21:58Z"
 tags: ["claude-ai"]
 ---
 

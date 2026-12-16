@@ -2,7 +2,7 @@
 title: "Previewing the Model Hardware Standard \\ Anthropic"
 source_url: "https://www.anthropic.com/news/model-hardware-standard-research-preview"
 category: "19-Reference"
-fetched_at: "2026-12-15T06:25:54Z"
+fetched_at: "2026-12-16T06:22:38Z"
 tags: ["news-research", "search"]
 ---
 
@@ -31,11 +31,11 @@ See more...
 
 Related articles
 
-- Announcements
+- Physical AI
 
-  May 18, 2026
+  Aug 27, 2026
 
-  [Anthropic acquires Stainless](anthropic-acquires-stainless.md)
+  [QuEra Computing: Using MHS in quantum laser stabilization](https://www.anthropic.com/physical-ai/quera-computing)
 
 [View more](https://www.anthropic.com/search?topic=robotics)
 
@@ -51,29 +51,31 @@ Case study
 
 What they did with MHS
 
-[Genentech](#genentech)
+[Genentech](https://www.anthropic.com/physical-ai/genentech)
 
 Tested automating a standard protein assay
 
-[University of Washington Baker and Pinglay labs](#university-of-washington-baker-and-pinglay-labs)
+[University of Washington Baker and Pinglay labs](https://www.anthropic.com/physical-ai/university-of-washington)
 
 Monitored instruments remotely and ran an agent-supervised qPCR
 
-[Carnegie Mellon University](#carnegie-mellon-university)
+[Carnegie Mellon University](https://www.anthropic.com/physical-ai/carnegie-mellon-university)
 
 Ran dose-response experiments about three times faster
 
-[HHMI Janelia](#hhmi-janelia)
+[HHMI Janelia](https://www.anthropic.com/physical-ai/hhmi-janelia)
 
 Unified a microscopy rig that had relied on seven vendor programs
 
-[QuEra Computing](#quera-computing)
+[QuEra Computing](https://www.anthropic.com/physical-ai/quera-computing)
 
 Stabilized lasers inside its quantum computers
 
-[Tetsuwan Scientific](#tetsuwan-scientific)
+[Tetsuwan Scientific](https://www.anthropic.com/physical-ai/tetsuwan-scientific)
 
 Ran qPCRs to profile pollution in a California creek
+
+[See all case studies](https://www.anthropic.com/physical-ai)
 
 ## How MHS works
 

@@ -2,7 +2,7 @@
 title: "MVB Bank Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/mvb-bank"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:26:14Z"
+fetched_at: "2026-12-16T06:23:07Z"
 tags: ["case-studies", "git"]
 ---
 
@@ -77,6 +77,9 @@ Teams have identified more than 130 use cases, from an internal knowledge assist
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### How Capitec uses Claude to safely serve 26 million bank clients
 
 
@@ -84,6 +87,3 @@ Teams have identified more than 130 use cases, from an internal knowledge assist
 
 
 ### Transforming e-commerce in Latin America
-
-
-### Scaling AI for over 12K employees

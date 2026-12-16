@@ -2,7 +2,7 @@
 title: "Claude Sonnet 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/sonnet-5-5/overview"
 category: "20-Models"
-fetched_at: "2026-12-08T06:26:10Z"
+fetched_at: "2026-12-16T06:21:25Z"
 tags: ["models"]
 ---
 
@@ -38,7 +38,7 @@ Output pricing
 
 ## Overview
 
-Claude Sonnet 5.5 offers the best combination of speed and intelligence. It’s built for everyday coding, agent, and enterprise workloads, such as code generation, data analysis, content creation, visual understanding, and agentic tool use.
+Claude Sonnet 5.5 is built for well-scoped coding, agent, and enterprise workloads. Examples include bug fixes, targeted code generation, data analysis, content creation, visual understanding, and agentic tool use.
 
 ## How it compares
 
@@ -48,91 +48,43 @@ Claude Sonnet 5.5 offers the best combination of speed and intelligence. It’s 
 
 ### Model IDs
 
-Claude API  
-`claude-sonnet-5-5`
-
-[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)  
-`anthropic.claude-sonnet-5-5`
-
-[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)  
-`global.anthropic.claude-sonnet-5-5`
-
-[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
-`claude-sonnet-5-5`
-
-[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)  
-`claude-sonnet-5-5`
-
-[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)  
-`claude-sonnet-5-5`
-
-[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)  
-`claude-sonnet-5-5`
+- Claude API `claude-sonnet-5-5`
+- [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md) `anthropic.claude-sonnet-5-5`
+- [Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md) `global.anthropic.claude-sonnet-5-5`
+- [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md) `claude-sonnet-5-5`
+- [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md) `claude-sonnet-5-5`
+- [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md) `claude-sonnet-5-5`
+- [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) `claude-sonnet-5-5`
 
 ### Pricing
 
-Input  
-\$2 / MTok
-
-Output  
-\$10 / MTok
-
-[5m cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md)  
-\$2.50 / MTok
-
-[1h cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md)  
-\$4 / MTok
-
-[Cache read](../04-API-Reference/Guides/build-with-claude-prompt-caching.md)  
-\$0.10 / MTok
-
-[Batch API](../04-API-Reference/Guides/build-with-claude-batch-processing.md)  
-50% discount on input and output
+- Input \$2 / MTok
+- Output \$10 / MTok
+- [5m cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) \$2.50 / MTok
+- [1h cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) \$4 / MTok
+- [Cache read](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) \$0.10 / MTok
+- [Batch API](../04-API-Reference/Guides/build-with-claude-batch-processing.md) 50% discount on input and output
 
 [Full price list](../17-Billing-Plans/about-claude-pricing.md)
 
 ### Capabilities
 
-[Context window](../04-API-Reference/Guides/build-with-claude-context-windows.md)  
-1M tokens
-
-Max output  
-128K tokens
-
-[Max output (Batch API, beta)](../04-API-Reference/Guides/build-with-claude-batch-processing.md#extended-output-beta)  
-300K tokens
-
-[Thinking](../04-API-Reference/Guides/build-with-claude-thinking.md)  
-Adaptive
-
-[Default effort](../04-API-Reference/Guides/build-with-claude-effort.md)  
-`high`
-
-Comparative latency  
-Fast
-
-Input → output  
-Text and images → text
-
-Reliable knowledge cutoff  
-Jun 2026
-
-Training data cutoff  
-Jun 2026
+- [Context window](../04-API-Reference/Guides/build-with-claude-context-windows.md) 1M tokens
+- Max output 128K tokens
+- [Max output (Batch API, beta)](../04-API-Reference/Guides/build-with-claude-batch-processing.md#extended-output-beta) 300K tokens
+- [Thinking](../04-API-Reference/Guides/build-with-claude-thinking.md) Adaptive
+- [Default effort](../04-API-Reference/Guides/build-with-claude-effort.md) `high`
+- Comparative latency Fast
+- Input → output Text and images → text
+- Reliable knowledge cutoff Jun 2026
+- Training data cutoff Jun 2026
 
 ### Availability
 
-[Status](about-claude-model-deprecations.md)  
-Active (latest)
-
-Released  
-September 28, 2026
-
-Retirement  
-Not sooner than September 28, 2027
-
-Platforms  
-Claude API[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
+- [Status](about-claude-model-deprecations.md) Active (latest)
+- Released September 28, 2026
+- Retirement Not sooner than September 28, 2027
+- Platforms Claude API[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
 
 ## Good to know
 

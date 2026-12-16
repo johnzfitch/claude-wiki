@@ -2,7 +2,7 @@
 title: "Migrating to API version 2026-10-21 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/migration-2026-10-21"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-08T06:25:51Z"
+fetched_at: "2026-12-16T06:21:15Z"
 tags: ["api", "cli", "sdk"]
 ---
 

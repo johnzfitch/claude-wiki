@@ -1,6 +1,6 @@
 # Model Context Protocol (MCP)
 
-335 pages. The full text of every page is in [llms.txt](llms.txt).
+336 pages. The full text of every page is in [llms.txt](llms.txt).
 
 ## Community
 
@@ -111,6 +111,7 @@
 - [MCP Python SDK](General/python-sdk-readme.md) — The documentation lives at <https://py.sdk.modelcontextprotocol.io/>.
 - [MCP Reference Servers](General/servers-readme.md) — This repository is a collection of reference implementations for the Model Context Protocol (MCP), as well as references to community-built servers and…
 - [MCP Server Types: Deep Dive](General/claude-code-plugins-plugin-dev-skills-mcp-integration-references-server-types.md) — Complete reference for all MCP server types supported in Claude Code plugins.
+- [MCP tunnels | Claude Help Center](General/mcp-tunnels.md) — MCP tunnels connect Claude to MCP servers inside your private network, and are generally available for Claude Enterprise customers. For setup and details, see…
 - [MCP TypeScript SDK](General/typescript-sdk-readme.md) — This is the main branch: v2 of the SDK (@modelcontextprotocol/server, @modelcontextprotocol/client), the stable release line, implementing the 2026-07-28 MCP…
 - [mcpdo connection client - Model Context Protocol](General/draft-tools-inspector-mcpdo.md) — Connect to an MCP server once, then run many commands against that named connection
 - [Note-Saving Tool with Pydantic and Anthropic Tool Use](General/claude-cookbooks-tool-use-tool-use-with-pydantic.md) — In this example, we\'ll create a tool that saves a note with the author

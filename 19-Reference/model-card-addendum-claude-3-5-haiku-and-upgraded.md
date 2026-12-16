@@ -2,7 +2,7 @@
 title: "Model Card Addendum: Claude 3.5 Haiku and Upgraded"
 source_url: "https://www-cdn.anthropic.com/c7822cdc35ad788ec87e14b3a9d45010f1f86c38.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-15T06:25:36Z"
+fetched_at: "2026-12-16T06:22:19Z"
 tags: ["news-research"]
 ---
 

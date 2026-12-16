@@ -2,7 +2,7 @@
 title: "AI Diligence"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/a6b3eb802a87e5516a302a9db3ebb357313f08e9.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-15T06:25:51Z"
+fetched_at: "2026-12-16T06:22:45Z"
 tags: ["news-research"]
 ---
 

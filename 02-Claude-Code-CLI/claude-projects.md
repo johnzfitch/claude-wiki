@@ -506,7 +506,7 @@ Turn on Project coordinator
 
 Go to [**Organization settings \> Projects**](https://claude.ai/admin-settings/projects) and turn on the **Project coordinator** setting. [Project coordinator](#how-a-project-is-organized) is the role Claude takes in a project.
 
-To confirm Projects are on, go to [claude.ai/code/projects/browse](https://claude.ai/code/projects/browse) and check that it has a **New project** button. For billing and data exports, see the Help Center article [Turn on the new version of projects for your Team or Enterprise organization](https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization).
+To confirm Projects are on, go to [claude.ai/code/projects/browse](https://claude.ai/code/projects/browse) and check that it has a **New project** button. For billing and data exports, see the Help Center article [Turn on the new version of projects for your Team or Enterprise organization](../13-Enterprise-Admin/turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization.md).
 
 ### [](#organization-and-seat-requirements)Organization and seat requirements
 
@@ -515,13 +515,13 @@ Projects aren’t available to some organizations, including those that have:
 - [HIPAA enabled](hipaa-setup.md)
 - [Zero Data Retention](zero-data-retention.md)
 - Customer-managed encryption keys (CMEK)
-- Some [custom data retention](../13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterprise-plans.md) settings. If yours is one of them, you see “Projects isn’t available for organizations with a custom data retention period” when you turn on the **Project coordinator** setting.
+- Some [custom data retention](https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans) settings. If yours is one of them, you see “Projects isn’t available for organizations with a custom data retention period” when you turn on the **Project coordinator** setting.
 
-On Enterprise, members need a [seat type](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans) other than **Lite**, such as **Standard** or **Chat**. To change a member’s seat type, go to [**Organization settings \> Members**](https://claude.ai/admin-settings/members).
+On Enterprise, members need a [seat type](../17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans.md) other than **Lite**, such as **Standard** or **Chat**. To change a member’s seat type, go to [**Organization settings \> Members**](https://claude.ai/admin-settings/members).
 
 ### [](#give-custom-roles-access-to-projects)Give custom roles access to Projects
 
-If your Enterprise organization uses [custom roles](https://support.claude.com/en/articles/13930452), a member on a custom role needs six permissions to use Projects. Turn the permissions on in the role at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles):
+If your Enterprise organization uses [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), a member on a custom role needs six permissions to use Projects. Turn the permissions on in the role at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles):
 
 - **Chat section**: **Chat**, **Code execution and file creation**, **Chat and Cowork unified**, and **Projects**
 - **Claude Code section**: **Claude Code** and **Claude Code cloud sessions**. A member on a **Standard** or **Chat** seat needs these two permissions too.

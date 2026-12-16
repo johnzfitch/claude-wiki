@@ -2,7 +2,7 @@
 title: "Review and monitor agent sessions - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/secure-deployment-monitoring"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-08T06:25:47Z"
+fetched_at: "2026-12-16T06:21:44Z"
 tags: ["agents", "api"]
 ---
 
@@ -22,21 +22,17 @@ Optionally review each session’s events with an offline job. Watch webhooks fo
 
 Beta
 
-[Models](managed-agents-overview.md#feature-availability)  
-- All models
-
-[Cloud platforms](managed-agents-overview.md#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](managed-agents-overview.md#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](managed-agents-overview.md#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- [Models](managed-agents-overview.md#feature-availability) 
+  - All models
+- [Cloud platforms](managed-agents-overview.md#feature-availability) 
+  - Claude API
+  - Amazon Bedrock
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](managed-agents-overview.md#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](managed-agents-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Optionally review each session’s events with an offline job. Watch webhooks for sessions that need attention, and delete sessions you no longer need. To limit what an agent can do before it runs, see [Secure your Managed Agents deployment](managed-agents-secure-deployment.md).
 
@@ -54,13 +50,15 @@ Subscribe to the webhooks that tell you when a session needs attention, and dele
 | Sessions that reach a budget or terminate | The `session.budget_reached` and `session.status_terminated` webhooks |
 | Scheduled runs that fail to start a session | The `deployment_run.failed` and `deployment.paused` webhooks |
 | MCP OAuth credentials that cannot refresh | The `vault_credential.refresh_failed` webhook |
-| Tool calls the server denied or paused | `evaluated_permission` on `agent.tool_use` and `agent.mcp_tool_use` events. In a multiagent session, also list each thread’s events |
+| Tool calls the server denied or paused | `evaluated_permission` on `agent.tool_use`, `agent.mcp_tool_use`, and `agent.custom_tool_use` events. In a multiagent session, also list each thread’s events |
 | What an agent did in a session | The Claude Console session viewer |
 | Behavior beyond what you granted the agent | An optional offline review job you run that reads each session’s events. See [Optionally have an offline reviewer read every transcript](#optionally-have-an-offline-reviewer-read-every-transcript) |
 
-To see why a session went idle, list its events with `types` set to `session.status_idle`, `order` set to `desc`, and `limit` set to `1`. The event is named `session.status_idle`, and the webhook is named `session.status_idled`. If `stop_reason.type` is `requires_action`, the session is waiting on you, and `stop_reason.event_ids` lists the events it is waiting on. To answer them, see [Answer tool calls that pause the session](managed-agents-events-and-streaming.md#answer-tool-calls-that-pause-the-session). In a self-hosted sandbox, an `agent.tool_use` event can be waiting for your sandbox to return the tool’s result. With workflow runs open, a tool call can wait for your answer while the session stays `running`. Answer each call when its event arrives. See [While a run is open](managed-agents-workflow-runs.md#while-a-run-is-open).
+To see why a session went idle, list its events with `types` set to `session.status_idle`, `order` set to `desc`, and `limit` set to `1`. The event is named `session.status_idle`, and the webhook is named `session.status_idled`. If `stop_reason.type` is `requires_action`, the session is waiting on you, and `stop_reason.event_ids` lists the events it is waiting on. To answer them, see [Answer tool calls that pause the session](managed-agents-events-and-streaming.md#answer-tool-calls-that-pause-the-session).
 
-You can miss a webhook delivery, so also list your sessions on a schedule and check the idle ones.
+In a self-hosted sandbox, an `agent.tool_use` event can be waiting for your sandbox to return the tool’s result. With workflow runs open or in a session with [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), a tool call can wait for your answer while the session stays `running`. Answer each call when its event arrives. See [While a run is open](managed-agents-workflow-runs.md#while-a-run-is-open).
+
+You can miss a webhook delivery, so also list your sessions on a schedule and check the idle ones. With async tools, also check `running` sessions for calls that wait for your answer. To find those calls, see [how to reconnect with async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-manage#reconnect-to-a-session).
 
 See [Subscribe to webhooks](managed-agents-webhooks.md) and [Inspect sessions and track usage](managed-agents-session-observability.md#inspect-a-session-in-the-console).
 

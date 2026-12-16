@@ -2,8 +2,8 @@
 title: "Handle approvals and user input - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/user-input"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-11T06:23:00Z"
-last_modified: "Fri, 11 Dec 2026 05:00:56 GMT"
+fetched_at: "2026-12-16T06:20:45Z"
+last_modified: "Wed, 16 Dec 2026 05:20:00 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -293,7 +293,7 @@ async def can_use_tool(tool_name, input_data, context):
         return PermissionResultDeny(message="User declined")
 
     if tool_name == "Bash":
-        # User approved, but scope all commands to sandbox
+        # User approved, but change /tmp paths to /tmp/sandbox
         sandboxed_input = {**input_data}
         sandboxed_input["command"] = input_data["command"].replace(
             "/tmp", "/tmp/sandbox"
@@ -309,7 +309,7 @@ canUseTool: async (toolName, input) => {
   }
 
   if (toolName === "Bash") {
-    // User approved, but scope all commands to sandbox
+    // User approved, but change /tmp to /tmp/sandbox in the command
     const sandboxedInput = {
       ...input,
       command: (input.command as string).replace(/\/tmp/g, "/tmp/sandbox")

@@ -2,7 +2,7 @@
 title: "List Deployments - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/deployments/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-08T06:25:34Z"
+fetched_at: "2026-12-16T06:21:10Z"
 tags: ["api"]
 ---
 
@@ -308,7 +308,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -317,6 +329,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -418,7 +434,7 @@ Only needed for credentials that can act on more than one Workspace. A credentia
 
 
 
-data: array of [BetaManagedAgentsDeployment](https://platform.claude.com/docs/en/api/http/beta/deployments#beta_managed_agents_deployment) { type: "deployment", id, agent, 14 more }
+data: array of [BetaManagedAgentsDeployment](https://platform.claude.com/docs/en/api/http/beta/deployments#beta_managed_agents_deployment) { type: "deployment", id, agent, 15 more }
 
 
 
@@ -467,6 +483,40 @@ archived_at: string or null
 Time the deployment was archived. Null if not archived.
 
 formatdate-time
+
+
+
+async_tools: [BetaManagedAgentsSessionAsyncTools](https://platform.claude.com/docs/en/api/http/beta/sessions#beta_managed_agents_session_async_tools)
+
+
+
+Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment.
+
+One of the following:
+
+
+
+BetaManagedAgentsSessionAsyncToolsEnabled object{ type: "enabled" }
+
+
+
+The agent can keep working while its tool calls run.
+
+type: "enabled"
+
+
+
+
+
+BetaManagedAgentsSessionAsyncToolsDisabled object{ type: "disabled" }
+
+
+
+The agent waits for the results of its tool calls before resuming work.
+
+type: "disabled"
+
+
 
 
 
@@ -854,6 +904,9 @@ Response 200
         "version": 1
       },
       "archived_at": null,
+      "async_tools": {
+        "type": "disabled"
+      },
       "created_at": "2026-03-15T10:00:00Z",
       "description": "Compiles yesterday's orders into a report every weekday morning.",
       "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -922,6 +975,9 @@ Response 200
         "version": 1
       },
       "archived_at": null,
+      "async_tools": {
+        "type": "disabled"
+      },
       "created_at": "2026-03-15T10:00:00Z",
       "description": "Compiles yesterday's orders into a report every weekday morning.",
       "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",

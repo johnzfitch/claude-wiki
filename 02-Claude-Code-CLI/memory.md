@@ -2,8 +2,8 @@
 title: "How Claude remembers your project - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/memory"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:20:59Z"
-last_modified: "Sat, 12 Dec 2026 04:36:12 GMT"
+fetched_at: "2026-12-16T06:20:57Z"
+last_modified: "Wed, 16 Dec 2026 05:19:51 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -139,7 +139,11 @@ To have Claude check your instruction files for outdated or conflicting content,
 
 ### [](#import-additional-files)Import additional files
 
-CLAUDE.md files can import additional files using `@path/to/import` syntax. Imported files are expanded and loaded into context alongside the CLAUDE.md that references them. Both relative and absolute paths are allowed. Relative paths resolve relative to the file containing the import, not the working directory. Imported files can recursively import other files, with a maximum depth of four hops. To import a file whose path contains spaces, put a backslash before each space. Without the backslashes, the path ends at the first space, even when the import is on a line of its own. A path wrapped in quotes isn’t imported at all, with or without the backslashes. This import loads a file from a folder named `Design Docs`:
+CLAUDE.md files can import additional files using `@path/to/import` syntax. Imported files are expanded and loaded into context alongside the CLAUDE.md that references them. Both relative and absolute paths are allowed. Relative paths resolve relative to the file containing the import, not the working directory. Imported files can recursively import other files, with a maximum depth of four hops.
+
+On Windows, write import paths with forward slashes, as in `@C:/Users/me/docs/api-conventions.md`. If you separate folders with backslashes, the file isn’t loaded.
+
+To import a file whose path contains spaces, put a backslash before each space. Without the backslashes, the path ends at the first space, even when the import is on a line of its own. A path wrapped in quotes isn’t imported at all, with or without the backslashes. This import loads a file from a folder named `Design Docs`:
 
 ```python
 - API conventions @Design\ Docs/api-conventions.md
@@ -274,7 +278,7 @@ If you point a `.claude/rules/` or `CLAUDE.md` symlink at a network path such as
 
 #### [](#user-level-rules)User-level rules
 
-Personal rules in `~/.claude/rules/` apply to every project on your machine. Use them for preferences that aren’t project-specific:
+Personal rules in `~/.claude/rules/` apply to every project on your machine. If you set [`CLAUDE_CONFIG_DIR`](env-vars.md#variables), keep them in the `$CLAUDE_CONFIG_DIR/rules/` folder instead. To keep using your existing rules, make that folder a symlink to `~/.claude/rules`. Use personal rules for preferences you want in every project:
 
 ```python
 ~/.claude/rules/
@@ -543,6 +547,7 @@ CLAUDE.md content is delivered as a user message after the system prompt, not as
 - If an `Instruction file not loaded` notice appears, see [what it means and what to do about it](errors.md#instruction-file-not-loaded).
 - A `CLAUDE.md` in a subdirectory of your working directory doesn’t appear under **Memory files**, because it loads on demand rather than at launch. When it loads, a `Loaded` line with its path appears in the terminal. To test a new one, create it from your shell rather than asking Claude to write it, then ask Claude to read a file in that subdirectory.
 - Check that the relevant CLAUDE.md is in a location that gets loaded for your session (see [Choose where to put CLAUDE.md files](#choose-where-to-put-claude-md-files)).
+- If you set [`CLAUDE_CONFIG_DIR`](env-vars.md#variables), instruction files in `~/.claude` can stop loading in v2.1.347 or later. To keep your existing `CLAUDE.md` file loading, add `@~/.claude/CLAUDE.md` to `$CLAUDE_CONFIG_DIR/CLAUDE.md`.
 - Make instructions more specific. “Use 2-space indentation” works better than “format code nicely.”
 - Look for conflicting instructions across CLAUDE.md files. If two files give different guidance for the same behavior, Claude may pick one arbitrarily.
 - Check whether your instruction competes with guidance Claude Code adds on its own. If your CLAUDE.md sets commit or pull request rules, turn off the built-in ones with [`includeGitInstructions`](settings-reference.md#includegitinstructions) or change the attribution text with [`attribution`](settings-reference.md#attribution).

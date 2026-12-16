@@ -2,7 +2,7 @@
 title: "Economic Index: New building blocks for AI use \\ Anthropic"
 source_url: "https://www.anthropic.com/news/economic-index-primitives"
 category: "19-Reference"
-fetched_at: "2026-12-15T06:25:49Z"
+fetched_at: "2026-12-16T06:22:31Z"
 tags: ["news-research"]
 ---
 
@@ -35,9 +35,9 @@ Related articles
 
 - Economics
 
-  Oct 16, 2026
+  Dec 15, 2026
 
-  [The AI expectations gap](ai-expectations-gap.md)
+  [Anthropic Economic Index report: Undercurrents](economic-index-december-2026-report.md)
 
 [View more](https://www.anthropic.com/search?topic=economic-index)
 

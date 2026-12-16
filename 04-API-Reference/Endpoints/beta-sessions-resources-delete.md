@@ -2,7 +2,7 @@
 title: "Delete Session Resource - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/sessions/resources/delete"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-08T06:25:54Z"
+fetched_at: "2026-12-16T06:21:08Z"
 tags: ["api"]
 ---
 
@@ -247,7 +247,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -256,6 +268,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 

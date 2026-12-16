@@ -2,8 +2,8 @@
 title: "Run Claude Code programmatically - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/headless"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:21:12Z"
-last_modified: "Sat, 12 Dec 2026 04:36:12 GMT"
+fetched_at: "2026-12-16T06:21:23Z"
+last_modified: "Wed, 16 Dec 2026 05:27:02 GMT"
 tags: ["claude-code"]
 ---
 
@@ -267,6 +267,7 @@ When an API request fails with a retryable error, Claude Code emits a `system/ap
 | `retry_delay_ms` | integer | milliseconds until the next attempt |
 | `error_status` | integer or null | HTTP status code of the failed attempt, or `null` when the attempt got no HTTP response from the API |
 | `no_response` | object, optional | present only when the failed attempt got [no response headers in time](errors.md#no-response-from-api). `waited_ms` is how long that attempt waited and `retry_wait_ms` is how long the retry will wait. Requires Claude Code v2.1.261 or later |
+| `usage_limit` | object, optional | present only while the retry waits for a [usage limit](errors.md#youve-hit-your-session-limit) to reset, with [`CLAUDE_CODE_RETRY_WATCHDOG`](errors.md#tune-retry-behavior) set. `resets_at` is the reset time in Unix seconds. The optional `rate_limit_type` names the limit, such as `seven_day`. Requires Claude Code v2.1.348 or later |
 | `error` | string | error category: `authentication_failed`, `oauth_org_not_allowed`, `account_on_hold`, `billing_error`, `rate_limit`, `overloaded`, `invalid_request`, `model_not_found`, `server_error`, `max_output_tokens`, `cloud_credential_error`, or `unknown` |
 | `uuid` | string | unique event identifier |
 | `session_id` | string | session the event belongs to |

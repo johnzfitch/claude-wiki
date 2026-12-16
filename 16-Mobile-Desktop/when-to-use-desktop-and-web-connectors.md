@@ -2,13 +2,11 @@
 title: "When to use desktop and web connectors | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11725091-when-to-use-desktop-and-web-connectors"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-15T06:24:56Z"
+fetched_at: "2026-12-16T06:21:30Z"
 tags: ["connectors", "desktop", "plugins"]
 ---
 
 # When to use desktop and web connectors
-
-Updated today
 
 
 Claude can connect to your tools in two ways: through the web (remote connectors) or through the Claude Desktop app (desktop extensions). Most connectors are remote—they're the default choice and work everywhere you use Claude.

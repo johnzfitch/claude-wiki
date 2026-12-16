@@ -2010,7 +2010,7 @@ Except where a reference says otherwise, measurements are Anthropic-internal run
 29. **Internal coding benchmark (subagent measurement):**
     - **What was measured:** 134 repository coding tasks, each graded pass or fail by tests the agent cannot see, five attempts per task in each of three runs, October 21 to 23, 2026, on [Claude Managed Agents](../04-API-Reference/Other/managed-agents-overview.md) with its own [multiagent orchestration](../04-API-Reference/Other/managed-agents-multiagent-orchestration.md) (the `multiagent_20261001` type): one predefined agent as the subagent, with inline agents and dynamic workflows turned off.
     - **Configurations:** Claude Opus 5.5 alone at `medium`, its default, and at `low`; and Claude Opus 5.5 at `medium` with Claude Haiku 5.5 subagents at `medium`, once with no added prompt and once with a 113-word delegation prompt as the orchestrator’s system prompt. A fifth configuration, with a longer prompt, is not reported. The evaluation set no thinking option, so thinking ran at its default: on, with the model choosing when to think.
-    - **Tools:** Every agent used two custom tools, a shell and a file editor that the evaluation runs in each attempt’s own sandbox, in place of the platform’s built-in tools. As part of the evaluation’s safety setup, their calls went through an extra check. In the documented setup, [permission policies do not apply to custom tools](../04-API-Reference/Other/managed-agents-permission-policies.md#custom-tools).
+    - **Tools:** Every agent used two custom tools in place of the platform’s built-in tools: a shell and a file editor. The evaluation runs both in each attempt’s own sandbox. As part of the evaluation’s safety setup, their calls went through an extra check.
     - **Results:** Attempts passed and cost per attempt were 72.1% and \$4.78 USD for Claude Opus 5.5 alone at `medium`; 68.8% and \$3.35 USD with subagents and no added prompt; 67.9% and \$3.27 USD with subagents and the prompt; and 63.0% and \$1.84 USD alone at `low`.
     - **Compared with Claude Opus 5.5 alone at `medium`:** With the prompt, 32% less cost (95% interval 29% to 35%) and 4.2 percentage points fewer passed (1.3 to 7.1). With no added prompt, 30% less (27% to 33%) and 3.3 fewer (0.8 to 5.8). Alone at `low`, 62% less (59% to 64%) and 9.1 fewer (5.0 to 13.3), a comparison added after the runs. Differences are paired by task within each run, and the intervals are bootstrap intervals over the 134 tasks.
     - **Compared with lower effort:** Sending a share of tasks to `low` and the rest to `medium` gives a straight line between those two results, a calculation and not a run. At their own cost, the configurations with subagents passed 0.5 percentage points more than that line with the prompt (2.3 fewer to 3.2 more) and 1.1 more with no added prompt (1.2 fewer to 3.3 more): neither above nor below it. The cost per passed attempt was \$6.63 USD alone at `medium`, \$4.86 USD with subagents and no added prompt, \$4.81 USD with the prompt, and \$2.92 USD at `low`.
@@ -3715,7 +3715,7 @@ Below are a set of strategies and recommendations for adapting to model transiti
 
 - When a model deprecation is announced, we suggest experimenting with newer models as soon as possible. You can test different models and run side-by-side comparisons with the kinds of prompts and conversations that matter the most to you, to identify the best alternative model prior to retirement.
 
-- **[Enabling memory and allowing Claude to search past chats](../15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md)** can help new models to learn and immediately adapt to your preferences and communication style.
+- **[Enabling memory and allowing Claude to search past chats](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context)** can help new models to learn and immediately adapt to your preferences and communication style.
 
 - **[Projects](../22-Safety-Policy/how-can-i-create-and-manage-projects.md)** offer another means of personalization, and can include custom instructions for Claude as well as custom context, which again can help new models understand and adapt to your needs and preferences.
 
@@ -5221,7 +5221,7 @@ This change didn't affect Haiku 4.5 in:
 
 Your Haiku 4.5 chats are still in your account, and nothing was deleted. When you continue one after October 29, Claude responds using Haiku 5.5. You can switch to a different model at any time.
 
-To keep a copy of your chats, you can export your data at any time. Learn more about **[exporting your Claude data](https://support.claude.com/en/articles/9450526)**.
+To keep a copy of your chats, you can export your data at any time. Learn more about **[exporting your Claude data](../22-Safety-Policy/export-your-claude-data-claude-help-center.md)**.
 
 ## Switch models in a chat
 
@@ -5269,7 +5269,7 @@ This change doesn’t affect Sonnet 4.6 in:
 
 Your Sonnet 4.6 chats are still in your account, and nothing was deleted. As of December 8, 2026, chats move to Sonnet 5.5 or your default model as you continue them. Not every chat, task, or scheduled task switches automatically, so we recommend choosing Sonnet 5.5 in each one. You can switch to a different model at any time.
 
-To keep a copy of your chats, you can export your data at any time. Learn more about **[exporting your Claude data](https://support.claude.com/en/articles/9450526)**.
+To keep a copy of your chats, you can export your data at any time. Learn more about **[exporting your Claude data](../22-Safety-Policy/export-your-claude-data-claude-help-center.md)**.
 
 ## What happens in Claude Code
 
@@ -5923,8 +5923,8 @@ Company
 
 ## Data retention practices for Covered Models | Claude Help Center
 
-Source: https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models
-Path: 20-Models/data-retention-practices-for-covered-models.md
+Source: https://support.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models
+Path: 20-Models/data-retention-practices-for-mythos-class-models.md
 
 # Data retention practices for Covered Models
 
@@ -6608,16 +6608,16 @@ The router shows up as "auto," a new option in the model picker. When someone st
 
 2.  Find "Auto model for unified Chat and Cowork."
 
-3.  Choose "Default for whole organization," or choose "Default for specific roles" and select your custom roles.
+3.  Choose "Default for whole organization," or choose "Default for specific roles" and select your roles.
 
 4.  Save your changes.
 
-To start with fewer members, turn it on for a **[custom role](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**. If you don't have a custom role yet, create one and add members to it first. To test the model router before rolling it out to members, choose "Owners and Admins only."
+To start with fewer members, turn it on for a **[custom role](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**. If you don't have a custom role yet, create one and add members to it first. To test the model router as an admin before rolling it out to members, choose "Default for specific roles" and select Owners, Admins, or both.
 
 Auto now appears in the model picker for those members and becomes their default. Members can still choose any other model they have access to.
 
 
-**Don’t see “auto”?** Members with a role that has Efficient mode on don’t get Auto, and Auto and Efficient mode can’t both be on for the whole organization, so turn Efficient mode off and save first. To test the model router as an admin before rolling it out to members, choose “Default for specific roles” and select Owners, Admins, or both. **** Check that your users are testing with a “Custom” role under **[Organization settings \> Members](https://claude.ai/admin-settings/members)**. Users should also reload Claude after enabling the router.
+**Don’t see "auto"?** Members with a role that has Efficient mode on don’t get Auto, and Auto and Efficient mode can’t both be on for the whole organization, so turn Efficient mode off and save first. Check that your users have one of the roles you selected under **[Organization settings \> Members](https://claude.ai/admin-settings/members)**. Users should also reload Claude after enabling the router.
 
 ------------------------------------------------------------------------
 
@@ -9662,91 +9662,43 @@ For code changes, see the [migration guide](models-haiku-5-5-migration-guide.md)
 
 ### Model IDs
 
-Claude API  
-`claude-haiku-5-5`
-
-[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)  
-`anthropic.claude-haiku-5-5`
-
-[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)  
-`global.anthropic.claude-haiku-5-5`
-
-[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
-`claude-haiku-5-5`
-
-[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)  
-`claude-haiku-5-5`
-
-[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)  
-`claude-haiku-5-5`
-
-[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)  
-`claude-haiku-5-5`
+- Claude API `claude-haiku-5-5`
+- [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md) `anthropic.claude-haiku-5-5`
+- [Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md) `global.anthropic.claude-haiku-5-5`
+- [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md) `claude-haiku-5-5`
+- [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md) `claude-haiku-5-5`
+- [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md) `claude-haiku-5-5`
+- [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) `claude-haiku-5-5`
 
 ### Pricing
 
-Input  
-\$0.10 / MTok for prompts up to 100,000 tokens\$0.50 / MTok for prompts over 100,000 tokens
-
-Output  
-\$0.50 / MTok for prompts up to 100,000 tokens\$2.50 / MTok for prompts over 100,000 tokens
-
-[5m cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md)  
-\$0.125 / MTok for prompts up to 100,000 tokens\$0.625 / MTok for prompts over 100,000 tokens
-
-[1h cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md)  
-\$0.20 / MTok for prompts up to 100,000 tokens\$1 / MTok for prompts over 100,000 tokens
-
-[Cache read](../04-API-Reference/Guides/build-with-claude-prompt-caching.md)  
-\$0.01 / MTok for prompts up to 100,000 tokens\$0.05 / MTok for prompts over 100,000 tokens
-
-[Batch API](../04-API-Reference/Guides/build-with-claude-batch-processing.md)  
-50% discount on input and output
+- Input \$0.10 / MTok for prompts up to 100,000 tokens\$0.50 / MTok for prompts over 100,000 tokens
+- Output \$0.50 / MTok for prompts up to 100,000 tokens\$2.50 / MTok for prompts over 100,000 tokens
+- [5m cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) \$0.125 / MTok for prompts up to 100,000 tokens\$0.625 / MTok for prompts over 100,000 tokens
+- [1h cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) \$0.20 / MTok for prompts up to 100,000 tokens\$1 / MTok for prompts over 100,000 tokens
+- [Cache read](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) \$0.01 / MTok for prompts up to 100,000 tokens\$0.05 / MTok for prompts over 100,000 tokens
+- [Batch API](../04-API-Reference/Guides/build-with-claude-batch-processing.md) 50% discount on input and output
 
 [Full price list](../17-Billing-Plans/about-claude-pricing.md)
 
 ### Capabilities
 
-[Context window](../04-API-Reference/Guides/build-with-claude-context-windows.md)  
-1M tokens
-
-Max output  
-128K tokens
-
-[Max output (Batch API, beta)](../04-API-Reference/Guides/build-with-claude-batch-processing.md#extended-output-beta)  
-300K tokens
-
-[Thinking](../04-API-Reference/Guides/build-with-claude-thinking.md)  
-Adaptive
-
-[Default effort](../04-API-Reference/Guides/build-with-claude-effort.md)  
-`medium`
-
-Comparative latency  
-Fastest
-
-Input → output  
-Text and images → text
-
-Reliable knowledge cutoff  
-Jun 2026
-
-Training data cutoff  
-Jun 2026
+- [Context window](../04-API-Reference/Guides/build-with-claude-context-windows.md) 1M tokens
+- Max output 128K tokens
+- [Max output (Batch API, beta)](../04-API-Reference/Guides/build-with-claude-batch-processing.md#extended-output-beta) 300K tokens
+- [Thinking](../04-API-Reference/Guides/build-with-claude-thinking.md) Adaptive
+- [Default effort](../04-API-Reference/Guides/build-with-claude-effort.md) `medium`
+- Comparative latency Fastest
+- Input → output Text and images → text
+- Reliable knowledge cutoff Jun 2026
+- Training data cutoff Jun 2026
 
 ### Availability
 
-[Status](about-claude-model-deprecations.md)  
-Active (latest)
-
-Released  
-October 7, 2026
-
-Retirement  
-Not sooner than October 7, 2027
-
-Platforms  
-Claude API[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
+- [Status](about-claude-model-deprecations.md) Active (latest)
+- Released October 7, 2026
+- Retirement Not sooner than October 7, 2027
+- Platforms Claude API[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
 
 ## Good to know
 
@@ -11230,7 +11182,7 @@ To restore the updates, set a `display` value and read their summaries from `thi
 
 ### Safety classifiers and fallback
 
-Claude Opus 5.5 can return `stop_reason: "refusal"` with a `stop_details` category. Its classifiers cover a broader set of categories than Claude Opus 5’s, so expect `stop_details.category` values such as `"bio"` in addition to `"cyber"` and `"reasoning_extraction"`; see the [refusal category table](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#refusal-response). Handle refusals and configure [server-side fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#server-side-fallback) or your own retry (server-side fallback doesn’t retry requests declined with `"reasoning_extraction"`; that refusal is returned to you); see [Refusals and fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md) and [Safeguard refusals](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md#safeguard-refusals).
+Claude Opus 5.5 can return `stop_reason: "refusal"` with a `stop_details` category. Its classifiers cover a broader set of categories than Claude Opus 5’s. Expect `stop_details.category` values such as `"bio"` and `"cryptanalysis"` in addition to `"cyber"` and `"reasoning_extraction"`. See the [refusal category table](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#refusal-response). Handle refusals and configure [server-side fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#server-side-fallback) or your own retry. Server-side fallback is in beta on the Claude API and Claude Models on Google Cloud (Anthropic managed). With `fallbacks: "default"`, the API doesn’t retry `"reasoning_extraction"` declines and returns them to you. See [Refusals and fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md) and [Safeguard refusals](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md#safeguard-refusals).
 
 ### Recommended changes
 
@@ -11582,91 +11534,43 @@ Claude Opus 5.5 is built for long-running agentic coding and knowledge work. Typ
 
 ### Model IDs
 
-Claude API  
-`claude-opus-5-5`
-
-[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)  
-`anthropic.claude-opus-5-5`
-
-[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)  
-`global.anthropic.claude-opus-5-5`
-
-[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
-`claude-opus-5-5`
-
-[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)  
-`claude-opus-5-5`
-
-[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)  
-`claude-opus-5-5`
-
-[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)  
-`claude-opus-5-5`
+- Claude API `claude-opus-5-5`
+- [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md) `anthropic.claude-opus-5-5`
+- [Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md) `global.anthropic.claude-opus-5-5`
+- [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md) `claude-opus-5-5`
+- [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md) `claude-opus-5-5`
+- [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md) `claude-opus-5-5`
+- [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) `claude-opus-5-5`
 
 ### Pricing
 
-Input  
-\$4 / MTok
-
-Output  
-\$20 / MTok
-
-[5m cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md)  
-\$5 / MTok
-
-[1h cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md)  
-\$8 / MTok
-
-[Cache read](../04-API-Reference/Guides/build-with-claude-prompt-caching.md)  
-\$0.20 / MTok
-
-[Batch API](../04-API-Reference/Guides/build-with-claude-batch-processing.md)  
-50% discount on input and output
+- Input \$4 / MTok
+- Output \$20 / MTok
+- [5m cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) \$5 / MTok
+- [1h cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) \$8 / MTok
+- [Cache read](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) \$0.20 / MTok
+- [Batch API](../04-API-Reference/Guides/build-with-claude-batch-processing.md) 50% discount on input and output
 
 [Full price list](../17-Billing-Plans/about-claude-pricing.md)
 
 ### Capabilities
 
-[Context window](../04-API-Reference/Guides/build-with-claude-context-windows.md)  
-1M tokens
-
-Max output  
-128K tokens
-
-[Max output (Batch API, beta)](../04-API-Reference/Guides/build-with-claude-batch-processing.md#extended-output-beta)  
-300K tokens
-
-[Thinking](../04-API-Reference/Guides/build-with-claude-thinking.md)  
-Adaptive (always on)
-
-[Default effort](../04-API-Reference/Guides/build-with-claude-effort.md)  
-`medium`
-
-Comparative latency  
-Moderate
-
-Input → output  
-Text and images → text
-
-Reliable knowledge cutoff  
-Jun 2026
-
-Training data cutoff  
-Jun 2026
+- [Context window](../04-API-Reference/Guides/build-with-claude-context-windows.md) 1M tokens
+- Max output 128K tokens
+- [Max output (Batch API, beta)](../04-API-Reference/Guides/build-with-claude-batch-processing.md#extended-output-beta) 300K tokens
+- [Thinking](../04-API-Reference/Guides/build-with-claude-thinking.md) Adaptive (always on)
+- [Default effort](../04-API-Reference/Guides/build-with-claude-effort.md) `medium`
+- Comparative latency Moderate
+- Input → output Text and images → text
+- Reliable knowledge cutoff Jun 2026
+- Training data cutoff Jun 2026
 
 ### Availability
 
-[Status](about-claude-model-deprecations.md)  
-Active (latest)
-
-Released  
-September 22, 2026
-
-Retirement  
-Not sooner than September 22, 2027
-
-Platforms  
-Claude API[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
+- [Status](about-claude-model-deprecations.md) Active (latest)
+- Released September 22, 2026
+- Retirement Not sooner than September 22, 2027
+- Platforms Claude API[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
 
 ## Good to know
 
@@ -14059,7 +13963,7 @@ Output pricing
 
 ## Overview
 
-Claude Sonnet 5.5 offers the best combination of speed and intelligence. It’s built for everyday coding, agent, and enterprise workloads, such as code generation, data analysis, content creation, visual understanding, and agentic tool use.
+Claude Sonnet 5.5 is built for well-scoped coding, agent, and enterprise workloads. Examples include bug fixes, targeted code generation, data analysis, content creation, visual understanding, and agentic tool use.
 
 ## How it compares
 
@@ -14069,91 +13973,43 @@ Claude Sonnet 5.5 offers the best combination of speed and intelligence. It’s 
 
 ### Model IDs
 
-Claude API  
-`claude-sonnet-5-5`
-
-[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)  
-`anthropic.claude-sonnet-5-5`
-
-[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)  
-`global.anthropic.claude-sonnet-5-5`
-
-[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)  
-`claude-sonnet-5-5`
-
-[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)  
-`claude-sonnet-5-5`
-
-[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)  
-`claude-sonnet-5-5`
-
-[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)  
-`claude-sonnet-5-5`
+- Claude API `claude-sonnet-5-5`
+- [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md) `anthropic.claude-sonnet-5-5`
+- [Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md) `global.anthropic.claude-sonnet-5-5`
+- [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md) `claude-sonnet-5-5`
+- [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md) `claude-sonnet-5-5`
+- [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md) `claude-sonnet-5-5`
+- [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) `claude-sonnet-5-5`
 
 ### Pricing
 
-Input  
-\$2 / MTok
-
-Output  
-\$10 / MTok
-
-[5m cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md)  
-\$2.50 / MTok
-
-[1h cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md)  
-\$4 / MTok
-
-[Cache read](../04-API-Reference/Guides/build-with-claude-prompt-caching.md)  
-\$0.10 / MTok
-
-[Batch API](../04-API-Reference/Guides/build-with-claude-batch-processing.md)  
-50% discount on input and output
+- Input \$2 / MTok
+- Output \$10 / MTok
+- [5m cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) \$2.50 / MTok
+- [1h cache write](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) \$4 / MTok
+- [Cache read](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) \$0.10 / MTok
+- [Batch API](../04-API-Reference/Guides/build-with-claude-batch-processing.md) 50% discount on input and output
 
 [Full price list](../17-Billing-Plans/about-claude-pricing.md)
 
 ### Capabilities
 
-[Context window](../04-API-Reference/Guides/build-with-claude-context-windows.md)  
-1M tokens
-
-Max output  
-128K tokens
-
-[Max output (Batch API, beta)](../04-API-Reference/Guides/build-with-claude-batch-processing.md#extended-output-beta)  
-300K tokens
-
-[Thinking](../04-API-Reference/Guides/build-with-claude-thinking.md)  
-Adaptive
-
-[Default effort](../04-API-Reference/Guides/build-with-claude-effort.md)  
-`high`
-
-Comparative latency  
-Fast
-
-Input → output  
-Text and images → text
-
-Reliable knowledge cutoff  
-Jun 2026
-
-Training data cutoff  
-Jun 2026
+- [Context window](../04-API-Reference/Guides/build-with-claude-context-windows.md) 1M tokens
+- Max output 128K tokens
+- [Max output (Batch API, beta)](../04-API-Reference/Guides/build-with-claude-batch-processing.md#extended-output-beta) 300K tokens
+- [Thinking](../04-API-Reference/Guides/build-with-claude-thinking.md) Adaptive
+- [Default effort](../04-API-Reference/Guides/build-with-claude-effort.md) `high`
+- Comparative latency Fast
+- Input → output Text and images → text
+- Reliable knowledge cutoff Jun 2026
+- Training data cutoff Jun 2026
 
 ### Availability
 
-[Status](about-claude-model-deprecations.md)  
-Active (latest)
-
-Released  
-September 28, 2026
-
-Retirement  
-Not sooner than September 28, 2027
-
-Platforms  
-Claude API[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
+- [Status](about-claude-model-deprecations.md) Active (latest)
+- Released September 28, 2026
+- Retirement Not sooner than September 28, 2027
+- Platforms Claude API[Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)[Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)[Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)[Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)[Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md)[Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
 
 ## Good to know
 
@@ -16274,7 +16130,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### December 8, 2026
 
-- [Centralized Management](../15-Claude-AI-Features/get-started-with-centralized-management.md) is out of beta. Once your parent organization is enrolled and includes a Claude Enterprise organization, you can create Admin API keys at admin.claude.com that work across all its organizations. New Admin API keys from claude.ai and the Claude Console cover one organization. Existing keys keep their access. See [Keys under Centralized Management](../04-API-Reference/Other/manage-claude-admin-api-keys.md#keys-under-centralized-management).
+- [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management) is out of beta. Once your parent organization is enrolled and includes a Claude Enterprise organization, you can create Admin API keys at admin.claude.com that work across all its organizations. New Admin API keys from claude.ai and the Claude Console cover one organization. Existing keys keep their access. See [Keys under Centralized Management](../04-API-Reference/Other/manage-claude-admin-api-keys.md#keys-under-centralized-management).
 - Compliance API keys restricted to one organization can read more of the [Activity Feed](../04-API-Reference/Other/manage-claude-compliance-activity-feed.md). They return sign-ins, sign-outs, and changes to the parent organization’s security settings. The change reaches parent organizations gradually. Keys for the parent organization return the same activities as before. A page can hold fewer than `limit` activities, so keep paging until `has_more` is `false`. See [Activities copied to each organization](../04-API-Reference/Other/manage-claude-compliance-activity-feed.md#activities-copied-to-each-organization).
 - We’ve launched [workload authorization grants](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants) in beta for Claude Managed Agents on the Claude API, as part of agent identity. An agent can call an OAuth-protected MCP server as itself, with no secret for you to store. To use them, [request access](https://claude.com/form/workload-authorization-grants).
 
@@ -16411,9 +16267,9 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 - [Inference hooks](../04-API-Reference/Other/manage-claude-inference-hooks.md) are out of beta for Claude Enterprise organizations.
 - We’ve launched [user profiles](../04-API-Reference/Other/manage-claude-user-profiles.md), so you can tell Anthropic which of your end customers each API request is for. If you operate a platform or gateway, or resell API access, a safety enforcement action can then apply to one end customer instead of your whole organization. The SDK and the `ant` CLI support the new [`/v1/user_profiles` endpoints](../04-API-Reference/Endpoints/user-profiles.md).
 - We’ve added [organization webhooks](../04-API-Reference/Other/manage-claude-organization-webhooks.md) to the [Admin API](../04-API-Reference/Other/manage-claude-admin-api.md), in beta with the `webhooks-2026-10-07` beta header. Its [`/v1/organizations/webhooks` endpoints](../04-API-Reference/Admin/beta-organization-webhooks.md) register webhook endpoints for two event types: one for when Anthropic restricts or bans one of your organization’s user profiles, and one for when the restriction or ban ends. To request access, contact your Anthropic account team.
-- Organization admins can now turn off web fetch for their organization on the [**Capabilities**](../04-API-Reference/Other/settings-users.md) page of the Claude Console. With web fetch off, a Messages API request that includes the web fetch tool fails with a 400 error. In a Claude Managed Agents session, `web_fetch` calls return an error result to the agent instead. With web fetch on, admins can also set allowed or blocked domains for web fetch on the same page. See [How to use web fetch](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md#how-to-use-web-fetch) and [Domain filtering](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-server-tools.md#domain-filtering).
-- In Claude Managed Agents, the [`web_fetch` tool](../04-API-Reference/Other/managed-agents-tools.md#available-tools) now follows your organization’s web fetch domain restrictions set on the [**Capabilities**](../04-API-Reference/Other/settings-users.md) page of the Claude Console. A URL, including one reached by a redirect, must pass both the organization’s list and the `allowed_domains` or `blocked_domains` list on the agent’s `web_fetch` tool. See [Restrict web search and web fetch domains](../04-API-Reference/Other/managed-agents-tools-web-restrictions.md).
-- In Claude Managed Agents, sessions follow your organization’s web search settings on the [**Capabilities**](../04-API-Reference/Other/settings-users.md) page of the Claude Console: the **Allow web search** setting since October 6, and its web search domain restrictions since October 14. The agent receives only the search results that both the organization’s domain restrictions and the `allowed_domains` or `blocked_domains` list on the agent’s [`web_search` tool](../04-API-Reference/Other/managed-agents-tools.md#available-tools) allow. See [Restrict web search and web fetch domains](../04-API-Reference/Other/managed-agents-tools-web-restrictions.md).
+- Organization admins can now turn off web fetch for their organization on the [**Capabilities**](../04-API-Reference/Other/settings-workspaces.md) page of the Claude Console. With web fetch off, a Messages API request that includes the web fetch tool fails with a 400 error. In a Claude Managed Agents session, `web_fetch` calls return an error result to the agent instead. With web fetch on, admins can also set allowed or blocked domains for web fetch on the same page. See [How to use web fetch](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md#how-to-use-web-fetch) and [Domain filtering](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-server-tools.md#domain-filtering).
+- In Claude Managed Agents, the [`web_fetch` tool](../04-API-Reference/Other/managed-agents-tools.md#available-tools) now follows your organization’s web fetch domain restrictions set on the [**Capabilities**](../04-API-Reference/Other/settings-workspaces.md) page of the Claude Console. A URL, including one reached by a redirect, must pass both the organization’s list and the `allowed_domains` or `blocked_domains` list on the agent’s `web_fetch` tool. See [Restrict web search and web fetch domains](../04-API-Reference/Other/managed-agents-tools-web-restrictions.md).
+- In Claude Managed Agents, sessions follow your organization’s web search settings on the [**Capabilities**](../04-API-Reference/Other/settings-workspaces.md) page of the Claude Console: the **Allow web search** setting since October 6, and its web search domain restrictions since October 14. The agent receives only the search results that both the organization’s domain restrictions and the `allowed_domains` or `blocked_domains` list on the agent’s [`web_search` tool](../04-API-Reference/Other/managed-agents-tools.md#available-tools) allow. See [Restrict web search and web fetch domains](../04-API-Reference/Other/managed-agents-tools-web-restrictions.md).
 
 ### October 15, 2026
 

@@ -2,7 +2,7 @@
 title: "Updating the alignment and AI R&D risk assessments from our August Risk Report \\ Anthropic"
 source_url: "https://www.anthropic.com/news/risk-report-updates"
 category: "19-Reference"
-fetched_at: "2026-12-11T06:24:47Z"
+fetched_at: "2026-12-16T06:22:48Z"
 tags: ["news-research"]
 ---
 

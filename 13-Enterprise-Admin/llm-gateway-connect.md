@@ -2,8 +2,8 @@
 title: "Connect Claude Code to an LLM gateway - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/llm-gateway-connect"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-15T06:24:39Z"
-last_modified: "Tue, 15 Dec 2026 01:43:19 GMT"
+fetched_at: "2026-12-16T06:20:55Z"
+last_modified: "Wed, 16 Dec 2026 05:20:02 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -218,7 +218,7 @@ The desktop app reads gateway routing from its [third-party inference configurat
 - **Distributed by an administrator**: if your organization has [deployed the configuration](llm-gateway-rollout.md#distribute-through-managed-settings), the desktop app routes through the gateway with no setup on your part
 - **Configured locally**: for devices without an administrator-distributed configuration, open Help → Troubleshooting → Enable Developer Mode, which restarts the app with a Developer menu. Then open Developer → Configure Third-Party Inference and enter your gateway base URL. An administrator-distributed configuration takes precedence and makes this form read-only
 
-With the gateway configuration active, the environment selector doesn’t offer Anthropic-hosted cloud environments, and [Remote Control](../02-Claude-Code-CLI/remote-control.md) is unavailable. SSH sessions are in beta with a gateway configuration and require Claude Desktop v1.40609.0 or later. Before you connect, check the allowlist and the gateway’s address:
+With the gateway configuration active, the environment selector doesn’t offer Anthropic-hosted cloud environments, and [Remote Control](../02-Claude-Code-CLI/remote-control.md) is unavailable. With a gateway configuration, SSH sessions require Claude Desktop v1.40609.0 or later. Before you connect, check the allowlist and the gateway’s address:
 
 - **Allowed hosts**: SSH sessions are off by default. To turn them on, you or your administrator lists the allowed hosts in the [`sshHostAllowlist`](https://claude.com/docs/third-party/claude-desktop/configuration#sshhostallowlist) key of the third-party inference configuration
 - **Gateway address**: the remote machine connects to the gateway itself, so a gateway at `localhost` on your computer doesn’t work for SSH sessions

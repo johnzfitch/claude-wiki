@@ -2,8 +2,8 @@
 title: "Use Claude for Excel - Claude.ai Documentation"
 source_url: "https://support.claude.com/en/articles/12650343-claude-in-excel"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-15T06:25:07Z"
-last_modified: "Tue, 15 Dec 2026 04:48:52 GMT"
+fetched_at: "2026-12-16T06:21:45Z"
+last_modified: "Wed, 16 Dec 2026 03:30:14 GMT"
 tags: ["claude-ai", "connectors", "prompting", "skills"]
 ---
 
@@ -179,7 +179,7 @@ Claude for Excel shares context with Claude for PowerPoint, Word, and Outlook, s
 
 The add-in handles long sessions and protects against accidental overwrites for you.
 
-- **Auto-compaction**: longer conversations are automatically compacted into new conversations to avoid running out of context. See [Understanding usage and length limits](https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits).
+- **Auto-compaction**: longer conversations are automatically compacted into new conversations to avoid running out of context. See [Understanding usage and length limits](../22-Safety-Policy/understanding-usage-and-length-limits.md).
 - **Overwrite protection**: Claude warns you before overwriting existing data to avoid accidental data loss.
 
 Your use of Claude for Excel is associated with your existing Claude account and is subject to the same usage limits.

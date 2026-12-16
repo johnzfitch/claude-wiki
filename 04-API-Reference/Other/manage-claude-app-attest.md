@@ -2,7 +2,7 @@
 title: "App Attest for iOS and macOS apps - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/app-attest"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-08T06:26:07Z"
+fetched_at: "2026-12-16T06:21:20Z"
 tags: ["api"]
 ---
 

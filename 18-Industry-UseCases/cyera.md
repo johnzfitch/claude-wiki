@@ -2,13 +2,13 @@
 title: "Cyera Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cyera"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:25:55Z"
+fetched_at: "2026-12-16T06:22:43Z"
 tags: ["agents", "case-studies", "enterprise"]
 ---
 
 # Cyera scales agentic AI across 1,500 employees with Claude Enterprise
 
-[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Cybersecurity

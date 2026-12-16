@@ -2,8 +2,8 @@
 title: "Platforms and integrations - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/platforms"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:24:04Z"
-last_modified: "Fri, 11 Dec 2026 05:00:53 GMT"
+fetched_at: "2026-12-16T06:20:54Z"
+last_modified: "Wed, 16 Dec 2026 05:19:57 GMT"
 tags: ["claude-code"]
 ---
 
@@ -44,7 +44,7 @@ Choose a platform based on how you like to work and where your project lives.
 | [Web](claude-code-on-the-web.md) | Long-running tasks that don’t need much steering, or work that should continue when you’re offline | Cloud, Anthropic-managed by default; continues after you disconnect |
 | [Mobile](../16-Mobile-Desktop/mobile.md) | Starting and monitoring tasks while away from your computer | Cloud sessions from the Claude app for iOS and Android, [Remote Control](remote-control.md) for local sessions |
 
-The CLI is the most complete surface for terminal-native work: scripting and the Agent SDK are CLI-only. Desktop and the IDE extensions trade some CLI-only features for visual review and tighter editor integration. You can mix surfaces on the same project. Configuration, project memory, and MCP servers are shared across the local surfaces. Third-party providers work in the CLI, [VS Code](../03-IDE-Integrations/vs-code.md#use-third-party-providers), and [JetBrains](feature-availability.md#features-available-on-every-provider), which runs the CLI in your IDE’s terminal. [Desktop](../16-Mobile-Desktop/desktop.md) can [connect through an LLM gateway](../13-Enterprise-Admin/llm-gateway-connect.md#desktop-app). To run Desktop’s Code tab on Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry, use [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/overview).
+The CLI is the most complete surface for terminal-native work: scripting and the Agent SDK are CLI-only. Desktop and the IDE extensions trade some CLI-only features for visual review and tighter editor integration. You can mix surfaces on the same project. Local sessions in the CLI, Desktop, and the IDE extensions read the same settings, `CLAUDE.md`, and `.mcp.json` files. Third-party providers work in the CLI, [VS Code](../03-IDE-Integrations/vs-code.md#use-third-party-providers), and [JetBrains](feature-availability.md#features-available-on-every-provider), which runs the CLI in your IDE’s terminal. [Desktop](../16-Mobile-Desktop/desktop.md) can [connect through an LLM gateway](../13-Enterprise-Admin/llm-gateway-connect.md#desktop-app). To run Desktop’s Code tab on Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry, use [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/overview).
 
 ## [](#connect-your-tools)Connect your tools
 

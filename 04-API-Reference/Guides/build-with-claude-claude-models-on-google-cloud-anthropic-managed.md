@@ -780,7 +780,7 @@ To move to Claude Models on Google Cloud (Anthropic managed), complete the follo
 
 ## Support
 
-[Google Cloud Support](https://cloud.google.com/support) handles your Google Cloud account, access, and billing. [Anthropic Support](../../15-Claude-AI-Features/how-to-get-support.md) handles Claude itself, including models, API errors, and rate limits. To request higher limits, see the [rate limits for Claude Models on Google Cloud (Anthropic managed)](#rate-limits).
+[Google Cloud Support](https://cloud.google.com/support) handles your Google Cloud account, access, and billing. [Anthropic Support](https://support.claude.com/en/articles/9015913-how-to-get-support) handles Claude itself, including models, API errors, and rate limits. To request higher limits, see the [rate limits for Claude Models on Google Cloud (Anthropic managed)](#rate-limits).
 
 ## Next steps
 

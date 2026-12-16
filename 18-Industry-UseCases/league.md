@@ -2,13 +2,13 @@
 title: "League Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/league"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:26:12Z"
+fetched_at: "2026-12-16T06:22:57Z"
 tags: ["case-studies", "evaluation"]
 ---
 
 # League cuts product development cycle times in half with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Healthcare

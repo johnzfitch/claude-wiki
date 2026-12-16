@@ -2,7 +2,7 @@
 title: "Use Explore to find and make your own artifacts | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18944521-use-explore-to-find-and-make-your-own-artifacts"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-15T06:25:26Z"
+fetched_at: "2026-12-16T06:22:06Z"
 tags: ["claude-ai"]
 ---
 
@@ -209,9 +209,9 @@ Your organization's artifacts don't appear on Explore or on Claude profiles for 
 
 - If your profile is public, the page may also show your bio, links, and a switch to that profile.
 
-**Organization settings** don't make your profile public or private, because it belongs to your own account. Learn more about **[Claude profiles and usernames](https://support.claude.com/en/articles/18519800)**.
+**Organization settings** don't make your profile public or private, because it belongs to your own account. Learn more about **[Claude profiles and usernames](create-a-claude-profile-and-choose-a-username-claude-help-center.md)**.
 
-Profiles are available on Ultra plans.
+Profiles are available on Max and Ultra plans.
 
 ### Search engines
 

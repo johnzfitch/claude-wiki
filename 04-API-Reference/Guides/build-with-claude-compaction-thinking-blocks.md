@@ -2,7 +2,7 @@
 title: "Compaction and preserved thinking - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction-thinking-blocks"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-08T06:26:07Z"
+fetched_at: "2026-12-16T06:21:20Z"
 tags: ["api", "prompting"]
 ---
 
@@ -20,28 +20,22 @@ When thinking in turns kept after compaction, or after your own summary or cut, 
 
 Compaction and preserved thinking
 
-Feature of  
-[On-demand compaction](build-with-claude-compaction-on-demand.md)
-
-[Status](#feature-availability)  
-Beta
-
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
-
-[APIs](#feature-availability)  
-- Messages API
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
-
-[Beta header](#feature-availability)  
-- 
-  Copy`compact-2026-09-04`
+- Feature of [On-demand compaction](build-with-claude-compaction-on-demand.md)
+- [Status](#feature-availability) Beta
+- [Models](#feature-availability) 
+  - All latest models
+  - Limited support for other models; see details
+- [APIs](#feature-availability) 
+  - Messages API
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Amazon Bedrock
+  - Claude Platform on AWS
+  - Claude Models on Google CloudGoogle managed
+  - Microsoft Foundry
+- [Beta header](#feature-availability) 
+  - 
+    Copy`compact-2026-09-04`
 
 Skip this page unless you send thinking blocks back to a model with [preserved thinking](build-with-claude-preserved-thinking.md) and keep turns after the compaction block, or after your own summary or cut. Kept turns are the turns that follow the block. They’re either recent turns you left out of the compaction request, as in [Compaction that keeps recent turns](build-with-claude-compaction-keep-recent-turns.md), or turns that arrived while the API was writing the summary, as in [Compaction in the background](build-with-claude-compaction-background.md).
 
@@ -246,10 +240,29 @@ Requires
 compact-2026-09-04
 
 Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5, Mythos Preview
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
+- Claude Fable 5.2, Fable 5.1
+- Claude Mythos 5.2, Mythos 5.1
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
+
+Amazon Bedrock
+
+Status  
+Beta
+
+API  
+- Messages API
+
+Beta header  
+Requires
+
+compact-2026-09-04
+
+Models  
+- Claude Fable 5.1
+- Claude Opus 5.5
+- Claude Sonnet 5.5
 - Claude Haiku 5.5
 
 Claude Platform on AWS
@@ -266,9 +279,9 @@ Requires
 compact-2026-09-04
 
 Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
+- Claude Fable 5.2, Fable 5.1
+- Claude Opus 5.5
+- Claude Sonnet 5.5
 - Claude Haiku 5.5
 
 Claude Models on Google Cloud (Google managed)
@@ -285,10 +298,10 @@ Requires
 compact-2026-09-04
 
 Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
+- Claude Fable 5.2, Fable 5.1
+- Claude Mythos 5.2, Mythos 5.1
+- Claude Opus 5.5
+- Claude Sonnet 5.5
 - Claude Haiku 5.5
 
 Microsoft Foundry (hosted on Azure)
@@ -305,8 +318,8 @@ Requires
 compact-2026-09-04
 
 Models  
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
+- Claude Opus 5.5
+- Claude Sonnet 5.5
 - Claude Haiku 5.5
 
 Microsoft Foundry (hosted on Anthropic)
@@ -323,8 +336,8 @@ Requires
 compact-2026-09-04
 
 Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
+- Claude Fable 5.2, Fable 5.1
+- Claude Mythos 5.2, Mythos 5.1
+- Claude Opus 5.5
+- Claude Sonnet 5.5
 - Claude Haiku 5.5

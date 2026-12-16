@@ -2,7 +2,7 @@
 title: "How to redeem a Claude gift subscription | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12938695-how-to-redeem-a-claude-gift-subscription"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-15T06:25:05Z"
+fetched_at: "2026-12-16T06:21:38Z"
 tags: ["billing", "mobile"]
 ---
 

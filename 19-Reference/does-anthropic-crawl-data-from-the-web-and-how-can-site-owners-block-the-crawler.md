@@ -2,7 +2,7 @@
 title: "Does Anthropic crawl data from the web, and how can site owners block the crawler? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
 category: "19-Reference"
-fetched_at: "2026-12-15T06:25:22Z"
+fetched_at: "2026-12-16T06:22:02Z"
 tags: ["news-research"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["news-research"]
 November 4, 2026
 
 
-This page covers Anthropic's robots (crawlers and fetchers). For browsers hosted by Anthropic that Claude uses to complete tasks for users, including in Claude Duet (`Claude-Agent`), see **[How do Anthropic-hosted browsers identify themselves when they browse the web on a user's behalf?](../15-Claude-AI-Features/how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s.md)**
+This page covers Anthropic's robots (crawlers and fetchers). For browsers hosted by Anthropic that Claude uses to complete tasks for users, including in Claude Duet (`Claude-Agent`), see **[How do Anthropic-hosted browsers identify themselves when they browse the web on a user's behalf?](https://support.claude.com/en/articles/18234133)**
 
 ## Block or limit Anthropic’s bots
 
@@ -59,7 +59,7 @@ ClaudeBot is our training crawler, and we treat rules that name it directly as m
 
 - **If your robots.txt file doesn’t mention ClaudeBot**, we follow the general setting described above.
 
-You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#fa99969b8f9e9f98958eba9b948e9288958a9399d4999597)** from an email that includes the domain you’re asking about.
+You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#98fbf4f9edfcfdfaf7ecd8f9f6ecf0eaf7e8f1fbb6fbf7f5)** from an email that includes the domain you’re asking about.
 
 You can be notified of substantial changes to this article by clicking here and completing the form:
 

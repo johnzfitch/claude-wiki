@@ -2,7 +2,7 @@
 title: "Set up separate workspaces to offer zero data retention to your customers | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18938217-set-up-separate-workspaces-to-offer-zero-data-retention-to-your-customers"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-15T06:25:14Z"
+fetched_at: "2026-12-16T06:22:04Z"
 tags: ["enterprise"]
 ---
 
@@ -17,7 +17,7 @@ Offering ZDR on these models to your customers is only available to eligible pla
 
 - Accept the Platform Zero Data Retention terms at **[portal.anthropic.com](https://portal.anthropic.com)**. If you don't see them, you use Claude through a cloud platform, or you already signed ZDR terms outside the portal, check with your account team first.
 
-- Confirm which of your customers are eligible. Learn more about **[checking customer eligibility](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility)**.
+- Confirm which of your customers are eligible. Learn more about **[checking customer eligibility](../04-API-Reference/Other/manage-claude-user-profiles-check-eligibility.md)**.
 
 - Sign in to the Console as an organization Admin or Owner.
 
@@ -31,7 +31,7 @@ Use a separate workspace for each group. All three can be in the same organizati
 
 To create your workspaces in the Claude Console:
 
-1.  Go to the **[Workspaces page](../04-API-Reference/Other/settings-users.md)**.
+1.  Go to the **[Workspaces page](../04-API-Reference/Other/settings-workspaces.md)**.
 
 2.  Click "Create workspace."
 
@@ -71,7 +71,7 @@ To send each request through the right workspace:
 
 2.  In your product, choose the workspace for each Covered Model request based on whether that customer is eligible for ZDR.
 
-3.  Send the customer's **[user profile ID](../04-API-Reference/Other/manage-claude-user-profiles.md)** with every request you make on their behalf, and **[mark eligible customers](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer)** on their profiles.
+3.  Send the customer's **[user profile ID](../04-API-Reference/Other/manage-claude-user-profiles.md)** with every request you make on their behalf, and **[mark eligible customers](../04-API-Reference/Other/manage-claude-user-profiles-check-eligibility.md#mark-each-eligible-end-customer)** on their profiles.
 
 ## 4. Check your setup
 

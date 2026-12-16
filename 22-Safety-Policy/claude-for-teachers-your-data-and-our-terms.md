@@ -2,7 +2,7 @@
 title: "Claude for Teachers: your data and our terms | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15926041-claude-for-teachers-your-data-and-our-terms"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-15T06:25:17Z"
+fetched_at: "2026-12-16T06:21:58Z"
 tags: ["safety"]
 ---
 
@@ -69,7 +69,7 @@ AES-256 encryption at rest. TLS 1.2 or better in transit. Multi-factor authentic
 
 ### Delete your data
 
-You control your conversations and can delete your chats anytime from your dashboard. More information on data deletion can be found here: **[Can you delete data that I sent via Team and Enterprise plans?](../17-Billing-Plans/can-you-delete-data-that-i-sent-via-team-and-enterprise-plans.md)**
+You control your conversations and can delete your chats anytime from your dashboard. More information on data deletion can be found here: **[Can you delete data that I sent via Team and Enterprise plans?](https://support.claude.com/en/articles/9796617-can-you-delete-data-that-i-sent-via-team-and-enterprise-plans)**
 
 Your district's admins can also delete any member's data through the Compliance API when district policy requires it. If your district leaves Claude, Anthropic returns your district's data on request and deletes its copies within 30 days, except where the law requires retention.
 
@@ -79,11 +79,11 @@ Your district's admins can also delete any member's data through the Compliance 
 
 When you verify, your account moves onto a Claude for Teachers plan—a free Claude for Teams plan for verified educators. It comes with educator-specific terms and a data processing agreement, your chats and files aren't used to train our models, and student-data protections are built in. Your usage limits are higher than a standard free account—enough for everyday classroom work like lesson planning, quizzes, and parent communication.
 
-Some Team plan features are turned off for Claude for Teachers. You won't see billing and seat purchasing, **[member invitations and management](https://support.claude.com/en/articles/13133750-manage-members-on-team-and-enterprise-plans)**, roles and permissions, SSO and domain capture, or premium seats. For questions, **[reach out to our Support team](../15-Claude-AI-Features/how-to-get-support.md)**.
+Some Team plan features are turned off for Claude for Teachers. You won't see billing and seat purchasing, **[member invitations and management](https://support.claude.com/en/articles/13133750-manage-members-on-team-and-enterprise-plans)**, roles and permissions, SSO and domain capture, or premium seats. For questions, **[reach out to our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
 
 ### School and district organizations
 
-When your school or district sets up Claude for Teachers, teachers are members of a **[Claude Enterprise organization](https://support.claude.com/en/articles/16559896)** that the district owns and manages.
+When your school or district sets up Claude for Teachers, teachers are members of a **[Claude Enterprise organization](../15-Claude-AI-Features/set-up-claude-for-teachers-for-your-school-or-district-claude-help-center.md)** that the district owns and manages.
 
 What's different from an individual Claude for K-12 Teachers account:
 

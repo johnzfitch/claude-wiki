@@ -2,7 +2,7 @@
 title: "As AI models become more capable, Anthropic believes that they will create…"
 source_url: "https://www-cdn.anthropic.com/1adf000c8f675958c2ee23805d91aaade1cd4613/responsible-scal-ing-policy.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-15T06:25:43Z"
+fetched_at: "2026-12-16T06:22:38Z"
 tags: ["news-research"]
 ---
 

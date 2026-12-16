@@ -2,7 +2,7 @@
 title: "Brex Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/brex"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:25:59Z"
+fetched_at: "2026-12-16T06:22:54Z"
 tags: ["api", "case-studies", "enterprise"]
 ---
 
@@ -111,6 +111,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -118,6 +121,3 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America

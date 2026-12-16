@@ -2,9 +2,11 @@
 title: "Messages - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/messages"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-08T06:26:03Z"
+fetched_at: "2026-12-16T06:21:16Z"
 tags: ["api"]
 ---
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -21,6 +23,8 @@ A beta version of this API exists and may have additional functionality. [View t
 
 
 API version 2026-10-21
+
+Claude PlatformAmazon BedrockClaude Platform
 
 cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
@@ -886,7 +890,7 @@ BrowserHoverToolUseBlock object{ type: "tool_use", id, caller, 3 more }
 
 
 
-BrowserJavascriptExecConfig object{ defer_loading, enabled }
+BrowserJavaScriptExecConfig object{ defer_loading, enabled }
 
 
 
@@ -906,7 +910,7 @@ Whether this member is offered to the model. Default is per member, per the tool
 
 
 
-BrowserJavascriptExecInput object{ text, tab_id }
+BrowserJavaScriptExecInput object{ text, tab_id }
 
 
 
@@ -926,7 +930,7 @@ Tab to act on. Defaults to the active tab when omitted.
 
 
 
-BrowserJavascriptExecToolUseBlock object{ type: "tool_use", id, caller, 3 more }
+BrowserJavaScriptExecToolUseBlock object{ type: "tool_use", id, caller, 3 more }
 
 
 
@@ -4797,6 +4801,16 @@ DocumentBlockParam object{ type: "document", source, cache_control, 3 more }
 
 
 
+DocumentTextLimitExceededErrorDetails object{ error_code }
+
+
+
+error_code: "document_text_limit_exceeded"
+
+
+
+
+
 EncryptedCodeExecutionResultBlock object{ type: "encrypted_code_execution_result", content, encrypted_stdout, 2 more }
 
 
@@ -5001,6 +5015,38 @@ The JSON schema of the format
 
 
 
+MediaDownloadFailedErrorDetails object{ error_code, paths }
+
+
+
+error_code: "media_download_failed"
+
+
+
+paths: array of string
+
+
+
+The position of every image or document block you sent that failed with this code, in the order you sent them, nested blocks included, such as `messages.0.content.1`, or `messages.0.content.1.content.0` for a block in a `tool_result` block.
+
+
+
+MediaProcessingFailedErrorDetails object{ error_code, paths }
+
+
+
+error_code: "media_processing_failed"
+
+
+
+paths: array of string
+
+
+
+The position of every image or document block you sent that failed with this code, in the order you sent them, nested blocks included, such as `messages.0.content.1`, or `messages.0.content.1.content.0` for a block in a `tool_result` block.
+
+
+
 MemoryTool20250818 object{ type: "memory_20250818", name, allowed_callers, 4 more }
 
 
@@ -5021,7 +5067,7 @@ One of the following:
 
 
 
-MessageCountTokensTool = [Tool](https://platform.claude.com/docs/en/api/http/messages#tool) or [ToolBash20250124](https://platform.claude.com/docs/en/api/http/messages#tool_bash_20250124) or [CodeExecutionTool20250522](https://platform.claude.com/docs/en/api/http/messages#code_execution_tool_20250522) or 18 more
+MessageCountTokensTool = [Tool](https://platform.claude.com/docs/en/api/http/messages#tool) or [ToolBash20250124](https://platform.claude.com/docs/en/api/http/messages#tool_bash_20250124) or [CodeExecutionTool20250522](https://platform.claude.com/docs/en/api/http/messages#code_execution_tool_20250522) or 19 more
 
 
 
@@ -5195,7 +5241,7 @@ maxLength512
 
 
 
-Model = "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 17 more or string
+Model = "claude-fable-5-2" or "claude-mythos-5-2" or "claude-haiku-5-5" or 16 more or string
 
 
 
@@ -5465,7 +5511,7 @@ defaultrefusal
 
 
 
-category: "cyber" or "bio" or "frontier_llm" or 2 more or null
+category: "cyber" or "bio" or "frontier_llm" or 3 more or null
 
 
 
@@ -5504,6 +5550,12 @@ The request asks the model to reproduce its internal reasoning in the response t
 
 
 The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+"cryptanalysis"
+
+
+
+The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
 
 
@@ -6592,13 +6644,13 @@ error_code: "tool_reference_unresolved"
 
 
 
-ToolResultBlockParam object{ type: "tool_result", tool_use_id, cache_control, 3 more }
+ToolResultBlockParam object{ type: "tool_result", tool_use_id, cache_control, 4 more }
 
 
 
 
 
-ToolSearchToolBm25_20251119 object{ type, name, allowed_callers, 3 more }
+ToolSearchToolBM25_20251119 object{ type, name, allowed_callers, 3 more }
 
 
 
@@ -6790,7 +6842,7 @@ ToolTextEditor20250728 object{ type: "text_editor_20250728", name, allowed_calle
 
 
 
-ToolUnion = [Tool](https://platform.claude.com/docs/en/api/http/messages#tool) or [ToolBash20250124](https://platform.claude.com/docs/en/api/http/messages#tool_bash_20250124) or [CodeExecutionTool20250522](https://platform.claude.com/docs/en/api/http/messages#code_execution_tool_20250522) or 18 more
+ToolUnion = [Tool](https://platform.claude.com/docs/en/api/http/messages#tool) or [ToolBash20250124](https://platform.claude.com/docs/en/api/http/messages#tool_bash_20250124) or [CodeExecutionTool20250522](https://platform.claude.com/docs/en/api/http/messages#code_execution_tool_20250522) or 19 more
 
 
 
@@ -6985,6 +7037,18 @@ One of the following:
 role: "user"
 
 
+
+
+
+WaitTool20261101 object{ type: "wait_20261101", name, cache_control, max_wait_seconds }
+
+
+
+The tool that the model calls when it has nothing to do until a running tool call has a result.
+
+Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call.
+
+The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to.
 
 
 
@@ -7742,6 +7806,24 @@ error_code: "compaction_tool_changes_mismatch"
 
 
 
+HTTP status 400error_code: "document_text_limit_exceeded"
+
+
+
+The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+
+
+
+details: [DocumentTextLimitExceededErrorDetails](https://platform.claude.com/docs/en/api/http/messages#document_text_limit_exceeded_error_details) { error_code }
+
+
+
+error_code: "document_text_limit_exceeded"
+
+
+
+
+
 HTTP status 400error_code: "image_dimensions_too_large"
 
 
@@ -7769,6 +7851,54 @@ paths: array of string
 
 
 The position of every image over the limit, in the order you sent them, nested blocks included, such as `messages.0.content.1`, or `messages.0.content.1.content.0` for an image in a `tool_result` block.
+
+
+
+HTTP status 400error_code: "media_download_failed"
+
+
+
+One or more images or documents in the request could not be downloaded from their URLs, and trying again is not expected to help. Fix the URL of each block in `paths`, send its content another way, or remove it, then retry.
+
+
+
+details: [MediaDownloadFailedErrorDetails](https://platform.claude.com/docs/en/api/http/messages#media_download_failed_error_details) { error_code, paths }
+
+
+
+error_code: "media_download_failed"
+
+
+
+paths: array of string
+
+
+
+The position of every image or document block you sent that failed with this code, in the order you sent them, nested blocks included, such as `messages.0.content.1`, or `messages.0.content.1.content.0` for a block in a `tool_result` block.
+
+
+
+HTTP status 400error_code: "media_processing_failed"
+
+
+
+The content of one or more images or documents in the request is corrupt, is not the kind of file that the block takes, or cannot be rendered. Replace or remove each block in `paths`, then retry. Token counting stops at the first PDF that fails, and then lists only that block.
+
+
+
+details: [MediaProcessingFailedErrorDetails](https://platform.claude.com/docs/en/api/http/messages#media_processing_failed_error_details) { error_code, paths }
+
+
+
+error_code: "media_processing_failed"
+
+
+
+paths: array of string
+
+
+
+The position of every image or document block you sent that failed with this code, in the order you sent them, nested blocks included, such as `messages.0.content.1`, or `messages.0.content.1.content.0` for a block in a `tool_result` block.
 
 
 

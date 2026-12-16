@@ -2,7 +2,7 @@
 title: "Versions - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/skills/versions"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-08T06:25:56Z"
+fetched_at: "2026-12-16T06:21:38Z"
 tags: ["api"]
 ---
 
@@ -45,7 +45,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-DeletedSkillVersion object{ type: "skill_version_deleted", id }
+DeletedSkillVersion object{ type: "skill_version_deleted", id, skill_version_id }
 
 
 
@@ -61,11 +61,21 @@ For Skill Versions, this is always `"skill_version_deleted"`.
 
 defaultskill_version_deleted
 
-id: string
+skill_version_id: string
+
+
+
+ID of the deleted Skill Version.
+
+
+
+id: string⁠Deprecated
 
 
 
 Unique identifier for this Skill Version. The id addresses the version in paths and pins it in references.
+
+Use `skill_version_id` instead; `id` always has the same value.
 
 
 

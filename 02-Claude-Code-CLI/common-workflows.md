@@ -2,8 +2,8 @@
 title: "Common workflows - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/common-workflows"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-09T06:22:49Z"
-last_modified: "Wed, 09 Dec 2026 04:46:02 GMT"
+fetched_at: "2026-12-16T06:20:48Z"
+last_modified: "Wed, 16 Dec 2026 05:19:55 GMT"
 tags: ["agents", "claude-code", "git", "prompting", "search", "subagents"]
 ---
 
@@ -515,7 +515,7 @@ For changes you want to review first, switch to plan mode. Claude reads files an
 claude --permission-mode plan
 ```
 
-You can also press `Shift+Tab` mid-session until the status bar shows `⏸ plan mode on`. See [Plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode) for the approval flow and editing the plan in your text editor.
+See [Plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode) for the approval flow and editing the plan in your text editor.
 
 ## [](#delegate-research-to-subagents)Delegate research to subagents
 

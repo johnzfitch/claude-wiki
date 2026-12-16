@@ -2,8 +2,8 @@
 title: "Agent SDK reference - TypeScript - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/typescript"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-15T06:24:16Z"
-last_modified: "Tue, 15 Dec 2026 00:59:53 GMT"
+fetched_at: "2026-12-16T06:20:48Z"
+last_modified: "Wed, 16 Dec 2026 05:19:56 GMT"
 tags: ["agents", "claude-code", "sdk", "typescript"]
 ---
 
@@ -840,7 +840,7 @@ Configuration object for the `query()` function.
 | `agentProgressSummaries` | `boolean` | `false` | When `true`, generate one-line progress summaries for subagents and forward them on [`task_progress`](#sdktaskprogressmessage) events via the `summary` field. Applies to foreground and background subagents |
 | `allowDangerouslySkipPermissions` | `boolean` | `false` | Required to switch a session that started in another permission mode to `bypassPermissions` mode through `setPermissionMode()`. See [plan mode](agent-sdk-permissions.md#plan-mode-plan) for how it interacts with `permissionMode: 'plan'` |
 | `allowedTools` | `string[]` | `[]` | Tools to auto-approve without prompting, apart from reads from [network paths](../02-Claude-Code-CLI/permissions.md#network-paths). This does not restrict Claude to only these tools. If you name one of the [task-tracking tools](agent-sdk-todo-tracking.md#model-availability) here, Claude Code also opts the session in. Other unlisted tools fall through to `permissionMode` and `canUseTool`. Use `disallowedTools` to block tools. See [Permissions](agent-sdk-permissions.md#allow-and-deny-rules) |
-| `askWhenAutoModeCannotCheck` | `boolean` | `false` | When [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode)’s safety check doesn’t run for the session, send tool calls to your `canUseTool` callback instead of denying them. Set this option only when a person answers the callback, because an allowed call runs unchecked. The tool calls stay denied if you or your administrator added [auto mode block rules](../02-Claude-Code-CLI/auto-mode-config.md#override-the-block-and-allow-rules). Requires Agent SDK v0.3.339 or later |
+| `askWhenAutoModeCannotCheck` | `boolean` | `false` | Set to `true` to get tool calls in your `canUseTool` callback instead of denials when [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode)’s safety check isn’t available. Claude Code denies some itself, such as when the check times out, and denies all if the session loads any custom [auto mode block rule](../02-Claude-Code-CLI/auto-mode-config.md#override-the-block-and-allow-rules). Set this option only when a person answers the callback, because an allowed call runs unchecked. Requires Agent SDK v0.3.339 or later |
 | `betas` | [`SdkBeta`](#sdkbeta)`[]` | `[]` | Enable beta features |
 | `canUseTool` | [`CanUseTool`](#canusetool) | `undefined` | Custom permission function, invoked only when the [permission flow](agent-sdk-permissions.md#how-permissions-are-evaluated) falls through to a prompt. Not invoked for calls auto-approved by `allowedTools`, allow rules, or `permissionMode`. An allow rule doesn’t pre-approve the [actions no mode auto-approves](../02-Claude-Code-CLI/permission-modes.md#actions-no-mode-auto-approves). See [`CanUseTool`](#canusetool) for details |
 | `continue` | `boolean` | `false` | Continue the most recent conversation |
@@ -875,7 +875,7 @@ Configuration object for the `query()` function.
 | `permissionPromptToolName` | `string` | `undefined` | MCP tool name for permission prompts |
 | `permissionPrompts` | `'host' | 'none'` | `'host'` | Who answers permission prompts: `'host'` routes them to your [`canUseTool`](#canusetool) callback or the `permissionPromptToolName` tool, and `'none'` [denies the calls that would have prompted](agent-sdk-permissions.md#how-permissions-are-evaluated). Requires Claude Code v2.1.259 or later |
 | `persistSession` | `boolean` | `true` | When `false`, disables session persistence to disk. Sessions cannot be resumed later |
-| `planModeInstructions` | `string` | `undefined` | Custom workflow instructions for plan mode. When `permissionMode` is `'plan'`, this string replaces the default plan-mode workflow body. The CLI still wraps it with the read-only enforcement preamble and the ExitPlanMode protocol footer |
+| `planModeInstructions` | `string` | `undefined` | Custom workflow instructions for plan mode. When `permissionMode` is `'plan'`, this string replaces the default plan-mode workflow body. The CLI adds its plan-mode preamble and a footer that tells Claude how to hand over the plan |
 | `plugins` | [`SdkPluginConfig`](#sdkpluginconfig)`[]` | `[]` | Load custom plugins from local paths. See [Plugins](agent-sdk-plugins.md) for details |
 | `projectConfigRoot` | `string` | `undefined` | Absolute path of the trusted checkout that `cwd` is a worktree of. Claude Code reads project settings, `.mcp.json`, and the project’s `.claude/` commands, agents, skills, workflows, routines, and output styles from this directory instead of `cwd`, and sets `CLAUDE_PROJECT_DIR` to it. Hooks, helper scripts such as `apiKeyHelper`, and stdio MCP servers start with this directory as their working directory. `CLAUDE.md` files and `.claude/rules/` still load from `cwd`. Requires Claude Code v2.1.275 or later |
 | `promptSuggestions` | `boolean` | `false` | Enable prompt suggestions. After a turn, Claude Code emits a `prompt_suggestion` message carrying a predicted next user prompt. Claude Code generates no suggestion for some turns, such as while your account is close to or at its usage limit. See [When Claude Code skips suggestions](../02-Claude-Code-CLI/interactive-mode.md#when-claude-code-skips-suggestions) |
@@ -2161,7 +2161,7 @@ Several fields on the result carry diagnostic detail beyond `subtype`:
 - `total_cost_usd`: cumulative estimated cost in USD, covering the same calls as `modelUsage` and reset at the same points. A call that resumes a session also counts the [totals restored from the session’s earlier calls](agent-sdk-cost-tracking.md#accumulate-costs-across-multiple-calls). It is an estimate, not a billing statement. See [Track cost and usage](agent-sdk-cost-tracking.md) for accuracy caveats.
 - `queued_turn_count`: the number of messages you sent with `origin: { kind: "human" }` that are still waiting when Claude Code produced the result. See [`queued_turn_count`](#queued_turn_count) for what `0` and an absent field tell you.
 - `result_index`: where this result falls in the run’s delivery order, counting from 0 across every result the process writes. Present on both arms. A result whose write fails still consumes its number, so a gap in the sequence means a result was lost. Requires Agent SDK v0.3.268 or later.
-- `credential_expires_at`: the stored claude.ai login’s latest expected end, as an ISO 8601 timestamp. The login can end up to three days earlier. Absent for other credentials or when no date is known. Requires Agent SDK v0.3.318 or later.
+- `credential_expires_at`: the expected end of the stored claude.ai login or [Enterprise Admin Console sign-in](../02-Claude-Code-CLI/authentication.md#log-in-to-claude-code), whichever is first, as an ISO 8601 timestamp. The login can end up to three days before its date. Absent for other credentials or when no date is known. Requires Agent SDK v0.3.318 or later, or v0.3.347 or later for the Admin Console sign-in.
 - `startup_failure_reason`: why Claude Code refused to start, on the `error_during_execution` result it writes before exiting on a known startup failure. See [`startup_failure_reason`](#startup_failure_reason) for the values and which failures carry it. Requires Agent SDK v0.3.274 or later.
 - `terminal_reason`: why the loop ended. One of `"completed"`, `"max_turns"`, `"tool_deferred"`, `"aborted_streaming"`, `"aborted_tools"`, `"hook_stopped"`, `"stop_hook_prevented"`, `"background_requested"`, `"blocking_limit"`, `"rapid_refill_breaker"`, `"prompt_too_long"`, `"image_error"`, `"model_error"`, `"api_error"`, `"malformed_tool_use_exhausted"`, `"budget_exhausted"`, `"structured_output_retry_exhausted"`, `"tool_deferred_unavailable"`, or `"turn_setup_failed"`.
 - `fast_mode_state`: one of `"on"`, `"off"`, or `"cooldown"`.
@@ -2216,7 +2216,7 @@ Claude Code omits the field in these cases:
 - Turns that answer no message of yours, or answer a message you sent without a `uuid`
 - Results that answer no message you sent, such as the zeroed result after a crashed worker process
 
-When a [`UserPromptSubmit`](../07-Hooks/hooks.md#userpromptsubmit) hook blocks a message that starts its own turn, or stops it with `continue: false`, you still get a result for that message. It’s a success result with `is_error: false` and `num_turns: 0`, its `result` is the [block message](../07-Hooks/hooks.md#what-a-blocked-prompt-leaves-behind) or [stop message](../07-Hooks/hooks.md#json-output), and it echoes the message’s `uuid` under the same rules as any other result. The result has no `terminal_reason`, and nothing on it besides the `result` text says a hook ended the turn. A message that a hook blocks while another turn is running may get no result: see [`user_message_uuids`](#user_message_uuids).
+When a [`UserPromptSubmit`](../07-Hooks/hooks.md#userpromptsubmit) hook blocks a message that starts its own turn, or stops it with `continue: false`, you receive a success result with `is_error: false` and `num_turns: 0`. The result echoes the message’s `uuid` as other results do. It has no `terminal_reason` field, so read the `result` field for the [block message](../07-Hooks/hooks.md#what-a-blocked-prompt-leaves-behind) or [stop message](../07-Hooks/hooks.md#json-output). For a message blocked while another turn is running, see [`user_message_uuids`](#user_message_uuids).
 
 #### [](#user_message_uuids)`user_message_uuids`
 
@@ -2677,7 +2677,7 @@ Each row of `limits` describes one usage meter:
 | `severity` | `string` | The server’s reading of the row for a meter’s color, such as `normal`, `warning`, or `critical` |
 | `is_active` | `boolean` | `true` on the row the server picks for a single-value indicator to show |
 
-Before Agent SDK v0.3.277, the type declared `severity` and `is_active` as optional and nullable, and a row could arrive without them. `extra_usage` is the [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) spend and cap for the billing period as the server reports them, present when the plan has usage credits. Amounts are in minor units of `currency`, cents for USD.
+Before Agent SDK v0.3.277, the type declared `severity` and `is_active` as optional and nullable, and a row could arrive without them. `extra_usage` is the [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) spend and cap for the billing period as the server reports them, present when the plan has usage credits. Amounts are in minor units of `currency`, cents for USD.
 
 - `monthly_limit` is `null` when this account has no spending cap of its own. On Team and Enterprise plans, don’t render `null` as unlimited.
 - `is_enabled` is `false` while usage credits can’t pay for requests.
@@ -2982,6 +2982,11 @@ type UserPromptSubmitHookInput = BaseHookInput & {
   hook_event_name: "UserPromptSubmit";
   prompt: string;
   session_title?: string;
+  attachments?: {
+    type: "image" | "document";
+    media_type?: string;
+    file_path?: string;
+  }[]; // requires Claude Code v2.1.348 or later
 };
 ```
 
@@ -4977,6 +4982,7 @@ type CronCreateOutput = {
   durable?: boolean; // true when persisted to .claude/scheduled_tasks.json; false when session-only
   nextFireAt?: number;
   maxAgeMs?: number; // age at which a recurring job ends; requires Claude Code v2.1.330 or later
+  otherOneShots?: Array<{ id: string; humanSchedule: string; prompt: string }>; // when the new job is one-shot: up to 10 other session-only one-shot jobs that haven't fired
 };
 ```
 

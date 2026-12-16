@@ -2,8 +2,8 @@
 title: "Plugin manifest reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins-reference"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-15T06:24:46Z"
-last_modified: "Tue, 15 Dec 2026 01:02:52 GMT"
+fetched_at: "2026-12-16T06:20:55Z"
+last_modified: "Wed, 16 Dec 2026 05:19:52 GMT"
 tags: ["claude-code", "plugins"]
 ---
 

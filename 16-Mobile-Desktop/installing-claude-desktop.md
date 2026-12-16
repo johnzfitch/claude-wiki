@@ -2,11 +2,13 @@
 title: "Install Claude Desktop | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10065433-installing-claude-desktop"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-15T06:24:50Z"
+fetched_at: "2026-12-16T06:21:25Z"
 tags: ["desktop"]
 ---
 
 # Install Claude Desktop
+
+Updated today
 
 
 The Claude desktop apps bring Claude's capabilities directly to your computer, allowing for seamless integration with your workflow.
@@ -89,7 +91,7 @@ Verify the signing key fingerprint before trusting it:
 
 - Computer use isn't available.
 
-- Dictation isn't available.
+- Dictation in chats works, but the "Dictate a new chat message" shortcut isn't available.
 
 - Quick Entry, the global hotkey, works on X11. On native Wayland, it relies on your desktop's GlobalShortcuts portal.
 

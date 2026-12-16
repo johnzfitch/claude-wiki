@@ -63429,6 +63429,24 @@ You can turn on the analysis tool [feature preview](https://claude.ai/new?fp=1) 
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 15, 2026
+
+### Making Claude Science easier to use and share
+
+Researchers can now use Claude Science alongside their other projects and tools in Claude.
+
+Claude Science
+
+
+Article Dec 15, 2026
+
+### Bringing Salesforce into Claude
+
+Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
+
+Claude Enterprise
+
+
 Article Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
@@ -63443,22 +63461,6 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
-
-
-Article Dec 10, 2026
-
-### Work has a new rhythm with Claude Duet
-
-Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
-
-Claude Duet
-
-
-Article Dec 9, 2026
-
-### Keep agents working while they wait for tools
-
-Claude Platform Claude Managed Agents
 
 ---
 
@@ -63918,7 +63920,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -154196,7 +154198,7 @@ We also monitor harmful Claude traffic, going beyond single prompts and individu
 
 ### Looking forward
 
-Safeguarding AI use is too important for any one organization to tackle alone. We actively seek [feedback](https://support.anthropic.com/en/articles/7996906-reporting-blocking-and-removing-content-from-claude) and partnership from users, researchers, policymakers, and civil society organizations. We also build on feedback from the public, including via an ongoing [bug bounty program](testing-our-safety-defenses-with-a-new-bug-bounty-program.md) for testing our defenses.
+Safeguarding AI use is too important for any one organization to tackle alone. We actively seek [feedback](../22-Safety-Policy/reporting-blocking-and-removing-content-from-claude.md) and partnership from users, researchers, policymakers, and civil society organizations. We also build on feedback from the public, including via an ongoing [bug bounty program](testing-our-safety-defenses-with-a-new-bug-bounty-program.md) for testing our defenses.
 
 To support our work, we’re actively looking to hire people who can help us tackle these problems. If you’re interested in working on our Safeguards team, we encourage you to check out our [Careers page](https://www.anthropic.com/jobs?team=4002065008).
 
@@ -161366,7 +161368,7 @@ Last week, we released [Agent Skills:](skills.md) folders including instructions
 
 We’re developing a number of scientific skills for Claude, beginning with **`single-cell-rna-qc`** This skill performs quality control and filtering on single-cell RNA sequencing data, using [scverse](https://scverse.org/) best practices:
 
-In addition to the skills we’re creating, scientists can build their own. For more information and guidance, including setting up custom skills, see [here](../02-Claude-Code-CLI/using-skills-in-claude.md).
+In addition to the skills we’re creating, scientists can build their own. For more information and guidance, including setting up custom skills, see [here](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
 
 ## Using Claude for Life Sciences
 
@@ -215896,7 +215898,7 @@ The changes we’re making to our Cyber Verification Program today are intended 
 
 ## Apply for access
 
-Interested organizations can [apply to CVP here](https://portal.anthropic.com/programs/cvp). As part of the application process, we will verify all applicants and request proof of the required security controls for the relevant access tier. Existing CVP members will keep their current settings for previous models and will be automatically evaluated for access to Claude Opus 5.5, Claude Sonnet 5.5, and Claude Mythos 5.1 through the updated program. Admins will need to assign access to specific workspaces by following [these steps](https://support.claude.com/en/articles/16764810-assign-a-program-to-workspaces-in-claude-console).
+Interested organizations can [apply to CVP here](https://portal.anthropic.com/programs/cvp). As part of the application process, we will verify all applicants and request proof of the required security controls for the relevant access tier. Existing CVP members will keep their current settings for previous models and will be automatically evaluated for access to Claude Opus 5.5, Claude Sonnet 5.5, and Claude Mythos 5.1 through the updated program. Admins will need to assign access to specific workspaces by following [these steps](../21-Account-Support/assign-a-program-to-workspaces-in-claude-console.md).
 
 CVP is available on the Claude Platform, Google Cloud’s Vertex AI, and Microsoft Foundry. CVP is only available on Amazon Bedrock for customers eligible for [Enterprise Frontier Safeguards](enterprise-frontier-safeguards.md).
 
@@ -230419,6 +230421,246 @@ Read [the full report](https://assets.anthropic.com/m/ec212e6566a0d47/original/D
 
 ---
 
+## Disrupting a deceptive recruitment operation \ Anthropic
+
+Source: https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia
+Path: 19-Reference/disrupting-deceptive-recruitment-russia.md
+
+### 01Overview of the operation
+
+# Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine
+
+- [01Overview of the operation](#overview-of-the-operation)
+- [02GTG-23003: Deceptive recruitment as a service](#gtg-23003-deceptive-recruitment-as-a-service)
+- [03Details of the operation](#details-of-the-operation)
+- [04How Claude was used in the operation](#how-claude-was-used-in-the-operation)
+- [05How Meta platforms were used in the operation](#how-meta-platforms-were-used-in-the-operation)
+- [06Recruitment pipeline and tactics](#recruitment-pipeline-and-tactics)
+- [07The OneClickVisa app](#the-oneclickvisa-app)
+- [08The operation’s payment flows](#the-operations-payment-flows)
+- [09How recruits travel to Russia](#how-recruits-travel-to-russia)
+- [10Contact with the FSB and the Russian military recruitment apparatus](#contact-with-the-fsb-and-the-russian-military-recruitment-apparatus)
+- [11How the operation attempted to evade detection](#how-the-operation-attempted-to-evade-detection)
+- [12An accompanying influence operations campaign](#an-accompanying-influence-operations-campaign)
+- [13The company behind the operation](#the-company-behind-the-operation)
+- [14Mitigations and next steps](#mitigations-and-next-steps)
+
+Published  
+Dec 15, 2026
+
+[Security](security.md)
+
+Topics  
+- [Threat Intelligence](https://www.anthropic.com/search?topic=threat-intelligence)
+- [Limits on abuse](https://www.anthropic.com/search?topic=limits-on-abuse)
+- [Safeguards](https://www.anthropic.com/search?topic=safeguards)
+- [Partnerships](https://www.anthropic.com/search?topic=partnerships)
+- [National security](https://www.anthropic.com/search?topic=national-security)
+
+See more...
+
+Related articles
+
+- Safeguards
+
+  Oct 12, 2026
+
+  [Strengthening our defenses against distillation attacks](distillation-defenses.md)
+
+[View more](https://www.anthropic.com/search?topic=threat-intelligence)
+
+*In 2026, Anthropic, OpenAI, and Meta each detected and disrupted activity on our respective services that was part of an effort to deceptively recruit foreign nationals to support Russia’s war against Ukraine. Together, we’re sharing details of this case in order to help other platforms recognize similar activity on their own services, give governments and civil society a clearer view of how these networks operate, and support the coordinated response needed to detect and disrupt future operations of this kind as early as possible*.
+
+*The [report below](#gtg-23003-deceptive-recruitment-as-a-service) focuses on how Claude was used in the operation, and includes a section contributed by Meta about how the actors used its platforms and how Meta responded. OpenAI has published [its own report](https://oai.link/disrupting-deceptive-war-recruitment-russia) detailing the activity it found and disrupted*.
+
+## Overview of the operation
+
+In September 2026, Anthropic’s automated systems flagged an account for violating our usage policy. We banned the account, which had been active for about three and a half months. When our Threat Intelligence team investigated further, they found that it was one of at least 12 accounts being used in a larger operation to recruit foreign nationals into the Russian Armed Forces. The operation was run by a team of at least 52 people who worked for a software company registered in Moscow, which our investigation found was serving as a front for the recruitment activity. The actors targeted economically vulnerable job seekers in low-income countries such as Zimbabwe, the Democratic Republic of Congo, and Ecuador.
+
+They offered noncombat work with the Russian Armed Forces in roles such as drivers, plumbers, and technicians, promising a one-time payment of around \$15,000 USD and a monthly salary of around \$2,500. The offers were deceptive: based on the records we reviewed, the operation never intended to make the one-time payment in full, and recruits were meant to be enlisted as frontline soldiers when they arrived in Russia.
+
+Multiple news outlets [have reported](http://politico.com/news/magazine/2026/09/25/latin-america-russia-ukraine-war-peru-01091907) on [Russian recruitment of foreign nationals](https://www.pbs.org/newshour/show/lured-by-russia-african-soldiers-end-up-on-deadly-front-lines-of-ukraine-war) across Africa and [Latin America](https://www.nytimes.com/2026/11/26/world/americas/brazil-recruiting-russia-army.html), and [Amnesty International](https://www.amnesty.org/en/latest/news/2026/09/russia-recruitment-foreign-nationals-human-trafficking/) has said that the practice amounts to human trafficking. Our report adds a view from inside one such operation and shows how it used Claude to manage its recruitment campaign. The tactics we identify in this report are widespread, and this operation is one of many that make use of digital platforms and services and AI models.
+
+### How the operation used AI and social media
+
+[According to Meta](https://transparency.meta.com/recent-updates/reporting-deceptive-recruitment-network-across-tech-platforms), [which contributed its findings to this report](#how-meta-platforms-were-used-in-the-operation), the actors used Facebook, Instagram, Threads, and WhatsApp to target potential recruits. They posed as job recruiters, visa and relocation agencies, and private employers. The actors mainly targeted individuals in Southern Africa, but also tried to recruit people in Asia, Eastern Europe, Latin America, and the Middle East. They tried to move people off Meta’s platforms to websites and Telegram channels, many of which appeared designed to answer potential recruits’ questions and collect applications. Most of the operation’s Facebook pages posted on only one or two days, consistent with a tactic of quickly replacing accounts as they are taken down.
+
+Claude was used as part of the operation’s “back office,” mainly for the technical and administrative work of running the business. The actors used Claude to build and maintain software for tracking recruits from when they were first contacted through their arrival in Russia. The company also directed Claude to draft the scripts recruiters used to lure targets, and to plan circuitous travel routes that were designed to ferry recruits from their home countries to Russia while obscuring their destination. Claude was also used to produce the payroll sheets, daily reports, and performance dashboards for the operation’s staff.
+
+Finally, the actors instructed Claude to build a mobile app that monitored recruits’ locations and gave the actors access to recruits’ call logs and text messages. Through the app, recruits also signed documents giving the operation access to a Russian bank account that would be opened in their name after they arrived, from which the operation would withdraw a fee.
+
+### How we’re responding
+
+Upon detecting this activity, Anthropic, OpenAI, and Meta banned or suspended the accounts involved. Anthropic also shared indicators with other platforms that the operation had relied on.
+
+At Anthropic, our Safeguards team used what we learned from this investigation to develop new detection methods to flag the network’s activity; we’ve since used these to identify and ban new accounts the actors created after their original accounts were shut down. We’ve also strengthened our existing work in this area, introducing a dedicated policy, detection, and review process for deceptive recruitment activity.
+
+Meta removed the network from its platforms for violating its policies against Inauthentic Behavior and Human Exploitation, and banned the associated WhatsApp accounts. Its teams monitored for and took action against attempts by the network to return, including by developing and maintaining automated systems to detect new violations. They also shared their findings with industry and research partners.
+
+When observed one prompt at a time, most of the operation’s activity on Claude would have seemed routine for a small software company. Its purpose became apparent only when we viewed the activity as a whole—and the actors had spread their work across accounts and teams to make it harder for us to do so.
+
+But this operation and others like it also depend on bad actors having access to a wide range of platforms, including social media sites, cryptocurrency and payment services, messaging apps, and AI models. As a result, no single company can see the scope of an entire operation, and individual account bans aren’t enough to stop these networks. Countering them effectively will take continued collaboration. We’re committed to working with others across the industry to do so.
+
+This report is written in impersonal, sometimes technical language, but we want to emphasize the human implications. The “targets” and “recruits” we discuss are real people who were surveilled and deceived, and we have evidence suggesting that at least 15 of them traveled to Russia, where they may have been enlisted in the Russian Armed Forces. Anthropic and other services must improve their ability to detect and disrupt operations like this one *before* they reach the people they target.
+
+Anthropic has not directly contacted any individuals targeted by this operation. We have shared details of the activity with the investigative organization [INPACT](https://www.investig-impact.org/), which has previously published reporting on such recruitment campaigns and has [conduct](https://alleyesonwagner.org/2026/12/15/stalking-you-to-death/)[ed](https://alleyesonwagner.org/2026/12/15/stalking-you-to-death/) [an independent investigation](https://alleyesonwagner.org/2026/12/15/stalking-you-to-death/). We also informed international human rights organizations about the incident. These kinds of organizations are well connected with civic communities in the targeted countries, and have the capacity to investigate these activities for possible human rights violations and raise awareness of the actors’ operations in order to disrupt this and future schemes.
+
+We will continue to work across the industry, and with independent organizations such as INPACT, to investigate and disrupt this network and others like it.
+
+Read our more detailed report below.
+
+## GTG-23003: Deceptive recruitment as a service
+
+The end-to-end GTG-23003 recruitment operation and network. Paid Meta ads served in at least nine countries funneled leads into Facebook Messenger, WhatsApp Business, and website interactions with the Skala bot and with human recruiters. Leads and conversation histories were stored in a CRM. In parallel, the OneClickVisa app captured payment details for each recruit and tracked their location. The pipeline was intended to end with the recruit enlisted in a one-year contract to serve in active combat with the Russian Armed Forces. A promised \$1,000 referral bonus encouraged recruits to become recruiters themselves.
+
+## Details of the operation
+
+This fall, Anthropic’s Threat Intelligence team detected and disrupted a Russia-based operation’s use of Claude to recruit foreign nationals into one-year contracts with the Russian Armed Forces to support the war against Ukraine. The targeted individuals were economically vulnerable job-seekers from low-income countries such as Zimbabwe, Eswatini, the Democratic Republic of Congo, Botswana, Ecuador, and at least 10 others. We refer to the actors behind the operation as GTG-23003 and are monitoring our services to ensure they don’t return to Claude. (Generative Threat Groups, or GTGs, are our internal designators for actors we’ve observed misusing our models.)
+
+Through our investigation, we found that the recruitment process generally begins with paid advertisements, which funnel people into conversations with AI chatbots masquerading as humans, and then with human recruiters. The recruiters direct targets to download an Android application called OneClickVisa to complete the process.
+
+We assess with high confidence that this particular operation was developed and managed by Skala Technologies LLC, a software services company registered in Moscow. Our investigation found that this business was a front for the military recruitment operation. According to documents we reviewed, Skala is paid for each candidate who is successfully enlisted in the Russian Armed Forces; it withdraws funds from Russian bank accounts opened in recruits’ names, and receives payments from a volunteer defense society. It charges around 2.4-3.4 million Russian rubles (RUB)—approximately \$29,000-\$41,500 USD, based on recent conversion rates—for every person it delivers to Russia. The actors also ran an associated influence-operations campaign through a network of news sites designed to stoke pro-Russian sentiment among audiences in specific African nations.
+
+Based on the records we examined, about 190 people entered the recruitment pipeline in September 2026, when we first detected and disrupted the activity. At least 61 were processed for visas, and at least 15 were recorded as having arrived in Russia. One person was recorded as having enlisted in the Russian Armed Forces.
+
+## How Claude was used in the operation
+
+The actors used Claude to build and help maintain the operation’s software systems. This included a self-hosted customer relationship management (CRM) system designed to track the recruitment pipeline from targets’ first interaction with advertisements through their arrival in Russia and enlistment in the Russian Armed Forces. The tool also scored and tagged prospective recruits by “travel readiness”—for example, whether they had a passport. Inside the CRM, an AI agent called “Skala bot” created the client cards that recruiters used to manage their accounts day-to-day. The main recruitment criteria appeared to be a composite score assigned to the individuals based on criteria like nationality, level of interest, and travel readiness.
+
+In addition to using Claude to build and maintain the CRM and its backend, the actors asked it to draft scripts in three languages (English, French, and Spanish) for recruitment managers to use and to help recruiters find transit routes where recruits were less likely to be stopped or turned back.
+
+The actors also used Claude to develop and maintain the OneClickVisa app. Recruits were required to grant the app a variety of permissions that allowed it to track their locations, capture images of them, and access their call logs and SMS messages. The actors also directed Claude to build a screening module called “Export to FSB” that checked recruits’ names, birthdates, and passport details against a database maintained by Russia’s Federal Security Service (FSB), as well as an employee wallet and virtual card system based on the Tether stablecoin (USDT) issued on the TRON blockchain. All of these tools were managed through the Skala CRM platform.
+
+Finally, the actors asked Claude to help manage operations for a staff of at least 52 people, around 30 of whom were salaried employees based in five offices in Moscow. That included creating payroll sheets for the employees (who were paid in cryptocurrency, which was later converted into cash); formatting daily plans, reports, and metrics for the teams; and creating the dashboards that tracked the number of recruits each manager was handling.
+
+In several cases, Claude refused to carry out requests, including when it was asked to falsify a Zimbabwean bank statement to show proof of funds (which is required by some border agencies), to produce an exact copy of a Russian tourist voucher, and to create fake guarantee letters for recruits. The actors initially got Claude to produce and edit promotional materials for the company, but it refused when it was asked to incorporate military content into those materials.
+
+## How Meta platforms were used in the operation
+
+Meta shared the following statement with us on how its services were used in the operation:
+
+> On Meta’s platforms, this effort used Facebook, Instagram, WhatsApp, and Threads to attempt to recruit foreign nationals to serve in the Russian armed forces. The network targeted men in economically distressed regions, communities with existing ties to Russia (such as diaspora groups and foreign students), and online forums where individuals sought work abroad. The operation targeted audiences in a number of regions. The primary focus was Southern Africa, but we also observed attempts by the network to recruit individuals in Asia, Eastern Europe, Latin America, and the Middle East. The shifting focus could suggest the people behind this campaign were testing new recruitment pools as Meta disrupted their activity.
+
+> The campaign’s accounts presented themselves as job recruiters, visa and relocation agencies, and private employers. They posted into student groups, job-seeking groups and other spaces where people look for work abroad. Variations of the same recruitment text and imagery were reposted with minor localized adjustments and across multiple languages. Most efforts included deception attempting to hide the military nature of the contract. Instead they promised civilian work, sign-up bonuses of \$10,000-\$18,000, monthly pay of \$2,500-\$3,000, paid flights and visas, and a path to Russian citizenship. Others were openly military, offering “contract service” with Russia's Ministry of Defense in non-combat zones. Like many persistent actors that Meta disrupts, this campaign tried to avoid detection by methods including employing proxy infrastructure and text obfuscation. To enable persistence in the face of continuous enforcement, campaign assets were likely intended to be short-lived—for example, the majority of its Facebook Pages posted on only one or two days—which is consistent with the “burn-and-replace” strategy documented in other reporting.
+
+> The campaign sought to divert users to off-platform websites and Telegram channels for recruitment. Many of these sites and channels appear designed to answer prospective candidate questions and collect applications. About half the websites used domains which appear to have been registered specifically for recruitment, with recruitment-themed names in several languages and mostly built on cloud-based website publishing and deployment services.
+
+> We removed the network for violating our policies against Inauthentic Behavior and Human Exploitation, and banned the associated WhatsApp accounts. Shortly thereafter, we shared indicators about this network with threat intelligence researchers, which helped inform reporting published by the broader security community throughout the year.
+
+> We were later approached separately by both Anthropic and OpenAI, who each flagged activity on their respective services, which they believed to be engaged in recruitment activity across internet platforms. We corroborated their reporting and shared information we had gathered on this network to date.
+
+> No single company can stop this activity alone. Disrupting operations like this takes a whole-of-internet response: platforms, messaging services, hosting and domain providers, researchers, civil society, and governments sharing signals quickly and acting on them together.
+
+## Recruitment pipeline and tactics
+
+The recruitment funnel began with paid job advertisements, served in at least nine countries, on social media platforms including Facebook and Instagram. Targeted individuals were then funneled to direct message conversations on WhatsApp, Facebook Messenger, and Telegram, first with the Skala bot and then with human recruitment managers. The recruitment managers then directed potential recruits to install the OneClickVisa app, where they would submit their passport and payment details.
+
+The actors also turned to Claude to find high-traffic WhatsApp, Facebook, and Telegram groups in the targeted regions to join, in which recruiters would post the deceptive job listings and have conversations with targets. For example, on August 11, 2026, one of the recruiters asked Claude how to find people in Botswana and received information on several groups, including a Facebook group called “Zimbabweans in Botswana.”
+
+We reviewed a marketing report for a single day—August 27, 2026—that showed that the operation spent \$390 on ads that generated 1,153 leads at a cost of \$0.34 per lead. On this one day, across two offices, the ads led to 2,326 messages, 29 recruit files opened, 16 passports collected, and seven app registrations. Reports from the staff dashboard showed that each manager had a quota of 30 leads per day and needed to deliver at least three recruits to Russia per month. The marketing team had a target of 1,000 leads per day.
+
+## The OneClickVisa app
+
+The OneClickVisa Android app appears to be the primary way the operation collects documents and payment details from potential recruits. Recruits submit their bank account details and sign a number of documents in the app, including one that transfers future bank account access and power of attorney to the organization. The app also shows recruits a balance of approximately \$13,500-\$15,000 that “unlocks” only upon arrival in Russia. The app is not available on the Google Play Store; recruits are given detailed instructions on how to install it outside the store.
+
+Our investigation found that OneClickVisa also functions as a surveillance tool. It requires recruits to accept a variety of access permissions—including geolocation, camera, microphone, contacts, SMS, and call logs—before they can use it. On one occasion, the app helped the company identify the last known location of a recruit who had “gone dark.”
+
+We obtained a copy of the app’s installation file and performed a static analysis, in which we examined its code without running it. This analysis showed that the app was built to let its operators track and control the phone it’s installed on. The app responds to 35 commands, which trigger 26 different actions. Beyond capturing the user’s location, call, and SMS data, its operators can see a list of apps installed on the phone, take photos and screenshots, and record up to five minutes of audio at a time. They can also put the phone into “lost mode,” in which it sends its location to them about every 30 seconds, displays a full-screen “DEVICE IS LOCKED” banner, and sounds an alarm.
+
+The app appears to require users to give it access to Android’s Accessibility Service—a feature designed to help people with disabilities use their devices, which can allow an app to read what’s on the screen and perform actions on the user’s behalf—although its code doesn’t enforce this. With this access, the app can make itself difficult to remove by automatically backing out of the settings screens needed to uninstall it. If the user grants Device Administrator permissions, the operators can also remotely lock or wipe the phone.
+
+Finally, the app monitors the phone’s motion sensors and sends a report to its backend server when the phone hasn’t moved for 90 minutes between 9 a.m. and 6 p.m. in the phone’s local time, possibly to identify when the user has left it behind.
+
+We’ve attached a YARA rule (a set of patterns used to identify and classify files) to this report to help security teams detect the app’s files.
+
+## The operation’s payment flows
+
+Recruits are promised a one-time bonus of \$15,000—paid upon arrival in Russia—and a salary of at least \$2,500 per month (some of the operation’s materials advertised a salary of \$45,000 per year). Recruiters are promised a \$1,000 bonus for each additional person they recruit and deliver to Russia. Payment is withheld until recruits arrive in Russia. Based on the financial modeling records we reviewed, the \$15,000 bonus was never intended to be paid in full. We weren’t able to verify whether the recruits received the promised salaries.
+
+The operation uses ordinary remittance and mobile money services to make payments. We observed efforts to move money through platforms like MoneyGram, Western Union, Paysend, Remitly, Orange Money, WorldRemit, Mukuru, and EcoCash. For smaller amounts, the operation also uses virtual cards.
+
+The organization appears to make money in two ways. The first is a “company fee” of around 2.4-3.4 million RUB (approximately \$29,000 to \$41,500) per recruit. After a recruit arrives in Russia, a Russian bank account, over which the company has power of attorney, is opened in their name. The company takes its fee out of this account; we weren’t able to determine who initially deposits the funds. The fee covers the recruit’s bonus of \$10,000 (lower than the \$13,500-\$15,000 initially promised to them), their insurance and travel costs, as well as a bonus for the recruitment manager. The second is a payment of 500,000 RUB (approximately \$6,100) made through a Russian volunteer defense society called [DOSAAF](https://en.wikipedia.org/wiki/DOSAAF) for each candidate who is successfully enlisted in military service. These payments are routed through two intermediary LLCs: Consul Group LLC, a Moscow-based company run by one of the operation’s staff, and RamSar LLC, a Kazan-based recruitment agency that has a contract with the Tatarstan branch of DOSAAF. Both sources of income are described in the documents we reviewed, but we could not confirm whether these sums corresponded to actual payouts made to the company.
+
+For its own operations, the company centralizes its payments through USDT wallets on the TRON network and uses over-the-counter money-changing channels to convert the cryptocurrency to cash. Recruits’ flights are paid for via corporate travel booking accounts held in the names of several individuals and companies; based on the records we reviewed, we could not determine the account holders’ connection to the operation or whether they knew about it. Recruits’ in-app documentation is issued under the name of an Indonesian company, which we believe to be a shell company involved in the operation.
+
+## How recruits travel to Russia
+
+In one of the documents we reviewed, the actors laid out the different “multi-hop” routes the operation uses to ferry recruits to Russia. For example, a recruit might travel from Zimbabwe to Russia through countries like South Africa, China, Kenya, Rwanda, Botswana, Tanzania, Malawi, Sri Lanka, Laos, Mauritania, Singapore, Benin, or Togo. In several instances, the actors asked Claude to model the journeys. We used this information to reconstruct the routes on the map below.
+
+Routes and airports used to move recruits from southern and central Africa to Moscow, reconstructed from the operation’s own “Current Routes” sheet, ticket lists, and ledgers. Each moving dot is one journey. Orange dots denote the transit hubs where the route sheet itemizes a bribe of \$100 to \$200. “Priced routes” are those with documented costs of 189,500 to 325,000 RUB (approximately \$2,300 to \$3,960).
+
+During the journey, recruits “wait their turn” in hotels in places like Harare, Zimbabwe, and Johannesburg, South Africa. The actors also set aside funds for recruits to issue travel bribes—the documents we reviewed suggested the operation had around six or seven “bribe-ready” routes—and they made note of any routes that were “blocked” based on recent failed trips. (However, we did not see evidence of any bribes being paid.) For example, several recruits were denied exit from Harare because officials doubted they were really traveling for tourism. As early as March 2026, Zimbabwe’s foreign ministry had warned citizens about Russian recruitment schemes; in August 2026, [the local outlet CITE reported](https://cite.org.zw/zim-arrests-russia-recruiters-struggles-to-repatriate-deceased/) that in June a Russian national was arrested at Harare airport, and a recruit was stopped before they could board a flight.
+
+Members of the operation used Claude to rehearse cover stories for recruits to use with border agents. The OneClickVisa app also tells recruits, “Do not mention Russia, especially military topics.” Recruits travel with handlers; sometimes, they are booked on business-class tickets as a countermeasure against profiling at airports.
+
+Flight activity was tracked and recorded in the CRM. For example, we observed records of flights from Johannesburg to Moscow and, for at least one recruit, a dated itinerary from Nairobi, Kenya, to Moscow via Kuala Lumpur, Malaysia. We also saw records of local bus journeys in Zimbabwe and onward travel from Moscow to two remote towns in the Khanty-Mansi region: Nizhnevartovsk and Raduzhny. Nizhnevartovsk appears to be the location of a military recruitment department (or commissariat); Raduzhny appears to be where some recruits were taken to receive tax and pension numbers and a Russian bank account.
+
+## Contact with the FSB and the Russian military recruitment apparatus
+
+The records we reviewed confirmed that the operation had been in frequent contact with the Russian military commissariat and the FSB border service (or border patrol), largely through paperwork submitted for FSB vetting and border entry. However, we found no evidence that either government entity directs or finances the company.
+
+The actors instructed Claude Code to draft lists of recruits based on passport data stored in the CRM and described the lists as intended for submission to the FSB and a specific military commissariat. We reviewed scans of two letters that appeared to be from military recruitment bodies asking border officials to admit specific people with African names “for military service recruitment selection.” The actors were working on these scans on the same day that some recruits were expected to arrive in Moscow, according to the CRM. We could not independently confirm whether these letters were genuine government documents.
+
+Direct coordination between the FSB and military recruitment operations has been reported previously. In February, the investigative journalism outlet [The Insider](https://theins.press/en/inv/289429) published intercepted communications showing that a recruiter for one such operation directly communicated with FSB border control units at Sheremetyevo airport—the same airport that recruits from this operation passed through.
+
+## How the operation attempted to evade detection
+
+The actors tried to hide their activities from us and from other platforms in a variety of ways. They ran the ad campaign through Facebook Business and Ads accounts purchased from third-party resellers using cryptocurrency. Members of the operation wrote in their exchanges with Claude that the accounts were “constantly getting banned,” but they continued to purchase new ones. They also created WhatsApp numbers using rented virtual phone numbers.
+
+To hide where they were working from, the actors routed employees’ internet traffic through at least 40 separate relay servers (known as proxies), so that each employee appeared to be connecting from a different location. They also used “anti-detect” browsers, which made each account appear to be operated on a different device, so that platforms couldn’t tell that the accounts were being worked on from the same computers. And they asked Claude for other ways to cloak their activities—for example, by serving IP addresses associated with Facebook’s page crawlers an error page, while serving ordinary visitors the actual advertisement. Around August, the operation rebranded its public-facing company name from “OneClickVisa” to “ReloCare” and ran ads positioning ReloCare as a separate, legitimate business, as another way to conceal its activities.
+
+## An accompanying influence operations campaign
+
+In parallel, the actors used Claude to help build a network of news sites targeting members of nations the operation recruited from, such as Zimbabwe. We did not see Claude being used to write articles for these sites. The stories these sites published were largely friendly to Russia and uncritical of the Zimbabwean and other African governments. All of the websites shared “Russia-Africa corridor” narratives designed to highlight the expanding trade, logistics, and financial networks connecting Russia and African nations. Examples of recent headlines include “Trump Says Thanks to Russia for Diesel Deal,” “The Diesel Diplomacy, Trump’s Unexpected Pivot Towards Moscow,” and “Shifting Sands: Russia’s Growing Diplomatic Weight in the Middle East.”
+
+We did not find any evidence to suggest that the authors of these articles were real people or known journalists in the region. We performed a reverse image search on the profile photo of one of the supposed journalists and found that it was a stock image; the X account associated with that person belonged to someone else entirely.
+
+We assess with high confidence that this network of websites is part of an influence operation that aims to paint Russia in a positive light and as a friend to African governments. The email sign-up forms on these websites allow the operation to build an audience of people who are open to these narratives, and who may be prime targets for recruitment or to serve as recruiters themselves.
+
+One of the posts we reviewed was an “independent” news article about OneClickVisa titled “OneClickVisa Launches Mobile App, Cuts Visa Wait Times for African Travellers.” This suggested to us that one of the functions of the network was to provide third-party legitimacy for the OneClickVisa brand.
+
+The evidence we reviewed showed that all of this activity was coordinated by the OneClickVisa operation. The three domains we looked at—zw-today\[.\]com (“Africa’s independent voice”), zim-daily\[.\]com (“Daily dispatches from Africa”), and afri-beat\[.\]com (“The pulse of the continent”)—all share the origin server 158.255.3\[.\]189, the same Hostkey server that serves the oneclickvisa\[.\]pro domain.^([^1]) The zim-daily and afri-beat domains were also registered on the same day, a few seconds apart. The sites all use the same design templates and section titles (Briefing, Africa, Russia, BRICS, Energy, Security, Trade, and Research). And some articles, such as one called “Digital Sovereignty and the Global South: Lessons from the Moscow Forum,” appear on all three websites under an identical URL slug and ID suffix (01d678).
+
+## The company behind the operation
+
+Our investigation found that the company behind the operation is Skala Technologies LLC, a software company registered in Moscow that appears to be wholly owned by an individual named “Rybnikova Valentina Ivanovna.” The recruitment operation is older than the company itself. Registration records show that the OneClickVisa infrastructure was set up about six months before Skala Technologies formally existed.
+
+On its website, OneClickVisa presents itself as a travel agency with over 10 years of experience. However, WHOIS records show that the operation’s primary domain, oneclickvisa\[.\]pro, was registered only on January 18, 2026. Two days later, on January 20, crmocv\[.\]ru was registered at the registrar reg\[.\]ru. This is the domain where recruiters accessed the CRM they used to manage the recruitment pipeline.
+
+Skala Technologies LLC was registered as a company on July 23, 2026. Its Skala-branded domains were registered over the next two months: skalafoundation\[.\]ru, registered at reg\[.\]ru on August 3, followed by skalafoundation\[.\]com on August 20. The latter resolves to 158.255.3\[.\]189, the same Hostkey server in Moscow that serves the CRM, along with other OneClickVisa and ReloCare domains.
+
+The company’s public website, skala-tech\[.\]com, was registered on September 29, 2026. It describes a technology platform for businesses and makes no mention of recruitment, visas, or relocation.
+
+The company purportedly sells seven products. Five are sold under the Skala brand name: a PC operating system and a corresponding Android OS, a data aggregator, a secure messenger system, and custom firmware for routers. The other two products are sold under the OneClickVisa (or ReloCare) brand name. One aggregates various financial technology platforms to support financial services and monetary transactions; the other is a back-office CRM system sold as business-to-business (B2B) subscription software. Skala is in the process of trademarking these products with Rospatent, the Russian federal intellectual property service.
+
+We found a number of domains associated with this operation. Eight of the domains support its core infrastructure: oneclickvisa\[.\]pro, oneclickvisa-app\[.\]pro, oneclickvisa\[.\]net, relocare\[.\]app, crmocv\[.\]ru, skalafoundation\[.\]com, skalafoundation\[.\]ru, and skala-tech\[.\]com. The other nine are a fleet of look-alike sites: onevisa, allvisa, moveflow, primevisa, visapath, visanova, and visaforge\[.\]click, plus visalinker\[.\]biz and visiox\[.\]club. Six of these domains were traced back to a single server, hosted in Moscow, whose reverse DNS resolves to oneclickvisa\[.\]pro—the operation’s primary domain.
+
+The operation’s Moscow offices have different location codes, each with a designated manager and departments for marketing, visa processing, IT, greeters (individuals who welcome recruits on arrival in Russia), and finance. The organizational diagram below shows how the operation is structured, based on the company’s CRM.
+
+Public reporting by [All Eyes on Wagner](https://alleyesonwagner.org/2026/02/11/the-business-of-despair/) mentions an actor named “Boris Malikov,” who also appears on our staff diagram. This individual appears to be a Russian national who posts offers to join the Russian Army on WhatsApp for Kenyan job-seekers. Members of the investigative organization INPACT posed as African nationals desperate for work on such channels, and Malikov offered them the option to enlist or become field recruiters, which matches the operational tactics we’ve detailed here. Based on this investigation and the documents we reviewed, we believe the “Boris Malikov” in our investigation is the same individual as in the INPACT investigation.
+
+## Mitigations and next steps
+
+We banned the accounts associated with this operation as we identified them, and we’re continuing to monitor for attempts to return to Claude. We’ve shared indicators from the investigation with government authorities and other platforms the operation relied on so they can investigate and take action on their own services, and we are publishing the indicators of compromise (IoCs) alongside this report.
+
+When a deceptive operation is broken into small tasks, each one can seem innocuous on its own. The operation bought ads on Meta platforms, messaged recruits on several apps, moved money through remittance services and cryptocurrency, booked flights through corporate travel accounts, and built its software with multiple AI tools. When a provider cut off access to one part of the operation, the actors adapted. For example, they created new ad accounts when older ones were banned and rebranded from OneClickVisa to ReloCare partway through the operation.
+
+Much of what the actors asked Claude to do seemed like routine work for a small software company: building a CRM, debugging an Android app, formatting payroll sheets, and so on. Claude refused some requests, such as falsifying a bank statement or copying an official travel voucher, but the purpose of the operation became apparent only when we viewed the activity as a whole. Our Safeguards team has developed new detection methods to flag this network’s activity, and we have already used them to ban new accounts the actors created. We now handle deceptive recruitment as its own area of enforcement, with a dedicated policy and review process, so that we can act on networks like this one more quickly and consistently.
+
+Disrupting such networks will take coordinated work among governments, technology companies, and civil society. For our part, we are committed to sharing threat intelligence with the relevant state and civil bodies and technology platforms so we can each investigate and take action against these actors, and better defend against their tactics.
+
+We will keep working with partners to act on what we learned from this investigation, and to disrupt this and similar networks.
+
+*Download the GTG-23003 [Indicators of Compromise](https://assets.claude.com/75a49f7dab893ae591e509fb1603a791255d61ea.zip) and [YARA rule](https://assets.claude.com/a7e20869b15c9d21dbed8dc5ab20224257df0d39.zip) here*.
+
+## Footnotes
+
+01We put square brackets around periods in domain names and IP addresses so that readers don’t visit them by accident. Some could contain malware or be repurposed by threat actors in the future. For the same reason, we link only to archived versions of the operation’s webpages.[](#footnote-ref-1)
+
+[^1]:
+
+---
+
 ## Strengthening our defenses against distillation attacks \ Anthropic
 
 Source: https://www.anthropic.com/news/distillation-defenses
@@ -230572,7 +230814,7 @@ Path: 19-Reference/does-anthropic-crawl-data-from-the-web-and-how-can-site-owner
 November 4, 2026
 
 
-This page covers Anthropic's robots (crawlers and fetchers). For browsers hosted by Anthropic that Claude uses to complete tasks for users, including in Claude Duet (`Claude-Agent`), see **[How do Anthropic-hosted browsers identify themselves when they browse the web on a user's behalf?](../15-Claude-AI-Features/how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s.md)**
+This page covers Anthropic's robots (crawlers and fetchers). For browsers hosted by Anthropic that Claude uses to complete tasks for users, including in Claude Duet (`Claude-Agent`), see **[How do Anthropic-hosted browsers identify themselves when they browse the web on a user's behalf?](https://support.claude.com/en/articles/18234133)**
 
 ## Block or limit Anthropic’s bots
 
@@ -230620,7 +230862,7 @@ ClaudeBot is our training crawler, and we treat rules that name it directly as m
 
 - **If your robots.txt file doesn’t mention ClaudeBot**, we follow the general setting described above.
 
-You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#fa99969b8f9e9f98958eba9b948e9288958a9399d4999597)** from an email that includes the domain you’re asking about.
+You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#98fbf4f9edfcfdfaf7ecd8f9f6ecf0eaf7e8f1fbb6fbf7f5)** from an email that includes the domain you’re asking about.
 
 You can be notified of substantial changes to this article by clicking here and completing the form:
 
@@ -231532,6 +231774,661 @@ If you’re a researcher working on AI policy in the UK or Europe, you can submi
 
 ---
 
+## Anthropic Economic Index data release: December 2026 \ Anthropic
+
+Source: https://www.anthropic.com/research/economic-index-data-release-december-2026
+Path: 19-Reference/economic-index-data-release-december-2026.md
+
+### 01What’s changing
+
+# **Anthropic Economic Index data release: **December 2026
+
+- [01What’s changing](#whats-changing)
+- [02A note on comparing new and past reports](#a-note-on-comparing-new-and-past-reports)
+- [03How has Claude usage changed over time?](#how-has-claude-usage-changed-over-time)
+- [04Looking ahead](#looking-ahead)
+
+Published  
+Dec 15, 2026
+
+Team  
+[Economics](team-economics.md)
+
+Topics  
+- [Economic Index](https://www.anthropic.com/search?topic=economic-index)
+- [How people use AI](https://www.anthropic.com/search?topic=how-people-use-ai)
+- [Labor market](https://www.anthropic.com/search?topic=labor-market)
+- [Transparency](https://www.anthropic.com/search?topic=transparency)
+- [Claude Code](https://www.anthropic.com/search?topic=claude-code)
+
+See more...
+
+Related articles
+
+- Economics
+
+  Nov 5, 2026
+
+  [AI for scientific discovery: How researchers use Claude](how-researchers-use-claude.md)
+
+[View more](https://www.anthropic.com/search?topic=economic-index)
+
+We launched the Anthropic Economic Index in February 2025 to help us understand how AI is changing the economy. The Index tracks how people and businesses use Claude across occupations, industries, and geographies. We publish the underlying data so researchers and policymakers can build on our findings.
+
+**Starting with this release, we’ll publish Anthropic Economic Index data monthly.** Improvements to the systems behind the Index now let us track usage changes in near-real time, so we can share fresher data more often. We’ll continue to publish full Anthropic Economic Index reports periodically.
+
+This release covers data through October 2026, with standardized monthly datasets for Chat and Cowork, the first-party (1P) API, and Claude Code. For Chat, we provide monthly time series data going back to April 2024. Data for 1P API and Claude Code starts in April 2026.
+
+## What’s changing
+
+**Data will be released monthly.** We will publish monthly data about 45 days after the month ends. You can download the datasets and their documentation from [Hugging Face](https://huggingface.co/datasets/Anthropic/EconomicIndex) or the [Economic Index website](https://www.anthropic.com/economic-index), where you can also review how the data changes over time.
+
+**Past data may be revised, and each revision will be documented.** As we improve how we classify usage, we may update past data. Each new version will come with a changelog.
+
+## A note on comparing new and past reports
+
+We rebuilt our data pipelines to support publishing data more frequently, as described in [the appendix to our previous report](https://assets.claude.com/03ed1410f74a65ae4cc2a27120d0875e1e569535.pdf). As a result, some metrics may differ from figures published in past reports. There are four main differences:
+
+- **Sampling:** Past reports drew a sample from about one week. We now sample a fixed number of conversations each hour for each product and aggregate them by month.
+- **Classification:**
+  - Past reports each used the latest Claude Sonnet model available at the time of classification. This release uses Sonnet 4.6 to classify data from every month. We plan to move to newer models over time, with each change and its effects on the data documented in the changelog.
+  - The classifiers now see more of each transcript, including the start of the conversation. This is where the main user request is typically made, giving classifiers more context on the task’s intent.
+  - We now use newer versions of the O\*NET database and the Standard Occupational Classification (SOC). The classifier follows O\*NET’s own hierarchy, which lets us publish broader categories (generalized, intermediate, and detailed work activities) alongside individual tasks for economic analysis.
+- **Filtering:** Over time, we’ve updated how we exclude traffic that may violate our [usage policy](https://www.anthropic.com/legal/aup). We now apply the same rules across the full history.
+- **Geography:** We’re using a newer version of the location database to assign conversations to countries and subregions.
+
+With these changes, this release’s data should be treated as a fresh baseline rather than a continuation of earlier reports. To look at trends over time, it’s best to compare months within this series, rather than against figures from past reports.
+
+## How has Claude usage changed over time?
+
+Four patterns stand out in the new data.
+
+**Usage of Claude has spread to a broader range of tasks, as measured by conversation share**. In October 2024, the most common 1% of tasks accounted for about 32% of conversations. Two years later, the most common 1% accounted for only 26%. Over the same period, the share accounted for by the most common 10% of tasks fell from 79% to 68%. Since October 2025, more than 200 tasks have gone from little or no measurable share of conversations to a steady one. These tasks include editing photos, maintaining client databases, and checking source documents against data for errors (Figure 1).
+
+**Claude is used for a growing share of a given occupation’s tasks**. We measure the share of occupations in which at least 25% of tasks have appeared in Chat and Cowork conversations at any point since April 2024. That share more than doubled, from 4.6% in April 2024 to 10.5% in October 2026 (Figure 2). Counting only the tasks seen in a given month, it rose from 4.6% to 7.7%. This trend holds when we exclude Computer and Mathematical occupations, where programming tasks have declined as more coding work moves to Claude Code. Since May 2026, jobs in mechanical engineering, computer hardware engineering, and film and video editing have crossed into 25% coverage or more.
+
+**Usage gaps between countries narrowed slightly, even as income became a better predictor of use**. The relationship between income and the Anthropic AI Usage Index (AUI), which measures a country’s share of Claude usage relative to its share of the working-age population, has held steady since late 2024, with usage rising about 0.7% for each 1% increase in income. Countries now follow this pattern more closely: differences in income explained 66% of the variation in usage in October 2024 and 85% in October 2026 (Figure 3).
+
+**The distribution of artifacts people produce differs by product and is shifting over time**. Claude Code is increasingly used for more than writing code. The share of sessions related to fixing, building, or configuring software fell from 56% in May 2026 to 45% in October, while the share producing documents, reports, and analysis rose from 19% to 23% over the same period (Figure 4).
+
+## Looking ahead
+
+Claude usage across countries increasingly tracks income, rather than where or how it was first adopted, and continues to spread across tasks and occupations. It remains concentrated in a small share of tasks and in the kinds of artifacts each product is used to produce. Future releases will track how these patterns evolve, and highlight new ones as they emerge.
+
+---
+
+## Anthropic Economic Index report: Undercurrents \ Anthropic
+
+Source: https://www.anthropic.com/research/economic-index-december-2026-report
+Path: 19-Reference/economic-index-december-2026-report.md
+
+### 01Key findings
+
+# **Anthropic Economic Index report: **Undercurrents
+
+[Read in PDF](https://www.anthropic.com/document/economic-index-december-2026-report)
+
+- [01Key findings](#key-findings)
+- [02Introduction](#introduction)
+- [03Labor productivity](#labor-productivity)
+- [04Evidence from survey respondents](#evidence-from-survey-respondents)
+- [05Unemployment and pay](#unemployment-and-pay)
+- [06What might be ahead for jobs](#what-might-be-ahead-for-jobs)
+- [07Glimpses from the Economic Index data](#glimpses-from-the-economic-index-data)
+- [08Discussion](#discussion)
+- [09Appendix](#appendix)
+- [10References](#references)
+- [11Data sources](#data-sources)
+
+Published  
+Dec 15, 2026
+
+Team  
+[Economics](team-economics.md)
+
+Topics  
+- [Economic Index](https://www.anthropic.com/search?topic=economic-index)
+- [Labor market](https://www.anthropic.com/search?topic=labor-market)
+- [Productivity](https://www.anthropic.com/search?topic=productivity)
+- [Economic growth](https://www.anthropic.com/search?topic=economic-growth)
+- [How people use AI](https://www.anthropic.com/search?topic=how-people-use-ai)
+
+See more...
+
+Related articles
+
+- Economics
+
+  Oct 16, 2026
+
+  [The AI expectations gap](ai-expectations-gap.md)
+
+[View more](https://www.anthropic.com/search?topic=economic-index)
+
+*Russell Legate-Yang, Eva Lyubich, Ryan Heller, Maxim Massenkoff, Peter McCrory*
+
+## Key findings
+
+In this report, we take stock of key indicators of the economic impacts of AI. We find the following:
+
+- **Labor productivity is growing faster in AI-exposed industries.** Since 2025, labor productivity growth has increased in US industries like IT and finance, where AI is used for a larger share of work tasks. In the quarter of industries most exposed to AI, annual labor productivity growth has sped up by 6 percentage points more than in other industries, although AI is likely not the only cause.
+- **AI has not visibly affected unemployment or wages.** Differences in unemployment and pay between workers in more and less AI-exposed jobs have held steady since the end of the pandemic, despite heightened concern about job loss among workers in surveys.
+- **Claude users report that AI is increasingly valuable at work.** Among workers we interviewed in both April and October, the share in more AI-exposed jobs who said that AI raises their productivity “a lot” or “enormously” rose from 73% to 84%. Across all jobs, workers report that AI could do 44% of their work tasks entirely on its own, up from 36% in April.
+- **Career plans are changing, and tasks within firms are shifting.** Enrollment in computing majors at four-year US colleges has fallen almost 20% since 2024 after years of growth. On average, majors with more exposure to AI have seen weaker enrollment growth. In [our interviews with customers](working-with-ai.md), firms have described broader roles for workers who adopt AI.
+
+The economic effects of AI are already being felt: people and firms are reporting substantial changes in the nature of work. Yet, for now, these effects remain largely beneath the surface—other than in [investment](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6444363) and, likely, productivity. With more intelligent models on the horizon and products continuing to evolve rapidly, the coming year will test how far these technology-driven shifts spread through the broader economy.
+
+## Introduction
+
+Ever since large language models first captured public attention four years ago, observers have been closely watching how AI might be affecting jobs and the economy. Although model capabilities have advanced [faster than many expected](https://forecastingresearch.org/research/ai-progress-accuracy-update), AI’s economic impacts have remained unclear. In this report, we draw on public sources and our own data and research to assess the impact of AI on the US labor market today.^([^1])
+
+We tracked three headline indicators: productivity, unemployment, and earnings. To understand the effect of AI, we grouped occupations and industries according to how much of their work is exposed to AI, then compared trends in these indicators.
+
+We find that unemployment and pay seem to be unaffected by AI exposure so far. Labor productivity has accelerated in AI-exposed industries—up more than 20% since late 2022, compared with 3% in less exposed industries—but, as we explain below, economic forces besides AI may play a role in these trends.
+
+Although the headline indicators show few signs of AI’s impact beyond a possible increase in productivity, more granular data provides suggestive evidence that AI is changing economic expectations and outcomes. In the US, [junior employment has fallen](https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf) disproportionately in AI-exposed occupations, job loss concerns are up in national surveys, and college enrollment in computing majors has dropped. Globally, Claude users report large productivity gains from AI and believe it can handle more of their tasks than it could just in April. Moreover, in [interviews with our own customers](working-with-ai.md), we’ve seen evidence of reduced hiring and shifts in the tasks people perform in roles affected by AI.
+
+## Labor productivity
+
+AI has changed the way that many people work, diffusing faster than computers or the internet did.^([^2]) Computer programmers, [scientists](how-researchers-use-claude.md), and accountants enlist AI for a variety of tasks. Changes in the nature of work are especially [visible at Anthropic](employment-at-anthropic.md). According to [Census estimates](https://www.census.gov/hfp/btos/data_downloads), 25% of firms in the US report using AI for work, up from 17% one year ago. In the information sector, reported adoption is notably higher, at 46%.
+
+Has this made workers more productive? Labor productivity in the US has certainly grown quickly, at [2.8% per year since 2023](https://fred.stlouisfed.org/series/OPHNFB)—more than twice the 1.3% rate recorded between 2012 and 2019.
+
+To gauge whether AI might have accelerated this growth, we compared labor productivity trends across industries with different levels of AI exposure. We measured an industry’s exposure to AI by calculating how often Claude is used for tasks typically performed by workers in that industry. Specifically, we averaged our [*observed exposure*](labor-market-impacts.md) measure across occupations in an industry, weighting occupations by employment and wages in that industry.^([^3]) Data processing, insurance, and publishing are highly exposed to AI; trucking, movies, and fabricated metals are not. We linked an industry’s AI exposure to quarterly measures of its labor productivity, calculated using a method adapted from [Hobijn et al. (2025)](https://doi.org/10.21033/ep-2025-1).^([^4])
+
+Productivity has grown faster in more AI-exposed industries than in others, especially since 2025. The top panel of Figure 1 splits industries by whether they have above- or below-average exposure to AI, and shows a weighted average of productivity growth in each group since 2012.^([^5]) By this measure, workers in AI-exposed industries produce over 20% more per hour than they did before the release of ChatGPT (in November 2022), compared with just 3% more for those in less exposed industries. However, AI cannot explain all of this divergence: labor productivity in technology and finance, as in other AI-exposed industries, was growing faster than in other parts of the economy long before ChatGPT. The bottom panel of Figure 1 plots the difference in productivity growth between the more and less AI-exposed groups.
+
+Even so, since 2025, productivity in AI-exposed industries has grown faster than it did either from 2020 to 2024 or before the pandemic. The 2020–2024 trend implies that productivity in AI-exposed industries would have grown 5 percentage points more than in other industries since 2025; in fact, it grew 13 points more. The difference in productivity between more and less AI-exposed industries grew almost as much in just the past year and a half as it did from 2012 to 2019.
+
+Where has this productivity growth come from? In Figure 2, we subtract each industry’s 2020–2024 productivity growth rate from its rate since 2025 and plot the result against AI exposure. This lets us compare recent productivity speedups between more and less AI-exposed industries using a difference-in-differences framework. One caveat with this analysis is that we chose to focus on growth since 2025 in part by looking at the data; earlier start dates show smaller breaks from trend (Appendix A).
+
+Productivity has grown especially fast in the most AI-exposed quarter of industries—a group that includes computer systems, data processing, banks, and software (which is counted as part of the publishing industry).^([^6]) Productivity in less exposed industries, like retail and trucking, has grown more slowly than its past trend, on average. By our measures, an industry is more exposed when its workers use AI more, but that might not capture another kind of AI exposure: demand for computer chips and related physical goods. Figure 2 shows strong productivity growth in electrical equipment, fabricated metals, and computer manufacturing despite modest AI exposure.^([^7])
+
+These speedups are large enough to require an explanation, but too large to be driven solely by AI. Across industries, greater AI exposure predicts faster productivity growth: a 10 percentage point increase in observed exposure is associated with an increase in labor productivity growth of 2.4 percentage points per year, with a 95% confidence interval of 1.2–3.5. Extrapolating this relationship between exposure and productivity would mean that since 2025, annual US labor productivity growth has been 4.4 percentage points higher due to AI. This estimate is hard to square with other data points. Workers describe AI time savings that imply a total labor productivity uplift of around 0.4 percentage points per year.^([^8]) Surveys of firms similarly suggest real but modest productivity gains.^([^9])
+
+We might question whether AI is behind *any* of the increase in productivity growth. AI’s rise has overlapped with other changes to the economy—most notably remote work and shocks to interest rates and trade. Work-from-home rates have been flat or slowly declining since 2021, which doesn’t fit the flat-then-fast pattern of relative productivity growth from 2023 to today.^([^10]) Moreover, studies of remote work don’t consistently show productivity gains for workers and firms, whereas studies of AI do. When we adjusted for exposure to interest rates and trade, the excess labor productivity growth across industries persisted (Appendix A.3). The faster growth in the most exposed quarter of industries held up even after accounting for a bevy of other factors. Since 2025, annual productivity growth has sped up 6 percentage points more in these industries than in others. Counting just this difference implies that AI has added around 1.5 percentage points per year to total productivity growth—somewhere between the extrapolation mentioned above and workers’ and firms’ own estimates.
+
+We still suspect that this overstates the contribution of AI so far. Another key productivity indicator, total factor productivity (TFP), shows elevated but less pronounced growth. TFP, which excludes the contributions of capital and worker skills to labor productivity and is often used to measure technological progress, has grown around twice as quickly since 2024 as before the pandemic. But it has not clearly picked up since 2025. A popular variant known as utilization-adjusted TFP has barely grown in the past two years, though this seems largely due to changes in industries with little relation to AI. Appendix A.4 discusses these indicators in more detail.
+
+Weighing the evidence, we arrive at a cautious estimate of 0.3–1 percentage points per year in additional US labor productivity growth due to AI since 2025 (see Appendix A). This estimate builds in our uncertainty about how best to measure AI’s effect on productivity, given that the various sources of data so far do not all clearly point to a single number. If productivity continues to grow quickly in AI-exposed industries but not in others, we will become more confident that AI is having a sizable effect on productivity.
+
+## Evidence from survey respondents
+
+Each month since April 2026, the [Anthropic Economic Index Survey](economic-index-survey-announcement.md) has invited a new random sample of Claude users on personal subscription plans to answer questions about how AI is affecting their work and what effects they expect it to have in the future (see Appendix C for more details).
+
+Respondents report large perceived gains in productivity. In every month of the survey so far, more than two-thirds of respondents have said that AI raises their productivity at work “a lot” or “enormously.” These gains are larger in more AI-exposed jobs: among people interviewed in both April and October, the share answering “a lot” or “enormously” rose from 73% to 84% for those in more exposed jobs, and from 61% to 67% for those in less exposed jobs (Figure 3). Thus, the increase was about 5 percentage points larger for those in more exposed jobs, though our sample is too small to rule out an equal increase in both groups.^([^11])
+
+To explore where these gains are coming from, we linked respondents to anonymized clusters of their Claude conversations from October and November 2026 (see Appendix C) and studied how their Claude usage varied by self-reported occupation (Figure 4). For people in computing occupations (such as software developers, data scientists, network and system administrators, or information security analysts), 49% of work conversations are about computing. For both legal and education workers, about 30% of work conversations match their occupations. For all other occupation groups, however, workers are more likely to be using Claude for computing-related tasks than for their specific job responsibilities. For example, 34% of sales workers’ work conversations pertain to computing tasks, whereas just 6% involve actual sales tasks. Across occupations, the most common tasks after computing are office and administrative tasks (12% of work conversations on average); arts and media tasks, such as writing and editing (10%); and education tasks (8%). Thus, it appears the productivity gains from Claude don’t come only from speeding up people’s core job tasks. Instead, Claude is often recruited for tasks that can be sped up with software, even when this work is far outside the traditional domain of the occupation.
+
+Two features of our data might be causing the share of occupation-specific tasks to appear lower than it really is. First, it only includes conversations on personal plans (Free, Pro, or Max), not employer-provided accounts. Lawyers, for example, might not be allowed to use a personal account for client work. Second, some of these classifications reflect judgment calls: if a sales representative makes a bot for responding to inbound inquiries, is that a sales or a computing task? Our classifier focuses on the work Claude is doing for the user, not the end goal of the activity, so the bot work would likely be classified as coding. Either way, the workers in sales, food service, and construction who show up in our data are likely at the frontier of AI adoption, [using AI to expand the scope of their roles](81k-economics.md).
+
+Respondents also expect AI to take on more of their work over time. In April, the people we later re-interviewed estimated that AI could do about 36% of their work tasks entirely on its own, and expected that share to grow to 51% in a year. Halfway through that year, they estimated that AI could do about 44% of their work tasks autonomously, in line with the trajectory they originally predicted (Figure 5).
+
+## Unemployment and pay
+
+If AI has raised labor productivity, what has happened to labor demand? By historical standards, unemployment is low. Data from the Current Population Survey (CPS) puts the [unemployment rate at 4.0% today](https://www.bls.gov/news.release/archives/empsit_12042026.htm), down slightly since January 2026.
+
+AI does not seem to have increased unemployment for workers in AI-exposed occupations. Since low unemployment overall might mask a tough labor market specifically for AI-exposed workers, we compared unemployment rates for workers in the CPS by the observed exposure of their current or previous occupation (updating our [analysis from March](labor-market-impacts.md)). Figure 6 plots unemployment rates for workers with above- and below-average AI exposure (similar to the industry split in Figure 1). Workers exposed to AI have historically faced lower unemployment rates than others, as shown in the top panel. But the difference in unemployment rates between these groups has remained steady since the end of the pandemic, as shown in the bottom panel.
+
+Similarly, worker pay seems unaffected by AI so far. Real hourly pay has grown nearly in lockstep for AI-exposed workers and others since 2012 (Figure 7).^([^12]) Since 2025, pay growth for both groups has stagnated. But neither ChatGPT nor the 2025 productivity speedup in AI-exposed industries shows up in relative pay growth by AI exposure.
+
+Why hasn’t AI affected unemployment or pay amid stark changes in productivity? Human workers still perform many work tasks that AI does not. AI use is highly concentrated in computing tasks, which make up only a modest share of what most workers do (Figure 4). Among firms, 28% reported AI use in the second half of 2025 for any business function, like customer service or business development, but 57% of these adopters used AI in three or fewer functions.^([^13]) Workers remain essential for the bottleneck tasks that AI does not yet do.
+
+Even as AI automates some tasks and depresses the need for workers, it can also expand labor demand by creating new work. Workers use AI to perform new tasks outside their usual roles. And if AI productivity gains translate to faster or cheaper products, that could create new labor demand. Positive and negative pressures on labor demand may roughly balance even as productivity rises. Meanwhile, headcount in AI-exposed industries has declined since 2023 even as it has grown in other industries, though this slide hasn’t noticeably steepened since 2025 (Appendix B). Despite low unemployment, that could signal that labor demand is shifting away from exposed industries.
+
+That said, fast labor productivity growth without equally fast growth in pay means [workers earn a smaller share of the output](https://www.anthropic.com/institute/econ-scenarios).^([^14]) After briefly stabilizing in 2023–2024, the labor share began declining again in 2025.^([^15]) How this share evolves depends in part on how much workers benefit from productivity gains.^([^16]) Past evidence suggests that [less than half of the gains](https://www.journals.uchicago.edu/doi/abs/10.1086/694153) in firm productivity are passed on to workers, and that the gains that are passed on go mostly to [higher earners](https://academic.oup.com/qje/article-abstract/134/3/1343/5420483) and [executives](https://doi.org/10.1257/aer.20240404). Expectations about AI are also [less negative](https://cepr.org/publications/dp22250) in places where more households own productive capital. We see a similar divide in our survey: employees report large productivity gains almost as often as those who are self-employed or business owners with employees (70% versus 77% and 78%, respectively), but only 49% of employees expect AI to be good for their pay, compared with 69% of the self-employed and 78% of owners (Figure 8).^([^17])
+
+## What might be ahead for jobs
+
+Aggregate data on employment shows little impact from AI. But the labor market has shown weaknesses in specific areas, like entry-level jobs for college graduates: [recent](https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-56.pdf) [research](https://www.dallasfed.org/research/papers/2026/wp2642) suggests that job outcomes have soured for students graduating with highly exposed majors like computer science, statistics, and journalism. Results like these have raised concerns that larger impacts on employment loom.
+
+Our approach can’t measure unemployment impacts on first-time workers. And because college graduates ages 22–24 make up only about 2% of the labor force, even a sharp deterioration in their outcomes would not register in overall unemployment rates. Our null findings for unemployment can coexist with a weakening labor market for young, AI-exposed college graduates, though mixed signals from existing studies make it unclear how much of that weakness can be attributed to AI.^([^18])
+
+Workers’ beliefs provide a wisdom-of-crowds assessment of the employment implications of AI. Since 2025, US workers have become more pessimistic about the labor market. Figure 9 charts responses from the [Survey of Consumer Expectations](https://www.newyorkfed.org/microeconomics/sce).^([^19]) Unemployment expectations have climbed since 2025 (yellow line); in November, respondents put the chance that unemployment will be higher in 12 months at 42%.
+
+Workers seem more confident in their own job security: on average, they report a 15% chance of losing their job in the next 12 months (blue line). The reported odds have increased by about 4 percentage points since the release of ChatGPT but remain unremarkable by pre-pandemic standards. On the other hand, respondents have become more pessimistic about finding new work if they lose their job. They put their chances of finding a new job within three months at 47% (gray line), down about 10 percentage points since 2023. In December 2025, [10% of workers](https://www.bostonfed.org/publications/current-policy-perspectives/2026/workers-perspectives-on-ai.aspx) were concerned that AI could cost them their jobs, up from 5% a year earlier. In [another survey](https://news.gallup.com/poll/714368/workers-fear-losing-jobs-technology.aspx), conducted in August 2026, 27% of workers said they were worried that their job would become obsolete because of technology, up from 13% in 2017. Overall, AI seems to be contributing to job concerns, which could influence workers’ spending and career choices.^([^20])
+
+In our own survey, concern about job loss has held steady. Despite increases in the share of work tasks that people say AI can complete, the percentage who think they’re likely to lose a job they want to keep has remained around 10% from April to October. The perceived risk of job loss for senior colleagues is flat too; for junior colleagues, it has, if anything, edged down (Figure 10). Workers in more AI-exposed jobs generally have a worse outlook: 11% say they are likely to lose a job, compared with 7% of other workers. They’re also more likely to report slower hiring in the past three months (34% versus 25%). But neither difference clearly grew from April to October.^([^21])
+
+Concerns about AI seem to be shaping human capital investments, as measured by college major choices. Data from the [National Student Clearinghouse](https://nscresearchcenter.org/) shows that four-year college enrollment in computing majors has dropped by just under 20% from its 2024 peak, after rising by 54% from 2017 to 2024 (Figure 11, top panel).^([^22]) By contrast, health and engineering majors, where digital automation may encounter physical bottlenecks, have seen enrollment rise substantially since 2024. These numbers include undergraduates in all years of study; other data suggests the drop in computing is even steeper among first- and second-year students.^([^23])
+
+We connected enrollment trends to a measure of AI exposure for college majors. We determined a major’s exposure by the average observed exposure of jobs held by its recent graduates.^([^24]) The bottom panel of Figure 11 plots changes in enrollment by major between spring 2025 and 2026 against AI exposure, and shows that a 10 percentage point increase in observed exposure predicts a 3.1% decline in enrollment.^([^25]) Factors other than AI, such as aging populations spurring demand for health majors and the unwinding of the pandemic-era surge in demand for digital skills, may be driving some of these trends. But [surveys of college students](https://news.gallup.com/poll/704087/college-students-weigh-impact-majors-careers.aspx), and a weaker entry-level job market for exposed college graduates, suggest that AI is changing students’ choices. If so, expectations about AI and work could add to any shifts away from exposed jobs.^([^26])
+
+## Glimpses from the Economic Index data
+
+Alongside this report, we’re also releasing new [Economic Index data](economic-index-data-release-december-2026.md), which is intended in part to capture emerging trends in automation. We now publish this data more often and with broader coverage.
+
+Our usage data shows a rise in agentic work. In our first-party API traffic, an increasing share of transcripts appear to involve automating front-desk and clerical tasks, like scheduling appointments, recording information, and checking forms. Several companies, including Anthropic, have recently released [cloud-based AI agents](https://claude.com/resources/articles/claude-duet) capable of doing much of the work of a virtual assistant.
+
+With every new model generation, some capabilities appear to cross a threshold of viability, much as Claude Sonnet 3.5 marked a shift in AI-assisted coding. Following the release of Claude Opus 5.5, many more users began making animations or games in their Claude sessions (Figure 12).
+
+How will jobs be affected if AI models are increasingly used to automate animation and design? Producing a video game or a movie typically requires many other labor-intensive tasks, such as pitching, budgeting, conducting market research, hosting test screenings, merchandising, and so on. If those tasks remain a bottleneck for high-budget games and movies, the effects on productivity will be limited. And if design and animation jobs involve a similar range of social and strategic tasks, the effects on employment will likely be limited too.
+
+But one theme from our “[Working with AI](working-with-ai.md)” report is that modular, easily outsourced work is more likely to be replaced by AI than high-context, multidimensional roles, such as those found in many white-collar workplaces. Businesses that typically rely on contractors for one-off animations (for an advertisement or tutorial, for instance) may soon find cheaper options through AI tools.
+
+Another example of outsourceable work is customer service and call handling. In our [March 2026 report](labor-market-impacts.md), we pointed out that our first-party API traffic included many tasks typically performed by customer service representatives—a sign that some of this work may be possible to automate with AI. Around that same time, according to data from Revelio Labs, [global call center employment began decreasing](https://www.reveliolabs.com/news/ai-and-work/after-a-decade-of-growth-global-call-center-employment-is-shrinking) for the first time in over 10 years.
+
+## Discussion
+
+In October, the [Forecasting Research Institute asked AI experts](https://leap.forecastingresearch.org/forecasts/millennium-prize) whether AI would help solve another Millennium Prize Problem besides Navier–Stokes by the end of 2026. They gave it a 20% chance. One month later, an Anthropic mathematician working with Claude released a [proof](https://alpo.ge/remark.pdf) of one such problem, the Riemann hypothesis. Capability advances in AI have continued to surprise even close observers.
+
+The economic data has been, if anything, surprisingly unaffected by developments in AI. In this report, we took a closer look at productivity, unemployment, and wages in the US. We saw suggestive evidence of an increase in productivity in exposed industries, although we found it difficult to rule out alternative explanations for this trend. Wages and unemployment in AI-exposed jobs show no overall changes relative to other jobs. But outside the topline economic statistics, college students appear to be shifting away from certain career paths, many firms we interviewed report slowed hiring and shifting role responsibilities, and users attest to increasing levels of automation.
+
+Model capabilities will continue to increase. [OpenAI](https://openai.com/index/perplexity-and-intelligence/) and [Anthropic](measuring-capabilities-pacing-frontier.md), for example, have recently disclosed internal models with greater intelligence. But how soon these new capabilities will affect economic outcomes remains an open question. In 2027, we’ll learn a lot more about what that intelligence gets us.
+
+## Appendix
+
+Available [here](https://www.anthropic.com/document/economic-index-december-2026-appendix).
+
+## References
+
+Allen, Jeffrey S., “Monitoring AI Adoption in the U.S. Economy,” FEDS Notes, Board of Governors of the Federal Reserve System, April 3, 2026. [https://doi.org/10.17016/2380-7172.4032](https://doi.org/10.17016/2380-7172.4032)
+
+Angrist, Joshua D. and Jörn-Steffen Pischke, *Mostly Harmless Econometrics: An Empiricist’s Companion*, Princeton, NJ: Princeton University Press, 2009.
+
+Anthropic, “Announcing the Anthropic Economic Index Survey,” April 22, 2026. <https://www.anthropic.com/research/economic-index-survey-announcement>
+
+Armantier, Olivier, Giorgio Topa, Wilbert van der Klaauw, and Basit Zafar, “An Overview of the Survey of Consumer Expectations,” *Economic Policy Review*, Federal Reserve Bank of New York, 2017, 23 (2), 51-72.
+
+Asher, Kendra, John Glaser, Peter B. Meyer, Jay Stewart, and Jerin Varghese, “Revisions to BLS Quarterly Labor Productivity Estimates: How Large Are They?,” *Monthly Labor Review*, March 2022. [https://doi.org/10.21916/mlr.2022.10](https://doi.org/10.21916/mlr.2022.10)
+
+Atkin, David, Antoinette Schoar, and Sumit Shinde, “Working from Home, Worker Sorting and Development,” NBER Working Paper 31515, 2023. [https://doi.org/10.3386/w31515](https://doi.org/10.3386/w31515)
+
+Autor, David H. and David Dorn, “The Growth of Low-Skill Service Jobs and the Polarization of the US Labor Market,” *American Economic Review*, 2013, 103 (5), 1553-1597.
+
+Autor, David and Anna Salomons, “Is Automation Labor Share-Displacing? Productivity Growth, Employment, and the Labor Share,” *Brookings Papers on Economic Activity*, Spring 2018, 1-87.
+
+Barrero, Jose Maria, Nicholas Bloom, and Steven J. Davis, “Why Working from Home Will Stick,” NBER Working Paper 28731, 2021. [https://doi.org/10.3386/w28731](https://doi.org/10.3386/w28731)
+
+Barrero, Jose Maria, Nicholas Bloom, and Steven J. Davis, “The Evolution of Work from Home,” *Journal of Economic Perspectives*, 2023, 37 (4), 23-50.
+
+Baslandze, Salomé, Zachary Edwards, John R. Graham, Ty McClure, Michael Sparks, Brent Meyer, Sonya Ravindranath Waddell, and Daniel Weitz, “Artificial Intelligence, Productivity, and the Workforce: Evidence from Corporate Executives,” *Journal of Finance: Insights and Perspectives*, 2026, 1 (1), e70004.
+
+Basu, Susanto, John Fernald, Jonas Fisher, and Miles Kimball, “Sector-Specific Technical Change,” manuscript, November 2013. [https://www.frbsf.org/wp-content/uploads/bffk-sector-specific.pdf](https://www.frbsf.org/wp-content/uploads/bffk-sector-specific.pdf)
+
+Bick, Alexander, Adam Blandin, and David J. Deming, “The Rapid Adoption of Generative AI,” *Management Science*, 2026a, 72 (10), 8440-8456.
+
+Bick, Alexander, Adam Blandin, David J. Deming, Nicola Fuchs-Schündeln, and Jonas Jessen, “Mind the Gap: AI Adoption in Europe and the U.S.,” NBER Working Paper 34995, 2026b. [https://doi.org/10.3386/w34995](https://doi.org/10.3386/w34995)
+
+Bloom, Nicholas, Ruobing Han, and James Liang, “Hybrid Working from Home Improves Retention Without Damaging Performance,” *Nature*, 2024, 630, 920-925.
+
+Bloom, Nicholas, James Liang, John Roberts, and Zhichun Jenny Ying, “Does Working from Home Work? Evidence from a Chinese Experiment,” *Quarterly Journal of Economics*, 2015, 130 (1), 165-218.
+
+Bombyk, Matthew, reply to “Crosswalk between DEGFIELDD and CIP?,” IPUMS Forum, 2021. [https://forum.ipums.org/t/crosswalk-between-degfieldd-and-cip/4209](https://forum.ipums.org/t/crosswalk-between-degfieldd-and-cip/4209)
+
+Bonney, Kathryn, Cory Breaux, Emin Dinlersoz, Lucia Foster, John Haltiwanger, and Aditya Pande, “The Microstructure of AI Diffusion: Evidence from Firms, Business Functions, and Worker Tasks,” U.S. Census Bureau Center for Economic Studies Working Paper CES 26-25R, October 2026. [https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25R.pdf](https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25R.pdf)
+
+Borusyak, Kirill, Xavier Jaravel, and Jann Spiess, “Revisiting Event-Study Designs: Robust and Efficient Estimation,” *Review of Economic Studies*, 2024, 91 (6), 3253-3285.
+
+Boyle, Shane, John Fernald, and Huiyu Li, “Higher Utilisation Explains the Recent Surge in Productivity Growth,” VoxEU, CEPR, July 16, 2026. [https://cepr.org/voxeu/columns/higher-utilisation-explains-recent-surge-productivity-growth](https://cepr.org/voxeu/columns/higher-utilisation-explains-recent-surge-productivity-growth)
+
+Bracha, Anat, Rees Hagler, and Jenny Tang, “Workers’ Perspectives on Artificial Intelligence: Productivity Gains and Job-Loss Fears,” Federal Reserve Bank of Boston Current Policy Perspectives 26-8, September 2, 2026. [https://www.bostonfed.org/publications/current-policy-perspectives/2026/workers-perspectives-on-ai.aspx](https://www.bostonfed.org/publications/current-policy-perspectives/2026/workers-perspectives-on-ai.aspx)
+
+Bresnahan, Timothy F., Erik Brynjolfsson, and Lorin M. Hitt, “Information Technology, Workplace Organization, and the Demand for Skilled Labor: Firm-Level Evidence,” *Quarterly Journal of Economics*, 2002, 117 (1), 339-376.
+
+Briglia, Luigi Maria, Ralph Luetticke, and Łukasz Rachel, “Who Owns Growth? Household Portfolios and Political Support for AI,” CEPR Discussion Paper 22250, December 2026. [https://cepr.org/publications/dp22250](https://cepr.org/publications/dp22250)
+
+Brynjolfsson, Erik, Bharat Chandar, and Ruyu Chen, “Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence,” Stanford Digital Economy Lab Working Paper, revised August 2026. [https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/)
+
+Brynjolfsson, Erik, Danielle Li, and Lindsey Raymond, “Generative AI at Work,” *Quarterly Journal of Economics*, 2025, 140 (2), 889-942.
+
+Buckman, Shelby R., Jose Maria Barrero, Nicholas Bloom, and Steven J. Davis, “Measuring Work from Home,” NBER Working Paper 33508, 2025. [https://doi.org/10.3386/w33508](https://doi.org/10.3386/w33508)
+
+Callaway, Brantly, Andrew Goodman-Bacon, and Pedro H. C. Sant’Anna, “Difference-in-Differences with a Continuous Treatment,” *American Economic Review*, 2026, 116 (12), 4437-4483.
+
+Cameron, A. Colin, Jonah B. Gelbach, and Douglas L. Miller, “Bootstrap-Based Improvements for Inference with Clustered Errors,” *Review of Economics and Statistics*, 2008, 90 (3), 414-427.
+
+Card, David, Ana Rute Cardoso, Joerg Heining, and Patrick Kline, “Firms and Labor Market Inequality: Evidence and Some Theory,” *Journal of Labor Economics*, 2018, 36 (S1), S13-S70.
+
+Crane, Leland D., Michael Green, and Paul E. Soto, “Measuring AI Uptake in the Workplace,” FEDS Notes, Board of Governors of the Federal Reserve System, February 5, 2025. [https://doi.org/10.17016/2380-7172.3724](https://doi.org/10.17016/2380-7172.3724)
+
+Cui, Kevin Zheyuan, Mert Demirer, Sonia Jaffe, Leon Musolff, Sida Peng, and Tobias Salz, “The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers,” *Management Science*, 2026, 72 (11), 9408-9420.
+
+Cunningham, Cindy Michelle, Stephen M. Miller, Sabrina Wulff Pabilonia, and Michael Sverchkov, “An Improved Estimate of Self-Employment Hours for Quarterly Labor Productivity,” *Monthly Labor Review*, December 2023. [https://doi.org/10.21916/mlr.2023.26](https://doi.org/10.21916/mlr.2023.26)
+
+David, Paul A., “The Dynamo and the Computer: An Historical Perspective on the Modern Productivity Paradox,” *American Economic Review*, 1990, 80 (2), 355-361.
+
+Davis, Scott, “International Comparisons Show AI Effect on Productivity,” Dallas Fed Economics, Federal Reserve Bank of Dallas, July 7, 2026. [https://www.dallasfed.org/research/economics/2026/0707](https://www.dallasfed.org/research/economics/2026/0707)
+
+Dell’Acqua, Fabrizio, Edward McFowland III, Ethan Mollick, Hila Lifshitz, Katherine C. Kellogg, Saran Rajendran, Lisa Krayer, François Candelon, and Karim R. Lakhani, “Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality,” *Organization Science*, 2026, 37 (2), 403-423.
+
+Demirer, Mert, Leon Musolff, and Liyuan Yang, “Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools,” NBER Working Paper 35275, 2026. [https://doi.org/10.3386/w35275](https://doi.org/10.3386/w35275)
+
+Denton, Frank T., “Adjustment of Monthly or Quarterly Series to Annual Totals: An Approach Based on Quadratic Minimization,” *Journal of the American Statistical Association*, 1971, 66 (333), 99-102.
+
+Dingel, Jonathan I. and Brent Neiman, “How Many Jobs Can Be Done at Home?,” *Journal of Public Economics*, 2020, 189, 104235.
+
+Dodini, Samuel, Tucker Smith, and Yaling Xu, “Degrees for GPTs: The Effects of Generative AI on Skill Demand and Supply,” Federal Reserve Bank of Dallas Working Paper 2642, 2026. [https://doi.org/10.24149/wp2642](https://doi.org/10.24149/wp2642)
+
+Eldridge, Lucy P., Sabrina Wulff Pabilonia, Drake Palmer, Jay Stewart, and Jerin Varghese, “Improving Estimates of Hours Worked for U.S. Productivity Measurement,” *Monthly Labor Review*, October 2022. [https://doi.org/10.21916/mlr.2022.27](https://doi.org/10.21916/mlr.2022.27)
+
+Elsby, Michael W. L., Bart Hobijn, and Ayşegül Şahin, “The Decline of the U.S. Labor Share,” *Brookings Papers on Economic Activity*, Fall 2013, 1-63.
+
+Emanuel, Natalia and Emma Harrington, “Working Remotely? Selection, Treatment, and the Market for Remote Work,” *American Economic Journal: Applied Economics*, 2024, 16 (4), 528-559.
+
+Emanuel, Natalia, Emma Harrington, and Amanda Pallais, “The Power of Proximity to Coworkers,” *Quarterly Journal of Economics*, 2026, 141 (3), 1825-1870.
+
+Fernald, John G., “A Quarterly, Utilization-Adjusted Series on Total Factor Productivity,” Federal Reserve Bank of San Francisco Working Paper 2012-19, revised 2014. [https://doi.org/10.24148/wp2012-19](https://doi.org/10.24148/wp2012-19)
+
+Fernald, John G., Ethan Goode, Huiyu Li, and Brigid Meisenbacher, “Does Working from Home Boost Productivity Growth?,” *FRBSF Economic Letter*, Federal Reserve Bank of San Francisco, January 16, 2024, No. 2024-02. [https://www.frbsf.org/research-and-insights/publications/economic-letter/2024/01/does-working-from-home-boost-productivity-growth/](https://www.frbsf.org/research-and-insights/publications/economic-letter/2024/01/does-working-from-home-boost-productivity-growth/)
+
+Forecasting Research Institute, “Probability AI Solves Another Millennium Prize Problem,” Longitudinal Expert AI Panel (LEAP), 2026. [https://leap.forecastingresearch.org/forecasts/millennium-prize](https://leap.forecastingresearch.org/forecasts/millennium-prize)
+
+Garga, Vaishali and Giovanni P. Olivei, “Market Power, Technological Change, and the Post-pandemic Labor Share Decline,” Federal Reserve Bank of Boston Current Policy Perspectives 26-11, 2026. [https://www.bostonfed.org/publications/current-policy-perspectives/2026/market-power-tech-change-post-pandemic-labor-share-decline.aspx](https://www.bostonfed.org/publications/current-policy-perspectives/2026/market-power-tech-change-post-pandemic-labor-share-decline.aspx)
+
+Gibbs, Michael, Friederike Mengel, and Christoph Siemroth, “Work from Home and Productivity: Evidence from Personnel and Analytics Data on Information Technology Professionals,” *Journal of Political Economy Microeconomics*, 2023, 1 (1), 7-41.
+
+Grossman, Gene M. and Ezra Oberfield, “The Elusive Explanation for the Declining Labor Share,” *Annual Review of Economics*, 2022, 14, 93-124.
+
+Hendren, Nathaniel, “Knowledge of Future Job Loss and Implications for Unemployment Insurance,” *American Economic Review*, 2017, 107 (7), 1778-1823.
+
+Hermle, Johannes, Benjamin Jones, Lukas Althoff, Ryan Heller, Thomas Lyttelton, Carolyn Stein, Nathan Wilmers, Maxim Massenkoff, and Peter McCrory, “AI for Scientific Discovery: How Researchers Use Claude,” Anthropic, November 5, 2026. <https://www.anthropic.com/research/how-researchers-use-claude>
+
+Hirsch, Barry T. and Edward J. Schumacher, “Match Bias in Wage Gap Estimates Due to Earnings Imputation,” *Journal of Labor Economics*, 2004, 22 (3), 689-722.
+
+Hobijn, Bart, Martí Mestieri, Nicolas Werquin, and Jing Zhang, “Quarterly Industry-Level Labor Productivity Data for the U.S.,” *Economic Perspectives*, Federal Reserve Bank of Chicago, January 2025, No. 1. [https://doi.org/10.21033/ep-2025-1](https://doi.org/10.21033/ep-2025-1)
+
+Hulten, Charles R., “Growth Accounting with Intermediate Inputs,” *Review of Economic Studies*, 1978, 45 (3), 511-518.
+
+Imas, Alex, “What Is the Impact of AI on Productivity?,” Substack, January 29, 2026. [https://aleximas.substack.com/p/what-is-the-impact-of-ai-on-productivity](https://aleximas.substack.com/p/what-is-the-impact-of-ai-on-productivity)
+
+Jacobs, Dylan C. and Pawel M. Krolikowski, “Reconciling Recent Strong Output Growth with Rising Unemployment,” *Economic Commentary*, Federal Reserve Bank of Cleveland, March 30, 2026, No. 2026-06. [https://doi.org/10.26509/frbc-ec-202606](https://doi.org/10.26509/frbc-ec-202606)
+
+Kaplan, Jared, “Measuring Model Capabilities for Pacing the Frontier,” Anthropic, December 4, 2026. <https://www.anthropic.com/research/measuring-capabilities-pacing-frontier>
+
+Katz, Lawrence F. and Kevin M. Murphy, “Changes in Relative Wages, 1963-1987: Supply and Demand Factors,” *Quarterly Journal of Economics*, 1992, 107 (1), 35-78.
+
+Kennedy, Patrick J., Christine L. Dobridge, Paul Landefeld, and Jacob Mortenson, “Corporate Tax Cuts, Firm Growth, and Workers’ Earnings,” *American Economic Review*, 2026, 116 (9), 3380-3422.
+
+Kline, Patrick, Neviana Petkova, Heidi Williams, and Owen Zidar, “Who Profits from Patents? Rent-Sharing at Innovative Firms,” *Quarterly Journal of Economics*, 2019, 134 (3), 1343-1404.
+
+Korinek, Anton, Charles I. Jones, Szymon Sacher, Tess Cotter, and Peter McCrory, “Economic Scenarios for Transformative AI,” The Anthropic Institute Working Paper 2026-02, September 2026. <https://www.anthropic.com/institute/econ-scenarios>
+
+Marken, Stephanie, “College Students Weigh AI’s Impact on Majors and Careers,” Gallup, April 2026. [https://news.gallup.com/poll/704087/college-students-weigh-impact-majors-careers.aspx](https://news.gallup.com/poll/704087/college-students-weigh-impact-majors-careers.aspx)
+
+Massenkoff, Maxim and Saffron Huang, “What 81,000 People Told Us About the Economics of AI,” Anthropic, April 22, 2026. <https://www.anthropic.com/research/81k-economics>
+
+Massenkoff, Maxim and Peter McCrory, “Labor Market Impacts of AI: A New Measure and Early Evidence,” Anthropic, March 5, 2026. <https://www.anthropic.com/research/labor-market-impacts>
+
+Moll, Benjamin and Oliver Hanney, “The ‘Missing Intercept’ Problem with Going from Micro to Macro,” VoxDev, September 2025. [https://voxdev.org/topic/methods-measurement/missing-intercept-problem-going-micro-macro](https://voxdev.org/topic/methods-measurement/missing-intercept-problem-going-micro-macro)
+
+Mueller, Andreas I., Johannes Spinnewijn, and Giorgio Topa, “Job Seekers’ Perceptions and Employment Prospects: Heterogeneity, Duration Dependence, and Bias,” *American Economic Review*, 2021, 111 (1), 324-363.
+
+Nordhaus, William D., “Productivity Growth and the New Economy,” *Brookings Papers on Economic Activity*, Fall 2002, 211-265.
+
+Noy, Shakked and Whitney Zhang, “Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence,” *Science*, 2023, 381 (6654), 187-192.
+
+OECD, *OECD Compendium of Productivity Indicators 2026*, Paris: OECD Publishing, 2026a. [https://doi.org/10.1787/734a5e68-en](https://doi.org/10.1787/734a5e68-en)
+
+OECD, *OECD Economic Outlook, Volume 2026 Issue 2: Growth Holds, but with Thinner Buffers*, Paris: OECD Publishing, 2026b. [https://doi.org/10.1787/7d1b78b8-en](https://doi.org/10.1787/7d1b78b8-en)
+
+Oliner, Stephen D. and Daniel E. Sichel, “The Resurgence of Growth in the Late 1990s: Is Information Technology the Story?,” *Journal of Economic Perspectives*, 2000, 14 (4), 3-22.
+
+Orr, Cody, Lee C. Tucker, and Lawrence Warren, “Graduating into Disruption: Labor Market Outcomes for AI-Exposed College Majors,” U.S. Census Bureau Center for Economic Studies Working Paper CES 26-56, September 2026. [https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-56.pdf](https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-56.pdf)
+
+Ozimek, Adam and Nathan Goldschlag, “AI and Young-Adult Jobs: The Real Mystery,” Agglomerations, Economic Innovation Group, March 2026. [https://agglomerations.eig.org/p/ai-and-young-adult-jobs-the-real](https://agglomerations.eig.org/p/ai-and-young-adult-jobs-the-real)
+
+Ozkan, Serdar, Aakash Kalyani, and Nicholas Sullivan, “AI and Productivity: What Firms Are Saying on Earnings Calls,” On the Economy, Federal Reserve Bank of St. Louis, July 31, 2026. [https://www.stlouisfed.org/on-the-economy/2026/jul/ai-productivity-what-firms-say-earnings-calls](https://www.stlouisfed.org/on-the-economy/2026/jul/ai-productivity-what-firms-say-earnings-calls)
+
+Pabilonia, Sabrina Wulff and Jill Janocha Redmond, “The Rise in Remote Work Since the Pandemic and Its Impact on Productivity,” *Beyond the Numbers*, U.S. Bureau of Labor Statistics, October 2024, 13 (8). [https://www.bls.gov/opub/btn/volume-13/remote-work-productivity.htm](https://www.bls.gov/opub/btn/volume-13/remote-work-productivity.htm)
+
+Pachocki, Jakub, “Perplexity and Intelligence,” OpenAI, November 22, 2026. [https://openai.com/index/perplexity-and-intelligence/](https://openai.com/index/perplexity-and-intelligence/)
+
+Restrepo, Pascual, “Automation: Theory, Evidence, and Outlook,” *Annual Review of Economics*, 2024, 16, 1-25.
+
+Rosenberg, Josh, Matt Reynolds, Nadja Flechner, and Zack Devlin-Foltz, “How Accurate Have AI Progress Forecasts Been So Far?,” Forecasting Research Institute, September 22, 2026. [https://forecastingresearch.org/research/ai-progress-accuracy-update](https://forecastingresearch.org/research/ai-progress-accuracy-update)
+
+Saad, Lydia, “More U.S. Workers Fear Losing Their Jobs to Technology,” Gallup, September 15, 2026. [https://news.gallup.com/poll/714368/workers-fear-losing-jobs-technology.aspx](https://news.gallup.com/poll/714368/workers-fear-losing-jobs-technology.aspx)
+
+Stansbury, Anna and Lawrence H. Summers, “Productivity and Pay: Is the Link Broken?,” Peterson Institute for International Economics Working Paper 18-5, June 2018. [https://www.piie.com/sites/default/files/documents/wp18-5.pdf](https://www.piie.com/sites/default/files/documents/wp18-5.pdf)
+
+Stephens, Melvin, Jr., “Job Loss Expectations, Realizations, and Household Consumption Behavior,” *Review of Economics and Statistics*, 2004, 86 (1), 253-269.
+
+Tamkin, Alex and Peter McCrory, “Estimating AI Productivity Gains from Claude Conversations,” Anthropic, November 25, 2025. <https://www.anthropic.com/research/estimating-productivity-gains>
+
+Tedeschi, Ernie, “AI, Work from Home, and the Young-Graduate Job Market,” Stripe Economics, November 2026. [https://www.stripeeconomics.com/p/ai-work-from-home-and-the-young-graduate](https://www.stripeeconomics.com/p/ai-work-from-home-and-the-young-graduate)
+
+U.S. Bureau of Economic Analysis (BEA), “How Are Tariffs Reflected in BEA’s National Economic Accounts?,” Frequently Asked Questions, 2025. [https://www.bea.gov/help/faq/1476](https://www.bea.gov/help/faq/1476)
+
+U.S. Bureau of Economic Analysis (BEA), “GDP by Industry,” second quarter 2026, September 30, 2026. [https://www.bea.gov/data/gdp/gdp-industry](https://www.bea.gov/data/gdp/gdp-industry)
+
+U.S. Bureau of Labor Statistics (BLS), “Comparing Employment from the BLS Household and Payroll Surveys,” n.d. [https://www.bls.gov/web/empsit/ces_cps_trends.htm](https://www.bls.gov/web/empsit/ces_cps_trends.htm)
+
+U.S. Bureau of Labor Statistics (BLS), “Handbook of Methods: Office of Productivity and Technology, Calculation,” 2025. [https://www.bls.gov/opub/hom/opt/calculation.htm](https://www.bls.gov/opub/hom/opt/calculation.htm)
+
+U.S. Bureau of Labor Statistics (BLS), “Nonfarm Business Sector: Labor Share for All Workers \[PRS85006173\],” retrieved from FRED, Federal Reserve Bank of St. Louis, 2026a. [https://fred.stlouisfed.org/series/PRS85006173](https://fred.stlouisfed.org/series/PRS85006173)
+
+U.S. Bureau of Labor Statistics (BLS), “Private Nonfarm Business Sector: Labor Share \[MPU4910141\],” retrieved from FRED, Federal Reserve Bank of St. Louis, 2026b. [https://fred.stlouisfed.org/series/MPU4910141](https://fred.stlouisfed.org/series/MPU4910141)
+
+U.S. Bureau of Labor Statistics (BLS), “Productivity and Costs: Third Quarter 2026, Revised,” news release, December 8, 2026c. [https://www.bls.gov/news.release/archives/prod2_12082026.htm](https://www.bls.gov/news.release/archives/prod2_12082026.htm)
+
+U.S. Bureau of Labor Statistics (BLS), “The Employment Situation: November 2026,” news release, December 4, 2026d. [https://www.bls.gov/news.release/archives/empsit_12042026.htm](https://www.bls.gov/news.release/archives/empsit_12042026.htm)
+
+Van Nieuwerburgh, Stijn, “Financing the AI Buildout,” SSRN Working Paper 6444363, 2026. [https://doi.org/10.2139/ssrn.6444363](https://doi.org/10.2139/ssrn.6444363)
+
+Wilkie-Rogers, Caelan, “After a Decade of Growth, Global Call Center Employment Is Shrinking,” Revelio Labs, October 6, 2026. [https://www.reveliolabs.com/news/ai-and-work/after-a-decade-of-growth-global-call-center-employment-is-shrinking](https://www.reveliolabs.com/news/ai-and-work/after-a-decade-of-growth-global-call-center-employment-is-shrinking)
+
+Willis, Jonathan L. and Guangye Cao, “Has the U.S. Economy Become Less Interest Rate Sensitive?,” *Economic Review*, Federal Reserve Bank of Kansas City, Second Quarter 2015, 5-36.
+
+Wilmers, Nathan, Regina Catipon, Maxim Massenkoff, and Peter McCrory, “How Employment Is Changing at Anthropic,” Anthropic, October 16, 2026a. <https://www.anthropic.com/research/employment-at-anthropic>
+
+Wilmers, Nathan, Maxim Massenkoff, and Peter McCrory, “Working with AI,” Anthropic, November 23, 2026b. <https://www.anthropic.com/research/working-with-ai>
+
+Yotzov, Ivan, Jose Maria Barrero, Nicholas Bloom, Philip Bunn, Chanya Chawla, Steven J. Davis, Kevin M. Foster, Aaron Jalca, Brent H. Meyer, Paul Mizen, Michael A. Navarrete, Samil Oh, Katia Garcia Loredo, Monique Reid, Pawel Smietanka, Gregory Thwaites, and Ben Zhe Wang, “Firm Data on AI,” NBER Working Paper 34836, revised October 2026. [https://doi.org/10.3386/w34836](https://doi.org/10.3386/w34836)
+
+## Data sources
+
+This report uses publicly available data published by the National Student Clearinghouse Research Center in:
+
+- Preliminary Fall Enrollment Trends 2026 (October 2026), available at [https://nscresearchcenter.org/prelim-fall-enrollment-trends/](https://nscresearchcenter.org/prelim-fall-enrollment-trends/)
+- Final Spring Enrollment Trends 2026 (June 2026), Major Fields Data Appendix, available at [https://nscresearchcenter.org/final-spring-enrollment-trends/](https://nscresearchcenter.org/final-spring-enrollment-trends/)
+- Final Fall Enrollment Trends 2025 (January 2026), Major Fields Data Appendix, available at [https://nscresearchcenter.org/final-fall-enrollment-trends/](https://nscresearchcenter.org/final-fall-enrollment-trends/)
+- Current Term Enrollment Estimates, Fall 2022 (February 2023), Appendix, available at [https://nscresearchcenter.org/final-fall-enrollment-trends/](https://nscresearchcenter.org/final-fall-enrollment-trends/)
+- Preliminary Fall Enrollment Trends 2025 (November 2025), available at [https://nscresearchcenter.org/prelim-fall-enrollment-trends/](https://nscresearchcenter.org/prelim-fall-enrollment-trends/)
+- Stay Informed, First Look at Fall 2024 (October 2024), available at [https://nscresearchcenter.org/stay-informed/](https://nscresearchcenter.org/stay-informed/)
+- Stay Informed, First Look Fall 2023 (October 2023), available at [https://nscresearchcenter.org/stay-informed/](https://nscresearchcenter.org/stay-informed/)
+- Stay Informed, First Look Fall 2022 (October 2022), available at [https://nscresearchcenter.org/stay-informed/](https://nscresearchcenter.org/stay-informed/)
+- Stay Informed, First Look Fall 2021 (October 2021), available at [https://nscresearchcenter.org/stay-informed/](https://nscresearchcenter.org/stay-informed/)
+
+Neither the National Student Clearinghouse or its Research Center participated in, sponsored, or funded this report and did not review, verify, or validate its methodology, analysis, findings, or conclusions. All analyses, calculations, interpretations, and conclusions, including figures derived from or combined with Research Center data, are solely those of Anthropic, which is solely responsible for their accuracy. References to the National Student Clearinghouse and its Research Center identify the data source only. They do not constitute or imply the Clearinghouse’s endorsement of this report, of Anthropic, or of Anthropic’s products or services, or any partnership or affiliation in connection with this report.
+
+Anthropic. Anthropic Economic Index \[dataset\], June and December 2026 releases. [https://huggingface.co/datasets/Anthropic/EconomicIndex](https://huggingface.co/datasets/Anthropic/EconomicIndex)
+
+Barrero, Jose Maria, Nicholas Bloom, and Steven J. Davis. Survey of Working Arrangements and Attitudes, 2021-2026. [https://wfhresearch.com/data/](https://wfhresearch.com/data/)
+
+Beckhusen, Julia B. “Recent Changes in the Census Industry and Occupation Classification Systems,” American Community Survey Technical Paper 78. U.S. Census Bureau, 2020. [https://www.census.gov/library/publications/2020/demo/acs-tp78.html](https://www.census.gov/library/publications/2020/demo/acs-tp78.html)
+
+Bick, Alexander, Adam Blandin, and David Deming. Generative AI Adoption Tracker: Real-Time Population Survey, November 2024-August 2026. [https://www.genaiadoptiontracker.com/](https://www.genaiadoptiontracker.com/)
+
+Dingel, Jonathan I. and Brent Neiman. Teleworkability by occupation \[dataset\], 2020. [https://github.com/jdingel/DingelNeiman-workathome](https://github.com/jdingel/DingelNeiman-workathome)
+
+Dorn, David. Offshorability by occupation and crosswalk from 2010 Census occupations to occ1990dd codes \[datasets\]. [https://www.ddorn.net/data.htm](https://www.ddorn.net/data.htm)
+
+Federal Reserve Bank of New York. Survey of Consumer Expectations, 2013-2026. Source: Survey of Consumer Expectations, © 2013-2026 Federal Reserve Bank of New York (FRBNY). The SCE data are available without charge at [http://www.newyorkfed.org/microeconomics/sce](http://www.newyorkfed.org/microeconomics/sce) and may be used subject to license terms posted there. FRBNY disclaims any responsibility for this analysis and interpretation of Survey of Consumer Expectations data.
+
+Fernald, John G. Quarterly Utilization-Adjusted Series on Total Factor Productivity, releases of December 14, 2021, and November 6, 2026. Federal Reserve Bank of San Francisco. [https://www.frbsf.org/research-and-insights/data-and-indicators/total-factor-productivity-tfp/](https://www.frbsf.org/research-and-insights/data-and-indicators/total-factor-productivity-tfp/)
+
+Flood, Sarah, Miriam King, Renae Rodgers, Steven Ruggles, J. Robert Warren, Daniel Backman, Etienne Breton, Grace Cooper, Julia A. Rivera Drew, Stephanie Richards, David Van Riper, and Kari C.W. Williams. IPUMS CPS: Version 13.0 \[dataset\], basic monthly samples, January 2005-October 2026. Minneapolis, MN: IPUMS, 2025. [https://doi.org/10.18128/D030.V13.0](https://doi.org/10.18128/D030.V13.0)
+
+Jorgenson, Dale W. 35 Sector KLEM \[dataset\], 1960-2005. Harvard Dataverse, 2008. [https://doi.org/10.7910/DVN/7XQ3EM](https://doi.org/10.7910/DVN/7XQ3EM)
+
+National Center for Education Statistics. Integrated Postsecondary Education Data System (IPEDS): Completions, 2021, 2022, and 2025; Fall Enrollment and Admissions, 2024; and Classification of Instructional Programs crosswalks. Washington, DC: U.S. Department of Education. [https://nces.ed.gov/ipeds/use-the-data](https://nces.ed.gov/ipeds/use-the-data)
+
+National Center for O\*NET Development. O\*NET Database: Task Statements and O\*NET-SOC 2010 to 2019 Crosswalk \[datasets\]. [https://www.onetcenter.org/database.html](https://www.onetcenter.org/database.html)
+
+Ruggles, Steven, Sarah Flood, Matthew Sobek, Daniel Backman, Grace Cooper, Julia A. Rivera Drew, Stephanie Richards, Renae Rodgers, Jonathan Schroeder, and Kari C.W. Williams. IPUMS USA: Version 16.0 \[dataset\], American Community Survey, 2021-2022. Minneapolis, MN: IPUMS, 2025. [https://doi.org/10.18128/D010.V16.0](https://doi.org/10.18128/D010.V16.0)
+
+U.S. Bureau of Economic Analysis (BEA). Compensation of Employees by NAICS Industry (SQINC6N), 2005-2026. Washington, DC: U.S. Department of Commerce, September 30, 2026. [https://www.bea.gov/data/income-saving/personal-income-by-state](https://www.bea.gov/data/income-saving/personal-income-by-state)
+
+U.S. Bureau of Economic Analysis (BEA). GDP by Industry: Value Added by Industry, Gross Output by Industry, and Components of Value Added, 2005-2026. Washington, DC: U.S. Department of Commerce, September 30, 2026. [https://www.bea.gov/data/gdp/gdp-industry](https://www.bea.gov/data/gdp/gdp-industry)
+
+U.S. Bureau of Economic Analysis (BEA). Industry and Commodity Codes and NAICS Concordance. Washington, DC: U.S. Department of Commerce. [https://www.bea.gov/itable/input-output](https://www.bea.gov/itable/input-output)
+
+U.S. Bureau of Economic Analysis (BEA). Input-Output Accounts: Import Matrices and Use Tables, 2021-2022. Washington, DC: U.S. Department of Commerce. [https://www.bea.gov/data/industries/input-output-accounts-data](https://www.bea.gov/data/industries/input-output-accounts-data)
+
+U.S. Bureau of Economic Analysis (BEA). National Income and Product Accounts, Q1 2012-Q3 2026. Washington, DC: U.S. Department of Commerce. [https://www.bea.gov/itable/national-gdp-and-personal-income](https://www.bea.gov/itable/national-gdp-and-personal-income)
+
+U.S. Bureau of Labor Statistics (BLS). Consumer Price Index for All Urban Consumers (CPI-U), 2012-2026. Washington, DC: U.S. Department of Labor. [https://www.bls.gov/cpi/](https://www.bls.gov/cpi/)
+
+U.S. Bureau of Labor Statistics (BLS). Crosswalk from the 2010 SOC to the 2018 SOC. Washington, DC: U.S. Department of Labor. [https://www.bls.gov/soc/2018/crosswalks.htm](https://www.bls.gov/soc/2018/crosswalks.htm)
+
+U.S. Bureau of Labor Statistics (BLS). Current Employment Statistics (CES), 1972-2026. Washington, DC: U.S. Department of Labor. [https://www.bls.gov/ces/](https://www.bls.gov/ces/)
+
+U.S. Bureau of Labor Statistics (BLS). Current Employment Statistics (CES): NAICS 2022 conversion tables. Washington, DC: U.S. Department of Labor. [https://www.bls.gov/ces/naics/naics-2022.htm](https://www.bls.gov/ces/naics/naics-2022.htm)
+
+U.S. Bureau of Labor Statistics (BLS). Nonfarm Business Sector: Labor Productivity \[PRS85006093\] and Labor Share \[PRS85006173\], December 8, 2026; Private Nonfarm Business Sector: Labor Share \[MPU4910141\]. Washington, DC: U.S. Department of Labor. [https://www.bls.gov/productivity/](https://www.bls.gov/productivity/)
+
+U.S. Bureau of Labor Statistics (BLS). Occupational Employment and Wage Statistics (OEWS): May 2016 and May 2021-2023. Washington, DC: U.S. Department of Labor. [https://www.bls.gov/oes/tables.htm](https://www.bls.gov/oes/tables.htm)
+
+U.S. Bureau of Labor Statistics (BLS). Productivity Tables: Hours Worked and Employment for Detailed Industries (August 26, 2026), and Hours Worked for the Total U.S. Economy and Major Sectors (November 5, 2026). Washington, DC: U.S. Department of Labor. [https://www.bls.gov/productivity/tables/](https://www.bls.gov/productivity/tables/)
+
+U.S. Bureau of Labor Statistics (BLS). Quarterly Census of Employment and Wages (QCEW), 2014-2026. Washington, DC: U.S. Department of Labor. [https://www.bls.gov/cew/](https://www.bls.gov/cew/)
+
+U.S. Census Bureau. American Community Survey (ACS) 1-Year Public Use Microdata Sample, 2021-2022. [https://www.census.gov/programs-surveys/acs/microdata.html](https://www.census.gov/programs-surveys/acs/microdata.html)
+
+U.S. Census Bureau. Business Trends and Outlook Survey (BTOS), 2025-2026. [https://www.census.gov/hfp/btos/data_downloads](https://www.census.gov/hfp/btos/data_downloads)
+
+U.S. Census Bureau. Census Industry Code Lists (2012, 2017, and 2022) and Census Occupation Code Lists with Crosswalks (2010 and 2018) \[datasets\]. [https://www.census.gov/topics/employment/industry-occupation/guidance/code-lists.html](https://www.census.gov/topics/employment/industry-occupation/guidance/code-lists.html)
+
+U.S. Census Bureau. Current Population Survey (CPS): Basic Monthly Public Use Files, 2012-2015. [https://www.census.gov/data/datasets/time-series/demo/cps/cps-basic.html](https://www.census.gov/data/datasets/time-series/demo/cps/cps-basic.html)
+
+U.S. Department of Labor, Employment and Training Administration. Unemployment Insurance Weekly Claims, March-April 2020. [https://www.dol.gov/newsroom/releases/eta/eta20200416](https://www.dol.gov/newsroom/releases/eta/eta20200416)
+
+University of North Carolina System. Enrollment by Major \[dashboard\], fall 2017-2026. [https://insight.northcarolina.edu/t/Public/views/db_enroll/EnrollmentbyMajor](https://insight.northcarolina.edu/t/Public/views/db_enroll/EnrollmentbyMajor)
+
+## Footnotes
+
+01As in previous reports, our analysis of Claude usage data relies on privacy-preserving methods. Appendix C describes how we linked survey responses to usage.[](#footnote-ref-1)
+
+02[Bick et al. (2026a)](https://doi.org/10.1287/mnsc.2025.02523) compare AI adoption rates with those of other technologies.[](#footnote-ref-2)
+
+03Our prior work describes the observed exposure measure ([Massenkoff and McCrory, 2026](labor-market-impacts.md)). Appendix C describes an update to this measure. We weighted occupations by wagebill within an industry because the first-order increase in labor productivity from an occupation-augmenting technology shock equals the change in productivity for each occupation times its cost share, the wagebill ([Hulten, 1978](https://academic.oup.com/restud/article-abstract/45/3/511/1573872)). Since we measured exposure by Claude usage per occupation, this calculation makes the most sense when productivity gains are proportional to an occupation’s observed exposure.[](#footnote-ref-3)
+
+04An industry’s AI exposure equals the average observed exposure of its occupations, weighted by industry employment and average wage from the 2021–2022 [Occupational Employment and Wage Statistics](https://www.bls.gov/oes/tables.htm) (OEWS). We calculated quarterly labor productivity by industry using industry value added from the [Bureau of Economic Analysis](https://www.bea.gov/data/gdp/gdp-industry) (BEA), employer payrolls from the [Current Employment Statistics](https://www.bls.gov/ces/) (CES), and working hours from the [Current Population Survey](https://www.bls.gov/cps/). See Appendix A.1 for details. Our industry data ends in Q2 2026, whereas the Bureau of Labor Statistics (BLS) nonfarm business labor productivity series extends to Q3 2026 and shows 4.9% annualized growth in that quarter. Using the fixed value-added weights from our main specification, labor productivity in our data grew 2.7% per year from Q3 2022 to Q2 2026, compared with 2.6% in the BLS nonfarm business data. Calculated as total output divided by total hours, following the BLS, our series gives 2.5%. Coverage differs slightly: we included nonprofits and excluded rental housing and government enterprises.[](#footnote-ref-4)
+
+05Specifically, we calculated group average log productivity in each quarter, weighted by Q3 2021–Q3 2022 nominal value added and the (absolute) difference between industry exposure and average exposure. This weighting yields a visual analogue to the continuous difference-in-differences estimate ([Callaway et al., 2026](https://www.aeaweb.org/articles?id=10.1257/aer.20240137&from=f)). Appendix A.2 discusses methodological details.[](#footnote-ref-5)
+
+06This group consists of the eight most AI-exposed industries, which together make up a quarter of business output.[](#footnote-ref-6)
+
+07AI-driven demand may affect labor productivity in industries like computer manufacturing, though this link seems more tenuous than that between AI and productivity gains in industries that use AI. We also note strong productivity growth in wholesale trade. High AI exposure for sales, office, and business occupations places wholesale trade in the top quarter of industries by exposure despite the many transportation jobs in this industry. That suggests that AI could raise productivity in physical goods industries if it speeds up supporting digital tasks. But wholesale industry data may be affected by tariffs. The BEA counts customs duties in nominal value added for wholesale trade. BEA price indices also factor in tariffs. Nonetheless, this warrants some caution when interpreting wholesale trade productivity growth. See [BEA (2025)](https://www.bea.gov/help/faq/1476).[](#footnote-ref-7)
+
+08Time savings data from [Bick et al. (2026a)](https://doi.org/10.1287/mnsc.2025.02523). Labor productivity gain calculations assume that time saved goes to more production and that capital is fixed. In this case, labor productivity rises by wagebill-weighted time savings multiplied by the labor share of income. We estimated wagebills in the CPS to align with Bick et al.’s survey weighting and used 0.58 for the labor share ([BLS, 2026b](https://fred.stlouisfed.org/series/MPU4910141)). The latest survey, from August 2026, implies AI has raised labor productivity by 1.47% overall. Annualized from zero in Q4 2024, that amounts to 0.84 percentage points per year in additional growth, or 0.39 if annualized from zero in Q4 2022.[](#footnote-ref-8)
+
+09A survey of firm executives in June found a 0.48% total uplift in sales per employee due to AI ([Yotzov et al., 2026](https://www.firm-data-ai.com/)). Since Q4 2024, that means 0.3 percentage points per year, or 0.16 since mid-2023. [Baslandze et al. (2026)](https://doi.org/10.1002/jfi2.70004) survey US CFOs about revenue and employment changes caused by AI and use the responses to calculate that AI added 0.6 percentage points to labor productivity growth in 2025.[](#footnote-ref-9)
+
+10Data from the [Survey of Working Arrangements and Attitudes](https://wfhresearch.com/data/) (SWAA) shows the share of days worked from home declining from 33% in November 2021 to 28% in November 2026 ([Barrero et al., 2021](https://doi.org/10.3386/w28731)). In the [CPS](https://doi.org/10.18128/D030.V13.0), the share of hours worked from home rose slightly from 13% in October 2022 to 15% in October 2026, though the survey wording changed in December 2023. The SWAA shows larger declines for AI-exposed sectors; comparing industries or occupations by exposure, the CPS shows little change since 2022. [Buckman et al. (2025)](https://doi.org/10.3386/w33508) compare these data sources.[](#footnote-ref-10)
+
+11Among new respondents, the rise is smaller (72% to 76%), with no clear trend before October. The October rise follows the release of Claude Opus 5.5 and the merging of chat with Cowork, as well as major releases from other AI companies. We cannot attribute it to any one change.[](#footnote-ref-11)
+
+12We focused on wage and salary workers ages 16–64. Hourly pay is the reported hourly rate, or weekly earnings divided by usual hours. Pay was deflated by the [PCE price index](https://fred.stlouisfed.org/series/PCEPI); the [CPI-U](https://www.bls.gov/cpi/) produces similar results. We dropped workers with imputed earnings ([Hirsch and Schumacher, 2004](https://doi.org/10.1086/383112)). We multiplied top-coded weekly earnings by 1.5 for the period before the top code was increased in 2023–2024. In the CES, an employer survey, pay grew more slowly in AI-exposed industries than in others from 2021 to 2023. The CPS and CES sometimes [disagree](https://www.bls.gov/web/empsit/ces_cps_trends.htm), though neither dataset shows clear declines in pay or employment by AI exposure starting in Q4 2022 or Q1 2025, relative to pre-pandemic trends.[](#footnote-ref-12)
+
+13Firms were asked about AI use for business functions over the past six months in the November 2025–January 2026 Business Trends and Outlook Survey; see [Bonney et al. (2026)](https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25R.pdf).[](#footnote-ref-13)
+
+14We studied how AI scenarios could affect the labor share of income, among other economic indicators, in [Korinek et al. (2026)](https://www.anthropic.com/institute/econ-scenarios).[](#footnote-ref-14)
+
+15[BLS (2026a)](https://fred.stlouisfed.org/series/PRS85006173). [Grossman and Oberfield (2022)](https://www.annualreviews.org/content/journals/10.1146/annurev-economics-080921-103046) review research on the declining labor share. The recent decline in the labor share is largely concentrated in AI-exposed industries (Appendix B). [Garga and Olivei (2026)](https://www.bostonfed.org/publications/current-policy-perspectives/2026/market-power-tech-change-post-pandemic-labor-share-decline.aspx) find that an acceleration in an industry’s labor productivity predicts labor share declines from 2019 to 2025.[](#footnote-ref-15)
+
+16[Autor and Salomons (2018)](https://doi.org/10.1353/eca.2018.0000) find that industry productivity growth has little effect on pay but corresponds with declines in prices, the labor share, and employment in that industry, while jobs shift to others. [Restrepo (2024)](https://doi.org/10.1146/annurev-economics-090523-113355) reviews theory and evidence on automation in task-based models. Zooming out to the US economy as a whole, [Stansbury and Summers (2018)](https://www.piie.com/sites/default/files/documents/wp18-5.pdf) find that labor productivity growth tends to increase pay.[](#footnote-ref-16)
+
+17With occupation group, experience, age, gender, education, Claude plan, living in the US, and wave held fixed, the self-employed and owners are 20 and 25 points more likely than employees to expect a positive effect on pay. The gaps are similar among people reporting the same productivity gain (18 and 24 points).[](#footnote-ref-17)
+
+18Beyond AI, young college graduates may also be especially affected by remote work, interest rates, and a hiring slowdown in industries like technology after large headcount growth during the pandemic. [Tedeschi (2026)](https://www.stripeeconomics.com/p/ai-work-from-home-and-the-young-graduate) finds that remote work predicts labor market weakness better than AI does. [Brynjolfsson et al. (2026)](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/) document employment declines for junior AI-exposed workers in firm payroll data but caution against attributing these trends to AI given confounding variables. Some data also points to less job disruption for young college graduates: [Ozimek and Goldschlag (2026)](https://agglomerations.eig.org/p/ai-and-young-adult-jobs-the-real) find similar trends in employment-to-population ratios for this group compared with their non-college peers.[](#footnote-ref-18)
+
+19The survey is a monthly questionnaire on household finances administered by the New York Fed and weighted to match US household heads. See [Armantier et al. (2017)](https://www.newyorkfed.org/research/epr/2017/epr_2017_overview-of-sce_armantier) for details.[](#footnote-ref-19)
+
+20Expectations of AI job loss could signal future economic effects. Reported beliefs about job loss seem predictive of outcomes (e.g., [Stephens, 2004](https://direct.mit.edu/rest/article-abstract/86/1/253/57459/Job-Loss-Expectations-Realizations-and-Household?redirectedFrom=fulltext); [Mueller et al., 2021](https://www.aeaweb.org/articles?id=10.1257/aer.20190808)), and workers seem to reduce consumption before job loss ([Hendren, 2017](https://www.aeaweb.org/articles?id=10.1257%2Faer.20151655)).[](#footnote-ref-20)
+
+21Shares by exposure were weighted as in Figure 3. People who were not in a position to observe hiring counted as not reporting a slowdown. Controlling for respondent characteristics, the difference between more and less exposed workers changed by 2.3 points (−0.1 to 4.8) for job loss and 3.2 points (−1.4 to 7.7) for slower hiring from April to October. Intervals were clustered by occupation. Our measure is the share of people who put their chance of losing a job above 60%, so it is not directly comparable to the average probability shown in Figure 9.[](#footnote-ref-21)
+
+22For fall 2017–2025, we used [final enrollment counts](https://nscresearchcenter.org/final-fall-enrollment-trends/) for major fields. The fall 2026 [preliminary report](https://nscresearchcenter.org/prelim-fall-enrollment-trends/) includes the year-over-year percent change in enrollment for the 10 largest major fields for a group of early-reporting colleges. We estimated fall 2026 enrollment counts by applying these percent changes to final fall 2025 counts. Across major fields in the past five years, preliminary and final annual growth rates have closely aligned: the mean absolute difference has been about 1 percentage point. We used [final counts](https://nscresearchcenter.org/final-spring-enrollment-trends/) for spring 2025 and spring 2026 enrollment for majors in the bottom panel.[](#footnote-ref-22)
+
+23Fall computing enrollment fell 11% for all undergraduates, compared with 26% for first- and second-year students between 2024 and 2026, according to data from the [University of North Carolina (UNC) System](https://insight.northcarolina.edu/t/Public/views/db_enroll/EnrollmentbyMajor) (health enrollment rose 28% for all undergraduates versus 35% for first- and second-year students). The UNC System is a group of 16 public four-year colleges whose undergraduate student body of around 200,000 generally resembles US four-year college students: see data on acceptance rates, demographics, and degrees awarded from the [Integrated Postsecondary Education Data System](https://nces.ed.gov/ipeds/use-the-data).[](#footnote-ref-23)
+
+24We averaged observed exposure by degree field for workers ages 22–27 with a bachelor’s degree (for four-year college majors) or an associate’s degree (for two-year college majors) in the 2021–2022 American Community Survey (ACS) ([Ruggles et al., 2025](https://doi.org/10.18128/D010.V16.0)). Exposure for majors was calculated by linking ACS degree fields with Classification of Instructional Programs codes ([Bombyk, 2021](https://forum.ipums.org/t/crosswalk-between-degfieldd-and-cip/4209)) and was then aggregated to majors with degree weights. The ACS does not record fields for associate’s degrees, so we used the bachelor’s occupation mix, reweighted to match the aggregate occupation mix for associate’s degrees.[](#footnote-ref-24)
+
+25Fall 2026 preliminary enrollment data is for broad major fields in four-year colleges. Spring 2025 and 2026 major-level enrollment data includes two- and four-year colleges. We included majors with at least 2,000 students and a matching ACS degree field.[](#footnote-ref-25)
+
+26Shifts in the labor supply of college graduates may change wages ([Katz and Murphy, 1992](https://academic.oup.com/qje/article-abstract/107/1/35/1925833)). Expectations about AI and the value of college degrees might drive changes along these lines.[](#footnote-ref-26)
+
+27This report uses publicly available data published by the National Student Clearinghouse Research Center. See [Data sources](#data-sources).
+
+## Acknowledgments
+
+### Acknowledgments
+
+Tamara Alrwais, Keir Bradwell, Tess Cotter, Adam Farina, Rina Friedberg, Lindsay Harris, Johannes Hermle, Rebecca Hiscott, Hanah Ho, Mo Julapalli, Aisling Keenan, Devin Kuokka, Nathan Louie, Kerry Persen, Ashesh Rambachan, Ankur Rathi, Szymon Sacher, Nate Sann, David Saunders, Jerome Swannack, Nadav Tadelis, Heather Whitney, Nathan Wilmers, Kim Withee, Jack Clark.
+
+### Citation
+
+Copy
+
+``` PbWBnq_code
+@techreport{anthropic2026aeiv7,
+  author = {Russell Legate-Yang and Eva Lyubich and
+            Ryan Heller and Maxim Massenkoff and
+            Peter McCrory},
+  title = {Anthropic Economic Index report: Undercurrents},
+  institution = {Anthropic},
+  date = {2026-12-15},
+  year = {2026},
+  url = {https://www.anthropic.com/research/economic-index-december-2026-report},
+}
+```
+
+[^1]:
+
+[^2]:
+
+[^3]:
+
+[^4]:
+
+[^5]:
+
+[^6]:
+
+[^7]:
+
+[^8]:
+
+[^9]:
+
+[^10]:
+
+[^11]:
+
+[^12]:
+
+[^13]:
+
+[^14]:
+
+[^15]:
+
+[^16]:
+
+[^17]:
+
+[^18]:
+
+[^19]:
+
+[^20]:
+
+[^21]:
+
+[^22]:
+
+[^23]:
+
+[^24]:
+
+[^25]:
+
+[^26]:
+
+---
+
 ## Economic Index: AI's role in the US and global economy \ Anthropic
 
 Source: https://www.anthropic.com/research/economic-index-geography
@@ -232297,9 +233194,9 @@ Related articles
 
 - Economics
 
-  Oct 16, 2026
+  Dec 15, 2026
 
-  [The AI expectations gap](ai-expectations-gap.md)
+  [Anthropic Economic Index report: Undercurrents](economic-index-december-2026-report.md)
 
 [View more](https://www.anthropic.com/search?topic=economic-index)
 
@@ -232466,7 +233363,7 @@ We will use Anthropic Interviewer to ask you about your work, what changes you�
 
 We will analyze the insights from this study as part of our economic research, publish our findings, and use this to improve our models and services in ways that reflect what we’ve learned. The data we collect through this study will be processed according to our [Supplemental Privacy Policy](https://privacy.claude.com/en/articles/14139821-supplemental-anthropic-interviewer-privacy-policy). We may also include de-identified responses in published findings, from users who opt in. [Learn more.](https://privacy.claude.com/en/articles/12996960-how-does-anthropic-interviewer-collect-and-use-my-data)
 
-*If you have further questions, reach out via the message icon in the lower right corner of our [Help Center](../15-Claude-AI-Features/how-to-get-support.md).*
+*If you have further questions, reach out via the message icon in the lower right corner of our [Help Center](https://support.claude.com/en/articles/9015913-how-to-get-support).*
 
 ---
 
@@ -246826,7 +247723,7 @@ Anthropic’s posture with respect to Fable’s safeguards, as laid out in our l
 - These tests showed that Fable’s safeguards are substantially more effective than those of any previously deployed model.
 - No testers have yet been able to find a *universal jailbreak*—a jailbreak method that can very broadly bypass the model’s safeguards, unblocking a wide range of cyber capabilities.
 - We suspect that perfect jailbreak resistance is not currently possible for any model provider. Every safeguard used in the industry is vulnerable to *non-universal jailbreaks* (which can elicit *some* cyber information in specific circumstances), and it is likely that universal jailbreaks will eventually be found in the future. We stated this clearly when we [released](claude-fable-5-mythos-5.md) Fable 5.
-- Given that perfect jailbreak resistance does not appear to be possible today, Anthropic adopted a *defense in depth* strategy with Fable 5. We aimed to make jailbreaks either narrow (in the case of non-universal jailbreaks) or very expensive to produce (in the case of universal jailbreaks), and to combine this with thorough monitoring to quickly detect and shut down any successful attacks. This is also why Anthropic has required 30-day retention of customer data with Fable—a policy change that carries [real costs for us with customers](https://support.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models), but that allows us to research and mitigate jailbreaks.
+- Given that perfect jailbreak resistance does not appear to be possible today, Anthropic adopted a *defense in depth* strategy with Fable 5. We aimed to make jailbreaks either narrow (in the case of non-universal jailbreaks) or very expensive to produce (in the case of universal jailbreaks), and to combine this with thorough monitoring to quickly detect and shut down any successful attacks. This is also why Anthropic has required 30-day retention of customer data with Fable—a policy change that carries [real costs for us with customers](../20-Models/data-retention-practices-for-mythos-class-models.md), but that allows us to research and mitigate jailbreaks.
 - We stand by this defense in depth strategy. It reduces the risks posed by Fable, making them comparable to the risks of existing models already deployed across the industry.
 - We have not even received a disclosure of a concerning non-universal potential jailbreak that led to a harmful result. The potential jailbreaks that have been disclosed to us are either entirely benign responses or are minor findings that provide no Mythos-specific uplift.
 
@@ -250585,7 +251482,7 @@ Description
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -301638,7 +302535,7 @@ This research is just a start. We provide only a partial view into agentic activ
 
 ## Looking ahead
 
-We are in the early days of agent adoption, but autonomy is increasing and higher-stakes deployments are emerging, especially as products like [Cowork](https://support.claude.com/en/articles/13345190-getting-started-with-cowork) make agents more accessible. Below, we offer recommendations for model developers, product developers, and policymakers. Given that we have only just begun measuring agent behavior in the wild, we avoid making strong prescriptions and instead highlight areas for future work.
+We are in the early days of agent adoption, but autonomy is increasing and higher-stakes deployments are emerging, especially as products like [Cowork](../15-Claude-AI-Features/getting-started-with-cowork.md) make agents more accessible. Below, we offer recommendations for model developers, product developers, and policymakers. Given that we have only just begun measuring agent behavior in the wild, we avoid making strong prescriptions and instead highlight areas for future work.
 
 **Model and product developers should invest in post-deployment monitoring.** Post-deployment monitoring is essential for understanding how agents are actually used. Pre-deployment evaluations test what agents are capable of in controlled settings, but many of our findings cannot be observed through pre-deployment testing alone. Beyond understanding a model’s capabilities, we must also understand how people interact with agents in practice. The data we report here exists because we *chose* to build the infrastructure to collect it. But there’s more to do. We have no reliable way to link independent requests to our public API into coherent agent sessions, which limits what we can learn about agent behavior beyond first-party products like Claude Code. Developing these methods in a privacy-preserving way is an important area for cross-industry research and collaboration.
 
@@ -302228,13 +303125,31 @@ Memory introduces new safety considerations and we've designed the feature to be
 
 ### Getting started
 
-To see memory in action, enable the feature in Settings, and let Claude generate memory with your past chats at initial set-up. Ask Claude questions like “what were we working on last week?” to see what Claude remembers across your existing chats and connected tools. If you would like to bring your memory details over from a different AI tool or export your memory from Claude for backup or migration, you can [follow these instructions](https://support.anthropic.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude).
+To see memory in action, enable the feature in Settings, and let Claude generate memory with your past chats at initial set-up. Ask Claude questions like “what were we working on last week?” to see what Claude remembers across your existing chats and connected tools. If you would like to bring your memory details over from a different AI tool or export your memory from Claude for backup or migration, you can [follow these instructions](../15-Claude-AI-Features/importing-and-exporting-your-memory-from-claude.md).
 
 Great work builds over time. With memory, each conversation with Claude improves the next.
 
 ## Related articles
 
 Explore more product news and best practices for teams building with Claude.
+
+
+Article Dec 15, 2026
+
+### Making Claude Science easier to use and share
+
+Researchers can now use Claude Science alongside their other projects and tools in Claude.
+
+Claude Science
+
+
+Article Dec 15, 2026
+
+### Bringing Salesforce into Claude
+
+Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
+
+Claude Enterprise
 
 
 Article Dec 14, 2026
@@ -302251,22 +303166,6 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
-
-
-Article Dec 10, 2026
-
-### Work has a new rhythm with Claude Duet
-
-Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
-
-Claude Duet
-
-
-Article Dec 9, 2026
-
-### Keep agents working while they wait for tools
-
-Claude Platform Claude Managed Agents
 
 ---
 
@@ -302342,6 +303241,24 @@ To start using the Batches API in public beta on the Anthropic API, explore our 
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 15, 2026
+
+### Making Claude Science easier to use and share
+
+Researchers can now use Claude Science alongside their other projects and tools in Claude.
+
+Claude Science
+
+
+Article Dec 15, 2026
+
+### Bringing Salesforce into Claude
+
+Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
+
+Claude Enterprise
+
+
 Article Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
@@ -302356,22 +303273,6 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
-
-
-Article Dec 10, 2026
-
-### Work has a new rhythm with Claude Duet
-
-Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
-
-Claude Duet
-
-
-Article Dec 9, 2026
-
-### Keep agents working while they wait for tools
-
-Claude Platform Claude Managed Agents
 
 ---
 
@@ -304382,7 +305283,7 @@ Claude-v1        Optimized for superior        9,000 tokens         Prompt      
 
 ## Model family
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/1b1ea2c43d8dd058f6a331a8097e05ea40d626c6.pdf
+Source: https://www-cdn.anthropic.com/1b1ea2c43d8dd058f6a331a8097e05ea40d626c6/model_pricing_nov2023.pdf
 Path: 19-Reference/model-family.md
 
 Model family     Best for                     Context window   Standard Pricing
@@ -304440,11 +305341,11 @@ See more...
 
 Related articles
 
-- Announcements
+- Physical AI
 
-  May 18, 2026
+  Aug 27, 2026
 
-  [Anthropic acquires Stainless](anthropic-acquires-stainless.md)
+  [QuEra Computing: Using MHS in quantum laser stabilization](https://www.anthropic.com/physical-ai/quera-computing)
 
 [View more](https://www.anthropic.com/search?topic=robotics)
 
@@ -304460,29 +305361,31 @@ Case study
 
 What they did with MHS
 
-[Genentech](#genentech)
+[Genentech](https://www.anthropic.com/physical-ai/genentech)
 
 Tested automating a standard protein assay
 
-[University of Washington Baker and Pinglay labs](#university-of-washington-baker-and-pinglay-labs)
+[University of Washington Baker and Pinglay labs](https://www.anthropic.com/physical-ai/university-of-washington)
 
 Monitored instruments remotely and ran an agent-supervised qPCR
 
-[Carnegie Mellon University](#carnegie-mellon-university)
+[Carnegie Mellon University](https://www.anthropic.com/physical-ai/carnegie-mellon-university)
 
 Ran dose-response experiments about three times faster
 
-[HHMI Janelia](#hhmi-janelia)
+[HHMI Janelia](https://www.anthropic.com/physical-ai/hhmi-janelia)
 
 Unified a microscopy rig that had relied on seven vendor programs
 
-[QuEra Computing](#quera-computing)
+[QuEra Computing](https://www.anthropic.com/physical-ai/quera-computing)
 
 Stabilized lasers inside its quantum computers
 
-[Tetsuwan Scientific](#tetsuwan-scientific)
+[Tetsuwan Scientific](https://www.anthropic.com/physical-ai/tetsuwan-scientific)
 
 Ran qPCRs to profile pollution in a California creek
+
+[See all case studies](https://www.anthropic.com/physical-ai)
 
 ## How MHS works
 
@@ -304956,7 +305859,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -310131,7 +311034,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -321599,7 +322502,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -325299,9 +326202,9 @@ Path: 19-Reference/physical-ai.md
 
 # Physical AI
 
-1
+7
 
-ARTICLE
+ARTICLES
 
 Most recent
 
@@ -325316,6 +326219,78 @@ Title
 
 Description
 
+
+  ### University of Washington: Bringing AI agents to the bench
+
+  Monitored instruments remotely and ran an agent-supervised qPCR.
+
+  Aug 27, 2026
+
+  Aug 27, 2026
+
+  ### University of Washington: Bringing AI agents to the bench
+
+  Monitored instruments remotely and ran an agent-supervised qPCR.
+
+  ### Tetsuwan Scientific: Using MHS to run qPCRs to profile local pollution
+
+  Ran qPCRs to profile pollution in a California creek.
+
+  Aug 27, 2026
+
+  Aug 27, 2026
+
+  ### Tetsuwan Scientific: Using MHS to run qPCRs to profile local pollution
+
+  Ran qPCRs to profile pollution in a California creek.
+
+  ### QuEra Computing: Using MHS in quantum laser stabilization
+
+  Stabilized lasers inside its quantum computers.
+
+  Aug 27, 2026
+
+  Aug 27, 2026
+
+  ### QuEra Computing: Using MHS in quantum laser stabilization
+
+  Stabilized lasers inside its quantum computers.
+
+  ### HHMI Janelia: Using MHS to accelerate microscopy research
+
+  Unified a microscopy rig that had relied on seven vendor programs.
+
+  Aug 27, 2026
+
+  Aug 27, 2026
+
+  ### HHMI Janelia: Using MHS to accelerate microscopy research
+
+  Unified a microscopy rig that had relied on seven vendor programs.
+
+  ### Genentech: Implementing MHS for lab automation
+
+  Tested automating a standard protein assay.
+
+  Aug 27, 2026
+
+  Aug 27, 2026
+
+  ### Genentech: Implementing MHS for lab automation
+
+  Tested automating a standard protein assay.
+
+  ### Carnegie Mellon University: Determining dose-response curves through rapid automation
+
+  Ran dose-response experiments about three times faster.
+
+  Aug 27, 2026
+
+  Aug 27, 2026
+
+  ### Carnegie Mellon University: Determining dose-response curves through rapid automation
+
+  Ran dose-response experiments about three times faster.
 
   ### Previewing the Model Hardware Standard
 
@@ -325337,7 +326312,7 @@ Description
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -325465,6 +326440,134 @@ included in the original prompt.
 
 ---
 
+## Policy principles for embedding independent evaluators in frontier AI companies \ Anthropic
+
+Source: https://www.anthropic.com/news/policy-principles-embedded-evaluators
+Path: 19-Reference/policy-principles-embedded-evaluators.md
+
+### 01Embedded evaluation should focus on a defined set of catastrophic risks from frontier models
+
+# Policy principles for embedding independent evaluators in frontier AI companies
+
+- [01Embedded evaluation should focus on a defined set of catastrophic risks from frontier models](#1-embedded-evaluation-should-focus-on-a-defined-set-of-catastrophic-risks-from-frontier-models)
+- [02IVOs should review developers’ safety practices and make their own assessment of risk](#2-ivos-should-review-developers-safety-practices-and-make-their-own-assessment-of-risk)
+- [03Governments should be able to act on what IVOs find](#3-governments-should-be-able-to-act-on-what-ivos-find)
+- [04IVOs should have roughly the same access as internal safety staff, with safeguards for sensitive information](#4-ivos-should-have-roughly-the-same-access-as-internal-safety-staff-with-safeguards-for-sensitive-information)
+- [05IVO reports should be public, neutral, and grounded in evidence](#5-ivo-reports-should-be-public-neutral-and-grounded-in-evidence)
+- [06IVOs should be independent from the developers they assess](#6-ivos-should-be-independent-from-the-developers-they-assess)
+- [07Policy should help build a larger and more capable field of IVOs](#7-policy-should-help-build-a-larger-and-more-capable-field-of-ivos)
+- [08Looking ahead](#looking-ahead)
+
+Published  
+Dec 15, 2026
+
+[Policy](policy.md)
+
+Topics  
+- [Safety evaluations](https://www.anthropic.com/search?topic=safety-evaluations)
+- [Informed lawmakers](https://www.anthropic.com/search?topic=informed-lawmakers)
+- [Transparency](https://www.anthropic.com/search?topic=transparency)
+- [Legal guardrails](https://www.anthropic.com/search?topic=legal-guardrails)
+- [Partnerships](https://www.anthropic.com/search?topic=partnerships)
+
+See more...
+
+Related articles
+
+- Policy
+
+  Oct 15, 2026
+
+  [An update on independent evaluators](an-update-on-independent-evaluators.md)
+
+[View more](https://www.anthropic.com/search?topic=safety-evaluations)
+
+As AI models grow more powerful, the public should not have to take developers at their word that these systems are safe. In June, our [policy framework](https://www.anthropic.com/policy-on-the-ai-exponential) called for mandatory independent evaluation of frontier models, and in September, our CEO Dario Amodei built on this by [urging developers](https://darioamodei.com/post/we-must-pace-the-frontier) to embed evaluators inside their companies with access similar to that of internal safety staff. We have since [embedded a team from METR](an-update-on-independent-evaluators.md) at Anthropic and are expanding our work with other independent evaluators as well. We believe embedded evaluation [should be required](https://darioamodei.com/post/we-must-pace-the-frontier-part-2) across the industry, and we urge policymakers to pass such laws in 2027.
+
+The most capable AI models could pose serious risks to global security and safety if they are not trained, secured, and deployed with adequate risk mitigations. Right now, only a handful of companies, including Anthropic, are building these models, and governments have limited visibility into how well those companies are managing those risks. Giving ongoing, embedded access to outside evaluators, also known as independent verification organizations (IVOs), can help governments stay informed and, if action is needed, base their decisions on empirical evidence and expert judgment.
+
+This kind of practice is still experimental, and there are many open questions to work through, such as how best to protect security details and trade secrets, and how to build a larger field of qualified IVOs. But with AI capabilities advancing so quickly, governments can’t afford to wait for the field to mature before passing laws.
+
+Here, we lay out seven principles for what we think makes a good embedded evaluation law. At a minimum, such a law should task IVOs with assessing both the risks a developer’s models pose and how well the developer’s safety practices manage them. It should also give governments authority to step in when these assessments show strong evidence of catastrophic risk. We think embedded evaluation laws should apply to frontier developers that pass set thresholds for either AI revenue or spending on AI development, and cover any of their models trained with more than 10²⁵ FLOPs, although [we acknowledge](https://x.com/Sam_McCandlish/status/2128885908955160845) that this is an imperfect metric.
+
+Beyond that, we make specific recommendations where we believe the case for them is strong, and outline options where we expect several to work or our thinking is still developing. These principles are a snapshot of our current views. They draw on our experience with outside evaluators, whom we have only recently begun to embed, though the terms of that work don’t exactly match everything we recommend below. We expect our views to evolve—potentially significantly—as we learn more from this work and as AI capabilities continue to advance.
+
+## 1. Embedded evaluation should focus on a defined set of catastrophic risks from frontier models
+
+Embedded evaluation is an intensive form of oversight. IVOs have an ongoing, on-site presence at a developer, where they assess the risks its models pose during training and internal use, as well as after release. This gives outside experts access to a company’s internal systems and sensitive information, and requires significant time from its staff. For these reasons, we think the case for mandating embedded evaluation is strongest for risks where the potential harm is severe and where much of the evidence can only be seen from inside the company. Laws should have IVOs focus on a limited set of these risks: loss of control, automated AI research and development (including recursive self-improvement), biological weapons, offensive cyber operations, and the security of model weights and other critical technologies that could significantly increase catastrophic risk if stolen.
+
+There are not enough qualified IVOs today to evaluate each of these risks, in depth, for every frontier developer. While the field grows, governments should be able to choose which risks IVOs prioritize across the industry, and should start with the developers furthest along the frontier. We recommend putting loss of control and automated AI research and development first, since both are highly consequential and especially hard to evaluate from outside a company. Requirements can then expand to the other risks mentioned above as the field builds the expertise to assess them.
+
+## 2. IVOs should review developers’ safety practices and make their own assessment of risk
+
+IVOs should review whether a developer follows its own safety policies. They should also evaluate how well those policies and other safety practices reduce risk. Finally, they should reach their own conclusions about how much catastrophic risk the developer’s models still pose in the areas covered by law.
+
+How IVOs carry out this work will depend on whether there are clear standards to assess developers against. In some areas, like monitoring AI systems and securing model weights, we think shared standards are possible today, though they will be hard to develop. Governments should support that work, and once strong standards exist, IVOs should verify whether developers meet them.
+
+In other areas, like alignment, standards are likely further off because the science is still early and there is no agreement on how to measure risk. Until such standards exist, IVOs will have to rely more on their own judgment, and their work will be more subjective than, say, a financial audit. Developers may sometimes reasonably disagree with what they conclude. IVOs should help others weigh their conclusions by being clear about the evidence behind them and how confident they are.
+
+There are ways to add structure to these assessments besides formal standards. For instance, developers could give IVOs specific safety claims to test, or governments could set common questions for IVOs to answer, which would make findings more comparable across companies. Developing standards for as many areas as possible should still be the long-term goal, but governments should be able to require embedded evaluation and act on what IVOs find without waiting for them.
+
+## 3. Governments should be able to act on what IVOs find
+
+Governments should have the authority to intervene before a catastrophe occurs, and IVOs can give them independent evidence to decide whether action is justified. For that to work, IVOs need to be able to share their findings with governments securely and without fear of retaliation. Their recommendations can inform government decisions, but they should not be binding on their own.
+
+In most cases, developers should first have a chance to respond to an IVO’s assessment and fix any problems it identifies. As we have [advocated in the past](https://www.anthropic.com/policy-on-the-ai-exponential), governments should be able to step in if that response proves insufficient, by seeking either fines or, in the most serious cases, a court order to restrict the development, internal use, or deployment of the affected models. When a risk is too urgent to wait for the developer to respond, there should be a faster path where IVOs can alert governments right away and governments can seek an order quickly.
+
+There also need to be guardrails so these powers are applied consistently and not misused. Governments should only restrict models when action is needed immediately to address a catastrophic risk to the public, and developers should be able to challenge these decisions, although in an emergency that may have to happen after the fact.
+
+## 4. IVOs should have roughly the same access as internal safety staff, with safeguards for sensitive information
+
+To assess risk effectively, IVOs need access similar to that of internal employees who do comparable risk assessments. Governments will need to define what this means in practice, including a minimum level of access. In our experience so far, a few things have been especially important:
+
+- *Internal models:* IVOs should be able to use and test models that are deployed internally, with the same tools and agent scaffolds employees use.
+- *Compute and time:* IVOs will often need to run experiments, like testing safeguards or checking a developer’s results. They should get enough compute and time to do this work, and at least as much as an internal team would.
+- *Records and communications:* IVOs should have access to relevant internal documents and discussions. It is hard to know ahead of time what those will be, so this likely means broad access rather than a narrow set of pre-approved items.
+- *Employee conversations:* IVOs should be able to ask to speak with any employee, and employees should be free to accept or decline. These conversations should not be subject to extra monitoring or restrictions from the developer. Employees should not face retaliation for their choice, and public reports should not reveal who they are.
+- *Ease of access:* IVOs should be able to get relevant information about as easily as internal safety teams can, without burdensome processes. They should also have a point of contact who can explain how relevant systems work.
+
+Such broad access needs to come with some protections. If leaked or misused, certain information could compromise user privacy, expose security weaknesses, or make it easier for others to develop dangerous AI capabilities. Developers should be able to withhold a few narrow categories entirely, such as privileged material and customer data. For other high-risk information, such as security vulnerabilities and sensitive research, they should be able to set reasonable conditions on how IVOs access it, for instance by requiring additional approval or limiting access to a small number of evaluators with a clear need. If an IVO believes it has been denied access it needs, it should be able to say so in its reports and bring the dispute to a neutral body, such as an independent board or court, for quick resolution.
+
+IVOs themselves should be held to strong security and confidentiality requirements, including background checks and security training for their staff. They should only ever use the information they receive to assess risk. Governments should help set these requirements, which could develop into shared standards for the field and inform licensing. There may also need to be rules that prevent sensitive knowledge from moving between companies, such as barring an individual evaluator from working at more than one developer at once, or requiring a waiting period before they can take a job at a developer. In the near term, however, governments may need to weigh these rules against the limited supply of qualified evaluators, since overly strict limits could make it hard to staff IVOs.
+
+## 5. IVO reports should be public, neutral, and grounded in evidence
+
+IVOs should be able to publish their key findings on both internal and released models without the developer’s editorial control, even when those findings are unfavorable. Publishing them would help researchers and the public understand the risks frontier models pose and put pressure on developers to address problems.
+
+IVO reports should focus on what the IVO considers its most important findings, be clear about the evidence behind them, and include substantive information about their methods, confidence, and level of access. Over time, these reports could also help governments assess the quality of IVOs themselves.
+
+Before a report is published, developers should have enough time to review it and flag anything they consider inaccurate or misleading. IVOs should correct factual errors and consider other feedback, but the final report should reflect their own judgment. If a developer disagrees with a report’s conclusions, it should be able to respond publicly.
+
+Developers should also be able to redact sensitive information, but not to hide unfavorable findings. There should be clearly defined grounds for redaction, such as public safety, intellectual property, legal obligations, and privacy, and developers should aim to keep redactions to a minimum. Reports should say in general terms what was redacted and why, and IVOs should be able to raise objections to redactions they disagree with. When a finding is dangerous to publish in full, such as a flaw in a safeguard that attackers could exploit, the report should still describe the problem in general terms and say how serious it is, but leave out details that could cause harm.
+
+Governments may need more detail than a public report can include. If so, they could be allowed to review a less redacted version, but only once strong legal and security protections are in place. A leak could help attackers break into or misuse developers’ systems, or help authoritarian regimes or developers not covered by these laws move toward uncontrolled recursive self-improvement. Any law that gives governments this access should therefore, at a minimum, limit it to a small number of authorized officials, restrict further sharing, exempt the material from public records requests, and only allow access on systems at least as secure as the developer’s own.
+
+## 6. IVOs should be independent from the developers they assess
+
+Embedded evaluation only works if governments and the public can trust that an IVO’s findings reflect its own judgment. If developers choose and pay their own IVOs, they may shop for lenient ones, and IVOs may be incentivized to soften their findings to win future work. Ideally, IVOs should be funded and selected independently of the developers they assess, for instance through a pooled fund and a neutral process for assigning them. However, this may not be possible everywhere in the short run, and it may be necessary for developers to choose and pay their IVOs directly so that evaluations are not delayed. If so, there should be strong conflict of interest rules. An IVO’s pay and access should never depend on its findings, and both sides should disclose any financial ties, including support like free model credits. Evaluators should also not have a financial stake in the developer and should be kept separate from any other work the IVO does for it.
+
+Developers also need to be able to end an engagement, since they may have legitimate concerns about an IVO’s performance or security practices. To prevent retaliation, they could be required to explain their reasons to the government, have a replacement in place before the outgoing IVO leaves, and provide reasonable severance. If an IVO is responsible for a security breach or serious misconduct, developers should be able to end the engagement right away and explain their reasons afterward.
+
+Embedded evaluators could also come from government, under laws that apply evenly across the industry. This could be a positive approach, since government evaluators would not depend on developers for funding and could bring national security expertise. However, we are still working through what it might look like in practice, including how to make sure sensitive information stays secure and is only used to assess risk, as well as how governments could coordinate to avoid overlapping or unnecessarily burdensome evaluations.
+
+## 7. Policy should help build a larger and more capable field of IVOs
+
+The success of embedded evaluation depends on having enough capable IVOs to do the work, and today only a handful of organizations have the right mix of AI, auditing, and risk-specific expertise. Developing a market for this work is critically important for the field to attract talent and build capacity. Legally mandated evaluations can help by creating steady demand and by giving evaluators sufficient experience. But developers should not wait for a mandate; we have already started working with embedded evaluators, and we encourage other developers to do the same.
+
+Governments should pass laws quickly, even though the field is still small. AI capabilities are advancing fast, and waiting for more IVOs to emerge before acting could leave serious risks unchecked. From the start, IVOs should be able to raise concerns and governments should be able to take action on them. At the same time, laws should not require more evaluation work than the field can realistically take on. Instead, requirements should phase in as more qualified IVOs become available. One idea we find interesting is for governments to start with pilots, on terms negotiated with developers, so that what they learn can shape the requirements.
+
+Governments will also need ways to make sure IVOs can do high-quality, independent work, without making it unnecessarily difficult for new organizations to enter the field. We think the best way to do this is to license IVOs for the specific risks they are qualified to evaluate, and to renew those licenses based on the quality of their work. These licenses will be valuable, so the process for awarding them should be protected from political influence and should give equal preference to small but qualified evaluators as they do large firms. Grants, training programs, and liability protection for good-faith findings could also help new IVOs get started. And since the same few IVOs may be in demand in several jurisdictions at once, governments should look for ways to recognize one another’s licenses or ratings.
+
+## Looking ahead
+
+There remain many open questions, such as what levels of risk and evidence should justify different types of government action, how to judge the quality of an IVO’s work, and who should settle disputes over access and redactions. There are also many areas where we would like to see further technical research, such as tools that let IVOs investigate incidents and test safeguards that involve sensitive data without compromising user privacy.
+
+We will keep working on these as we learn from our own program, and we welcome input from governments, evaluators, researchers, and other developers. We also plan to share more on how embedded evaluation fits into pacing frontier AI development, as part of our [Frontier Safety Roadmap](https://www.anthropic.com/responsible-scaling-policy/roadmap).
+
+These open questions are important, but they should not stop governments from acting. We hope these principles can help policymakers pass strong embedded evaluation laws in 2027.
+
+---
+
 ## US Executive Order, G7 Code, and Bletchley Park \ Anthropic
 
 Source: https://www.anthropic.com/news/policy-recap-q4-2023
@@ -325541,7 +326644,7 @@ Path: 19-Reference/policy.md
 
 # Policy
 
-51
+52
 
 ARTICLES
 
@@ -325559,6 +326662,18 @@ Title
 Description
 
 
+  ### Policy principles for embedding independent evaluators in frontier AI companies
+
+  Seven principles for laws that would embed independent evaluators inside frontier AI companies, covering access, independence, public reporting, and government action.
+
+  Dec 15, 2026
+
+  Dec 15, 2026
+
+  ### Policy principles for embedding independent evaluators in frontier AI companies
+
+  Seven principles for laws that would embed independent evaluators inside frontier AI companies, covering access, independence, public reporting, and government action.
+
   ### An update on independent evaluators
 
   To evaluate the safety of our systems, Anthropic is giving employee-like access to a team from METR, a nonprofit that evaluates frontier AI models, and we're in early discussions with several other organizations, including Hugging Face.
@@ -325830,18 +326945,6 @@ Description
   ### Updates to Consumer Terms and Privacy Policy
 
   Claude Free, Pro, and Max users can now opt in to having conversations used to improve models, with a five-year retention period for participants.
-
-  ### Introducing the Anthropic National Security and Public Sector Advisory Council
-
-  We are announcing the formation of the Anthropic National Security and Public Sector Advisory Council, a group of leading bipartisan national security and public policy practitioners who will help Anthropic support the U.S. government and closely allied democracies in building and maintaining enduring technological advantages in an era of strategic competition.
-
-  Aug 27, 2025
-
-  Aug 27, 2025
-
-  ### Introducing the Anthropic National Security and Public Sector Advisory Council
-
-  We are announcing the formation of the Anthropic National Security and Public Sector Advisory Council, a group of leading bipartisan national security and public policy practitioners who will help Anthropic support the U.S. government and closely allied democracies in building and maintaining enduring technological advantages in an era of strategic competition.
 
 See more
 
@@ -325853,7 +326956,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -327261,7 +328364,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -330093,6 +331196,24 @@ To start using the prompt caching public beta on the Anthropic API, explore our 
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 15, 2026
+
+### Making Claude Science easier to use and share
+
+Researchers can now use Claude Science alongside their other projects and tools in Claude.
+
+Claude Science
+
+
+Article Dec 15, 2026
+
+### Bringing Salesforce into Claude
+
+Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
+
+Claude Enterprise
+
+
 Article Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
@@ -330107,22 +331228,6 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
-
-
-Article Dec 10, 2026
-
-### Work has a new rhythm with Claude Duet
-
-Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
-
-Claude Duet
-
-
-Article Dec 9, 2026
-
-### Keep agents working while they wait for tools
-
-Claude Platform Claude Managed Agents
 
 ---
 
@@ -339156,6 +340261,78 @@ Team
 Get updates by RSS
 
 
+Dec 15, 2026
+
+Dec 15, 2026
+
+## [Design and Slides are now generally available in Claude Desktop on 3P](https://support.claude.com/changelog/design-and-slides-desktop-3p-generally-available)
+
+Design and Slides, for making designs and slide decks with Claude, are now generally available in Claude Desktop on third-party (3P).
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Design](https://support.claude.com/changelog?feature=design)[Claude](https://support.claude.com/changelog?product=claude)
+
++2
+
+Dec 15, 2026
+
+## [Voice conversations in Claude Code](https://support.claude.com/changelog/voice-conversations-in-claude-code)
+
+You can now have a voice conversation with Claude in Claude Code on web and desktop, in beta on Pro, Max, Ultra, and Team plans.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Voice](https://support.claude.com/changelog?feature=voice)[Claude Code](https://support.claude.com/changelog?product=claude-code)
+
++2
+
+Dec 15, 2026
+
+## [Claude profiles now available on Max plans](https://support.claude.com/changelog/claude-profiles-on-max-plans)
+
+Claude profiles and usernames, in beta, now come with Max plans as well as Ultra, so Max subscribers can set up their own profile.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)
+
++1
+
+Dec 15, 2026
+
+## [/buddy is back](https://support.claude.com/changelog/buddy-is-now-available-in-claude-code)
+
+Now hatching on Pro, Max, and Ultra accounts through Jan 3.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Claude Code](https://support.claude.com/changelog?product=claude-code)[Desktop](https://support.claude.com/changelog?surface=desktop)
+
++4
+
+Dec 15, 2026
+
+## [Salesforce in Claude is now generally available](https://support.claude.com/changelog/salesforce-in-claude-is-generally-available)
+
+Salesforce in Claude is now generally available on Team and Enterprise plans, with new skills for Marketing, Revenue Cloud, and B2B Commerce.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
+Dec 15, 2026
+
+## [SSH sessions in Claude Desktop are now generally available](https://support.claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available)
+
+SSH sessions in Claude Desktop's Code tab are now generally available, so you can run Claude Code on a remote machine you manage.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Claude Code](https://support.claude.com/changelog?product=claude-code)[Desktop](https://support.claude.com/changelog?surface=desktop)
+
++4
+
+Dec 15, 2026
+
+## [MCP events are now in beta in Claude Code](https://support.claude.com/changelog/mcp-event-subscriptions-in-claude-code)
+
+We’re testing a way for Claude Code to react to events from MCP servers, and we’d like your feedback.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude Code](https://support.claude.com/changelog?product=claude-code)
+
++2
+
 Dec 14, 2026
 
 Dec 14, 2026
@@ -339186,7 +340363,7 @@ Claude Enterprise admins can now manage their organization's plugins from their 
 
 [Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Plugins](https://support.claude.com/changelog?feature=plugins)
 
-+2
++3
 
 Dec 14, 2026
 
@@ -339216,7 +340393,7 @@ Admins at eligible Claude Enterprise organizations can now turn on Auto, a model
 
 [Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)
 
-+2
++3
 
 Dec 13, 2026
 
@@ -339228,6 +340405,8 @@ You can now ask Claude why a build failed in VS Code without copying the termina
 
 [Claude Code](https://support.claude.com/changelog?product=claude-code)[IDE](https://support.claude.com/changelog?surface=ide)[Engineering](https://support.claude.com/changelog?department=engineering)
 
++3
+
 Dec 12, 2026
 
 Dec 12, 2026
@@ -339236,7 +340415,9 @@ Dec 12, 2026
 
 Developers can now pick up where they left off in Claude Code, and admins get new controls for Claude Code and Claude Desktop on third-party (3P).
 
-[Claude](https://support.claude.com/changelog?product=claude)
+[Claude](https://support.claude.com/changelog?product=claude)[Individual](https://support.claude.com/changelog?account=individual)[Team](https://support.claude.com/changelog?account=team)
+
++1
 
 Dec 11, 2026
 
@@ -339258,6 +340439,8 @@ Uptime on the Claude status page is now calculated from the share of requests th
 
 [Claude](https://support.claude.com/changelog?product=claude)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Code](https://support.claude.com/changelog?product=claude-code)
 
++4
+
 Dec 11, 2026
 
 ## [Request full Microsoft 365 files](https://support.claude.com/changelog/request-full-microsoft-365-files)
@@ -339276,7 +340459,7 @@ Claude Enterprise users can now tag a chat, Claude Code session, or Cowork task 
 
 [Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)
 
-+4
++5
 
 Dec 10, 2026
 
@@ -339287,76 +340470,6 @@ Dec 10, 2026
 You can now accept an artifact invite with your existing Claude account, even if it was sent to an email address you don't use with Claude.
 
 [Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)[Individual](https://support.claude.com/changelog?account=individual)
-
-Dec 10, 2026
-
-## [Claude Duet is out of research preview](https://support.claude.com/changelog/claude-duet-out-of-research-preview)
-
-Claude Duet, our proactive agent that checks connected tools like your email and calendar and picks up tasks without waiting to be asked, is out of research preview. Available on Pro, Max, Ultra, and Team plans.
-
-[Claude](https://support.claude.com/changelog?product=claude)[Claude Duet](https://support.claude.com/changelog?product=claude-duet)[Individual](https://support.claude.com/changelog?account=individual)
-
-+1
-
-Dec 10, 2026
-
-## [Organization settings has a new menu](https://support.claude.com/changelog/new-menu-in-organization-settings)
-
-On Team and Enterprise plans, the Organization settings menu now has collapsible sections, with search and a notifications bell at the top of the page.
-
-[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)[Team](https://support.claude.com/changelog?account=team)
-
-+1
-
-Dec 10, 2026
-
-## [SharePoint lists and OneNote now in Claude Desktop on third-party (3P)](https://support.claude.com/changelog/desktop-sharepoint-onenote)
-
-For organizations that route Claude Desktop through their own inference provider, the built-in Microsoft 365 connector now works with SharePoint lists and HTML pages, OneNote, and sharing links, as its permission settings allow.
-
-[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)[Desktop](https://support.claude.com/changelog?surface=desktop)
-
-+1
-
-Dec 10, 2026
-
-## [Claude Desktop adds new AWS and Google Cloud providers](https://support.claude.com/changelog/desktop-two-new-inference-providers)
-
-Organizations that run Claude Desktop on third-party (3P) can now choose Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed) as their inference provider.
-
-[Claude](https://support.claude.com/changelog?product=claude)[Desktop](https://support.claude.com/changelog?surface=desktop)[IT and admins](https://support.claude.com/changelog?department=it-and-admins)
-
-Dec 10, 2026
-
-## [Admin API for project tags is now available](https://support.claude.com/changelog/project-tags-admin-api-beta)
-
-Claude Enterprise organizations can now set project tags from their own systems, in beta, so usage and cost reports group by the codes they already track.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)
-
-+2
-
-Dec 9, 2026
-
-Dec 9, 2026
-
-## [Unified Claude now works with your own encryption keys](https://support.claude.com/changelog/unified-claude-works-with-cmek)
-
-Unified Claude now works with customer-managed encryption keys (CMEK).
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
-
-Dec 9, 2026
-
-## [Async tools let Claude keep working while tools run](https://support.claude.com/changelog/async-tools-keep-claude-working)
-
-Your app can now tell Claude a tool is still running and send the result later, so Claude can keep working while it waits.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Managed Agents](https://support.claude.com/changelog?product=claude-managed-agents)
-
-+2
 
 [View more](https://support.claude.com/changelog?page=2)
 
@@ -359605,9 +360718,9 @@ Related articles
 
 - Security
 
-  Sep 10, 2026
+  Dec 15, 2026
 
-  [Detecting and countering misuse of AI: September 2026](https://www.anthropic.com/threat-intelligence-report-september-2026)
+  [Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine](disrupting-deceptive-recruitment-russia.md)
 
 [View more](https://www.anthropic.com/search?topic=safeguards)
 
@@ -363663,7 +364776,7 @@ Description
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -367560,7 +368673,7 @@ Path: 19-Reference/security.md
 
 # Security
 
-16
+17
 
 ARTICLES
 
@@ -367577,6 +368690,18 @@ Title
 
 Description
 
+
+  ### Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine
+
+  Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded.
+
+  Dec 15, 2026
+
+  Dec 15, 2026
+
+  ### Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine
+
+  Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded.
 
   ### Joint statement on transition to post-quantum cryptography
 
@@ -367774,7 +368899,7 @@ Description
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -372751,11 +373876,29 @@ Skills extend Claude Code with your team's expertise and workflows. Install skil
 
 We're working toward simplified skill creation workflows and enterprise-wide deployment capabilities, making it easier for organizations to distribute skills across teams.
 
-Keep in mind, this feature gives Claude access to execute code. While powerful, it means being mindful about which skills you use—stick to trusted sources to keep your data safe. [Learn more](../02-Claude-Code-CLI/using-skills-in-claude.md#h_2746475e70).
+Keep in mind, this feature gives Claude access to execute code. While powerful, it means being mindful about which skills you use—stick to trusted sources to keep your data safe. [Learn more](https://support.claude.com/en/articles/12512180-using-skills-in-claude#h_2746475e70).
 
 ## Related articles
 
 Explore more product news and best practices for teams building with Claude.
+
+
+Article Dec 15, 2026
+
+### Making Claude Science easier to use and share
+
+Researchers can now use Claude Science alongside their other projects and tools in Claude.
+
+Claude Science
+
+
+Article Dec 15, 2026
+
+### Bringing Salesforce into Claude
+
+Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
+
+Claude Enterprise
 
 
 Article Dec 14, 2026
@@ -372772,22 +373915,6 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
-
-
-Article Dec 10, 2026
-
-### Work has a new rhythm with Claude Duet
-
-Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
-
-Claude Duet
-
-
-Article Dec 9, 2026
-
-### Keep agents working while they wait for tools
-
-Claude Platform Claude Managed Agents
 
 ---
 
@@ -441526,7 +442653,7 @@ problem statement as base64 data URIs.
 
 ## This system card describes Claude Sonnet 5, the latest model in Anthropic’s…
 
-Source: https://www-cdn.anthropic.com/480e0bb54327b9622282e9c39a83a4f490ed377e/Claude%2BSonnet%2B5%2BSystem%2BCard.pdf
+Source: https://www-cdn.anthropic.com/480e0bb54327b9622282e9c39a83a4f490ed377e.pdf
 Path: 19-Reference/this-system-card-describes-claude-sonnet-5-the-latest-model-in-anthropics.md
 
 This system card describes Claude Sonnet 5, the latest model in Anthropic’s Sonnet family.
@@ -474751,6 +475878,24 @@ You can get started with tool use today on the Anthropic Messages API, Amazon Be
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 15, 2026
+
+### Making Claude Science easier to use and share
+
+Researchers can now use Claude Science alongside their other projects and tools in Claude.
+
+Claude Science
+
+
+Article Dec 15, 2026
+
+### Bringing Salesforce into Claude
+
+Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
+
+Claude Enterprise
+
+
 Article Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
@@ -474765,22 +475910,6 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
-
-
-Article Dec 10, 2026
-
-### Work has a new rhythm with Claude Duet
-
-Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
-
-Claude Duet
-
-
-Article Dec 9, 2026
-
-### Keep agents working while they wait for tools
-
-Claude Platform Claude Managed Agents
 
 ---
 
@@ -508400,6 +509529,24 @@ Web search is available now in feature preview for all paid Claude users in the 
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 15, 2026
+
+### Making Claude Science easier to use and share
+
+Researchers can now use Claude Science alongside their other projects and tools in Claude.
+
+Claude Science
+
+
+Article Dec 15, 2026
+
+### Bringing Salesforce into Claude
+
+Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
+
+Claude Enterprise
+
+
 Article Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
@@ -508414,22 +509561,6 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
-
-
-Article Dec 10, 2026
-
-### Work has a new rhythm with Claude Duet
-
-Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
-
-Claude Duet
-
-
-Article Dec 9, 2026
-
-### Keep agents working while they wait for tools
-
-Claude Platform Claude Managed Agents
 
 ---
 
@@ -576548,7 +577679,7 @@ blocked. Our blocklist contains the following patterns:
 
 ## This system card introduces Claude Opus 4 and Claude Sonnet 4, two new hybrid…
 
-Source: https://www-cdn.anthropic.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47/Claude_4_System_Card.pdf
+Source: https://www-cdn.anthropic.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47.pdf
 Path: 19-Reference/www-cdn-anthropic-com-this-system-card-introduces-claude-opus-4-and-claude-sonnet-4-two-new-hybrid.md
 
 This system card introduces Claude Opus 4 and Claude Sonnet 4, two new hybrid reasoning

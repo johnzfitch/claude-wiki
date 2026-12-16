@@ -105,6 +105,24 @@ We hope that you’ll share your feedback to help us continue to improve both th
 Explore more product news and best practices for teams building with Claude.
 
 
+Article Dec 15, 2026
+
+### Making Claude Science easier to use and share
+
+Researchers can now use Claude Science alongside their other projects and tools in Claude.
+
+Claude Science
+
+
+Article Dec 15, 2026
+
+### Bringing Salesforce into Claude
+
+Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
+
+Claude Enterprise
+
+
 Article Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
@@ -119,22 +137,6 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
-
-
-Article Dec 10, 2026
-
-### Work has a new rhythm with Claude Duet
-
-Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
-
-Claude Duet
-
-
-Article Dec 9, 2026
-
-### Keep agents working while they wait for tools
-
-Claude Platform Claude Managed Agents
 
 ---
 
@@ -189,7 +191,7 @@ Copy pageCopy page
 
 Claude Code integrates with the [Claude in Chrome browser extension](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn) to give you browser automation capabilities from the CLI or the [VS Code extension](../02-Claude-Code-CLI/vs-code-guide.md#automate-browser-tasks-with-chrome). Build your code, then test and debug in the browser without switching contexts. Claude opens new tabs for browser tasks and shares your browser’s login state, so it can access any site you’re already signed into. Browser actions run in a visible Chrome window in real time. When Claude encounters a login page or CAPTCHA, it pauses and asks you to handle it manually. The extension collects the tabs Claude opens into a Chrome tab group tied to your session. In local sessions, whether Claude Code closes that group when the session ends depends on how it ends:
 
-- When you type `/clear`, Claude Code closes the group, open pages included, unless work that survives the clear is still running
+- When you type `/clear`, Claude Code closes the group, open pages included, unless work that survives the clear is still running. In VS Code on v2.1.347 or later, an existing tab you picked from the list that appears when you type [`@browser:`](../02-Claude-Code-CLI/vs-code-guide.md#automate-browser-tasks-with-chrome) stays open
 - When you switch sessions with a command like `/resume`, exit Claude Code, or run a `/clear` while work that survives it is still running, Claude Code closes the group only if it holds nothing but empty new tabs, so pages you may still be reading stay open
 
 Chrome integration works with Google Chrome and Microsoft Edge. Claude Code also detects the extension and sets up the connection in other Chromium-based browsers, including Brave, Arc, Vivaldi, and Opera. Chrome integration isn’t supported in Windows Subsystem for Linux (WSL).
@@ -651,11 +653,11 @@ Claude now includes its own built-in browser, so it can spin up work on its own 
 
 ### What browser activity is not recommended?
 
-Avoid financial transactions, password management, or anything involving sensitive personal data. Start with trusted sites and familiar workflows where you're comfortable having Claude take actions. Make sure your use complies with our [acceptable use policy](../22-Safety-Policy/using-agents-according-to-our-usage-policy.md). [Learn more.](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely)
+Avoid financial transactions, password management, or anything involving sensitive personal data. Start with trusted sites and familiar workflows where you're comfortable having Claude take actions. Make sure your use complies with our [acceptable use policy](../22-Safety-Policy/using-agents-according-to-our-usage-policy.md). [Learn more.](../15-Claude-AI-Features/using-claude-for-chrome-safely.md)
 
 ### What are the security risks?
 
-Browser AI faces unique security risks, like prompt injection attacks, where malicious actors might try to trick Claude into unintended actions, such as sharing your bank information or deleting important files. While we’ve implemented protections, they aren’t foolproof. Attack vectors are constantly evolving and Claude may hallucinate, leading to actions that you did not intend. We’ve shared our testing results, including possible attack scenarios, so you can make informed decisions, and strongly encourage you to [read about the risks (opens in new tab)](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely) before using this product. [Read blog post. (opens in new tab)](../19-Reference/prompt-injection-defenses.md)
+Browser AI faces unique security risks, like prompt injection attacks, where malicious actors might try to trick Claude into unintended actions, such as sharing your bank information or deleting important files. While we’ve implemented protections, they aren’t foolproof. Attack vectors are constantly evolving and Claude may hallucinate, leading to actions that you did not intend. We’ve shared our testing results, including possible attack scenarios, so you can make informed decisions, and strongly encourage you to [read about the risks (opens in new tab)](../15-Claude-AI-Features/using-claude-for-chrome-safely.md) before using this product. [Read blog post. (opens in new tab)](../19-Reference/prompt-injection-defenses.md)
 
 ### Does it work with Claude or Claude Cowork?
 
@@ -677,7 +679,7 @@ Guide
 
 Using Claude in Chrome Safely
 
-[Read more (opens in new tab)](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely)
+[Read more (opens in new tab)](../15-Claude-AI-Features/using-claude-for-chrome-safely.md)
 
 Guide
 
@@ -703,7 +705,7 @@ Guide
 
 Using Claude in Chrome Safely
 
-[Read more (opens in new tab)](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely)
+[Read more (opens in new tab)](../15-Claude-AI-Features/using-claude-for-chrome-safely.md)
 
 Guide
 

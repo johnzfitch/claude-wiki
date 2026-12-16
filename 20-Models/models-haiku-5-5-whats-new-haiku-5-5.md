@@ -2,7 +2,7 @@
 title: "What's new in Claude Haiku 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5"
 category: "20-Models"
-fetched_at: "2026-12-08T06:25:48Z"
+fetched_at: "2026-12-16T06:21:47Z"
 tags: ["models"]
 ---
 

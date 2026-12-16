@@ -2,7 +2,7 @@
 title: "Ferrovial Claude case study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/ferrovial"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:25:57Z"
+fetched_at: "2026-12-16T06:22:46Z"
 tags: ["case-studies"]
 ---
 
@@ -10,13 +10,13 @@ tags: ["case-studies"]
 
 [Try Claude](https://claude.ai)
 
-Ferrovial is a global infrastructure company transforming highways, airports and energy around the world. It employs more than 22,000 people, and its integrated business model supports the entire lifecycle of complex projects, from design and financing to construction, operation and maintenance. Anthropic spoke with Ángel Sánchez Bartolomé, Chief Technical Officer, and José Daniel García Espinel, Head of Innovation Strategy & Growth, about how Ferrovial’s Engineering Services department brought Claude Fable 5 into design, and what happened when its engineers asked it to read a set of bridge drawings.
+Ferrovial is a global infrastructure company transforming highways, airports and energy around the world. It employs more than 22,000 people, and its integrated business model supports the entire lifecycle of complex projects, from design and financing to construction, operation and maintenance. Anthropic spoke with Ángel Sánchez Bartolomé, Chief Technical Officer, and José Daniel García Espinel, Head of Innovation Strategy & Growth, about how Ferrovial’s Engineering Services department brought Claude Fable 5 into design.
 
 ## Anthropic: Ferrovial’s Engineering Services department leads design on highways, airports and other major infrastructure. What led you to bring AI into that work?
 
-**José Daniel García Espinel, Ferrovial:** Innovation and excellence are two company values that strongly shape our design work, and keeping to them takes a deep bench of top engineering talent across all the critical disciplines you need to design highways, airports, energy and other major infrastructure. The number of essential infrastructure projects is growing significantly, so we have to expand our teams in a market where competition for experienced talent is intense.
+**José Daniel García Espinel, Ferrovial:** Innovation and excellence are two company values that strongly shape our design work, and keeping to them takes a deep bench of top engineering talent across all the critical disciplines you need to design highways, airports, energy and other major infrastructure. The number of essential infrastructure projects is growing significantly, so we have to reach a market where competition for experienced talent is intense.
 
-Our first step was to use advanced AI models to take on the routine, time-consuming tasks, like quantifying all the steel reinforcement for each element of a bridge. That frees our experienced engineers to focus on higher-value work, which is more rewarding for them and supports their professional growth.
+Our first step was to use advanced AI models to take on the routine, time-consuming tasks. That frees our experienced engineers to focus on higher-value work, which is more rewarding for them and supports their professional growth.
 
 ## How did your engineers arrive at Claude, and what stood out when they tested it?
 
@@ -28,7 +28,7 @@ We have an extremely strong pipeline of work, and despite a major recruiting pus
 
 **Sánchez Bartolomé:** In design a lot of documents matter, but drawings are the most critical, because they define what will be built and they turn ideas into physical reality. Interpreting drawings is as fundamental to engineering as interpreting X-rays is to medicine. Structural drawings are governed by each client’s specific standards, and together those create a visual language that represents real-world elements through simple symbols and text, which a trained engineer understands easily.
 
-## You started with a job engineers find tedious, counting the steel reinforcement in a bridge. What happened when you gave it to Claude Fable 5?
+## You started with tasks engineers find tedious. What happened when you gave it to Claude Fable 5?
 
 **Sánchez Bartolomé:** Claude handles most engineering tasks very well, and drawings are where it has had the most to learn. One essential task in our work is estimating the quantities of materials, the steel, concrete and pavement in elements such as bridges, drainage systems or ramps, since those figures determine cost, schedule and labor. This takeoff work isn’t difficult for an engineer who’s trained to interpret drawings, but it is slow and tedious. That’s where we found a paradox. AI models that were capable of solving highly complex problems initially struggled with this seemingly simple task, and until recently AI could not perform it dependably. Accuracy has since improved, although we still check most of the numbers. When we find an error, we trace its cause and train the model to fix it, and the model has shown it can improve quickly.
 
@@ -38,13 +38,13 @@ We have an extremely strong pipeline of work, and despite a major recruiting pus
 
 These object-oriented 3D models are now required on the most complex projects. Even so, in several countries, including the US, the only contractual documents remain the 2D drawings. Before a road or bridge is built, a licensed professional engineer must sign and stamp every single drawing, certifying that the supporting calculations are correct. In most US states a 3D model may be attached for information only, so if the two disagree, the stamped drawings prevail. Being able to convert those stamped 2D drawings into 3D models with minimal human effort creates substantial new opportunities.
 
-## Faster design work can mean lower costs. Is that where the value is for Ferrovial?
+## Is faster design work valuable for Ferrovial?
 
-**García Espinel:** In our business, lowering engineering costs is important, but what’s even more valuable is improving the design solution so it better serves construction, concessionaire requirements, client needs and downstream activities. Design involves multiple coordination cycles within compressed schedules, so when we work faster we can do more iterations, and that leads to a stronger final outcome.
+**García Espinel:** In our business, what’s even more valuable is improving the design solution so it better serves construction, concessionaire requirements, client needs and downstream activities. Design involves multiple coordination cycles within compressed schedules, so when we work faster we can do more iterations, and that leads to a stronger final outcome.
 
 ## How are your engineers responding, and what do you have to get right as adoption grows?
 
-**García Espinel:** We envision AI models becoming embedded in everyday work, not as a top-down mandate from management, but as a capability our engineers are actively asking to use more. The challenge is balancing that enthusiasm for AI adoption with the need to make sound, expert decisions that protect confidentiality and manage intellectual property risks. Confidentiality is essential for us, because it protects our ideas and helps preserve our competitive advantage, so naturally we’ve had internal discussions about what information we should share with the model. Claude’s approach of keeping files in local folders gives us a stronger sense of privacy and control, but we need to work more on that. AI adoption is becoming an integral part of Engineering Services, and it’s improving operations and productivity in an activity that’s critical to our company.
+**García Espinel:** We envision AI models becoming embedded in everyday work, as a capability our engineers are actively asking to use more. Confidentiality is essential for us, because it protects our ideas and helps preserve our competitive advantage. AI adoption is becoming an integral part of Ferrovial, and it’s improving operations and productivity in an activity that’s critical to our company.
 
 ## Where does this go next, and how does it compare with earlier shifts in engineering design?
 

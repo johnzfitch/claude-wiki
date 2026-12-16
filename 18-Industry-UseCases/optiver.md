@@ -2,7 +2,7 @@
 title: "Optiver Claude Code case study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/optiver"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:26:16Z"
+fetched_at: "2026-12-16T06:22:53Z"
 tags: ["case-studies", "claude-code"]
 ---
 
@@ -94,6 +94,9 @@ Optiver is building on this through Tech 2030, an internal strategy led by Braun
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -101,6 +104,3 @@ Optiver is building on this through Tech 2030, an internal strategy led by Braun
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America

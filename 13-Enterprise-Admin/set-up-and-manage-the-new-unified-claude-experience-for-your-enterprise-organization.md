@@ -2,11 +2,13 @@
 title: "Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-15T06:25:21Z"
+fetched_at: "2026-12-16T06:22:01Z"
 tags: ["enterprise"]
 ---
 
 # Set up and manage the new unified Claude experience for your Enterprise organization
+
+Updated today
 
 
 The new unified Claude experience brings chat and Cowork together on web, desktop, and mobile. Members no longer choose between chat and Cowork before they start. Every conversation starts as a chat, and when a task needs to run code or work with files, Claude continues the same conversation in an isolated cloud sandbox managed by Anthropic, then returns the finished work for review. When unified Claude is on, agentic capabilities are available from chat, even if Cowork is turned off for your organization or a member’s role.
@@ -49,7 +51,9 @@ Earlier cloud tasks don't need **Cowork** or **Cowork in the cloud**. They keep 
 
 [TABLE]
 
-The new unified Claude experience isn't available yet for organizations that use zero data retention (ZDR) or the HIPAA-ready configuration. See **[Current limitations](#h_8b973139dd)** below.
+Enterprise organizations using the HIPAA-ready configuration can use the new unified Claude experience once their Primary Owner applies the unified HIPAA configuration and an Owner turns on **Chat and Cowork unified**. See **[Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731)**.
+
+The new unified Claude experience isn't available yet for organizations that use zero data retention (ZDR). See **[Current limitations](#h_8b973139dd)** below.
 
 ------------------------------------------------------------------------
 
@@ -95,7 +99,7 @@ If your organization uses custom roles, you can grant the new unified Claude exp
 
 4.  Assign the role to the members who should have access. You can sync role membership through SCIM to add members in waves.
 
-Access is checked on every request. If you remove a member's role or turn the setting off, they lose access to the new unified Claude experience. If your organization has a deprecation date, this changes after that date. Learn more in **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452)**.
+Access is checked on every request. If you remove a member's role or turn the setting off, they lose access to the new unified Claude experience. If your organization has a deprecation date, this changes after that date. Learn more in **[Manage custom roles on Enterprise plans](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)**.
 
 To learn how to create a role, see **[Set up role-based permissions on Enterprise plans](https://support.claude.com/en/articles/13930458)**.
 
@@ -125,7 +129,7 @@ For recommended Security settings and architecture, see **[Unified Claude and Co
 
 ## Data retention and deletion
 
-1.  **Conversations.** Conversations are kept until the member deletes them or according to your organization's custom data retention setting if you’ve set one (minimum 30 days). See **[custom data retention](https://support.claude.com/en/articles/10440198)**. Conversations in a project are deleted with the project, once deleted by the user or once the project and all its conversations have been inactive for the project’s retention period. The period is measured from the most recent activity in the conversation or in any cloud session Claude started from it.
+1.  **Conversations.** Conversations are kept until the member deletes them or according to your organization's custom data retention setting if you’ve set one (minimum 30 days). See **[custom data retention](configure-custom-data-retention-controls-for-enterprise-plans-claude-help-center.md)**. Conversations in a project are deleted with the project, once deleted by the user or once the project and all its conversations have been inactive for the project’s retention period. The period is measured from the most recent activity in the conversation or in any cloud session Claude started from it.
 
 2.  **Cloud sessions started from a conversation.** When a conversation is deleted, whether by a member, by deleting its project, or under your retention period, the cloud sessions Claude started in it are deleted too, including their transcripts. Deletion finishes in the background after the conversation is removed.
 
@@ -225,6 +229,6 @@ When on, org members can use only Sonnet and Haiku models in the new unified Cla
 
 ## Current limitations
 
-1.  **ZDR and HIPAA.** The new unified Claude experience isn't available to organizations with zero data retention or the HIPAA-ready configuration. These organizations keep using chat and Cowork as they do today, and admins can't turn on Chat and Cowork unified. HIPAA support is expected after general availability.
+1.  **ZDR.** The new unified Claude experience isn't available to organizations with zero data retention. These organizations keep using chat and Cowork as they do today, and admins can't turn on **Chat and Cowork unified**.
 
 2.  **CMEK.** If your organization uses customer-managed encryption keys (CMEK), the new unified Claude experience is off until an Owner or Primary Owner turns it on. Some features are off or work differently. Learn more in **[What CMEK covers on Claude Enterprise](../04-API-Reference/Other/manage-claude-cmek-coverage-claude-enterprise.md)**.

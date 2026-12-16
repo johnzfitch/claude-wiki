@@ -2,13 +2,13 @@
 title: "PwC Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/pwc-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:26:08Z"
+fetched_at: "2026-12-16T06:22:58Z"
 tags: ["case-studies", "claude-code"]
 ---
 
 # How PwC trained 400 consultants on Claude Code in a single session
 
-[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Professional services

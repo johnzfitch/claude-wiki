@@ -2,7 +2,7 @@
 title: "Bolt Claude Agent SDK case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/bolt"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:25:52Z"
+fetched_at: "2026-12-16T06:22:39Z"
 tags: ["agents", "case-studies", "rag", "sdk"]
 ---
 

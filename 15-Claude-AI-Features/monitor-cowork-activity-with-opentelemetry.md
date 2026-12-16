@@ -2,7 +2,7 @@
 title: "Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14477985-monitor-cowork-activity-with-opentelemetry"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-15T06:25:00Z"
+fetched_at: "2026-12-16T06:21:50Z"
 tags: ["api", "claude-ai", "security"]
 ---
 

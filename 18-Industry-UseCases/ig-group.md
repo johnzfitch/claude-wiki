@@ -2,13 +2,13 @@
 title: "IG Group Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/ig-group"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:26:10Z"
+fetched_at: "2026-12-16T06:22:55Z"
 tags: ["case-studies", "enterprise"]
 ---
 
 # IG Group boosts productivity and saves operational costs with Claude for Work
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Financial services
@@ -110,6 +110,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -117,6 +120,3 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America

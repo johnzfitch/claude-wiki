@@ -2,7 +2,7 @@
 title: "Verify Access Transparency events with the transparency log - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/access-transparency-log"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-08T06:25:45Z"
+fetched_at: "2026-12-16T06:21:14Z"
 tags: ["api"]
 ---
 
@@ -112,14 +112,7 @@ With a valid key, a `404` can mean that there is no log this key can read. An or
 
 Errors use the standard Compliance API JSON error envelope on every endpoint, including the text and binary ones. See [Handle Compliance API errors](manage-claude-compliance-errors.md) for the envelope and the shared error types.
 
-| Status | Meaning on this surface |
-|:---|:---|
-| `400` | One of these is true. The `anthropic-version` value is empty or is not an available version. `organization_id` is malformed, or is omitted with a parent-organization key. The Compliance API is not enabled. A query parameter is unknown. One of the endpoint’s own parameters is not valid |
-| `401` | The key is invalid, deactivated, or expired. See [401 Unauthorized](manage-claude-compliance-errors.md#401-unauthorized) |
-| `403` | The key lacks the required scope |
-| `404` | No key was sent, or the key is not a Compliance Access Key or Admin API key ([Request not authenticated](manage-claude-compliance-errors.md#request-not-authenticated)). With a valid key, no log is readable by it, or the requested position is not available |
-| `429` | Rate limited. These endpoints share the Compliance API’s [rate limit](manage-claude-compliance-api.md) for each parent organization. Honor `retry-after` |
-| `503` | The log is temporarily unavailable. Retry with backoff |
+[TABLE]
 
 ### Caching
 

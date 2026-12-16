@@ -2,7 +2,7 @@
 title: "List Files - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/files/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-08T06:25:54Z"
+fetched_at: "2026-12-16T06:21:37Z"
 tags: ["api"]
 ---
 
@@ -29,7 +29,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 ##### Query parameters
 
-ids: optional array of string
+"ids\[\]": optional array of string
 
 
 

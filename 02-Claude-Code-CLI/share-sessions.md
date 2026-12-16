@@ -2,8 +2,8 @@
 title: "Share a cloud or Remote Control session - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/share-sessions"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:24:06Z"
-last_modified: "Fri, 11 Dec 2026 06:20:50 GMT"
+fetched_at: "2026-12-16T06:20:59Z"
+last_modified: "Wed, 16 Dec 2026 05:19:53 GMT"
 tags: ["claude-code"]
 ---
 
@@ -79,9 +79,9 @@ On Enterprise and Team plans, other members of your claude.ai organization may b
 On Max, Ultra, and Pro plans, anyone who has the link and is signed in to claude.ai may be able to open a session you share:
 
 - **Visibility options**: **Private** and **Public**
-- **Repository access**: **Require repository access** is off by default. Turn it on to limit the cloud sessions you share to recipients with access to each session’s private repositories. People without repository access may be able to open a Remote Control session’s link.
+- **Repository access**: the **Require repository access to view your shared sessions** toggle is off by default. Turn it on to limit the cloud sessions you share to recipients with access to each session’s private repositories. People without repository access may be able to open a Remote Control session’s link.
 
-To turn on **Require repository access** or turn off **Show your name**, go to [**Settings \> Privacy**](https://claude.ai/settings/data-privacy-controls) on claude.ai and click **Manage** next to **Shared Code sessions**.
+To turn on that toggle or turn off the **Show your name** toggle, go to [**Settings \> Privacy**](https://claude.ai/settings/data-privacy-controls) on claude.ai and click **Manage** next to **Shared Code sessions**.
 
 ## [](#stop-sharing-a-session)Stop sharing a session
 

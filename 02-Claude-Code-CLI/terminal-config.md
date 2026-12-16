@@ -2,8 +2,8 @@
 title: "Configure your terminal for Claude Code - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/terminal-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:21:20Z"
-last_modified: "Sat, 12 Dec 2026 04:36:10 GMT"
+fetched_at: "2026-12-16T06:21:30Z"
+last_modified: "Wed, 16 Dec 2026 05:19:53 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -200,7 +200,7 @@ Color values accept `#rrggbb`, `#rgb`, `rgb(r,g,b)`, `ansi256(n)`, or `ansi:<nam
 }
 ```
 
-Claude Code watches `~/.claude/themes/` and reloads when a file is added or changed, so edits made in your editor apply to a running session without a restart. If the `~/.claude/themes/` folder itself didn’t exist when Claude Code started, restart once after creating your first theme file. The reference below covers the tokens you can set in `overrides`. The interactive editor in `/theme` shows the same tokens with a live preview, plus a few single-purpose accents such as onboarding screen colors that are omitted here.
+Claude Code watches `~/.claude/themes/` and reloads when a file is added or changed, so edits made in your editor apply to a running session without a restart. If your first theme file doesn’t appear in `/theme`, restart Claude Code once. The reference below covers the tokens you can set in `overrides`. The interactive editor in `/theme` shows the same tokens with a live preview, plus a few single-purpose accents such as onboarding screen colors that are omitted here.
 
 Color token reference
 

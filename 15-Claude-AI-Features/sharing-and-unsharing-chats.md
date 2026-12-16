@@ -2,7 +2,7 @@
 title: "Share and unshare chats | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10593882-sharing-and-unsharing-chats"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-15T06:24:57Z"
+fetched_at: "2026-12-16T06:21:35Z"
 tags: ["claude-ai"]
 ---
 
@@ -21,7 +21,7 @@ To share a chat:
 
 If you share a chat with a public link, anyone with the link can view the chat snapshot. To invite only certain people by email, see **[Share a chat with specific people](share-a-chat-with-specific-people.md)**. The chat snapshot includes all messages that were sent before you shared the chat, including any artifacts. Messages you send afterward stay private unless you open the share dialog and click "Update shared chat."
 
-**Note:** Users on Team and Enterprise plans can't share chats publicly. By default, they can share only with other members of the same organization. An admin can also allow them to invite specific people outside it. Learn more in **[Share a chat with specific people](share-a-chat-with-specific-people.md#h_c3551baed0)** and **[Project visibility and sharing](https://support.claude.com/en/articles/9519189-project-visibility-and-sharing)**.
+**Note:** Users on Team and Enterprise plans can't share chats publicly. By default, they can share only with other members of the same organization. An admin can also allow them to invite specific people outside it. Learn more in **[Share a chat with specific people](share-a-chat-with-specific-people.md#h_c3551baed0)** and **[Project visibility and sharing](project-visibility-and-sharing.md)**.
 
 ### Share chats with files or MCP integrations
 
@@ -33,7 +33,7 @@ When sharing chats that include uploaded files or MCP (Model Context Protocol) i
 
 This keeps raw tool data out of the snapshot.
 
-If Claude used your linked accounts in Personal Finance, the snapshot shows your messages and Claude’s responses, including any figures from your accounts. It can also show a chart or artifact that Claude made, figures included. Learn more in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
+If Claude used your linked accounts in Personal Finance, the snapshot shows your messages and Claude’s responses, including any figures from your accounts. It can also show a chart or artifact that Claude made, figures included. Learn more in **[Use Personal Finance in Claude](use-personal-finance-with-claude.md)**.
 
 ## Unshare chats
 

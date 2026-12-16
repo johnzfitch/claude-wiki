@@ -2,7 +2,7 @@
 title: "Capitec Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/capitec"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:25:53Z"
+fetched_at: "2026-12-16T06:22:41Z"
 tags: ["api", "case-studies", "claude-code", "cli"]
 ---
 
@@ -93,6 +93,9 @@ Internet banking went to production in November, and the bank is investing heavi
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -100,6 +103,3 @@ Internet banking went to production in November, and the bank is investing heavi
 
 
 ### Transforming e-commerce in Latin America
-
-
-### Scaling AI for over 12K employees

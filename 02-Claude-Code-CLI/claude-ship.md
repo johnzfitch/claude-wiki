@@ -85,7 +85,7 @@ Code Review is generally available. PR Steward and Claude Approvals are in publi
 
 ### [](#how-each-claude-ship-agent-is-billed)How each Claude Ship agent is billed
 
-Each agent is billed on token usage through your organization’s [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md), separately from your plan’s included usage. Approvals bills for [classifier](approvals-classifiers.md) runs and the Code Reviews that a policy asks for.
+Each agent is billed on token usage through your organization’s [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans), separately from your plan’s included usage. Approvals bills for [classifier](approvals-classifiers.md) runs and the Code Reviews that a policy asks for.
 
 Eligible Enterprise organizations can claim promotional Claude Ship credits. For who qualifies, the amount, and the dates, see the [credit terms](https://support.claude.com/en/articles/17603594-free-code-review-promotional-credits-for-claude-enterprise).
 

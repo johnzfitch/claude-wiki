@@ -2,7 +2,7 @@
 title: "Set up OpenTelemetry with the Anthropic SDK - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-08T06:25:46Z"
+fetched_at: "2026-12-16T06:21:21Z"
 tags: ["agents", "api", "sdk"]
 ---
 
@@ -12,7 +12,7 @@ tags: ["agents", "api", "sdk"]
 
 
 
-Trace the Anthropic SDK’s requests and tool uses in Python, TypeScript, C#, Go, Java, PHP, or Ruby, and send the spans to your observability platform.
+Trace the Anthropic SDK’s requests and tool uses, and send the spans to your observability platform.
 
 Copy page
 
@@ -22,23 +22,14 @@ SDK tracing
 
 Beta
 
-Feature of  
-[OpenTelemetry](manage-claude-opentelemetry.md)
-
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Amazon Bedrockbedrock-runtime
-- Claude Platform on AWS
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
+- Feature of [OpenTelemetry](manage-claude-opentelemetry.md)
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - All platforms
 
 With OpenTelemetry, the Anthropic SDK can emit a span for each request that it sends and each tool use that the [tool runner](../Agents-Tools/agents-and-tools-tool-use-tool-runner.md) runs. You can view these spans in your observability platform, nested in your own traces.
 
@@ -245,7 +236,7 @@ While the SDK calls an [MCP tool](../Agents-Tools/agents-and-tools-mcp-connector
 
 ### Identify your end users
 
-[Baggage](https://opentelemetry.io/docs/concepts/signals/baggage/) is a set of key-value pairs that a request carries in its W3C `baggage` header. To set the [`user.id`](../Endpoints/opentelemetry-spans.md#user.id) attribute on the API spans for a request, send the request with a `user.id` baggage entry set to your end user’s ID. Use an opaque ID, not an email address: to protect user privacy, the API drops any `user.id` that contains one.
+[Baggage](https://opentelemetry.io/docs/concepts/signals/baggage/) is a set of key-value pairs in a request’s W3C `baggage` header. To set [`user.id`](../Endpoints/opentelemetry-spans.md#user.id) on the [API spans](manage-claude-opentelemetry-api.md) for a request, send a `user.id` baggage entry with your end user’s ID. Use an opaque ID, not an email address: to protect user privacy, the API drops any `user.id` that contains one.
 
 cURL
 
@@ -290,9 +281,11 @@ finally:
 | Problem | What to check |
 |----|----|
 | No spans from the SDK | Register the tracer provider before the first call. Make sure that you installed the SDK as in [Install the SDK](#install-the-sdk) and that `ANTHROPIC_OPEN_TELEMETRY` isn’t `false`. |
+| In TypeScript, importing `@opentelemetry/exporter-trace-otlp-http` fails with “Named export ‘SeverityNumber’ not found” | From version 0.300.0, the exporter needs a newer `@opentelemetry/api` than `@opentelemetry/sdk-trace-node` allows. To keep `@opentelemetry/sdk-trace-node`, install an earlier exporter with `npm install @opentelemetry/exporter-trace-otlp-http@"<0.300"`. To use the latest exporter, replace `@opentelemetry/sdk-trace-node` with the packages in [Install the SDK](#install-the-sdk), and set up your tracer provider as in [Register a tracer provider](#register-a-tracer-provider). |
 | The Java SDK doesn’t send spans to the registered tracer provider, or doesn’t send trace context to the API | Another dependency sets `opentelemetry-api` below 1.57.0. Upgrade `opentelemetry-api` to 1.57.0 or later. |
-| The SDK spans don’t nest under your spans, or the spans that your tool creates don’t nest under the tool span | Call the SDK from inside one of your own spans, as the example in [Connect API spans to your own traces](manage-claude-opentelemetry-api.md#connect-api-spans-to-your-own-traces) does. In Go, start the spans that your tool creates from the `ctx` that the tool runner passes to it. |
+| The SDK spans don’t nest under your spans, or the spans that your tool creates don’t nest under the tool span | Call the SDK from inside one of your own spans, as the example in [Connect API spans to your own traces](manage-claude-opentelemetry-api.md#connect-api-spans-to-your-own-traces) does. In Go, start the spans that your tool creates from the `ctx` that the tool runner passes to it. Also check that your tracer provider is set up as in [Register a tracer provider](#register-a-tracer-provider). |
 | Requests from the SDK don’t have a `traceparent` header | Register the W3C trace context propagator with OpenTelemetry. The SDK writes the headers with your application’s propagator. |
+| API spans don’t have `user.id` | Except in C#, register the W3C baggage propagator with OpenTelemetry. In TypeScript, also register a context manager, as [Register a tracer provider](#register-a-tracer-provider) shows. Make sure that the ID doesn’t contain an email address. The API doesn’t set `user.id` if your organization has a [HIPAA or FERPA data-handling restriction with Anthropic](manage-claude-opentelemetry.md#choose-a-content-mode). For Managed Agents turns, see [`anthropic.session.turn`](../Endpoints/opentelemetry-spans.md#anthropic-session-turn). |
 | A stream’s SDK span doesn’t end or doesn’t have the response | See [Tracing a stream](#trace-a-stream). |
 | Each request appears twice | A request’s SDK span and API span have the same name. Use the span kind or `service.name` to tell them apart. If another library also traces the SDK, turn off one of the two. |
 
@@ -339,6 +332,18 @@ Models
 - All models
 
 Claude Platform on AWS
+
+Status  
+Beta
+
+APIs  
+- Messages API
+- Managed Agents
+
+Models  
+- All models
+
+Claude Models on Google Cloud (Anthropic managed)
 
 Status  
 Beta

@@ -2,8 +2,8 @@
 title: "Feature availability - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/feature-availability"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:20:32Z"
-last_modified: "Sat, 12 Dec 2026 04:36:29 GMT"
+fetched_at: "2026-12-16T06:20:52Z"
+last_modified: "Wed, 16 Dec 2026 05:19:52 GMT"
 tags: ["claude-code"]
 ---
 
@@ -78,6 +78,7 @@ These require signing in with a claude.ai account and are not reachable with an 
 - [PR Steward](pr-steward.md): Team and Enterprise plans
 - [Claude Approvals](approvals.md): Team and Enterprise plans
 - [Remote Control](remote-control.md)
+- [MCP events](../06-MCP-Tools/General/mcp.md#mcp-events)
 - [Chrome extension](../03-IDE-Integrations/chrome.md)
 - [Computer use](computer-use.md)
 - [Artifacts](artifacts.md): Pro, Max, Ultra, Team, and Enterprise plans
@@ -191,9 +192,11 @@ If you authenticate through a cloud provider or an Anthropic Console API key, th
 |:---|:---|:---|:---|:---|:---|
 | [Cloud sessions](claude-code-on-the-web.md) | ✓ | ✓ | ✓ | ✓ | ✓ ^([6](#fn6)) |
 | [Cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md) | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [Remote Control](remote-control.md) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
+| [Remote Control](remote-control.md) | ✓ | ✓ | ✓ | Owner-enabled | Owner-enabled |
+| Voice calls ([Desktop and claude.ai/code](../16-Mobile-Desktop/desktop.md#talk-to-claude-in-a-voice-call)) | ✓ | ✓ | ✓ | ✓ | ✗ |
 | [Channels](channels.md) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
 | [Skills from MCP servers](../06-MCP-Tools/General/mcp.md#requirements-for-skills-from-mcp-servers) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
+| [MCP events](../06-MCP-Tools/General/mcp.md#mcp-events) | ✓ | ✓ | ✓ | ✗ | ✗ |
 | Computer use ([CLI](computer-use.md)) | ✓ | ✓ | ✓ | Owner-enabled | Owner-enabled |
 | [Code Review](code-review.md) | ✗ | ✗ | ✗ | ✓ | ✓ |
 | [PR Steward](pr-steward.md) | ✗ | ✗ | ✗ | ✓ | ✓ |

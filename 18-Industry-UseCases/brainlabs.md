@@ -2,13 +2,13 @@
 title: "Brainlabs Claude Cowork case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/brainlabs"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:25:59Z"
+fetched_at: "2026-12-16T06:22:45Z"
 tags: ["agents", "case-studies", "skills"]
 ---
 
 # How Brainlabs gave 1k+ marketers at its media agency an AI coworker with Claude Cowork and skills
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services

@@ -2,8 +2,8 @@
 title: "Use Claude Code GitHub Actions with cloud providers - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/github-actions-cloud-providers"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-19T06:23:26Z"
-last_modified: "Thu, 19 Nov 2026 04:49:20 GMT"
+fetched_at: "2026-12-16T06:20:56Z"
+last_modified: "Wed, 16 Dec 2026 05:19:58 GMT"
 tags: ["claude-code", "git", "github"]
 ---
 
@@ -94,11 +94,11 @@ Create the trust configuration in your AWS account, following the [AWS guide to 
 
 Note the role’s ARN. You add it as a secret in the next step.
 
-Create the federation resources in your Google Cloud project, following the [Workload Identity Federation documentation](https://cloud.google.com/iam/docs/workload-identity-federation):
+Set up the trust configuration in a Google Cloud project dedicated to Claude Code, following the [Workload Identity Federation documentation](https://cloud.google.com/iam/docs/workload-identity-federation):
 
-- Enable three APIs: IAM Credentials, Security Token Service (STS), and the Agent Platform API, whose service name is `aiplatform.googleapis.com`
+- Enable the IAM, Resource Manager, Service Account Credentials, Security Token Service, and [Agent Platform](google-vertex-ai.md#1-enable-agent-platform-api) APIs. Then [request model access](google-vertex-ai.md#2-request-model-access) in that project.
 - Create a Workload Identity Pool with a GitHub OIDC provider whose issuer is `https://token.actions.githubusercontent.com`, and add an attribute condition that limits the pool to your repository
-- Create a dedicated service account with only the `Vertex AI User` role, which is `roles/aiplatform.user`, and allow the pool to impersonate it
+- Create a dedicated service account with a [custom role](google-vertex-ai.md#iam-configuration) that has only the `aiplatform.endpoints.predict` permission, and allow the pool to impersonate it
 
 Note the provider’s full resource name and the service account’s email address. You add them as secrets in the next step.
 
@@ -325,3 +325,6 @@ A failing run usually breaks in one of two places:
 - [Claude Code on Amazon Bedrock](amazon-bedrock.md) for Bedrock model IDs and regions
 - [Claude Code on Google Cloud’s Agent Platform](google-vertex-ai.md) for Agent Platform model IDs and regions
 - [Claude Code on Microsoft Foundry](microsoft-foundry.md) for Foundry model and endpoint configuration
+
+
+GitLab CI/CD

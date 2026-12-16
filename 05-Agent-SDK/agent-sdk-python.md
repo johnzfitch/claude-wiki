@@ -2,8 +2,8 @@
 title: "Agent SDK reference - Python - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/python"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-15T06:24:37Z"
-last_modified: "Tue, 15 Dec 2026 01:27:35 GMT"
+fetched_at: "2026-12-16T06:20:44Z"
+last_modified: "Wed, 16 Dec 2026 06:00:21 GMT"
 tags: ["agents", "claude-code", "cli", "python", "sdk"]
 ---
 
@@ -1031,6 +1031,7 @@ class ClaudeAgentOptions:
     session_store_flush: SessionStoreFlushMode = "batched"
     load_timeout_ms: int = 60_000
     task_budget: TaskBudget | None = None
+    ask_when_auto_mode_cannot_check: bool = False
 ```
 
 | Property | Type | Default | Description |
@@ -1063,6 +1064,7 @@ class ClaudeAgentOptions:
 | `debug_stderr` | `Any` | `sys.stderr` | *Deprecated* - The SDK ignores this value. Use the `stderr` callback for CLI stderr output |
 | `stderr` | `Callable[[str], None] | None` | `None` | Callback function for stderr output from CLI |
 | `can_use_tool` | [`CanUseTool`](#canusetool) ` | None` | `None` | Tool permission callback, invoked only when the [permission flow](agent-sdk-permissions.md#how-permissions-are-evaluated) falls through to a prompt. Not invoked for calls auto-approved by `allowed_tools`, allow rules, or `permission_mode`. An allow rule doesn’t pre-approve the [actions no mode auto-approves](../02-Claude-Code-CLI/permission-modes.md#actions-no-mode-auto-approves). See [`CanUseTool`](#canusetool) for details |
+| `ask_when_auto_mode_cannot_check` | `bool` | `False` | Set to `True` to get tool calls in your [`can_use_tool`](#canusetool) callback instead of denials when [auto mode’s safety check](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) isn’t available. Claude Code denies some itself, such as when the check times out, and denies all if the session loads any custom [auto mode block rule](../02-Claude-Code-CLI/auto-mode-config.md#override-the-block-and-allow-rules). Use it only if a person answers, because allowed calls run unchecked. Requires Python Agent SDK 0.2.194 and Claude Code v2.1.339 or later |
 | `hooks` | `dict[HookEvent, list[HookMatcher]] | None` | `None` | Hook configurations for intercepting events |
 | `user` | `str | None` | `None` | On POSIX platforms, the OS user account the Claude Code subprocess runs as. Claude Code keeps the parent process’s groups and environment, including `HOME`, and runs in `cwd` |
 | `include_partial_messages` | `bool` | `False` | Include partial message streaming events. When enabled, [`StreamEvent`](#streamevent) messages are yielded |
@@ -1389,6 +1391,7 @@ class ToolPermissionContext:
     title: str | None = None
     display_name: str | None = None
     description: str | None = None
+    auto_mode_unchecked: bool = False
 ```
 
 | Field | Type | Description |
@@ -1402,6 +1405,7 @@ class ToolPermissionContext:
 | `title` | `str | None` | Full permission prompt sentence, such as `Claude wants to read foo.txt`. Use as the primary prompt text when present |
 | `display_name` | `str | None` | Short noun phrase for the tool action, such as `Read file`, suitable for button labels |
 | `description` | `str | None` | Human-readable subtitle for the permission UI |
+| `auto_mode_unchecked` | `bool` | `True` when Claude Code asks your app in place of [auto mode’s safety check](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode). Show a person the `decision_reason` text, and say that auto mode didn’t check the call. A [`PermissionResultAllow`](#permissionresultallow) result covers only that call: Claude Code drops any `updated_permissions` you return. See [`ask_when_auto_mode_cannot_check`](#claudeagentoptions). Requires Python Agent SDK 0.2.194 or later |
 
 ### [](#permissionresult)`PermissionResult`
 

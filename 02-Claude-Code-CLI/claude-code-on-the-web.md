@@ -2,8 +2,8 @@
 title: "Use Claude Code in the cloud - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-code-on-the-web"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-15T06:24:18Z"
-last_modified: "Tue, 15 Dec 2026 01:03:02 GMT"
+fetched_at: "2026-12-16T06:20:51Z"
+last_modified: "Wed, 16 Dec 2026 05:19:52 GMT"
 tags: ["authentication", "claude-code", "git", "github", "security"]
 ---
 
@@ -65,7 +65,7 @@ Run Claude Code sessions in the cloud from your browser, phone, Desktop app, or 
 
 Copy pageCopy page
 
-Cloud sessions are available on Pro, Max, Ultra, and Team plans, and for Enterprise users with [a seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan). If [custom roles](https://support.claude.com/en/articles/13930452) govern your access, you also need a role with the cloud sessions permission to start sessions on Anthropic’s infrastructure from the browser, apps, or terminal. Ask an Owner to add it to one of your roles at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
+Cloud sessions are available on Pro, Max, Ultra, and Team plans, and for Enterprise users with [a seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan). If [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md) govern your access, you also need a role with the cloud sessions permission to start sessions on Anthropic’s infrastructure from the browser, apps, or terminal. Ask an Owner to add it to one of your roles at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
 
 A cloud session is a Claude Code session that runs on cloud infrastructure. By default it runs on infrastructure Anthropic manages, or on your organization’s [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) when routed there. The session keeps running after you close your laptop, and you can check on it or steer it from any device. It counts toward your plan’s usage limits alongside the rest of your Claude and Claude Code usage, and there’s no separate charge for the cloud VM. To let cloud sessions clone your code from GitHub and push branches, connect GitHub with one of the [GitHub connection methods](#github-authentication-options). If your repository is on GitLab, Bitbucket, or another host, see [Platform restrictions](#limitations) for what works. You can start a cloud session from any of these surfaces:
 
@@ -285,7 +285,7 @@ Start a new cloud session and send a request such as “Run the Xcode build on m
 
 - **Which files Claude uses**: Claude uses the files in that folder, which are separate from the session’s cloud copy of your repository. If the folder is a clone of a GitHub repository the session can push to, ask Claude to push its cloud changes and pull them into the folder.
 - **What Claude can reach**: commands start in the folder, but Claude can reach files outside it. In [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode) it runs commands and edits files without asking first, and in [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode) it can run commands without asking. To limit Claude, add [deny rules](permissions.md#manage-permissions) to `~/.claude/settings.json` on your computer and turn on the [sandbox](sandboxing.md) for shell commands.
-- **Sharing and sign-in**: you can’t share the session, and it opens only on [trusted devices](remote-control.md#trusted-devices), so a browser or Desktop app that isn’t trusted yet asks you to sign in again. Both limits stay on the session after you disconnect.
+- **Sharing and sign-in**: you can’t share the session, and it opens only on [trusted devices](remote-control.md#trusted-devices), so a browser or Desktop app that isn’t trusted yet can ask you to sign in again. Both limits stay on the session after you disconnect.
 
 To disconnect your computer on claude.ai or in Desktop, select its label at the top of the session, then the **Disconnect** button.
 

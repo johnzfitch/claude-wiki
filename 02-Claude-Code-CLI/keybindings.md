@@ -2,8 +2,8 @@
 title: "Customize keyboard shortcuts - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/keybindings"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:20:58Z"
-last_modified: "Sat, 12 Dec 2026 04:36:10 GMT"
+fetched_at: "2026-12-16T06:20:55Z"
+last_modified: "Wed, 16 Dec 2026 05:19:59 GMT"
 tags: ["claude-code"]
 ---
 
@@ -523,12 +523,13 @@ Actions available in the `Scroll` context when [fullscreen rendering](fullscreen
 | `scroll:fullPageDown` | (unbound) | Scroll down the full viewport height |
 | `selection:copy` | Ctrl+Shift+C / Cmd+C | Copy the selected text to the clipboard |
 | `selection:clear` | (unbound) | Clear the active text selection. Requires v2.1.234 or later |
-| `selection:extendLeft` | Shift+Left | Extend the active selection one column left |
+| `selection:extendLeft` | Shift+Left | Extend the active selection one column left. At an empty prompt with nothing selected, show a cursor in the conversation. Arrow keys move the cursor, and Shift+arrow keys select text. The cursor requires v2.1.348 or later |
 | `selection:extendRight` | Shift+Right | Extend the active selection one column right |
 | `selection:extendUp` | Shift+Up | Extend the active selection one row up. Scrolls the viewport when the selection reaches the top edge |
 | `selection:extendDown` | Shift+Down | Extend the active selection one row down. Scrolls the viewport when the selection reaches the bottom edge |
 | `selection:extendLineStart` | Shift+Home | Extend the active selection to the start of the line |
 | `selection:extendLineEnd` | Shift+End | Extend the active selection to the end of the line |
+| `selection:openLink` | Ctrl+\] | Open the link under the cursor that `selection:extendLeft` shows. Requires v2.1.348 or later |
 
 ## [](#keystroke-syntax)Keystroke syntax
 

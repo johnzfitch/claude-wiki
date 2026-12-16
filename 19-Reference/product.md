@@ -2,7 +2,7 @@
 title: "Product \\ Anthropic"
 source_url: "https://www.anthropic.com/news/product"
 category: "19-Reference"
-fetched_at: "2026-12-15T06:25:50Z"
+fetched_at: "2026-12-16T06:22:34Z"
 tags: ["news-research"]
 ---
 
@@ -324,7 +324,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 

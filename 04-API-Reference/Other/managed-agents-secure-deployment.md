@@ -2,7 +2,7 @@
 title: "Secure your Managed Agents deployment - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/secure-deployment"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-08T06:26:09Z"
+fetched_at: "2026-12-16T06:21:23Z"
 tags: ["agents", "api", "search", "security"]
 ---
 
@@ -22,21 +22,17 @@ The settings that limit what your agents can reach and do, and that protect your
 
 Beta
 
-[Models](managed-agents-overview.md#feature-availability)  
-- All models
-
-[Cloud platforms](managed-agents-overview.md#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](managed-agents-overview.md#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](managed-agents-overview.md#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- [Models](managed-agents-overview.md#feature-availability) 
+  - All models
+- [Cloud platforms](managed-agents-overview.md#feature-availability) 
+  - Claude API
+  - Amazon Bedrock
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](managed-agents-overview.md#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](managed-agents-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 This guide lists the settings that limit what an agent on Claude Managed Agents can reach and do, and the settings that protect your Claude API credentials. The most important come first. Each section links to the page that covers the setting in full.
 
@@ -47,7 +43,7 @@ This guide lists the settings that limit what an agent on Claude Managed Agents 
 | [Keep credentials in vaults](#keep-credentials-in-vaults) | `injection_location` and `networking` on each environment variable credential | Request headers only, and `limited` networking with only the hosts the key is for |
 | [Keep credentials in vaults](#keep-credentials-in-vaults) | How your application authenticates to the Claude API | Where you can, a Workload Identity Federation rule enabled in one workspace only, otherwise an API key scoped to one workspace |
 | [Restrict web search and web fetch](#restrict-web-search-and-web-fetch) | `allowed_domains` on each web tool | An allowlist on each tool. On `web_fetch`, list only the sites the agent needs. On `web_search`, list the sites you want results from |
-| [Approve risky actions](#approve-risky-actions) | `permission_policy` on each tool | `auto` on `bash`, `write`, `edit`, `web_fetch`, and MCP tools that only read data. `always_ask` instead on a tool if you cannot undo its changes outside the sandbox, or if relayed end-user text alone should not make it run |
+| [Approve risky actions](#approve-risky-actions) | `permission_policy` on each tool | `auto` on most tools, as that section’s table shows. `always_ask` instead on a tool if you cannot undo its changes outside the sandbox or if relayed end-user text alone should not make it run |
 | [Give the agent the smallest tool set](#give-the-agent-the-smallest-tool-set) | `default_config.enabled` on the agent toolset | `false`, then enable the tools the agent needs |
 | [Keep untrusted input away from powerful tools](#keep-untrusted-input-away-from-powerful-tools) | Which tools and credentials an agent holds when it reads untrusted input | No agent that reads untrusted input has a tool on `always_allow` that writes files, runs commands, or changes records |
 | [Set limits and a way to stop](#set-limits-and-a-way-to-stop) | `budget` on each session and deployment | A cap sized to what you expect a run to cost |
@@ -56,6 +52,8 @@ This guide lists the settings that limit what an agent on Claude Managed Agents 
 | [Monitor sessions and review retention](managed-agents-secure-deployment-monitoring.md#monitor-sessions-and-review-retention) | Webhooks and session deletion | An alert when a session goes idle, reaches its budget, or terminates, and a check of why it went idle. Store the events you want to keep in your own logs, and delete sessions you no longer need |
 
 [Security risks and sandbox boundaries](managed-agents-secure-deployment-risks.md) explains why these settings matter and what they do not protect against. To review and monitor sessions, see [Review and monitor agent sessions](managed-agents-secure-deployment-monitoring.md).
+
+On Amazon Bedrock, some of these settings are not available or have other defaults, so check [what differs on Amazon Bedrock](managed-agents-amazon-bedrock.md#what-differs-from-the-other-guides) first. For what you secure there, see AWS’s [Security and IAM roles for Claude Managed Agents](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-security.html).
 
 If you use Claude Models on Google Cloud (Anthropic managed), read [Access through Google Cloud IAM](#access-through-google-cloud-iam) before you rely on workspaces to limit access.
 
@@ -121,7 +119,7 @@ If you use a [self-hosted sandbox](managed-agents-self-hosted-sandboxes.md), kee
 
 - **Network:** [Limit the network](#limit-the-network) applies to cloud environments. For a self-hosted sandbox, set the equivalent limits on its traffic in your own firewall. Your firewall does not limit the MCP servers an agent declares, so review them, and any that your application sets for a session.
 - **Web tools:** The web tools run on Anthropic’s servers, so your firewall does not limit them. Limit them with their domain lists. See [Restrict web search and web fetch](#restrict-web-search-and-web-fetch).
-- **Credentials:** Environment variable credentials are not yet supported with self-hosted sandboxes.
+- **Credentials:** Environment variable credentials are not available with self-hosted sandboxes.
 - **Isolation and hardening:** You are responsible for both. See the [Security model](managed-agents-self-hosted-sandboxes-security.md).
 
 Neither option changes the compliance coverage of Managed Agents or how long it keeps session history. See [Monitor sessions and review retention](managed-agents-secure-deployment-monitoring.md#monitor-sessions-and-review-retention).
@@ -181,7 +179,7 @@ A `limited` environment has three networking settings:
 
 | Setting | What it opens to code in the sandbox | Recommended |
 |----|----|----|
-| `allowed_hosts` | The hosts you list, for any request | Only the hosts the agent needs, including the host of each MCP server you operate or trust |
+| `allowed_hosts` | The hosts you list, for any request, except [Go’s module services](managed-agents-environments.md#go-modules) | Only the hosts the agent needs, including the host of each MCP server you operate or trust |
 | `allow_package_managers` | The [package manager hosts](managed-agents-environments.md#package-manager-hosts). They include every repository and path on `github.com`, `gitlab.com`, and `bitbucket.org`, where anyone can publish content and where code in the sandbox can upload files | `false`, unless the environment’s `packages` setting lists packages, which requires `true`. If the agent installs packages while it runs, list only the registry hosts it needs in `allowed_hosts` instead |
 | `allow_mcp_servers` | No host. Managed Agents connects to MCP servers from Anthropic’s servers | `false`, with the host of each MCP server you operate or trust listed in `allowed_hosts` |
 
@@ -191,7 +189,9 @@ Leave `allow_mcp_servers` off, which is the default, and list the host of each M
 
 
 
-The environment grants network access by host, not by operation. The sandbox can send any request to an allowed host, including uploads such as `git push` and package publishing. It can also use any credential the command supplies, even one that someone hid in text the agent reads.
+A prompt injection could use any host that the sandbox can reach to copy files out of it.
+
+The environment grants network access by host, not by operation. The sandbox can send uploads, such as `git push` and package publishing, to an allowed host. It can use any credential that a command supplies, even one that someone hid in text the agent reads. See [Risks of allowed hosts](managed-agents-environments.md#risks-of-allowed-hosts).
 
 When you choose hosts for `allowed_hosts`, follow these two rules:
 
@@ -233,7 +233,7 @@ Set `allowed_domains` on `web_fetch` to the sites the agent needs. Any URL the a
 
 A `blocked_domains` list blocks the hosts you list and their subdomains, and no other host. The same content can still reach the agent from web archives, caches, mirrors, or related domains you did not list. Do not rely on `blocked_domains` for security. Use `allowed_domains` and name the hosts you trust.
 
-An administrator can turn off web search or web fetch, or restrict their domains, on the [**Capabilities**](settings-users.md) page of the Claude Console. These settings also apply in a session. With a tool turned off, its calls return an error result to the agent, and the session continues. With domain restrictions set, a search result or a fetched URL must pass both the organization’s restrictions and the tool’s own domain lists. See [Restrict web search and web fetch domains](managed-agents-tools-web-restrictions.md).
+An administrator can turn off web search or web fetch, or restrict their domains, on the [**Capabilities**](settings-workspaces.md) page of the Claude Console. These settings also apply in a session. With a tool turned off, its calls return an error result to the agent, and the session continues. With domain restrictions set, a search result or a fetched URL must pass both the organization’s restrictions and the tool’s own domain lists. See [Restrict web search and web fetch domains](managed-agents-tools-web-restrictions.md).
 
 In a `limited` environment, the `allowed_hosts` list from [Limit the network](#limit-the-network) also limits the web tools. An `unrestricted` environment or a self-hosted sandbox does not limit the web tools.
 
@@ -270,6 +270,8 @@ The `web_fetch` tool also opens only URLs that have already appeared in the sess
 | An MCP tool result | No |
 | A file attached to a user message | No |
 
+In a session with [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), Claude calls custom tools from scripts and not directly. A URL in a custom tool’s result can count only after two steps. First, Claude reads that the script has ended. Then, Claude writes the whole URL in a message or a later script. The URL can then count as if its source were marked Yes unless the result is marked `is_error: true`. This holds even if the tool only repeats input that a script built.
+
 In a multiagent session, `web_fetch` opens a URL from another agent only if it reached that agent through a source marked Yes. A custom tool’s result from a direct call counts as a source marked Yes. This holds even if Claude wrote its text, for example when the tool repeats its input. A URL can count even when it is written without `https://`, such as `example.com/docs`. The `web_fetch` tool cannot always open a link that shows words instead of its URL, such as “Contact support.” If the agent must fetch a URL that has not appeared in the session, send it in a user message.
 
 This rule reduces the chance that injected text builds a URL that carries private data. End-user text, search results, fetched pages, and custom tool results can still add URLs, so keep `allowed_domains` set. The Messages API applies a similar rule with a different list of sources. See [URL validation](../Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md#url-validation).
@@ -278,7 +280,7 @@ A domain list on `web_fetch` does not limit the `bash` tool. [Limit the network]
 
 ## Approve risky actions
 
-Set `auto` on `bash`, `write`, `edit`, `web_fetch`, and MCP tools that only read data. Use `always_ask` instead on a tool if you cannot undo its changes outside the sandbox. Also use it on a tool if end-user text that you relay should not be enough to make the tool run. A [permission policy](managed-agents-permission-policies.md) determines whether the server allows a tool call, holds it for your approval, or evaluates it.
+Set `auto` on most tools, as the following table shows. Use `always_ask` instead on a tool if you cannot undo its changes outside the sandbox. Also, use it if end-user text that you relay or text in a tool result should not be enough to make the tool run. A [permission policy](managed-agents-permission-policies.md) determines whether the server allows a tool call, holds it for your approval, or evaluates it.
 
 | Tool | Recommended policy | Why |
 |----|----|----|
@@ -286,21 +288,23 @@ Set `auto` on `bash`, `write`, `edit`, `web_fetch`, and MCP tools that only read
 | `bash`, `write`, `edit` | `auto`. Use `always_ask` on a tool if you cannot undo its changes outside the sandbox. Use `always_ask` on `bash` if you relay end-user text | The agent toolset default is `always_allow`, which runs every call without approval |
 | `web_fetch` | `auto` | A URL the agent fetches can carry data to the site it points to |
 | `web_search` | `always_ask` if the agent handles data you would not want sent in a search query. Otherwise `always_allow` | `allowed_domains` limits which sites results come from, not what the query contains |
-| MCP tools that only read data | `auto`, set for each tool in the toolset’s `configs` | The toolset default stays `always_ask`, so a tool the MCP server adds later still waits for approval |
-| MCP tools that change data | `always_ask` | This is the MCP toolset default. Keep it |
-| Custom tools | Your code determines whether each call runs | Permission policies do not apply |
+| MCP tools that only read data | `auto`, set for each tool in the toolset’s `configs` | Set `always_ask` in the toolset’s `default_config`, so a tool the MCP server adds later still waits for approval |
+| MCP tools that change data | `auto`, set for each tool in the toolset’s `configs`. Use `always_ask` on a tool if you cannot undo its changes outside the sandbox | Set `always_ask` in the toolset’s `default_config`, so a tool without its own policy still waits for approval |
+| Custom tools | `auto`. Use `always_ask` on a tool if you cannot undo its effects or if relayed end-user text alone should not make it run | The default, `always_allow`, passes every call to your application without a check |
 
-The toolset in [Give the agent the smallest tool set](#give-the-agent-the-smallest-tool-set) applies these policies.
+The toolset in [Give the agent the smallest tool set](#give-the-agent-the-smallest-tool-set) applies these policies to the built-in tools.
 
-The [`auto` policy](managed-agents-permission-policies.md#let-the-server-evaluate-each-call-with-auto) lets the server run a call, deny it, or pause for approval. A person cannot approve every call in a long run, so the server checks each one instead. Pair `auto` with limited networking, a key with narrow permissions, a budget, and an alert on idle sessions. `auto` is not a human checkpoint, so if a person must review a tool’s calls before they run, configure `always_ask` on that tool.
+The [`auto` policy](managed-agents-permission-policies.md#let-the-server-evaluate-each-call-with-auto) lets the server allow a call, deny it, or pause for approval. A person cannot approve every call in a long run, so the server checks each one instead. Pair `auto` with limited networking, a key with narrow permissions, a budget, and an alert on idle sessions. `auto` is not a human checkpoint, so if a person must review a tool’s calls before they run, use `always_ask` on that tool.
 
-`auto` treats text in `user.message` events and the description in a `user.define_outcome` event as your instruction, including end-user text you relay.
+`auto` treats text in `user.message` events and the description in a `user.define_outcome` event as your instruction, including end-user text you relay. `auto` can also read earlier tool results, and text in a result can influence how the server evaluates a later call. See [Let the server evaluate each call with `auto`](managed-agents-permission-policies.md#let-the-server-evaluate-each-call-with-auto).
 
-A paused session waits indefinitely, so an unattended session needs a client that answers paused calls or interrupts the session.
+A paused session waits indefinitely, so an unattended session needs a client that answers paused calls or interrupts the session. In a session with async tools, a call that waits for approval doesn’t stop the agent’s other work. See [Approvals hold one call](https://platform.claude.com/docs/en/managed-agents/async-tools-safety#approvals-hold-one-call).
 
 Review each paused call before you allow it. A client that allows every call without showing it to a person is the same as `always_allow`. See [Respond to confirmation requests](managed-agents-permission-policies.md#respond-to-confirmation-requests) and [See how each call was evaluated](managed-agents-permission-policies.md#see-how-each-call-was-evaluated).
 
-Have a person approve each call to a tool that can move money, such as a tool for payments, withdrawals, transfers, or payouts. If the tool takes a permission policy, set it to `always_ask`, not `always_allow` or `auto`. If it’s a custom tool, don’t run a call until a person has approved it. For text to add to the agent’s system prompt, see [Payments, account numbers, and financial records](../../10-Prompting-Guides/build-with-claude-prompt-engineering-claude-prompting-best-practices.md#payments-account-numbers-and-financial-records).
+Your application runs custom tools, so run only the calls that are allowed. See [Act on the outcome of each call](managed-agents-permission-policies.md#act-on-the-outcome-of-each-call).
+
+Have a person approve each call to a tool that can move money, such as a tool for payments, withdrawals, transfers, or payouts. Set the tool’s permission policy to `always_ask`, not `always_allow` or `auto`. If it’s a custom tool, don’t run a call until a person has approved it. For text to add to the agent’s system prompt, see [Payments, account numbers, and financial records](../../10-Prompting-Guides/build-with-claude-prompt-engineering-claude-prompting-best-practices.md#payments-account-numbers-and-financial-records).
 
 ## Give the agent the smallest tool set
 
@@ -387,6 +391,8 @@ tools:
 ---
 ```
 
+The sample leaves `lookup_order` on `always_allow` because the tool only reads and the application checks its calls.
+
 An [agent update](managed-agents-agent-setup.md#update-semantics) replaces the whole `tools` array, so send every entry you want to keep.
 
 An agent update reaches only new sessions, so also check deployments, agents that list this agent, and existing sessions:
@@ -398,13 +404,13 @@ An agent update reaches only new sessions, so also check deployments, agents tha
 Limit MCP servers and custom tools to what the agent needs, too:
 
 - **MCP servers:** An MCP toolset enables every tool the server exposes by default. Set `default_config.enabled` to `false` and enable named tools, so tools a server adds later stay off. Remove servers the agent does not use. See [MCP connector](managed-agents-mcp-connector.md#configure-which-mcp-tools-are-available).
-- **Custom tools:** Your application runs them, and permission policies do not apply. Validate each call’s input in your application and limit what the tool can touch.
+- **Custom tools:** Your application runs them. Validate each call’s input in your application and limit what the tool can touch.
 
 ## Keep untrusted input away from powerful tools
 
 Check which tools and credentials an agent holds whenever it reads untrusted input, which is text that someone outside your team can write. This section uses two terms:
 
-- **Untrusted input:** Webpages, search results, support tickets, emails, repository files, uploads, MCP server results, and end-user messages that you relay
+- **Untrusted input:** Webpages, search results, support tickets, emails, repository files, uploads, MCP server results, custom tool results that carry outside text, and end-user messages that you relay
 - **Powerful tools:** `bash`, `write`, `edit`, `web_fetch`, `web_search`, MCP tools and custom tools that write or send data, and any tool that uses a credential
 
 Text in untrusted input can tell the agent to use a powerful tool it holds. The support agent reads tickets, so it reaches your order API only through the custom tool `lookup_order`. Your application checks that the order belongs to the ticket’s sender.
@@ -413,7 +419,7 @@ Text in untrusted input can tell the agent to use a powerful tool it holds. The 
 |----|----|----|
 | Tickets, emails, or uploads | `bash` with a credential | Replace `bash` with a custom tool that does one thing. If the agent must keep `bash`, approve each call with `always_ask` |
 | Webpages or search results | Writing files or changing records | Turn off the web tools, or limit them to sites you operate or trust |
-| MCP results or repository files | MCP tools that write | Keep the MCP toolset on `always_ask`, and enable only the tools the agent needs |
+| MCP results or repository files | MCP tools that write | Use `always_ask` on an MCP tool that writes if you cannot undo its changes. Also, use it if text in a tool result should not be enough to make it run. Enable only the tools the agent needs |
 | A mounted GitHub repository | Any tool | Mount only repositories you trust. An agent with `read` loads skills from the repository’s `.claude/skills` directory as agent instructions, with no review step. See [Load skills from a GitHub repository](managed-agents-skills.md#load-skills-from-a-github-repository) |
 | Any untrusted input | Writing to a [memory store](managed-agents-memory.md#attach-a-memory-store-to-a-session) | Attach the store as `read_only` unless the agent must write. The default is `read_write`, and later sessions read saved text as trusted memory |
 

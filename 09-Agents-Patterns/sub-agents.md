@@ -2,8 +2,8 @@
 title: "Create custom subagents - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sub-agents"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-12T06:21:10Z"
-last_modified: "Sat, 12 Dec 2026 04:36:11 GMT"
+fetched_at: "2026-12-16T06:21:06Z"
+last_modified: "Wed, 16 Dec 2026 05:19:56 GMT"
 tags: ["agents", "claude-code", "subagents"]
 ---
 
@@ -1136,7 +1136,7 @@ The fork appears in a panel below your prompt and runs in the background while y
 
 ### [](#observe-and-steer-running-forks)Observe and steer running forks
 
-Running forks appear in a panel below the prompt input, with one row for the main session and one for each fork. When a fork finishes successfully, Claude Code removes its row. Claude Code keeps the row of a fork that failed or that you stopped for 30 seconds, [the same as for any other background subagent](#run-subagents-in-foreground-or-background). Before v2.1.232, Claude Code kept a finished fork’s row for 30 seconds as well. Use these keys to interact with the panel:
+Running forks appear in a panel below the prompt input, with one row for the main session and one for each fork. When a fork finishes successfully, Claude Code removes its row. Claude Code keeps the row of a fork that failed or that you stopped for 30 seconds, [the same as for any other background subagent](#run-subagents-in-foreground-or-background). Use these keys to interact with the panel:
 
 | Key | Action |
 |:---|:---|

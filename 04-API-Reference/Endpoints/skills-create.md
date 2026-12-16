@@ -2,7 +2,7 @@
 title: "Create Skill - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/skills/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-08T06:25:55Z"
+fetched_at: "2026-12-16T06:21:37Z"
 tags: ["api"]
 ---
 
@@ -53,7 +53,7 @@ Only needed for credentials that can act on more than one Workspace. A credentia
 
 
 
-files: array of file
+"files\[\]": array of file
 
 
 
@@ -112,6 +112,14 @@ HTTP status 400error_code: "organization_on_hold"
 
 
 Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
+
+
+
+HTTP status 400error_code: "storage_quota_exceeded"
+
+
+
+The organization's file storage quota is exhausted. Delete files to free up space, then retry the upload.
 
 
 

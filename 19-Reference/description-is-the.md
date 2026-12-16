@@ -2,7 +2,7 @@
 title: "Description  is the"
 source_url: "https://www-cdn.anthropic.com/0178870bcc05e62ab4fd7191e6d52543e2dbc258.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-15T06:25:40Z"
+fetched_at: "2026-12-16T06:22:36Z"
 tags: ["news-research"]
 ---
 

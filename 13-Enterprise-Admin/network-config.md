@@ -2,8 +2,8 @@
 title: "Enterprise network configuration - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/network-config"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-12T06:21:14Z"
-last_modified: "Sat, 12 Dec 2026 04:36:38 GMT"
+fetched_at: "2026-12-16T06:21:26Z"
+last_modified: "Wed, 16 Dec 2026 05:26:08 GMT"
 tags: ["agents", "authentication", "claude-code", "enterprise"]
 ---
 
@@ -234,7 +234,7 @@ Claude Code requires access to the following URLs. Allowlist these in your proxy
 | `api.github.com` | [PR review status](../02-Claude-Code-CLI/interactive-mode.md#pr-review-status) and auto mode’s [repository visibility](../02-Claude-Code-CLI/auto-mode-config.md#define-trusted-infrastructure) check for `github.com` repositories. Optional: if you block this host, Claude Code runs without these checks |
 | `raw.githubusercontent.com` | Changelog feed for [`/release-notes`](../02-Claude-Code-CLI/commands.md). In interactive sessions, Claude Code also fetches it in the background at startup when its cached changelog doesn’t yet cover the running version, such as the first start after an update; non-interactive and cloud sessions never fetch it |
 | `*-review.googlesource.com` | Gerrit change lookup on `googlesource.com` checkouts. When a Claude Desktop Code tab session starts or resumes on a [trusted](../02-Claude-Code-CLI/permissions.md#project-allow-rules-and-workspace-trust) checkout whose `origin` is a `googlesource.com` host, Claude Code asks that host’s `-review` server anonymously for the open change matching HEAD’s `Change-Id`, once per start or resume. Other session types skip the lookup, and no other Gerrit host is contacted. Optional: disable with [`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`](../02-Claude-Code-CLI/env-vars.md) |
-| `http-intake.logs.us5.datadoghq.com` | Operational telemetry events, sent only when the CLI uses the Anthropic API directly, never for Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry. Optional: disable with [`DISABLE_TELEMETRY`](data-usage.md#telemetry-services) or `DO_NOT_TRACK` |
+| `http-intake.logs.us5.datadoghq.com` | Operational telemetry events, sent only when the CLI uses the Anthropic API or an [LLM gateway](llm-gateway.md) at `ANTHROPIC_BASE_URL`. Not sent when you configure the CLI for Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry. Optional: disable with [`DISABLE_TELEMETRY`](data-usage.md#telemetry-services) or `DO_NOT_TRACK` |
 | `browser-intake-us5-datadoghq.com` | Operational error reports, sent when the CLI uses the Anthropic API directly and a server-side rollout gate enables them. Optional: disable with `DISABLE_ERROR_REPORTING` or `DISABLE_TELEMETRY`; see [Telemetry services](data-usage.md#telemetry-services) |
 | `formulae.brew.sh` | Update version checks on Homebrew installs. Other install methods don’t contact this host |
 | `code.claude.com` | Claude Code documentation lookups by the built-in claude-code-guide agent and pre-approved WebFetch requests. Blocking this host only affects documentation lookups |

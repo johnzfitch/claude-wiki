@@ -2,7 +2,7 @@
 title: "Strengthening our defenses against distillation attacks \\ Anthropic"
 source_url: "https://www.anthropic.com/research/distillation-defenses"
 category: "19-Reference"
-fetched_at: "2026-12-15T06:25:52Z"
+fetched_at: "2026-12-16T06:22:35Z"
 tags: ["news-research"]
 ---
 
@@ -27,9 +27,9 @@ Related articles
 
 - Security
 
-  Sep 10, 2026
+  Dec 15, 2026
 
-  [Detecting and countering misuse of AI: September 2026](https://www.anthropic.com/threat-intelligence-report-september-2026)
+  [Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine](disrupting-deceptive-recruitment-russia.md)
 
 [View more](https://www.anthropic.com/search?topic=safeguards)
 

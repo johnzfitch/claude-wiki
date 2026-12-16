@@ -146,7 +146,7 @@ Whether a request names a workspace depends on the key’s scope:
 
 To find a workspace’s ID, use either of these:
 
-- The **ID** column on the [Workspaces](settings-users.md) page in the Claude Console. The page lists the default workspace too.
+- The **ID** column on the [Workspaces](settings-workspaces.md) page in the Claude Console. The page lists the default workspace too.
 - [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. in the Admin API. It includes the default workspace only when you pass `include_default=true`.
 
 The following samples set the header on one request. With the SDK, you can also set it once for every request from a client:

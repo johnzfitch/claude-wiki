@@ -2,8 +2,8 @@
 title: "Run tool calls from code with Code Mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-mode"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:20:48Z"
-last_modified: "Sat, 12 Dec 2026 04:36:10 GMT"
+fetched_at: "2026-12-16T06:21:21Z"
+last_modified: "Wed, 16 Dec 2026 05:34:43 GMT"
 tags: ["claude-code"]
 ---
 
@@ -87,7 +87,7 @@ Before you turn on Code Mode, check that you can accept these limits:
 - **Long-running code**: unless [code can run in the background](#long-running-code), you wait for it to finish, and it stops after ten minutes
 - **Connectors**: you can’t use [file transfers](../06-MCP-Tools/General/mcp.md#send-files-to-a-connector) to send files
 - **Hooks**: by default, expect a [refused tool call](#tool-call-refused-by-a-hook) when a `PreToolUse` hook doesn’t finish, and a [call that can still run](#tool-call-ran-after-a-hook-failed) when the hook fails another way
-- **Unavailable features**: you can’t use [Remote Control](remote-control.md), [Claude in Chrome](../03-IDE-Integrations/chrome.md), or [computer use](computer-use.md)
+- **Unavailable features**: you can’t use [Remote Control](remote-control.md), [Claude in Chrome](../03-IDE-Integrations/chrome.md), [computer use](computer-use.md), or [MCP events](../06-MCP-Tools/General/mcp.md#mcp-events)
 - **Moving the session**: you can’t move the session to the Desktop app or turn it into a [background session](../09-Agents-Patterns/agent-view.md), and `/fork` can’t start a background copy
 
 ## [](#requirements)Requirements

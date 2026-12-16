@@ -2,7 +2,7 @@
 title: "Create Action URL - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/user_profiles/action_urls/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-08T06:25:40Z"
+fetched_at: "2026-12-16T06:21:36Z"
 tags: ["api"]
 ---
 
@@ -247,7 +247,19 @@ string
 
 
 
+"admin-ip-allowlist-2026-10-22"
+
+
+
 "ce-claude-code-managed-settings-2026-10-06"
+
+
+
+"ce-connectors-2026-09-16"
+
+
+
+"ce-project-tags-2026-10-09"
 
 
 
@@ -256,6 +268,10 @@ string
 
 
 "google-managed-data-controls-2026-09-01"
+
+
+
+"platform-efs-attestation-2026-11-05"
 
 
 
@@ -419,7 +435,6 @@ cURL
 curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID/action_urls \
     -H 'Content-Type: application/json' \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: user-profiles-2026-08-18' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
           "action": {

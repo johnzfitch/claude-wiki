@@ -2,7 +2,7 @@
 title: "Get started with the Team plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9267247-how-do-i-get-started-with-the-team-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-15T06:25:31Z"
+fetched_at: "2026-12-16T06:22:11Z"
 tags: ["api", "billing"]
 ---
 
@@ -43,11 +43,11 @@ What else happens during an in-place upgrade:
 
 - Any credits you bought directly from us are refunded.
 
-- Public projects in your account become private once the upgrade is complete. Project owners can give others in their organization access to the project from its **Share** menu. For details, see **[Manage project visibility and sharing](../15-Claude-AI-Features/manage-project-visibility-and-sharing.md)**.
+- Public projects in your account become private once the upgrade is complete. Project owners can give others in their organization access to the project from its **Share** menu. For details, see **[Manage project visibility and sharing](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing)**.
 
-- If you upgrade in place from Pro, Max, or Ultra, artifacts you shared with "Anyone with the link" stay public. External sharing starts on for your Team, so these links keep working and members can also choose "Anyone with the link." An Owner or Primary Owner can turn off External sharing in **Organization settings \> Artifacts**, which stops these links from working until it's turned back on, except for artifacts you allow individually. If you upgrade from Free, External sharing starts off. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+- If you upgrade in place from Pro, Max, or Ultra, artifacts you shared with "Anyone with the link" stay public. External sharing starts on for your Team, so these links keep working and members can also choose "Anyone with the link." An Owner or Primary Owner can turn off External sharing in **Organization settings \> Artifacts**, which stops these links from working until it's turned back on, except for artifacts you allow individually. If you upgrade from Free, External sharing starts off. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
 
-- Legacy artifacts (made in a chat) that you published also stay public, whichever plan you upgrade from, and turning off External sharing doesn't change that. A copy you made with "Make a copy to publish?" is different: it follows External sharing, like the artifacts in the item above. Only the person who published one can unpublish it, from the chat where it was made. Unpublishing can't be undone. Learn more in **[Share artifacts](https://support.claude.com/en/articles/9547008)**.
+- Legacy artifacts (made in a chat) that you published also stay public, whichever plan you upgrade from, and turning off External sharing doesn't change that. A copy you made with "Make a copy to publish?" is different: it follows External sharing, like the artifacts in the item above. Only the person who published one can unpublish it, from the chat where it was made. Unpublishing can't be undone. Learn more in **[Share artifacts](../15-Claude-AI-Features/share-artifacts-claude-help-center.md)**.
 
 - If you’ve claimed monthly API credits on your Max or Ultra plan, your Max or Ultra link ends. A Team Owner or Primary Owner can claim the team’s credits once the Team plan has been active for seven days.
 
@@ -55,7 +55,7 @@ What else happens during an in-place upgrade:
 
 ### Apple App Store subscribers
 
-Because Apple doesn't allow third-party cancellation of App Store subscriptions, in-place upgrades work differently if you signed up for Pro, Max, or Ultra through the Apple App Store. By default, you will upgrade to a new, separate Team organization. If you'd prefer to upgrade in place, you’ll need to **[cancel your iOS subscription](cancel-your-pro-or-max-subscription.md#h_54384c9962)** first and wait for the billing period to end.
+Because Apple doesn't allow third-party cancellation of App Store subscriptions, in-place upgrades work differently if you signed up for Pro, Max, or Ultra through the Apple App Store. By default, you will upgrade to a new, separate Team organization. If you'd prefer to upgrade in place, you’ll need to **[cancel your iOS subscription](https://support.claude.com/en/articles/8325617-cancel-your-pro-or-max-subscription#h_54384c9962)** first and wait for the billing period to end.
 
 ### Google Play Store subscribers
 
@@ -83,4 +83,4 @@ To claim, you need to be a Primary Owner or Owner on your Team plan and have the
 
 4.  Review the **[Supplemental Credit Terms](https://www.anthropic.com/legal/credit-terms)**, then select "Link organization."
 
-Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.

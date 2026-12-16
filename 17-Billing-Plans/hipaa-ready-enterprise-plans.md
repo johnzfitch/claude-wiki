@@ -2,7 +2,7 @@
 title: "HIPAA-ready Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-15T06:25:07Z"
+fetched_at: "2026-12-16T06:21:40Z"
 tags: ["api", "billing", "enterprise"]
 ---
 
@@ -97,7 +97,7 @@ Once enabled, you'll see a checkmark in the **HIPAA Compliance** section of orga
 
 The onboarding modal will guide you through next steps for your team.
 
-For help with the BAA, the Implementation Guide, or post-enablement questions, reach out to your Anthropic account team or **[our support team](../15-Claude-AI-Features/how-to-get-support.md)**.
+For help with the BAA, the Implementation Guide, or post-enablement questions, reach out to your Anthropic account team or **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
 
 ------------------------------------------------------------------------
 

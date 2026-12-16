@@ -75,7 +75,7 @@ PR Steward works with repositories on github.com or a connected [GitHub Enterpri
 
 ### [](#what-pr-steward-costs)What PR Steward costs
 
-PR Steward’s usage is billed by tokens to your organization’s [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md). It has no spend limit of its own until you [set one](pr-steward-setup.md#set-pr-steward%E2%80%99s-spend-limits), which takes an Owner role.
+PR Steward’s usage is billed by tokens to your organization’s [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans). It has no spend limit of its own until you [set one](pr-steward-setup.md#set-pr-steward%E2%80%99s-spend-limits), which takes an Owner role.
 
 ## [](#next-steps)Next steps
 

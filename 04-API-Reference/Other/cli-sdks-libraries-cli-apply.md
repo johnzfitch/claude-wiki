@@ -2,7 +2,7 @@
 title: "Manage resources as code with ant apply - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/apply"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-08T06:25:57Z"
+fetched_at: "2026-12-16T06:21:21Z"
 tags: ["agents", "api"]
 ---
 
@@ -111,13 +111,15 @@ claude-lock.json
       "id": "agent_011CYm1BLqPXpQRk5khsSXrs",
       "version": "1",
       "hash": "d23251c8d99b3613a64f3f8d87f5fad4",
-      "remote_hash": "1b771bee5bdbf600a5ad972fdac32d94"
+      "stamp": "1"
     }
   }
 }
 ```
 
-Commit it with your files. It’s how the next run, on your machine or in CI, finds these resources instead of creating them again, and it’s where you read an agent’s ID to [start a session](managed-agents-sessions.md). The two hashes fingerprint what was last sent and what the API returned. That’s how a later run detects an edited file, or a resource changed outside these files.
+Commit it with your files. It’s how the next run, on your machine or in CI, finds these resources instead of creating them again, and it’s where you read an agent’s ID to [start a session](managed-agents-sessions.md).
+
+The `hash` field fingerprints what `ant apply` last sent, so a later run can detect an edited file. To detect an edit made outside these files, the command compares an agent’s or skill’s recorded version with the current one. For any other resource, it compares the `updated_at` timestamp recorded in `stamp`.
 
 ## Grow it into a project
 
@@ -323,6 +325,10 @@ Running `ant apply` with no arguments reconciles every file the lockfile tracks.
 
 If a resource was edited, archived, or deleted outside these files (in the Claude Console, for example), the plan ends with `This plan cannot be applied:` and the reason. The command then exits with `refusing to apply`. Pass `--force` to overwrite the edit or create a replacement.
 
+[Pausing or unpausing a deployment](managed-agents-scheduled-deployments.md#managing-deployment-lifecycle) counts as an edit outside these files. This includes an [automatic pause after a failed run](managed-agents-scheduled-deployments.md#failure-behavior). Before you pass `--force` to clear the refusal, check that nobody made other changes, because the flag overwrites those too. It doesn’t unpause the deployment.
+
+`ant apply` can also refuse a deployment that nobody edited, because some older versions read the `async_tools` field in the deployment response as an edit. To avoid this, update to CLI version 2.18.0 or later. From that version on, the command refuses a deployment that was paused or unpaused since its last apply, even if the server paused it after a failed run. Each time, check that nobody made other changes to your resources, and then pass `--force` for that apply only.
+
 Deleting a file leaves its resource in place with a warning, and `--prune` removes it (archiving it, or deleting it for a skill). Renaming a file therefore declares a new resource and leaves the old one in place until you prune.
 
 `ant apply` can’t adopt a resource you created in the Console or with `ant beta:agents create`. Only what’s in the lockfile is managed, and applying a file that describes an existing agent creates a second one. If you downloaded your agent from the Console with **Export as code**, the download includes its own `claude-lock.json`, so applying it updates the resources you built there.
@@ -334,7 +340,7 @@ Without a terminal, `ant apply` prints the plan and stops with `cannot ask for c
 - Run `ant apply --yes .` on your default branch after merge, naming the project directory. A bare `ant apply --yes` reconciles only files the lockfile already tracks and skips a newly added one.
 - On pull requests, run `ant apply --dry-run .` to print the plan for reviewers. It’s informational only and exits 0 even when the plan is blocked.
 - Commit the updated `claude-lock.json` at the end of the job, even when the apply step failed partway, because a partial apply still records what it created.
-- Run one apply at a time, because nothing locks the lockfile.
+- Run one apply at a time. `ant apply` stops a second run only when the same user runs both on the same machine with the same lockfile.
 - Authenticate with [Workload Identity Federation](manage-claude-workload-identity-federation.md) rather than a stored API key, as an identity that reaches the organization and workspace recorded in `claude-lock.json`. `ant apply` refuses credentials that resolve to any other organization or workspace.
 
 This GitHub Actions workflow does all of that except the pull request plan. It applies on every push to `main`:
@@ -369,7 +375,7 @@ jobs:
           ref: main # the tip of main, so a queued run has the previous run's lockfile commit
       - name: Install the ant CLI
         run: |
-          VERSION=2.17.0
+          VERSION=2.20.0
           curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_linux_amd64.tar.gz" \
             | sudo tar -xz -C /usr/local/bin ant
       - name: Fetch GitHub OIDC token

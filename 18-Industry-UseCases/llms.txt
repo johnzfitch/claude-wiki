@@ -140,7 +140,7 @@ Path: 18-Industry-UseCases/advantage-solutions.md
 
 # Advantage Solutions gives frontline managers 70,000 hours back with Claude
 
-[Contact sales](https://www.claude.com/contact-sales)
+[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Retail Services
@@ -731,7 +731,7 @@ Path: 18-Industry-UseCases/airops.md
 
 # AirOps doubles team productivity and ships agents in weeks with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -1061,6 +1061,115 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### Re-engineering how a global enterprise builds itself
+
+---
+
+## Alter Domus Claude Platform case study | Claude by Anthropic | Claude by Anthropic
+
+Source: https://www.claude.com/customers/alter-domus
+Path: 18-Industry-UseCases/alter-domus.md
+
+# Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+[Try Claude](https://claude.ai)
+
+Industry:  
+Financial services
+
+Company size:  
+Large
+
+Product:  
+Claude Platform
+
+Partner:  
+AWS
+
+Location:  
+EMEA
+
+95%
+
+of Alter Domus employees actively use DomusAI, the company’s AI assistant platform
+
+132,345 +
+
+documents processed every month through automated document extraction, 74% with no human touch
+
+Alter Domus administers private markets funds for asset managers and investors around the world, running the accounting, reporting and investor servicing that sit behind each fund. Its more than 7,000 people spend much of their day reviewing, creating and editing documents: capital calls, distribution notices, capital account statements, and the policies that govern how each one is handled. Its adoption of AI has a clear rationale: let Claude process more of the documentation so its experts can spend more of the day on clients. The company’s AI platform is built on Claude and runs on Amazon Bedrock.
+
+## With Claude, Alter Domus:
+
+- Brought 95% of employees onto DomusAI, its AI assistant platform, for research, drafting, review and policy questions
+- Processes more than 132,345 documents a month, 74% of them with no human touch
+- Lets operations teams build and tune their own document Blueprints, so a new document type is a configuration change rather than a coding project
+- Gave teams the tools to build 1,575 specialist assistants of their own inside DomusAI
+- Runs every AI call through one governed platform with one set of guardrails
+- Moved specialists’ time from finding and keying data to exceptions, discrepancies and client questions
+
+## The challenge
+
+### Growth that was held back by manual processing
+
+Private markets run on inefficient document flow. Every capital call, distribution and quarterly valuation lands at Alter Domus as a document that someone reads, keys and checks before anything can move. And every new fund brings more of them.
+
+Under the old model that meant more people entering data and checking routine paperwork, and experienced specialists spending their days on work that did not need their judgment. Finding answers was slow for the same reason. Policies, procedures and client guidance sat across different systems, funds and jurisdictions, so specialists spent longer finding the right answer than acting on it.
+
+“Every new fund adds more than documents. It adds data to extract, figures to reconcile and information to check across investments, investors and jurisdictions. As that complexity compounds, manual work consumed more of our specialists’ time, leaving less capacity for the judgment and attention our clients need,” explained Demetry Zilberg, Chief Technology Officer, Alter Domus.
+
+Clients pay for accurate data on time and for a person who can answer when something needs attention. Alter Domus wanted more of every day to go to that, without compromising accuracy. That set the bar for the technology: read financial documents accurately, and run inside the company’s own security perimeter.
+
+## The solution
+
+### One governed platform, built on Claude and AWS
+
+The plan was for AI to take on more of the repetition so that people could apply their judgment where it makes the biggest difference: with clients. The technology organization, led by Chief Technology Officer Demetry Zilberg, made one decision early. Rather than let each team stand up its own AI tools, Alter Domus would build one platform that every product sat on top of: one set of guardrails, one place every AI call is governed, one library of what has been built.
+
+Alter Domus already ran on AWS, so building the platform there kept every document and every query inside the environment its security and compliance controls already covered. Governance and data protection were designed in from the start rather than added later.
+
+Two things mattered in choosing what to build on: how accurately the model read the dense, varied financial documents the business handles, and whether it could run on infrastructure the company already trusted. Claude, running on Amazon Bedrock, met both.
+
+“We didn’t want ten teams building ten different ways to ask an AI a question. Claude gave us one platform we could govern properly and still get out of people’s way fast enough that they’d actually use it,” said Wilson Tsai, Head of Data & AI Engineering at Alter Domus
+
+### DomusAI for answers, a processing engine for documents
+
+The team built two capabilities with Claude: DomusAI for the questions people ask, and a processing engine for the documents that arrive.
+
+DomusAI is Alter Domus’s internal AI assistant. Every employee can use it to search the company’s trusted knowledge, draft and review documents, and get answers to policy, reconciliation and process questions, all against their own documents and inside the platform’s guardrails. Teams can also build specialist assistants for their own processes and share them. So far they have built 1,575. For example, one of Alter Domus’ accounting teams built a review agent to run a ‘Look-up’ process across 4,000 GAAP statements. This saved approximately 5,000 hours, or 625 working days.
+
+The Claude-powered document processing engine reads incoming financial documents, from capital account statements and capital calls to distribution notices and valuations, classifies each one and extracts the fields the business needs. A Blueprint for each document type defines what to extract and how to validate it. Checks run during processing, and validated data flows straight into operational systems.
+
+The operations teams own the Blueprints. They tune classification and extraction for the documents they know best, without writing code or waiting on engineering, and a Blueprint one team builds is shared with the rest. When a new document format arrives, it is a configuration change rather than a script to write and maintain.
+
+  
+## The outcome
+
+### Faster answers for clients
+
+Clients feel the difference first: fewer delays, more consistent information and quicker answers when something needs attention. Two shifts in how work gets done make that possible, starting with the document flow.
+
+The document engine processes more than 132,345 documents a month, and 74% of them are extracted without anyone touching them. Specialists review the rest: the exceptions, the discrepancies and the complex terms. Their time goes to the work that protects quality and resolves client questions rather than to locating fields and keying values.
+
+Because volume no longer translates directly into manual review, Alter Domus can take on new mandates and put the capacity it gains into the parts of the service that need a person. Where document review sits on the path to onboarding, faster processing also helps new funds go live sooner.
+
+DomusAI reached 95% of employees, 51% of them daily, which is the kind of adoption that only happens when a tool is faster than asking a colleague. Answers are more consistent across teams and jurisdictions because everyone draws on the same knowledge. That reclaimed time is the point of the investment. It goes to the client on the other end of the call.
+
+Alter Domus is now taking the same service directly to clients, with an AI assistant to let clients ask questions of their own fund data and get answers from the source, and a tool that reads and routes incoming client email. In Q4 2026, Alter Domus will begin piloting agents that start process steps on schedule and escalate the exceptions. Each product sits on the same platform, and the aim is the same throughout: shorten the distance between receiving information and acting on it.
+
+  
+## Related stories
+
+
+### MVB Bank gives its teams 87,000 hours back with Claude
+
+
+### How Capitec uses Claude to safely serve 26 million bank clients
+
+
+### etoro rebuilds its apps, agents, and brand with Claude
+
+
+### Transforming e-commerce in Latin America
 
 ---
 
@@ -3708,7 +3817,7 @@ Path: 18-Industry-UseCases/blank-metal-qa.md
 
 # How Blank Metal, a lean professional services firm, runs on Claude Cowork
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services
@@ -3924,6 +4033,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -3931,9 +4043,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -4027,6 +4136,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -4034,9 +4146,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -4412,7 +4521,7 @@ Path: 18-Industry-UseCases/brainlabs.md
 
 # How Brainlabs gave 1k+ marketers at its media agency an AI coworker with Claude Cowork and skills
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services
@@ -4851,6 +4960,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -4858,9 +4970,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -5227,6 +5336,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -5234,9 +5346,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -5328,6 +5437,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -5336,8 +5448,114 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 ### etoro rebuilds its apps, agents, and brand with Claude
 
+---
 
-### Transforming e-commerce in Latin America
+## Canva Claude Enterprise case study | Claude by Anthropic
+
+Source: https://www.claude.com/customers/canva
+Path: 18-Industry-UseCases/canva.md
+
+# Canva empowers employees across teams with Claude
+
+[Try Claude](https://claude.ai)
+
+Industry:  
+Software
+
+Company size:  
+Medium
+
+Product:  
+Claude Enterprise
+
+Location:  
+Asia Pacific
+
+5,000 employees
+
+empowered with Claude for Work across all teams
+
+65% adoption
+
+reporting daily AI use for productivity
+
+Canva, a leading design and collaboration platform with over 5,000 employees, empowered their teams with Claude for Work, resulting in rapid demand and widespread adoption across the organization. Claude quickly became a highly popular ‘go-to’ tool, with employees showing remarkable enthusiasm for its capabilities. From engineers to product managers, teams across Canva use Claude to bring their ideas to life.
+
+With Claude, Canva:
+
+- Democratizes prototyping, allowing employees to create designs without specialized tools
+- Boosts engineering productivity with powerful code generation
+- Allows team members to quickly write copy in the correct tone and nuance, ideal for polishing content and allowing brand voice consistency
+- Empowers business teams to create custom solutions independently
+
+## Building an experimental AI ecosystem
+
+When Canva began formalizing and expanding their AI assistant tooling in mid-2024, they approached it differently than traditional technology rollouts. They embraced a top-down philosophy driven by their founders, which aimed to help empower Canva’s workforce through familiarity with the technology. Samantha Garrett, who heads Canva’s internal AI Solutions team within the IT Department explains, “We knew it was up to us to give our team the space and time to test, learn and discover what good prompting looks like.”
+
+Instead of locking in a single AI vendor, Canva deliberately created an ecosystem of AI tools to offer their employees. Garrett explains, “We knew there would be rapid developments in different tools that would benefit different groups. We wanted to provide room for experimentation.”
+
+## Why Claude stood out in Canva’s AI toolbox
+
+In this multi-vendor environment, Claude stood out as a great ‘go-to tool’ for many employees. Garrett notes, “Claude has been an extremely popular choice over the last six months.”
+
+Demand for Claude licenses quickly outpaced supply, creating enthusiasm within the company. As Garrett recalls, “We had people begging for Claude accounts—literally.”
+
+Beyond its technical capabilities, Claude’s approachable interface and communication style were key differentiators. “People can’t pinpoint it, but Claude has this vibe in the way it responds. The way it communicates leaves you feeling warm afterwards.”
+
+Another crucial factor was the enterprise-ready nature of [Claude for Work](enterprise.md). “We felt Claude was built enterprise-first, with all the features we truly care about. Even though it was very early days for Claude for Work, we were impressed by their roadmap and saw it as a product that would continue to evolve in ways that would align with what we needed,” said Garrett.
+
+## How Claude enhances work across Canva
+
+Claude’s integration into Canva employees’ workflows supports several key use cases:
+
+- **Design prototyping**: Designers use Claude to simulate and iterate user testing of Canva templates, with Claude populating templates with content from screenshots.
+- **Component building**: Teams build interactive components that can be tested with real users without developer resources.
+- **Product visualization**: Product managers use Claude to develop prototypes of new features and visually explain concepts to engineers or designers.
+- **Collaboration**: Product managers and designers use Claude’s Projects feature to maintain context about product design styles, principles, and philosophies, creating reusable workspaces for consistent outputs.
+- **Code generation**: Engineers provide “overwhelming feedback about Claude’s excellent capabilities” in writing and optimizing code.
+
+Garrett explains: “One product manager commented, ‘Claude has allowed me to create prototypes I wouldn’t have attempted otherwise, giving me a visual way to communicate my ideas to the team.’” The Projects feature has been valuable, allowing teams to build design knowledge repositories for Claude. “It’s enabling people from non-design backgrounds to express concepts in a completely new way.”
+
+## From AI everywhere to AI impact
+
+Encouragement in testing, learning and experimenting with AI tools has quickly cultivated a culture of collaboration among Canva’s team, with employees regularly sharing their AI successes with one another. Garrett says, “We have internal Slack channels for sharing AI success stories. People regularly post videos showing ‘here’s this cool thing I did with Claude.’” Canva’s internal education team, Canva University, has also put together ‘AI school’ content for employees to learn and implement AI. This has contributed to 65% of team members recounting that they use AI to increase productivity and effectiveness either “everyday” or “often”.
+
+Looking ahead, the company is shifting from “AI everywhere” to “AI impact,” to better quantify the productivity gains and business benefits of their AI investments.
+
+## Navigating the AI future with Claude
+
+Canva’s AI journey represents a shift in technology adoption within organizations. Garrett reflects, “Never before have we seen new technologies adopted so quickly and integrated so meaningfully as part of the day-to-day.”
+
+In this evolving landscape, Canva employees value Claude’s enterprise capabilities, user-friendly interface, and high-quality outputs. Garrett concludes, “It’s key to encourage teams to experiment and learn as they go in a space that’s changing so quickly. Rather than waiting for all the answers, giving people the space to test ideas and adapt helps us grow with the technology—and shape where it goes next, together.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+## Related stories
+
+
+### How Doppel is building phishing defenses that repair themselves with Claude
+
+
+### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+
+
+### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
+
+
+### Re-engineering how a global enterprise builds itself
 
 ---
 
@@ -5433,6 +5651,9 @@ Internet banking went to production in November, and the bank is investing heavi
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -5440,9 +5661,6 @@ Internet banking went to production in November, and the bank is investing heavi
 
 
 ### Transforming e-commerce in Latin America
-
-
-### Scaling AI for over 12K employees
 
 ---
 
@@ -6360,7 +6578,7 @@ Path: 18-Industry-UseCases/chronograph.md
 
 # Chronograph scales operations and accelerates decision-making with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Financial services
@@ -6451,6 +6669,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -6458,9 +6679,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -7967,6 +8185,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -7974,9 +8195,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -9646,12 +9864,12 @@ Customer stories
 
 ## Canva Claude Enterprise case study | Claude by Anthropic
 
-Source: https://www.claude.com/customers/canva
+Source: https://www.anthropic.com/customers/canva
 Path: 18-Industry-UseCases/customers-canva.md
 
 # Canva empowers employees across teams with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](https://www.anthropic.com/solutions/enterprise#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -9733,7 +9951,7 @@ Usage is charged at API rates, based on what your team uses. Annual commitment r
 
 [Get the Enterprise plan](https://claude.ai/create/enterprise)
 
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
 
 [Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
@@ -10062,6 +10280,8 @@ Automotive
 
 Beneficial Deployments
 
+Construction and manufacturing
+
 Cybersecurity
 
 Ecommerce
@@ -10169,7 +10389,10 @@ Grid
 
 List
 
-303 stories
+304 stories
+
+
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
 
 
 ### How Doppel is building phishing defenses that repair themselves with Claude
@@ -10212,9 +10435,6 @@ List
 
 
 ### Mid-Ohio Food Collective rebuilds the software behind 2,500 food pantries with Claude
-
-
-### Montgomery County Food Bank extends a small team’s reach across the county with Claude
 
 [View more](customers.md)
 
@@ -10638,7 +10858,7 @@ Path: 18-Industry-UseCases/cyera-qa.md
 
 # Cyera on making Claude Cowork the front door to 40 tools
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Cybersecurity
@@ -10787,7 +11007,7 @@ Path: 18-Industry-UseCases/cyera.md
 
 # Cyera scales agentic AI across 1,500 employees with Claude Enterprise
 
-[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Cybersecurity
@@ -13310,7 +13530,7 @@ Customer story
 
 Canva empowers employees across teams with Claude
 
-[Read story](customers-canva.md)
+[Read story](canva.md)
 
 Customer story
 
@@ -14119,6 +14339,9 @@ He sees the rebuild as a beginning. “Claude is changing more than how quickly 
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -14126,9 +14349,6 @@ He sees the rebuild as a beginning. “Claude is changing more than how quickly 
 
 
 ### Transforming e-commerce in Latin America
-
-
-### Scaling AI for over 12K employees
 
 ---
 
@@ -14259,7 +14479,7 @@ Path: 18-Industry-UseCases/evenup.md
 
 # EvenUp cuts document drafting from 15 hours to 15 minutes with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Legal
@@ -14494,13 +14714,13 @@ Path: 18-Industry-UseCases/ferrovial.md
 
 [Try Claude](https://claude.ai)
 
-Ferrovial is a global infrastructure company transforming highways, airports and energy around the world. It employs more than 22,000 people, and its integrated business model supports the entire lifecycle of complex projects, from design and financing to construction, operation and maintenance. Anthropic spoke with Ángel Sánchez Bartolomé, Chief Technical Officer, and José Daniel García Espinel, Head of Innovation Strategy & Growth, about how Ferrovial’s Engineering Services department brought Claude Fable 5 into design, and what happened when its engineers asked it to read a set of bridge drawings.
+Ferrovial is a global infrastructure company transforming highways, airports and energy around the world. It employs more than 22,000 people, and its integrated business model supports the entire lifecycle of complex projects, from design and financing to construction, operation and maintenance. Anthropic spoke with Ángel Sánchez Bartolomé, Chief Technical Officer, and José Daniel García Espinel, Head of Innovation Strategy & Growth, about how Ferrovial’s Engineering Services department brought Claude Fable 5 into design.
 
 ## Anthropic: Ferrovial’s Engineering Services department leads design on highways, airports and other major infrastructure. What led you to bring AI into that work?
 
-**José Daniel García Espinel, Ferrovial:** Innovation and excellence are two company values that strongly shape our design work, and keeping to them takes a deep bench of top engineering talent across all the critical disciplines you need to design highways, airports, energy and other major infrastructure. The number of essential infrastructure projects is growing significantly, so we have to expand our teams in a market where competition for experienced talent is intense.
+**José Daniel García Espinel, Ferrovial:** Innovation and excellence are two company values that strongly shape our design work, and keeping to them takes a deep bench of top engineering talent across all the critical disciplines you need to design highways, airports, energy and other major infrastructure. The number of essential infrastructure projects is growing significantly, so we have to reach a market where competition for experienced talent is intense.
 
-Our first step was to use advanced AI models to take on the routine, time-consuming tasks, like quantifying all the steel reinforcement for each element of a bridge. That frees our experienced engineers to focus on higher-value work, which is more rewarding for them and supports their professional growth.
+Our first step was to use advanced AI models to take on the routine, time-consuming tasks. That frees our experienced engineers to focus on higher-value work, which is more rewarding for them and supports their professional growth.
 
 ## How did your engineers arrive at Claude, and what stood out when they tested it?
 
@@ -14512,7 +14732,7 @@ We have an extremely strong pipeline of work, and despite a major recruiting pus
 
 **Sánchez Bartolomé:** In design a lot of documents matter, but drawings are the most critical, because they define what will be built and they turn ideas into physical reality. Interpreting drawings is as fundamental to engineering as interpreting X-rays is to medicine. Structural drawings are governed by each client’s specific standards, and together those create a visual language that represents real-world elements through simple symbols and text, which a trained engineer understands easily.
 
-## You started with a job engineers find tedious, counting the steel reinforcement in a bridge. What happened when you gave it to Claude Fable 5?
+## You started with tasks engineers find tedious. What happened when you gave it to Claude Fable 5?
 
 **Sánchez Bartolomé:** Claude handles most engineering tasks very well, and drawings are where it has had the most to learn. One essential task in our work is estimating the quantities of materials, the steel, concrete and pavement in elements such as bridges, drainage systems or ramps, since those figures determine cost, schedule and labor. This takeoff work isn’t difficult for an engineer who’s trained to interpret drawings, but it is slow and tedious. That’s where we found a paradox. AI models that were capable of solving highly complex problems initially struggled with this seemingly simple task, and until recently AI could not perform it dependably. Accuracy has since improved, although we still check most of the numbers. When we find an error, we trace its cause and train the model to fix it, and the model has shown it can improve quickly.
 
@@ -14522,13 +14742,13 @@ We have an extremely strong pipeline of work, and despite a major recruiting pus
 
 These object-oriented 3D models are now required on the most complex projects. Even so, in several countries, including the US, the only contractual documents remain the 2D drawings. Before a road or bridge is built, a licensed professional engineer must sign and stamp every single drawing, certifying that the supporting calculations are correct. In most US states a 3D model may be attached for information only, so if the two disagree, the stamped drawings prevail. Being able to convert those stamped 2D drawings into 3D models with minimal human effort creates substantial new opportunities.
 
-## Faster design work can mean lower costs. Is that where the value is for Ferrovial?
+## Is faster design work valuable for Ferrovial?
 
-**García Espinel:** In our business, lowering engineering costs is important, but what’s even more valuable is improving the design solution so it better serves construction, concessionaire requirements, client needs and downstream activities. Design involves multiple coordination cycles within compressed schedules, so when we work faster we can do more iterations, and that leads to a stronger final outcome.
+**García Espinel:** In our business, what’s even more valuable is improving the design solution so it better serves construction, concessionaire requirements, client needs and downstream activities. Design involves multiple coordination cycles within compressed schedules, so when we work faster we can do more iterations, and that leads to a stronger final outcome.
 
 ## How are your engineers responding, and what do you have to get right as adoption grows?
 
-**García Espinel:** We envision AI models becoming embedded in everyday work, not as a top-down mandate from management, but as a capability our engineers are actively asking to use more. The challenge is balancing that enthusiasm for AI adoption with the need to make sound, expert decisions that protect confidentiality and manage intellectual property risks. Confidentiality is essential for us, because it protects our ideas and helps preserve our competitive advantage, so naturally we’ve had internal discussions about what information we should share with the model. Claude’s approach of keeping files in local folders gives us a stronger sense of privacy and control, but we need to work more on that. AI adoption is becoming an integral part of Engineering Services, and it’s improving operations and productivity in an activity that’s critical to our company.
+**García Espinel:** We envision AI models becoming embedded in everyday work, as a capability our engineers are actively asking to use more. Confidentiality is essential for us, because it protects our ideas and helps preserve our competitive advantage. AI adoption is becoming an integral part of Ferrovial, and it’s improving operations and productivity in an activity that’s critical to our company.
 
 ## Where does this go next, and how does it compare with earlier shifts in engineering design?
 
@@ -14685,7 +14905,7 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 ## Financial services | Claude by Anthropic
 
-Source: https://www.claude.com/solutions/financial-services
+Source: https://www.claude.com/solutions/finance
 Path: 18-Industry-UseCases/finance.md
 
 # Claude for financial services
@@ -15244,7 +15464,7 @@ Use plugins in Claude
 
 Plugins customize how Claude works for your role, team, and company. Each plugin bundles skills, connectors, and sub-agents into a single package, so you get a ready-to-go setup.
 
-[Learn more](../15-Claude-AI-Features/use-plugins-in-claude.md)
+[Learn more](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
 
 
 ## Connect Claude to your tools
@@ -16384,7 +16604,7 @@ Path: 18-Industry-UseCases/gitlab-enterprise.md
 
 # GitLab enhances productivity with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -17248,6 +17468,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -17255,9 +17478,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -18443,6 +18663,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -18450,9 +18673,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -19163,7 +19383,7 @@ Path: 18-Industry-UseCases/ig-group.md
 
 # IG Group boosts productivity and saves operational costs with Claude for Work
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Financial services
@@ -19265,6 +19485,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -19272,9 +19495,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -19484,6 +19704,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -19491,9 +19714,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -19577,6 +19797,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -19584,9 +19807,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -19597,7 +19817,7 @@ Path: 18-Industry-UseCases/irc-qa.md
 
 # A conversation with IRC on turning frontline health data into action in Burkina Faso
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Nonprofit
@@ -20077,7 +20297,7 @@ Path: 18-Industry-UseCases/jamf.md
 
 # How Jamf reached 89% active usage in eight weeks with Claude Enterprise in AWS Marketplace
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -20248,6 +20468,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -20255,9 +20478,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -21372,7 +21592,7 @@ Path: 18-Industry-UseCases/league.md
 
 # League cuts product development cycle times in half with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Healthcare
@@ -24735,6 +24955,8 @@ Path: 18-Industry-UseCases/mercado-libre.md
 
 # Transforming e-commerce in Latin America
 
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+
 ### Results
 
 - 100%: Merged code up year over year
@@ -24771,6 +24993,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -24778,9 +25003,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Scaling AI for over 12K employees
 
 ---
 
@@ -25814,7 +26036,7 @@ Path: 18-Industry-UseCases/miro-qa.md
 
 # How Miro’s champions run their week with Claude Cowork
 
-[Contact sales](https://www.claude.com/contact-sales)
+[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Software
@@ -26047,6 +26269,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -26054,9 +26279,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -26350,6 +26572,9 @@ Teams have identified more than 130 use cases, from an internal knowledge assist
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### How Capitec uses Claude to safely serve 26 million bank clients
 
 
@@ -26357,9 +26582,6 @@ Teams have identified more than 130 use cases, from an internal knowledge assist
 
 
 ### Transforming e-commerce in Latin America
-
-
-### Scaling AI for over 12K employees
 
 ---
 
@@ -26451,6 +26673,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -26458,9 +26683,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -26806,7 +27028,7 @@ Path: 18-Industry-UseCases/nbim.md
 
 # NBIM accelerates sovereign wealth management with enterprise-wide AI transformation
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Financial services
@@ -26894,6 +27116,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -26901,9 +27126,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -27122,6 +27344,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -27129,9 +27354,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -28296,6 +28518,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -28303,9 +28528,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -28402,6 +28624,9 @@ Optiver is building on this through Tech 2030, an internal strategy led by Braun
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -28409,9 +28634,6 @@ Optiver is building on this through Tech 2030, an internal strategy led by Braun
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -29370,6 +29592,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -29377,9 +29602,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -29429,6 +29651,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -29436,9 +29661,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -30014,6 +30236,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -30021,9 +30246,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -30767,7 +30989,7 @@ Path: 18-Industry-UseCases/prosper-global-qa.md
 
 # Prosper Global on what AI makes possible in humanitarian work
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments
@@ -30874,7 +31096,7 @@ Path: 18-Industry-UseCases/prosper-global.md
 
 # Prosper Global accelerates global humanitarian response to community feedback with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments
@@ -31091,7 +31313,7 @@ Path: 18-Industry-UseCases/pwc-qa.md
 
 # How PwC trained 400 consultants on Claude Code in a single session
 
-[See Enterprise plan](enterprise.md#pricing)[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Professional services
@@ -31426,6 +31648,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -31433,9 +31658,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -31583,7 +31805,7 @@ Path: 18-Industry-UseCases/quantium-qa.md
 
 # Quantium scales Claude across Australia’s largest enterprises
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services
@@ -32579,6 +32801,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -32586,9 +32811,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -33553,7 +33775,7 @@ Start from the Sales plugin's ready-made skills: account research, call prep, ca
 
 Get Enterprise security, full audit trails, and no training on your data by default on Team and Enterprise plans. See how sellers adopt Claude and what it costs.
 
-Announcing Salesforce in Claude (beta)
+Announcing Salesforce in Claude
 
 Claude works from a seller's book of business with 37 pre-built skills, covering everything from renewal prep to meeting follow-up. Every action lands back in Salesforce under the seller's existing permissions.
 
@@ -33582,7 +33804,7 @@ Research Lakeshore Industrial Group across the web, filings, recent news, and ou
 Connectors
 
 - [Hubspot](https://www.claude.com/marketplace/connectors/hubspot)
-- [Salesforce - Beta](https://www.claude.com/marketplace/connectors/salesforce-headless-360)
+- [Salesforce](https://www.claude.com/marketplace/connectors/salesforce)
 
 ### Account Brief: Lakeshore Industrial Group
 
@@ -33674,7 +33896,7 @@ Run in sandboxed containers with credential isolation, network controls, and aud
 
 ## Products that raise the bar for sellers
 
-### Claude Tag (beta)
+### Claude Tag
 
 Like a shared teammate for your team in every deal channel, you can tag @Claude to catch up on where deals stand, pull what the customer asked for on the last call, or draft mutual action plans. Sellers and managers work from the same context. Bigger jobs like a quarterly business review run in the background and can be shared in a thread.
 
@@ -33761,8 +33983,6 @@ Path: 18-Industry-UseCases/salesforce.md
 
 # Re-engineering how a global enterprise builds itself
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
-
 ### Results
 
 - +151%: Effective output per developer year over year
@@ -33822,7 +34042,7 @@ Path: 18-Industry-UseCases/satispay.md
 
 # How Satispay’s engineers write 75% of their code with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Financial services
@@ -33922,6 +34142,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -33929,9 +34152,6 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America
 
 ---
 
@@ -34611,7 +34831,7 @@ Products
 
 - Max plan
 
-  [Max plan](../17-Billing-Plans/pricing.md)
+  [Max plan](../17-Billing-Plans/pricing-max.md)
   Max plan
 
 - Team plan
@@ -35911,7 +36131,7 @@ Pro for one person, Team for a business with more than one; both are month to mo
 
 ### What happens if I get stuck?
 
-Visit the resources section for support, review the [small business tutorial](https://academy.claude.com/tutorials/how-to-install-the-claude-for-small-business-plugin), or [file a ticket](../15-Claude-AI-Features/how-to-get-support.md).
+Visit the resources section for support, review the [small business tutorial](https://academy.claude.com/tutorials/how-to-install-the-claude-for-small-business-plugin), or [file a ticket](https://support.claude.com/en/articles/9015913-how-to-get-support).
 
 ### Privacy & security
 
@@ -35944,7 +36164,7 @@ Path: 18-Industry-UseCases/smartsheet.md
 
 # Smartsheet builds conversational AI into work management with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -36398,7 +36618,7 @@ Path: 18-Industry-UseCases/sourcegraph-claude-for-work.md
 
 # Sourcegraph streamlines product and community insights with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -37357,7 +37577,7 @@ Products
 
 - Max plan
 
-  [Max plan](../17-Billing-Plans/pricing.md)
+  [Max plan](../17-Billing-Plans/pricing-max.md)
   Max plan
 
 - Team plan
@@ -38363,7 +38583,7 @@ Path: 18-Industry-UseCases/syracuse-university.md
 
 # Why Syracuse University gave Claude to 30,000 students, faculty, and staff
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Education
 
@@ -38485,7 +38705,7 @@ Path: 18-Industry-UseCases/syracuse.md
 
 # How Syracuse University deployed Claude to every student, faculty member, and staff
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 EducationBeneficial Deployments
@@ -38711,7 +38931,7 @@ Path: 18-Industry-UseCases/tahoe-lead-removal-project.md
 
 # Tahoe Lead Removal Project cleans up Lake Tahoe with Claude
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments
@@ -40020,6 +40240,8 @@ Path: 18-Industry-UseCases/travelers.md
 
 # Deepening risk expertise through AI
 
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+
 ### Results
 
 - Nearly 25K: Employees with Claude assistants
@@ -40399,7 +40621,7 @@ Path: 18-Industry-UseCases/try.md
 
 # TRY accelerates creative excellence with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services
@@ -40984,7 +41206,7 @@ Products
 
 - Max plan
 
-  [Max plan](../17-Billing-Plans/pricing.md)
+  [Max plan](../17-Billing-Plans/pricing-max.md)
   Max plan
 
 - Team plan
@@ -42430,7 +42652,7 @@ Path: 18-Industry-UseCases/vercel-qa.md
 
 # How Vercel built an ecosystem on the open skills standard
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -44168,7 +44390,7 @@ Path: 18-Industry-UseCases/zapier.md
 
 # Zapier builds an AI-first remote culture with Claude Enterprise
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Software

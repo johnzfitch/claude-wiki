@@ -2,7 +2,7 @@
 title: "Impel Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/impel"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:26:08Z"
+fetched_at: "2026-12-16T06:22:46Z"
 tags: ["case-studies"]
 ---
 

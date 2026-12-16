@@ -106,7 +106,7 @@ Check your app’s setup in the Claude Console, fix what’s missing, and exchan
 
 A saved change can take a few minutes to reach `auth.claude.com`, so if the exchange is refused again, wait and retry. If the code expires first, send the customer to approve again.
 
-If the Console says that the service account no longer exists, see [If you change the service account](manage-claude-oauth-apps-linked-billing-set-up-your-app.md#if-you-change-the-service-account). For any other cause, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or your Anthropic account team if you have one.
+If the Console says that the service account no longer exists, see [If you change the service account](manage-claude-oauth-apps-linked-billing-set-up-your-app.md#if-you-change-the-service-account). For any other cause, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or your Anthropic account team if you have one.
 
 ## While billing
 
@@ -167,7 +167,7 @@ Check these causes in order:
 4.  **The connection status reads `connected`, and the request is still refused.**
     - **A new connection:** A new connection usually works at once, but it can take about 10 seconds after the code exchange. If the connection is that new, wait until about 10 seconds have passed since the exchange and then send the request once more.
     - **An earlier connection’s access token:** A customer’s access token works only for the connection that issued it. After that connection ends, a request with its token can get this error or a [`401 authentication_error`](#authentication-error), even if the customer has linked again. Use the new connection’s access token.
-    - **Neither:** Send a refused request’s ID to [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or to your Anthropic account team if you have one.
+    - **Neither:** Send a refused request’s ID to [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or to your Anthropic account team if you have one.
 
 ### 403 `user_profile_not_billable`
 
@@ -182,7 +182,7 @@ Check these causes in order:
 3.  **The customer’s organization.** You can’t see its status from your side, so ask the customer how their organization pays for its Claude API usage.
     - **It isn’t eligible:** It must [pay Anthropic directly](manage-claude-oauth-apps-organization-billing-connections.md#eligible-customers). Some organizations billed through a cloud marketplace can link, and then every request that you bill to them gets this error.
     - **It has no billing set up:** A new organization can link before it has billing set up. Until then, it gets this error, not the out-of-credit `402`. Ask the customer to buy credits on their [Billing page](platform-claude-com-playground.md) and then send the request again. A purchase can take some time to apply, so if you still get this error or [`linked_organization_spend_limit_reached`](#linked-organization-spend-limit-reached), try again later.
-4.  **Something only Anthropic can see.** The customer shows as **Linked**, and your request is correct. Send a refused request’s ID to [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or to your Anthropic account team if you have one.
+4.  **Something only Anthropic can see.** The customer shows as **Linked**, and your request is correct. Send a refused request’s ID to [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or to your Anthropic account team if you have one.
 
 ### 403 `linked_billing_required`
 

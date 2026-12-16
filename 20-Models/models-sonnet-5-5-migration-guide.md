@@ -2,7 +2,7 @@
 title: "Claude Sonnet 5.5 migration guide - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide"
 category: "20-Models"
-fetched_at: "2026-12-08T06:26:00Z"
+fetched_at: "2026-12-16T06:21:20Z"
 tags: ["models"]
 ---
 

@@ -2,13 +2,11 @@
 title: "What are skills? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12512176-what-are-skills"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-15T06:24:59Z"
+fetched_at: "2026-12-16T06:21:39Z"
 tags: ["agents", "claude-code", "skills"]
 ---
 
 # What are skills?
-
-Updated today
 
 
 Skills are folders of instructions, scripts, and resources that Claude loads dynamically to improve performance on specialized tasks. Skills teach Claude how to complete specific tasks in a repeatable way, whether that's creating documents with your company's brand guidelines, analyzing data using your organization's specific workflows, or automating personal tasks.

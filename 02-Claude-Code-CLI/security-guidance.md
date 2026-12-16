@@ -2,8 +2,8 @@
 title: "Catch security issues as Claude writes code - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/security-guidance"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:22Z"
-last_modified: "Thu, 10 Dec 2026 05:21:58 GMT"
+fetched_at: "2026-12-16T06:21:00Z"
+last_modified: "Wed, 16 Dec 2026 05:19:53 GMT"
 tags: ["claude-code", "security"]
 ---
 
@@ -60,7 +60,7 @@ In a terminal Claude Code session, install from the [official Anthropic marketpl
 `/plugin` opens an interactive panel in the terminal CLI. Outside the terminal, install another way:
 
 - **Claude desktop app, local session**: use the **Desktop app** tab under [Install a plugin](../08-Plugins-Skills/discover-plugins.md#install-a-plugin)
-- **Claude desktop app, SSH session**: [install the plugin on the remote machine](../16-Mobile-Desktop/desktop.md#install-a-plugin-on-the-remote-machine), where the [prerequisites](#prerequisites) apply. Don’t rely on a copy on your computer: the plugin’s reviews are hooks, and Desktop [doesn’t always send a plugin’s hooks](../16-Mobile-Desktop/desktop.md#plugin-hooks-that-dont-run-in-an-ssh-session) to the remote machine. After the install, start a new session. To check that the plugin’s reviews run there, see [Troubleshooting](#troubleshooting): the log that it names is on the remote machine.
+- **Claude desktop app, SSH session**: [install the plugin on the remote machine](../16-Mobile-Desktop/desktop-ssh-troubleshooting.md#install-a-plugin-on-the-remote-machine), where the [prerequisites](#prerequisites) apply. A copy on your computer isn’t always enough: the plugin’s reviews are hooks, and Desktop [doesn’t always send a plugin’s hooks](../16-Mobile-Desktop/desktop-ssh-troubleshooting.md#plugin-hooks-that-dont-run-in-an-ssh-session) to the remote machine. After the install, start a new session. To check that the plugin’s reviews run there, see [Troubleshooting](#troubleshooting): the log that it names is on the remote machine.
 - **VS Code extension**: install from the [**Manage plugins** dialog](vs-code-guide.md#manage-plugins)
 - **Cloud sessions**: a cloud session doesn’t load plugins from your user settings, as [What carries over from your setup](cloud-environments.md#what-carries-over-from-your-setup) explains. For plugins your organization distributes through managed settings, see [Manage plugins for your organization](../08-Plugins-Skills/plugins-org.md)
 

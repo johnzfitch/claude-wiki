@@ -2,11 +2,13 @@
 title: "Claude Enterprise consumption guide | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14782391-claude-enterprise-consumption-guide"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-15T06:25:19Z"
+fetched_at: "2026-12-16T06:22:18Z"
 tags: ["enterprise"]
 ---
 
 # Claude Enterprise consumption guide
+
+Updated today
 
 
 Claude Enterprise gives your organization access to powerful AI across chat, Claude Code, Claude Cowork, Claude Design, and Claude in the tools your teams already use, including Microsoft 365, Chrome, and Slack. With that access comes the responsibility of managing consumption effectively—ensuring your team gets maximum value while keeping usage predictable and within budget.
@@ -101,7 +103,7 @@ Every request counts against both the member's own monthly limit and the group's
 
 If a member belongs to more than one pooled group, the largest pool is used first. You can set a custom order under **Pooled budget priority**.
 
-**How to configure:** **Organization settings \> Usage \> Spend limits \> By group/tier**. Open the group's menu, select "Edit limit," and set a **Monthly pooled budget**. A **Member monthly limit** is optional. If the group doesn't have a spend limit yet, click the add button on the same tab and set the pooled budget when you add the group. Owners, Primary Owners, the Billing role, and custom roles with Billing (Can manage) can set pools. The Billing permission applies to the whole org, so anyone who can edit one group's pool can edit every group's pool. Pools aren't available through the Admin API yet. See **[Manage pooled group budgets on Enterprise plans](../17-Billing-Plans/manage-pooled-group-budgets-on-enterprise-plans.md)**.
+**How to configure:** **Organization settings \> Usage \> Spend limits \> By group/tier**. Open the group's menu, select "Edit limit and budget" (or "Edit pooled budget," if you see it), and set a **Monthly pooled budget**, or click "Switch to a pooled budget" if you see it. Switching also doubles members' limits, including custom limits, up to the pooled budget. A monthly limit for each member is optional. If the group doesn't have a spend limit yet, click the add button on the same tab and set the pooled budget when you add the group. Owners, Primary Owners, the Billing role, and custom roles with Billing (Can manage) can set pools. The Billing permission applies to the whole org, so anyone who can edit one group's pool can edit every group's pool. Pools aren't available through the Admin API yet. See **[Manage pooled group budgets on Enterprise plans](../17-Billing-Plans/manage-pooled-group-budgets-on-enterprise-plans.md)**.
 
 ### User-level spend caps
 
@@ -343,4 +345,4 @@ When you onboard users, share the following:
 
 - **[Anthropic Academy](https://www.anthropic.com/learn)**
 
-- **[Change the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)**
+- **[Change the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings.md)**

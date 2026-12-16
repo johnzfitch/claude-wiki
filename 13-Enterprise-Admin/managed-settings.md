@@ -2,8 +2,8 @@
 title: "Deploy managed settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/managed-settings"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-15T06:24:39Z"
-last_modified: "Tue, 15 Dec 2026 01:08:13 GMT"
+fetched_at: "2026-12-16T06:20:56Z"
+last_modified: "Wed, 16 Dec 2026 05:19:53 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -164,7 +164,7 @@ Claude Code checks the sources in this order, highest priority first:
 
 1.  Remote settings, delivered from claude.ai as [server-managed settings](server-managed-settings.md) or by a [Claude apps gateway](claude-apps-gateway.md). Claude Code can fetch this source when the session meets one of these conditions:
     - It has an [eligible credential](server-managed-settings.md#platform-availability)
-    - It signs in to a gateway with `/login`
+    - It signs in to a Claude apps gateway with `/login`
     - It runs in Claude Desktop’s Code tab behind a gateway that [serves that session settings](claude-apps-gateway-config.md#apply-code-settings-in-the-code-tab)
 
     If you set a provider or `ANTHROPIC_BASE_URL`, [check the fetch outcome on a machine](server-managed-settings.md#verify-settings-delivery) to see whether Claude Code skips this source
@@ -366,7 +366,7 @@ The fail-closed rule for keys with a single restrictive value and the per-field 
 | [`availableModelsMatch`](../02-Claude-Code-CLI/settings-reference.md#availablemodelsmatch) | Treated as `exact` until the value is fixed. |
 | [`allowedAdminConsoleOrgUUIDs`](../02-Claude-Code-CLI/settings-reference.md#allowedadminconsoleorguuids) | Treated as an empty list until the value is fixed. |
 | `forceLoginOrgUUID` | No organization is permitted to log in until the value is fixed. |
-| `gatewayInternalNetworks` | When the invalid value comes from the highest managed source on the machine, `/login` refuses every new [cloud gateway](claude-apps-gateway.md#allow-a-gateway-on-public-address-space-you-own) sign-in on that machine until the value is fixed. |
+| `gatewayInternalNetworks` | When the invalid value comes from the highest managed source on the machine, `/login` refuses new [cloud gateway](claude-apps-gateway.md#allow-a-gateway-on-public-address-space-you-own) sign-ins on that machine until the value is fixed. |
 | `crossSessionInbound` | Treated as `refuse`, the most restrictive value, so inbound [cross-session messages](../02-Claude-Code-CLI/cross-session-messaging.md#control-inbound-messages) are refused until the value is fixed. The developer sees [a warning](../02-Claude-Code-CLI/errors.md#crosssessioninbound-must-be-one-of-accept-hold-refuse). |
 | `deniedMcpServers` | An individual invalid entry is stripped and the valid subset is enforced. A wholly invalid value is dropped with a warning, since denying every server would block servers the policy never named. |
 | [`deniedModels`](../02-Claude-Code-CLI/settings-reference.md#deniedmodels) | A non-string entry is stripped and the rest of the list is enforced. A wholly invalid value is dropped with a warning and blocks no models until it is fixed. |

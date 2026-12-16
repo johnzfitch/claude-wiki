@@ -2,7 +2,7 @@
 title: "Usage and Cost Analytics API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-08T06:25:58Z"
+fetched_at: "2026-12-16T06:21:23Z"
 tags: ["api", "enterprise"]
 ---
 
@@ -36,6 +36,7 @@ The Usage and Cost Analytics API is in beta. Send the `anthropic-beta: analytics
 Use this API to:
 
 - **Attribute spend:** Break down cost and token usage by workspace, API key, model, service tier, or the identity that made each request.
+- **Charge back by project:** In a Claude Enterprise organization, break down cost and token usage by [claude.ai project and project tag](manage-claude-usage-cost-analytics-api-projects-and-project-tags.md).
 - **Find top consumers:** Rank results by tokens, requests, or cost to answer questions such as “which API keys spend the most this month?”
 - **Build time series:** Split results into daily, hourly, or per-minute buckets for dashboards and finance reports.
 - **Integrate once:** The same endpoints, parameters, and response fields serve Claude Console and Claude Enterprise organizations.
@@ -167,7 +168,13 @@ User-Agent: YourApp/1.0.0 (https://yourapp.com)
 - **Ranked by default:** The `order_by` metric ranks rows across the whole range, largest first by default. `order=asc` reverses the order. To build a time series, set `time_bucket_width` and `order_by=time`. Rows then come back one time bucket after another, newest bucket first by default. `order=asc` puts the oldest first. Within each bucket, the largest rows come first. A recent bucket might also have no rows because its data hasn’t arrived (see [Data freshness](#data-freshness)).
 - **Filters work alongside grouping:** Most dimensions you can group by have a matching list filter in bracket notation, such as `models[]=claude-opus-5-5`. Repeat the parameter to pass several values, up to 100. Multiple values for the same filter are combined with OR, and different filters are combined with AND. Filters and `group_by[]` are independent; you can filter by any dimension with or without grouping by it, or the reverse.
 
-Dimensions such as `model` and `actor` apply to every organization. Some, such as `api_key_id`, apply only to Claude Console organizations, and others, such as `slack_channel_id`, apply only to Claude Enterprise organizations. A dimension that doesn’t apply to your organization is `null` on every row and its filter matches nothing; the exception is `rbac_group_id`, which returns an error instead when teams aren’t available to your organization. `organization_id` and its `organization_ids[]` filter also return an error instead, for any caller except a parent organization’s key; see [Report across a parent organization](#report-across-a-parent-organization). The [usage](../Admin/http-beta-organization-analytics-usage-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. and [cost](../Admin/http-beta-organization-analytics-cost-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. API reference lists every dimension, filter, and value.
+Dimensions such as `model` and `actor` apply to every organization. Some, such as `api_key_id`, apply only to Claude Console organizations, and others, such as `slack_channel_id`, apply only to Claude Enterprise organizations. A dimension that doesn’t apply to your organization is `null` on every row and its filter matches nothing. These dimensions return an error instead:
+
+- **`rbac_group_id`:** It returns an error when teams aren’t available to your organization.
+- **`organization_id`:** The dimension and its `organization_ids` filter return an error for any caller except a parent organization’s key. See [Report across a parent organization](#report-across-a-parent-organization).
+- **`claude_project_id` and project tags:** Grouping or filtering by either returns a `400` error except for Claude Enterprise organizations with [access to project tags](manage-claude-usage-cost-analytics-api-projects-and-project-tags.md#before-you-begin). Separate [rules for parent organization keys](manage-claude-usage-cost-analytics-api-projects-and-project-tags-rules-and-limits.md#if-you-use-a-parent-organizations-key) apply.
+
+The API reference for the [usage endpoint](../Admin/http-beta-organization-analytics-usage-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. and the [cost endpoint](../Admin/http-beta-organization-analytics-cost-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. lists every dimension, filter, and value.
 
 ### Actors
 
@@ -344,6 +351,7 @@ Requests served under a Priority Tier commitment appear on the usage endpoint wi
 - Timestamps are RFC 3339 with a UTC offset, for example `2026-09-01T00:00:00Z`. `starting_at` is inclusive and `ending_at` is exclusive.
 - `starting_at` must be on or after January 1, 2026, and within the last 365 days. A request can span at most 31 days; `ending_at` defaults to 31 days after `starting_at` or the current time, whichever is earlier.
 - `ending_at` is required whenever `time_bucket_width` is set, and with `time_bucket_width=1m` a request can span at most 24 hours.
+- A request that groups by claude.ai project or project tag has its own limits on the range, the time bucket, and `ending_at`. See [Limits on grouping by project or project tag](manage-claude-usage-cost-analytics-api-projects-and-project-tags-rules-and-limits.md#limits-on-grouping).
 - Both ends of the range are rounded down to a UTC bucket boundary, or to the hour when `time_bucket_width` isn’t set. For example, with `time_bucket_width=1h`, a `starting_at` of `2026-09-01T10:43:00Z` is treated as `2026-09-01T10:00:00Z` and an `ending_at` of `2026-09-01T15:43:00Z` as `2026-09-01T15:00:00Z`, so the response covers 10:00 to 15:00 UTC.
 
 ## Data freshness
@@ -551,6 +559,7 @@ This section is for Claude Enterprise organizations that call the [Claude Enterp
 - Grouping by `actor` or `actor_type` together with other dimensions, on both usage and cost
 - Rows ranked by a metric of your choice across the whole range, or ordered by time bucket
 - One integration that also serves Claude Console organizations
+- [Usage and cost by claude.ai project and project tag](manage-claude-usage-cost-analytics-api-projects-and-project-tags.md) if your organization has access to project tags
 
 Your key, the earliest date, the 365-day lookback and 31-day span, the filter and dimension names and values (except `user_ids[]` and the Claude Tag product value), the user `actor` fields, the metric and amount fields, `data_refreshed_at`, the cursor rules, and the [organization-level rate limit](manage-claude-analytics-api.md#working-with-the-api) carry over. The only new header is the `analytics-usage-cost-2026-08-24` beta header. What changes:
 

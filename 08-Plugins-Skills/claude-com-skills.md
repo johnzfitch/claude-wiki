@@ -2,7 +2,7 @@
 title: "Skills | Claude by Anthropic"
 source_url: "https://www.claude.com/skills"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-15T06:24:33Z"
+fetched_at: "2026-12-16T06:20:42Z"
 tags: ["plugins", "skills"]
 ---
 

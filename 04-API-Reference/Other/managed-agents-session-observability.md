@@ -2,7 +2,7 @@
 title: "Inspect sessions and track usage - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/session-observability"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-08T06:25:59Z"
+fetched_at: "2026-12-16T06:21:19Z"
 tags: ["api"]
 ---
 
@@ -22,28 +22,22 @@ Session viewer
 
 Beta
 
-Feature of  
-[Managed Agents](managed-agents-overview.md)
-
-[Models](#feature-availability)  
-- All models
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-
-[Beta header](#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- Feature of [Managed Agents](managed-agents-overview.md)
+- [Models](#feature-availability) 
+  - All models
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+- [Beta header](#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 Use the session viewer in the Claude Console to inspect what an agent did in a session, without writing any code. Use the session’s `usage` totals to see what that work consumed. To see a session’s turns, model requests, and tool uses in your observability platform, set up [OpenTelemetry tracing](manage-claude-opentelemetry.md).
 
 ## Inspect a session in the Console
 
-The session viewer is only accessible to Developers and Admins. To open it, go to the [Sessions](settings-users.md) page (`platform.claude.com/sessions`) in the Claude Console. The list shows every session in the workspace with its status, agent, token usage, cost, creator, and creation time. Select a session to open it.
+The session viewer is only accessible to Developers and Admins. To open it, go to the [Sessions](settings-workspaces.md) page (`platform.claude.com/sessions`) in the Claude Console. The list shows every session in the workspace with its status, agent, token usage, cost, creator, and creation time. Select a session to open it.
 
 The session viewer shows:
 
@@ -136,7 +130,7 @@ To see session usage by agent or by session, use the [Usage and Cost Analytics A
 
 Anthropic creates one of these service accounts in each workspace where sessions run. It isn’t listed with the service accounts that you create, and the Admin API’s service account endpoints don’t return it. On the **Usage** page, the **Account** filter lists it by its ID. When you set **Group by** to **API key**, its usage is labeled **Managed Agents**.
 
-To see who started a session, check the **Created by** column on the [Sessions](settings-users.md) page.
+To see who started a session, check the **Created by** column on the [Sessions](settings-workspaces.md) page.
 
 ## Debugging tips
 

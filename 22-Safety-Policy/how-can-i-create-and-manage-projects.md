@@ -2,7 +2,7 @@
 title: "How can I create and manage projects? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-15T06:25:33Z"
+fetched_at: "2026-12-16T06:22:13Z"
 tags: ["safety"]
 ---
 
@@ -59,7 +59,7 @@ You'll find the project knowledge base on the right side of your project's main 
 
 ## Share projects
 
-If you're on a Team or Enterprise plan, you can share projects with other users in your organization, unless your admin has turned off project sharing. See **[If you can't share projects](../15-Claude-AI-Features/manage-project-visibility-and-sharing.md#h_d5a68ef397)** for what to expect. The new version of projects (beta) can't be shared.
+If you're on a Team or Enterprise plan, you can share projects with other users in your organization, unless your admin has turned off project sharing. See **[If you can't share projects](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing#h_d5a68ef397)** for what to expect. The new version of projects (beta) can't be shared.
 
 ### To share a project
 
@@ -133,7 +133,7 @@ Each project has its own memory. While working in a project, Claude uses the pro
 
 You can turn memory off for a single chat, inside or outside a project, by turning off "Memory" in the "+" menu before you send your first message. A project chat started this way doesn't use or add to the project's memory.
 
-Refer to our article on chat search and memory for more information: **[What is Claude’s memory?](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_82126ebcc9)**
+Refer to our article on chat search and memory for more information: **[What is Claude’s memory?](../15-Claude-AI-Features/use-claude-s-chat-search-and-memory-to-build-on-previous-context.md#h_82126ebcc9)**
 
 ------------------------------------------------------------------------
 

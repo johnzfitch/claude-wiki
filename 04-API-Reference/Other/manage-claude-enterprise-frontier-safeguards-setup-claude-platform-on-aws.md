@@ -94,11 +94,11 @@ If your organization has a Legacy Zero Data Retention (ZDR) arrangement, follow 
 
 1.  [Add your bucket](#add-cloud-resources), check that it passes **Test setup**, and then come back to this list.
 2.  Read [Turn on EFS for a workspace](#turn-on-efs-for-a-workspace).
-3.  Create the workspace on the [Workspaces](settings-users.md) page. As you create it, select the **Enterprise Frontier Safeguards** card and your bucket under both storage settings. If you can’t select the card or your bucket, or the Claude Console doesn’t finish creating the workspace, contact your Anthropic account team.
+3.  Create the workspace on the [Workspaces](settings-workspaces.md) page. As you create it, select the **Enterprise Frontier Safeguards** card and your bucket under both storage settings. If you can’t select the card or your bucket, or the Claude Console doesn’t finish creating the workspace, contact your Anthropic account team.
 4.  To use your own key, [create and register it](#add-cloud-resources), and attach it on the workspace’s [Data retention](platform-claude-com-playground.md) page.
 5.  Go to [Check your setup](#check-your-setup).
 
-Otherwise, before you start, create the workspace on the [Workspaces](settings-users.md) page, and don’t select the **Enterprise Frontier Safeguards** card. That card needs your bucket, which you add after you create the workspace. Don’t send requests to the workspace until you [turn on EFS for it](#turn-on-efs-for-a-workspace).
+Otherwise, before you start, create the workspace on the [Workspaces](settings-workspaces.md) page, and don’t select the **Enterprise Frontier Safeguards** card. That card needs your bucket, which you add after you create the workspace. Don’t send requests to the workspace until you [turn on EFS for it](#turn-on-efs-for-a-workspace).
 
 ## What getting access changes
 
@@ -207,7 +207,7 @@ To turn on Enterprise Frontier Safeguards for a workspace, go to the [Data reten
 
 Send test requests with no sensitive data to the workspace. New objects appear under `slab/` or `safeguards-data/slab/` in the bucket that you selected under **Sealed Safety Data storage**, once [your bucket selection takes effect](manage-claude-enterprise-frontier-safeguards-external-storage.md#how-long-changes-take). Wait 10 minutes after the first new object before you send real traffic. If another workspace already sends data to this bucket, new objects don’t show that this change took effect, so ask your Anthropic account team before you send real traffic.
 
-On the [Workspaces](settings-users.md) page, select the workspace and check that **Cases, transcripts** under **Data retention** shows the bucket that you selected under **Safety Case and Transcript storage**. If it’s missing or shows another bucket, contact your Anthropic account team before you send real traffic. If it reads **Not copied to your storage**, select your bucket under **Safety Case and Transcript storage** on the workspace’s [Data retention](platform-claude-com-playground.md) page, and click **Save**.
+On the [Workspaces](settings-workspaces.md) page, select the workspace and check that **Cases, transcripts** under **Data retention** shows the bucket that you selected under **Safety Case and Transcript storage**. If it’s missing or shows another bucket, contact your Anthropic account team before you send real traffic. If it reads **Not copied to your storage**, select your bucket under **Safety Case and Transcript storage** on the workspace’s [Data retention](platform-claude-com-playground.md) page, and click **Save**.
 
 ## Check who reaches your bucket and key
 

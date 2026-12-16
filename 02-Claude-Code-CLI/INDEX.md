@@ -115,7 +115,7 @@
 - [Speed up responses with fast mode - Claude Code Docs](fast-mode.md) — Get faster Opus and Fable responses in Claude Code by toggling fast mode with /fast.
 - [Terminal guide for new users - Claude Code Docs](terminal-guide.md) — A step-by-step guide to installing Claude Code for first-time terminal users on macOS, Linux, and Windows.
 - [Test and tune code review with /eval-builder - Claude Code Docs](eval-builder.md) — Find out which of your past bugs /code-review catches, tune REVIEW.md from the results, and test Claude Approvals classifiers.
-- [Tools reference - Claude Code Docs](tools-reference.md) — Reference for the tools Claude Code can use, including permission requirements and per-tool behavior.
+- [Tools reference - Claude Code Docs](tools-reference.md) — Reference for the tools Claude Code can use, including permission rule formats and per-tool behavior.
 - [Troubleshoot /ship and /steward - Claude Code Docs](ship-command-troubleshooting.md) — Look up a message or a symptom from /ship or /steward: a missing command, nothing committed or pushed, a watch that didn’t start, or one that stopped.
 - [Troubleshoot Bash sandboxing - Claude Code Docs](sandbox-troubleshooting.md) — Fix sandboxed commands that fail in Claude Code, including blocked hosts, git errors, and Bash sandboxing startup errors.
 - [Troubleshoot Claude Approvals - Claude Code Docs](approvals-troubleshooting.md) — Fix a Claude Approvals check that didn’t appear or doesn’t pass, a policy file that Approvals refuses, and a classifier that gives no answer
@@ -128,9 +128,9 @@
 - [Use Claude Code CLI with a screen reader | Claude Help Center](use-claude-code-cli-with-a-screen-reader.md) — The screen reader mode brings Claude Code back to the basic terminal experience: plain, sequential text with added labels and cues and no visual…
 - [Use Claude Code GitHub Actions with cloud providers - Claude Code Docs](github-actions-cloud-providers.md) — Run Claude in your own CI
 - [Use Claude Code in the cloud - Claude Code Docs](claude-code-on-the-web.md) — Run Claude Code sessions in the cloud from your browser, phone, Desktop app, or terminal, move them with --cloud and --teleport, and auto-fix pull requests.
-- [Use Claude Code in the cloud | Claude Help Center](use-claude-code-in-the-cloud.md) — A cloud session is a Claude Code session that runs on cloud infrastructure instead of on your machine, working with code from your GitHub repositories. You can…
+- [Use Claude Code in the cloud | Claude Help Center](12618689-claude-code-on-the-web.md) — A cloud session is a Claude Code session that runs on cloud infrastructure instead of on your machine, working with code from your GitHub repositories. You can…
 - [Use Claude Code with a screen reader - Claude Code Docs](accessibility.md) — Set up Claude Code for screen readers such as VoiceOver and NVDA, plus settings for screen magnifiers, reduced motion, and colorblind-friendly themes.
-- [Use skills in Claude | Claude Help Center](using-skills-in-claude.md) — Skills extend Claude's capabilities by giving it access to specialized knowledge and workflows. This guide shows you how to enable, discover, and use skills in…
+- [Use skills in Claude | Claude Help Center](use-skills-in-claude.md) — Skills extend Claude's capabilities by giving it access to specialized knowledge and workflows. This guide shows you how to enable, discover, and use skills in…
 - [Use the VS Code extension - Claude Code Docs](vs-code-guide.md) — Chat with Claude in VS Code: add files, switch models, review and undo edits, manage sessions, and connect MCP servers, plugins, and Chrome.
 - [Using Claude Code Remote Control · Claude Academy](resources-tutorials-using-claude-code-remote-control.md) — Steer a Claude Code session from your phone, so you can leave your desk.
 - [Using MCP Tools in Commands and Agents](claude-code-plugins-plugin-dev-skills-mcp-integration-references-tool-usage.md) — Complete guide to using MCP tools effectively in Claude Code plugin commands and agents.

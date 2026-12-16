@@ -2,7 +2,7 @@
 title: "Organization webhooks - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/organization-webhooks"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-08T06:25:57Z"
+fetched_at: "2026-12-16T06:21:42Z"
 tags: ["api", "hooks", "rag"]
 ---
 

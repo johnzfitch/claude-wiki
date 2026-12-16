@@ -2,8 +2,8 @@
 title: "Channels reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/channels-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:59Z"
-last_modified: "Fri, 11 Dec 2026 05:00:58 GMT"
+fetched_at: "2026-12-16T06:20:47Z"
+last_modified: "Wed, 16 Dec 2026 05:42:23 GMT"
 tags: ["claude-code", "prompting", "search"]
 ---
 
@@ -201,8 +201,6 @@ Your terminal renders the event as a one-line summary, `← webhook: build faile
 - **`curl` succeeds but nothing reaches Claude**: run `/mcp` in your session to check the server’s status. A `failed` status usually means a dependency or import error in your server file. To see the stderr trace, restart with `claude --debug --dangerously-load-development-channels server:webhook` and check the debug log at `~/.claude/debug/<session-id>.txt`.
 - **`curl` fails with “connection refused”**: the port is either not bound yet or a stale process from an earlier run is holding it. `lsof -i :<port>` shows what’s listening; `kill` the stale process before restarting your session.
 - **`curl` prints `forbidden`**: the server accepts only a `Host` of `localhost` or `127.0.0.1` and no `Origin` header. Send the request to `localhost` on your port, with no `Origin` header.
-
-The [fakechat server](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/fakechat) extends this pattern with a web UI, file attachments, and a reply tool for two-way chat.
 
 ## [](#test-during-the-research-preview)Test during the research preview
 
@@ -453,8 +451,6 @@ Bun.serve({
 ```
 
 See all 92 lines
-
-The [fakechat server](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/fakechat) shows a more complete example with file attachments and message editing.
 
 ## [](#gate-inbound-messages)Gate inbound messages
 

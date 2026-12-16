@@ -2,13 +2,13 @@
 title: "Policy \\ Anthropic"
 source_url: "https://www.anthropic.com/news/policy"
 category: "19-Reference"
-fetched_at: "2026-12-15T06:25:54Z"
+fetched_at: "2026-12-16T06:22:38Z"
 tags: ["news-research"]
 ---
 
 # Policy
 
-51
+52
 
 ARTICLES
 
@@ -26,6 +26,18 @@ Title
 Description
 
 
+  ### Policy principles for embedding independent evaluators in frontier AI companies
+
+  Seven principles for laws that would embed independent evaluators inside frontier AI companies, covering access, independence, public reporting, and government action.
+
+  Dec 15, 2026
+
+  Dec 15, 2026
+
+  ### Policy principles for embedding independent evaluators in frontier AI companies
+
+  Seven principles for laws that would embed independent evaluators inside frontier AI companies, covering access, independence, public reporting, and government action.
+
   ### An update on independent evaluators
 
   To evaluate the safety of our systems, Anthropic is giving employee-like access to a team from METR, a nonprofit that evaluates frontier AI models, and we're in early discussions with several other organizations, including Hugging Face.
@@ -297,18 +309,6 @@ Description
   ### Updates to Consumer Terms and Privacy Policy
 
   Claude Free, Pro, and Max users can now opt in to having conversations used to improve models, with a five-year retention period for participants.
-
-  ### Introducing the Anthropic National Security and Public Sector Advisory Council
-
-  We are announcing the formation of the Anthropic National Security and Public Sector Advisory Council, a group of leading bipartisan national security and public policy practitioners who will help Anthropic support the U.S. government and closely allied democracies in building and maintaining enduring technological advantages in an era of strategic competition.
-
-  Aug 27, 2025
-
-  Aug 27, 2025
-
-  ### Introducing the Anthropic National Security and Public Sector Advisory Council
-
-  We are announcing the formation of the Anthropic National Security and Public Sector Advisory Council, a group of leading bipartisan national security and public policy practitioners who will help Anthropic support the U.S. government and closely allied democracies in building and maintaining enduring technological advantages in an era of strategic competition.
 
 See more
 
@@ -320,7 +320,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 

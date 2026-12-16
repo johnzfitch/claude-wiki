@@ -2,13 +2,13 @@
 title: "Syracuse University Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/syracuse"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:26:24Z"
+fetched_at: "2026-12-16T06:23:16Z"
 tags: ["case-studies", "enterprise"]
 ---
 
 # How Syracuse University deployed Claude to every student, faculty member, and staff
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 EducationBeneficial Deployments

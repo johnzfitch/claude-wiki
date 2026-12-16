@@ -2,8 +2,8 @@
 title: "Glossary - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/glossary"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:20:33Z"
-last_modified: "Sat, 12 Dec 2026 04:36:12 GMT"
+fetched_at: "2026-12-16T06:20:52Z"
+last_modified: "Wed, 16 Dec 2026 05:19:53 GMT"
 tags: ["claude-code"]
 ---
 
@@ -146,7 +146,7 @@ Notes Claude writes for itself based on your corrections and preferences, stored
 
 ### [](#auto-mode)Auto mode
 
-A [permission mode](#permission-mode) where a separate classifier model reviews actions instead of you, so Claude Code runs most of them without asking you. Claude Code still asks you before actions your explicit ask rules match. The classifier blocks scope escalation, untrusted infrastructure, and [prompt injection](#prompt-injection).
+A [permission mode](#permission-mode) where a classifier model reviews actions instead of you, so Claude Code runs most of them without asking you. Claude Code still asks you before actions your explicit ask rules match. The classifier looks for scope escalation, untrusted infrastructure, and [prompt injection](#prompt-injection), and blocks the actions it judges risky.
 
 - **Claude Code v2.1.283 or later**: auto mode is the [built-in starting permission mode](permission-modes.md#which-mode-a-session-starts-in) for interactive terminal and VS Code sessions
 - **Earlier versions**: auto mode is the built-in starting permission mode only on Pro, Max, Ultra, and Team plans
@@ -301,7 +301,7 @@ A settings entry that allows, asks about, or denies a tool invocation based on t
 
 ### [](#plan-mode)Plan mode
 
-A [permission mode](#permission-mode) where Claude researches and proposes changes. It can read, search, and run exploration commands, then presents a plan for approval before starting the work. Enter plan mode with `/plan` or by pressing `Shift+Tab`. Learn more: [Analyze before you edit with plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode)
+A [permission mode](#permission-mode) where Claude researches and proposes changes. It can read, search, and run exploration commands, then presents a plan for approval before starting the work. Learn more: [Analyze before you edit with plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode)
 
 ### [](#plugin)Plugin
 

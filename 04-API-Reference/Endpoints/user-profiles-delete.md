@@ -2,7 +2,7 @@
 title: "Delete User Profile - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/user_profiles/delete"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-08T06:25:44Z"
+fetched_at: "2026-12-16T06:21:13Z"
 tags: ["api"]
 ---
 

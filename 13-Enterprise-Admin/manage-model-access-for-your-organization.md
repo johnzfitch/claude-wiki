@@ -2,7 +2,7 @@
 title: "Manage model access for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15694740-manage-model-access-for-your-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-15T06:25:22Z"
+fetched_at: "2026-12-16T06:22:20Z"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -118,7 +118,7 @@ If a member belongs to multiple groups with different custom roles, model settin
 
 For how default models are chosen across multiple roles, see **[Set a default model for your organization](https://support.claude.com/en/articles/15330088)**.
 
-For details on creating roles and assigning them to groups, see **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452)**.
+For details on creating roles and assigning them to groups, see **[Manage custom roles on Enterprise plans](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 

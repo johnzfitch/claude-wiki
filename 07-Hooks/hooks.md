@@ -2,8 +2,8 @@
 title: "Hooks reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/hooks"
 category: "07-Hooks"
-fetched_at: "2026-12-12T06:20:59Z"
-last_modified: "Sat, 12 Dec 2026 04:36:11 GMT"
+fetched_at: "2026-12-16T06:20:59Z"
+last_modified: "Wed, 16 Dec 2026 05:21:39 GMT"
 tags: ["agents", "claude-code", "hooks", "prompting", "security"]
 ---
 
@@ -1521,7 +1521,10 @@ Setup hooks can’t block; execution continues on any exit code. On every exit c
 
 ### [](#instructionsloaded)InstructionsLoaded
 
-Fires when a `CLAUDE.md` or `.claude/rules/*.md` file is loaded into context. This event fires at session start for eagerly loaded files and again later when files are lazily loaded, for example when Claude accesses a subdirectory that contains a nested `CLAUDE.md` or when conditional rules with `paths:` frontmatter match. The hook doesn’t support blocking or decision control. It runs asynchronously for observability purposes. On v2.1.346 or later, the `InstructionsLoaded` event also fires when Claude [reads `AGENTS.md` directly](../02-Claude-Code-CLI/memory.md#agents-md). The matcher runs against `load_reason`. For example, use `"matcher": "session_start"` to fire only for files loaded at session start, or `"matcher": "path_glob_match|nested_traversal"` to fire only for lazy loads.
+Fires when a `CLAUDE.md` or `.claude/rules/*.md` file is loaded into context. This event fires at session start for eagerly loaded files and again later when files are lazily loaded, for example when Claude accesses a subdirectory that contains a nested `CLAUDE.md` or when conditional rules with `paths:` frontmatter match. The hook doesn’t support blocking or decision control. It runs asynchronously for observability purposes. On v2.1.346 or later, the `InstructionsLoaded` event also fires when Claude [reads `AGENTS.md` directly](../02-Claude-Code-CLI/memory.md#agents-md). The matcher runs against `load_reason`, as in these examples:
+
+- `"matcher": "session_start"` fires for files loaded at session start
+- `"matcher": "path_glob_match|nested_traversal"` fires only for lazy loads
 
 #### [](#instructionsloaded-input)InstructionsLoaded input
 
@@ -1569,7 +1572,7 @@ If you press `Esc` or interrupt the session while hooks are still checking a pro
 
 #### [](#userpromptsubmit-input)UserPromptSubmit input
 
-In addition to the [common input fields](#common-input-fields), UserPromptSubmit hooks receive the `prompt` field containing the submitted text. Pasted content that collapsed to a `[Pasted text #N]` placeholder arrives expanded in place. In sessions where Claude Code [marks pasted text for Claude](../02-Claude-Code-CLI/terminal-config.md#how-claude-treats-pasted-text), that expanded content sits between a `<pasted_content id="…">` line and a `</pasted_content id="…">` line, so account for those lines if your hook parses the prompt. UserPromptSubmit hooks also receive `session_title` when the session has a custom title, with the same meaning as the [SessionStart `session_title` field](#sessionstart-input).
+In addition to the [common input fields](#common-input-fields), UserPromptSubmit hooks receive the `prompt` field containing the submitted text. Pasted content that collapsed to a `[Pasted text #N]` placeholder arrives expanded in place. In sessions where Claude Code [marks pasted text for Claude](../02-Claude-Code-CLI/terminal-config.md#how-claude-treats-pasted-text), that expanded content sits between a `<pasted_content id="…">` line and a `</pasted_content id="…">` line, so account for those lines if your hook parses the prompt. UserPromptSubmit hooks also receive `session_title` when the session has a custom title, with the same meaning as the [SessionStart `session_title` field](#sessionstart-input). On v2.1.348 or later, they receive an `attachments` array for images and documents sent with the prompt. Each entry has a `type` of `image` or `document`, and can have a `media_type` and a saved image’s `file_path`. Files referenced by path, such as with `@`, aren’t listed.
 
 ```python
 {
@@ -1582,7 +1585,7 @@ In addition to the [common input fields](#common-input-fields), UserPromptSubmit
 }
 ```
 
-When the prompt is a [skill](../08-Plugins-Skills/skills.md) or custom command you typed, such as `/deploy staging`, the hook receives that line as you typed it rather than the expanded skill content. If the hook blocks the prompt, the command doesn’t run, so shell commands the skill [injects with `` !`<command>` ``](../08-Plugins-Skills/skills.md#inject-dynamic-context) don’t run either. To match on the command’s name or arguments instead, use [UserPromptExpansion](#userpromptexpansion).
+When the prompt is a [skill](../08-Plugins-Skills/skills.md) or custom command you typed, such as `/deploy staging`, the hook receives that line as you typed it rather than the expanded skill content. In the VS Code extension, the `prompt` field can include [your open file’s path or selected text](../02-Claude-Code-CLI/vs-code-guide.md#keep-your-selection-and-open-file-out-of-your-messages) before the command, so a hook checking the start can miss it. To match on the command’s name or arguments instead, use [UserPromptExpansion](#userpromptexpansion). If the hook blocks the prompt, the command doesn’t run, so shell commands the skill [injects with `` !`<command>` ``](../08-Plugins-Skills/skills.md#inject-dynamic-context) don’t run either.
 
 #### [](#userpromptsubmit-decision-control)UserPromptSubmit decision control
 
@@ -2041,7 +2044,7 @@ Presents a plan and asks the user to approve it before Claude leaves [plan mode]
 | `planFilePath` | string | `"/Users/.../plans/refactor-auth.md"` | Path to the plan file. Injected |
 | `allowedPrompts` | array | `[{"tool": "Bash", "prompt": "run tests"}]` | Deprecated. Claude Code accepts the field but ignores it |
 
-In `PostToolUse`, `tool_response` is an object with `plan` and `filePath` fields holding the approved plan, plus internal status flags. Read `tool_response.plan` for the plan content rather than re-reading the file from disk.
+In `PostToolUse`, `tool_response` is an object with `plan` and `filePath` fields holding the approved plan, plus internal status flags. Read `tool_response.plan` for the plan content rather than re-reading the file from disk. When [`/plan` opens a sidebar](../02-Claude-Code-CLI/permission-modes.md#plan-in-a-sidebar), Claude carries out the plan without calling `ExitPlanMode`. If a hook in a settings file or a plugin’s `hooks/hooks.json` has `ExitPlanMode` in its [`matcher`](#matcher-patterns) field when the session starts, `/plan` enters plan mode instead. Turn off the sidebar if you review plans another way, such as a skill’s hook, a `*` matcher, or a permission rule on `ExitPlanMode`.
 
 #### [](#pretooluse-decision-control)PreToolUse decision control
 
@@ -2050,7 +2053,7 @@ In `PostToolUse`, `tool_response` is an object with `plan` and `filePath` fields
 | Field | Description |
 |:---|:---|
 | `permissionDecision` | `"allow"` skips the permission prompt, except for [actions no mode auto-approves](../02-Claude-Code-CLI/permission-modes.md#actions-no-mode-auto-approves) and [reads from network paths](../02-Claude-Code-CLI/permissions.md#network-paths). It doesn’t skip approval for calls to [tools an Agent SDK app marks `always_ask`](../05-Agent-SDK/agent-sdk-custom-tools.md#require-approval-for-specific-tools) either, unless the [permission mode approves the call](../05-Agent-SDK/agent-sdk-typescript.md#permission-modes-that-can-approve-an-always_ask-call). `AskUserQuestion` and `ExitPlanMode` need [`updatedInput` paired with `"allow"`](#allow-with-updatedinput). For plan mode, see [Hook approvals in plan mode](../02-Claude-Code-CLI/permissions.md#hook-approvals-in-plan-mode). `"deny"` prevents the tool call. `"ask"` prompts the user to confirm. `"defer"` ends the turn so the tool can be resumed later, and requires [non-interactive mode](#defer-a-tool-call-for-later) with the `-p` flag. [Deny and ask rules](../02-Claude-Code-CLI/permissions.md#manage-permissions) are still evaluated regardless of what the hook returns |
-| `permissionDecisionReason` | For `"ask"`, shown to the user in the permission prompt. When Claude Code [denies the call](../02-Claude-Code-CLI/headless.md#turn-off-permission-prompts-in-unattended-runs) in a `-p` run where no one can answer that prompt, Claude reads the reason in the tool result instead. For `"deny"`, shown to Claude. For `"allow"` and `"defer"`, written to the [debug log](#debug-hooks) only |
+| `permissionDecisionReason` | For `"ask"`, can be shown to the user in the permission prompt. When Claude Code [denies the call](../02-Claude-Code-CLI/headless.md#turn-off-permission-prompts-in-unattended-runs) in a `-p` run where no one can answer that prompt, Claude reads the reason in the tool result instead. For `"deny"`, shown to Claude. For `"allow"` and `"defer"`, written to the [debug log](#debug-hooks) only |
 | `updatedInput` | Modifies the tool’s input parameters before execution. Replaces the entire input object, so include unchanged fields alongside modified ones. Claude Code evaluates permission rules and a Bash command’s [auto-background eligibility](../02-Claude-Code-CLI/tools-reference.md#foreground-commands-that-move-to-the-background) against the input your hook returns, not the input Claude sent. Combine with `"allow"` to auto-approve, or `"ask"` to show the modified input to the user. For `"defer"`, ignored. With no `permissionDecision`, [auto mode can deny the changed call](#pretooluse-updatedinput-in-auto-mode) |
 | `additionalContext` | String added to Claude’s context alongside the tool result. See [Add context for Claude](#add-context-for-claude) |
 

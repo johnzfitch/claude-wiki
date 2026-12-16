@@ -2,7 +2,7 @@
 title: "Cem Anil 1 2 3 Esin Durmus 1 Mrinank Sharma 1 Joe Benton 1 Sandipan Kundu 1…"
 source_url: "https://www-cdn.anthropic.com/af5633c94ed2beb282f6a53c595eb437e8e7b630/Many_Shot_Jailbreaking__2024_04_02_0936.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-15T06:25:43Z"
+fetched_at: "2026-12-16T06:22:23Z"
 tags: ["news-research"]
 ---
 

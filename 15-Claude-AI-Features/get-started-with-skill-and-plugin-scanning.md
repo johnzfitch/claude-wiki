@@ -2,7 +2,7 @@
 title: "Get started with skill and plugin scanning | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-15T06:25:05Z"
+fetched_at: "2026-12-16T06:21:55Z"
 tags: ["claude-ai"]
 ---
 
@@ -47,7 +47,7 @@ Once it's on, every new skill and plugin upload or edit in your organization is 
 
 ## Control which roles scanning applies to
 
-Turning on skill and plugin scanning in organization settings applies it across your whole organization, except for what members upload, create, or edit for themselves when their custom roles don't have the scanning capability. When you create or edit a custom role, turn on the **Skill and plugin security scanning** capability for roles whose members' uploads should be scanned. Learn more about **[managing custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**.
+Turning on skill and plugin scanning in organization settings applies it across your whole organization, except for what members upload, create, or edit for themselves when their custom roles don't have the scanning capability. When you create or edit a custom role, turn on the **Skill and plugin security scanning** capability for roles whose members' uploads should be scanned. Learn more about **[managing custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
 
 ## What you'll see after an upload
 

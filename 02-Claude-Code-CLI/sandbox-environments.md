@@ -2,8 +2,8 @@
 title: "Choose a sandbox environment - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sandbox-environments"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-15T06:24:42Z"
-last_modified: "Tue, 15 Dec 2026 02:17:08 GMT"
+fetched_at: "2026-12-16T06:21:28Z"
+last_modified: "Wed, 16 Dec 2026 05:28:27 GMT"
 tags: ["claude-code", "containers"]
 ---
 
@@ -36,7 +36,7 @@ Compare Claude Code sandbox options: the built-in sandboxed Bash tool, sandbox r
 
 Copy pageCopy page
 
-Isolating Claude Code limits what a session can read, write, and reach on the network. This matters most when you let Claude work with fewer permission prompts or run it unattended. Claude Code can run in several kinds of isolated environments, ranging from a lightweight per-command sandbox to a fully separate virtual machine. This page compares them by what they isolate and what they require, helps you choose one for your threat model, and shows how to enforce that choice across an organization.
+Isolating Claude Code limits which files a session can change and what it can reach on the network. This matters most when you let Claude work with fewer permission prompts or run it unattended. Claude Code can run in several kinds of isolated environments, ranging from a lightweight per-command sandbox to a fully separate virtual machine. This page compares them by what they isolate and what they require, helps you choose one for your threat model, and shows how to enforce that choice across an organization.
 
 For the broader security model, see [Security](../13-Enterprise-Admin/security.md). For Agent SDK deployments, see [Secure deployment](../05-Agent-SDK/agent-sdk-secure-deployment.md).
 
@@ -63,7 +63,7 @@ Match your goal to a row below, then read the detail section that follows.
 
 | You want to | Start with |
 |:---|:---|
-| Reduce permission prompts during everyday work on your own machine | The [sandboxed Bash tool](sandboxing.md) in auto-allow mode, configured with `/sandbox` |
+| Reduce permission prompts outside [auto mode](permission-modes.md) on your own machine | The [sandboxed Bash tool](sandboxing.md) in auto-allow mode, configured with `/sandbox` |
 | Let Claude work unattended with `--dangerously-skip-permissions` or auto mode | The preconfigured [dev container](devcontainer.md), any container or VM, or the [sandbox runtime](#sandbox-runtime) |
 | Isolate MCP servers and hooks as well as Bash, without Docker | The sandbox runtime |
 | Standardize a sandboxed environment across a team | The preconfigured [dev container](devcontainer.md), copied into your repository |
@@ -79,7 +79,7 @@ Match your goal to a row below, then read the detail section that follows.
 
 This option does not support native Windows. On Windows hosts, use WSL2 or one of the container or VM approaches below.
 
-The sandboxed Bash tool is built into Claude Code. It uses operating system primitives to restrict the filesystem and network access of Bash, PowerShell, and Monitor tool commands Claude runs. Run the `/sandbox` command to open the sandbox panel and choose a mode. The [Sandboxing](sandboxing.md) guide covers the approval modes, the default limits, and how to change them. The per-command sandbox does not cover everything that runs in a session:
+The sandboxed Bash tool is built into Claude Code. It uses operating system primitives to restrict the filesystem and network access of Bash, PowerShell, and Monitor tool commands Claude runs. Run the `/sandbox` command to open the sandbox panel and choose a mode. [Set up Bash sandboxing](sandbox-setup.md) covers the sandbox modes and how to change what sandboxed commands can reach. The per-command sandbox does not cover everything that runs in a session:
 
 - Other [built-in tools](tools-reference.md) such as Read, Edit, and WebFetch run inside the Claude Code process and do not spawn arbitrary code. [Permission rules](permissions.md) for path or domain gate them instead.
 - [MCP](../06-MCP-Tools/General/mcp.md) servers, [command hooks](../07-Hooks/hooks.md#command-hook-fields), and [plugin monitors](../08-Plugins-Skills/plugins-components.md#monitors) are separate processes that run unconstrained on the host. For other processes that run this way, see [What runs outside the sandbox](sandbox-reference.md#what-runs-outside-the-sandbox).
@@ -103,7 +103,7 @@ On Linux and WSL2, the runtime relies on the same `bubblewrap` and `socat` packa
 Allow the network domains your session needs:
 
 - `api.anthropic.com`, or your configured provider’s endpoint. On a third-party provider, keep `api.anthropic.com` as well: the WebFetch domain safety check still calls it by default unless you set `skipWebFetchPreflight: true`.
-- `claude.ai` and `platform.claude.com`, which [OAuth sign-in and token refresh](../13-Enterprise-Admin/network-config.md#network-access-requirements) require. Runs authenticated with an API key can drop these two.
+- `claude.ai` and `platform.claude.com`, which [OAuth sign-in and token refresh](../13-Enterprise-Admin/network-config.md#network-access-requirements) require.
 
 On Linux and WSL2, the runtime applies write grants only to paths that already exist. In a fresh environment, create Claude Code’s configuration paths before the first launch:
 

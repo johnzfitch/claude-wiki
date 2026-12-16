@@ -2,7 +2,7 @@
 title: "Prompting Claude Haiku 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5"
 category: "10-Prompting-Guides"
-fetched_at: "2026-12-08T06:25:44Z"
+fetched_at: "2026-12-16T06:21:13Z"
 tags: ["agents", "prompting", "search"]
 ---
 

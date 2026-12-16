@@ -2,8 +2,8 @@
 title: "Find bugs with ultrareview - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/ultrareview"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:28Z"
-last_modified: "Fri, 11 Dec 2026 05:00:52 GMT"
+fetched_at: "2026-12-16T06:21:07Z"
+last_modified: "Wed, 16 Dec 2026 06:02:28 GMT"
 tags: ["claude-code", "cli"]
 ---
 
@@ -52,7 +52,7 @@ To review the diff between your current branch and the default branch, including
 /code-review ultra
 ```
 
-For a branch review, Claude Code bundles the repository state and uploads it to a cloud sandbox under the rules for [uploading a local repository to a cloud session](claude-code-on-the-web.md#send-local-repositories-without-github), which cover the size limits, the checkout requirements, and what happens to uncommitted changes in files named like credentials or keys, such as `.env` and `*.tfvars` files. When you [review a pull request](#review-a-pull-request), Claude Code uploads nothing from your machine. In an interactive terminal session, Claude Code shows a confirmation dialog before launching, with the review scope and your remaining free runs or the estimated cost. For a branch review, the scope includes the file and line count. After you confirm, the review continues in the background while you keep using your session. The command runs only when you invoke it with `/code-review ultra`; Claude doesn’t start an ultrareview on its own.
+For a branch review, Claude Code bundles the repository state and uploads it to a cloud sandbox under the rules for [uploading a local repository to a cloud session](claude-code-on-the-web.md#send-local-repositories-without-github), which cover the size limits, the checkout requirements, and what happens to uncommitted changes in files named like credentials or keys, such as `.env` and `*.tfvars` files. When you [review a pull request](#review-a-pull-request), Claude Code uploads nothing from your machine. In an interactive terminal session, Claude Code shows a confirmation dialog before launching, with the review scope and your remaining free runs or the estimated cost. For a branch review, the scope includes the file and line count. After you confirm, the review continues in the background while you keep using your session.
 
 ### [](#review-against-a-different-base)Review against a different base
 
@@ -114,9 +114,9 @@ Ultrareview is a premium feature that bills against usage credits rather than yo
 
 | Plan | Included free runs | After free runs |
 |----|----|----|
-| Pro | 3 free runs | billed as [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) |
-| Max | 3 free runs | billed as [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) |
-| Ultra | 3 free runs | billed as [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) |
+| Pro | 3 free runs | billed as [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
+| Max | 3 free runs | billed as [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
+| Ultra | 3 free runs | billed as [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
 
 - **Free runs**: the three Pro, Max, and Ultra runs are a one-time allotment per account and don’t refresh.
 - **Cost per review**: after you use the free runs, typically \$5 to \$25 in usage credits depending on the size of the change, matching the estimate the launch dialog shows.
@@ -200,7 +200,7 @@ Use `/code-review` for fast feedback as you work, or pass a PR number to review 
 - [Manage costs effectively](../17-Billing-Plans/costs.md): track usage and set spending limits
 
 
-Review code locally
+Test reviews with /eval-builder
 
 
 Security guidance plugin

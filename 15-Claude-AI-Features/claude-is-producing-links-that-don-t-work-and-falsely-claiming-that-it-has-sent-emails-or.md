@@ -2,7 +2,7 @@
 title: "Claude is producing links that don’t work and falsely claiming that it has sent emails or produced external documents. What’s going on? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-15T06:25:28Z"
+fetched_at: "2026-12-16T06:22:08Z"
 tags: ["claude-ai"]
 ---
 

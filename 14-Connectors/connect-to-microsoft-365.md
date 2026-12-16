@@ -2,13 +2,11 @@
 title: "Connect to Microsoft 365 | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365"
 category: "14-Connectors"
-fetched_at: "2026-12-15T06:25:10Z"
+fetched_at: "2026-12-16T06:21:48Z"
 tags: ["connectors"]
 ---
 
 # Connect to Microsoft 365
-
-Updated today
 
 
 Connecting Microsoft 365 lets Claude search, analyze, and act on your Outlook email, calendar, and your OneDrive files, plus SharePoint and Teams with a work or school account. Ask Claude for what you need, and it pulls the right information or takes the action.

@@ -2,13 +2,11 @@
 title: "Unified Claude Coverage for HIPAA customers | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-15T06:25:20Z"
+fetched_at: "2026-12-16T06:22:01Z"
 tags: ["claude-code", "rag", "safety"]
 ---
 
 # Unified Claude Coverage for HIPAA customers
-
-Updated today
 
 
 The unified HIPAA configuration is an organization setting on Enterprise plans. It includes chat, Claude Code, and Claude Cowork on members' computers, and several cloud features, and your Business Associate Agreement (BAA) with Anthropic can cover them under one configuration. This article is for the Primary Owner, who applies the configuration, and for Owners who help prepare for it.
@@ -327,4 +325,4 @@ Claude Code (local mode) and Cowork (local mode) store session data on members' 
 
 ## Get help
 
-For questions about your BAA, the Implementation Guide, or the configuration, contact your Anthropic account team. If you don't have one, contact **[our support team](../15-Claude-AI-Features/how-to-get-support.md)**. Don't include PHI in a support request.
+For questions about your BAA, the Implementation Guide, or the configuration, contact your Anthropic account team. If you don't have one, contact **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**. Don't include PHI in a support request.

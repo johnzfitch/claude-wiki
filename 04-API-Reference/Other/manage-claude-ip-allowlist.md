@@ -2,7 +2,7 @@
 title: "IP allowlisting - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/ip-allowlist"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-08T06:25:46Z"
+fetched_at: "2026-12-16T06:21:15Z"
 tags: ["api", "enterprise"]
 ---
 
@@ -26,7 +26,7 @@ IP allowlisting is available in beta under your agreement with Anthropic, such a
 
 ## How it works
 
-An organization admin or owner sets up a list of IP ranges in settings. This list of ranges covers your entire organization. For each covered request, Anthropic compares the request’s public IP address with your list, and denies it if it is not allowed.
+An organization admin or owner sets up a list of IP ranges in settings. This list of ranges covers your entire organization. For each covered request, Anthropic compares the request’s public IP address with your list, and denies it if it is not allowed. To change the list from your own systems, see [Manage the IP allowlist with the Admin API](manage-claude-ip-allowlist-api.md).
 
 - **API requests** to [covered endpoints](#where-the-allowlist-applies) from an address outside the list are rejected. For example, the Messages API returns a 403 `permission_error` with the message `Your IP address isn't in this organization's allowed range.`
 - **People** who connect from a disallowed address see a page titled **Your current network can’t access this organization**. Organization admins are also blocked, but you can optionally [give admins a way back in](#avoid-locking-yourself-out) to avoid lockout, in which case they can access only the allowlist settings.
@@ -75,7 +75,7 @@ On the web and in the desktop apps, blocked users see a page titled **Your curre
   - Claude Design, Claude in Slack, and Claude Academy aren’t covered.
   - If Claude is working on a task in a chat when a user is blocked, the task can continue for up to 24 hours. The user can’t open or control that chat from outside the list.
   - A blocked user’s cloud scheduled tasks keep starting runs on schedule or on GitHub events, with no time limit. This applies to scheduled tasks in Cowork and in the unified Claude experience, and to [Claude Code cloud scheduled tasks](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md). The user can’t open or change these scheduled tasks in the Claude apps from outside the list.
-  - To stop new runs for one user, remove the user from the organization, or take away any custom roles that give them the scheduled tasks permission. To stop new runs for every member, an owner can turn off the **Scheduled tasks** setting under **Remote sessions** in [claude.ai \> Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities). Scheduled tasks that belong to Claude in Slack can keep running.
+  - To stop new runs for one user, remove them from the organization or take away any custom roles that give them the scheduled tasks permission. To stop new runs for every member, an owner can turn off the **Scheduled tasks** setting. It’s in the **Remote sessions** section of the [Capabilities settings](https://claude.ai/admin-settings/capabilities) page under **Organization settings** in claude.ai. Scheduled tasks that belong to Claude in Slack can keep running.
 - **Key lifetime:** The allowlist limits where a key works, but not for how long. In a Claude Platform organization, set a short [key expiration](manage-claude-api-keys.md#key-expiration) or move to [Workload Identity Federation](manage-claude-workload-identity-federation.md), which uses short-lived tokens instead of keys. This is safer than allowlisting alone. In a Claude Enterprise organization, an Enterprise Admin API key doesn’t expire.
 
 ## Turn on the allowlist
@@ -87,7 +87,7 @@ On the web and in the desktop apps, blocked users see a page titled **Your curre
     Go to your organization’s settings page:
 
     - **Claude Platform:** the [Security](playground.md) page in the Claude Console
-    - **Claude Enterprise:** the [Organization and access settings](https://claude.ai/admin-settings/organization#ip-allowlist) page in claude.ai (**Organization settings** \> **Organization and access**)
+    - **Claude Enterprise:** the [Organization and access settings](https://claude.ai/admin-settings/organization#ip-allowlist) page in claude.ai (**Organization and access** under **Organization settings**)
 
     Turn on the **IP allowlist** toggle. Nothing changes until you save.
 

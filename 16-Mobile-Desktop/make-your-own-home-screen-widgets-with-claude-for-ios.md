@@ -2,13 +2,11 @@
 title: "Make your own Home Screen widgets with Claude for iOS | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-15T06:25:19Z"
+fetched_at: "2026-12-16T06:21:58Z"
 tags: ["desktop"]
 ---
 
 # Make your own Home Screen widgets with Claude for iOS
-
-Updated today
 
 
 You can ask Claude to make a widget in a chat, then add it to the Home Screen on your iPhone or iPad. This article explains how to make, change, and delete a widget, what it can access, and where its data is saved.
@@ -147,7 +145,7 @@ Past your plan's limit, new widgets, changes, answers, and safety checks use you
 
 For content such as a morning digest, Claude sets up a scheduled task. Each run counts toward your usage limits, and past them it uses usage credits if you have them on.
 
-The task keeps running if you remove the widget from the Home Screen, sign out, or delete the app. To stop it, ask Claude, delete the task under **Scheduled**, or delete the widget. Deleting the widget doesn't stop a task in a project or a task you made yourself. Learn more about **[scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)**.
+The task keeps running if you remove the widget from the Home Screen, sign out, or delete the app. To stop it, ask Claude, delete the task under **Scheduled**, or delete the widget. Deleting the widget doesn't stop a task in a project or a task you made yourself. Learn more about **[scheduled tasks](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)**.
 
 ## Report a widget
 

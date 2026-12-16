@@ -2,7 +2,7 @@
 title: "Create and edit files with Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-15T06:24:59Z"
+fetched_at: "2026-12-16T06:21:33Z"
 tags: ["claude-ai", "enterprise", "security"]
 ---
 
@@ -104,7 +104,7 @@ This approach gives you defense in depth—even if there were vulnerabilities in
 
 **Note:** If MCP (Model Context Protocol) integrations are enabled, network communication remains possible through those connections regardless of the network egress setting. This includes file transfers with connectors. Organizations should evaluate MCP configurations separately.
 
-If artifacts are enabled, Claude can read the artifacts a user can open and save to many of them, including shared and public ones, regardless of the network egress setting. Claude could be tricked into saving data to an artifact that other people can open. Organizations should evaluate their **[artifact sharing settings](https://support.claude.com/en/articles/16994751)** separately.
+If artifacts are enabled, Claude can read the artifacts a user can open and save to many of them, including shared and public ones, regardless of the network egress setting. Claude could be tricked into saving data to an artifact that other people can open. Organizations should evaluate their **[artifact sharing settings](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)** separately.
 
 ------------------------------------------------------------------------
 
@@ -303,7 +303,7 @@ File creation is supported on Claude for iOS and Android. Note that when you tap
 
 ### Can Claude create files in a chat that uses my linked accounts?
 
-Claude can make plain text files (such as .csv, .md, and .html) and show text and tables in the chat. After Claude uses your linked accounts in Personal Finance in a chat, it may not be able to run code, make other files (Word, Excel, PowerPoint, or PDF), or publish an artifact. Learn more in **[Use Personal Finance in Claude](https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude)**.
+Claude can make plain text files (such as .csv, .md, and .html) and show text and tables in the chat. After Claude uses your linked accounts in Personal Finance in a chat, it may not be able to run code, make other files (Word, Excel, PowerPoint, or PDF), or publish an artifact. Learn more in **[Use Personal Finance in Claude](use-personal-finance-with-claude.md)**.
 
 ### Do artifacts work with file creation?
 

@@ -2,7 +2,7 @@
 title: "Use Google Workspace connectors | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10166901-using-the-google-drive-integration"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-15T06:24:54Z"
+fetched_at: "2026-12-16T06:21:33Z"
 tags: ["connectors", "enterprise"]
 ---
 
@@ -115,7 +115,7 @@ The Google Drive connector is only available when adding to **Files** in private
 
 5.  Your document is added to your project knowledge for Claude to access when chatting in that project.
 
-Google Docs added to chats and projects sync directly from Google Drive, so you're always working with the latest version.
+Google Docs added to projects sync from Google Drive. In large projects, changes can take a few hours to show.
 
 ### Edit Google Docs, Sheets, and Slides live
 
@@ -233,7 +233,9 @@ Live editing for Docs, Sheets, and Slides uses the same Claude for Google Drive 
 
 ### What happens if I update a Google Doc after adding it to a chat?
 
-The document continues to sync with the most up-to-date version in Google Drive.
+On the web, Claude keeps a copy from when you added the Google Doc, and that copy doesn't update. To use your latest changes, add the Google Doc again. If Google Drive is connected, you can also ask Claude to read the current version.
+
+If you paste a link to a Google Doc that can't be copied, for example because it's too large, only the link is added to the chat.
 
 ### Can I add multiple files to a single chat?
 

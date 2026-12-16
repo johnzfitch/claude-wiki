@@ -2,7 +2,7 @@
 title: "Delete Skill Version - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/skills/versions/delete"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-08T06:25:42Z"
+fetched_at: "2026-12-16T06:21:11Z"
 tags: ["api"]
 ---
 
@@ -76,7 +76,7 @@ Only needed for credentials that can act on more than one Workspace. A credentia
 
 
 
-DeletedSkillVersion object{ type: "skill_version_deleted", id }
+DeletedSkillVersion object{ type: "skill_version_deleted", id, skill_version_id }
 
 
 
@@ -92,11 +92,21 @@ For Skill Versions, this is always `"skill_version_deleted"`.
 
 defaultskill_version_deleted
 
-id: string
+skill_version_id: string
+
+
+
+ID of the deleted Skill Version.
+
+
+
+id: string⁠Deprecated
 
 
 
 Unique identifier for this Skill Version. The id addresses the version in paths and pins it in references.
+
+Use `skill_version_id` instead; `id` always has the same value.
 
 ##### Errors
 
@@ -142,6 +152,7 @@ Response 200
 ```python
 {
   "id": "id",
+  "skill_version_id": "skill_version_id",
   "type": "skill_version_deleted"
 }
 ```
@@ -157,4 +168,5 @@ Response 200
 ```python
 {
   "id": "id",
+  "skill_version_id": "skill_version_id",
   "type": "skill_version_deleted"

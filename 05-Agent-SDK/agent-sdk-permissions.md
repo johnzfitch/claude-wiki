@@ -2,8 +2,8 @@
 title: "Configure permissions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/permissions"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-12T06:20:33Z"
-last_modified: "Sat, 12 Dec 2026 04:36:15 GMT"
+fetched_at: "2026-12-16T06:21:11Z"
+last_modified: "Wed, 16 Dec 2026 05:27:10 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -301,7 +301,7 @@ If your `PreToolUse` hook returns `allow` for a recognized critical-path removal
 
 #### [](#bypass-permissions-mode-bypasspermissions)Bypass permissions mode (`bypassPermissions`)
 
-Auto-approves tool uses without prompting, except the [actions no mode auto-approves](../02-Claude-Code-CLI/permission-modes.md#actions-no-mode-auto-approves). Hooks still execute and can block operations if needed. On Linux and macOS, Claude Code refuses to start in this mode as root or under `sudo` outside a [recognized sandbox](../02-Claude-Code-CLI/permission-modes.md#skip-all-checks-with-bypasspermissions-mode), and the query fails before the first turn.
+Auto-approves tool uses without prompting, except the [actions no mode auto-approves](../02-Claude-Code-CLI/permission-modes.md#actions-no-mode-auto-approves). Hooks still execute and can block operations if needed. To avoid a startup failure on Linux and macOS, use this mode as a [non-root user](../02-Claude-Code-CLI/permission-modes.md#skip-all-checks-with-bypasspermissions-mode).
 
 Use with extreme caution. Claude has full system access in this mode. Only use in controlled environments where you trust all possible operations.`allowed_tools` doesn’t constrain this mode, and calls to tools you didn’t list are approved too. These controls still apply:
 

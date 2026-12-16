@@ -2,7 +2,7 @@
 title: "Security risks and sandbox boundaries - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/secure-deployment-risks"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-08T06:26:00Z"
+fetched_at: "2026-12-16T06:21:24Z"
 tags: ["api", "security"]
 ---
 
@@ -22,21 +22,17 @@ Why an agent’s settings matter for security, and what the Managed Agents sandb
 
 Beta
 
-[Models](managed-agents-overview.md#feature-availability)  
-- All models
-
-[Cloud platforms](managed-agents-overview.md#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-
-[Beta header](managed-agents-overview.md#feature-availability)  
-- 
-  Copy`managed-agents-2026-04-01`
-
-[Data handling](managed-agents-overview.md#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+- [Models](managed-agents-overview.md#feature-availability) 
+  - All models
+- [Cloud platforms](managed-agents-overview.md#feature-availability) 
+  - Claude API
+  - Amazon Bedrock
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Beta header](managed-agents-overview.md#feature-availability) 
+  - 
+    Copy`managed-agents-2026-04-01`
+- [Data handling](managed-agents-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
 
 This page explains why the settings in [Secure your Managed Agents deployment](managed-agents-secure-deployment.md) matter, and what the sandbox can and cannot do.
 
@@ -66,7 +62,7 @@ Managed Agents keeps the agent loop, session history, and vault secrets outside 
 | `web_search` and `web_fetch` | Anthropic’s servers | The tool’s own domain list and your organization’s web search and web fetch settings in the Claude Console. In a `limited` cloud environment, the environment’s allowed hosts limit them too. `web_fetch` also opens only URLs that have already appeared in the session |
 | Vault secret | Outside the sandbox. MCP credentials never enter it. For an environment variable credential, code sees a placeholder | For an MCP credential, the MCP server URL it is for. For an environment variable credential, the hosts the credential allows, its injection location, and the environment’s allowed hosts |
 | Session history | Anthropic’s servers, until you delete the session | The API keys for the workspace, the Developer and Admin roles in the Claude Console, and session deletion |
-| Custom tools | Your application | Your code |
+| Custom tools | Your application | Your code and the tool’s permission policy if your code acts on each call’s outcome |
 
 In a cloud environment, sessions do not share filesystem state. Sessions that attach the same memory store share it.
 

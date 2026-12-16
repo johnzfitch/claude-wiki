@@ -2,7 +2,7 @@
 title: "Anthropic partnered with the Collective Intelligence"
 source_url: "https://www-cdn.anthropic.com/65408ee2b9c99abe53e432f300e7f43ef69fb6e4/CCAI_public_comparison_2023.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-15T06:25:44Z"
+fetched_at: "2026-12-16T06:22:39Z"
 tags: ["news-research"]
 ---
 

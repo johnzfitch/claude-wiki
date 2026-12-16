@@ -2,7 +2,7 @@
 title: "Age assurance on Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15171100-age-assurance-on-claude"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-15T06:25:03Z"
+fetched_at: "2026-12-16T06:21:53Z"
 tags: ["safety"]
 ---
 

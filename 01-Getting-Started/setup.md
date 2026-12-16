@@ -2,8 +2,8 @@
 title: "Advanced setup - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/setup"
 category: "01-Getting-Started"
-fetched_at: "2026-12-12T06:21:19Z"
-last_modified: "Sat, 12 Dec 2026 04:36:14 GMT"
+fetched_at: "2026-12-16T06:21:28Z"
+last_modified: "Wed, 16 Dec 2026 05:19:57 GMT"
 tags: ["claude-code", "getting-started"]
 ---
 
@@ -37,6 +37,7 @@ Back to top
   - [Binary integrity and code signing](#binary-integrity-and-code-signing)
   - [Verify the manifest signature](#verify-the-manifest-signature)
   - [Platform code signatures](#platform-code-signatures)
+  - [Allowlist Claude Code in macOS endpoint security software](#allowlist-claude-code-in-macos-endpoint-security-software)
 - [Uninstall Claude Code](#uninstall-claude-code)
   - [Uninstall a native installation](#uninstall-a-native-installation)
   - [Uninstall with Homebrew](#uninstall-with-homebrew)
@@ -555,6 +556,15 @@ In addition to the signed manifest, individual binaries carry platform-native co
 - **macOS**: signed by “Anthropic PBC” and notarized by Apple. Verify with `codesign --verify --verbose ./claude`.
 - **Windows**: signed by “Anthropic, PBC”. Verify with `Get-AuthenticodeSignature .\claude.exe`.
 - **Linux**: binaries are not individually code-signed. If you download directly from the `claude-code-releases` bucket or use the native installer, verify integrity with the manifest signature above. If you install with [apt, dnf, or apk](#install-with-linux-package-managers), your package manager verifies signatures automatically using the repository signing key.
+
+#### [](#allowlist-claude-code-in-macos-endpoint-security-software)Allowlist Claude Code in macOS endpoint security software
+
+If endpoint security software blocks Claude Code on macOS, allowlist it by its Team ID and signing identifier so your allowlist rule keeps matching after an update. The Claude Code CLI and the binary bundled in the [VS Code extension](../03-IDE-Integrations/vs-code.md) are both signed with these values:
+
+- **Team ID**: `Q6L2SF6YDW`, which other Anthropic apps such as Claude Desktop also use
+- **Signing identifier**: `com.anthropic.claude-code`
+
+If your rule matches a file hash or an exact path, an update can break it. Each release has a new hash, and the native installer, Homebrew, and the VS Code extension put each version’s binary at a new path.
 
 ## [](#uninstall-claude-code)Uninstall Claude Code
 

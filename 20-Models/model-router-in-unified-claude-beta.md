@@ -2,7 +2,7 @@
 title: "Model router in unified Claude (beta) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18415222-model-router-in-unified-claude-beta"
 category: "20-Models"
-fetched_at: "2026-12-15T06:25:17Z"
+fetched_at: "2026-12-16T06:21:55Z"
 tags: ["billing", "models"]
 ---
 
@@ -38,16 +38,16 @@ The router shows up as "auto," a new option in the model picker. When someone st
 
 2.  Find "Auto model for unified Chat and Cowork."
 
-3.  Choose "Default for whole organization," or choose "Default for specific roles" and select your custom roles.
+3.  Choose "Default for whole organization," or choose "Default for specific roles" and select your roles.
 
 4.  Save your changes.
 
-To start with fewer members, turn it on for a **[custom role](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**. If you don't have a custom role yet, create one and add members to it first. To test the model router before rolling it out to members, choose "Owners and Admins only."
+To start with fewer members, turn it on for a **[custom role](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**. If you don't have a custom role yet, create one and add members to it first. To test the model router as an admin before rolling it out to members, choose "Default for specific roles" and select Owners, Admins, or both.
 
 Auto now appears in the model picker for those members and becomes their default. Members can still choose any other model they have access to.
 
 
-**Don’t see “auto”?** Members with a role that has Efficient mode on don’t get Auto, and Auto and Efficient mode can’t both be on for the whole organization, so turn Efficient mode off and save first. To test the model router as an admin before rolling it out to members, choose “Default for specific roles” and select Owners, Admins, or both. **** Check that your users are testing with a “Custom” role under **[Organization settings \> Members](https://claude.ai/admin-settings/members)**. Users should also reload Claude after enabling the router.
+**Don’t see "auto"?** Members with a role that has Efficient mode on don’t get Auto, and Auto and Efficient mode can’t both be on for the whole organization, so turn Efficient mode off and save first. Check that your users have one of the roles you selected under **[Organization settings \> Members](https://claude.ai/admin-settings/members)**. Users should also reload Claude after enabling the router.
 
 ------------------------------------------------------------------------
 

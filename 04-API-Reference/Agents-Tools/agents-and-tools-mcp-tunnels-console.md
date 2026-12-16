@@ -2,7 +2,7 @@
 title: "Manage tunnels in the Claude Console - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/console"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-08T06:25:35Z"
+fetched_at: "2026-12-16T06:21:35Z"
 tags: ["agents", "api"]
 ---
 
@@ -147,7 +147,7 @@ Once your stack is running, add a tunneled MCP server to an agent when you creat
 
     ### Open the Create session dialog box
 
-    In the Claude Console, go to the [Sessions](../Other/settings-users.md) page (`platform.claude.com/sessions`). In the workspace picker in the sidebar, select the workspace that holds the tunnel. Click **Create session**.
+    In the Claude Console, go to the [Sessions](../Other/settings-workspaces.md) page (`platform.claude.com/sessions`). In the workspace picker in the sidebar, select the workspace that holds the tunnel. Click **Create session**.
 
 2.  2
 

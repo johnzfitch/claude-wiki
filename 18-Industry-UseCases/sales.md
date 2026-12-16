@@ -2,7 +2,7 @@
 title: "Claude for Sales | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/sales"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:24:28Z"
+fetched_at: "2026-12-16T06:21:10Z"
 tags: ["agents", "case-studies"]
 ---
 
@@ -34,7 +34,7 @@ Start from the Sales plugin's ready-made skills: account research, call prep, ca
 
 Get Enterprise security, full audit trails, and no training on your data by default on Team and Enterprise plans. See how sellers adopt Claude and what it costs.
 
-Announcing Salesforce in Claude (beta)
+Announcing Salesforce in Claude
 
 Claude works from a seller's book of business with 37 pre-built skills, covering everything from renewal prep to meeting follow-up. Every action lands back in Salesforce under the seller's existing permissions.
 
@@ -63,7 +63,7 @@ Research Lakeshore Industrial Group across the web, filings, recent news, and ou
 Connectors
 
 - [Hubspot](https://www.claude.com/marketplace/connectors/hubspot)
-- [Salesforce - Beta](https://www.claude.com/marketplace/connectors/salesforce-headless-360)
+- [Salesforce](https://www.claude.com/marketplace/connectors/salesforce)
 
 ### Account Brief: Lakeshore Industrial Group
 
@@ -155,7 +155,7 @@ Run in sandboxed containers with credential isolation, network controls, and aud
 
 ## Products that raise the bar for sellers
 
-### Claude Tag (beta)
+### Claude Tag
 
 Like a shared teammate for your team in every deal channel, you can tag @Claude to catch up on where deals stand, pull what the customer asked for on the last call, or draft mutual action plans. Sellers and managers work from the same context. Bigger jobs like a quarterly business review run in the background and can be shared in a thread.
 

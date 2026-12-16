@@ -2,8 +2,8 @@
 title: "Launch sessions from links - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/deep-links"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:24:01Z"
-last_modified: "Fri, 11 Dec 2026 05:00:59 GMT"
+fetched_at: "2026-12-16T06:20:49Z"
+last_modified: "Wed, 16 Dec 2026 05:20:01 GMT"
 tags: ["claude-code", "desktop", "mobile"]
 ---
 
@@ -184,7 +184,7 @@ The VS Code extension registers its own handler at `vscode://anthropic.claude-co
 
 ## [](#open-a-claude-desktop-session-on-an-ssh-connection)Open a Claude Desktop session on an SSH connection
 
-Claude Desktop handles its own `claude://` links. To open a Desktop session on a remote machine over SSH, see [Open an SSH session from a link](../16-Mobile-Desktop/desktop.md#open-an-ssh-session-from-a-link).
+Claude Desktop handles its own `claude://` links. To open a Desktop session on a remote machine over SSH, see [Share links that open an SSH session](../16-Mobile-Desktop/desktop-ssh-admin.md#open-an-ssh-session-from-a-link).
 
 ## [](#open-a-session-in-the-claude-mobile-app)Open a session in the Claude mobile app
 

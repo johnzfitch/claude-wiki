@@ -1,6 +1,6 @@
 # Industry Use Cases
 
-333 pages. The full text of every page is in [llms.txt](llms.txt).
+335 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [A conversation with IRC on frontline health data | Claude by Anthropic](irc-qa.md) — health facilities across 40 countries
 - [Adalat AI Claude Platform (API) case study | Claude by Anthropic](adalat-ai.md) — 50–200% productivity gains
@@ -12,6 +12,7 @@
 - [AirOps Claude Platform (API) case study | Claude by Anthropic](airops.md) — 2x productivity across the team
 - [Airtree Claude Cowork case study | Claude by Anthropic](airtree.md) — Give Claude access to your local files and let it complete tasks autonomously. Agentic capabilities for non-technical knowledge work.
 - [Alexa+ Claude Platform (API) case study | Claude by Anthropic](alexa-plus.md) — starting in the next few weeks, with wider availability coming
+- [Alter Domus Claude Platform case study | Claude by Anthropic | Claude by Anthropic](alter-domus.md) — of Alter Domus employees actively use DomusAI, the company’s AI assistant platform
 - [Amazon Connect Claude Platform (API) case study | Claude by Anthropic](amazon-q-in-connect.md) — supported without additional training
 - [Amira Claude Platform (API) case study | Claude by Anthropic](amira.md) — read aloud and analyzed worldwide
 - [Anything Claude Platform (API) case study | Claude by Anthropic](anything.md) — 91-96% agent success rate
@@ -51,6 +52,7 @@
 - [Build commerce agents with Claude | Claude by Anthropic](commerce.md) — Claude helps retail, travel, telecom, and entertainment companies build and deploy consumer and merchant AI agents in your app, connected to your systems, in…
 - [bunq Claude Code case study | Claude by Anthropic](bunq.md) — ~80% automated support resolution
 - [Campfire Claude Platform (API) case study | Claude by Anthropic](campfire.md) — in bank reconciliation time
+- [Canva Claude Enterprise case study | Claude by Anthropic](canva.md) — empowered with Claude for Work across all teams
 - [Canva Claude Enterprise case study | Claude by Anthropic](customers-canva.md) — empowered with Claude for Work across all teams
 - [Capitec Case Study | Claude by Anthropic | Claude by Anthropic](capitec.md) — About 30% less call-center time
 - [CARE Claude Enterprise case study | Claude by Anthropic | Claude by Anthropic](care-international.md) — saved each week per person on the roughly 20-person Foundation Partnerships team

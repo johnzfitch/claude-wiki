@@ -2,7 +2,7 @@
 title: "Set up OpenTelemetry with the Claude API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/opentelemetry/api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-08T06:26:09Z"
+fetched_at: "2026-12-16T06:21:16Z"
 tags: ["api"]
 ---
 
@@ -12,7 +12,7 @@ tags: ["api"]
 
 
 
-Add a destination in the Claude Console to send OpenTelemetry traces of your Messages API requests and Managed Agents sessions to your observability platform.
+Add a destination to send OpenTelemetry traces of your Messages API requests and Managed Agents sessions to your observability platform.
 
 Copy page
 
@@ -22,32 +22,29 @@ API tracing
 
 Beta
 
-Feature of  
-[OpenTelemetry](manage-claude-opentelemetry.md)
-
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-
-[Data handling](#feature-data-handling)  
-ZDRZDR eligibleHIPAANot HIPAA eligible
+- Feature of [OpenTelemetry](manage-claude-opentelemetry.md)
+- [Models](#feature-availability) 
+  - All models
+- [APIs](#feature-availability) 
+  - Messages API
+  - Managed Agents
+- [Cloud platforms](#feature-availability) 
+  - Claude API
+  - Claude Platform on AWS
+  - Claude Models on Google CloudAnthropic managed
+- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAANot HIPAA eligible
 
 With OpenTelemetry, the Claude API can emit a span for each model request and each tool use that it runs. You can view these spans in your observability platform without changing your code.
 
-The API emits spans for your Messages API requests and Managed Agents sessions. To receive them, add a *destination* in the Claude Console. A destination tells the API your observability platform’s OTLP endpoint and how to authenticate with it.
+To receive these spans, add a *destination*. A destination tells the API your observability platform’s OTLP endpoint and how to authenticate with it.
 
 ## What you need
 
-- **The admin role** in a Claude Console organization, to add and change destinations. With the developer role, you can view them. If your organization is on Claude Platform on AWS, sign in to the Console through the AWS Console, as [Signing in](../Guides/build-with-claude-claude-platform-on-aws.md#signing-in) describes.
-- **An OTLP/HTTP endpoint** that accepts protobuf encoding at an HTTPS URL on port 443. If you run your own [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/), its OTLP/HTTP receiver listens on port 4318 by default. Configure the receiver to accept HTTPS on port 443, or put a load balancer or reverse proxy in front of the Collector.
+- **The admin role** in a Claude Console organization, to add and change destinations. The developer role can view them.
+- **An OTLP/HTTP endpoint** that accepts protobuf encoding at an HTTPS URL on port 443. An [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/)’s OTLP/HTTP receiver listens on port 4318 by default. Set it to accept HTTPS on port 443, or put a load balancer or reverse proxy in front of it.
 - **Credentials for the endpoint**, such as an API key.
+
+On Claude Platform on AWS, sign in to the Console through the AWS Console, as [Signing in](../Guides/build-with-claude-claude-platform-on-aws.md#signing-in) describes. On Claude Models on Google Cloud (Anthropic managed), your [IAM role](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#iam-roles) sets what you can do. `roles/claude.admin` lets you [open the Console](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#using-the-claude-console) and add and change destinations. `roles/claude.user` lets you view them with the API.
 
 ## 1. Add a destination
 
@@ -61,24 +58,28 @@ When you add a telemetry destination, Anthropic will send traces of Claude Platf
 
     | Field | What to enter |
     |----|----|
-    | **Provider** | Your observability platform, or **Custom** if it isn’t listed. If you select a listed platform, the Console asks for its details, such as an API key, instead of the **OTLP endpoint URL**, **Request headers**, and **OTLP traces endpoint URL**. |
+    | **Provider** | Your observability platform, or **Custom** if it isn’t listed. If you select a listed platform, the Console asks for its details, such as an API key, instead of the **OTLP endpoint URL**, **Request headers**, and **Traces endpoint URL**. |
     | **Name** | Optional. For example, “Acme’s observability platform.” |
-    | **OTLP endpoint URL** | The base HTTPS URL of your observability platform’s OTLP/HTTP endpoint, with a hostname, not an IP address. It can have a path prefix, for example `https://gateway.example.com/otlp`. Don’t add `/v1/traces`, because the API adds it. If you set an **OTLP traces endpoint URL**, the API uses that URL instead. |
+    | **OTLP endpoint URL** | The base HTTPS URL of your observability platform’s OTLP/HTTP endpoint, with a hostname, not an IP address. It can have a path prefix, for example `https://gateway.example.com/otlp`. Don’t add `/v1/traces`, because the API adds it. If you set a **Traces endpoint URL**, the API uses that URL instead. |
     | **Request headers** | The headers that the API sends with each request, for example your observability platform’s API key header. Put credentials only in header values. After you save, the Console doesn’t show the values again. |
-    | **Content mode** | **Metadata only** or **Full content**. See [how the content modes differ](manage-claude-opentelemetry.md#choose-a-content-mode). |
+    | **Span content** | In the **Traces** section. **Metadata only** or **Full content**. See [how the content modes differ](manage-claude-opentelemetry.md#choose-a-content-mode). |
     | **Workspaces** | The workspaces whose spans the destination receives: **All**, **Selected**, or **All except**. See [Choose workspaces for a destination](#choose-workspaces-for-a-destination). |
-    | **OTLP traces endpoint URL** | Optional, under **Advanced settings**. The full URL of your observability platform’s traces endpoint, for example `https://gateway.example.com/custom/traces`. Set it when the platform receives traces at a URL other than the OTLP endpoint URL plus `/v1/traces`. It must have the same host as the OTLP endpoint URL. |
-    | **Maximum content size in MB** | Optional, under **Advanced settings** when the content mode is **Full content**. The most content that the API sends in each span. The Console fills it in based on the **Provider** you select. Change it to fit what your observability platform accepts. Leave it empty to send as much as the API allows. See [Content limits](manage-claude-opentelemetry.md#content-limits). |
+    | **Traces endpoint URL** | Optional, under **Advanced** in the **Traces** section. The full URL of your observability platform’s traces endpoint, for example `https://gateway.example.com/custom/traces`. Set it when the platform receives traces at a URL other than the OTLP endpoint URL plus `/v1/traces`. It must have the same host as the OTLP endpoint URL. |
+    | **Maximum content size in MB** | Optional, under **Advanced** in the **Traces** section when **Span content** is **Full content**. The most content that the API sends in each span. The Console fills it in based on the **Provider** you select. Change it to fit what your observability platform accepts. Leave it empty to send as much as the API allows. See [Content limits](manage-claude-opentelemetry.md#content-limits). |
 
 3.  Click **Add destination** to save.
 
-4.  Click **Test** in the destination’s **More actions** menu. You will see a message that the test span was delivered to your collector, or how the delivery failed (see [Delivery errors](#delivery-errors)).
+4.  Click **Send test** on the destination’s page, which opens after you save. A message says that the destination received the test span, or how the delivery failed (see [Delivery errors](#delivery-errors)).
 
 5.  Check that the `anthropic.test` span arrived in your observability platform.
 
 ### Admin API and CLI
 
-You can also add a destination with the [Admin API](manage-claude-admin-api.md) instead of the Console. Sign in to the CLI as an admin, or use another [Admin API credential](manage-claude-admin-api.md#authentication), such as an [Admin API key](manage-claude-admin-api-keys.md) or a service account key in `ANTHROPIC_API_KEY`. On Claude Platform on AWS, send the requests to `https://aws-external-anthropic.{region}.api.aws` instead, signed with your AWS credentials as in [Making requests](../Guides/build-with-claude-claude-platform-on-aws.md#making-requests). There, your [IAM policy](../Endpoints/claude-platform-on-aws-iam-actions.md) determines who can manage destinations. A request can include only the workspaces of your AWS account in that Region.
+To add a destination with the [Admin API](manage-claude-admin-api.md), use admin credentials for your platform:
+
+- **Claude API:** Sign in to the CLI as an admin, or use an [`org:admin` token](manage-claude-wif-admin-api.md#workload-ci-and-automation) for a service account with the admin role. An API key from the Claude Console, including an Admin API key, can only view and test destinations. A job that uses one to rotate the credentials in a destination’s headers is refused. The destination’s deliveries then fail once your observability platform revokes the old credentials.
+- **Claude Platform on AWS:** Sign the requests with your AWS credentials and send them to `https://aws-external-anthropic.{region}.api.aws`, as in [Making requests](../Guides/build-with-claude-claude-platform-on-aws.md#making-requests). Your [IAM policy](../Endpoints/claude-platform-on-aws-iam-actions.md) determines who can manage destinations.
+- **Claude Models on Google Cloud (Anthropic managed):** Use your Google Cloud credentials with the SDK, the CLI, or HTTP requests, as [Making requests on Google Cloud](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#making-requests) describes. With the CLI, don’t sign in with `ant auth login`, and clear the CLI credentials that [Credential precedence](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#credential-precedence) lists, such as `--profile` and `ANTHROPIC_API_KEY`. For HTTP requests, such as with cURL, use the base URL for organization-level routes, which ends in `/claudeOrganization/invoke`.
 
 cURL
 
@@ -117,7 +118,9 @@ destination = client.beta.organization.telemetry_destinations.create(
 print(destination.id)
 ```
 
-A create request takes the Console’s settings except **Provider**, so enter your observability platform’s endpoint URL and headers yourself. Set `traces.max_content_bytes`, in bytes, to fit what your observability platform accepts (see [Content limits](manage-claude-opentelemetry.md#content-limits)). To list, change, or delete destinations, or to add or remove one workspace, use the other methods of the [telemetry destinations API](../Admin/beta-organization-telemetry-destinations.md).
+Signing in with `--profile` makes that profile the [active profile](manage-claude-wif-reference.md#active-profile). SDK clients and `ant` commands that don’t name a profile then use it, unless `ANTHROPIC_API_KEY` is set. To switch back, run `ant profile activate` with the profile that was active before. The sign-in prints that profile’s name.
+
+In the request, enter your observability platform’s endpoint URL and headers, and set `traces.max_content_bytes` to a size in bytes that your observability platform accepts (see [Content limits](manage-claude-opentelemetry.md#content-limits)). To list, test, change, or delete destinations, or to add or remove one workspace, use the other methods of the [telemetry destinations API](../Admin/beta-organization-telemetry-destinations.md).
 
 ## 2. Choose workspaces for a destination
 
@@ -127,9 +130,9 @@ A destination receives the spans of the workspaces that it covers. Choose them w
 - **Selected:** Only the workspaces that you select.
 - **All except:** Like **All**, but without the workspaces that you select.
 
-For **Selected** or **All except**, select the workspaces in the search box that appears under the options. To change a destination’s workspaces later, open its **More actions** menu on the [OpenTelemetry settings page](https://platform.claude.com/settings/opentelemetry) in the Console while the **Workspace** filter shows **All**. Click **Edit**, then select another **Workspaces** option or change the workspaces in the search box.
+For **Selected** or **All except**, select the workspaces in the search box that appears under the options. To change a destination’s workspaces later, click the destination on the [OpenTelemetry settings page](https://platform.claude.com/settings/opentelemetry) in the Console while the **Workspace** filter shows **All**, change its **Workspaces** section, and click **Save**.
 
-If you have the developer role in the organization and the Workspace Admin role in a workspace, you can add that workspace to a **Selected** destination or remove it. Set the **Workspace** filter to that workspace, then open the destination’s **More actions** menu. On Claude Platform on AWS, the Console has no Workspace Admin role. There, your [IAM policy](../Endpoints/claude-platform-on-aws-iam-actions.md) determines who can add a workspace to a destination or remove it.
+If you have the developer role in the organization and the Workspace Admin role in a workspace, you can add that workspace to a **Selected** destination or remove it. Set the **Workspace** filter to that workspace, then open the **More actions** menu in the destination’s row. On Claude Platform on AWS, the Console has no Workspace Admin role. There, your [IAM policy](../Endpoints/claude-platform-on-aws-iam-actions.md) determines who can add a workspace to a destination or remove it. An Admin API request on Claude Platform on AWS can include only the workspaces of your AWS account in the Region that the request goes to.
 
 The API sends spans to every enabled destination that covers the [workspace where the request or session runs](manage-claude-workspaces.md#api-keys-and-resource-scoping).
 
@@ -143,7 +146,7 @@ If the column shows **Failing**, hover over it to see the last error. To find th
 
 ## 4. Connect API spans to your own traces
 
-By default, the API spans for a Messages API request or a Managed Agents session are in their own traces. Connect them to your application’s traces, so that they nest under your own spans.
+By default, API spans are in their own traces. Connect them to your application’s traces so that they nest under your own spans.
 
 The API reads each request’s trace context from the W3C [`traceparent` header](https://www.w3.org/TR/trace-context/). If the sampled flag in the header is off, the API doesn’t emit the request’s span or the spans under it.
 
@@ -246,8 +249,6 @@ httpx2.post(
 )
 ```
 
-When you connect your MCP server with the [Messages API’s MCP connector](../Agents-Tools/agents-and-tools-mcp-connector.md) or the [Managed Agents MCP connector](managed-agents-mcp-connector.md), the API also passes the trace on to your server. The server can then put its own spans under the API spans. In `params._meta` of a `tools/call` request, the API sends a W3C `traceparent` that references the [`anthropic.mcp_tool_use`](../Endpoints/opentelemetry-spans.md#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use) span for that tool use. With the Messages API’s MCP connector, the other requests and notifications to your MCP server have a `traceparent` too, which references the [`anthropic.messages.create`](../Endpoints/opentelemetry-spans.md#anthropic-messages-create) span. If the API doesn’t trace your Messages API request, such as when its `traceparent` header has the sampled flag off, your MCP server gets no `traceparent`.
-
 ## Next steps
 
 
@@ -268,6 +269,7 @@ The following rules apply to the spans that the API sends to your destinations.
 - **Best effort:** A span can be lost before delivery. The API can’t send a lost span again.
 - **Compression:** The API compresses requests with gzip and sets the header `Content-Encoding: gzip`. If your endpoint answers a compressed request with a `400`, `406`, `415`, or `422` response, the API sends the same spans again right away without compression. It then usually sends that destination’s later requests without compression for about a day.
 - **Retries:** The API retries a delivery later, a limited number of times, after a timeout, a connection, TLS, or DNS failure, an invalid address, or a `408`, `429`, or `5xx` response. It doesn’t retry other failures.
+- **Source addresses:** On Claude Platform on AWS, the IP addresses that deliveries come from can change. Authenticate deliveries with a request header, not an IP allowlist.
 - **Timeouts:** For each request, your endpoint must complete the TLS handshake within 5 seconds and send the response headers within 5 seconds. Each delivery times out after 10 seconds in total, including any resend.
 - **User agent:** Each request has the header `User-Agent: Claude-Platform`.
 
@@ -285,9 +287,13 @@ The API disables a destination when:
 - The endpoint sends a `3xx` redirect.
 - All deliveries fail for 24 hours.
 
-While a destination is disabled, the API drops the spans for it, and they aren’t sent after you enable it again. To resume export, fix the cause and check the fix with **Test** in the destination’s **More actions** menu. Then, on the [OpenTelemetry settings page](https://platform.claude.com/settings/opentelemetry) in the Console, click **Enable** in the same menu while the **Workspace** filter shows **All**. Export starts again within about a minute. Until the next delivery, the **Delivery** column can still show **Failing** with the old error.
+While a destination is disabled, the API drops the spans for it, and they aren’t sent after you enable it again. To resume export, fix the cause, then click the destination on the [OpenTelemetry settings page](https://platform.claude.com/settings/opentelemetry) in the Console while the **Workspace** filter shows **All**. Check the fix with **Send test**, then click **Enable**. Export starts again within about a minute. Until the next delivery, the **Delivery** column can still show **Failing** with the old error.
 
-To change a destination, open its **More actions** menu while the **Workspace** filter shows **All**. Then click **Edit**, **Disable**, **Enable**, or **Delete**. Deliveries stop within about a minute after you disable or delete a destination. If you change the host of the **OTLP endpoint URL**, enter the header values again. If the destination has an **OTLP traces endpoint URL**, give it the same new host, or clear it.
+To change a destination, open its page the same way, change its settings, and click **Save**. You can also click **Disable** or **Enable** there, or **Delete** in the **More actions** menu. Deliveries stop within about a minute after you disable or delete a destination. If you change the host of the **OTLP endpoint URL**, enter the header values again. If the destination has a **Traces endpoint URL**, give it the same new host, or clear it.
+
+### Email notifications
+
+Your organization’s admins can get an email when someone adds a destination or changes where or what it sends. They can also get one when a destination’s deliveries keep failing or the API disables it.
 
 ## Limits
 
@@ -309,10 +315,11 @@ Spans have the same ZDR eligibility as the feature that produces them. Claude Ma
 
 | Problem | What to check |
 |----|----|
-| No API spans | The workspace needs an enabled destination that covers it. See [Choose workspaces for a destination](#choose-workspaces-for-a-destination). After a destination starts covering a workspace, spans from that workspace can take up to a minute to arrive. The API emits no span for a request whose `traceparent` header has the sampled flag off, or for a request to the [OpenAI-compatible endpoint](cli-sdks-libraries-libraries-openai-sdk.md). |
+| No API spans | The workspace needs an enabled destination that covers it. See [Choose workspaces for a destination](#choose-workspaces-for-a-destination). After a destination starts covering a workspace, spans from that workspace can take up to a minute to arrive. The API emits no span for a request whose `traceparent` header has the sampled flag off. |
+| On the Claude API, the API refuses a request to add or change a destination | Leave `ANTHROPIC_API_KEY` unset, because the SDK and the CLI send it instead of your sign-in or token. |
 | The **Delivery** column shows **Failing** | Hover over it to see the last error. To find the likely cause, see [Delivery errors](#delivery-errors). |
 | The **Delivery** column shows **Disabled** | Hover over it to see why. For the reasons, see [when the API disables a destination](#delivery-and-health). |
-| Spans have no prompts or responses, but the destination is set to **Full content** | Your organization might have a HIPAA, FERPA, or K-12 data-handling restriction with Anthropic. See [Content modes](manage-claude-opentelemetry.md#choose-a-content-mode). |
+| Spans have no prompts or responses, but the destination is set to **Full content** | Your organization might have a HIPAA or FERPA data-handling restriction with Anthropic. See [Content modes](manage-claude-opentelemetry.md#choose-a-content-mode). |
 
 ### Delivery errors
 
@@ -321,7 +328,7 @@ When a delivery fails, the **Delivery** column shows **Failing**. Hover over it 
 | Error | Likely cause |
 |----|----|
 | HTTP error (status 401) or HTTP error (status 403) | A wrong authentication header |
-| HTTP error (status 404) | A wrong path in the **OTLP endpoint URL** or the **OTLP traces endpoint URL** |
+| HTTP error (status 404) | A wrong path in the **OTLP endpoint URL** or the **Traces endpoint URL** |
 | Invalid address | The endpoint’s hostname doesn’t exist or doesn’t resolve to a public IP address |
 | Temporary DNS failure | The DNS lookup of the endpoint’s hostname failed, for example because its DNS server returned an error |
 | TLS failure | A TLS problem, for example with the endpoint’s certificate |
@@ -330,6 +337,14 @@ When a delivery fails, the **Delivery** column shows **Failing**. Hover over it 
 | Redirect (status 3xx) | The endpoint redirected the request. The API doesn’t follow redirects, so use the URL it redirects to |
 | HTTP error (status 408, 429, or 5xx) | The endpoint was overloaded, limited the rate of requests, or had an error |
 | HTTP error (another 4xx status) | The endpoint refused the request, for example because of its size or format |
+
+## Technical details
+
+### Trace context for MCP servers
+
+To put your MCP server’s spans under the API’s spans, use the W3C `traceparent` that the API sends in [`params._meta`](../../06-MCP-Tools/SEPs/seps-414-request-meta.md) of requests such as `tools/call`. In a `tools/call` request, it references the [MCP client span](../Endpoints/opentelemetry-spans.md#mcp-client-spans).
+
+This works for servers that you connect with the [Messages API’s MCP connector](../Agents-Tools/agents-and-tools-mcp-connector.md) or the [Managed Agents MCP connector](managed-agents-mcp-connector.md). The API sends the `traceparent` when your request has a `traceparent` header or a destination receives its spans. If your header’s sampled flag is off, the API still sends the `traceparent` and keeps the flag. Your server can then tell whether to record its own spans.
 
 ## Availability
 
@@ -354,6 +369,18 @@ Models
 - All models
 
 Claude Platform on AWS
+
+Status  
+Beta
+
+APIs  
+- Messages API
+- Managed Agents
+
+Models  
+- All models
+
+Claude Models on Google Cloud (Anthropic managed)
 
 Status  
 Beta

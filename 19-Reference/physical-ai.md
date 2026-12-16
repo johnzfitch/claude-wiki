@@ -2,15 +2,15 @@
 title: "Physical AI \\ Anthropic"
 source_url: "https://www.anthropic.com/news/physical-ai"
 category: "19-Reference"
-fetched_at: "2026-12-15T06:25:53Z"
+fetched_at: "2026-12-16T06:22:47Z"
 tags: ["news-research"]
 ---
 
 # Physical AI
 
-1
+7
 
-ARTICLE
+ARTICLES
 
 Most recent
 
@@ -25,6 +25,78 @@ Title
 
 Description
 
+
+  ### University of Washington: Bringing AI agents to the bench
+
+  Monitored instruments remotely and ran an agent-supervised qPCR.
+
+  Aug 27, 2026
+
+  Aug 27, 2026
+
+  ### University of Washington: Bringing AI agents to the bench
+
+  Monitored instruments remotely and ran an agent-supervised qPCR.
+
+  ### Tetsuwan Scientific: Using MHS to run qPCRs to profile local pollution
+
+  Ran qPCRs to profile pollution in a California creek.
+
+  Aug 27, 2026
+
+  Aug 27, 2026
+
+  ### Tetsuwan Scientific: Using MHS to run qPCRs to profile local pollution
+
+  Ran qPCRs to profile pollution in a California creek.
+
+  ### QuEra Computing: Using MHS in quantum laser stabilization
+
+  Stabilized lasers inside its quantum computers.
+
+  Aug 27, 2026
+
+  Aug 27, 2026
+
+  ### QuEra Computing: Using MHS in quantum laser stabilization
+
+  Stabilized lasers inside its quantum computers.
+
+  ### HHMI Janelia: Using MHS to accelerate microscopy research
+
+  Unified a microscopy rig that had relied on seven vendor programs.
+
+  Aug 27, 2026
+
+  Aug 27, 2026
+
+  ### HHMI Janelia: Using MHS to accelerate microscopy research
+
+  Unified a microscopy rig that had relied on seven vendor programs.
+
+  ### Genentech: Implementing MHS for lab automation
+
+  Tested automating a standard protein assay.
+
+  Aug 27, 2026
+
+  Aug 27, 2026
+
+  ### Genentech: Implementing MHS for lab automation
+
+  Tested automating a standard protein assay.
+
+  ### Carnegie Mellon University: Determining dose-response curves through rapid automation
+
+  Ran dose-response experiments about three times faster.
+
+  Aug 27, 2026
+
+  Aug 27, 2026
+
+  ### Carnegie Mellon University: Determining dose-response curves through rapid automation
+
+  Ran dose-response experiments about three times faster.
 
   ### Previewing the Model Hardware Standard
 
@@ -46,7 +118,7 @@ Description
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 

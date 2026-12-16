@@ -2,8 +2,8 @@
 title: "Claude Science (beta) | Claude by Anthropic"
 source_url: "https://www.claude.com/product/claude-science"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-15T06:26:31Z"
-last_modified: "Tue, 15 Dec 2026 06:16:44 GMT"
+fetched_at: "2026-12-16T06:23:17Z"
+last_modified: "Wed, 16 Dec 2026 06:17:56 GMT"
 tags: ["claude-ai", "search"]
 ---
 
@@ -14,6 +14,12 @@ tags: ["claude-ai", "search"]
 Claude Science runs analyses, searches databases, and traces every step from data wrangling to publication, so you can spend time on science.
 
 [Get started](https://claude.ai/science)[Contact sales](https://www.claude.com/contact-sales/life-sciences)
+
+Used the Claude Science app before? Move your work to Claude
+
+Claude Science isn’t going away. It’s moving into Claude. Access to the standalone Claude Science app ends December 16 (January 8 for Enterprise). Your projects won’t be deleted, but they won’t move unless you take action.
+
+[Add your work to Claude](https://claude.ai/move-claude-science)[Read the FAQ](https://claude.com/docs/claude-science/migration-faq)
 
 ## Built for scientific research
 
@@ -184,6 +190,11 @@ Connectors bring your internal APIs, ELNs, and bespoke pipelines into the workfl
 ## Claude Science resources
 
 
+Making Claude Science easier to use and share
+
+Blog
+
+
 Get started with Claude Science
 
 Docs
@@ -197,11 +208,6 @@ Demo
 Claude Science AMA: How to accelerate scientific discovery
 
 Webinar
-
-
-Introducing Claude Science, an AI workbench for scientists
-
-Blog
 
 ## FAQ
 

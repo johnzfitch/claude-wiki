@@ -2,8 +2,8 @@
 title: "Rewind file changes with checkpointing - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/file-checkpointing"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-14T06:24:20Z"
-last_modified: "Sat, 14 Nov 2026 06:21:05 GMT"
+fetched_at: "2026-12-16T06:21:11Z"
+last_modified: "Wed, 16 Dec 2026 05:19:59 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -46,7 +46,7 @@ When you enable file checkpointing, the SDK creates backups of files before modi
 
 File rewinding restores files on disk to a previous state. It does not rewind the conversation itself. The conversation history and context remain intact after calling `rewindFiles()` (TypeScript) or `rewind_files()` (Python).
 
-When you rewind to a checkpoint, Claude Code deletes the files it created and restores the files it modified to their content at that point. Claude Code skips a tracked path that is a symlink, hard link, or other non-regular file. It also skips a tracked file whose parent directory no longer resolves to its checkpoint-time location, or whose backup it can’t read safely. [`RewindFilesResult`](agent-sdk-typescript.md#rewindfilesresult) counts every skipped path in its `skippedLinks` field. Skipping requires Claude Code v2.1.216 or later; before v2.1.216, a rewind wrote and deleted through links at tracked paths.
+When you rewind to a checkpoint, Claude Code deletes the files it created and restores the files it modified to their content at that point. Claude Code skips some files, such as symlinks, hard links, files whose parent directory now resolves to another location, and files whose backup it can’t read safely. [`RewindFilesResult`](agent-sdk-typescript.md#rewindfilesresult) counts skips of these kinds in its `skippedLinks` field. Skipping requires Claude Code v2.1.216 or later.
 
 ## [](#implement-checkpointing)Implement checkpointing
 
@@ -702,3 +702,9 @@ This error occurs when you call `rewindFiles()` or `rewind_files()` after you’
 - **[Permissions](agent-sdk-permissions.md)**: configure which tools Claude can use and how file modifications are approved. Useful if you want more control over when edits happen.
 - **[TypeScript SDK reference](agent-sdk-typescript.md)**: complete API reference including all options for `query()` and the `rewindFiles()` method.
 - **[Python SDK reference](agent-sdk-python.md)**: complete API reference including all options for `ClaudeAgentOptions` and the `rewind_files()` method.
+
+
+Intercept and control agent behavior with hooks
+
+
+Track cost and usage

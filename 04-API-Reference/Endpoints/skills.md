@@ -2,7 +2,7 @@
 title: "Skills - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/skills"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-08T06:25:54Z"
+fetched_at: "2026-12-16T06:21:17Z"
 tags: ["api", "skills"]
 ---
 
@@ -44,7 +44,7 @@ cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 
 
 
-DeletedSkill object{ type: "skill_deleted", id }
+DeletedSkill object{ type: "skill_deleted", id, skill_id }
 
 
 
@@ -60,13 +60,21 @@ For Skills, this is always `"skill_deleted"`.
 
 defaultskill_deleted
 
+skill_id: string
+
+
+
+ID of the deleted Skill.
+
 
 
-id: string
+id: string⁠Deprecated
 
 
 
 Unique identifier for the skill.
+
+Use `skill_id` instead; `id` always has the same value.
 
 The format and length of IDs may change over time.
 

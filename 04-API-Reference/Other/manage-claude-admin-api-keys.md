@@ -270,7 +270,7 @@ A key that you create in claude.ai is for your organization only. For a key that
 
 ## Keys under Centralized Management
 
-To create a key that works across all organizations under your parent organization, your parent organization must be enrolled in [Centralized Management](../../15-Claude-AI-Features/get-started-with-centralized-management.md) and include a Claude Enterprise organization. Otherwise, create a key in each organization. Existing keys from claude.ai or the Claude Console that work across all organizations keep that access.
+To create a key that works across all organizations under your parent organization, your parent organization must be enrolled in [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management) and include a Claude Enterprise organization. Otherwise, create a key in each organization. Existing keys from claude.ai or the Claude Console that work across all organizations keep that access.
 
 Create and delete these keys on the [API keys page of admin.claude.com](https://admin.claude.com/api-keys), under **Identity and access**. The role you need depends on the key’s scopes:
 

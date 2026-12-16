@@ -2,13 +2,11 @@
 title: "Use Claude app intents, shortcuts, and widgets on iOS | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10263469-using-claude-app-intents-shortcuts-and-widgets-on-ios"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-15T06:24:51Z"
+fetched_at: "2026-12-16T06:21:26Z"
 tags: ["desktop"]
 ---
 
 # Use Claude app intents, shortcuts, and widgets on iOS
-
-Updated today
 
 
 The features described in this guide are available on iOS 18 and above.

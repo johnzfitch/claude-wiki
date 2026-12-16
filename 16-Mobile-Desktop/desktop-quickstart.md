@@ -2,8 +2,8 @@
 title: "Get started with the desktop app - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop-quickstart"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-10T06:25:34Z"
-last_modified: "Thu, 10 Dec 2026 05:24:47 GMT"
+fetched_at: "2026-12-16T06:20:49Z"
+last_modified: "Wed, 16 Dec 2026 05:19:48 GMT"
 tags: ["claude-code", "desktop"]
 ---
 
@@ -85,7 +85,7 @@ Start with a small project you know well. It’s the fastest way to see what Cla
 You can also select:
 
 - **Cloud**: Run sessions in the cloud that continue even if you close the app. See [Use Claude Code in the cloud](../02-Claude-Code-CLI/claude-code-on-the-web.md) for how cloud sessions work.
-- **SSH**: Connect to a remote machine over SSH, such as your own servers, cloud VMs, or dev containers. [Add a connection](desktop.md#ssh-sessions) first. Desktop installs Claude Code on the remote machine automatically the first time you connect. A running task can [keep going while Desktop is disconnected](desktop.md#keep-a-task-running-while-desktop-is-disconnected), but with a Claude account it can stop when its sign-in expires.
+- **SSH**: Connect to a remote machine over SSH, such as your own servers, cloud VMs, or dev containers. [Add a connection](desktop-ssh.md) first. Desktop installs Claude Code on the remote machine automatically the first time you connect. A running task can [keep going while Desktop is disconnected](desktop-ssh.md#leave-a-task-running), but with a Claude account it can stop when its sign-in expires.
 - **WSL** (Windows): Run the session inside a [WSL 2 distribution](desktop-wsl.md); Claude Code, tools, and git execute on the Linux side with native paths.
 
 2

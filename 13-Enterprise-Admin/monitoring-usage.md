@@ -2,8 +2,8 @@
 title: "Monitoring - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/monitoring-usage"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-12T06:21:00Z"
-last_modified: "Sat, 12 Dec 2026 04:36:12 GMT"
+fetched_at: "2026-12-16T06:20:58Z"
+last_modified: "Wed, 16 Dec 2026 05:19:53 GMT"
 tags: ["bedrock", "claude-code", "enterprise", "security"]
 ---
 
@@ -22,6 +22,7 @@ Back to top
   - [Troubleshoot missing host attributes](#troubleshoot-missing-host-attributes)
   - [Traces (beta)](#traces-beta)
   - [Span hierarchy](#span-hierarchy)
+  - [Span IDs on events](#span-ids-on-events)
   - [Span attributes](#span-attributes)
   - [Dynamic headers](#dynamic-headers)
   - [Settings configuration](#settings-configuration)
@@ -85,6 +86,7 @@ Back to top
   - [Map input tokens to OpenTelemetry GenAI semantic conventions](#map-input-tokens-to-opentelemetry-genai-semantic-conventions)
 - [Audit security events](#audit-security-events)
   - [Attribute actions to users](#attribute-actions-to-users)
+  - [Add user identity to API key and cloud provider sessions](#add-user-identity-to-api-key-and-cloud-provider-sessions)
   - [Audit MCP activity](#audit-mcp-activity)
   - [Map security questions to events](#map-security-questions-to-events)
   - [Map egress paths to managed controls and events](#map-egress-paths-to-managed-controls-and-events)
@@ -288,11 +290,11 @@ Distributed tracing exports spans that link a user prompt to the API requests an
 | `OTEL_EXPORTER_OTLP_TRACES_HEADERS` | Authentication headers for traces, merged with `OTEL_EXPORTER_OTLP_HEADERS` | `Authorization=Bearer token` |
 | `OTEL_TRACES_EXPORT_INTERVAL` | Span batch export interval in milliseconds (default: 5000) | `1000`, `10000` |
 
-Spans redact user prompt text, tool input details, and tool content by default. Set `OTEL_LOG_USER_PROMPTS=1`, `OTEL_LOG_TOOL_DETAILS=1`, and `OTEL_LOG_TOOL_CONTENT=1` to include them. When tracing is active, Bash and PowerShell subprocesses automatically inherit a `TRACEPARENT` environment variable containing the W3C trace context of the active tool execution span. This lets any subprocess that reads `TRACEPARENT` parent its own spans under the same trace, enabling end-to-end distributed tracing through scripts and commands that Claude runs. When tracing is active and Claude Code is connected directly to the Anthropic API, each model request carries a W3C `traceparent` header set to the `claude_code.llm_request` span’s context, and the API’s `traceresponse` header is recorded as a span link. Together these connect Claude Code’s client-side spans to the server-side trace through any compliant intermediary. Outbound HTTP MCP requests carry `traceparent` the same way. The header is not sent to third-party providers. By default, the `traceparent` header on model and HTTP MCP requests is sent only when `ANTHROPIC_BASE_URL` is unset or points at the Anthropic API, since some proxies reject unrecognized headers. The subprocess `TRACEPARENT` variable is controlled by the same switch for consistency. If you run Claude Code through a custom `ANTHROPIC_BASE_URL` proxy and want trace context propagated, set `CLAUDE_CODE_PROPAGATE_TRACEPARENT=1`. In Agent SDK and non-interactive sessions started with `-p`, Claude Code also reads `TRACEPARENT` and `TRACESTATE` from its own environment when starting each interaction span. This lets an embedding process pass its active W3C trace context into the subprocess so Claude Code’s spans appear as children of the caller’s distributed trace. Interactive sessions ignore inbound `TRACEPARENT` to avoid accidentally inheriting ambient values from CI or container environments. The inbound trace context also applies to [events](#events). In Agent SDK and `-p` sessions with `TRACEPARENT` set, each OTLP event log record carries `trace_id` and `span_id` values that join it to your application’s trace, even when the traces exporter isn’t configured, so your logging backend can correlate events with the rest of the trace. A record emitted while an interaction is active carries the interaction span’s IDs, even when Claude Code emits it outside the span’s async context, such as in a permission prompt callback or for a record buffered during startup and exported later. A record emitted with no active interaction span carries the inbound `TRACEPARENT` IDs directly.
+Spans redact user prompt text, tool input details, and tool content by default. Set `OTEL_LOG_USER_PROMPTS=1`, `OTEL_LOG_TOOL_DETAILS=1`, and `OTEL_LOG_TOOL_CONTENT=1` to include them. When tracing is active, Bash and PowerShell subprocesses automatically inherit a `TRACEPARENT` environment variable containing the W3C trace context of the active tool execution span. This lets any subprocess that reads `TRACEPARENT` parent its own spans under the same trace, enabling end-to-end distributed tracing through scripts and commands that Claude runs. When tracing is active and Claude Code is connected directly to the Anthropic API, each model request carries a W3C `traceparent` header set to the `claude_code.llm_request` span’s context, and the API’s `traceresponse` header is recorded as a span link. Together these connect Claude Code’s client-side spans to the server-side trace through any compliant intermediary. Outbound HTTP MCP requests carry `traceparent` the same way. The header is not sent to third-party providers. By default, the `traceparent` header on model and HTTP MCP requests is sent only when `ANTHROPIC_BASE_URL` is unset or points at the Anthropic API, since some proxies reject unrecognized headers. The subprocess `TRACEPARENT` variable is controlled by the same switch for consistency. If you run Claude Code through a custom `ANTHROPIC_BASE_URL` proxy and want trace context propagated, set `CLAUDE_CODE_PROPAGATE_TRACEPARENT=1`. In Agent SDK and non-interactive sessions started with `-p`, Claude Code also reads `TRACEPARENT` and `TRACESTATE` from its own environment when starting each interaction span. This lets an embedding process pass its active W3C trace context into the subprocess so Claude Code’s spans appear as children of the caller’s distributed trace. Interactive sessions ignore inbound `TRACEPARENT` to avoid accidentally inheriting ambient values from CI or container environments. The inbound trace context also applies to [events](#events). In Agent SDK and `-p` sessions with `TRACEPARENT` set, each OTLP event log record carries `trace_id` and `span_id` values that join it to your application’s trace, even when the traces exporter isn’t configured, so your logging backend can correlate events with the rest of the trace.
 
 #### [](#span-hierarchy)Span hierarchy
 
-A user prompt that starts a turn opens a `claude_code.interaction` root span. API calls, tool calls, and hook executions are recorded as that span’s children. Tool spans have two child spans of their own: one for the time spent waiting on a permission decision and one for the execution itself. When the Agent tool, or legacy Task tool, spawns a subagent, the subagent’s API and tool spans nest under the parent’s `claude_code.tool` span. In Code Mode, [calls from code](../02-Claude-Code-CLI/code-mode.md#trace-calls-from-code) nest under the `REPL` tool’s `claude_code.tool.execution` span.
+A user prompt that starts a turn opens a `claude_code.interaction` root span. API calls, tool calls, and hook executions are recorded as that span’s children. Tool spans have two child spans of their own: one for the time spent waiting on a permission decision and one for the execution itself. When the Agent tool, or legacy Task tool, spawns a subagent, the subagent’s API and tool spans nest under that tool call’s `claude_code.tool.execution` span. In Code Mode, [calls from code](../02-Claude-Code-CLI/code-mode.md#trace-calls-from-code) nest under the `REPL` tool’s `claude_code.tool.execution` span.
 
 ```python
 claude_code.interaction
@@ -300,11 +302,20 @@ claude_code.interaction
 ├── claude_code.hook                    (requires detailed beta tracing)
 └── claude_code.tool
     ├── claude_code.tool.blocked_on_user
-    ├── claude_code.tool.execution
-    └── (Agent tool) subagent claude_code.llm_request / claude_code.tool spans
+    └── claude_code.tool.execution
+        └── (Agent tool) subagent claude_code.llm_request / claude_code.tool spans
 ```
 
 In Agent SDK and `claude -p` sessions, `claude_code.interaction` itself becomes a child of the caller’s span when `TRACEPARENT` is set in the environment. When a `PreToolUse` hook [defers a tool call](../07-Hooks/hooks.md#defer-a-tool-call-for-later), Claude Code saves the trace context of the turn that deferred it. When you resume the session and the tool re-runs, the tool’s spans join that earlier turn’s trace as children of the turn’s `claude_code.interaction` span.
+
+#### [](#span-ids-on-events)Span IDs on events
+
+To match a [`tool_decision`](#tool-decision-event) or [`tool_result`](#tool-result-event) event to its `claude_code.tool` span, join on the `tool_use_id` attribute. With [tracing](#traces-beta) on, an [event](#events) emitted while a span is active carries that span’s `trace_id` and `span_id`. For example, these events carry the following spans’ IDs:
+
+- **`tool_decision`**: the tool call’s `claude_code.tool.blocked_on_user` span, when a permission rule, the permission mode, an answer to a permission prompt in the terminal, or an Agent SDK [`canUseTool` callback](../05-Agent-SDK/agent-sdk-user-input.md) decides the call
+- **`tool_result` in the main session, outside [subagents](../09-Agents-Patterns/sub-agents.md) and [Code Mode](../02-Claude-Code-CLI/code-mode.md)**: the `claude_code.interaction` span
+
+In Agent SDK and `claude -p` sessions with `TRACEPARENT` set in the environment, an event emitted with no active span carries the IDs from that variable.
 
 #### [](#span-attributes)Span attributes
 
@@ -517,7 +528,7 @@ Wrapping values in quotes doesn’t escape spaces.
 
 ### [](#attribute-telemetry-to-desktop-ssh-sessions)Attribute telemetry to Desktop SSH sessions
 
-To see which remote machine a [Desktop SSH session](../16-Mobile-Desktop/desktop.md#ssh-sessions) ran on, either set [`OTEL_RESOURCE_INCLUDE_HOST=1`](#identify-the-machine-a-session-ran-on) or [name each machine in a custom attribute](#name-each-remote-machine-in-a-custom-attribute). Choose the custom attribute if you need the name on metric datapoints: with `OTEL_RESOURCE_INCLUDE_HOST=1`, `host.name` appears in the resource block only. Set `OTEL_RESOURCE_INCLUDE_HOST` on the remote machine, in the `env` block that turns telemetry on, in the [managed settings file the session reads](../16-Mobile-Desktop/desktop.md#managed-settings). The [copy of Claude Code that the session runs](../16-Mobile-Desktop/desktop.md#files-and-processes-on-the-remote-machine) must be v2.1.326 or later. If `host.name` and `host.id` don’t arrive, see [Troubleshoot missing host attributes](#troubleshoot-missing-host-attributes).
+To see which remote machine a [Desktop SSH session](../16-Mobile-Desktop/desktop-ssh.md) ran on, either set [`OTEL_RESOURCE_INCLUDE_HOST=1`](#identify-the-machine-a-session-ran-on) or [name each machine in a custom attribute](#name-each-remote-machine-in-a-custom-attribute). Choose the custom attribute if you need the name on metric datapoints: with `OTEL_RESOURCE_INCLUDE_HOST=1`, `host.name` appears in the resource block only. Set `OTEL_RESOURCE_INCLUDE_HOST` on the remote machine, in the `env` block that turns telemetry on, in the [managed settings file the session reads](../16-Mobile-Desktop/desktop.md#managed-settings). The [copy of Claude Code that the session runs](../16-Mobile-Desktop/desktop-ssh-admin.md#files-and-processes-on-the-remote-machine) must be v2.1.326 or later. If `host.name` and `host.id` don’t arrive, see [Troubleshoot missing host attributes](#troubleshoot-missing-host-attributes).
 
 #### [](#name-each-remote-machine-in-a-custom-attribute)Name each remote machine in a custom attribute
 
@@ -1521,10 +1532,18 @@ OpenTelemetry events are the audit data source for Claude Code activity. Every e
 
 ### [](#attribute-actions-to-users)Attribute actions to users
 
-The [standard attributes](#standard-attributes) on each event include the authenticated user’s identity: `user.email`, `user.account_uuid`, `user.account_id`, and `organization.id` when signed in with a Claude account or, in a [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md), when the session’s own credentials carry them, plus `user.id` and the per-session `session.id`. `user.id` is an installation-scoped identifier, except in sessions signed in to a [Claude apps gateway](claude-apps-gateway.md) through `/login`, where it is the IdP subject from the gateway-issued token. In a session a developer starts, MCP tool calls, Bash commands, and file edits are therefore attributed to that developer. Claude Code doesn’t act under a separate service account there; the identity recorded on each event is the developer’s own Claude account, or the developer’s IdP identity on a [Claude apps gateway](claude-apps-gateway.md) session. In Claude Tag channel sessions, Claude works as your organization’s [shared identity](../02-Claude-Code-CLI/cloud-environments.md#set-the-environment-a-claude-tag-channel-uses) instead. When Claude Code authenticates with a direct API key, or against Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry, there is no Claude account in the session and only `user.id` and `session.id` are populated. In these deployments, attach user identity yourself with `OTEL_RESOURCE_ATTRIBUTES`, set per user through the [managed settings](#administrator-configuration) file or a launch wrapper. Claude apps gateway sessions need none of this: see [Standard attributes](#standard-attributes) for the identity their exports carry.
+The [standard attributes](#standard-attributes) on each event include the authenticated user’s identity: `user.email`, `user.account_uuid`, `user.account_id`, and `organization.id` when signed in with a Claude account or, in a [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md), when the session’s own credentials carry them, plus `user.id` and the per-session `session.id`. `user.id` is an installation-scoped identifier, except in sessions signed in to a [Claude apps gateway](claude-apps-gateway.md) through `/login`, where it is the IdP subject from the gateway-issued token. In a session a developer starts, MCP tool calls, Bash commands, and file edits are therefore attributed to that developer. Claude Code doesn’t act under a separate service account there; the identity recorded on each event is the developer’s own Claude account, or the developer’s IdP identity on a [Claude apps gateway](claude-apps-gateway.md) session. In Claude Tag channel sessions, Claude works as your organization’s [shared identity](../02-Claude-Code-CLI/cloud-environments.md#set-the-environment-a-claude-tag-channel-uses) instead.
+
+#### [](#add-user-identity-to-api-key-and-cloud-provider-sessions)Add user identity to API key and cloud provider sessions
+
+When Claude Code authenticates with a direct API key, or against Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry, the only identity attributes are `user.id` and `session.id`. To attach user identity, set `OTEL_RESOURCE_ATTRIBUTES` per user in the [managed settings](#administrator-configuration) file, with any [team attributes](#multi-team-organization-support) in the same value. Claude apps gateway sessions signed in through `/login` already include [user identity](#standard-attributes). This example adds a user’s email address and directory ID to each event:
 
 ```python
-export OTEL_RESOURCE_ATTRIBUTES="enduser.id=jdoe@example.com,enduser.directory_id=S-1-5-21-..."
+{
+  "env": {
+    "OTEL_RESOURCE_ATTRIBUTES": "enduser.id=jdoe@example.com,enduser.directory_id=S-1-5-21-..."
+  }
+}
 ```
 
 ### [](#audit-mcp-activity)Audit MCP activity

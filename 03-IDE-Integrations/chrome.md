@@ -2,8 +2,8 @@
 title: "Use Claude Code with Chrome - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/chrome"
 category: "03-IDE-Integrations"
-fetched_at: "2026-12-10T06:25:07Z"
-last_modified: "Thu, 10 Dec 2026 05:22:05 GMT"
+fetched_at: "2026-12-16T06:21:20Z"
+last_modified: "Wed, 16 Dec 2026 05:19:57 GMT"
 tags: ["claude-code", "cli", "ide"]
 ---
 
@@ -53,7 +53,7 @@ Copy pageCopy page
 
 Claude Code integrates with the [Claude in Chrome browser extension](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn) to give you browser automation capabilities from the CLI or the [VS Code extension](../02-Claude-Code-CLI/vs-code-guide.md#automate-browser-tasks-with-chrome). Build your code, then test and debug in the browser without switching contexts. Claude opens new tabs for browser tasks and shares your browser’s login state, so it can access any site you’re already signed into. Browser actions run in a visible Chrome window in real time. When Claude encounters a login page or CAPTCHA, it pauses and asks you to handle it manually. The extension collects the tabs Claude opens into a Chrome tab group tied to your session. In local sessions, whether Claude Code closes that group when the session ends depends on how it ends:
 
-- When you type `/clear`, Claude Code closes the group, open pages included, unless work that survives the clear is still running
+- When you type `/clear`, Claude Code closes the group, open pages included, unless work that survives the clear is still running. In VS Code on v2.1.347 or later, an existing tab you picked from the list that appears when you type [`@browser:`](../02-Claude-Code-CLI/vs-code-guide.md#automate-browser-tasks-with-chrome) stays open
 - When you switch sessions with a command like `/resume`, exit Claude Code, or run a `/clear` while work that survives it is still running, Claude Code closes the group only if it holds nothing but empty new tabs, so pages you may still be reading stay open
 
 Chrome integration works with Google Chrome and Microsoft Edge. Claude Code also detects the extension and sets up the connection in other Chromium-based browsers, including Brave, Arc, Vivaldi, and Opera. Chrome integration isn’t supported in Windows Subsystem for Linux (WSL).

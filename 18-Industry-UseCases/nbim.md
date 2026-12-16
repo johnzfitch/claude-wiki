@@ -2,13 +2,13 @@
 title: "NBIM Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/nbim"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:26:15Z"
+fetched_at: "2026-12-16T06:23:00Z"
 tags: ["case-studies", "claude-code", "enterprise"]
 ---
 
 # NBIM accelerates sovereign wealth management with enterprise-wide AI transformation
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
 
 Industry:  
 Financial services
@@ -96,6 +96,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
+
+
 ### MVB Bank gives its teams 87,000 hours back with Claude
 
 
@@ -103,6 +106,3 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### etoro rebuilds its apps, agents, and brand with Claude
-
-
-### Transforming e-commerce in Latin America

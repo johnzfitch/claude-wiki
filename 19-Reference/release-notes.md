@@ -2,8 +2,9 @@
 title: "Changelog | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 category: "19-Reference"
-fetched_at: "2026-12-15T06:24:59Z"
-tags: ["api", "desktop", "news-research", "plugins", "search"]
+fetched_at: "2026-12-16T06:21:33Z"
+last_modified: "Wed, 16 Dec 2026 06:18:16 GMT"
+tags: ["api", "claude-code", "desktop", "mcp", "news-research", "plugins"]
 ---
 
 # Changelog
@@ -139,6 +140,78 @@ Team
 Get updates by RSS
 
 
+Dec 15, 2026
+
+Dec 15, 2026
+
+## [Design and Slides are now generally available in Claude Desktop on 3P](https://support.claude.com/changelog/design-and-slides-desktop-3p-generally-available)
+
+Design and Slides, for making designs and slide decks with Claude, are now generally available in Claude Desktop on third-party (3P).
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Design](https://support.claude.com/changelog?feature=design)[Claude](https://support.claude.com/changelog?product=claude)
+
++2
+
+Dec 15, 2026
+
+## [Voice conversations in Claude Code](https://support.claude.com/changelog/voice-conversations-in-claude-code)
+
+You can now have a voice conversation with Claude in Claude Code on web and desktop, in beta on Pro, Max, Ultra, and Team plans.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Voice](https://support.claude.com/changelog?feature=voice)[Claude Code](https://support.claude.com/changelog?product=claude-code)
+
++2
+
+Dec 15, 2026
+
+## [Claude profiles now available on Max plans](https://support.claude.com/changelog/claude-profiles-on-max-plans)
+
+Claude profiles and usernames, in beta, now come with Max plans as well as Ultra, so Max subscribers can set up their own profile.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)
+
++1
+
+Dec 15, 2026
+
+## [/buddy is back](https://support.claude.com/changelog/buddy-is-now-available-in-claude-code)
+
+Now hatching on Pro, Max, and Ultra accounts through Jan 3.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Claude Code](https://support.claude.com/changelog?product=claude-code)[Desktop](https://support.claude.com/changelog?surface=desktop)
+
++4
+
+Dec 15, 2026
+
+## [Salesforce in Claude is now generally available](https://support.claude.com/changelog/salesforce-in-claude-is-generally-available)
+
+Salesforce in Claude is now generally available on Team and Enterprise plans, with new skills for Marketing, Revenue Cloud, and B2B Commerce.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
+Dec 15, 2026
+
+## [SSH sessions in Claude Desktop are now generally available](https://support.claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available)
+
+SSH sessions in Claude Desktop's Code tab are now generally available, so you can run Claude Code on a remote machine you manage.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Claude Code](https://support.claude.com/changelog?product=claude-code)[Desktop](https://support.claude.com/changelog?surface=desktop)
+
++4
+
+Dec 15, 2026
+
+## [MCP events are now in beta in Claude Code](https://support.claude.com/changelog/mcp-event-subscriptions-in-claude-code)
+
+We’re testing a way for Claude Code to react to events from MCP servers, and we’d like your feedback.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude Code](https://support.claude.com/changelog?product=claude-code)
+
++2
+
 Dec 14, 2026
 
 Dec 14, 2026
@@ -169,7 +242,7 @@ Claude Enterprise admins can now manage their organization's plugins from their 
 
 [Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Plugins](https://support.claude.com/changelog?feature=plugins)
 
-+2
++3
 
 Dec 14, 2026
 
@@ -199,7 +272,7 @@ Admins at eligible Claude Enterprise organizations can now turn on Auto, a model
 
 [Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)
 
-+2
++3
 
 Dec 13, 2026
 
@@ -211,6 +284,8 @@ You can now ask Claude why a build failed in VS Code without copying the termina
 
 [Claude Code](https://support.claude.com/changelog?product=claude-code)[IDE](https://support.claude.com/changelog?surface=ide)[Engineering](https://support.claude.com/changelog?department=engineering)
 
++3
+
 Dec 12, 2026
 
 Dec 12, 2026
@@ -219,7 +294,9 @@ Dec 12, 2026
 
 Developers can now pick up where they left off in Claude Code, and admins get new controls for Claude Code and Claude Desktop on third-party (3P).
 
-[Claude](https://support.claude.com/changelog?product=claude)
+[Claude](https://support.claude.com/changelog?product=claude)[Individual](https://support.claude.com/changelog?account=individual)[Team](https://support.claude.com/changelog?account=team)
+
++1
 
 Dec 11, 2026
 
@@ -241,6 +318,8 @@ Uptime on the Claude status page is now calculated from the share of requests th
 
 [Claude](https://support.claude.com/changelog?product=claude)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Code](https://support.claude.com/changelog?product=claude-code)
 
++4
+
 Dec 11, 2026
 
 ## [Request full Microsoft 365 files](https://support.claude.com/changelog/request-full-microsoft-365-files)
@@ -259,7 +338,7 @@ Claude Enterprise users can now tag a chat, Claude Code session, or Cowork task 
 
 [Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)
 
-+4
++5
 
 Dec 10, 2026
 
@@ -270,75 +349,5 @@ Dec 10, 2026
 You can now accept an artifact invite with your existing Claude account, even if it was sent to an email address you don't use with Claude.
 
 [Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)[Individual](https://support.claude.com/changelog?account=individual)
-
-Dec 10, 2026
-
-## [Claude Duet is out of research preview](https://support.claude.com/changelog/claude-duet-out-of-research-preview)
-
-Claude Duet, our proactive agent that checks connected tools like your email and calendar and picks up tasks without waiting to be asked, is out of research preview. Available on Pro, Max, Ultra, and Team plans.
-
-[Claude](https://support.claude.com/changelog?product=claude)[Claude Duet](https://support.claude.com/changelog?product=claude-duet)[Individual](https://support.claude.com/changelog?account=individual)
-
-+1
-
-Dec 10, 2026
-
-## [Organization settings has a new menu](https://support.claude.com/changelog/new-menu-in-organization-settings)
-
-On Team and Enterprise plans, the Organization settings menu now has collapsible sections, with search and a notifications bell at the top of the page.
-
-[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)[Team](https://support.claude.com/changelog?account=team)
-
-+1
-
-Dec 10, 2026
-
-## [SharePoint lists and OneNote now in Claude Desktop on third-party (3P)](https://support.claude.com/changelog/desktop-sharepoint-onenote)
-
-For organizations that route Claude Desktop through their own inference provider, the built-in Microsoft 365 connector now works with SharePoint lists and HTML pages, OneNote, and sharing links, as its permission settings allow.
-
-[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)[Desktop](https://support.claude.com/changelog?surface=desktop)
-
-+1
-
-Dec 10, 2026
-
-## [Claude Desktop adds new AWS and Google Cloud providers](https://support.claude.com/changelog/desktop-two-new-inference-providers)
-
-Organizations that run Claude Desktop on third-party (3P) can now choose Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed) as their inference provider.
-
-[Claude](https://support.claude.com/changelog?product=claude)[Desktop](https://support.claude.com/changelog?surface=desktop)[IT and admins](https://support.claude.com/changelog?department=it-and-admins)
-
-Dec 10, 2026
-
-## [Admin API for project tags is now available](https://support.claude.com/changelog/project-tags-admin-api-beta)
-
-Claude Enterprise organizations can now set project tags from their own systems, in beta, so usage and cost reports group by the codes they already track.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)
-
-+2
-
-Dec 9, 2026
-
-Dec 9, 2026
-
-## [Unified Claude now works with your own encryption keys](https://support.claude.com/changelog/unified-claude-works-with-cmek)
-
-Unified Claude now works with customer-managed encryption keys (CMEK).
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
-
-Dec 9, 2026
-
-## [Async tools let Claude keep working while tools run](https://support.claude.com/changelog/async-tools-keep-claude-working)
-
-Your app can now tell Claude a tool is still running and send the result later, so Claude can keep working while it waits.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Managed Agents](https://support.claude.com/changelog?product=claude-managed-agents)
-
-+2
 
 [View more](https://support.claude.com/changelog?page=2)

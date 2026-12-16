@@ -2,7 +2,7 @@
 title: "Configure Inference hooks - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-08T06:25:58Z"
+fetched_at: "2026-12-16T06:21:41Z"
 tags: ["api", "hooks", "prompting", "security"]
 ---
 
@@ -45,7 +45,7 @@ The following steps take a new configuration from off to enforcing.
 
     ### Allow Inference hooks for your organization
 
-    Go to claude.ai \> **Organization settings** \> **Data and privacy** and find the **Inference hooks** section. Turn on **Allow for your organization**.
+    In claude.ai, open the **Data and privacy** page under **Organization settings** and find the **Inference hooks** section. Turn on **Allow for your organization**.
 
     Turning this on unlocks the Inference hooks settings page and always forces **Enforce verdicts** off, so allowing the feature never starts inspection by itself: even a configuration that previously had enforcement on stays uninspected until you turn **Enforce verdicts** back on in the final step.
 
@@ -163,6 +163,11 @@ You can set these values under **Check files**, even while that switch is off:
 - **Largest file size (MB):** whole numbers from 1 to 30, with a default of 30. You can lower the limit, and you can’t raise it above 30. A covered file over your limit is refused, except in the cases under [What a file check doesn’t cover](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks#what-a-file-check-doesnt-cover). Here 1 MB means 1,048,576 bytes.
 
 To save a change to either one, click **Save changes** or press Enter. **Discard** drops your edit.
+
+Also under **Check files**, **Files over the limit** saves your choice right away and sets what happens to a covered file over your size limit:
+
+- **Block (default):** refuses the file, except in shadow mode or outside the rollout percentage.
+- **Allow with no check:** passes the file with no file frame, so a member can skip the check by making a file larger than the limit.
 
 Turning **Check files** off also turns **Send file content** off, and your file size limit no longer applies. If you turn it back on, **Send file content** stays off until you turn it on again.
 

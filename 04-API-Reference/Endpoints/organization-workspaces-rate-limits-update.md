@@ -2,7 +2,7 @@
 title: "Set Workspace Rate Limits - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/organization/workspaces/rate_limits/update"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-08T06:25:53Z"
+fetched_at: "2026-12-16T06:21:16Z"
 tags: ["api"]
 ---
 

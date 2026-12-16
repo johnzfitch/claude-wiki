@@ -2,7 +2,7 @@
 title: "Claude Enterprise plan | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/enterprise"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:26:33Z"
+fetched_at: "2026-12-16T06:23:26Z"
 tags: ["case-studies", "enterprise"]
 ---
 
@@ -470,7 +470,7 @@ Customer story
 
 Canva empowers employees across teams with Claude
 
-[Read story](customers-canva.md)
+[Read story](canva.md)
 
 Customer story
 

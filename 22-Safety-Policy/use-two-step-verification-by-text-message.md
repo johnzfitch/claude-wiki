@@ -2,7 +2,7 @@
 title: "Use two-step verification by text message | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18927075-use-two-step-verification-by-text-message"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-15T06:25:31Z"
+fetched_at: "2026-12-16T06:22:28Z"
 tags: ["enterprise", "safety"]
 ---
 
@@ -13,7 +13,7 @@ Two-step verification helps protect your Claude account if someone else gets acc
 
 Two-step verification by text message is available on Free, Pro, Max, Ultra, and Team plans. It isn't available to users in an organization on the Enterprise plan or in an organization that requires single sign-on (SSO).
 
-Two-step verification is separate from the phone verification you complete when you create an account. Learn more about that in **[Verify your phone number](https://support.claude.com/en/articles/8287232-verify-your-phone-number)**.
+Two-step verification is separate from the phone verification you complete when you create an account. Learn more about that in **[Verify your phone number](../21-Account-Support/verify-your-phone-number.md)**.
 
 ## Turn on two-step verification
 
@@ -101,7 +101,7 @@ You can't get past the "Confirm it's you" screen without a code. Our Support tea
 
 ## If you didn't set up two-step verification
 
-If two-step verification is on and you didn't set it up, or you don't recognize the number, someone else may have access to your account. Report it to our Support team using the message icon at the bottom right of any Help Center page. Learn more about **[how to get support](../15-Claude-AI-Features/how-to-get-support.md)**.
+If two-step verification is on and you didn't set it up, or you don't recognize the number, someone else may have access to your account. Report it to our Support team using the message icon at the bottom right of any Help Center page. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
 
 Support can't sign you in without a code in this case either.
 

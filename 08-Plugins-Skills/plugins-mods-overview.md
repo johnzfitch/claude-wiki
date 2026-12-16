@@ -2,8 +2,8 @@
 title: "Mods overview - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/overview"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-09T06:23:04Z"
-last_modified: "Wed, 09 Dec 2026 04:46:36 GMT"
+fetched_at: "2026-12-16T06:21:02Z"
+last_modified: "Wed, 16 Dec 2026 05:19:53 GMT"
 tags: ["claude-code", "hooks", "mcp", "plugins", "skills"]
 ---
 
@@ -206,7 +206,7 @@ A mod’s hooks run whichever provider serves the model, including Amazon Bedroc
 | `claude` in a terminal, including an editor’s integrated terminal and the JetBrains plugin | Yes | Yes |
 | The Code tab of the Desktop app, except in a WSL or SSH session | Yes | Yes, except elements the [elements table](plugins-mods-interface.md#build-a-tree-from-elements) marks terminal-only |
 | A [WSL session](../16-Mobile-Desktop/desktop-wsl.md) in the Desktop app | No, because plugins aren’t available in WSL sessions | No |
-| An [SSH session](../16-Mobile-Desktop/desktop.md#ssh-sessions) in the Desktop app, for a mod installed only on your computer | No, because Desktop doesn’t copy its hooks to the remote machine | No |
+| An [SSH session](../16-Mobile-Desktop/desktop-ssh.md) in the Desktop app, for a mod installed only on your computer | No, because Desktop doesn’t copy its hooks to the remote machine | No |
 | The VS Code extension’s chat panel | Yes | Yes, with extension version 2.1.299 or later. A session that [doesn’t fetch feature flags](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching), such as one on Amazon Bedrock, needs 2.1.304 or later. The [render sites](plugins-mods-reference.md#render-sites) and [elements](plugins-mods-interface.md#build-a-tree-from-elements) tables mark what the panel draws. |
 | `claude -p` and the [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md) | Yes | No |
 | [Remote Control](../02-Claude-Code-CLI/remote-control.md) from claude.ai or the mobile app | Yes, in the session on your machine | In the terminal on your machine |
@@ -240,6 +240,7 @@ Some of Claude Code’s own features are mods. To see the ones your session has,
 |:---|:---|:---|:---|
 | `cc-plugin-agents-md` | Loads `AGENTS.md` as project instructions | Every session, apart from [the ones that can’t read `AGENTS.md`](../02-Claude-Code-CLI/memory.md#when-agents-md-support-is-unavailable) | Disable it in `/plugin`, or [choose which instruction files load](../02-Claude-Code-CLI/memory.md#choose-which-instruction-files-load) |
 | `cc-plugin-diff` | Takes over [`/diff`](../02-Claude-Code-CLI/interactive-mode.md#review-changes-with-%2Fdiff) and draws its pane | Interactive terminal sessions | Disable it in `/plugin`. `/diff` stays, and Claude Code’s built-in version of the command answers it. |
+| `cc-plugin-plan` | Takes over `/plan` and shows Claude’s plan in a [sidebar](../02-Claude-Code-CLI/permission-modes.md#plan-in-a-sidebar) where you can comment on it | Some terminal sessions in [fullscreen mode](../02-Claude-Code-CLI/fullscreen.md) | Disable it in `/plugin` to use plan mode instead |
 | `cc-plugin-plugin-authoring` | Gives Claude the [`plugin-authoring` skill](plugins-mods-create.md#ask-claude-for-a-mod) for writing mods | Unless Anthropic has turned installed mods off remotely | Disable it in `/plugin` |
 | `cc-plugin-sec-default` | Guards what your organization manages from the mods a user installs | [Where the guard loads](plugins-mods-admin.md#know-what-happens-by-default) | You can’t. An administrator [sets the order](plugins-mods-admin.md#install-your-organizations-mods) in managed settings |
 | `cc-plugin-telemetry` | Sends the analytics records that some mods log, such as built-in ones | Wherever Claude Code’s own analytics are on | Disable it in `/plugin`, or turn analytics off, for example with [`DISABLE_TELEMETRY`](../02-Claude-Code-CLI/env-vars.md) |

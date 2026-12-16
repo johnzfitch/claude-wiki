@@ -2,13 +2,11 @@
 title: "Move from standalone Claude Design to Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-15T06:25:26Z"
+fetched_at: "2026-12-16T06:22:24Z"
 tags: ["claude-ai", "claude-code", "enterprise", "mcp"]
 ---
 
 # Move from standalone Claude Design to Claude
-
-Updated today
 
 
 Claude Design is now built into Claude. You can start a design in any conversation, in Claude Code, or from the **Artifacts** page (called "Your library" on Free, Pro, Max, and Ultra plans). You no longer have to go to a separate site to design, so we closed claude.ai/design on December 14, 2026. If you still have projects from that site, this article explains how to move or download them.
@@ -145,7 +143,7 @@ If you don't see "Move everything," check that you're an Owner or the Primary Ow
 
 Most projects keep their owner, and private projects stay private. If a project's owner has left your organization, it goes to an owner of your organization, usually the Primary Owner, and Claude shows that person a list called "Projects moved to you." If something can't move, the results say why.
 
-**Important:** If your organization has a retention period that covers artifacts, a project or design system that moves, or has already moved, to Claude can be permanently deleted if nobody opens it for that period. The period starts on the day of the move and restarts when someone opens or edits the artifact. Learn more in **[Configure custom data retention controls for Enterprise plans](https://support.claude.com/en/articles/10440198)**.
+**Important:** If your organization has a retention period that covers artifacts, a project or design system that moves, or has already moved, to Claude can be permanently deleted if nobody opens it for that period. The period starts on the day of the move and restarts when someone opens or edits the artifact. Learn more in **[Configure custom data retention controls for Enterprise plans](../13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterprise-plans-claude-help-center.md)**.
 
 ### Before you delete a moved project
 
@@ -359,4 +357,4 @@ Yes, if you own it. This can't be undone.
 
 ## Get help
 
-If something didn't move correctly, let us know. Please also let us know if your design system can't move. Learn more about **[how to get support](how-to-get-support.md)**.
+If something didn't move correctly, let us know. Please also let us know if your design system can't move. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.

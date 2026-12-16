@@ -2,8 +2,7 @@
 title: "Customer stories | Claude by Anthropic"
 source_url: "https://www.claude.com/customers"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:25:49Z"
-last_modified: "Tue, 15 Dec 2026 06:23:32 GMT"
+fetched_at: "2026-12-16T06:22:33Z"
 tags: ["case-studies"]
 ---
 
@@ -98,6 +97,8 @@ Industry
 Automotive
 
 Beneficial Deployments
+
+Construction and manufacturing
 
 Cybersecurity
 
@@ -206,7 +207,10 @@ Grid
 
 List
 
-303 stories
+304 stories
+
+
+### Driving Growth in Private Markets with Claude and Amazon Bedrock
 
 
 ### How Doppel is building phishing defenses that repair themselves with Claude
@@ -249,9 +253,6 @@ List
 
 
 ### Mid-Ohio Food Collective rebuilds the software behind 2,500 food pantries with Claude
-
-
-### Montgomery County Food Bank extends a small team’s reach across the county with Claude
 
 [View more](customers.md)
 

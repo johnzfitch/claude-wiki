@@ -65,7 +65,7 @@ Members can have different roles in each workspace, allowing fine-grained access
 The following limits apply only to the Claude Console’s interface, not to the API. In the Console, a Workspace Limited Developer cannot:
 
 - Open or start sessions, open memory stores, or manage deployments for [Claude Managed Agents](managed-agents-overview.md)
-- Download or delete files on the [Files](settings-users.md) page
+- Download or delete files on the [Files](settings-workspaces.md) page
 
 These limits help keep members from seeing session content by accident. They aren’t a security control. With an API key or [`ant auth login`](cli-sdks-libraries-cli-authentication.md#interactive-login), a Workspace Limited Developer has the same access as a Workspace Developer. In the Admin API, the Workspace Limited Developer role is `workspace_restricted_developer`.
 
@@ -104,7 +104,7 @@ Only organization admins can create workspaces. Organization users and developer
 
 ### Using the Console
 
-Create and manage workspaces on the [Workspaces](settings-users.md) page in the Claude Console.
+Create and manage workspaces on the [Workspaces](settings-workspaces.md) page in the Claude Console.
 
 #### Create a workspace
 
@@ -112,7 +112,7 @@ Create and manage workspaces on the [Workspaces](settings-users.md) page in the 
 
     ### Open workspace settings
 
-    In the Claude Console, go to the [Workspaces](settings-users.md) page (`platform.claude.com/settings/workspaces`).
+    In the Claude Console, go to the [Workspaces](settings-workspaces.md) page (`platform.claude.com/settings/workspaces`).
 
 2.  2
 
@@ -134,7 +134,7 @@ Create and manage workspaces on the [Workspaces](settings-users.md) page in the 
 
 
 
-To switch between workspaces in the Console, open a page that belongs to a workspace, such as [Files](settings-users.md) (`platform.claude.com/files`), and use the workspace picker in the sidebar.
+To switch between workspaces in the Console, open a page that belongs to a workspace, such as [Files](settings-workspaces.md) (`platform.claude.com/files`), and use the workspace picker in the sidebar.
 
 #### Edit workspace details
 
@@ -434,7 +434,7 @@ Some resources are managed differently:
 
 To find a workspace’s ID, use either of these:
 
-- The **ID** column on the [Workspaces](settings-users.md) page in the Claude Console. The page lists the default workspace too.
+- The **ID** column on the [Workspaces](settings-workspaces.md) page in the Claude Console. The page lists the default workspace too.
 - [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. in the Admin API. It includes the default workspace only when you pass `include_default=true`.
 
 ## Identify the workspace behind an API response
@@ -504,7 +504,7 @@ With the workspace ID from a response, you can:
 - Match it against the `workspace_id` field in [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) rows, which carry this same ID for the default workspace
 - Match it against the `scope` field of Developer API keys in the [Admin API](manage-claude-admin-api.md), which carries the ID of the workspace that a key is scoped to, including the default workspace
 - Pass it to [Get Workspace](../Endpoints/organization-workspaces-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. with an [Admin API key](manage-claude-admin-api-keys.md) to check whether it’s your default workspace, which comes back with `"name": "Default"`
-- Find the request’s resources, such as sessions, files, message batches, and skills: look up the workspace’s name on the [Workspaces](settings-users.md) page in the Claude Console, then select it in the workspace picker on a page such as [Files](settings-users.md)
+- Find the request’s resources, such as sessions, files, message batches, and skills: look up the workspace’s name on the [Workspaces](settings-workspaces.md) page in the Claude Console, then select it in the workspace picker on a page such as [Files](settings-workspaces.md)
 
 ## Workspace limits
 

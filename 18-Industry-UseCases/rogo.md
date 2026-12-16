@@ -2,7 +2,7 @@
 title: "Rogo Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/rogo"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:26:21Z"
+fetched_at: "2026-12-16T06:22:57Z"
 tags: ["api", "case-studies", "search"]
 ---
 

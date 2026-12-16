@@ -2,7 +2,7 @@
 title: "List User Profiles - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/user_profiles/list"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-08T06:25:56Z"
+fetched_at: "2026-12-16T06:21:20Z"
 tags: ["api"]
 ---
 
@@ -35,7 +35,7 @@ See the [User profiles guide](../Other/manage-claude-user-profiles.md) for how t
 
 
 
-enforcement_status: optional array of [UserProfileEnforcementStatus](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_enforcement_status)
+"enforcement_status\[\]": optional array of [UserProfileEnforcementStatus](https://platform.claude.com/docs/en/api/http/user_profiles#user_profile_enforcement_status)
 
 
 

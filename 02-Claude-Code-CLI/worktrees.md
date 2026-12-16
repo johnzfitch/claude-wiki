@@ -2,8 +2,8 @@
 title: "Run parallel sessions with worktrees - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/worktrees"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:21:12Z"
-last_modified: "Sat, 12 Dec 2026 04:36:18 GMT"
+fetched_at: "2026-12-16T06:21:07Z"
+last_modified: "Wed, 16 Dec 2026 05:20:17 GMT"
 tags: ["agents", "claude-code", "git", "subagents"]
 ---
 
@@ -394,12 +394,12 @@ When you resume a session interactively and Claude Code can’t return it to its
 | `Did not re-enter your worktree <path>` | Claude Code refused the worktree binding as unsafe; it clears the binding and the session continues without isolation. The message includes the specific refusal: match it under [Claude Code refuses to use a worktree](#claude-code-refuses-to-use-a-worktree), since the fix is recreation for some refusals and a path change for others. |
 | `Could not re-enter your worktree <path>` | Claude Code couldn’t vouch for the worktree from where you launched, most commonly because you launched from inside it; the binding is kept. The rest of the message names the fix; match it under [Claude Code refuses to use a worktree](#claude-code-refuses-to-use-a-worktree). |
 
-In [non-interactive mode](headless.md) with `-p`, and on resumes that the [Agent SDK](../05-Agent-SDK/agent-sdk-sessions.md) runs, Claude Code stops the resume with a stderr error for every refusal except a gone worktree, instead of continuing without isolation. With `--output-format stream-json`, the refusal also arrives on stdout as a `result` message with subtype `error_during_execution` whose `errors` array carries the same text, so an Agent SDK application receives the reason rather than only a non-zero exit. Before v2.1.260, a worktree-resume refusal produced no `result` message. The messages take different shapes from the interactive messages in the table:
+In [non-interactive `-p` runs](headless.md) and the [Agent SDK](../05-Agent-SDK/agent-sdk-sessions.md), the session continues without isolation when Claude Code prints a `Notice:` message on stderr. When it prints an `Error:` message, it refuses the resume and stops. With `--output-format stream-json`, the refusal also arrives on stdout as a `result` message with subtype `error_during_execution` whose `errors` array carries the same text, so an Agent SDK application receives the reason rather than only a non-zero exit. Before v2.1.260, a worktree-resume refusal produced no `result` message. The messages take different shapes from the interactive messages in the table:
 
 - `Error: cannot resume into worktree <path>: ...This session was not started.` for a refusal the table shows as `Did not re-enter`. Claude Code clears the worktree binding before exiting, and the error says so; the next time you resume the conversation, the session continues in the current directory without worktree isolation. Before v2.1.260, Claude Code didn’t write the cleared binding, so every retry of the same resume failed with the same error. If you [suppress transcript writes](sessions.md#where-transcripts-are-stored), the clear can’t be saved. The error then says the same command will be refused again, and names `--fork-session` and starting a new conversation as ways to continue without the worktree.
 - `Error: could not verify worktree <path> for this resume, so the resume was aborted...` for `Could not verify`
 - `Error: ...The worktree binding is kept.` for `Could not re-enter`
-- `Notice: the worktree <path> for this session no longer exists...` for a gone worktree; Claude Code prints it and continues the session, as an interactive resume does
+- `Notice: the worktree <path> for this session no longer exists...` or `was partly removed...` for a removed worktree; Claude Code prints it and continues the session, as an interactive resume does
 
 The refusal ending embedded in each error is shared with the interactive notices, so it still matches its entry under [Claude Code refuses to use a worktree](#claude-code-refuses-to-use-a-worktree). In the stream-json result, [`startup_failure_reason`](../05-Agent-SDK/agent-sdk-typescript.md#startup_failure_reason) is `worktree_unverified` for the `could not verify worktree` error and `worktree_resume_refused` for the `cannot resume into worktree` and `The worktree binding is kept` errors. An application can branch on it instead of matching the error text. Before v2.1.274, the result carried no `startup_failure_reason` field.
 

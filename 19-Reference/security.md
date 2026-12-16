@@ -2,13 +2,13 @@
 title: "Security \\ Anthropic"
 source_url: "https://www.anthropic.com/news/security"
 category: "19-Reference"
-fetched_at: "2026-12-15T06:25:47Z"
+fetched_at: "2026-12-16T06:22:48Z"
 tags: ["news-research", "security"]
 ---
 
 # Security
 
-16
+17
 
 ARTICLES
 
@@ -25,6 +25,18 @@ Title
 
 Description
 
+
+  ### Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine
+
+  Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded.
+
+  Dec 15, 2026
+
+  Dec 15, 2026
+
+  ### Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine
+
+  Our report details how Claude was used in an operation to deceptively recruit foreign nationals for Russia’s war against Ukraine, and how we responded.
 
   ### Joint statement on transition to post-quantum cryptography
 
@@ -222,7 +234,7 @@ Description
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 

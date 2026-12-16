@@ -2,7 +2,7 @@
 title: "ChatPlace Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/chatplace"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:25:59Z"
+fetched_at: "2026-12-16T06:22:38Z"
 tags: ["api", "case-studies"]
 ---
 

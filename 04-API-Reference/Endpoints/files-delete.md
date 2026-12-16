@@ -2,7 +2,7 @@
 title: "Delete File - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/files/delete"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-08T06:25:40Z"
+fetched_at: "2026-12-16T06:21:09Z"
 tags: ["api"]
 ---
 

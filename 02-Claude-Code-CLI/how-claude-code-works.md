@@ -2,8 +2,8 @@
 title: "How Claude Code works - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/how-claude-code-works"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:24:58Z"
-last_modified: "Thu, 10 Dec 2026 05:23:26 GMT"
+fetched_at: "2026-12-16T06:21:24Z"
+last_modified: "Wed, 16 Dec 2026 05:21:50 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -158,7 +158,7 @@ Claude Code snapshots the files Claude edits so you can restore those files. See
 
 ### [](#control-what-claude-can-do)Control what Claude can do
 
-Choose a permission mode to set what Claude can do without asking you. Press `Shift+Tab` to cycle through the permission modes:
+Choose a [permission mode](permission-modes.md#switch-permission-modes) to set what Claude can do without asking you:
 
 - **Auto**: a classifier reviews most actions in the background and blocks the risky ones instead of asking you. With Claude Code v2.1.283 or later, it’s the [built-in starting permission mode](permission-modes.md#which-mode-a-session-starts-in) for interactive terminal and VS Code sessions. On earlier versions, it’s the built-in starting permission mode only on Pro, Max, Ultra, and Team plans.
 - **Manual**: Claude asks before file edits and shell commands

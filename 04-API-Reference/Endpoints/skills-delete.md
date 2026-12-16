@@ -2,7 +2,7 @@
 title: "Delete Skill - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/skills/delete"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-08T06:26:04Z"
+fetched_at: "2026-12-16T06:21:17Z"
 tags: ["api"]
 ---
 
@@ -65,7 +65,7 @@ Only needed for credentials that can act on more than one Workspace. A credentia
 
 
 
-DeletedSkill object{ type: "skill_deleted", id }
+DeletedSkill object{ type: "skill_deleted", id, skill_id }
 
 
 
@@ -81,13 +81,21 @@ For Skills, this is always `"skill_deleted"`.
 
 defaultskill_deleted
 
+skill_id: string
+
+
+
+ID of the deleted Skill.
+
 
 
-id: string
+id: string⁠Deprecated
 
 
 
 Unique identifier for the skill.
+
+Use `skill_id` instead; `id` always has the same value.
 
 The format and length of IDs may change over time.
 
@@ -135,6 +143,7 @@ Response 200
 ```python
 {
   "id": "skill_01JAbcdefghijklmnopqrstuvw",
+  "skill_id": "skill_01JAbcdefghijklmnopqrstuvw",
   "type": "skill_deleted"
 }
 ```
@@ -150,3 +159,4 @@ Response 200
 ```python
 {
   "id": "skill_01JAbcdefghijklmnopqrstuvw",
+  "skill_id": "skill_01JAbcdefghijklmnopqrstuvw",

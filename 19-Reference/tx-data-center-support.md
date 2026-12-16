@@ -2,7 +2,7 @@
 title: "Supporting Governor Abbott’s Calls for Responsible Data Center Development \\ Anthropic"
 source_url: "https://www.anthropic.com/news/tx-data-center-support"
 category: "19-Reference"
-fetched_at: "2026-12-15T06:25:54Z"
+fetched_at: "2026-12-16T06:22:39Z"
 tags: ["news-research"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Claude is providing incorrect or misleading responses. What’s going on? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-15T06:25:19Z"
+fetched_at: "2026-12-16T06:22:08Z"
 tags: ["claude-ai"]
 ---
 
@@ -17,6 +17,6 @@ Users should not rely on Claude as a singular source of truth and should careful
 
 When working with web search results, users should review Claude's cited sources. Original websites may contain important context or details not included in Claude's synthesis. Additionally, the quality of Claude's responses depends on the underlying sources it references, so checking original content helps you identify any information that might be misinterpreted without the full context.
 
-You can use the thumbs down button to let us know if a particular response was unhelpful, or write to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#b1d7d4d4d5d3d0d2daf1d0dfc5d9c3dec1d8d29fd2dedc) with your thoughts or suggestions.
+You can use the thumbs down button to let us know if a particular response was unhelpful, or write to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#20464545444241434b60414e5448524f5049430e434f4d) with your thoughts or suggestions.
 
 To learn more about how Anthropic’s technology works and our research on developing safer, steerable, and more reliable models, we recommend visiting: [https://www.anthropic.com/research](../19-Reference/anthropic-com-research.md)

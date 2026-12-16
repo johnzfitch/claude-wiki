@@ -2,13 +2,11 @@
 title: "Get started with 1Password for Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15936181-get-started-with-1password-for-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-15T06:25:17Z"
+fetched_at: "2026-12-16T06:21:58Z"
 tags: ["agents", "claude-ai"]
 ---
 
 # Get started with 1Password for Claude
-
-Updated today
 
 
 1Password for Claude lets Claude complete browser tasks that require signing in, using logins you've stored in 1Password. 1Password fills the credential directly on the page, so Claude never sees your password or one-time code.
@@ -31,7 +29,7 @@ To use 1Password for Claude, you'll need:
 
 - **[Claude Desktop](https://support.claude.com/en/articles/10065433)**
 
-- **[Claude in Chrome](https://support.claude.com/en/articles/12012173)**
+- **[Claude in Chrome](get-started-with-claude-in-chrome-claude-help-center.md)**
 
 - A 1Password account (individual, family, or business plan)
 

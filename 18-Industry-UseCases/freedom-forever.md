@@ -2,7 +2,8 @@
 title: "Freedom Forever Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/freedom-forever"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-15T06:25:58Z"
+fetched_at: "2026-12-16T06:22:46Z"
+last_modified: "Wed, 16 Dec 2026 06:18:06 GMT"
 tags: ["api", "case-studies"]
 ---
 
