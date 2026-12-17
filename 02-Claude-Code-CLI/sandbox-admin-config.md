@@ -2,8 +2,8 @@
 title: "Require Bash sandboxing for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sandbox-admin-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-15T06:24:42Z"
-last_modified: "Tue, 15 Dec 2026 01:16:15 GMT"
+fetched_at: "2026-12-17T06:20:30Z"
+last_modified: "Thu, 17 Dec 2026 05:39:06 GMT"
 tags: ["claude-code"]
 ---
 
@@ -50,7 +50,10 @@ On Windows, Bash sandboxing runs only in WSL2. If your policy sets the `sandbox.
 - **Move developers to WSL2**: have them [install Claude Code in WSL2](../01-Getting-Started/setup.md#install-in-wsl), then [prepare their WSL2 setup](#prepare-linux-and-windows-machines). If you use [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), pick this option, because those settings reach native Windows computers too.
 - **Skip Windows computers**: deliver the policy through MDM or a `managed-settings.json` file to macOS and Linux computers only
 
-If you set the `enabled` key and omit the `failIfUnavailable` key, Bash commands run unsandboxed on native Windows. If the `allowUnsandboxedCommands` key is also `false`, Claude Code refuses PowerShell commands on native Windows, other than some [excluded commands](sandbox-setup.md#run-commands-outside-the-sandbox-with-excludedcommands).
+If you change the `failIfUnavailable` key to `false` or remove it, Claude Code starts on native Windows but can’t sandbox commands:
+
+- **Bash tool**: commands run unsandboxed
+- **PowerShell tool**: if you also set the [`sandbox.allowUnsandboxedCommands`](settings-reference.md#sandbox-allowunsandboxedcommands) key to `false`, commands don’t run, except for some [excluded commands](sandbox-setup.md#run-commands-outside-the-sandbox-with-excludedcommands). On most computers without [Git for Windows](../01-Getting-Started/setup.md#install-on-native-windows), PowerShell is Claude’s only shell.
 
 ## [](#enforce-sandboxing-with-managed-settings)Deploy a Bash sandboxing policy
 
@@ -101,7 +104,7 @@ The following table shows what each key in the example policy does once you depl
 | [`allowUnsandboxedCommands`](settings-reference.md#sandbox-allowunsandboxedcommands) | Claude Code ignores Claude’s requests to [run a command unsandboxed](sandbox-setup.md#the-unsandboxed-retry-escape-hatch) |
 | [`autoAllowBashIfSandboxed`](settings-reference.md#sandbox-autoallowbashifsandboxed) | Sandboxed commands follow permission rules and the permission mode. Set the key to `true` to turn on [auto-allow](sandbox-setup.md#auto-allow-mode), which approves most sandboxed Bash commands with no prompt. |
 | [`network.allowManagedDomainsOnly`](settings-reference.md#sandbox-network-allowmanageddomainsonly), [`network.allowedDomains`](settings-reference.md#sandbox-network-alloweddomains) | The [sandbox network proxy](sandbox-reference.md#sandbox-network-proxy) refuses hosts you haven’t allowed in managed settings, including [hosts Claude names for a command in auto mode](sandbox-reference.md#per-command-allowed-domains-in-auto-mode) |
-| [`credentials`](settings-reference.md#sandbox-credentials) | The sandbox hides the contents of the listed files, and Claude Code removes the listed variables from the environment it starts sandboxed commands with. If you deny `~/.ssh`, [git over SSH can fail](sandbox-troubleshooting.md#git-over-ssh-fails) in sandboxed commands. |
+| [`credentials`](settings-reference.md#sandbox-credentials) | The sandbox blocks reads of the listed paths, and Claude Code removes the listed variables from the environment it starts sandboxed commands with. If you deny `~/.ssh`, [git over SSH can fail](sandbox-troubleshooting.md#git-over-ssh-fails) in sandboxed commands. |
 | The other keys set to `false` | [Settings that loosen sandboxing](#keep-developers-from-widening-the-policy) stay off |
 
 If you remove the `failIfUnavailable` key from the example, Claude Code runs Bash commands unsandboxed when sandboxing fails its startup check. Keep the `allowedDomains` list to the hosts your developers need, because sandboxed commands can send data to any allowed host. The sandbox network proxy filters by hostname, which can leave room for [domain fronting](../05-Agent-SDK/agent-sdk-secure-deployment.md#sandbox-runtime).

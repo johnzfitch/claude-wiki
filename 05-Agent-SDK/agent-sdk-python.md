@@ -2,8 +2,8 @@
 title: "Agent SDK reference - Python - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/python"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-16T06:20:44Z"
-last_modified: "Wed, 16 Dec 2026 06:00:21 GMT"
+fetched_at: "2026-12-17T06:20:15Z"
+last_modified: "Thu, 17 Dec 2026 05:36:20 GMT"
 tags: ["agents", "claude-code", "cli", "python", "sdk"]
 ---
 
@@ -3158,7 +3158,7 @@ The output takes one of the following shapes depending on what Claude read. Chec
     "filenames": list[str],  # Matching files in files_with_matches mode; empty in the other modes
     "content": str | None,  # Matching lines in content mode, or per-file counts in count mode
     "numLines": int | None,  # Number of lines in content, present in content mode
-    "numMatches": int | None,  # Total match count, present in count mode
+    "numMatches": int | None,  # Total matching lines, present in count mode; total matches when multiline is True and the pattern can match a line break
     "totalFiles": int | None,  # Optional total before head_limit and offset, in files_with_matches mode
     "totalLines": int | None,  # Optional total before head_limit and offset, in content mode
     "appliedLimit": int | None,  # Present when head_limit truncated the result

@@ -2,8 +2,8 @@
 title: "Feature availability - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/feature-availability"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:20:52Z"
-last_modified: "Wed, 16 Dec 2026 05:19:52 GMT"
+fetched_at: "2026-12-17T06:19:34Z"
+last_modified: "Thu, 17 Dec 2026 05:36:22 GMT"
 tags: ["claude-code"]
 ---
 
@@ -96,13 +96,13 @@ These features work in the local CLI but depend on a server-side capability that
 |----|----|----|----|----|----|----|----|
 | [Web search](tools-reference.md#websearch-tool-behavior) | ✓ | ✓ | ✗ | ✓ | ✓ | See note ^([1](#fn1)) | ✓ |
 | [Fast mode](fast-mode.md) | ✓ ([Owner-enabled](fast-mode.md#enable-fast-mode-for-your-organization) on Team and Enterprise) | ✓ (Opus 5 needs provisioning) | ✗ | ✗ | ✗ | ✓ ([Fable 5.2, with conditions](fast-mode.md#use-fast-mode-on-agent-platform)) | ✗ |
-| [Auto mode](auto-mode-config.md) | ✓ | ✓ | See note ^([2](#fn2)) | ✓ | ✓ | See note ^([2](#fn2)) | See note ^([2](#fn2)) |
+| [Auto mode](auto-mode-config.md) | ✓ | ✓ | ✓ ^([2](#fn2)) | ✓ | ✓ | ✓ ^([2](#fn2)) | ✓ ^([2](#fn2)) |
 | [Advisor](advisor.md) | ✓ | ✓ | ✗ | ✓ (Claude Code v2.1.300 or later) | ✓ (Claude Code v2.1.300 or later) | ✗ | ✗ |
 | [Code Mode](code-mode.md) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) |
 | [Cross-session messaging](cross-session-messaging.md) | ✓ ^([5](#fn5)) | ✓ (same machine) ^([5](#fn5)) | ✓ (same machine) ^([5](#fn5)) | ✓ (same machine) ^([5](#fn5)) | ✓ (same machine) ^([5](#fn5)) | ✓ (same machine) ^([5](#fn5)) | ✓ (same machine) ^([5](#fn5)) |
 | [Channels](channels.md) | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ |
 | [GitHub Actions](github-actions.md) | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | ✓ |
-| [GitLab CI/CD](gitlab-ci-cd.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
+| [GitLab CI/CD](gitlab-ci-cd.md) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ### [](#admin-and-analytics)Admin and analytics
 
@@ -115,7 +115,7 @@ Organization-level controls and usage visibility.
 | [Zero Data Retention](zero-data-retention.md) | ✓ (qualified Enterprise accounts) | ✓ (qualified accounts) | See note ^([3](#fn3)) | ✓ (qualified accounts) | ✓ (on request) | See note ^([3](#fn3)) | See note ^([3](#fn3)) |
 
 ¹ On Google Cloud (Google managed), web search is available for Opus 4, Sonnet 4, Haiku 4.5, and later models.  
-² On these providers, auto mode supports only Claude Sonnet 5 or later, Opus 4.7 or later, Haiku 5.5, and the Fable models. See [Auto mode configuration](auto-mode-config.md). For the permission mode a session on these providers starts in, see [Which mode a session starts in](permission-modes.md#which-mode-a-session-starts-in).  
+² On Amazon Bedrock, Google Cloud (Google managed), and Microsoft Foundry, auto mode with Opus 4.6 or Sonnet 4.6 requires Claude Code v2.1.328 or later. With Haiku 5.5, it requires v2.1.293 or later. See [Auto mode on Bedrock, Agent Platform, or Foundry](permission-modes.md#enable-auto-mode-on-bedrock-agent-platform-or-foundry) for the supported models.  
 ³ Subject to your agreement with the cloud provider.  
 ⁴ Dashboard and API only. [Contribution metrics](../13-Enterprise-Admin/analytics.md#enable-contribution-metrics) requires a claude.ai Team or Enterprise organization.  
 ⁵ Requires Claude Code v2.1.224 or later on macOS and Linux, including Linux inside WSL 2. On native Windows, requires Claude Code v2.1.234 or later. With API key authentication, messaging is same-machine only. On Amazon Bedrock, Claude Platform on AWS, Google Cloud (Anthropic managed), Google Cloud (Google managed), and Microsoft Foundry, messaging is same-machine only and requires Claude Code v2.1.248 or later. Claude can find your [cloud sessions](claude-code-on-the-web.md) and your sessions on other machines only from a session that is connected to [Remote Control](remote-control.md). To connect, you need a claude.ai sign-in and the other [Remote Control requirements](remote-control.md#requirements). See [Message sessions on other machines](cross-session-messaging.md#message-sessions-on-other-machines).
@@ -141,7 +141,7 @@ Each tab lists what is unavailable or partially supported on that provider, with
 **Not available:** all [features that require a Claude subscription](#features-that-require-a-claude-subscription), plus [web search](tools-reference.md#websearch-tool-behavior), [fast mode](fast-mode.md), [Advisor](advisor.md), [Channels](channels.md), the [analytics dashboard](../13-Enterprise-Admin/analytics.md), [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), and the [`/design-sync` and `/import` commands](commands.md#all-commands).**Partial support:**
 
 - [Desktop](../16-Mobile-Desktop/desktop.md): only via [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/overview)
-- [Auto mode](auto-mode-config.md): Sonnet 5 or later, Opus 4.7 or later, Haiku 5.5, and Fable models only
+- [Auto mode](permission-modes.md#enable-auto-mode-on-bedrock-agent-platform-or-foundry): Opus 4.6 and Sonnet 4.6 require Claude Code v2.1.328 or later, and Haiku 5.5 requires v2.1.293 or later
 - [Cross-session messaging](cross-session-messaging.md): between your sessions on this machine only ^([5](#fn5))
 - [Zero Data Retention](zero-data-retention.md): subject to your AWS agreement
 
@@ -165,20 +165,20 @@ If you set `CLAUDE_CODE_USE_VERTEX` to use Claude Code with Google Cloud’s Age
 - [Desktop](../16-Mobile-Desktop/desktop.md): via [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/overview)
 - [Web search](tools-reference.md#websearch-tool-behavior): Opus 4, Sonnet 4, Haiku 4.5, and later models
 - [Fast mode](fast-mode.md#use-fast-mode-on-agent-platform): Fable 5.2 in the `global`, `us`, and `eu` regions, or standard speed if Agent Platform refuses fast mode
-- [Auto mode](auto-mode-config.md): Sonnet 5 or later, Opus 4.7 or later, Haiku 5.5, and Fable models only
+- [Auto mode](permission-modes.md#enable-auto-mode-on-bedrock-agent-platform-or-foundry): Opus 4.6 and Sonnet 4.6 require Claude Code v2.1.328 or later, and Haiku 5.5 requires v2.1.293 or later
 - [Cross-session messaging](cross-session-messaging.md): between your sessions on this machine only ^([5](#fn5))
 - [Zero Data Retention](zero-data-retention.md): subject to your Google Cloud agreement
 
 **Alternatives:** for scheduling, use [`/loop`](scheduled-tasks.md) instead of `/schedule`. For cloud sessions, use [GitHub Actions](github-actions.md) or [GitLab CI/CD](gitlab-ci-cd.md).
 
-**Not available:** all [features that require a Claude subscription](#features-that-require-a-claude-subscription), plus [fast mode](fast-mode.md), [Advisor](advisor.md), [Channels](channels.md), [GitLab CI/CD](gitlab-ci-cd.md), the [analytics dashboard](../13-Enterprise-Admin/analytics.md), [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), and the [`/design-sync` and `/import` commands](commands.md#all-commands).**Partial support:**
+**Not available:** all [features that require a Claude subscription](#features-that-require-a-claude-subscription), plus [fast mode](fast-mode.md), [Advisor](advisor.md), [Channels](channels.md), the [analytics dashboard](../13-Enterprise-Admin/analytics.md), [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), and the [`/design-sync` and `/import` commands](commands.md#all-commands).**Partial support:**
 
 - [Desktop](../16-Mobile-Desktop/desktop.md): only via [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/overview)
-- [Auto mode](auto-mode-config.md): Sonnet 5 or later, Opus 4.7 or later, Haiku 5.5, and Fable models only
+- [Auto mode](permission-modes.md#enable-auto-mode-on-bedrock-agent-platform-or-foundry): Opus 4.6 and Sonnet 4.6 require Claude Code v2.1.328 or later, and Haiku 5.5 requires v2.1.293 or later
 - [Cross-session messaging](cross-session-messaging.md): between your sessions on this machine only ^([5](#fn5))
 - [Zero Data Retention](zero-data-retention.md): subject to your Azure agreement
 
-**Alternatives:** for scheduling, use [`/loop`](scheduled-tasks.md) instead of `/schedule`. For cloud sessions, use [GitHub Actions](github-actions.md).
+**Alternatives:** for scheduling, use [`/loop`](scheduled-tasks.md) instead of `/schedule`. For cloud sessions, use [GitHub Actions](github-actions.md) or [GitLab CI/CD](gitlab-ci-cd.md).
 
 **Not available:** all [features that require a Claude subscription](#features-that-require-a-claude-subscription).Everything in [CLI capabilities that vary by provider](#cli-capabilities-that-vary-by-provider) is available, except that [fast mode](fast-mode.md) with Claude Opus 5 requires [provisioned access](fast-mode.md#enable-fast-mode-for-your-organization). [Server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) that you configure in a claude.ai Team or Enterprise organization don’t reach a session that authenticates with a Console API key. See [Platform availability](../13-Enterprise-Admin/server-managed-settings.md#platform-availability) for how to cover those sessions.**Partial support:**
 

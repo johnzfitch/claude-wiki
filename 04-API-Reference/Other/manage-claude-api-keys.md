@@ -2,15 +2,11 @@
 title: "Developer API keys - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/api-keys"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-09T06:23:01Z"
+fetched_at: "2026-12-17T06:20:49Z"
 tags: ["api"]
 ---
 
 # Developer API keys
-
-Copy page
-
-
 
 Compare the types of Developer API key, use a key, select a workspace, and manage expiration.
 
@@ -120,6 +116,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -168,6 +166,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 

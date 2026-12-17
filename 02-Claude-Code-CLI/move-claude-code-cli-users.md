@@ -2,11 +2,13 @@
 title: "Move Claude Code CLI users | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18466061-move-claude-code-cli-users"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:22:04Z"
+fetched_at: "2026-12-17T06:21:13Z"
 tags: ["claude-code", "cli"]
 ---
 
 # Move Claude Code CLI users
+
+November 16, 2026
 
 
 If your developers use the Claude Code CLI, set it up separately from the desktop app. The desktop app takes its provider settings from its Claude Desktop on 3P configuration, **[not from `ANTHROPIC_BASE_URL` or `settings.json`](../13-Enterprise-Admin/llm-gateway-connect.md)**, and **[passes them to the Code sessions it starts](https://claude.com/docs/third-party/claude-desktop/code)**. The CLI reads environment variables, settings files, and **[Claude Code managed settings](../13-Enterprise-Admin/managed-settings.md)**, which use **[a separate policy key](../13-Enterprise-Admin/admin-setup.md)**.

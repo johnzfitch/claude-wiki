@@ -2,8 +2,8 @@
 title: "Mods overview - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/overview"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-16T06:21:02Z"
-last_modified: "Wed, 16 Dec 2026 05:19:53 GMT"
+fetched_at: "2026-12-17T06:20:38Z"
+last_modified: "Thu, 17 Dec 2026 05:36:56 GMT"
 tags: ["claude-code", "hooks", "mcp", "plugins", "skills"]
 ---
 
@@ -243,9 +243,9 @@ Some of Claude Code’s own features are mods. To see the ones your session has,
 | `cc-plugin-plan` | Takes over `/plan` and shows Claude’s plan in a [sidebar](../02-Claude-Code-CLI/permission-modes.md#plan-in-a-sidebar) where you can comment on it | Some terminal sessions in [fullscreen mode](../02-Claude-Code-CLI/fullscreen.md) | Disable it in `/plugin` to use plan mode instead |
 | `cc-plugin-plugin-authoring` | Gives Claude the [`plugin-authoring` skill](plugins-mods-create.md#ask-claude-for-a-mod) for writing mods | Unless Anthropic has turned installed mods off remotely | Disable it in `/plugin` |
 | `cc-plugin-sec-default` | Guards what your organization manages from the mods a user installs | [Where the guard loads](plugins-mods-admin.md#know-what-happens-by-default) | You can’t. An administrator [sets the order](plugins-mods-admin.md#install-your-organizations-mods) in managed settings |
-| `cc-plugin-telemetry` | Sends the analytics records that some mods log, such as built-in ones | Wherever Claude Code’s own analytics are on | Disable it in `/plugin`, or turn analytics off, for example with [`DISABLE_TELEMETRY`](../02-Claude-Code-CLI/env-vars.md) |
+| `cc-plugin-telemetry` | Sends the analytics records that some mods log, such as built-in ones | Wherever Claude Code’s own analytics are on | Disable it in `/plugin`, which leaves Claude Code’s own analytics on. To stop the mod and those analytics, set [`DISABLE_TELEMETRY`](../02-Claude-Code-CLI/env-vars.md) |
 | `cc-plugin-you-should-know` | [You should know](../02-Claude-Code-CLI/interactive-mode.md#you-should-know-suggestions): a side agent shows a note above the prompt when it finds something you might have missed | Off until you [turn it on](../02-Claude-Code-CLI/interactive-mode.md#you-should-know-suggestions) | Disable it in `/plugin` |
-| `cc-plugin-easel` | Gives Claude a tool for drawing charts, and draws a chart automatically under MCP results in a supported time-series format, such as a Prometheus range query result | Sessions that meet its [requirements](#check-the-charts-mod-requirements) | Disable it in `/plugin`. To stop only the automatic charts, turn off **Auto charts** in `/config`. |
+| `cc-plugin-easel` | Gives Claude a tool for drawing charts. You can also get a chart automatically for MCP results in a supported time-series format, such as a Prometheus range query result | Sessions that meet its [requirements](#check-the-charts-mod-requirements) | Disable it in `/plugin`. To stop only the automatic charts, turn off **Auto charts** in `/config`. |
 
 For a **Built-in** plugin that isn’t in the table, [open its details in `/plugin`](discover-plugins.md#manage-installed-plugins) to read what it does. The settings and flags that stop installed mods, such as `disableAllHooks`, `--bare`, and `--safe-mode`, don’t stop built-in mods.
 

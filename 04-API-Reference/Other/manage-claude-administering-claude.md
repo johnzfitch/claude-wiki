@@ -2,15 +2,11 @@
 title: "Administering Claude - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/administering-claude"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-09T06:23:15Z"
+fetched_at: "2026-12-17T06:20:41Z"
 tags: ["api", "enterprise"]
 ---
 
 # Administering Claude
-
-Copy page
-
-
 
 Find out which kind of Claude organization you have, how its parts fit together, and where to start managing it.
 

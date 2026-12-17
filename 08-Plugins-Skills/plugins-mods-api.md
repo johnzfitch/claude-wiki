@@ -2,8 +2,8 @@
 title: "Use the mods API - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/api"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-10T06:25:38Z"
-last_modified: "Thu, 10 Dec 2026 05:51:23 GMT"
+fetched_at: "2026-12-17T06:19:39Z"
+last_modified: "Thu, 17 Dec 2026 05:36:19 GMT"
 tags: ["api", "claude-code", "plugins"]
 ---
 
@@ -417,7 +417,7 @@ Files, processes, and requests have a few rules of their own:
 - **`$.process.run`**: takes an argument list and uses no shell. It resolves to `{ exitCode, stdout, stderr }` whatever the exit code. It rejects if the program can’t start or is still running at the timeout, which is 30 seconds by default, so wrap it in `try` and `catch`.
 - **`$.http.fetch`**: follows up to five redirects. On a redirect to a different origin, it keeps only the `accept`, `accept-language`, `content-type`, and `user-agent` request headers you set and drops the rest, so a request that depends on another header, such as `Authorization`, can fail after that redirect. The [limits](plugins-mods-reference.md#limits) give its timeout and body sizes.
 
-Every one of these calls is itself an event, named for its namespace and method without the `$.`, such as `fs.read` for `$.fs.read`. A mod [earlier in the chain](plugins-mods-events.md#the-order-mods-run-in) can observe, rewrite, or refuse your call, which is how an organization restricts what mods reach. A mod can refuse your `$.process.spawn` call after the command has produced output or exited, and nothing the command did is undone. The call then rejects with a message that ends with one of these strings and the refusing mod’s reason:
+File, process, network, and most other mods API calls are also [events](plugins-mods-reference.md#mods-api-calls), such as `fs.read` for `$.fs.read`. A mod [earlier in the chain](plugins-mods-events.md#the-order-mods-run-in) can observe, rewrite, or refuse those calls. A mod can refuse your `$.process.spawn` call after the command has produced output or exited, and nothing the command did is undone. The call then rejects with a message that ends with one of these strings and the refusing mod’s reason:
 
 - **`$.process.spawn started, and a plugin withheld its result:`**: the refusing mod hadn’t read the command’s output to the end. Claude Code stops the command if it’s still running.
 - **`$.process.spawn ran, and a plugin withheld its result:`**: the refusing mod had read the command’s output to the end, so the command had exited

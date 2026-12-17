@@ -2,8 +2,8 @@
 title: "Create custom subagents - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sub-agents"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-16T06:21:06Z"
-last_modified: "Wed, 16 Dec 2026 05:19:56 GMT"
+fetched_at: "2026-12-17T06:20:37Z"
+last_modified: "Thu, 17 Dec 2026 05:36:19 GMT"
 tags: ["agents", "claude-code", "subagents"]
 ---
 
@@ -96,7 +96,7 @@ Subagents help you:
 - **Specialize behavior** with focused system prompts for specific domains
 - **Control costs** by routing tasks to faster, lower-cost models like Haiku
 
-Claude uses each subagent’s description to decide when to delegate tasks. When you create a subagent, write a clear description so Claude knows when to use it. Those descriptions take up context, so keep them short. When the combined descriptions of your subagents, except the built-in ones, exceed 15,000 tokens, Claude Code shows a [warning at startup with the total token count](../02-Claude-Code-CLI/errors.md#agent-descriptions-are-over-the-15000-token-limit). Trim the `description` fields of your subagents, and move detail into each subagent’s system prompt, which only loads when that subagent runs.
+Claude uses each subagent’s description to decide when to delegate tasks. When you create a subagent, write a clear description so Claude knows when to use it. Those descriptions take up context, so keep them short. When the combined descriptions of your subagents other than the built-in ones exceed 15,000 tokens, Claude Code shows a [warning](../02-Claude-Code-CLI/errors.md#agent-descriptions-are-over-the-15000-token-limit). Trim the `description` fields of your subagents, and move detail into each subagent’s system prompt, which only loads when that subagent runs.
 
 ## [](#built-in-subagents)Built-in subagents
 
@@ -118,7 +118,7 @@ A fast agent optimized for searching and analyzing codebases.
 - **Tools**: includes Bash and MCP tools; excludes Edit, Write, and NotebookEdit
 - **Purpose**: file discovery, code search, codebase exploration
 
-A [user or project subagent](#choose-the-subagent-scope) named `Explore` overrides the built-in and keeps its own `model` field, so define one with `model: haiku` to run exploration on a lower-cost model. To force one model onto every subagent, Explore included, see [Run every subagent on one model](#run-every-subagent-on-one-model).Claude delegates to Explore when it needs to search or understand a codebase without making changes. This keeps exploration results out of your main conversation context.When invoking Explore, Claude specifies a thoroughness level: **quick** for targeted lookups, **medium** for balanced exploration, or **very thorough** for comprehensive analysis.
+A [user or project subagent](#choose-the-subagent-scope) named `Explore` overrides the built-in and keeps its own `model` field, so define one with `model: haiku` to run exploration on a lower-cost model. On a self-hosted runner with [`--trust-workspace false`](../13-Enterprise-Admin/self-hosted-environments-reference.md#runner-cli-flags), Claude Code v2.1.349 and later ignore a project subagent that has a built-in name. To force one model onto every subagent, Explore included, see [Run every subagent on one model](#run-every-subagent-on-one-model).Claude delegates to Explore when it needs to search or understand a codebase without making changes. This keeps exploration results out of your main conversation context.When invoking Explore, Claude specifies a thoroughness level: **quick** for targeted lookups, **medium** for balanced exploration, or **very thorough** for comprehensive analysis.
 
 A planning agent Claude can use during [plan mode](../02-Claude-Code-CLI/permission-modes.md#analyze-before-you-edit-with-plan-mode) to design an implementation.
 
@@ -355,7 +355,7 @@ Claude Code skips a file in a project, user, or managed `agents` directory, or i
 - **A `name` but no `description`**: Claude Code skips the file and writes the reason to the debug log.
 - **YAML that doesn’t parse**: Claude Code reads no fields from the file, skips it, and writes the parse error to the debug log.
 
-To see the debug log, run Claude Code with `--debug`. A [plugin subagent](../08-Plugins-Skills/plugins-components.md#agents) whose frontmatter has no `name` or doesn’t parse still loads, under its filename.
+To see the debug log, run Claude Code with `--debug`. A [plugin subagent](../08-Plugins-Skills/plugins-components.md#agents) whose frontmatter has no `name` or doesn’t parse can still load, under its filename.
 
 ##### Check an `agents` directory before a session
 
@@ -455,6 +455,7 @@ Subagents inherit the [built-in tools](../02-Claude-Code-CLI/tools-reference.md)
 
 - `Agent`, when the subagent is at the [depth limit](#let-subagents-spawn-their-own-subagents); in a [fork](#fork-the-current-conversation) the tool stays listed but returns an error instead of spawning
 - `AskUserQuestion`
+- `CodeHost`
 - `EndConversation`, which can end only the main conversation; see [EndConversation tool behavior](../02-Claude-Code-CLI/tools-reference.md#endconversation-tool-behavior)
 - `EnterPlanMode`
 - `ExitPlanMode`, unless the subagent’s [`permissionMode`](#permission-modes) is `plan`
@@ -549,7 +550,7 @@ The `mcpServers` field applies in both contexts where an agent file can run:
 - As a subagent, spawned through the Agent tool or an @-mention
 - As the main session, launched with [`--agent`](#invoke-subagents-explicitly) or the `agent` setting
 
-When the agent is the main session, inline server definitions connect at startup alongside servers from [`.mcp.json`](../06-MCP-Tools/General/mcp.md) and settings files, under the same [trust rule for the agent file’s folder](#inline-server-trust). In `/mcp`, a remote (HTTP or SSE) server you’ve used before can show the [`cached` status](../06-MCP-Tools/General/mcp.md#managing-your-servers) instead; Claude Code connects it when Claude first calls one of its tools.
+When the agent is the main session, inline server definitions connect at startup alongside servers from [`.mcp.json`](../06-MCP-Tools/General/mcp.md) and settings files, under the same [trust rule for the agent file’s folder](#inline-server-trust). In `/mcp`, a remote (HTTP or SSE) server you’ve used before can show the [`cached` status](../06-MCP-Tools/General/mcp.md#managing-your-servers) instead.
 
 Each entry in the list is either an inline server definition or a string referencing an MCP server already configured in your session:
 
@@ -1035,7 +1036,7 @@ Agents that other features run, such as [workflow](../02-Claude-Code-CLI/workflo
 
 Each subagent starts with a fresh, isolated context window. It doesn’t see your conversation history, the skills you’ve already invoked, or the files Claude has already read. Claude composes a delegation message that summarizes the task, and the subagent works from there. The exception is a [fork](#fork-the-current-conversation), which inherits the parent conversation instead of starting fresh. A non-fork subagent’s initial context contains:
 
-- **System prompt**: the agent’s own prompt plus environment details that Claude Code appends, not the Claude Code system prompt. Custom subagents define theirs in the [markdown body](#write-subagent-files) or `prompt` field.
+- **System prompt**: the agent’s own prompt plus environment details that Claude Code appends. Custom subagents define theirs in the [markdown body](#write-subagent-files) or `prompt` field.
 - **Task message**: the delegation prompt Claude writes when it hands off the work.
 - **CLAUDE.md files**: every level of the [CLAUDE.md hierarchy](../02-Claude-Code-CLI/memory.md#how-claude-md-files-load) the main conversation loads, including `~/.claude/CLAUDE.md`, project rules, `CLAUDE.local.md`, managed policy files, and any [`AGENTS.md` files](../02-Claude-Code-CLI/memory.md#agents-md) loaded as project instructions. The built-in Explore, Plan, and [`web-fetch`](../02-Claude-Code-CLI/tools-reference.md#web-fetch-subagent) agents skip this. A subagent whose definition sets [`omitClaudeMd`](#supported-frontmatter-fields) loads only the managed policy files, or none at all when the definition comes from [managed settings](#choose-the-subagent-scope).
 - **Git status**: a snapshot Claude Code reads from your repository when the subagent starts. For a subagent in [its own worktree](../02-Claude-Code-CLI/worktrees.md#isolate-subagents-with-worktrees) of that repository, the snapshot shows the worktree’s branch, status, and recent commits. Absent outside a Git repository or whenever the snapshot is turned off; see [`includeGitInstructions`](../02-Claude-Code-CLI/settings-reference.md#includegitinstructions). Explore and Plan skip it regardless.
@@ -1055,13 +1056,13 @@ Each subagent invocation creates a new instance rather than continuing an earlie
 - For work you’ll continue later, use `general-purpose` or a custom subagent. The built-in Explore and Plan agents can finish without giving Claude an ID to resume them with.
 - When a subagent stops at its [`maxTurns`](#supported-frontmatter-fields) limit, Claude Code marks the returned output as partial, and Claude can resume the subagent to continue its work.
 
-Claude uses the `SendMessage` tool with the agent’s ID or name as the `to` field to resume it. `SendMessage` doesn’t require [agent teams](agent-teams.md) to be enabled. Only structured team-protocol messages such as `shutdown_request` and `plan_approval_response` require them. To resume a subagent, ask Claude to continue the previous work:
+Claude uses the `SendMessage` tool with the agent’s ID or name as the `to` field to resume it. `SendMessage` doesn’t require [agent teams](agent-teams.md) to be enabled. Only structured team-protocol messages such as `shutdown_request` and `plan_approval_response` require them. To continue a subagent’s work after it completes, ask Claude to resume it:
 
 ```python
 Use the code-reviewer subagent to review the authentication module
 [Agent completes]
 
-Continue that code review and now analyze the authorization logic
+Resume that subagent and have it analyze the authorization logic
 [Claude resumes the subagent with full context from previous conversation]
 ```
 

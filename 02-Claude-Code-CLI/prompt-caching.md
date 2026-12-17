@@ -2,8 +2,8 @@
 title: "How Claude Code uses prompt caching - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/prompt-caching"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:20:56Z"
-last_modified: "Wed, 16 Dec 2026 05:19:49 GMT"
+fetched_at: "2026-12-17T06:19:41Z"
+last_modified: "Thu, 17 Dec 2026 05:36:17 GMT"
 tags: ["agents", "claude-code", "prompting", "subagents"]
 ---
 
@@ -171,7 +171,7 @@ A change you make in the `/plugin` menu goes through [`/reload-plugins`](../08-P
 
 - For a plugin with a `command` source, Claude Code [can reload the plugin itself](../08-Plugins-Skills/plugins-loading.md#when-a-command-source-re-runs).
 - When you [install a plugin from the `/plugin` interface](../08-Plugins-Skills/discover-plugins.md#install-a-plugin), Claude Code can activate it during the install. The install summary tells you whether it did.
-- When you [move the session with `/cd`](permissions.md#move-the-session-to-another-directory) on v2.1.246 or later, Claude Code applies the plugins the new directory’s settings enable as part of the move, without the full re-read warning that holds a `/reload-plugins`.
+- When you [move the session with `/cd`](permissions.md#move-the-session-to-another-directory) on v2.1.246 or later, Claude Code applies the plugins the new directory’s settings enable, apart from [ones that need an install](../08-Plugins-Skills/plugins-loading.md#enabled-in-project-settings-but-not-installed). The change is part of the move, without the full re-read warning that pauses a `/reload-plugins`.
 - In interactive sessions, when you add or remove a plugin in a [folder of plugins](../08-Plugins-Skills/plugins-create.md#load-a-directory-or-archive-for-one-session) you passed with `--plugin-dir`, the change applies right away. If applying it would trigger a full re-read, Claude Code holds the change instead and shows a notice to run `/reload-plugins`. Requires Claude Code v2.1.265 or later.
 
 When `/reload-plugins` runs and the reload would trigger a full re-read, Claude Code shows a warning and doesn’t apply the reload. Run `/reload-plugins --force` to apply it anyway. `/reload-plugins` also runs in sessions without an interactive terminal, such as the desktop app, the Agent SDK, and [non-interactive mode](headless.md) with `-p`, when you type it into the session directly. Requires Claude Code v2.1.260 or later. In those sessions the reload applies everything except [plugin MCP server changes](../08-Plugins-Skills/plugins-cli-reference.md#reload-plugins).
@@ -250,7 +250,7 @@ When you switch [output styles](output-styles.md) mid-session with [`/output-sty
 
 ## [](#resuming-a-session)Resuming a session
 
-When you [resume a session](sessions.md#resume-a-session), Claude Code sends the whole conversation again, and the request reads from the cache whatever part of its prefix is unchanged and still within the [cache lifetime](#cache-lifetime). The layer table at the top of this page says what changes each layer. The system prompt would change after a [Claude Code upgrade](#upgrading-claude-code) or with different [`--append-system-prompt`](cli-reference.md#system-prompt-flags) text on the resume. By default, the resumed conversation keeps the system prompt it started with, so its history still sits behind the same prompt, and the change takes effect once the conversation is compacted or in a new conversation. [System prompt flags in resumed conversations](cli-reference.md#system-prompt-flags-in-resumed-conversations) covers the cases where Claude Code rebuilds the prompt on every request instead.
+When you [resume a session](sessions.md#resume-a-session), the next request reads from the cache whatever part of its prefix is unchanged and still within the [cache lifetime](#cache-lifetime). The layer table at the top of this page says what changes each layer. The system prompt would change after a [Claude Code upgrade](#upgrading-claude-code) or with different [`--append-system-prompt`](cli-reference.md#system-prompt-flags) text on the resume. By default, the resumed conversation keeps the system prompt it started with, so its history still sits behind the same prompt, and the change takes effect once the conversation is compacted or in a new conversation. [System prompt flags in resumed conversations](cli-reference.md#system-prompt-flags-in-resumed-conversations) covers the cases where Claude Code rebuilds the prompt on every request instead.
 
 ## [](#cache-lifetime)Cache lifetime
 
@@ -270,7 +270,7 @@ Unless you choose a TTL yourself, Claude Code requests the one-hour TTL only on 
 | Main conversation | One hour | Five minutes |
 | Everything else | Five minutes, except the server-controlled helper requests, which get one hour | Five minutes |
 
-Once you go over your plan’s usage limit and Claude Code draws on [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans), you are billed for that usage, so Claude Code drops the main conversation to the five-minute TTL, which charges a lower rate for cache writes. To keep the one-hour TTL there, [choose the TTL yourself](#choose-the-ttl-yourself).
+Once you go over your plan’s usage limit and Claude Code draws on [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md), you are billed for that usage, so Claude Code drops the main conversation to the five-minute TTL, which charges a lower rate for cache writes. To keep the one-hour TTL there, [choose the TTL yourself](#choose-the-ttl-yourself).
 
 ### [](#choose-the-ttl-yourself)Choose the TTL yourself
 

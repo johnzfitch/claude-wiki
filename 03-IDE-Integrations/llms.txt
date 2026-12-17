@@ -100,9 +100,27 @@ We recommend starting with trusted sites—always be mindful of the data that’
 
 We hope that you’ll share your feedback to help us continue to improve both the capabilities and safeguards for Claude in Chrome—and help us take an important step towards a fundamentally new way to integrate AI into our lives.
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
+
+[Explore all resources](https://www.claude.com/resources)
+
+
+Article Dec 16, 2026
+
+### Let users sign up and connect to your plugin with their Claude account
+
+Developers can now add Claude as a sign in option for their plugin. Available today in beta.
+
+Claude apps
+
+
+Article Dec 16, 2026
+
+### Advancing Claude for Microsoft 365
+
+Claude Enterprise
 
 
 Article Dec 15, 2026
@@ -127,7 +145,9 @@ Article Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
 
-Claude Enterprise Claude apps
+Claude Enterprise
+
+1 more: Claude appsClaude apps
 
 
 Article Dec 14, 2026
@@ -137,6 +157,8 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
+
+View more
 
 ---
 
@@ -291,7 +313,10 @@ To let Claude act on a site, approve it when Claude Code asks. In [auto mode](..
 
 ### [](#permission-prompts-in-vs-code-sessions)Permission prompts in VS Code sessions
 
-In a VS Code session, when Claude Code asks before a browser action, the prompt appears as a card in the chat panel. In a session that connected to your browser at start because [Enabled by default](#enable-chrome-by-default) is on, Claude Code asks you before browser actions on a site you haven’t allowed, in Manual, Accept edits, Auto, and Bypass permissions modes. In Auto and Bypass permissions modes, this applies until you type `@browser` in that session.
+In a VS Code session, when Claude Code asks before a browser action, the prompt appears as a card in the chat panel. Claude Code asks before browser actions as follows in these permission modes:
+
+- **Manual and Accept edits modes**: in a session that connected to your browser at start because [Enabled by default](#enable-chrome-by-default) is on, Claude Code asks you before most browser actions on a [site you haven’t allowed](#manage-site-permissions).
+- **[Auto](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) and [Bypass permissions](../02-Claude-Code-CLI/permission-modes.md#skip-all-checks-with-bypasspermissions-mode) modes**: Claude Code doesn’t ask before most browser actions. In Bypass permissions mode, it can still ask when auto mode isn’t available to your session, such as on a model that doesn’t support it.
 
 ### [](#browser-tools-in-plan-mode)Browser tools in plan mode
 
@@ -653,11 +678,11 @@ Claude now includes its own built-in browser, so it can spin up work on its own 
 
 ### What browser activity is not recommended?
 
-Avoid financial transactions, password management, or anything involving sensitive personal data. Start with trusted sites and familiar workflows where you're comfortable having Claude take actions. Make sure your use complies with our [acceptable use policy](../22-Safety-Policy/using-agents-according-to-our-usage-policy.md). [Learn more.](../15-Claude-AI-Features/using-claude-for-chrome-safely.md)
+Avoid financial transactions, password management, or anything involving sensitive personal data. Start with trusted sites and familiar workflows where you're comfortable having Claude take actions. Make sure your use complies with our [acceptable use policy](../22-Safety-Policy/using-agents-according-to-our-usage-policy.md). [Learn more.](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely)
 
 ### What are the security risks?
 
-Browser AI faces unique security risks, like prompt injection attacks, where malicious actors might try to trick Claude into unintended actions, such as sharing your bank information or deleting important files. While we’ve implemented protections, they aren’t foolproof. Attack vectors are constantly evolving and Claude may hallucinate, leading to actions that you did not intend. We’ve shared our testing results, including possible attack scenarios, so you can make informed decisions, and strongly encourage you to [read about the risks (opens in new tab)](../15-Claude-AI-Features/using-claude-for-chrome-safely.md) before using this product. [Read blog post. (opens in new tab)](../19-Reference/prompt-injection-defenses.md)
+Browser AI faces unique security risks, like prompt injection attacks, where malicious actors might try to trick Claude into unintended actions, such as sharing your bank information or deleting important files. While we’ve implemented protections, they aren’t foolproof. Attack vectors are constantly evolving and Claude may hallucinate, leading to actions that you did not intend. We’ve shared our testing results, including possible attack scenarios, so you can make informed decisions, and strongly encourage you to [read about the risks (opens in new tab)](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely) before using this product. [Read blog post. (opens in new tab)](../19-Reference/prompt-injection-defenses.md)
 
 ### Does it work with Claude or Claude Cowork?
 
@@ -679,7 +704,7 @@ Guide
 
 Using Claude in Chrome Safely
 
-[Read more (opens in new tab)](../15-Claude-AI-Features/using-claude-for-chrome-safely.md)
+[Read more (opens in new tab)](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely)
 
 Guide
 
@@ -705,7 +730,7 @@ Guide
 
 Using Claude in Chrome Safely
 
-[Read more (opens in new tab)](../15-Claude-AI-Features/using-claude-for-chrome-safely.md)
+[Read more (opens in new tab)](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely)
 
 Guide
 

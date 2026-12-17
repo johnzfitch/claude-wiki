@@ -2,7 +2,7 @@
 title: "Claude Enterprise consumption guide | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14782391-claude-enterprise-consumption-guide"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-16T06:22:18Z"
+fetched_at: "2026-12-17T06:21:05Z"
 tags: ["enterprise"]
 ---
 
@@ -157,7 +157,7 @@ Beyond setting a default, you can restrict which models are available at all—a
 
 - **Organization level:** each model is enabled or disabled for everyone, including Owners and Admins. Disabling a model here removes it from every picker org-wide.
 
-- **Custom role level:** for members on Custom roles, each role grants access to a *subset* of what's enabled at the org level. A role can't grant a model the org has disabled — the org setting is always the ceiling.
+- **Custom role level:** for members on Custom roles, each role grants access to a *subset* of what's enabled at the org level. A role can't grant a model the org has disabled—the org setting is the ceiling, unless you turn on the model router (beta).
 
 If a member belongs to multiple groups with different custom roles, access is **additive** — they get every model any of their roles grants (as long as it's enabled org-wide).
 
@@ -169,9 +169,33 @@ You can also set a **default effort level** for a role's default model, so new c
 
 **Where this applies**
 
-Model access and effort restrictions are enforced across most Claude products, including chat (web, desktop, mobile), Claude Cowork, and Claude Code (CLI 2.1.199 or later—earlier versions still show restricted options but requests using them are rejected). Claude in Chrome and Claude Security don't support this yet. For the current list of supported products, see **[Manage model access for your organization](https://support.claude.com/en/articles/15694740)**.
+Model access and effort restrictions are enforced across most Claude products, including chat (web, desktop, mobile), Claude Cowork, and Claude Code (CLI 2.1.199 or later—earlier versions still show restricted options but requests using them are rejected). Claude in Chrome and Claude Security don't support this yet. For the current list of supported products, see **[Manage model access for your organization](https://support.claude.com/en/articles/15694740)**. If you turn on the model router (beta), it overrides these restrictions for Haiku 5.5, Sonnet 5.5, and Opus 5.5 in the unified Claude experience. See **[Using the model router](#h_2016777df5)** below.
 
 **How to configure:** **Organization settings \> Roles \> select a role \> Models tab**. Set model access, an optional effort cap per model, an optional role-level default model, default effort level, and the **Always start with the default model and effort level** switch. To manage configuration across the org, go to **Organization settings \> Models**. More details in **[Manage model access for your organization](https://support.claude.com/en/articles/15694740)**.
+
+### Using the model router (beta)
+
+The model router picks the model and effort level for each new chat in the unified Claude experience, so team members don't have to choose. It appears as Auto in the model picker. Claude reads the first message and matches the task to one of three models:
+
+- **Haiku 5.5** for short, simple tasks, such as summarizing an email thread, extracting data, or fixing grammar.
+
+- **Sonnet 5.5** for everyday work, such as drafting documents or updating records across connected apps.
+
+- **Opus 5.5** for multi-step or high-stakes work, such as data analysis, strategy, and planning.
+
+Once there's a specific task and a model is picked, the chat generally stays on that model to preserve the prompt cache. Auto becomes the default for members who have it, and they can still switch to any other model they have access to.
+
+**What to expect on cost**
+
+You can use the router in place of other model controls, such as defaulting everyone to a smaller model or restricting access to frontier models. It isn't designed to cost less than those controls. It helps you direct frontier model spend to the work that benefits most. In Anthropic's testing, the router was roughly cost neutral overall, though results varied by organization, and those that previously defaulted to smaller models tended to pay slightly more. There's no additional charge for the router, and each chat is billed at the standard rate for the model it picks.
+
+**Before you turn it on**
+
+- **Model and effort limits:** Turning on the router overrides any limits you've set for Haiku 5.5, Sonnet 5.5, and Opus 5.5 in the unified Claude experience, so members with Auto can use all three. Limits on other models, including Fable, and on Claude Code don't change. If you restrict Opus to manage spend, start with one custom role.
+
+- **Availability:** The router works only in the unified Claude experience. It isn't available to members on Efficient mode or to some organizations, including those that use zero data retention, a HIPAA-ready configuration, or customer-managed encryption keys.
+
+**How to configure:** The router is off by default. Go to Organization settings → Models → Auto model for unified Chat and Cowork, then turn it on for the whole organization or for specific roles. To see the effect on spend, check the Auto model page in Analytics, which compares model mix with the 30 days before the router was turned on. Data can take a couple of days to appear. For setup steps, eligibility, and data handling, see **[Model router in unified Claude (beta)](../20-Models/model-router-in-unified-claude-beta.md)**.
 
 ### Admin configuration recommendations
 
@@ -209,7 +233,7 @@ A few ways you can use organization instructions to manage consumption and usage
 
 ### Analytics page
 
-The Analytics page within the user menu (**claude.ai/analytics**) is the fastest way to get a read on your org. It shows weekly active users, seat utilization, top connectors, total spend (MTD/QTD/YTD), spend by model, and a top-10 users-by-spend leaderboard. Product-specific views for chat, Claude Code, Cowork, and Claude Design break down activity for each surface. **[Learn more](../17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md)**.
+The Analytics page within the user menu (**claude.ai/analytics**) is the fastest way to get a read on your org. It shows weekly active users, seat utilization, top connectors, total spend (MTD/QTD/YTD), spend by model, and a top-10 users-by-spend leaderboard. Product-specific views for chat, Claude Code, Cowork, and Claude Design break down activity for each surface. If you've turned on the model router (beta), the Auto model page shows adoption, which models handle those chats, and usage and spend per member. **[Learn more](../17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md)**.
 
 ### Skills analytics and per-skill ROI
 
@@ -345,4 +369,4 @@ When you onboard users, share the following:
 
 - **[Anthropic Academy](https://www.anthropic.com/learn)**
 
-- **[Change the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings.md)**
+- **[Change the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)**

@@ -2,7 +2,7 @@
 title: "Bringing memory to teams | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/memory"
 category: "19-Reference"
-fetched_at: "2026-12-16T06:22:33Z"
+fetched_at: "2026-12-17T06:22:08Z"
 tags: ["news-research"]
 ---
 
@@ -56,13 +56,31 @@ Memory introduces new safety considerations and we've designed the feature to be
 
 ### Getting started
 
-To see memory in action, enable the feature in Settings, and let Claude generate memory with your past chats at initial set-up. Ask Claude questions like “what were we working on last week?” to see what Claude remembers across your existing chats and connected tools. If you would like to bring your memory details over from a different AI tool or export your memory from Claude for backup or migration, you can [follow these instructions](../15-Claude-AI-Features/importing-and-exporting-your-memory-from-claude.md).
+To see memory in action, enable the feature in Settings, and let Claude generate memory with your past chats at initial set-up. Ask Claude questions like “what were we working on last week?” to see what Claude remembers across your existing chats and connected tools. If you would like to bring your memory details over from a different AI tool or export your memory from Claude for backup or migration, you can [follow these instructions](https://support.anthropic.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude).
 
 Great work builds over time. With memory, each conversation with Claude improves the next.
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
+
+[Explore all resources](https://www.anthropic.com/resources)
+
+
+Article Dec 16, 2026
+
+### Let users sign up and connect to your plugin with their Claude account
+
+Developers can now add Claude as a sign in option for their plugin. Available today in beta.
+
+Claude apps
+
+
+Article Dec 16, 2026
+
+### Advancing Claude for Microsoft 365
+
+Claude Enterprise
 
 
 Article Dec 15, 2026
@@ -87,7 +105,9 @@ Article Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
 
-Claude Enterprise Claude apps
+Claude Enterprise
+
+1 more: Claude appsClaude apps
 
 
 Article Dec 14, 2026
@@ -97,3 +117,5 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
+
+View more

@@ -2,7 +2,7 @@
 title: "I think a user is infringing my copyright. How do I report it? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report-it"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-16T06:21:33Z"
+fetched_at: "2026-12-17T06:20:57Z"
 tags: ["safety"]
 ---
 
@@ -21,7 +21,7 @@ San Francisco, CA 94104-5401
 
 Attn: Legal / Copyright Agent
 
-Email: [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#254148464465444b514d574a554c460b464a48)
+Email: [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#d2b6bfb1b392b3bca6baa0bda2bbb1fcb1bdbf)
 
 Phone: (415) 326-6303
 

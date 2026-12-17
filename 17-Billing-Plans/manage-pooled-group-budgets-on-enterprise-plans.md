@@ -2,13 +2,11 @@
 title: "Manage pooled group budgets on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17005973-manage-pooled-group-budgets-on-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-16T06:21:57Z"
+fetched_at: "2026-12-17T06:20:51Z"
 tags: ["billing", "enterprise"]
 ---
 
 # Manage pooled group budgets on Enterprise plans
-
-Updated today
 
 
 A **[pooled group budget](https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets)** gives a group one shared monthly amount that all its members draw from, on top of each user's own monthly spend limit. This article explains how pooled budgets work and how to set, prioritize, and monitor them.
@@ -31,7 +29,7 @@ If the **When members have more than one limit** setting is "Lowest limit," the 
 
 Check the following before you set a pooled budget:
 
-- The group exists in **[Organization settings \> Groups](https://claude.ai/admin-settings/groups)**. Learn more about **[managing groups and group spend limits on Enterprise plans](manage-groups-and-group-spend-limits-on-enterprise-plans-claude-help-center.md)**.
+- The group exists in **[Organization settings \> Groups](https://claude.ai/admin-settings/groups)**. Learn more about **[managing groups and group spend limits on Enterprise plans](https://support.claude.com/en/articles/13799932)**.
 
 - Usage credits are enabled (Standard and Premium seat plans only). The spend limits table doesn't appear until they are.
 

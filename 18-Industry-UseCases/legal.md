@@ -2,8 +2,8 @@
 title: "Claude legal solutions | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/legal"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-16T06:21:09Z"
-last_modified: "Wed, 16 Dec 2026 06:13:47 GMT"
+fetched_at: "2026-12-17T06:20:03Z"
+last_modified: "Thu, 17 Dec 2026 06:12:36 GMT"
 tags: ["case-studies"]
 ---
 
@@ -267,7 +267,7 @@ US\$20 + tax
 Per seat / month, billed annually.  
 Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
 
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
+[Get the Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_solutions_legal)
 
 Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
 

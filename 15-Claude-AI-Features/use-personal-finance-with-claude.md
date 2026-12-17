@@ -2,7 +2,7 @@
 title: "Use Personal Finance in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-16T06:21:55Z"
+fetched_at: "2026-12-17T06:21:31Z"
 tags: ["claude-ai"]
 ---
 
@@ -217,6 +217,6 @@ When you delete your account, Claude unlinks your banks automatically. This happ
 
 ## Get help
 
-On the web, click your initials or name in the lower left corner, click "Help," and then click "Get help." Learn **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+On the web, click your initials or name in the lower left corner, click "Help," and then click "Get help." Learn **[how to get support](how-to-get-support.md)**.
 
 **Important:** Don’t share your bank login or full account numbers with anyone, including Support.

@@ -2,15 +2,11 @@
 title: "Models overview - Claude Platform Docs"
 source_url: "https://support.claude.com/en/articles/8606395-how-large-is-the-claude-api-s-context-window"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:22:08Z"
+fetched_at: "2026-12-17T06:21:19Z"
 tags: ["api", "prompting"]
 ---
 
 # Models overview
-
-Copy page
-
-
 
 Claude is a family of state-of-the-art large language models developed by Anthropic. Compare the current lineup, find the model ID for every platform, and open each model’s page for its full specs and resources.
 

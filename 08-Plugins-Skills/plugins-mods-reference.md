@@ -2,8 +2,8 @@
 title: "Mods reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/reference"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-10T06:25:20Z"
-last_modified: "Thu, 10 Dec 2026 05:21:58 GMT"
+fetched_at: "2026-12-17T06:20:29Z"
+last_modified: "Thu, 17 Dec 2026 06:01:57 GMT"
 tags: ["agents", "api", "claude-code", "hooks", "plugins", "prompting", "subagents"]
 ---
 
@@ -85,7 +85,7 @@ To change the main conversation’s tool list, call `$.ui.invalidate('tool.offer
 
 ## [](#subagents)Subagent starts
 
-`agent.spawn` fires when a subagent or an [agent team](../09-Agents-Patterns/agent-teams.md) teammate is about to start. To choose the model of one that is starting, call `next({ ...e, model })`.
+The `agent.spawn` event fires before an [agent team](../09-Agents-Patterns/agent-teams.md) teammate starts and before most subagents start. To choose a starting agent’s model, call `next({ ...e, model })`. A [fork](../09-Agents-Patterns/sub-agents.md#fork-the-current-conversation) keeps its parent’s model.
 
 ### [](#resumed-subagent-runs)Resumed subagent runs
 
@@ -95,7 +95,7 @@ The event for a resumed run requires Claude Code v2.1.299 or later. Before v2.1.
 
 ## [](#mods-api-calls)Mods API calls
 
-Every [mods API method](#mods-api-methods) is also an event, named for its namespace and method, such as `fs.read`, `model.complete`, or `ui.open`. A hook on one can return `next(e)`, `{ deny: reason }`, or `{ value }`. Some of these events also fire for Claude Code’s own actions, so check whether `next.origin.plugin` is `engine` before you refuse one.
+Most [mods API methods](#mods-api-methods) are also events named for their namespace and method, such as `fs.read`, `model.complete`, or `ui.open`. For an event listed in the `OpEventOf` type in [the types for your build](plugins-mods-create.md#get-the-types-for-your-build), your hook can return `next(e)`, `{ deny: reason }`, or `{ value }`. Some of these events also fire for Claude Code’s own actions, where `next.origin.plugin` is `engine` and `next.origin.tier` is `core`. Built-in mods’ own calls fire them too, so read `next.origin` before you refuse one.
 
 ### [](#http-fetch-own-requests)Fields on Claude Code’s own `http.fetch` requests
 
@@ -133,7 +133,7 @@ A render site is an extension point in Claude Code’s interface. Each row is a 
 | `Underlay`, a layer visible only where the interface is blank | Terminal in fullscreen rendering. Requires Claude Code v2.1.331 or later. |
 | `BesidePromptList` and `UnderlayList`, the order of the `BesidePrompt` cells and `Underlay` layers | The same apps as the site it orders. Requires Claude Code v2.1.331 or later. |
 | [`Placed`](plugins-mods-interface.md#place-a-row-in-the-transcript) | Terminal |
-| [`Backdrop`](plugins-mods-interface.md#put-a-backdrop-behind-the-conversation) | `desktop` and `mobile` surfaces. Your hook runs when the Desktop or mobile app asks to draw a backdrop. |
+| [`Backdrop`](plugins-mods-interface.md#put-a-backdrop-behind-the-conversation) | Desktop |
 | `UserMessage` | Terminal, Desktop, VS Code |
 | `AssistantMessage` | Terminal, Desktop, VS Code |
 | `ToolUse`, `ToolResult`, `ToolGroup` | Terminal, Desktop, VS Code |

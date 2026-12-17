@@ -2,8 +2,8 @@
 title: "Manage sessions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sessions"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:11Z"
-last_modified: "Fri, 11 Dec 2026 05:00:54 GMT"
+fetched_at: "2026-12-17T06:20:24Z"
+last_modified: "Thu, 17 Dec 2026 05:36:26 GMT"
 tags: ["claude-code"]
 ---
 
@@ -143,6 +143,8 @@ If you see the “Resume this conversation?” dialog when resuming a session, i
 - **Resume**: keep working in the saved conversation.
 - **Start a new conversation**: switch to work that doesn’t need the saved conversation. To reopen it later, run [`/resume`](#use-the-session-picker) at the prompt. The estimate doesn’t apply to your first message in the new conversation. If the option says that Claude can look up this conversation, you can still refer to earlier work in the new conversation.
 
+If you see a different dialog with a **Resume from summary** option, select that option to use less of your limit by continuing from a saved [background summary](settings-reference.md#precomputecompactionenabled). If you select **Don’t ask again** in that dialog, you also turn off the “Resume this conversation?” dialog.
+
 ### [](#where-the-session-picker-looks)Where the session picker looks
 
 Claude Code stores sessions per project directory. By default the session picker shows:
@@ -192,7 +194,7 @@ Give sessions descriptive names so they’re findable in the session picker and 
 
 Once you name a session through a CLI route or from claude.ai, return to it with `claude --resume <name>` or `/resume <name>`; a desktop-app session resumes in the [desktop app](../16-Mobile-Desktop/desktop.md#work-in-parallel-with-sessions). Sessions you don’t name still get two labels that Claude Code assigns. Only the generated title works as a resume handle:
 
-- Default display name: interactive sessions you don’t name still get a default display name when they start. The default combines the working directory’s name with a two-character suffix, for example `my-app-3f`, and identifies the session in listings of running sessions, such as [agent view](../09-Agents-Patterns/agent-view.md) and `claude agents --json` output.
+- Default display name: the working directory’s name plus a two-character suffix, for example `my-app-3f`, given to an interactive session when it starts. You see that name in listings of running sessions, such as [`claude agents --json`](../09-Agents-Patterns/agent-view.md#list-sessions-as-json) output, until a name you set or a generated title replaces it. Before v2.1.341, the default display name stays until you name the session or accept a plan. In v2.1.349 or later with Remote Control on, you see an untitled session listed under the name that claude.ai and the Claude app show, such as `mac-quiet-otter`.
 - Generated title: if you don’t name a session, Claude Code generates a session title for it. The title is a short summary of your first prompt, written by a background request to the small/fast model, normally a Haiku-class model. A `claude -p` run you start directly from a shell or script doesn’t get one. If you set [`CLAUDE_CODE_DISABLE_TERMINAL_TITLE`](env-vars.md#variables) to `1`, terminal and Agent SDK sessions don’t get this title. Accepting a plan replaces the generated title with a title based on the plan. You can pass either title to `claude --resume` or `/resume`, and Claude Code resolves it the same way as a name you set.
 
 ## [](#use-the-session-picker)Use the session picker

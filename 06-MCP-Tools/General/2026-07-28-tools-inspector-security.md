@@ -2,9 +2,9 @@
 title: "Security - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/docs/draft/tools/inspector/security"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-01T06:24:48Z"
-last_modified: "Sat, 31 Oct 2026 18:11:02 GMT"
-tags: ["mcp", "security"]
+fetched_at: "2026-12-17T06:20:40Z"
+last_modified: "Thu, 17 Dec 2026 05:32:52 GMT"
+tags: ["api", "docker", "mcp", "rag", "security"]
 ---
 
 ## On this page
@@ -19,6 +19,7 @@ Back to top
 - [Secret storage](#secret-storage)
   - [The automatic plaintext fallback](#the-automatic-plaintext-fallback)
   - [What the file store protects against](#what-the-file-store-protects-against)
+- [Servers under test are untrusted input](#servers-under-test-are-untrusted-input)
 - [stdio servers run as you](#stdio-servers-run-as-you)
 - [The mcpdo connection daemon](#the-mcpdo-connection-daemon)
   - [How clients reach it, and who else can](#how-clients-reach-it-and-who-else-can)
@@ -43,11 +44,11 @@ The Inspector is a developer tool that holds real credentials and starts real pr
 - **Secrets go to the OS keychain when there is one.** Without one, they go to a file that is **plaintext unless you supply a key**, and that fallback happens automatically.
 - **stdio servers run as you.** Anything the Inspector can read, a server it starts can usually read too.
 - **The mcpdo daemon is a long-lived process holding live connections**, guarded by a token and same-user file permissions.
+- **A server under test is untrusted input.** What it sends is escaped, sandboxed or bounded, and the OAuth requests it can steer are kept away from cloud metadata services.
 
+These notes describe v2. The 1.x line receives security fixes only, until it reaches end of life on **January 1, 2027**. See the Inspector’s [security policy](https://github.com/modelcontextprotocol/inspector/blob/main/SECURITY.md).
 
-[​](#the-web-backend-and-its-api-token)
-
-The web backend and its API token
+## [](#the-web-backend-and-its-api-token)The web backend and its API token
 
 The web client is a browser app backed by a Node server that owns the MCP connections. That server can start stdio processes on request, so every `/api/*` route requires a per-launch bearer token (`x-mcp-remote-auth: Bearer <token>`). How the browser obtains it is described under [The session token](draft-tools-inspector-web.md#the-session-token). What the token does and does not protect:
 
@@ -56,26 +57,17 @@ The web client is a browser app backed by a Node server that owns the MCP connec
 - **`DANGEROUSLY_OMIT_AUTH=true` removes the guard completely.** Anything that can reach the port can then spawn processes as you and use any OAuth token the Inspector holds. Only `true` or `1` turns auth off; any other value, including `false`, keeps it on.
 - **Only `/api/*` is gated.** The page itself, its static assets and `GET /healthz` are served without the token. `/healthz` returns only `{"status":"ok"}`, for container and orchestrator probes.
 
-
-[​](#where-the-backend-listens)
-
-Where the backend listens
+### [](#where-the-backend-listens)Where the backend listens
 
 The backend binds `127.0.0.1` by default. Binding every interface (`0.0.0.0`, `::` and equivalent spellings) is refused unless you set `DANGEROUSLY_BIND_ALL_INTERFACES=true`. Binding one specific address is allowed without that opt-in, because it is one deliberate exposure rather than all of them at once. See [Hosting on a network](2026-07-28-tools-inspector-recipes.md#hosting-on-a-network).
 
 Never combine `DANGEROUSLY_OMIT_AUTH` with a non-loopback bind. If you need the Inspector reachable by others, put a real access-control boundary in front of it: an authenticating reverse proxy, an SSH tunnel, or a private network.
 
+## [](#docker)Docker
 
-[​](#docker)
+The [Docker image](2026-07-28-tools-inspector-recipes.md#docker) is built to be small and predictable: its `node:22-slim` base is pinned by digest, dependency install scripts never run, [`tini`](https://github.com/krallin/tini) runs as PID 1 to reap the processes stdio servers leave behind, and the Inspector runs as the non-root `node` user, which can write only its home directory, while the installed package stays owned by `root`. It changes two things about the picture above.
 
-Docker
-
-The [Docker image](2026-07-28-tools-inspector-recipes.md#docker) changes two things about the picture above.
-
-
-[​](#publish-the-port-on-loopback-only)
-
-Publish the port on loopback only
+### [](#publish-the-port-on-loopback-only)Publish the port on loopback only
 
 Inside the container the Inspector must bind `0.0.0.0` to be reachable through `-p`, so the image sets `DANGEROUSLY_BIND_ALL_INTERFACES=true`. That opt-in governs the **container’s** interfaces, not the host’s. Which host interfaces see the Inspector is decided by how you publish the port:
 
@@ -86,17 +78,11 @@ Inside the container the Inspector must bind `0.0.0.0` to be reachable through `
 
 A bare `-p` puts a process-spawning backend, and the page that discloses its token, on your local network. Keep the `127.0.0.1:` prefix on every published port (`6274`, and `6275` / `6278` if you publish the MCP Apps listeners).
 
-
-[​](#the-data-volume-puts-secrets-on-disk)
-
-The data volume puts secrets on disk
+### [](#the-data-volume-puts-secrets-on-disk)The data volume puts secrets on disk
 
 A container has no OS keychain. Without a volume on `/home/node/.mcp-inspector`, secrets stay **in memory** for the session and are lost when the container exits. Mounting that volume to keep your server list also switches secrets to a `secrets.json` file on the volume, and that file is **plaintext unless you supply a key**. It is then readable by root and every member of the host’s `docker` group (which is equivalent to root), and by anyone who obtains a backup, snapshot or copy of the volume. Supply the key as a file with `MCP_INSPECTOR_SECRET_KEY_FILE` (a Docker or Compose secret) rather than as an environment variable: a key passed with `-e MCP_INSPECTOR_SECRET_KEY=…` is visible to anyone who can run `docker inspect` or `docker exec`. The recipe shows both forms.
 
-
-[​](#secret-storage)
-
-Secret storage
+## [](#secret-storage)Secret storage
 
 The Inspector keeps credentials out of `mcp.json`, `client.json` and `oauth.json` so that sharing, committing or syncing those files does not leak them. These are stored as secrets:
 
@@ -107,10 +93,7 @@ The Inspector keeps credentials out of `mcp.json`, `client.json` and `oauth.json
 
 **`headers` are not secrets.** They are saved in `mcp.json` exactly as written, so a header that carries a credential (an API key, a static `Authorization` value) stays in the file. How the store is selected, and how to change it, is under [Where secrets are stored](draft-tools-inspector-configuration.md#where-secrets-are-stored). This section covers the risks.
 
-
-[​](#the-automatic-plaintext-fallback)
-
-The automatic plaintext fallback
+### [](#the-automatic-plaintext-fallback)The automatic plaintext fallback
 
 On a host where the OS keychain cannot be reached (Linux without libsecret or a running Secret Service, a headless server or SSH session with no D-Bus session, Android/Termux), the Inspector **automatically** stores secrets in `~/.mcp-inspector/secrets.json`. You do not have to ask for it, and unless you supply a key that file is **unencrypted**.The only signs are a warning on stderr when the store is selected and a footer in the web client’s settings dialogs.
 
@@ -120,10 +103,7 @@ Treat that as a risk, not just a configuration fact. The file is written with mo
 - encrypt the file with a generated key in `MCP_INSPECTOR_SECRET_KEY_FILE`;
 - or set `MCP_INSPECTOR_SECRET_STORE=memory` and re-enter secrets each session.
 
-
-[​](#what-the-file-store-protects-against)
-
-What the file store protects against
+### [](#what-the-file-store-protects-against)What the file store protects against
 
 The file store exists for machines without a keychain, and it is weaker than one. Treat keeping secrets in it, **even encrypted**, as a moderate risk. **Without a key (plaintext, mode `0600`):**
 
@@ -149,10 +129,19 @@ Where the key lives decides the second row. With `MCP_INSPECTOR_SECRET_KEY`, the
 - If the key file is missing, unreadable or empty, if `MCP_INSPECTOR_SECRET_KEY_FILE` is set to an empty value, or if both key variables are set, the store **refuses to read or write** rather than falling back to plaintext.
 - If the passphrase changes or is lost, the existing file can no longer be decrypted. The Inspector reads it as empty and **refuses to overwrite it**, so restore the passphrase, or delete the file and re-enter the values.
 
+## [](#servers-under-test-are-untrusted-input)Servers under test are untrusted input
 
-[​](#stdio-servers-run-as-you)
+The Inspector exists to connect to servers you have not vetted, so it treats what they send as hostile.
 
-stdio servers run as you
+- **OAuth requests cannot be pointed at cloud metadata.** A server names the URLs used for OAuth discovery, registration, token exchange and revocation, so every Node client and the web backend send that traffic through a destination guard. It allows `http` and `https` only, and refuses link-local and metadata addresses: `169.254.0.0/16`, the metadata services outside it (`100.100.100.200`, `192.0.0.192`), their IPv4-mapped and NAT64 IPv6 forms, `fe80::/10` and `fd00:ec2::254`. Loopback, private (RFC 1918) and CGNAT addresses stay reachable, because local and LAN servers are legitimate targets. Each redirect hop is re-checked, a hop to another origin keeps only content-negotiation headers, and the address checked is the address connected to, so a DNS-rebinding name cannot switch between the two. The guard covers OAuth traffic only, never the MCP endpoint you configured. Behind `HTTPS_PROXY` the proxy resolves hostnames, so keeping metadata out of reach is its job.
+- **Terminal output is escaped.** The CLI, mcpdo and the TUI show control characters in anything a server sends (names, descriptions, results, resources and error messages) as visible escapes, so a server cannot drive your terminal with escape sequences.
+- **MCP Apps stay inside their sandbox.** An app’s frame is held to a policy built from the CSP grants it was approved for: if it starts to navigate away from the document the host loaded, the Inspector closes the relay, removes the frame and says why. An app’s `tools/call` for a tool that the server does not list, or whose `_meta.ui.visibility` excludes `"app"`, is refused with JSON-RPC `-32602` before it reaches the server.
+- **URL elicitations open only `http` and `https` URLs.** Any other scheme is refused, with the reason shown.
+- **Imported `server.json` launches are reviewed first.** The web client shows the exact command and every environment-variable value before saving, flags runtime-control variables such as `NODE_OPTIONS` and `npm_config_registry`, and requires confirmation. A package with an invalid environment-variable name or unsafe tokens is rejected.
+- **Server-sized work is bounded.** Schema patterns from a server are checked with a linear-time matcher under per-pattern and per-schema limits, and one beyond them is reported as unverified. Pretty-printing in the content viewer is capped, and a payload over 256 KiB is shown unformatted. The Network log caps the body it records for a streamed response, so a server streaming without end cannot exhaust the web backend’s memory.
+- **Credentials in the Network tab are masked, not removed.** The log keeps values as sent, and credential headers and bodies show as `••••••••` behind a **Reveal** toggle.
+
+## [](#stdio-servers-run-as-you)stdio servers run as you
 
 A stdio MCP server is a process the Inspector starts with your user’s privileges, exactly as any MCP host would.
 
@@ -161,17 +150,11 @@ A stdio MCP server is a process the Inspector starts with your user’s privileg
 
 Only connect stdio servers you would trust with these secrets. To isolate one you don’t, wrap its command in a container, for example `docker run -i --rm --network none <image>` as the stdio command. HTTP and SSE servers run no local code, so they need no process isolation.
 
-
-[​](#the-mcpdo-connection-daemon)
-
-The mcpdo connection daemon
+## [](#the-mcpdo-connection-daemon)The mcpdo connection daemon
 
 [mcpdo](draft-tools-inspector-mcpdo.md) keeps connections open between commands by handing them to a background daemon, `mcpdod`. It is started **automatically** the first time a command needs it (`mcpdo connect`, or any command against a connection). There is no separate “start the daemon” step to opt into. This section describes what that process exposes.
 
-
-[​](#how-clients-reach-it-and-who-else-can)
-
-How clients reach it, and who else can
+### [](#how-clients-reach-it-and-who-else-can)How clients reach it, and who else can
 
 | Platform | Endpoint |
 |----|----|
@@ -180,24 +163,18 @@ How clients reach it, and who else can
 
 There is **no TCP port**, so nothing off the machine can reach the daemon. On Unix, the daemon directory is created, or tightened if it already exists, to mode `0700`, owned by you, and must be a real directory rather than a symlink. The socket and lock file inside it are `0600`. Other non-root users therefore cannot reach the socket. Root, and any process running as you, can. The directory is chosen in this order: `MCP_INSPECTOR_DAEMON_DIR`, then `MCP_STORAGE_DIR`, then `~/.mcp-inspector`. A socket path longer than the platform’s limit (about 104 bytes on macOS, 108 on Linux) is refused up front with an error naming the variable to shorten.
 
-
-[​](#how-it-authenticates-commands)
-
-How it authenticates commands
+### [](#how-it-authenticates-commands)How it authenticates commands
 
 Every request must carry a bearer token. There is no unauthenticated request path.
 
 - **Shared mode (the default):** the `mcpdo` command that starts the daemon generates a random 256-bit token and passes it to the daemon in its environment. The daemon publishes it to `mcpdod.token` (mode `0600`) in the daemon directory, so that any `mcpdo` command run by the same user can read it. Filesystem permissions on that file are the trust boundary, which is the same same-user boundary the socket has.
 - **Private mode:** `eval "$(mcpdo private)"` creates a fresh `0700` directory under `$TMPDIR/mcp-conn-<uid>/` and exports `MCP_INSPECTOR_DAEMON_DIR` and `MCP_INSPECTOR_DAEMON_TOKEN` into that shell, so the shell gets its own daemon and its own connections. The parent `mcp-conn-<uid>` directory is checked for ownership and symlinks before use, because `$TMPDIR` can be shared.
 
-Tokens are compared in constant time. A request line larger than 1 MiB is rejected. A command presenting the wrong token to a live daemon fails loudly. It never replaces that daemon.
+Tokens are compared in constant time. A request line larger than 1 MiB is rejected. A command presenting the wrong token to a live daemon fails loudly. It never replaces that daemon. The check runs both ways. Before sending anything, every `mcpdo` command makes the daemon prove it holds the same token (a `hello` challenge on each connection), so a process impersonating the daemon on its socket or pipe receives no credentials. A daemon from another Inspector release is refused with `daemon_version_mismatch`; stop it with `mcpdo daemon stop`. One from a release that predates the challenge fails it with `daemon_unverified`, and `mcpdo daemon stop` cannot reach it either, so end it with `pkill mcpdod` (Task Manager on Windows).
 
 Private mode separates connections and daemon state between shells. It is **not** a security boundary against other processes running as your user: anything with your UID that learns the daemon directory can read its token. For a hard boundary, use a separate user account or a container.
 
-
-[​](#what-it-holds-in-memory)
-
-What it holds in memory
+### [](#what-it-holds-in-memory)What it holds in memory
 
 For as long as it runs, the daemon holds, for each open connection:
 
@@ -208,10 +185,7 @@ For as long as it runs, the daemon holds, for each open connection:
 
 The daemon is started with the environment of the `mcpdo` command that spawned it. It inherits that shell’s variables (including `MCP_INSPECTOR_SECRET_KEY`, if set there, and its own IPC token in `MCP_INSPECTOR_DAEMON_TOKEN`) and keeps them for its whole lifetime, even after you change them in your shell. stdio servers it starts still receive only the allowlist above plus their `env:`, snapshotted from the shell that ran `mcpdo connect`. On a keychain-less host, mcpdo never uses the memory store as its automatic fallback. Its front-end commands and the daemon are separate processes, so a per-process store could not carry a token from one to the other. mcpdo uses the **shared `secrets.json` file** instead, with the same plaintext-unless-keyed caveat as above. `MCP_INSPECTOR_SECRET_STORE=memory` set explicitly still wins. mcpdo prints the store warning once per `connect` rather than on every command.
 
-
-[​](#lifetime)
-
-Lifetime
+### [](#lifetime)Lifetime
 
 - **Start:** on the first command that needs it. If two start at once, an `O_EXCL` lock (`mcpdod.lock`) lets exactly one win. The lock left by a dead daemon is reclaimed, and a live daemon is never taken over.
 - **Stop:** `mcpdo daemon stop`, or `SIGINT` / `SIGTERM`. It also exits by itself about **60 seconds after its last connection closes**. There is no maximum lifetime: while any connection is open, the daemon stays up.
@@ -220,10 +194,7 @@ Lifetime
 
 Find a stray daemon with `pgrep mcpdod`. It sets its process title to `mcpdod`.
 
-
-[​](#what-it-writes-to-disk)
-
-What it writes to disk
+### [](#what-it-writes-to-disk)What it writes to disk
 
 All in the daemon directory, which is `0700`:
 

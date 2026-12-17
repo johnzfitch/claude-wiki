@@ -2,13 +2,13 @@
 title: "Tahoe Lead Removal Project Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/tahoe-lead-removal-project"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-16T06:23:04Z"
+fetched_at: "2026-12-17T06:22:10Z"
 tags: ["case-studies", "enterprise", "search"]
 ---
 
 # Tahoe Lead Removal Project cleans up Lake Tahoe with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments
@@ -94,7 +94,7 @@ US\$20 + tax
 Per seat / month, billed annually.  
 Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
 
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
+[Get the Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_customers_tahoe_lead_removal_project)
 
 Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
 

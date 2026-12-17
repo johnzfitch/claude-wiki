@@ -2,7 +2,7 @@
 title: "Challenges in evaluating AI systems \\ Anthropic"
 source_url: "https://www.anthropic.com/news/evaluating-ai-systems"
 category: "19-Reference"
-fetched_at: "2026-12-16T06:22:31Z"
+fetched_at: "2026-12-17T06:20:36Z"
 tags: ["news-research"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Customize sessions in self-hosted environments - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/self-hosted-environments-configuration"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-16T06:20:57Z"
-last_modified: "Wed, 16 Dec 2026 05:19:59 GMT"
+fetched_at: "2026-12-17T06:19:42Z"
+last_modified: "Thu, 17 Dec 2026 05:36:26 GMT"
 tags: ["agents", "bedrock", "claude-code", "enterprise", "hooks", "mcp", "prompting"]
 ---
 
@@ -107,7 +107,7 @@ The runner sets the following in the wrapper’s environment:
 | `SESSION_INGRESS_URL`, `CLAUDE_RUNNER_API_BASE_URL` | The Anthropic API address for session-scoped calls. If your wrapper rebuilds the child’s environment, carry both variables over. Wrappers receive `CLAUDE_RUNNER_API_BASE_URL` from runners on v2.1.339 or later. |
 | `CLAUDE_CODE_RUNNER_FORWARDER_ORIGIN` | When set, the address of the runner’s [proxy-authorization listener](self-hosted-environments-deploy.md#what-the-runner-changes-while-a-proxy-authorization-flag-is-set). If your wrapper rebuilds the child’s environment, carry this variable over. Requires v2.1.339 or later on the runner and child. |
 
-The wrapper also inherits the rest of the child’s managed environment, including any server-provided environment variables. `exec` propagates all of it automatically; if your wrapper spawns the child another way, forward the full environment. You can read the `CLAUDE_CODE_REMOTE_SLACK_*` variables in your wrapper or [`command` hook](#command), and in what the session runs, such as shell commands, git hooks, and Claude Code hooks. The `checkout`, `post-session`, and `spawn-runner` hooks don’t receive them.
+The wrapper also inherits the rest of the child’s managed environment, including any server-provided environment variables. `exec` propagates all of it automatically; if your wrapper spawns the child another way, forward the full environment. You can read the `CLAUDE_CODE_REMOTE_SLACK_*` variables in your wrapper or [`command` hook](#command), and in what the session runs, such as shell commands, git hooks, and Claude Code hooks. The [`spawn-runner` hook](#the-spawn-runner-hook) doesn’t receive them.
 
 ### [](#give-a-default-to-variables-that-can-be-unset)Give a default to variables that can be unset
 
@@ -531,7 +531,7 @@ Have your process supervisor send a single `SIGTERM`, to the orchestrator proces
 
 ## [](#send-model-requests-to-bedrock-or-agent-platform)Send model requests to Bedrock or Agent Platform
 
-If your organization needs model requests to go through its own AWS or Google Cloud account, configure the runner for [Amazon Bedrock](../02-Claude-Code-CLI/amazon-bedrock.md) or [Google Cloud’s Agent Platform, formerly Vertex AI](../02-Claude-Code-CLI/google-vertex-ai.md). Every session that runner starts then calls the model in your cloud account, with your cloud credentials. Without this configuration, sessions send model requests to the Anthropic API. The runner still polls Anthropic for sessions, and each session still sends its event stream to `api.anthropic.com`. The event stream carries prompts, responses, and tool results. The plan requirement and the Zero Data Retention exclusion in [Availability and limitations](self-hosted-environments.md#availability-and-limitations) still apply. Sessions are routed to an environment, not to a runner, and a requeued or resumed session can run on a different runner. Configure every runner in the environment the same way. Before you start, read [what differs on these providers](#what-differs-from-sessions-on-the-anthropic-api).
+If your organization needs model requests to go through its own AWS or Google Cloud account, configure the runner for [Amazon Bedrock](../02-Claude-Code-CLI/amazon-bedrock.md) or [Google Cloud’s Agent Platform, formerly Vertex AI](../02-Claude-Code-CLI/google-vertex-ai.md). Sessions that the runner starts then call the model in your cloud account, with your cloud credentials. The runner still polls Anthropic for sessions, and each session still sends its event stream to `api.anthropic.com`. The event stream carries prompts, responses, and tool results. The plan requirement and the Zero Data Retention exclusion in [Availability and limitations](self-hosted-environments.md#availability-and-limitations) still apply. Sessions are routed to an environment, not to a runner, and a requeued or resumed session can run on a different runner. Configure every runner in the environment the same way. Before you start, read [what differs on these providers](#what-differs-from-sessions-on-the-anthropic-api).
 
 1
 

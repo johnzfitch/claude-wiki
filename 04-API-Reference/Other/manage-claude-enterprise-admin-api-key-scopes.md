@@ -2,15 +2,11 @@
 title: "Enterprise Admin API key scopes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-admin-api-key-scopes"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-09T06:23:10Z"
+fetched_at: "2026-12-17T06:20:50Z"
 tags: ["api", "enterprise"]
 ---
 
 # Enterprise Admin API key scopes
-
-Copy page
-
-
 
 See what Enterprise Admin API key scopes allow, who can select them, and which organizations a key reaches.
 
@@ -41,9 +37,18 @@ For the endpoints these scopes cover, see [User management](manage-claude-user-m
 - `read:project_tags`: Read your organization’s tags, each tag’s list of values, and the tags set on each project.
 - `write:project_tags`: Add values to a tag’s list; set or remove the tags on each project.
 
-Both scopes act on every project in your organization, private projects included.
+Both scopes act on projects across your organization, private projects included.
 
-Project tags are in beta. The Claude Help Center’s [Track spend by cost code with project tags](../../15-Claude-AI-Features/track-spend-by-cost-code-with-project-tags.md) article says which organizations can use them. It also says how to set tags through the Admin API.
+The Admin API for project tags is in beta. The Claude Help Center’s [Track spend by cost code with project tags](../../15-Claude-AI-Features/track-spend-by-cost-code-with-project-tags.md) article says which organizations can use project tags.
+
+For the endpoints these scopes cover, see [Classify Claude Enterprise usage and cost with project tags](manage-claude-project-tags.md).
+
+### Admin API IP allowlist
+
+- `read:ip_allowlist`: Read your organization’s IP allowlist.
+- `write:ip_allowlist`: Read and replace your organization’s IP allowlist.
+
+The [IP allowlist endpoints](manage-claude-ip-allowlist-api.md) are in beta.
 
 ### Plugins API
 
@@ -52,12 +57,19 @@ Project tags are in beta. The Claude Help Center’s [Track spend by cost code w
 
 For more on what each scope allows and which organizations it reads, see [Plugins API scopes](manage-claude-plugins-api.md#scopes).
 
+### Connectors API
+
+- `read:connectors`: Read your organization’s connectors, what each custom role allows on them, members’ connector requests, and blocks.
+- `write:connector_requests`: Approve and deny connector requests; set and remove blocks.
+
+The Connectors API is in beta. For what its read endpoints return, see [Read connectors and connector requests](manage-claude-compliance-org-data.md#read-connectors-and-connector-requests).
+
 ### Claude Tag API
 
 Claude Tag is Claude working as a teammate in Slack. An Access bundle is a named set of access, such as connectors and repositories, that Claude can use in a Slack channel or workspace.
 
 - `read:claude_tag`: Read Claude Tag’s Slack settings and Access bundles.
-- `write:claude_tag`: Set up and remove channels, change settings, change Access bundles’ instructions, and attach and detach Access bundles.
+- `write:claude_tag`: Set up and remove channels; change settings; change Access bundles’ instructions, repositories, plugins, and credentials; and attach and detach Access bundles.
 
 For the endpoints these scopes cover, see [Claude Tag API](manage-claude-claude-tag-api.md).
 
@@ -102,6 +114,7 @@ For the endpoints these scopes cover, see [Spend Limits API](manage-claude-spend
   - Effective settings
   - [Security posture](manage-claude-compliance-security-posture-results-reference.md)
   - Every Plugins API `GET` endpoint
+  - Every [Connectors API](manage-claude-compliance-org-data.md#read-connectors-and-connector-requests) `GET` endpoint (in beta)
 
 For the endpoints these scopes cover, see [Compliance API](manage-claude-compliance-api.md).
 
@@ -111,6 +124,8 @@ For the endpoints these scopes cover, see [Compliance API](manage-claude-complia
   - Every read endpoint of Admin API user management
   - Every read endpoint of the Compliance API
   - Every Plugins API `GET` endpoint
+  - Every [Connectors API](manage-claude-compliance-org-data.md#read-connectors-and-connector-requests) `GET` endpoint (in beta)
+  - The [IP allowlist](manage-claude-ip-allowlist-api.md) read endpoint (in beta)
 
 Where the Compliance API is enabled, this scope reads members’ chats, files, projects, artifacts, and session transcripts.
 
@@ -119,7 +134,7 @@ Where the Compliance API is enabled, this scope reads members’ chats, files, p
 ## Scopes that work together or have limits
 
 - **Scopes from several APIs:** One key can hold scopes from several APIs, such as `read:analytics` and `read:spend_limits`.
-- **Write and delete scopes:** The write and delete scopes on this page don’t cover read endpoints. To call those too, also select the read scope, such as `read:plugins` with `write:plugins`.
+- **Write and delete scopes:** The write and delete scopes on this page don’t cover read endpoints, except `write:ip_allowlist`. To call those too, also select the read scope, such as `read:plugins` with `write:plugins`.
 - **The `managed` role:** To assign the [`managed` role](manage-claude-user-management.md#organization-roles) on a role change or an invite, select both `write:members` and `write:rbac_groups`. The same pair assigns groups on an invite.
 - **Security posture attestations:** With `read:org_audit` or with both `read:compliance_user_data` and `read:compliance_org_data`, a key also reads who made a [Security posture attestation](manage-claude-compliance-security-posture-results-reference.md#who-attested-and-comments) where the endpoint returns it for the organization.
 

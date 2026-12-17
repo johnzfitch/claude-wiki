@@ -2,7 +2,7 @@
 title: "How enterprises are building AI agents in 2026 | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/how-enterprises-are-building-ai-agents-in-2026"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-16T06:20:35Z"
+fetched_at: "2026-12-17T06:20:03Z"
 tags: ["agents", "enterprise"]
 ---
 
@@ -66,9 +66,11 @@ We're also finding that while coding has been the proving ground for AI agents,
 
 **Read the full 2026 State of AI Agents Report, [here](https://claude.com/resources/guides/the-2026-state-of-ai-agents-report).**
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
+
+[Explore all resources](https://www.claude.com/resources)
 
 
 Article Dec 9, 2026
@@ -108,4 +110,22 @@ How we used the existing Messages API to verify the new one, with teams of Claud
 
 Claude Platform
 
+(opens in new tab)[](../19-Reference/building-strong-safety-evaluations.md)
+
+Article Nov 13, 2026
+
+### Building strong safety evaluations
+
+Recommendations for designing, running, and reporting safety evaluations, based on our own experiences.
+
+(opens in new tab)[](../19-Reference/claude-electronics-design.md)
+
+Article Nov 9, 2026
+
+### Claude can design electronic prototypes from start to finish
+
+We asked Claude to design three electronic devices: a speakerphone, a voice-assistant hub, and a handheld virtual pet. The prototypes worked without any fixes to their circuitry.
+
 (opens in new tab)
+
+View more

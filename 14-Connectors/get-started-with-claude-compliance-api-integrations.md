@@ -2,7 +2,7 @@
 title: "Get started with Claude Compliance API integrations | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15167101-get-started-with-claude-compliance-api-integrations"
 category: "14-Connectors"
-fetched_at: "2026-12-16T06:22:19Z"
+fetched_at: "2026-12-17T06:21:05Z"
 tags: ["api", "connectors"]
 ---
 
@@ -69,7 +69,7 @@ For Claude Platform, contact your Anthropic sales team. Review **[Compliance API
 
 - **Apiiro:** Apiiro uses the Compliance API activity feed to give security teams visibility into the AI coding agents, MCP servers, skills, and plugins active across their organization, correlating that activity with Apiiro's software supply chain risk model to surface unsafe or unauthorized components. Learn more about **[Apiiro’s integration with the Claude Compliance API](https://apiiro.com/blog/claude-compliance-api-now-in-the-apiiro-software-graph)**.
 
-- **Archive Intel:** Archive Intel uses the Compliance API to archive Claude Enterprise chats, files, projects and Cowork sessions, helping regulated firms retain, search, supervise and produce them alongside their other communications. Learn more about **[Archive Intel's integration with the Claude Compliance API](https://archiveintel.com/claude-compliance-api-mcp)**.
+- **Archive Intel:** Archive Intel uses the Compliance API to archive Claude Enterprise chats, files, projects, and Cowork sessions, helping SEC and FINRA regulated firms retain, search, supervise, and produce them alongside their other business communications. Learn more about **[Archive Intel's integration with the Claude Compliance API](https://archiveintel.com/claude-compliance-api-mcp)**.
 
 - **Artemis Security:** Artemis ingests Claude Compliance API data to detect and investigate malicious behavior, correlating Claude activity with the rest of the environment for machine-speed detection and response. To set up this integration, see the **[Artemis setup guide](https://artemissecurity.com/company-news/secure-your-enterprise-ai-artemis-now-integrates-with-anthropic-compliance-api-and-telemetry/)**.
 

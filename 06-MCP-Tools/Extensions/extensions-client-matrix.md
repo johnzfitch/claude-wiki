@@ -2,8 +2,8 @@
 title: "Extension Support Matrix - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/extensions/client-matrix"
 category: "06-MCP-Tools/Extensions"
-fetched_at: "2026-12-11T06:23:56Z"
-last_modified: "Fri, 11 Dec 2026 02:00:13 GMT"
+fetched_at: "2026-12-17T06:20:41Z"
+last_modified: "Thu, 17 Dec 2026 05:32:50 GMT"
 tags: ["cli", "mcp", "mcp-extensions"]
 ---
 
@@ -62,7 +62,7 @@ Tools for building, testing and debugging MCP servers.
 |----|:--:|:--:|:--:|:--:|:--:|:--:|
 | [Postman](https://postman.com) |  |  |  |  |  |  |
 | [MCPJam](https://www.mcpjam.com/) |  |  |  |  |  |  |
-| [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | [Partial](https://github.com/modelcontextprotocol/inspector/blob/main/docs/mcp-app-review.md) |  |  | [Partial](https://github.com/modelcontextprotocol/inspector/blob/main/clients/cli/README.md#skill-verification---verify) |  |  |
+| [MCP Inspector](https://github.com/modelcontextprotocol/inspector) |  |  |  |  |  |  |
 | [mcpc MCP CLI](https://github.com/apify/mcpc) |  |  |  |  |  |  |
 
 ### [](#frameworks-and-sdks)Frameworks and SDKs

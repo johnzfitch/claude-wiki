@@ -2,8 +2,8 @@
 title: "Common workflows - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/common-workflows"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:20:48Z"
-last_modified: "Wed, 16 Dec 2026 05:19:55 GMT"
+fetched_at: "2026-12-17T06:19:32Z"
+last_modified: "Thu, 17 Dec 2026 05:36:20 GMT"
 tags: ["agents", "claude-code", "git", "prompting", "search", "subagents"]
 ---
 
@@ -450,12 +450,12 @@ When writing prompts for scheduled tasks, be explicit about what success looks l
 
 ### [](#ask-claude-about-its-capabilities)Ask Claude about its capabilities
 
-Claude can answer questions about its own features and limitations. It looks up the answers in the current Claude Code documentation, so they aren’t limited to the version you’re running.
+Claude can answer questions about its own features and limitations. To get an answer from the current documentation, ask it to check the Claude Code docs.
 
 #### [](#example-questions)Example questions
 
 ```python
-can Claude Code create pull requests?
+check the Claude Code docs: can Claude Code create pull requests?
 ```
 
 ```python
@@ -478,7 +478,7 @@ how do I configure Claude Code for Amazon Bedrock?
 what are the limitations of Claude Code?
 ```
 
-Claude provides documentation-based answers to these questions. For hands-on demonstrations, run `/powerup` for interactive lessons with animated demos, or refer to the specific workflow sections above.
+Run `/powerup` in the terminal for interactive lessons with animated demos.
 
 Tips:
 

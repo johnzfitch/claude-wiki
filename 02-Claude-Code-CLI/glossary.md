@@ -2,8 +2,8 @@
 title: "Glossary - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/glossary"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:20:52Z"
-last_modified: "Wed, 16 Dec 2026 05:19:53 GMT"
+fetched_at: "2026-12-17T06:19:35Z"
+last_modified: "Thu, 17 Dec 2026 05:36:18 GMT"
 tags: ["claude-code"]
 ---
 
@@ -142,7 +142,7 @@ A live, interactive web page Claude Code publishes from your session to a privat
 
 ### [](#auto-memory)Auto memory
 
-Notes Claude writes for itself based on your corrections and preferences, stored per git repository under `~/.claude/projects/`. All worktrees of the same repository share one auto memory directory. The first 200 lines or 25 KB of the `MEMORY.md` index loads at session start while auto memory is on. Auto memory is the Claude-written counterpart to [CLAUDE.md](#claude-md), which you write. Learn more: [Auto memory](memory.md#auto-memory)
+Notes Claude writes for itself based on your corrections and preferences, usually stored per git repository under `~/.claude/projects/` and shared across worktrees. Auto memory is the Claude-written counterpart to [CLAUDE.md](#claude-md), which you write. Learn more: [Auto memory](memory.md#auto-memory)
 
 ### [](#auto-mode)Auto mode
 

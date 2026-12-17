@@ -2,8 +2,8 @@
 title: "TUI client - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/docs/draft/tools/inspector/tui"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-25T06:24:50Z"
-last_modified: "Wed, 25 Nov 2026 06:23:38 GMT"
+fetched_at: "2026-12-17T06:20:28Z"
+last_modified: "Thu, 17 Dec 2026 05:32:53 GMT"
 tags: ["cli", "mcp"]
 ---
 
@@ -13,6 +13,8 @@ Back to top
 
 - [Choosing servers](#choosing-servers)
 - [Tabs](#tabs)
+- [Tools and forms](#tools-and-forms)
+- [Sampling and elicitation requests](#sampling-and-elicitation-requests)
 - [Navigation](#navigation)
 - [Authorizing an HTTP server](#authorizing-an-http-server)
 - [Requirements](#requirements)
@@ -48,19 +50,34 @@ With neither `--catalog` nor `--config`, and no [ad-hoc target](draft-tools-insp
 
 | Tab | Key | What it shows |
 |----|----|----|
-| **Info** | `i` | Server configuration, name, version and instructions, plus the roots the client advertises (press `e` to edit them). |
-| **Auth** | `a` | OAuth state for the selected HTTP or SSE server, plus a **Clear OAuth State** action (`s`), which also disconnects a live connection. |
+| **Info** | `i` | Server configuration (credential headers and URL query tokens masked), name, version and instructions, plus the roots the client advertises (press `e` to edit them). |
+| **Auth** | `a` | OAuth state for the selected HTTP or SSE server, including the access token’s decoded claims, a **Clear OAuth State** action (`s`), which also disconnects a live connection, and a **Use DPoP** toggle (`x`). |
 | **Resources** | `r` | Browse and read resources. |
 | **Subscriptions** | `u` | Subscribe to and unsubscribe from resources (servers that support resource subscriptions). |
 | **Prompts** | `m` | List prompts and render them with arguments. |
 | **Skills** | `k` | List a server’s skills and verify their digests and frontmatter (servers that declare the skills extension). |
 | **Tools** | `t` | View tools and execute them with form-like inputs. |
 | **Tasks** | `s` | List tasks, fetch their results, cancel them, and clear finished ones (servers that support Tasks). |
+| **Events** | `e` | List a server’s event types, subscribe by poll or push, and read each subscription’s status and occurrence log (servers that offer the Events extension). |
 | **Protocol** | `p` | JSON-RPC request/response/notification history. |
 | **Network** | `n` | HTTP traffic for SSE and [Streamable HTTP](../Spec/draft-basic-transports.md) servers. |
 | **Console** | `o` | `stderr` from a connected stdio server process. |
 
-The accelerators avoid collisions rather than always taking the first letter: **P**rotocol takes `p` so Pro**m**pts takes `m`, and **C**onsole takes `o` because `c` is the global Connect action. Ta**s**ks takes `s`, its only free letter, so Subscriptions takes `u` and Skills takes `k`. Auth, Network, and Console appear only for the transports they apply to; Subscriptions, Skills, and Tasks appear only once a connected server supports them.
+The accelerators avoid collisions rather than always taking the first letter: **P**rotocol takes `p` so Pro**m**pts takes `m`, and **C**onsole takes `o` because `c` is the global Connect action. Ta**s**ks takes `s`, its only free letter, so Subscriptions takes `u` and Skills takes `k`. Two letters are also local actions: `s` clears OAuth state while the Auth pane is focused, and `e` edits roots while the Info pane is focused, so neither switches tabs there. Auth, Network, and Console appear only for the transports they apply to; Subscriptions, Skills, Tasks, and Events appear only once a connected server supports them. Events also needs a modern-era connection (set `protocolEra: "modern"` on the server’s entry), since the extension exists only on the 2026-07-28 protocol and later. Everything the TUI shows from a server (names, descriptions, results, resources, error messages) has its terminal control characters escaped as visible text, so a server can’t rewrite your terminal.
+
+## [](#tools-and-forms)Tools and forms
+
+**Enter** on a tool opens a form built from its input schema. An array-of-choices argument (`type: "array"` with `items.enum`) is a multi-select: press **Enter** to open it, **Up**/**Down** to move, **Space** to toggle each value, and **Enter** to save. Its `minItems` and `maxItems` are shown while you edit and checked before the call is sent. A tool whose schema has a portability problem is flagged in the list (red `!` for a construct a shipping client refuses, yellow `?` for one handled unevenly), and the details pane lists each finding with a suggested fix.
+
+## [](#sampling-and-elicitation-requests)Sampling and elicitation requests
+
+The TUI advertises `sampling` and both elicitation modes (`form` and `url`). A server request that arrives while a call is in flight opens a full-screen dialog, one request at a time:
+
+- **Sampling** (`sampling/createMessage`) shows the messages, system prompt and token budget above a response form (text, model, stop reason). Submitting the form approves it.
+- **Form elicitation** renders the requested schema with the same form as a tool, multi-select fields included. Submitting it accepts.
+- **URL elicitation** shows the message and URL: `o` opens it in the browser (http and https only), **Enter** reports it done, `d` declines and **Esc** cancels.
+
+In a sampling or form dialog, **Esc** opens a one-line prompt (`r` rejects a sampling request; `d` declines or `c` cancels an elicitation), and any other key returns to the form without losing what you typed.
 
 ## [](#navigation)Navigation
 
@@ -85,9 +102,9 @@ Press **`?`** whenever no dialog is open for the full keybinding reference, incl
 1.  Select an HTTP or SSE server and press **`c`** to connect.
 2.  If the server requires authorization, the TUI starts OAuth automatically and opens the authorization URL in a browser.
 3.  When the browser redirect lands on the TUI’s loopback listener, the connection finishes on its own, with no second **`c`**.
-4.  Use the **Auth** tab to inspect the resulting OAuth state, or to clear it.
+4.  Use the **Auth** tab to inspect the resulting OAuth state, or to clear it. It shows the access token’s decoded claims (issuer, audience, subject, scopes, issued-at, and expiry relative to now; the signature isn’t verified), or for an opaque token the `scope` and `expires_in` from the token response. Clearing also revokes the grant at the authorization server when it advertises a revocation endpoint; set `oauth.revokeOnClear: false` on the server entry to skip that.
 
-The TUI’s callback listener defaults to `http://127.0.0.1:6276/oauth/callback`. The port is fixed on purpose: a pre-registered (static) OAuth client, a [Client ID Metadata Document (CIMD)](../Spec/draft-basic-authorization-client-registration.md#client-id-metadata-documents), or an enterprise-managed IdP all need a redirect URI known in advance. Register that URI once and it works across sessions. On a remote host where your browser is on another machine, forward the callback port so the redirect reaches this listener; see [Callback URLs](draft-tools-inspector-authorization.md#callback-urls). The trade-off is that only one TUI OAuth flow can hold the port at a time; a second concurrent flow fails with `EADDRINUSE`. To override it, pass `--callback-url` or set `MCP_OAUTH_CALLBACK_URL`: use a different fixed port per instance, or `http://127.0.0.1:0/oauth/callback` for an OS-assigned ephemeral port when your authorization server registers redirect URIs dynamically.
+Press **`x`** on the Auth tab to toggle **Use DPoP** for the selected server, which sender-constrains its tokens with [DPoP](https://datatracker.ietf.org/doc/html/rfc9449). It starts from the entry’s `oauth.dpop` setting, applies on the next connect, and lasts for this session only (the catalog isn’t written). The TUI’s callback listener defaults to `http://127.0.0.1:6276/oauth/callback`. The port is fixed on purpose: a pre-registered (static) OAuth client, a [Client ID Metadata Document (CIMD)](../Spec/draft-basic-authorization-client-registration.md#client-id-metadata-documents), or an enterprise-managed IdP all need a redirect URI known in advance. Register that URI once and it works across sessions. On a remote host where your browser is on another machine, forward the callback port so the redirect reaches this listener; see [Callback URLs](draft-tools-inspector-authorization.md#callback-urls). The trade-off is that only one TUI OAuth flow can hold the port at a time; a second concurrent flow fails with `EADDRINUSE`. To override it, pass `--callback-url` or set `MCP_OAUTH_CALLBACK_URL`: use a different fixed port per instance, or `http://127.0.0.1:0/oauth/callback` for an OS-assigned ephemeral port when your authorization server registers redirect URIs dynamically.
 
 Redirect URIs must match **exactly** what you registered. `localhost` and `127.0.0.1` are different URIs as far as an authorization server is concerned.
 

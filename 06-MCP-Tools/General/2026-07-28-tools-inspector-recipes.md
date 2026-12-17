@@ -1,9 +1,9 @@
 ---
 title: "Recipes - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/recipes"
+source_url: "https://modelcontextprotocol.io/docs/draft/tools/inspector/recipes"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-19T06:23:40Z"
-last_modified: "Thu, 19 Nov 2026 06:22:42 GMT"
+fetched_at: "2026-12-17T06:20:46Z"
+last_modified: "Thu, 17 Dec 2026 05:32:52 GMT"
 tags: ["cli", "docker", "mcp"]
 ---
 
@@ -63,7 +63,7 @@ mcp-inspector --server-url https://api.example.com/mcp --transport http \
 
 ## [](#importing-an-existing-client-config)Importing an existing client config
 
-On the Servers screen, **Add Servers** can import MCP servers you have already configured elsewhere instead of retyping them. It parses Claude Desktop, Cursor, Cline, and VS Code client configs directly, and it also reads a server’s own [MCP Registry](../Registry/registry-about.md) `server.json`. Import merges into the active [catalog](draft-tools-inspector-configuration.md#choosing-servers) (the Inspector’s writable server list). When an imported server’s id is already taken, you choose whether to overwrite, skip or rename it. If you’d rather not touch your catalog at all, launch against the foreign file read-only instead:
+On the Servers screen, **Add Servers** can import MCP servers you have already configured elsewhere instead of retyping them. It parses Claude Desktop, Cursor, Cline, and VS Code client configs directly, and it also reads a server’s own [MCP Registry](../Registry/registry-about.md) `server.json`. A `server.json` import shows a launch preview before anything is saved: the exact command the Inspector will run and the value of every environment variable it sets. Variables that change what the command runs, such as `NODE_OPTIONS` or `npm_config_registry`, are flagged as runtime control, and you must confirm them before the server can be added. Import merges into the active [catalog](draft-tools-inspector-configuration.md#choosing-servers) (the Inspector’s writable server list). When an imported server’s id is already taken, you choose whether to overwrite, skip or rename it. If you’d rather not touch your catalog at all, launch against the foreign file read-only instead:
 
 ```python
 mcp-inspector --config ~/Library/Application\ Support/Claude/claude_desktop_config.json
@@ -152,7 +152,7 @@ A container image is published to GitHub Container Registry for `linux/amd64` an
 docker run --rm -p 127.0.0.1:6274:6274 ghcr.io/modelcontextprotocol/inspector
 ```
 
-Read the [session token](draft-tools-inspector-web.md#the-session-token) from the container logs, or pin it with `-e MCP_INSPECTOR_API_TOKEN=<value>`. The image defaults to `--web`, bound to `0.0.0.0:6274` with browser auto-open off, and runs as the non-root `node` user (uid `1000`). It sets `DANGEROUSLY_BIND_ALL_INTERFACES=true` because a container must bind the wildcard address to be reachable through `-p`.
+Read the [session token](draft-tools-inspector-web.md#the-session-token) from the container logs, or pin it with `-e MCP_INSPECTOR_API_TOKEN=<value>`. The image defaults to `--web`, bound to `0.0.0.0:6274` with browser auto-open off, and runs as the non-root `node` user (uid `1000`), which cannot modify the installed package. Its entrypoint is [`tini`](https://github.com/krallin/tini), which reaps the processes that `npx`-launched stdio servers leave behind and forwards signals, so `docker run --init` is unnecessary (add `--init` only if you override the entrypoint). It sets `DANGEROUSLY_BIND_ALL_INTERFACES=true` because a container must bind the wildcard address to be reachable through `-p`.
 
 **Keep the `127.0.0.1:` prefix on every published port.** A bare `-p 6274:6274` publishes on every host interface, putting a backend that spawns processes, and the page that discloses its token, on your local network. The image’s `DANGEROUSLY_BIND_ALL_INTERFACES` covers the container’s interfaces, not the host’s. See [Publish the port on loopback only](2026-07-28-tools-inspector-security.md#publish-the-port-on-loopback-only).
 
@@ -225,7 +225,7 @@ Without Swarm, Compose secrets are bind mounts that keep the host file’s owner
 
 ### [](#health-checks-and-other-modes)Health checks and other modes
 
-The image’s `HEALTHCHECK` probes the web UI at the address `HOST` binds. `--cli` and `--tui` have no web server, so the probe detects those modes from the container’s arguments and reports healthy while they run. An external orchestrator (a Kubernetes probe, a Compose `healthcheck`) can call `GET /healthz` on the web port, which needs no token and returns only `{"status":"ok"}`. `<target>` below is an [ad-hoc target](draft-tools-inspector-configuration.md#ad-hoc-targets): a positional stdio command, or `--server-url <url> --transport http`.
+The image’s `HEALTHCHECK` probes the web UI at the address `HOST` binds, over `https` when `INSPECTOR_TLS_KEY_PATH` and `INSPECTOR_TLS_CERT_PATH` are set. `--cli` and `--tui` have no web server, so the probe detects those modes from the container’s arguments and reports healthy while they run. An external orchestrator (a Kubernetes probe, a Compose `healthcheck`) can call `GET /healthz` on the web port, which needs no token and returns only `{"status":"ok"}`. `<target>` below is an [ad-hoc target](draft-tools-inspector-configuration.md#ad-hoc-targets): a positional stdio command, or `--server-url <url> --transport http`.
 
 ```python
 docker run --rm ghcr.io/modelcontextprotocol/inspector --cli <target> --method tools/list
@@ -271,7 +271,7 @@ mcpdo @my-server logging/tail          # long-lived; Ctrl-C to stop
 mcpdo disconnect my-server
 ```
 
-A connection runs one call at a time, so commands against the same connection from other shells wait their turn. The daemon that holds the connection starts automatically and exits about a minute after the last connection closes. Read [The mcpdo connection daemon](2026-07-28-tools-inspector-security.md#the-mcpdo-connection-daemon) before using it on a shared machine.
+A connection runs one call at a time, so commands against the same connection from other shells wait their turn. The daemon that holds the connection starts automatically and exits about a minute after the last connection closes. After you upgrade the Inspector, a daemon still running from the previous release is refused with `daemon_version_mismatch`; run `mcpdo daemon stop` and the next command starts a fresh one. Read [The mcpdo connection daemon](2026-07-28-tools-inspector-security.md#the-mcpdo-connection-daemon) before using it on a shared machine.
 
 ## [](#development-workflow)Development workflow
 

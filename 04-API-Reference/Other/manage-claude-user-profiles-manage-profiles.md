@@ -2,15 +2,11 @@
 title: "Manage user profiles - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-09T06:23:22Z"
+fetched_at: "2026-12-17T06:20:51Z"
 tags: ["api"]
 ---
 
 # Manage user profiles
-
-Copy page
-
-
 
 Check whether Anthropic has restricted or banned a user profile, update a user profile when an end customer’s details change, and delete a user profile.
 
@@ -122,6 +118,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -176,6 +174,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 

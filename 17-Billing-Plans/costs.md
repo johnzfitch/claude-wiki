@@ -2,8 +2,8 @@
 title: "Manage costs effectively - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/costs"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-16T06:20:48Z"
-last_modified: "Wed, 16 Dec 2026 05:20:00 GMT"
+fetched_at: "2026-12-17T06:19:33Z"
+last_modified: "Thu, 17 Dec 2026 05:36:21 GMT"
 tags: ["billing", "claude-code", "cli"]
 ---
 
@@ -153,7 +153,7 @@ Run [`/insights`](../02-Claude-Code-CLI/commands.md#all-commands) for a report o
 
 ### [](#add-usage-credits-to-your-subscription)Add usage credits to your subscription
 
-[Usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) let you keep working past your plan’s usage limit. To manage them, run `/usage-credits` after signing in with your claude.ai subscription through `/login`; the command isn’t available with API key authentication. In self-serve Enterprise organizations, Enterprise trials, and Enterprise organizations billed through AWS Marketplace, the command requires Claude Code v2.1.248 or later; earlier versions reject it with [`Unknown command: /usage-credits`](../02-Claude-Code-CLI/errors.md#unknown-command). What it opens depends on your role:
+[Usage credits](extra-usage-for-paid-claude-plans.md) let you keep working past your plan’s usage limit. To manage them, run `/usage-credits` after signing in with your claude.ai subscription through `/login`. The command isn’t available with API key authentication, and it can be missing if your organization can’t turn on usage credits. In self-serve Enterprise organizations, Enterprise trials, and Enterprise organizations billed through AWS Marketplace, the command requires Claude Code v2.1.248 or later; earlier versions reject it with [`Unknown command: /usage-credits`](../02-Claude-Code-CLI/errors.md#unknown-command). This table shows what the command does for each role:
 
 | Your role | What `/usage-credits` does |
 |:---|:---|
@@ -216,7 +216,7 @@ API organizations manage Claude Code spend with the organization’s [spend limi
 
 The first time a member signs in and Claude Code [creates an API key](../02-Claude-Code-CLI/authentication.md#sign-in-without-an-api-key) for them, a workspace called “Claude Code” is automatically created in your Console organization. You can’t create API keys for this workspace yourself; it is exclusively for Claude Code authentication and usage.For organizations with custom rate limits, Claude Code traffic in this workspace counts toward your organization’s overall API rate limits. You can set a [rate limit for this workspace](../04-API-Reference/Endpoints/rate-limits.md#setting-lower-limits-for-workspaces) on the [Rate limits page](../04-API-Reference/Other/playground.md) in the Claude Console to cap the workspace’s share.
 
-On the Console’s [Cost](../04-API-Reference/Other/platform-claude-com-playground.md) and [Usage](../04-API-Reference/Other/platform-claude-com-playground.md) pages, **No API key** includes Claude Code usage from developers who [signed in without an API key](../02-Claude-Code-CLI/authentication.md#sign-in-without-an-api-key). To see each person’s usage, with or without an API key, set **Group by** to **User** on either page. Usage that isn’t tied to a person, such as a service account’s, shows as **No user**. Grouping by user needs a role such as [Admin](../04-API-Reference/Other/manage-claude-admin-api.md#organization-roles-and-permissions), which sees every member and workspace. For per-user reporting, the [Console dashboard](../04-API-Reference/Other/playground.md) shows spend and lines accepted per member, and the [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) returns daily per-user metrics programmatically with an [Admin API key](../04-API-Reference/Other/playground.md). See [analytics for API customers](../13-Enterprise-Admin/analytics.md#access-analytics-for-api-customers).
+On the Console’s [Cost](../04-API-Reference/Other/platform-claude-com-playground.md) and [Usage](../04-API-Reference/Other/platform-claude-com-playground.md) pages, the **No API key** entry includes Claude Code usage from developers who [signed in without an API key](../02-Claude-Code-CLI/authentication.md#sign-in-without-an-api-key). To see each person’s usage, set **Group by** to **User** on the Cost or Usage page. Usage that isn’t tied to a person, such as a service account’s, shows as **No user**. To group by user, you need a role that can see every member and workspace, such as [Admin](../04-API-Reference/Other/manage-claude-admin-api.md#organization-roles-and-permissions). For per-user reporting, the [Console dashboard](../04-API-Reference/Other/playground.md) shows spend and lines accepted per member, and the [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) returns daily per-user metrics programmatically with an [Admin API key](../04-API-Reference/Other/playground.md). See [analytics for API customers](../13-Enterprise-Admin/analytics.md#access-analytics-for-api-customers).
 
 #### [](#rate-limit-recommendations)Rate limit recommendations
 
@@ -397,7 +397,7 @@ To see what to change on a Pro, Max, Ultra, Team, or Enterprise plan, run [`/usa
 
 ## [](#understanding-changes-in-claude-code-behavior)Understanding changes in Claude Code behavior
 
-Claude Code regularly receives updates that may change how features work, including cost reporting. Run `claude --version` to check your current version. For billing questions about your account, contact Anthropic support. See [How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support) for the steps and who can reach a human agent on each plan.
+Claude Code regularly receives updates that may change how features work, including cost reporting. Run `claude --version` to check your current version. For billing questions about your account, contact Anthropic support. See [How to get support](../15-Claude-AI-Features/how-to-get-support.md) for the steps and who can reach a human agent on each plan.
 
 
 Monitoring

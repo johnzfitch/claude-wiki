@@ -2,8 +2,8 @@
 title: "Securely deploying AI agents - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/secure-deployment"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-15T06:24:28Z"
-last_modified: "Tue, 15 Dec 2026 00:59:52 GMT"
+fetched_at: "2026-12-17T06:20:05Z"
+last_modified: "Thu, 17 Dec 2026 05:36:21 GMT"
 tags: ["agents", "claude-code", "sdk", "security"]
 ---
 
@@ -13,6 +13,7 @@ Back to top
 
 - [Threat model](#threat-model)
 - [Built-in security features](#built-in-security-features)
+- [Working directories you don’t trust](#working-directories-you-dont-trust)
 - [Security principles](#security-principles)
   - [Security boundaries](#security-boundaries)
   - [Least privilege](#least-privilege)
@@ -57,8 +58,64 @@ Claude Code includes several security features that address common concerns. See
 
 - **Permissions system**: Permission rules decide whether a tool call runs, is blocked, or asks for approval first. For the forms a Bash rule misses and how rules combine with permission modes, see [What a Bash rule doesn’t match](../02-Claude-Code-CLI/permissions.md#bash-rule-limits) and [Configure permissions](agent-sdk-permissions.md). Administrators can also set rules in [managed settings](../02-Claude-Code-CLI/permissions.md#managed-settings).
 - **Critical-path removals**: With the permission mode set to `default`, an `rm` or `rmdir` command recognized as removing your working directory or another [critical path](../02-Claude-Code-CLI/permission-modes.md#critical-paths) needs approval. A matching allow rule doesn’t skip that approval. This is a permission gate, not a sandbox. To control what the agent can write, use [filesystem controls](#filesystem-configuration).
+  - Under the sandbox’s [auto-allow mode](../02-Claude-Code-CLI/sandbox-setup.md#auto-allow-mode), some critical-path removals in [inline scripts](../02-Claude-Code-CLI/permission-modes.md#removals-inside-nested-commands-and-inline-scripts) run without that approval.
 - **Web search summarization**: Search results are summarized rather than passing raw content directly into the context, reducing the risk of prompt injection from malicious web content.
 - **Sandbox mode**: Bash commands can run in a sandboxed environment that restricts filesystem and network access. See the [sandboxing documentation](../02-Claude-Code-CLI/sandboxing.md) for details.
+
+## [](#working-directories-you-dont-trust)Working directories you don’t trust
+
+When your application passes a directory in the `cwd` option, such as a repository a user picked or cloned, the session loads project configuration from that directory with no [trust dialog](../02-Claude-Code-CLI/permissions.md#what-runs-before-you-trust-a-folder).
+
+If you omit the `settingSources` option or include `"project"` or `"local"` in it, a session can run commands from the working directory when it starts:
+
+- `"project"`: the session loads `.claude/settings.json`, runs its [`SessionStart` hooks](../07-Hooks/hooks.md#sessionstart), and can start the MCP servers in [`.mcp.json`](agent-sdk-mcp.md#add-a-server-from-a-config-file)
+- `"local"`: the session loads `.claude/settings.local.json` and runs its `SessionStart` hooks
+
+To skip the directory’s settings, hooks, and `.mcp.json` servers, pass [`settingSources: ["user"]`](agent-sdk-claude-code-features.md#control-filesystem-settings-with-settingsources), or `setting_sources=["user"]` in Python. User-level hooks and MCP servers of the account that runs the process still run in the working directory. A user-level hook whose command is a relative path, such as `./check.sh`, runs the directory’s `check.sh`. This example sets the `settingSources` option to `["user"]` for a session in the directory the user picked:
+
+TypeScript
+
+Python
+
+```python
+import { query } from "@anthropic-ai/claude-agent-sdk";
+
+for await (const message of query({
+  prompt: "What files are here?",
+  options: {
+    cwd: "/path/to/untrusted-project",
+    // Skip the directory's settings, hooks, and .mcp.json servers
+    settingSources: ["user"],
+  },
+})) {
+  console.log(message);
+}
+```
+
+```python
+import asyncio
+
+from claude_agent_sdk import ClaudeAgentOptions, query
+
+
+async def main():
+    async for message in query(
+        prompt="What files are here?",
+        options=ClaudeAgentOptions(
+            cwd="/path/to/untrusted-project",
+            # Skip the directory's settings, hooks, and .mcp.json servers
+            setting_sources=["user"],
+        ),
+    ):
+        print(message)
+
+
+asyncio.run(main())
+```
+
+To confirm that the session skips the directory’s hooks, point the `cwd` option at a test directory whose `.claude/settings.json` has a `SessionStart` hook that writes a file, then run the example. The file doesn’t appear. If you remove the `settingSources` option and run the example again, the file appears. To also skip the account’s user-level hooks and MCP servers, pass `settingSources: []`. If you use the Python SDK, check [Settings sources default](agent-sdk-migration-guide.md#settings-sources-default) for the release from which an empty list takes effect. For inputs that still load, such as managed policy settings, see [What settingSources does not control](agent-sdk-claude-code-features.md#what-settingsources-does-not-control).
+
+If you set the `settingSources` option to `["user"]` or `[]`, Claude can still act in the directory, read its files, and be influenced by what they say. When a directory’s contents are untrusted, also apply [isolation technologies](#isolation-technologies).
 
 ## [](#security-principles)Security principles
 
@@ -107,9 +164,9 @@ In all of these configurations, Claude Code (or your Agent SDK application) runs
 
 For lightweight isolation without containers, [sandbox-runtime](https://github.com/anthropics/sandbox-runtime) enforces filesystem and network restrictions at the OS level. The main advantage is simplicity: no Docker configuration, container images, or networking setup required. The proxy and filesystem restrictions are built in. **How it works:**
 
-- **Filesystem**: Uses OS primitives (`bubblewrap` on Linux, `sandbox-exec` on macOS) to block writes outside allowed paths and reads of denied paths
+- **Filesystem**: Uses OS primitives (`bubblewrap` on Linux, `sandbox-exec` on macOS) to apply your write allowlist and read deny list by path
 - **Network**: Runs commands in their own network namespace (Linux) or under a Seatbelt profile (macOS) and routes their traffic through a built-in proxy that allows the configured domains. A connection to an outside host that skips the proxy fails.
-- **Configuration**: JSON-based allowlists for domains and filesystem paths
+- **Configuration**: JSON-based lists of domains and filesystem paths
 
 **Setup:** For the install, configuration, and launch steps, see [Set up and launch the runtime](../02-Claude-Code-CLI/sandbox-environments.md#set-up-and-launch-the-runtime). **Security considerations:**
 

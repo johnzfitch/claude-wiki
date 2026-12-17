@@ -2,8 +2,8 @@
 title: "Self-hosted environments quickstart - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/self-hosted-environments-quickstart"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-11T06:23:10Z"
-last_modified: "Fri, 11 Dec 2026 05:01:00 GMT"
+fetched_at: "2026-12-17T06:20:24Z"
+last_modified: "Thu, 17 Dec 2026 05:36:24 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -18,6 +18,7 @@ Back to top
 - [Set up an environment and runner](#set-up-an-environment-and-runner)
   - [Run the guided setup](#run-the-guided-setup)
   - [Set up manually](#set-up-manually)
+  - [Replace the environment secret](#replace-the-environment-secret)
   - [If the runner exits](#if-the-runner-exits)
 - [Send a follow-up message to a running session](#send-a-follow-up-message-to-a-running-session)
 - [What’s next](#what%E2%80%99s-next)
@@ -85,7 +86,7 @@ To start the guided setup, run the setup subcommand in your shell and follow the
 claude self-hosted-runner setup
 ```
 
-The setup doesn’t start a test session itself: it tells you to start one at claude.ai/code. The setup’s last step stops the runner it started. If you leave the setup before that step, the runner keeps running. To keep going after the last step, start the runner again in your shell with the command in `./runner-setup/CHEAT-SHEET.md`, then [route a session to the environment](#route-a-session).
+The setup’s last step can stop the runner it started. If you leave the setup before that step, the runner keeps running. If the runner has stopped when the setup ends, accept the setup’s offer to start it again. The offer requires Claude Code v2.1.341 or later. On earlier versions, follow `./runner-setup/CHEAT-SHEET.md` to start the runner. Once the runner is running, [route a session to the environment](#route-a-session).
 
 ### [](#set-up-manually)Set up manually
 
@@ -95,7 +96,7 @@ Create the environment on claude.ai, start the runner from a terminal on the hos
 
 Create an environment
 
-Go to the [**Cloud environments** page](https://claude.ai/admin-settings/cloud-environments) in admin settings. Under **Self-hosted environments**, select **New**, name the environment, and select **Create**. On the wizard’s second step, select **Copy environment key** to copy the environment secret, which the admin UI labels an environment key. claude.ai shows the secret once, and you can’t retrieve it later; it expires 365 days after creation. The environment’s `ccpool_...` ID stays visible in its detail dialog; you’ll need it for the `aud` check in [token verification](self-hosted-environments-identity.md) and for dispatching [test sessions from CI](self-hosted-environments-testing.md#run-the-test-loop).If the secret may have leaked, follow [the deploy page’s steps for a suspected compromise](self-hosted-environments-deploy.md#after-a-suspected-compromise), not the rotation below.If you lose the secret or plan to rotate it, create a new secret from the environment’s **Configuration** tab. Roll the new secret out to your runners, then revoke the old one. Runners holding a revoked secret fail their next authenticated poll and exit, logging `poll auth failed`, and your orchestrator restarts them with the new secret.
+Go to the [**Cloud environments** page](https://claude.ai/admin-settings/cloud-environments) in admin settings. Under **Self-hosted environments**, select **New**, name the environment, and select **Create**.On the wizard’s second step, select **Copy environment key** to copy the environment secret, which the admin UI labels an environment key. claude.ai shows the secret once, and it expires 365 days after creation. If you lose it, [replace the secret](#replace-the-environment-secret).
 
 2
 
@@ -143,6 +144,15 @@ Start a session at claude.ai/code and select your environment from the environme
   - **Clone over SSH instead**: if the runner host already has an SSH key, see [Rewrite git URLs for private networks](self-hosted-environments-deploy.md#rewrite-git-urls-for-private-networks)
   - **After either fix**: start the runner again and watch the failed session instead of starting a new one. If it has failed several times, wait several minutes for the runner to log `Picked up session`.
   - **To use a different repository instead**: [archive](../02-Claude-Code-CLI/claude-code-on-the-web.md#archive-sessions) or [delete](../02-Claude-Code-CLI/claude-code-on-the-web.md#delete-sessions) the failed session, then start the runner again and start a new session. Otherwise, the runner can pick up the failed session instead of the new one.
+
+### [](#replace-the-environment-secret)Replace the environment secret
+
+Replace the environment secret if you suspect it leaked, after you lose it, or to rotate it:
+
+- **The secret may have leaked**: follow [the deploy page’s steps for a suspected compromise](self-hosted-environments-deploy.md#after-a-suspected-compromise).
+- **You lost the secret or plan to rotate it**: have an [Owner](../02-Claude-Code-CLI/cloud-environments.md#organization-shared-environments) go to the [**Cloud environments** page](https://claude.ai/admin-settings/cloud-environments), open the environment’s **Configuration** tab, and select **Issue new key**. Roll the new secret out to your runners, then have the Owner revoke the old one on the same tab.
+
+After the old secret is revoked, runners that started with it fail their next authenticated poll and exit, logging `poll auth failed`. Start them again with the new secret, or let your orchestrator restart them.
 
 ### [](#if-the-runner-exits)If the runner exits
 

@@ -2,8 +2,8 @@
 title: "Publish and distribute a plugin - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/publish"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-03T06:29:55Z"
-last_modified: "Thu, 03 Dec 2026 06:23:00 GMT"
+fetched_at: "2026-12-17T06:20:23Z"
+last_modified: "Thu, 17 Dec 2026 05:36:20 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -114,7 +114,7 @@ If the plugin is in a git repository, people can clone it and load the checkout,
 - **For one session**: they start Claude Code from their shell with `claude --plugin-dir ./deploy-helper`, where the path is the clone, the unzipped folder, or the `.zip` itself. See [Flags that load a plugin for one session](plugins-cli-reference.md#flags-that-load-a-plugin-for-one-session).
 - **For every session**: they move the plugin directory, with its `.claude-plugin/plugin.json`, under `~/.claude/skills/`. From then on Claude Code loads it at startup, unless their administrator has [blocked skills-directory plugins](plugins-loading.md#skills-directory-plugins-blocked-by-managed-settings).
 
-Adding a `.claude-plugin/marketplace.json` to that same repository is what lets people install by name and update with a command; see [Publish through your own marketplace](#publish-through-your-own-marketplace).
+To let people install by name and update with a command, [publish through your own marketplace](#publish-through-your-own-marketplace).
 
 ### [](#ship-a-plugin-with-your-own-tool)Ship a plugin with your own tool
 

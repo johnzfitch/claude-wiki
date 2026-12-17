@@ -2,16 +2,20 @@
 title: "Get started with Claude Whiteboards | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-16T06:21:55Z"
+fetched_at: "2026-12-17T06:21:32Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with Claude Whiteboards
 
+Updated today
+
 
 Claude Whiteboards is a shared board for thinking through ideas with Claude. Talk, type, or sketch, and Claude organizes your ideas into diagrams, flows, and groups on the board. This guide covers starting a whiteboard, working on it with Claude and your team, using it in a call, and turning it into a doc or deck.
 
-Claude Whiteboards is available in beta on Pro, Max, Ultra, Team, and Enterprise plans on web, Claude Desktop, and Claude Mobile. It’s on by default on Team plans. On Enterprise plans, it’s off by default until it’s turned on in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**.
+Claude Whiteboards is available in beta on Pro, Max, Ultra, Team, and Enterprise plans on web, Claude Desktop, and Claude Mobile. It’s on by default on Team plans.
+
+For most Enterprise organizations, it turns on by default on January 6, 2027, unless an Owner or Primary Owner has already saved a setting. From December 18, an owner can select "Keep disabled" in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)** to keep it off. It stays off by default for organizations with customer-managed encryption keys (CMEK) or organization-wide zero data retention (ZDR), and isn't available to organizations with K-12 terms or a hybrid deployment.
 
 Claude Whiteboards isn't available in Claude for Teachers yet.
 
@@ -21,7 +25,7 @@ A whiteboard is an artifact that you, your team, and Claude work on together. Cl
 
 A board is useful before you know what the final version should be: planning a launch, laying out the options for a decision, or running a retro. When the structure is settled, Claude can turn the board into a doc or deck.
 
-Every whiteboard you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](what-are-artifacts-and-how-do-i-use-them.md)**.
+Every whiteboard you create is saved in the **Artifacts** tab. Learn more about **[artifacts and how to use them](https://support.claude.com/en/articles/17153992)**.
 
 ## Start a whiteboard
 
@@ -45,9 +49,9 @@ Ask Claude for a whiteboard in any chat. For example:
 
 ## Say it out loud
 
-Dictate a brain dump, like a plan, a list of options, or a messy process. Claude groups related ideas, puts steps in order, and connects the ones that depend on each other. You can also type or sketch. To dictate, select the microphone next to the send button in the chat box. To stop, select the microphone again or press Escape, and your words stay in the box. Select the send button or press Return to send them to Claude.
+Dictate a brain dump, like a plan, a list of options, or a messy process. Claude groups related ideas, puts steps in order, and connects the ones that depend on each other. You can also type or sketch. To dictate, select the microphone in the message box of the chat beside the board. Select the check mark to finish, and your words stay in the box for you to send. To discard them, select the "X" or press Escape.
 
-Dictation follows your browser’s language and works in Amharic, Chinese (Simplified), Czech, Danish, Dutch, English, French, German, Greek, Hebrew, Hindi, Indonesian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese, Russian, Spanish, Swahili, Swedish, Thai, Turkish, and Ukrainian.
+Dictation uses your language settings in Claude.
 
 ## Work on the board with Claude
 
@@ -55,13 +59,15 @@ Dictation follows your browser’s language and works in Amharic, Chinese (Simpl
 
 - **Find the gaps:** Ask what’s missing between two steps. Claude adds its suggestions to the board for you to check.
 
-- **Focus on one area:** Drag across a region of the board to ask Claude about just that part.
+- **Focus on one area:** Right-click an empty part of the board, select "Comment on an area…", and click two opposite corners of the region. Then send the comment to Claude.
+
+- **Use your connected apps:** When you ask Claude about a board, you're asking in your own chat. Claude reads the whole board and can use the connected apps, web search, and files available in that chat. Anything Claude adds to the board is visible to everyone who can open it.
 
 ## Work on it together
 
 Everyone on a board works on it live and can rearrange what’s there. To see what a teammate is looking at, follow them around the board.
 
-To bring people onto a board, open it and click "Share." People outside your organization can join if you invite them by email. On Team and Enterprise plans, **Email invitations outside your organization** needs to be on in **Organization settings \> Artifacts**. Learn more about **[sharing artifacts](share-artifacts-claude-help-center.md)**.
+To bring people onto a board, open it and click "Share." People outside your organization can join if you invite them by email. On Team and Enterprise plans, **Email invitations outside your organization** needs to be on in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
 
 ## Turn your board into something else
 
@@ -71,12 +77,14 @@ When the thinking is done, ask Claude to turn the board into a doc or deck. For 
 
 Claude Whiteboards counts toward your plan’s usage limits, like the rest of your work with Claude.
 
-Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753)**.
+Learn more about **[how usage and length limits work](../22-Safety-Policy/how-do-usage-and-length-limits-work-claude-help-center.md)**.
 
 ## Current limitations
 
 Claude Whiteboards is in beta. At launch:
 
-- **Connected apps:** Claude works from what’s on the board and doesn’t use context from your connected apps.
-
 - **Data controls:** Claude Whiteboards isn’t available to organizations with HIPAA-ready configurations. In organizations with zero data retention for Claude Code, it’s available in chat and Cowork, isn’t covered by zero data retention, and isn’t available in Claude Code.
+
+- **Asking Claude on the board:** "Ask Claude" appears in the board's toolbar on the web, including phone browsers, and in Claude Desktop. In a small window, it can show as "Chat" or an icon. It doesn't appear in Claude Mobile, so ask in the chat instead. Most people you invite from outside your organization don't get "Ask Claude" on your board.
+
+- **Board size:** A board holds up to 3,000 items, including arrows, and about 3.5 MB of content.

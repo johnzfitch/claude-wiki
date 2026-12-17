@@ -2,7 +2,7 @@
 title: "Alter Domus Claude Platform case study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/alter-domus"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-16T06:22:37Z"
+fetched_at: "2026-12-17T06:21:43Z"
 tags: ["case-studies"]
 ---
 

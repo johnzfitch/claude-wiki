@@ -2,7 +2,7 @@
 title: "Create and edit files with Claude to eliminate hours of busy work · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12143746-create-and-edit-files-with-claude-to-eliminate-hours-of-busy-work"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-16T06:21:41Z"
+fetched_at: "2026-12-17T06:21:06Z"
 tags: ["claude-ai"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Customize keyboard shortcuts - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/keybindings"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:20:55Z"
-last_modified: "Wed, 16 Dec 2026 05:19:59 GMT"
+fetched_at: "2026-12-17T06:20:22Z"
+last_modified: "Thu, 17 Dec 2026 05:36:18 GMT"
 tags: ["claude-code"]
 ---
 
@@ -149,6 +149,7 @@ Actions available in the `Global` context:
 | `app:redraw` | (unbound) | Force terminal redraw |
 | `app:toggleTodos` | Ctrl+T | Toggle visibility of Claude’s to-do checklist. This is not the [`/tasks`](commands.md) background-task view |
 | `app:toggleTranscript` | Ctrl+O | Toggle verbose transcript |
+| `app:openArtifact` | Ctrl+\] | Reopen the session’s most recent [artifact](artifacts.md#create-an-artifact) |
 
 ### [](#history-actions)History actions
 
@@ -174,6 +175,7 @@ Actions available in the `Chat` context:
 | `chat:modelPicker` | Meta+P | Open model picker |
 | `chat:fastMode` | Meta+O | Toggle fast mode |
 | `chat:thinkingToggle` | Meta+T | Toggle extended thinking |
+| `chat:workflowKeywordToggle` | Meta+W | Dismiss or restore the [`ultracode` keyword](workflows.md#dismiss-or-turn-off-the-keyword) in the current prompt |
 | `chat:submit` | Enter | Submit message |
 | `chat:queueSubmit` | Ctrl+X Enter | Submit the message, marked to wait its turn: while Claude is working, Claude Code [queues it](interactive-mode.md#queue-messages-while-claude-works) and never interrupts the turn. Unlike `chat:submit`, it submits the draft even while an autocomplete suggestion is highlighted. Requires v2.1.247 or later |
 | `chat:sendNow` | Ctrl+Enter, Ctrl+X Ctrl+S | Send your [queued messages](interactive-mode.md#queue-messages-while-claude-works), and your draft with them, right away. [When Claude Code sends what you queued](interactive-mode.md#when-claude-code-sends-what-you-queued) covers what happens to the turn Claude is working on. When nothing is running, the key submits the draft, and in [shell mode](interactive-mode.md#shell-mode-with-prefix) it only queues the command. Terminals that don’t report extended keys deliver `Ctrl+Enter` as plain `Enter`, so `Ctrl+X Ctrl+S` is the binding that works in any terminal. Requires v2.1.275 or later |
@@ -278,9 +280,10 @@ Actions available in the `Task` context:
 
 Actions available in the `ThemePicker` context:
 
-| Action                           | Default | Description                |
-|:---------------------------------|:--------|:---------------------------|
-| `theme:toggleSyntaxHighlighting` | Ctrl+T  | Toggle syntax highlighting |
+| Action | Default | Description |
+|:---|:---|:---|
+| `theme:toggleSyntaxHighlighting` | Ctrl+T | Toggle syntax highlighting |
+| `theme:editCustom` | Ctrl+E | Edit the highlighted [custom theme](terminal-config.md#create-a-custom-theme) |
 
 ### [](#help-actions)Help actions
 
@@ -421,7 +424,7 @@ Actions available in the `Select` context:
 | `select:accept`   | Enter           | Accept selection              |
 | `select:cancel`   | Escape          | Cancel selection              |
 
-In list panels such as `/skills`, `/mcp`, and `/tasks`, Claude Code applies your `select:pageUp`, `select:pageDown`, `select:first`, and `select:last` bindings. In most other lists, such as the `/model` picker, your `select:first` and `select:last` bindings apply. PageUp and PageDown page through the options in those lists regardless of your bindings. Before v2.1.280, those other lists ignored Home, End, and your `select:first` and `select:last` bindings. Before v2.1.283, the `/mcp` tool list paged with fixed PageUp and PageDown keys regardless of your bindings.
+In list panels such as `/skills`, `/mcp`, and `/tasks`, Claude Code applies your `select:pageUp`, `select:pageDown`, `select:first`, and `select:last` bindings. In most other lists, your `select:first` and `select:last` bindings apply, and the PageUp and PageDown keys page through the options. Before v2.1.280, those other lists ignored Home, End, and your `select:first` and `select:last` bindings. Before v2.1.283, the `/mcp` tool list paged with fixed PageUp and PageDown keys regardless of your bindings.
 
 ### [](#plugin-actions)Plugin actions
 
@@ -477,6 +480,9 @@ Actions available in the `Settings` context. The `select:accept` and `confirm:no
 | Action | Default | Description |
 |:---|:---|:---|
 | `settings:search` | / | Enter search mode |
+| `settings:periodDay` | D | Show the last 24 hours in the [`/usage` plan breakdown](../17-Billing-Plans/costs.md#plan-usage-breakdown) |
+| `settings:periodWeek` | W | Show the last 7 days in the `/usage` plan breakdown |
+| `settings:sortByTokens` | T | Toggle sorting the `/skills` list by token count |
 | `settings:retry` | R | Retry loading usage data on error |
 | `settings:fixUsage` | F | Send your session the [`/usage` recommendations](../17-Billing-Plans/costs.md#apply-recommendations-with-the-fix-shortcut) Claude Code can apply, when the `/usage` footer offers a fix. Requires v2.1.305 or later |
 | `select:accept` | Enter, Space | Change the selected setting or open its submenu |

@@ -2,8 +2,8 @@
 title: "Connect to external tools with MCP - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/mcp"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-03T06:29:49Z"
-last_modified: "Thu, 03 Dec 2026 06:26:44 GMT"
+fetched_at: "2026-12-17T06:20:08Z"
+last_modified: "Thu, 17 Dec 2026 06:00:16 GMT"
 tags: ["agents", "authentication", "claude-code", "mcp", "sdk", "search"]
 ---
 
@@ -198,7 +198,7 @@ Your MCP servers start connecting when the session starts, and the first turn wa
 
 | Server | How long the first turn waits |
 |:---|:---|
-| HTTP or SSE server with a [cached tool list](../06-MCP-Tools/General/mcp.md#server-status-detail) | No wait. The first turn starts with the cached tools, and the server connects on its first tool call |
+| HTTP or SSE server with a [cached tool list](../06-MCP-Tools/General/mcp.md#server-status-detail) | No wait. The first turn starts with the cached tools |
 | Any other server that provides your [`permissionPromptToolName`](agent-sdk-typescript.md#options) tool | Up to the [`MCP_TIMEOUT`](../02-Claude-Code-CLI/env-vars.md) value, 30 seconds by default |
 | Any other stdio, HTTP, or SSE server in `options.mcpServers` | Until the server connects or fails. The connection [times out](#connection-timeouts) after `MCP_TIMEOUT` |
 | In-process [SDK server](#sdk-mcp-servers) in `options.mcpServers` | Until the server connects and lists its tools. Each connect attempt times out after `MCP_TIMEOUT` |
@@ -286,7 +286,7 @@ Wildcards (`*`) let you allow all tools from a server without listing each one i
 
 ### [](#discover-available-tools)Discover available tools
 
-To see what tools an MCP server provides, check the server’s documentation or inspect the `tools` array in the `system` init message. MCP tool names start with `mcp__`. Claude Code emits the init message after the [first-turn connection wait](#connection-timing) for servers passed in `options.mcpServers`, so the `tools` array lists the `mcp__` tools of each server that has connected by then, plus those of servers with a [cached tool list](#connection-timing), which connect on first use. Tools of any other server that hasn’t connected are absent; see [Error handling](#error-handling) for reading each server’s status. This filter prints the MCP tool names:
+To see what tools an MCP server provides, check the server’s documentation or inspect the `tools` array in the `system` init message. MCP tool names start with `mcp__`. Claude Code emits the init message after the [first-turn connection wait](#connection-timing) for servers passed in `options.mcpServers`. The `tools` array lists the `mcp__` tools of each server that has connected by then, plus those of servers with a [cached tool list](#connection-timing). Tools of any other server that hasn’t connected are absent; see [Error handling](#error-handling) for reading each server’s status. This filter prints the MCP tool names:
 
 TypeScript
 
@@ -695,7 +695,7 @@ async def main():
 asyncio.run(main())
 ```
 
-In the `MCP servers:` line, a `status` of `connected` for `github` confirms the token works. If Claude Code has a [cached tool list](#connection-timing) for the server, the status can read `pending` instead and the server connects on its first tool call. If the status is `failed` or `needs-auth`, see [Error handling](#error-handling) before trusting the result, since Claude can fall back to built-in tools when the server is unavailable.
+In the `MCP servers:` line, a `status` of `connected` for `github` confirms the token works. If Claude Code has a [cached tool list](#connection-timing) for the server, the status can read `pending` instead. If the status is `failed` or `needs-auth`, see [Error handling](#error-handling) before trusting the result, since Claude can fall back to built-in tools when the server is unavailable.
 
 ### [](#query-a-database)Query a database
 
@@ -786,7 +786,7 @@ asyncio.run(main())
 MCP servers can fail to connect for various reasons: the server process might not be installed, credentials might be invalid, or a remote server might be unreachable. Claude Code emits a `system` message with subtype `init` at the start of each query. This message includes the connection status for each MCP server. The `status` field can be `"pending"`, `"connected"`, `"failed"`, `"needs-auth"`, or `"disabled"`. Claude Code emits the init message after the [first-turn connection wait](#connection-timing) for servers passed in `options.mcpServers`, so such a server that connected within the wait shows `"connected"`. In the init message, don’t treat `"pending"` as a failure on its own. It can mean any of these:
 
 - The server hasn’t connected yet. See [how long Claude Code waits for it before the first turn](#connection-timing)
-- The server’s tool list was [served from the cache](#connection-timing), with a connection made on first use
+- The server’s tool list was [served from the cache](#connection-timing)
 - The connection deadline expired. Such a server reports `"pending"` or `"failed"` depending on timing
 
 Check for `"failed"` or `"needs-auth"` to detect servers that won’t be usable:

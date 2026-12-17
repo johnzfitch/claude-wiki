@@ -2,7 +2,7 @@
 title: "How Anthropic teams use Claude Code | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/how-anthropic-teams-use-claude-code"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:20:40Z"
+fetched_at: "2026-12-17T06:19:27Z"
 tags: ["claude-code", "testing"]
 ---
 
@@ -118,10 +118,29 @@ Get started with Claude Code.
 
 [Learn more.](../15-Claude-AI-Features/product-claude-code.md)
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
 
+[Explore all resources](https://www.claude.com/resources)
+
+
+Article Dec 16, 2026
+
+### How the Claude Code team uses Artifacts
+
+Some artifacts serve a purpose for a short period of time, others become lasting tools a team comes back to. This is how the Claude Code team tells them apart and keeps the lasting ones up to date.
+
+
+Article Dec 16, 2026
+
+### Rethinking Claude Code best practices
+
+Our best practices moved from the prompt to your setup. Here’s how to set up long-running sessions that are more secure, stay on task, and end up with code that passes your checks.
+
+Claude Code
+
+(opens in new tab)[](https://www.claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build)
 
 Article Dec 14, 2026
 
@@ -157,6 +176,10 @@ Article Dec 8, 2026
 
 Common harness anti-patterns that hobble frontier models, and two commands in the claude-api skill, harness-audit and prompt-audit, to help you find and fix them.
 
-Claude Platform Claude Code
+Claude Platform
+
+1 more: Claude CodeClaude Code
 
 (opens in new tab)
+
+View more

@@ -2,8 +2,8 @@
 title: "Marketplace reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/marketplace-reference"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-16T06:21:02Z"
-last_modified: "Wed, 16 Dec 2026 06:01:51 GMT"
+fetched_at: "2026-12-17T06:20:37Z"
+last_modified: "Thu, 17 Dec 2026 06:06:46 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -67,7 +67,7 @@ You can look up the marketplace file, sources, and validation output in these se
 
 ## [](#marketplace-file)Marketplace file
 
-Save the marketplace file at `.claude-plugin/marketplace.json` in your marketplace’s directory. If you keep the file somewhere else in the repository, users have to declare the marketplace in [`extraKnownMarketplaces`](../02-Claude-Code-CLI/settings-reference.md#extraknownmarketplaces) with `path` set on its source, because `claude plugin marketplace add` has no option for it. The directory that contains `.claude-plugin/` is called the marketplace root, and every relative plugin source resolves from it, not from `.claude-plugin/`. Each user registers one marketplace per `name`, so a user can’t have two marketplaces with the same name registered at once. Claude Code ignores an unknown top-level key or plugin-entry key rather than rejecting it, so a typo loads silently. `claude plugin validate` reports each unknown key as a warning.
+Save the marketplace file at `.claude-plugin/marketplace.json` in your marketplace’s directory. The directory that contains `.claude-plugin/` is called the marketplace root, and every relative plugin source resolves from it, not from `.claude-plugin/`. Each user registers one marketplace per `name`, so a user can’t have two marketplaces with the same name registered at once. Claude Code ignores an unknown top-level key or plugin-entry key rather than rejecting it, so a typo loads silently. `claude plugin validate` reports each unknown key as a warning.
 
 ### [](#reserved-names)Reserved names
 
@@ -83,7 +83,7 @@ You can’t give your marketplace any of the following names:
 - **Names starting with `claudeai-`**: reserved for marketplaces hosted on claude.ai. `claude plugin marketplace add` refuses any other marketplace that uses one with `Cannot add marketplace "<name>": names starting with "claudeai-" are reserved for marketplaces hosted on claude.ai`.
 - **The download folder of a registered GitHub marketplace, `<owner>-<repo>`**: Claude Code downloads a marketplace added from a `github` source such as `acme/x-tools` through a folder named `acme-x-tools`, whatever that marketplace’s own `name` is. While that marketplace is registered under a name other than `acme-x-tools`, `claude plugin marketplace add` refuses a different marketplace named `acme-x-tools` after downloading it, and reports `Can't use the marketplace name "acme-x-tools"`. This check requires Claude Code v2.1.290 or later.
 
-When a registered marketplace stops loading because its name imitates an official one, `claude plugin list` and `/plugin` report `Claude Code refuses the marketplace name "<name>"`. The message tells you to remove the marketplace. Removing it also uninstalls its plugins and deletes their data, options, and secrets. This named refusal message requires Claude Code v2.1.282 or later. If a settings file declares the marketplace inline, the message tells you to rename its entry before you remove the old name. For the steps, see [Claude Code refuses the marketplace name](../02-Claude-Code-CLI/errors.md#claude-code-refuses-the-marketplace-name). The message lists them in Claude Code v2.1.292 or later.
+When a registered marketplace stops loading because its name imitates an official one, `claude plugin list` and `/plugin` report `Claude Code refuses the marketplace name "<name>"`. The message tells you to remove the marketplace. Removing it also uninstalls its plugins and deletes their data, options, and secrets [where it can](plugins-cli-reference.md#plugin-marketplace-remove). This named refusal message requires Claude Code v2.1.282 or later. If a settings file declares the marketplace inline, the message tells you to rename its entry before you remove the old name. For the steps, see [Claude Code refuses the marketplace name](../02-Claude-Code-CLI/errors.md#claude-code-refuses-the-marketplace-name). The message lists them in Claude Code v2.1.292 or later.
 
 ## [](#top-level-fields)Top-level fields
 
@@ -134,7 +134,7 @@ The entry’s fields apply differently to a fetched plugin that has its own `.cl
 
 #### [](#hooks-in-an-entry)Hooks in an entry
 
-Write the entry’s `hooks` field as an inline object that maps hook event names to matcher arrays. If you write a file path or an array instead, Claude Code reports an error for the plugin, such as `not yet supported in a marketplace entry`. The `claude plugin validate` command still passes the entry. Put file-based hooks in the plugin’s own [`hooks/hooks.json`](plugins-components.md) or `plugin.json`.
+Write the entry’s `hooks` field as an inline object that maps hook event names to matcher arrays. If you write a file path or an array instead, Claude Code reports an error for the plugin, such as `not yet supported in a marketplace entry`. Put file-based hooks in the plugin’s own [`hooks/hooks.json`](plugins-components.md) or `plugin.json`.
 
 #### [](#display-fields)Display fields
 
@@ -254,7 +254,7 @@ A bare name is a single directory name with no `/`, such as `"formatter"`. To wr
 
 ### [](#git-subdir-plugin-source)git-subdir plugin source
 
-`url` accepts a full git URL or GitHub `owner/repo` shorthand. `path` is the subdirectory that holds the plugin, and Claude Code checks out only that subdirectory. Over an `https` or SSH URL, Claude Code asks the server for a partial clone, so from a host that supports partial clones, a plugin in a large monorepo installs without downloading the rest of the repository.
+The `url` field accepts a full git URL or GitHub `owner/repo` shorthand. The `path` field is the subdirectory that contains the plugin, and Claude Code installs only that subdirectory. With an `https` or SSH URL and a host that supports [partial clones](https://git-scm.com/docs/partial-clone), a plugin in a large monorepo can install without downloading most of the repository’s other files.
 
 ```python
 {
@@ -464,7 +464,7 @@ An `extraKnownMarketplaces` value is a map from marketplace name to an object wi
 
 ## [](#validation-messages)Validation messages
 
-`claude plugin validate <path>` takes the marketplace root or the marketplace file itself. To have that file [validated as a marketplace](plugins-cli-reference.md#validate-a-manifest-file) rather than a plugin manifest, name it `marketplace.json`. For exit codes and `--strict`, see [plugin validate](plugins-cli-reference.md#plugin-validate). A message names a plugin entry by its index, written as `plugins.1.source` or `plugins[1].source`. A message prefixed with an entry index and `plugin.json →`, such as `plugins[2] plugin.json →`, is about that plugin’s own files. [`claude plugin validate` reports errors](plugins-troubleshooting.md#claude-plugin-validate-reports-errors) lists those messages with their fixes. Warnings that mention Claude Desktop flag names that Claude Desktop rejects. The table maps marketplace-level messages to the field each is about.
+`claude plugin validate <path>` takes the marketplace root or the marketplace file itself. To have that file [validated as a marketplace](plugins-cli-reference.md#validate-a-manifest-file) rather than a plugin manifest, name it `marketplace.json`. For exit codes and `--strict`, see [plugin validate](plugins-cli-reference.md#plugin-validate). A message names a plugin entry by its index, written as `plugins.1.source` or `plugins[1].source`. A message prefixed with an entry index and `plugin.json →`, such as `plugins[2] plugin.json →`, is about that plugin’s files. For fixes to some of those messages, see [`claude plugin validate` reports errors](plugins-troubleshooting.md#claude-plugin-validate-reports-errors). Warnings that mention Claude Desktop flag names that Claude Desktop rejects. The table maps marketplace-level messages to the field each is about.
 
 | Message | Level | Field |
 |:---|:---|:---|
@@ -490,8 +490,10 @@ An `extraKnownMarketplaces` value is a map from marketplace name to an object wi
 | `Plugin "x" sets headersHelper but is not "strict": false` | Error | `plugins[i].headersHelper`, on an `archive` entry |
 | `chain does not resolve (<reason>) — target must be a name in plugins[], a key in renames, or null` | Error | `renames.<old>` |
 | `target "x" is not a valid plugin name (PluginIdSchema)` | Error | `renames.<old>` |
+| `<path> is a link. Claude Code may unpack the plugin's MCP bundles through it and write outside the plugin. Delete it.` | Error | `plugins[i].source`, when the plugin ships a link at or inside a `.mcpb-cache` folder |
 | `Unknown field 'x'. Claude Code ignores it at load time.` | Warning | The named key at the top level, under `metadata`, in an entry, or under an entry’s `relevance` |
 | `'engines' must be an object such as { "claude-code": ">=2.1.0" }; got <type>. It will be ignored at load time.` | Warning | `plugins[i].engines` |
+| `The file-path and array forms are not yet supported in a marketplace entry` | Warning, or Error when the message says the plugin won’t load | `plugins[i].hooks`. See [Hooks in an entry](#hooks-in-an-entry) |
 | `Marketplace has no plugins defined` | Warning | `plugins` is empty |
 | `Plugin "x" sets headers/headersHelper, which only apply to "archive" sources; they have no effect on this entry.` | Warning | `plugins[i].headers` or `plugins[i].headersHelper`, on an entry whose `source` isn’t `archive` |
 | `Plugin "x" fetches its archive with a headersHelper but sets no sha256 pin` | Warning | `plugins[i].source.sha256` |
@@ -518,7 +520,7 @@ A relative path that doesn’t start with `./`, other than `"."` or a [bare name
 
 ### [](#failures-that-validation-doesn’t-catch)Failures that validation doesn’t catch
 
-`claude plugin validate` doesn’t report every failure. An entry `hooks` written as a file path or array passes validation, and the error appears only when the plugin loads, as [Hooks in an entry](#hooks-in-an-entry) describes. Errors fetching a `source` also appear only after install, not in validation. [`claude plugin list`](plugins-cli-reference.md) shows a plugin that failed to load with its error, and [Troubleshoot plugins](plugins-troubleshooting.md) covers the load-time strings.
+After `claude plugin validate` passes, you can still see errors when you install or load a plugin, such as a failure to fetch its `source`. [`claude plugin list`](plugins-cli-reference.md) shows a plugin that failed to load with its error, and [Troubleshoot plugins](plugins-troubleshooting.md) covers the load-time strings.
 
 ## [](#next-steps)Next steps
 

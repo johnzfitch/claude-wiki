@@ -2,8 +2,8 @@
 title: "Set up Claude Code in a monorepo or large codebase - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/large-codebases"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-09T06:22:50Z"
-last_modified: "Wed, 09 Dec 2026 04:46:04 GMT"
+fetched_at: "2026-12-17T06:20:18Z"
+last_modified: "Thu, 17 Dec 2026 05:36:22 GMT"
 tags: ["claude-code", "git", "skills"]
 ---
 
@@ -289,7 +289,7 @@ However you add a directory, Claude can read and edit files in it. Whether the d
 
 | Added with | Loads CLAUDE.md and rules | Loads skills |
 |:---|:---|:---|
-| `additionalDirectories` setting | Never | Never |
+| `additionalDirectories` setting | No | [When you set it in `.claude/settings.local.json`](permissions.md#load-skills-from-a-listed-directory), in v2.1.349 or later |
 | `--add-dir` flag or `/add-dir` command | Only with the environment variable below | Yes |
 
 To load CLAUDE.md and rules files from a directory added with `--add-dir` or `/add-dir`, set the `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD` environment variable:
@@ -348,8 +348,8 @@ A different subdirectory holds different skills the same way: `packages/web/.cla
 With skills spread across many directories, the list Claude chooses from can grow large. Claude picks a skill by reading every discovered skill’s name and description, and only the chosen skill’s full content loads into context. This section covers how to keep that list small. Which skills are in scope depends on where you start Claude:
 
 - **From a subdirectory such as `packages/api/`**: skills from that directory, every parent up to the repository root, and the user and enterprise levels
-- **From the repository root**: root skills, plus skills from every subdirectory Claude touches during the session, which can accumulate into the hundreds
-- **After adding a sibling with [`--add-dir`](#grant-access-across-packages-or-repositories)**: that sibling’s skills load too. The `additionalDirectories` setting grants file access only and does not load skills
+- **From the repository root**: root skills, plus skills from subdirectories Claude touches during the session, which can accumulate into the hundreds
+- **After adding a sibling with [`--add-dir`](#grant-access-across-packages-or-repositories)**: that sibling’s skills load too
 
 Names always load, but [when there are many, some skills lose their descriptions entirely](../08-Plugins-Skills/skills.md#skill-descriptions-are-cut-short), which can strip the keywords Claude uses to decide whether a skill applies. Keep descriptions short and lead with words a request would contain, like “writing or modifying tests in `packages/api/`”. For skills that many directories share, such as PR conventions or a deploy checklist, place them in the repository root’s `.claude/skills/` so they load from any starting directory. When shared skills need their own version history or must work across repositories, package them as a [plugin](../08-Plugins-Skills/plugins.md) instead. Plugin skills use a `plugin-name:skill-name` namespace, so they never collide with per-directory skills. A platform team can version and update them in one place. To find which skills go unused, enable the OpenTelemetry [logs exporter](../13-Enterprise-Admin/monitoring-usage.md) and set `OTEL_LOG_TOOL_DETAILS=1` so skill names are recorded verbatim instead of redacted. The [`skill_activated` event](../13-Enterprise-Admin/monitoring-usage.md#skill-activated-event) records every invocation in its `skill.name` attribute, and `invocation_trigger` records whether a command, Claude, or a nested skill invoked it, which tells you what to consolidate or retire.
 

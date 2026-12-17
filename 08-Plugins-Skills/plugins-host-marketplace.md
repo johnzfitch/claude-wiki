@@ -2,8 +2,8 @@
 title: "Host and maintain a marketplace - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/host-marketplace"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-16T06:21:01Z"
-last_modified: "Wed, 16 Dec 2026 05:20:00 GMT"
+fetched_at: "2026-12-17T06:20:37Z"
+last_modified: "Thu, 17 Dec 2026 05:36:23 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -135,7 +135,7 @@ On a Team or Enterprise plan, you can also distribute the marketplace through th
 
 When a user adds, installs from, or updates your marketplace, Claude Code runs `git` on their machine with interactive prompts turned off and relies on whatever credentials that machine already holds. Claude Code has no git token of its own, and `marketplace.json` has no field for one. You choose whether the clone runs over SSH or HTTPS by the form of the add command you send users:
 
-- **GitHub `owner/repo`**: Claude Code probes `ssh -T git@github.com` and clones over SSH when the probe succeeds. If the probe fails, or the SSH clone itself fails, it clones over HTTPS. Users on machines without a GitHub SSH key can set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` to skip the probe and clone over HTTPS.
+- **GitHub `owner/repo`**: Claude Code probes `ssh -T git@github.com` and clones over SSH when the probe succeeds. If the probe fails, or the SSH clone itself fails, it usually clones over HTTPS. Users on machines without a GitHub SSH key can set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` to skip the probe and clone over HTTPS.
 - **`git@host:path.git`**: SSH.
 - **`https://example.com/repo.git`**: HTTPS.
 
@@ -202,7 +202,7 @@ Background auto-update is off for your marketplace by default, and `marketplace.
 - **Tell users to turn it on**: each user goes to **Marketplaces** in `/plugin`, selects your marketplace, and turns on auto-update.
 - **Ask an admin to set it**: if an admin sets `"autoUpdate": true` on your marketplace’s `extraKnownMarketplaces` entry in managed settings, it’s on for everyone who receives those settings. See [Set update policy](plugins-org.md#set-update-policy).
 
-Without auto-update, users receive your changes when they run `/plugin marketplace update <name>` in a session or `claude plugin update <plugin>@<name>` in the shell. For what users see when an update reaches them, see [When auto-update runs](plugins-loading.md#when-auto-update-runs).
+Without auto-update, users receive your changes when they run `/plugin marketplace update <name>` in a session or `claude plugin update <plugin>@<name>` in the shell. For auto-update timing, see [When auto-update runs](plugins-loading.md#when-auto-update-runs).
 
 ### [](#release-a-new-version)Release a new version
 
@@ -293,7 +293,7 @@ If users see [`Plugin "<name>" not cached at <path>`](plugins-troubleshooting.md
 To uninstall a removed plugin from users’ machines rather than leave a copy behind, set `"forceRemoveDeletedPlugins": true` at the top level of `marketplace.json`. After a user’s copy of your marketplace [picks up your changes](#turn-on-auto-update), Claude Code does the following when it starts a session on that user’s machine:
 
 1.  Compares what users installed from your marketplace against the entries and the `renames` map, and treats any plugin that is neither listed nor renamed as removed.
-2.  Uninstalls each removed plugin from the user, project, and local scopes. Plugins that only managed settings installed stay in place.
+2.  Uninstalls newly removed plugins at user scope, and at project and local scope for the folder that the session started in. Plugins installed only through managed settings stay in place.
 3.  Lists each uninstalled plugin under **Needs attention** on the **Installed** tab in `/plugin`.
 
 On v2.1.348 or later, removed plugins stay installed for users whose `github` or `git` marketplace source has a [`path` field](plugins-marketplace-reference.md#fields-by-type) other than `.claude-plugin/marketplace.json`.

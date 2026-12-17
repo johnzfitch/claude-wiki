@@ -2,18 +2,18 @@
 title: "Get started with Claude Duet | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-16T06:21:59Z"
+fetched_at: "2026-12-17T06:20:09Z"
 tags: ["claude-ai", "claude-code", "search"]
 ---
 
 # Get started with Claude Duet
 
+Updated today
 
-# Get started with Claude Duet
 
 **[Claude Duet](product-claude-duet.md)** is an app where you message Claude the way you'd message a person, and Claude can start work before you ask. Type or say what you need, and it gets to work in your connected apps. It lets you know when it needs something from you, and it's designed to ask before important actions, like sending an email or making a payment. This article explains what Claude Duet does, who can get access, how to get the app, and what it can't do yet.
 
-Claude Duet is available on Pro, Max, Ultra, and Team plans in supported countries. Enterprise plans can request private beta access by either reaching out to their account team or contacting **[our sales team](https://claude.com/contact-sales)**. Claude Duet uses your Claude account settings and your plan usage limits.
+Claude Duet is available on Pro, Max, Ultra, and Team plans in supported countries, with no waitlist. Enterprise plans can request private beta access by either reaching out to their account team or contacting **[our sales team](https://claude.com/contact-sales)**. Claude Duet uses your Claude account settings and your plan usage limits.
 
 ------------------------------------------------------------------------
 
@@ -29,7 +29,7 @@ To use Claude Duet, you need:
 
 - You're on the Free plan. Claude Duet needs a paid plan.
 
-- Your paid plan is billed in the UK, Switzerland, or the EEA. We're working to bring Claude Duet to these regions.
+- Your paid plan is billed in the UK, Switzerland, or the EEA. We're working to bring Claude Duet to these regions. If you're currently in one of these regions, you can **[join the waitlist](product-claude-duet.md)** in the meantime.
 
 - You're on an Enterprise plan. Your organization can request private beta access from **[our sales team](https://claude.com/contact-sales)**.
 
@@ -97,7 +97,7 @@ Claude Duet works with the apps you've connected in Claude, such as Gmail, Googl
 
 You start every connection yourself, and you can disconnect any app at any time. Disconnecting an app stops Claude Duet from accessing it from that point on, but information it already read can stay in your chats, tasks, and memory. You can reset what Claude remembers.
 
-Learn more about **[using connectors](../14-Connectors/use-connectors-to-extend-claude-s-capabilities-claude-help-center.md)**.
+Learn more about **[using connectors](https://support.claude.com/en/articles/11176164)**.
 
 ------------------------------------------------------------------------
 
@@ -119,7 +119,7 @@ Claude Duet is designed to ask before each purchase, and each purchase uses a on
 
 Claude Duet can search your past chats to pick up context from earlier work, so you don't have to repeat yourself. It searches your Claude Duet chats and your chats in Claude. When you delete a chat, it's removed from search.
 
-This uses the same **[Search and reference chats](use-claude-s-chat-search-and-memory-to-build-on-previous-context.md#h_a11816bb20)** setting as Claude. To stop Claude Duet from searching your past chats, turn off **Search and reference chats** in **Settings \> Your Claude** (or **Settings \> Memory** in the older Settings layout).
+This uses the same **[Search and reference chats](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_a11816bb20)** setting as Claude. To stop Claude Duet from searching your past chats, turn off **Search and reference chats** in **Settings \> Your Claude** (or **Settings \> Memory** in the older Settings layout).
 
 ------------------------------------------------------------------------
 
@@ -243,7 +243,7 @@ Your Claude Duet scheduled tasks stop, but scheduled tasks in projects keep runn
 
 Your other connectors and the memory saved to your Claude account aren't deleted. Some artifacts and files may be kept.
 
-If you no longer have access to Claude Duet, go to **Settings \> Privacy** on claude.ai. If you don't see the option there, **[contact Support](how-to-get-support-claude-help-center.md)**.
+If you no longer have access to Claude Duet, go to **Settings \> Privacy** on claude.ai. If you don't see the option there, **[contact Support](https://support.claude.com/en/articles/9015913)**.
 
 ## Delete your organization's data
 
@@ -257,7 +257,7 @@ On Team plans, owners can delete their organization's Claude Duet data, although
 
 4.  Type your organization's name. The dialog lists what's kept.
 
-Deletion starts after seven days and can't be undone, and you'll need to keep Claude Duet off for 30 days. To cancel the deletion, **[contact Support](how-to-get-support-claude-help-center.md)** with the request ID by the date in our email.
+Deletion starts after seven days and can't be undone, and you'll need to keep Claude Duet off for 30 days. To cancel the deletion, **[contact Support](https://support.claude.com/en/articles/9015913)** with the request ID by the date in our email.
 
 ------------------------------------------------------------------------
 
@@ -271,7 +271,7 @@ Where to get help with a purchase depends on the problem:
 
 - **A Shop Pay charge or Shop Pay account problem:** Contact **[Shop support](https://help.shop.app/en/shop/report-issue/contact-the-shop-support-team)**.
 
-- **Claude Duet chose a different product, store, or option than you intended:** Contact us. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+- **Claude Duet chose a different product, store, or option than you intended:** Contact us. Learn more about **[how to get support](how-to-get-support.md)**.
 
 ------------------------------------------------------------------------
 

@@ -2,7 +2,7 @@
 title: "Migrate your organization from Team to Enterprise | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13779868-migrate-your-organization-from-team-to-enterprise"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-16T06:21:43Z"
+fetched_at: "2026-12-17T06:20:01Z"
 tags: ["enterprise"]
 ---
 
@@ -87,9 +87,9 @@ After migrating your organization from a Team plan to an Enterprise plan, an Own
 
 Read more about groups, group spend limits, and custom roles:
 
-- **[Manage groups and group spend limits on Enterprise plans](https://support.claude.com/en/articles/13799932-manage-groups-and-group-spend-limits-on-enterprise-plans)**
+- **[Manage groups and group spend limits on Enterprise plans](../17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)**
 
-- **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**
+- **[Manage custom roles on Enterprise plans](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**
 
 ------------------------------------------------------------------------
 
@@ -121,11 +121,11 @@ On the start date, you'll be provisioned and able to use the new features by the
 
 ## Helpful resources
 
-- **[Set up single sign-on (SSO)](../21-Account-Support/set-up-single-sign-on-sso.md)**
+- **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**
 
 - **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)**
 
-- **[Purchase and manage seats on Enterprise plans](../17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans.md)**
+- **[Purchase and manage seats on Enterprise plans](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans)**
 
 - **[Manage members on Team and Enterprise plans](https://support.claude.com/en/articles/13133750-manage-members-on-team-and-enterprise-plans)**
 

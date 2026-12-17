@@ -2,8 +2,8 @@
 title: "Work with PR Steward on a pull request - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/pr-steward-pull-requests"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:20:56Z"
-last_modified: "Wed, 16 Dec 2026 05:19:52 GMT"
+fetched_at: "2026-12-17T06:19:41Z"
+last_modified: "Thu, 17 Dec 2026 05:36:20 GMT"
 tags: ["claude-code"]
 ---
 
@@ -152,7 +152,7 @@ To have PR Steward work on your drafts in repositories that an Owner set to incl
 
 ### [](#save-pr-steward-instructions-for-every-pull-request-you-open)Save PR Steward instructions for every pull request you open
 
-To give PR Steward the same instructions on every pull request that you open, go to [**PR Steward**](https://claude.ai/settings/claude-code#pr-steward) in **Settings \> Code** on claude.ai. Click **Edit** next to the **Instructions for Steward** setting, enter up to 1,000 characters, and click **Save changes**. These instructions ask PR Steward to keep commits small and let you answer reviewers:
+To give PR Steward the same instructions on every pull request that you open, go to [**PR Steward**](https://claude.ai/settings/claude-code#pr-steward) in **Settings \> Code** on claude.ai. If you selected the **Off** option, [select another one](#turn-off-or-limit-pr-steward-on-all-your-pull-requests) to show the **Edit** button. Click **Edit** next to the **Instructions for Steward** setting, enter up to 1,000 characters, and click **Save changes**. These instructions ask PR Steward to keep commits small and let you answer reviewers:
 
 ```python
 Keep commits small.

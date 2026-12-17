@@ -2,13 +2,11 @@
 title: "Cyber Verification Program Security Requirements | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17202708-cyber-verification-program-security-requirements"
 category: "21-Account-Support"
-fetched_at: "2026-12-16T06:22:24Z"
+fetched_at: "2026-12-17T06:21:10Z"
 tags: ["account", "security"]
 ---
 
 # Cyber Verification Program Security Requirements
-
-Updated today
 
 
 Customer must meet and maintain the following security requirements for each Cyber Verification Program access level that Customer holds (“**Access Level**”). These requirements apply to Approved Users and to Granted Workspaces.
@@ -17,7 +15,7 @@ Customer must meet and maintain the following security requirements for each Cyb
 
 1.  **Security Contact.** Customer must provide Anthropic with a named security contact who may receive security and misuse alerts and is able to act on them.
 
-2.  **Incident Reporting.** Customer must report suspected breaches or misuse involving the grant to Anthropic within 72 hours, or within 24 hours for a security incident. Reporting can be done at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#186b7d7b6d6a716c615879766c706a7768717b367b7775) or your Account team contact.
+2.  **Incident Reporting.** Customer must report suspected breaches or misuse involving the grant to Anthropic within 72 hours, or within 24 hours for a security incident. Reporting can be done at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#3744525442455e434e775659435f4558475e541954585a) or your Account team contact.
 
 3.  **Cooperation.** Customer must investigate any abuse that Anthropic identifies within 48 hours, work with Anthropic to remediate it, and respond to misuse inquiries within seven (7) days.
 

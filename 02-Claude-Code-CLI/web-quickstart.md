@@ -2,8 +2,8 @@
 title: "Get started with Claude Code in the cloud - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/web-quickstart"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-15T06:24:44Z"
-last_modified: "Tue, 15 Dec 2026 01:29:04 GMT"
+fetched_at: "2026-12-17T06:20:27Z"
+last_modified: "Thu, 17 Dec 2026 05:36:20 GMT"
 tags: ["claude-code", "git", "github"]
 ---
 
@@ -71,7 +71,7 @@ Claude Code behaves the same everywhere. What changes is where the session runs 
 |  | Cloud session | Local session | Local session with [Remote Control](remote-control.md) |
 |:---|:---|:---|:---|
 | **Code runs on** | Cloud VM, Anthropic-managed by default | Your machine | Your machine |
-| **You start it from** | claude.ai/code, the Claude mobile app, the Desktop app with **Cloud** selected, or `claude --cloud` | Your terminal, your IDE, or the Desktop app with **Local** selected | Your terminal, the VS Code extension, or the Desktop app |
+| **You start it from** | claude.ai/code, the Claude mobile app, the Desktop app with **Cloud** selected, or `claude --cloud` | Your terminal, your IDE, or the Desktop app with **Local** selected | Your terminal, the VS Code extension, the Desktop app, or [your phone or browser](remote-control.md#start-a-new-session-from-your-phone-or-browser) |
 | **You chat from** | claude.ai, the mobile app, or the Desktop app | Where you started it | claude.ai or the mobile app, as well as where you started it |
 | **Uses your local config** | No, repo only | Yes | Yes |
 | **Requires GitHub** | Yes for a GitHub repository, unless `--cloud` [bundles your local repo](claude-code-on-the-web.md#send-local-repositories-without-github) | No | No |
@@ -112,7 +112,7 @@ A [cloud environment](cloud-environments.md) is the saved configuration that con
 
 ### [](#connect-from-your-terminal)Connect from your terminal
 
-If you already use the GitHub CLI (`gh`), you can connect GitHub for cloud sessions from your terminal. This requires the [Claude Code CLI](../01-Getting-Started/quickstart.md). On Team and Enterprise plans, `/web-setup` is available only after an Owner turns on [Quick setup](claude-code-on-the-web.md#quick-setup-for-team-and-enterprise). When you run `/web-setup`, Claude Code reads the token that `gh auth token` prints, asks you to confirm, and sends the token to Anthropic. Anthropic stores it encrypted with your claude.ai account, and your cloud sessions use it for GitHub access until you [remove it](#remove-the-web-setup-token). A cloud session you start yourself can then access any repository that token can access, with no Claude GitHub App installation. Threads in a [project](claude-projects.md#set-up-github-access) still need the Claude GitHub App. If you already connected GitHub in the browser, `/web-setup` warns you that continuing replaces that connection for your cloud sessions.
+If you already use the GitHub CLI (`gh`), you can connect GitHub for cloud sessions from your terminal. This requires the [Claude Code CLI](../01-Getting-Started/quickstart.md). On Team and Enterprise plans, `/web-setup` is available only after an Owner turns on [Quick setup](claude-code-on-the-web.md#quick-setup-for-team-and-enterprise). When you confirm the `/web-setup` prompt, Claude Code sends your `gh` token to Anthropic. Anthropic stores it encrypted with your claude.ai account, and your cloud sessions use it for GitHub access until it expires or you [remove it](#remove-the-web-setup-token). A cloud session you start yourself can then access any repository that token can access, without the Claude GitHub App. If you already connected GitHub in the browser, `/web-setup` warns you that continuing replaces that connection for your cloud sessions.
 
 Organizations with [Zero Data Retention](zero-data-retention.md) enabled can’t use `/web-setup` or other cloud session features. Organizations that use [customer-managed encryption keys](../04-API-Reference/Other/manage-claude-cmek.md) (CMEK) can’t start cloud sessions either.If your organization has the [HIPAA configuration](hipaa-setup.md) applied, you can’t use `/web-setup`. An Owner can turn on cloud sessions once the [unified HIPAA configuration](hipaa-setup.md#cloud-sessions-and-remote-control-under-the-hipaa-configuration) is applied, so ask an Owner whether it’s applied and cloud sessions are on.
 
@@ -144,7 +144,7 @@ In the Claude Code CLI, run:
 /web-setup
 ```
 
-Confirm the prompt to send your `gh` token to your Claude account. On success, Claude Code prints `Connected as <your-github-username>` and opens [claude.ai/code](https://claude.ai/code) in your browser.If you don’t have a cloud environment yet, `/web-setup` creates one with the default **Limited** network access and no setup script, unless your organization has [turned off personal environments](cloud-environments.md#if-your-organization-turned-off-personal-environments). You can [edit the environment or add variables](cloud-environments.md#configure-your-environment) afterward. Once `/web-setup` completes, you can start cloud sessions from your terminal with [`--cloud`](claude-code-on-the-web.md#from-terminal-to-cloud) or set up recurring tasks with [`/schedule`](code-claude-com-web-scheduled-tasks.md).
+Confirm the prompt to send your `gh` token to your Claude account. On success, Claude Code prints `Connected as <your-github-username>` and opens [claude.ai/code](https://claude.ai/code) in your browser. If your saved `gh` token renews every few hours, Claude Code v2.1.349 or later skips the prompt and opens a page where you connect GitHub instead.If you don’t have a cloud environment yet, `/web-setup` tries to create the [**Default** environment](cloud-environments.md#the-default-environment) after sending your token. The new environment has **Limited** network access and no setup script. Open the [environment selector](cloud-environments.md#configure-your-environment) to check for it, edit it, or add environment variables. Once `/web-setup` completes, you can start cloud sessions from your terminal with [`--cloud`](claude-code-on-the-web.md#from-terminal-to-cloud) or set up recurring tasks with [`/schedule`](code-claude-com-web-scheduled-tasks.md).
 
 #### [](#remove-the-web-setup-token)Remove the `/web-setup` token
 
@@ -158,13 +158,13 @@ With GitHub connected and an environment created, you’re ready to submit tasks
 
 Select a repository and branch
 
-From [claude.ai/code](https://claude.ai/code) or the Code tab in the Claude mobile app, click the repository selector below the input box and choose a repository for Claude to work in. You can add multiple repositories to work across them in one session.At claude.ai/code, to start Claude from a feature branch instead of the default, change the branch in the control after the repository selector. To start without a repository at claude.ai/code, select **No repository** in the repository selector.
+From [claude.ai/code](https://claude.ai/code) or the Code tab in the Claude mobile app, click the repository selector below the input box and choose a repository for Claude to work in. If the input box at claude.ai/code is in the middle of the window, open the folder menu, the first control under it, then the **Repositories** submenu. You can add multiple repositories to work across them in one session.At claude.ai/code, to start Claude from a feature branch instead of the default, change the branch in the control after the repository selector. To start without a repository at claude.ai/code, select the **No repository** or **Start from scratch** option in the repository selector.
 
 2
 
 Choose a permission mode
 
-The [permission mode control](permission-modes.md#switch-permission-modes) shows the permission mode the session will run in:
+The [permission mode control](permission-modes.md#switch-permission-modes) shows the permission mode the session will run in. At claude.ai/code, select the **Permission mode** option in the input box’s **+** menu, then choose a permission mode:
 
 - **Auto**: a classifier reviews Claude’s actions instead of asking you. Appears unless your organization turns off [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode). On claude.ai/code, if it’s grayed out, select a model that supports auto mode
 - **Accept edits**: Claude can run most shell commands and make most file edits without asking you
@@ -211,7 +211,8 @@ Open the diff view
 
 After Claude pushes its changes to a branch, the **Changes** card in the panel beside the chat shows the lines added and removed across the session, for example `+42 -18`. Click those counts to open the diff view.
 
-- To show the panel when it’s hidden, click **Activity panel** or **Show session rail** in the session’s title bar. If you don’t see either button, select **Show session rail** under **View options** in the bar’s **⋯** menu.
+- To show the panel when it’s hidden, click **Activity panel** or **Show session rail** in the session’s title bar.
+  - If you don’t see either button, open the title bar’s **⋯** menu. Select **View options** or **More \> View options**, then select **Show session rail**.
 - You can also [open **Changes** as a pane](../16-Mobile-Desktop/desktop.md#arrange-your-workspace).
 
 The diff compares the session’s changes against its base branch by default. To compare against a different branch, select **Compare against** and pick one. Against the base branch, the diff can [leave out changes that aren’t pushed yet](claude-code-on-the-web.md#troubleshoot-a-missing-file-in-the-diff-view).
@@ -268,7 +269,7 @@ If `/web-setup` says your GitHub CLI token doesn’t have the `workflow` scope, 
 
 ### [](#”could-not-create-a-cloud-environment”-or-“no-cloud-environment-available”-when-using-cloud)”Could not create a cloud environment” or “No cloud environment available” when using `--cloud`
 
-If your organization has [turned off personal environments](cloud-environments.md#if-your-organization-turned-off-personal-environments), choose an [organization-shared](cloud-environments.md#organization-shared-environments) or [self-hosted](../13-Enterprise-Admin/self-hosted-environments.md) environment. Otherwise, cloud session features create a default cloud environment automatically if you don’t have one. If you see “Could not create a cloud environment”, automatic creation failed. If you see “No cloud environment available”, your CLI predates automatic creation. In either case, run `/web-setup` in the Claude Code CLI, or add an environment from the [environment selector](cloud-environments.md#configure-your-environment) at [claude.ai/code](https://claude.ai/code).
+If your organization has [turned off personal environments](cloud-environments.md#if-your-organization-turned-off-personal-environments), choose an [organization-shared](cloud-environments.md#organization-shared-environments) or [self-hosted](../13-Enterprise-Admin/self-hosted-environments.md) environment. Otherwise, cloud session features create a default cloud environment automatically if you don’t have one. If you see “Could not create a cloud environment”, automatic creation failed. If you see “No cloud environment available”, your CLI predates automatic creation. In either case, add an environment from the [environment selector](cloud-environments.md#configure-your-environment) at [claude.ai/code](https://claude.ai/code).
 
 ### [](#setup-script-failed)Setup script failed
 

@@ -2,8 +2,8 @@
 title: "Troubleshooting - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/troubleshooting"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:21:00Z"
-last_modified: "Wed, 16 Dec 2026 05:19:52 GMT"
+fetched_at: "2026-12-17T06:19:43Z"
+last_modified: "Thu, 17 Dec 2026 05:36:21 GMT"
 tags: ["claude-code"]
 ---
 
@@ -205,9 +205,9 @@ If you’re experiencing issues not covered here:
 1.  Run `/doctor` for a setup checkup and `/mcp` to check MCP server status
 2.  Use the `/feedback` command within Claude Code to report problems directly to Anthropic
 3.  Check the [GitHub repository](https://github.com/anthropics/claude-code) for known issues
-4.  Ask Claude directly about its capabilities and features. Claude has built-in access to its documentation.
+4.  Ask Claude directly about its capabilities and features
 
-For account, billing, or subscription problems, contact Anthropic support instead. See [How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support) for the steps and who can reach a human agent on each plan.
+For account, billing, or subscription problems, contact Anthropic support instead. See [How to get support](../15-Claude-AI-Features/how-to-get-support.md) for the steps and who can reach a human agent on each plan.
 
 
 Troubleshoot installation and login

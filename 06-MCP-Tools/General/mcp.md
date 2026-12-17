@@ -2,8 +2,8 @@
 title: "Connect Claude Code to tools via MCP - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/mcp"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-12-16T06:21:26Z"
-last_modified: "Wed, 16 Dec 2026 05:19:55 GMT"
+fetched_at: "2026-12-17T06:20:20Z"
+last_modified: "Thu, 17 Dec 2026 05:36:20 GMT"
 tags: ["claude-code", "desktop", "mcp", "prompting", "search", "skills"]
 ---
 
@@ -82,6 +82,7 @@ Back to top
   - [Use pre-configured OAuth credentials](#use-pre-configured-oauth-credentials)
   - [Override OAuth metadata discovery](#override-oauth-metadata-discovery)
   - [Restrict OAuth scopes](#restrict-oauth-scopes)
+  - [Add a scope the server asks for](#add-a-scope-the-server-asks-for)
   - [Use OAuth with a server behind an authenticating proxy](#use-oauth-with-a-server-behind-an-authenticating-proxy)
   - [Use dynamic headers for custom authentication](#use-dynamic-headers-for-custom-authentication)
   - [Where the helper runs](#where-the-helper-runs)
@@ -234,9 +235,6 @@ Some services still expose only an SSE endpoint. Add these with the same `claude
 # Basic syntax
 claude mcp add --transport sse <name> <url>
 
-# Real example: Connect to Asana
-claude mcp add --transport sse asana https://mcp.asana.com/sse
-
 # Example with authentication header
 claude mcp add --transport sse private-api https://api.company.com/sse \
   --header "X-API-Key: your-key-here"
@@ -244,7 +242,7 @@ claude mcp add --transport sse private-api https://api.company.com/sse \
 
 ### [](#option-3-add-a-local-stdio-server)Option 3: Add a local stdio server
 
-Stdio servers run as local processes on your machine. They’re ideal for tools that need direct system access or custom scripts. Claude Code sets `CLAUDE_PROJECT_DIR` in the spawned server’s environment to the same directory [hooks receive](../../07-Hooks/hooks.md#reference-scripts-by-path) in that variable. To resolve paths without depending on the working directory, read it from inside your server process, for example `process.env.CLAUDE_PROJECT_DIR` in Node or `os.environ["CLAUDE_PROJECT_DIR"]` in Python. This variable is set in the server’s environment, not in Claude Code’s own environment, so referencing it via `${VAR}` expansion in the `command` or `args` of a project-scoped `.mcp.json` entry or a local- or user-scoped server entry in `~/.claude.json` requires a default such as `${CLAUDE_PROJECT_DIR:-.}`. Plugin-provided MCP configurations substitute `${CLAUDE_PROJECT_DIR}` directly and don’t need the default.
+Stdio servers run as local processes on your machine. They’re ideal for tools that need direct system access or custom scripts. Claude Code sets [`CLAUDE_PROJECT_DIR`](../../07-Hooks/hooks.md#reference-scripts-by-path) in the spawned server’s environment. To resolve paths without depending on the working directory, read it from inside your server process, for example `process.env.CLAUDE_PROJECT_DIR` in Node or `os.environ["CLAUDE_PROJECT_DIR"]` in Python. This variable is set in the server’s environment, not in Claude Code’s own environment, so referencing it via `${VAR}` expansion in the `command` or `args` of a project-scoped `.mcp.json` entry or a local- or user-scoped server entry in `~/.claude.json` requires a default such as `${CLAUDE_PROJECT_DIR:-.}`. Plugin-provided MCP configurations substitute `${CLAUDE_PROJECT_DIR}` directly and don’t need the default.
 
 ```python
 # Basic syntax
@@ -381,7 +379,11 @@ Claude Code also applies approvals from an untracked `.claude/settings.local.jso
 
 #### [](#server-status-detail)Server status detail
 
-In `/mcp`, including a server’s menu there, and in the [`/plugin`](../../08-Plugins-Skills/discover-plugins.md) manager, a remote HTTP or SSE server you’ve used before can show a `cached` status such as `cached 2h ago · connects on first use · 5 tools`. Claude Code loaded the server’s tool list from its discovery cache, saved in a previous session, instead of connecting at startup, and Claude Code connects the server the first time Claude calls one of the server’s tools. The tools are available from your first message, so you don’t need to do anything. The discovery cache and its `cached` status require Claude Code v2.1.221 or later. The discovery cache is off by default unless a gradual rollout has enabled it for your account. Set [`MCP_DISCOVERY_CACHE=1`](../../02-Claude-Code-CLI/env-vars.md) to turn it on, or `0` to keep it off even when the rollout has enabled it. Before v2.1.238, the cache was on by default. When you select **Disable** or **Clear authentication** from a server’s menu in `/mcp`, Claude Code also discards that server’s cache entry. **Reconnect** discards it too on a connected or failed server; on a `cached` server, **Reconnect** connects the server now and keeps the entry. The next time Claude Code connects to the server after discarding the entry, it fetches the tool list from the server instead of from the cache.
+In `/mcp`, including a server’s menu there, and in the [`/plugin`](../../08-Plugins-Skills/discover-plugins.md) manager, a remote HTTP or SSE server you’ve used before can show a `cached` status such as `cached 2h ago · connects on first use · 5 tools`. Claude Code loaded the server’s tool list from its discovery cache, saved in a previous session. The tools are available from your first message.
+
+The discovery cache and its `cached` status require Claude Code v2.1.221 or later.
+
+The discovery cache is off by default unless a gradual rollout has enabled it for your account. Set [`MCP_DISCOVERY_CACHE=1`](../../02-Claude-Code-CLI/env-vars.md) to turn it on, or `0` to opt out of the rollout. To keep one server out of the cache, set the `discoveryCache` field to `false` in that server’s configuration. Before v2.1.238, the cache was on by default. When you select **Disable** or **Clear authentication** from a server’s menu in `/mcp`, Claude Code also discards that server’s cache entry. **Reconnect** discards it too on a connected or failed server; on a `cached` server, **Reconnect** connects the server now and keeps the entry. The next time Claude Code connects to the server after discarding the entry, it fetches the tool list from the server instead of from the cache.
 
 ##### Connection failures and unconfigured servers
 
@@ -669,12 +671,12 @@ MCP tasks work in the cloud with [claude.ai connectors](#use-mcp-servers-from-cl
 - [Cloud sessions](../../02-Claude-Code-CLI/claude-code-on-the-web.md) you start yourself in Anthropic-hosted environments
 - Claude Code’s [cloud scheduled tasks](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) that you create yourself and run in Anthropic-hosted environments
 - New sessions that you start with the **Cowork** option in the message box and that [run in the cloud](https://support.claude.com/en/articles/15811196-what-to-expect-with-claude-cowork-in-the-cloud)
-- New chats in the [unified Claude experience](../../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md) on Pro, Max, Ultra, Team, and Enterprise plans
+- New chats in the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude) on Pro, Max, Ultra, Team, and Enterprise plans
 
 Not every existing chat has tasks. If a tool that works only as a task fails in a chat or Cowork session, try a new one. If it also fails in the new chat or session, run the tool from a terminal session. Only some accounts get MCP tasks in these other places:
 
 - New chats in the unified Claude experience on the Free plan
-- [Recurring work that you schedule](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork) from a chat or from Cowork
+- [Recurring work that you schedule](../../15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md) from a chat or from Cowork
 
 You can’t turn MCP tasks on for your account in a setting. If a tool that works only as a task fails in one of those places, run it from a terminal session on a paid plan. In cloud sessions, servers from `.mcp.json` or a plugin get no tasks, so a tool that works only as a task returns the server’s error. Add a remote server as a connector instead. Expect calls without tasks in cases such as these, and run a tool that needs tasks from a terminal session:
 
@@ -686,7 +688,7 @@ In cloud sessions and chats that have tasks, a [subagent](../../09-Agents-Patter
 
 #### [](#mcp-task-questions-in-the-cloud)Answer an MCP task’s question in the cloud
 
-When a task asks you a question in a cloud session or chat, select **Allow** on the permission prompt, then answer in the form that opens. If the prompt is denied, or if the form closes before you answer, the task keeps waiting, so ask Claude to show the question again. You can’t answer in the **Cowork** option, in Claude Code’s [cloud scheduled tasks](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md), or in recurring work that you schedule from a chat or from Cowork. If Claude reports there, or in any other session or chat, that the question cancelled the MCP task, start the MCP task again from an interactive terminal session.
+When a task asks you a question in a cloud session or claude.ai chat, select **Allow** if a permission prompt appears, then answer in the form that opens. If the prompt is denied or the form closes before you answer, the task keeps waiting, so ask Claude to show the question again. You can’t answer in the **Cowork** option, in Claude Code’s [cloud scheduled tasks](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md), or in recurring work that you schedule from a chat or from Cowork. If Claude reports there, or in any other session or chat, that the question cancelled the MCP task, start the MCP task again from an interactive terminal session.
 
 #### [](#stop-mcp-tasks-in-the-cloud)Check or stop an MCP task in the cloud
 
@@ -857,10 +859,10 @@ Or inline in `plugin.json`:
 **Plugin MCP features**:
 
 - **Automatic lifecycle**: servers connect and disconnect at these points:
-  - At session startup, Claude Code connects the servers for enabled plugins automatically. In `/mcp`, a remote (HTTP or SSE) plugin server you’ve used before can show the [`cached` status](#server-status-detail) instead; Claude Code connects it when Claude first calls one of its tools. When a stdio plugin server’s connection failed less than 15 minutes earlier, Claude Code [skips the connection](../../02-Claude-Code-CLI/errors.md#skipping-connection-recent-failure-cached)
+  - At session startup, Claude Code connects the servers for enabled plugins automatically. In `/mcp`, a remote (HTTP or SSE) plugin server you’ve used before can show the [`cached` status](#server-status-detail) instead. When a stdio plugin server’s connection failed less than 15 minutes earlier, Claude Code [skips the connection](../../02-Claude-Code-CLI/errors.md#skipping-connection-recent-failure-cached)
   - If you enable or disable a plugin during a session, Claude Code connects or disconnects its MCP servers when the change applies. [Apply plugin changes without restarting](../../08-Plugins-Skills/plugins-cli-reference.md#reload-plugins) describes when that is. In a session without an interactive terminal, `/reload-plugins` doesn’t connect or disconnect plugin MCP servers; those changes take effect in your next session
   - When you reload, Claude Code keeps the live connections of plugin servers whose configuration is unchanged, and does the same when you [replace the session’s MCP server list](../../05-Agent-SDK/agent-sdk-typescript.md#mcpsetserversresult) from the Agent SDK without naming them
-  - When you [move the session with `/cd`](../../02-Claude-Code-CLI/permissions.md#move-the-session-to-another-directory) on v2.1.246 or later, Claude Code connects the servers of plugins the new directory’s settings enable and disconnects the servers of plugins that are no longer enabled, so you don’t need to run `/reload-plugins` after the move
+  - When you [move the session with `/cd`](../../02-Claude-Code-CLI/permissions.md#move-the-session-to-another-directory) on v2.1.246 or later, Claude Code connects the servers of plugins the new directory’s settings enable. It skips [plugins that need an install](../../08-Plugins-Skills/plugins-loading.md#enabled-in-project-settings-but-not-installed) and disconnects the servers of plugins that are no longer enabled.
   - In [cloud sessions](../../02-Claude-Code-CLI/claude-code-on-the-web.md), an MCP call to a plugin server that isn’t connected yet, such as right after an idle session wakes, starts the server on demand and waits for it to connect
 - **Path placeholders**: `${CLAUDE_PLUGIN_ROOT}` resolves to the plugin’s installation directory, `${CLAUDE_PLUGIN_DATA}` to its [persistent state](../../08-Plugins-Skills/plugins-components.md#path-variables-and-persistent-data) directory, and `${CLAUDE_PROJECT_DIR}` to the stable project root. Substitution applies to:
   - `stdio` servers: `command`, `args`, `env`
@@ -1251,7 +1253,11 @@ Set `oauth.scopes` to pin the scopes Claude Code requests during the authorizati
 }
 ```
 
-`oauth.scopes` takes precedence over both `authServerMetadataUrl` and the scopes the server discovers at `/.well-known`. Leave it unset to let the MCP server determine the requested scope set. When `oauth.scopes` isn’t set, Claude Code doesn’t request the full `scopes_supported` catalog from automatically discovered authorization server metadata. Metadata fetched from a configured `authServerMetadataUrl` still supplies its `scopes_supported` as the requested scopes. If the authorization server advertises `offline_access` in `scopes_supported`, Claude Code appends it to the pinned scopes so the access token can be refreshed without a new browser sign-in. If the server later returns a 403 `insufficient_scope` for a tool call, the call fails with a [`needs additional permissions`](../../02-Claude-Code-CLI/errors.md#mcp-server-needs-you-to-sign-in-again) message that names the scope the server asks for. The server shows as needing authentication in `/mcp`. If that scope isn’t in your pinned `oauth.scopes`, add it, then run `/mcp` and authenticate the server again. Claude Code requests the pinned scopes rather than the scope the server named, so if you authenticate again without adding it, the token you get still lacks it.
+`oauth.scopes` takes precedence over both `authServerMetadataUrl` and the scopes the server discovers at `/.well-known`. Leave it unset to let the MCP server determine the requested scope set. When `oauth.scopes` isn’t set, Claude Code doesn’t request the full `scopes_supported` catalog from automatically discovered authorization server metadata. Metadata fetched from a configured `authServerMetadataUrl` still supplies its `scopes_supported` as the requested scopes. If the authorization server advertises `offline_access` in `scopes_supported`, Claude Code appends it to the pinned scopes so the access token can be refreshed without a new browser sign-in.
+
+#### [](#add-a-scope-the-server-asks-for)Add a scope the server asks for
+
+If the server later returns a 403 `insufficient_scope` for a tool call, the call can fail with a [`needs additional permissions`](../../02-Claude-Code-CLI/errors.md#mcp-server-needs-you-to-sign-in-again) message that names the scope the server asks for. The server then shows as needing authentication in `/mcp`. If that scope isn’t in your pinned `oauth.scopes`, add it, then run `/mcp` and authenticate the server again. Claude Code requests the pinned scopes rather than the scope the server named, so if you authenticate again without adding it, the token you get still lacks it.
 
 ### [](#use-oauth-with-a-server-behind-an-authenticating-proxy)Use OAuth with a server behind an authenticating proxy
 
@@ -1557,7 +1563,7 @@ Each row quotes part of a message. The command stops at the message unless the r
 
 ### [](#how-connectors-reach-claude-code)How connectors reach Claude Code
 
-This table shows how claude.ai connectors reach each kind of session and which settings control them there. The desktop app’s WSL sessions have no row because connectors are [still rolling out to them](../../16-Mobile-Desktop/desktop-wsl.md#check-for-the-terminal-and-connectors).
+This table shows how claude.ai connectors reach each kind of session and which settings control them there. For the desktop app’s WSL sessions, see [If the terminal or connectors are unavailable](../../16-Mobile-Desktop/desktop-wsl.md#check-for-the-terminal-and-connectors).
 
 | Where the session runs | How connectors arrive | What governs them |
 |:---|:---|:---|
@@ -1596,7 +1602,7 @@ File transfers are in beta and have these requirements:
 - **Connector**: one added in claude.ai from the [Anthropic Directory](https://claude.ai/directory). Google Drive, Gmail, and Microsoft 365 use their own file tools instead.
 - **File size**: up to 499 MiB
 
-On Team and Enterprise plans, also ask an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) to turn on the **File uploads to connectors** setting at [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). If the Owner can’t turn the setting on, see [which organizations can’t use file transfers](../../15-Claude-AI-Features/send-files-to-connected-apps-and-save-files-from-them.md#h_b21b85d4ad). An Owner can’t block uploads to Google Drive, Gmail, or Microsoft 365 with this setting.
+On Team and Enterprise plans, also ask an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) to turn on the **File uploads to connectors** setting at [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). If the Owner can’t turn the setting on, see [which organizations can’t use file transfers](https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them#h_b21b85d4ad). An Owner can’t block uploads to Google Drive, Gmail, or Microsoft 365 with this setting.
 
 #### [](#approve-files-sent-to-a-connector)Approve files sent to a connector
 
@@ -1756,11 +1762,10 @@ Before v2.1.328, tools also weren’t excluded with fetching off.
 
 ### [](#tools-whose-input-schema-the-api-refuses)Tools whose input schema the API refuses
 
-If a line in the debug log contains `the API refused this tool's input schema`, it names a tool whose schema the API rejected in a request. Claude Code resends that request with the tool declared without parameters.
+If a line in the debug log contains `the API refused this tool's input schema`, it names a tool whose schema the API rejected in a request. Claude Code removes some or all of that schema and resends the request, so Claude can still call the tool.
 
 - **If your session fails with a 400 error that names a tool by its position**: follow the steps in [Tool input schema is invalid](../../02-Claude-Code-CLI/errors.md#tool-input-schema-is-invalid)
-- **If you use the server**: you don’t need to do anything. Claude can still call the tool, but doesn’t see its parameters
-- **If you maintain the server**: fix the tool’s input schema on the server. The log line ends with `The API said:` and the API’s reason for rejecting the schema. Validate the arguments the server receives, because Claude calls the tool without seeing its parameters
+- **If you maintain the server**: fix the tool’s input schema on the server. The log line ends with `The API said:` and the API’s reason for rejecting the schema. Validate the arguments the server receives, because Claude’s calls might not match your schema
 
 Before v2.1.300, every turn that included the refused schema failed with [a 400 error naming the tool by its position](../../02-Claude-Code-CLI/errors.md#tool-input-schema-is-invalid).
 
@@ -1888,13 +1893,13 @@ To find a skill, type `/` at the prompt in the terminal, VS Code, or the Desktop
 /docs:pdf report.pdf
 ```
 
-Connector and plugin servers add a prefix, such as `claude_ai_Docs:pdf` for a connector named Docs, or `plugin_my-plugin_docs:pdf` for a `docs` server from `my-plugin`. In `<server>`, spaces and punctuation other than `-` become `_`.
+Connector and plugin servers add a prefix, such as `claude_ai_Docs:pdf` in the terminal for a connector named Docs, or `plugin_my-plugin_docs:pdf` for a `docs` server from `my-plugin`. In `<server>`, spaces and punctuation other than `-` become `_`.
 
 ### [](#approvals-for-mcp-skills)Approvals for MCP skills
 
 When Claude tries to load an MCP skill in [auto mode](../../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), the classifier replaces [most prompts](../../02-Claude-Code-CLI/permission-modes.md#when-auto-mode-falls-back) and decides without reading the skill. In Manual or `acceptEdits` mode, you see a prompt. In the terminal, select **Allow this version**, if shown, to skip the prompt and the classifier until the skill’s files change. To remove the approval, delete its rule in `/permissions`. With an [ask rule](#block-a-servers-skills-or-ask-first) or the [**Restrict to Always ask**](#restrict-mcp-skills-for-organizations) option, Claude needs your approval each time it loads a skill, including in auto, plan, and `bypassPermissions` modes. In plan mode without either, you see the prompt for allowed versions too, but the skill can load without a prompt in terminal sessions with [bypass available](../../02-Claude-Code-CLI/permission-modes.md#skip-all-checks-with-bypasspermissions-mode).
 
-In local sessions, typing a skill’s command at the prompt doesn’t need approval. For Remote Control, see [supported setups](#where-mcp-skills-are-supported).
+When you type a skill’s command at the prompt or send it over Remote Control, the skill can load without approval.
 
 #### [](#block-a-servers-skills-or-ask-first)Set rules for a server’s skills
 
@@ -1912,7 +1917,7 @@ Add the `allow` rule to user or managed settings. It works for servers you added
 
 ### [](#safety-of-mcp-skills)Security scanning for MCP skills
 
-Anthropic scans skills from some connectors, with [exceptions and limitations](#limitations-of-mcp-skills). For these connectors, a version loads only after it passes the scan:
+Anthropic scans skills from some connectors, with [exceptions and limitations](#limitations-of-mcp-skills). For the following connectors, a skill version can load only after its scan finishes, and a version that fails the scan is blocked:
 
 - Third-party [Directory](https://claude.ai/directory) connectors you add on claude.ai
 - Custom connectors, while your Enterprise organization keeps security scanning turned on in the [**Policy** tab or page of **Organization settings**](https://claude.ai/admin-settings/skills?tab=policy). The setting is named **Plugin security scanning** or **Skill and plugin security scanning**.
@@ -1927,15 +1932,16 @@ When you sign in with `/login` on a Pro, Max, or Ultra plan, MCP skills are on. 
 
 #### [](#where-mcp-skills-are-supported)Where MCP skills are supported
 
-You can use MCP skills in the VS Code extension, in local sessions you start in the Desktop app, and in a terminal, including in JetBrains IDEs. You can also use them in [cloud sessions](../../02-Claude-Code-CLI/claude-code-on-the-web.md) you start at claude.ai/code or in the Desktop or mobile app. You also need a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later. Unless you use a [cloud provider](#mcp-skills-on-cloud-providers), you need a direct connection to Anthropic with [feature flag fetching](../../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching) on. If your setup matches one of these, MCP skills aren’t supported:
+You can use MCP skills in the VS Code extension, in local sessions you start in the Desktop app, and in a terminal, including in JetBrains IDEs. You can also use them in [cloud sessions](../../02-Claude-Code-CLI/claude-code-on-the-web.md) you start at claude.ai/code or in the Desktop or mobile app. Skills from claude.ai connectors are rolling out gradually in local Desktop sessions. If you don’t have them there yet, use a terminal session. You also need a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later. Unless you use a [cloud provider](#mcp-skills-on-cloud-providers), you need a direct connection to Anthropic with [feature flag fetching](../../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching) on. If your setup matches one of these, MCP skills aren’t supported:
 
-- **Sessions**: `claude -p`, `claude remote-control` server mode, [GitHub Actions](../../02-Claude-Code-CLI/github-actions.md), and the Agent SDK
+- **Sessions**: `claude -p`, [GitHub Actions](../../02-Claude-Code-CLI/github-actions.md), and the Agent SDK
+- **[`claude remote-control` server mode](../../02-Claude-Code-CLI/remote-control.md#start-a-remote-control-session)**: Team and Enterprise plans, Claude Code before v2.1.349, and sessions you didn’t start at claude.ai/code or in the Desktop or mobile app
 - **Cloud sessions**: those started with `claude --cloud` or from Slack, [scheduled tasks](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md), [claude.ai project](../../02-Claude-Code-CLI/claude-projects.md) threads, and [self-hosted environments](../../13-Enterprise-Admin/self-hosted-environments.md)
-- **Servers in the Desktop app**: claude.ai connectors outside cloud sessions, Desktop extensions, and servers from [`claude_desktop_config.json`](../../16-Mobile-Desktop/desktop.md#mcp-servers-from-the-claude-desktop-chat-app)
+- **Servers in the Desktop app**: claude.ai connectors in [SSH](../../16-Mobile-Desktop/desktop-ssh.md) and [WSL](../../16-Mobile-Desktop/desktop-wsl.md) sessions, Desktop extensions, and servers from [`claude_desktop_config.json`](../../16-Mobile-Desktop/desktop.md#mcp-servers-from-the-claude-desktop-chat-app)
 - **Connections**: a custom `ANTHROPIC_BASE_URL`, `apiKeyHelper`, and `ANTHROPIC_AUTH_TOKEN`. On a cloud provider, see the [endpoint requirement](#mcp-skills-on-cloud-providers) instead.
 - **Compliance settings**: organizations with a setting such as [HIPAA](../../02-Claude-Code-CLI/hipaa-setup.md) or [zero data retention](../../02-Claude-Code-CLI/zero-data-retention.md). For connectors, this includes [customer-managed encryption keys](../../04-API-Reference/Other/manage-claude-cmek.md). On a cloud provider, [your administrator decides](#mcp-skills-on-cloud-providers) instead.
 
-With an API key, a Console login, or a long-lived token, MCP skills are also off if your organization uses customer-managed encryption keys or has product feedback turned off. To use an interactive terminal session’s MCP skills from your phone or browser, connect to the session over [Remote Control](../../02-Claude-Code-CLI/remote-control.md), then ask Claude to use a skill. In Claude Code v2.1.332 or later, you can also send the skill’s command. A command you send needs the same [approval](#approvals-for-mcp-skills) as a skill Claude loads.
+With an API key, a Console login, or a long-lived token, MCP skills are also off if your organization uses customer-managed encryption keys or has product feedback turned off. To use an interactive terminal session’s MCP skills from your phone or browser, connect to the session over [Remote Control](../../02-Claude-Code-CLI/remote-control.md), then ask Claude to use a skill. In Claude Code v2.1.332 or later, you can also send the skill’s command.
 
 ### [](#limitations-of-mcp-skills)MCP skill limitations
 
@@ -1964,12 +1970,12 @@ To turn on MCP skills on a cloud provider, set [`disableDirectMcpSkills`](../../
 
 #### [](#restrict-mcp-skills-for-organizations)Restrict MCP skills for organizations
 
-To restrict one connector’s skills, open the connector in [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors) and change **Default restriction for unconfigured tools**:
+To restrict one connector’s skills, open the connector in [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). Turn off the **Skills from this connector** switch to block its skills, including [typed commands](#run-an-mcp-skill), and keep its tools available. To restrict the connector’s skills and unconfigured tools together, change **Default restriction for unconfigured tools**:
 
 - **Restrict to Always ask**: Claude needs approval each time it loads a skill
 - **Restrict to Blocked**: no skill loads, including typed commands
 
-Either way, you also restrict the connector’s unconfigured tools. [Per-tool controls](#organization-controls-on-connector-tools) don’t apply to skills. On devices you manage, people can also sign in with a personal plan, an API key, or a long-lived token, where your organization’s defaults don’t apply. To turn skills off on those devices, set these keys to `true` in a [managed settings file or MDM policy](../../13-Enterprise-Admin/server-managed-settings.md#platform-availability):
+[Per-tool controls](#organization-controls-on-connector-tools) don’t apply to skills. On devices you manage, people can also sign in with a personal plan, an API key, or a long-lived token, where your organization’s defaults don’t apply. To turn skills off on those devices, set these keys to `true` in a [managed settings file or MDM policy](../../13-Enterprise-Admin/server-managed-settings.md#platform-availability):
 
 - **`disableDirectMcpSkills`**: turns off skills from servers other than connectors
 - **[`disableClaudeAiConnectors`](#disable-claude-ai-connectors)**: turns off the connectors Claude Code fetches, including their skills and tools

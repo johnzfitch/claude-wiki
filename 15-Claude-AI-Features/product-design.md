@@ -2,7 +2,7 @@
 title: "Claude Design | More than an AI design assistant"
 source_url: "https://www.claude.com/product/design"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-16T06:23:06Z"
+fetched_at: "2026-12-17T06:22:51Z"
 tags: ["claude-ai"]
 ---
 
@@ -157,7 +157,7 @@ The standalone site at [claude.ai/design](https://claude.ai/design) closed on De
 
 ### What can I bring in and where can I send my work?
 
-Import from your codebase, or DOCX, PPTX, and XLSX files. Export to PPTX, PDF, or HTML, hand off to Claude Code, or send to the apps you already use daily. Learn more about available destinations to send to in the [Help Center.](get-started-with-claude-design.md)
+Import from your codebase, or DOCX, PPTX, and XLSX files. Export to PPTX, PDF, or HTML, hand off to Claude Code, or send to the apps you already use daily. Learn more about available destinations to send to in the [Help Center.](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)
 
 ### Will it match my brand?
 
@@ -193,4 +193,4 @@ Claude Design, Claude Slides, and Claude Docs are on by default, except in HIPAA
 
 ### What are my usage limits?
 
-Artifacts, including work made with Claude Design, Claude Slides and Claude Docs, count toward your plan's usage limits, like the rest of your work with Claude. Larger requests, like a full deck or design, use more of your limit than a typical message. See the [Help Center](get-started-with-claude-design.md) for current details.
+Artifacts, including work made with Claude Design, Claude Slides and Claude Docs, count toward your plan's usage limits, like the rest of your work with Claude. Larger requests, like a full deck or design, use more of your limit than a typical message. See the [Help Center](https://support.claude.com/en/articles/14604416-get-started-with-claude-design) for current details.

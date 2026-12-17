@@ -2,8 +2,8 @@
 title: "Agent SDK reference - TypeScript - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/typescript"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-16T06:20:48Z"
-last_modified: "Wed, 16 Dec 2026 05:19:56 GMT"
+fetched_at: "2026-12-17T06:20:13Z"
+last_modified: "Thu, 17 Dec 2026 05:36:31 GMT"
 tags: ["agents", "claude-code", "sdk", "typescript"]
 ---
 
@@ -124,6 +124,7 @@ Back to top
   - [Task-notification subkinds](#task-notification-subkinds)
   - [Declare a scheduled run](#declare-a-scheduled-run)
   - [Peer origin fields](#peer-origin-fields)
+  - [Render a peer message](#render-a-peer-message)
 - [Hook Types](#hook-types)
   - [HookEvent](#hookevent)
   - [HookCallback](#hookcallback)
@@ -279,6 +280,7 @@ Back to top
   - [RewindFilesResult](#rewindfilesresult)
   - [SDKStatusMessage](#sdkstatusmessage)
   - [SDKTaskNotificationMessage](#sdktasknotificationmessage)
+  - [Task notification notices](#task-notification-notices)
   - [SDKToolUseSummaryMessage](#sdktoolusesummarymessage)
   - [SDKHookStartedMessage](#sdkhookstartedmessage)
   - [SDKHookProgressMessage](#sdkhookprogressmessage)
@@ -435,7 +437,7 @@ for await (const message of warm.query("What files are here?")) {
 
 ### [](#prewarm)`prewarm()`
 
-*Alpha.* Starts a Claude Code process as a spare before you know which session it will serve, so you can bind it to a session later with [`claim()`](#spareprocess). Requires TypeScript Agent SDK v0.3.282 or later. Use `prewarm()` when your application boots before the user picks a folder.
+*Alpha.* Starts a Claude Code process as a spare before you know which session it will serve, so you can bind it to a session later with [`claim()`](#spareprocess). Requires TypeScript Agent SDK v0.3.282 or later. Use `prewarm()` when your application boots before the user picks a folder. If the user can pick a folder you don’t trust, see [Working directories you don’t trust](agent-sdk-secure-deployment.md#working-directories-you-dont-trust).
 
 ```python
 function prewarm(params?: {
@@ -787,6 +789,7 @@ function resolveSettings(
 | `options.settingSources` | [`SettingSource`](#settingsource)`[]` | All sources | Which filesystem sources to load. Pass `[]` to skip user, project, and local settings. [Endpoint-managed policy](../13-Enterprise-Admin/managed-settings.md#delivery-mechanisms) loads in all cases. `resolveSettings()` includes server-managed settings only when you pass `options.serverManagedSettings` |
 | `options.managedSettings` | `Settings` | `undefined` | Policy-tier settings supplied by the embedding host. Follows the same rules as [`managedSettings` in `Options`](#options), except that `resolveSettings()` doesn’t execute a configured [`policyHelper`](../02-Claude-Code-CLI/settings-reference.md#policyhelper), so the snapshot can include settings that a live session drops |
 | `options.serverManagedSettings` | `Settings` | `undefined` | Server-managed settings payload from `/api/claude_code/settings`. Non-restrictive keys pass through unfiltered |
+| `options.readRegistryPolicy` | `() => { hklm: string | null; hkcu: string | null } | undefined` | `undefined` | On native Windows, a synchronous function that returns the string in the [policy registry value](../13-Enterprise-Admin/managed-settings.md#delivery-mechanisms) named `Settings` from each hive, so the SDK doesn’t start `reg.exe`. Return `null` for a hive with no value. If the function returns `undefined` or throws, the SDK starts `reg.exe`. Requires Agent SDK v0.3.345 or later |
 
 #### [](#return-type-resolvedsettings)Return type: `ResolvedSettings`
 
@@ -1484,7 +1487,7 @@ type SDKControlMcpReadResourceResponse = {
 };
 ```
 
-Pass `readMcpResource()` the server name as `mcpServerStatus()` reports it and a `ui://` URI, such as the `ui.resourceUri` a tool declares in its [`_meta`](#mcpserverstatus). The call rejects for any other URI scheme, for an [SDK MCP server](#createsdkmcpserver) your application hosts itself, and for a server that isn’t connected. It’s available when the init message’s [`capabilities`](#sdksystemmessage) include `mcp_read_resource_v1`. Each `contents` entry is one content item as the server sent it, minus any `_meta` key under the `com.anthropic/` prefix, which is reserved for Claude Code. `blob` holds base64 data for a binary item, and `_meta` is the item’s own `_meta`, where an MCP Apps server puts the resource’s `ui.csp` and `ui.permissions`. The contents are untrusted third-party HTML, so render them in a sandbox.
+Pass `readMcpResource()` the server name as `mcpServerStatus()` reports it and a `ui://` URI, such as the `ui.resourceUri` a tool declares in its [`_meta`](#mcpserverstatus). The call rejects for any other URI scheme, for an [SDK MCP server](#createsdkmcpserver) your application hosts itself, and for a server that isn’t connected. It’s available when the init message’s [`capabilities`](#sdksystemmessage) include `mcp_read_resource_v1`. Each `contents` entry is one content item from the server, minus any `_meta` key under the `com.anthropic/` prefix, which is reserved for Claude Code. The `blob` field contains base64 data for a binary item. An MCP Apps server puts the resource’s `ui.csp` and `ui.permissions` in the entry’s `_meta` field. The contents are untrusted third-party HTML, so render them in a sandbox.
 
 ### [](#agentdefinition)`AgentDefinition`
 
@@ -2014,16 +2017,19 @@ Set `shouldQuery`, `client_composed`, or `priority` to change how Claude Code ha
 - `priority`: controls when a message you send during a running turn reaches Claude:
   - `'next'`, or no `priority` field: Claude reads the message in the same turn, as soon as the tool calls it is running finish. If the turn ends first, the message starts the next turn.
   - `'later'`: Claude Code holds the message until the turn ends and sends it as a new turn.
-  - `'now'` with [`origin: { kind: "human" }`](#sdkmessageorigin): on Claude Code v2.1.286 or later, work that can continue in the background moves there, and Claude reads the message in the same turn. Work that can move includes shell commands, subagents, and MCP tool calls. On v2.1.287 or later it also includes WebFetch and WebSearch calls. When Claude is only writing a response, or the work it is running can’t move, Claude Code interrupts the turn instead and Claude reads the message next.
+  - `'now'` with a `uuid` field and [`origin: { kind: "human" }`](#sdkmessageorigin): on Claude Code v2.1.286 or later, work that can continue moves to the background. Claude then reads the message in the same turn. That work includes shell commands, subagents, MCP tool calls, and on v2.1.287 or later, WebFetch and WebSearch calls. Otherwise Claude Code interrupts the turn and Claude reads the message next.
   - `'now'` without that origin: Claude Code interrupts the turn and Claude reads the message next.
 
 This message, sent while a turn is running, asks Claude to change course without losing a shell command that is still running:
 
 ```python
+import { randomUUID } from "node:crypto";
+
 const message: SDKUserMessage = {
   type: "user",
   message: { role: "user", content: "Skip the integration tests and summarize what you have so far" },
   parent_tool_use_id: null,
+  uuid: randomUUID(),
   priority: "now",
   origin: { kind: "human" },
 };
@@ -2058,7 +2064,7 @@ type SDKUserMessageReplay = {
 };
 ```
 
-A user turn injected from outside the session, one whose [`origin`](#sdkmessageorigin) kind is `peer` or `channel`, reaches the stream as a replay whether it was delivered during an active turn or started a new turn while the session was idle. Before v2.1.207, an injected turn delivered while the session was idle produced no message on the stream and only appeared when you re-read the transcript.
+To receive replays of user turns on the stream, set the [`extraArgs` option](#options) to `{ "replay-user-messages": null }`. These include your app’s own messages, and turns whose [`origin`](#sdkmessageorigin) kind is `peer` or `channel`.
 
 ### [](#sdkresultmessage)`SDKResultMessage`
 
@@ -2269,6 +2275,7 @@ type SDKStartupFailureReason =
   | "cli_version_too_old"
   | "bypass_root"
   | "initialize_not_first"
+  | "initialize_fields_not_delivered"
   | "org_config_required_unavailable"
   | "org_config_refused"
   | "sandbox_required_unavailable"
@@ -2298,9 +2305,10 @@ Each value names one refusal:
 | `cli_version_too_old` | This Claude Code version is below the minimum Anthropic requires |
 | `bypass_root` | Bypass permissions mode was requested while running as root |
 | `initialize_not_first` | The first line on Claude Code’s stdin wasn’t the expected [`initialize`](#sdkcontrolinitializeresponse) control request. In a wrapper script that starts Claude Code, pass stdin through unchanged. Requires Claude Code v2.1.317 or later |
+| `initialize_fields_not_delivered` | You set the [`settingsDelivery`](#options) option to `'initialize'` and Claude Code couldn’t use the settings the SDK sent over stdin, such as when `extraArgs` also passes `--settings`. Requires Agent SDK v0.3.345 or later |
 | `org_config_required_unavailable` | The session needs the organization’s policies and managed settings before it can start, and they couldn’t be loaded, for example because of a network failure or an Anthropic server error. Requires Agent SDK v0.3.293 or later |
 | `org_config_refused` | Anthropic refused to provide the organization’s policies and managed settings for this sign-in, for example because the sign-in expired or was revoked, or the organization doesn’t allow Claude Code for this account. Requires Agent SDK v0.3.293 or later |
-| `sandbox_required_unavailable` | [`failIfUnavailable`](#sandboxsettings) is on and the sandbox can’t start. The text in `errors` ends with `Set sandbox.failIfUnavailable=false to allow unsandboxed execution.` Requires Agent SDK v0.3.314 or later |
+| `sandbox_required_unavailable` | [`failIfUnavailable`](#sandboxsettings) is on and the sandbox can’t start. The text in `errors` can end with `Set sandbox.failIfUnavailable=false to allow unsandboxed execution.` Requires Agent SDK v0.3.314 or later |
 | `config_file_invalid` | `~/.claude.json` isn’t valid JSON. Claude Code leaves the file unchanged, so a retry fails the same way until someone repairs it. `errors` names the file and says how to restore or repair it. See [Configuration error in ~/.claude.json](../02-Claude-Code-CLI/errors.md#configuration-error-in-claude-json). Requires TypeScript Agent SDK v0.3.318 or later and Claude Code v2.1.318 or later |
 | `sideload_flags_disabled` | A flag or launch option violates managed [`disableSideloadFlags`](../02-Claude-Code-CLI/settings-reference.md#disablesideloadflags). Requires TypeScript Agent SDK v0.3.331 or later and Claude Code v2.1.331 or later |
 
@@ -2677,7 +2685,7 @@ Each row of `limits` describes one usage meter:
 | `severity` | `string` | The server’s reading of the row for a meter’s color, such as `normal`, `warning`, or `critical` |
 | `is_active` | `boolean` | `true` on the row the server picks for a single-value indicator to show |
 
-Before Agent SDK v0.3.277, the type declared `severity` and `is_active` as optional and nullable, and a row could arrive without them. `extra_usage` is the [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) spend and cap for the billing period as the server reports them, present when the plan has usage credits. Amounts are in minor units of `currency`, cents for USD.
+Before Agent SDK v0.3.277, the type declared `severity` and `is_active` as optional and nullable, and a row could arrive without them. `extra_usage` is the [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) spend and cap for the billing period as the server reports them, present when the plan has usage credits. Amounts are in minor units of `currency`, cents for USD.
 
 - `monthly_limit` is `null` when this account has no spending cap of its own. On Team and Enterprise plans, don’t render `null` as unlimited.
 - `is_enabled` is `false` while usage credits can’t pay for requests.
@@ -2722,7 +2730,7 @@ Leave the other kinds to Claude Code and Anthropic servers. If you set one of th
 |----|----|
 | `human` | Direct input from the end user. If your application forwards what the user typed as a user message, set its `origin` to `{ kind: "human" }`. Without that `origin`, Claude still reads the message as the user’s, but checks that require a human-typed prompt, such as the [`ultracode` workflow keyword](../02-Claude-Code-CLI/workflows.md#ask-for-a-workflow-in-your-prompt), don’t accept the message. |
 | `channel` | Message arriving on a [channel](../02-Claude-Code-CLI/channels.md). `server` is the source MCP server name. |
-| `peer` | Message from another Claude Code agent: an in-process [teammate](../09-Agents-Patterns/agent-teams.md) or a [cross-session peer](../02-Claude-Code-CLI/cross-session-messaging.md), another of your Claude Code sessions. The [desktop app](../16-Mobile-Desktop/desktop.md#work-across-sessions), which relays such messages between your sessions, declares this kind with [`fromMode`](#peer-origin-fields). To relay another agent’s output from your own application, set `isSynthetic` and `client_composed` instead. See [Peer origin fields](#peer-origin-fields) for the per-field semantics and the trust model. |
+| `peer` | Message from another Claude Code agent: an in-process [teammate](../09-Agents-Patterns/agent-teams.md) or [subagent](agent-sdk-subagents.md), or a [cross-session peer](../02-Claude-Code-CLI/cross-session-messaging.md), another of your Claude Code sessions. The [desktop app](../16-Mobile-Desktop/desktop.md#work-across-sessions), which relays such messages between your sessions, declares this kind with [`fromMode`](#peer-origin-fields). To relay another agent’s output from your own application, set `isSynthetic` and `client_composed` instead. See [Peer origin fields](#peer-origin-fields) for the per-field semantics and the trust model. |
 | `task-notification` | Synthetic turn injected for a delivery that arrives without a fresh user prompt, such as a finished background task; see [`SDKTaskNotificationMessage`](#sdktasknotificationmessage) for that arm. A prompt your application [declares as a scheduled run](#declare-a-scheduled-run) carries this kind too. The optional `subkind` marks what raised the notification. See [Task-notification subkinds](#task-notification-subkinds). |
 | `coordinator` | Message from a team coordinator in an [agent team](../09-Agents-Patterns/agent-teams.md). |
 | `auto-continuation` | Synthetic turn injected when the session continues without fresh user input, such as a command result that triggers a follow-up prompt. |
@@ -2744,15 +2752,24 @@ If your application runs prompts on its own schedule, declare each run so Claude
 
 ### [](#peer-origin-fields)Peer origin fields
 
-A `peer` origin identifies which agent sent the message: an in-process [teammate](../09-Agents-Patterns/agent-teams.md) sending to `main` with `SendMessage`, or a [cross-session peer](../02-Claude-Code-CLI/cross-session-messaging.md), another of your Claude Code sessions. Cross-session peers require Claude Code v2.1.224 or later on macOS and Linux; see [cross-session messaging availability](../02-Claude-Code-CLI/cross-session-messaging.md#availability) for the native Windows requirement. A cross-session peer can run on the same machine, or on [another of your machines](../02-Claude-Code-CLI/cross-session-messaging.md#message-sessions-on-other-machines) when its message arrives through [Remote Control](../02-Claude-Code-CLI/remote-control.md).
+A `peer` origin identifies which agent sent the message: an in-process [teammate](../09-Agents-Patterns/agent-teams.md) or [subagent](agent-sdk-subagents.md), or a [cross-session peer](../02-Claude-Code-CLI/cross-session-messaging.md), another of your Claude Code sessions. Cross-session peers require Claude Code v2.1.224 or later on macOS and Linux; see [cross-session messaging availability](../02-Claude-Code-CLI/cross-session-messaging.md#availability) for the native Windows requirement. A cross-session peer can run on the same machine, or on [another of your machines](../02-Claude-Code-CLI/cross-session-messaging.md#message-sessions-on-other-machines) when its message arrives through [Remote Control](../02-Claude-Code-CLI/remote-control.md).
 
-- `from`: the teammate’s name, or the sender address for a cross-session peer. For a [one-way cross-machine message](../02-Claude-Code-CLI/cross-session-messaging.md#message-sessions-on-other-machines), the sender has no reply address and `from` is `"unknown"`. The value is sender-authored; `verifiedPeerPid` is the verified identity.
+- `from`: the teammate’s name, the subagent’s name or agent ID, or the sender address for a cross-session peer. For a [one-way cross-machine message](../02-Claude-Code-CLI/cross-session-messaging.md#message-sessions-on-other-machines), the sender has no reply address and `from` is `"unknown"`. For a cross-session peer the value is sender-authored; `verifiedPeerPid` is the verified identity.
 - `fromMode`: the sending session’s permission class, `bypass` or `prompting`. Claude Code reads it in the receiving session when it applies the [inbound controls](../02-Claude-Code-CLI/cross-session-messaging.md#control-inbound-messages). Requires Agent SDK v0.3.234 or later.
-- `senderTaskId`: the teammate’s task ID. Absent for a cross-session peer.
+- `senderTaskId`: the sender’s agent ID, set by Claude Code. Absent for a cross-session peer.
 - `name`: the sender’s display name, normalized by Claude Code: it strips Unicode control, format, surrogate, and line or paragraph separator code points, then trims the result and caps it at 64 code points with an ellipsis. Requires Claude Code v2.1.205 or later.
-- `body`: the decoded message body with the peer envelope stripped, byte-exact with what the model sees. Present for a single teammate message, absent when several are merged; for a cross-session peer, present only when the turn is exactly one peer envelope formed by Claude Code. Render `name` and `body` instead of re-parsing the message text. Before v2.1.299, merged messages kept the first message’s `body`. Requires Claude Code v2.1.205 or later.
 - `fromSession`: the sender’s host-openable session ID, set by the sender’s host so your UI can link back to the sending session. Like `from`, it is sender-asserted: use it as a navigation target only, and don’t treat it as proof of the sender’s identity. Requires Claude Code v2.1.216 or later.
 - `verifiedPeerPid`: the process ID of the process that connected to this session’s cross-session messaging socket, verified by the kernel and read from the connection itself, never from the payload. Use it, not `from`, to identify the sender: `from` is forgeable by any same-user process. The field is absent when Claude Code can’t verify it, such as on Windows or non-socket ingress, so an absent value means the sender is unverified. For relayed traffic it identifies the relay rather than the message’s author, and process IDs are recyclable, so treat it as provenance rather than an authentication token. Requires Claude Code v2.1.216 or later.
+- `body`: the text between the `<cross-session-message>` or `<agent-message>` tags in the message text, `message.content`. Requires Claude Code v2.1.205 or later. The field can be absent, and [Render a peer message](#render-a-peer-message) says what to show then.
+
+Claude can read more than the `body` field contains, because the message text can also include notes that Claude Code or the desktop app adds.
+
+#### [](#render-a-peer-message)Render a peer message
+
+To show a peer message in your app, receive it on the stream, then render it:
+
+1.  Set the [`extraArgs` option](#options) to `{ "replay-user-messages": null }` to receive peer messages on the stream as [replayed user messages](#sdkusermessagereplay), with `origin` and the text in `message.content`. Without that option, you see a peer message’s `origin` only on the [result](#sdkresultmessage) of a turn that the peer message started.
+2.  Render the `name` and `body` fields. Without a `body` field, render the message text as plain text, with its tags and any notes. Before Claude Code v2.1.299, do the same for every peer message, since a merged turn’s `body` field contains only the first message.
 
 ## [](#hook-types)Hook Types
 
@@ -4654,7 +4671,7 @@ type GrepOutput = {
 };
 ```
 
-Returns search results. The shape varies by `mode`: file list, content with matches, or match counts. In `count` mode, `numFiles` and `numMatches` are totals over the full result set, not the paginated slice. Before v2.1.208, a `head_limit` or `offset` that truncated the listed entries also truncated those totals. `totalFiles` requires Claude Code v2.1.208 or later and reports the total number of results before `head_limit` and `offset` pagination in `files_with_matches` mode. `totalLines` requires Claude Code v2.1.210 or later and reports the total number of lines before pagination in `content` mode. `timedOut` requires Claude Code v2.1.317 or later and is `true` when the search ran out of time, so results may be incomplete.
+Returns search results. The shape varies by `mode`: file list, content with matches, or the number of matching lines per file. When the `multiline` input is `true` and the pattern can match a line break, `count` mode counts matches. In `count` mode, `numFiles` and `numMatches` are totals over the full result set. Before v2.1.208, a `head_limit` or `offset` that truncated the listed entries also truncated those totals. `totalFiles` requires Claude Code v2.1.208 or later and reports the total number of results before `head_limit` and `offset` pagination in `files_with_matches` mode. `totalLines` requires Claude Code v2.1.210 or later and reports the total number of lines before pagination in `content` mode. `timedOut` requires Claude Code v2.1.317 or later and is `true` when the search ran out of time, so results may be incomplete.
 
 ### [](#taskstop-2)TaskStop
 
@@ -5713,7 +5730,7 @@ interface SpawnOptions {
 }
 ```
 
-To stop the process after you abort the query, pass the `signal` field as the `signal` option to Node’s `spawn()`. If the process runs in a VM or container, tear down the VM or container when the signal fires or the process exits.This signal does not fire the instant [`Options.abortController`](#options) aborts. The SDK first closes the process’s stdin and waits about two seconds so the CLI can shut down cleanly, then aborts this signal. To react the moment the caller aborts instead, listen on your own `Options.abortController.signal`, which your spawn function can reference from its enclosing scope.
+To stop the process after you abort the query, pass the `signal` field as the `signal` option to Node’s `spawn()`. If the process runs in a VM or container, tear down the VM or container when the signal fires or the process exits.After [`Options.abortController`](#options) aborts, the SDK closes the process’s stdin so the CLI can shut down cleanly. The SDK aborts the `signal` field up to about two seconds later, or up to seven seconds later on Windows. To react the moment the caller aborts instead, listen on your own `Options.abortController.signal`, which your spawn function can reference from its enclosing scope.
 
 ### [](#mcpsetserversresult)`McpSetServersResult`
 
@@ -5807,7 +5824,11 @@ To show how long a shell command ran, read the `duration_ms` field outside the `
 - **`worker_restart`**: the process running the task restarted in a Remote Control session or a cloud session, including one on a self-hosted runner. The status is `"stopped"`.
 - **`unfinished_at_resume`**: the resumed transcript has no record of the task’s end. The status is `"stopped"` or `"failed"`. With this reason, the `task_type` field is `"local_agent"` for a subagent, `"local_workflow"` for a workflow, and absent for a Bash command or Monitor watch. Requires Agent SDK v0.3.337 or later.
 
-When Claude Code [moves a long MCP tool call to the background](../06-MCP-Tools/General/mcp.md#automatic-backgrounding-of-long-tool-calls), the `tool_result` block for that call holds only a placeholder and the call’s real result arrives in this notification. Match the notification to the call with `tool_use_id`. On a `completed` notification, `resource_links` lists the files the tool returned by reference as [`SDKMcpResourceLink`](#sdkmcpresourcelink) entries, with the same 50-link and 64 KiB limits as [`tool_use_result.resourceLinks`](#sdkusermessage). Claude Code omits `resource_links` when the result had no links and on notifications for tasks that aren’t MCP tool calls. `resource_links` requires Agent SDK v0.3.257 or later. Claude Code prepends a notice to every task notification it sends to the model, except deliveries stamped with the [`scheduled-trigger` subkind](#task-notification-subkinds), which carry an assigned-task framing instead. The notice states that no human input has occurred, so the model doesn’t treat the notification as a user instruction or approval. To detect a task-notification turn, check `origin.kind === "task-notification"` on the [`SDKUserMessage`](#sdkusermessage) or [`SDKResultMessage`](#sdkresultmessage) rather than matching on the notice text. Read `subkind` from the same field if you need to know what raised it. Before v2.1.205, Claude Code left the notice off notifications that arrived while the session was idle.
+When Claude Code [moves a long MCP tool call to the background](../06-MCP-Tools/General/mcp.md#automatic-backgrounding-of-long-tool-calls), the `tool_result` block for that call holds only a placeholder and the call’s real result arrives in this notification. Match the notification to the call with `tool_use_id`. On a `completed` notification, `resource_links` lists the files the tool returned by reference as [`SDKMcpResourceLink`](#sdkmcpresourcelink) entries, with the same 50-link and 64 KiB limits as [`tool_use_result.resourceLinks`](#sdkusermessage). Claude Code omits `resource_links` when the result had no links and on notifications for tasks that aren’t MCP tool calls. `resource_links` requires Agent SDK v0.3.257 or later.
+
+#### [](#task-notification-notices)Task notification notices
+
+Claude Code prepends a notice to task notifications that it sends to the model, saying that they’re automated events. For the [`scheduled-trigger` subkind](#task-notification-subkinds), Claude Code prepends a different notice that also frames the delivery as an assigned task. To detect a task-notification turn, check `origin.kind === "task-notification"` on the [`SDKResultMessage`](#sdkresultmessage). To see what raised the notification, read the `origin.subkind` field.
 
 ### [](#sdktoolusesummarymessage)`SDKToolUseSummaryMessage`
 

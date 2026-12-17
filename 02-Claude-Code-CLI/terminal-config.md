@@ -2,8 +2,8 @@
 title: "Configure your terminal for Claude Code - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/terminal-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:21:30Z"
-last_modified: "Wed, 16 Dec 2026 05:19:53 GMT"
+fetched_at: "2026-12-17T06:20:26Z"
+last_modified: "Thu, 17 Dec 2026 05:36:20 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -93,7 +93,7 @@ For Ghostty, Kitty, and other terminals, look for an Option-as-Alt or Option-as-
 When Claude finishes a task or pauses for a permission prompt, and you appear to be away from the terminal, it fires a notification event. See [when each notification type fires](../07-Hooks/hooks.md#notification) for the exact timing. Surfacing this as a terminal bell or desktop notification lets you switch to other work while a long task runs. By default, Claude Code sends a desktop notification in some terminals, and a bell character or nothing in others:
 
 - **Ghostty, Kitty, and iTerm2, when Claude Code detects them**: a desktop notification, which iTerm2 shows only after you turn on its alert settings.
-- **Apple Terminal**: no sound; a silent bell character when Claude Code finds “Audible bell” off in the front Terminal window’s profile, otherwise nothing. That bell character shows as a window flash, or a Dock bounce while Terminal is in the background, if that profile’s “Visual bell” or Dock bounce option is on.
+- **Apple Terminal**: no sound. When Claude Code finds “Audible bell” off in your Terminal profile, it sends a bell character, and otherwise nothing. That bell character shows as a window flash, or a Dock bounce while Terminal is in the background, if that profile’s “Visual bell” or Dock bounce option is on.
 - **Other terminals**: nothing.
 
 To make Claude Code send the bell character whatever the terminal or profile, set [`preferredNotifChannel`](settings-reference.md#preferrednotifchannel) to `"terminal_bell"`. In Apple Terminal, also turn on **Audible bell** under **Settings \> Profiles \> Advanced** to hear it. The following settings entry sets the channel:

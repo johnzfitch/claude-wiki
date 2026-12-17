@@ -2,9 +2,9 @@
 title: "Changelog | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 category: "19-Reference"
-fetched_at: "2026-12-16T06:21:33Z"
-last_modified: "Wed, 16 Dec 2026 06:18:16 GMT"
-tags: ["api", "claude-code", "desktop", "mcp", "news-research", "plugins"]
+fetched_at: "2026-12-17T06:19:54Z"
+last_modified: "Thu, 17 Dec 2026 06:18:42 GMT"
+tags: ["api", "claude-code", "desktop", "enterprise", "mcp", "news-research", "plugins", "sdk"]
 ---
 
 # Changelog
@@ -140,6 +140,86 @@ Team
 Get updates by RSS
 
 
+Dec 16, 2026
+
+Dec 16, 2026
+
+## [Sign in to plugins with your Claude account](https://support.claude.com/changelog/sign-in-with-claude-is-now-available)
+
+Now in beta: sign up for or sign in to supported plugins with your Claude account, so you have one less login to manage.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
+Dec 16, 2026
+
+## [OpenTelemetry for the Claude Platform is generally available](https://support.claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available)
+
+OpenTelemetry for the Claude Platform is now generally available, so you can trace Claude requests in the observability platform you already use.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Managed Agents](https://support.claude.com/changelog?product=claude-managed-agents)
+
++1
+
+Dec 16, 2026
+
+## [Rust SDK for the Claude API is now available](https://support.claude.com/changelog/rust-sdk-for-claude-api)
+
+The Rust SDK for the Claude API is now available in public beta, so you can build with Claude in Rust using typed requests and responses.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Engineering](https://support.claude.com/changelog?department=engineering)
+
++1
+
+Dec 16, 2026
+
+## [Claude for PowerPoint now builds slides in parallel](https://support.claude.com/changelog/claude-for-powerpoint-parallel-slides)
+
+Claude for PowerPoint now builds several slides at once, so you can get a full deck back sooner.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Claude](https://support.claude.com/changelog?product=claude)[Claude for Microsoft 365](https://support.claude.com/changelog?surface=claude-for-microsoft-365)
+
++3
+
+Dec 16, 2026
+
+## [Security center now covers Claude for Microsoft 365](https://support.claude.com/changelog/security-center-covers-microsoft-365)
+
+Claude Enterprise admins can now review the security controls for Claude in Excel, Word, PowerPoint, and Outlook in the security center.
+
+[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
+Dec 16, 2026
+
+## [MCP tunnels are now generally available on Claude Enterprise](https://support.claude.com/changelog/mcp-tunnels-is-generally-available)
+
+Connect Claude to MCP servers inside your private network with MCP tunnels, now generally available on Claude Enterprise.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)
+
++4
+
+Dec 16, 2026
+
+## [Claude for Word now lists its redlines in one place](https://support.claude.com/changelog/claude-for-word-redlining)
+
+Claude for Word now lists its edits to a counterparty's markup as tracked changes in one place, so you can accept or reject each one.
+
+[Claude](https://support.claude.com/changelog?product=claude)[Claude for Microsoft 365](https://support.claude.com/changelog?surface=claude-for-microsoft-365)[Legal](https://support.claude.com/changelog?department=legal)
+
++3
+
+Dec 16, 2026
+
+## [You can now send and save files with managed MCP servers](https://support.claude.com/changelog/desktop-3p-mcp-file-transfers)
+
+In Claude Desktop on third-party (3P), you can now send files to the HTTP servers among your managed Model Context Protocol (MCP) servers and save the files they return.
+
+[Claude](https://support.claude.com/changelog?product=claude)[Desktop](https://support.claude.com/changelog?surface=desktop)[IT and admins](https://support.claude.com/changelog?department=it-and-admins)
+
 Dec 15, 2026
 
 Dec 15, 2026
@@ -263,91 +343,5 @@ In the Claude app for iPhone, iPad, and Android, you can now ask Claude for a pe
 [Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)[Mobile](https://support.claude.com/changelog?surface=mobile)
 
 +1
-
-Dec 14, 2026
-
-## [Model router now available in beta](https://support.claude.com/changelog/auto-model-router-beta)
-
-Admins at eligible Claude Enterprise organizations can now turn on Auto, a model router in beta that picks the model and effort level for each new chat in the unified Claude experience.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)
-
-+3
-
-Dec 13, 2026
-
-Dec 13, 2026
-
-## [Ask about your VS Code terminal](https://support.claude.com/changelog/vs-code-reads-terminal-and-tabs)
-
-You can now ask Claude why a build failed in VS Code without copying the terminal output into your prompt.
-
-[Claude Code](https://support.claude.com/changelog?product=claude-code)[IDE](https://support.claude.com/changelog?surface=ide)[Engineering](https://support.claude.com/changelog?department=engineering)
-
-+3
-
-Dec 12, 2026
-
-Dec 12, 2026
-
-## [Also shipped this week: December 7–11](https://support.claude.com/changelog/also-shipped-december-7-2026)
-
-Developers can now pick up where they left off in Claude Code, and admins get new controls for Claude Code and Claude Desktop on third-party (3P).
-
-[Claude](https://support.claude.com/changelog?product=claude)[Individual](https://support.claude.com/changelog?account=individual)[Team](https://support.claude.com/changelog?account=team)
-
-+1
-
-Dec 11, 2026
-
-Dec 11, 2026
-
-## [Dispatch in Claude Cowork is now retired](https://support.claude.com/changelog/dispatch-is-now-retired)
-
-Dispatch in Claude Cowork is now retired, and you can still save your Dispatch data from the Claude Desktop app for a limited time.
-
-[Deprecated](https://support.claude.com/changelog?stage=deprecated)[Claude](https://support.claude.com/changelog?product=claude)[Desktop](https://support.claude.com/changelog?surface=desktop)
-
-+3
-
-Dec 11, 2026
-
-## [Claude status page uptime now measured by successful requests](https://support.claude.com/changelog/status-page-uptime-from-requests)
-
-Uptime on the Claude status page is now calculated from the share of requests that succeed, reported separately for each Claude API model class, claude.ai, and Claude Code.
-
-[Claude](https://support.claude.com/changelog?product=claude)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Code](https://support.claude.com/changelog?product=claude-code)
-
-+4
-
-Dec 11, 2026
-
-## [Request full Microsoft 365 files](https://support.claude.com/changelog/request-full-microsoft-365-files)
-
-In Claude apps that can save files, Claude can now ask for the full file from Microsoft 365, not just its text.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
-
-Dec 11, 2026
-
-## [Tags on chats and sessions are now in beta](https://support.claude.com/changelog/tags-on-chats-and-sessions-beta)
-
-Claude Enterprise users can now tag a chat, Claude Code session, or Cowork task with a cost code, in beta.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)
-
-+5
-
-Dec 10, 2026
-
-Dec 10, 2026
-
-## [Accept artifact invites with your existing Claude account](https://support.claude.com/changelog/accept-artifact-invites-existing-account)
-
-You can now accept an artifact invite with your existing Claude account, even if it was sent to an email address you don't use with Claude.
-
-[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)[Individual](https://support.claude.com/changelog?account=individual)
 
 [View more](https://support.claude.com/changelog?page=2)

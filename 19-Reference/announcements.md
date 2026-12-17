@@ -2,13 +2,13 @@
 title: "Announcements \\ Anthropic"
 source_url: "https://www.anthropic.com/news/announcements"
 category: "19-Reference"
-fetched_at: "2026-12-16T06:22:33Z"
+fetched_at: "2026-12-17T06:22:07Z"
 tags: ["news-research"]
 ---
 
 # Announcements
 
-83
+84
 
 ARTICLES
 
@@ -26,6 +26,18 @@ Title
 Description
 
 
+  ### Advancing the Model Hardware Standard with Arm
+
+  We’re working with Arm and HHMI Janelia to expand the range of physical devices AI agents can operate through the Model Hardware Standard.
+
+  Dec 16, 2026
+
+  Dec 16, 2026
+
+  ### Advancing the Model Hardware Standard with Arm
+
+  We’re working with Arm and HHMI Janelia to expand the range of physical devices AI agents can operate through the Model Hardware Standard.
+
   ### Updating the alignment and AI R&D risk assessments from our August Risk Report
 
   We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development.
@@ -301,18 +313,6 @@ Description
   ### Funding better evaluations of AI’s impact on wellbeing
 
   We’re launching a \$5 million grant program to fund independent research into how AI impacts users’ wellbeing.
-
-  ### Mariano-Florentino (Tino) Cuéllar to join Anthropic as Chief Global Affairs Officer
-
-  Mariano-Florentino (Tino) Cuéllar will join Anthropic as its first Chief Global Affairs Officer.
-
-  Aug 4, 2026
-
-  Aug 4, 2026
-
-  ### Mariano-Florentino (Tino) Cuéllar to join Anthropic as Chief Global Affairs Officer
-
-  Mariano-Florentino (Tino) Cuéllar will join Anthropic as its first Chief Global Affairs Officer.
 
 See more
 
@@ -324,7 +324,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 

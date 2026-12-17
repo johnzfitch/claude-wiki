@@ -2,11 +2,13 @@
 title: "Compare cloud providers | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18466110-compare-cloud-providers"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-16T06:22:02Z"
+fetched_at: "2026-12-17T06:20:11Z"
 tags: ["claude-ai"]
 ---
 
 # Compare cloud providers
+
+November 16, 2026
 
 
 Claude Desktop on 3P works with Amazon Bedrock, Google Cloud, and Microsoft Foundry. The biggest difference is who processes conversation data. AWS and Google Cloud do this on their own platforms. On Microsoft Foundry, Anthropic does.

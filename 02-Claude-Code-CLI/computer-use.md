@@ -2,8 +2,8 @@
 title: "Let Claude use your computer from the CLI - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/computer-use"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:16Z"
-last_modified: "Fri, 11 Dec 2026 05:00:52 GMT"
+fetched_at: "2026-12-17T06:20:20Z"
+last_modified: "Thu, 17 Dec 2026 05:48:06 GMT"
 tags: ["claude-code", "cli", "desktop"]
 ---
 
@@ -99,7 +99,7 @@ Grant macOS permissions
 
 The first time Claude tries to use your computer, you’ll see a prompt to grant two macOS permissions:
 
-- **Accessibility**: lets Claude click, type, and scroll
+- **Accessibility**: lets Claude click, type, and scroll. On macOS 27.0 to 27.2, look for **Device Control and Data Access** in System Settings instead.
 - **Screen Recording**: lets Claude see what’s on your screen
 
 The prompt includes links to open the relevant System Settings pane. Grant both, then select **Try again** in the prompt. macOS may require you to restart Claude Code after granting Screen Recording.

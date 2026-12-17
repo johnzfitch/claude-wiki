@@ -2,8 +2,7 @@
 title: "Claude for Government | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/government"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-16T06:20:40Z"
-last_modified: "Wed, 16 Dec 2026 06:12:44 GMT"
+fetched_at: "2026-12-17T06:20:08Z"
 tags: ["authorization", "case-studies", "security"]
 ---
 
@@ -104,7 +103,7 @@ Update the COBOL backlog years ahead of plan. Claude Code reads legacy systems, 
 
 ### Fix vulnerabilities in mission systems
 
-Find exploitable flaws before an attacker does. Claude scans mission codebases, ranks findings by how risky they are, and proposes fixes. Your security team approves every patch. Built for cyber commands and defense program offices.
+Find exploitable flaws before an attacker does. Claude scans mission codebases, ranks findings by how risky they are, and proposes fixes. Your security team approves every patch. Built for government cybersecurity teams.
 
 ### Serve residents faster
 
@@ -116,29 +115,23 @@ Ship agentic features into the products your organizations already use. Build on
 
 ## Flexible deployment for any environment
 
-### API
-
-Available on AWS and Google Cloud with authorizations up to FedRAMP High and IL6
-
-### Claude Gov models
-
-For classified environments on AWS—built for national security missions
+[See security details](#panel)
 
 ### Claude for Government
 
 For federal, state, and local agencies, delivered in a FedRAMP High–authorized environment
 
-## Availability
+### API
 
-[See security details](#panel)
+Available on AWS GovCloud and Google Cloud with authorizations up to FedRAMP High
 
-FedRAMP High
+### Claude Code and Claude Desktop
 
-DoD IL5
+Available through your cloud. FedRAMP High follows your region
 
-Classified
+### Claude Enterprise
 
-[TABLE]
+Not FedRAMP authorized today. For government uses that don’t require it
 
 ## Security details
 
@@ -148,7 +141,7 @@ Claude for Government runs in a dedicated, pre-authorized environment built for 
 
 ## Data classification
 
-Claude for Government is built for controlled unclassified information and high-impact systems, and your account team covers export-controlled requirements during contracting. Claude Enterprise is independently assessed against the federal standard for safeguarding controlled unclassified information (NIST 800-171), but isn't designed for export-controlled data. Through your own cloud, Claude works with whatever your environment is cleared to hold.
+Claude for Government is built for controlled unclassified information and high-impact systems, and your account team covers export-controlled requirements during contracting. Claude Enterprise is independently assessed against the federal standard for safeguarding controlled unclassified information (NIST 800-171), but isn't designed for export-controlled data. Through your own cloud, the data Claude can handle depends on your provider’s authorization for Claude models.
 
 ## Where your data stays
 
@@ -220,7 +213,7 @@ Read more about [Claude Code](https://claude.com/resources/articles/bringing-cla
 
 The Claude API can be used via Amazon Bedrock (in AWS GovCloud - FedRAMP High) and Google Vertex with Assured Workloads (FedRAMP-High). The Claude API from Anthropic (including Claude Platform on AWS) is not FedRAMP authorized today, so use Bedrock or Vertex when you need a FedRAMP environment.
 
-For more information, see [Claude in Amazon Bedrock: Approved for use in FedRAMP High and DoD IL4/5 workloads](../19-Reference/claude-in-amazon-bedrock-fedramp-high.md) and [Claude on Vertex AI](../04-API-Reference/Guides/build-with-claude-claude-on-vertex-ai.md).
+For more information, see [Claude on Vertex AI](../04-API-Reference/Guides/build-with-claude-claude-on-vertex-ai.md).
 
 ### What models are available in Claude for Government?
 
@@ -244,9 +237,9 @@ Learn more: [Where things stand with the Department of War.](../19-Reference/whe
 
 ### What types of data can be used in Claude?
 
-CUI (Controlled Unclassified Information) and FIPS 199 High Impact data are authorized in Claude for Government, which is FedRAMP High authorized.
+FIPS 199 High Impact data and most CUI (Controlled Unclassified Information) can be processed in Claude for Government, which is FedRAMP High authorized.
 
-For ITAR-controlled data, use Claude through Amazon Bedrock in AWS GovCloud (US), which supports DoD IL4/IL5 workloads. Claude for Government and Vertex AI are not IL5 environments.
+For ITAR-controlled data, use Claude through Amazon Bedrock in AWS GovCloud (US).
 
 For most other government agencies like State and Local handling PHI or PII, Anthropic offers a HIPAA-ready configuration for Enterprise and API customers, including the ability to sign a Business Associate Agreement (BAA).
 
@@ -258,7 +251,7 @@ You can learn more here:
 
 ### What is Claude’s FedRAMP authorization level?
 
-Claude for Government and Claude via Amazon Bedrock in AWS GovCloud and Google Vertex with Assured Workloads are all FedRAMP-High. Amazon Bedrock in AWS GovCloud is also approved for DoD IL4/IL5 workloads, and Bedrock in the AWS US East/West regions supports FedRAMP Moderate. Claude Enterprise and the Claude API from Anthropic are not FedRAMP authorized today. However, we are pursuing FedRAMP Moderate authorization for Claude Enterprise through the FedRAMP 20x program, and we’re listed as “in process” on the [FedRAMP Marketplace](https://www.fedramp.gov/marketplace/products/FR2633053633/). We don’t have a confirmed timeline to share yet.
+Claude for Government and Claude via Amazon Bedrock in AWS GovCloud and Google Vertex with Assured Workloads are all FedRAMP-High. Bedrock in the AWS US East/West regions supports FedRAMP Moderate. Claude Enterprise and the Claude API from Anthropic are not FedRAMP authorized today. However, we are pursuing FedRAMP Moderate authorization for Claude Enterprise through the FedRAMP 20x program, and we’re listed as “in process” on the [FedRAMP Marketplace](https://www.fedramp.gov/marketplace/products/FR2633053633/). We don’t have a confirmed timeline to share yet.
 
 ### Are Claude’s models themselves FedRAMP authorized?
 
@@ -276,11 +269,7 @@ See [How do I find Claude for Government in the FedRAMP Marketplace?](https://tr
 
 ### Can I use Claude for CUI (Controlled Unclassified Information)?
 
-CUI data can be processed in a FedRAMP High environment via Claude for Government, Bedrock, or Vertex. For Claude Enterprise, a third-party NIST SP 800-171r3 attestation is available under NDA. It’s not a government authorization or a CMMC certification, so customers determine suitability: [\[Anthropic\] 2026 NIST 800-171r3 Attestation Letter](https://trust.anthropic.com/resources?s=zfucqt7j6yandbrsvlk2&name=%5Banthropic%5D-2026-nist-800-171-r-3-attestation-letter)
-
-### Can I use Claude in IL6/Secret environments?
-
-Claude is available in the AWS Secret region (IL6) via Amazon Bedrock. Claude is also available through Amazon Bedrock in AWS Top Secret regions. For classified environments, work with your AWS account team.
+Most CUI can be processed in a FedRAMP High environment via Claude for Government, Bedrock, or Vertex. For Claude Enterprise, a third-party NIST SP 800-171r3 attestation is available under NDA. It’s not a government authorization or a CMMC certification, so customers determine suitability: [\[Anthropic\] 2026 NIST 800-171r3 Attestation Letter](https://trust.anthropic.com/resources?s=zfucqt7j6yandbrsvlk2&name=%5Banthropic%5D-2026-nist-800-171-r-3-attestation-letter)
 
 ### If a customer purchases Claude Enterprise via AWS Marketplace, is that FedRAMP?
 

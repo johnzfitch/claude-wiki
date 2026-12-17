@@ -2,8 +2,8 @@
 title: "Continue local sessions from any device with Remote Control - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/remote-control"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:21:27Z"
-last_modified: "Wed, 16 Dec 2026 05:24:52 GMT"
+fetched_at: "2026-12-17T06:20:23Z"
+last_modified: "Thu, 17 Dec 2026 05:36:19 GMT"
 tags: ["claude-code", "mobile", "security"]
 ---
 
@@ -14,6 +14,7 @@ Back to top
 - [Requirements](#requirements)
 - [Start a Remote Control session](#start-a-remote-control-session)
   - [Check connection status](#check-connection-status)
+  - [Start a new session from your phone or browser](#start-a-new-session-from-your-phone-or-browser)
   - [Connect from another device](#connect-from-another-device)
   - [What connected devices see](#what-connected-devices-see)
   - [Fork a session from your browser](#fork-a-session-from-your-browser)
@@ -82,7 +83,7 @@ Remote Control is a Claude Code feature. For conversations in other Claude produ
 Before using Remote Control, confirm that your environment meets these conditions:
 
 - **Subscription**: available on Pro, Max, Ultra, Team, and Enterprise plans. API keys are not supported. On Team and Enterprise, an Owner must first enable the Remote Control toggle in [Claude Code admin settings](https://claude.ai/admin-settings/claude-code).
-- **Custom roles**: if your Enterprise organization manages your access with [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), your roles must give you both the cloud sessions permission and the **Claude Code remote control** permission. If either is missing, `/remote-control` shows [`Remote Control is disabled by your organization's policy`](#remote-control-is-disabled-by-your-organizations-policy). Ask an Owner to check your roles and add what’s missing at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
+- **Custom roles**: if your Enterprise organization manages your access with [custom roles](https://support.claude.com/en/articles/13930452), your roles must give you both the cloud sessions permission and the **Claude Code remote control** permission. If either is missing, `/remote-control` shows [`Remote Control is disabled by your organization's policy`](#remote-control-is-disabled-by-your-organizations-policy). Ask an Owner to check your roles and add what’s missing at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
 - **Authentication**: run `claude` and use `/login` to sign in through claude.ai if you haven’t already. Without an eligible login, `claude remote-control` exits with an error, while `claude --remote-control` starts an interactive session with Remote Control off.
 - **API endpoint**: not available in any of these configurations:
   - You use Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry.
@@ -173,6 +174,18 @@ While Remote Control is connected, an interactive terminal session shows an `/rc
 
 If `/remote-control` opens a dialog that says `Remote Control isn't connected.`, follow the step the dialog gives, such as running `/login` or selecting **Continue** and trying again.
 
+### [](#start-a-new-session-from-your-phone-or-browser)Start a new session from your phone or browser
+
+To start a session on your computer from your phone or browser, first make a folder on that computer available:
+
+- **Desktop app**: set the [Remote Control dropdown](../16-Mobile-Desktop/desktop.md#choose-what-remote-control-does) to **Continue and start new sessions** or **Only start new sessions**. If you don’t see the dropdown, use the terminal. If your folder isn’t in the **Folders** list in Desktop’s settings and you [trust it](permissions.md#project-allow-rules-and-workspace-trust), add the folder to the list. When you add a folder, Desktop marks it as trusted. Leave the app open.
+- **Terminal**: run `claude remote-control` in the folder and leave it running.
+
+With the computer awake, pick the folder on your other device and send your first message:
+
+- **At [claude.ai/code](https://claude.ai/code)**: open the [environment selector](cloud-environments.md#configure-your-environment) and select your computer or folder under **Remote Control**, or your computer under **Other machines**. If you selected a computer, click the folder shown beside the selector to choose a different folder.
+- **In the Claude app**: open the **Code** tab, tap your computer in the **Devices** list, and choose the folder.
+
 ### [](#connect-from-another-device)Connect from another device
 
 Once a Remote Control session is active, you have a few ways to connect from another device:
@@ -213,16 +226,16 @@ To try a different direction without interrupting a session, open it at [claude.
 
 ### [](#enable-remote-control-for-all-sessions)Enable Remote Control for all sessions
 
-Remote Control only activates when you explicitly run `claude remote-control`, `claude --remote-control`, or `/remote-control`, unless auto-connect is turned on. To turn auto-connect on for every interactive session, run `/config` inside Claude Code and set **Enable Remote Control for all sessions**. The toggle takes three values:
+To auto-connect every interactive session to Remote Control, run `/config` inside Claude Code and set the **Enable Remote Control for all sessions** option to one of three values:
 
 - **`on`**: connect automatically when an interactive session starts.
 - **`off`**: turn auto-connect off in your user settings.
 - **`default`**: clear your choice and follow your organization’s admin default if one is set, otherwise Claude Code’s own default. When the default that applies to you is on, Claude Code asks you in a terminal session before it turns auto-connect on. If you set `DISABLE_TELEMETRY` or `DO_NOT_TRACK`, see [Auto-connect with `DISABLE_TELEMETRY` or `DO_NOT_TRACK` set](#auto-connect-with-disable-telemetry-or-do-not-track).
 
-The VS Code extension and the Desktop app also have an auto-connect toggle:
+The VS Code extension and the Desktop app also have an auto-connect setting:
 
 - **VS Code extension**: **Enable Remote Control for all sessions** in the [command menu’s](vs-code-settings.md#command-menu) Settings section.
-- **Desktop app**: **Connect new sessions to Remote Control** in **Settings \> Code** or **Settings \> Claude Code**. See [Control which sessions appear on your other devices](../16-Mobile-Desktop/desktop.md#control-which-sessions-appear-on-your-other-devices).
+- **Desktop app**: see [Control which sessions appear on your other devices](../16-Mobile-Desktop/desktop.md#control-which-sessions-appear-on-your-other-devices).
 
 To turn auto-connect on from settings instead, set [`remoteControlAtStartup`](settings-reference.md#remotecontrolatstartup) to `true`. For terminal sessions, the result depends on where you set the key:
 
@@ -336,7 +349,7 @@ Remote Control and [cloud sessions](claude-code-on-the-web.md) both use the clau
 
 |  | Trigger | Claude runs on | Setup | Best for |
 |:---|:---|:---|:---|:---|
-| [Remote Control](remote-control.md) | Drive a running session from [claude.ai/code](https://claude.ai/code) or the Claude mobile app | Your machine (CLI, Desktop, or VS Code) | Run [`claude remote-control` or `/remote-control`](remote-control.md#start-a-remote-control-session) | Steering in-progress work from another device |
+| [Remote Control](remote-control.md) | Start or drive a session from [claude.ai/code](https://claude.ai/code) or the Claude mobile app | Your machine (CLI, Desktop, or VS Code) | Run [`claude remote-control` or `/remote-control`](remote-control.md#start-a-remote-control-session) | Steering in-progress work from another device |
 | [Channels](channels.md) | Push events from a chat app like Telegram or Discord, or your own server | Your machine (CLI) | [Install a channel plugin](channels.md#quickstart) or [build your own](channels-reference.md) | Reacting to external events like CI failures or chat messages |
 | [Self-hosted environments](../13-Enterprise-Admin/self-hosted-environments.md) | Start a [cloud session](claude-code-on-the-web.md) and pick your organization’s environment | Your organization’s infrastructure | [Deploy runners](../13-Enterprise-Admin/self-hosted-environments-quickstart.md), on Team and Enterprise plans | Cloud sessions that must run inside your network |
 | [Scheduled tasks](scheduled-tasks.md) | Set a schedule | [CLI](scheduled-tasks.md), [Desktop](../16-Mobile-Desktop/desktop-scheduled-tasks.md), or [cloud](code-claude-com-web-scheduled-tasks.md) | Pick a frequency | Recurring automation like daily reviews |
@@ -491,7 +504,7 @@ A policy blocks Remote Control. Check these causes in order:
 - **The message doesn’t say to contact your organization admin**: with the [HIPAA configuration](hipaa-setup.md) applied, Remote Control is off by default, and an Owner can turn it on once the unified HIPAA configuration is applied. Before v2.1.267, this case showed “Remote Control isn’t available for your organization due to its compliance policy” instead.
   - **To check**: run `/status` and look for `HIPAA` on the `Organization configuration` line
   - **To turn it on**: ask an Owner to follow [Cloud sessions and Remote Control under the HIPAA configuration](hipaa-setup.md#cloud-sessions-and-remote-control-under-the-hipaa-configuration), then restart Claude Code
-- **Remote Control works for others in your organization but not for you**: if your Enterprise organization manages your access with [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), your roles can be the cause. Remote Control needs both the cloud sessions permission and the **Claude Code remote control** permission. Ask an Owner to check whether your roles include both and add what’s missing at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
+- **Remote Control works for others in your organization but not for you**: if your Enterprise organization manages your access with [custom roles](https://support.claude.com/en/articles/13930452), your roles can be the cause. Remote Control needs both the cloud sessions permission and the **Claude Code remote control** permission. Ask an Owner to check whether your roles include both and add what’s missing at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
 - **An Owner sees a [Zero Data Retention](zero-data-retention.md) banner in [admin settings](https://claude.ai/admin-settings/claude-code)**: Remote Control isn’t available for your organization, and an Owner can’t turn it on.
 - **Otherwise, an Owner hasn’t enabled it for your organization**: Remote Control is off by default on Team and Enterprise plans. An Owner can enable it at [claude.ai/admin-settings/claude-code](https://claude.ai/admin-settings/claude-code) by turning on the **Remote Control** toggle. This toggle is a server-side organization setting.
 

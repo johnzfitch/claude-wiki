@@ -2,8 +2,8 @@
 title: "Use Claude Code features in the SDK - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/claude-code-features"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-12T06:20:19Z"
-last_modified: "Sat, 12 Dec 2026 04:36:17 GMT"
+fetched_at: "2026-12-17T06:20:07Z"
+last_modified: "Thu, 17 Dec 2026 05:36:21 GMT"
 tags: ["agents", "claude-code", "hooks", "sdk", "skills"]
 ---
 
@@ -109,7 +109,7 @@ Omitting `settingSources` is equivalent to `["user", "project", "local"]`. The `
 | Input | Behavior | To disable |
 |:---|:---|:---|
 | Managed policy settings | Endpoint-managed policy, such as an MDM plist, registry policy, or managed settings file, loads from the host. [Server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) are fetched on an [eligible configuration](../13-Enterprise-Admin/server-managed-settings.md#platform-availability) when the session authenticates with a qualifying credential, such as an organization OAuth login, a directly configured API key, or a `user_oauth` [Anthropic profile](../02-Claude-Code-CLI/authentication.md#anthropic-profiles-and-federation-credentials) | Endpoint policy: remove the managed settings file, plist, or registry policy from the host. Server-managed settings: an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) in your Claude organization controls them; you can’t disable them from the SDK |
-| `~/.claude.json` global config | Always read | Relocate with `CLAUDE_CONFIG_DIR` in `env` |
+| `~/.claude.json` global config | Read with any `settingSources` value. To load the file’s MCP servers, include the `"user"` source for user-scope servers and the `"local"` source for local-scope servers | Relocate with `CLAUDE_CONFIG_DIR` in `env` |
 | Auto memory at `~/.claude/projects/<project>/memory/` | Loaded into the system prompt at session start. The agent writes new memories there with the standard `Write` and `Edit` tools rather than a dedicated memory tool, so those tools must be enabled for the agent to save memories | Set `autoMemoryEnabled: false` in settings, or `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` in `env` |
 | [claude.ai MCP connectors](../06-MCP-Tools/General/mcp.md#use-mcp-servers-from-claude-ai) | Loaded when the session authenticates with your claude.ai login. Not loaded when `CLAUDE_CODE_OAUTH_TOKEN` holds a token from [`claude setup-token`](../02-Claude-Code-CLI/authentication.md#generate-a-long-lived-token). Passing `mcpServers: {}` does not suppress the connectors | Set `strictMcpConfig: true`, [`disableClaudeAiConnectors: true`](../06-MCP-Tools/General/mcp.md#disable-claude-ai-connectors) in settings, or `ENABLE_CLAUDEAI_MCP_SERVERS=false` in `env` |
 | [`sandbox.credentials`](../02-Claude-Code-CLI/settings-reference.md#sandbox-credentials) `deny` entries and file `mask` entries in `~/.claude/settings.json` | When the [command sandbox](../02-Claude-Code-CLI/sandboxing.md) runs, Claude Code applies the `deny` entries and keeps the `credentials.files` `mask` entries as restrictions even when `settingSources` excludes user settings. Claude Code uses these entries only to narrow what sandboxed commands can access | Remove the entries from `~/.claude/settings.json` |

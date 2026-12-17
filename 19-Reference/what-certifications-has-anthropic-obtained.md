@@ -2,7 +2,7 @@
 title: "What Certifications has Anthropic obtained? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10015870-what-certifications-has-anthropic-obtained"
 category: "19-Reference"
-fetched_at: "2026-12-16T06:21:58Z"
+fetched_at: "2026-12-17T06:20:44Z"
 tags: ["news-research"]
 ---
 

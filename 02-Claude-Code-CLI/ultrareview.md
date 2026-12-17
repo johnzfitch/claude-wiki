@@ -2,8 +2,8 @@
 title: "Find bugs with ultrareview - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/ultrareview"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:21:07Z"
-last_modified: "Wed, 16 Dec 2026 06:02:28 GMT"
+fetched_at: "2026-12-17T06:20:43Z"
+last_modified: "Thu, 17 Dec 2026 05:43:54 GMT"
 tags: ["claude-code", "cli"]
 ---
 
@@ -11,6 +11,7 @@ tags: ["claude-code", "cli"]
 
 Back to top
 
+- [Requirements](#requirements)
 - [Run ultrareview from the CLI](#run-ultrareview-from-the-cli)
   - [Review against a different base](#review-against-a-different-base)
   - [Review a pull request](#review-a-pull-request)
@@ -42,7 +43,15 @@ Ultrareview is a deep code review that runs as a [cloud session](claude-code-on-
 - **Broader coverage**: a larger fleet of reviewer agents explores the change in parallel, which surfaces issues that a local review can miss
 - **No local resource use**: the review runs entirely in a cloud sandbox, so your terminal stays free for other work while it runs
 
-Ultrareview requires authentication with a claude.ai account because it runs as a cloud session on Anthropic’s infrastructure. If you are signed in with an API key only, run `/login` and authenticate with claude.ai first. Ultrareview is not available when using Claude Code with Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry, and it is not available to organizations that have enabled Zero Data Retention or have the [HIPAA configuration](hipaa-setup.md) applied. In these cases, `/code-review ultra` runs a local review in your session instead. Organizations that use [customer-managed encryption keys](../04-API-Reference/Other/manage-claude-cmek.md) (CMEK) can’t run ultrareview. To review your changes locally, run `/code-review`.
+## [](#requirements)Requirements
+
+Ultrareview requires authentication with a claude.ai account because it runs as a cloud session on Anthropic’s infrastructure. To switch from an API key, unset `ANTHROPIC_API_KEY` or any other [credential that takes priority over a `/login` sign-in](authentication.md#authentication-precedence), restart Claude Code, then run `/login` with your claude.ai account. Your plan, provider, and organization also affect whether you can run ultrareview:
+
+- **Team and Enterprise plans**: you need Claude Code v2.1.321 or later, access to [cloud sessions](claude-code-on-the-web.md), and [usage credits turned on](#pricing-and-free-runs) for your organization. On an earlier version, `/code-review ultra` runs a local review in your session instead.
+- **Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry**: ultrareview isn’t available, and `/code-review ultra` runs a local review in your session instead
+- **Compliance settings**: you can’t run ultrareview if your organization has enabled Zero Data Retention, has the [HIPAA configuration](hipaa-setup.md) applied to Claude Code and Cowork, or uses [customer-managed encryption keys](../04-API-Reference/Other/manage-claude-cmek.md) (CMEK)
+
+If you can’t run ultrareview, run `/code-review` to review your changes locally.
 
 ## [](#run-ultrareview-from-the-cli)Run ultrareview from the CLI
 
@@ -114,12 +123,13 @@ Ultrareview is a premium feature that bills against usage credits rather than yo
 
 | Plan | Included free runs | After free runs |
 |----|----|----|
-| Pro | 3 free runs | billed as [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
-| Max | 3 free runs | billed as [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
-| Ultra | 3 free runs | billed as [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
+| Pro | 3 free runs | billed as [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) |
+| Max | 3 free runs | billed as [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) |
+| Ultra | 3 free runs | billed as [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) |
+| Team and Enterprise | none | billed to your organization |
 
 - **Free runs**: the three Pro, Max, and Ultra runs are a one-time allotment per account and don’t refresh.
-- **Cost per review**: after you use the free runs, typically \$5 to \$25 in usage credits depending on the size of the change, matching the estimate the launch dialog shows.
+- **Cost per review**: after any free runs, typically \$5 to \$25 depending on the size of the change, matching the estimate the launch dialog shows.
 - **When a run counts**: once the cloud session starts. A review you stop early or that fails to complete still uses a free run; a paid review bills only for the portion that ran.
 
 Because ultrareview always bills as usage credits outside the free runs, your account or organization must have usage credits turned on before you can launch a paid review. If usage credits aren’t turned on, Claude Code blocks the launch. If you can manage billing for your account, Claude Code links you to the billing settings where you can turn on usage credits. You can also run `/usage-credits` to check or change your usage-credits setting. Claude Code asks you to confirm usage-credits billing once per conversation: when you start a new conversation, for example with `/clear`, Claude Code shows the confirmation again for the next paid review.
@@ -146,7 +156,7 @@ claude ultrareview origin/main
 
 Without arguments, the subcommand reviews the diff between your current branch and the default branch, with the same [whole-repository fallback](#diff-limits-and-fallbacks) as `/code-review ultra` when no merge base exists. Pass a PR number to [review a pull request on `github.com`](#review-a-pull-request), or a base branch to review against it; [base-branch handling](#review-against-a-different-base) matches the interactive command. You consent to the whole-repository fallback and to the billing and terms prompt when you run the subcommand, so the run doesn’t stop to confirm them. Running it yourself is what counts as consent. When Claude runs the subcommand for you instead, for example through the Bash tool, Claude Code refuses the whole-repository review.
 
-`claude -p '/code-review ultra'` doesn’t get you the findings, so use `claude ultrareview` in scripts. The `-p` run launches the cloud review and exits without waiting for it. When the review would bill usage credits, the `-p` run stops without launching it.
+Where [ultrareview is available](#requirements), `claude -p '/code-review ultra'` doesn’t get you the findings, so use `claude ultrareview` in scripts. With `claude -p`, Claude Code launches the cloud review and exits without waiting for it. When the review would bill usage credits, the `-p` run can stop without launching it.
 
 | Flag | Description |
 |----|----|
@@ -189,7 +199,7 @@ Both reviews examine code, but you use them at different stages of your workflow
 | Runs | locally in your session | in a cloud sandbox |
 | Depth | scales with the effort argument | multi-agent fleet with independent verification |
 | Duration | seconds to a few minutes | roughly 5 to 15 minutes |
-| Cost | counts toward normal usage | free runs, then roughly \$5 to \$25 per review as usage credits |
+| Cost | counts toward normal usage | roughly \$5 to \$25 per review after any free runs |
 | Best for | quick feedback while iterating | pre-merge confidence on substantial changes |
 
 Use `/code-review` for fast feedback as you work, or pass a PR number to review a teammate’s pull request before approving it. Use `/code-review ultra` before merging a substantial change when you want a deeper pass that catches issues a local review might miss.

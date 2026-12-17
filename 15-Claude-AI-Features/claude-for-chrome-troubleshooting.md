@@ -2,7 +2,7 @@
 title: "Claude in Chrome troubleshooting | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12902405-claude-in-chrome-troubleshooting"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-16T06:22:09Z"
+fetched_at: "2026-12-17T06:20:55Z"
 tags: ["claude-ai", "claude-code", "desktop"]
 ---
 
@@ -19,7 +19,7 @@ Claude in Chrome is available on paid plans (Pro, Max, Ultra, Team, and Enterpri
 
 On Pro, Max, Ultra, and Team plans, and on Enterprise plans where an admin has enabled it, the side panel now runs as a Claude Cowork session, so it uses the same interface as Cowork on the web and desktop. Your conversations are saved to your history and can be reopened on your other devices. The Cowork side panel also defaults to "Automatically approve" mode, so Claude works continuously and pauses only when an action needs your approval.
 
-For details, see **[Get started with Claude in Chrome](get-started-with-claude-in-chrome-claude-help-center.md)**.
+For details, see **[Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173)**.
 
 ## I don't see the Cowork side panel
 
@@ -91,9 +91,9 @@ Your feedback directly shapes how we improve Claude's browser capabilities and s
 
 - **Report suspected prompt injection** if Claude behaves unexpectedly.
 
-  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#1e6b6d7b6c6d7f787b6a675e7f706a766c716e777d307d7173)** to report any safety issues or unexpected behaviors.
+  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#cbbeb8aeb9b8aaadaebfb28baaa5bfa3b9a4bba2a8e5a8a4a6)** to report any safety issues or unexpected behaviors.
 
-- **[Contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)** for technical issues or account problems.
+- **[Contact Support](how-to-get-support.md)** for technical issues or account problems.
 
 ### What we're learning
 

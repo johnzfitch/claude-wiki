@@ -2,8 +2,8 @@
 title: "Measure plugin cost and usage - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/measure"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-03T06:30:03Z"
-last_modified: "Thu, 03 Dec 2026 06:26:14 GMT"
+fetched_at: "2026-12-17T06:20:28Z"
+last_modified: "Thu, 17 Dec 2026 05:58:45 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -64,6 +64,9 @@ Component inventory
   MCP servers (1)  formatter-tools  (tool schemas resolved at runtime; not counted)
   LSP servers (0)
 
+Permissions
+  Hook PostToolUse: ${CLAUDE_PLUGIN_ROOT}/scripts/format.sh
+
 Projected token cost
   Always-on:   ~146 tok   added to every session
 
@@ -78,7 +81,7 @@ Per-component (rounded)
   Token counts are estimates and may differ from actual usage.
 ```
 
-Each part of the output answers a different question:
+These parts of the output help you measure cost:
 
 - **Component inventory**: what Claude Code found in the plugin. Commands are counted with skills, so `format-all` appears under `Skills`. Hooks and MCP servers get no cost estimate and no per-component row; to see what a plugin’s MCP tools add, run `/context` in a session with the plugin enabled and read the `MCP tools` category.
 - **Always-on**: the tokens that the names and descriptions of the plugin’s skills, agents, and commands add to every session where the plugin is enabled, whether or not anything runs. This is the number every user carries, and the one to reduce.
@@ -114,6 +117,7 @@ On the **Installed** tab of `/plugin`, an enabled marketplace plugin the user in
 - Plugins loaded with `--plugin-dir` or from a skills directory
 - Plugins enabled through managed settings, or mounted from a [seed directory](plugins-org.md#seed-containers-and-ci)
 - Plugins that include a theme, output style, monitor, or workflow, because those are in use without a tracked invocation
+- Plugins the user marked as favorites
 
 A plugin’s [language server](plugins-components.md#lsp-servers) counts as used when it delivers diagnostics or answers a code navigation request, so an LSP plugin whose server is active in your sessions isn’t listed as unused. When the user’s organization sets [`strictKnownMarketplaces`](plugins-org.md#restrict-what-users-can-install), neither the header nor the last-used time appears.
 
@@ -150,13 +154,13 @@ These OpenTelemetry events and attributes answer each plugin question from your 
 
 ### [](#redacted-plugin-names-in-your-backend)Redacted plugin names in your backend
 
-Plugins from the official marketplace report their plugin name and marketplace name to your backend verbatim. Every other plugin’s name is redacted or omitted by default, including a plugin from your organization’s own marketplace. The plugin’s [trust tier](plugins-security.md#find-plugins-in-telemetry) decides which. To get real names on some events, set the [`OTEL_LOG_TOOL_DETAILS`](../13-Enterprise-Admin/monitoring-usage.md#common-configuration-variables) environment variable to `1` on the machines that export telemetry, for example in the `env` block of the same [managed settings](../13-Enterprise-Admin/monitoring-usage.md#administrator-configuration) that configure the exporter:
+Plugins from the official marketplace report their plugin name and marketplace name to your backend verbatim. On plugin and skill events, every other plugin’s name is redacted or omitted by default, including a plugin from your organization’s own marketplace. The plugin’s [trust tier](plugins-security.md#find-plugins-in-telemetry) decides which. To get real names on some events, set the [`OTEL_LOG_TOOL_DETAILS`](../13-Enterprise-Admin/monitoring-usage.md#common-configuration-variables) environment variable to `1` on the machines that export telemetry, for example in the `env` block of the same [managed settings](../13-Enterprise-Admin/monitoring-usage.md#administrator-configuration) that configure the exporter:
 
 | Event | Default | With `OTEL_LOG_TOOL_DETAILS=1` |
 |:---|:---|:---|
 | `plugin_loaded` | `plugin.name` and `marketplace.name` are the literal string `third-party` | Real names |
 | `plugin_installed`, `skill_activated` | `plugin.name` and `marketplace.name` omitted; on `skill_activated`, `skill.name` is `custom_skill` | Real names |
-| Cost counter | `plugin.name` is `third-party`; `marketplace.name` absent | Real `plugin.name`; `marketplace.name` still absent |
+| Cost counter | `plugin.name` is `third-party` or [the real name](../13-Enterprise-Admin/monitoring-usage.md#cost-counter); `marketplace.name` absent | Real `plugin.name`; `marketplace.name` still absent |
 
 On `plugin_loaded`, `plugin_id_hash` still identifies each plugin by default, so you can count distinct third-party plugins.
 

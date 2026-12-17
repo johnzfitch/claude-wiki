@@ -2,8 +2,8 @@
 title: "Create a Claude Code plugin - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/create"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-10T06:25:19Z"
-last_modified: "Thu, 10 Dec 2026 05:21:59 GMT"
+fetched_at: "2026-12-17T06:20:27Z"
+last_modified: "Thu, 17 Dec 2026 05:38:02 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -145,7 +145,7 @@ Check the manifest and the skill’s frontmatter before you run anything:
 claude plugin validate ./my-first-plugin
 ```
 
-The command prints the manifest path it checked and `✔ Validation passed`. If it prints `✘ Validation failed` instead, each line above that result line names the field to fix. Look up each message under [`claude plugin validate` reports errors](plugins-troubleshooting.md#claude-plugin-validate-reports-errors).
+The command prints the manifest path it checked and `✔ Validation passed`. If it prints `✘ Validation failed` instead, fix the errors it lists and run it again. For fixes to some messages, see [`claude plugin validate` reports errors](plugins-troubleshooting.md#claude-plugin-validate-reports-errors).
 
 5
 
@@ -395,7 +395,12 @@ While the originals are still under `.claude/`, they stay loaded alongside the p
 - **Skills and agents**: the plugin’s skills and agents carry the `my-plugin:` prefix. `/deploy` and `/my-plugin:deploy` both work, and Claude sees `reviewer` and `my-plugin:reviewer` as two subagents.
 - **Hooks**: hooks have no prefix, so a hook that is in both your settings file and `hooks/hooks.json` runs twice each time its event fires.
 
-After you’ve confirmed the plugin works, delete the originals from `.claude/` and remove the `hooks` object from your settings file.
+To remove these duplicates, wait until the plugin loads [without the `--plugin-dir` flag](#load-a-plugin-for-everyone-in-one-repository), then clean up the originals:
+
+- **Keep**: agent files in `.claude/agents/` that set `permissionMode`, `hooks`, `mcpServers`, or `initialPrompt`, because [plugin agents ignore those fields](plugins-components.md#frontmatter-fields-in-plugin-agents)
+- **Delete**: the other skill, agent, and command files in `.claude/` that you copied into the plugin, and the `hooks` object in your settings file
+
+Skip the cleanup if you also work where [a repository plugin doesn’t load](plugins-loading.md#check-why-a-repository-plugin-didnt-load), such as a `claude -p` run in a CI checkout that was never trusted.
 
 ## [](#next-steps)Next steps
 

@@ -2,8 +2,8 @@
 title: "Authentication - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/authentication"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-15T06:24:17Z"
-last_modified: "Tue, 15 Dec 2026 01:15:53 GMT"
+fetched_at: "2026-12-17T06:20:15Z"
+last_modified: "Thu, 17 Dec 2026 05:36:22 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -18,6 +18,7 @@ Back to top
   - [Claude for Teams or Enterprise](#claude-for-teams-or-enterprise)
   - [Claude Console authentication](#claude-console-authentication)
   - [Sign in without an API key](#sign-in-without-an-api-key)
+  - [Turn off sign-ins without an API key](#turn-off-sign-ins-without-an-api-key)
   - [Stop offering the keyless sign-in on managed machines](#stop-offering-the-keyless-sign-in-on-managed-machines)
   - [Cloud provider authentication](#cloud-provider-authentication)
   - [Restrict login to your organization](#restrict-login-to-your-organization)
@@ -132,7 +133,7 @@ Add users
 You can add users through either method:
 
 - Bulk invite users from the Console’s Members page at [platform.claude.com/settings/members](../04-API-Reference/Other/settings-users.md): click **Invite to organization**
-- [Set up SSO](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso)
+- [Set up SSO](../21-Account-Support/setting-up-single-sign-on-sso.md)
 
 3
 
@@ -168,13 +169,25 @@ In practice, the profile stores an OAuth login while an API key is a static cred
 - You sign in from the terminal, the `forceLoginMethod` setting is `"console"`, and no settings file sets `forceLoginOrgUUID`, until you retry from the error screen after a failed sign-in
 - A managed settings source on your machine, such as the managed settings file, an MDM profile, or the cached server-managed settings, exists but Claude Code [can’t read it](../13-Enterprise-Admin/managed-settings.md#invalid-entries-in-managed-settings) and no other managed source supplies a policy
 
-Unset `ANTHROPIC_API_KEY` before you sign in without a key. After you sign in without a key, you have a profile instead of a stored API key:
+If your organization [turned off sign-ins without an API key](#turn-off-sign-ins-without-an-api-key), choose **Create an API key** at the `/login` prompt. Unset `ANTHROPIC_API_KEY` before you sign in without a key. After you sign in without a key, you have a profile instead of a stored API key:
 
 - **Which profile it writes**: Claude Code writes the profile named by `ANTHROPIC_PROFILE`, or your active profile, or `default`. If that profile is a federation profile, Claude Code refuses the sign-in instead of overwriting it
 - **What it signs you out of**: Claude Code signs you out of any claude.ai login stored on the machine
 - **How to undo it**: run `/logout`, which removes and revokes the credential this sign-in wrote
 
 Everything else about profiles applies to this sign-in, including where it ranks against your other credentials, the `Profile` row you get in `/status`, and the features that need a claude.ai login. See [Anthropic profiles and federation credentials](#anthropic-profiles-and-federation-credentials).
+
+#### [](#turn-off-sign-ins-without-an-api-key)Turn off sign-ins without an API key
+
+You can make developers use an API key when they sign in to Claude Code with Console. On your Claude Console organization’s [Security](../04-API-Reference/Other/playground.md) page, turn off **Allow signing in to apps without an API key**. You need the [Admin role](../04-API-Reference/Other/manage-claude-admin-api.md#organization-roles-and-permissions) in that organization. Before you turn it off, prepare the developers that it affects:
+
+- **Developers who sign in to Claude Code with Console**: on the Security page, check that the **Allow creating new API keys** setting is on. Give each developer a [role that can create API keys](#claude-console-authentication). Developers need both to keep signing in to your Console organization.
+- **People who use other apps**: turning off sign-ins without an API key also stops [`ant auth login`](../04-API-Reference/Other/cli-sdks-libraries-cli-authentication.md) and signing in to Claude Desktop with a Console account. Have them [use an API key with `ant`](../04-API-Reference/Other/cli-sdks-libraries-cli-authentication.md#api-key) and [set up Claude Desktop with an API key](https://claude.com/docs/third-party/claude-desktop/claude-api).
+
+After you turn it off:
+
+- **New sign-ins**: developers choose **Create an API key** at the `/login` prompt, or the option that creates an API key in VS Code. If they choose **Sign in with your Console account** instead, the sign-in fails. They may see `This organization doesn't allow signing in without an API key. Use an API key, or ask an admin.`
+- **Existing sign-ins [without an API key](#sign-in-without-an-api-key)**: most end within eight hours, but some last longer. To move a developer to an API key sooner, have them log out with `/logout`, or with `ant auth logout` if `ant auth login` created the sign-in. Then they run `/login` and choose **Create an API key**.
 
 #### [](#stop-offering-the-keyless-sign-in-on-managed-machines)Stop offering the keyless sign-in on managed machines
 
@@ -274,7 +287,7 @@ Before the earlier date, sign in again in the browser with `/login` or `claude a
 
 ### [](#renew-an-expiring-login)Renew an expiring login
 
-Starting on the earlier of your login’s [two end dates](#check-when-a-stored-login-ends), Claude Code shows a warning at startup: `Your login expires in 3 days · run /login to renew`. Run `/login` to renew. The warning appears only when a claude.ai login is the active credential.
+Starting on the earlier of your login’s [two end dates](#check-when-a-stored-login-ends), Claude Code shows a warning with text such as `login expires in 3 days`. Run `/login` to renew. The warning appears only when a claude.ai login is the active credential.
 
 #### [](#after-the-login-expires)After the login expires
 

@@ -2,7 +2,7 @@
 title: "How large is the context window on paid Claude plans? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-16T06:22:32Z"
+fetched_at: "2026-12-17T06:21:40Z"
 tags: ["billing", "claude-code"]
 ---
 

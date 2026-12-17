@@ -2,8 +2,8 @@
 title: "Plugin commands reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/cli-reference"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-10T06:25:02Z"
-last_modified: "Thu, 10 Dec 2026 05:55:30 GMT"
+fetched_at: "2026-12-17T06:20:22Z"
+last_modified: "Thu, 17 Dec 2026 05:36:21 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -321,7 +321,7 @@ claude plugin list [options]
 | Flag | Description |
 |:---|:---|
 | `--json` | Print the list as JSON |
-| `--available` | Also list plugins your marketplaces offer that you haven’t installed. Has no effect without `--json` |
+| `--available` | Also list marketplace plugins that aren’t installed, or are installed only for other projects. Has no effect without `--json` |
 | `--data-size [plugin]` | Measure each installed plugin’s [saved data directory](#what-an-uninstall-deletes-and-keeps), or only the named plugin’s, given as `name@marketplace`. Has no effect without `--json`. If the name has no install record, the command prints `--data-size names a plugin that is not installed` and exits `1` instead of printing the list. Requires Claude Code v2.1.285 or later |
 
 Claude Code groups the human-readable output by how each plugin loads:
@@ -353,7 +353,7 @@ With `--json`, Claude Code prints an array with one object per installation. Eac
 | `mcpServerNamespace` | string | The `<plugin-name>` part of each [`plugin:<plugin-name>:<server-name>` server name](../06-MCP-Tools/General/mcp.md#plugin-provided-mcp-servers). Present with the `mcpServers` field. Requires Claude Code v2.1.335 or later |
 | `errors` | array of strings | Load errors |
 | `notes` | array of strings | Warnings that aren’t load errors, such as authoring issues or [packages that aren’t installed](plugins-loading.md#when-the-dependency-install-fails-or-is-skipped) |
-| `errorDetails` | array of objects | One object per `errors` entry, giving its diagnostic `type` and the names it refers to, such as the plugin, marketplace, server, or file. Requires Claude Code v2.1.268 or later |
+| `errorDetails` | array of objects | One object per `errors` entry, giving its diagnostic `type` and the names it refers to, such as the plugin, marketplace, server, or file. Requires Claude Code v2.1.268 or later. From v2.1.349, the `cause` field on some objects names what went wrong, such as `not-enabled` or `not-cached` |
 | `noteDetails` | array of objects | The same detail objects for each `notes` entry. Requires Claude Code v2.1.268 or later |
 | `hasUserConfig` | boolean | Present and `true` when the plugin loaded and its manifest declares [`userConfig` options](plugins-reference.md#user-configuration). Absent for a plugin that failed to load, whatever its manifest declares. Requires Claude Code v2.1.285 or later |
 | `requiredByOrganization` | boolean | Present and `true` for a synced plugin that [your organization requires](plugins-loading.md#control-which-synced-plugins-load). Requires Claude Code v2.1.335 or later |
@@ -361,7 +361,7 @@ With `--json`, Claude Code prints an array with one object per installation. Eac
 | `dataDirSize` | object | With `--data-size`, the size of the plugin’s [saved data directory](#what-an-uninstall-deletes-and-keeps) as `bytes` and `human`; absent when the directory is missing or empty. Marketplace installs only. Requires Claude Code v2.1.285 or later |
 | `dataDirUnreadable` | boolean | With `--data-size`, `true` when the saved data directory exists but couldn’t be measured. Marketplace installs only. Requires Claude Code v2.1.285 or later |
 
-With `--json --available`, Claude Code prints one object instead of an array. Its `installed` field holds the array of installed-plugin objects, and its `available` field holds one object per uninstalled marketplace plugin with the fields below.
+With `--json --available`, Claude Code prints one object instead of an array. The object’s `installed` field contains the array of installed-plugin objects. The `available` field contains one object per marketplace plugin that isn’t installed, or is installed only for other projects. Each object in `available` has the fields below.
 
 | Field | Type | Description |
 |:---|:---|:---|
@@ -372,6 +372,8 @@ With `--json --available`, Claude Code prints one object instead of an array. It
 | `description` | string | The entry’s description, when it has one |
 | `version` | string | The entry’s version, when it declares one |
 | `installCount` | number | Install count, when Claude Code has one for the plugin |
+| `onlyInOtherProjects` | boolean | Present and `true` when the plugin is installed only for other projects. Requires Claude Code v2.1.349 or later |
+| `notInSettings` | boolean | Present whenever `onlyInOtherProjects` is present. The value is `true` when no settings that apply in this project turn the plugin on or off, otherwise `false`. Requires Claude Code v2.1.349 or later |
 
 ### [](#plugin-details)plugin details
 
@@ -390,6 +392,7 @@ claude plugin details formatter
 Claude Code prints the plugin’s name, version, description, and source, then these sections:
 
 - **`Component inventory`**: the plugin’s skills, agents, hooks, MCP servers, and LSP servers
+- **`Permissions`**: tools that skills and commands pre-approve, shell commands they run, and hook commands. Requires Claude Code v2.1.349 or later and [feature-flag fetching](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching)
 - **`Projected token cost`**: the always-on tokens the plugin adds to every session
 - **`Per-component (rounded)`**: always-on and on-invoke estimates for each skill, agent, and command. Omitted when the plugin has none
 
@@ -482,6 +485,7 @@ The optional `target` defaults to the current directory and takes any of these f
 - A single `prompt.md` or `case.yaml` file
 - An installed plugin as `name` or `name@marketplace`
 - `name@skills-dir`
+- `name@inline`, for a plugin folder that you [load with `--plugin-dir`](plugin-evals.md#choose-what-to-evaluate). Requires Claude Code v2.1.349 or later.
 
 Put the target before `--tag`, `--allow-tools`, [`--disallow-tools`](plugin-evals.md#disallow-tools), and `--json`. A target written after one of them can be read as a tag, a tool name, or the JSON output path. This table lists the options most runs use. Run `claude plugin eval --help` for the complete set, including `--case`, `--tag`, `--output-dir`, `--report`, `--allow-real-servers`, `--keep-temp`, and `--verbose`.
 
@@ -507,7 +511,7 @@ The exit code reports how the run ended. To act on it in a pipeline, see [Run ev
 | Exit code | Meaning |
 |:---|:---|
 | `0` | The suite passed: every case meets the threshold and nothing else failed the run |
-| `1` | A failing case, a load error, an untrusted plugin directory, a run that [ended on an API error](plugin-evals.md#runs-ended-on-an-api-error), or another cause listed under [Run evals in CI](plugin-evals.md#run-evals-in-ci) |
+| `1` | A failing case, a load error, an untrusted plugin directory, a run that [ended on an API error](plugin-evals.md#runs-ended-on-an-api-error), or another failure |
 | `2` | A partial run |
 | `130` | Interrupted |
 | `143` | Terminated |
@@ -820,13 +824,14 @@ Claude Code prints `Successfully updated marketplace: your-marketplace`. When yo
 
 ## [](#plugin-in-a-session)/plugin in a session
 
-Inside an interactive session, `/plugin` opens the plugin panel. Each subcommand opens the panel on a tab, runs an action there, or prints a result inline. `/plugins` and `/marketplace` are aliases for `/plugin`. You can run these commands only in an interactive terminal session. In a non-interactive run such as `claude -p`, Claude Code replies that `/plugin` isn’t available in this environment. For which surfaces have `/plugin`, how to install without it, and what each panel tab shows, see [Install and manage plugins](discover-plugins.md). A `<plugin>` is a plugin `name` or `name@marketplace`. The table below lists the session forms. The shell subcommands `init`, `update`, `details`, `restore-set-aside`, `prune`, `eval`, `eval init`, and `test` have no session form.
+Inside an interactive session, `/plugin` opens the plugin panel. Each subcommand opens the panel on a tab, runs an action there, or prints a result inline. `/plugins` and `/marketplace` are aliases for `/plugin`. You can run these commands only in an interactive terminal session. In a `claude -p` run, Claude Code replies that `/plugin` isn’t available in this environment. For which surfaces have `/plugin`, how to install without it, and what each panel tab shows, see [Install and manage plugins](discover-plugins.md). A `<plugin>` is a plugin `name` or `name@marketplace`. The table below lists the session forms. The shell subcommands `init`, `update`, `details`, `restore-set-aside`, `prune`, `eval`, `eval init`, and `test` have no session form.
 
 | Command | Aliases | What it does |
 |:---|:---|:---|
 | `/plugin` |  | Opens the panel on the **Discover** tab |
 | `/plugin help` |  | Prints the list of `/plugin` subcommands inline. Requires Claude Code v2.1.337 or later |
 | `/plugin list [--enabled|--disabled]` | `ls` | Prints your marketplace-installed plugins inline, with version, scope, and status. A filter flag shows only that state. A plugin whose enable state hasn’t been applied yet is marked `run /reload-plugins to apply` |
+| `/plugin errors` |  | Opens the **Errors** tab, in sessions where [`/notifications`](../02-Claude-Code-CLI/commands.md#all-commands) is available. Anywhere else it opens the panel on the **Discover** tab |
 | `/plugin install` | `i` | Opens the **Discover** tab |
 | `/plugin install <plugin>` | `i` | With `name` alone, opens the plugin’s details in the **Discover** tab. If you type `name@marketplace`, the plugin [installs at user scope](discover-plugins.md#install-a-plugin) on v2.1.339 or later |
 | `/plugin install <git address>` | `i` | Installs the repository’s plugin at user scope when you [type the command](discover-plugins.md#install-from-a-git-address). With several plugins in the repository, lists their names instead. If you pass a path, you see [`Marketplace "<name>" not found`](plugins-troubleshooting.md#marketplace-not-found). Requires Claude Code v2.1.337 or later |
@@ -837,7 +842,7 @@ Inside an interactive session, `/plugin` opens the plugin panel. Each subcommand
 | `/plugin disable <plugin>` |  | Opens the plugin on the **Installed** or **Built-in** tab and disables it |
 | `/plugin uninstall <plugin>` |  | Opens the **Installed** tab at the plugin and uninstalls it |
 | `/plugin configure <plugin>` | `config` | Opens the plugin’s [`userConfig`](plugins-reference.md) dialog, or reports that the plugin declares none |
-| `/plugin validate <path>` |  | Prints the same report as `claude plugin validate`, inline |
+| `/plugin validate <path>` |  | Prints the validation result inline |
 | `/plugin tag [path] [--push] [--dry-run] [--force]` |  | Creates the release tag as `claude plugin tag` does. Accepts `--push`, `--dry-run`, and `--force` or `-f`; with any other flag or an extra argument, Claude Code prints usage instead |
 | `/plugin marketplace` | `market` | Does nothing visible. Pass `add`, `list`, `update`, or `remove` |
 | `/plugin marketplace add [source]` | `market add` | With a source, adds it and reports the result. Without one, opens the **Add marketplace** input |

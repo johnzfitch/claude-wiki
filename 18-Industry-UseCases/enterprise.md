@@ -2,7 +2,8 @@
 title: "Claude Enterprise plan | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/enterprise"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-16T06:23:26Z"
+fetched_at: "2026-12-17T06:21:58Z"
+last_modified: "Thu, 17 Dec 2026 06:16:51 GMT"
 tags: ["case-studies", "enterprise"]
 ---
 
@@ -12,7 +13,7 @@ The frontier, on every desk
 
 Put Claude to work across your organization. Help everyone think deeper, do more, and build securely.
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Build on Claude Platform](https://www.claude.com/platform/api)
+[Get Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_solutions_enterprise)[Build on Claude Platform](https://www.claude.com/platform/api)
 
 ## Trusted by the world’s leading organizations
 
@@ -377,7 +378,7 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Troubleshoot errors and runtime issues
 - Identify code optimizations and performance improvements
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Claude Code for Enterprise](../15-Claude-AI-Features/product-claude-code-enterprise.md)
+[Claude Code for Enterprise](../15-Claude-AI-Features/product-claude-code-enterprise.md)
 
 ### Marketing
 
@@ -386,16 +387,12 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Develop marketing campaign strategies
 - Create post campaign performance reports
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)
-
 ### Sales
 
 - Analyze sales calls to craft tailored account plans
 - Develop objection handling strategies
 - Build compelling and tailored pitches
 - Interpret sales metrics and KPIs
-
-[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ### Product Management
 
@@ -404,16 +401,12 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Create product specifications and requirements documents
 - Interpret product usage metrics and KPIs
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)
-
 ### Human Resources
 
 - Summarize candidate feedback into hiring recommendations
 - Create performance review templates and calibration summaries
 - Develop learning and development programs
 - Interpret headcount and workforce planning metrics
-
-[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ### Security
 
@@ -422,8 +415,6 @@ Audit our use of the deprecated legacy-auth library across the monorepo. Generat
 - Correlate signals across logs and tools
 - Draft incident reports and post-mortems
 - Build detection rules and tune existing ones
-
-[Get Enterprise plan](https://claude.ai/create/enterprise)
 
 ## Get the Enterprise plan
 
@@ -438,7 +429,7 @@ US\$20 + tax
 Per seat / month, billed annually.  
 Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
 
-[Get the Enterprise plan](https://claude.ai/create/enterprise)[Chat about your plan](https://claude.ai/account-advisor)
+[Get the Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_solutions_enterprise)[Chat about your plan](https://claude.ai/account-advisor)
 
 [Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
@@ -676,7 +667,7 @@ Report
 
 ## Ready to bring Claude to your organization?
 
-[Get Enterprise plan](https://claude.ai/create/enterprise)[Build on Claude Platform](https://www.claude.com/platform/api)
+[Get Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_solutions_enterprise)[Build on Claude Platform](https://www.claude.com/platform/api)
 
 - 
 

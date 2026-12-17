@@ -2,11 +2,13 @@
 title: "How to create custom skills | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:21:39Z"
+fetched_at: "2026-12-17T06:20:39Z"
 tags: ["claude-code", "security", "skills"]
 ---
 
 # How to create custom skills
+
+Updated today
 
 
 Skills are available for users on Free, Pro, Max, Ultra, Team, and Enterprise plans. This feature requires **[code execution to be enabled](../15-Claude-AI-Features/create-and-edit-files-with-claude.md#h_1c99382190)**. Skills are also available in beta for Claude Code users and for all API users using the code execution tool.
@@ -95,7 +97,7 @@ Every skill consists of a directory containing at minimum a skill.md file, which
 
 **description:** A clear description of what the skill does and when to use it.
 
-- This is critical—Claude uses this to determine when to invoke your skill (200 characters maximum).
+- This is critical—Claude uses this to determine when to invoke your skill (1,024 characters maximum).
 
 - **Example:** Apply Acme Corp brand guidelines to presentations and documents, including official colors, fonts, and logo usage.
 

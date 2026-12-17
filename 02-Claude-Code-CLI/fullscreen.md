@@ -2,8 +2,8 @@
 title: "Fullscreen rendering - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/fullscreen"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:20:53Z"
-last_modified: "Wed, 16 Dec 2026 05:19:54 GMT"
+fetched_at: "2026-12-17T06:20:20Z"
+last_modified: "Thu, 17 Dec 2026 05:41:55 GMT"
 tags: ["claude-code", "search"]
 ---
 
@@ -112,7 +112,7 @@ Fullscreen rendering captures mouse events and handles them inside Claude Code:
 - **Click in the prompt input** to position your cursor anywhere in the text you’re typing.
 - **Click a suggestion in the `/` command or `@` file list** to accept it. Hovering highlights the row under your cursor.
 - **Click an option in a select menu** to choose it, such as in `/model` or a permission prompt. If a click doesn’t choose the option, click again or use the keyboard.
-- **Click an option in a multi-select menu** to toggle it, and click the submit button to confirm your choices. Clicking a free-text row, such as the `Other` row in a multiple-choice question, focuses its input field so you can type an answer.
+- **Click an option in a multi-select menu** to toggle it, and click the submit button to confirm your choices. Click a free-text row to type an answer.
 - **Click a setting’s value in the `/config` panel** to change it, and scroll the settings list with the mouse wheel. Requires Claude Code v2.1.271 or later.
 - **Scroll a select or multi-select menu with the mouse wheel** when it has more options than it shows at once, such as the `/model` list in a short terminal window. The wheel scrolls the list while the pointer is over its options. Requires Claude Code v2.1.280 or later.
 - **Scroll an overflowing list with its scrollbar.** In list panels such as `/skills`, `/mcp`, and `/plugin`’s Installed list, a scrollbar appears beside a list with more rows than fit while the pointer is over it. Click the track to jump to that point, or drag the thumb. Requires Claude Code v2.1.281 or later.

@@ -2,8 +2,8 @@
 title: "Schema Reference - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/specification/draft/schema"
 category: "06-MCP-Tools/Spec"
-fetched_at: "2026-11-25T06:24:56Z"
-last_modified: "Tue, 24 Nov 2026 22:16:19 GMT"
+fetched_at: "2026-12-17T06:20:49Z"
+last_modified: "Thu, 17 Dec 2026 05:32:55 GMT"
 tags: ["mcp", "mcp-spec", "prompting"]
 ---
 
@@ -3320,6 +3320,28 @@ interface Prompt {
 
 A prompt or prompt template that the server offers.
 
+Example: Code review prompt with arguments[](#prompt-example-code-review-prompt-with-arguments)
+
+```
+{
+  “name”: “code_review”,
+  “title”: “Request Code Review”,
+  “description”: “Asks the LLM to analyze code quality and suggest improvements”,
+  “arguments”: [
+    {
+      “name”: “code”,
+      “description”: “The code to review”,
+      “required”: true
+    },
+    {
+      “name”: “focus”,
+      “description”: “Aspect of the code to focus on, such as security or performance”,
+      “required”: false
+    }
+  ]
+} Copy
+```
+
 icons?: Icon\[\][](#prompt-icons)
 
 Optional set of sized icons that the client can display in a user interface.
@@ -4059,6 +4081,22 @@ interface ResourceTemplate {
 }
 
 A template description for resources available on the server.
+
+Example: File resource template with annotations[](#resourcetemplate-example-file-resource-template-with-annotations)
+
+```
+{
+  “uriTemplate”: “file:///project/docs/{name}.md”,
+  “name”: “project_docs”,
+  “title”: “Project Documentation”,
+  “description”: “Markdown documentation pages in the project directory”,
+  “mimeType”: “text/markdown”,
+  “annotations”: {
+    “audience”: [“user”, “assistant”],
+    “priority”: 0.8
+  }
+} Copy
+```
 
 icons?: Icon\[\][](#resourcetemplate-icons)
 
@@ -6277,6 +6315,28 @@ Additional properties describing a [Tool](#tool) to clients.
 NOTE: all properties in `ToolAnnotations` are **hints**. They are not guaranteed to provide a faithful description of tool behavior (including descriptive properties like `title`).
 
 Clients should never make tool use decisions based on `ToolAnnotations` received from untrusted servers.
+
+Example: Read-only tool[](#toolannotations-example-read-only-tool)
+
+```
+{
+  “title”: “Web Search”,
+  “readOnlyHint”: true,
+  “openWorldHint”: true
+} Copy
+```
+
+Example: Destructive, idempotent tool[](#toolannotations-example-destructive-idempotent-tool)
+
+```
+{
+  “title”: “Delete File”,
+  “readOnlyHint”: false,
+  “destructiveHint”: true,
+  “idempotentHint”: true,
+  “openWorldHint”: false
+} Copy
+```
 
 title?: string[](#toolannotations-title)
 

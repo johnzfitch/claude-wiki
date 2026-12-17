@@ -2,13 +2,13 @@
 title: "Zapier Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/zapier"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-16T06:23:14Z"
+fetched_at: "2026-12-17T06:21:00Z"
 tags: ["api", "case-studies", "enterprise"]
 ---
 
 # Zapier builds an AI-first remote culture with Claude Enterprise
 
-[See Enterprise plan](enterprise.md#pricing)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -86,7 +86,7 @@ US\$20 + tax
 Per seat / month, billed annually.  
 Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
 
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
+[Get the Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_customers_zapier)
 
 Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
 

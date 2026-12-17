@@ -2,13 +2,13 @@
 title: "Physical AI \\ Anthropic"
 source_url: "https://www.anthropic.com/news/physical-ai"
 category: "19-Reference"
-fetched_at: "2026-12-16T06:22:47Z"
+fetched_at: "2026-12-17T06:21:26Z"
 tags: ["news-research"]
 ---
 
 # Physical AI
 
-7
+8
 
 ARTICLES
 
@@ -25,6 +25,18 @@ Title
 
 Description
 
+
+  ### Advancing the Model Hardware Standard with Arm
+
+  We’re working with Arm and HHMI Janelia to expand the range of physical devices AI agents can operate through the Model Hardware Standard.
+
+  Dec 16, 2026
+
+  Dec 16, 2026
+
+  ### Advancing the Model Hardware Standard with Arm
+
+  We’re working with Arm and HHMI Janelia to expand the range of physical devices AI agents can operate through the Model Hardware Standard.
 
   ### University of Washington: Bringing AI agents to the bench
 
@@ -118,7 +130,7 @@ Description
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 

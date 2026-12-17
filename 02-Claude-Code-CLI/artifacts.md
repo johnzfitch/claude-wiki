@@ -2,8 +2,8 @@
 title: "Share session output as artifacts - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/artifacts"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:20:46Z"
-last_modified: "Wed, 16 Dec 2026 05:19:55 GMT"
+fetched_at: "2026-12-17T06:20:17Z"
+last_modified: "Thu, 17 Dec 2026 05:38:49 GMT"
 tags: ["claude-code", "connectors", "mcp"]
 ---
 
@@ -244,7 +244,7 @@ By default, when a published page calls a connector, the call uses the account o
 
 When you plan to share a connector-backed page, ask Claude to include a fallback message in each live section that names the connector it needs. A viewer who’s missing the connection then sees what to connect instead of an empty section. You can [share a connector-backed page](#share-an-artifact) within your organization or publicly, as your plan and organization settings allow. Connector calls don’t run for a viewer who opens the public link without signing in to claude.ai, or from outside your organization. That viewer sees the page without its live sections.
 
-If you turn on [live sharing](../22-Safety-Policy/get-started-with-claude-data.md#h_9b12806a2a) for a dashboard, the calls you share run through your account. Check what data the dashboard shows before you share it.
+If you turn on [live sharing](https://support.claude.com/en/articles/17454700-get-started-with-claude-data#h_9b12806a2a) for a dashboard, the calls you share run through your account. Check what data the dashboard shows before you share it.
 
 ### [](#the-page-shows-no-live-data-for-a-viewer)The page shows no live data for a viewer
 
@@ -263,7 +263,7 @@ An artifact can offer people a file the page generates, such as a CSV export of 
 Add a button that downloads this table as a CSV file.
 ```
 
-Claude declares the downloads capability as part of publishing. To let someone in your Team or Enterprise organization save the file, give them a role above **Viewer**, such as **Commenter**, in the [share dialog](#share-an-artifact). People outside your organization whose only access is a public link can’t save it.
+Claude declares the downloads capability as part of publishing. People in your Team or Enterprise organization can save files from most artifacts you share with them, even with the **Viewer** role. If someone with that role can’t save a file, try giving them a higher role, such as **Commenter**, in the [share dialog](#share-an-artifact). People outside your organization whose only access is a public link can’t use the download control on your page.
 
 ## [](#what-you-can-build)What you can build
 
@@ -325,15 +325,15 @@ Claude treats your design system as higher precedence than its own choices, and 
 
 ## [](#start-from-a-slides-design-or-docs-template)Start an artifact from a template
 
-The [artifact templates](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_11d5a9a5fa) on your claude.ai account also work from Claude Code. For example, use the [Claude Design](../15-Claude-AI-Features/get-started-with-claude-design.md) template for a visual design, or the [Claude Docs](../15-Claude-AI-Features/get-started-with-claude-docs.md) template for a document other people will read and edit. Your account can include others, such as Sheets, Whiteboards, or Data. To see which ones your session has, ask Claude to list the artifact templates available to you. To use a template from Claude Code, you need:
+The [artifact templates](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_11d5a9a5fa) on your claude.ai account also work from Claude Code. For example, use the [Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design) template for a visual design, or the [Claude Docs](../15-Claude-AI-Features/get-started-with-claude-docs.md) template for a document other people will read and edit. Your account can include others, such as Sheets, Whiteboards, or Data. To see which ones your session has, ask Claude to list the artifact templates available to you. To use a template from Claude Code, you need:
 
 - A session where [artifacts are available](#availability)
-- On Team and Enterprise plans, the template turned on for your organization. If it’s off, ask an Owner to [turn the template on](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_6e06d8f1a8) under [**Organization settings \> Artifacts**](https://claude.ai/admin-settings/artifacts) on claude.ai.
-- On Enterprise plans with custom roles, a role that [includes the template](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_d830917488)
+- On Team and Enterprise plans, the template turned on for your organization. If it’s off, ask an Owner to [turn the template on](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md#h_6e06d8f1a8) under [**Organization settings \> Artifacts**](https://claude.ai/admin-settings/artifacts) on claude.ai.
+- On Enterprise plans with custom roles, a role that [includes the template](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md#h_d830917488)
 - For the Docs and Sheets templates, the [Claude Docs connector](#write-a-document-with-claude-docs), which Claude uses to write the content of both. If you [turned the connector off](../06-MCP-Tools/General/mcp.md#disable-claude-ai-connectors), turn it back on first.
 - Claude Code v2.1.265 or later, if you start the Design template with its [`/design` command](#draft-a-design-canvas)
 
-To start from a template, name it or describe what you want, such as “write this plan up as a doc for the team” or “make a shared task spreadsheet”. Claude picks the matching template, fills it from your request and from what the session already has, and gives you the link. To get a file instead, name the format, such as `.csv`. To edit the artifact yourself, open the link, which goes to that template’s editor on claude.ai. You can also keep asking Claude for changes from your session. For export formats, see [View and export](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them#h_1403132eb8).
+To start from a template, name it or describe what you want, such as “write this plan up as a doc for the team” or “make a shared task spreadsheet”. Claude picks the matching template, fills it from your request and from what the session already has, and gives you the link. To get a file instead, name the format, such as `.csv`. To edit the artifact yourself, open the link, which goes to that template’s editor on claude.ai. You can also keep asking Claude for changes from your session. For export formats, see [View and export](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_1403132eb8).
 
 ### [](#draft-a-design-canvas)Draft a design canvas
 
@@ -371,7 +371,7 @@ If your repository synced to standalone Claude Design at claude.ai/design, which
 
 Find the artifact's link
 
-Open [**Settings \> Design systems**](https://claude.ai/settings/design-systems) on claude.ai, select the design system, and copy the artifact’s link. If the design system is missing or tagged **Standalone**, your next step depends on who owns it:
+Open [**Design systems** settings](https://claude.ai/settings/design-systems) on claude.ai, select the design system, and copy the artifact’s link. If the design system is missing or tagged **Standalone**, your next step depends on who owns it:
 
 - **You own it**: check [whether and how you can move it](../15-Claude-AI-Features/move-from-standalone-claude-design-to-claude.md), then repeat this step.
 - **Someone else owns it**: ask for the link. If it hasn’t moved, send them the [move guide](../15-Claude-AI-Features/move-from-standalone-claude-design-to-claude.md).
@@ -386,13 +386,13 @@ If someone else owns the artifact, ask them to make you an [editor](#let-someone
 
 Start the sync
 
-Run `/design-sync`. Claude looks up the old design system first, so complete any sign-in or consent step it asks for, such as typing `/design-login`.
+Run `/design-sync`.
 
 4
 
 Give Claude the artifact's link
 
-When Claude reports that it can’t reach standalone projects and asks where to sync, answer with the artifact’s link. If the sync stops without asking, check the [`/design-sync` requirements](#design-sync-requirements).
+When Claude asks where to sync, answer with the artifact’s link. If the sync stops without asking, check the [`/design-sync` requirements](#design-sync-requirements).
 
 5
 
@@ -414,7 +414,7 @@ If `/design-sync` says it can’t publish, offers only to build locally, or ends
 | Version | Claude Code v2.1.334 or later, or v2.1.329 or later with [feature-flag fetching](env-vars.md#features-that-need-feature-flag-fetching) on |
 | Telemetry or feature flags off | You can keep `DISABLE_TELEMETRY`, `DO_NOT_TRACK`, or `CLAUDE_CODE_DISABLE_FEATURE_FLAGS` set on v2.1.334 or later, so update if your version is earlier. To publish with one set, also leave `ANTHROPIC_BASE_URL` unset or pointing at `api.anthropic.com`. |
 | Session | A local session where [artifacts are available](#availability) for your plan and sign-in. [Cloud sessions](claude-code-on-the-web.md) and [`claude remote-control`](remote-control.md) sessions can’t sync to an artifact. |
-| First artifact on Team or Enterprise | **Design systems** turned on under [**Organization settings \> Artifacts**](https://claude.ai/admin-settings/artifacts), plus the [**Design systems** capability](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_d830917488) if your organization uses custom roles. The setting is off by default on Enterprise. Ask an Owner for either. |
+| First artifact on Team or Enterprise | **Design systems** turned on under [**Organization settings \> Artifacts**](https://claude.ai/admin-settings/artifacts), plus the [**Design systems** capability](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md#h_d830917488) if your organization uses custom roles. The setting is off by default on Enterprise. Ask an Owner for either. |
 | Existing artifact | You own the artifact or are an [editor](#let-someone-edit-with-you), and it has no [public link](#share-an-artifact). The owner can make you an editor or remove the public link. |
 | Size | At most 4,080 published files and 256 MiB in total. Count up to two files per component, plus the moved files on your first sync after a [move from standalone](#move-a-design-system-from-standalone-claude-design). To fit, tell Claude which components to exclude, and commit the `.design-sync/config.json` change. Before v2.1.334, a sync can stop at about 1,000 files, so update Claude Code. |
 
@@ -428,7 +428,7 @@ Each artifact is served under a strict Content Security Policy (CSP) that limits
 | Other external requests | The CSP blocks all other third-party scripts. An image from your server or a `fetch`, XHR, or WebSocket call to your API fails. Claude therefore loads any library the page needs from one of the allowed CDNs, inlines all other CSS and JavaScript, and embeds images as data URIs. [Connector calls](#pull-live-data-with-mcp-connectors) go through claude.ai, which makes the network call itself. |
 | No backend | An artifact is a static page. It can’t authenticate viewers itself. |
 | Downloads | To let people save a file the page generates, Claude declares the downloads capability. See [Offer a file download](#offer-a-file-download). |
-| Source file types | The published file must be `.html`, `.htm`, or `.md`, and must decode as UTF-8, or as little-endian UTF-16 by its byte-order mark. Markdown files render as styled document pages with syntax-highlighted code. A file that doesn’t decode, or that contains the replacement character `U+FFFD`, is [refused with the line and column to fix](errors.md#the-source-file-is-not-valid-utf-8-text). |
+| Source file types | Claude publishes the page from an HTML file saved as UTF-8. A file that doesn’t decode, or that contains the replacement character `U+FFFD`, is [refused](errors.md#the-source-file-is-not-valid-utf-8-text). |
 | Source location | A file at a path that names a network host is refused without being read. See [Not published: that file is on a network share](errors.md#not-published-that-file-is-on-a-network-share) for which paths are refused and the mapped-drive exception on Windows. |
 | Rendered size | The rendered page must be 23 MiB or smaller. A page over 16 MiB requires Claude Code v2.1.348 or later. Large embedded images are the usual cause when a publish fails for size. |
 
@@ -448,7 +448,13 @@ Artifacts require every condition below. When one is not met, Claude writes a lo
 | Authentication | The session is backed by a claude.ai account: sign in with `/login` in the CLI or desktop app. Claude Tag sessions need no sign-in step. Sessions using an API key, [gateway token](../13-Enterprise-Admin/llm-gateway.md), or cloud-provider credential cannot publish. |
 | Model provider | Anthropic API. Not available on [Amazon Bedrock](amazon-bedrock.md), [Google Cloud’s Agent Platform](google-vertex-ai.md), or [Microsoft Foundry](microsoft-foundry.md). |
 | Organization policy | Customer-managed encryption keys (CMEK), HIPAA, and [Zero Data Retention](zero-data-retention.md) are not enabled for the organization. |
-| Surface | Claude Code CLI, or the Claude desktop app version 1.13576.0 or later. [Claude Tag](https://claude.com/docs/claude-tag/overview) sessions can also publish artifacts when both Claude Tag and artifacts are enabled for the organization. Sessions served by [`claude remote-control`](remote-control.md) can publish artifacts when you started the session yourself. Requires Claude Code v2.1.281 or later. Off by default in the [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md), the GitHub Action, and MCP-server contexts, when you run Claude Code with [`-p`](headless.md) from your own terminal or scripts, and when [`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`](env-vars.md) is set. |
+| Surface | Claude Code CLI, [VS Code extension](../03-IDE-Integrations/vs-code.md), the Claude desktop app version 1.13576.0 or later, or a [cloud session](claude-code-on-the-web.md). [Claude Tag](https://claude.com/docs/claude-tag/overview) sessions can also publish artifacts when both Claude Tag and artifacts are enabled for the organization. Sessions served by [`claude remote-control`](remote-control.md) can publish artifacts when you started the session yourself. Requires Claude Code v2.1.281 or later. |
+
+Artifacts are off by default in these cases:
+
+- In the [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md), the GitHub Action, and MCP-server contexts
+- When you run Claude Code with the [`-p` flag](headless.md) from your own terminal or scripts
+- When the [`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`](env-vars.md) variable is set
 
 Whether artifacts are allowed for your organization comes from your organization’s policy, which Claude Code loads from `api.anthropic.com`. When Claude Code can’t load the policy, artifacts are unavailable. When you ask for one, Claude says why. If a proxy, VPN, or web filter is involved, ask whoever runs it to let `api.anthropic.com` through. Claude Code keeps retrying in the background, and artifacts become available once the policy loads and allows them.
 

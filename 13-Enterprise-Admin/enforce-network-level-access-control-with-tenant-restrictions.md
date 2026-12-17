@@ -2,7 +2,7 @@
 title: "Enforce network-level access control with Tenant Restrictions | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13198485-enforce-network-level-access-control-with-tenant-restrictions"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-16T06:21:48Z"
+fetched_at: "2026-12-17T06:21:15Z"
 tags: ["enterprise", "security"]
 ---
 

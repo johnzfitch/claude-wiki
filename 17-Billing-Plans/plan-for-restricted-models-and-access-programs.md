@@ -2,11 +2,13 @@
 title: "Plan for restricted models and access programs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18466097-plan-for-restricted-models-and-access-programs"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-16T06:22:04Z"
+fetched_at: "2026-12-17T06:21:13Z"
 tags: ["billing"]
 ---
 
 # Plan for restricted models and access programs
+
+November 16, 2026
 
 
 Some access is granted to your organization through a verification program and then turned on for each platform you use. If your organization relies on a program or a restricted model today, plan it as a separate step and allow lead time for it.

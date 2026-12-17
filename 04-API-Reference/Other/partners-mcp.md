@@ -2,7 +2,8 @@
 title: "Connectors and plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/mcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:23:22Z"
+fetched_at: "2026-12-17T06:21:54Z"
+last_modified: "Thu, 17 Dec 2026 06:11:38 GMT"
 tags: ["api", "connectors", "plugins"]
 ---
 
@@ -61,7 +62,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Top connectors
 
-Show all 1310
+Show all 1311
 
 ### [Google Drive](https://www.claude.com/marketplace/connectors/google-drive)
 
@@ -173,7 +174,7 @@ Add Linear in Claude (opens in new tab)
 
 ## Top plugins
 
-[Show all 772](https://www.claude.com/marketplace/plugins)
+[Show all 799](https://www.claude.com/marketplace/plugins)
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -213,7 +214,7 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 ## Trending connectors
 
-Show all 6
+Show all 5
 
 ### [Intuit Accountant Suite](https://www.claude.com/marketplace/connectors/intuit-accountant-suite)
 
@@ -233,24 +234,6 @@ Shop Amazon, Walmart, Target, Best Buy and more in one place: compare prices, fi
 
 Add Shopping by Supraise in Claude (opens in new tab)
 
-### [RailCore](https://www.claude.com/marketplace/connectors/railcore)
-
-Anthropic verifiedTrending
-
-Live Indian Railways answers in Claude: train running status, station boards, trains between stations, seats, fares, coach position and PNR status, with saved trips and alerts.
-
-
-Add RailCore in Claude (opens in new tab)
-
-### [Apify](https://www.claude.com/marketplace/connectors/apify-773fbb)
-
-Anthropic verifiedTrending
-
-Extract data from any website with thousands of tools.
-
-
-Add Apify in Claude (opens in new tab)
-
 ### [Taskaid](https://www.claude.com/marketplace/connectors/taskaid)
 
 Anthropic verifiedTrending
@@ -260,14 +243,23 @@ Personal workspace for task management and day-planning between you and your age
 
 Add Taskaid in Claude (opens in new tab)
 
-### [Subtotal: For Shoppers](https://www.claude.com/marketplace/connectors/my-subtotal)
+### [RailCore](https://www.claude.com/marketplace/connectors/railcore)
 
 Anthropic verifiedTrending
 
-Link your retail accounts, ask about your own purchases at Walmart, Target, Amazon and more, and choose which brands receive them.
+Live Indian Railways answers in Claude: train running status, station boards, trains between stations, seats, fares, coach position and PNR status, with saved trips and alerts.
 
 
-Add Subtotal: For Shoppers in Claude (opens in new tab)
+Add RailCore in Claude (opens in new tab)
+
+### [Rampify](https://www.claude.com/marketplace/connectors/rampify)
+
+Anthropic verifiedTrending
+
+SEO and AI search visibility: site audits, keyword research, Search Console insights, and fix-ready specs for your codebase
+
+
+Add Rampify in Claude (opens in new tab)
 
 ## New connectors
 
@@ -302,7 +294,7 @@ Add Intuit Accountant Suite in Claude (opens in new tab)
 
 ## All connectors
 
-1310 connectors
+1311 connectors
 
 ### [Gmail](https://www.claude.com/marketplace/connectors/gmail)
 
@@ -330,15 +322,6 @@ Search, read, and upload files instantly
 
 
 Add Google Drive in Claude (opens in new tab)
-
-### [Apify](https://www.claude.com/marketplace/connectors/apify-773fbb)
-
-Anthropic verifiedTrending
-
-Extract data from any website with thousands of tools.
-
-
-Add Apify in Claude (opens in new tab)
 
 ### [Notion](https://www.claude.com/marketplace/connectors/notion)
 
@@ -385,6 +368,15 @@ Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
 
 Add Microsoft 365 in Claude (opens in new tab)
 
+### [Taskaid](https://www.claude.com/marketplace/connectors/taskaid)
+
+Anthropic verifiedTrending
+
+Personal workspace for task management and day-planning between you and your agents, so work continues across conversations and assistants
+
+
+Add Taskaid in Claude (opens in new tab)
+
 ### [Atlassian](https://www.claude.com/marketplace/connectors/atlassian)
 
 Anthropic verified
@@ -403,6 +395,15 @@ Generate diagrams and better code from Figma context
 
 Add Figma in Claude (opens in new tab)
 
+### [Apify](https://www.claude.com/marketplace/connectors/apify-773fbb)
+
+Anthropic verified
+
+Extract data from any website with thousands of tools.
+
+
+Add Apify in Claude (opens in new tab)
+
 ### [Asana](https://www.claude.com/marketplace/connectors/asana)
 
 Anthropic verified
@@ -411,15 +412,6 @@ Connect to Asana to coordinate tasks, projects, and goals
 
 
 Add Asana in Claude (opens in new tab)
-
-### [Taskaid](https://www.claude.com/marketplace/connectors/taskaid)
-
-Anthropic verifiedTrending
-
-Personal workspace for task management and day-planning between you and your agents, so work continues across conversations and assistants
-
-
-Add Taskaid in Claude (opens in new tab)
 
 ### [HubSpot](https://www.claude.com/marketplace/connectors/hubspot)
 
@@ -439,14 +431,14 @@ Manage issues, projects & team workflows in Linear
 
 Add Linear in Claude (opens in new tab)
 
-### [monday.com](https://www.claude.com/marketplace/connectors/monday)
+### [Rampify](https://www.claude.com/marketplace/connectors/rampify)
 
-Anthropic verified
+Anthropic verifiedTrending
 
-monday.com project management & CRM for projects, tasks, portfolios, boards, workflows, milestones, dependencies, forms, dashboards, cross-project portfolio status, and critical paths.
+SEO and AI search visibility: site audits, keyword research, Search Console insights, and fix-ready specs for your codebase
 
 
-Add monday.com in Claude (opens in new tab)
+Add Rampify in Claude (opens in new tab)
 
 ### [Zoom for Claude](https://www.claude.com/marketplace/connectors/zoom-for-claude)
 
@@ -457,6 +449,15 @@ Search, recap, and act on your Zoom meetings
 
 Add Zoom for Claude in Claude (opens in new tab)
 
+### [monday.com](https://www.claude.com/marketplace/connectors/monday)
+
+Anthropic verified
+
+monday.com project management & CRM for projects, tasks, portfolios, boards, workflows, milestones, dependencies, forms, dashboards, cross-project portfolio status, and critical paths.
+
+
+Add monday.com in Claude (opens in new tab)
+
 ### [Box](https://www.claude.com/marketplace/connectors/box)
 
 Anthropic verified
@@ -465,15 +466,6 @@ Search, edit and get insights on your Box content
 
 
 Add Box in Claude (opens in new tab)
-
-### [Supabase](https://www.claude.com/marketplace/connectors/supabase)
-
-Anthropic verified
-
-Manage databases, authentication, and storage
-
-
-Add Supabase in Claude (opens in new tab)
 
 ### [PubMed](https://www.claude.com/marketplace/connectors/pubmed)
 
@@ -484,6 +476,15 @@ Search biomedical literature from PubMed
 
 Add PubMed in Claude (opens in new tab)
 
+### [Supabase](https://www.claude.com/marketplace/connectors/supabase)
+
+Anthropic verified
+
+Manage databases, authentication, and storage
+
+
+Add Supabase in Claude (opens in new tab)
+
 ### [Shopify](https://www.claude.com/marketplace/connectors/shopify)
 
 Anthropic verified
@@ -493,23 +494,14 @@ Build, manage, and analyze your Shopify store
 
 Add Shopify in Claude (opens in new tab)
 
-### [Rampify](https://www.claude.com/marketplace/connectors/rampify)
+### [VideoDB](https://www.claude.com/marketplace/connectors/videodb)
 
 Anthropic verified
 
-SEO and AI search visibility: site audits, keyword research, Search Console insights, and fix-ready specs for your codebase
+Watch, search and edit videos with Claude. Find moments by what’s said or shown, then turn them into shareable clips.
 
 
-Add Rampify in Claude (opens in new tab)
-
-### [Zoho People](https://www.claude.com/marketplace/connectors/zohopeople)
-
-Anthropic verified
-
-Zoho People MCP Server lets AI assistants access and manage employee and HR data using natural language.
-
-
-Add Zoho People in Claude (opens in new tab)
+Add VideoDB in Claude (opens in new tab)
 
 ### [ElevenLabs](https://www.claude.com/marketplace/connectors/elevenlabs)
 

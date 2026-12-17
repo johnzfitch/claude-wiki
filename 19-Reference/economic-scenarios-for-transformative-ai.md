@@ -2,7 +2,7 @@
 title: "Economic Scenarios for Transformative AI∗"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/cf58f84d46a4a76bf5a5b039ac695fba6b80041c.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-16T06:22:30Z"
+fetched_at: "2026-12-17T06:22:04Z"
 tags: ["news-research"]
 ---
 

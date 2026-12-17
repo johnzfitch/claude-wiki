@@ -2,8 +2,8 @@
 title: "React to events with a mod - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/events"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-10T06:25:20Z"
-last_modified: "Thu, 10 Dec 2026 05:21:59 GMT"
+fetched_at: "2026-12-17T06:20:28Z"
+last_modified: "Thu, 17 Dec 2026 06:01:54 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -277,7 +277,7 @@ To rewrite a prompt or add to it, handle `prompt.submit`, read the prompt from `
 | To do this | Return this |
 |:---|:---|
 | Rewrite a prompt typed as plain text. The transcript and your [prompt history](../02-Claude-Code-CLI/interactive-mode.md#command-history) show the new text. | `next({ ...e, text: newText })` |
-| Add text only Claude reads, after the prompt | `next({ ...e, context: [...(e.context ?? []), extraText] })` |
+| Add text only Claude reads | `next({ ...e, context: [...(e.context ?? []), extraText] })` |
 | Stop the prompt from being sent | `{ drop: 'the reason' }` |
 
 This hook adds the current branch name for Claude when a prompt mentions a pull request:
@@ -294,7 +294,7 @@ on('prompt.submit', async ($, e, next) => {
 })
 ```
 
-When you send a prompt such as `open a PR for this change`, your message looks the same in the transcript, and Claude also reads a line such as `Current branch: feature/auth` after it. A prompt that doesn’t mention a pull request goes through unchanged, and `git` doesn’t run.
+When you send a prompt such as `open a PR for this change`, your message looks the same in the transcript, and Claude also reads a line such as `Current branch: feature/auth`.
 
 #### [](#stop-a-prompt)Stop a prompt
 

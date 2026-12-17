@@ -2,15 +2,11 @@
 title: "Prompting Claude Sonnet 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5"
 category: "10-Prompting-Guides"
-fetched_at: "2026-12-09T06:23:10Z"
+fetched_at: "2026-12-17T06:19:47Z"
 tags: ["prompting"]
 ---
 
 # Prompting Claude Sonnet 5.5
-
-Copy page
-
-
 
 Prompting patterns specific to Claude Sonnet 5.5: effort, initiative and scope, running without up-front thinking, JSON output, progress updates, tool use, mid-turn messages, coding verification, tool calls, visual inputs, and refusals.
 

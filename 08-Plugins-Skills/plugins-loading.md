@@ -2,8 +2,8 @@
 title: "Plugin loading reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/loading"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-12T06:21:16Z"
-last_modified: "Sat, 12 Dec 2026 04:36:17 GMT"
+fetched_at: "2026-12-17T06:20:22Z"
+last_modified: "Thu, 17 Dec 2026 05:36:22 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -87,10 +87,10 @@ An `enabledPlugins` entry becomes a plugin you can use in stages: your settings 
 
 Plugins load at session start from `installed_plugins.json` and the cache without using the network. After the session starts, Claude Code checks the declared marketplaces in the background:
 
-- **A marketplace that settings declare but `known_marketplaces.json` lacks**: Claude Code clones it, then reloads plugins and downloads enabled plugins that aren’t cached yet
+- **A marketplace that settings declare but `known_marketplaces.json` lacks**: Claude Code clones the marketplace and can download enabled plugins that aren’t cached yet. In an interactive session, Claude Code then reloads plugins
 - **A declared marketplace whose source changed in settings**: Claude Code re-fetches it from the new source
 
-An enabled plugin that neither path fetched and that has no usable cache directory shows `Plugin "<name>" not cached at <path>` in the `/plugin` **Errors** tab. For the fix, see [`Plugin "<name>" not cached at <path>`](plugins-troubleshooting.md#plugin-not-cached-at).
+If you see `Plugin "<name>" not cached at <path>` in the `/plugin` **Errors** tab, follow [the fix in Troubleshoot plugins](plugins-troubleshooting.md#plugin-not-cached-at).
 
 ## [](#find-where-a-plugin-came-from)Find where a plugin came from
 
@@ -137,7 +137,7 @@ If a plugin in your repository’s `.claude/skills/` doesn’t load, check for t
 
 ### [](#skills-directory-plugins-blocked-by-managed-settings)Skills-directory plugins blocked by managed settings
 
-If a plugin folder in `~/.claude/skills/` or a project’s `.claude/skills/` didn’t load and you see no error, your administrator may have blocked it through [managed settings](../13-Enterprise-Admin/managed-settings.md). These folders come from you or your repository rather than from a marketplace, so Claude Code skips them when your administrator sets one of these restrictions:
+If a plugin folder in `~/.claude/skills/` or a project’s `.claude/skills/` didn’t load, your administrator may have blocked it through [managed settings](../13-Enterprise-Admin/managed-settings.md). These folders come from you or your repository rather than from a marketplace, so Claude Code skips them when your administrator sets one of these restrictions:
 
 - **Customization locked to plugins**: [`strictPluginOnlyCustomization`](../02-Claude-Code-CLI/settings-reference.md#strictpluginonlycustomization) set to `true` or to an array naming one or more kinds of customization to lock. The whole plugin is skipped when any one kind is locked, such as `mcp`, whichever components it has.
 - **Marketplace sources restricted**: a [`strictKnownMarketplaces`](../02-Claude-Code-CLI/settings-reference.md#strictknownmarketplaces) allowlist without a `{ "source": "skills-dir" }` entry, or a [`blockedMarketplaces`](../02-Claude-Code-CLI/settings-reference.md#blockedmarketplaces) list with one.
@@ -161,7 +161,7 @@ If you turn a plugin on or off for your claude.ai account during a Cowork sessio
 
 #### [](#sync-timing-in-terminal-sessions)Sync timing in terminal sessions
 
-Because the terminal sync runs in the background, it can finish after your session has started. When it adds, updates, or removes a synced plugin in an interactive session, you see `Plugins changed. Run /reload-plugins to activate.` Run `/reload-plugins` to load the change in that session, or leave it for the next time you start Claude Code. If you turn a plugin on or off for your claude.ai account during a terminal session, Claude Code downloads or removes it the next time you start Claude Code.
+Because the terminal sync runs in the background, it can finish after your session has started. When it adds or removes a synced plugin in an interactive session, you can see `Plugins changed. Run /reload-plugins to activate.` in that session. Run `/reload-plugins` there to load the change, or leave it for the next time you start Claude Code. If you turn a plugin on or off for your claude.ai account during a terminal session, Claude Code downloads or removes it the next time you start Claude Code.
 
 #### [](#sign-in-requirements-for-terminal-sync)Sign-in requirements for terminal sync
 
@@ -283,7 +283,7 @@ A rejected path appears as a [`path escapes plugin directory`](../02-Claude-Code
 
 ### [](#cleanup-of-previous-versions)Cleanup of previous versions
 
-When you update or uninstall a plugin, Claude Code writes an `.orphaned_at` marker into the previous version directory. It removes that directory in a background cleanup 14 days later, so a session that already loaded the old version keeps running. The sweep runs only while `installed_plugins.json` records at least one install. After you uninstall your last plugin, orphaned directories stay until you install another.
+When you update or uninstall a plugin, Claude Code writes an `.orphaned_at` marker into the previous version directory. A background cleanup removes that directory once the marker is at least 14 days old, and skips a version that it sees a session on the same machine still using. The sweep runs only while `installed_plugins.json` records at least one install. After you uninstall your last plugin, orphaned directories stay until you install another.
 
 ### [](#node-js-package-dependencies)Node.js package dependencies
 
@@ -372,7 +372,7 @@ The refresh before a `name@marketplace` install doesn’t depend on the marketpl
 
 ### [](#when-auto-update-runs)When auto-update runs
 
-In an interactive session, after you send your first message, Claude Code waits a random delay of up to ten minutes. It then refreshes every marketplace with auto-update on and updates the plugins installed from them on disk. When you see `Plugin updated: <name> · Run /reload-plugins to apply`, run [`/reload-plugins`](plugins-cli-reference.md#reload-plugins) in that session. Whether or not you reload, the new versions load on your next launch.
+In an interactive session, after you send your first message, Claude Code waits a random delay of up to ten minutes. It then refreshes every marketplace with auto-update on and updates the plugins installed from them on disk. To load the new versions in a running session, run [`/reload-plugins`](plugins-cli-reference.md#reload-plugins). Otherwise, they load by the next time you start Claude Code.
 
 #### [](#which-marketplaces-and-plugins-auto-update)Which marketplaces and plugins auto-update
 
@@ -380,7 +380,7 @@ Whether a marketplace auto-updates follows the first of these that is set:
 
 1.  **`autoUpdate` on its `extraKnownMarketplaces` entry** in a settings file
 2.  **`autoUpdate` on its `known_marketplaces.json` entry**, which the auto-update toggle under `/plugin` **Marketplaces** writes. When your user, project, or local settings also declare the marketplace under `extraKnownMarketplaces`, the toggle writes `autoUpdate` there as well
-3.  **The default**: on for Anthropic’s official marketplaces such as `claude-plugins-official`, off for `knowledge-work-plugins` and `first-party-plugins`, on for [marketplaces added from claude.ai](discover-plugins.md#add-from-claude-ai), and off for every other marketplace
+3.  **The default**: on for Anthropic’s official marketplaces such as `claude-plugins-official`, off for `knowledge-work-plugins` and `first-party-plugins`, on for [marketplaces added from claude.ai](discover-plugins.md#add-from-claude-ai), and off for most other marketplaces
 
 If you set `DISABLE_UPDATES=1`, `DISABLE_AUTOUPDATER=1`, or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, the whole pass is off and the auto-update toggle is hidden, unless you also set `FORCE_AUTOUPDATE_PLUGINS=1`. The [environment variables reference](../02-Claude-Code-CLI/env-vars.md) covers each variable’s wider effect. Auto-update also skips a plugin whose marketplace entry declares a `headersHelper`. [Installs and updates that refuse a command instead of asking](plugins-host-marketplace.md#installs-and-updates-that-refuse-the-command-instead-of-asking) explains when such a plugin appears in the `/plugin` **Errors** tab and how you update it from there. When a copied plugin updates mid-session, hook commands, monitors, MCP servers, and LSP servers keep using the previous version’s path. Run `/reload-plugins` to switch hooks, MCP servers, and LSP servers to the new path. Monitors require a session restart.
 
@@ -392,11 +392,11 @@ Plugins with a `command` source don’t wait for the [auto-update pass](#when-au
 - Once per session for each enabled command-sourced plugin, in the background, shortly after the session starts. This run doesn’t depend on the marketplace’s auto-update setting or on `DISABLE_AUTOUPDATER`
 - At startup or on `/reload-plugins`, when an enabled plugin’s installed version is missing from the plugin cache
 
-Claude Code skips the two background runs when you set [`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`](../02-Claude-Code-CLI/env-vars.md). Explicit installs and updates still run the command with that variable set. When the command’s hashed output has changed, Claude Code installs the result as a new version and reloads it in the running interactive session, switching [the same components that `/reload-plugins` switches](plugins-cli-reference.md#reload-plugins). You see a notification that the plugin was reloaded. If reloading in place would invalidate the session’s prompt cache, Claude Code instead prompts you to run `/reload-plugins`, which [warns about the cache cost and applies when rerun with `--force`](../02-Claude-Code-CLI/prompt-caching.md#enabling-or-disabling-a-plugin).
+Claude Code skips the two background runs when you set [`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`](../02-Claude-Code-CLI/env-vars.md). Explicit installs and updates still run the command with that variable set. When the command’s hashed output has changed, Claude Code installs the result as a new version and [reloads it](plugins-cli-reference.md#reload-plugins) in the running interactive session. If reloading would [invalidate the session’s prompt cache](../02-Claude-Code-CLI/prompt-caching.md#enabling-or-disabling-a-plugin), your session keeps the old version until you run `/reload-plugins --force`.
 
 ## [](#name-conflicts)Name conflicts
 
-When enabled plugins from different origins share a manifest name, this order decides which one loads, from highest precedence to lowest:
+When enabled plugins from different origins share a manifest name, this order decides which one loads in a terminal session, from highest precedence to lowest:
 
 1.  A plugin whose id appears in managed settings `enabledPlugins`, as `true` or `false`. A `--plugin-dir` copy whose manifest name matches the id’s name part isn’t loaded, and you see `--plugin-dir copy of "<name>" ignored: plugin is locked by managed settings`
 2.  An enabled `--plugin-dir`, `--plugin-url`, or `CLAUDE_CODE_PLUGIN_DIRS` plugin. It replaces a same-named installed marketplace plugin or skills-directory plugin:
@@ -404,9 +404,9 @@ When enabled plugins from different origins share a manifest name, this order de
     - **A skills-directory plugin**: replaced with a `/plugin` **Errors** tab row that reads `Not loaded — the name "<name>" is already taken by a session-only plugin (--plugin-dir / --plugin-url), which takes precedence`
 3.  An installed marketplace plugin. A skills-directory plugin of the same name gets the same `Not loaded` row, naming the installed plugin
 4.  A skills-directory plugin. Between two of these, the copy under `~/.claude/skills/` loads and the project’s `.claude/skills/` copy isn’t loaded, with a row that says which path shadowed it
-5.  A plugin [synced from claude.ai](#synced-plugins). When a plugin enabled on your machine from another origin has the same name, Claude Code loads that plugin and reports the synced copy as not loaded. To use the claude.ai copy instead, disable your own copy
+5.  A plugin [synced from claude.ai](#synced-plugins). In a terminal session, when an enabled plugin from another origin has the same name, Claude Code loads that plugin and reports the synced copy as not loaded. To use the claude.ai copy instead, disable your own copy
 
-Because the order compares manifest names, a `--plugin-dir` plugin named `hello-plugin` replaces `hello@example-marketplace` when that plugin’s manifest also says `"name": "hello-plugin"`.
+Because the order compares manifest names, a `--plugin-dir` plugin named `hello-plugin` replaces `hello@example-marketplace` when that plugin’s manifest also says `"name": "hello-plugin"`. In the Desktop app, a plugin your organization requires loads ahead of a `--plugin-dir` or skills-directory plugin with the same name.
 
 ### [](#hooks-when-two-enabled-plugins-share-a-name)Hooks when two enabled plugins share a name
 

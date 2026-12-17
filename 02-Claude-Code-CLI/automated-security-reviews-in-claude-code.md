@@ -2,7 +2,7 @@
 title: "Automated security reviews in Claude Code | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:21:40Z"
+fetched_at: "2026-12-17T06:21:05Z"
 tags: ["claude-code", "git", "github", "security"]
 ---
 

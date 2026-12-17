@@ -1,9 +1,9 @@
 ---
 title: "Web client - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/docs/draft/tools/inspector/web"
+source_url: "https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/web"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-19T06:23:09Z"
-last_modified: "Thu, 19 Nov 2026 06:22:15 GMT"
+fetched_at: "2026-12-17T06:20:45Z"
+last_modified: "Thu, 17 Dec 2026 05:32:51 GMT"
 tags: ["cli", "mcp", "prompting"]
 ---
 
@@ -16,12 +16,17 @@ Back to top
 - [The tab bar](#the-tab-bar)
   - [The monitoring sidebar](#the-monitoring-sidebar)
 - [Active sessions](#active-sessions)
+  - [One held connection per tab](#one-held-connection-per-tab)
 - [Servers](#servers)
   - [Server Settings](#server-settings)
+  - [Clearing OAuth state](#clearing-oauth-state)
+  - [Client Settings](#client-settings)
 - [Tools](#tools)
+  - [Run history](#run-history)
   - [Load testing](#load-testing)
 - [Resources](#resources)
 - [Prompts](#prompts)
+- [Events](#events)
 - [Apps](#apps)
 - [Protocol, Network, and Console](#protocol-network-and-console)
 - [Deep links](#deep-links)
@@ -75,6 +80,7 @@ Production `--web` serves a built bundle. In the published package that bundle a
 | **Prompts** | `prompts` capability | List prompts, supply arguments, preview generated messages. |
 | **Resources** | `resources` capability | Browse, read, and subscribe to resources. |
 | **Skills** | The server declares the Skills extension (SEP-2640), in either era | Browse and fetch the server’s skills. |
+| **Events** | A modern-era connection to a server that declares the Events extension | Subscribe to the server’s event types and watch occurrences arrive. |
 | **Tasks** | `capabilities.tasks` (legacy era) or the tasks extension (modern era) | Track long-running tool calls. |
 | **Logs** | `logging` capability | Server `notifications/message` output, plus the era-appropriate level control. |
 | **Protocol** | Always | The JSON-RPC transcript: requests, responses, notifications. |
@@ -85,11 +91,11 @@ Production `--web` serves a built bundle. In the published package that bundle a
 
 ### [](#the-monitoring-sidebar)The monitoring sidebar
 
-**Tasks**, **Logs**, **Protocol**, **Network**, and **Console** form a *monitor group*. Pin the group and they leave the tab bar and move into a resizable right-hand column, so you can watch traffic while working in Tools or Resources. Drag the column’s edge to resize it, from 320 to 720 pixels wide. The column width and the selected monitor tab persist across reloads.
+**Tasks**, **Logs**, **Protocol**, **Network**, and **Console** form a *monitor group*. Pin the group and they leave the tab bar and move into a resizable right-hand column, so you can watch traffic while working in Tools or Resources. Drag the column’s edge to resize it, from 480 to 720 pixels wide; the upper bound shrinks on narrower windows so the main area keeps at least 768 pixels. The column width and the selected monitor tab persist across reloads. In the sidebar each panel keeps a compact filter in its header and moves its sort, **Refresh**, **Clear** and **Export** actions into a **More actions** overflow menu.
 
 ## [](#active-sessions)Active sessions
 
-The web backend holds each connection open as a session, and a session can outlive the tab that opened it. When a tab closes or reloads, the backend keeps the session for 60 seconds, so that a reload or an OAuth redirect can pick it back up, and then closes it, ending a stdio server process with it. **Active Sessions** lists every session the backend holds, from every tab, so you can find one that outlived its tab, or one whose server crashed, and end it without restarting the Inspector. Open it with the **Active sessions** button in the header, between the disconnect button and **Client settings**.
+The web backend holds each connection open as a session, and a session can outlive the tab that opened it. When a tab closes or reloads, the backend keeps the session for 60 seconds, so that a reload or an OAuth redirect can pick it back up, and then closes it, ending a stdio server process with it. **Active Sessions** lists every session the backend holds, from every tab, so you can find one that outlived its tab, or one whose server crashed, and end it without restarting the Inspector. Open it with the **Active sessions** button in the header, just left of **Client settings**.
 
 Each row shows the server and its session ID, the transport, the status, when the session was created, when a tab was last attached to it (`now`, or `never`), and how many events are queued for a tab to collect.
 
@@ -100,9 +106,11 @@ Each row shows the server and its session ID, the transport, the status, when th
 | **Detached** | No tab is attached. Events queue until a tab reattaches or the backend closes it. |
 | **Closed** | The session’s transport has died, such as a stdio server process that exited or crashed. |
 
-**Terminate** closes the session’s connection, which ends its stdio server process, and drops it from the list. A tab still attached to it is told that the connection was terminated. The refresh button re-reads the list.
+**Terminate** closes the session’s connection, which ends its stdio server process, and drops it from the list. A tab still attached to it is told that the connection was terminated. The refresh button re-reads the list, and **New tab** opens another Inspector tab with its own session.
 
-The list and the terminate action are backend routes, `GET /api/mcp/sessions` and `DELETE /api/mcp/sessions/<id>`, and like every other `/api` route they require the [session token](#the-session-token).
+### [](#one-held-connection-per-tab)One held connection per tab
+
+A browser allows only six HTTP/1.1 connections per host, shared by every tab of that origin, so each Inspector tab holds exactly **one** open event stream to the backend and routes every session it opens onto it. Enough tabs can still use up the browser’s pool, and the browser then queues requests rather than failing them. A tab that detects this opens Active Sessions with a **Browser connection limit reached** warning: it cannot operate properly until another Inspector tab is closed. The warning clears once the queued request completes. The list and the terminate action are backend routes, `GET /api/mcp/sessions` and `DELETE /api/mcp/sessions/<id>`, and like every other `/api` route they require the [session token](#the-session-token).
 
 ## [](#servers)Servers
 
@@ -124,14 +132,31 @@ On a first launch the web client seeds the catalog with three sample servers: a 
 - **Advertised Extensions**: which extensions the Inspector declares in `capabilities.extensions`. A debugging knob: a server may legitimately change what it registers based on what you advertise. Uncheck the Tasks extension and reconnect against the `test-servers/configs/advertised-extensions-http.json` fixture (setup in [Reproducing each era locally](2026-07-28-tools-inspector-protocol-eras.md#reproducing-each-era-locally)) to watch a tool disappear.
 - **Roots**: the roots advertised via the `roots` client capability. `@modelcontextprotocol/server-filesystem`, for instance, calls `roots/list` to learn its allowed directories.
 - **Headers**, **timeouts**, and **OAuth** fields. Headers are saved in the catalog as written; OAuth client secrets and stdio `env:` values go to the [secret store](draft-tools-inspector-configuration.md#where-secrets-are-stored).
-- **OAuth Settings**: client ID and secret, a read-only **Redirect URI** to copy into a pre-registered client (it follows the origin you opened the Inspector at), **Scopes** (space-separated), **Request refresh token**, **Revoke tokens on clear**, additional authorization parameters, authorization and token URL overrides, and **Insufficient-scope response**, which decides whether a `403 insufficient_scope` triggers [step-up](draft-tools-inspector-authorization.md#mid-session-re-authorization) or surfaces the error.
+- **OAuth Settings**: client ID and secret, a read-only **Redirect URI** to copy into a pre-registered client (it follows the origin you opened the Inspector at and the [callback path](#client-settings)), **Scopes** (space-separated), **Request refresh token**, **Send scope on token refresh**, **Skip issuer metadata validation** (only for a trusted authorization server known to publish a non-matching issuer, such as Microsoft Entra ID’s multi-tenant endpoints), **Use DPoP (sender-constrained tokens)**, **Revoke tokens on clear**, additional authorization parameters, authorization and token URL overrides, and **Insufficient-scope response**, which decides whether a `403 insufficient_scope` triggers [step-up](draft-tools-inspector-authorization.md#mid-session-re-authorization) or surfaces the error. **Enterprise-managed authorization** routes the connection through the enterprise IdP set up in [Client Settings](#client-settings) instead of an interactive login, and adds a **Resource AS Client Private Key** and a **Resource AS Expected Issuer** to pin. **Clear stored OAuth state** removes the server’s tokens and client registration.
 - **Fetch Lists One Page at a Time**: when off, list results are auto-aggregated across pages on connect; when on, each list loads page 1 only with a **Load next page** control and an *N pages loaded* status. Reproduce with `test-servers/configs/pagination-http.json`, which paginates 12 tools, resources, and prompts into three pages each.
 
 A footer at the bottom of **Server Settings**, **Client Settings** and the **Add / Edit / Clone server** dialogs names the secret store in use, so you see it where you type a secret. It turns into a warning when secrets are memory-only (lost on restart), in an unencrypted file, in a file with loose permissions, or in a file that can’t be read.
 
+### [](#clearing-oauth-state)Clearing OAuth state
+
+A server with stored OAuth credentials offers **Clear OAuth** in two one-click places: an icon in the header, to the right of the disconnect button, and a button on its card in the server list, whether it is connected or not. Both ask for confirmation, because clearing deletes the stored tokens and client registration, revokes the grant unless **Revoke tokens on clear** is off, and ends a live session. The next connect runs a fresh authorization flow.
+
+### [](#client-settings)Client Settings
+
+**Client settings** in the header holds install-level configuration, saved to `client.json` (the IdP client secret goes to the secret store) and shared by every server:
+
+- **Enterprise-Managed Authorization**: the enterprise IdP’s **Issuer**, **IdP Client ID**, and **IdP Client Secret**. Servers opt in from their own OAuth Settings. See [Authorization](draft-tools-inspector-authorization.md).
+- **OAuth Client ID Metadata Document**: a URL the Inspector uses as its client ID with authorization servers that support CIMD.
+- **OAuth Redirect**: the **Callback path** the authorization server redirects back to, for a client registration that lists a path other than the default `/oauth/callback`. The resulting redirect URI is shown beneath it.
+- **Webhook receiver (Events)**: the public address of the Inspector’s [webhook receiver](#events). This one is not saved: it lasts for the life of the process.
+
 ## [](#tools)Tools
 
 Select a tool to see its description, its input schema rendered as a form, and its annotations. Fill the form and call it; the result renders below with structured content, embedded resources, and images handled natively. On modern-era servers this screen also shows mirrored `Mcp-Param-*` headers, excluded tools, and distinct `-32602` error panels, all covered in [Protocol eras](2026-07-28-tools-inspector-protocol-eras.md#tools-mirrored-headers-and-excluded-tools).
+
+### [](#run-history)Run history
+
+Each call you make is kept in a **History** panel below the form and result, up to 20 runs per tool, with its outcome, time, and duration. The history belongs to the session: disconnecting or switching servers clears it. Expand a run to see the arguments sent and the full result envelope. **Re-run** loads that run’s arguments back into the form and sends them again. Tick two runs and choose **Compare** to see a diff of their arguments and results. When the screen is too narrow to show the form and the result side by side, the result moves under the form. The Events screen stacks its columns the same way.
 
 ### [](#load-testing)Load testing
 
@@ -145,6 +170,19 @@ Lists resources and resource templates with their MIME types and descriptions, r
 
 Lists prompt templates with their arguments, and renders the generated messages for the arguments you supply, which is the fastest way to confirm a prompt produces what you intended.
 
+## [](#events)Events
+
+The Events tab inspects a server’s [Events extension](../Extensions/extensions-events-overview.md) (`io.modelcontextprotocol/events`). It appears only on a modern-era connection to a server that declares the extension, because the client never sends `events/*` on a legacy connection.
+
+- **Event types**: the `events/list` result, with each type’s description and the delivery modes it supports. Types excluded for invalid `x-mcp-header` annotations are listed with the reason.
+- **Subscribe form**: the type’s input and payload schemas, the headers its requests carry, an argument form, a delivery-mode picker (poll, push, or webhook) limited to the type’s modes, and the mode’s options. When the form matches a running subscription, **Subscribe** becomes **Unsubscribe**.
+- **Subscriptions**: one card per subscription with its mode and state, the current cursor, and tallies of events, gaps, errors, reconnects, duplicates, and invalid payloads. **Stop**, **Resume**, and **Remove** control it, and **Filter Log** narrows the log to it.
+- **Occurrences**: newest first, each payload shown as inert JSON text with a payload-schema validation badge, interleaved with gap, error, reconnect, and termination markers.
+
+For **webhook** delivery the Inspector generates the signing secret (**Copy** and **Regenerate**; it is masked everywhere it is shown, including the Protocol and Network tabs) and can receive deliveries itself at `POST /webhooks/events` on the UI port. A server only delivers to a public `https` address, so run a tunnel to the UI port (`ngrok http 127.0.0.1:6274`, or `cloudflared tunnel --url http://127.0.0.1:6274`) and give its URL with `--webhook-public-address` or `MCP_WEBHOOK_PUBLIC_ADDRESS`, or in **Client Settings → Webhook receiver (Events)**. The subscribe form’s **Use the Inspector’s receiver** then fills in the callback. Until a public address is set, the form shows **Set a public address…** instead. Changing the address does not move existing subscriptions; unsubscribe and subscribe again.
+
+A tunnel forwards the whole port. With the default settings and `--web`, a request arriving under the tunnel’s hostname reaches only the webhook receiver and `/healthz`. Don’t add the tunnel’s hostname to `MCP_INSPECTOR_ALLOWED_HOSTS` or `ALLOWED_ORIGINS`, which would serve the page and its API token to anyone with the URL, and don’t use `--dev` behind a tunnel.
+
 ## [](#apps)Apps
 
 [MCP Apps](../Extensions/extensions-apps-overview.md) are tools that carry UI. The Apps tab renders one in a sandboxed iframe served from a **separate port**, exercises the `ui/*` bridge, and shows the view’s `ui/message` submissions and its `notifications/message` logs in panels below the frame.
@@ -153,7 +191,7 @@ Lists prompt templates with their arguments, and renders the generated messages 
 - The sandbox is gated by a `frame-ancestors` CSP, and a bracketed IPv6 literal is not a valid CSP host-source, so browse the Inspector at `localhost`, `127.0.0.1`, a hostname, or a LAN IPv4, **not** at a bare `http://[::1]:...`.
 - By default the sandbox URL is plain `http` on the bind address, so an `https://` Inspector page blocks the frame as mixed content. That applies whether the page is `https` through a proxy or through `INSPECTOR_TLS_KEY_PATH` and `INSPECTOR_TLS_CERT_PATH`, which cover the UI listener only. Behind a TLS reverse proxy, set `MCP_SANDBOX_FULL_ADDRESS` (and `MCP_APP_ORIGIN_FULL_ADDRESS`) to the public `https://` address the browser reaches each listener at. Neither may share an origin with the Inspector UI; a value that does is ignored with a warning.
 
-See [Recipes](2026-07-28-tools-inspector-recipes.md#reviewing-an-mcp-app) for the CLI-first automated review flow.
+The host enforces the app’s grants. A view’s `tools/call` for a tool whose `_meta.ui.visibility` excludes `"app"`, or that the server does not list, is refused with `-32602` before it reaches the server. A frame that tries to navigate away from the document the host loaded is removed, and the host shows why. See [Recipes](2026-07-28-tools-inspector-recipes.md#reviewing-an-mcp-app) for the CLI-first automated review flow.
 
 ## [](#protocol-network-and-console)Protocol, Network, and Console
 
@@ -163,7 +201,7 @@ The three tabs show the same traffic at different levels of detail:
 - **Network**: the HTTP layer, for SSE and Streamable HTTP servers. Status codes, request and response headers, and bodies. On modern connections the standardized `Mcp-*` headers are highlighted and sentinel values decoded.
 - **Console**: the connected stdio server process’s `stderr`, which is where most stdio servers put their own diagnostics.
 
-Secrets in Network headers and bodies are masked, with a control to reveal them; Protocol and Console show traffic as sent. Entries can be cleared or exported.
+Credential values in Network headers and bodies are shown as `••••••••` behind a **Reveal** toggle, per body and per headers table; the log itself keeps them as sent. **Export** writes redacted copies. A URL’s credential query parameters, webhook signing secrets, and truncated JSON bodies are removed when the entry is captured, so they cannot be revealed. Protocol and Console otherwise show traffic as sent. Entries can be cleared or exported.
 
 ## [](#deep-links)Deep links
 

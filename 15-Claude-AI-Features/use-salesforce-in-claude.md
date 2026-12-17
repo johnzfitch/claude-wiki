@@ -2,13 +2,11 @@
 title: "Use Salesforce in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16952186-use-salesforce-in-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-16T06:21:52Z"
+fetched_at: "2026-12-17T06:20:07Z"
 tags: ["claude-ai"]
 ---
 
 # Use Salesforce in Claude
-
-Updated today
 
 
 Salesforce in Claude is a plugin that brings your Salesforce data into Claude. It bundles skills built by Salesforce with the Salesforce connector, so you can prep for a call, review your pipeline, plan a campaign, or build a quote without leaving Claude.

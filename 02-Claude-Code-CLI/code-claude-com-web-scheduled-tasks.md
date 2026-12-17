@@ -2,8 +2,8 @@
 title: "Automate work with scheduled tasks - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/routines"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:21:04Z"
-last_modified: "Wed, 16 Dec 2026 05:20:29 GMT"
+fetched_at: "2026-12-17T06:20:40Z"
+last_modified: "Thu, 17 Dec 2026 05:57:43 GMT"
 tags: ["claude-code"]
 ---
 
@@ -14,7 +14,6 @@ Back to top
 - [Example use cases](#example-use-cases)
 - [Create a scheduled task](#create-a-scheduled-task)
   - [Create from the web](#create-from-the-web)
-  - [Dialog with Repositories and Environment in the main view](#dialog-with-repositories-and-environment-in-the-main-view)
   - [Full-page form](#full-page-form)
   - [Create from the CLI](#create-from-the-cli)
 - [Configure triggers](#configure-triggers)
@@ -72,7 +71,7 @@ Scheduled tasks are available on Pro, Max, Ultra, Team, and Enterprise plans. Cr
 
 Two other features schedule work on your machine instead of in the cloud: [Desktop scheduled tasks](../16-Mobile-Desktop/desktop-scheduled-tasks.md) and [`/loop`](scheduled-tasks.md). To choose among all three, see [Compare scheduling options](scheduled-tasks.md#compare-scheduling-options).
 
-Team and Enterprise Owners can turn off scheduled tasks for all members with the **Scheduled tasks** toggle at [**Organization settings \> Capabilities \> Remote sessions**](https://claude.ai/admin-settings/capabilities). When the toggle is off, existing scheduled tasks stop running and members can’t create new ones. If your Enterprise organization manages your access with [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), you also need a role that includes the scheduled tasks permission. An Owner can add it in a role’s **Remote sessions** section at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
+Team and Enterprise Owners can turn off scheduled tasks for all members with the **Scheduled tasks** toggle at [**Organization settings \> Capabilities \> Remote sessions**](https://claude.ai/admin-settings/capabilities). When the toggle is off, existing scheduled tasks stop running and members can’t create new ones. If your Enterprise organization manages your access with [custom roles](https://support.claude.com/en/articles/13930452), you also need a role that includes the scheduled tasks permission. An Owner can add it in a role’s **Remote sessions** section at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
 
 ## [](#example-use-cases)Example use cases
 
@@ -101,13 +100,11 @@ Scope each of those to what the task needs. Scheduled tasks belong to your indiv
 
 Open the creation dialog
 
-Go to [claude.ai/code/routines](https://claude.ai/code/routines) and click **New task** or **New** to open the **New scheduled task** dialog. Check for these screens before you continue:
+Go to [claude.ai/code/routines](https://claude.ai/code/routines), or click **Scheduled** in the sidebar of the Desktop app’s **Code** tab or in the sidebar’s **More** menu.Click **New task** or **New** to open the **New scheduled task** dialog. Check for these screens before you continue:
 
-- In the Desktop app, if a menu with **Local** and **Cloud** opens, go to [Full-page form](#full-page-form).
+- If a menu with **Local** and **Cloud** opens in the Desktop app, select **Cloud**.
 - If a menu with **Set up manually** opens, select **Set up manually** to open the dialog.
 - If a full page opens in place of the dialog, go to [Full-page form](#full-page-form).
-
-If **Repositories** and **Environment** are already showing when the dialog opens, see [how that dialog differs](#dialog-with-repositories-and-environment-in-the-main-view).
 
 2
 
@@ -173,13 +170,9 @@ Create the task
 
 Click **Create**. The dialog closes and the new task’s detail page opens. The task runs the next time one of its triggers matches. To start a run immediately, click **Run now** on the detail page.To see what a run did, click it in the **History** list on the detail page. The run [opens as a full session](#view-and-interact-with-runs), a new one for each run, where you can see what Claude did, review changes, and create a pull request.
 
-#### [](#dialog-with-repositories-and-environment-in-the-main-view)Dialog with Repositories and Environment in the main view
-
-Follow the [steps to create from the web](#create-from-the-web), and fill in each field in the dialog’s main view rather than under **Advanced settings**. This dialog creates only Claude Code tasks. Select the repository before you add a GitHub event trigger, because that trigger is unavailable until a repository is selected.
-
 #### [](#full-page-form)Full-page form
 
-In the Desktop app, if a menu with **Local** and **Cloud** opens, select **Cloud**. A page titled **New scheduled task** opens. Fill in its fields:
+If a page titled **New scheduled task** opens in place of the dialog, fill in its fields:
 
 - **Name**: enter one.
 - **Instructions**: enter the prompt. In the same box, select the model, the effort level if the model offers one, the repositories, and the environment. For what each one controls, see the steps under [Create from the web](#create-from-the-web).
@@ -504,7 +497,7 @@ If you submit `/schedule` when one of its requirements isn’t met, you see `Unk
 - You are inside a cloud session, where submitting `/schedule` answers that the command isn’t available in that environment. Manage scheduled tasks from the [web UI](https://claude.ai/code/routines) instead
 - Your organization’s policy disables [cloud sessions](claude-code-on-the-web.md), which `/schedule` requires. In this case, submitting `/schedule` answers [`Cloud sessions are disabled by your organization's policy`](errors.md#cloud-sessions-are-disabled-by-your-organizations-policy) instead. Before v2.1.268, it returned `Unknown command: /schedule`
 - An Owner [turned off scheduled tasks](#routines-are-disabled-by-your-organizations-policy) for your Team or Enterprise organization. Before v2.1.227, the command still appeared in this case, and claude.ai rejected the task when Claude tried to create or run it
-- Your Enterprise organization manages your access with [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), and none of your roles includes the scheduled tasks permission under **Remote sessions**. Ask an Owner to add it to one of your roles
+- Your Enterprise organization manages your access with [custom roles](https://support.claude.com/en/articles/13930452), and none of your roles includes the scheduled tasks permission under **Remote sessions**. Ask an Owner to add it to one of your roles
 
 If the cause is your CLI sign-in or being inside a cloud session, you can still create and manage scheduled tasks at [claude.ai/code/routines](https://claude.ai/code/routines). You need a Pro, Max, Ultra, Team, or Enterprise account there, and your organization’s settings and roles must allow it.
 

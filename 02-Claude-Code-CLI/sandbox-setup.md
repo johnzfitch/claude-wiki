@@ -2,8 +2,8 @@
 title: "Set up Bash sandboxing - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sandbox-setup"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-15T06:24:31Z"
-last_modified: "Tue, 15 Dec 2026 01:11:34 GMT"
+fetched_at: "2026-12-17T06:20:41Z"
+last_modified: "Thu, 17 Dec 2026 06:12:23 GMT"
 tags: ["claude-code"]
 ---
 
@@ -222,7 +222,7 @@ Claude Code v2.1.341 and later [hide common credential locations by default](san
 }
 ```
 
-After that, the sandbox hides the contents of a denied file or folder. To block Claude’s Read tool too, add a [`Read` deny rule](permissions.md#read-and-edit).
+To block Claude’s Read tool too, add a [`Read` deny rule](permissions.md#read-and-edit).
 
 ## [](#control-what-runs-outside-the-sandbox)Control what runs outside the sandbox
 

@@ -2,8 +2,8 @@
 title: "Configure permissions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/permissions"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-16T06:21:11Z"
-last_modified: "Wed, 16 Dec 2026 05:27:10 GMT"
+fetched_at: "2026-12-17T06:20:05Z"
+last_modified: "Thu, 17 Dec 2026 05:36:21 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -295,9 +295,9 @@ Converts any permission prompt into a denial, without calling `canUseTool`, thou
 - Tools that require user interaction, such as `AskUserQuestion` and MCP tools whose server sets [`_meta["anthropic/requiresUserInteraction"]`](../06-MCP-Tools/General/mcp.md#require-approval-for-a-specific-tool)
 - Custom tools whose `permission_policy` your application sets to [`always_ask`](agent-sdk-custom-tools.md#require-approval-for-specific-tools)
 - [Reads from network paths](../02-Claude-Code-CLI/permissions.md#network-paths)
-- Recognized [critical-path removals](../02-Claude-Code-CLI/permission-modes.md#critical-paths)
+- Recognized [critical-path removals](../02-Claude-Code-CLI/permission-modes.md#critical-paths), apart from some removals in [inline scripts](../02-Claude-Code-CLI/permission-modes.md#removals-inside-nested-commands-and-inline-scripts) under the sandbox’s [auto-allow mode](../02-Claude-Code-CLI/sandbox-setup.md#auto-allow-mode)
 
-If your `PreToolUse` hook returns `allow` for a recognized critical-path removal, a read from a network path, or a call to a tool marked `always_ask`, the call is still denied. The check that recognizes these removals [can miss some commands](../02-Claude-Code-CLI/permission-modes.md#critical-paths). **Use when:** you run a headless agent and want a hard deny for each call that would otherwise prompt.
+A `PreToolUse` hook’s `allow` doesn’t approve a recognized critical-path removal, a file-reading tool’s read from a network path, or a call to a tool marked `always_ask`. The check that recognizes these removals [can miss some commands](../02-Claude-Code-CLI/permission-modes.md#critical-paths). **Use when:** you run a headless agent and want a hard deny for each call that would otherwise prompt.
 
 #### [](#bypass-permissions-mode-bypasspermissions)Bypass permissions mode (`bypassPermissions`)
 
@@ -307,6 +307,7 @@ Use with extreme caution. Claude has full system access in this mode. Only use i
 
 - Deny rules, explicit `ask` rules, and hooks are evaluated before the mode check and can still block a tool.
 - Connector tools [your organization set to `ask`](../06-MCP-Tools/General/mcp.md#organization-controls-on-connector-tools), tools that require user interaction, recognized [critical-path removals](../02-Claude-Code-CLI/permission-modes.md#critical-paths), and Bash commands flagged [`Dangerous rm operation not ruled out`](../02-Claude-Code-CLI/permission-modes.md#dangerous-rm-operation-not-ruled-out) still fall through to your `canUseTool` callback. The check that recognizes critical-path removals [can miss some commands](../02-Claude-Code-CLI/permission-modes.md#critical-paths), and you can [turn off the critical-path removal prompt](../02-Claude-Code-CLI/permission-modes.md#turn-off-the-critical-path-removal-prompt-in-bypasspermissions-mode). Outside a [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md), calls to custom tools your application [marks `always_ask`](agent-sdk-custom-tools.md#require-approval-for-specific-tools) fall through to the callback too.
+  - Under the sandbox’s auto-allow mode, some critical-path removals in [inline scripts](../02-Claude-Code-CLI/permission-modes.md#removals-inside-nested-commands-and-inline-scripts) run without reaching the callback.
 - The [cross-session messaging safeguards](../02-Claude-Code-CLI/permission-modes.md#skip-all-checks-with-bypasspermissions-mode) still apply.
 
 #### [](#plan-mode-plan)Plan mode (`plan`)

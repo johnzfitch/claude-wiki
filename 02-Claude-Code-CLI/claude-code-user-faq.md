@@ -2,11 +2,13 @@
 title: "Claude Code user FAQ | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14554922-claude-code-user-faq"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:21:46Z"
+fetched_at: "2026-12-17T06:20:03Z"
 tags: ["claude-code"]
 ---
 
 # Claude Code user FAQ
+
+November 17, 2026
 
 
 Short answers to the questions that come up most at office hours, with a link to go deeper. Organized by where you are in your first few weeks.

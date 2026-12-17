@@ -2,7 +2,7 @@
 title: "Claude Fable 5 2 Mythos 5 2 System Card 3329Cb4066"
 source_url: "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-16T06:22:34Z"
+fetched_at: "2026-12-17T06:21:24Z"
 tags: ["claude-ai"]
 ---
 

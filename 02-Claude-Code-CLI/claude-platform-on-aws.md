@@ -2,8 +2,8 @@
 title: "Claude Code on Claude Platform on AWS - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-platform-on-aws"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:21:10Z"
-last_modified: "Sat, 12 Dec 2026 04:36:29 GMT"
+fetched_at: "2026-12-17T06:20:19Z"
+last_modified: "Thu, 17 Dec 2026 05:41:12 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -170,7 +170,7 @@ Run `/status` to see the resolved provider and any explicitly configured workspa
 
 ### [](#403-forbidden-or-accessdenied-on-every-request)`403 Forbidden` or `AccessDenied` on every request
 
-The IAM principal Claude Code resolved likely lacks permission to invoke the Anthropic service in your workspace. Check the role attached to your AWS profile or the runner that started Claude Code, and verify it has the `aws-external-anthropic` actions documented in the [IAM action reference](../04-API-Reference/Endpoints/claude-platform-on-aws-iam-actions.md). If you set `ANTHROPIC_AWS_API_KEY`, the key takes precedence over SigV4 and a stale key produces the same error. Regenerate the key in the AWS Console under **Claude Platform on AWS → API keys** or unset the variable to fall back to your AWS credentials.
+The IAM principal Claude Code resolved likely lacks permission to invoke the Anthropic service in your workspace. Check the role attached to your AWS profile or the runner that started Claude Code. Verify that it has the `aws-external-anthropic` actions documented in the [IAM action reference](../04-API-Reference/Endpoints/claude-platform-on-aws-iam-actions.md) and the [AWS STS actions](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md#iam-policies) that API calls also require. If you set `ANTHROPIC_AWS_API_KEY`, the key takes precedence over SigV4, and the principal that uses it also needs the [`aws-external-anthropic:CallWithBearerToken` action](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md#api-key-authentication). If the key is stale, regenerate it in the AWS Console under **Claude Platform on AWS → API keys**. To fall back to your AWS credentials, unset the variable.
 
 ### [](#requests-fail-with-a-missing-workspace-error)Requests fail with a missing-workspace error
 

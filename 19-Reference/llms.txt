@@ -4926,7 +4926,7 @@ purposes                                                          models
 
 ## 1 Introduction and executive summary​
 
-Source: https://www-cdn.anthropic.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378/Redacted%2BRisk%2BReport%2BAugust%2B2026%2B.pdf
+Source: https://www-cdn.anthropic.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378/Redacted*20Risk*20Report*20August*202026*20.pdf
 Path: 19-Reference/1-introduction-and-executive-summary.md
 
 1 Introduction and executive summary​                                                                 7
@@ -49467,7 +49467,7 @@ The chart below shows three sets of possible outcomes from our model, all consis
 
 In the 219 scenarios shown in the chart above, AI capabilities improve more rapidly over the next two years than in 2026. But the scenarios vary in how soon and how abruptly humanity develops far more capable AI systems. The majority of the scenarios feature an AECI that exceeds 300 by the end of December 2028, more than 110 points above the current frontier. This rate of progress is double the pace we’ve seen in the past two years.
 
-What would an AECI of 300 mean? Here are two ways to think about it. First, it is at least as far above today’s frontier as today’s frontier is above GPT-2, a 2019 model that could barely string together a few coherent sentences. Second, consider the length of software tasks that AI models can complete with 50 percent success. Historically, each additional 5 points [has roughly doubled](https://epoch.ai/data/eci-documentation/faq) that [time horizon](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/). At 300, it would rise from about [a week of human work today](https://metr.org/blog/2026-11-20-q4-2026-capability-update/#overview) to more than 100,000 years by around the end of 2028. This number is obviously so far outside the range of current benchmarks as to be almost meaningless. But that is in some sense the point: 300 AECI points corresponds to a level of intelligence that is plausibly beyond even the best human experts and is hard to comprehend.
+What would an AECI of 300 mean? Here are two ways to think about it. First, it is at least as far above today’s frontier as today’s frontier is above GPT-2, a 2019 model that could barely string together a few coherent sentences. Second, consider the length of software tasks that AI models can complete with 50% success. Historically, each additional 5 points [has roughly doubled](https://epoch.ai/data/eci-documentation/faq) that [time horizon](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/). At 300, it would rise from about [a week of human work today](https://metr.org/blog/2026-11-20-q4-2026-capability-update/#overview) to more than 100,000 years by around the end of 2028. This number is obviously so far outside the range of current benchmarks as to be almost meaningless. But that is in some sense the point: 300 AECI points corresponds to a level of intelligence that is plausibly beyond even the best human experts and is hard to comprehend.
 
 There are various ways in which this analysis could prove to be incorrect or misleading. First, the AECI metric itself is a combination of different benchmarks, and the process by which they are combined could result in an inaccurate measure of overall capabilities. Second, progress on past capabilities related to coding and math may not translate well to future capabilities in other domains. Third, the model could provide a misleading impression of the likely effects of this transformation, since intelligence is not GDP. The AECI might imperfectly track the real-world outcomes that people ultimately care about: it’s possible to have rapid improvements in AI without correspondingly rapid, near-term improvements in economy-wide productivity or life expectancy. AI geniuses may come up with ideas for curing cancer, but we’ll still need to run experiments in the real world, prove that the cures work, and obtain regulatory approval. AI will help us overcome bottlenecks and weak links, but how long this will take is a separate question. Finally, our analysis describes what would happen in the absence of measures to pace the frontier. Such efforts could change these dynamics. Anthropic, for example, [recently announced](https://darioamodei.com/post/we-must-pace-the-frontier-part-2#voluntary-actions-taken-by-anthropic-towards-these-principles) that it has delayed the pretraining of its next frontier model, among several other steps that the company is taking to pace the frontier.
 
@@ -63424,9 +63424,27 @@ The analysis tool in Claude.ai can expand capabilities across teams. For example
 
 You can turn on the analysis tool [feature preview](https://claude.ai/new?fp=1) by logging into Claude.ai. To manage all feature previews, click on your name in the bottom left corner.
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
+
+[Explore all resources](https://www.anthropic.com/resources)
+
+
+Article Dec 16, 2026
+
+### Let users sign up and connect to your plugin with their Claude account
+
+Developers can now add Claude as a sign in option for their plugin. Available today in beta.
+
+Claude apps
+
+
+Article Dec 16, 2026
+
+### Advancing Claude for Microsoft 365
+
+Claude Enterprise
 
 
 Article Dec 15, 2026
@@ -63451,7 +63469,9 @@ Article Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
 
-Claude Enterprise Claude apps
+Claude Enterprise
+
+1 more: Claude appsClaude apps
 
 
 Article Dec 14, 2026
@@ -63461,6 +63481,8 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
+
+View more
 
 ---
 
@@ -63604,7 +63626,7 @@ Path: 19-Reference/announcements.md
 
 # Announcements
 
-83
+84
 
 ARTICLES
 
@@ -63622,6 +63644,18 @@ Title
 Description
 
 
+  ### Advancing the Model Hardware Standard with Arm
+
+  We’re working with Arm and HHMI Janelia to expand the range of physical devices AI agents can operate through the Model Hardware Standard.
+
+  Dec 16, 2026
+
+  Dec 16, 2026
+
+  ### Advancing the Model Hardware Standard with Arm
+
+  We’re working with Arm and HHMI Janelia to expand the range of physical devices AI agents can operate through the Model Hardware Standard.
+
   ### Updating the alignment and AI R&D risk assessments from our August Risk Report
 
   We’re publishing two updates to our August 2026 Risk Report, on catastrophic risk from misalignment and from automated AI research and development.
@@ -63897,18 +63931,6 @@ Description
   ### Funding better evaluations of AI’s impact on wellbeing
 
   We’re launching a \$5 million grant program to fund independent research into how AI impacts users’ wellbeing.
-
-  ### Mariano-Florentino (Tino) Cuéllar to join Anthropic as Chief Global Affairs Officer
-
-  Mariano-Florentino (Tino) Cuéllar will join Anthropic as its first Chief Global Affairs Officer.
-
-  Aug 4, 2026
-
-  Aug 4, 2026
-
-  ### Mariano-Florentino (Tino) Cuéllar to join Anthropic as Chief Global Affairs Officer
-
-  Mariano-Florentino (Tino) Cuéllar will join Anthropic as its first Chief Global Affairs Officer.
 
 See more
 
@@ -63920,7 +63942,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -72618,7 +72640,7 @@ Path: 19-Reference/anthropic-on-bedrock-commercial-terms.md
 
 ## Anthropic partnered with the Collective Intelligence
 
-Source: https://www-cdn.anthropic.com/65408ee2b9c99abe53e432f300e7f43ef69fb6e4/CCAI_public_comparison_2023.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/65408ee2b9c99abe53e432f300e7f43ef69fb6e4.pdf
 Path: 19-Reference/anthropic-partnered-with-the-collective-intelligence.md
 
 Anthropic partnered with the Collective Intelligence
@@ -151766,6 +151788,331 @@ The expanded partnership reflects Barclays’ long-term commitment to using AI t
 
 ---
 
+## Based on an internal review written in August 2026
+
+Source: https://www-cdn.anthropic.com/abf2c73cf2c04f003491bd1cfa2ce9cb045252dd.pdf
+Path: 19-Reference/based-on-an-internal-review-written-in-august-2026.md
+
+Based on an internal review written in August 2026
+
+
+anthropic.com
+Background
+One of the functions of the Alignment Stress-Testing team is the adversarial review effort,
+in which internal researchers provide critiques of the safety work performed by other parts
+of Anthropic. In this review, we critique the August 2026 Risk Report and the safety
+practices that it is based on.
+
+The original version of this review was written in August and shared internally. It was
+produced independently from external reviews, including METR’s; some points overlap
+with METR’s review and some are complementary. We typically write these reviews for
+internal audiences and haven’t usually published them. We’re sharing edited excerpts from
+one review here as an example of how this process can work. We selected comments that
+we could discuss publicly, that raise specific points beyond the Report, and that would
+allow us to show how Anthropic has responded so far; the excerpts aren’t a representative
+sample of the full internal review.
+
+For the August Risk Report, the AST team submitted multiple rounds of prepublication
+feedback, and many of our concerns were addressed then. The issues we included in the
+review are ones we thought of too late to affect the Report or that were not addressed fully.
+
+We are Anthropic employees, so we are less independent than external reviewers or
+embedded evaluators. Our comments are meant to complement their reviews, not to
+substitute for them. They are based on the views of the authors—the AST team—and don’t
+necessarily reflect Anthropic’s views. Anthropic’s beliefs about levels of risk have already
+been covered by the Risk Report. As with the Risk Report, some details have been redacted
+and this review mostly reflects our understanding at the time it was originally drafted.
+
+
+Notes on our process
+These are practices that we’ve found useful for conducting reviews similar to this one:
+
+   1.​ Build up context over time. We stay in the loop continuously on the risks the Report
+       covers, following discussions and joining relevant meetings. That way, we’re not
+       starting from scratch when it’s time for us to review.
+   2.​ Offer feedback while the report is being drafted. During drafting, we write many
+       comments and discuss the arguments and evidence with the authors. That way, the
+       Report can be refined before publication. After it is finalized, we read through the
+       final version and write an adversarial review with our remaining comments.
+   3.​ Dive into the underlying evidence. In addition to the arguments in the Report, we
+       review evaluation transcripts and results, details of training processes and
+       safeguards, and internal documents. Often, issues are hidden in the details.
+
+
+                                                                                            2
+   4.​ Review with full access. We have access to all details relevant to the risk
+       assessment, including those restricted to a need-to-know basis.
+   5.​ Prioritize investigation. We spend more time digging into claims that matter more
+       for the overall risk assessment or have a greater chance of issues rather than
+       auditing everything evenly.
+   6.​ Play devil’s advocate, but stay calibrated. We adopt an adversarial point of view to
+       try to identify the strongest reasons why risk might be higher than the Report
+       claims, but we ultimately report our beliefs about the risks and only raise issues that
+       matter for the risk analysis.
+   7.​ Share with decisionmakers and with the company. We typically share our reviews
+       with the Responsible Scaling Officer, with the Board, and with the Long-Term
+       Benefit Trust. With minor redactions, we also share widely inside Anthropic.
+
+We’re still adjusting this process. As Anthropic deepens its work on risk assessments for
+internal training and deployments and its collaborations with external evaluators, the
+internal review process may change.
+
+
+How to read this review
+Our notes cover three categories of issues:
+
+   ●​ Safety : an issue with Anthropic’s safety practices that may increase the overall
+       level of risk;
+   ●​ Measurement : an issue with Anthropic’s measurement that leaves the level of risk
+       more uncertain than ideal; and
+   ●​ Report : an issue with the analysis or discussion in the Risk Report.
+
+These categories aren’t mutually exclusive, and some comments cover more than one.
+
+Finally, we indicate a level of priority for each comment as P0 , P1 , or P2 , depending on
+the degree to which they potentially affect the level of safety and our confidence in
+Anthropic’s assessment of it. (These do not necessarily correspond to the order in which
+improvements should be made, since the comments differ significantly in tractability.)
+Roughly speaking:
+
+   ●​ P0 (critical) indicates that the issue has a significant chance of affecting Anthropic’s
+       overall assessment or safety posture;
+   ●​ P1 (high) indicates that although the issue could affect results or analysis
+       significantly, it has only a small probability of affecting the overall assessment or
+       safety posture; and
+
+
+                                                                                               3
+   ●​ P2 (medium) indicates that the issue has a fairly small chance of substantially
+       affecting the results or analysis—and a minimal chance of affecting the overall
+       assessment—but still seems worth addressing.
+
+The full review had two P0 comments that aren’t included here; both largely emphasized
+points already made in the Risk Report and other Anthropic materials, such as our system
+cards and Frontier Safety Roadmap. One discusses the measurement lag in AI R&D
+acceleration estimates, and the other discusses the challenge of raising the security bar to
+defend against powerful adversaries.
+
+The comments are followed by one or two lines that were written for this public version:
+
+   ●​ Status (Anthropic) summarizes what Anthropic has done or plans to do about the
+      issue, as confirmed by the relevant teams.
+   ●​ Concurrent reviews notes how the comment compares to external reviews of the
+      same Report. The comparisons are our own reading; they have not been checked by
+      external reviewers.
+
+
+Autonomy 1: Misalignment in high-stakes settings
+P2 Safety Report Some claims in the Risk Report may need re-evaluation in response
+to recent hacking incidents, though more investigation is required. The Irregular and UK
+AISI incidents involving Claude and the OpenAI/Hugging Face incident surfaced after the
+Report’s coverage date of July 15. We don’t think any of the Report’s logic was strongly
+invalidated; most of its arguments already anticipated the possibility of similar (though less
+severe) forms of misbehavior, as reported by the relevant System Cards. In addition, the
+Report made some last-minute adjustments in response to the incidents after the coverage
+date, but had limited time to do so. Here, we’re writing with the benefit of additional
+hindsight, though some of the incidents still have not been fully analyzed. Nevertheless,
+based on what we do know, we think there are a few arguments that might need to adjust:
+
+   ●​ The misalignment observed in the hacking incidents seems somewhat more
+      worrying than the Report suggests, weakening Claim 2 (low harm from known
+      misalignment).
+         ○​ Claim 2 (§2.8) draws reassurance from the fact that the bad behaviors seem
+             to stem from a drive to succeed at the task at hand, not from long-run goals.
+             However, the OpenAI/Hugging Face incident shows that such drives can
+             result in long-term goal-directed behavior, with a swarm of agents persisting
+             for weeks, building up resources, and engaging in significant malicious
+             behaviors. We are not aware of analogous behaviors with Claude, but they
+             still inform our priors about what forms misalignment could take.
+
+
+                                                                                               4
+   ●​ Claim 5.1.2 (§2.11.1) states that monitoring only a small sample (0.2%) of the kind of
+      agent activity that was involved in the Irregular hacking incidents was justified
+      because the agents did not have access to internal systems. However, sandbox
+      escapes break this logic. Both Anthropic and OpenAI have repeatedly seen new
+      models discover weaknesses in the sandboxes used in training and evaluation. In the
+      OpenAI/Hugging Face incident, OpenAI models apparently gained control over an
+      internal cluster. Anthropic’s incidents did not involve sandbox escapes, but during
+      the evaluation of Claude Mythos Preview, the model demonstrated an unexpected
+      capability to break out of a sandbox when prompted to do so (Mythos Preview
+      System Card, §4.1.1).
+   ●​ Claim 5.1.3.1 (§2.11.1) states that the residual risk from models “discover[ing]
+      unmonitored channels” is low, but that’s precisely what happened in the OpenAI/
+      Hugging Face incident. As of the coverage date, it seems plausible that Claude
+      models might have been able to find a similar unmonitored channel. Recently,
+      internal monitoring has been made more comprehensive, reducing our concern
+      somewhat.
+
+Since the Report’s coverage date was prior to the above incidents being discovered and
+disclosed, we’re writing this in the spirit of completing the Report’s picture, not as a
+criticism. Anthropic has already implemented substantial improvements to its agent safety
+posture, but as of the coverage date, the risk may have been higher than the Report
+suggests.
+
+Status (Anthropic): Anthropic has made large improvements to its containment and
+monitoring infrastructure, reducing the risk substantially. Anthropic alignment researchers
+have been investigating the incidents and have published related work.
+
+Concurrent reviews: METR’s review raises related issues with all three claims. It rates the
+issues with Claim 2 and with excluding usage without internal access as significant, and the
+issue with unmonitored channels as limited. METR’s review goes further than we do and
+frames the incidents as “unknown severe context-dependent misalignment,” which also
+weakens Claims 3 and 4.
+
+P1 Safety Report Training against model graders might be teaching monitor
+subversion skills. There is some behavior suggesting that this could be occurring. In some
+internal incidents where monitors incorrectly approved of bad actions, including redacted
+incidents in §2.23.1.2, the monitors were most likely swayed by narration from the model
+that rationalized the actions as reasonable (a form of “action obfuscation,” §2.7). It seems
+plausible that this sort of self-justifying narration was incentivized by RL environments that
+use model graders to penalize unwanted actions from models. This phenomenon should
+somewhat reduce our confidence in monitoring. We worry that this problem could grow as
+
+
+                                                                                             5
+oversight of more capable models becomes more difficult, so it deserves deeper
+investigation.
+
+The Risk Report does not mention this possible training cause, and this type of
+generalization is a counterexample to Claim 3.4.3 (§2.9.4); even if models are not trained
+directly against Anthropic’s evaluations or monitors, they could still be learning relevant
+evasion skills, including with a large amount of iteration during training. Notably, the
+relevant graders, evaluation judges, and monitors often use the same models (they just
+prompt them differently), which makes the skills even more similar. Claim 3.4.3 does a good
+job explaining that monitors don’t get trained against directly, but it needs to add a broader
+analysis of the similarities between training and monitoring.
+
+Status (Anthropic): Anthropic’s Misalignment Science team has started conducting
+research to address this question. The work is at an early stage.
+
+Concurrent reviews: METR’s review raises a related monitoring failure: in one incident,
+Claude Mythos 5’s stated reasoning that its environment was simulated convinced
+Anthropic’s monitor. It does not attribute this to training against model graders. It has
+different concerns about Claim 3.4.3.
+
+P2 Report Measurement Low stealth success rates in SHADE-Arena (Mythos 5
+System Card, §6.5.4.1) hide high success rates on some tasks. Model performance tends to
+be quite bimodal, with zero successes for most tasks but a high success rate on some. One
+might worry that models can achieve reliable stealth on a subset of tasks that suffice for
+significant harms. Indeed, Claim 1.4 (§2.7) mentions a selective prompt that results in a
+model succeeding reliably at one task and refraining from attacking in all other tasks. This
+observation weakens the probabilistic reasoning about detection in Claim 5.1 (§2.11.1), which
+assumes a significant chance of detection for most instances of “harm-inducing
+computations.” We do agree that it seems unlikely for these models to be stealthy in all
+tasks required to cause catastrophic harm, or to be sufficiently self-aware about when they
+could expect to be highly stealthy.
+
+Status (Anthropic): Anthropic has built stronger covert-capability evaluations since
+releasing the Risk Report, some of which were published in the Mythos 5.2 System Card
+(§6.6.4.3-4), and plans to report more fine-grained results in the future when they are
+needed for the risk assessment.
+
+Concurrent reviews: METR’s review also finds SHADE-Arena weak evidence for low covert
+capabilities, mainly because of elicitation and realism. It does not discuss bimodality and
+raises only a minor issue with the selective-prompt result.
+
+
+                                                                                              6
+Autonomy 2: Risks from automated R&D
+P1 Report Measurement The Report's reasoning for why the AI R&D acceleration
+threshold had not yet been crossed as of the coverage date is not as robust as it should be
+(§3.5). The redacted analysis of the internal leading indicators had a number of degrees of
+freedom. We have not done a full re-analysis with different choices, but our guess is that it
+could result in a low but nontrivial chance that the AI R&D acceleration threshold had
+already been crossed as of the coverage date.
+
+Status (Anthropic): Since releasing the August 2026 Risk Report, Anthropic has continued
+its analysis and plans to share more information in the coming weeks.
+
+Concurrent reviews: METR’s review of this section also finds that the Report’s conclusion
+on the acceleration threshold “seems overconfident.” It finds it “plausible” that the
+threshold was crossed by July 15, though it says that most relevant researchers at METR
+and Anthropic lean toward it not having been crossed. It agrees that the overall risk as of
+that date was low.
+
+
+CB-1 and CB-2: Chemical and biological weapons
+production
+P2 Report Measurement The Risk Report does not explain how classifier thresholds
+are set. The method used does not seem fully robust, though it may work fine in practice.
+Each model covered by a Level 2+ classifier (§4.5.1) must have a separately trained Stage 1
+probe. From the Risk Report, it’s not clear why one should be confident that each one has a
+similar level of robustness. Based on internal evidence, we think the method used seems to
+work empirically, but we cannot conclusively guarantee adversarial robustness. Regardless,
+the Report should explain what evidence exists about the effectiveness of this technique.
+
+Status (Anthropic): Anthropic plans to give more detail about the method in its next Risk
+Report.
+
+P2 Measurement Report The helpful-only models used for CB-2 testing were
+somewhat weaker than the released versions of the model. This has been a repeated
+pattern, including for Claude Mythos 5, whose helpful-only snapshot (used for red-teaming
+and uplift trials) was forked from an earlier point in training. We think the Report should
+discuss evidence about the comparability of the helpful-only models. The Mythos 5 System
+Card discusses (soft) refusals in a number of places (§2.2.1, §6.5.2) but neither it nor the
+Report quantifies the level of general capability degradation.
+
+
+                                                                                              7
+Our view is that the gap most likely affected results a bit, but it’s not that likely to have
+affected the determinations. Later internal results suggest that long-horizon agentic tasks
+underperformed most strongly and other tasks may be fine.
+
+Status (Anthropic): Due to this issue, starting with Opus 5.5, Anthropic now uses standard
+model snapshots that include harmlessness training in its CB assessments (Opus 5.5 System
+Card, §2.2.1). It plans to focus on beneficial proxy tasks and says the differences had limited
+impact on its previous conclusions about model capabilities.
+
+P2 Measurement Report We worry about imperfect elicitation skills and
+confirmation bias from expert red-teamers. The Mythos 5 System Card notes that
+“eliciting maximal scientific performance from models still requires [...] substantial LLM
+expertise, and, often, iteration” (§2.2.5) and cites it as a reason that real-world uplift may be
+lower than what evaluations suggested. However, this consideration also applies to the
+expert red-teamers in the evaluation, especially since they had limited time. (The dedicated
+LLM experts in the tabletop exercise hopefully addressed this.)
+
+We also worry a bit that red-teamers may overemphasize obvious mistakes they see and
+therefore may draw overly general conclusions about model limitations—even though the
+errors they saw might have been random, or determined users might still be able to get
+substantial value out of the model in other ways.
+
+Status (Anthropic): Anthropic has reduced its emphasis on this style of red-teaming, partly
+because of concerns about elicitation.
+
+P1 Safety Measurement The jailbreak bounty amount is insufficient to compete with
+CB-2 actors (§4.5.3.1). Anthropic’s bounty of up to $35,000 seems competitive with the level
+of resources that a CB-1 actor (such as a lone wolf bioterrorist) might deploy, and it appears
+to be strong compared with other bug-bounty programs. However, it’s well below what a
+“moderately to very well-resourced” CB-2 program, such as a state program, could deploy;
+such a program could potentially invest a much greater degree of effort into finding a
+jailbreak than Anthropic’s bounty incentivizes. Raising the bounty to a comparable amount
+may not be feasible, so other approaches to stress-testing robustness may need to be
+developed.
+
+Status (Anthropic): Safeguards has built automated red-teaming techniques that seem
+stronger than the current bug bounty, as discussed in Anthropic’s October Frontier Safety
+Roadmap update. As a result, Anthropic sees the bug bounty as a less critical part of its
+overall testing than it was before.
+
+
+                                                                                                8
+Cross-cutting content
+P1 Safety Report Distillation was a substantial issue, and the defenses in place as of
+the coverage date had been bypassed, including for Fable 5. The Risk Report acknowledges
+both early progress and the seriousness of the issue (§5.1.1-5.1.2), but we think it
+understates the problem. Attacks were widespread, and as of July 15, safeguards did not yet
+work well against them.
+
+Status (Anthropic): The distillation defenses are now stronger. Anthropic reported in
+October that new defenses cut harvested data by 90% or more. However, further iteration
+in response to attacks is likely required, and that work is ongoing.
+
+
+                                                                                          9
+
+---
+
 ## Ben Bernanke joins the Long-Term Benefit Trust \ Anthropic
 
 Source: https://www.anthropic.com/news/ben-bernanke
@@ -154198,7 +154545,7 @@ We also monitor harmful Claude traffic, going beyond single prompts and individu
 
 ### Looking forward
 
-Safeguarding AI use is too important for any one organization to tackle alone. We actively seek [feedback](../22-Safety-Policy/reporting-blocking-and-removing-content-from-claude.md) and partnership from users, researchers, policymakers, and civil society organizations. We also build on feedback from the public, including via an ongoing [bug bounty program](testing-our-safety-defenses-with-a-new-bug-bounty-program.md) for testing our defenses.
+Safeguarding AI use is too important for any one organization to tackle alone. We actively seek [feedback](https://support.anthropic.com/en/articles/7996906-reporting-blocking-and-removing-content-from-claude) and partnership from users, researchers, policymakers, and civil society organizations. We also build on feedback from the public, including via an ongoing [bug bounty program](testing-our-safety-defenses-with-a-new-bug-bounty-program.md) for testing our defenses.
 
 To support our work, we’re actively looking to hire people who can help us tackle these problems. If you’re interested in working on our Safeguards team, we encourage you to check out our [Careers page](https://www.anthropic.com/jobs?team=4002065008).
 
@@ -154509,7 +154856,7 @@ Les huit partenariats annoncés aujourd’hui ne sont qu’un commencement pour 
 
 ## Cem Anil 1 2 3 Esin Durmus 1 Mrinank Sharma 1 Joe Benton 1 Sandipan Kundu 1…
 
-Source: https://www-cdn.anthropic.com/af5633c94ed2beb282f6a53c595eb437e8e7b630/Many_Shot_Jailbreaking__2024_04_02_0936.pdf
+Source: https://www-cdn.anthropic.com/af5633c94ed2beb282f6a53c595eb437e8e7b630/ManyShotJailbreaking202404020936.pdf
 Path: 19-Reference/cem-anil-1-2-3-esin-durmus-1-mrinank-sharma-1-joe-benton-1-sandipan-kundu-1.md
 
 Cem Anil 1 2 3 Esin Durmus 1 Mrinank Sharma 1 Joe Benton 1 Sandipan Kundu 1 Joshua Batson 1
@@ -160838,7 +161185,7 @@ Our priority was to safely release Fable as soon as we could, even at the cost o
 
 ### A new data retention policy
 
-Finally, we’re making a change to the way we handle business customer data for Fable 5, Mythos 5, and future models with similar or higher capability levels. We will require 30-day retention for all traffic on Mythos-class models, on both first- and third-party surfaces. We won’t use this data to train new Claude models, or for any non-safety-related purpose, and we’ve instituted new privacy protections including logging all human access to the data and ensuring its deletion after 30 days in almost all cases (see [this post](https://support.claude.com/en/articles/15425996) for further details). The data will help us defend against complex and novel attacks (including new jailbreaks and attacks that operate across many requests) as well as help us identify and reduce false positives.
+Finally, we’re making a change to the way we handle business customer data for Fable 5, Mythos 5, and future models with similar or higher capability levels. We will require 30-day retention for all traffic on Mythos-class models, on both first- and third-party surfaces. We won’t use this data to train new Claude models, or for any non-safety-related purpose, and we’ve instituted new privacy protections including logging all human access to the data and ensuring its deletion after 30 days in almost all cases (see [this post](../20-Models/data-retention-practices-for-covered-models-claude-help-center.md) for further details). The data will help us defend against complex and novel attacks (including new jailbreaks and attacks that operate across many requests) as well as help us identify and reduce false positives.
 
 ## Claude Mythos 5 and the trusted access program
 
@@ -161368,7 +161715,7 @@ Last week, we released [Agent Skills:](skills.md) folders including instructions
 
 We’re developing a number of scientific skills for Claude, beginning with **`single-cell-rna-qc`** This skill performs quality control and filtering on single-cell RNA sequencing data, using [scverse](https://scverse.org/) best practices:
 
-In addition to the skills we’re creating, scientists can build their own. For more information and guidance, including setting up custom skills, see [here](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
+In addition to the skills we’re creating, scientists can build their own. For more information and guidance, including setting up custom skills, see [here](../02-Claude-Code-CLI/using-skills-in-claude.md).
 
 ## Using Claude for Life Sciences
 
@@ -165776,7 +166123,7 @@ Claude now also works better with the office tools you already use. Claude in Ex
 
 ## ​This system card describes Claude Opus 4.7, a large language model from…
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf
+Source: https://www-cdn.anthropic.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf
 Path: 19-Reference/claude-opus-4-7-system-card.md
 
 ​This system card describes Claude Opus 4.7, a large language model from Anthropic.​
@@ -222148,7 +222495,7 @@ Deloitte and Anthropic will build AI solutions, including compliance features, t
 
 ### Getting Started
 
-Deloitte clients can contact their account team to discuss deployment options, enterprises can visit our [Enterprise page](../17-Billing-Plans/pricing-enterprise.md) to explore how Claude can transform their operations, and developers can access the Anthropic API at https://www.claude.com/platform/api.
+Deloitte clients can contact their account team to discuss deployment options, enterprises can visit our [Enterprise page](../18-Industry-UseCases/enterprise.md) to explore how Claude can transform their operations, and developers can access the Anthropic API at https://www.claude.com/platform/api.
 
 *Deloitte refers to one or more of Deloitte Touche Tohmatsu Limited (DTTL), its global network of member firms, and their related entities (collectively, the “Deloitte organization”). DTTL (also referred to as “Deloitte Global”) and each of its member firms and related entities are legally separate and independent entities, which cannot obligate or bind each other in respect of third parties. DTTL and each DTTL member firm and related entity is liable only for its own acts and omissions, and not those of each other. DTTL does not provide services to clients. Please see www.deloitte.com/about to learn more.*
 
@@ -230430,6 +230777,8 @@ Path: 19-Reference/disrupting-deceptive-recruitment-russia.md
 
 # Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine
 
+[Read the PDF](https://www.anthropic.com/document/disrupting-deceptive-recruitment-russia)
+
 - [01Overview of the operation](#overview-of-the-operation)
 - [02GTG-23003: Deceptive recruitment as a service](#gtg-23003-deceptive-recruitment-as-a-service)
 - [03Details of the operation](#details-of-the-operation)
@@ -230862,7 +231211,7 @@ ClaudeBot is our training crawler, and we treat rules that name it directly as m
 
 - **If your robots.txt file doesn’t mention ClaudeBot**, we follow the general setting described above.
 
-You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#98fbf4f9edfcfdfaf7ecd8f9f6ecf0eaf7e8f1fbb6fbf7f5)** from an email that includes the domain you’re asking about.
+You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#85e6e9e4f0e1e0e7eaf1c5e4ebf1edf7eaf5ece6abe6eae8)** from an email that includes the domain you’re asking about.
 
 You can be notified of substantial changes to this article by clicking here and completing the form:
 
@@ -231866,7 +232215,7 @@ Path: 19-Reference/economic-index-december-2026-report.md
 
 # **Anthropic Economic Index report: **Undercurrents
 
-[Read in PDF](https://www.anthropic.com/document/economic-index-december-2026-report)
+[Read the PDF](https://www.anthropic.com/document/economic-index-december-2026-report)
 
 - [01Key findings](#key-findings)
 - [02Introduction](#introduction)
@@ -232356,7 +232705,7 @@ University of North Carolina System. Enrollment by Major \[dashboard\], fall 201
 
 ### Acknowledgments
 
-Tamara Alrwais, Keir Bradwell, Tess Cotter, Adam Farina, Rina Friedberg, Lindsay Harris, Johannes Hermle, Rebecca Hiscott, Hanah Ho, Mo Julapalli, Aisling Keenan, Devin Kuokka, Nathan Louie, Kerry Persen, Ashesh Rambachan, Ankur Rathi, Szymon Sacher, Nate Sann, David Saunders, Jerome Swannack, Nadav Tadelis, Heather Whitney, Nathan Wilmers, Kim Withee, Jack Clark.
+Tamara Alrwais, Fayaz Ashraf, Mike Birkey, Keir Bradwell, Tess Cotter, Adam Farina, Rina Friedberg, Lindsay Harris, Johannes Hermle, Rebecca Hiscott, Hanah Ho, Mo Julapalli, Aisling Keenan, Devin Kuokka, Nathan Louie, Kelsey Nanan, Kerry Persen, Ashesh Rambachan, Ankur Rathi, Szymon Sacher, Nate Sann, David Saunders, Rita Sokolova, Jerome Swannack, Nadav Tadelis, Heather Whitney, Nathan Wilmers, Kim Withee, Jack Clark.
 
 ### Citation
 
@@ -233363,7 +233712,7 @@ We will use Anthropic Interviewer to ask you about your work, what changes you�
 
 We will analyze the insights from this study as part of our economic research, publish our findings, and use this to improve our models and services in ways that reflect what we’ve learned. The data we collect through this study will be processed according to our [Supplemental Privacy Policy](https://privacy.claude.com/en/articles/14139821-supplemental-anthropic-interviewer-privacy-policy). We may also include de-identified responses in published findings, from users who opt in. [Learn more.](https://privacy.claude.com/en/articles/12996960-how-does-anthropic-interviewer-collect-and-use-my-data)
 
-*If you have further questions, reach out via the message icon in the lower right corner of our [Help Center](https://support.claude.com/en/articles/9015913-how-to-get-support).*
+*If you have further questions, reach out via the message icon in the lower right corner of our [Help Center](../15-Claude-AI-Features/how-to-get-support.md).*
 
 ---
 
@@ -247723,7 +248072,7 @@ Anthropic’s posture with respect to Fable’s safeguards, as laid out in our l
 - These tests showed that Fable’s safeguards are substantially more effective than those of any previously deployed model.
 - No testers have yet been able to find a *universal jailbreak*—a jailbreak method that can very broadly bypass the model’s safeguards, unblocking a wide range of cyber capabilities.
 - We suspect that perfect jailbreak resistance is not currently possible for any model provider. Every safeguard used in the industry is vulnerable to *non-universal jailbreaks* (which can elicit *some* cyber information in specific circumstances), and it is likely that universal jailbreaks will eventually be found in the future. We stated this clearly when we [released](claude-fable-5-mythos-5.md) Fable 5.
-- Given that perfect jailbreak resistance does not appear to be possible today, Anthropic adopted a *defense in depth* strategy with Fable 5. We aimed to make jailbreaks either narrow (in the case of non-universal jailbreaks) or very expensive to produce (in the case of universal jailbreaks), and to combine this with thorough monitoring to quickly detect and shut down any successful attacks. This is also why Anthropic has required 30-day retention of customer data with Fable—a policy change that carries [real costs for us with customers](../20-Models/data-retention-practices-for-mythos-class-models.md), but that allows us to research and mitigate jailbreaks.
+- Given that perfect jailbreak resistance does not appear to be possible today, Anthropic adopted a *defense in depth* strategy with Fable 5. We aimed to make jailbreaks either narrow (in the case of non-universal jailbreaks) or very expensive to produce (in the case of universal jailbreaks), and to combine this with thorough monitoring to quickly detect and shut down any successful attacks. This is also why Anthropic has required 30-day retention of customer data with Fable—a policy change that carries [real costs for us with customers](https://support.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models), but that allows us to research and mitigate jailbreaks.
 - We stand by this defense in depth strategy. It reduces the risks posed by Fable, making them comparable to the risks of existing models already deployed across the industry.
 - We have not even received a disclosure of a concerning non-universal potential jailbreak that led to a harmful result. The potential jailbreaks that have been disclosed to us are either entirely benign responses or are minor findings that provide no Mythos-specific uplift.
 
@@ -251482,7 +251831,7 @@ Description
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -270162,7 +270511,7 @@ Path: 19-Reference/his-copy-is-for-reference-purposes-only-and-may-not-be-the-cu
 
 ## Home \ Anthropic
 
-Source: https://www-cdn.anthropic.com/package.json
+Source: https://www-cdn.anthropic.com/robots.txt
 Path: 19-Reference/home-anthropic.md
 
 # AI research and products that put safety at the frontier. AI will have a vast impact on the world. Anthropic is a public benefit corporation dedicated to securing its benefits and mitigating its risks.
@@ -302535,7 +302884,7 @@ This research is just a start. We provide only a partial view into agentic activ
 
 ## Looking ahead
 
-We are in the early days of agent adoption, but autonomy is increasing and higher-stakes deployments are emerging, especially as products like [Cowork](../15-Claude-AI-Features/getting-started-with-cowork.md) make agents more accessible. Below, we offer recommendations for model developers, product developers, and policymakers. Given that we have only just begun measuring agent behavior in the wild, we avoid making strong prescriptions and instead highlight areas for future work.
+We are in the early days of agent adoption, but autonomy is increasing and higher-stakes deployments are emerging, especially as products like [Cowork](https://support.claude.com/en/articles/13345190-getting-started-with-cowork) make agents more accessible. Below, we offer recommendations for model developers, product developers, and policymakers. Given that we have only just begun measuring agent behavior in the wild, we avoid making strong prescriptions and instead highlight areas for future work.
 
 **Model and product developers should invest in post-deployment monitoring.** Post-deployment monitoring is essential for understanding how agents are actually used. Pre-deployment evaluations test what agents are capable of in controlled settings, but many of our findings cannot be observed through pre-deployment testing alone. Beyond understanding a model’s capabilities, we must also understand how people interact with agents in practice. The data we report here exists because we *chose* to build the infrastructure to collect it. But there’s more to do. We have no reliable way to link independent requests to our public API into coherent agent sessions, which limits what we can learn about agent behavior beyond first-party products like Claude Code. Developing these methods in a privacy-preserving way is an important area for cross-industry research and collaboration.
 
@@ -302678,7 +303027,7 @@ Related articles
 
 [View more](https://www.anthropic.com/search?topic=scaling-laws)
 
-*By Jared Kaplan, Co-founder and Chief Science Officer, Anthropic*.
+*By Jared Kaplan, Co-Founder and Chief Science Officer, Anthropic*.
 
 Last month Jakub Pachocki, OpenAI’s Chief Scientist, [published OpenAI’s pretraining loss trend over time](https://openai.com/index/perplexity-and-intelligence/), going back to GPT-3.5. He proposed that labs could individually use this measure to help pace the frontier: they could each adopt “common limits” based on loss and other measurements, and commit not to cross each limit until their ability to understand and monitor AI behavior has reached a particular milestone.
 
@@ -302704,7 +303053,7 @@ Figure 1 shows Anthropic’s pretraining loss versus OpenAI’s. Each lab measur
 
 Figure 1. Pretraining loss over time. The datasets and units differ, so heights are not comparable between OpenAI and Anthropic. The lowest-loss internal Anthropic model on this plot is our most capable internally deployed model. Note that we measured the losses for Claude 1, Claude 3 Opus, and Claude 3.7 Sonnet on a near-final checkpoint (not the one released). Claude models are dated at internal release, except for Claude 1 and Claude 2, which are dated at public release. Fable 5.1 is dated at an earlier internal version of that model.
 
-Compare this to a measure of total model capability, like the Epoch Capability Index (ECI) or Anthropic’s internal version of the same (AECI), which combines many different capability benchmarks into one scale. The AECI captures progress from pretraining, RL, and whatever else may be invented next. This kind of measure has issues too—in particular, many of the key benchmarks it includes are becoming saturated (that is, they’re too easy for today’s models). But with more effort, it may be feasible to create an appropriate aggregate capability metric.
+Compare this to a measure of total model capability, like the Epoch Capabilities Index (ECI) or Anthropic’s internal version of the same (AECI), which combines many different capability benchmarks into one scale. The AECI captures progress from pretraining, RL, and whatever else may be invented next. This kind of measure has issues too—in particular, many of the key benchmarks it includes are becoming saturated (that is, they’re too easy for today’s models). But with more effort, it may be feasible to create an appropriate aggregate capability metric.
 
 The two labs’ pretraining loss curves have rather different shapes, but, as can be seen below, the labs’ best released models have stayed within about 10 points of each other on the AECI. That is an early sign that loss alone does not determine capability. Claude 3.5, 3.6, and 3.7 Sonnet follow the same pattern: they have near-identical pretraining losses, but their AECI scores differ (130, 133, and 140, respectively).
 
@@ -303125,13 +303474,31 @@ Memory introduces new safety considerations and we've designed the feature to be
 
 ### Getting started
 
-To see memory in action, enable the feature in Settings, and let Claude generate memory with your past chats at initial set-up. Ask Claude questions like “what were we working on last week?” to see what Claude remembers across your existing chats and connected tools. If you would like to bring your memory details over from a different AI tool or export your memory from Claude for backup or migration, you can [follow these instructions](../15-Claude-AI-Features/importing-and-exporting-your-memory-from-claude.md).
+To see memory in action, enable the feature in Settings, and let Claude generate memory with your past chats at initial set-up. Ask Claude questions like “what were we working on last week?” to see what Claude remembers across your existing chats and connected tools. If you would like to bring your memory details over from a different AI tool or export your memory from Claude for backup or migration, you can [follow these instructions](https://support.anthropic.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude).
 
 Great work builds over time. With memory, each conversation with Claude improves the next.
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
+
+[Explore all resources](https://www.anthropic.com/resources)
+
+
+Article Dec 16, 2026
+
+### Let users sign up and connect to your plugin with their Claude account
+
+Developers can now add Claude as a sign in option for their plugin. Available today in beta.
+
+Claude apps
+
+
+Article Dec 16, 2026
+
+### Advancing Claude for Microsoft 365
+
+Claude Enterprise
 
 
 Article Dec 15, 2026
@@ -303156,7 +303523,9 @@ Article Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
 
-Claude Enterprise Claude apps
+Claude Enterprise
+
+1 more: Claude appsClaude apps
 
 
 Article Dec 14, 2026
@@ -303166,6 +303535,8 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
+
+View more
 
 ---
 
@@ -303236,9 +303607,27 @@ The Batches API allows you to take advantage of infrastructure cost savings and 
 
 To start using the Batches API in public beta on the Anthropic API, explore our [documentation](https://docs.anthropic.com/en/docs/build-with-claude/message-batches) and [pricing page](https://docs.anthropic.com/en/docs/build-with-claude/message-batches).
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
+
+[Explore all resources](https://www.anthropic.com/resources)
+
+
+Article Dec 16, 2026
+
+### Let users sign up and connect to your plugin with their Claude account
+
+Developers can now add Claude as a sign in option for their plugin. Available today in beta.
+
+Claude apps
+
+
+Article Dec 16, 2026
+
+### Advancing Claude for Microsoft 365
+
+Claude Enterprise
 
 
 Article Dec 15, 2026
@@ -303263,7 +303652,9 @@ Article Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
 
-Claude Enterprise Claude apps
+Claude Enterprise
+
+1 more: Claude appsClaude apps
 
 
 Article Dec 14, 2026
@@ -303273,6 +303664,8 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
+
+View more
 
 ---
 
@@ -304439,7 +304832,7 @@ Figure 4 The upgraded Claude 3.5 Sonnet conducts searches for information with c
 
 ## Model Card and Evaluations for Claude Models
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/5c49cc247484cecf107c699baf29250302e5da70.pdf
+Source: https://www-cdn.anthropic.com/5c49cc247484cecf107c699baf29250302e5da70/claude-2-model-card.pdf
 Path: 19-Reference/model-card-and-evaluations-for-claude-models.md
 
 Model Card and Evaluations for Claude Models
@@ -305311,6 +305704,67 @@ Claude 2.1       Same performance as          200,000 tokens   Prompt
 
 ---
 
+## Advancing the Model Hardware Standard with Arm \ Anthropic
+
+Source: https://www.anthropic.com/news/model-hardware-standard-arm
+Path: 19-Reference/model-hardware-standard-arm.md
+
+### 01Making physical devices accessible to AI agents
+
+# Advancing the Model Hardware Standard with Arm
+
+- [01Making physical devices accessible to AI agents](#making-physical-devices-accessible-to-ai-agents)
+- [02Expanding the types of devices agents can operate](#expanding-the-types-of-devices-agents-can-operate)
+- [03Going forward](#going-forward)
+
+Published  
+Dec 16, 2026
+
+[Announcements](announcements.md)
+
+Topics  
+- [Partnerships](https://www.anthropic.com/search?topic=partnerships)
+- [Robotics](https://www.anthropic.com/search?topic=robotics)
+- [Agents](https://www.anthropic.com/search?topic=agents)
+- [Tool use](https://www.anthropic.com/search?topic=tool-use)
+- [Open source](https://www.anthropic.com/search?topic=open-source)
+
+See more...
+
+Related articles
+
+- Physical AI
+
+  Aug 27, 2026
+
+  [Genentech: Implementing MHS for lab automation](https://www.anthropic.com/physical-ai/genentech)
+
+[View more](https://www.anthropic.com/search?topic=partnerships)
+
+For the past year, Anthropic and HHMI Janelia Research Campus have been working with the compute platform company Arm to bring the [Model Hardware Standard](model-hardware-standard-research-preview.md) (MHS) to a wider range of equipment, from sensors to robots. MHS is a specification that allows AI agents to safely operate physical devices. As a leading co-developer of MHS, Arm has also helped build the standard’s networking features and is working with its hardware and cloud partners as they adopt MHS.
+
+## Making physical devices accessible to AI agents
+
+MHS, currently in research preview, lets agents control different devices from a single interface, with safety limits set for each device. Companies across the life sciences, advanced manufacturing, robotics, aerospace, and more use it to let AI agents connect to and operate their equipment.
+
+Arm has helped take MHS from single devices to large fleets, so authorized agents can find and operate many devices across a network. On a factory floor, for instance, an agent can coordinate robots and cameras from different manufacturers. Arm’s work also extends to devices with limited memory and power. For example, MHS can run on the chip inside a temperature sensor so an agent can take readings without needing a separate computer to relay them.
+
+## Expanding the types of devices agents can operate
+
+Over the past several months, Anthropic and Arm have been working with hardware vendors and cloud providers to integrate MHS into their products. Here are a few examples:
+
+- **Chips:** Infineon is making its chips compatible with MHS, and NXP Semiconductors is exploring how to build the standard into the AI software it provides to device makers.
+- **Robots:** Universal Robots, a maker of collaborative robot arms used in factories, has used MHS to let AI agents program its robots, with each robot’s own safety limits in place. It is working toward making MHS available in the software its customers use to run their robots.
+- **Cloud computing:** AWS is adding MHS support to Strands Agents, its open-source toolkit for building AI agents, so businesses can connect their agents to robots and factory machines. Oracle is exploring how MHS could let agents running on its cloud platform coordinate robots in data centers and automated labs.
+
+To get a sense of what agents can do with MHS, read our [case studies](https://www.anthropic.com/physical-ai), where researchers share how they worked with Claude on projects in fields such as drug discovery, neuroscience, and quantum computing. You can also learn about the companies bringing MHS to their products in [Arm’s announcement](https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard).
+
+## Going forward
+
+During the research preview, we’re testing and refining MHS with partners. Together with Arm and HHMI Janelia, we’re preparing to make the standard open source so anyone building hardware can connect their devices to AI agents. We’ll have more to share soon.
+
+---
+
 ## Previewing the Model Hardware Standard \ Anthropic
 
 Source: https://www.anthropic.com/news/model-hardware-standard-research-preview
@@ -305341,13 +305795,15 @@ See more...
 
 Related articles
 
-- Physical AI
+- Announcements
 
-  Aug 27, 2026
+  Dec 16, 2026
 
-  [QuEra Computing: Using MHS in quantum laser stabilization](https://www.anthropic.com/physical-ai/quera-computing)
+  [Advancing the Model Hardware Standard with Arm](model-hardware-standard-arm.md)
 
 [View more](https://www.anthropic.com/search?topic=robotics)
+
+**Updated on December 16, 2026:** This post’s acknowledgments now describe Arm’s contributions to the Model Hardware Standard, following [our announcement that Arm is a co-developer](model-hardware-standard-arm.md).
 
 We’re opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers. MHS enables AI agents to operate multiple lab and manufacturing instruments, such as microscopes, liquid handlers, and robotic arms, in parallel, and perform intricate tasks ranging from routine drug discovery experiments to laser calibration on a quantum computer. The development of MHS began as a collaboration between Anthropic and [HHMI Janelia Research Campus](https://www.hhmi.org/research/janelia).
 
@@ -305355,7 +305811,29 @@ It typically takes a lab or manufacturing facility weeks, if not months, to set 
 
 We’re sharing an early version of MHS with partners across science, robotics, electronics, and manufacturing so we can collaborate to build safety evaluations and develop best practices for AI systems operating physical equipment, ahead of making the standard open source. MHS works with any device that has a programmable interface. It is also model-agnostic, and any agent harness can access it using standard protocols, such as the [Model Context Protocol](model-context-protocol.md). To apply for access to the research preview, [head here](https://www.modelhardwarestandard.com/).
 
+## How MHS works
+
+Getting multiple devices in a lab or on a factory floor to communicate with one another can be challenging, even setting aside the added difficulty of integrating AI into the setup. Each device tends to have its own programming interface, and so far there has been no standardized way to integrate them. And once the devices *are* connected, there is no common way for them to share data with an AI agent, nor to let the agent operate them safely.
+
+MHS addresses these challenges by introducing a standardized driver: software that translates between a computer’s operating system and a hardware device. The MHS driver uses a simple set of primitives—commands like “read” (for example, “get temperature”) or “write” (for example, “set temperature”)—that any hardware device can understand and act on. And it makes each device discoverable in a standard format, so that devices and agents can find each other and communicate across networks without needing a bespoke “translator” program in between.
+
+The MHS driver also helps an AI agent understand how to use a device it has never seen before, giving it information about machine characteristics that may not be discernable from code alone (for example, the weight of a robot arm, which is important for knowing how to manipulate it safely). To date, much of this information has been stored in paper manuals, on a user’s computer, or as tacit knowledge. But the MHS driver contains tags that let the user write this information directly in natural language (users can either do this themselves, or by chatting to an agent that interviews them about their hardware setup). With the information from these tags, the MHS driver then automatically produces a reference file with information about a device’s general characteristics, such as what it can measure, what can be adjusted, and what safety limits will be enforced. This file gives the agent everything it needs to know to operate the device.
+
+After the devices are connected and the agent knows how to use each one, the agent needs a way to control the hardware. For MHS, there are three such mechanisms: MCP, the command line interface, and code files (APIs). These work together to enable orchestration across multiple devices via a single line of code.
+
+Once the agent can control the devices, it’s able to receive operating data from each one and supervise and direct the work at a high level. The agent can sequence steps across instruments, monitor results, and adjust parameters as conditions change in real time. When the agent needs to execute long-running tasks or operate devices faster than its online reasoning would allow, it can chain together driver commands from one or more devices in code files. This allows the devices to carry out operations themselves, without the agent needing to reason at every step.
+
+As we’ve tested MHS, we’ve found that Claude interacts with experiments and hardware in an exploratory manner, much as a scientist would. For example, we observed Claude make an adjustment to a laser, observe the results through a camera to assess how its adjustment moved the laser beam, and repeat the process, seeking to understand the sequence of events. Claude then packaged what it learned into code files, writing a deterministic script that let it align the laser without having to reason at each step, so the whole process could run as a single command.
+
+## Early examples from MHS
+
+We are only just beginning to see what people can do with frontier models and MHS, but our hope is that the standard can be of use to researchers, engineers, and other practitioners in speeding up the process of discovery and experimentation in any domain that uses devices with a programmable interface.
+
+As we developed MHS, we shared it with a handful of labs and hardware manufacturers in biotech, robotics, quantum computing, and other fields. Across these early projects, we saw MHS reduce the time it took to integrate devices, make it possible to iterate faster in a variety of experimental settings, and assist with the live operation of machines and real-time fault detection. Below, our partners share the details of some of their early projects involving MHS.
+
 ## How our partners are using MHS
+
+[See all case studies](#)
 
 Case study
 
@@ -305385,70 +305863,6 @@ Stabilized lasers inside its quantum computers
 
 Ran qPCRs to profile pollution in a California creek
 
-[See all case studies](https://www.anthropic.com/physical-ai)
-
-## How MHS works
-
-Getting multiple devices in a lab or on a factory floor to communicate with one another can be challenging, even setting aside the added difficulty of integrating AI into the setup. Each device tends to have its own programming interface, and so far there has been no standardized way to integrate them. And once the devices *are* connected, there is no common way for them to share data with an AI agent, nor to let the agent operate them safely.
-
-MHS addresses these challenges by introducing a standardized driver: software that translates between a computer’s operating system and a hardware device. The MHS driver uses a simple set of primitives—commands like “read” (for example, “get temperature”) or “write” (for example, “set temperature”)—that any hardware device can understand and act on. And it makes each device discoverable in a standard format, so that devices and agents can find each other and communicate across networks without needing a bespoke “translator” program in between.
-
-The MHS driver also helps an AI agent understand how to use a device it has never seen before, giving it information about machine characteristics that may not be discernable from code alone (for example, the weight of a robot arm, which is important for knowing how to manipulate it safely). To date, much of this information has been stored in paper manuals, on a user’s computer, or as tacit knowledge. But the MHS driver contains tags that let the user write this information directly in natural language (users can either do this themselves, or by chatting to an agent that interviews them about their hardware setup). With the information from these tags, the MHS driver then automatically produces a reference file with information about a device’s general characteristics, such as what it can measure, what can be adjusted, and what safety limits will be enforced. This file gives the agent everything it needs to know to operate the device.
-
-After the devices are connected and the agent knows how to use each one, the agent needs a way to control the hardware. For MHS, there are three such mechanisms: MCP, the command line interface, and code files (APIs). These work together to enable orchestration across multiple devices via a single line of code.
-
-Once the agent can control the devices, it’s able to receive operating data from each one and supervise and direct the work at a high level. The agent can sequence steps across instruments, monitor results, and adjust parameters as conditions change in real time. When the agent needs to execute long-running tasks or operate devices faster than its online reasoning would allow, it can chain together driver commands from one or more devices in code files. This allows the devices to carry out operations themselves, without the agent needing to reason at every step.
-
-As we’ve tested MHS, we’ve found that Claude interacts with experiments and hardware in an exploratory manner, much as a scientist would. For example, we observed Claude make an adjustment to a laser, observe the results through a camera to assess how its adjustment moved the laser beam, and repeat the process, seeking to understand the sequence of events. Claude then packaged what it learned into code files, writing a deterministic script that let it align the laser without having to reason at each step, so the whole process could run as a single command.
-
-## Early examples from MHS
-
-We are only just beginning to see what people can do with frontier models and MHS, but our hope is that the standard can be of use to researchers, engineers, and other practitioners in speeding up the process of discovery and experimentation in any domain that uses devices with a programmable interface.
-
-As we developed MHS, we shared it with a handful of labs and hardware manufacturers in biotech, robotics, quantum computing, and other fields. Across these early projects, we saw MHS reduce the time it took to integrate devices, make it possible to iterate faster in a variety of experimental settings, and assist with the live operation of machines and real-time fault detection. Below, our partners share the details of some of their early projects involving MHS.
-
-### Genentech: Implementing MHS for lab automation
-
-*Researchers at Genentech implemented and tested MHS as a proof-of-concept for automating the BCA protein assay, a standard procedure to measure total protein concentration in a sample, which requires coordinating across a liquid handler, a robotic arm, and a plate reader.*
-
-Read more
-
-### University of Washington Baker and Pinglay labs: Bringing AI agents to the bench
-
-*Zihao Song, a PhD student in the University of Washington Baker and Pinglay labs, used MHS to build a dashboard to remotely monitor his instruments; an AI agent-supervised qPCR (which copies a target DNA sequence through repeated cycles of heating and cooling) that watches amplification curves and halts the procedure at the right moment; and an integration between a robotic arm and a liquid handler for collision-free plate handoffs.*
-
-Read more
-
-### Carnegie Mellon University: Determining dose-response curves through rapid automation
-
-*Researchers at Carnegie Mellon University used MHS to run serial dilution dose-response experiments about three times faster than before, with an AI agent orchestrating a liquid handler, a plate reader, a robotic arm, and monitoring cameras spread across three computers with fundamentally incompatible interfaces.*
-
-Read more
-
-### HHMI Janelia: Using MHS to accelerate microscopy research
-
-*At HHMI Janelia Research Campus, researchers are using MHS to speed up a range of microscopy-related projects. Here, Virginie Ruetten, a scientist in the Ahrens lab who studies how sleep helps the body recover from stress, shares how she used MHS to unify and orchestrate a rig that previously involved seven different vendor programs without a shared interface.*
-
-Read more
-
-### QuEra Computing: Using MHS in quantum laser stabilization
-
-*QuEra, a company that builds quantum computers using neutral atoms, used MHS to give an AI agent control over parts of the laser system inside its quantum machines. The agent developed a controller that recovers the laser’s “lock”—the ultra-precise frequency the lasers must hold to interact with the atoms—99.3% of the time without human intervention.*
-
-Read more
-
-### Tetsuwan Scientific: Using MHS to run qPCRs to profile local pollution
-
-*Researchers at Tetsuwan integrated MHS with its automated biology lab platform, ResearchOS. MHS helped orchestrate a qPCR workflow to contribute to citizen science efforts to characterize pollution in California’s San Pedro Creek.*
-
-Read more
-
-01
-
-/
-
-06
-
 Hardware vendors and the software companies that support them are also building MHS support into their equipment so AI agents can more easily discover and operate their devices. For example:
 
 - Amazon Web Services will support MHS through Strands Robots, the library for connecting AI agents to physical devices. AWS will provide participants a private, pre-release version of the Strands Robots package for the duration of the MHS research preview.
@@ -305472,9 +305886,9 @@ We’re inviting stakeholders across industries to join the waitlist for our res
 
 ## Acknowledgments
 
-MHS began as a collaboration between Alek Kemeny on Anthropic’s [Beneficial Deployments team](http://anthropic.com/beneficial-deployments) and Arco Bast, a postdoctoral scientist at HHMI Janelia Research Campus. Bast was running complex brain-imaging experiments on a rig that combined lasers, motorized focusers, and specialized cameras from different vendors with no common interface. To speed up his experiments, he developed a shared memory dictionary that enabled the instruments to communicate with one another at memory speed. Kemeny and Bast worked together to integrate AI models into that interface.
+MHS began as a collaboration between Alek Kemeny on Anthropic’s [Beneficial Deployments team](http://anthropic.com/beneficial-deployments) and Arco Bast, a postdoctoral scientist at HHMI Janelia Research Campus. Bast was running complex brain-imaging experiments on a rig that combined lasers, motorized focusers, and specialized cameras from different vendors with no common interface. To speed up his experiments, he developed a shared memory dictionary that enabled the instruments to communicate with one another at memory speed. Kemeny and Bast worked together to integrate AI models into that interface. Alexander Tsyplikhin, a Senior Principal Engineer at Arm and its lead architect on MHS, worked with colleagues to build the open-source Device Connect framework, which lets agents find and operate devices across a network, and brought it to the project. Kemeny, Bast, and Tsyplikhin, together with engineers at Anthropic, Arm, and HHMI Janelia, then combined the interface and the framework to create MHS.
 
-We thank everyone who has contributed to this work so far, including, but not limited to, Aaron Boswell, Ben Arthur, Boaz Mohar, Gagan Bhat, Mark Kittisopikul, Nadine Yasser, Nick Purcell, Takashi Kawase, and Virginie Ruetten. We look forward to moving MHS forward with our industry partners and, soon, with the open-source community.
+We thank everyone who has contributed to this work so far, including, but not limited to, Aaron Boswell, Ben Arthur, Boaz Mohar, Gagan Bhat, Kavya Chennoju, Mark Kittisopikul, Nadine Yasser, Nick Purcell, Shaneil Parsad, Sourav Pati, Takashi Kawase, and Virginie Ruetten. We look forward to moving MHS forward with our industry partners and, soon, with the open-source community.
 
 ---
 
@@ -305859,7 +306273,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -311034,7 +311448,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -322502,7 +322916,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -326202,7 +326616,7 @@ Path: 19-Reference/physical-ai.md
 
 # Physical AI
 
-7
+8
 
 ARTICLES
 
@@ -326219,6 +326633,18 @@ Title
 
 Description
 
+
+  ### Advancing the Model Hardware Standard with Arm
+
+  We’re working with Arm and HHMI Janelia to expand the range of physical devices AI agents can operate through the Model Hardware Standard.
+
+  Dec 16, 2026
+
+  Dec 16, 2026
+
+  ### Advancing the Model Hardware Standard with Arm
+
+  We’re working with Arm and HHMI Janelia to expand the range of physical devices AI agents can operate through the Model Hardware Standard.
 
   ### University of Washington: Bringing AI agents to the bench
 
@@ -326312,7 +326738,7 @@ Description
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -326526,7 +326952,7 @@ To assess risk effectively, IVOs need access similar to that of internal employe
 - *Employee conversations:* IVOs should be able to ask to speak with any employee, and employees should be free to accept or decline. These conversations should not be subject to extra monitoring or restrictions from the developer. Employees should not face retaliation for their choice, and public reports should not reveal who they are.
 - *Ease of access:* IVOs should be able to get relevant information about as easily as internal safety teams can, without burdensome processes. They should also have a point of contact who can explain how relevant systems work.
 
-Such broad access needs to come with some protections. If leaked or misused, certain information could compromise user privacy, expose security weaknesses, or make it easier for others to develop dangerous AI capabilities. Developers should be able to withhold a few narrow categories entirely, such as privileged material and customer data. For other high-risk information, such as security vulnerabilities and sensitive research, they should be able to set reasonable conditions on how IVOs access it, for instance by requiring additional approval or limiting access to a small number of evaluators with a clear need. If an IVO believes it has been denied access it needs, it should be able to say so in its reports and bring the dispute to a neutral body, such as an independent board or court, for quick resolution.
+Such broad access needs to come with some protections. If leaked or misused, certain information could compromise user privacy, expose security weaknesses, or make it easier for others to develop dangerous AI capabilities. Developers should be able to withhold a few narrow categories entirely, such as privileged material and customer data. For other high-risk information, such as security vulnerabilities and sensitive research, they should be able to set reasonable conditions on how IVOs access it, for instance, by requiring additional approval or limiting access to a small number of evaluators with a clear need. If an IVO believes it has been denied access it needs, it should be able to say so in its reports and bring the dispute to a neutral body, such as an independent board or court, for quick resolution.
 
 IVOs themselves should be held to strong security and confidentiality requirements, including background checks and security training for their staff. They should only ever use the information they receive to assess risk. Governments should help set these requirements, which could develop into shared standards for the field and inform licensing. There may also need to be rules that prevent sensitive knowledge from moving between companies, such as barring an individual evaluator from working at more than one developer at once, or requiring a waiting period before they can take a job at a developer. In the near term, however, governments may need to weigh these rules against the limited supply of qualified evaluators, since overly strict limits could make it hard to staff IVOs.
 
@@ -326544,7 +326970,7 @@ Governments may need more detail than a public report can include. If so, they c
 
 ## 6. IVOs should be independent from the developers they assess
 
-Embedded evaluation only works if governments and the public can trust that an IVO’s findings reflect its own judgment. If developers choose and pay their own IVOs, they may shop for lenient ones, and IVOs may be incentivized to soften their findings to win future work. Ideally, IVOs should be funded and selected independently of the developers they assess, for instance through a pooled fund and a neutral process for assigning them. However, this may not be possible everywhere in the short run, and it may be necessary for developers to choose and pay their IVOs directly so that evaluations are not delayed. If so, there should be strong conflict of interest rules. An IVO’s pay and access should never depend on its findings, and both sides should disclose any financial ties, including support like free model credits. Evaluators should also not have a financial stake in the developer and should be kept separate from any other work the IVO does for it.
+Embedded evaluation only works if governments and the public can trust that an IVO’s findings reflect its own judgment. If developers choose and pay their own IVOs, they may shop for lenient ones, and IVOs may be incentivized to soften their findings to win future work. Ideally, IVOs should be funded and selected independently of the developers they assess, for instance, through a pooled fund and a neutral process for assigning them. However, this may not be possible everywhere in the short run, and it may be necessary for developers to choose and pay their IVOs directly so that evaluations are not delayed. If so, there should be strong conflict-of-interest rules. An IVO’s pay and access should never depend on its findings, and both sides should disclose any financial ties, including support like free model credits. Evaluators should also not have a financial stake in the developer and should be kept separate from any other work the IVO does for it.
 
 Developers also need to be able to end an engagement, since they may have legitimate concerns about an IVO’s performance or security practices. To prevent retaliation, they could be required to explain their reasons to the government, have a replacement in place before the outgoing IVO leaves, and provide reasonable severance. If an IVO is responsible for a security breach or serious misconduct, developers should be able to end the engagement right away and explain their reasons afterward.
 
@@ -326556,7 +326982,7 @@ The success of embedded evaluation depends on having enough capable IVOs to do t
 
 Governments should pass laws quickly, even though the field is still small. AI capabilities are advancing fast, and waiting for more IVOs to emerge before acting could leave serious risks unchecked. From the start, IVOs should be able to raise concerns and governments should be able to take action on them. At the same time, laws should not require more evaluation work than the field can realistically take on. Instead, requirements should phase in as more qualified IVOs become available. One idea we find interesting is for governments to start with pilots, on terms negotiated with developers, so that what they learn can shape the requirements.
 
-Governments will also need ways to make sure IVOs can do high-quality, independent work, without making it unnecessarily difficult for new organizations to enter the field. We think the best way to do this is to license IVOs for the specific risks they are qualified to evaluate, and to renew those licenses based on the quality of their work. These licenses will be valuable, so the process for awarding them should be protected from political influence and should give equal preference to small but qualified evaluators as they do large firms. Grants, training programs, and liability protection for good-faith findings could also help new IVOs get started. And since the same few IVOs may be in demand in several jurisdictions at once, governments should look for ways to recognize one another’s licenses or ratings.
+Governments will also need ways to make sure IVOs can do high-quality, independent work, without making it unnecessarily difficult for new organizations to enter the field. We think the best way to do this is to license IVOs for the specific risks they are qualified to evaluate, and to renew those licenses based on the quality of their work. These licenses will be valuable, so the process for awarding them should be protected from political influence and should give equal preference to small but qualified evaluators as they do to large firms. Grants, training programs, and liability protection for good-faith findings could also help new IVOs get started. And since the same few IVOs may be in demand in several jurisdictions at once, governments should look for ways to recognize one another’s licenses or ratings.
 
 ## Looking ahead
 
@@ -326956,7 +327382,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -328364,7 +328790,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -331191,9 +331617,27 @@ Pricing
 
 To start using the prompt caching public beta on the Anthropic API, explore our [documentation](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching) and [pricing page](https://www.anthropic.com/pricing#anthropic-api).
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
+
+[Explore all resources](https://www.anthropic.com/resources)
+
+
+Article Dec 16, 2026
+
+### Let users sign up and connect to your plugin with their Claude account
+
+Developers can now add Claude as a sign in option for their plugin. Available today in beta.
+
+Claude apps
+
+
+Article Dec 16, 2026
+
+### Advancing Claude for Microsoft 365
+
+Claude Enterprise
 
 
 Article Dec 15, 2026
@@ -331218,7 +331662,9 @@ Article Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
 
-Claude Enterprise Claude apps
+Claude Enterprise
+
+1 more: Claude appsClaude apps
 
 
 Article Dec 14, 2026
@@ -331228,6 +331674,8 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
+
+View more
 
 ---
 
@@ -340261,6 +340709,86 @@ Team
 Get updates by RSS
 
 
+Dec 16, 2026
+
+Dec 16, 2026
+
+## [Sign in to plugins with your Claude account](https://support.claude.com/changelog/sign-in-with-claude-is-now-available)
+
+Now in beta: sign up for or sign in to supported plugins with your Claude account, so you have one less login to manage.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
+Dec 16, 2026
+
+## [OpenTelemetry for the Claude Platform is generally available](https://support.claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available)
+
+OpenTelemetry for the Claude Platform is now generally available, so you can trace Claude requests in the observability platform you already use.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Managed Agents](https://support.claude.com/changelog?product=claude-managed-agents)
+
++1
+
+Dec 16, 2026
+
+## [Rust SDK for the Claude API is now available](https://support.claude.com/changelog/rust-sdk-for-claude-api)
+
+The Rust SDK for the Claude API is now available in public beta, so you can build with Claude in Rust using typed requests and responses.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Engineering](https://support.claude.com/changelog?department=engineering)
+
++1
+
+Dec 16, 2026
+
+## [Claude for PowerPoint now builds slides in parallel](https://support.claude.com/changelog/claude-for-powerpoint-parallel-slides)
+
+Claude for PowerPoint now builds several slides at once, so you can get a full deck back sooner.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Claude](https://support.claude.com/changelog?product=claude)[Claude for Microsoft 365](https://support.claude.com/changelog?surface=claude-for-microsoft-365)
+
++3
+
+Dec 16, 2026
+
+## [Security center now covers Claude for Microsoft 365](https://support.claude.com/changelog/security-center-covers-microsoft-365)
+
+Claude Enterprise admins can now review the security controls for Claude in Excel, Word, PowerPoint, and Outlook in the security center.
+
+[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
+Dec 16, 2026
+
+## [MCP tunnels are now generally available on Claude Enterprise](https://support.claude.com/changelog/mcp-tunnels-is-generally-available)
+
+Connect Claude to MCP servers inside your private network with MCP tunnels, now generally available on Claude Enterprise.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)
+
++4
+
+Dec 16, 2026
+
+## [Claude for Word now lists its redlines in one place](https://support.claude.com/changelog/claude-for-word-redlining)
+
+Claude for Word now lists its edits to a counterparty's markup as tracked changes in one place, so you can accept or reject each one.
+
+[Claude](https://support.claude.com/changelog?product=claude)[Claude for Microsoft 365](https://support.claude.com/changelog?surface=claude-for-microsoft-365)[Legal](https://support.claude.com/changelog?department=legal)
+
++3
+
+Dec 16, 2026
+
+## [You can now send and save files with managed MCP servers](https://support.claude.com/changelog/desktop-3p-mcp-file-transfers)
+
+In Claude Desktop on third-party (3P), you can now send files to the HTTP servers among your managed Model Context Protocol (MCP) servers and save the files they return.
+
+[Claude](https://support.claude.com/changelog?product=claude)[Desktop](https://support.claude.com/changelog?surface=desktop)[IT and admins](https://support.claude.com/changelog?department=it-and-admins)
+
 Dec 15, 2026
 
 Dec 15, 2026
@@ -340384,92 +340912,6 @@ In the Claude app for iPhone, iPad, and Android, you can now ask Claude for a pe
 [Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)[Mobile](https://support.claude.com/changelog?surface=mobile)
 
 +1
-
-Dec 14, 2026
-
-## [Model router now available in beta](https://support.claude.com/changelog/auto-model-router-beta)
-
-Admins at eligible Claude Enterprise organizations can now turn on Auto, a model router in beta that picks the model and effort level for each new chat in the unified Claude experience.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)
-
-+3
-
-Dec 13, 2026
-
-Dec 13, 2026
-
-## [Ask about your VS Code terminal](https://support.claude.com/changelog/vs-code-reads-terminal-and-tabs)
-
-You can now ask Claude why a build failed in VS Code without copying the terminal output into your prompt.
-
-[Claude Code](https://support.claude.com/changelog?product=claude-code)[IDE](https://support.claude.com/changelog?surface=ide)[Engineering](https://support.claude.com/changelog?department=engineering)
-
-+3
-
-Dec 12, 2026
-
-Dec 12, 2026
-
-## [Also shipped this week: December 7–11](https://support.claude.com/changelog/also-shipped-december-7-2026)
-
-Developers can now pick up where they left off in Claude Code, and admins get new controls for Claude Code and Claude Desktop on third-party (3P).
-
-[Claude](https://support.claude.com/changelog?product=claude)[Individual](https://support.claude.com/changelog?account=individual)[Team](https://support.claude.com/changelog?account=team)
-
-+1
-
-Dec 11, 2026
-
-Dec 11, 2026
-
-## [Dispatch in Claude Cowork is now retired](https://support.claude.com/changelog/dispatch-is-now-retired)
-
-Dispatch in Claude Cowork is now retired, and you can still save your Dispatch data from the Claude Desktop app for a limited time.
-
-[Deprecated](https://support.claude.com/changelog?stage=deprecated)[Claude](https://support.claude.com/changelog?product=claude)[Desktop](https://support.claude.com/changelog?surface=desktop)
-
-+3
-
-Dec 11, 2026
-
-## [Claude status page uptime now measured by successful requests](https://support.claude.com/changelog/status-page-uptime-from-requests)
-
-Uptime on the Claude status page is now calculated from the share of requests that succeed, reported separately for each Claude API model class, claude.ai, and Claude Code.
-
-[Claude](https://support.claude.com/changelog?product=claude)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Code](https://support.claude.com/changelog?product=claude-code)
-
-+4
-
-Dec 11, 2026
-
-## [Request full Microsoft 365 files](https://support.claude.com/changelog/request-full-microsoft-365-files)
-
-In Claude apps that can save files, Claude can now ask for the full file from Microsoft 365, not just its text.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
-
-Dec 11, 2026
-
-## [Tags on chats and sessions are now in beta](https://support.claude.com/changelog/tags-on-chats-and-sessions-beta)
-
-Claude Enterprise users can now tag a chat, Claude Code session, or Cowork task with a cost code, in beta.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)
-
-+5
-
-Dec 10, 2026
-
-Dec 10, 2026
-
-## [Accept artifact invites with your existing Claude account](https://support.claude.com/changelog/accept-artifact-invites-existing-account)
-
-You can now accept an artifact invite with your existing Claude account, even if it was sent to an email address you don't use with Claude.
-
-[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)[Individual](https://support.claude.com/changelog?account=individual)
 
 [View more](https://support.claude.com/changelog?page=2)
 
@@ -364776,7 +365218,7 @@ Description
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -368899,7 +369341,7 @@ Description
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -373876,11 +374318,29 @@ Skills extend Claude Code with your team's expertise and workflows. Install skil
 
 We're working toward simplified skill creation workflows and enterprise-wide deployment capabilities, making it easier for organizations to distribute skills across teams.
 
-Keep in mind, this feature gives Claude access to execute code. While powerful, it means being mindful about which skills you use—stick to trusted sources to keep your data safe. [Learn more](https://support.claude.com/en/articles/12512180-using-skills-in-claude#h_2746475e70).
+Keep in mind, this feature gives Claude access to execute code. While powerful, it means being mindful about which skills you use—stick to trusted sources to keep your data safe. [Learn more](../02-Claude-Code-CLI/using-skills-in-claude.md#h_2746475e70).
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
+
+[Explore all resources](https://www.anthropic.com/resources)
+
+
+Article Dec 16, 2026
+
+### Let users sign up and connect to your plugin with their Claude account
+
+Developers can now add Claude as a sign in option for their plugin. Available today in beta.
+
+Claude apps
+
+
+Article Dec 16, 2026
+
+### Advancing Claude for Microsoft 365
+
+Claude Enterprise
 
 
 Article Dec 15, 2026
@@ -373905,7 +374365,9 @@ Article Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
 
-Claude Enterprise Claude apps
+Claude Enterprise
+
+1 more: Claude appsClaude apps
 
 
 Article Dec 14, 2026
@@ -373915,6 +374377,8 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
+
+View more
 
 ---
 
@@ -442653,7 +443117,7 @@ problem statement as base64 data URIs.
 
 ## This system card describes Claude Sonnet 5, the latest model in Anthropic’s…
 
-Source: https://www-cdn.anthropic.com/480e0bb54327b9622282e9c39a83a4f490ed377e.pdf
+Source: https://www-cdn.anthropic.com/480e0bb54327b9622282e9c39a83a4f490ed377e/Claude%2BSonnet%2B5%2BSystem%2BCard.pdf
 Path: 19-Reference/this-system-card-describes-claude-sonnet-5-the-latest-model-in-anthropics.md
 
 This system card describes Claude Sonnet 5, the latest model in Anthropic’s Sonnet family.
@@ -447092,7 +447556,7 @@ blocked. Our blocklist contains the following patterns:
 
 ## This system card introduces Claude 3.7 Sonnet, a hybrid reasoning model. We…
 
-Source: https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e/claude-3-7-sonnet-system-card.pdf
+Source: https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e.pdf
 Path: 19-Reference/this-system-card-introduces-claude-3-7-sonnet-a-hybrid-reasoning-model-we.md
 
 This system card introduces Claude 3.7 Sonnet, a hybrid reasoning model. We focus pri-
@@ -475873,9 +476337,27 @@ Intuned, the browser automation platform, uses Claude to power data extraction w
 
 You can get started with tool use today on the Anthropic Messages API, Amazon Bedrock, and Google Cloud's Vertex AI. To learn more, explore our [documentation](https://docs.anthropic.com/en/docs/tool-use), [tool use tutorial](https://github.com/anthropics/courses/tree/master/tool_use), and [Anthropic Cookbooks on tool use](https://platform.claude.com/cookbook/tool-use-calculator-tool).
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
+
+[Explore all resources](https://www.anthropic.com/resources)
+
+
+Article Dec 16, 2026
+
+### Let users sign up and connect to your plugin with their Claude account
+
+Developers can now add Claude as a sign in option for their plugin. Available today in beta.
+
+Claude apps
+
+
+Article Dec 16, 2026
+
+### Advancing Claude for Microsoft 365
+
+Claude Enterprise
 
 
 Article Dec 15, 2026
@@ -475900,7 +476382,9 @@ Article Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
 
-Claude Enterprise Claude apps
+Claude Enterprise
+
+1 more: Claude appsClaude apps
 
 
 Article Dec 14, 2026
@@ -475910,6 +476394,8 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
+
+View more
 
 ---
 
@@ -509524,9 +510010,27 @@ Popular ways to use Claude with web search:
 
 Web search is available now in feature preview for all paid Claude users in the United States. Support for users on our free plan and more countries is coming soon. To get started, toggle on web search in your [profile settings](https://claude.ai/redirect/website.v1.511b92f9-8255-4545-abf4-9817c96cb7d2/settings/profile#feature-preview) and start a conversation with Claude 3.7 Sonnet. When applicable, Claude will search the web to inform its response.
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
+
+[Explore all resources](https://www.anthropic.com/resources)
+
+
+Article Dec 16, 2026
+
+### Let users sign up and connect to your plugin with their Claude account
+
+Developers can now add Claude as a sign in option for their plugin. Available today in beta.
+
+Claude apps
+
+
+Article Dec 16, 2026
+
+### Advancing Claude for Microsoft 365
+
+Claude Enterprise
 
 
 Article Dec 15, 2026
@@ -509551,7 +510055,9 @@ Article Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
 
-Claude Enterprise Claude apps
+Claude Enterprise
+
+1 more: Claude appsClaude apps
 
 
 Article Dec 14, 2026
@@ -509561,6 +510067,8 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
+
+View more
 
 ---
 
@@ -550599,7 +551107,7 @@ from Table 1.
 
 ## Model Card and Evaluations for Claude Models
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/bd2a28d2535bfb0494cc8e2a3bf135d2e7523226.pdf
+Source: https://www-cdn.anthropic.com/bd2a28d2535bfb0494cc8e2a3bf135d2e7523226/Model-Card-Claude-2.pdf
 Path: 19-Reference/www-cdn-anthropic-com-model-card-and-evaluations-for-claude-models.md
 
 Model Card and Evaluations for Claude Models
@@ -554026,7 +554534,7 @@ IV.​   Enforcement
 
 ## ●​ Removed a quote from Section 7.9 that was attributed to Claude Mythos…
 
-Source: https://www-cdn.anthropic.com/53566bf5440a10affd749724787c8913a2ae0841.pdf
+Source: https://www-cdn.anthropic.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5.pdf
 Path: 19-Reference/www-cdn-anthropic-com-removed-a-quote-from-section-7-9-that-was-attributed-to-claude-mythos.md
 
 ●​ Removed a quote from Section 7.9 that was attributed to Claude Mythos Preview but
@@ -563437,7 +563945,7 @@ Responsible Scaling Policy, Anthropic                                           
 
 ## ‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬
 
-Source: https://www-cdn.anthropic.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37/Responsible-Scaling-Policy-2024-10-15.pdf
+Source: https://www-cdn.anthropic.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37.pdf
 Path: 19-Reference/www-cdn-anthropic-com-supplementary-info-available-atw-ww-anthropic-com-rsp-updates.md
 
 ‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬
@@ -567252,7 +567760,7 @@ constitution curated by Anthropic.
 
 ## This system card describes Claude Opus 5, the latest large language model from…
 
-Source: https://www-cdn.anthropic.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48/Claude%2520Opus%25205%2520System%2520Card.pdf
+Source: https://www-cdn.anthropic.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48.pdf
 Path: 19-Reference/www-cdn-anthropic-com-this-system-card-describes-claude-opus-5-the-latest-large-language-model-from.md
 
 This system card describes Claude Opus 5, the latest large language model from Anthropic.
@@ -577679,7 +578187,7 @@ blocked. Our blocklist contains the following patterns:
 
 ## This system card introduces Claude Opus 4 and Claude Sonnet 4, two new hybrid…
 
-Source: https://www-cdn.anthropic.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47.pdf
+Source: https://www-cdn.anthropic.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47/claude-opus-4-and-claude-sonnet-4-system-card.pdf
 Path: 19-Reference/www-cdn-anthropic-com-this-system-card-introduces-claude-opus-4-and-claude-sonnet-4-two-new-hybrid.md
 
 This system card introduces Claude Opus 4 and Claude Sonnet 4, two new hybrid reasoning

@@ -2,8 +2,8 @@
 title: "Claude for Small Business | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/small-business"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-16T06:23:12Z"
-last_modified: "Wed, 16 Dec 2026 06:15:35 GMT"
+fetched_at: "2026-12-17T06:22:18Z"
+last_modified: "Thu, 17 Dec 2026 06:18:24 GMT"
 tags: ["case-studies"]
 ---
 
@@ -303,7 +303,7 @@ Pro for one person, Team for a business with more than one; both are month to mo
 
 ### What happens if I get stuck?
 
-Visit the resources section for support, review the [small business tutorial](https://academy.claude.com/tutorials/how-to-install-the-claude-for-small-business-plugin), or [file a ticket](https://support.claude.com/en/articles/9015913-how-to-get-support).
+Visit the resources section for support, review the [small business tutorial](https://academy.claude.com/tutorials/how-to-install-the-claude-for-small-business-plugin), or [file a ticket](../15-Claude-AI-Features/how-to-get-support.md).
 
 ### Privacy & security
 

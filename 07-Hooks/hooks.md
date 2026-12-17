@@ -2,8 +2,8 @@
 title: "Hooks reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/hooks"
 category: "07-Hooks"
-fetched_at: "2026-12-16T06:20:59Z"
-last_modified: "Wed, 16 Dec 2026 05:21:39 GMT"
+fetched_at: "2026-12-17T06:20:32Z"
+last_modified: "Thu, 17 Dec 2026 05:36:23 GMT"
 tags: ["agents", "claude-code", "hooks", "prompting", "security"]
 ---
 
@@ -648,7 +648,7 @@ The equivalent shell form needs quoting to handle paths with spaces or special c
 }
 ```
 
-Both forms support the same [path placeholders](#reference-scripts-by-path), and both export them as the environment variables `CLAUDE_PROJECT_DIR`, `CLAUDE_PLUGIN_ROOT`, and `CLAUDE_PLUGIN_DATA` on the spawned process, so a script can read `process.env.CLAUDE_PLUGIN_ROOT` regardless of how it was launched. Plugin hooks additionally substitute [`${user_config.*}`](../08-Plugins-Skills/plugins-reference.md#user-configuration) values, in exec form only: the value is substituted into `command` and into each `args` element as a plain string, so no shell re-parses it. A shell-form plugin hook whose `command` references `${user_config.*}` fails with an [error](../02-Claude-Code-CLI/errors.md#plugin-command-references-user-config) instead of running. To use an option value from a shell-form hook, read the `$CLAUDE_PLUGIN_OPTION_<KEY>` environment variable, such as `$CLAUDE_PLUGIN_OPTION_WEBHOOK_URL` for a `webhook_url` option, or set `args` to switch the hook to exec form. Before v2.1.207, shell-form plugin hook commands also substituted `${user_config.*}`.
+Exec form and shell form support the same [path placeholders](#reference-scripts-by-path). In either form, your script can read the `CLAUDE_PROJECT_DIR` environment variable. A plugin’s hook scripts can also read the `CLAUDE_PLUGIN_ROOT` and `CLAUDE_PLUGIN_DATA` variables. Plugin hooks additionally substitute [`${user_config.*}`](../08-Plugins-Skills/plugins-reference.md#user-configuration) values, in exec form only: the value is substituted into `command` and into each `args` element as a plain string, so no shell re-parses it. A shell-form plugin hook whose `command` references `${user_config.*}` fails with an [error](../02-Claude-Code-CLI/errors.md#plugin-command-references-user-config) instead of running. To use an option value from a shell-form hook, read the `$CLAUDE_PLUGIN_OPTION_<KEY>` environment variable, such as `$CLAUDE_PLUGIN_OPTION_WEBHOOK_URL` for a `webhook_url` option, or set `args` to switch the hook to exec form. Before v2.1.207, shell-form plugin hook commands also substituted `${user_config.*}`.
 
 In exec form, `command` is the executable name or path only. If `command` is a bare name with no path separator and contains whitespace alongside `args`, Claude Code logs a warning because the spawn will fail: there is no executable named `node script.js`. Move the extra tokens into `args`. Absolute paths with spaces, such as `C:\Program Files\nodejs\node.exe`, are a single valid executable and don’t trigger the warning.
 
@@ -2133,12 +2133,7 @@ An MCP tool whose server marks it with [`_meta["anthropic/requiresUserInteractio
 
 #### [](#defer-a-tool-call-for-later)Defer a tool call for later
 
-`"defer"` is for integrations that run `claude -p` as a subprocess and read its JSON output, such as an Agent SDK app or a custom UI built on top of Claude Code. It lets that calling process pause Claude at a tool call, collect input through its own interface, and resume where it left off. Claude Code honors `"defer"` only in [non-interactive mode](../02-Claude-Code-CLI/headless.md) with the `-p` flag, and only when Claude makes a single tool call in the turn:
-
-- **In interactive sessions**: it logs a warning and ignores the hook result
-- **Several tool calls at once**: `"defer"` is ignored with a warning and the tool proceeds through the normal permission flow
-
-The `AskUserQuestion` tool is the typical case: Claude wants to ask the user something, but there is no terminal to answer in. A `-p` run offers `AskUserQuestion` only when it has a [permission host](../02-Claude-Code-CLI/headless.md#turn-off-permission-prompts-in-unattended-runs), such as an MCP tool you pass with `--permission-prompt-tool`, so start the run with one. The round trip works like this:
+`"defer"` is for integrations that run `claude -p` as a subprocess and read its JSON output, such as an Agent SDK app or a custom UI built on top of Claude Code. It lets that calling process pause Claude at a tool call, collect input through its own interface, and resume where it left off. If your hook returns `"defer"` for a call in the main conversation of an interactive terminal session, the call goes through the normal permission flow instead. The `AskUserQuestion` tool is the typical case: Claude wants to ask the user something, but there is no terminal to answer in. A `-p` run offers `AskUserQuestion` only when it has a [permission host](../02-Claude-Code-CLI/headless.md#turn-off-permission-prompts-in-unattended-runs), such as an MCP tool you pass with `--permission-prompt-tool`, so start the run with one. The round trip works like this:
 
 1.  Claude calls `AskUserQuestion`. The `PreToolUse` hook fires.
 2.  The hook returns `permissionDecision: "defer"`. The tool doesn’t execute. The turn ends with a result carrying `stop_reason: "tool_deferred"`, and the pending tool call stays in the transcript.
@@ -2165,6 +2160,10 @@ The `deferred_tool_use` field carries the tool’s `id`, `name`, and `input`:
 There is no timeout or retry limit. The session stays on disk until the [`cleanupPeriodDays`](../02-Claude-Code-CLI/settings-reference.md#cleanupperioddays) [retention sweep](../02-Claude-Code-CLI/claude-directory.md#cleaned-up-automatically) deletes it, after 30 days by default. If the answer isn’t ready when you resume, the hook can return `"defer"` again. If you sent a prompt with that resume, Claude answers it without the tool’s result and doesn’t run the call. Resume without a prompt until the hook returns `"allow"` or `"deny"`.
 
 To resume a deferred session in plan mode, pass [`--permission-prompt-tool`](../02-Claude-Code-CLI/cli-reference.md#cli-flags) along with `--resume` so that Claude Code can present the plan for approval. For the other conditions, see [Resume in plan mode with `-p`](../02-Claude-Code-CLI/sessions.md#resume-in-plan-mode-with-p). Requires Claude Code v2.1.246 or later.When you resume with `-p`, Claude Code doesn’t restore any other stored permission mode. It starts the run in the permission mode a new `claude -p` run would start in, so pass `--permission-mode` or `--dangerously-skip-permissions` again if the deferred session used one.
+
+##### Defer several tool calls in one response
+
+If your hook returns `"defer"` when Claude makes several tool calls in one response, at most one call stays pending. The `deferred_tool_use` field names that call, the first one your hook deferred. Claude Code refuses any other call your hook deferred and tells Claude to make the call again. Your hook runs again on the repeated call. Before v2.1.349, Claude Code kept one deferred call and didn’t run the others. If Claude Code [retries the response without streaming](../02-Claude-Code-CLI/errors.md#streaming-response-ended-before-any-complete-data-was-received), it refuses every call your hook deferred and tells Claude to make each again, so none stays pending. Before v2.1.349, those calls went through the normal permission flow.
 
 ##### Resume when a deferred tool is unavailable
 
@@ -2543,7 +2542,7 @@ Runs when Claude Code sends notifications. Matches on notification type. Omit th
 | Matcher | When it fires |
 |:---|:---|
 | `permission_prompt` | Claude needs you to approve a tool use or a sandboxed command’s [network request](../02-Claude-Code-CLI/sandbox-setup.md#network-isolation), and the prompt has waited about six seconds |
-| `idle_prompt` | Claude finished responding about 60 seconds ago and you haven’t typed since |
+| `idle_prompt` | In a terminal or [background session](../09-Agents-Patterns/agent-view.md), Claude finished responding about 60 seconds ago and you haven’t typed since |
 | `auth_success` | Authentication completes |
 | `auth_storage_failure` | Your sign-in completes, but Claude Code can’t save the new credentials to its [credential storage](../02-Claude-Code-CLI/authentication.md#credential-management). Fires in place of `auth_success` |
 | `elicitation_dialog` | An MCP server opens an elicitation form and you haven’t typed for about six seconds |
@@ -2864,7 +2863,7 @@ This example shows a Stop input with one in-flight shell task and one recurring 
 | Field | Description |
 |:---|:---|
 | `decision` | `"block"` prevents Claude from stopping. Omit to allow Claude to stop |
-| `reason` | Required when `decision` is `"block"`. Tells Claude why it should continue |
+| `reason` | Tells Claude why it should continue |
 | `hookSpecificOutput.additionalContext` | Non-error feedback for Claude. The conversation continues so Claude can act on it |
 
 A hook that blocks by exiting 2 routes the same way as `reason`: Claude receives the stderr message as the explanation for why it should continue.
@@ -2872,7 +2871,7 @@ A hook that blocks by exiting 2 routes the same way as `reason`: Claude receives
 ```python
 {
   "decision": "block",
-  "reason": "Must be provided when Claude is blocked from stopping"
+  "reason": "The tests still fail. Fix them before you stop."
 }
 ```
 
@@ -3018,7 +3017,7 @@ exit 0
 
 ### [](#configchange)ConfigChange
 
-Runs when a configuration file changes during a session. Use this to audit settings changes or [block the reload that follows](#configchange-decision-control). Claude Code runs ConfigChange hooks when a settings file, a managed policy file, or a skill file changes. For managed policy, it runs them only when `managed-settings.json` or a file in `managed-settings.d/` changes. The matcher filters on the configuration source:
+Runs when a configuration file changes during a session. Use this to audit settings changes or [block the reload that follows](#configchange-decision-control). The matcher filters on the configuration source:
 
 | Matcher | When it fires |
 |:---|:---|
@@ -3026,7 +3025,7 @@ Runs when a configuration file changes during a session. Use this to audit setti
 | `project_settings` | `.claude/settings.json` changes |
 | `local_settings` | `.claude/settings.local.json` changes |
 | `policy_settings` | `managed-settings.json` or a file in `managed-settings.d/` changes |
-| `skills` | A skill file in `.claude/skills/` changes |
+| `skills` | A Markdown file in your user or project `.claude/skills/`, `.claude/commands/`, or `.claude/agents/` folder changes |
 
 Changes such as these take effect without running the hooks:
 
@@ -3241,7 +3240,7 @@ A WorktreeCreate hook doesn’t run for a worktree Claude adds through Bash, and
 - **`git worktree add` through Bash**: to inspect or block that command, add a [`PreToolUse`](#pretooluse) hook with the `Bash` matcher.
 - **`--worktree` with `--tmux`**: Claude Code creates the worktree before it loads plugins, so a WorktreeCreate hook from a plugin doesn’t run. To have your hook run with both flags, define it in a [settings file](#configuration) instead. Before v2.1.300, a plugin’s WorktreeCreate hook didn’t run with `--worktree` alone either.
 
-By default Claude Code creates the isolated working copy with `git worktree`. Configuring a WorktreeCreate hook replaces that default git behavior, letting you use a different version control system like SVN, Perforce, or Mercurial. Because the hook replaces the default behavior entirely, [`.worktreeinclude`](../02-Claude-Code-CLI/worktrees.md#copy-gitignored-files-into-worktrees) is not processed. If you need to copy local configuration files like `.env` into the new worktree, do it inside your hook script. The hook must return the path to the created worktree directory. Claude Code uses this path as the working directory for the isolated session. See [WorktreeCreate output](#worktreecreate-output) for how each hook type returns the path. Claude Code acts on the hook’s success and the returned path, and discards `systemMessage` and `continue`. This example creates an SVN working copy and prints the path for Claude Code to use. Replace the repository URL with your own:
+By default Claude Code creates the isolated working copy with `git worktree`. Configuring a WorktreeCreate hook replaces that default git behavior, letting you use a different version control system like SVN, Perforce, or Mercurial. Because the hook replaces the default behavior, the CLI doesn’t process [`.worktreeinclude`](../02-Claude-Code-CLI/worktrees.md#copy-gitignored-files-into-worktrees). If you need to copy local configuration files like `.env` into the new worktree, do it inside your hook script. The hook must return the path to the created worktree directory. Claude Code uses this path as the working directory for the isolated session. See [WorktreeCreate output](#worktreecreate-output) for how each hook type returns the path. Claude Code acts on the hook’s success and the returned path, and discards `systemMessage` and `continue`. This example creates an SVN working copy and prints the path for Claude Code to use. Replace the repository URL with your own:
 
 ```python
 {
@@ -3296,7 +3295,11 @@ Runs when Claude Code cleans up a worktree that your [`WorktreeCreate`](#worktre
 - A session that [`claude remote-control`](../02-Claude-Code-CLI/remote-control.md#start-a-remote-control-session) started in `worktree` mode ends without crashing, and Claude Code finds no changed or untracked files and no new commits in its worktree
 - You stop `claude remote-control` while sessions it started in `worktree` mode are still running, and Claude Code finds no changed or untracked files and no new commits in their worktrees
 
-When a subagent or a workflow agent finishes, Claude Code keeps the worktree your WorktreeCreate hook made for it and doesn’t run your WorktreeRemove hook. Remove those worktrees yourself when the work is done. When `claude remote-control` cleans up a worktree, expect your hook to run without a prompt. If you ask Claude to remove a hook-created worktree, expect `ExitWorktree` to refuse unless Claude passes [`discard_changes: true`](../05-Agent-SDK/agent-sdk-typescript.md#exitworktree). Claude Code uses git to look for changed or untracked files, so it finds none in a worktree that isn’t a git checkout or inside one, even when the directory holds uncommitted work. Check for that work in your WorktreeRemove hook before it deletes anything. For git-based worktrees, Claude Code handles cleanup automatically with `git worktree remove`. If you configured a WorktreeCreate hook, pair it with a WorktreeRemove hook to control cleanup:
+When a subagent or a workflow agent finishes, Claude Code keeps the worktree your WorktreeCreate hook made for it and doesn’t run your WorktreeRemove hook. Remove those worktrees yourself when the work is done. When `claude remote-control` cleans up a worktree, expect your hook to run without a prompt. If you ask Claude to remove a hook-created worktree, expect `ExitWorktree` to refuse unless Claude passes [`discard_changes: true`](../05-Agent-SDK/agent-sdk-typescript.md#exitworktree).
+
+Before your hook deletes the directory, have it check for uncommitted work and for a disk mounted inside. Claude Code looks for changes with git, so if the worktree isn’t in a git checkout, it doesn’t see your uncommitted work. `rm -rf` also deletes the files on a mounted disk.
+
+For git-based worktrees, Claude Code handles cleanup automatically with `git worktree remove`. If you configured a WorktreeCreate hook, pair it with a WorktreeRemove hook to control cleanup:
 
 - **No WorktreeRemove hook**: Claude Code falls back to git for a removal at exit or through `ExitWorktree`, and keeps the worktree when `claude remote-control` cleans up:
   - **You exit a worktree session, or Claude calls `ExitWorktree`**: Claude Code removes the path your WorktreeCreate hook returned as `git worktree remove --force` would, so a worktree git recognizes is removed. A worktree git doesn’t recognize, for example one your hook created with a non-git version control system, stays on disk.
@@ -3305,24 +3308,7 @@ When a subagent or a workflow agent finishes, Claude Code keeps the worktree you
 - **Hook exits 0**: if the worktree’s directory is still there, remove it yourself, because Claude Code doesn’t fall back to git.
 - **Hook exits non-zero**: the removal fails if the directory at `worktree_path` still exists afterward, and the worktree stays on disk with no git fallback. A hook that deleted the directory before exiting non-zero counts as removed. For how the failure is reported, see [WorktreeRemove input](#worktreeremove-input).
 
-Claude Code never deletes a branch belonging to a hook-created worktree, because it only knows the path your WorktreeCreate hook returned. If your WorktreeCreate hook creates a branch, delete it in your WorktreeRemove hook. Claude Code discards a WorktreeRemove hook’s [JSON output fields](#json-output), such as `systemMessage` and `continue`. For a background-session delete, Claude Code verifies the stored worktree path before running the hook, refusing a path that is a symlink or passes through one below the repository root. On that route, the hook runs for a worktree that still contains files only when you confirm the delete in [agent view](../09-Agents-Patterns/agent-view.md#what-deleting-a-session-removes). For such a worktree, [`claude rm`](../09-Agents-Patterns/agent-view.md#manage-sessions-from-the-shell) keeps the session and worktree instead. Claude Code passes the path returned by WorktreeCreate as `worktree_path` in the hook input. This example reads that path and removes the directory:
-
-```python
-{
-  "hooks": {
-    "WorktreeRemove": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash -c 'p=$(jq -er .worktree_path) && rm -rf -- \"$p\"'"
-          }
-        ]
-      }
-    ]
-  }
-}
-```
+Claude Code never deletes a branch belonging to a hook-created worktree, because it only knows the path your WorktreeCreate hook returned. If your WorktreeCreate hook creates a branch, delete it in your WorktreeRemove hook. Claude Code discards a WorktreeRemove hook’s [JSON output fields](#json-output), such as `systemMessage` and `continue`. For a background-session delete, Claude Code verifies the stored worktree path before running the hook, refusing a path that is a symlink or passes through one below the repository root. On that route, the hook runs for a worktree that still contains files only when you confirm the delete in [agent view](../09-Agents-Patterns/agent-view.md#what-deleting-a-session-removes). For such a worktree, [`claude rm`](../09-Agents-Patterns/agent-view.md#manage-sessions-from-the-shell) keeps the session and worktree instead.
 
 #### [](#worktreeremove-input)WorktreeRemove input
 
@@ -3911,7 +3897,7 @@ In addition to command, HTTP, and MCP tool hooks, Claude Code supports prompt-ba
 - `UserPromptExpansion`
 - `UserPromptSubmit`
 
-`PermissionRequest` supports `command`, `http`, `mcp_tool`, and `prompt` hooks but not `agent` hooks. If you configure an agent hook on this event, Claude Code skips it and the permission flow proceeds unchanged. To allow or deny from a hook, return the [decision object](#permissionrequest-decision-control) from a command or HTTP hook. Events that support `command`, `http`, and `mcp_tool` hooks but not `prompt` or `agent`:
+`PermissionRequest` supports `command`, `http`, `mcp_tool`, and `prompt` hooks. If you configure an agent hook on this event, Claude Code skips it and the permission flow proceeds unchanged. To allow or deny from a hook, return the [decision object](#permissionrequest-decision-control) from a command, HTTP, or MCP tool hook. Events that support `command`, `http`, and `mcp_tool` hooks but not `prompt` or `agent`:
 
 - `ConfigChange`
 - `CwdChanged`

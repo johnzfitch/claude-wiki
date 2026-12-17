@@ -2,8 +2,8 @@
 title: "Deploy managed settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/managed-settings"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-16T06:20:56Z"
-last_modified: "Wed, 16 Dec 2026 05:19:53 GMT"
+fetched_at: "2026-12-17T06:20:23Z"
+last_modified: "Thu, 17 Dec 2026 05:42:01 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -342,7 +342,7 @@ To find a dropped entry, look in one of three places:
 When a managed source sets a top-level key that has a single restrictive value, such as `allowManagedPermissionRulesOnly`, `disableAutoMode`, or `skipDangerousModePermissionPrompt`, to something Claude Code can’t read, the key reads as that value until you fix it. The report says the key `was present but invalid` and names the value Claude Code treats it as. For a key inside `sandbox`, see [Invalid values inside `sandbox`](#invalid-values-inside-sandbox). These cases don’t fail closed:
 
 - A `null` removes the key.
-- An invalid `disableAllHooks`, even a quoted Boolean, is dropped with a warning, because enforcing `true` would also unload the hooks your own managed settings deploy.
+- In settings you deploy, an invalid `disableAllHooks`, even a quoted Boolean, is dropped with a warning, because enforcing `true` would also unload your managed hooks. An invalid value from an [embedding host](#let-an-embedding-host-add-policy) can still turn off user, project, and local hooks.
 - For every other Boolean key the rule covers, the string `"true"` or `"false"` reads as that Boolean, with a notice in `/status` asking you to drop the quotes.
 
 Claude Code repairs the `permissions`, `autoMode`, `worktree`, and `attribution` blocks per field instead of dropping them whole:

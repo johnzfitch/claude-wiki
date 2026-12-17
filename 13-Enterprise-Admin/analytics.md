@@ -2,8 +2,8 @@
 title: "Track team usage with analytics - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/analytics"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-11T06:23:57Z"
-last_modified: "Fri, 11 Dec 2026 05:00:58 GMT"
+fetched_at: "2026-12-17T06:20:16Z"
+last_modified: "Thu, 17 Dec 2026 05:51:52 GMT"
 tags: ["api", "claude-code", "enterprise"]
 ---
 
@@ -199,7 +199,7 @@ On the Enterprise plan, the [Claude Enterprise Analytics API](../04-API-Referenc
 
 ## [](#access-analytics-for-api-customers)Access analytics for API customers
 
-API customers using the Claude Console can access analytics at [platform.claude.com/claude-code](../04-API-Reference/Other/playground.md). You need the UsageView permission to access the dashboard. The Developer, Billing, Admin, Owner, and Primary Owner roles have this permission. To pull daily per-user metrics programmatically, use the [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) with an Admin API key.
+API customers using the Claude Console can access analytics at [platform.claude.com/claude-code](../04-API-Reference/Other/playground.md). The Developer, Billing, Admin, Owner, and Primary Owner roles can open the dashboard. To pull daily per-user metrics programmatically, use the [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) with an Admin API key.
 
 Contribution metrics with GitHub integration are not currently available for API customers. The Console dashboard shows usage and spend metrics only.
 

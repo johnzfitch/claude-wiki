@@ -2,8 +2,8 @@
 title: "Troubleshoot plugins - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/troubleshooting"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-12T06:21:02Z"
-last_modified: "Sat, 12 Dec 2026 04:36:14 GMT"
+fetched_at: "2026-12-17T06:20:30Z"
+last_modified: "Thu, 17 Dec 2026 05:38:02 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -136,7 +136,7 @@ Search for the exact message you saw. Each message is listed under the stage tha
 
 ### [](#plugin-isnt-available-in-this-environment)`/plugin isn't available in this environment`
 
-You typed `/plugin` somewhere other than a Claude Code terminal session, and Claude replied with this line instead of opening anything. For example, you see this reply in [non-interactive mode](../02-Claude-Code-CLI/headless.md) with `claude -p`, the Agent SDK, and the VS Code extension panel. In the VS Code extension panel, only a `/plugin` line with something after it, such as `/plugin install <plugin>@<marketplace>`, gets this reply. `/plugin` or `/plugins` typed alone opens the **Manage plugins** dialog. Install the plugin from the surface you’re on instead:
+You typed `/plugin` somewhere other than a Claude Code terminal session, and Claude replied with this line. For example, you see this reply in [non-interactive mode](../02-Claude-Code-CLI/headless.md) with `claude -p` and in the Agent SDK. Install the plugin from the surface you’re on instead:
 
 - **VS Code extension**: use the **VS Code** tab under [Install a plugin](discover-plugins.md#install-a-plugin)
 - **A terminal you have access to**: run `claude` and type `/plugin` there, or run `claude plugin install <plugin>@<marketplace>` in your shell without starting a session
@@ -390,7 +390,7 @@ You added a marketplace and ran an install, and the install stopped with a messa
 
 ### [](#plugin-not-found-in-marketplace)`Plugin "<name>" not found in marketplace "<marketplace>"`
 
-You ran `/plugin install <name>@<marketplace>` or `claude plugin install <name>@<marketplace>`, and the plugin name isn’t in the copy of that marketplace’s catalog on your machine. `claude plugin install` in your shell prints the same message when you haven’t added the marketplace at all. If `claude plugin marketplace update <marketplace>` then answers `Marketplace '<marketplace>' not found`, [add the marketplace](#add-a-marketplace) first.
+You ran `/plugin install <name>@<marketplace>` or `claude plugin install <name>@<marketplace>`, and the plugin name isn’t in the copy of that marketplace’s catalog on your machine. You can also see this message when you haven’t added the marketplace. If the message says so, follow the step it gives. Otherwise, if `claude plugin marketplace update <marketplace>` in your shell prints `Marketplace '<marketplace>' not found`, [add the marketplace](discover-plugins.md#add-a-marketplace) first.
 
 #### [](#the-message-ends-with-a-refresh-hint)`not found in marketplace` with a refresh hint
 
@@ -494,7 +494,7 @@ In a session, the `/plugin` **Errors** tab puts the marketplace name in quotatio
 
 When `(see the debug log)` follows `is added but ignored` in place of a reason, Claude Code refuses the marketplace’s name, such as [another spelling of a reserved name](../02-Claude-Code-CLI/errors.md#marketplace-name-is-another-spelling-of-a-reserved-name). The [debug log](../02-Claude-Code-CLI/debug-your-config.md) names the entry. **What to do:**
 
-- Follow the fix in the message. In your shell, run `claude plugin marketplace remove <name>`, then add the marketplace again from a supported source or a local path and reinstall its plugins, which the remove command uninstalls. The remove command works on an ignored entry
+- Follow the fix in the message. In your shell, run `claude plugin marketplace remove <name>`, then add the marketplace again from a supported source or a local path and reinstall its plugins, which the remove command uninstalls
 - To keep a marketplace on a network location, declare it under [`extraKnownMarketplaces`](../02-Claude-Code-CLI/settings-reference.md#extraknownmarketplaces) in your user or managed settings; a declaration in a repository’s `.claude/settings.json` or `.claude/settings.local.json` doesn’t count
 - For a source that differs from its settings declaration, re-add the marketplace from the declared source or change the declaration. `claude plugin marketplace add` refuses the same mismatch; see [the matching `Cannot add marketplace` entry](#cannot-add-marketplace-source-doesnt-match)
 - For a refused name, remove the marketplace, using the command after `Remove it:` when the line gives one; adding it again under the same name is refused again
@@ -644,7 +644,7 @@ If the plugin loads with no error and its skills still don’t appear, the next 
 
 ### [](#run-reload-plugins-to-activate)`Run /reload-plugins to apply.`
 
-The install summary in `/plugin` ended with `Run /reload-plugins to apply.` instead of `Plugin is now active.` A `Plugins changed. Run /reload-plugins to activate.` notice can appear above the prompt at the same time. You don’t need to type the command. The panel closes and Claude Code runs `/reload-plugins` for you, or queues it until the response that’s streaming finishes. Read what that reload prints:
+The install summary in `/plugin` ended with `Run /reload-plugins to apply.` instead of `Plugin is now active.` A `Plugins changed. Run /reload-plugins to activate.` notice can appear at the same time. You don’t need to type the command. The panel closes and Claude Code runs `/reload-plugins` for you, or queues it until the response that’s streaming finishes. Read what that reload prints:
 
 - **`Reloaded:` with counts of plugins, skills, agents, hooks, and servers**: the plugin is now active. When something failed to load, the line adds `N errors during load. Run /plugin for details.`
 - **`This reload changes MCP tools (...) — your next message will re-read the whole conversation instead of using the cache. Run /reload-plugins --force to apply.`**: the reload would add or remove a plugin MCP server, or the `LSP` tool, and invalidate your prompt cache. For the LSP case the line starts `This reload adds the LSP tool` or `This reload removes the LSP tool`. Run it with `--force` to activate the plugin anyway, or start a new session

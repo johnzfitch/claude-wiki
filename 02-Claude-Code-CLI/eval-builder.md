@@ -2,8 +2,8 @@
 title: "Test and tune code review with /eval-builder - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/eval-builder"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:20:56Z"
-last_modified: "Sat, 12 Dec 2026 04:36:30 GMT"
+fetched_at: "2026-12-17T06:20:20Z"
+last_modified: "Thu, 17 Dec 2026 05:56:09 GMT"
 tags: ["claude-code"]
 ---
 
@@ -98,7 +98,7 @@ Noise       4.1 comments per review of a healthy PR, 0.3 of them important
 These lines show how well `/code-review` did:
 
 - **Recall**: how many of the known bugs `/code-review` caught. Each bug is one finding, and a pull request can have more than one. A bug counts as caught when more than half of its pull request’s reviews give it a severity of important.
-- **Noise**: how many comments `/code-review` makes, on average, when it reviews a healthy pull request. Comments that you label as real bugs don’t count.
+- **Noise**: how many comments `/code-review` makes, on average, when it reviews a healthy pull request. The count includes [nits and pre-existing bugs that a review can hide](code-review-local.md#show-nits-and-pre-existing-bugs). Comments that you label as real bugs don’t count.
 
 These scores are for the `/code-review` command. The [Code Review](code-review.md) service, which comments on your pull requests on GitHub, runs its own review, so its results can differ.
 

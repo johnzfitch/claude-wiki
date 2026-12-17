@@ -335,7 +335,7 @@ Products
 
 - Enterprise plan
 
-  [Enterprise plan](../17-Billing-Plans/pricing-enterprise.md)
+  [Enterprise plan](enterprise.md)
   Enterprise plan
 
 - Download app

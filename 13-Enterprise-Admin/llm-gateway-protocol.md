@@ -2,8 +2,8 @@
 title: "Claude Code gateway compatibility guide - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/llm-gateway-protocol"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-16T06:21:24Z"
-last_modified: "Wed, 16 Dec 2026 05:58:39 GMT"
+fetched_at: "2026-12-17T06:20:18Z"
+last_modified: "Thu, 17 Dec 2026 05:36:18 GMT"
 tags: ["api", "claude-code", "cli", "enterprise", "prompting"]
 ---
 
@@ -16,6 +16,7 @@ Back to top
   - [Optional endpoints and startup traffic](#optional-endpoints-and-startup-traffic)
   - [Streaming](#streaming)
   - [Format mismatch with the upstream](#format-mismatch-with-the-upstream)
+  - [Keep auto mode’s server-side review when you forward to Amazon Bedrock](#keep-auto-mode%E2%80%99s-server-side-review-when-you-forward-to-amazon-bedrock)
 - [How the connection method changes client behavior](#how-the-connection-method-changes-client-behavior)
   - [Requests and defaults by connection method](#requests-and-defaults-by-connection-method)
   - [Settings for unrecognized model IDs](#settings-for-unrecognized-model-ids)
@@ -36,6 +37,7 @@ Back to top
   - [Disable pre-release capabilities](#disable-pre-release-capabilities)
 - [Debug auto mode checks](#debug-auto-mode-checks)
   - [Compare a logged auto mode request](#compare-a-logged-auto-mode-request)
+  - [Update Claude Code for custom model names](#update-claude-code-for-custom-model-names)
 - [Model discovery](#model-discovery)
   - [When discovery runs](#when-discovery-runs)
   - [Request and response](#request-and-response)
@@ -115,6 +117,10 @@ Which format the client speaks determines what your gateway receives. The common
 - When the client speaks the Anthropic Messages format, Claude Code sends the full set, even if your gateway forwards to an Amazon Bedrock or Google Cloud’s Agent Platform upstream
 
 Bridging that difference is your gateway’s job. [Feature pass-through](#feature-pass-through) describes what breaks when it doesn’t. If your upstream is Amazon Bedrock or Google Cloud’s Agent Platform, you can avoid the bridging by exposing that provider’s format instead. [Route to a cloud provider through a gateway](llm-gateway-connect.md#route-to-a-cloud-provider-through-a-gateway) shows the client configuration for that format.
+
+#### [](#keep-auto-mode’s-server-side-review-when-you-forward-to-amazon-bedrock)Keep auto mode’s server-side review when you forward to Amazon Bedrock
+
+To keep auto mode’s [server-side classifier review](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review) when your gateway accepts the Anthropic Messages format and forwards to Amazon Bedrock, send the requests to Bedrock’s [InvokeModel API](#api-formats) or [Mantle endpoint](../02-Claude-Code-CLI/amazon-bedrock.md#use-the-mantle-endpoint). The review isn’t supported through the Converse API. To ask for the review on InvokeModel, move the `anthropic-beta` header values that Amazon Bedrock accepts, including [the review’s value](#beta-header-and-body-field-pairs), into the `anthropic_beta` body field as an array. Keep the `safeguards` field in the body.
 
 ## [](#how-the-connection-method-changes-client-behavior)How the connection method changes client behavior
 
@@ -308,7 +314,7 @@ On v2.1.305 or later, Claude Code resends a request without [`defer_loading` fie
 
 ### [](#fallback_check-in-metadata-user_id)`fallback_check` in `metadata.user_id`
 
-Claude Code adds `"fallback_check":1` to the JSON string in `metadata.user_id` on some of its own classifier requests, when [auto mode’s server-side checks](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review) don’t reach an interactive terminal session. If your gateway forwards `metadata.user_id` and the API’s responses unchanged, it needs no change for this key. Don’t reject a request that has the key: after some rejections, Claude Code denies the action the request was checking. Where [the API has stopped accepting these requests from an organization](../17-Billing-Plans/auto-mode-classifier-billing.md#stop-approval-prompts-behind-a-gateway), it returns a `400` whose `error.details.error_code` is `auto_mode_gateway_check_retired`. Claude Code then asks the developer to approve the action. If your gateway rewrites errors, keep the `400` status and keep `auto_mode_gateway_check_retired` in `error.details.error_code` or the error message.
+Claude Code adds `"fallback_check":1` to the JSON string in `metadata.user_id` on some of its own classifier requests, when [auto mode’s server-side checks](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review) don’t reach a session. Don’t reject a request that has the key: after some rejections, Claude Code denies the action the request was checking. Where [the API has stopped accepting these requests from an organization](../17-Billing-Plans/auto-mode-classifier-billing.md#stop-approval-prompts-behind-a-gateway), it returns a `400` whose `error.details.error_code` is `auto_mode_gateway_check_retired`. If your gateway rewrites errors, keep the `400` status and keep `auto_mode_gateway_check_retired` in `error.details.error_code` or the error message.
 
 ### [](#cc_entrypoint-in-metadata-user_id)`cc_entrypoint` in `metadata.user_id`
 
@@ -349,6 +355,7 @@ If developers behind your gateway see messages such as [`this session isn't elig
 - **`Enabled` both times, and the command ran**: your gateway is returning [`safeguard_results`](#beta-header-and-body-field-pairs). To check tool-use IDs too, [compare a logged request](#compare-a-logged-auto-mode-request). This test covers streamed responses only, so check your gateway’s handling of non-streaming responses for the same fields.
 - **`Enabled` both times, but the session shows `auto mode's check had no usable answer` or [`gave no verdict`](../02-Claude-Code-CLI/errors.md#the-server-returned-no-safety-verdict)**: check for timeouts or buffering that cut responses short. Then check anything that rewrites the response body. For causes outside the gateway, such as a hook, see the linked entry.
 - **`not offered here` in the value**: the checks aren’t available to this session, so contact support.
+- **`not offered for this model` in the value**: the session runs on an older Amazon Bedrock model, so switch to a model or inference profile that [auto mode supports](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode).
 - **`Disabled` as soon as the session starts**: Claude Code sends requests without the checks. For the session you’re testing, remove [`CLAUDE_CODE_AUTO_MODE_SERVER=0`](../02-Claude-Code-CLI/env-vars.md) from settings files and the shell. If your gateway accepts beta features, remove [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](#disable-pre-release-capabilities) too. If your `ANTHROPIC_BASE_URL` gateway needs `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`, keep it and set `CLAUDE_CODE_AUTO_MODE_SERVER=1` in the shell or user settings. If managed settings set `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`, set `CLAUDE_CODE_AUTO_MODE_SERVER=1` there too.
 - **A change to `Disabled` or `Not reaching this session` after Claude replies**: [compare a logged request](#compare-a-logged-auto-mode-request). If you see a **Proxy** row in `/status` and [that proxy](network-config.md#proxy-configuration) inspects HTTPS traffic, it can drop fields the checks need. Ask its owner to make the same comparison on both sides of the proxy.
 
@@ -363,6 +370,10 @@ To find which header value or field your gateway removes or changes, use its log
 - The `tool_use` IDs in the response. Check these first if developers see `Auto mode couldn't check this action`.
 
 If the upstream’s response has no `safeguard_results` field, check that the route ends at a Claude model in a [format the upstream accepts](#format-mismatch-with-the-upstream). The checks also might not [have reached that platform yet](../17-Billing-Plans/auto-mode-classifier-billing.md#why-the-notice-appears). If developers see `Request too large` or another size error, check your request size limits, because requests with `safeguards` can be up to about 1 MB larger.
+
+### [](#update-claude-code-for-custom-model-names)Update Claude Code for custom model names
+
+To keep the checks working when a gateway or Microsoft Foundry model name contains the ID of an older model than it serves, use Claude Code v2.1.348 or later. With a name like that, checks on versions before v2.1.347 can fail for tool calls that a [hook](../07-Hooks/hooks.md) changed and for work that a [subagent](../09-Agents-Patterns/sub-agents.md) returns. Skip v2.1.347, which can fail behind some gateways.
 
 ## [](#model-discovery)Model discovery
 

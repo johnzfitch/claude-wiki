@@ -2,7 +2,7 @@
 title: "Why am I being asked to verify my payment method? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11818288-why-am-i-being-asked-to-verify-my-payment-method"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-16T06:21:35Z"
+fetched_at: "2026-12-17T06:20:35Z"
 tags: ["billing", "cli"]
 ---
 

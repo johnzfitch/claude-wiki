@@ -2,8 +2,8 @@
 title: "Orchestrate teams of Claude Code sessions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-teams"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-16T06:20:45Z"
-last_modified: "Wed, 16 Dec 2026 05:20:31 GMT"
+fetched_at: "2026-12-17T06:20:16Z"
+last_modified: "Thu, 17 Dec 2026 05:37:18 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -133,7 +133,7 @@ Tell the lead what you want in natural language. It handles team coordination, t
 Agent teams support two display modes:
 
 - **In-process**: all teammates run inside your main terminal. Use the up and down arrow keys in the agent panel to select a teammate, then press Enter to view it and type to message it directly. Works in any terminal.
-- **Split panes**: each teammate gets its own pane. You can see everyone’s output at once and click into a pane to interact directly. Requires tmux, or iTerm2.
+- **Split panes**: each teammate gets its own pane. You can see everyone’s output at once and switch to a pane to interact directly. Requires tmux or iTerm2. On Windows, run Claude Code and tmux inside [WSL](../01-Getting-Started/setup.md#install-in-wsl).
 
 `tmux` has known limitations on certain operating systems and traditionally works best on macOS. Using `tmux -CC` in iTerm2 is the suggested entrypoint into `tmux`.If you use split panes and set usage tags with [`/tags`](../02-Claude-Code-CLI/commands.md), use tmux, including `tmux -CC` in iTerm2. Usage from teammates in iTerm2 panes without tmux isn’t tagged.
 
@@ -168,7 +168,7 @@ Start Claude Code and spawn teammates
 
 Run `claude` inside tmux or in iTerm2, then ask Claude to spawn teammates.If a setup prompt for `it2` appears in iTerm2, select **Install it2 now** to open the panes in your iTerm2 window.
 
-If you run Claude Code outside tmux and iTerm2, or the panes don’t open in your iTerm2 window, change `teammateMode` again:
+If you run Claude Code on macOS, Linux, or WSL outside tmux and iTerm2, or the panes don’t open in your iTerm2 window, change the `teammateMode` setting again, then restart:
 
 - **Outside tmux and iTerm2**: with tmux installed, set `teammateMode` to `"tmux"`. The panes open in a separate tmux session. To watch them, copy the command from the `View teammates` line at the Claude Code prompt and run that command in a second terminal.
 - **Panes don’t open in your iTerm2 window**: set `teammateMode` to `"iterm2"` to use iTerm2’s own panes. Teammates then start only when you run Claude Code in iTerm2 with `it2` set up.
@@ -432,7 +432,7 @@ If teammates aren’t appearing after you ask Claude to spawn them:
 - In in-process mode, teammates appear in the agent panel below the prompt input. Use the up and down arrow keys to select one, then press Enter to view it.
 - A teammate row that disappeared after sitting idle has been hidden, not stopped. Idle rows hide 30 seconds after the whole panel goes idle and reappear on the teammate’s next turn. When more than three teammates are idle, their surplus rows collapse into a single `N idle agents` row that Enter expands. Send the teammate a message by name to bring a hidden row back.
 - Check that the task you gave Claude was complex enough to warrant a team. Claude decides whether to spawn teammates based on the task.
-- If you explicitly requested split panes, ensure tmux is installed and available in your PATH:
+- If you explicitly requested split panes, ensure tmux is installed and available in your PATH on macOS, Linux, or WSL:
 
   ``` shiki
   which tmux

@@ -2,8 +2,8 @@
 title: "MCP Inspector - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/docs/draft/tools/inspector"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-19T06:23:43Z"
-last_modified: "Thu, 19 Nov 2026 06:22:42 GMT"
+fetched_at: "2026-12-17T06:20:39Z"
+last_modified: "Thu, 17 Dec 2026 05:32:54 GMT"
 tags: ["authorization", "cli", "mcp", "security", "testing"]
 ---
 
@@ -34,7 +34,7 @@ The [MCP Inspector](https://github.com/modelcontextprotocol/inspector) is the re
 | **CLI** | `npx @modelcontextprotocol/inspector --cli` | A scriptable, machine-readable client for CI, shell pipelines, and coding agents. |
 | **TUI** | `npx @modelcontextprotocol/inspector --tui` | An interactive terminal UI, for when a browser isn’t available or wanted. |
 
-All three are built on the same shared core, so a connection behaves identically across them: the same transports, the same configuration files, the same OAuth state on disk, and the same [protocol-era](2026-07-28-tools-inspector-protocol-eras.md) negotiation (legacy vs. modern 2026-07-28). The package also installs **`mcpdo`**, an experimental [connection client](draft-tools-inspector-mcpdo.md) that connects to a server once and keeps it open across many commands, on the same core.
+All three are built on the same shared core, so a connection behaves identically across them: the same transports, the same configuration files, the same OAuth state on disk, and the same [protocol-era](2026-07-28-tools-inspector-protocol-eras.md) negotiation (legacy vs. modern 2026-07-28). The package also installs **`mcpdo`**, an experimental [connection client](draft-tools-inspector-mcpdo.md) that connects to a server once and keeps it open across many commands, on the same core. Beyond the base protocol, the Inspector supports the official [MCP Apps](../Extensions/extensions-apps-overview.md) (rendered in the web client), [Skills](../Extensions/extensions-skills-overview.md), [Tasks](../Extensions/extensions-tasks-overview.md), [Events](../Extensions/extensions-events-overview.md), and [Enterprise-Managed Authorization](../Extensions/extensions-auth-enterprise-managed-authorization.md) extensions. See the [Extension Support Matrix](../Extensions/extensions-client-matrix.md) for other clients.
 
 ## [](#quickstart)Quickstart
 

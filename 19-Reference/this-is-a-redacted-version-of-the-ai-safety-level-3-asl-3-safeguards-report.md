@@ -2,7 +2,7 @@
 title: "This is a redacted version of the AI Safety Level 3 (ASL-3) Safeguards Report…"
 source_url: "https://www-cdn.anthropic.com/dc4cb293c77da3ca5e3398bdeef75ee17b42b73f.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-16T06:22:19Z"
+fetched_at: "2026-12-17T06:20:31Z"
 tags: ["news-research"]
 ---
 

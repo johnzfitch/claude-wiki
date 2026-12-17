@@ -2,8 +2,8 @@
 title: "Let Claude coordinate ongoing work with Projects - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-projects"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:14Z"
-last_modified: "Fri, 11 Dec 2026 05:00:51 GMT"
+fetched_at: "2026-12-17T06:20:17Z"
+last_modified: "Thu, 17 Dec 2026 05:36:19 GMT"
 tags: ["claude-code"]
 ---
 
@@ -136,12 +136,12 @@ Cloud threads don’t pick up anything from the Claude Code setup on your own ma
 
 ## [](#create-a-project)Create a project
 
-You create and use projects at [claude.ai/code](https://claude.ai/code), in the Code tab of the desktop app, or in the Claude mobile app for [iOS](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684) and [Android](https://play.google.com/store/apps/details?id=com.anthropic.claude). In the browser and the desktop app there are two ways to start a project:
+You create and use projects at [claude.ai/code](https://claude.ai/code), in the Code tab of the desktop app, or in the Claude mobile app for [iOS](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684) and [Android](https://play.google.com/store/apps/details?id=com.anthropic.claude). In the browser and the desktop app, you can start a project in these ways:
 
 - **From scratch**, when you know the stream of work you want Claude to run: open the **New project** dialog and name it. [Start a new project from scratch](#start-a-new-project-from-scratch) walks through the dialog.
 - **From a cloud session that’s already doing the work**: on a Pro, Max, or Ultra plan, open that session’s sidebar menu and choose **Continue in project**, then **Continue as new project**. Claude proposes the project’s setup from what the session was doing. See [Start from an existing cloud session](#start-from-an-existing-cloud-session).
 
-Either way, [check the prerequisites](#check-the-prerequisites) first.
+[Check the prerequisites](#check-the-prerequisites) first.
 
 ### [](#check-the-prerequisites)Prerequisites
 
@@ -329,7 +329,7 @@ Claude saves preferences like these to [project memory](#give-a-project-standing
 
 ### [](#unblock-a-thread-waiting-on-approval)Unblock a thread waiting on approval
 
-When a thread needs your approval, the prompt is inside that thread and the thread waits until you answer it there. If you tell Claude in the project conversation to proceed, the thread keeps waiting. Threads run in [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode) when it’s available, so most tool calls run without asking you. Cloud threads don’t read [permission rules](permissions.md) from a repository’s `.claude/settings.json`, so you rely on auto mode and on the approvals you give inside each thread.
+When a thread needs your approval, the prompt is inside that thread and the thread waits until you answer it. If you tell Claude in the project conversation to proceed, the thread keeps waiting. Threads run in [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode) when it’s available, so most tool calls run without asking you. Cloud threads don’t read [permission rules](permissions.md) from a repository’s `.claude/settings.json`, so you rely on auto mode and on the approvals you give.
 
 ### [](#run-a-thread-on-your-own-computer)Run a thread on your own computer
 
@@ -347,7 +347,7 @@ Connect the folder
 
 On the computer that has the folder the task needs, make it available through Remote Control in one of two ways. Both need Claude Code v2.1.302 or later on that computer.
 
-- **In the Claude desktop app**: open **Settings \> Code** or **Settings \> Claude Code** and turn on **Let your phone and claude.ai start sessions here**. Add the folder to the list under that switch. Threads can run on this computer while the app is open.
+- **In the Claude desktop app**: set the [Remote Control dropdown](../16-Mobile-Desktop/desktop.md#choose-what-remote-control-does) to **Continue and start new sessions** or **Only start new sessions**. Add the folder to the **Folders** list in the app’s settings. Threads can run on this computer while the app is open. If you don’t see the dropdown, connect from a terminal instead.
 - **In a terminal**: run `claude remote-control` in the folder and leave it running. In a git repository, add `--spawn worktree` to give each thread there its own [worktree](worktrees.md) instead of the folder itself.
 
 2
@@ -365,7 +365,7 @@ For a folder outside **Folders Claude can use without asking** in **Project sett
 The thread runs in [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode), so Claude runs commands and edits files in that folder without asking you each time. If auto mode is unavailable or turned off in that computer’s Claude Code, the thread runs without it, and any permission prompt it raises waits for your answer in the thread, as [Unblock a thread waiting on approval](#unblock-a-thread-waiting-on-approval) describes. To run the thread in another mode, start `claude remote-control` with [`--settings`](remote-control.md#start-a-remote-control-session) and a file that sets [`disableAutoMode`](settings-reference.md#disableautomode) to `"disable"`. Then [`permissions.defaultMode`](permission-modes.md#start-in-a-different-mode), in that file or in that computer’s settings, can pick another mode, such as `default`, `plan`, or `dontAsk`. While the thread runs, a laptop icon in its header shows whether your computer is connected. Click it to see which folder the thread is using or to turn the connection off. The thread pauses while that computer is asleep, and stops if the desktop app or `claude remote-control` quits.
 
 - **To get the thread going again**: see [Lost contact with your folder](#lost-contact-with-your-folder)
-- **To keep the computer from sleeping on its own**: in the desktop app, turn on **Keep this computer awake for Remote Control** in **Settings \> Code** or **Settings \> Claude Code**
+- **To keep the computer from sleeping on its own**: in the desktop app, set the **Keep computer awake for Claude Code** dropdown to **While Remote Control is on** in **Settings \> Code** or **Settings \> Claude Code**
 
 ## [](#give-a-project-standing-context)Give a project standing context
 
@@ -377,7 +377,9 @@ Project memory, project instructions, and the project’s repositories, files, a
 | Project instructions | Text sent to each new thread and to Claude in the project conversation, up to 16,000 characters. [Write project instructions](#write-project-instructions) covers what to put in it | **Project settings \> General \> Project instructions**, or ask Claude to change the instructions |
 | Repositories, files, and environment | The repositories every cloud thread clones, the folders and files it can read under `/mnt/project-files`, and the cloud environment it runs in | Repositories and environment in **Project settings \> Environment**, or ask Claude in the conversation to add a repository to the project. [Files and folders](#add-files-and-folders) in the project’s [**Context** tab](#see-what-needs-you-in-overview) |
 
-**Project settings \> Memory** lists these files under **Auto memory**, because Claude writes them itself as it works in the project. They’re separate from the [auto memory](memory.md) Claude Code keeps on your machine, even though both use a `MEMORY.md` index. Project memory is also separate from the `CLAUDE.md` files in the project’s repositories. Each cloud thread still reads those `CLAUDE.md` files from its clone when it starts, so put instructions about a repository in its `CLAUDE.md` and notes about the project in project memory. If memory is off in your [claude.ai settings](https://claude.ai/settings/capabilities?highlight=memory), Claude can’t read or save project memory. Turn it on there, then [restart Claude](#claude-hasnt-responded) and start a new thread.
+Project memory is separate from the [auto memory](memory.md) of your local sessions. Its files appear under **Auto memory** in **Project settings \> Memory**.
+
+Each cloud thread also reads the `CLAUDE.md` files in the project’s repositories when it starts. Put instructions about a repository in its `CLAUDE.md`, and notes about the project in project memory. If memory is off in your [claude.ai settings](https://claude.ai/settings/capabilities?highlight=memory), Claude can’t read or save project memory. Turn it on there, then [restart Claude](#claude-hasnt-responded) and start a new thread.
 
 ### [](#write-project-instructions)Write project instructions
 
@@ -498,7 +500,7 @@ Go to [**Organization settings \> Claude Code**](https://claude.ai/admin-setting
 
 Turn on Chat and Cowork unified
 
-Go to [**Organization settings \> Capabilities**](https://claude.ai/admin-settings/capabilities) and turn on **Chat and Cowork unified**, the setting for the [unified Claude experience](../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md).
+Go to [**Organization settings \> Capabilities**](https://claude.ai/admin-settings/capabilities) and turn on **Chat and Cowork unified**, the setting for the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude).
 
 3
 
@@ -515,13 +517,13 @@ Projects aren’t available to some organizations, including those that have:
 - [HIPAA enabled](hipaa-setup.md)
 - [Zero Data Retention](zero-data-retention.md)
 - Customer-managed encryption keys (CMEK)
-- Some [custom data retention](https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans) settings. If yours is one of them, you see “Projects isn’t available for organizations with a custom data retention period” when you turn on the **Project coordinator** setting.
+- Some [custom data retention](../13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterprise-plans.md) settings. If yours is one of them, you see “Projects isn’t available for organizations with a custom data retention period” when you turn on the **Project coordinator** setting.
 
-On Enterprise, members need a [seat type](../17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans.md) other than **Lite**, such as **Standard** or **Chat**. To change a member’s seat type, go to [**Organization settings \> Members**](https://claude.ai/admin-settings/members).
+On Enterprise, members need a [seat type](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans) other than **Lite**, such as **Standard** or **Chat**. To change a member’s seat type, go to [**Organization settings \> Members**](https://claude.ai/admin-settings/members).
 
 ### [](#give-custom-roles-access-to-projects)Give custom roles access to Projects
 
-If your Enterprise organization uses [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), a member on a custom role needs six permissions to use Projects. Turn the permissions on in the role at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles):
+If your Enterprise organization uses [custom roles](https://support.claude.com/en/articles/13930452), a member on a custom role needs six permissions to use Projects. Turn the permissions on in the role at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles):
 
 - **Chat section**: **Chat**, **Code execution and file creation**, **Chat and Cowork unified**, and **Projects**
 - **Claude Code section**: **Claude Code** and **Claude Code cloud sessions**. A member on a **Standard** or **Chat** seat needs these two permissions too.
@@ -641,7 +643,7 @@ A thread or the project conversation made a request your plan covers only with u
 
 A thread running on your computer shows this when the Claude Code session there stopped responding, usually because the computer went to sleep or the desktop app or `claude remote-control` quit. Wake the computer. If the desktop app or `claude remote-control` is no longer running there, start it again:
 
-- **Desktop app**: reopen the app and confirm **Let your phone and claude.ai start sessions here** is still on under **Settings \> Code** or **Settings \> Claude Code**
+- **Desktop app**: reopen the app and confirm the [Remote Control dropdown](../16-Mobile-Desktop/desktop.md#choose-what-remote-control-does) is still set to **Continue and start new sessions** or **Only start new sessions**
 - **Terminal**: run `claude remote-control` again in the same folder
 
 ### [](#context-limit)Other messages

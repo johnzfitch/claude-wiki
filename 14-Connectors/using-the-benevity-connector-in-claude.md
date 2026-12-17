@@ -2,7 +2,7 @@
 title: "Using the Benevity connector in Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12923227-using-the-benevity-connector-in-claude"
 category: "14-Connectors"
-fetched_at: "2026-12-16T06:21:42Z"
+fetched_at: "2026-12-17T06:20:40Z"
 tags: ["connectors"]
 ---
 

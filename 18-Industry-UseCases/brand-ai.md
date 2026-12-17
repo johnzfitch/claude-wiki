@@ -2,7 +2,7 @@
 title: "Brand.ai Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/brand-ai"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-16T06:22:40Z"
+fetched_at: "2026-12-17T06:21:47Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -89,7 +89,7 @@ US\$20 + tax
 Per seat / month, billed annually.  
 Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
 
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
+[Get the Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_customers_brand_ai)
 
 Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
 

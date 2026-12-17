@@ -31,7 +31,7 @@ Use Git repositories when you:
 - Want an agent to review your code or answer questions about it
 - Want an agent’s changes on a branch that your team can review
 
-For files that aren’t in a repository, [move data in and out of a session](https://platform.claude.com/docs/en/managed-agents/self-hosted/sandbox-files#move-data) instead.
+For files that aren’t in a repository, [move data in and out of a session](managed-agents-self-hosted-sandbox-files.md#move-data) instead.
 
 ## Allow a Git host
 

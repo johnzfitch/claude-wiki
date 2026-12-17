@@ -2,7 +2,7 @@
 title: "How can I access the personal information that Anthropic has on my account? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9267387-how-can-i-access-the-personal-information-that-anthropic-has-on-my-account"
 category: "21-Account-Support"
-fetched_at: "2026-12-16T06:22:11Z"
+fetched_at: "2026-12-17T06:21:21Z"
 tags: ["account"]
 ---
 

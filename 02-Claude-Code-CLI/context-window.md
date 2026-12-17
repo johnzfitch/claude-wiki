@@ -2,8 +2,8 @@
 title: "Explore the context window - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/context-window"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:20:49Z"
-last_modified: "Sat, 12 Dec 2026 04:36:12 GMT"
+fetched_at: "2026-12-17T06:20:19Z"
+last_modified: "Thu, 17 Dec 2026 05:39:26 GMT"
 tags: ["claude-code"]
 ---
 

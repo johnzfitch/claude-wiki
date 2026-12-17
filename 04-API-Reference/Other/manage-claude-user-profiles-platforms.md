@@ -2,15 +2,11 @@
 title: "Use user profiles on a cloud platform - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-09T06:23:11Z"
+fetched_at: "2026-12-17T06:20:43Z"
 tags: ["api", "bedrock"]
 ---
 
 # Use user profiles on a cloud platform
-
-Copy page
-
-
 
 Where to create user profiles, what to link first, and how to send a user profile ID on each cloud platform that offers Claude.
 
@@ -129,4 +125,4 @@ Linking happens in Anthropic’s [Verification Portal](manage-claude-user-profil
 
 Some platforms check the ID on every request. For which ones, and what they return, see [If a request returns a `400`](manage-claude-user-profiles-attribute-requests.md#if-a-request-returns-a-400).
 
-Claude Models on Google Cloud (Google managed) rejects a malformed ID with a `400`. So does Amazon Bedrock on the [requests that can carry a user profile ID](#amazon-bedrock-models). On these two platforms, a successful response doesn’t confirm that the ID matches one of your user profiles. Send only the IDs of user profiles you created, and send them only from accounts and projects you linked.
+Claude Models on Google Cloud (Google managed) rejects a malformed ID with a `400`. So does Amazon Bedrock on the [requests that can carry a user profile ID](#amazon-bedrock-models). Both platforms can refuse requests for a user profile that has an open [restriction or ban](manage-claude-user-profiles-manage-profiles.md#check-whether-anthropic-has-restricted-or-banned-a-profile). On these two platforms, a successful response doesn’t confirm that the ID matches one of your user profiles. Send only the IDs of user profiles you created, and send them only from accounts and projects you linked.

@@ -2,7 +2,7 @@
 title: "Understanding your Team plan invoices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16607668-understanding-your-team-plan-invoices"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-16T06:21:56Z"
+fetched_at: "2026-12-17T06:20:50Z"
 tags: ["billing"]
 ---
 
@@ -53,7 +53,7 @@ To change the billing email address or add more recipients, contact our Support 
 
 **Applied balance.** An "Applied balance" line means a credit already on your organization's account was used to pay part or all of the invoice. It's not a new charge and not a discount on that invoice. Credits come from a credit note or an overpayment on an earlier invoice, and they're applied to your next invoices automatically.
 
-**Tax.** Tax is calculated from your organization's billing address. Learn more about **[your billing address and tax calculation](understanding-your-billing-address-and-tax-calculation-claude-help-center.md)**. If your organization is tax-exempt, see **[Team plan billing FAQs](https://support.claude.com/en/articles/12997503)** for how to have tax removed.
+**Tax.** Tax is calculated from your organization's billing address. Learn more about **[your billing address and tax calculation](https://support.claude.com/en/articles/12997130)**. If your organization is tax-exempt, see **[Team plan billing FAQs](https://support.claude.com/en/articles/12997503)** for how to have tax removed.
 
 **Amount due.** The invoice total minus any applied balance. This is what your organization's payment method was charged.
 

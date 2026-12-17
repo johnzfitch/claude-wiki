@@ -2,8 +2,8 @@
 title: "Run tool calls from code with Code Mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-mode"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:21:21Z"
-last_modified: "Wed, 16 Dec 2026 05:34:43 GMT"
+fetched_at: "2026-12-17T06:20:15Z"
+last_modified: "Thu, 17 Dec 2026 05:36:20 GMT"
 tags: ["claude-code"]
 ---
 
@@ -94,7 +94,7 @@ Before you turn on Code Mode, check that you can accept these limits:
 
 - **Version**: Claude Code v2.1.323 or later, on either [release channel](../01-Getting-Started/setup.md#configure-release-channel). An older version starts without Code Mode, with or without the reason `it isn't open to your account yet`
 - **Account or provider**: a Claude subscription, a Console account, or a [cloud provider](feature-availability.md#availability-by-model-provider) such as Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry. With a cloud provider, you need v2.1.331 or later. You can’t use Code Mode through a [gateway](../13-Enterprise-Admin/gateways.md) or with Claude for Government. If you reach a cloud provider with an [Enterprise Admin Console sign-in](authentication.md#log-in-to-claude-code), you need Agent Platform, or Amazon Bedrock without the [Mantle endpoint](amazon-bedrock.md#use-the-mantle-endpoint)
-- **Organization**: your organization doesn’t use the [HIPAA configuration](hipaa-setup.md) or [zero data retention](zero-data-retention.md)
+- **Organization**: your organization doesn’t use the [HIPAA configuration](hipaa-setup.md)
 - **Model**: Claude Opus 5.5, Sonnet 5.5, Haiku 5.5, or Fable 5.2. If you select the model by a deployment name or an application inference profile, ask whoever manages that name whether it points to one of these models
 - **Surface**: an interactive `claude` session in a terminal. Code Mode doesn’t work with the VS Code panel, the Desktop app, or cloud sessions
 - **Agent teams**: to use Code Mode with [agent teams](../09-Agents-Patterns/agent-teams.md) on, you need v2.1.326 or later. Teammates run in Code Mode in the default [in-process display mode](../09-Agents-Patterns/agent-teams.md#choose-a-display-mode), and start without it in split panes
@@ -392,6 +392,7 @@ If you check code output in a [`UserPromptSubmit` hook](../07-Hooks/hooks.md#use
 | `couldn't read your organization's settings or policy` | Start again. If your Enterprise Admin Console sign-in ended, run `claude auth login` and select your organization. If the reason stays and your network blocks `api.anthropic.com`, ask your administrator to allow that host. If you use a cloud provider and not that sign-in, you can instead unset `ANTHROPIC_API_KEY` and run `claude auth logout`, which also removes saved MCP server logins and plugin secrets |
 | `couldn't save your answer` | Make `~/.claude.json` writable |
 | `your organization's settings don't allow it` | Ask your administrator about the [managed setting](#block-code-mode-for-your-organization) |
+| `it isn't offered yet to organizations under HIPAA` | [Turn off Code Mode](#turn-off-code-mode) to stop seeing the line |
 
 If you see no line about Code Mode, run `claude --version`. If your version is older than v2.1.323, update. Then check that `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE` is `1` in your shell or user settings, and remove any `0` from those and from any `--settings` file.
 

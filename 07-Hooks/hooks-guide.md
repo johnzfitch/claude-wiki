@@ -2,8 +2,8 @@
 title: "Automate actions with hooks - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/hooks-guide"
 category: "07-Hooks"
-fetched_at: "2026-12-12T06:20:57Z"
-last_modified: "Sat, 12 Dec 2026 04:36:14 GMT"
+fetched_at: "2026-12-17T06:20:21Z"
+last_modified: "Thu, 17 Dec 2026 05:36:33 GMT"
 tags: ["agents", "claude-code", "hooks", "prompting"]
 ---
 
@@ -219,7 +219,7 @@ The empty `matcher` fires on all notification types. To fire only on specific ev
 | Matcher | Fires when |
 |:---|:---|
 | `permission_prompt` | Claude needs you to approve a tool use or a sandboxed command’s [network request](../02-Claude-Code-CLI/sandbox-setup.md#network-isolation), and the prompt has waited about six seconds |
-| `idle_prompt` | Claude finished responding about 60 seconds ago and you haven’t typed since |
+| `idle_prompt` | In a terminal or [background session](../09-Agents-Patterns/agent-view.md), Claude finished responding about 60 seconds ago and you haven’t typed since |
 | `auth_success` | Authentication completes |
 | `auth_storage_failure` | Your sign-in completes, but Claude Code can’t save the new credentials to its [credential storage](../02-Claude-Code-CLI/authentication.md#credential-management). Fires in place of `auth_success` |
 | `elicitation_dialog` | An MCP server opens an elicitation form and you haven’t typed for about six seconds |
@@ -395,6 +395,7 @@ Some projects set different environment variables depending on which directory y
   "hooks": {
     "SessionStart": [
       {
+        "matcher": "startup|resume|clear|fork",
         "hooks": [
           {
             "type": "command",

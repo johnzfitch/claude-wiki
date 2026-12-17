@@ -2,8 +2,8 @@
 title: "Self-hosted environments - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/self-hosted-environments"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-11-13T06:35:00Z"
-last_modified: "Fri, 13 Nov 2026 06:18:45 GMT"
+fetched_at: "2026-12-17T06:20:24Z"
+last_modified: "Thu, 17 Dec 2026 05:36:23 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -42,10 +42,7 @@ A self-hosted environment executes Claude Code cloud sessions on infrastructure 
 
 To learn how self-hosting works and when to choose it, read [How self-hosted environments work](#how-self-hosted-environments-work) and [Why self-host](#why-self-host).
 
-
-[​](#how-self-hosted-environments-work)
-
-How self-hosted environments work
+## [](#how-self-hosted-environments-work)How self-hosted environments work
 
 Self-hosting has three parts:
 
@@ -57,16 +54,13 @@ When a developer starts a cloud session, the session-start UI shows an environme
 
 The two Claude Code boxes in the diagram are session processes: one runner executing two sessions at once, up to its configured capacity. A runner serves one [owner](#key-concepts) at a time and locks to that owner when it claims its first session, so checked-out code never mixes between owners; [Runner lifecycle](#runner-lifecycle) covers the rule. You can start runners yourself and keep them running, or run the [autoscaling orchestrator](self-hosted-environments-configuration.md#on-demand-runners), a second process you host, which starts runners as sessions queue. Either way, you set the environment up once, and it appears in the picker on every supported surface.
 
-
-[​](#availability-and-limitations)
-
-Availability and limitations
+## [](#availability-and-limitations)Availability and limitations
 
 Check these before planning a rollout:
 
 - **Plans**: public beta for Team and Enterprise organizations. Self-hosted environments are off by default; an [Owner](../02-Claude-Code-CLI/cloud-environments.md#organization-shared-environments) turns on **Allow self-hosted environments** on the [**Cloud environments** admin page](https://claude.ai/admin-settings/cloud-environments), which requires [cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md) to be enabled for the organization.
 - **Zero Data Retention and HIPAA**: unavailable for organizations with [Zero Data Retention](../02-Claude-Code-CLI/zero-data-retention.md) enabled or with the [HIPAA configuration](../02-Claude-Code-CLI/hipaa-setup.md) applied.
-- **Model inference**: sessions use the Anthropic API unless you configure a runner to [send model requests to Amazon Bedrock or Google Cloud’s Agent Platform](self-hosted-environments-configuration.md#send-model-requests-to-bedrock-or-agent-platform). Session content goes to Anthropic in both cases. On a runner configured this way, [server-managed settings](server-managed-settings.md) and organization policies from claude.ai don’t reach sessions.
+- **Model inference**: sessions use the Anthropic API by default. You can configure a runner to [send model requests to Amazon Bedrock or Google Cloud’s Agent Platform](self-hosted-environments-configuration.md#send-model-requests-to-bedrock-or-agent-platform). Session content goes to Anthropic in both cases. On a runner configured this way, [server-managed settings](server-managed-settings.md) and organization policies from claude.ai don’t reach sessions.
 - **Surfaces**: sessions started from [claude.ai/code](https://claude.ai/code), the mobile and desktop apps, [cloud scheduled tasks](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md), and the terminal, with [`claude --cloud`](../02-Claude-Code-CLI/claude-code-on-the-web.md#from-terminal-to-cloud) or an [`--environment` dispatch](self-hosted-environments-testing.md#run-the-test-loop), can run in self-hosted environments. [Claude Tag](https://claude.com/docs/claude-tag/overview) sessions can run in them too, but Claude can’t use [Access bundles](https://claude.com/docs/claude-tag/concepts/glossary#access-bundle) in those sessions yet. [Claude Security](../02-Claude-Code-CLI/claude-security.md) and [Code Review](../02-Claude-Code-CLI/code-review.md) sessions don’t route to them yet. Support for those two surfaces follows separately.
 - **Repositories**: sessions check out repositories from GitHub or GitHub Enterprise Server. Sessions started with an `--environment` dispatch can also use another git host:
   - **GitHub**: see [GitHub authentication options](../02-Claude-Code-CLI/claude-code-on-the-web.md#github-authentication-options).
@@ -74,10 +68,7 @@ Check these before planning a rollout:
   - **Another git host**: see the [requirements for starting a session with `--environment`](self-hosted-environments-deploy.md#start-a-session-on-a-repository-outside-github).
 - **Billing**: sessions in a self-hosted environment consume your organization’s Claude Code usage the same way sessions in Anthropic-hosted environments do.
 
-
-[​](#why-self-host)
-
-Why self-host
+## [](#why-self-host)Why self-host
 
 Most teams are better served by Anthropic-hosted environments, which need no infrastructure to run or maintain. Self-hosting is for teams whose network, tooling, or compliance requirements call for keeping session execution on infrastructure they control. If that’s you, plan for the operational ownership it carries: you build and maintain the runner image, operate the fleet, and control its network. In exchange, self-hosting gives you network access, custom tooling, and compliance control:
 
@@ -85,17 +76,11 @@ Most teams are better served by Anthropic-hosted environments, which need no inf
 - **Custom tooling**: pre-install compilers, SDKs, and internal CLIs in your runner image so every session starts ready to build
 - **Compliance**: repository checkouts and build artifacts stay on infrastructure you control. Session content still goes to `api.anthropic.com`.
 
-
-[​](#environments-runners-and-sessions)
-
-Environments, runners, and sessions
+## [](#environments-runners-and-sessions)Environments, runners, and sessions
 
 Environments are managed on the **Cloud environments** page in claude.ai admin settings; runners are processes you start and manage on your own infrastructure.
 
-
-[​](#key-concepts)
-
-Key concepts
+### [](#key-concepts)Key concepts
 
 These terms appear throughout the self-hosted pages:
 
@@ -113,10 +98,7 @@ In API fields, token claims, and metric names, the environment appears as `pool`
 
 The minimum fleet size is therefore the number of owners you expect to be active at once, counting users and Claude Tag agents.
 
-
-[​](#session-lifecycle)
-
-Session lifecycle
+### [](#session-lifecycle)Session lifecycle
 
 When a developer starts a session and selects your environment, Anthropic’s control plane places the session on the environment’s queue. From there:
 
@@ -127,10 +109,7 @@ When a developer starts a session and selects your environment, Anthropic’s co
 
 The runner gives each poll request 10 seconds. When a request times out, is lost, or gets a response the runner can’t parse, the runner keeps serving its live sessions and retries after a second or two instead of waiting for the next scheduled poll. For example, an intercepting proxy that answers the poll with its own page produces a response the runner can’t parse. Each time another request fails in one of those ways, the runner doubles the gap before the next retry, up to 20 seconds, and shortens the gap whenever the lease is close to expiring.
 
-
-[​](#runner-lifecycle)
-
-Runner lifecycle
+### [](#runner-lifecycle)Runner lifecycle
 
 The first session a runner picks up locks the runner to that session’s owner, and the runner runs up to `--capacity` concurrent sessions for that owner. While the runner has active sessions and hasn’t received a shutdown signal or reached its retire time, the runner keeps claiming the locked owner’s queued work. What happens once they finish depends on [`--drain-grace-sec`](self-hosted-environments-reference.md#runner-cli-flags):
 
@@ -147,10 +126,7 @@ This lifecycle isolates each owner’s checked-out code without requiring the ru
 
 A turn that outlives the kill is still lost; [Shutdown timing](self-hosted-environments-deploy.md#shutdown-timing) covers sizing the margin. Without `--retire-at`, a signal-less host kill is indistinguishable from a crash: the control plane records a lost worker rather than a clean release, and the session requeues to another runner.
 
-
-[​](#network-paths)
-
-Network paths
+### [](#network-paths)Network paths
 
 The runner and its sessions make several kinds of outbound connection, and no inbound connectivity from Anthropic is required:
 
@@ -164,17 +140,11 @@ See [Network requirements](self-hosted-environments-deploy.md#network-requiremen
 - **Proxy authentication**: if your proxy also requires a `Proxy-Authorization` header, the runner can add it to each connection it opens to the proxy; see [Authenticate to an egress proxy](self-hosted-environments-deploy.md#authenticate-to-an-egress-proxy).
 - **Long-lived responses**: if a runner picks up a session but Claude never answers its first message, your proxy may be the cause. See [A session is picked up, but Claude never answers its first message](self-hosted-environments-deploy.md#when-a-sessions-first-message-is-never-answered).
 
-
-[​](#what-stays-on-your-infrastructure)
-
-What stays on your infrastructure
+## [](#what-stays-on-your-infrastructure)What stays on your infrastructure
 
 Repository checkouts, build artifacts, secrets, and any files a session creates or modifies stay on the machines you provision. The conversation itself, including prompts, responses, and tool results, goes to `api.anthropic.com`, and Anthropic stores the session transcript so you can resume the session from another [supported surface](#availability-and-limitations). When a runner [sends model requests to Amazon Bedrock or Google Cloud’s Agent Platform](self-hosted-environments-configuration.md#send-model-requests-to-bedrock-or-agent-platform), the conversation still goes to `api.anthropic.com` in the session’s event stream. A self-hosted environment moves session execution into your network. The control plane remains Anthropic-hosted: session orchestration, queueing, and the claude.ai interface continue to run on Anthropic’s infrastructure.
 
-
-[​](#get-started)
-
-Get started
+## [](#get-started)Get started
 
 The self-hosted environments pages are organized by what you’re doing:
 
@@ -184,3 +154,9 @@ The self-hosted environments pages are organized by what you’re doing:
 - [Test end to end](self-hosted-environments-testing.md): a CI smoke test that verifies a runner image before you promote it
 - [Reference](self-hosted-environments-reference.md): every CLI flag, environment variable, metric, and the health endpoint
 - [Verify session identity](self-hosted-environments-identity.md): validate the session token from your own services before granting access
+
+
+Cloud environments
+
+
+Quickstart

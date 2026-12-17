@@ -2,8 +2,7 @@
 title: "Claude Code for Enterprise | The AI coding agent for businesses"
 source_url: "https://www.claude.com/product/claude-code/enterprise"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-16T06:23:09Z"
-last_modified: "Wed, 16 Dec 2026 06:15:42 GMT"
+fetched_at: "2026-12-17T06:22:15Z"
 tags: ["agents", "claude-ai", "claude-code", "enterprise"]
 ---
 
@@ -202,7 +201,7 @@ Permissions, sandboxing (macOS, Linux and WSL2), and deny rules can be enforced 
 - [Managed settings](../02-Claude-Code-CLI/permissions.md)
 
   (opens in new tab)
-- [Compliance API](../13-Enterprise-Admin/access-the-compliance-api.md)
+- [Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)
 
   (opens in new tab)
 - [Trust center](https://trust.anthropic.com/)

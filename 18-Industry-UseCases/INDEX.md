@@ -1,6 +1,6 @@
 # Industry Use Cases
 
-335 pages. The full text of every page is in [llms.txt](llms.txt).
+334 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [A conversation with IRC on frontline health data | Claude by Anthropic](irc-qa.md) — health facilities across 40 countries
 - [Adalat AI Claude Platform (API) case study | Claude by Anthropic](adalat-ai.md) — 50–200% productivity gains
@@ -53,7 +53,6 @@
 - [bunq Claude Code case study | Claude by Anthropic](bunq.md) — ~80% automated support resolution
 - [Campfire Claude Platform (API) case study | Claude by Anthropic](campfire.md) — in bank reconciliation time
 - [Canva Claude Enterprise case study | Claude by Anthropic](canva.md) — empowered with Claude for Work across all teams
-- [Canva Claude Enterprise case study | Claude by Anthropic](customers-canva.md) — empowered with Claude for Work across all teams
 - [Capitec Case Study | Claude by Anthropic | Claude by Anthropic](capitec.md) — About 30% less call-center time
 - [CARE Claude Enterprise case study | Claude by Anthropic | Claude by Anthropic](care-international.md) — saved each week per person on the roughly 20-person Foundation Partnerships team
 - [Carta Healthcare Claude Platform (API) case study | Claude by Anthropic](carta-healthcare.md) — in time required for clinical data abstraction

@@ -2,8 +2,8 @@
 title: "Configure permissions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/permissions"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-15T06:24:40Z"
-last_modified: "Tue, 15 Dec 2026 01:07:44 GMT"
+fetched_at: "2026-12-17T06:20:21Z"
+last_modified: "Thu, 17 Dec 2026 05:36:21 GMT"
 tags: ["claude-code", "hooks"]
 ---
 
@@ -52,6 +52,7 @@ Back to top
   - [Block file-tool reads and writes outside the working directories](#block-file-tool-reads-and-writes-outside-the-working-directories)
   - [Move the session to another directory](#move-the-session-to-another-directory)
   - [Additional directories grant file access, not configuration](#additional-directories-grant-file-access-not-configuration)
+  - [Load skills from a directory listed in settings.local.json](#load-skills-from-a-listed-directory)
   - [Where output styles, hooks, and local settings load from](#where-output-styles-hooks-and-local-settings-load-from)
 - [How permissions interact with sandboxing](#how-permissions-interact-with-sandboxing)
 - [Managed settings](#managed-settings)
@@ -261,7 +262,7 @@ Allow rules accept tool-name globs only after a literal `mcp__<server>__` prefix
 
 ### [](#bash)Bash
 
-Bash rules match the whole command text, with `*` standing in for any text. [Wildcard patterns](#wildcard-patterns) shows which commands each rule shape matches and where to put the `*`. The rest of this section covers how Claude Code matches compound commands and wrappers, which wrappers and `find` actions a prefix rule can’t approve, what a rule doesn’t match, read-only commands, and redirections.
+[Wildcard patterns](#wildcard-patterns) shows which commands each Bash rule shape matches and where to put the `*`.
 
 #### [](#compound-commands)Compound commands
 
@@ -661,14 +662,15 @@ To move the session to a different primary working directory, rather than [addin
 
 - Its project settings, including their permission rules and [hooks](../07-Hooks/hooks.md)
 - Its [`.mcp.json` servers](../06-MCP-Tools/General/mcp.md#project-scope), subject to the same [server approval](../06-MCP-Tools/General/mcp.md#project-server-approvals-and-workspace-trust) as at startup, and the [local-scope](../06-MCP-Tools/General/mcp.md#local-scope) MCP servers you registered in it
-- The [plugins](../08-Plugins-Skills/plugins.md) its settings enable, its [skills](../08-Plugins-Skills/skills.md#discovery-from-parent-and-nested-directories), and its [subagents](../09-Agents-Patterns/sub-agents.md)
+- The [plugins](../08-Plugins-Skills/plugins.md) its settings enable, apart from [ones that need an install](../08-Plugins-Skills/plugins-loading.md#enabled-in-project-settings-but-not-installed)
+- Its [skills](../08-Plugins-Skills/skills.md#discovery-from-parent-and-nested-directories) and [subagents](../09-Agents-Patterns/sub-agents.md)
 - Its [`env`](settings-reference.md#env) values, applied on top of the environment variables from the previous directory’s settings, which stay in effect
 
 Claude Code also disconnects the previous directory’s project and [local-scope](../06-MCP-Tools/General/mcp.md#local-scope) MCP servers, and the servers of [plugins](../06-MCP-Tools/General/mcp.md#plugin-provided-mcp-servers) that are no longer enabled after the move. It replaces the previous directory’s [additional directories](#working-directories) with the new directory’s, and keeps the directories you added for this session with `--add-dir` or `/add-dir`. When the new directory isn’t trusted yet, Claude Code lists in the trust prompt the allow rules, additional directories, hooks, and helper commands the directory’s settings would activate, so you can review them before you accept. If you decline, the session stays where it is. Before v2.1.246, `/cd` didn’t apply the new directory’s settings, hooks, MCP servers, or skills until you resumed the session, and its trust prompt didn’t list what the directory’s settings would activate. Restrict or disable `/cd` targets with [`Cd` permission rules](#cd).
 
 ### [](#additional-directories-grant-file-access-not-configuration)Additional directories grant file access, not configuration
 
-Adding a directory extends where Claude can read and edit files. It doesn’t make that directory a full configuration root: most `.claude/` configuration is not discovered from additional directories, though a few types are loaded as exceptions. These exceptions apply only to directories added with the `--add-dir` flag or the `/add-dir` command, including directories the Agent SDK adds through the flag. Directories listed in `permissions.additionalDirectories` in a settings file grant file access only and don’t load any of the configuration below. The Agent SDK’s [`additionalDirectories`](../05-Agent-SDK/agent-sdk-typescript.md#options) option in TypeScript and [`add_dirs`](../05-Agent-SDK/agent-sdk-python.md#claudeagentoptions) option in Python receive the exceptions too, even though the TypeScript option shares its name with the settings key. The SDK passes each entry to Claude Code as `--add-dir`, so those directories behave like flag-added directories. Skills, commands, and subagents from any flag-added directory load through the `project` [setting source](../05-Agent-SDK/agent-sdk-claude-code-features.md#control-filesystem-settings-with-settingsources), so they don’t load when you exclude that source with [`--setting-sources`](cli-reference.md) on the CLI or `settingSources` in the SDK, and [bare mode](headless.md#start-faster-with-bare-mode) skips the commands and subagents among them. The following configuration types are loaded from `--add-dir` directories:
+Adding a directory extends where Claude can read and edit files. It doesn’t make that directory a full configuration root: most `.claude/` configuration is not discovered from additional directories, though a few types are loaded as exceptions. These exceptions apply to directories added with the `--add-dir` flag or the `/add-dir` command, including directories the Agent SDK adds through the flag. To load skills, commands, and subagents from a `permissions.additionalDirectories` entry, [list the directory in `.claude/settings.local.json`](#load-skills-from-a-listed-directory) on Claude Code v2.1.349 or later. The Agent SDK’s [`additionalDirectories`](../05-Agent-SDK/agent-sdk-typescript.md#options) option in TypeScript and [`add_dirs`](../05-Agent-SDK/agent-sdk-python.md#claudeagentoptions) option in Python receive the exceptions too, even though the TypeScript option shares its name with the settings key. The SDK passes each entry to Claude Code as `--add-dir`, so those directories behave like flag-added directories. Skills, commands, and subagents from any flag-added directory load through the `project` [setting source](../05-Agent-SDK/agent-sdk-claude-code-features.md#control-filesystem-settings-with-settingsources), so they don’t load when you exclude that source with [`--setting-sources`](cli-reference.md) on the CLI or `settingSources` in the SDK, and [bare mode](headless.md#start-faster-with-bare-mode) skips the commands and subagents among them. The following configuration types are loaded from `--add-dir` directories:
 
 | Configuration | Loaded from `--add-dir` |
 |:---|:---|
@@ -679,6 +681,14 @@ Adding a directory extends where Claude can read and edit files. It doesn’t ma
 | [CLAUDE.md](memory.md) files, `.claude/rules/`, and `CLAUDE.local.md` | Only when `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1` is set. `CLAUDE.local.md` additionally requires the `local` setting source, which is enabled by default |
 
 To load the skills, commands, and subagents from a subdirectory of your [primary working directory](#working-directories) mid-session, run `/add-dir` with that subdirectory’s path. Claude Code loads them for the rest of the session without adding a working directory. This requires Claude Code v2.1.257 or later.
+
+#### [](#load-skills-from-a-listed-directory)Load skills from a directory listed in `settings.local.json`
+
+You can load skills, commands, and subagents from a directory you list in `.claude/settings.local.json` when the directory is outside your other [working directories](#working-directories). You need Claude Code v2.1.349 or later. If your project isn’t in a Git repository, or Git has ever tracked `.claude/settings.local.json`, pass the directory with the `--add-dir` flag. Otherwise, list the directory, then trust it and your project:
+
+1.  List the directory under `permissions.additionalDirectories` in your project’s `.claude/settings.local.json` file. Skip this step if you saved the directory in this project with **Yes, and remember this directory** in `/add-dir`.
+2.  Start Claude Code in the listed directory and accept the [trust dialog](#project-allow-rules-and-workspace-trust) if it appears.
+3.  Start Claude Code in your project. If the trust dialog appears, accept it, then restart Claude Code.
 
 #### [](#where-output-styles-hooks-and-local-settings-load-from)Where output styles, hooks, and local settings load from
 

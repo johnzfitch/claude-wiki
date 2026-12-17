@@ -2,7 +2,7 @@
 title: "What is Amazon Bedrock? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/7996918-what-is-amazon-bedrock"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:22:07Z"
+fetched_at: "2026-12-17T06:20:13Z"
 tags: ["api", "bedrock"]
 ---
 

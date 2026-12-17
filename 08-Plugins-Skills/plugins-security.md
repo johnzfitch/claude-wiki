@@ -2,8 +2,8 @@
 title: "Plugin security and trust - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/security"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-16T06:21:03Z"
-last_modified: "Wed, 16 Dec 2026 05:34:35 GMT"
+fetched_at: "2026-12-17T06:20:40Z"
+last_modified: "Thu, 17 Dec 2026 05:36:18 GMT"
 tags: ["claude-code", "plugins", "security"]
 ---
 
@@ -18,6 +18,7 @@ Back to top
   - [Remove a plugin you no longer trust](#remove-a-plugin-you-no-longer-trust)
 - [Recognize when Claude Code refuses or warns](#recognize-when-claude-code-refuses-or-warns)
   - [Trust warning before you install](#trust-warning-before-you-install)
+  - [Permissions warning after you install](#permissions-warning-after-you-install)
   - [Untrusted marketplace sources and failed integrity checks](#untrusted-marketplace-sources-and-failed-integrity-checks)
 - [Enforce plugin controls for your organization](#enforce-plugin-controls-for-your-organization)
 - [Find plugins in telemetry](#find-plugins-in-telemetry)
@@ -134,7 +135,7 @@ After you install a plugin, run `claude plugin details <plugin name>` in your sh
 In your shell, run [`claude plugin uninstall <plugin>`](plugins-cli-reference.md#plugin-uninstall) with the `--scope` you installed it at. Add `--prune` to also remove auto-installed [dependencies](plugins-dependencies.md) that no remaining plugin needs. Then restart any open sessions, which still run the plugin, and check what the uninstall removed and what it left:
 
 - **Persistent data**: by default, when that was the last scope the plugin was installed at, uninstalling also deletes the plugin’s persistent data directory. For `--keep-data` and the other cases where it stays, see [plugin uninstall](plugins-cli-reference.md#plugin-uninstall).
-- **Cached files**: the plugin’s files stay on disk under `~/.claude/plugins/cache/` for 14 days before a [background sweep removes them](plugins-loading.md#cleanup-of-previous-versions). After you uninstall your last plugin, orphaned directories stay until you install another. To delete the files now, remove the plugin’s directory under `~/.claude/plugins/cache/<marketplace>/<plugin>/` yourself.
+- **Cached files**: the plugin’s files stay on disk under `~/.claude/plugins/cache/` for at least 14 days before a [background sweep removes them](plugins-loading.md#cleanup-of-previous-versions). After you uninstall your last plugin, orphaned directories stay until you install another. To delete the files now, remove the plugin’s directory under `~/.claude/plugins/cache/<marketplace>/<plugin>/` yourself.
 - **The marketplace**: if you don’t trust the marketplace’s owner either, [remove the marketplace](discover-plugins.md#manage-marketplaces) too.
 
 ## [](#recognize-when-claude-code-refuses-or-warns)Recognize when Claude Code refuses or warns
@@ -151,11 +152,15 @@ Plugins can run code on your computer, with access to your files and shell. Make
 
 If your organization sets `pluginTrustMessage` in [managed settings](plugins-org.md), Claude Code appends that text to the warning.
 
+### [](#permissions-warning-after-you-install)Permissions warning after you install
+
+When `claude plugin install` or `claude plugin enable` prints `Review what <plugin> can do`, read the lines under it. They list broad permissions the plugin gives itself, such as running any shell command without asking. If you don’t accept them, [remove the plugin](#remove-a-plugin-you-no-longer-trust). The warning needs [feature-flag fetching](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching). The warning doesn’t list everything a plugin can run, such as MCP servers, so [review each plugin](#review-a-plugin-before-you-install) before you install it.
+
 ### [](#untrusted-marketplace-sources-and-failed-integrity-checks)Untrusted marketplace sources and failed integrity checks
 
 Claude Code refuses to load a marketplace or to install a plugin in these cases, each with its own error message:
 
-- **Untrusted marketplace source**: when a marketplace uses an official or community name but its source is outside `github.com/anthropics/`, Claude Code stops loading the marketplace and the plugins you installed from it. The error is [Marketplace is registered from an untrusted source](../02-Claude-Code-CLI/errors.md#marketplace-is-registered-from-an-untrusted-source).
+- **Untrusted marketplace source**: when a marketplace you added uses an [official or community name](#marketplace-tiers) but its source is outside `github.com/anthropics/`, Claude Code stops loading the marketplace and the plugins you installed from it. The error is [Marketplace is registered from an untrusted source](../02-Claude-Code-CLI/errors.md#marketplace-is-registered-from-an-untrusted-source).
 - **Archive integrity**: when a marketplace entry pins an [`archive` source](plugins-marketplace-reference.md#archive-plugin-source) to a `sha256` digest and the downloaded file’s digest doesn’t match it, Claude Code refuses the install. The error is [Plugin archive integrity check failed](../02-Claude-Code-CLI/errors.md#plugin-archive-integrity-check-failed).
 
 The `sha256` pin is separate from the community catalog’s commit SHA pin, which selects the git commit to check out.
@@ -174,7 +179,7 @@ The [control matrix](plugins-org.md#control-matrix) says what each key does and 
 
 ## [](#find-plugins-in-telemetry)Find plugins in telemetry
 
-If your organization exports Claude Code’s [OpenTelemetry events](../13-Enterprise-Admin/monitoring-usage.md) to its own backend, the [marketplace tiers](#marketplace-tiers) decide which plugin names appear there:
+If your organization exports Claude Code’s [OpenTelemetry events](../13-Enterprise-Admin/monitoring-usage.md) to its own backend, the [marketplace tiers](#marketplace-tiers) decide which plugin names appear in the following records:
 
 - **[Plugin loaded event](../13-Enterprise-Admin/monitoring-usage.md#plugin-loaded-event)**: the event reports official-tier plugin and marketplace names as they are. For the community and third-party tiers, `plugin.name` and `marketplace.name` are the literal string `third-party` unless you set `OTEL_LOG_TOOL_DETAILS=1`.
 - **Plugin scope**: the loaded event’s `plugin.scope` still reports where the plugin came from, such as `org` for a plugin your managed settings enable or `user-local` for any other third-party plugin. The [plugin loaded event](../13-Enterprise-Admin/monitoring-usage.md#plugin-loaded-event) lists every value.

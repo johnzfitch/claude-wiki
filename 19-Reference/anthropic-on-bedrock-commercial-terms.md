@@ -2,7 +2,7 @@
 title: "‭Anthropic on Bedrock - Commercial Terms‬"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/6b68a6508f0210c5fe08f0199caa05c4ee6fb4dc.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-16T06:22:31Z"
+fetched_at: "2026-12-17T06:21:37Z"
 tags: ["bedrock", "news-research"]
 ---
 

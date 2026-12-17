@@ -2,8 +2,8 @@
 title: "Bash sandboxing reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sandbox-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:20:36Z"
-last_modified: "Sat, 12 Dec 2026 04:36:15 GMT"
+fetched_at: "2026-12-17T06:19:41Z"
+last_modified: "Thu, 17 Dec 2026 05:36:23 GMT"
 tags: ["claude-code"]
 ---
 
@@ -143,7 +143,7 @@ While sandboxing is on, your permission mode still decides when a command tries 
 | Permission mode | Host you haven’t allowed | Unsandboxed command needing approval |
 |:---|:---|:---|
 | Manual, `acceptEdits` | You’re asked | You’re asked |
-| `auto` | Claude can name the host in the command’s `allowed_domains` parameter for the [classifier](permission-modes.md#how-the-classifier-evaluates-actions) to review with the command. Hosts Claude didn’t name can be blocked | The classifier decides |
+| `auto` | Claude can name the host in the command’s `allowed_domains` parameter for the [classifier](permission-modes.md#how-the-classifier-evaluates-actions) to review with the command. Hosts Claude didn’t name can be blocked | The classifier decides, apart from [actions no mode auto-approves](permission-modes.md#actions-no-mode-auto-approves) |
 | `plan` | The command can connect if `bypassPermissions` mode is available. Otherwise, you’re asked | See [how plan mode handles commands](permission-modes.md#analyze-before-you-edit-with-plan-mode) |
 | `dontAsk` | Blocked | Denied |
 | `bypassPermissions` | The command connects with no prompt | The command can run with no prompt, apart from [actions no mode auto-approves](permission-modes.md#actions-no-mode-auto-approves) |
@@ -161,7 +161,7 @@ With [auto-allow](sandbox-setup.md#auto-allow-mode) on, Claude Code approves mos
 - Commands that match a [Bash deny rule](permissions.md#bash-rule-limits), or an [ask rule](permissions.md#how-permissions-interact-with-sandboxing) such as `Bash(git push *)`
 - Some commands that name a path under a [`Read` or `Edit` deny rule](permissions.md#read-and-edit), even one in the [`allowRead` list](settings-reference.md#sandbox-filesystem-allowread). Requires Claude Code v2.1.345 or later
 - A top-level `rm` or `rmdir` command on a recognized [critical path](permission-modes.md#which-paths-are-critical)
-- Monitor and PowerShell commands, because auto-allow covers only the Bash tool
+- PowerShell commands and some Monitor commands
 - Commands in [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode) or [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode)
 - Commands that set a variable first, such as `FOO=bar npm test`
 

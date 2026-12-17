@@ -2,8 +2,8 @@
 title: "Claude Code Desktop in WSL - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop-wsl"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-05T06:19:59Z"
-last_modified: "Sat, 05 Dec 2026 04:49:00 GMT"
+fetched_at: "2026-12-17T06:20:23Z"
+last_modified: "Thu, 17 Dec 2026 05:36:47 GMT"
 tags: ["claude-code", "desktop"]
 ---
 
@@ -41,7 +41,10 @@ On Windows, the Code tab can run a session inside a WSL 2 distribution instead o
 
 Pick a distribution
 
-Start a new session in the Code tab and open the [environment selector](desktop.md#start-a-session) under the prompt box, or above it in the [earlier layout](desktop.md#check-which-layout-you-have). Your installed WSL 2 distributions appear under **WSL**. Pick one.
+Start a new session in the Code tab, then pick one of your installed WSL 2 distributions. Where you find them depends on where the prompt box is on your screen:
+
+- **In the middle of the window**: open the **Runs on** menu, the second control under the box, then the **Other machines** submenu
+- **Anywhere else**: open the [environment selector](desktop.md#start-a-session) under the prompt box, or above it in the [earlier layout](desktop.md#check-which-layout-you-have), and look under **WSL**
 
 2
 
@@ -70,8 +73,8 @@ Parallel sessions, side chats, visual diff review, branch and pull request statu
 
 You can’t turn on the integrated terminal or connectors for a WSL session in settings:
 
-- **Claude account**: the two features are rolling out separately. Select **Help \> Check for Updates…**, and if a feature is still missing after you update, there’s nothing to do.
-- **[Third-party provider](../02-Claude-Code-CLI/third-party-integrations.md)**: before Claude Desktop v7.37095.0, the **Connectors** entry in the **+** menu is grayed out in WSL sessions, and from that version on you can use it. If [your version](desktop.md#check-your-version) is earlier, select **Help \> Check for Updates…**, or ask your administrator to update Desktop if you don’t see that item. The terminal stays unavailable after you update.
+- **Claude account**: [update Desktop](desktop.md#check-your-version). The terminal is still rolling out, so it can be missing after you update.
+- **[Third-party provider](../02-Claude-Code-CLI/third-party-integrations.md)**: before Claude Desktop v7.37095.0, the **Connectors** entry in the **+** menu is grayed out in WSL sessions, and from that version on you can use it. If [your version](desktop.md#check-your-version) is earlier, select **Help \> Check for Updates…**, or ask your administrator to update Desktop if you don’t see that item. For a Microsoft Store install, update in the Store.
 
 ## [](#managed-devices)Managed devices
 

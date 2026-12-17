@@ -2,18 +2,20 @@
 title: "Google Workspace SSO setup | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917884-google-workspace-sso-setup"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-16T06:21:44Z"
+fetched_at: "2026-12-17T06:20:02Z"
 tags: ["enterprise"]
 ---
 
 # Google Workspace SSO setup
+
+Updated today
 
 
 This guide helps you configure Claude to use Google Workspace as your identity provider for SSO and automated user provisioning. It applies to Team plans, Enterprise plans, and Console organizations.
 
 ## Prerequisites
 
-- A Claude Team plan, Enterprise plan, or Console organization with a parent organization (see **[Important considerations before enabling SSO](../21-Account-Support/important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)** for Console parent org requirements)
+- A Claude Team plan, Enterprise plan, or Console organization with a parent organization (see **[Important considerations before enabling SSO](https://support.claude.com/en/articles/10276682)** for Console parent org requirements)
 
 - Owner or Primary Owner role (Team and Enterprise) or Admin role (Console)
 
@@ -99,7 +101,7 @@ To keep users on their existing accounts, set up Google to keep sending Claude t
 
 2.  In Google Workspace, create a custom user attribute and fill it in for everyone assigned to the Claude app. Enter the email address on their Claude account, or their own address if they don't have an account yet. Anyone left blank may not be able to sign in.
 
-3.  In your Claude SAML app's attribute mapping, change the source of the email attribute from **Primary email** to your custom attribute. Leave **Name ID** set to **Primary email**.
+3.  In your Claude SAML app, change both of these from **Primary email** to your custom attribute: the source of the email attribute (under **Attribute mapping**) and **Name ID** (under **Service provider details**). Both values need to stay the same for each user when their primary email changes.
 
 4.  Change the primary email for two or three test users. Have them sign in with SSO and confirm their chats are there.
 
@@ -107,10 +109,10 @@ To keep users on their existing accounts, set up Google to keep sending Claude t
 
 6.  Change the primary email for everyone else, and keep their old addresses as aliases. Claude still sends account emails, such as data export codes, to the old address.
 
-Keep this mapping in place, and fill in the attribute for each new user you assign to the app. For help with custom attributes, contact Google Workspace support.
+Keep both settings in place, and fill in the attribute for each new user you assign to the app. For help with custom attributes, contact Google Workspace support.
 
 ------------------------------------------------------------------------
 
 ## Need help?
 
-See **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full end-to-end flow including domain verification and choosing a provisioning approach. If you run into issues, contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** with your organization's domain and a screenshot of your SAML configuration.
+See **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full end-to-end flow including domain verification and choosing a provisioning approach. If you run into issues, contact **[our Support team](https://support.claude.com/en/articles/9015913)** with your organization's domain and a screenshot of your SAML configuration.

@@ -2,8 +2,8 @@
 title: "Interactive mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/interactive-mode"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:20:53Z"
-last_modified: "Wed, 16 Dec 2026 05:19:53 GMT"
+fetched_at: "2026-12-17T06:19:37Z"
+last_modified: "Thu, 17 Dec 2026 05:36:22 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -359,7 +359,7 @@ When Claude Code runs a command in the background, it runs the command asynchron
 - Prompt Claude Code to run a command in the background
 - Press `Ctrl+B` to move a regular Bash tool invocation to the background. Tmux users must press `Ctrl+B` twice due to tmux’s prefix key.
 
-When a command reaches its timeout before it finishes, Claude Code automatically [moves it to the background](tools-reference.md#foreground-commands-that-move-to-the-background) instead of stopping it, unless the command starts with `sleep`. If you’ve turned background commands off with [`CLAUDE_CODE_DISABLE_BACKGROUND_TASKS`](env-vars.md#variables) or by starting in [bare mode](headless.md#start-faster-with-bare-mode), the command stops at its timeout. To change the timeout, set the [Bash timeout environment variables](tools-reference.md#timeout-and-output-limits). **Key features:**
+When a command reaches its timeout before it finishes, Claude Code can [move it to the background](tools-reference.md#foreground-commands-that-move-to-the-background). If you’ve turned background commands off with [`CLAUDE_CODE_DISABLE_BACKGROUND_TASKS`](env-vars.md#variables) or by starting in [bare mode](headless.md#start-faster-with-bare-mode), the command stops at its timeout. To change the timeout, set the [Bash timeout environment variables](tools-reference.md#timeout-and-output-limits). **Key features:**
 
 - Output is written to a file and Claude can retrieve it using the Read tool
 - Background tasks have unique IDs for tracking and output retrieval
@@ -397,7 +397,7 @@ Shell mode:
 - Supports the same `Ctrl+B` backgrounding for long-running commands
 - Doesn’t require Claude to interpret or approve the command
 - Supports history-based autocomplete: type a partial command and press `Tab` to complete from previous `!` commands in the current project
-- Supports live file path autocomplete: type a token containing a forward slash, such as `./src/` or `~/`, to see a dropdown of matching files and directories, then press `Tab` to accept. Use forward slashes on Windows too; the dropdown is triggered by `/`, not `\`
+- Supports live file path autocomplete: type a token containing a forward slash, such as `./src/` or `~/`, to see a dropdown of matching files and directories, then press `Tab` to accept. Use forward slashes on Windows too
 - Exit with `Escape`, `Backspace`, or `Ctrl+U` on an empty prompt
 - Pasting text that starts with `!` into an empty prompt enters shell mode automatically, matching typed `!` behavior
 
@@ -621,7 +621,7 @@ To find out which of these happened, start `claude --debug` with spell checking 
 Pasted text can carry Unicode characters that a terminal draws as nothing at all, such as tag characters, bidirectional controls, and zero-width spaces, so a prompt can contain text you never see. To keep copied text from carrying instructions your terminal doesn’t draw, Claude Code removes those characters when you press Enter, before sending anything. It cleans both the prompt and the contents of any collapsed [pasted-text reference](terminal-config.md#paste-large-content) the prompt includes. Claude Code keeps the joiners that Persian and Indic scripts write and the selectors inside emoji sequences. If Claude Code removed anything, it either sends the cleaned prompt or puts it back for you to review. To tell which, check the notice:
 
 - **`Removed 3 invisible characters from your prompt`**: if the input box is empty, your prompt was sent without those characters. If the prompt is still there, it wasn’t sent, so press Enter again.
-- **`Removed 3 invisible characters · review your prompt · Enter to send`**: nothing was sent. Read the cleaned prompt in the input box, then press Enter to send it as shown.
+- **`Removed 3 invisible characters · review your prompt · enter to send`**: nothing was sent. Read the cleaned prompt in the input box, then press Enter to send it as shown.
 
 When you pass a prompt on the command line, as in `claude "fix the login bug"`, Claude Code removes the characters, shows a notice, and sends the cleaned prompt. If the cleaned prompt would begin with `/`, Claude Code puts it in the input box for you to review and send instead.
 
@@ -670,14 +670,14 @@ Use `/btw` to ask a question about your current work without adding to the conve
 /btw what was the name of that config file again?
 ```
 
-Claude answers a side question from what’s already in the conversation: your messages, its replies, and the tool results it has gathered. You can ask about code Claude has already read, decisions it made earlier, or anything else from the session. A later side question also sees your earlier side questions: Claude Code replays the newest 20 exchanges with each ask, until you clear them. The question and answer never enter the conversation history. In the terminal, they appear in a dismissible overlay. The terminal keeps the thread in memory: press `x` to clear the earlier exchanges, and it’s gone when you exit Claude Code. For the VS Code extension, see [Side questions in VS Code](#side-questions-in-vs-code).
+Claude sees what’s already in the conversation: your messages, its replies, and the tool results it has gathered. You can ask about code Claude has already read, decisions it made earlier, or anything else from the session. In the terminal’s dismissible overlay for a local session, Claude also sees your newest 20 `/btw` exchanges until you clear them or exit Claude Code. For the VS Code extension, see [Side questions in VS Code](#side-questions-in-vs-code).
 
 - **Available while Claude is working**: you can run `/btw` while Claude is processing a response. The side question runs independently and doesn’t interrupt the main turn. It sees everything in the conversation so far, except the reply Claude is still writing.
 - **No tool access**: side questions answer only from what is already in context.
 - **Single response**: there are no follow-up turns in the overlay. To continue the thread, ask another `/btw` question. To continue with full tool access in a local session, press `f` to fork this question and answer into a [background subagent](../09-Agents-Patterns/sub-agents.md#fork-the-current-conversation).
-- **Low cost**: while the conversation’s [prompt cache](prompt-caching.md) is warm, a side question costs little beyond the answer itself.
+- **Low cost**: while the conversation’s [prompt cache](prompt-caching.md) is warm, a side question in the overlay about the main conversation costs little beyond the answer itself.
 
-Your five newest earlier side questions appear as a dimmed list above the current answer, with a count of any older ones. To return to the overlay after dismissing it, run `/btw` with no question. The overlay reopens on your most recent exchange. Once the answer appears, the overlay accepts these keys.
+In the overlay, your five newest earlier side questions appear as a dimmed list above the current answer, with a count of any older ones. To return to the overlay after dismissing it, run `/btw` with no question. The overlay reopens on your most recent exchange. Once the answer appears, the overlay accepts these keys.
 
 | Key | Action |
 |:---|:---|
@@ -688,7 +688,7 @@ Your five newest earlier side questions appear as a dimmed list above the curren
 | `f` | Start a [forked subagent](../09-Agents-Patterns/sub-agents.md#fork-the-current-conversation) that inherits the parent conversation plus this question and answer, so it can continue with full tool access. You stay in the current session and find the fork in the [panel below your prompt](../09-Agents-Patterns/sub-agents.md#observe-and-steer-running-forks). Available in local sessions only |
 | `x` | Clear the list of earlier `/btw` exchanges shown above the current answer |
 
-In an attached [background session](../09-Agents-Patterns/agent-view.md#attach-to-a-session), `Left` detaches and returns you to agent view, even while the answer is still arriving. The side question keeps running while you’re away. The next time you attach to the session, the overlay reopens with the side question, or with its answer. Before v2.1.257, `Left` didn’t detach there. `/btw` sees your full conversation, or the [subagent transcript you have open](#ask-btw-about-a-subagent), but has no tools. A [subagent](../09-Agents-Patterns/sub-agents.md) has tools and starts from the prompt it receives. A [fork](../09-Agents-Patterns/sub-agents.md#fork-the-current-conversation) starts from a copy of this conversation. Use `/btw` to ask about what Claude already knows from this session; use a subagent to go find out something new.
+With the overlay open in an attached [background session](../09-Agents-Patterns/agent-view.md#attach-to-a-session), press `Left` to detach and return to agent view. The side question keeps running while you’re away. The next time you attach to the session, the overlay reopens with the side question, or with its answer. Before v2.1.257, `Left` didn’t detach there. `/btw` sees your full conversation, or the [subagent transcript you have open](#ask-btw-about-a-subagent), but has no tools. A [subagent](../09-Agents-Patterns/sub-agents.md) has tools and starts from the prompt it receives. A [fork](../09-Agents-Patterns/sub-agents.md#fork-the-current-conversation) starts from a copy of this conversation. Use `/btw` to ask about what Claude already knows from this session; use a subagent to go find out something new.
 
 ### [](#ask-btw-about-a-subagent)Ask /btw about a subagent
 
@@ -728,12 +728,12 @@ When a claude.ai [usage limit](errors.md#youve-hit-your-session-limit) stops Cla
 
 ```python
 Usage limit reached · limit resets 3:45pm
-Continuing automatically at 3:45pm · Esc to cancel
+Continuing automatically at 3:45pm · esc to cancel
 ```
 
 Either line can carry more after these words, such as a help link on the first or `/usage-credits to continue now` on the second. Keep the session open. What happens next depends on how the wait ends:
 
-- **At the reset**: the second line changes to `Continuing shortly · Esc to cancel`. Then `Usage limit reset · Continuing automatically` appears in the conversation, and Claude Code prompts Claude to pick the task up where it stopped. It doesn’t resend your last message.
+- **At the reset**: the second line changes to `Continuing shortly · esc to cancel`. Then `Usage limit reset · Continuing automatically` appears in the conversation, and Claude Code prompts Claude to pick the task up where it stopped.
 - **After your computer slept**: if it slept for more than about 30 minutes and the limit reset while it slept, the first line reads `Your usage limit has reset`. Press `Enter` to continue. After a shorter sleep, or one that ended before the reset, Claude Code continues on its own.
 - **Early**: when you finish adding [usage credits](../17-Billing-Plans/costs.md#add-usage-credits-to-your-subscription) with `/usage-credits`, sign back in after `/upgrade`, or switch models with `/model` during the wait, Claude Code checks whether usage is available again and continues right away if it is. It doesn’t check after an upgrade or purchase you make in a browser on your own. Under [`opusplan`](model-config.md#opusplan-model-setting) and other model settings that run plan mode on a different model, Claude Code waits for the reset instead.
 
@@ -760,7 +760,7 @@ Claude Code doesn’t start the wait on its own in these cases:
 In those cases, and whenever automatic continue is off, Claude Code opens the usage-limit options menu once per reset window when you hit a limit at your own terminal. Pick the row that starts **Wait here, then continue automatically** to start the wait. In a [Remote Control](remote-control.md) or [agent team](../09-Agents-Patterns/agent-teams.md) teammate session, run `/rate-limit-options` yourself to open the menu. Claude Code doesn’t offer the wait at all in these cases:
 
 - **Background sessions and `-p` runs**: the menu row isn’t available.
-- **API keys, cloud providers, and usage-based billing**: usage there is metered per request, so there is no reset to wait for.
+- **API keys, cloud providers, and usage-based billing**: usage there is metered per request.
 - **An [LLM gateway](../13-Enterprise-Admin/llm-gateway.md#subscriptions-and-gateways) without a saved claude.ai login**: Claude Code offers the wait only while a saved claude.ai login is the active credential.
 
 ### [](#turn-automatic-continue-off)Turn automatic continue off
@@ -813,7 +813,7 @@ Claude Code builds the link for the host of the repository it identifies from yo
 
 | Your repository’s host | Where `owner/repo#123` links |
 |:---|:---|
-| github.com, a GitHub Enterprise host, or any host not listed below | `https://<host>/owner/repo/issues/123` |
+| github.com or a GitHub Enterprise host | `https://<host>/owner/repo/issues/123` |
 | gitlab.com | `https://gitlab.com/owner/repo/-/issues/123` |
 | bitbucket.org, codeberg.org, or gitea.com | No link; the reference stays plain text |
 

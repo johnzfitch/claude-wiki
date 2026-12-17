@@ -2,7 +2,8 @@
 title: "Claude for Financial Advisors | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/financial-advisors"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-16T06:23:19Z"
+fetched_at: "2026-12-17T06:21:04Z"
+last_modified: "Thu, 17 Dec 2026 06:12:35 GMT"
 tags: ["case-studies", "cli"]
 ---
 
@@ -200,7 +201,7 @@ Use plugins in Claude
 
 Plugins customize how Claude works for your role, team, and company. Each plugin bundles skills, connectors, and sub-agents into a single package, so you get a ready-to-go setup.
 
-[Learn more](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
+[Learn more](../15-Claude-AI-Features/use-plugins-in-claude.md)
 
 
 ## Connect Claude to your tools
@@ -294,7 +295,7 @@ US\$20 + tax
 Per seat / month, billed annually.  
 Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
 
-[Get the Enterprise plan](https://claude.ai/create/enterprise)
+[Get the Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_solutions_financial_advisors)
 
 Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
 

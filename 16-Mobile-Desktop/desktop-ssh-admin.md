@@ -2,8 +2,8 @@
 title: "Manage SSH sessions for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop-ssh-admin"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-16T06:21:22Z"
-last_modified: "Wed, 16 Dec 2026 06:06:03 GMT"
+fetched_at: "2026-12-17T06:20:16Z"
+last_modified: "Thu, 17 Dec 2026 05:36:17 GMT"
 tags: ["claude-code", "desktop", "hooks"]
 ---
 
@@ -60,7 +60,7 @@ This page’s steps for users’ computers are for users who sign in to Desktop 
 
 ## [](#limit-where-sessions-run)Limit where Claude Desktop runs sessions
 
-To control where Claude Desktop runs Claude Code sessions, deploy any of these [managed settings](#where-the-settings-go) keys to each user’s computer:
+To control where Claude Desktop runs Claude Code sessions, deploy one or both of these [managed settings](#where-the-settings-go) keys to each user’s computer:
 
 - **Limit SSH sessions to approved hosts**: the [`sshHostAllowlist`](../02-Claude-Code-CLI/settings-reference.md#sshhostallowlist) key
 - **Turn off local sessions**: the [`disableDesktopLocalSessions`](../02-Claude-Code-CLI/settings-reference.md#disabledesktoplocalsessions) key
@@ -250,7 +250,7 @@ Delete `~/.claude/remote/`. To remove Claude Code’s data in `~/.claude/` too, 
 
 ### [](#ssh-sign-in-length-and-offboarding)Claude Code sign-in length and offboarding for SSH sessions
 
-With a Claude account, Claude Desktop can sign Claude Code in on a remote machine for up to 30 days, or [your organization’s session length](#shorten-the-session-length) if that is shorter. An SSH session can also run on the separate sign-in of Desktop’s Code tab, which lasts up to 30 days whatever your organization’s session length. Not every plan and organization gets the sign-in for remote machines, and you can’t list which members have it, so plan for each sign-in to last up to 30 days. No setting turns off only the Claude Code sign-in for remote machines. Each member sees their own Claude Code sign-ins at claude.ai under **Settings \> Account**, and can log out of any of them.
+With a Claude account, Claude Desktop can sign Claude Code in on a remote machine for up to 30 days, or [your organization’s session length](#shorten-the-session-length) if that is shorter. An SSH session can also run on the separate sign-in of Desktop’s Code tab, which lasts up to 30 days whatever your organization’s session length. Not every plan and organization gets the sign-in for remote machines, and you can’t list which members have it, so plan for each sign-in to last up to 30 days. No setting turns off only the Claude Code sign-in for remote machines. Each member can log out of their own sign-ins at claude.ai under **Settings \> Account**, where Desktop’s are named **Claude desktop app**.
 
 The sign-in’s credential is held on the remote machine, so whoever administers the machine, or shares the user’s login there, can read it. Give each person their own account on the remote machine.
 
@@ -283,7 +283,7 @@ If they’re still listed, select **Sign out everywhere** in their row’s menu 
 
 Contact support
 
-If they’re still listed after the sync, [contact Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+If they’re still listed after the sync, [contact Anthropic support](../15-Claude-AI-Features/how-to-get-support.md).
 
 ### [](#plugins-and-skills-that-desktop-copies)Plugins, skills, and MCP server values that Claude Desktop copies
 
@@ -299,7 +299,7 @@ On its connection to the remote machine, Claude Desktop leaves the `ForwardAgent
 
 ### [](#see-who-connected)See who connected
 
-To find out who connected to a remote machine, read the SSH server’s log on that machine, where a login from Claude Desktop looks like one from a terminal. While a task still runs on a machine that refuses the user’s key, Desktop keeps trying to log in. Each try is a failed login in the server’s log. If the SSH server’s log shows connections that close before any login, they can be Desktop’s tests of the SSH port. Desktop opens a connection to the port and closes it at once, without sending anything.
+To find out who connected to a remote machine, read the SSH server’s log on that machine, where a login from Claude Desktop looks like one from a terminal. While a task still runs on a machine that refuses the user’s key, Desktop keeps trying to log in. Each try is a failed login in the server’s log. If the SSH server’s log shows connections that close before any login, they can be Desktop’s tests of the SSH port. Desktop opens a connection to the port and closes it without sending anything.
 
 ### [](#windows-remote-machines)Windows remote machines
 

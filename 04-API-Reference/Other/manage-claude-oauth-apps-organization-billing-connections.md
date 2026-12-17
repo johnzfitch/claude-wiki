@@ -118,7 +118,7 @@ When nothing on that organization’s account can pay for a request, the Claude 
 | [Message Batches](#if-you-use-message-batches) | No |
 | Claude Managed Agents | No |
 
-To ask for another endpoint, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+To ask for another endpoint, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 ## Whose terms and limits apply
 
@@ -160,7 +160,7 @@ An organization that is *limited to billing customers* must bill every model req
 - **Features that can’t bill a customer:** You can’t use anything that the [endpoint table](#which-endpoints-can-bill-a-customer) lists as unable to bill a customer.
 - **Testing:** While your app’s status is **Testing**, you can bill a user profile that is linked to the organization that owns the app. With any other status, those requests get `linked_billing_required`.
 
-To ask about the limit, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or your Anthropic account team if you have one.
+To ask about the limit, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or your Anthropic account team if you have one.
 
 ### If you use Message Batches
 

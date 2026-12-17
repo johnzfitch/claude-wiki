@@ -2,7 +2,7 @@
 title: "Claude can now use tools | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/tool-use-ga"
 category: "19-Reference"
-fetched_at: "2026-12-16T06:22:49Z"
+fetched_at: "2026-12-17T06:21:27Z"
 tags: ["news-research"]
 ---
 
@@ -78,9 +78,27 @@ Intuned, the browser automation platform, uses Claude to power data extraction w
 
 You can get started with tool use today on the Anthropic Messages API, Amazon Bedrock, and Google Cloud's Vertex AI. To learn more, explore our [documentation](https://docs.anthropic.com/en/docs/tool-use), [tool use tutorial](https://github.com/anthropics/courses/tree/master/tool_use), and [Anthropic Cookbooks on tool use](https://platform.claude.com/cookbook/tool-use-calculator-tool).
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
+
+[Explore all resources](https://www.anthropic.com/resources)
+
+
+Article Dec 16, 2026
+
+### Let users sign up and connect to your plugin with their Claude account
+
+Developers can now add Claude as a sign in option for their plugin. Available today in beta.
+
+Claude apps
+
+
+Article Dec 16, 2026
+
+### Advancing Claude for Microsoft 365
+
+Claude Enterprise
 
 
 Article Dec 15, 2026
@@ -105,7 +123,9 @@ Article Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
 
-Claude Enterprise Claude apps
+Claude Enterprise
+
+1 more: Claude appsClaude apps
 
 
 Article Dec 14, 2026
@@ -115,3 +135,5 @@ Article Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
+
+View more

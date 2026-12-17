@@ -334,7 +334,7 @@ When the loop ends, the `ResultMessage` tells you what happened and gives you th
 
 The `result` field holds the final text output and is only present on the `success` variant, so always check the subtype before reading it. All result subtypes carry `total_cost_usd`, `usage`, `num_turns`, and `session_id` so you can track cost and resume even after errors. Guard for these cases:
 
-- After a session crash, the final result is an `error_during_execution` whose cost fields may be zeroed and whose `stop_reason` is `null`, and the process exits after emitting it. See [Recover totals after a session crash](agent-sdk-cost-tracking.md#recover-totals-after-a-session-crash).
+- A session crash can end with no result, or with an `error_during_execution` result whose cost fields may be zeroed and whose `stop_reason` is `null`. See [Recover totals after a session crash](agent-sdk-cost-tracking.md#recover-totals-after-a-session-crash).
 - In Python, `total_cost_usd`, `usage`, and `model_usage` are typed as optional, so check that they aren’t `None` before you read them.
 
 The `usage` field covers only the main agent loop. Use `modelUsage`, or `model_usage` in Python, for whole-tree token and cost accounting. See [Tracking costs and usage](agent-sdk-cost-tracking.md) for details on interpreting the `usage` fields.
@@ -342,7 +342,7 @@ The `usage` field covers only the main agent loop. Use `modelUsage`, or `model_u
 When a query ends on an error result:
 
 - A single-shot `query()` call yields the final result message, then raises an error that includes the failure text, such as `Reached maximum number of turns`. The raise is intentional. Wrap the loop in a try block if your code needs to continue past it. The underlying Claude Code process also exits with a nonzero code.
-- A streaming input session stays alive, and you can keep sending messages, except after a session crash, which emits a final `error_during_execution` result and exits the process.
+- A streaming input session stays alive, and you can keep sending messages, except after a session crash.
 - In TypeScript, the loop over `query()` in a streaming input session throws when the last response ends in an error result. Wrap the loop in a try block if your code needs to continue past it.
 
 The result also includes a `stop_reason` field (`string | null` in TypeScript, `str | None` in Python) indicating why the model stopped generating on its final turn. Common values are `end_turn` (model finished normally), `max_tokens` (hit the output token limit), and `refusal` (the model declined the request). On error results that the loop produced, `stop_reason` carries the value from the last assistant response before the loop ended; the result Claude Code synthesizes after a session crash carries `null`. To detect refusals, check `stop_reason === "refusal"` (TypeScript) or `stop_reason == "refusal"` (Python). See [`SDKResultMessage`](agent-sdk-typescript.md#sdkresultmessage) (TypeScript) or [`ResultMessage`](agent-sdk-python.md#resultmessage) (Python) for the full type.
@@ -594,7 +594,7 @@ Omitting `settingSources` is equivalent to `["user", "project", "local"]`. The `
 | Input | Behavior | To disable |
 |:---|:---|:---|
 | Managed policy settings | Endpoint-managed policy, such as an MDM plist, registry policy, or managed settings file, loads from the host. [Server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) are fetched on an [eligible configuration](../13-Enterprise-Admin/server-managed-settings.md#platform-availability) when the session authenticates with a qualifying credential, such as an organization OAuth login, a directly configured API key, or a `user_oauth` [Anthropic profile](../02-Claude-Code-CLI/authentication.md#anthropic-profiles-and-federation-credentials) | Endpoint policy: remove the managed settings file, plist, or registry policy from the host. Server-managed settings: an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) in your Claude organization controls them; you can’t disable them from the SDK |
-| `~/.claude.json` global config | Always read | Relocate with `CLAUDE_CONFIG_DIR` in `env` |
+| `~/.claude.json` global config | Read with any `settingSources` value. To load the file’s MCP servers, include the `"user"` source for user-scope servers and the `"local"` source for local-scope servers | Relocate with `CLAUDE_CONFIG_DIR` in `env` |
 | Auto memory at `~/.claude/projects/<project>/memory/` | Loaded into the system prompt at session start. The agent writes new memories there with the standard `Write` and `Edit` tools rather than a dedicated memory tool, so those tools must be enabled for the agent to save memories | Set `autoMemoryEnabled: false` in settings, or `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` in `env` |
 | [claude.ai MCP connectors](../06-MCP-Tools/General/mcp.md#use-mcp-servers-from-claude-ai) | Loaded when the session authenticates with your claude.ai login. Not loaded when `CLAUDE_CODE_OAUTH_TOKEN` holds a token from [`claude setup-token`](../02-Claude-Code-CLI/authentication.md#generate-a-long-lived-token). Passing `mcpServers: {}` does not suppress the connectors | Set `strictMcpConfig: true`, [`disableClaudeAiConnectors: true`](../06-MCP-Tools/General/mcp.md#disable-claude-ai-connectors) in settings, or `ENABLE_CLAUDEAI_MCP_SERVERS=false` in `env` |
 | [`sandbox.credentials`](../02-Claude-Code-CLI/settings-reference.md#sandbox-credentials) `deny` entries and file `mask` entries in `~/.claude/settings.json` | When the [command sandbox](../02-Claude-Code-CLI/sandboxing.md) runs, Claude Code applies the `deny` entries and keeps the `credentials.files` `mask` entries as restrictions even when `settingSources` excludes user settings. Claude Code uses these entries only to narrow what sandboxed commands can access | Remove the entries from `~/.claude/settings.json` |
@@ -1184,7 +1184,9 @@ The TypeScript and Python SDKs expose the same usage data with different field n
 
 Both SDKs use the same underlying cost model and expose the same granularity. The difference is in field naming and where per-step usage is nested. Cost tracking depends on understanding how the SDK scopes usage data:
 
-- **`query()` call:** one invocation of the SDK’s `query()` function. A single call can involve multiple steps: Claude responds, uses tools, gets results, and responds again. Each call produces one [`result`](agent-sdk-typescript.md#sdkresultmessage) message at the end, except in [streaming input mode](agent-sdk-streaming-vs-single-mode.md), where one `query()` call carries multiple user turns and each turn emits its own `result` message.
+- **`query()` call:** one invocation of the SDK’s `query()` function. A single call can involve multiple steps: Claude responds, uses tools, gets results, and responds again. Each call produces one [`result`](agent-sdk-typescript.md#sdkresultmessage) message at the end, or more than one in these cases:
+  - In [streaming input mode](agent-sdk-streaming-vs-single-mode.md), one `query()` call carries multiple user turns and each turn emits its own `result` message.
+  - In single message input mode, background work still running after the final turn, such as a background command or a [subagent](agent-sdk-subagents.md), can add a further `result` message.
 - **Step:** a single request/response cycle within a `query()` call. Each step produces assistant messages with token usage.
 - **Session:** a series of `query()` calls linked by a session ID through the `resume` option. A resumed call’s results report the session’s whole spend, not just that call’s own. See [Accumulate costs across multiple calls](#accumulate-costs-across-multiple-calls) for how the totals carry over.
 
@@ -1200,7 +1202,7 @@ When Claude responds, it sends one or more assistant messages. In TypeScript, ea
 
 The result message provides the cumulative estimate
 
-When the `query()` call completes, the SDK emits a result message with `total_cost_usd` and cumulative `usage`, typed as [`SDKResultMessage`](agent-sdk-typescript.md#sdkresultmessage) in TypeScript and [`ResultMessage`](agent-sdk-python.md#resultmessage) in Python. If you only need the estimated total, you can ignore the per-step usage and read this single value.If you make multiple independent `query()` calls, each result reflects only the cost of that individual call. A call that resumes a session also counts the session’s earlier spend.In streaming input mode, each turn emits its own result message. See [Track costs in streaming input mode](#track-costs-in-streaming-input-mode) for how to read call totals in that mode.
+The agent loop ends with a result message, typed as [`SDKResultMessage`](agent-sdk-typescript.md#sdkresultmessage) in TypeScript and [`ResultMessage`](agent-sdk-python.md#resultmessage) in Python, that includes `total_cost_usd`. If you only need the estimated total, you can ignore the per-step usage and read the last nonzero `total_cost_usd` value.If you make multiple independent `query()` calls, each result reflects only the cost of that individual call. A call that resumes a session also counts the session’s earlier spend.In streaming input mode, each turn emits its own result message. See [Track costs in streaming input mode](#track-costs-in-streaming-input-mode) for how to read call totals in that mode.
 
 ## [](#track-costs-in-streaming-input-mode)Track costs in streaming input mode
 
@@ -1219,8 +1221,9 @@ To total the whole call, add the last result from before each `/clear` to the ca
 
 ## [](#get-the-total-cost-of-a-query)Get the total cost of a query
 
-The result message, typed as [`SDKResultMessage`](agent-sdk-typescript.md#sdkresultmessage) in TypeScript and [`ResultMessage`](agent-sdk-python.md#resultmessage) in Python, marks the end of the agent loop for a `query()` call. It includes `total_cost_usd`, the cumulative estimated cost across all steps in that call. A call that resumes a session also counts the session’s earlier spend. Two caveats apply when you read the value:
+The result message, typed as [`SDKResultMessage`](agent-sdk-typescript.md#sdkresultmessage) in TypeScript and [`ResultMessage`](agent-sdk-python.md#resultmessage) in Python, includes `total_cost_usd`, the estimated cost of all the `query()` call’s steps so far. A call that resumes a session also counts the session’s earlier spend. These caveats apply when you read the value:
 
+- A call can yield [more than one result](#understand-token-usage), each with the call’s running total, so read the last nonzero value.
 - In Python the field is typed as optional, so check that it isn’t `None` before you read it.
 - Success and error results both carry it, though the final result of a [session crash](#recover-totals-after-a-session-crash) may carry it zeroed.
 
@@ -1232,7 +1235,12 @@ In streaming input mode, read call totals as described in [Track costs in stream
 | `total_cost_usd` | Included. Counts subagent requests alongside the top-level loop |
 | `modelUsage` / `model_usage` | Included. Counts subagent requests alongside the top-level loop, broken down by model |
 
-In [single message input mode](agent-sdk-streaming-vs-single-mode.md#choose-single-shot-or-streaming-input), Claude Code waits for background subagents still running at the end of the final turn before emitting the result. The wait lasts up to the cap described in [background tasks at exit](../02-Claude-Code-CLI/headless.md#background-tasks-at-exit). The result’s `total_cost_usd`, `duration_api_ms`, and `modelUsage`, or `model_usage` in Python, include the work done during that wait. The following examples iterate over the message stream from a `query()` call and print the total cost when the `result` message arrives:
+In [single message input mode](agent-sdk-streaming-vs-single-mode.md#choose-single-shot-or-streaming-input), Claude Code waits for background subagents still running at the end of the final turn. What the last `result` message includes depends on how that wait ends:
+
+- **The subagents finish**: `total_cost_usd`, `duration_api_ms`, and `modelUsage`, or `model_usage` in Python, include their work.
+- **Claude Code stops them first, for example at the [wait cap](../02-Claude-Code-CLI/headless.md#background-tasks-at-exit)**: the same fields can omit what they spent after the final turn.
+
+The following examples iterate over the message stream from a `query()` call in single message input mode and print the running cost total each time a `result` message arrives:
 
 TypeScript
 
@@ -1244,7 +1252,7 @@ import { query } from "@anthropic-ai/claude-agent-sdk";
 try {
   for await (const message of query({ prompt: "Summarize this project" })) {
     if (message.type === "result") {
-      console.log(`Total cost: $${message.total_cost_usd}`);
+      console.log(`Running total: $${message.total_cost_usd}`);
     }
   }
 } catch (error) {
@@ -1265,7 +1273,7 @@ async def main():
     try:
         async for message in query(prompt="Summarize this project"):
             if isinstance(message, ResultMessage):
-                print(f"Total cost: ${message.total_cost_usd or 0}")
+                print(f"Running total: ${message.total_cost_usd or 0}")
     except Exception as error:
         # A single-shot query() raises after yielding an error result. If the
         # failure was an error result, the branch above has already run;
@@ -1288,7 +1296,7 @@ Each assistant message contains a nested `BetaMessage` (accessed via `message.me
 
 The deduplicated per-step values are accurate for input and cache tokens. Per-step `output_tokens` is a placeholder, so [read output tokens from the result message](#read-output-tokens-from-the-result-message).
 
-The following example accumulates input tokens across all steps, counting each unique main-loop message ID only once and skipping subagent messages, and reads the output total from the result message, which covers the main loop:
+The following example accumulates input tokens across all steps. It counts each unique main-loop message ID only once and skips subagent messages. It also adds up the output total from each result message, which covers the main loop for that result’s turn:
 
 ```python
 import { query } from "@anthropic-ai/claude-agent-sdk";
@@ -1309,9 +1317,9 @@ try {
       }
     }
     if (message.type === "result") {
-      // Per-step output_tokens is a placeholder; the result message
-      // carries the accumulated output total.
-      resultOutputTokens = message.usage.output_tokens;
+      // Per-step output_tokens is a placeholder; each result message
+      // carries its turn's output total, and a call can emit several.
+      resultOutputTokens += message.usage.output_tokens;
     }
   }
 } catch (error) {
@@ -1356,10 +1364,10 @@ try {
 
 Each `query()` call returns `total_cost_usd` on its results. How you combine the values depends on whether the calls share a session:
 
-- **Independent calls, with no `resume` or `continue` option**: each result covers only its own call, so add the totals yourself, as the examples below do.
+- **Independent calls, with no `resume` or `continue` option**: each call’s results cover only that call, so add each call’s last total yourself, as the examples below do.
 - **Calls that resume the same session**: Claude Code saves the session’s totals to its [transcript](../02-Claude-Code-CLI/sessions.md#where-transcripts-are-stored) when the process exits normally and restores them when a later call resumes or forks the session. Each result already includes the session’s earlier spend. Read the latest result for the session total; summing results double-counts the restored spend. Before v2.1.277, a session that you resumed through the SDK or `claude -p` started its totals at zero, so each call’s results covered only that call.
 
-Either way, the combined figure is still a [client-side estimate](#estimates-not-billing). In streaming input mode, read each call’s total as described in [Track costs in streaming input mode](#track-costs-in-streaming-input-mode). For a call that ended in a crash, see [Recover totals after a session crash](#recover-totals-after-a-session-crash). The following examples run two `query()` calls sequentially, add each call’s `total_cost_usd` to a running total, and print both the per-call and combined cost:
+Either way, the combined figure is still a [client-side estimate](#estimates-not-billing). In streaming input mode, read each call’s total as described in [Track costs in streaming input mode](#track-costs-in-streaming-input-mode). For a call that ended in a crash, see [Recover totals after a session crash](#recover-totals-after-a-session-crash). The following examples run two `query()` calls sequentially, add each call’s last `total_cost_usd` to a running total, and print both the per-call and combined cost:
 
 TypeScript
 
@@ -1377,20 +1385,25 @@ const prompts = [
 ];
 
 for (const prompt of prompts) {
+  // A call can yield more than one result, and total_cost_usd on each is the
+  // call's running total. Keep the last one rather than summing them, and
+  // skip any zeroed result from a crash.
+  let callCost = 0;
   try {
     for await (const message of query({ prompt })) {
-      if (message.type === "result") {
-        totalSpend += message.total_cost_usd;
-        console.log(`This call: $${message.total_cost_usd}`);
+      if (message.type === "result" && message.total_cost_usd > 0) {
+        callCost = message.total_cost_usd;
       }
     }
   } catch (error) {
     // A single-shot query() throws after yielding an error result. If the
-    // failure was an error result, this call's cost was already counted;
+    // failure was an error result, its cost is already in callCost;
     // connection or process failures yield no result message. Continue
     // with the next prompt.
     console.error(`Call failed: ${error}`);
   }
+  totalSpend += callCost;
+  console.log(`This call: $${callCost}`);
 }
 
 console.log(`Total spend: $${totalSpend.toFixed(4)}`);
@@ -1411,18 +1424,22 @@ async def main():
     ]
 
     for prompt in prompts:
+        # A call can yield more than one result, and total_cost_usd on each is
+        # the call's running total. Keep the last one rather than summing them,
+        # and skip any zeroed result from a crash.
+        call_cost = 0.0
         try:
             async for message in query(prompt=prompt):
-                if isinstance(message, ResultMessage):
-                    cost = message.total_cost_usd or 0
-                    total_spend += cost
-                    print(f"This call: ${cost}")
+                if isinstance(message, ResultMessage) and message.total_cost_usd:
+                    call_cost = message.total_cost_usd
         except Exception as error:
             # A single-shot query() raises after yielding an error result. If
-            # the failure was an error result, this call's cost was already
-            # counted; connection or process failures yield no result message.
+            # the failure was an error result, its cost is already in call_cost;
+            # connection or process failures yield no result message.
             # Continue with the next prompt.
             print(f"Call failed: {error}")
+        total_spend += call_cost
+        print(f"This call: ${call_cost}")
 
     print(f"Total spend: ${total_spend:.4f}")
 
@@ -1436,11 +1453,11 @@ For accurate cost tracking, account for the placeholder output count on assistan
 
 ### [](#read-output-tokens-from-the-result-message)Read output tokens from the result message
 
-Claude Code builds each assistant message from the usage the API reported when the response began, so the message’s `output_tokens` is only the count the API had reported at `message_start`, before the response was generated. One API response can produce several assistant messages, and every one of them carries that same placeholder. The API reports the real output count at the end of the response, and Claude Code adds it to the result message. Read output tokens from the result’s `usage`, or from `modelUsage` for a per-model breakdown.
+Claude Code builds each assistant message from the usage the API reported when the response began, so the message’s `output_tokens` is only the count the API had reported at `message_start`, before the response was generated. One API response can produce several assistant messages, and every one of them carries that same placeholder. The API reports the real output count at the end of the response, and Claude Code adds it to the result message. To get a call’s main-loop output tokens, add up `usage.output_tokens` across its results, since each covers only its own turn. For a per-model breakdown that includes subagents, read `modelUsage`, or `model_usage` in Python, which is a running total like `total_cost_usd`.
 
 ### [](#track-costs-on-failed-conversations)Track costs on failed conversations
 
-Both success and error result messages include `usage` and `total_cost_usd`; in Python both fields are typed as optional, so check that they aren’t `None` before you read them. If a conversation fails midway, you still consumed tokens up to the point of failure. Read cost data from every result message, whether its `subtype` is `success` or one of the error subtypes. On some error results, `usage` reports less than the call spent:
+Both success and error result messages include `usage` and `total_cost_usd`; in Python both fields are typed as optional, so check that they aren’t `None` before you read them. If a conversation fails midway, you still consumed tokens up to the point of failure. Read cost data from results with an error `subtype` as well as `success` results. On some error results, `usage` reports less than the call spent:
 
 - **`error_during_execution` after a [session crash](#recover-totals-after-a-session-crash)**: every cost field may be zeroed.
 - **`error_max_budget_usd`**: `usage` leaves out the response that crossed the budget, while `total_cost_usd` and `modelUsage` include it.
@@ -1449,11 +1466,10 @@ Where you have the choice, account from `total_cost_usd` or `modelUsage` rather 
 
 ### [](#recover-totals-after-a-session-crash)Recover totals after a session crash
 
-When the Claude Code process crashes, it emits a final `error_during_execution` result and exits, in single-shot and streaming input mode alike. That result may carry zeroed `usage`, `total_cost_usd`, and `modelUsage`, so recover the call’s totals from what arrived before it. Step 1 recovers the full totals whenever an earlier result exists; the fallback in step 2 recovers only the main loop’s input and cache tokens.
+When the Claude Code process crashes, the call ends with no final result, or with an `error_during_execution` result that may carry zeroed `usage`, `total_cost_usd`, and `modelUsage`. Recover what you can from what arrived before the crash.
 
 1.  Use the result of the turn before the crash. In streaming input mode, it holds the running total described in [Track costs in streaming input mode](#track-costs-in-streaming-input-mode). Go to step 2 instead when that result can’t help you:
-    - The call was single-shot, so no earlier result exists.
-    - The crash happened on the first turn.
+    - No result arrived before the crash.
     - The turn before the crash was the `/clear` itself, so its result covers only the reset.
 2.  Sum the `usage` on the assistant messages instead, counting each API response once, as the [Track per-step usage](#track-per-step-usage) example does. In single-shot mode, sum all of them; in streaming input mode, sum the ones that arrived after the last result. This gives you the main loop’s input and cache tokens. Subagent usage isn’t recoverable this way, and neither are output tokens or USD cost, because [per-step `output_tokens` is a placeholder](#read-output-tokens-from-the-result-message).
 
@@ -1510,7 +1526,7 @@ for await (const message of query({ prompt: "Summarize this project", options })
 }
 ```
 
-Cache writes with a 1-hour TTL are billed at a higher rate than 5-minute writes, so enabling this trades higher write cost for more cache reads. See [prompt caching pricing](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) for details. On a Claude subscription within your plan’s included usage, you get the 1-hour TTL on your own turns, and on some of the helper requests Claude Code makes beside them, without setting this variable, and Claude Code drops those turns to the 5-minute TTL once you’re drawing on [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans). `ENABLE_PROMPT_CACHING_1H` asks for the 1-hour TTL on every request in both buckets. To choose a TTL for each bucket separately, use these controls instead. Each takes `5m` or `1h` and takes precedence over `ENABLE_PROMPT_CACHING_1H`:
+Cache writes with a 1-hour TTL are billed at a higher rate than 5-minute writes, so enabling this trades higher write cost for more cache reads. See [prompt caching pricing](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) for details. On a Claude subscription within your plan’s included usage, you get the 1-hour TTL on your own turns, and on some of the helper requests Claude Code makes beside them, without setting this variable, and Claude Code drops those turns to the 5-minute TTL once you’re drawing on [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md). `ENABLE_PROMPT_CACHING_1H` asks for the 1-hour TTL on every request in both buckets. To choose a TTL for each bucket separately, use these controls instead. Each takes `5m` or `1h` and takes precedence over `ENABLE_PROMPT_CACHING_1H`:
 
 - Main conversation: the `CLAUDE_CODE_PROMPT_CACHE_TTL` [environment variable](../02-Claude-Code-CLI/env-vars.md), or the [`promptCacheTtl`](../02-Claude-Code-CLI/settings-reference.md#promptcachettl) setting
 - Everything else: the `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL` environment variable, or the [`subagentPromptCacheTtl`](../02-Claude-Code-CLI/settings-reference.md#subagentpromptcachettl) setting
@@ -1522,6 +1538,12 @@ Setting `promptCacheTtl` to `1h` keeps the 1-hour cache on the main conversation
 - [TypeScript SDK Reference](agent-sdk-typescript.md) - Complete API documentation
 - [SDK Overview](agent-sdk-overview.md) - Getting started with the SDK
 - [SDK Permissions](agent-sdk-permissions.md) - Managing tool permissions
+
+
+Rewind file changes with checkpointing
+
+
+Observability with OpenTelemetry
 
 ---
 
@@ -1572,7 +1594,7 @@ Custom tools extend the Agent SDK by letting you define your own functions that 
 | Make a parameter optional | Declare it optional in the schema and apply the default in the handler. See [Make a parameter optional](#make-a-parameter-optional). |
 | Register a tool with Claude | Wrap in `create_sdk_mcp_server` / `createSdkMcpServer` and pass to `mcpServers` in `query()`. See [Call a custom tool](#call-a-custom-tool). |
 | Pre-approve a tool | Add to your allowed tools. See [Configure allowed tools](#configure-allowed-tools). |
-| Require approval for calls to a tool, or block the tool | In the TypeScript SDK, add a `permission_policy` for the tool to the config object that `createSdkMcpServer()` returns. See [Require approval for specific tools](#require-approval-for-specific-tools). |
+| Require approval for Claude’s calls to a tool, or block them | In the TypeScript SDK, add a `permission_policy` for the tool to the config object that `createSdkMcpServer()` returns. See [Require approval for specific tools](#require-approval-for-specific-tools). |
 | Remove a built-in tool from Claude’s context | Pass a `tools` array listing only the built-ins you want. See [Configure allowed tools](#configure-allowed-tools). |
 | Let Claude call tools in parallel | Set `readOnlyHint: true` on tools with no side effects. See [Add tool annotations](#add-tool-annotations). |
 | Control the error message Claude reads | Return `isError: true` to compose the message instead of surfacing the raw exception. See [Handle errors](#handle-errors). |
@@ -1956,7 +1978,7 @@ To remove a built-in from Claude’s context, omit it from `tools` or list its b
 
 ### [](#require-approval-for-specific-tools)Require approval for specific tools
 
-Set a tool’s `permission_policy` to `always_ask`, and `allowedTools` stops approving that tool’s calls, so they can reach your [`canUseTool`](agent-sdk-user-input.md) callback even though the tool is listed. Set `always_deny` instead to [block the tool](agent-sdk-typescript.md#permission-policy-values). The field is TypeScript-only and requires Agent SDK v0.3.301 or later. Put the policy entry in a `tools` array on the config object `createSdkMcpServer()` returns, not in the `tools` option you pass into that function. This example spreads `weatherServer` from the [weather tool example](#weather-tool-example) and adds a `tools` array giving `get_temperature` the `always_ask` policy:
+Set a tool’s `permission_policy` field to `always_ask`, and `allowedTools` stops approving that tool’s calls, so they can reach your [`canUseTool`](agent-sdk-user-input.md) callback. Set `always_deny` instead to [block Claude’s calls to the tool](agent-sdk-typescript.md#permission-policy-values). The field is TypeScript-only and requires Agent SDK v0.3.301 or later. Put the policy entry in a `tools` array on the config object `createSdkMcpServer()` returns, not in the `tools` option you pass into that function. This example spreads `weatherServer` from the [weather tool example](#weather-tool-example) and adds a `tools` array giving `get_temperature` the `always_ask` policy:
 
 TypeScript
 
@@ -4833,7 +4855,7 @@ Your MCP servers start connecting when the session starts, and the first turn wa
 
 | Server | How long the first turn waits |
 |:---|:---|
-| HTTP or SSE server with a [cached tool list](../06-MCP-Tools/General/mcp.md#server-status-detail) | No wait. The first turn starts with the cached tools, and the server connects on its first tool call |
+| HTTP or SSE server with a [cached tool list](../06-MCP-Tools/General/mcp.md#server-status-detail) | No wait. The first turn starts with the cached tools |
 | Any other server that provides your [`permissionPromptToolName`](agent-sdk-typescript.md#options) tool | Up to the [`MCP_TIMEOUT`](../02-Claude-Code-CLI/env-vars.md) value, 30 seconds by default |
 | Any other stdio, HTTP, or SSE server in `options.mcpServers` | Until the server connects or fails. The connection [times out](#connection-timeouts) after `MCP_TIMEOUT` |
 | In-process [SDK server](#sdk-mcp-servers) in `options.mcpServers` | Until the server connects and lists its tools. Each connect attempt times out after `MCP_TIMEOUT` |
@@ -4921,7 +4943,7 @@ Wildcards (`*`) let you allow all tools from a server without listing each one i
 
 ### [](#discover-available-tools)Discover available tools
 
-To see what tools an MCP server provides, check the server’s documentation or inspect the `tools` array in the `system` init message. MCP tool names start with `mcp__`. Claude Code emits the init message after the [first-turn connection wait](#connection-timing) for servers passed in `options.mcpServers`, so the `tools` array lists the `mcp__` tools of each server that has connected by then, plus those of servers with a [cached tool list](#connection-timing), which connect on first use. Tools of any other server that hasn’t connected are absent; see [Error handling](#error-handling) for reading each server’s status. This filter prints the MCP tool names:
+To see what tools an MCP server provides, check the server’s documentation or inspect the `tools` array in the `system` init message. MCP tool names start with `mcp__`. Claude Code emits the init message after the [first-turn connection wait](#connection-timing) for servers passed in `options.mcpServers`. The `tools` array lists the `mcp__` tools of each server that has connected by then, plus those of servers with a [cached tool list](#connection-timing). Tools of any other server that hasn’t connected are absent; see [Error handling](#error-handling) for reading each server’s status. This filter prints the MCP tool names:
 
 TypeScript
 
@@ -5330,7 +5352,7 @@ async def main():
 asyncio.run(main())
 ```
 
-In the `MCP servers:` line, a `status` of `connected` for `github` confirms the token works. If Claude Code has a [cached tool list](#connection-timing) for the server, the status can read `pending` instead and the server connects on its first tool call. If the status is `failed` or `needs-auth`, see [Error handling](#error-handling) before trusting the result, since Claude can fall back to built-in tools when the server is unavailable.
+In the `MCP servers:` line, a `status` of `connected` for `github` confirms the token works. If Claude Code has a [cached tool list](#connection-timing) for the server, the status can read `pending` instead. If the status is `failed` or `needs-auth`, see [Error handling](#error-handling) before trusting the result, since Claude can fall back to built-in tools when the server is unavailable.
 
 ### [](#query-a-database)Query a database
 
@@ -5421,7 +5443,7 @@ asyncio.run(main())
 MCP servers can fail to connect for various reasons: the server process might not be installed, credentials might be invalid, or a remote server might be unreachable. Claude Code emits a `system` message with subtype `init` at the start of each query. This message includes the connection status for each MCP server. The `status` field can be `"pending"`, `"connected"`, `"failed"`, `"needs-auth"`, or `"disabled"`. Claude Code emits the init message after the [first-turn connection wait](#connection-timing) for servers passed in `options.mcpServers`, so such a server that connected within the wait shows `"connected"`. In the init message, don’t treat `"pending"` as a failure on its own. It can mean any of these:
 
 - The server hasn’t connected yet. See [how long Claude Code waits for it before the first turn](#connection-timing)
-- The server’s tool list was [served from the cache](#connection-timing), with a connection made on first use
+- The server’s tool list was [served from the cache](#connection-timing)
 - The connection deadline expired. Such a server reports `"pending"` or `"failed"` depending on timing
 
 Check for `"failed"` or `"needs-auth"` to detect servers that won’t be usable:
@@ -6505,7 +6527,7 @@ The CLI exports three independent OpenTelemetry signals. Each has its own enable
 | Log events | Structured records for each prompt, API request, API error, and tool result | `OTEL_LOGS_EXPORTER` |
 | Traces | Spans for each interaction, model request, tool call, and hook (beta) | `OTEL_TRACES_EXPORTER` plus `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1` |
 
-For the complete list of metric names, event names, and attributes, see the Claude Code [Monitoring](../13-Enterprise-Admin/monitoring-usage.md) reference. The Agent SDK emits the same data because it runs the same CLI. Span names are listed in [Read agent traces](#read-agent-traces) below.
+For metric names, event names, and attributes, see the Claude Code [Monitoring](../13-Enterprise-Admin/monitoring-usage.md) reference. The Agent SDK emits the same data because it runs the same CLI. Span names are listed in [Read agent traces](#read-agent-traces) below.
 
 ## [](#enable-telemetry-export)Enable telemetry export
 
@@ -6682,11 +6704,11 @@ const options = {
 
 After you attach end-user identity, these events become a per-user audit trail you can forward to a Security Information and Event Management (SIEM) platform:
 
-- `tool_decision` and `tool_result`: each tool call, whether it was allowed or denied, and its result
+- `tool_decision` and `tool_result`: allowed and denied tool calls and their results, apart from [some refused calls](../13-Enterprise-Admin/monitoring-usage.md#tool-decision-event)
 - `mcp_server_connection`: MCP server connections and connection failures
 - `permission_mode_changed`: permission mode changes
 
-These events export as log records named with a `claude_code.` prefix, such as `claude_code.tool_decision`. See [Audit security events](../13-Enterprise-Admin/monitoring-usage.md#audit-security-events) in the Monitoring reference for the full list of security-relevant events and the attributes each one carries.
+These events export as log records named with a `claude_code.` prefix, such as `claude_code.tool_decision`. See [Audit security events](../13-Enterprise-Admin/monitoring-usage.md#audit-security-events) in the Monitoring reference for security-relevant events and the attributes each one carries.
 
 ## [](#control-sensitive-data-in-exports)Control sensitive data in exports
 
@@ -6699,7 +6721,7 @@ Telemetry is structural by default. Durations, model names, and tool names are r
 | `OTEL_LOG_TOOL_CONTENT=1` | A [`tool.output` span event](../13-Enterprise-Admin/monitoring-usage.md#tool-output-span-event) on `claude_code.tool` with file contents, Bash output, and what MCP tools, WebFetch, and WebSearch return, truncated at 60 KB by default, configurable via `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH`, which requires Claude Code v2.1.214 or later. Results from MCP tools, WebFetch, and WebSearch require Claude Code v2.1.283 or later. Requires [tracing](#read-agent-traces) to be enabled. Span attributes carry tool content under [their own gates](../13-Enterprise-Admin/monitoring-usage.md#new-context-gates) |
 | `OTEL_LOG_RAW_API_BODIES` | Full Anthropic Messages API request and response JSON as `claude_code.api_request_body` and `claude_code.api_response_body` log events. Set to `1` for inline bodies truncated at [60 KB by default](../13-Enterprise-Admin/monitoring-usage.md#common-configuration-variables), or `file:<dir>` for untruncated bodies on disk with a `body_ref` path in the event. Bodies can include the entire conversation history, with extended-thinking content redacted. Enabling this implies consent to everything the three variables above would reveal |
 
-Leave these unset unless your observability pipeline is approved to store the data your agent handles. See [Security and privacy](../13-Enterprise-Admin/monitoring-usage.md#security-and-privacy) in the Monitoring reference for the full list of attributes and redaction behavior.
+Leave these unset unless your observability pipeline is approved to store the data your agent handles. To also hide third-party plugin and skill names in [`plugin.name` and `skill.name`](../13-Enterprise-Admin/monitoring-usage.md#cost-counter), set `OTEL_LOG_TOOL_DETAILS=0`. See [Security and privacy](../13-Enterprise-Admin/monitoring-usage.md#security-and-privacy) in the Monitoring reference for attributes and redaction behavior.
 
 ## [](#related-documentation)Related documentation
 
@@ -6707,7 +6729,7 @@ These guides cover adjacent topics for monitoring and deploying agents:
 
 - [Track cost and usage](agent-sdk-cost-tracking.md): read token and cost data from the message stream without an external backend.
 - [Hosting the Agent SDK](agent-sdk-hosting.md): deploy agents in containers where you can set OpenTelemetry variables at the environment level.
-- [Monitoring](../13-Enterprise-Admin/monitoring-usage.md): the complete reference for every environment variable, metric, and event the CLI emits.
+- [Monitoring](../13-Enterprise-Admin/monitoring-usage.md): the reference for the environment variables, metrics, and events of the CLI.
 
 
 Track cost and usage
@@ -7109,9 +7131,9 @@ Converts any permission prompt into a denial, without calling `canUseTool`, thou
 - Tools that require user interaction, such as `AskUserQuestion` and MCP tools whose server sets [`_meta["anthropic/requiresUserInteraction"]`](../06-MCP-Tools/General/mcp.md#require-approval-for-a-specific-tool)
 - Custom tools whose `permission_policy` your application sets to [`always_ask`](agent-sdk-custom-tools.md#require-approval-for-specific-tools)
 - [Reads from network paths](../02-Claude-Code-CLI/permissions.md#network-paths)
-- Recognized [critical-path removals](../02-Claude-Code-CLI/permission-modes.md#critical-paths)
+- Recognized [critical-path removals](../02-Claude-Code-CLI/permission-modes.md#critical-paths), apart from some removals in [inline scripts](../02-Claude-Code-CLI/permission-modes.md#removals-inside-nested-commands-and-inline-scripts) under the sandbox’s [auto-allow mode](../02-Claude-Code-CLI/sandbox-setup.md#auto-allow-mode)
 
-If your `PreToolUse` hook returns `allow` for a recognized critical-path removal, a read from a network path, or a call to a tool marked `always_ask`, the call is still denied. The check that recognizes these removals [can miss some commands](../02-Claude-Code-CLI/permission-modes.md#critical-paths). **Use when:** you run a headless agent and want a hard deny for each call that would otherwise prompt.
+A `PreToolUse` hook’s `allow` doesn’t approve a recognized critical-path removal, a file-reading tool’s read from a network path, or a call to a tool marked `always_ask`. The check that recognizes these removals [can miss some commands](../02-Claude-Code-CLI/permission-modes.md#critical-paths). **Use when:** you run a headless agent and want a hard deny for each call that would otherwise prompt.
 
 #### [](#bypass-permissions-mode-bypasspermissions)Bypass permissions mode (`bypassPermissions`)
 
@@ -7121,6 +7143,7 @@ Use with extreme caution. Claude has full system access in this mode. Only use i
 
 - Deny rules, explicit `ask` rules, and hooks are evaluated before the mode check and can still block a tool.
 - Connector tools [your organization set to `ask`](../06-MCP-Tools/General/mcp.md#organization-controls-on-connector-tools), tools that require user interaction, recognized [critical-path removals](../02-Claude-Code-CLI/permission-modes.md#critical-paths), and Bash commands flagged [`Dangerous rm operation not ruled out`](../02-Claude-Code-CLI/permission-modes.md#dangerous-rm-operation-not-ruled-out) still fall through to your `canUseTool` callback. The check that recognizes critical-path removals [can miss some commands](../02-Claude-Code-CLI/permission-modes.md#critical-paths), and you can [turn off the critical-path removal prompt](../02-Claude-Code-CLI/permission-modes.md#turn-off-the-critical-path-removal-prompt-in-bypasspermissions-mode). Outside a [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md), calls to custom tools your application [marks `always_ask`](agent-sdk-custom-tools.md#require-approval-for-specific-tools) fall through to the callback too.
+  - Under the sandbox’s auto-allow mode, some critical-path removals in [inline scripts](../02-Claude-Code-CLI/permission-modes.md#removals-inside-nested-commands-and-inline-scripts) run without reaching the callback.
 - The [cross-session messaging safeguards](../02-Claude-Code-CLI/permission-modes.md#skip-all-checks-with-bypasspermissions-mode) still apply.
 
 #### [](#plan-mode-plan)Plan mode (`plan`)
@@ -10748,7 +10771,7 @@ The output takes one of the following shapes depending on what Claude read. Chec
     "filenames": list[str],  # Matching files in files_with_matches mode; empty in the other modes
     "content": str | None,  # Matching lines in content mode, or per-file counts in count mode
     "numLines": int | None,  # Number of lines in content, present in content mode
-    "numMatches": int | None,  # Total match count, present in count mode
+    "numMatches": int | None,  # Total matching lines, present in count mode; total matches when multiline is True and the pattern can match a line break
     "totalFiles": int | None,  # Optional total before head_limit and offset, in files_with_matches mode
     "totalLines": int | None,  # Optional total before head_limit and offset, in content mode
     "appliedLimit": int | None,  # Present when head_limit truncated the result
@@ -11792,6 +11815,7 @@ Back to top
 
 - [Threat model](#threat-model)
 - [Built-in security features](#built-in-security-features)
+- [Working directories you don’t trust](#working-directories-you-dont-trust)
 - [Security principles](#security-principles)
   - [Security boundaries](#security-boundaries)
   - [Least privilege](#least-privilege)
@@ -11836,8 +11860,64 @@ Claude Code includes several security features that address common concerns. See
 
 - **Permissions system**: Permission rules decide whether a tool call runs, is blocked, or asks for approval first. For the forms a Bash rule misses and how rules combine with permission modes, see [What a Bash rule doesn’t match](../02-Claude-Code-CLI/permissions.md#bash-rule-limits) and [Configure permissions](agent-sdk-permissions.md). Administrators can also set rules in [managed settings](../02-Claude-Code-CLI/permissions.md#managed-settings).
 - **Critical-path removals**: With the permission mode set to `default`, an `rm` or `rmdir` command recognized as removing your working directory or another [critical path](../02-Claude-Code-CLI/permission-modes.md#critical-paths) needs approval. A matching allow rule doesn’t skip that approval. This is a permission gate, not a sandbox. To control what the agent can write, use [filesystem controls](#filesystem-configuration).
+  - Under the sandbox’s [auto-allow mode](../02-Claude-Code-CLI/sandbox-setup.md#auto-allow-mode), some critical-path removals in [inline scripts](../02-Claude-Code-CLI/permission-modes.md#removals-inside-nested-commands-and-inline-scripts) run without that approval.
 - **Web search summarization**: Search results are summarized rather than passing raw content directly into the context, reducing the risk of prompt injection from malicious web content.
 - **Sandbox mode**: Bash commands can run in a sandboxed environment that restricts filesystem and network access. See the [sandboxing documentation](../02-Claude-Code-CLI/sandboxing.md) for details.
+
+## [](#working-directories-you-dont-trust)Working directories you don’t trust
+
+When your application passes a directory in the `cwd` option, such as a repository a user picked or cloned, the session loads project configuration from that directory with no [trust dialog](../02-Claude-Code-CLI/permissions.md#what-runs-before-you-trust-a-folder).
+
+If you omit the `settingSources` option or include `"project"` or `"local"` in it, a session can run commands from the working directory when it starts:
+
+- `"project"`: the session loads `.claude/settings.json`, runs its [`SessionStart` hooks](../07-Hooks/hooks.md#sessionstart), and can start the MCP servers in [`.mcp.json`](agent-sdk-mcp.md#add-a-server-from-a-config-file)
+- `"local"`: the session loads `.claude/settings.local.json` and runs its `SessionStart` hooks
+
+To skip the directory’s settings, hooks, and `.mcp.json` servers, pass [`settingSources: ["user"]`](agent-sdk-claude-code-features.md#control-filesystem-settings-with-settingsources), or `setting_sources=["user"]` in Python. User-level hooks and MCP servers of the account that runs the process still run in the working directory. A user-level hook whose command is a relative path, such as `./check.sh`, runs the directory’s `check.sh`. This example sets the `settingSources` option to `["user"]` for a session in the directory the user picked:
+
+TypeScript
+
+Python
+
+```python
+import { query } from "@anthropic-ai/claude-agent-sdk";
+
+for await (const message of query({
+  prompt: "What files are here?",
+  options: {
+    cwd: "/path/to/untrusted-project",
+    // Skip the directory's settings, hooks, and .mcp.json servers
+    settingSources: ["user"],
+  },
+})) {
+  console.log(message);
+}
+```
+
+```python
+import asyncio
+
+from claude_agent_sdk import ClaudeAgentOptions, query
+
+
+async def main():
+    async for message in query(
+        prompt="What files are here?",
+        options=ClaudeAgentOptions(
+            cwd="/path/to/untrusted-project",
+            # Skip the directory's settings, hooks, and .mcp.json servers
+            setting_sources=["user"],
+        ),
+    ):
+        print(message)
+
+
+asyncio.run(main())
+```
+
+To confirm that the session skips the directory’s hooks, point the `cwd` option at a test directory whose `.claude/settings.json` has a `SessionStart` hook that writes a file, then run the example. The file doesn’t appear. If you remove the `settingSources` option and run the example again, the file appears. To also skip the account’s user-level hooks and MCP servers, pass `settingSources: []`. If you use the Python SDK, check [Settings sources default](agent-sdk-migration-guide.md#settings-sources-default) for the release from which an empty list takes effect. For inputs that still load, such as managed policy settings, see [What settingSources does not control](agent-sdk-claude-code-features.md#what-settingsources-does-not-control).
+
+If you set the `settingSources` option to `["user"]` or `[]`, Claude can still act in the directory, read its files, and be influenced by what they say. When a directory’s contents are untrusted, also apply [isolation technologies](#isolation-technologies).
 
 ## [](#security-principles)Security principles
 
@@ -11886,9 +11966,9 @@ In all of these configurations, Claude Code (or your Agent SDK application) runs
 
 For lightweight isolation without containers, [sandbox-runtime](https://github.com/anthropics/sandbox-runtime) enforces filesystem and network restrictions at the OS level. The main advantage is simplicity: no Docker configuration, container images, or networking setup required. The proxy and filesystem restrictions are built in. **How it works:**
 
-- **Filesystem**: Uses OS primitives (`bubblewrap` on Linux, `sandbox-exec` on macOS) to block writes outside allowed paths and reads of denied paths
+- **Filesystem**: Uses OS primitives (`bubblewrap` on Linux, `sandbox-exec` on macOS) to apply your write allowlist and read deny list by path
 - **Network**: Runs commands in their own network namespace (Linux) or under a Seatbelt profile (macOS) and routes their traffic through a built-in proxy that allows the configured domains. A connection to an outside host that skips the proxy fails.
-- **Configuration**: JSON-based allowlists for domains and filesystem paths
+- **Configuration**: JSON-based lists of domains and filesystem paths
 
 **Setup:** For the install, configuration, and launch steps, see [Set up and launch the runtime](../02-Claude-Code-CLI/sandbox-environments.md#set-up-and-launch-the-runtime). **Security considerations:**
 
@@ -15353,6 +15433,7 @@ Back to top
   - [Choose whether Claude waits for subagents](#choose-whether-claude-waits-for-subagents)
   - [Filesystem-based definition (alternative)](#filesystem-based-definition-alternative)
 - [What subagents inherit](#what-subagents-inherit)
+- [Subagent reports](#subagent-reports)
 - [Invoke subagents](#invoke-subagents)
   - [Automatic invocation](#automatic-invocation)
   - [Explicit invocation](#explicit-invocation)
@@ -15549,23 +15630,18 @@ When Claude calls the Agent tool without a `subagent_type`, it gets the built-in
 
 ## [](#what-subagents-inherit)What subagents inherit
 
-Unless the subagent is a [fork](../09-Agents-Patterns/sub-agents.md#fork-the-current-conversation), its context window starts fresh, with no parent conversation, but isn’t empty. The only content you pass from parent to subagent is the Agent tool’s prompt string, so include any file paths, error messages, or decisions the subagent needs directly in that prompt. A subagent that has the [`SendMessage`](../02-Claude-Code-CLI/tools-reference.md) tool starts with a list of the other named agents running in the session, so it knows which names it can send messages to. Claude Code adds the list to the subagent’s first turn automatically. A [fork](../09-Agents-Patterns/sub-agents.md#fork-the-current-conversation) doesn’t get the list because it inherits the parent conversation instead. A subagent also inherits the main session’s extended thinking configuration. The table below lists what a non-fork subagent’s context contains and what it leaves out.
+A [fork](../09-Agents-Patterns/sub-agents.md#fork-the-current-conversation) inherits the parent conversation. For any other subagent, include any file paths, error messages, or decisions it needs in the Agent tool’s prompt string. The table below lists what a non-fork subagent’s context contains and what it leaves out.
 
 | The subagent receives | The subagent doesn’t receive |
 |:---|:---|
-| Its own system prompt (`AgentDefinition.prompt`) and the Agent tool’s prompt | The parent’s conversation history or tool results |
+| Its own system prompt (`AgentDefinition.prompt`) and the Agent tool’s prompt | The parent’s full conversation history |
 | Project CLAUDE.md (loaded via [`settingSources`](agent-sdk-claude-code-features.md#control-filesystem-settings-with-settingsources)). An agent that sets [`omitClaudeMd`](#agentdefinition-configuration) starts without it | Preloaded skill content, unless listed in `AgentDefinition.skills` |
 | Tool definitions (inherited from parent or the subset in `tools`, [filtered for background runs](../09-Agents-Patterns/sub-agents.md#available-tools)) | The parent’s system prompt |
+| The main session’s extended thinking configuration |  |
 
-The parent receives the subagent’s final report, but may summarize it in its own response. To preserve subagent output verbatim in the user-facing response, include an instruction to do so in the prompt or `systemPrompt` option you pass to the main `query()` call.In v2.1.210 and later, Claude Code [scans the final message for instruction-shaped patterns](../09-Agents-Patterns/sub-agents.md#subagent-output-scanning) before the parent reads it. The scan treats three kinds of pattern differently:
+## [](#subagent-reports)Subagent reports
 
-- **Control-tag imitation**: Claude Code neutralizes a tag that only the harness emits, such as a `<system-reminder>` block, in place. It inserts a backslash after the opening angle bracket and deletes nothing.
-- **Permission-configuration mentions**: Claude Code keeps references to the permission configuration, such as `.claude/settings.json`, `bypassPermissions`, or `--dangerously-skip-permissions`, as written.
-- **Turn markers**: a line that starts with `Human:` or `Assistant:` gets a backslash before the colon, so the message can’t imitate a conversation turn boundary.
-
-For a control-tag or permission-configuration match, Claude Code prepends a `[harness: ...]` marker line naming the matched patterns; a turn-marker match doesn’t add the marker line. Those are the only modifications the scan makes: it never removes or rewords the subagent’s text.
-
-An API error that ends the subagent early, such as a rate limit, is never delivered as its result. See [API errors in subagents](../09-Agents-Patterns/sub-agents.md#api-errors-in-subagents) for the foreground and background behavior.
+The parent agent receives a subagent’s final report, but may summarize it in its own response. To keep the report verbatim in the user-facing response, ask for that in the `prompt` parameter or `systemPrompt` option you pass to the main `query()` call. In v2.1.210 and later, Claude Code [scans the final report for instruction-shaped patterns](../09-Agents-Patterns/sub-agents.md#subagent-output-scanning) before the parent reads it. An API error that ends the subagent early, such as a rate limit, is never delivered as its result. See [API errors in subagents](../09-Agents-Patterns/sub-agents.md#api-errors-in-subagents) for the foreground and background behavior.
 
 ## [](#invoke-subagents)Invoke subagents
 
@@ -17387,6 +17463,7 @@ Back to top
   - [Task-notification subkinds](#task-notification-subkinds)
   - [Declare a scheduled run](#declare-a-scheduled-run)
   - [Peer origin fields](#peer-origin-fields)
+  - [Render a peer message](#render-a-peer-message)
 - [Hook Types](#hook-types)
   - [HookEvent](#hookevent)
   - [HookCallback](#hookcallback)
@@ -17542,6 +17619,7 @@ Back to top
   - [RewindFilesResult](#rewindfilesresult)
   - [SDKStatusMessage](#sdkstatusmessage)
   - [SDKTaskNotificationMessage](#sdktasknotificationmessage)
+  - [Task notification notices](#task-notification-notices)
   - [SDKToolUseSummaryMessage](#sdktoolusesummarymessage)
   - [SDKHookStartedMessage](#sdkhookstartedmessage)
   - [SDKHookProgressMessage](#sdkhookprogressmessage)
@@ -17698,7 +17776,7 @@ for await (const message of warm.query("What files are here?")) {
 
 ### [](#prewarm)`prewarm()`
 
-*Alpha.* Starts a Claude Code process as a spare before you know which session it will serve, so you can bind it to a session later with [`claim()`](#spareprocess). Requires TypeScript Agent SDK v0.3.282 or later. Use `prewarm()` when your application boots before the user picks a folder.
+*Alpha.* Starts a Claude Code process as a spare before you know which session it will serve, so you can bind it to a session later with [`claim()`](#spareprocess). Requires TypeScript Agent SDK v0.3.282 or later. Use `prewarm()` when your application boots before the user picks a folder. If the user can pick a folder you don’t trust, see [Working directories you don’t trust](agent-sdk-secure-deployment.md#working-directories-you-dont-trust).
 
 ```python
 function prewarm(params?: {
@@ -18050,6 +18128,7 @@ function resolveSettings(
 | `options.settingSources` | [`SettingSource`](#settingsource)`[]` | All sources | Which filesystem sources to load. Pass `[]` to skip user, project, and local settings. [Endpoint-managed policy](../13-Enterprise-Admin/managed-settings.md#delivery-mechanisms) loads in all cases. `resolveSettings()` includes server-managed settings only when you pass `options.serverManagedSettings` |
 | `options.managedSettings` | `Settings` | `undefined` | Policy-tier settings supplied by the embedding host. Follows the same rules as [`managedSettings` in `Options`](#options), except that `resolveSettings()` doesn’t execute a configured [`policyHelper`](../02-Claude-Code-CLI/settings-reference.md#policyhelper), so the snapshot can include settings that a live session drops |
 | `options.serverManagedSettings` | `Settings` | `undefined` | Server-managed settings payload from `/api/claude_code/settings`. Non-restrictive keys pass through unfiltered |
+| `options.readRegistryPolicy` | `() => { hklm: string | null; hkcu: string | null } | undefined` | `undefined` | On native Windows, a synchronous function that returns the string in the [policy registry value](../13-Enterprise-Admin/managed-settings.md#delivery-mechanisms) named `Settings` from each hive, so the SDK doesn’t start `reg.exe`. Return `null` for a hive with no value. If the function returns `undefined` or throws, the SDK starts `reg.exe`. Requires Agent SDK v0.3.345 or later |
 
 #### [](#return-type-resolvedsettings)Return type: `ResolvedSettings`
 
@@ -18747,7 +18826,7 @@ type SDKControlMcpReadResourceResponse = {
 };
 ```
 
-Pass `readMcpResource()` the server name as `mcpServerStatus()` reports it and a `ui://` URI, such as the `ui.resourceUri` a tool declares in its [`_meta`](#mcpserverstatus). The call rejects for any other URI scheme, for an [SDK MCP server](#createsdkmcpserver) your application hosts itself, and for a server that isn’t connected. It’s available when the init message’s [`capabilities`](#sdksystemmessage) include `mcp_read_resource_v1`. Each `contents` entry is one content item as the server sent it, minus any `_meta` key under the `com.anthropic/` prefix, which is reserved for Claude Code. `blob` holds base64 data for a binary item, and `_meta` is the item’s own `_meta`, where an MCP Apps server puts the resource’s `ui.csp` and `ui.permissions`. The contents are untrusted third-party HTML, so render them in a sandbox.
+Pass `readMcpResource()` the server name as `mcpServerStatus()` reports it and a `ui://` URI, such as the `ui.resourceUri` a tool declares in its [`_meta`](#mcpserverstatus). The call rejects for any other URI scheme, for an [SDK MCP server](#createsdkmcpserver) your application hosts itself, and for a server that isn’t connected. It’s available when the init message’s [`capabilities`](#sdksystemmessage) include `mcp_read_resource_v1`. Each `contents` entry is one content item from the server, minus any `_meta` key under the `com.anthropic/` prefix, which is reserved for Claude Code. The `blob` field contains base64 data for a binary item. An MCP Apps server puts the resource’s `ui.csp` and `ui.permissions` in the entry’s `_meta` field. The contents are untrusted third-party HTML, so render them in a sandbox.
 
 ### [](#agentdefinition)`AgentDefinition`
 
@@ -19277,16 +19356,19 @@ Set `shouldQuery`, `client_composed`, or `priority` to change how Claude Code ha
 - `priority`: controls when a message you send during a running turn reaches Claude:
   - `'next'`, or no `priority` field: Claude reads the message in the same turn, as soon as the tool calls it is running finish. If the turn ends first, the message starts the next turn.
   - `'later'`: Claude Code holds the message until the turn ends and sends it as a new turn.
-  - `'now'` with [`origin: { kind: "human" }`](#sdkmessageorigin): on Claude Code v2.1.286 or later, work that can continue in the background moves there, and Claude reads the message in the same turn. Work that can move includes shell commands, subagents, and MCP tool calls. On v2.1.287 or later it also includes WebFetch and WebSearch calls. When Claude is only writing a response, or the work it is running can’t move, Claude Code interrupts the turn instead and Claude reads the message next.
+  - `'now'` with a `uuid` field and [`origin: { kind: "human" }`](#sdkmessageorigin): on Claude Code v2.1.286 or later, work that can continue moves to the background. Claude then reads the message in the same turn. That work includes shell commands, subagents, MCP tool calls, and on v2.1.287 or later, WebFetch and WebSearch calls. Otherwise Claude Code interrupts the turn and Claude reads the message next.
   - `'now'` without that origin: Claude Code interrupts the turn and Claude reads the message next.
 
 This message, sent while a turn is running, asks Claude to change course without losing a shell command that is still running:
 
 ```python
+import { randomUUID } from "node:crypto";
+
 const message: SDKUserMessage = {
   type: "user",
   message: { role: "user", content: "Skip the integration tests and summarize what you have so far" },
   parent_tool_use_id: null,
+  uuid: randomUUID(),
   priority: "now",
   origin: { kind: "human" },
 };
@@ -19321,7 +19403,7 @@ type SDKUserMessageReplay = {
 };
 ```
 
-A user turn injected from outside the session, one whose [`origin`](#sdkmessageorigin) kind is `peer` or `channel`, reaches the stream as a replay whether it was delivered during an active turn or started a new turn while the session was idle. Before v2.1.207, an injected turn delivered while the session was idle produced no message on the stream and only appeared when you re-read the transcript.
+To receive replays of user turns on the stream, set the [`extraArgs` option](#options) to `{ "replay-user-messages": null }`. These include your app’s own messages, and turns whose [`origin`](#sdkmessageorigin) kind is `peer` or `channel`.
 
 ### [](#sdkresultmessage)`SDKResultMessage`
 
@@ -19532,6 +19614,7 @@ type SDKStartupFailureReason =
   | "cli_version_too_old"
   | "bypass_root"
   | "initialize_not_first"
+  | "initialize_fields_not_delivered"
   | "org_config_required_unavailable"
   | "org_config_refused"
   | "sandbox_required_unavailable"
@@ -19561,9 +19644,10 @@ Each value names one refusal:
 | `cli_version_too_old` | This Claude Code version is below the minimum Anthropic requires |
 | `bypass_root` | Bypass permissions mode was requested while running as root |
 | `initialize_not_first` | The first line on Claude Code’s stdin wasn’t the expected [`initialize`](#sdkcontrolinitializeresponse) control request. In a wrapper script that starts Claude Code, pass stdin through unchanged. Requires Claude Code v2.1.317 or later |
+| `initialize_fields_not_delivered` | You set the [`settingsDelivery`](#options) option to `'initialize'` and Claude Code couldn’t use the settings the SDK sent over stdin, such as when `extraArgs` also passes `--settings`. Requires Agent SDK v0.3.345 or later |
 | `org_config_required_unavailable` | The session needs the organization’s policies and managed settings before it can start, and they couldn’t be loaded, for example because of a network failure or an Anthropic server error. Requires Agent SDK v0.3.293 or later |
 | `org_config_refused` | Anthropic refused to provide the organization’s policies and managed settings for this sign-in, for example because the sign-in expired or was revoked, or the organization doesn’t allow Claude Code for this account. Requires Agent SDK v0.3.293 or later |
-| `sandbox_required_unavailable` | [`failIfUnavailable`](#sandboxsettings) is on and the sandbox can’t start. The text in `errors` ends with `Set sandbox.failIfUnavailable=false to allow unsandboxed execution.` Requires Agent SDK v0.3.314 or later |
+| `sandbox_required_unavailable` | [`failIfUnavailable`](#sandboxsettings) is on and the sandbox can’t start. The text in `errors` can end with `Set sandbox.failIfUnavailable=false to allow unsandboxed execution.` Requires Agent SDK v0.3.314 or later |
 | `config_file_invalid` | `~/.claude.json` isn’t valid JSON. Claude Code leaves the file unchanged, so a retry fails the same way until someone repairs it. `errors` names the file and says how to restore or repair it. See [Configuration error in ~/.claude.json](../02-Claude-Code-CLI/errors.md#configuration-error-in-claude-json). Requires TypeScript Agent SDK v0.3.318 or later and Claude Code v2.1.318 or later |
 | `sideload_flags_disabled` | A flag or launch option violates managed [`disableSideloadFlags`](../02-Claude-Code-CLI/settings-reference.md#disablesideloadflags). Requires TypeScript Agent SDK v0.3.331 or later and Claude Code v2.1.331 or later |
 
@@ -19940,7 +20024,7 @@ Each row of `limits` describes one usage meter:
 | `severity` | `string` | The server’s reading of the row for a meter’s color, such as `normal`, `warning`, or `critical` |
 | `is_active` | `boolean` | `true` on the row the server picks for a single-value indicator to show |
 
-Before Agent SDK v0.3.277, the type declared `severity` and `is_active` as optional and nullable, and a row could arrive without them. `extra_usage` is the [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) spend and cap for the billing period as the server reports them, present when the plan has usage credits. Amounts are in minor units of `currency`, cents for USD.
+Before Agent SDK v0.3.277, the type declared `severity` and `is_active` as optional and nullable, and a row could arrive without them. `extra_usage` is the [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) spend and cap for the billing period as the server reports them, present when the plan has usage credits. Amounts are in minor units of `currency`, cents for USD.
 
 - `monthly_limit` is `null` when this account has no spending cap of its own. On Team and Enterprise plans, don’t render `null` as unlimited.
 - `is_enabled` is `false` while usage credits can’t pay for requests.
@@ -19985,7 +20069,7 @@ Leave the other kinds to Claude Code and Anthropic servers. If you set one of th
 |----|----|
 | `human` | Direct input from the end user. If your application forwards what the user typed as a user message, set its `origin` to `{ kind: "human" }`. Without that `origin`, Claude still reads the message as the user’s, but checks that require a human-typed prompt, such as the [`ultracode` workflow keyword](../02-Claude-Code-CLI/workflows.md#ask-for-a-workflow-in-your-prompt), don’t accept the message. |
 | `channel` | Message arriving on a [channel](../02-Claude-Code-CLI/channels.md). `server` is the source MCP server name. |
-| `peer` | Message from another Claude Code agent: an in-process [teammate](../09-Agents-Patterns/agent-teams.md) or a [cross-session peer](../02-Claude-Code-CLI/cross-session-messaging.md), another of your Claude Code sessions. The [desktop app](../16-Mobile-Desktop/desktop.md#work-across-sessions), which relays such messages between your sessions, declares this kind with [`fromMode`](#peer-origin-fields). To relay another agent’s output from your own application, set `isSynthetic` and `client_composed` instead. See [Peer origin fields](#peer-origin-fields) for the per-field semantics and the trust model. |
+| `peer` | Message from another Claude Code agent: an in-process [teammate](../09-Agents-Patterns/agent-teams.md) or [subagent](agent-sdk-subagents.md), or a [cross-session peer](../02-Claude-Code-CLI/cross-session-messaging.md), another of your Claude Code sessions. The [desktop app](../16-Mobile-Desktop/desktop.md#work-across-sessions), which relays such messages between your sessions, declares this kind with [`fromMode`](#peer-origin-fields). To relay another agent’s output from your own application, set `isSynthetic` and `client_composed` instead. See [Peer origin fields](#peer-origin-fields) for the per-field semantics and the trust model. |
 | `task-notification` | Synthetic turn injected for a delivery that arrives without a fresh user prompt, such as a finished background task; see [`SDKTaskNotificationMessage`](#sdktasknotificationmessage) for that arm. A prompt your application [declares as a scheduled run](#declare-a-scheduled-run) carries this kind too. The optional `subkind` marks what raised the notification. See [Task-notification subkinds](#task-notification-subkinds). |
 | `coordinator` | Message from a team coordinator in an [agent team](../09-Agents-Patterns/agent-teams.md). |
 | `auto-continuation` | Synthetic turn injected when the session continues without fresh user input, such as a command result that triggers a follow-up prompt. |
@@ -20007,15 +20091,24 @@ If your application runs prompts on its own schedule, declare each run so Claude
 
 ### [](#peer-origin-fields)Peer origin fields
 
-A `peer` origin identifies which agent sent the message: an in-process [teammate](../09-Agents-Patterns/agent-teams.md) sending to `main` with `SendMessage`, or a [cross-session peer](../02-Claude-Code-CLI/cross-session-messaging.md), another of your Claude Code sessions. Cross-session peers require Claude Code v2.1.224 or later on macOS and Linux; see [cross-session messaging availability](../02-Claude-Code-CLI/cross-session-messaging.md#availability) for the native Windows requirement. A cross-session peer can run on the same machine, or on [another of your machines](../02-Claude-Code-CLI/cross-session-messaging.md#message-sessions-on-other-machines) when its message arrives through [Remote Control](../02-Claude-Code-CLI/remote-control.md).
+A `peer` origin identifies which agent sent the message: an in-process [teammate](../09-Agents-Patterns/agent-teams.md) or [subagent](agent-sdk-subagents.md), or a [cross-session peer](../02-Claude-Code-CLI/cross-session-messaging.md), another of your Claude Code sessions. Cross-session peers require Claude Code v2.1.224 or later on macOS and Linux; see [cross-session messaging availability](../02-Claude-Code-CLI/cross-session-messaging.md#availability) for the native Windows requirement. A cross-session peer can run on the same machine, or on [another of your machines](../02-Claude-Code-CLI/cross-session-messaging.md#message-sessions-on-other-machines) when its message arrives through [Remote Control](../02-Claude-Code-CLI/remote-control.md).
 
-- `from`: the teammate’s name, or the sender address for a cross-session peer. For a [one-way cross-machine message](../02-Claude-Code-CLI/cross-session-messaging.md#message-sessions-on-other-machines), the sender has no reply address and `from` is `"unknown"`. The value is sender-authored; `verifiedPeerPid` is the verified identity.
+- `from`: the teammate’s name, the subagent’s name or agent ID, or the sender address for a cross-session peer. For a [one-way cross-machine message](../02-Claude-Code-CLI/cross-session-messaging.md#message-sessions-on-other-machines), the sender has no reply address and `from` is `"unknown"`. For a cross-session peer the value is sender-authored; `verifiedPeerPid` is the verified identity.
 - `fromMode`: the sending session’s permission class, `bypass` or `prompting`. Claude Code reads it in the receiving session when it applies the [inbound controls](../02-Claude-Code-CLI/cross-session-messaging.md#control-inbound-messages). Requires Agent SDK v0.3.234 or later.
-- `senderTaskId`: the teammate’s task ID. Absent for a cross-session peer.
+- `senderTaskId`: the sender’s agent ID, set by Claude Code. Absent for a cross-session peer.
 - `name`: the sender’s display name, normalized by Claude Code: it strips Unicode control, format, surrogate, and line or paragraph separator code points, then trims the result and caps it at 64 code points with an ellipsis. Requires Claude Code v2.1.205 or later.
-- `body`: the decoded message body with the peer envelope stripped, byte-exact with what the model sees. Present for a single teammate message, absent when several are merged; for a cross-session peer, present only when the turn is exactly one peer envelope formed by Claude Code. Render `name` and `body` instead of re-parsing the message text. Before v2.1.299, merged messages kept the first message’s `body`. Requires Claude Code v2.1.205 or later.
 - `fromSession`: the sender’s host-openable session ID, set by the sender’s host so your UI can link back to the sending session. Like `from`, it is sender-asserted: use it as a navigation target only, and don’t treat it as proof of the sender’s identity. Requires Claude Code v2.1.216 or later.
 - `verifiedPeerPid`: the process ID of the process that connected to this session’s cross-session messaging socket, verified by the kernel and read from the connection itself, never from the payload. Use it, not `from`, to identify the sender: `from` is forgeable by any same-user process. The field is absent when Claude Code can’t verify it, such as on Windows or non-socket ingress, so an absent value means the sender is unverified. For relayed traffic it identifies the relay rather than the message’s author, and process IDs are recyclable, so treat it as provenance rather than an authentication token. Requires Claude Code v2.1.216 or later.
+- `body`: the text between the `<cross-session-message>` or `<agent-message>` tags in the message text, `message.content`. Requires Claude Code v2.1.205 or later. The field can be absent, and [Render a peer message](#render-a-peer-message) says what to show then.
+
+Claude can read more than the `body` field contains, because the message text can also include notes that Claude Code or the desktop app adds.
+
+#### [](#render-a-peer-message)Render a peer message
+
+To show a peer message in your app, receive it on the stream, then render it:
+
+1.  Set the [`extraArgs` option](#options) to `{ "replay-user-messages": null }` to receive peer messages on the stream as [replayed user messages](#sdkusermessagereplay), with `origin` and the text in `message.content`. Without that option, you see a peer message’s `origin` only on the [result](#sdkresultmessage) of a turn that the peer message started.
+2.  Render the `name` and `body` fields. Without a `body` field, render the message text as plain text, with its tags and any notes. Before Claude Code v2.1.299, do the same for every peer message, since a merged turn’s `body` field contains only the first message.
 
 ## [](#hook-types)Hook Types
 
@@ -21917,7 +22010,7 @@ type GrepOutput = {
 };
 ```
 
-Returns search results. The shape varies by `mode`: file list, content with matches, or match counts. In `count` mode, `numFiles` and `numMatches` are totals over the full result set, not the paginated slice. Before v2.1.208, a `head_limit` or `offset` that truncated the listed entries also truncated those totals. `totalFiles` requires Claude Code v2.1.208 or later and reports the total number of results before `head_limit` and `offset` pagination in `files_with_matches` mode. `totalLines` requires Claude Code v2.1.210 or later and reports the total number of lines before pagination in `content` mode. `timedOut` requires Claude Code v2.1.317 or later and is `true` when the search ran out of time, so results may be incomplete.
+Returns search results. The shape varies by `mode`: file list, content with matches, or the number of matching lines per file. When the `multiline` input is `true` and the pattern can match a line break, `count` mode counts matches. In `count` mode, `numFiles` and `numMatches` are totals over the full result set. Before v2.1.208, a `head_limit` or `offset` that truncated the listed entries also truncated those totals. `totalFiles` requires Claude Code v2.1.208 or later and reports the total number of results before `head_limit` and `offset` pagination in `files_with_matches` mode. `totalLines` requires Claude Code v2.1.210 or later and reports the total number of lines before pagination in `content` mode. `timedOut` requires Claude Code v2.1.317 or later and is `true` when the search ran out of time, so results may be incomplete.
 
 ### [](#taskstop-2)TaskStop
 
@@ -22976,7 +23069,7 @@ interface SpawnOptions {
 }
 ```
 
-To stop the process after you abort the query, pass the `signal` field as the `signal` option to Node’s `spawn()`. If the process runs in a VM or container, tear down the VM or container when the signal fires or the process exits.This signal does not fire the instant [`Options.abortController`](#options) aborts. The SDK first closes the process’s stdin and waits about two seconds so the CLI can shut down cleanly, then aborts this signal. To react the moment the caller aborts instead, listen on your own `Options.abortController.signal`, which your spawn function can reference from its enclosing scope.
+To stop the process after you abort the query, pass the `signal` field as the `signal` option to Node’s `spawn()`. If the process runs in a VM or container, tear down the VM or container when the signal fires or the process exits.After [`Options.abortController`](#options) aborts, the SDK closes the process’s stdin so the CLI can shut down cleanly. The SDK aborts the `signal` field up to about two seconds later, or up to seven seconds later on Windows. To react the moment the caller aborts instead, listen on your own `Options.abortController.signal`, which your spawn function can reference from its enclosing scope.
 
 ### [](#mcpsetserversresult)`McpSetServersResult`
 
@@ -23070,7 +23163,11 @@ To show how long a shell command ran, read the `duration_ms` field outside the `
 - **`worker_restart`**: the process running the task restarted in a Remote Control session or a cloud session, including one on a self-hosted runner. The status is `"stopped"`.
 - **`unfinished_at_resume`**: the resumed transcript has no record of the task’s end. The status is `"stopped"` or `"failed"`. With this reason, the `task_type` field is `"local_agent"` for a subagent, `"local_workflow"` for a workflow, and absent for a Bash command or Monitor watch. Requires Agent SDK v0.3.337 or later.
 
-When Claude Code [moves a long MCP tool call to the background](../06-MCP-Tools/General/mcp.md#automatic-backgrounding-of-long-tool-calls), the `tool_result` block for that call holds only a placeholder and the call’s real result arrives in this notification. Match the notification to the call with `tool_use_id`. On a `completed` notification, `resource_links` lists the files the tool returned by reference as [`SDKMcpResourceLink`](#sdkmcpresourcelink) entries, with the same 50-link and 64 KiB limits as [`tool_use_result.resourceLinks`](#sdkusermessage). Claude Code omits `resource_links` when the result had no links and on notifications for tasks that aren’t MCP tool calls. `resource_links` requires Agent SDK v0.3.257 or later. Claude Code prepends a notice to every task notification it sends to the model, except deliveries stamped with the [`scheduled-trigger` subkind](#task-notification-subkinds), which carry an assigned-task framing instead. The notice states that no human input has occurred, so the model doesn’t treat the notification as a user instruction or approval. To detect a task-notification turn, check `origin.kind === "task-notification"` on the [`SDKUserMessage`](#sdkusermessage) or [`SDKResultMessage`](#sdkresultmessage) rather than matching on the notice text. Read `subkind` from the same field if you need to know what raised it. Before v2.1.205, Claude Code left the notice off notifications that arrived while the session was idle.
+When Claude Code [moves a long MCP tool call to the background](../06-MCP-Tools/General/mcp.md#automatic-backgrounding-of-long-tool-calls), the `tool_result` block for that call holds only a placeholder and the call’s real result arrives in this notification. Match the notification to the call with `tool_use_id`. On a `completed` notification, `resource_links` lists the files the tool returned by reference as [`SDKMcpResourceLink`](#sdkmcpresourcelink) entries, with the same 50-link and 64 KiB limits as [`tool_use_result.resourceLinks`](#sdkusermessage). Claude Code omits `resource_links` when the result had no links and on notifications for tasks that aren’t MCP tool calls. `resource_links` requires Agent SDK v0.3.257 or later.
+
+#### [](#task-notification-notices)Task notification notices
+
+Claude Code prepends a notice to task notifications that it sends to the model, saying that they’re automated events. For the [`scheduled-trigger` subkind](#task-notification-subkinds), Claude Code prepends a different notice that also frames the delivery as an assigned task. To detect a task-notification turn, check `origin.kind === "task-notification"` on the [`SDKResultMessage`](#sdkresultmessage). To see what raised the notification, read the `origin.subkind` field.
 
 ### [](#sdktoolusesummarymessage)`SDKToolUseSummaryMessage`
 

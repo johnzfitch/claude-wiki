@@ -1,9 +1,9 @@
 ---
 title: "mcpdo connection client - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/mcpdo"
+source_url: "https://modelcontextprotocol.io/docs/draft/tools/inspector/mcpdo"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-19T06:23:08Z"
-last_modified: "Thu, 19 Nov 2026 06:22:15 GMT"
+fetched_at: "2026-12-17T06:20:28Z"
+last_modified: "Thu, 17 Dec 2026 05:32:52 GMT"
 tags: ["agents", "authorization", "cli", "mcp", "testing"]
 ---
 
@@ -13,9 +13,11 @@ Back to top
 
 - [Install](#install)
 - [Quickstart](#quickstart)
+  - [Passing arguments](#passing-arguments)
 - [Choosing what to connect](#choosing-what-to-connect)
 - [Addressing a connection](#addressing-a-connection)
 - [Tasks](#tasks)
+- [Events](#events)
 - [Load testing](#load-testing)
 - [Output](#output)
 - [Authorization](#authorization)
@@ -70,7 +72,9 @@ mcpdo connections/list                        # what's open
 mcpdo disconnect my-server
 ```
 
-`mcpdo help`, or `mcpdo <command> --help`, prints the full, authoritative list of commands and flags.
+### [](#passing-arguments)Passing arguments
+
+`tools/call` takes `key:=value` positionals, `--tool-arg key=value` pairs, one inline JSON object, or `--tool-args-json`, one style per call. `key:=value` and `--tool-arg` values are typed by the tool’s input schema, as in the [CLI](draft-tools-inspector-cli.md#passing-arguments): a property declared `"type": "string"` gets the text as typed (`zip:=10001` sends `"10001"`), a `number`, `integer`, `boolean`, `object` or `array` property is JSON-parsed, and a value that doesn’t parse to that type is a usage error naming the key. An inline JSON object and `--tool-args-json` are sent verbatim. `mcpdo help`, or `mcpdo <command> --help`, prints the full, authoritative list of commands and flags.
 
 ## [](#choosing-what-to-connect)Choosing what to connect
 
@@ -112,6 +116,22 @@ mcpdo @my-server tools/call --task start_job size:=large   # task-augmented call
 
 If the task reaches `input_required`, its question is handled like any other [elicitation](#elicitation).
 
+## [](#events)Events
+
+The [Events extension](../Extensions/extensions-events-overview.md) (`io.modelcontextprotocol/events`) is defined only for the 2026-07-28 protocol and later, so connect with `--era modern` (or a catalog entry with `protocolEra: "modern"`). Against a legacy connection, or a server that doesn’t advertise it, every `events/*` command fails with `events_unsupported` without sending anything.
+
+```python
+mcpdo @my-server events/list                                       # event types, every page
+mcpdo @my-server events/poll deploy.completed region:=us-west1 --cursor cur_3
+mcpdo @my-server events/stream incident.created                    # push; Ctrl+C to stop
+```
+
+- `events/list` reports, under `excluded`, any type left out for an invalid `x-mcp-header` annotation.
+- `events/poll <name> [key:=value…]` (or `--event-name` / `--event-arg`) is **one** poll. It prints the occurrences and the `cursor` to pass back with `--cursor` next time; without `--cursor` it starts from now.
+- `events/stream <name> [key:=value…]` opens a push subscription on the connection and writes one line per message (`subscribed`, `active`, `event`, `gap`, `error`, `reconnect`) until Ctrl+C. Each `event` line says whether its payload matched the type’s schema (`valid`, `invalid` with a `payloadError`, or `unchecked`). When the server ends the subscription, the last line is `terminated`, with the reason, and the command exits, so a script reading to EOF sees the end. `--cursor` resumes the stream from a position.
+
+Reconnecting from the last cursor, de-duplication by `eventId`, and payload validation come from the same subscription engine the TUI and web client use. Payloads are untrusted and printed only as JSON.
+
 ## [](#load-testing)Load testing
 
 `tools/call --load` is the one-shot CLI’s load mode, run against an open connection, with the same flags, defaults, thresholds and summary fields.
@@ -130,7 +150,7 @@ The run happens inside the daemon, so later commands on the same connection wait
 | `--format text` (default) | Human-readable, with ANSI styling on a TTY unless `--plain` or `NO_COLOR` is set. |
 | `--format json` | The pretty-printed payload, with no `{ result }` envelope. For scripts and agents. |
 
-The global flags are `--format`, `--plain`, `--connection` / `--conn`, `--catalog` / `--config`, and `--stored-auth-only`. They may go before or after the subcommand, but before any `--`. The `@name` shorthand must come before the subcommand. Terminal-bound text (results, elicitation prompts, daemon errors) has control characters stripped, so a server cannot rewrite your terminal. `--format json` stays verbatim.
+The global flags are `--format`, `--plain`, `--connection` / `--conn`, `--catalog` / `--config`, and `--stored-auth-only`. They may go before or after the subcommand, but before any `--`. The `@name` shorthand must come before the subcommand. Server-controlled text is terminal-safe. In human-readable output (results, elicitation prompts, daemon errors), control characters are replaced with visible stand-ins (ESC shows as `␛`). `--format json` escapes them as `\uXXXX`, so a server can’t rewrite your terminal while the parsed values stay unchanged. On failure, `mcpdo` writes the same single-line JSON error envelope to stderr, with the same exit codes and `code` names, as the [one-shot CLI](draft-tools-inspector-cli.md#exit-codes-and-error-envelopes).
 
 ## [](#authorization)Authorization
 
@@ -140,6 +160,9 @@ The global flags are `--format`, `--plain`, `--connection` / `--conn`, `--catalo
 |----|----|
 | `mcpdo connect <name> --relogin` (`-r`) | Clear this server’s stored tokens before connecting (HTTP/SSE only), so it signs in fresh if the server requires auth. |
 | `mcpdo disconnect <name> --clear-auth` (`-c`) | Close the connection **and** clear its stored tokens, so the next `connect` signs in fresh. |
+| `mcpdo connect <name> --oauth-debug` | Print each OAuth step to stderr in the CLI’s [`[oauth]` trace format](draft-tools-inspector-cli.md#authorization-in-scripts), with tokens, codes and secrets redacted. The sign-in then runs in the foreground before the daemon dials, so it blocks even without a TTY. It traces `connect` only, not a refresh the daemon makes later. |
+| `mcpdo connect <name> --dpop` | Sender-constrain the server’s tokens with [DPoP](https://datatracker.ietf.org/doc/html/rfc9449) for this connection. A catalog entry’s `oauth.dpop: true` already does this; the flag is the only way to set it for an ad-hoc target. It applies under enterprise-managed authorization too. |
+| `mcpdo auth/show <url-or-name>` | Summarize a stored access token without printing it: for a JWT, its decoded claims (issuer, audience, subject, client, scopes, issued-at and expiry relative to now; the signature is **not** verified), and for an opaque token, the `scope` and `expires_in` from the token response. |
 | `mcpdo auth/list` | Stored credentials, each annotated with the catalog or connection names it is “known as”, and `● live` when an open connection holds it. |
 | `mcpdo auth/clear <url-or-name>` | Clear one stored credential, by store URL or friendly name. `--all --yes` clears every one. |
 | `mcpdo auth/ema-login` / `auth/ema-status` / `auth/ema-logout` | Enterprise-managed authorization: sign in to the IdP once, then connect to EMA servers silently. `mcpdo connect <name> --ema` treats a catalog entry as enterprise-managed for that connect, overriding its `oauth.enterpriseManaged`. It needs the entry’s OAuth client ID and secret, so it cannot be used with an ad-hoc target. |
@@ -174,7 +197,7 @@ A parked elicitation is cancelled after 10 minutes, and a connection holds one a
 | `mcpdo daemon stop` | Close every connection and stop the daemon. |
 | `eval "$(mcpdo private)"` | Give this shell its own daemon and connections. |
 
-By default every shell you run `mcpdo` from shares one daemon, so a connection opened in one terminal is usable in another. `mcpdo private` exports `MCP_INSPECTOR_DAEMON_DIR` and `MCP_INSPECTOR_DAEMON_TOKEN` so the current shell gets a separate daemon. That keeps connections apart; it is not a security boundary against other processes running as you. The daemon exits about a minute after its last connection closes. A daemon started before an upgrade keeps running the old code until then, so run `mcpdo daemon stop` after upgrading the package.
+By default every shell you run `mcpdo` from shares one daemon, so a connection opened in one terminal is usable in another. `mcpdo private` exports `MCP_INSPECTOR_DAEMON_DIR` and `MCP_INSPECTOR_DAEMON_TOKEN` so the current shell gets a separate daemon. That keeps connections apart; it is not a security boundary against other processes running as you. The daemon exits about a minute after its last connection closes. Before sending anything, `mcpdo` checks that the daemon proves it holds the daemon token, so an impostor listening on the daemon’s socket or pipe receives nothing. It also compares releases: a daemon from another release of the package is refused with `daemon_version_mismatch`, so after upgrading, run `mcpdo daemon stop` and the next command starts a fresh one. A daemon from a release that predates the token check fails it with `daemon_unverified`, and `mcpdo daemon stop` can’t reach it either; end it with `pkill mcpdod` (Task Manager on Windows).
 
 ## [](#isolating-untrusted-stdio-servers)Isolating untrusted stdio servers
 

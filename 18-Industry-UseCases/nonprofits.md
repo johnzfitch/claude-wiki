@@ -2,7 +2,7 @@
 title: "Nonprofits | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/nonprofits"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-16T06:20:43Z"
+fetched_at: "2026-12-17T06:20:06Z"
 tags: ["case-studies"]
 ---
 
@@ -204,7 +204,7 @@ Set up a map of where your records live and a voice guide, then follow a nonprof
 
 ## Get started with Claude
 
-Organizations with up to 150 seats can get started now by verifying nonprofit status with Goodstack. Larger organizations can get help from our team.
+Get started by verifying your nonprofit status with Goodstack. If you need more than 150 seats, our team can help.
 
 ### Team
 
@@ -336,7 +336,7 @@ Nonprofit pricing is open to registered 501(c)(3) organizations and their intern
 
 ### How does my nonprofit get verified?
 
-It depends on your plan. Enterprise customers are verified directly by our nonprofit sales team during the sales process. Team plan customers complete a quick (~2-3 minute) verification through our partner [Goodstack](https://validate.poweredbypercent.com/anthropic). Once approved, you’ll get an email to finish setup with the discount already applied.
+All Team and Enterprise customers complete a quick (~2-3 minute) verification through our partner [Goodstack](https://validate.poweredbypercent.com/anthropic). Once approved, Team plan customers get an email with the steps to get nonprofit pricing.
 
 ### Is Claude for Nonprofits secure?
 

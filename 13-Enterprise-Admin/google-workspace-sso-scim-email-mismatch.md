@@ -2,11 +2,13 @@
 title: "Google Workspace SSO/SCIM email mismatch | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917817-google-workspace-sso-scim-email-mismatch"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-16T06:21:48Z"
+fetched_at: "2026-12-17T06:20:45Z"
 tags: ["enterprise"]
 ---
 
 # Google Workspace SSO/SCIM email mismatch
+
+Updated today
 
 
 Claude uses email as the primary identifier to match SSO logins to provisioned seats. In Google Workspace, SCIM auto-provisioning and SAML SSO can send different email values—especially when people have email aliases—causing a mismatch that blocks access.
@@ -57,14 +59,6 @@ The most common mismatch: SCIM is configured to send an alias address while SAML
 
 - If only **one or two people** are affected, the issue is likely specific to those accounts. Check their profile directly.
 
-### Step 3 — Check Name ID in SAML configuration
-
-1.  In the app settings, go to **SAML → Service provider details**.
-
-2.  Confirm that the **Name ID** is set to **Basic Information → Primary email**.
-
-3.  If Name ID is set to a custom schema field or alias, it may send a different value than SCIM.
-
 ------------------------------------------------------------------------
 
 ## Resolution
@@ -75,11 +69,9 @@ Google Workspace's primaryEmail is the most reliable source for both SCIM and SA
 
 1.  **Update SCIM provisioning:** In **Apps → Web and mobile apps → \[Claude app\] → Auto-provisioning → Attribute mapping**, ensure the email attribute maps to primaryEmail.
 
-2.  **Update SAML Name ID:** In **SAML → Service provider details**, set **Name ID** to **Basic Information → Primary email**.
+2.  **Update SAML attribute mapping:** In the **Attribute mapping** step, ensure the email attribute is mapped to **Basic Information → Primary email**.
 
-3.  **Update SAML attribute mapping:** In the **Attribute mapping** step, ensure the email attribute is mapped to **Basic Information → Primary email**.
-
-4.  Save all changes.
+3.  Save all changes.
 
 ### Trigger a full re-sync
 
@@ -89,7 +81,7 @@ Google Workspace's primaryEmail is the most reliable source for both SCIM and SA
 
 2.  Temporarily suspend provisioning, then re-enable it. This triggers a full sync of everyone assigned.
 
-3.  Alternatively, remove and re-add affected people from the app assignment to force their individual records to re-provision.
+3.  If a full sync doesn't fix specific people, remove them from the app assignment and add them back to force their individual records to re-provision. This signs them out and can permanently revoke their Claude Code keys.
 
 4.  Monitor the provisioning logs for errors and confirm emails updated to match the SAML format before asking people to retry.
 
@@ -99,7 +91,7 @@ Google Workspace's primaryEmail is the most reliable source for both SCIM and SA
 
 After correcting the attribute mapping and completing the full sync:
 
-- **Rogue free accounts:** If organization creation was not restricted before the fix, some people may have inadvertently created free personal Claude accounts. Contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** to have these removed.
+- **Rogue free accounts:** If organization creation was not restricted before the fix, some people may have inadvertently created free personal Claude accounts. Contact **[our Support team](https://support.claude.com/en/articles/9015913)** to have these removed.
 
 - **Ghost accounts (wrong-email seats):** The originally provisioned accounts with the incorrect email may still exist in your organization, occupying seats. Contact our Support team to deprovision these.
 
@@ -131,7 +123,7 @@ After correcting the attribute mapping and completing the full sync:
 
 ## When to contact Support
 
-Contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** with your organization's domain, the affected person's email, and screenshots of your attribute mappings when:
+Contact **[our Support team](https://support.claude.com/en/articles/9015913)** with your organization's domain, the affected person's email, and screenshots of your attribute mappings when:
 
 - SCIM and SSO attributes appear identical but people still cannot access their seats.
 

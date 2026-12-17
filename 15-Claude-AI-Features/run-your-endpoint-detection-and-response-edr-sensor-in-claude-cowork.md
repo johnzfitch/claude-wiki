@@ -2,7 +2,7 @@
 title: "Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-16T06:22:02Z"
+fetched_at: "2026-12-17T06:21:12Z"
 tags: ["claude-ai", "desktop"]
 ---
 
@@ -39,7 +39,11 @@ Approved vendors:
 
 - Evoke Security
 
+- Kontext
+
 - Neo
+
+- Netzilo
 
 - Palo Alto Networks
 
@@ -48,6 +52,8 @@ Approved vendors:
 - SentinelOne
 
 - Tanium
+
+- Upwind
 
 - Zscaler
 

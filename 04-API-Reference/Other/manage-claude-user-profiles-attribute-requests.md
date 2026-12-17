@@ -2,15 +2,11 @@
 title: "Create user profiles and attribute requests - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-09T06:23:02Z"
+fetched_at: "2026-12-17T06:20:42Z"
 tags: ["api"]
 ---
 
 # Create user profiles and attribute requests
-
-Copy page
-
-
 
 Create a user profile for each end customer and send its ID on every request for them. A safety restriction or ban can then apply to that one user profile.
 
@@ -40,7 +36,7 @@ Let Claude Code add user profiles to your code
 
 You need the following:
 
-- **An organization for end-customer traffic:** You create user profiles in the organization that serves your end customers. To find out whether your own usage needs an organization of its own, ask your account team or, if you don’t have one, [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+- **An organization for end-customer traffic:** You create user profiles in the organization that serves your end customers. To find out whether your own usage needs an organization of its own, ask your account team or, if you don’t have one, [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 - **Credentials for that organization:** To create and manage user profiles, use a [workload identity federation](manage-claude-workload-identity-federation.md) or OAuth token with the `workspace:developer` scope, or a Developer API key. A workload identity federation token is a short-lived Anthropic token that you get in exchange for one from your own identity provider. The credential also needs [the developer role or higher](#which-role-a-credential-needs). A person needs it in the organization, because a workspace role isn’t enough. To send user profile IDs, any credential from that organization that can call the Messages API works. You don’t need an Admin API key.
 - **On a Microsoft Foundry deployment hosted on Anthropic, a linked organization:** The organization that holds your Foundry resource has to be linked to the one that holds your user profiles. Until then, your Foundry requests can’t carry those user profile IDs. See [If you use Microsoft Foundry](manage-claude-user-profiles-platforms.md#microsoft-foundry).
 
@@ -106,6 +102,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -186,6 +184,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 

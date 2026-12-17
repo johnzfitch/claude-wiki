@@ -2,8 +2,8 @@
 title: "Run parallel sessions with worktrees - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/worktrees"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:21:07Z"
-last_modified: "Wed, 16 Dec 2026 05:20:17 GMT"
+fetched_at: "2026-12-17T06:20:38Z"
+last_modified: "Thu, 17 Dec 2026 05:43:14 GMT"
 tags: ["agents", "claude-code", "git", "subagents"]
 ---
 
@@ -329,7 +329,7 @@ Worktree isolation uses git by default. For SVN, Perforce, Mercurial, or other s
 }
 ```
 
-Pair it with a `WorktreeRemove` hook to clean up when the session ends. See the [hooks reference](../07-Hooks/hooks.md#worktreecreate) for the input schema and a removal example. A `WorktreeCreate` hook also lets you run [`/batch`](commands.md#all-commands) outside a git repository. Each `/batch` subagent then publishes its change with your project’s version-control commands and, when it can’t open a pull request, reports what it published instead. Running `/batch` outside a git repository requires Claude Code v2.1.281 or later.
+Pair it with a `WorktreeRemove` hook to clean up when the session ends. See the [hooks reference](../07-Hooks/hooks.md#worktreeremove) for the input schema. A `WorktreeCreate` hook also lets you run [`/batch`](commands.md#all-commands) outside a git repository. Each `/batch` subagent then publishes its change with your project’s version-control commands and, when it can’t open a pull request, reports what it published instead. Running `/batch` outside a git repository requires Claude Code v2.1.281 or later.
 
 ## [](#troubleshooting)Troubleshooting
 

@@ -2,13 +2,15 @@
 title: "Disrupting a deceptive recruitment operation \\ Anthropic"
 source_url: "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
 category: "19-Reference"
-fetched_at: "2026-12-16T06:22:37Z"
+fetched_at: "2026-12-17T06:21:26Z"
 tags: ["cli", "news-research"]
 ---
 
 ### 01Overview of the operation
 
 # Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine
+
+[Read the PDF](https://www.anthropic.com/document/disrupting-deceptive-recruitment-russia)
 
 - [01Overview of the operation](#overview-of-the-operation)
 - [02GTG-23003: Deceptive recruitment as a service](#gtg-23003-deceptive-recruitment-as-a-service)

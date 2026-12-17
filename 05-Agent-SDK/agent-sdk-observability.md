@@ -2,8 +2,8 @@
 title: "Observability with OpenTelemetry - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/observability"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-16T06:20:42Z"
-last_modified: "Wed, 16 Dec 2026 06:00:19 GMT"
+fetched_at: "2026-12-17T06:20:11Z"
+last_modified: "Thu, 17 Dec 2026 05:36:17 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -57,7 +57,7 @@ The CLI exports three independent OpenTelemetry signals. Each has its own enable
 | Log events | Structured records for each prompt, API request, API error, and tool result | `OTEL_LOGS_EXPORTER` |
 | Traces | Spans for each interaction, model request, tool call, and hook (beta) | `OTEL_TRACES_EXPORTER` plus `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1` |
 
-For the complete list of metric names, event names, and attributes, see the Claude Code [Monitoring](../13-Enterprise-Admin/monitoring-usage.md) reference. The Agent SDK emits the same data because it runs the same CLI. Span names are listed in [Read agent traces](#read-agent-traces) below.
+For metric names, event names, and attributes, see the Claude Code [Monitoring](../13-Enterprise-Admin/monitoring-usage.md) reference. The Agent SDK emits the same data because it runs the same CLI. Span names are listed in [Read agent traces](#read-agent-traces) below.
 
 ## [](#enable-telemetry-export)Enable telemetry export
 
@@ -234,11 +234,11 @@ const options = {
 
 After you attach end-user identity, these events become a per-user audit trail you can forward to a Security Information and Event Management (SIEM) platform:
 
-- `tool_decision` and `tool_result`: each tool call, whether it was allowed or denied, and its result
+- `tool_decision` and `tool_result`: allowed and denied tool calls and their results, apart from [some refused calls](../13-Enterprise-Admin/monitoring-usage.md#tool-decision-event)
 - `mcp_server_connection`: MCP server connections and connection failures
 - `permission_mode_changed`: permission mode changes
 
-These events export as log records named with a `claude_code.` prefix, such as `claude_code.tool_decision`. See [Audit security events](../13-Enterprise-Admin/monitoring-usage.md#audit-security-events) in the Monitoring reference for the full list of security-relevant events and the attributes each one carries.
+These events export as log records named with a `claude_code.` prefix, such as `claude_code.tool_decision`. See [Audit security events](../13-Enterprise-Admin/monitoring-usage.md#audit-security-events) in the Monitoring reference for security-relevant events and the attributes each one carries.
 
 ## [](#control-sensitive-data-in-exports)Control sensitive data in exports
 
@@ -251,7 +251,7 @@ Telemetry is structural by default. Durations, model names, and tool names are r
 | `OTEL_LOG_TOOL_CONTENT=1` | A [`tool.output` span event](../13-Enterprise-Admin/monitoring-usage.md#tool-output-span-event) on `claude_code.tool` with file contents, Bash output, and what MCP tools, WebFetch, and WebSearch return, truncated at 60 KB by default, configurable via `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH`, which requires Claude Code v2.1.214 or later. Results from MCP tools, WebFetch, and WebSearch require Claude Code v2.1.283 or later. Requires [tracing](#read-agent-traces) to be enabled. Span attributes carry tool content under [their own gates](../13-Enterprise-Admin/monitoring-usage.md#new-context-gates) |
 | `OTEL_LOG_RAW_API_BODIES` | Full Anthropic Messages API request and response JSON as `claude_code.api_request_body` and `claude_code.api_response_body` log events. Set to `1` for inline bodies truncated at [60 KB by default](../13-Enterprise-Admin/monitoring-usage.md#common-configuration-variables), or `file:<dir>` for untruncated bodies on disk with a `body_ref` path in the event. Bodies can include the entire conversation history, with extended-thinking content redacted. Enabling this implies consent to everything the three variables above would reveal |
 
-Leave these unset unless your observability pipeline is approved to store the data your agent handles. See [Security and privacy](../13-Enterprise-Admin/monitoring-usage.md#security-and-privacy) in the Monitoring reference for the full list of attributes and redaction behavior.
+Leave these unset unless your observability pipeline is approved to store the data your agent handles. To also hide third-party plugin and skill names in [`plugin.name` and `skill.name`](../13-Enterprise-Admin/monitoring-usage.md#cost-counter), set `OTEL_LOG_TOOL_DETAILS=0`. See [Security and privacy](../13-Enterprise-Admin/monitoring-usage.md#security-and-privacy) in the Monitoring reference for attributes and redaction behavior.
 
 ## [](#related-documentation)Related documentation
 
@@ -259,7 +259,7 @@ These guides cover adjacent topics for monitoring and deploying agents:
 
 - [Track cost and usage](agent-sdk-cost-tracking.md): read token and cost data from the message stream without an external backend.
 - [Hosting the Agent SDK](agent-sdk-hosting.md): deploy agents in containers where you can set OpenTelemetry variables at the environment level.
-- [Monitoring](../13-Enterprise-Admin/monitoring-usage.md): the complete reference for every environment variable, metric, and event the CLI emits.
+- [Monitoring](../13-Enterprise-Admin/monitoring-usage.md): the reference for the environment variables, metrics, and events of the CLI.
 
 
 Track cost and usage

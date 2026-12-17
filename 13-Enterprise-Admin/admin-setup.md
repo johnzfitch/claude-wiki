@@ -2,8 +2,8 @@
 title: "Set up Claude Code for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/admin-setup"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-16T06:21:10Z"
-last_modified: "Wed, 16 Dec 2026 05:19:50 GMT"
+fetched_at: "2026-12-17T06:20:04Z"
+last_modified: "Thu, 17 Dec 2026 05:36:18 GMT"
 tags: ["api", "claude-code", "enterprise"]
 ---
 
@@ -183,7 +183,7 @@ Choose monitoring based on what you need to report on. The dashboards, APIs, and
 | Programmatic reporting | Per-user usage and cost data over an API | [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) for Enterprise, [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) for Console | [Costs](../17-Billing-Plans/costs.md#manage-costs-for-your-organization) |
 | Spend controls | Spend limits and rate limits | [Organization settings](https://claude.ai/admin-settings/usage) for Teams / Enterprise, organization and workspace limits for Console; on third-party clouds, cloud budget controls or a [Claude apps gateway](claude-apps-gateway.md) with per-user [spend limits](claude-apps-gateway-spend-limits.md) | [Costs](../17-Billing-Plans/costs.md#manage-costs-for-your-organization) |
 
-On Teams and Enterprise, per-user usage and spend numbers come from the [spend report](../17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md) in your organization’s analytics settings, not the analytics dashboard. Cloud providers expose spend through AWS Cost Explorer, GCP Billing, or Azure Cost Management. For planning enterprise budgets across Claude chat, Claude Code, and Cowork, see the [Claude Enterprise consumption guide](claude-enterprise-consumption-guide.md).
+On Teams and Enterprise, per-user usage and spend numbers come from the [spend report](../17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md) in your organization’s analytics settings. Cloud providers expose spend through AWS Cost Explorer, GCP Billing, or Azure Cost Management. For planning enterprise budgets across Claude chat, Claude Code, and Cowork, see the [Claude Enterprise consumption guide](claude-enterprise-consumption-guide.md).
 
 ## [](#review-data-handling)Review data handling
 
@@ -192,7 +192,7 @@ On Team, Enterprise, Claude API, and cloud provider plans, Anthropic doesn’t t
 | Topic | What to know | Where to start |
 |:---|:---|:---|
 | Data usage policy | What Anthropic collects, how long it’s retained, what’s never used for training | [Data usage](data-usage.md) |
-| Zero Data Retention (ZDR) | Nothing stored after the request completes. Available to qualified accounts on Claude for Enterprise | [Zero data retention](../02-Claude-Code-CLI/zero-data-retention.md) |
+| Zero Data Retention (ZDR) | Prompts and model responses generated during Claude Code sessions aren’t stored by Anthropic after the response is returned, except where needed to comply with law or combat misuse. Available to qualified accounts on Claude for Enterprise | [Zero data retention](../02-Claude-Code-CLI/zero-data-retention.md) |
 | HIPAA configuration | For Claude for Enterprise organizations that have HIPAA enabled. Some Claude Code features are turned off and others are off by default | [Set up Claude Code for a HIPAA-ready organization](../02-Claude-Code-CLI/hipaa-setup.md) |
 | Security architecture | Network model, encryption, authentication, audit trail | [Security](security.md) |
 

@@ -2,7 +2,7 @@
 title: "Microsoft 365 connector security guide | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide"
 category: "14-Connectors"
-fetched_at: "2026-12-16T06:21:46Z"
+fetched_at: "2026-12-17T06:21:11Z"
 tags: ["connectors", "security"]
 ---
 

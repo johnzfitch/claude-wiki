@@ -2,8 +2,8 @@
 title: "Protocol eras - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/protocol-eras"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-01T06:24:46Z"
-last_modified: "Sat, 31 Oct 2026 18:11:08 GMT"
+fetched_at: "2026-12-17T06:20:44Z"
+last_modified: "Thu, 17 Dec 2026 06:19:16 GMT"
 tags: ["mcp"]
 ---
 
@@ -16,6 +16,7 @@ Back to top
 - [Logging](#logging)
 - [Resource subscriptions](#resource-subscriptions)
 - [Tasks](#tasks)
+- [Events](#events)
 - [Multi-round tool results (MRTR)](#multi-round-tool-results-mrtr)
 - [Tools: mirrored headers and excluded tools](#tools-mirrored-headers-and-excluded-tools)
   - [-32602 error panels](#32602-error-panels)
@@ -35,10 +36,7 @@ Copy pageCopy page
 
 The 2026-07-28 revision of MCP made substantial changes to the protocol. The Inspector therefore treats **protocol era** (legacy or modern, meaning before or as of that revision) as a first-class, per-server setting, orthogonal to the transport: the same HTTP URL can be inspected as a legacy server or as a modern one. Several tabs render meaningfully different UI and traffic depending on which era is in effect.
 
-
-[​](#the-protocol-era-setting)
-
-The `Protocol Era` setting
+## [](#the-protocol-era-setting)The `Protocol Era` setting
 
 Each server carries a `protocolEra` of `legacy`, `auto`, or `modern`. In the web client it lives in **Server Settings**; in a catalog or config file it is the `protocolEra` field; the CLI and TUI read it from that same file, and their `--protocol-era <legacy|auto|modern>` flag overrides it for a single run.
 
@@ -52,10 +50,7 @@ Each server carries a `protocolEra` of `legacy`, `auto`, or `modern`. In the web
 
 Once connected, the negotiated era is shown as a badge on the **Protocol** tab’s Messages header and in **Connection Info**. On a modern connection, `server/discover` also supplies `capabilities` (including `extensions`), `instructions`, and the list of `supportedVersions`. The server’s name and version arrive in the result `_meta` under `io.modelcontextprotocol/serverInfo`.
 
-
-[​](#reproducing-each-era-locally)
-
-Reproducing each era locally
+## [](#reproducing-each-era-locally)Reproducing each era locally
 
 Every section below ends with a **Reproduce with …** pointer to a JSON config for one of the **composable test servers** shipped in the Inspector repository. Clone the repo and build the test servers:
 
@@ -75,10 +70,7 @@ The server prints its URL on stderr. If the config’s port is already in use, i
 
 ------------------------------------------------------------------------
 
-
-[​](#logging)
-
-Logging
+## [](#logging)Logging
 
 - Legacy
 
@@ -90,10 +82,7 @@ Logging is **session-scoped**. The client sends `logging/setLevel` once, and the
 
 ------------------------------------------------------------------------
 
-
-[​](#resource-subscriptions)
-
-Resource subscriptions
+## [](#resource-subscriptions)Resource subscriptions
 
 - Legacy
 
@@ -105,10 +94,7 @@ The same **Subscribe** button instead sends **`subscriptions/listen`**, with a f
 
 ------------------------------------------------------------------------
 
-
-[​](#tasks)
-
-Tasks
+## [](#tasks)Tasks
 
 Tasks change the most between protocol eras, including *how the Inspector UI tab is gated*.
 
@@ -122,10 +108,13 @@ Tasks are an **extension** (`io.modelcontextprotocol/tasks`, [SEP-2663](../SEPs/
 
 ------------------------------------------------------------------------
 
+## [](#events)Events
 
-[​](#multi-round-tool-results-mrtr)
+The [Events extension](../Extensions/extensions-events-overview.md) (`io.modelcontextprotocol/events`, SEP-3415) exists only on the modern era. On a modern connection to a server that advertises it, the web client shows an **Events** tab for listing event types and subscribing by poll, push or webhook. The TUI has an Events pane, and the CLI and mcpdo offer the `events/*` methods. On a legacy connection the Inspector sends no `events/*` request and shows no Events tab, even when the server declares the extension in `initialize`. Reproduce with `test-servers/configs/events-modern-http.json`. To confirm the legacy behavior, use `test-servers/configs/events-legacy-http.json`, a legacy server that (non-conformantly) advertises Events: its `get_event_stats` tool reports `legacyRequests: 0`.
 
-Multi-round tool results (MRTR)
+------------------------------------------------------------------------
+
+## [](#multi-round-tool-results-mrtr)Multi-round tool results (MRTR)
 
 On the modern era a tool can return `input_required` instead of a final result, embedding an [elicitation](../Spec/2026-07-28-client-elicitation.md), a [sampling](../Spec/2026-07-28-client-sampling.md) request, or a [`roots/list`](../Spec/draft-client-roots.md) request. The client answers that embedded request and retries the `tools/call` under a fresh JSON-RPC id until the call reaches `complete`. The Inspector drives MRTR **manually**, so each round pauses at the **pending-request modal**, tagged `input_required`, for you to answer. The Protocol view groups the whole exchange as one MRTR conversation rather than as unrelated calls. `test-servers/configs/mrtr-showcase-http.json` bundles every shape in one modern server:
 
@@ -143,10 +132,7 @@ The legacy pattern of a server calling `server.elicitInput` (the test servers’
 
 ------------------------------------------------------------------------
 
-
-[​](#tools-mirrored-headers-and-excluded-tools)
-
-Tools: mirrored headers and excluded tools
+## [](#tools-mirrored-headers-and-excluded-tools)Tools: mirrored headers and excluded tools
 
 [SEP-2243](../SEPs/seps-2243-http-standardization.md) lets a tool annotate an argument with `x-mcp-header`, asking a Streamable HTTP client to mirror that argument’s value into an `Mcp-Param-*` request header. The Inspector surfaces both halves of that contract in the **Tools** tab:
 
@@ -157,10 +143,7 @@ Reproduce with `test-servers/configs/xmcpheader-modern-http.json`.
 
 On a modern connection the Inspector mirrors `x-mcp-header` arguments into `Mcp-Param-*` headers itself, in all three clients. In the **web** client the headers are added by the Inspector’s Node backend, which issues the upstream request, so they reach the server even though the browser never sends them.
 
-
-[​](#32602-error-panels)
-
-`-32602` error panels
+### [](#32602-error-panels)`-32602` error panels
 
 A `tools/call` that rejects with `-32602` renders as a distinct **error panel**, on either era:
 
@@ -171,10 +154,7 @@ The two share one error code, so the Inspector reads the message to tell them ap
 
 ------------------------------------------------------------------------
 
-
-[​](#network-and-protocol-headers-and-the-error-taxonomy)
-
-Network and Protocol: headers and the error taxonomy
+## [](#network-and-protocol-headers-and-the-error-taxonomy)Network and Protocol: headers and the error taxonomy
 
 The modern era standardizes a set of `Mcp-*` HTTP headers and introduces a richer JSON-RPC error taxonomy ([SEP-2243](../SEPs/seps-2243-http-standardization.md) / [SEP-2575](../SEPs/seps-2575-stateless-mcp.md)). The two monitoring tabs divide the work:
 
@@ -192,18 +172,12 @@ The modern era standardizes a set of `Mcp-*` HTTP headers and introduces a riche
 
 ------------------------------------------------------------------------
 
-
-[​](#cancellation)
-
-Cancellation
+## [](#cancellation)Cancellation
 
 On a legacy connection, cancelling an in-flight tool call sends `notifications/cancelled`. On a modern Streamable HTTP connection the Inspector instead closes that request’s own SSE response stream, which is the 2026-07-28 cancellation signal. Over stdio, cancellation is still `notifications/cancelled`. Reproduce with `test-servers/configs/cancellation-modern-http.json`: run `slow_task`, click **Cancel** after a few seconds, and the server’s terminal prints how far the task got before it stopped.
 
 ------------------------------------------------------------------------
 
-
-[​](#sessions)
-
-Sessions
+## [](#sessions)Sessions
 
 A legacy Streamable HTTP connection may carry a server-assigned session id (`Mcp-Session-Id`), which the client tears down with an HTTP `DELETE`. A modern connection is **sessionless and per-request**: with no session id the client SDK sends no `DELETE` to the server, so disconnect is purely local. A legacy connection also opens a standalone `GET` notification stream after `initialize`, to carry notifications that do not belong to any request. The legacy-only **Suppress Notification Stream** option in **Server Settings** skips that stream, so you can inspect a server that cannot serve a second concurrent request. Modern connections never open the stream, so the option does not apply to them. This has a practical consequence for your own test servers. A stateless modern handler constructed per request cannot hold state between calls, which is why `test-servers/configs/subscriptions-modern-http.json`, unlike its legacy counterpart, omits an `update_resource` tool: the mutation would run against a throwaway server instance and be invisible to the next read.

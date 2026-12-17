@@ -135,7 +135,7 @@ Tell the lead what you want in natural language. It handles team coordination, t
 Agent teams support two display modes:
 
 - **In-process**: all teammates run inside your main terminal. Use the up and down arrow keys in the agent panel to select a teammate, then press Enter to view it and type to message it directly. Works in any terminal.
-- **Split panes**: each teammate gets its own pane. You can see everyone’s output at once and click into a pane to interact directly. Requires tmux, or iTerm2.
+- **Split panes**: each teammate gets its own pane. You can see everyone’s output at once and switch to a pane to interact directly. Requires tmux or iTerm2. On Windows, run Claude Code and tmux inside [WSL](../01-Getting-Started/setup.md#install-in-wsl).
 
 `tmux` has known limitations on certain operating systems and traditionally works best on macOS. Using `tmux -CC` in iTerm2 is the suggested entrypoint into `tmux`.If you use split panes and set usage tags with [`/tags`](../02-Claude-Code-CLI/commands.md), use tmux, including `tmux -CC` in iTerm2. Usage from teammates in iTerm2 panes without tmux isn’t tagged.
 
@@ -170,7 +170,7 @@ Start Claude Code and spawn teammates
 
 Run `claude` inside tmux or in iTerm2, then ask Claude to spawn teammates.If a setup prompt for `it2` appears in iTerm2, select **Install it2 now** to open the panes in your iTerm2 window.
 
-If you run Claude Code outside tmux and iTerm2, or the panes don’t open in your iTerm2 window, change `teammateMode` again:
+If you run Claude Code on macOS, Linux, or WSL outside tmux and iTerm2, or the panes don’t open in your iTerm2 window, change the `teammateMode` setting again, then restart:
 
 - **Outside tmux and iTerm2**: with tmux installed, set `teammateMode` to `"tmux"`. The panes open in a separate tmux session. To watch them, copy the command from the `View teammates` line at the Claude Code prompt and run that command in a second terminal.
 - **Panes don’t open in your iTerm2 window**: set `teammateMode` to `"iterm2"` to use iTerm2’s own panes. Teammates then start only when you run Claude Code in iTerm2 with `it2` set up.
@@ -434,7 +434,7 @@ If teammates aren’t appearing after you ask Claude to spawn them:
 - In in-process mode, teammates appear in the agent panel below the prompt input. Use the up and down arrow keys to select one, then press Enter to view it.
 - A teammate row that disappeared after sitting idle has been hidden, not stopped. Idle rows hide 30 seconds after the whole panel goes idle and reappear on the teammate’s next turn. When more than three teammates are idle, their surplus rows collapse into a single `N idle agents` row that Enter expands. Send the teammate a message by name to bring a hidden row back.
 - Check that the task you gave Claude was complex enough to warrant a team. Claude decides whether to spawn teammates based on the task.
-- If you explicitly requested split panes, ensure tmux is installed and available in your PATH:
+- If you explicitly requested split panes, ensure tmux is installed and available in your PATH on macOS, Linux, or WSL:
 
   ``` shiki
   which tmux
@@ -1238,7 +1238,7 @@ Every background session has a short ID you can use from the shell. The ID is pr
 | `claude logs <id|name>` | Print the session’s recent output |
 | `claude stop <id>` | Stop a session. Also accepts `claude kill` |
 | `claude respawn <id>` | Restart a session, running or stopped, for example to pick up an updated Claude Code binary. A session that has a saved conversation resumes it |
-| `claude respawn --all` | Restart every running session, e.g. to move all sessions onto an updated Claude Code binary at once |
+| `claude respawn --all` | Restart running sessions, for example to move them onto an updated Claude Code binary |
 | `claude rm <id>` | Remove a session from the list, along with a worktree Claude created for it when that’s safe to delete. If Claude Code refuses to delete the session because of its worktree, see [Delete a session after Claude Code refuses](#delete-a-session-after-claude-code-refuses). The conversation transcript stays on your local machine and remains available through `claude --resume` |
 | `claude rm <id> --discard-unpushed <commit>@<worktree-id>` | Try again to delete a session and discard its worktree, after Claude Code refused because of unpushed commits. Copy the command from the `claude rm` message that offers it; see [Worktree has commits that are not pushed anywhere](../02-Claude-Code-CLI/errors.md#worktree-has-commits-that-are-not-pushed-anywhere). Requires v2.1.260 or later |
 | `claude rm <id> --force-remove-worktree <worktree-id>` | Try again to delete a session and remove its worktree directory anyway, after Claude Code refused because it couldn’t remove the worktree. Copy the command from the `claude rm` message that offers it; see [Resolve a `Worktree not removed` message](#resolve-a-worktree-not-removed-message). Requires v2.1.268 or later |
@@ -1259,7 +1259,7 @@ Every background session has a short ID you can use from the shell. The ID is pr
 | `state` | Background sessions | One of `working`, `blocked`, `done`, `failed`, or `stopped`. See [Read session state from a script](#read-session-state-from-a-script) for what each value means |
 | `pid`, `status` | While the process is alive | Process ID and one of `busy`, `waiting`, or `idle` |
 | `waitingFor` | When `status` is `waiting` | What the session is blocked on: `permission prompt` for an approval, `input needed` for a question from Claude or an MCP server’s input request, `sandbox request`, `worker request`, or `dialog open` |
-| `sessionId`, `name` | When set | `sessionId` is the full session UUID, usable with [`claude --resume`](../02-Claude-Code-CLI/sessions.md). An interactive session’s `name` is its [default display name](../02-Claude-Code-CLI/sessions.md#name-your-sessions) until you name the session or accept a plan in it |
+| `sessionId`, `name` | When set | `sessionId` is the full session UUID, usable with [`claude --resume`](../02-Claude-Code-CLI/sessions.md). For an interactive session you haven’t named, `name` is [one that Claude Code assigns](../02-Claude-Code-CLI/sessions.md#name-your-sessions) |
 
 ### [](#read-session-state-from-a-script)Read session state from a script
 
@@ -1429,7 +1429,7 @@ On macOS 15 and later, a command that works in your terminal can fail with `conn
 
 ### [](#a-session-is-slow-to-respond-after-attaching)A session is slow to respond after attaching
 
-When a session that has finished or is waiting for your next message stays unattached for about an hour, the supervisor stops its process to free resources. Attaching starts a fresh process from where it left off and switches to the session immediately while the process restarts. Sessions that are working, paused on a permission prompt or other dialog, or [pinned](#organize-the-list) aren’t stopped this way, so pin a session with `Ctrl+T` to keep it responsive. While the process starts, Claude Code shows the tail of the session’s transcript formatted the way the live session renders it, with markdown, highlighted code blocks, and tool calls as dimmed rows, above a dimmed prompt area with a `Session is starting` note. The live session replaces it as soon as it’s ready.
+If you see a `Session is starting` note after you attach, wait for the [supervisor](#the-supervisor-process) to restart the session’s process. To keep a session responsive, [pin it](#organize-the-list) in agent view with `Ctrl+T`.
 
 ### [](#claude/worktrees/-is-filling-up)`.claude/worktrees/` is filling up
 
@@ -1756,10 +1756,29 @@ Learn more about how organizations like Visa, Citi, and NBIM are transforming t
 
 [See here](../18-Industry-UseCases/finance.md)
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
 
+[Explore all resources](https://www.claude.com/resources)
+
+
+Article Dec 16, 2026
+
+### How the Claude Code team uses Artifacts
+
+Some artifacts serve a purpose for a short period of time, others become lasting tools a team comes back to. This is how the Claude Code team tells them apart and keeps the lasting ones up to date.
+
+
+Article Dec 16, 2026
+
+### Rethinking Claude Code best practices
+
+Our best practices moved from the prompt to your setup. Here’s how to set up long-running sessions that are more secure, stay on task, and end up with code that passes your checks.
+
+Claude Code
+
+(opens in new tab)[](https://www.claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build)
 
 Article Dec 14, 2026
 
@@ -1795,9 +1814,13 @@ Article Dec 8, 2026
 
 Common harness anti-patterns that hobble frontier models, and two commands in the claude-api skill, harness-audit and prompt-audit, to help you find and fix them.
 
-Claude Platform Claude Code
+Claude Platform
+
+1 more: Claude CodeClaude Code
 
 (opens in new tab)
+
+View more
 
 ---
 
@@ -18182,9 +18205,11 @@ We're also finding that while coding has been the proving ground for AI agents,
 
 **Read the full 2026 State of AI Agents Report, [here](https://claude.com/resources/guides/the-2026-state-of-ai-agents-report).**
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
+
+[Explore all resources](https://www.claude.com/resources)
 
 
 Article Dec 9, 2026
@@ -18224,7 +18249,25 @@ How we used the existing Messages API to verify the new one, with teams of Claud
 
 Claude Platform
 
+(opens in new tab)[](../19-Reference/building-strong-safety-evaluations.md)
+
+Article Nov 13, 2026
+
+### Building strong safety evaluations
+
+Recommendations for designing, running, and reporting safety evaluations, based on our own experiences.
+
+(opens in new tab)[](../19-Reference/claude-electronics-design.md)
+
+Article Nov 9, 2026
+
+### Claude can design electronic prototypes from start to finish
+
+We asked Claude to design three electronic devices: a speakerphone, a voice-assistant hub, and a handheld virtual pet. The prototypes worked without any fixes to their circuitry.
+
 (opens in new tab)
+
+View more
 
 ---
 
@@ -18322,7 +18365,7 @@ Subagents help you:
 - **Specialize behavior** with focused system prompts for specific domains
 - **Control costs** by routing tasks to faster, lower-cost models like Haiku
 
-Claude uses each subagent’s description to decide when to delegate tasks. When you create a subagent, write a clear description so Claude knows when to use it. Those descriptions take up context, so keep them short. When the combined descriptions of your subagents, except the built-in ones, exceed 15,000 tokens, Claude Code shows a [warning at startup with the total token count](../02-Claude-Code-CLI/errors.md#agent-descriptions-are-over-the-15000-token-limit). Trim the `description` fields of your subagents, and move detail into each subagent’s system prompt, which only loads when that subagent runs.
+Claude uses each subagent’s description to decide when to delegate tasks. When you create a subagent, write a clear description so Claude knows when to use it. Those descriptions take up context, so keep them short. When the combined descriptions of your subagents other than the built-in ones exceed 15,000 tokens, Claude Code shows a [warning](../02-Claude-Code-CLI/errors.md#agent-descriptions-are-over-the-15000-token-limit). Trim the `description` fields of your subagents, and move detail into each subagent’s system prompt, which only loads when that subagent runs.
 
 ## [](#built-in-subagents)Built-in subagents
 
@@ -18344,7 +18387,7 @@ A fast agent optimized for searching and analyzing codebases.
 - **Tools**: includes Bash and MCP tools; excludes Edit, Write, and NotebookEdit
 - **Purpose**: file discovery, code search, codebase exploration
 
-A [user or project subagent](#choose-the-subagent-scope) named `Explore` overrides the built-in and keeps its own `model` field, so define one with `model: haiku` to run exploration on a lower-cost model. To force one model onto every subagent, Explore included, see [Run every subagent on one model](#run-every-subagent-on-one-model).Claude delegates to Explore when it needs to search or understand a codebase without making changes. This keeps exploration results out of your main conversation context.When invoking Explore, Claude specifies a thoroughness level: **quick** for targeted lookups, **medium** for balanced exploration, or **very thorough** for comprehensive analysis.
+A [user or project subagent](#choose-the-subagent-scope) named `Explore` overrides the built-in and keeps its own `model` field, so define one with `model: haiku` to run exploration on a lower-cost model. On a self-hosted runner with [`--trust-workspace false`](../13-Enterprise-Admin/self-hosted-environments-reference.md#runner-cli-flags), Claude Code v2.1.349 and later ignore a project subagent that has a built-in name. To force one model onto every subagent, Explore included, see [Run every subagent on one model](#run-every-subagent-on-one-model).Claude delegates to Explore when it needs to search or understand a codebase without making changes. This keeps exploration results out of your main conversation context.When invoking Explore, Claude specifies a thoroughness level: **quick** for targeted lookups, **medium** for balanced exploration, or **very thorough** for comprehensive analysis.
 
 A planning agent Claude can use during [plan mode](../02-Claude-Code-CLI/permission-modes.md#analyze-before-you-edit-with-plan-mode) to design an implementation.
 
@@ -18581,7 +18624,7 @@ Claude Code skips a file in a project, user, or managed `agents` directory, or i
 - **A `name` but no `description`**: Claude Code skips the file and writes the reason to the debug log.
 - **YAML that doesn’t parse**: Claude Code reads no fields from the file, skips it, and writes the parse error to the debug log.
 
-To see the debug log, run Claude Code with `--debug`. A [plugin subagent](../08-Plugins-Skills/plugins-components.md#agents) whose frontmatter has no `name` or doesn’t parse still loads, under its filename.
+To see the debug log, run Claude Code with `--debug`. A [plugin subagent](../08-Plugins-Skills/plugins-components.md#agents) whose frontmatter has no `name` or doesn’t parse can still load, under its filename.
 
 ##### Check an `agents` directory before a session
 
@@ -18681,6 +18724,7 @@ Subagents inherit the [built-in tools](../02-Claude-Code-CLI/tools-reference.md)
 
 - `Agent`, when the subagent is at the [depth limit](#let-subagents-spawn-their-own-subagents); in a [fork](#fork-the-current-conversation) the tool stays listed but returns an error instead of spawning
 - `AskUserQuestion`
+- `CodeHost`
 - `EndConversation`, which can end only the main conversation; see [EndConversation tool behavior](../02-Claude-Code-CLI/tools-reference.md#endconversation-tool-behavior)
 - `EnterPlanMode`
 - `ExitPlanMode`, unless the subagent’s [`permissionMode`](#permission-modes) is `plan`
@@ -18775,7 +18819,7 @@ The `mcpServers` field applies in both contexts where an agent file can run:
 - As a subagent, spawned through the Agent tool or an @-mention
 - As the main session, launched with [`--agent`](#invoke-subagents-explicitly) or the `agent` setting
 
-When the agent is the main session, inline server definitions connect at startup alongside servers from [`.mcp.json`](../06-MCP-Tools/General/mcp.md) and settings files, under the same [trust rule for the agent file’s folder](#inline-server-trust). In `/mcp`, a remote (HTTP or SSE) server you’ve used before can show the [`cached` status](../06-MCP-Tools/General/mcp.md#managing-your-servers) instead; Claude Code connects it when Claude first calls one of its tools.
+When the agent is the main session, inline server definitions connect at startup alongside servers from [`.mcp.json`](../06-MCP-Tools/General/mcp.md) and settings files, under the same [trust rule for the agent file’s folder](#inline-server-trust). In `/mcp`, a remote (HTTP or SSE) server you’ve used before can show the [`cached` status](../06-MCP-Tools/General/mcp.md#managing-your-servers) instead.
 
 Each entry in the list is either an inline server definition or a string referencing an MCP server already configured in your session:
 
@@ -19261,7 +19305,7 @@ Agents that other features run, such as [workflow](../02-Claude-Code-CLI/workflo
 
 Each subagent starts with a fresh, isolated context window. It doesn’t see your conversation history, the skills you’ve already invoked, or the files Claude has already read. Claude composes a delegation message that summarizes the task, and the subagent works from there. The exception is a [fork](#fork-the-current-conversation), which inherits the parent conversation instead of starting fresh. A non-fork subagent’s initial context contains:
 
-- **System prompt**: the agent’s own prompt plus environment details that Claude Code appends, not the Claude Code system prompt. Custom subagents define theirs in the [markdown body](#write-subagent-files) or `prompt` field.
+- **System prompt**: the agent’s own prompt plus environment details that Claude Code appends. Custom subagents define theirs in the [markdown body](#write-subagent-files) or `prompt` field.
 - **Task message**: the delegation prompt Claude writes when it hands off the work.
 - **CLAUDE.md files**: every level of the [CLAUDE.md hierarchy](../02-Claude-Code-CLI/memory.md#how-claude-md-files-load) the main conversation loads, including `~/.claude/CLAUDE.md`, project rules, `CLAUDE.local.md`, managed policy files, and any [`AGENTS.md` files](../02-Claude-Code-CLI/memory.md#agents-md) loaded as project instructions. The built-in Explore, Plan, and [`web-fetch`](../02-Claude-Code-CLI/tools-reference.md#web-fetch-subagent) agents skip this. A subagent whose definition sets [`omitClaudeMd`](#supported-frontmatter-fields) loads only the managed policy files, or none at all when the definition comes from [managed settings](#choose-the-subagent-scope).
 - **Git status**: a snapshot Claude Code reads from your repository when the subagent starts. For a subagent in [its own worktree](../02-Claude-Code-CLI/worktrees.md#isolate-subagents-with-worktrees) of that repository, the snapshot shows the worktree’s branch, status, and recent commits. Absent outside a Git repository or whenever the snapshot is turned off; see [`includeGitInstructions`](../02-Claude-Code-CLI/settings-reference.md#includegitinstructions). Explore and Plan skip it regardless.
@@ -19281,13 +19325,13 @@ Each subagent invocation creates a new instance rather than continuing an earlie
 - For work you’ll continue later, use `general-purpose` or a custom subagent. The built-in Explore and Plan agents can finish without giving Claude an ID to resume them with.
 - When a subagent stops at its [`maxTurns`](#supported-frontmatter-fields) limit, Claude Code marks the returned output as partial, and Claude can resume the subagent to continue its work.
 
-Claude uses the `SendMessage` tool with the agent’s ID or name as the `to` field to resume it. `SendMessage` doesn’t require [agent teams](agent-teams.md) to be enabled. Only structured team-protocol messages such as `shutdown_request` and `plan_approval_response` require them. To resume a subagent, ask Claude to continue the previous work:
+Claude uses the `SendMessage` tool with the agent’s ID or name as the `to` field to resume it. `SendMessage` doesn’t require [agent teams](agent-teams.md) to be enabled. Only structured team-protocol messages such as `shutdown_request` and `plan_approval_response` require them. To continue a subagent’s work after it completes, ask Claude to resume it:
 
 ```python
 Use the code-reviewer subagent to review the authentication module
 [Agent completes]
 
-Continue that code review and now analyze the authorization logic
+Resume that subagent and have it analyze the authorization logic
 [Claude resumes the subagent with full context from previous conversation]
 ```
 

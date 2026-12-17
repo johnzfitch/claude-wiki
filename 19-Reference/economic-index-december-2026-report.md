@@ -2,7 +2,7 @@
 title: "Anthropic Economic Index report: Undercurrents \\ Anthropic"
 source_url: "https://www.anthropic.com/research/economic-index-december-2026-report"
 category: "19-Reference"
-fetched_at: "2026-12-16T06:22:40Z"
+fetched_at: "2026-12-17T06:20:37Z"
 tags: ["news-research"]
 ---
 
@@ -10,7 +10,7 @@ tags: ["news-research"]
 
 # **Anthropic Economic Index report: **Undercurrents
 
-[Read in PDF](https://www.anthropic.com/document/economic-index-december-2026-report)
+[Read the PDF](https://www.anthropic.com/document/economic-index-december-2026-report)
 
 - [01Key findings](#key-findings)
 - [02Introduction](#introduction)
@@ -500,7 +500,7 @@ University of North Carolina System. Enrollment by Major \[dashboard\], fall 201
 
 ### Acknowledgments
 
-Tamara Alrwais, Keir Bradwell, Tess Cotter, Adam Farina, Rina Friedberg, Lindsay Harris, Johannes Hermle, Rebecca Hiscott, Hanah Ho, Mo Julapalli, Aisling Keenan, Devin Kuokka, Nathan Louie, Kerry Persen, Ashesh Rambachan, Ankur Rathi, Szymon Sacher, Nate Sann, David Saunders, Jerome Swannack, Nadav Tadelis, Heather Whitney, Nathan Wilmers, Kim Withee, Jack Clark.
+Tamara Alrwais, Fayaz Ashraf, Mike Birkey, Keir Bradwell, Tess Cotter, Adam Farina, Rina Friedberg, Lindsay Harris, Johannes Hermle, Rebecca Hiscott, Hanah Ho, Mo Julapalli, Aisling Keenan, Devin Kuokka, Nathan Louie, Kelsey Nanan, Kerry Persen, Ashesh Rambachan, Ankur Rathi, Szymon Sacher, Nate Sann, David Saunders, Rita Sokolova, Jerome Swannack, Nadav Tadelis, Heather Whitney, Nathan Wilmers, Kim Withee, Jack Clark.
 
 ### Citation
 

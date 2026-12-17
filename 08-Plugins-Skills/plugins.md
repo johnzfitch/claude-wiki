@@ -1,9 +1,9 @@
 ---
 title: "Plugins overview - Claude Code Docs"
-source_url: "https://code.claude.com/docs/en/plugins"
+source_url: "https://code.claude.com/docs/en/plugins/overview"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-16T06:21:27Z"
-last_modified: "Wed, 16 Dec 2026 05:19:51 GMT"
+fetched_at: "2026-12-17T06:20:29Z"
+last_modified: "Thu, 17 Dec 2026 05:38:02 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -108,7 +108,7 @@ Whatever the tier, a plugin you install can run code with your user privileges. 
 
 ## [](#understand-install-scopes)Understand install scopes
 
-When you install a plugin, you pick a scope, and the scope decides who the plugin is enabled for:
+You can enable a plugin for yourself, for everyone in a repository, or for yourself in one repository:
 
 - **User scope**: enabled for you in every project on this computer
 - **Project scope**: enabled for everyone who works in this repository, through the committed `.claude/settings.json`. Each collaborator still [installs it on their own machine](plugins-loading.md#enabled-in-project-settings-but-not-installed)

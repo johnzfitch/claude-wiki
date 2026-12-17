@@ -2,8 +2,8 @@
 title: "Schedule recurring tasks in Claude Code Desktop - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop-scheduled-tasks"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-10T06:25:05Z"
-last_modified: "Thu, 10 Dec 2026 06:23:34 GMT"
+fetched_at: "2026-12-17T06:20:23Z"
+last_modified: "Thu, 17 Dec 2026 05:45:07 GMT"
 tags: ["claude-code", "desktop"]
 ---
 
@@ -13,7 +13,6 @@ Back to top
 
 - [Compare scheduling options](#compare-scheduling-options)
 - [Create a scheduled task](#create-a-scheduled-task)
-  - [Dialog with Only on this computer at the top](#dialog-with-only-on-this-computer-at-the-top)
   - [Full-page form](#full-page-form)
 - [Schedule options](#schedule-options)
 - [How scheduled tasks run](#how-scheduled-tasks-run)
@@ -79,7 +78,6 @@ Start a new task
 Click **New task** or **New** to open the **New scheduled task** dialog. Check for these screens before you continue:
 
 - If a menu with **Set up manually** opens, select **Set up manually** to open the dialog.
-- If **Only on this computer** is at the top of the dialog, go to [Dialog with Only on this computer at the top](#dialog-with-only-on-this-computer-at-the-top) before you enter anything.
 - If a menu with **Local** and **Cloud** opens, or a full page opens in place of the dialog, go to [Full-page form](#full-page-form).
 
 3
@@ -129,18 +127,6 @@ Click **Create**. If you haven’t trusted the folder yet, Desktop asks you to t
 
 On the detail page, click the pencil icon to open the [**Edit** form](#manage-scheduled-tasks). There you can change the **Description** that Desktop filled in from your instructions, select **Worktree**, or switch the schedule to **Manual** or **Custom**. You can also create a task by describing what you want in any [local Desktop session](desktop.md#environment-configuration). For example, “set up a daily code review that runs every morning at 9am” creates a recurring task. A request like “remind me at 3pm tomorrow to check the deploy” creates a one-time task that disables itself after it fires.
 
-### [](#dialog-with-only-on-this-computer-at-the-top)Dialog with Only on this computer at the top
-
-If **Only on this computer** is at the top of the **New scheduled task** dialog when it opens, turn it on before you enter anything. When you turn it on, a separate blank form for a local task replaces the form. Then fill in the local form’s fields:
-
-- **Name**: enter a name, as in the [steps to create a scheduled task](#create-a-scheduled-task).
-- **Description**: enter a description. **Create** stays unavailable until you do.
-- **The instructions box**: enter what Claude should do when the task runs. Select the permission mode and model from the menus in the box.
-- **Working folder**: select the folder the task runs in. **Create** stays unavailable until you select one.
-- **Trigger**: select a schedule. For the presets, see [Schedule options](#schedule-options).
-
-Click **Create**. The task’s detail page opens.
-
 ### [](#full-page-form)Full-page form
 
 If a menu with **Local** and **Cloud** opens, select **Local**. A page titled **New local routine** or **New local scheduled task** opens. Fill in its fields:
@@ -154,7 +140,7 @@ If **Create** is unavailable, hover over it to see what the form still needs. Cl
 
 ## [](#schedule-options)Schedule options
 
-When you turn on **Only on this computer** under **Advanced settings**, the **Trigger** card offers Hourly, Daily, Weekdays, and Weekly. To get **Manual** or **Custom** for such a task, open its [**Edit** form](#manage-scheduled-tasks) after you create it. That form, the [dialog with **Only on this computer** at the top](#dialog-with-only-on-this-computer-at-the-top), and the [full-page form](#full-page-form) offer these six options:
+When you turn on **Only on this computer** under **Advanced settings**, the **Trigger** card offers Hourly, Daily, Weekdays, and Weekly. To get **Manual** or **Custom** for such a task, open its [**Edit** form](#manage-scheduled-tasks) after you create it. That form and the [full-page form](#full-page-form) offer these six options:
 
 - **Hourly**: runs every hour
 - **Daily**: runs every day at the local time you pick

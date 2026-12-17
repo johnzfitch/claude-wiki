@@ -2,7 +2,7 @@
 title: "Your first day in Claude Code | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14552382-your-first-day-in-claude-code"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:21:54Z"
+fetched_at: "2026-12-17T06:21:21Z"
 tags: ["claude-code"]
 ---
 
