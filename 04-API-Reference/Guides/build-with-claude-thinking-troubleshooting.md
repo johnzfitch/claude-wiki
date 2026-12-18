@@ -208,7 +208,7 @@ A replayed thinking block passes the prefix check only while the `system` prompt
 - A per-turn reminder that was injected and later removed
 - A rebuilt `system` prompt or `tools` array
 - Client-side compaction that kept recent turns and their thinking verbatim
-- An [async tool call](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) running during [compaction at a token threshold](build-with-claude-compaction-threshold.md) and later edited or removed (see [Preserved thinking](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#preserved-thinking) in Async tools with other features)
+- An [async tool call](../Agents-Tools/agents-and-tools-tool-use-async-tools.md) running during [compaction at a token threshold](build-with-claude-compaction-threshold.md) and later edited or removed (see [Preserved thinking](../Agents-Tools/agents-and-tools-tool-use-async-tools-with-other-features.md#preserved-thinking) in Async tools with other features)
 
 For such a call, the error comes from your edit or removal and not from the compaction. After a summary, Claude still receives both a call that was running at that point and its latest result. Leave the call and that result as they are in `messages`. Send the call’s later results in new blocks.
 

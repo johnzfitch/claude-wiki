@@ -2,7 +2,7 @@
 title: "Strengthening our defenses against distillation attacks \\ Anthropic"
 source_url: "https://www.anthropic.com/research/distillation-defenses"
 category: "19-Reference"
-fetched_at: "2026-12-17T06:21:42Z"
+fetched_at: "2026-12-18T06:28:10Z"
 tags: ["news-research"]
 ---
 

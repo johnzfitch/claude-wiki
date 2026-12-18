@@ -2,7 +2,7 @@
 title: "What is a limit reset? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17007452-what-is-a-limit-reset"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:21:28Z"
+fetched_at: "2026-12-18T06:27:56Z"
 tags: ["claude-ai"]
 ---
 
@@ -19,7 +19,7 @@ Limit resets are given occasionally to eligible plans. When you use one, it rest
 
   - **Weekly reset.** Your weekly usage limit goes back to full right away.
 
-  - **Fable limit reset.** You get back the weekly usage you’ve spent on Fable models. Usage you’ve spent on other models stays where it is. If your account has a five-hour limit, it’s fully refilled, including usage spent on other models. Learn more in **[Claude Fable 5.2 launch offers](https://support.claude.com/en/articles/17506494)**.
+  - **Fable limit reset.** You get back the weekly usage you’ve spent on Fable models. Usage you’ve spent on other models stays where it is. If your account has a five-hour limit, it’s fully refilled, including usage spent on other models. Learn more in **[Claude Fable 5.2 launch offers](claude-fable-5-2-launch-offers-claude-help-center.md)**.
 
 - Your weekly limits still reset on their usual day and time.
 

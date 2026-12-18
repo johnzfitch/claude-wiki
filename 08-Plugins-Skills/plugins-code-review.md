@@ -2,27 +2,45 @@
 title: "Code Review | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/code-review"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-17T06:19:28Z"
-last_modified: "Thu, 17 Dec 2026 06:16:01 GMT"
+fetched_at: "2026-12-18T06:26:33Z"
 tags: ["plugins"]
 ---
 
 # Code Review
 
-Anthropic verified
-
 Automated code review for pull requests using multiple specialized agents with confidence-based scoring
 
+[Add to Claude](https://claude.ai/plugins/id/59d0c87c-3069-45e4-9a6a-d5a577b71374%40anthropic-plugin-directory)
+
+(opens in new tab)
+
+- 
+
+  Developer tier
+
+  Verified plugins come from developers whose identity Anthropic has verified. [Learn more](https://claude.com/docs/connectors/verification).
+
+  Verified
 - 
 
   Install in
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/plugins/code-review)
+  Categories [Engineering](https://www.claude.com/marketplace/plugins?department=department-engineering), [Code](https://www.claude.com/marketplace/plugins?topic=topic-code), [Pull requests](https://www.claude.com/marketplace/plugins?topic=topic-pull-requests)
 - 
 
   Installs 438,525
+
+- 
+
+  Source [GitHub](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/plugins/code-review)
+- 
+
+  Version v1.0.1 (Dec 16, 2026)
+- 
+
+  Listed November 2025
 
 Automates pull request code review using multiple specialized agents working in parallel. Five independent reviewers analyze your changes from different angles: CLAUDE.md compliance checking, bug detection, git history context analysis, previous PR comment review, and code comment verification. Each finding is scored on a 0-100 confidence scale, and only high-confidence issues (default threshold: 80) are posted as comments, dramatically reducing false positives and review noise.
 
@@ -30,13 +48,13 @@ The plugin intelligently filters out PRs that don't need review—closed, draft,
 
 **How to use:** Run `/code-review` on any PR branch to launch the full automated review. The system will analyze your changes, score potential issues, and post actionable feedback directly to GitHub. You can customize the confidence threshold or focus areas (security, performance, accessibility) by editing the command configuration.
 
-## Other plugins
+## What’s included
 
-### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
+/code-reviewCode review a pull requestCommand
 
-Anthropic verified
+## Related plugins
 
-Frontend design skill for UI/UX implementation
+[View all plugins](https://www.claude.com/marketplace/plugins)
 
 ### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
 
@@ -44,17 +62,19 @@ Anthropic verified
 
 Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques
 
-### [Context7](https://www.claude.com/marketplace/plugins/context7)
+
+Add Superpowers in Claude (opens in new tab)
+
+### [Supabase](https://www.claude.com/marketplace/plugins/supabase-connector)
 
 Anthropic verified
 
-Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Context7's hosted remote MCP server (https://mcp.context7.com/mcp) — no local Node.js or npx required — to pull version-specific documentation and code examples directly from source repositories into your LLM context. Authenticate with Context7 when prompted.
+Auto-connect
 
-### [Code Simplifier](https://www.claude.com/marketplace/plugins/code-simplifier)
+Manage databases, authentication, and storage
 
-Anthropic verified
 
-Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality
+Add Supabase in Claude (opens in new tab)
 
 ### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
 
@@ -62,8 +82,38 @@ Anthropic verified
 
 Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
 
-### [GitHub](https://www.claude.com/marketplace/plugins/github)
+
+Add Playwright in Claude (opens in new tab)
+
+### [Cloudflare](https://www.claude.com/marketplace/plugins/cloudflare-connector)
 
 Anthropic verified
 
-Official GitHub MCP server for repository management. Create issues, manage pull requests, review code, search repositories, and interact with GitHub's full API directly from Claude Code.
+Build websites and applications, and manage your Cloudflare account
+
+
+Add Cloudflare in Claude (opens in new tab)
+
+### [Atlassian](https://www.claude.com/marketplace/plugins/atlassian-connector)
+
+Anthropic verified
+
+Auto-connect
+
+Search, read and update Jira, Confluence, Bitbucket, Loom and other Atlassian apps with your existing Atlassian permissions.
+
+
+Add Atlassian in Claude (opens in new tab)
+
+### [Figma](https://www.claude.com/marketplace/plugins/figma-connector)
+
+Anthropic verified
+
+Auto-connect
+
+Generate diagrams and better code from Figma context
+
+
+Add Figma in Claude (opens in new tab)
+
+View more

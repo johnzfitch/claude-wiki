@@ -2,7 +2,7 @@
 title: "Claude Code for Enterprise | The AI coding agent for businesses"
 source_url: "https://www.claude.com/product/claude-code/enterprise"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:22:15Z"
+fetched_at: "2026-12-18T06:29:44Z"
 tags: ["agents", "claude-ai", "claude-code", "enterprise"]
 ---
 
@@ -252,7 +252,7 @@ Tag @Claude in a thread with a bug report or a feature request. Claude reads the
 
 Beta
 
-Save a prompt, your repositories, and your connectors once. Claude Code runs them in the cloud on a schedule, from an API call, or when a GitHub event fires. Each run is a full session you can open, follow, and steer.
+Save a prompt, your repositories, and your plugins once. Claude Code runs them in the cloud on a schedule, from an API call, or when a GitHub event fires. Each run is a full session you can open, follow, and steer.
 
 ### Code Review on your pull requests
 

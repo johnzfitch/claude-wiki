@@ -2,7 +2,7 @@
 title: "Restrict verified-domain connectors to your Enterprise | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15402193-restrict-verified-domain-connectors-to-your-enterprise"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-17T06:21:05Z"
+fetched_at: "2026-12-18T06:27:32Z"
 tags: ["connectors", "enterprise"]
 ---
 

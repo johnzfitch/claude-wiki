@@ -2,7 +2,7 @@
 title: "Use Claude Code with your Pro, Max, or Ultra plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-17T06:20:48Z"
+fetched_at: "2026-12-18T06:27:16Z"
 tags: ["billing", "claude-code"]
 ---
 

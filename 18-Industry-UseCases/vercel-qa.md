@@ -2,7 +2,7 @@
 title: "Vercel Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/vercel-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:22:12Z"
+fetched_at: "2026-12-18T06:28:59Z"
 tags: ["agents", "case-studies", "claude-code", "mcp", "skills"]
 ---
 
@@ -114,6 +114,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Canto rebuilds its operating model around agents with Claude
+
+
 ### How Doppel is building phishing defenses that repair themselves with Claude
 
 
@@ -121,6 +124,3 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
-
-
-### Re-engineering how a global enterprise builds itself

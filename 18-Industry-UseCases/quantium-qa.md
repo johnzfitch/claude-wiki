@@ -2,7 +2,7 @@
 title: "Quantium Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/quantium-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:21:46Z"
+fetched_at: "2026-12-18T06:28:33Z"
 tags: ["agents", "case-studies", "claude-code", "enterprise"]
 ---
 

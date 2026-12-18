@@ -2,8 +2,7 @@
 title: "Zoom Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/zoom"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:22:48Z"
-last_modified: "Thu, 17 Dec 2026 06:19:17 GMT"
+fetched_at: "2026-12-18T06:29:00Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -29,10 +28,6 @@ North America
 14% improvement
 
 in meeting summary accuracy
-
-98% satisfaction
-
-reported by GitLab team members
 
 Zoom, the AI-first work platform, is bringing AI-driven collaboration and productivity to millions of users around the world, and uses Claude in addition to other third party models as part of their federated approach. With the addition of Claude to its federated approach, Zoom AI Companion, the company’s AI assistant, was able to achieve a 14% accuracy improvement in meeting summaries based on Zoom’s internal testing.
 
@@ -100,13 +95,13 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
+### Canto rebuilds its operating model around agents with Claude
+
+
 ### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
-
-
-### Re-engineering how a global enterprise builds itself

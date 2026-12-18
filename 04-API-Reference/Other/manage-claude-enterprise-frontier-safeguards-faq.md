@@ -2,27 +2,21 @@
 title: "Enterprise Frontier Safeguards FAQ - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-10T06:25:25Z"
+fetched_at: "2026-12-18T06:26:51Z"
 tags: ["api", "enterprise", "rag"]
 ---
 
+2.  [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md)
+
 # Enterprise Frontier Safeguards FAQ
-
-Copy page
-
-
 
 Short answers to common questions about Enterprise Frontier Safeguards, with links to the details.
 
-Copy page
-
-
-
 
 
-Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 
-To set up [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md) (EFS), see [Setup guide](manage-claude-enterprise-frontier-safeguards-setup-console.md).
+To set up [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md) (EFS), follow the [EFS setup guide for your platform](manage-claude-enterprise-frontier-safeguards-setup-console.md).
 
 ## Data and retention
 
@@ -32,9 +26,11 @@ To set up [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-saf
 
 ### How do I get access to EFS?
 
-1.  If the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console already shows **Enterprise Frontier Safeguards**, skip to step 2. Otherwise, contact your Anthropic account team to request access. If you don’t have an account team, complete the [Enterprise Frontier Safeguards request form](https://claude.com/form/enterprise-frontier-safeguards).
+1.  If the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console doesn’t show **Enterprise Frontier Safeguards**, [apply for Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-apply.md).
 2.  Once Anthropic confirms that your organization is eligible, an Organization Admin accepts the terms from the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console.
 3.  To set up EFS, follow the [EFS setup guide for your platform](manage-claude-enterprise-frontier-safeguards-setup-console.md).
+
+On [Claude Models on Google Cloud (Google managed)](manage-claude-enterprise-frontier-safeguards-setup-google-cloud-agent-platform.md), you get access through your Anthropic account team.
 
 On Amazon Bedrock, you get access through AWS. See [Enterprise Frontier Safeguards on Amazon Bedrock](manage-claude-enterprise-frontier-safeguards-setup-amazon-bedrock.md).
 
@@ -48,7 +44,9 @@ No. On Claude Platform, EFS applies to every request to every model in a workspa
 
 ### Do I have to turn on EFS for my whole organization?
 
-No. On Claude Platform, getting access to EFS doesn’t turn EFS on for any workspace. Selecting EFS for one workspace doesn’t change your other workspaces. Access Transparency is an exception on Claude Platform and Claude Models on Google Cloud (Anthropic managed): it turns on for your whole organization. You can’t turn it off. See [Check Access Transparency](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#check-access-transparency). If your organization has a Legacy ZDR arrangement, workspaces on **Legacy ZDR** stay there until you move them, as [Turn on EFS for a workspace](manage-claude-enterprise-frontier-safeguards-setup-console.md#turn-on-efs-for-a-workspace) describes. On Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, create a new workspace instead, and select **Enterprise Frontier Safeguards** as you create it.
+No. On Claude Platform, you [turn on EFS](manage-claude-enterprise-frontier-safeguards-setup-console.md#turn-on-efs-for-a-workspace) one workspace at a time. Your other workspaces, including any on **Legacy ZDR**, don’t change. Access Transparency is an exception. It can turn on for your whole organization, and you can’t turn it off. See [Check Access Transparency](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#check-access-transparency).
+
+With Legacy ZDR on Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, create a new workspace. Select **Enterprise Frontier Safeguards** as you create it.
 
 A request from a workspace on **Legacy ZDR** to a model that [requires 30-day data retention](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements) fails with a 400 error unless Anthropic has authorized your organization to use it under Legacy ZDR. Send those requests from a workspace that uses EFS or Anthropic-managed storage instead.
 
@@ -69,6 +67,10 @@ For where to run workloads with PHI, see [Plan your setup](manage-claude-enterpr
 ### Does EFS support the Batch API?
 
 No, because the [Batch API](../Guides/build-with-claude-batch-processing.md) keeps no Transcript for your team to review. Send each request on its own through the Messages API instead, or send batches from a workspace that isn’t on EFS and has Anthropic Human Review on.
+
+### Can I use the Cyber Verification Program with EFS or Legacy ZDR?
+
+With EFS, yes, on [some platforms](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md#platforms). With Legacy ZDR, you need a [data retention exemption that covers the program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md#legacy-zdr).
 
 ### Does EFS support Anthropic’s Claude Managed Agents service?
 
@@ -180,7 +182,7 @@ Plan your checks and your move to production around these times:
 | Legacy ZDR | [ZDR](manage-claude-api-and-data-retention.md) with real-time safeguards but without automated safety monitoring. Anthropic doesn’t store prompts or responses after the API response is returned, except where needed to comply with law or combat misuse. |
 | Anthropic-managed storage | Storage that Anthropic runs, used by workspaces on the **Anthropic managed** card. |
 | Anthropic managed | A card in the Claude Console for workspaces that use Anthropic-managed storage. It’s the default for the Claude models that [require 30-day data retention](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements). |
-| Enterprise Data Controls | A set of features for EFS eligible workspaces that use Anthropic-managed storage instead of EFS. You can use a customer-managed key (CMEK) and, on Claude Platform, turn off Anthropic Human Review. Anthropic still stores your Sealed Safety Data, so this setup isn’t EFS and isn’t ZDR. See [Enterprise Data Controls](manage-claude-enterprise-frontier-safeguards-overview.md#enterprise-data-controls). |
+| Enterprise Data Controls | A set of features for EFS-eligible workspaces that use Anthropic-managed storage instead of EFS. You can use a customer-managed key (CMEK) and, on Claude Platform, turn off Anthropic Human Review. Anthropic still stores your Sealed Safety Data, so this setup isn’t EFS and isn’t ZDR. See [Enterprise Data Controls](manage-claude-enterprise-frontier-safeguards-overview.md#enterprise-data-controls). |
 | Customer-owned storage | Storing your Sealed Safety Data in a bucket in your own cloud account. See [Set up customer-owned storage](manage-claude-enterprise-frontier-safeguards-external-storage.md) or [Set up customer-owned storage on Google Cloud Storage](manage-claude-enterprise-frontier-safeguards-external-storage.md#google-cloud-storage). |
 | Customer-managed key | An encryption key in your own key management service that encrypts your data. Also called CMEK. See [Use a customer-managed key](manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md). |
 | Human Review | Also called Anthropic Human Review. On Claude Platform with Anthropic-managed storage, if the Claude Console shows **Who reviews flagged cases?**, **Anthropic** turns it on and **My organization** turns it off. With it on, a small, specialized team at Anthropic can review what automated safety monitoring finds. With EFS, it’s always off. See [where you can turn off Anthropic Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review). |
@@ -192,3 +194,5 @@ Plan your checks and your move to production around these times:
 ## Reference
 
 For API details, see [Customer-managed keys in the Admin API](../Endpoints/organization-external-keys.md), the [Compliance API](manage-claude-compliance-api.md), and [Access Transparency](manage-claude-access-transparency.md).
+
+[PreviousCyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md)[NextCustomer-owned storage](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md)

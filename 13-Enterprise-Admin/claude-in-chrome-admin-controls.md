@@ -2,7 +2,7 @@
 title: "Claude in Chrome admin controls | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-17T06:20:56Z"
+fetched_at: "2026-12-18T06:28:10Z"
 tags: ["desktop", "enterprise"]
 ---
 
@@ -27,7 +27,7 @@ To manage Claude in Chrome settings for your organization:
 
 ## Enable or disable the extension
 
-**Important:** Before enabling Claude in Chrome for your organization, review **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)** to understand the risks of browser-based AI, including the prompt injection classifiers, the safeguards in place, and remaining risks.
+**Important:** Before enabling Claude in Chrome for your organization, review **[Use Claude in Chrome safely](../15-Claude-AI-Features/use-claude-in-chrome-safely-claude-help-center.md)** to understand the risks of browser-based AI, including the prompt injection classifiers, the safeguards in place, and remaining risks.
 
 Under **Browser access**, use the **Claude in Chrome** toggle to turn it on or off for your entire organization.
 
@@ -35,7 +35,7 @@ Under **Browser access**, use the **Claude in Chrome** toggle to turn it on or o
 
 - **Enterprise plans:** The extension is on by default unless you've already disabled it. In organizations that have enabled HIPAA, the Claude in Chrome extension stays off until an Owner or Primary Owner turns it on.
 
-Claude in Chrome and Claude Cowork are managed separately. Enabling Claude in Chrome for your organization lets users use the extension. Whether Claude can use it within Cowork is a separate capability setting, and users' browsers still need the extension deployed or installed. Cowork also has a browser built into the Claude Desktop app that doesn't require the extension; it's on by default on Enterprise plans and managed from **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. You can enable Claude in Chrome, the built-in browser, both, or neither. For Cowork admin settings, see **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans)**.
+Claude in Chrome and Claude Cowork are managed separately. Enabling Claude in Chrome for your organization lets users use the extension. Whether Claude can use it within Cowork is a separate capability setting, and users' browsers still need the extension deployed or installed. Cowork also has a browser built into the Claude Desktop app that doesn't require the extension; it's on by default on Enterprise plans and managed from **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. You can enable Claude in Chrome, the built-in browser, both, or neither. For Cowork admin settings, see **[Use Claude Cowork on Team and Enterprise plans](../17-Billing-Plans/use-claude-cowork-on-team-and-enterprise-plans.md)**.
 
 **Note:** When you enable the extension for an Enterprise organization, users are not automatically notified. You may want to communicate availability through your internal channels.
 
@@ -61,7 +61,7 @@ With the HIPAA configuration applied to Claude Code (local mode) and Cowork (loc
 
 **To turn on the Cowork side panel for your organization:**
 
-1.  Enable Cowork in the cloud for your organization in **[Organization settings \> Cowork](https://claude.ai/admin-settings/cowork)**. See **[Use Claude Cowork on Team and Enterprise plans](../17-Billing-Plans/use-claude-cowork-on-team-and-enterprise-plans-claude-help-center.md)**.
+1.  Enable Cowork in the cloud for your organization in **[Organization settings \> Cowork](https://claude.ai/admin-settings/cowork)**. See **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879)**.
 
 2.  Navigate to **[Organization settings \> Capabilities](https://claude.ai/admin-settings/browser-extension)** and, under **Browser access**, turn **Claude in Chrome** on.
 
@@ -109,7 +109,7 @@ To test Claude in Chrome with a subset of users before broader rollout:
 
 3.  Use your IT controls to limit which employees can install the extension.
 
-4.  Share **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)** with pilot users.
+4.  Share **[Use Claude in Chrome safely](../15-Claude-AI-Features/use-claude-in-chrome-safely-claude-help-center.md)** with pilot users.
 
 5.  Gather feedback and expand access over time.
 
@@ -127,6 +127,6 @@ We recommend sharing these resources with users before they start using Claude i
 
 - **[Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome)**: Installation and core capabilities
 
-- **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)**: Risks and best practices
+- **[Use Claude in Chrome safely](../15-Claude-AI-Features/use-claude-in-chrome-safely-claude-help-center.md)**: Risks and best practices
 
 - **[Claude in Chrome permissions guide](https://support.claude.com/en/articles/12902446-claude-for-chrome-permissions-guide)**: How users control what Claude can access

@@ -1,6 +1,6 @@
 # Plugins & Skills
 
-98 pages. The full text of every page is in [llms.txt](llms.txt).
+97 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [Add components to a plugin - Claude Code Docs](plugins-components.md) — Add skills, hooks, MCP servers, and other component types to a Claude Code plugin, with an example that validates for each.
 - [Advanced Plugin Example](claude-code-plugins-plugin-dev-skills-plugin-structure-examples-advanced-plugin.md) — A complex, enterprise-grade plugin with MCP integration and advanced organization.
@@ -71,7 +71,6 @@
 - [Plugin Validator](claude-code-plugins-plugin-dev-agents-plugin-validator.md) — You are an expert plugin validator specializing in comprehensive validation of Claude Code plugin structure, configuration, and components.
 - [Plugin-Specific Command Features Reference](claude-code-plugins-plugin-dev-skills-command-development-references-plugin-features.md) — This reference covers features and patterns specific to commands bundled in Claude Code plugins.
 - [Plugins overview - Claude Code Docs](plugins.md) — Understand what a Claude Code plugin is, when you need one instead of a standalone skill or MCP server, and which page to read to install or create one.
-- [Plugins | Claude Marketplace | Claude by Anthropic](claude-com-plugins.md) — Browse plugins that bundle tools, skills, and integrations for one-click installation.
 - [Pr Test Analyzer](claude-code-plugins-pr-review-toolkit-agents-pr-test-analyzer.md) — You are an expert test coverage analyst specializing in pull request review. Your primary responsibility is to ensure that PRs have adequate test coverage for…
 - [Publish and distribute a plugin - Claude Code Docs](plugins-publish.md) — Publish a Claude Code plugin through your own marketplace or Anthropic’s directory, with a pre-release checklist and how users get updates.
 - [Quickstart - Agent Skills](skill-creation-quickstart.md) — Create your first Agent Skill and see it work in VS Code.

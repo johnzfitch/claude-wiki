@@ -2,7 +2,7 @@
 title: "What is the Ultra plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-17T06:20:09Z"
+fetched_at: "2026-12-18T06:28:24Z"
 tags: ["billing"]
 ---
 
@@ -23,7 +23,7 @@ This article is about paid Ultra plans for individual consumers. If you're part 
 
 - **Access to Claude Code:** Use Claude Code for your terminal-based coding workflows with one unified subscription.
 
-- **Longer, multi-step tasks:** Hand Claude work like reports, spreadsheets, and presentations, and it keeps going in the background. Learn more in **[Claude Cowork and chat are one Claude](../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude-claude-help-center.md)**.
+- **Longer, multi-step tasks:** Hand Claude work like reports, spreadsheets, and presentations, and it keeps going in the background. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
 - **Monthly API credits:** Ultra plans include monthly credits for the Claude API. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 

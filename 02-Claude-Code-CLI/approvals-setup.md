@@ -2,8 +2,8 @@
 title: "Set up Claude Approvals - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals-setup"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:25Z"
-last_modified: "Fri, 11 Dec 2026 05:37:27 GMT"
+fetched_at: "2026-12-18T06:26:29Z"
+last_modified: "Fri, 18 Dec 2026 05:38:15 GMT"
 tags: ["claude-code"]
 ---
 
@@ -74,7 +74,7 @@ rules:
     verdict: { claude: comments, seats: 2 }
     override:
       - { if: "claude/code_review = pass", verdict: { claude: approves, seats: 1 } }
-  - purpose: "A change to the review rules takes two people."
+  - purpose: "A change in a .claude folder takes two people."
     paths: ["**/.claude/**"]
     nested: inherit
     verdict: { claude: comments, seats: 2 }
@@ -95,7 +95,7 @@ rules:
     paths: ["**"]
     verdict: { claude: comments, seats: 2 }
     advisory: [claude/code_review]
-  - purpose: "A change to the review rules takes two people."
+  - purpose: "A change in a .claude folder takes two people."
     paths: ["**/.claude/**"]
     nested: inherit
     verdict: { claude: comments, seats: 2 }
@@ -162,7 +162,7 @@ Five minutes after the merge, comment `@claude approvals rerun` on each one whos
 
 Require Claude Approvals in GitHub
 
-For the default branch and each branch you listed, [require status checks to pass](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) and add **Claude Approvals**. As its source, select the Claude app that reported it.
+Require the check only in a repository whose default branch has a [root policy file](approvals-policy.md#where-to-put-a-policy-file), or that a rule in your [organization policy](approvals-policy.md#organization-policy) matches. In other repositories, a required check can block merges.For the default branch and each branch you listed, [require status checks to pass](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) and add **Claude Approvals**. As its source, select the Claude app that reported it.
 
 4
 

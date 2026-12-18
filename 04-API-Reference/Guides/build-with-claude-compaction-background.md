@@ -2,47 +2,47 @@
 title: "Compaction in the background - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction-background"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-10T06:25:22Z"
+fetched_at: "2026-12-18T06:27:07Z"
 tags: ["api"]
 ---
 
+2.  [Compaction](build-with-claude-compaction.md)
+
 # Compaction in the background
-
-Copy page
-
-
 
 Request an on-demand compaction summary while the conversation continues on its full history, then swap the block in when it arrives.
 
-Copy page
+Chat
 
-
+Compact
 
-Background compaction
+Summary swapped in**
 
 Feature of  
-[On-demand compaction](build-with-claude-compaction-on-demand.md)
+- [On-demand compaction](build-with-claude-compaction-on-demand.md)
 
-[Status](#feature-availability)  
+Status  
 Beta
 
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
+Models  
+- All latest models
+- [Some other models](#feature-availability)
 
-[APIs](#feature-availability)  
-- Messages API
+APIs  
+- Messages API
 
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudGoogle managed
+- Microsoft Foundry
 
-[Beta header](#feature-availability)  
+Header  
 - 
   Copy`compact-2026-09-04`
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Background compaction, often called async compaction, changes two things in the [compaction loop](build-with-claude-compaction-on-demand.md#compact-in-a-loop): the compaction request runs while the conversation continues on its full history, and the swap waits until the block arrives. [Continue from the summary](build-with-claude-compaction-on-demand.md#continue-from-the-summary) and [Handle a missing summary or an error](build-with-claude-compaction-on-demand.md#when-no-summary-comes-back) apply unchanged.
 
@@ -78,6 +78,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -173,125 +175,149 @@ Turns that arrive while the summary is being written are kept turns. If you send
 
 ## Availability
 
-Background compaction
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5, Mythos Preview
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5, Mythos Preview
+- Claude Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5, Sonnet 4.6
 
 Amazon Bedrock
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.1, Fable 5
-- Claude Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5, Opus 4.8, Opus 4.7
+- Claude Sonnet 5
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5, Sonnet 4.6
 
 Claude Models on Google Cloud (Google managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5, Sonnet 4.6
 
 Microsoft Foundry (hosted on Azure)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Additional models  
+- Claude Opus 5, Opus 4.8
+- Claude Sonnet 5
 
 Microsoft Foundry (hosted on Anthropic)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5, Sonnet 4.6
+
+[PreviousKeep recent turns](build-with-claude-compaction-keep-recent-turns.md)[NextKeep thinking blocks valid](build-with-claude-compaction-thinking-blocks.md)

@@ -2,21 +2,16 @@
 title: "Manage customer-owned storage - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-10T06:25:51Z"
+fetched_at: "2026-12-18T06:26:55Z"
 tags: ["api", "rag"]
 ---
 
+2.  [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md)
+3.  [Customer-owned storage](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md)
+
 # Manage customer-owned storage
 
-Copy page
-
-
-
 Check your bucket’s status, fix the bucket if it stops working, and change or stop using it.
-
-Copy page
-
-
 
 Cloud platform
 
@@ -32,7 +27,7 @@ Claude ConsoleAdmin API
 
 
 
-Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 
 Use this page after a workspace uses [customer-owned storage](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md) with [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md) (EFS). It covers how to check your bucket’s status, fix the bucket if it stops working, and change or stop using it.
 
@@ -78,6 +73,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -189,9 +186,9 @@ To stop using your bucket, take it off each workspace first, and remove Anthropi
 
     To remove Anthropic’s access, remove your bucket’s IAM roles with the tool you used to create them. After you remove Anthropic’s access, Sealed Safety Data stays in your bucket until you delete it.
 
-    CloudFormation
-    Terraform
-    Your own tooling
+    CloudFormationCloudFormation
+    TerraformTerraform
+    Your own toolingYour own tooling
 
     CloudFormation
 
@@ -240,6 +237,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -294,6 +293,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -312,11 +313,11 @@ print(f"id: {deleted.id}")
 
 To remove Anthropic’s access, remove your bucket’s IAM roles with the tool you used to create them. After you remove Anthropic’s access, Sealed Safety Data stays in your bucket until you delete it. In a bucket that holds Transcripts and Safety Cases, the lifecycle rules keep expiring those files until you change the rules.
 
-CloudFormation
+CloudFormationCloudFormation
 
-Terraform
+TerraformTerraform
 
-Your own tooling
+Your own toolingYour own tooling
 
 CloudFormation
 
@@ -476,6 +477,8 @@ If you can’t set the key back or you want to use another key, contact your Ant
 
 ### Only some of a workspace request’s changes were saved
 
-If the response says some of the request’s changes might have been saved and others not, send the same request again. Changes already saved aren’t repeated.
+If the response says some of the request’s changes might have been saved and others not, read its message. If it says to set `safeguards_storage` to `none` first, do that. Then, send the same request again. Changes already saved aren’t repeated.
 
-Don’t resend a create request that returns `workspace_created_incomplete`, because the workspace already exists and a second create makes a second workspace. Instead, follow the response’s message, which usually says to update the workspace that `error.details.workspace_id` names. In an organization with a Legacy Zero Data Retention (ZDR) arrangement, if the message says to update `inference_data_privacy`, archive the workspace and create it again in the Claude Console.
+If a create request returns `workspace_created_incomplete`, don’t send it again. The workspace already exists, and a second create makes a second workspace. Follow the response’s message instead. It usually says to update the workspace that `error.details.workspace_id` names. If your organization has Legacy Zero Data Retention (ZDR) and the message says to update the workspace, archive that workspace and create a new one instead.
+
+[PreviousSet up customer-owned storage](manage-claude-enterprise-frontier-safeguards-external-storage.md)[NextFor your customers (beta)](manage-claude-enterprise-frontier-safeguards-platforms.md)

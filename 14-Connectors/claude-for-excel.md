@@ -1,8 +1,8 @@
 ---
 title: "Claude for Microsoft 365 | Claude by Anthropic"
-source_url: "https://www.claude.com/claude-for-excel"
+source_url: "https://www.claude.com/claude-for-powerpoint"
 category: "14-Connectors"
-fetched_at: "2026-12-17T06:20:03Z"
+fetched_at: "2026-12-18T06:26:21Z"
 tags: ["connectors"]
 ---
 
@@ -160,11 +160,11 @@ When a process is right, save it as a skill. The team can use it the same way in
 
 Use dictation to talk to Claude in a sidebar instead of typing.
 
-### Access connectors
+### Access plugins
 
 Pull context from outside sources directly from the sidebar.
 
-[Learn more](../04-API-Reference/Other/partners-mcp.md)
+[Learn more](https://www.claude.com/marketplace/plugins)
 
 ## FAQ
 

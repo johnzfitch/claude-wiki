@@ -2,8 +2,8 @@
 title: "Code Review - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-review"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-08T06:25:21Z"
-last_modified: "Tue, 08 Dec 2026 04:42:45 GMT"
+fetched_at: "2026-12-18T06:26:32Z"
+last_modified: "Fri, 18 Dec 2026 05:38:18 GMT"
 tags: ["claude-code"]
 ---
 
@@ -15,7 +15,7 @@ Catch bugs in GitHub pull requests with Code Review: Claude reviews each change,
 
 Copy pageCopy page
 
-With [Code Review](../15-Claude-AI-Features/product-code-review.md), Claude reviews the pull requests in your GitHub repositories. Several agents read each change alongside the surrounding code, looking for issues such as logic errors, security vulnerabilities, or broken edge cases. A verification step checks findings against the code before they’re reported. Findings arrive as inline comments on the lines concerned, ranked by [severity](code-review-pull-requests.md#severity-levels), with a summary and a check run on the pull request. By itself, a review doesn’t approve or block the pull request. Its result counts toward approvals in a repository whose [Claude Approvals](approvals.md) policy file uses it.
+With [Code Review](../15-Claude-AI-Features/product-code-review.md), Claude reviews the pull requests in your GitHub repositories. Several agents read each change alongside the surrounding code, looking for issues such as logic errors, security vulnerabilities, or broken edge cases. A verification step checks findings against the code before they’re reported. Findings appear as inline comments on the affected lines, ranked by [severity](code-review-pull-requests.md#severity-levels), with a check run on the pull request. By itself, a review doesn’t approve or block the pull request. To set who has to approve based on the review’s result, use a [Claude Approvals](approvals.md) policy file.
 
 Code Review uses AI to review code and may miss bugs, security vulnerabilities, or other issues. A review with no findings doesn’t mean your code is error-free or secure.
 

@@ -2,7 +2,7 @@
 title: "Improving frontend design through Skills | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/improving-frontend-design-through-skills"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-17T06:20:03Z"
+fetched_at: "2026-12-18T06:26:21Z"
 tags: ["plugins", "prompting", "skills"]
 ---
 
@@ -161,7 +161,7 @@ With this skill active, Claude's output improves across several types of fronten
 
 ## **Improving artifact quality in [claude.ai](http://claude.ai) with Skills**
 
-Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
+Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
 
 In addition to the issue with design taste explored above, Claude has another default behavior that limits its ability to generate fantastic frontend artifacts in [claude.ai](http://claude.ai). Currently, when asked to create a frontend, Claude just builds a single HTML file with CSS and JS. This is because Claude understands that frontends must be single HTML files to be properly rendered as artifacts.
 
@@ -217,6 +217,22 @@ Explore more product news and best practices for teams building with Claude.
 [Explore all resources](https://www.claude.com/resources)
 
 
+Article Dec 17, 2026
+
+### How to evaluate new models: four best practices from six teams
+
+Optiver, Rogo, Deloitte, Walleye Capital, Factory, and Box on building evals from real work and finding the right balance between quality and cost.
+
+
+Article Dec 17, 2026
+
+### The path to an AI-native SDLC: where and how to start
+
+The prerequisites and three steps for getting started: agree on targets, find your biggest bottleneck, and fix it with one team.
+
+Claude Code
+
+
 Article Dec 16, 2026
 
 ### How the Claude Code team uses Artifacts
@@ -250,28 +266,5 @@ Article Dec 11, 2026
 Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.
 
 Claude Enterprise
-
-
-Article Dec 8, 2026
-
-### Our PRs doubled every 45 days. Here's how code review kept up.
-
-How we decide which changes need a human reviewer: across the Claude Code CLI and the Claude apps, reverts fell by about two thirds while we landed more than seven times as many changes.
-
-Claude Code
-
-(opens in new tab)[](https://claude.dev/blog/unhobbling-agent-harnesses/)
-
-Article Dec 8, 2026
-
-### Unhobbling agent harnesses
-
-Common harness anti-patterns that hobble frontier models, and two commands in the claude-api skill, harness-audit and prompt-audit, to help you find and fix them.
-
-Claude Platform
-
-1 more: Claude CodeClaude Code
-
-(opens in new tab)
 
 View more

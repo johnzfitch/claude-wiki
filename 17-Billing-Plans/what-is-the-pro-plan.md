@@ -2,7 +2,7 @@
 title: "What is the Pro plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-17T06:21:18Z"
+fetched_at: "2026-12-18T06:28:31Z"
 tags: ["billing"]
 ---
 
@@ -27,7 +27,7 @@ The benefits of the Pro plan are:
 
 - **[Claude Code access](using-claude-code-with-your-pro-or-max-plan.md)**
 
-- **[Longer, multi-step tasks](../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude-claude-help-center.md)**
+- **[Longer, multi-step tasks](https://support.claude.com/en/articles/16761823)**
 
 Learn how to **[sign up for the Pro plan](../21-Account-Support/how-do-i-sign-up-for-the-pro-plan.md)**.
 

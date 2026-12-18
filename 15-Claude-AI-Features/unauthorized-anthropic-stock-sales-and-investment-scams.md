@@ -2,7 +2,7 @@
 title: "Unauthorized Anthropic stock sales and investment scams | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13704655-unauthorized-anthropic-stock-sales-and-investment-scams"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:20:01Z"
+fetched_at: "2026-12-18T06:27:27Z"
 tags: ["claude-ai"]
 ---
 
@@ -63,7 +63,7 @@ Scammers regularly attempt to carry out fraudulent investment schemes falsely cl
 
 Before investing in any opportunity claiming to offer Anthropic stock, we strongly encourage individuals to verify the legitimacy of the offering through official regulatory databases and to seek independent legal and financial advice.
 
-If you have concerns about someone claiming to sell Anthropic stock or marketing access to Anthropic equity, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#e5848b918d978a958c86c88094908c919cc8848980979196a5848b918d978a958c86cb868a88)**. This inbox is only monitored for emails related to stock inquiries.
+If you have concerns about someone claiming to sell Anthropic stock or marketing access to Anthropic equity, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#96f7f8e2fee4f9e6fff5bbf3e7e3ffe2efbbf7faf3e4e2e5d6f7f8e2fee4f9e6fff5b8f5f9fb)**. This inbox is only monitored for emails related to stock inquiries.
 
 If you believe you have been targeted by a stock scam:
 

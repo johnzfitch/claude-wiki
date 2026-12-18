@@ -2,7 +2,7 @@
 title: "How up-to-date is Claude's training data? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8114494-how-up-to-date-is-claude-s-training-data"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-17T06:20:13Z"
+fetched_at: "2026-12-18T06:27:42Z"
 tags: ["safety"]
 ---
 

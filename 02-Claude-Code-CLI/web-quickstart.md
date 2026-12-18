@@ -2,8 +2,8 @@
 title: "Get started with Claude Code in the cloud - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/web-quickstart"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:27Z"
-last_modified: "Thu, 17 Dec 2026 05:36:20 GMT"
+fetched_at: "2026-12-18T06:26:45Z"
+last_modified: "Fri, 18 Dec 2026 06:23:39 GMT"
 tags: ["claude-code", "git", "github"]
 ---
 
@@ -275,7 +275,7 @@ If your organization has [turned off personal environments](cloud-environments.m
 
 The [setup script](cloud-environments.md#setup-scripts) exited with a non-zero status, so the session failed to start or started without whatever the script failed to install. If the session started, you can keep working in it. Common causes:
 
-- A package install failed because the registry isn’t in your [network access level](cloud-environments.md#access-levels). **Limited** with **Allow package managers** checked covers most package managers; **None** blocks them all.
+- A package install failed because the registry isn’t in your [network access level](cloud-environments.md#access-levels). **Limited** with **Allow package managers** checked covers most package managers; **None** blocks their public registries.
 - The script references a file or path that doesn’t exist in a fresh clone.
 - A command that works locally needs a different invocation on Ubuntu.
 

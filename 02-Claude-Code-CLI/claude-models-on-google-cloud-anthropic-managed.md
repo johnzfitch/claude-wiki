@@ -2,8 +2,8 @@
 title: "Claude Code with Claude Models on Google Cloud (Anthropic managed) - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-15T06:24:08Z"
-last_modified: "Sat, 14 Nov 2026 19:09:36 GMT"
+fetched_at: "2026-12-18T06:26:31Z"
+last_modified: "Fri, 18 Dec 2026 05:38:07 GMT"
 tags: ["claude-code"]
 ---
 
@@ -128,7 +128,7 @@ Use the Claude API model IDs that you want from [Models overview](../20-Models/a
 
 With Claude Models on Google Cloud (Anthropic managed), the features you can’t use include:
 
-- [Fast mode](fast-mode.md): you can’t turn it on with `/fast` or the `fastMode` setting
+- [Fast mode](fast-mode.md#use-fast-mode-on-claude-models-on-google-cloud-anthropic-managed) in the Code tab of [Claude Desktop](../16-Mobile-Desktop/desktop.md)
 - [Remote Control](remote-control.md) and [cloud sessions](claude-code-on-the-web.md)
 - [MCP connectors from claude.ai](../06-MCP-Tools/General/mcp.md#use-mcp-servers-from-claude-ai)
 - [Channels](channels.md)
@@ -177,3 +177,9 @@ Follow the steps for [`Google Cloud credentials expired or invalid`](#google-clo
 - [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md): account setup, IAM roles, billing, data retention, and feature support
 - [Enterprise deployment overview](third-party-integrations.md): the other ways to deploy Claude Code, and proxy and gateway setup
 - [Model configuration](model-config.md): model aliases, pinning a model version, and restricting which models users can select
+
+
+Claude Platform on AWS
+
+
+Google Cloud's Agent Platform

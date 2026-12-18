@@ -349,7 +349,7 @@ The `evaluation` object takes one of the forms in the following table.
 
 When `evaluation.type` is `"auto"`, its nested `evaluated_permission.type` repeats the event’s top-level `evaluated_permission`, so you can read the outcome from either field. A `reason_code` is a value for your client to branch on and keep in audit records, not text to display to end users.
 
-`evaluation` is absent in two cases. When the agent names a tool that is not enabled in the session, the server denies the call without evaluating a policy: the event carries `evaluated_permission: "deny"` and no `evaluation`. Events recorded before `evaluation` was introduced also omit it: read those as `always_allow` when `evaluated_permission` is `"allow"` and as `always_ask` when it is `"ask"`. In a session with async tools, see [How scripts run](https://platform.claude.com/docs/en/managed-agents/async-tools-rules#how-scripts-run) for which calls to a tool that is not enabled have an event.
+`evaluation` is absent in two cases. When the agent names a tool that is not enabled in the session, the server denies the call without evaluating a policy: the event carries `evaluated_permission: "deny"` and no `evaluation`. Events recorded before `evaluation` was introduced also omit it: read those as `always_allow` when `evaluated_permission` is `"allow"` and as `always_ask` when it is `"ask"`. In a session with async tools, see [How scripts run](managed-agents-async-tools-rules.md#how-scripts-run) for which calls to a tool that is not enabled have an event.
 
 On [Amazon Bedrock](managed-agents-amazon-bedrock.md#permission-policy-defaults) and [self-hosted Claude Managed Agents](managed-agents-self-hosted-differences.md#features-that-behave-differently), an `agent.custom_tool_use` event has `evaluated_permission` only if one of the agent’s custom tools sets a `permission_policy`.
 
@@ -389,7 +389,7 @@ If you send a `user.tool_confirmation` for an event whose `evaluated_permission`
 
 To answer interactively instead, use `ant beta:sessions connect`, which shows the waiting call and sends this event when you allow or deny it. See [Connect to a Managed Agents session from your terminal](cli-sdks-libraries-cli-sessions-connect.md#follow-and-steer-the-session).
 
-In a session with async tools, the agent’s other work can continue while a call waits for confirmation. A call that you allow can start while an earlier call still waits. The `session.status_idle` event might never come. When the call’s tool-use event arrives, answer the call with that event’s ID. See [how approvals work with async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-safety#approvals-hold-one-call).
+In a session with async tools, the agent’s other work can continue while a call waits for confirmation. A call that you allow can start while an earlier call still waits. The `session.status_idle` event might never come. When the call’s tool-use event arrives, answer the call with that event’s ID. See [how approvals work with async tools](managed-agents-async-tools-safety.md#approvals-hold-one-call).
 
 In the following examples, the tool-use event IDs come from the `stop_reason.event_ids` array of the `session.status_idle` event for calls whose `evaluated_permission` is `ask`. Learn more about [receiving events](managed-agents-events-and-streaming.md#stream-events) in the Session event stream guide, or [subscribe to webhooks](managed-agents-webhooks.md) to receive a notification when a session pauses for input.
 

@@ -2,8 +2,7 @@
 title: "Claude for Financial Advisors | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/financial-advisors"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:21:04Z"
-last_modified: "Thu, 17 Dec 2026 06:12:35 GMT"
+fetched_at: "2026-12-18T06:28:51Z"
 tags: ["case-studies", "cli"]
 ---
 
@@ -109,7 +108,7 @@ Client data stays safe, you stay in control.
 
 Claude connects to your custodian, portfolio, planning, and CRM systems, plus the tools you use to communicate and sign.
 
-[Browse connectors](../04-API-Reference/Other/partners-mcp.md)
+[Browse plugins](https://www.claude.com/marketplace/plugins)
 
 ### Ready-to-run advisor workflows
 
@@ -117,7 +116,7 @@ Use the plugin to tailor Claude to advisor workflows like client onboarding, mee
 
 ### Works for how RIAs run
 
-Claude comes configured for an independent practice. The connectors, workflows, and approval steps a firm needs are ready on day one, with a guided path to help every advisor use it.
+Claude comes configured for an independent practice. The plugins, workflows, and approval steps a firm needs are ready on day one, with a guided path to help every advisor use it.
 
 [Learn more (opens in new tab)](https://www.claude.com/blog/claude-for-financial-advisors)
 
@@ -153,8 +152,8 @@ Prompt
 
 Prompt
 
-- [Wealthbox](https://www.claude.com/marketplace/connectors/wealthbox)
-- [Addepar MCP](https://www.claude.com/marketplace/connectors/addepar)
+- [Wealthbox](https://www.claude.com/marketplace/plugins/wealthbox-connector)
+- [Addepar MCP](https://www.claude.com/marketplace/plugins/addepar)
 - Envestnet
 
 ### Walk in knowing the whole household
@@ -195,20 +194,20 @@ Tag @Claude in any Slack thread and it picks up your team’s context. Ask it to
 
 Use the plugin to tailor Claude to advisor workflows like client onboarding, meeting prep and follow-up, portfolio reviews, proposals, and compliance reviews with built-in review steps and audit trails.
 
-[Learn more](../08-Plugins-Skills/claude-com-plugins.md)
+[Learn more](../04-API-Reference/Other/partners-mcp.md)
 
 Use plugins in Claude
 
-Plugins customize how Claude works for your role, team, and company. Each plugin bundles skills, connectors, and sub-agents into a single package, so you get a ready-to-go setup.
+Plugins customize how Claude works for your role, team, and company. Each plugin bundles skills, tools, and sub-agents into a single package, so you get a ready-to-go setup.
 
-[Learn more](../15-Claude-AI-Features/use-plugins-in-claude.md)
+[Learn more](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
 
 
 ## Connect Claude to your tools
 
 Claude connects to your custodian, portfolio, planning, and CRM systems, plus the tools you use to communicate and sign.
 
-[Explore connectors](../04-API-Reference/Other/partners-mcp.md)
+[Explore plugins](https://www.claude.com/marketplace/plugins)
 
 ## Financial advisor resources
 
@@ -246,7 +245,7 @@ Claude for Financial Advisors is a [plugin (opens in new tab)](https://www.claud
 
 ### Which systems does it connect to?
 
-Claude for Financial Advisors [connects (opens in new tab)](../04-API-Reference/Other/partners-mcp.md) to your custodian, portfolio, planning, and CRM systems: Addepar, BlackRock, Charles Schwab, Envestnet, iCapital, Orion, SS&C Black Diamond, Vanguard, Wealthbox, Wealth.com, and Zocks. It also works with Microsoft 365, Salesforce, Docusign, and Box.
+Claude for Financial Advisors [connects (opens in new tab)](https://www.claude.com/marketplace/plugins) to your custodian, portfolio, planning, and CRM systems: Addepar, BlackRock, Charles Schwab, Envestnet, iCapital, Orion, SS&C Black Diamond, Vanguard, Wealthbox, Wealth.com, and Zocks. It also works with Microsoft 365, Salesforce, Docusign, and Box.
 
 ### Do I need IT to set it up?
 
@@ -254,7 +253,7 @@ Setting up Claude for Financial Advisors is easy to do, and you don’t need IT 
 
 ### What if my custodian or CRM isn’t on the list yet?
 
-If your custodian or CRM isn’t on our list yet, [let us know (opens in new tab)](https://www.claude.com/contact-sales/financial-services). The directory of connectors keeps growing, and we’d love to hear which platforms matter most to your practice.
+If your custodian or CRM isn’t on our list yet, [let us know (opens in new tab)](https://www.claude.com/contact-sales/financial-services). The directory of plugins keeps growing, and we’d love to hear which platforms matter most to your practice.
 
 ### Which plan do I need?
 

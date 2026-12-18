@@ -2,7 +2,8 @@
 title: "Copy.ai Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/copy-ai"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:22:18Z"
+fetched_at: "2026-12-18T06:28:18Z"
+last_modified: "Fri, 18 Dec 2026 06:13:48 GMT"
 tags: ["api", "case-studies"]
 ---
 
@@ -97,13 +98,13 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
+### Canto rebuilds its operating model around agents with Claude
+
+
 ### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
-
-
-### Re-engineering how a global enterprise builds itself

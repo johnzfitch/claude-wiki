@@ -2,7 +2,7 @@
 title: "Get started with Claude Whiteboards | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:21:32Z"
+fetched_at: "2026-12-18T06:27:39Z"
 tags: ["claude-ai"]
 ---
 
@@ -13,7 +13,7 @@ Updated today
 
 Claude Whiteboards is a shared board for thinking through ideas with Claude. Talk, type, or sketch, and Claude organizes your ideas into diagrams, flows, and groups on the board. This guide covers starting a whiteboard, working on it with Claude and your team, using it in a call, and turning it into a doc or deck.
 
-Claude Whiteboards is available in beta on Pro, Max, Ultra, Team, and Enterprise plans on web, Claude Desktop, and Claude Mobile. It’s on by default on Team plans.
+Claude Whiteboards is available on all plans, including Free, on web, Claude Desktop, and Claude Mobile. This is rolling out now, so you may not see it yet. On the Free plan, your boards are private and can't be shared. It's on by default on Team plans.
 
 For most Enterprise organizations, it turns on by default on January 6, 2027, unless an Owner or Primary Owner has already saved a setting. From December 18, an owner can select "Keep disabled" in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)** to keep it off. It stays off by default for organizations with customer-managed encryption keys (CMEK) or organization-wide zero data retention (ZDR), and isn't available to organizations with K-12 terms or a hybrid deployment.
 
@@ -81,9 +81,7 @@ Learn more about **[how usage and length limits work](../22-Safety-Policy/how-do
 
 ## Current limitations
 
-Claude Whiteboards is in beta. At launch:
-
-- **Data controls:** Claude Whiteboards isn’t available to organizations with HIPAA-ready configurations. In organizations with zero data retention for Claude Code, it’s available in chat and Cowork, isn’t covered by zero data retention, and isn’t available in Claude Code.
+- **Data controls:** Claude Whiteboards isn’t available to organizations with HIPAA-ready configurations. It's off by default for organizations with customer-managed encryption keys (CMEK) or organization-wide zero data retention (ZDR), and isn't available to organizations with K-12 terms or a hybrid deployment. In organizations with zero data retention for Claude Code, it’s available in chat and Cowork, isn’t covered by zero data retention, and isn’t available in Claude Code.
 
 - **Asking Claude on the board:** "Ask Claude" appears in the board's toolbar on the web, including phone browsers, and in Claude Desktop. In a small window, it can show as "Chat" or an icon. It doesn't appear in Claude Mobile, so ask in the chat instead. Most people you invite from outside your organization don't get "Ask Claude" on your board.
 

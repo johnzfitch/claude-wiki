@@ -2,7 +2,7 @@
 title: "GC AI Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/gc-ai"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:21:38Z"
+fetched_at: "2026-12-18T06:29:20Z"
 tags: ["api", "case-studies"]
 ---
 

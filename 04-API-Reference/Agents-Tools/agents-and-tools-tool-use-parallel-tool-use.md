@@ -51,7 +51,7 @@ Whichever strategy you use, return one `tool_result` for each `tool_use` block, 
 
 The [computer use tool](agents-and-tools-tool-use-computer-use-tool.md#batch-actions) and the [browser use tool](agents-and-tools-tool-use-browser-use-tool.md#batch-actions) are stricter. When Claude returns several of their member tool calls in one turn (a batch action), run them sequentially in the order they appear and stop at the first failure; each tool defines the exact text to return for the calls you skip.
 
-With [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), an optional feature for slow custom tools, a call’s `tool_result` block in the next user message can have `status: "running"`. Send the tool’s output in later messages.
+With [async tools](agents-and-tools-tool-use-async-tools.md), an optional feature for slow custom tools, a call’s `tool_result` block in the next user message can have `status: "running"`. Send the tool’s output in later messages.
 
 ## Test parallel tool calls
 
@@ -371,7 +371,7 @@ Specifically for parallel tool use:
 - **Wrong:** a separate user message for each tool result
 - **Correct:** all tool results together in a single user message
 
-With [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), this rule applies to each call’s first `tool_result` block. The later blocks of a running call go in later messages.
+With [async tools](agents-and-tools-tool-use-async-tools.md), this rule applies to each call’s first `tool_result` block. The later blocks of a running call go in later messages.
 
 ```python
 // Wrong: separate user messages reduce parallel tool use

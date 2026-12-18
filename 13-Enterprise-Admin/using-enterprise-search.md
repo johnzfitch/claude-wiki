@@ -2,7 +2,7 @@
 title: "Use enterprise search | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12489464-using-enterprise-search"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-17T06:20:53Z"
+fetched_at: "2026-12-18T06:28:07Z"
 tags: ["enterprise", "search"]
 ---
 

@@ -2,8 +2,7 @@
 title: "Claude Team plan for scientists | Claude by Anthropic"
 source_url: "https://www.claude.com/programs/team-plan-for-scientists"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:21:57Z"
-last_modified: "Thu, 17 Dec 2026 06:17:37 GMT"
+fetched_at: "2026-12-18T06:28:48Z"
 tags: ["claude-ai", "search"]
 ---
 
@@ -79,7 +78,7 @@ Work backward from target properties to candidate structures, validate them with
 
 Work across your literature databases, research platforms, and productivity tools in one place.
 
-[Explore connectors](../04-API-Reference/Other/partners-mcp.md)
+[Explore plugins](https://www.claude.com/marketplace/plugins)
 
 ## Products and programs to support scientists
 
@@ -111,7 +110,7 @@ regularly \$20/month
 [Verify now (opens in new tab)](https://claude.ai/labs-verification/attestation)
 
 - Access to Claude Science, Code, & Cowork
-- Connectors to scientific databases and skills
+- Plugins for scientific databases and skills
 - Shared projects and file creation
 - Central billing and administration
 - Single sign-on (SSO)
@@ -260,7 +259,7 @@ If you are a for-profit company, contract research organization, or industry R&D
 
 ### What’s included in this discounted Claude Team plan?
 
-The plan includes everything in Claude Team: shared projects, Claude Science, Code, Cowork, file creation, built-in connectors to research databases, single sign-on, and central billing and administration with a minimum purchase of 1 seat.
+The plan includes everything in Claude Team: shared projects, Claude Science, Code, Cowork, file creation, built-in plugins for research databases, single sign-on, and central billing and administration with a minimum purchase of 1 seat.
 
 ### If I don’t qualify, which plan is right for me?
 

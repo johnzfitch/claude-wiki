@@ -2,11 +2,13 @@
 title: "Deploy Claude Desktop for Windows | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12622703-deploy-claude-desktop-for-windows"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-17T06:20:39Z"
+fetched_at: "2026-12-18T06:27:22Z"
 tags: ["desktop"]
 ---
 
 # Deploy Claude Desktop for Windows
+
+November 17, 2026
 
 
 Administrators on Team or Enterprise plans can deploy Claude Desktop automatically across their organization to manage installations and updates centrally. We offer MSIX packages for Windows deployments via Microsoft Intune, SCCM, Group Policy, or PowerShell.
@@ -25,7 +27,7 @@ Claude Desktop for Windows requires the **[Virtual Machine Platform](https://sup
 
 The feature takes effect after the machine restarts. The `-NoRestart` flag suppresses the automatic restart for silent deployment, so schedule one through your management tool.
 
-**Note:** You can run your endpoint detection and response (EDR) sensor in Cowork in beta. Learn more about **[running your EDR sensor in Claude Cowork](../15-Claude-AI-Features/run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork.md)**.
+**Note:** You can run your endpoint detection and response (EDR) sensor in Cowork in beta. Learn more about **[running your EDR sensor in Claude Cowork](https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork)**.
 
 ## Download
 

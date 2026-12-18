@@ -60,7 +60,7 @@ The unified HIPAA configuration is an organization setting on Claude Enterprise 
 
 The Claude Code extensions for VS Code and JetBrains aren’t part of (local mode). They keep working with the HIPAA configuration applied, but your BAA doesn’t cover them. See the [Implementation Guide](https://trust.anthropic.com/resources?s=l1wrssd9hsbi4gak0tp5a6&name=%5Banthropic%5D-hipaa-ready-offering-implementation-guide) for the full list of Eligible Services.
 
-This page is for the IT or security administrator who prepares developers’ computers, and for the Owner who turns on cloud features. The Primary Owner of your Claude organization applies the configuration itself. [Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731) explains what your BAA includes, which settings turn off, and how to apply the configuration. If members of your organization also use Cowork, follow [Set up Cowork (local mode) for a HIPAA-ready organization](https://claude.com/docs/cowork/hipaa-setup) as well. It covers the Claude Desktop policy and Cowork’s local data. The table shows when to do each part of the setup:
+This page is for the IT or security administrator who prepares developers’ computers, and for the Owner who turns on cloud features. The Primary Owner of your Claude organization applies the configuration itself. [Unified Claude Coverage for HIPAA customers](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md) explains what your BAA includes, which settings turn off, and how to apply the configuration. If members of your organization also use Cowork, follow [Set up Cowork (local mode) for a HIPAA-ready organization](https://claude.com/docs/cowork/hipaa-setup) as well. It covers the Claude Desktop policy and Cowork’s local data. The table shows when to do each part of the setup:
 
 | When | What to do |
 |:---|:---|
@@ -79,7 +79,7 @@ Ask developers to back up [local work](#manage-local-session-data) before you [d
 
 ### [](#check-how-developers-sign-in-and-connect)Check how developers sign in and connect
 
-The HIPAA configuration takes effect only in sessions where a developer signs in with a Claude Enterprise account and Claude Code connects directly to the Claude API. On any other connection, developers can keep using Claude Code, but it doesn’t apply the [HIPAA configuration](#what-developers-see-in-claude-code). The table shows which connections are eligible. To find out whether your BAA covers a session in a “No” row, see [Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731).
+The HIPAA configuration takes effect only in sessions where a developer signs in with a Claude Enterprise account and Claude Code connects directly to the Claude API. On any other connection, developers can keep using Claude Code, but it doesn’t apply the [HIPAA configuration](#what-developers-see-in-claude-code). The table shows which connections are eligible. To find out whether your BAA covers a session in a “No” row, see [Unified Claude Coverage for HIPAA customers](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md).
 
 | How Claude Code connects | Eligible for the HIPAA configuration |
 |:---|:---|
@@ -184,7 +184,7 @@ Even with these keys deployed, some sessions can still run without the HIPAA con
 - **Server-managed settings**: if your organization also uses [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), have an Owner add the same keys there. [How Claude Code combines managed sources](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) explains which source applies.
 - **Versions older than v2.1.285**: these versions ignore `allowedProviders`, so they can still start on a cloud provider or a gateway. To make v2.1.163 through v2.1.284 refuse to start, you can add [`requiredMinimumVersion`](settings-reference.md#requiredminimumversion) set to `"2.1.285"` to the same managed settings as the [sample keys](#deploy-managed-settings). Versions before v2.1.163 ignore `requiredMinimumVersion` as well as `allowedProviders`, so [update those computers](#update-claude-code-and-claude-desktop).
 
-To find out whether your BAA covers a session that runs without the HIPAA configuration, see [Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731).
+To find out whether your BAA covers a session that runs without the HIPAA configuration, see [Unified Claude Coverage for HIPAA customers](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md).
 
 ### [](#restrict-claude-desktop-sign-in)Restrict Claude Desktop sign-in
 
@@ -297,7 +297,7 @@ If cloud sessions need a domain, such as a package registry, have an Owner allow
 
 Add the permissions to custom roles
 
-If your organization uses [custom roles](https://support.claude.com/en/articles/13930452), add the permissions at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles), so that members with those roles can use the features. Remote Control needs both the cloud sessions permission and the **Claude Code remote control** permission. Scheduled tasks have their own permission.
+If your organization uses [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), add the permissions at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles), so that members with those roles can use the features. Remote Control needs both the cloud sessions permission and the **Claude Code remote control** permission. Scheduled tasks have their own permission.
 
 8
 
@@ -339,7 +339,7 @@ These limits apply even after an Owner turns cloud sessions on:
 
 ## [](#what-developers-see-in-claude-code)What developers see in Claude Code
 
-With the HIPAA configuration applied, some Claude Code features are off or behave differently in the terminal. The table lists the changes developers are most likely to ask you about. For the earlier configuration, the [HIPAA feature availability table](../13-Enterprise-Admin/business-associate-agreements-baa-for-commercial-customers.md) lists Claude Code and Cowork features, including the ones an Owner can turn back on. For the unified one, see [Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731).
+With the HIPAA configuration applied, some Claude Code features are off or behave differently in the terminal. The table lists the changes developers are most likely to ask you about. For the earlier configuration, the [HIPAA feature availability table](../13-Enterprise-Admin/business-associate-agreements-baa-for-commercial-customers.md) lists Claude Code and Cowork features, including the ones an Owner can turn back on. For the unified one, see [Unified Claude Coverage for HIPAA customers](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md).
 
 | What a developer notices | Why |
 |:---|:---|

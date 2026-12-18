@@ -2,7 +2,7 @@
 title: "How do I sign up for Claude Pro on Claude for Android? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9612892-how-do-i-sign-up-for-claude-pro-on-claude-for-android"
 category: "21-Account-Support"
-fetched_at: "2026-12-17T06:21:22Z"
+fetched_at: "2026-12-18T06:28:35Z"
 tags: ["account"]
 ---
 

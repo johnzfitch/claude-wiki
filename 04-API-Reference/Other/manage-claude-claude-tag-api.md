@@ -2,21 +2,13 @@
 title: "Claude Tag API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/claude-tag-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:23:28Z"
+fetched_at: "2026-12-18T06:26:48Z"
 tags: ["api", "slack"]
 ---
 
 # Claude Tag API
 
-Copy page
-
-
-
-Manage Claude Tag in Slack for your Claude Enterprise organization from your own systems: read and change settings on Slack channels and workspaces, see which settings apply and why, and attach Access bundles.
-
-Copy page
-
-
+Manage Claude Tag in Slack for your Claude Enterprise organization from your own systems: read and change settings on Slack channels and workspaces, see which settings apply and why, attach Access bundles, and change their instructions, repositories, and plugins.
 
 [Claude Tag](https://claude.com/docs/claude-tag/overview) is Claude working as a teammate in Slack: someone mentions Claude in a channel and Claude answers in the thread. The Claude Tag API lets you read and change Claude Tag’s settings for Slack channels and workspaces from your own systems. Without it, people change them by hand. For example, an organization owner uses the [Claude Tag settings](https://claude.ai/admin-settings/claude-tag) page in claude.ai (**Claude Tag** under **Organization settings**). Use the API to turn Claude on channel by channel from an approval workflow. It also lets you keep your configuration in version control or audit what applies in every channel.
 
@@ -34,16 +26,18 @@ Every request must include the [beta header](../Endpoints/beta-headers.md) `anth
 
 ## Endpoints
 
-The API exposes 14 endpoints across four resources:
+The following table lists 19 endpoints across six resources:
 
 [TABLE]
 
-The API covers Slack. These tasks stay in claude.ai:
+The API covers Slack. Some tasks stay in claude.ai, including the following:
 
 - Connecting or disconnecting a Slack workspace or Enterprise Grid
 - Changing your organization’s Slack defaults
-- Creating Access bundles, or changing anything about one other than its instructions
-- Setting Claude Tag spend limits
+- Creating or deleting an Access bundle
+- Changing an Access bundle’s name or description
+- Managing Claude Tag spend limits
+- Changing a Claude Tag setting that is not a field of `settings` (see [Settings in this API](#settings))
 
 ## Prerequisites
 
@@ -51,9 +45,9 @@ The API covers Slack. These tasks stay in claude.ai:
 - Your primary owner creates an Enterprise Admin API key on the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**API** under **Organization settings**). The key needs the `read:claude_tag` scope, the `write:claude_tag` scope, or both. See [Create a key for a Claude Enterprise organization](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-enterprise-organization).
 - Every cURL request carries the `x-api-key`, `anthropic-version: 2026-10-21`, and `anthropic-beta: experimental-claude-tag-2026-10-21` headers. A request with a JSON body also carries `content-type: application/json`. For the `anthropic-version` header’s values, see [API versions](../Endpoints/versioning.md).
 
-In Python, TypeScript, C#, Go, Java, PHP, and Ruby, the SDK exposes these endpoints under `client.beta.organization.claude_tag`, and the [`ant` CLI](cli-sdks-libraries-cli-quickstart.md) under `ant beta:organization:claude-tag`; they send the `anthropic-version` and `anthropic-beta` headers for you. The examples on this page read the Admin API key from the `ANTHROPIC_API_KEY` environment variable. Where an SDK or the CLI fetches more pages for you, `limit` sets the page size, not the total (see [Pagination](#pagination)).
+The SDK exposes these endpoints under `client.beta.organization.claude_tag`. The [`ant` CLI](cli-sdks-libraries-cli-quickstart.md) exposes them under `ant beta:organization:claude-tag`. The SDK and the CLI send the `anthropic-version` and `anthropic-beta` headers for you. The examples on this page read the Enterprise Admin API key from the `ANTHROPIC_API_KEY` environment variable. Where the SDK or the CLI fetches more pages for you, `limit` sets the page size, not the total (see [List pagination](#pagination)).
 
-API keys belong to the organization and keep working after the person who created them leaves. Do not share them or check them into source control.
+Enterprise Admin API keys belong to the organization and keep working after the person who created them leaves. Do not share them or check them into source control.
 
 ## Quick start
 
@@ -76,6 +70,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -109,7 +107,8 @@ Response
         "instructions": "Answer in English unless asked otherwise.",
         "model": null,
         "environment_id": null,
-        "guest_policy": null
+        "guest_policy": null,
+        "reply_mode": null
       },
       "sources": {
         "enabled": null,
@@ -121,7 +120,8 @@ Response
         ],
         "model": null,
         "environment_id": null,
-        "guest_policy": null
+        "guest_policy": null,
+        "reply_mode": null
       },
       "created_at": "2026-09-02T17:04:11Z",
       "updated_at": "2026-10-06T09:41:53Z"
@@ -131,14 +131,14 @@ Response
 }
 ```
 
-A setting that is `null` in `settings` is not set on this workspace, so the workspace inherits it and has no source for it. To read what applies instead, see [Stored and inherited values](#stored-and-inherited-values).
+A setting that is `null` in `settings` is not set on this workspace, so the workspace inherits it and has no source for it. The exception is [`reply_mode`](#reply-mode), which is always `null` on a workspace. To read what applies instead, see [Stored and inherited values](#stored-and-inherited-values).
 
 ## Scopes
 
 | Scope | Grants |
 |----|----|
-| `read:claude_tag` | Every `GET` endpoint on this page. |
-| `write:claude_tag` | Every `POST` and `DELETE` endpoint on this page. It does not grant reads, although the response to a change holds the changed resource. |
+| `read:claude_tag` | Every `GET` endpoint of this API. |
+| `write:claude_tag` | Every `POST` and `DELETE` endpoint of this API. It does not grant reads, although the response to a change holds the changed resource. |
 
 A key can carry both scopes. An integration that looks a channel up and then changes it needs both. No other scope grants access to these endpoints, and a key created in the Claude Console does not work here.
 
@@ -152,20 +152,22 @@ The key must belong to the organization as a whole. The organization is always t
 |----|----|
 | Slack workspace | A Slack workspace. Slack’s own API calls it a team, so Slack’s own workspace ID on this page is the team ID there. It is unrelated to a Claude Platform workspace, whose IDs start with `wrkspc_`. |
 | Slack defaults | **Default Slack access**: the settings that apply to every workspace and channel. An organization owner changes them in claude.ai; this API shows where a channel or workspace inherits from them. |
-| Settings level | A [scope](https://claude.com/docs/claude-tag/admins/customize): a channel, a workspace, or the Slack defaults |
+| Settings level | A [Claude Tag scope](https://claude.com/docs/claude-tag/admins/customize): a channel, a workspace, or the Slack defaults |
 | Bundle | An Access bundle ([Claude Tag glossary](https://claude.com/docs/claude-tag/concepts/glossary#access-bundle)) |
 | `enabled` | The **Enable Claude Tag in Slack** toggle |
-| `instructions` | **Custom instructions** |
+| `instructions` in `settings` | **Custom instructions** |
+| `instructions` on a Bundle | The Access bundle’s **Instructions** |
 | `model` | **Model** |
 | `environment_id` | **Environment** |
 | `guest_policy` | **How should Claude work in channels with guests**: `restrict` is **Restrict**, `channel_only` is **Channel only**, and `allow` is **Full access** |
+| `reply_mode` | **How Claude participates** (see [Reply mode](#reply-mode)) |
 
 ### Set-up channels and workspaces
 
 A channel or workspace is **set up** when Claude Tag holds a settings record for it. Only a set-up channel or workspace has an `id`, and only those are listed: Slack, not this API, holds the full list of a workspace’s channels.
 
 - A **workspace** is set up when an organization owner connects it in claude.ai. When an owner connects a Slack Enterprise Grid, the Grid’s workspaces are set up shortly afterward. Claude’s first use in a workspace, or the first channel you [set up](#set-up-a-channel) in it, sets up any that was not. No other endpoint sets up a workspace, and none removes one.
-- A **channel** is set up in claude.ai, by Claude’s first use in it, or with [Set up a channel](#set-up-a-channel).
+- A **channel** is set up in claude.ai, with [Set up a channel](#set-up-a-channel), or by Claude’s first use in it. The first use usually happens when a person adds Claude to it in Slack.
 
 Your organization owns a workspace while its connection to that workspace is active, and owns the channels in it. A Slack Enterprise Grid groups several workspaces under one company. While your organization’s connection to a Grid is active, it also owns every workspace in the Grid that no other organization has connected. Such a workspace is a workspace like any other: once it is set up, it has an `id`, is listed, and can be read, changed, and given Bundles, and its channels can be listed. The Grid itself is not a resource of this API and has no `id`. A channel or workspace you do not own returns the same `404` as one that does not exist.
 
@@ -196,7 +198,7 @@ An `id` does not change while the channel or workspace is set up, whatever you c
 
 ### Settings
 
-Each settings level stores the same five settings, all optional:
+Only a channel stores `reply_mode`. Each settings level can store the other five settings. Every setting is optional:
 
 | Setting | Type | Description |
 |----|----|----|
@@ -205,10 +207,43 @@ Each settings level stores the same five settings, all optional:
 | `model` | string | The model new sessions start on: a [model ID](../../20-Models/about-claude-models-overview.md) your organization can use with Claude Tag. At most 128 characters. |
 | `environment_id` | string | The environment sessions run in: an active environment of your organization, prefixed `env_`, or a self-hosted runner pool of your organization that every member may use, prefixed `ccpool_`. |
 | `guest_policy` | object | What Claude does in a channel while a Slack guest is in it, for everyone in the channel: `{"type": "allow"}` (Claude answers), `{"type": "restrict"}` (Claude does not answer), or `{"type": "channel_only"}` (Claude answers with only the Bundles attached to the channel itself; if `channel_only` is not available to your organization, a request that sets it returns `400`). See [Restrict guest channels](https://claude.com/docs/claude-tag/admins/restrict-access#restrict-guest-channels) for what it means in channels shared through Slack Connect or across an Enterprise Grid. |
+| `reply_mode` | object | How Claude takes part in the channel, such as `{"type": "mention_only"}`. See [Reply mode](#reply-mode). |
 
 `model` and `environment_id` are checked when you write them and not again: if the model or environment later changes, responses keep returning the stored value.
 
 A runner pool that only some members may use (a restricted pool) is chosen by an organization owner in claude.ai, and a read of a settings level on one returns its `ccpool_` ID like any other. A request that would put a settings level on one, or that changes or clears `environment_id` on a settings level that stores one, returns `400` with `error_code: "runner_pool_restricted"`. A pool your organization does not have returns the same `404` as an unknown environment.
+
+### Reply mode
+
+`reply_mode` determines how Claude takes part in a channel. Its `type` is one of the following:
+
+| `type` | Name in claude.ai | Meaning |
+|----|----|----|
+| `automatic` | **Respond automatically** | Claude reads the channel and replies when it can help. Claude can stop reading a quiet or busy channel on its own. |
+| `mention_only` | **Only when @-mentioned** | Claude replies when a person @-mentions it. In a thread that Claude is already part of, Claude can also reply with no mention. In a [code channel](#stored-and-inherited-values), Claude also replies to a person’s messages with no mention. |
+| `always_awake` | **Always awake** | Claude does the same as under `automatic` but does not stop reading the channel on its own. If this mode is not available in the channel, a request that sets it returns `400`. |
+| `thread` | **Start a thread session for every top-level message** | Claude starts a session in a thread under each new top-level message from a workspace member. Some messages do not start a session. This mode is available only after Claude has been used in the channel. It is not available in a code channel or in a channel that is shared with another organization or across workspaces. It might not be available to your organization. |
+
+See [Control when Claude Tag responds](https://claude.com/docs/claude-tag/users/when-claude-responds) for the details of each mode.
+
+The rules for `reply_mode` differ from those of the other settings:
+
+- **Only a channel stores it.** It is always `null` on a workspace. A channel does not inherit it.
+- **`null` means that the channel stores no reply mode.** A reply mode that a person chose in Slack still applies, and a later read can return it. If nobody chose one, Claude uses `automatic`. A channel can start at `always_awake` if a person attaches it to an [on-call setup](https://claude.com/docs/claude-tag/admins/setup-oncall) before Claude is used in it. That person can pick another mode.
+- **People also change it.** A channel can store a reply mode that a person chose in Slack or claude.ai, even while [read-only mode](#read-only-mode) is on. Each change replaces what is stored.
+- **A `409` does not always mean that nothing changed.** On a channel shared across workspaces of an Enterprise Grid, the change can take effect even when the request returns `409`. Read the channel again.
+- **It can be changed but never cleared.** To get Claude’s default behavior back, send `automatic`. Sending `null` to a workspace or to a channel that stores none changes nothing.
+
+A request returns `400` in any of the following cases:
+
+- It sends `null` to a channel that stores a reply mode.
+- It sends a value other than `null` to a workspace.
+- It sends a string.
+- It sends an object with no `type` or an unknown `type`.
+- It sends `always_awake` or `thread` to a channel where that mode is not available, unless the channel already stores that mode.
+- It sends a value other than `null` to a channel that cannot store one. That can include a channel stored under an Enterprise Grid’s own Slack ID. Such a channel keeps the reply mode that people choose in Slack.
+
+If the request also [set the channel up](#set-up-a-channel), the `error_code` is `slack_channel_set_up_settings_refused`. Otherwise, the response has no `error_code`.
 
 ### Stored and inherited values
 
@@ -228,6 +263,7 @@ Each setting is resolved on its own:
 | `model` | The nearest level that sets it determines the value. | `null`: Claude uses the product’s default model |
 | `environment_id` | The nearest level that sets it determines the value. | `null` |
 | `guest_policy` | The nearest level that sets it determines the value. | `restrict` |
+| `reply_mode` | Only the channel itself sets it. | `null`. For the mode that Claude then uses, see [Reply mode](#reply-mode). |
 
 For example, an organization stores instructions on its Slack defaults, turns Claude off on a workspace, and sets a model on one channel of that workspace. Read with `include_inherited=true`, the channel shows the three values and where each comes from:
 
@@ -244,7 +280,8 @@ For example, an organization stores instructions on its Slack defaults, turns Cl
     "instructions": "Be brief.",
     "model": "claude-opus-5-5",
     "environment_id": null,
-    "guest_policy": { "type": "restrict" }
+    "guest_policy": { "type": "restrict" },
+    "reply_mode": null
   },
   "sources": {
     "enabled": {
@@ -257,7 +294,8 @@ For example, an organization stores instructions on its Slack defaults, turns Cl
       "slack_channel_id": "slch_011CZkZmRt4vNq8sHbYw2KdX"
     },
     "environment_id": { "type": "default" },
-    "guest_policy": { "type": "default" }
+    "guest_policy": { "type": "default" },
+    "reply_mode": { "type": "default" }
   },
   "created_at": "2026-10-19T16:20:05Z",
   "updated_at": "2026-10-19T16:24:38Z"
@@ -266,7 +304,7 @@ For example, an organization stores instructions on its Slack defaults, turns Cl
 
 
 
-Read without the parameter, the same channel has its `model` and four `null` settings in `settings`; in `sources`, `model` names the channel, `instructions` is an empty list, and the other three are `null`.
+Read without the parameter, the same channel has its `model` and five `null` settings in `settings`. In `sources`, `model` names the channel, `instructions` is an empty list, and the other four are `null`.
 
 A source is one of:
 
@@ -277,7 +315,7 @@ A source is one of:
 | `slack_parent_channel` | The parent of a code channel, named in `slack_channel_id`. A code channel is one that was started from another channel. While the parent is a public channel in the same workspace, it sits between the channel and the workspace and contributes `instructions` and `environment_id` only. |
 | `slack_grid_channel` | The same Slack channel as set up under another workspace of its Slack Enterprise Grid, named by Slack’s own IDs under `slack`. It contributes `enabled` only: when neither the channel nor its workspace sets `enabled`, a `true` stored for the channel under another workspace of the Grid applies. |
 | `slack_default` | Your organization’s Slack defaults, which have no ID. |
-| `default` | No level sets a value, so the built-in default applies. |
+| `default` | No level sets a value, so the built-in default applies. For the exceptions with `reply_mode`, see [Reply mode](#reply-mode). |
 
 `sources.instructions` lists every level that contributes text, broadest first, which is the order of their text in `settings.instructions`, and is empty when none does. It says whose text comes first, not where one level’s text ends: to get one level’s own text, read that channel or workspace without `include_inherited`, or, for the Slack defaults, look in claude.ai. A source that names a channel or workspace always carries its ID, which is never `null`: an `id` of this API in `slack_channel_id` or `slack_workspace_id`, or, on `slack_grid_channel`, Slack’s own IDs under `slack` as on a channel object.
 
@@ -285,31 +323,54 @@ With `include_inherited=true`, a request fails with `503` if a level cannot be r
 
 ### Changing settings
 
-The two update endpoints and [Set up a channel](#set-up-a-channel) take a `settings` object under the same rules:
+[Set up a channel](#set-up-a-channel), [Update a channel](#update-a-channel), and [Update a workspace](#update-a-workspace) take a `settings` object under the same rules:
 
-- **A setting you leave out is unchanged.** `{"settings": {"enabled": false}}` turns Claude off and leaves the other four settings as they are.
-- **A setting you send as `null` is cleared**, so the level inherits it again.
+- **A setting you leave out is unchanged.** `{"settings": {"enabled": false}}` turns Claude off and leaves the other settings as they are.
+- **A setting you send as `null` is cleared**, so the level inherits it again. The exception is [`reply_mode`](#reply-mode), which cannot be cleared.
 - **All or nothing.** If any value in a request is refused, no setting in the request is stored.
 - **Safe to repeat.** Every change leaves the resource as the first identical request left it, so no endpoint takes an `Idempotency-Key`. A request that alters nothing writes nothing and records no Activity Feed event.
-- **Last write wins.** No request takes a precondition. Two callers that each read a resource and then change the same setting overwrite one another. A `409` is returned only when another change overlaps your request while it runs; nothing your request asked to change or delete was done, except that a setup request might already have set the channel up, so read the resource again and resend the change if it is still needed.
+- **Last write wins.** No request takes a precondition. Two callers that each read a resource and then change the same setting overwrite one another.
+- **A `409` means that another change overlapped your request while it ran.** Read the resource again and resend the change if it is still needed. The API makes none of the changes or deletions that your request asked for, with two exceptions:
+  - A setup request might already have set the channel up.
+  - On some channels, a change to [`reply_mode`](#reply-mode) might have taken effect.
 
 A change to `guest_policy` on a channel can end sessions that are running in that channel. They end in the background, and the response does not wait for it.
 
 ### Read-only mode
 
-**API / Terraform read-only mode** is a setting that an organization owner turns on and off in claude.ai’s Claude Tag settings. The name describes claude.ai and Slack: while the mode is on, they refuse a person’s changes to what this API manages, so only keys make those changes. They also refuse a few related changes that no key makes, such as changing a setting on the Slack defaults, so nobody makes those until an owner turns the mode off. It does not make this API read-only. Every endpoint on this page answers the same whether the mode is on or off, and no endpoint reads or changes it.
+**API / Terraform read-only mode** is a setting that an organization owner turns on and off in claude.ai’s Claude Tag settings. The name describes claude.ai and Slack, not this API: every endpoint of this API answers the same whether the mode is on or off. No endpoint reads or changes the mode.
 
-While the mode is off, people and keys change the same settings and attach and detach the same Bundles, and each change replaces what is stored. Turn it on if your pipeline should be the only source of changes.
+While the mode is on, claude.ai and Slack refuse the following changes by a person:
 
-While the mode is on, claude.ai and Slack refuse:
+- Changing `enabled`, `instructions`, `model`, `environment_id`, or `guest_policy` on a channel, a workspace, or the Slack defaults. There are two exceptions:
+  - A person in Slack can change `model` or `instructions` on a group direct message.
+  - A person can put a channel, a workspace, or the Slack defaults on a self-hosted runner pool or take it off one. This changes `environment_id`.
+- Setting a channel up in claude.ai’s administrative settings.
+- Removing a channel, unless it holds configuration that this API does not manage.
+- Adding a workspace of a connected Enterprise Grid, or disconnecting a workspace or a Grid in claude.ai.
+- Attaching a Bundle to a channel, a group direct message, or a workspace, detaching it from one, or deleting a Bundle that is attached to one. A person can still make these changes to the on-call Bundle and to a [channel’s own Bundle](#bundles).
+- Editing a Bundle to make it the on-call Bundle, or editing the on-call Bundle to make it a normal Bundle.
 
-- Changing any of the five settings on a channel, a workspace, or the Slack defaults (which no key changes either)
-- Setting a channel up, removing a channel, adding a workspace of a connected Enterprise Grid, or disconnecting a workspace or a Grid in claude.ai
-- Attaching a Bundle to a channel or workspace, detaching one, or deleting a Bundle that is attached to one
+A key cannot make some of these changes either, such as changing the Slack defaults, disconnecting a workspace, or attaching a Bundle to a group direct message. To make one of them, an owner turns the mode off first.
 
-Some things stay possible either way: an owner can still connect a new workspace or Grid, create and edit Bundles, and change Claude Tag settings this API does not manage. Claude’s first use still sets up a channel, or a Grid workspace that was not set up, deleting a channel in Slack still removes it, and uninstalling Claude’s Slack app still disconnects that workspace or Grid.
+People can still do the following:
 
-While the mode is off, setting up in claude.ai a channel that is already set up can replace the channel’s record, but only a channel that holds nothing yet: one that Claude’s first use set up, or that this API set up with no `settings`, and on which nobody has since stored a setting or attached a Bundle. The channel then has a new `id`, and the old one returns `404`. Any other channel keeps its `id` until it is removed.
+- **Change `reply_mode` on a channel.** See [Reply mode](#reply-mode).
+- **Create a Bundle or change what it holds in claude.ai.** An owner or a [Claude Tag admin](https://claude.com/docs/claude-tag/concepts/glossary#claude-tag-admin) can do this. People who can edit a channel can also change that channel’s own Bundle. This includes [a Bundle’s instructions](#update-a-bundle), [Bundle repositories](manage-claude-claude-tag-bundle-repositories.md), and [Bundle plugins](manage-claude-claude-tag-bundle-plugins.md). The later change wins.
+- **Change which Bundles apply in other ways.** A person can set a rule that applies a Bundle in many channels. A person can also attach a Bundle to, or detach it from, anything other than a channel, a group direct message, or a workspace. Each of these, and any change to the attachments of the on-call Bundle or a channel’s own Bundle, can change the Bundles that Claude can use in a channel.
+- **Add or use Claude in a channel.** Claude’s first use sets up a channel, or a Grid workspace, that was not set up. Adding Claude to a channel in Slack can also set the channel up, unless Claude is off there. A Slack Connect channel is set up even where Claude is off, if Claude cannot confirm that a full member of your organization added it. That channel then stores a `guest_policy` of `restrict`.
+- **Save a setting that the mode does not cover on a channel.** This can set up a channel that was not set up.
+- **Connect a new workspace or Grid, or change a Claude Tag setting that is not a field of `settings`.** An organization owner can do either.
+- **Delete a channel in Slack or uninstall Claude’s Slack app.** Deleting a channel removes it. Uninstalling the app disconnects that workspace or Grid.
+
+While the mode is off, people and keys change the same settings and attach and detach the same Bundles. Each change replaces what is stored. If your pipeline should be the main source of changes to settings and Bundle targets, ask an organization owner to turn the mode on.
+
+While the mode is off, a channel’s record can be replaced when someone sets the channel up again in claude.ai. The channel then has a new `id`, and the old one returns `404`. This happens only to a channel that meets both of the following conditions:
+
+- It was set up with no settings. For example, Claude’s first use set it up, a person added Claude to it in Slack, or this API set it up with no `settings`.
+- Nobody has since stored a setting on it or attached a Bundle to it. A `reply_mode` that a person chose in Slack does not count, even when a read returns it.
+
+Any other channel keeps its `id` until it is removed.
 
 ### Group direct messages
 
@@ -329,14 +390,181 @@ Any member can invite Claude to a public channel. To keep Claude on only where y
 
 1.  Key your configuration by the IDs Slack shows for each channel, and [find each channel](#find-a-channel-by-its-slack-ids) by them.
 2.  Read each channel without `include_inherited` and compare its `settings` with what your repository declares. With the parameter, inherited values would be mixed in.
-3.  Send only the settings that differ, and send `null` for a setting your repository no longer declares.
-4.  Ask an organization owner to turn on [read-only mode](#read-only-mode), so that nobody changes the same settings by hand.
+3.  Send only the settings that differ, and send `null` for a setting your repository no longer declares. [`reply_mode`](#reply-mode) cannot be cleared, so leave it out unless your repository declares a mode.
+4.  Ask an organization owner to turn on [read-only mode](#read-only-mode). This stops most changes by hand to the same settings. People can still change `reply_mode` and make the other changes that section allows, such as putting a channel on a self-hosted runner pool.
+
+### Manage settings with Terraform
+
+The [Terraform provider](cli-sdks-libraries-sdks-terraform.md) keeps Claude Tag settings in configuration with the `anthropic_beta_claude_tag_*` [resources and data sources](#terraform-resources-and-data-sources). It calls this API and sends the beta header for you, so [Settings in this API](#settings), [Rate limiting](#rate-limiting), and [Error responses](#error-responses) apply.
+
+Give the provider a key and your organization’s ID:
+
+- **Key:** Set `ANTHROPIC_API_KEY` to an Enterprise Admin API key with the `read:claude_tag` scope, plus `write:claude_tag` to apply changes (see [Scopes](#scopes)).
+- **Organization ID:** In the provider block, set `organization_id` to your Claude Enterprise organization’s ID. The provider stops if the key belongs to another organization (see [Organization pin](cli-sdks-libraries-sdks-terraform-behavior.md#organization-pin)). While that organization is active in claude.ai, the [Account settings](https://claude.ai/settings/account) page (**Settings** \> **Account**) displays the ID as **Organization ID**.
+
+A Claude Console organization is a different organization, so a configuration that manages both needs a provider block for each (see [Multiple identities](cli-sdks-libraries-sdks-terraform-authentication.md#multiple-identities)).
+
+#### Manage a channel
+
+The channel resource sets a channel up or takes over a channel that is already set up. When it takes a channel over, the first apply clears stored settings that the block leaves out (see [What Terraform clears](#what-terraform-clears)). This example stores two settings on a channel:
+
+```python
+resource "anthropic_beta_claude_tag_slack_channel" "incidents" {
+  slack = {
+    workspace_id = "T01ABCD2EFG"
+    channel_id   = "C0123456789"
+  }
+
+  settings = {
+    enabled = true
+
+    instructions = <<-EOT
+      Answer in the thread of the alert or report you're asked about.
+      Lead with what's broken and who's affected, then the next step.
+    EOT
+  }
+}
+```
+
+
+
+A setting that is an object in an API request, such as `guest_policy`, takes a different form here. The resource’s page on the [Terraform Registry](https://registry.terraform.io/providers/anthropics/anthropic/latest/docs) shows that form.
+
+#### What Terraform clears
+
+`settings` is required. Terraform clears `enabled`, `instructions`, `model`, `environment_id`, or `guest_policy` when you leave it out of `settings`, so the channel or workspace inherits that setting (see [Stored and inherited values](#stored-and-inherited-values)). The API instead leaves such a setting unchanged (see [Changing settings](#changing-settings)). `settings = {}` clears all five.
+
+This rule has several effects:
+
+- **The first apply clears settings too.** When a resource takes over a channel or workspace, its first apply clears each of these five settings that `settings` leaves out. The plan warns of this but does not list the stored values.
+- **Leaving out `enabled` can turn Claude on or off.** Claude is on when no level sets `enabled`, so clearing a stored `false` can turn it on. To keep Claude off, set `enabled = false`. Clearing a stored `true` can turn Claude off where a broader level stores `false`.
+- **The next apply reverts changes made elsewhere.** It undoes a change that someone made to these settings in claude.ai or Slack. To stop most of these changes, ask an organization owner to turn on [read-only mode](#read-only-mode), which does not block the provider. To keep the changes to one setting instead, name it in `ignore_changes`, as in `lifecycle { ignore_changes = [settings.instructions] }`. `ignore_changes` has no effect on the first apply.
+
+
+
+A cleared value cannot be restored. To see the stored values before the first apply, [import the channel or workspace](#import-a-channel-or-workspace).
+
+A channel’s `reply_mode`, which sets how Claude takes part in the channel, keeps its current value when `settings` leaves it out.
+
+If a channel or workspace stores a [restricted pool](#settings), set `environment_id` to that pool’s `ccpool_` ID. The API accepts an ID that is already stored, and refuses a request that changes or clears it. An apply that would do either fails, and none of that resource’s changes are stored. That includes the first apply and `settings = {}`. After an organization owner moves a channel or workspace onto such a pool, each apply fails until `environment_id` names that pool.
+
+#### Manage a workspace
+
+The workspace resource manages a Slack workspace. It is not `anthropic_workspace`, which manages a Claude Platform workspace. Only a set-up workspace has an ID, so the first apply always takes the workspace over. In `settings`, write each setting that you want to keep, or [import the workspace](#import-a-channel-or-workspace) first.
+
+The resource takes the workspace’s `slws_` ID. This example uses `find_one_by` on the data source to find that ID by Slack’s own ID. It turns Claude on in each channel of the workspace that stores no `enabled` of its own:
+
+```python
+data "anthropic_beta_claude_tag_slack_workspace" "main" {
+  find_one_by = {
+    slack_workspace_id = "T01ABCD2EFG"
+  }
+}
+
+resource "anthropic_beta_claude_tag_slack_workspace" "main" {
+  id = data.anthropic_beta_claude_tag_slack_workspace.main.id
+
+  settings = {
+    enabled = true
+  }
+}
+```
+
+
+
+Destroying an `anthropic_beta_claude_tag_slack_workspace` only stops managing the workspace, which keeps its settings. To clear them, apply `settings = {}` before you destroy the resource.
+
+#### Import a channel or workspace
+
+To manage a channel that is already set up and keep its stored settings, import it:
+
+1.  In place of a resource block, add an `import` block with the channel’s `slch_` ID (see [Find a channel by its Slack IDs](#find-a-channel-by-its-slack-ids)):
+
+    ``` shiki
+    import {
+      to = anthropic_beta_claude_tag_slack_channel.incidents
+      id = "slch_011CZkZmRt4vNq8sHbYw2KdX"
+    }
+    ```
+
+    
+
+2.  Run `terraform plan -generate-config-out=channel.tf`. Terraform writes a resource block with the stored settings to `channel.tf`.
+
+3.  Review the generated block.
+
+4.  Run `terraform apply` to import the channel. You can then delete the `import` block.
+
+Import a workspace the same way with its `slws_` ID (see [List workspaces](#list-workspaces)).
+
+#### Stop managing or remove a channel
+
+To stop managing a channel and keep everything that Claude Tag holds for it, replace the resource block with a `removed` block:
+
+```python
+removed {
+  from = anthropic_beta_claude_tag_slack_channel.incidents
+
+  lifecycle {
+    destroy = false
+  }
+}
+```
+
+
+
+Alternatively, run `terraform state rm` and then delete the resource block. Do the same for the channel’s `anthropic_beta_claude_tag_bundle_target` resources, because destroying one detaches its Bundle.
+
+Destroying the channel resource instead [removes the channel](#remove-a-channel) from Claude Tag, so the resource has deletion protection. Its `deletion_protection` argument defaults to `true`, including for a channel that you import. While the argument is `true` in state, the plan for each of these actions fails:
+
+- Running `terraform destroy`
+- Deleting the resource block
+- Changing `slack`, which replaces the resource
+
+Protection does not stop a `removed` block or `terraform state rm`. The provider reads `deletion_protection` from state, not from your configuration. As a result, one apply cannot both turn protection off and remove the channel. For what else protection covers, see [Deletion protection](cli-sdks-libraries-sdks-terraform-behavior.md#deletion-protection).
+
+The API usually refuses to remove a channel while Claude is on in it (see [Remove a channel](#remove-a-channel)). To see whether Claude is on, read `settings.enabled` from the channel’s data source with `include_inherited = true`.
+
+The API always refuses to remove a channel that holds configuration it does not manage, such as a restricted runner pool. The refusal is a `400` that has no `error_code`, and turning Claude off does not help. Stop managing such a channel instead, and ask an organization owner to remove it in claude.ai.
+
+A removal does not keep Claude out of the channel, because it also deletes the stored `enabled = false`. To keep Claude off, keep the resource and set `enabled = false`.
+
+
+
+With protection off, destroying the resource, deleting its block, or changing `slack` removes the channel, even a channel that your configuration took over. A removal deletes the channel’s sessions, its memory, and the rest of what [Remove a channel](#remove-a-channel) lists. It cannot be undone.
+
+To remove a channel, follow these steps:
+
+1.  Set `deletion_protection = false`. If Claude is on in the channel, also set `enabled = false` in `settings`.
+2.  Run `terraform apply`.
+3.  Delete the resource block, and run `terraform apply` again.
+
+To replace a channel, change `slack` in step 3 in place of deleting the block. That apply removes the old channel, and none of its sessions or memory moves to the new one. If the new channel is already set up, the apply takes it over. Afterward, set `deletion_protection = true` and the `enabled` value that the new channel needs, and run `terraform apply` a third time.
+
+#### Terraform resources and data sources
+
+The provider has three Claude Tag resources. For each one’s arguments and attributes, see its page on the [Terraform Registry](https://registry.terraform.io/providers/anthropics/anthropic/latest/docs).
+
+| Resource | Manages |
+|----|----|
+| `anthropic_beta_claude_tag_slack_channel` | A channel: setting it up, its settings, and removing it. |
+| `anthropic_beta_claude_tag_slack_workspace` | A workspace’s settings. |
+| `anthropic_beta_claude_tag_bundle_target` | A Bundle’s attachment to a channel or workspace. Destroying it detaches the Bundle. |
+
+The data sources come in pairs. One reads a single object, and the other reads a list. `find_one_by` on the channel data source finds a channel’s `slch_` ID by Slack’s IDs, as the workspace example does for a workspace. To read what applies in a channel or workspace, add `include_inherited = true` to its data source.
+
+| Data source | Reads |
+|----|----|
+| `anthropic_beta_claude_tag_slack_channel`, `anthropic_beta_claude_tag_slack_channels` | One channel, or a workspace’s set-up channels. |
+| `anthropic_beta_claude_tag_slack_workspace`, `anthropic_beta_claude_tag_slack_workspaces` | One workspace, or your set-up workspaces. |
+| `anthropic_beta_claude_tag_bundle`, `anthropic_beta_claude_tag_bundles` | One Bundle, or your organization’s Bundles. |
+| `anthropic_beta_claude_tag_bundle_target`, `anthropic_beta_claude_tag_bundle_targets` | One attachment, or the places a Bundle is attached. |
 
 ### Audit what applies everywhere
 
 1.  [List your workspaces](#list-workspaces), then [list each workspace’s channels](#list-channels), both with `include_inherited=true` so that each item holds what applies in it. If your organization connected an Enterprise Grid, also list the channels stored under the Grid’s own Slack ID. See [Set-up channels and workspaces](#set-up-channels-and-workspaces).
 2.  Flag what your policy forbids, such as a channel where `enabled` is `true` without an approval on file, or where `guest_policy` is `allow`.
-3.  [List your Bundles](#list-bundles), then [each Bundle’s targets](#list-a-bundles-targets), to see where access to sensitive systems is attached.
+3.  [List your Bundles](#list-bundles), then [each Bundle’s targets](#list-a-bundles-targets), to see where access to sensitive systems is attached. Only attachments to channels and workspaces are listed, not **Default Slack access** or rules.
 
 ## Slack channels
 
@@ -347,10 +575,10 @@ The channel object describes one Slack channel:
 | `type` | `slack_channel`. |
 | `id` | Prefixed `slch_`. See [IDs](#ids). |
 | `slack` | Slack’s own IDs: `workspace_id` for the workspace the channel is in, and `channel_id` for the channel. |
-| `settings` | What the channel itself stores, or, with `include_inherited=true`, what applies in it. Always present, with all five [settings](#settings); one that is not set is `null`. See [Stored and inherited values](#stored-and-inherited-values). |
+| `settings` | What the channel itself stores, or, with `include_inherited=true`, what applies in it. Always present, with all six [channel settings](#settings); one that is not set is `null`. See [Stored and inherited values](#stored-and-inherited-values). |
 | `sources` | For each setting, the level that the value in `settings` comes from. Always present. |
 | `created_at` | When the channel was set up. |
-| `updated_at` | When Claude Tag’s record of the channel last changed. It moves on every change to a setting, here, in claude.ai, or in Slack, and can also move for a change that no response here shows. Treat a later value as a reason to read the channel again, not as proof that a setting changed. Attaching or detaching a Bundle does not by itself move it. |
+| `updated_at` | When Claude Tag’s record of the channel last changed. It moves on every change to a setting, here, in claude.ai, or in Slack, and can also move for a change that no response here shows. A person’s change to `reply_mode` on a channel shared across workspaces of an Enterprise Grid might not move it. Treat a later value as a reason to read the channel again, not as proof that a setting changed. Attaching or detaching a Bundle does not by itself move it. |
 
 An `id` that is not a valid `slch_` identifier returns `400`. A valid one that names no channel of your organization returns `404`.
 
@@ -375,6 +603,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -408,7 +640,8 @@ Response
     "instructions": "Answer in the language of the question.",
     "model": null,
     "environment_id": null,
-    "guest_policy": null
+    "guest_policy": null,
+    "reply_mode": null
   },
   "sources": {
     "enabled": null,
@@ -420,7 +653,8 @@ Response
     ],
     "model": null,
     "environment_id": null,
-    "guest_policy": null
+    "guest_policy": null,
+    "reply_mode": null
   },
   "created_at": "2026-10-19T16:20:05Z",
   "updated_at": "2026-10-19T16:20:05Z"
@@ -429,7 +663,16 @@ Response
 
 Before a channel is set up, Claude’s Slack app confirms with Slack that the channel is in the workspace, is not archived, and is visible to the app. A channel that fails that check returns `404`, as does a workspace that does not have Claude’s Slack app installed. For a workspace your organization owns through an Enterprise Grid, the app must be installed on the Grid.
 
-Setting the channel up and applying `settings` are two steps. When this request sets the channel up and `settings` is then refused with a `400`, `404`, or `409`, the response is the refusal and the channel stays set up with nothing stored (after a `409`, unless the overlapping change removed or replaced it). That refusal carries an `error_code` that starts with `slack_channel_set_up_` and the new channel’s `id` in `error.details.slack_channel_id` (see [Error responses](#error-responses)). Correct `settings` and send it in an [update](#update-a-channel) to that `id`, or send the setup request again. If the channel was already set up, a refused `settings` returns the same error as an [update](#update-a-channel) would, and the channel keeps what it stored. A `500` or `503` in either case carries no `error_code` and does not say whether the channel was set up or `settings` stored: send the setup request again.
+Setting the channel up and applying `settings` are two steps. This request can set the channel up and then refuse `settings` with a `400`, `404`, or `409`. The response is then the refusal, and the channel stays set up with nothing stored. After a `409`, there are two exceptions:
+
+- The overlapping change might have removed or replaced the channel.
+- On some channels, a change to [`reply_mode`](#reply-mode) might have taken effect.
+
+The refusal carries an `error_code` that starts with `slack_channel_set_up_` and the new channel’s `id` in `error.details.slack_channel_id` (see [Error responses](#error-responses)). After a `400` or `404`, correct `settings` and send it in a [channel update](#update-a-channel) to that `id`, or send the corrected setup request again. After a `409`, send the setup request again if it is still needed.
+
+If the channel was already set up, a refused `settings` returns the same error as a [channel update](#update-a-channel) would. The channel keeps what it stored, with the same exception for `reply_mode` after a `409`.
+
+A `500` or `503` in either case carries no `error_code` and does not say whether the channel was set up or `settings` stored. Send the setup request again.
 
 ### List channels
 
@@ -452,6 +695,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -493,6 +740,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -533,6 +784,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -568,6 +823,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -608,6 +867,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -643,6 +906,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -671,12 +938,12 @@ Removal cannot be undone. It deletes what Claude Tag holds for the channel:
 - its memory, which is what Claude keeps about the channel from one session to the next
 - its routines and the artifacts published from it
 
-**A channel can be removed only while Claude is off in it.** While `enabled` resolves to `true` for the channel, as [Read what applies in a channel](#read-what-applies-in-a-channel) returns it, the request returns `400` with `error_code: "slack_channel_enabled"`. Set `enabled` to `false` on the channel first, then send the request again. The one exception is an organization with a [restricted compliance configuration](#error-responses): it cannot make that change, so its request removes the channel whether or not Claude is on in it. If a level that this check needs cannot be read, the request returns `503` and removes nothing.
+**A channel can be removed only while Claude is off in it.** While `enabled` resolves to `true` for the channel, as [Read what applies in a channel](#read-what-applies-in-a-channel) returns it, the request returns `400` with `error_code: "slack_channel_enabled"`. Set `enabled` to `false` on the channel first, then send the request again. The one exception is an organization with a [restricted compliance configuration](#error-responses): it cannot make that change, so its request removes the channel even if Claude is on in it. If a level that this check needs cannot be read, the request returns `503` and removes nothing.
 
 The check guards against mistakenly removing a channel that is in use. It does not keep Claude out of the channel afterward. Removal deletes the channel’s own settings, including an `enabled` of `false`, so from then on only what the channel inherits determines whether Claude is on there. If that turns Claude on, Claude answers in the channel again on its next mention, and that use sets the channel up anew: a new `id`, no settings of its own, and none of the removed channel’s memory.
 
 - To keep Claude out of a channel, keep it set up with `enabled` set to `false` rather than remove it, or make sure that what it would inherit, which removal does not touch, keeps Claude off.
-- To have a channel store nothing and keep its sessions and memory, clear each setting and detach each Bundle instead.
+- To keep a channel’s sessions and memory and remove what it stores, clear each setting and detach each Bundle instead. Leave out [`reply_mode`](#reply-mode), which cannot be cleared, so the channel keeps its reply mode.
 
 Two kinds of channel cannot be removed here at all, whether Claude is on or off in them, and return `400` with no `error_code`: a [group direct message](#group-direct-messages), and a channel that holds configuration this API does not manage, such as a restricted runner pool or a setting that only claude.ai has. These are checked before `enabled` is, so turning Claude off does not help; an organization owner removes the second kind in claude.ai.
 
@@ -697,6 +964,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -727,7 +998,7 @@ The `id` returns `404` as soon as the request returns, and the rest is deleted i
 
 ## Slack workspaces
 
-The workspace object describes one Slack workspace. It has the same fields as the [channel object](#slack-channels), except that `type` is `slack_workspace`, `id` is prefixed `slws_`, and `slack` holds `workspace_id` only. The [Quick start](#quick-start) response shows a complete one. Read with `include_inherited=true`, a workspace shows each setting as the workspace and the Slack defaults resolve it, which is what a channel of the workspace inherits unless a nearer level sets that setting.
+The workspace object describes one Slack workspace. It has the same fields as the [channel object](#slack-channels), except that `type` is `slack_workspace`, `id` is prefixed `slws_`, and `slack` holds `workspace_id` only. The [Quick start](#quick-start) response shows a complete one. Read with `include_inherited=true`, a workspace shows each setting as the workspace and the Slack defaults resolve it. A channel of the workspace inherits that value unless a nearer level sets the setting. A channel does not inherit [`reply_mode`](#reply-mode).
 
 An `id` that is not a valid `slws_` identifier returns `400`. A valid one that names no workspace of your organization returns `404`.
 
@@ -756,6 +1027,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -793,6 +1068,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -810,7 +1089,11 @@ print(workspace.settings.guest_policy)
 
 ## Bundles
 
-A Bundle is what claude.ai calls an [Access bundle](https://claude.com/docs/claude-tag/admins/add-connections): a named set of access, such as connectors, repositories, and credentials, that Claude can use in a channel or workspace. Organization owners create, edit, and delete Bundles in claude.ai. This API lists them and attaches them. It returns a Bundle’s name and description and never what the Bundle grants.
+A Bundle is what claude.ai calls an Access bundle (see [Access bundle setup](https://claude.com/docs/claude-tag/admins/add-connections)). It is a named set of access that Claude can use in a channel or workspace, such as connectors, repositories, and credentials.
+
+Organization owners and Claude Tag admins create, edit, and delete Bundles in claude.ai. Only an organization owner can delete a Bundle that a rule applies. Channel managers and on-call members can make limited changes to some Bundles.
+
+This API lists Bundles, attaches them, and changes part of what they hold. The Bundle object does not hold what the Bundle grants. To read or replace part of that, see [Manage a Claude Tag Bundle’s repositories](manage-claude-claude-tag-bundle-repositories.md) and [Manage a Claude Tag Bundle’s plugins](manage-claude-claude-tag-bundle-plugins.md). No endpoint returns a credential’s secret.
 
 | Field | Description |
 |----|----|
@@ -818,9 +1101,12 @@ A Bundle is what claude.ai calls an [Access bundle](https://claude.com/docs/clau
 | `id` | Prefixed `capp_`. |
 | `display_name` | The Bundle’s name. |
 | `description` | What the Bundle is for. `null` when it has none. |
+| `instructions` | Instructions for Claude. `null` when the Bundle has none. |
 | `created_at`, `updated_at` | When the Bundle was created and last changed. |
 
-A `bundle_id` that is not a valid `capp_` identifier returns `400`. A valid one that does not exist or belongs to another organization returns `404`, whatever else the request holds. Bundles that Claude Tag manages for itself are not listed and return `404`.
+A Bundle’s `instructions` are separate from the `instructions` setting of a channel or workspace (see [Settings in this API](#settings)). Reading a channel or workspace with `include_inherited=true` does not add them to `settings`.
+
+A `bundle_id` that is not a valid `capp_` identifier returns `400`. A valid one that does not exist or belongs to another organization returns `404`, whatever else the request holds. Bundles that Claude Tag manages for itself are not listed and return `404`. One example is a **channel’s own Bundle**, which Claude Tag creates for a channel and people change in claude.ai.
 
 ### List Bundles
 
@@ -843,6 +1129,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -870,6 +1160,7 @@ Response
       "id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
       "display_name": "Support tools",
       "description": "Issue tracker and the support runbooks repository.",
+      "instructions": "Check the support runbooks before you answer a customer question.",
       "created_at": "2026-09-12T08:15:30Z",
       "updated_at": "2026-09-30T13:02:47Z"
     }
@@ -900,6 +1191,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -913,6 +1208,73 @@ bundle = client.beta.organization.claude_tag.bundles.retrieve(
 
 print(bundle.display_name)
 ```
+
+### Update a Bundle
+
+`POST /v1/organizations/claude_tag/bundles/{bundle_id}` changes the Bundle’s instructions and returns the Bundle object. `instructions` is the only field that the body takes: any other field returns `400`. Requires the `write:claude_tag` scope.
+
+Replace a Bundle’s instructions:
+
+cURL
+
+CLI
+
+Python
+
+TypeScript
+
+C#
+
+Go
+
+Java
+
+PHP
+
+Ruby
+
+Rust
+
+LanguagePython
+
+Python
+
+
+
+```python
+client = anthropic.Anthropic()
+
+bundle = client.beta.organization.claude_tag.bundles.update(
+    "capp_011CZkZjLP1cWxj5EtMmdgbq",
+    instructions="Look for an open issue before you file one.",
+)
+
+print(bundle.instructions)
+```
+
+What you send in `instructions` determines the result:
+
+| Value | Result |
+|----|----|
+| Text | Replaces the instructions. The text is stored as sent, with no trimming. |
+| An empty string or a `null` in the request body | Clears the instructions. |
+| Left out | Leaves the instructions unchanged. |
+
+An update applies only to new sessions. Sessions that are already running keep the instructions they started with.
+
+The request returns `400` in the following cases:
+
+- The text is longer than 10,000 bytes (not characters) of UTF-8.
+- The text has no visible character, such as white space alone.
+- The text holds hidden characters, such as control characters, directional formatting characters, or runs of invisible characters. Tabs, line feeds, and carriage returns are allowed.
+
+The checks for visible and hidden characters skip text that is identical to the stored instructions. These rules differ from those of the `instructions` setting of a channel or workspace, where text with no visible character clears the setting.
+
+The later of two updates replaces the earlier one. An update that sends the stored text again changes nothing.
+
+A `409` means that another change to the Bundle overlapped your request and nothing was stored. Read the Bundle again and resend the update if it is still needed.
+
+The instructions of some Bundles can be changed only in claude.ai. See `bundle_on_call` and `bundle_attachment_not_supported` in [Error responses](#error-responses).
 
 ## Bundle targets
 
@@ -953,6 +1315,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -1020,6 +1386,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -1071,6 +1441,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -1088,8 +1462,6 @@ target = client.beta.organization.claude_tag.bundles.targets.create(
 
 print(target.id)
 ```
-
-An attachment to a channel has conditions under which it applies, such as only while no Slack guest is in the channel. Conditions are set in claude.ai and are not returned here. Attaching through this API uses the default conditions, and attaching a pair that is already attached leaves its conditions unchanged.
 
 ### Get a Bundle target
 
@@ -1112,6 +1484,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -1150,6 +1526,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -1178,7 +1558,7 @@ Response
 
 ## Unrecognized values
 
-`guest_policy.type`, a source’s `type`, a Bundle target’s `type`, and error codes may gain new values at any time. Treat a value you do not recognize as you would any unknown string rather than failing.
+`guest_policy.type`, `reply_mode.type`, a source’s `type`, a Bundle target’s `type`, and error codes might gain new values at any time. Treat a value you do not recognize as you would any unknown string rather than failing.
 
 ## Rate limiting
 
@@ -1193,7 +1573,7 @@ Requests over a budget return **429 Too Many Requests** with a `retry-after` hea
 
 ## Pagination
 
-List endpoints use an **opaque cursor**. The first request returns up to `limit` rows plus a `next_page` cursor; pass the cursor unchanged as the `page` parameter on the next request, with the other query parameters unchanged, and repeat until `next_page` is `null`. A cursor sent with the other value of `include_inherited` than the request that returned it returns `400`. Treat the cursor string as opaque: don’t parse, modify, or construct it yourself. [List channels](#list-channels) can return a page with fewer than `limit` channels, or none, while `next_page` is still set, so keep requesting pages until `next_page` is `null`. The Python, TypeScript, C#, Go, Java, and Ruby SDKs’ list iterators and the CLI (except with `--format raw`) do that for you. In PHP and curl, request each page yourself and pass its `next_page` as `page`.
+List endpoints use an **opaque cursor**. The first request returns up to `limit` rows plus a `next_page` cursor; pass the cursor unchanged as the `page` parameter on the next request, with the other query parameters unchanged, and repeat until `next_page` is `null`. A cursor works only with the `include_inherited` value of the request that returned it. With the other value, the request returns `400`. Treat the cursor string as opaque: don’t parse, modify, or construct it yourself. [List channels](#list-channels) can return a page with fewer than `limit` channels, or none, while `next_page` is still set, so keep requesting pages until `next_page` is `null`. In every SDK except PHP, the list iterators do that for you. So does the CLI, except with `--format raw`. In PHP and cURL, request each page yourself and pass its `next_page` as `page`.
 
 `limit` defaults to 20, with a minimum of 1 and a maximum of 100; a value outside that range returns `400` on every list. Every list is ordered newest first by `created_at`, and takes no other order.
 
@@ -1207,10 +1587,10 @@ Error responses follow the standard shape documented in [Claude API errors](../E
 | 401 | Missing `x-api-key` header, or the key is not recognized. |
 | 403 | The key is not an organization-level scoped key, is missing the required scope, or your organization cannot make this change. |
 | 404 | Resource not found, or not your organization’s. Also returned when the request omits this API’s beta, or the API is not enabled for your organization, so that the endpoints read as nonexistent. |
-| 409 | Something else changed or removed the resource while the request ran. Nothing the request asked for was done: no setting stored, nothing attached, detached, or removed. The one exception is a setup request, which can have set the channel up before its `settings` met the conflict (`slack_channel_set_up_settings_conflict`). Read the resource again and resend the request if it is still needed. |
+| 409 | Something else changed or removed the resource while the request ran. The API did nothing that the request asked for: it stored no setting, and it attached, detached, and removed nothing. There are two exceptions. A setup request can have set the channel up before its `settings` met the conflict (`slack_channel_set_up_settings_conflict`). On some channels, a change to [`reply_mode`](#reply-mode) might have taken effect. Read the resource again and resend the request if it is still needed. |
 | 429 | Rate limit exceeded. See [Rate limiting](#rate-limiting). |
 | 500 | Internal error. |
-| 503 | Temporary. On a change, it does not say whether the change was stored. Every change is safe to repeat, so send the request again unchanged. If a resent `DELETE` then returns `404`, the channel or Bundle target is already gone. |
+| 503 | Usually temporary. For lasting causes, see [failed repository requests](manage-claude-claude-tag-bundle-repositories.md#if-a-request-fails) and [failed plugin requests](manage-claude-claude-tag-bundle-plugins.md#if-a-request-fails). On a change, it does not say whether the change was stored. Every change is safe to repeat, so send the request again unchanged. For a Bundle’s repositories or plugins, read the list again first, then retry with exponential backoff. If a resent `DELETE` then returns `404`, the channel or Bundle target is already gone. |
 
 When one status has several causes that you would handle differently, the error also carries `error.details.error_code`:
 
@@ -1236,44 +1616,64 @@ When one status has several causes that you would handle differently, the error 
 | `organization_level_scoped_api_key_required` | 403 | The credential is not an Enterprise Admin API key that belongs to the organization as a whole. Ask your primary owner for one. |
 | `api_key_scope_missing` | 403 | The key lacks `read:claude_tag` or `write:claude_tag`, whichever the endpoint requires. |
 | `claude_tag_writes_not_enabled` | 403 | Your organization can read through this API but is not enabled for changes. |
-| `compliance_configuration_restricted` | 403 | Your organization has a compliance configuration under which Claude Tag stores nothing new, such as zero data retention. Setting a channel up, updating settings (even to clear them), and attaching a Bundle are refused. Detaching a Bundle and removing a channel are not, and such an organization can [remove a channel](#remove-a-channel) even while Claude is on in it. |
+| `compliance_configuration_restricted` | 403 | Your organization has a compliance configuration under which Claude Tag stores nothing new, such as zero data retention. Every `POST` request is refused, even one that only clears a value. `DELETE` requests are not. Such an organization can [remove a channel](#remove-a-channel) even while Claude is on in it. An organization with customer-managed encryption keys can also get this code on some requests. See [restricted repository changes](manage-claude-claude-tag-bundle-repositories.md#organizations-with-restricted-changes) and [restricted plugin changes](manage-claude-claude-tag-bundle-plugins.md#organizations-with-restricted-changes). |
 | `environment_not_found` | 404 | `environment_id` names no environment or runner pool your organization can use here. The `id` in the path is fine. |
 | `environment_archived` | 400 | `environment_id` names an archived environment. |
 | `runner_pool_restricted` | 400 | The request would put a settings level on a restricted runner pool, or changes or clears `environment_id` on a settings level that stores one. An organization owner makes that change in claude.ai. See [Settings](#settings). |
 | `slack_channel_set_up_settings_refused` | 400 | The request set the channel up, then `settings` was refused. `details.slack_channel_id` is the channel. See [Set up a channel](#set-up-a-channel). |
 | `slack_channel_set_up_environment_not_found` | 404 | The request set the channel up, then `environment_id` was not found. `details.slack_channel_id` is the channel. See [Set up a channel](#set-up-a-channel). |
-| `slack_channel_set_up_settings_conflict` | 409 | The request set the channel up, then another change overlapped `settings`. Nothing of `settings` was stored. `details.slack_channel_id` is the channel. See [Set up a channel](#set-up-a-channel). |
+| `slack_channel_set_up_settings_conflict` | 409 | The request set the channel up, then another change overlapped `settings`. Nothing of `settings` was stored, except possibly [`reply_mode`](#reply-mode). `details.slack_channel_id` is the channel. See [Set up a channel](#set-up-a-channel). |
 | `slack_channel_enabled` | 400 | Claude is on in the channel (`enabled` resolves to `true`), so it cannot be removed. Set `enabled` to `false` first. See [Remove a channel](#remove-a-channel). |
+| `bundle_on_call` | 400 | The request would change the instructions, repositories, or plugins of the Bundle that belongs to your organization’s [on-call setup](https://claude.com/docs/claude-tag/admins/setup-oncall). Change that Bundle in claude.ai. Returned even if the request would change nothing. |
+| `bundle_attachment_not_supported` | 400 | The request would change the instructions, repositories, or plugins of a Bundle with an unsupported attachment. The supported ones are to a Slack channel, a group direct message, a Slack workspace, or **Default Slack access**. An attachment to a project or to an Enterprise Grid as a whole is not supported. Most unsupported attachments have no [Bundle target](#bundle-targets), so responses might not list them. Change that Bundle in claude.ai. Returned even if the request would change nothing. A rule that applies the Bundle in many channels does not cause this error. |
 
-New codes may be added. Treat a code you do not recognize the way you treat its status. A `404` with no `error_code` has one of two causes. Either something the request names was not found (an `id` in the path, or a Slack channel or workspace in the body or the query), or every endpoint reads as nonexistent because the request omits this API’s beta or the API is not enabled for your organization. To tell them apart, [list your workspaces](#list-workspaces) with the same key and headers: that request names nothing, so it returns `404` only in the second case.
+For more codes, see [failed repository requests](manage-claude-claude-tag-bundle-repositories.md#if-a-request-fails), [failed plugin requests](manage-claude-claude-tag-bundle-plugins.md#if-a-request-fails), and [organizations with restricted changes](manage-claude-claude-tag-bundle-repositories.md#organizations-with-restricted-changes). If you do not recognize an `error_code`, handle the response by its HTTP status.
+
+A `404` with no `error_code` has one of two causes:
+
+- Something the request names was not found or is not your organization’s. This can be an `id` in the path. It can also be a Slack channel or workspace in the body or the query.
+- The request omits this API’s beta, or the API is not enabled for your organization. Every endpoint then returns `404`, as if it did not exist.
+
+To tell them apart, [list your workspaces](#list-workspaces) with the same key and headers and no `slack_workspace_id`. That request names nothing, so it returns `404` only in the second case.
 
 ## Activity Feed events
 
-Every change through this API is recorded on your organization’s [Compliance API Activity Feed](manage-claude-compliance-activity-feed.md), attributed to the API key as an `api_actor` carrying its `apikey_` ID. The events are the ones the feed records when the same change is made in claude.ai, so one query finds a change whichever way it was made.
+A change through this API is recorded on your organization’s Compliance API Activity Feed while the Compliance API is on. A change made before the Compliance API was first enabled or while it is off is not recorded. A change to a Bundle’s plugins that was stored despite a `503` might also record no event. To read the feed, see [Query the Activity Feed](manage-claude-compliance-activity-feed.md). Each event from this API names the Enterprise Admin API key as an `api_actor` with its `apikey_` ID. The events are the ones the feed records for the same change in claude.ai, so one query finds a change made in either place.
 
 | Event | Emitted when |
 |----|----|
 | `ccr_agent_created` | A channel is set up. |
+| `ccr_agent_slack_binding_created` | A channel is set up. The event holds the channel’s `agent_id` and its Slack IDs, in `slack_team_id` and `slack_channel_id`. |
 | `ccr_agent_updated` | A setting changes on a channel or a workspace. |
 | `ccr_agent_deleted` | A channel is removed. Its Bundle targets go with it and emit no event of their own. |
 | `ccr_agent_proxy_profile_bound` | A Bundle is attached. |
 | `ccr_agent_proxy_profile_unbound` | A Bundle is detached. |
+| `ccr_agent_proxy_profile_updated` | A Bundle’s instructions, repositories, or plugins change. See [repository events](manage-claude-claude-tag-bundle-repositories.md#what-the-activity-feed-records) and [plugin events](manage-claude-claude-tag-bundle-plugins.md#what-the-activity-feed-records). |
 
-The events name a channel or workspace by an identifier of the feed’s own, `agent_id` (prefixed `cagt_`). No response of this API holds that identifier, so you cannot match an event to a channel’s or workspace’s `id`. The two Bundle events name the Bundle in `profile_id` and the channel or workspace, by the same `agent_id`, in `scope_id`.
+In these events, a channel or workspace is identified by `agent_id` (prefixed `cagt_`), not by the `id` in this API. No response of this API holds `agent_id`. The attach and detach events hold the Bundle’s `id` in `profile_id` and the channel’s or workspace’s `agent_id` in `scope_id`.
+
+For a change of a Bundle’s instructions, the `ccr_agent_proxy_profile_updated` event holds the Bundle’s `id` in `profile_id` and lists `system_prompt_addendum` in `updated_fields`. It does not hold the text of the instructions.
 
 A `ccr_agent_updated` event lists what changed in `updated_fields`, under the feed’s own names:
 
-| Setting          | Name in `updated_fields` |
-|------------------|--------------------------|
-| `enabled`        | `slackbot_version`       |
-| `instructions`   | `system_prompt_addendum` |
-| `model`          | `default_model`          |
-| `environment_id` | `default_environment_id` |
-| `guest_policy`   | `guest_policy`           |
+| Setting          | Name in `updated_fields`                            |
+|------------------|-----------------------------------------------------|
+| `enabled`        | `slackbot_version`                                  |
+| `instructions`   | `system_prompt_addendum`                            |
+| `model`          | `default_model`                                     |
+| `environment_id` | `default_environment_id`                            |
+| `guest_policy`   | `guest_policy`                                      |
+| `reply_mode`     | `self_sleep` and `wake_level`, both on every change |
 
-`updated_fields` can also hold `is_virtual`, which names no setting. It appears beside the names of the changed settings in the event for a change through this API that is the first thing anyone stores on the channel or workspace: a channel that Claude’s first use set up, or that this API set up with no `settings`, or a workspace in which Claude was never used, and on which nobody has yet stored a setting or attached a Bundle, here or in claude.ai. The `model` a code channel starts with does not count as stored. Attaching a Bundle records only `ccr_agent_proxy_profile_bound`.
+`updated_fields` can also hold `is_virtual`, which names no setting. It appears beside the names of the changed settings when a change through this API is the first thing anyone stores there. That applies to the following, as long as nobody has stored a setting or attached a Bundle, here or in claude.ai:
 
-Reads, requests that change nothing, and requests that are refused before anything is stored record nothing. A setup request that sets a channel up and whose `settings` is then refused records `ccr_agent_created`.
+- A channel that was set up with no settings, for example by Claude’s first use or by a person who added Claude
+- A channel that this API set up with no `settings`
+- A workspace in which Claude was never used
+
+The `model` a code channel starts with does not count as stored. Neither does a `reply_mode` that a person chose in Slack, even when a read returns it. Attaching a Bundle records only `ccr_agent_proxy_profile_bound`.
+
+Reads, requests that change nothing, and requests that are refused before anything is stored record nothing. A setup request that sets a channel up and whose `settings` is then refused records `ccr_agent_created` and `ccr_agent_slack_binding_created`.
 
 ## See also
 
@@ -1285,10 +1685,12 @@ Where your primary owner creates a scoped key.
 
 What Claude Tag is, how to set it up, and what each setting does in Slack.
 
-[Compliance API Activity Feed](manage-claude-compliance-activity-feed.md)
+[Query the Activity Feed](manage-claude-compliance-activity-feed.md)
 
-The audit trail of every change made here and in claude.ai.
+The record of changes made through this API and in claude.ai.
 
 [Plugins API](manage-claude-plugins-api.md)
 
 Manage the plugins in your Claude Enterprise organization.
+
+[PreviousTroubleshoot the Plugins API](manage-claude-plugins-api-troubleshooting.md)[NextBundle repositories](manage-claude-claude-tag-bundle-repositories.md)

@@ -2,8 +2,8 @@
 title: "Authentication - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/authentication"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:15Z"
-last_modified: "Thu, 17 Dec 2026 05:36:22 GMT"
+fetched_at: "2026-12-18T06:26:30Z"
+last_modified: "Fri, 18 Dec 2026 05:52:24 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -199,25 +199,7 @@ To stop Claude Code offering the [keyless sign-in](#sign-in-without-an-api-key),
 
 ### [](#cloud-provider-authentication)Cloud provider authentication
 
-For teams using Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry:
-
-1
-
-Follow provider setup
-
-Follow the [Amazon Bedrock docs](amazon-bedrock.md), [Google Cloud’s Agent Platform docs](google-vertex-ai.md), or [Microsoft Foundry docs](microsoft-foundry.md).
-
-2
-
-Distribute configuration
-
-Distribute the environment variables and instructions for generating cloud credentials to your users. Read more about how to [manage configuration here](settings.md).
-
-3
-
-Install Claude Code
-
-Users can [install Claude Code](../01-Getting-Started/setup.md#install-claude-code).
+To set up a team on [Amazon Bedrock](amazon-bedrock.md), [Google Cloud’s Agent Platform](google-vertex-ai.md), or [Microsoft Foundry](microsoft-foundry.md), follow that provider’s setup page. Then give your users the [environment variables](settings.md) and instructions for generating cloud credentials, and have them [install Claude Code](../01-Getting-Started/setup.md#install-claude-code).
 
 ### [](#restrict-login-to-your-organization)Restrict login to your organization
 
@@ -310,7 +292,13 @@ When multiple credentials are present, Claude Code chooses one in this order. If
 6.  Anthropic profile and federation credentials, the credentials that the `ant` CLI and Workload Identity Federation use. A profile that `ant auth login` wrote ranks here only when you name it in `ANTHROPIC_PROFILE`; otherwise it ranks below `/login`. See [Anthropic profiles and federation credentials](#anthropic-profiles-and-federation-credentials).
 7.  Subscription OAuth credentials from `/login`. This is the default for Claude Pro, Max, Ultra, Team, and Enterprise users.
 
-While you’re signed in to a [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md), model requests use the gateway token instead of the credentials in this list, even if `CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX`, or `CLAUDE_CODE_USE_FOUNDRY` is set. If your organization sets your provider or gateway in the Enterprise Admin Console and you [signed in to that organization](#log-in-to-claude-code), see [where your requests go](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code#how-console-settings-reach-claude-code) instead. If your machine’s [managed settings](../13-Enterprise-Admin/managed-settings.md) set [`forceLoginMethod`](settings-reference.md#forceloginmethod) to `"gateway"` or set [`forceLoginGatewayUrl`](settings-reference.md#forcelogingatewayurl), and you don’t select a cloud provider through a variable such as `CLAUDE_CODE_USE_BEDROCK` or `CLAUDE_CODE_USE_VERTEX`, your session uses only the gateway sign-in. Claude Code skips the other credential sources and asks you to sign in with `/login`. See [Administrator policy requires a Cloud gateway sign-in](errors.md#administrator-policy-requires-a-cloud-gateway-sign-in) for what you see with each leftover credential. Requires Claude Code v2.1.261 or later, or v2.1.265 or later on a machine that sets only `forceLoginGatewayUrl`. If you have an active Claude subscription but also have `ANTHROPIC_API_KEY` set in your environment, Claude Code uses the API key once you approve it. This can cause authentication failures if the key belongs to a disabled or expired organization. Run `unset ANTHROPIC_API_KEY` to fall back to your subscription, and check `/status` to confirm which method is active. When a login and an API key are both configured, `/status` marks the credential that isn’t in use. [Cloud sessions](claude-code-on-the-web.md) always use your subscription credentials. If you set `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` in the cloud environment, it doesn’t override your subscription credentials.
+While you’re signed in to a [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md), model requests use the gateway token instead of the credentials in this list, even if `CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX`, or `CLAUDE_CODE_USE_FOUNDRY` is set. If your organization sets your provider or gateway in the Enterprise Admin Console and you [signed in to that organization](#log-in-to-claude-code), see [where your requests go](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code#how-console-settings-reach-claude-code) instead. Your session uses the gateway sign-in alone when all of these conditions are true:
+
+- You start the session from a terminal or IDE
+- Your machine’s [managed settings](../13-Enterprise-Admin/managed-settings.md) set [`forceLoginMethod`](settings-reference.md#forceloginmethod) to `"gateway"` or set [`forceLoginGatewayUrl`](settings-reference.md#forcelogingatewayurl)
+- You don’t select a cloud provider through a variable such as `CLAUDE_CODE_USE_BEDROCK` or `CLAUDE_CODE_USE_VERTEX`
+
+See [Administrator policy requires a Cloud gateway sign-in](errors.md#administrator-policy-requires-a-cloud-gateway-sign-in) for what you see when another credential is still on the machine. Requires Claude Code v2.1.261 or later, or v2.1.265 or later on a machine that sets only `forceLoginGatewayUrl`. If you have an active Claude subscription but also have `ANTHROPIC_API_KEY` set in your environment, Claude Code uses the API key once you approve it. This can cause authentication failures if the key belongs to a disabled or expired organization. Run `unset ANTHROPIC_API_KEY` to fall back to your subscription, and check `/status` to confirm which method is active. When a login and an API key are both configured, `/status` marks the credential that isn’t in use. [Cloud sessions](claude-code-on-the-web.md) always use your subscription credentials. If you set `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` in the cloud environment, it doesn’t override your subscription credentials.
 
 #### [](#anthropic-profiles-and-federation-credentials)Anthropic profiles and federation credentials
 

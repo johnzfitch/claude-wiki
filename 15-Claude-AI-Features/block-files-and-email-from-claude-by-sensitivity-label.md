@@ -2,11 +2,13 @@
 title: "Block files and email from Claude by sensitivity label | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:21:34Z"
+fetched_at: "2026-12-18T06:28:00Z"
 tags: ["claude-ai"]
 ---
 
 # Block files and email from Claude by sensitivity label
+
+Updated today
 
 
 Owners and Primary Owners can choose Microsoft Purview sensitivity labels to block in Claude. Claude then doesn't work with content that has those labels in the Microsoft 365 connector and in Claude for Excel, PowerPoint, Word, and Outlook.
@@ -110,14 +112,14 @@ When you choose labels, keep these rules in mind:
 
 - **You can block up to 48 labels in each tenant,** counted across every Claude organization that's connected to it.
 
-Changes to your label blocklist usually reach the Microsoft 365 connector within 30 minutes. People may need to reload or reopen an add-in. See **[Set up label blocking](https://claude.com/docs/office-agents/sensitivity-labels#set-up-label-blocking)**.
+Changes to your label blocklist usually reach the Microsoft 365 connector within a few minutes. People may need to reload or reopen an add-in. See **[Set up label blocking](https://claude.com/docs/office-agents/sensitivity-labels#set-up-label-blocking)**.
 
 Once a change takes effect, Claude can't open newly blocked content. Content Claude already read stays in existing chats.
 
 
 ## Check that blocking works
 
-Use a OneDrive or SharePoint file with a blocked label that doesn't apply encryption, and an email with a blocked label sent from another account. Allow a few minutes after you label them, and 30 minutes after you change your list.
+Use a OneDrive or SharePoint file with a blocked label that doesn't apply encryption, and an email with a blocked label sent from another account. Allow a few minutes after you label them or change your list.
 
 Ask Claude to open the file and the email with the connector. Claude should respond with a message explaining that it can't show their content, or say that it can't find them.
 
@@ -201,9 +203,9 @@ Claude blocks content when it can't determine the label. For files, check whethe
 
 ### A labeled file or email wasn't blocked
 
-- Check that the exact label or sublabel is on your list.
+- Check that the exact label or sub-label is on your list.
 
-- If you just applied the label, wait a few minutes and try again. If you just changed the list, wait 30 minutes.
+- If you just applied the label, wait a few minutes and try again. If you just changed the list, wait a few minutes.
 
 - Check the settings under “Before you start.” If Microsoft doesn't report a label, the connector can't block it.
 

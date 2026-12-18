@@ -2,7 +2,7 @@
 title: "Use interactive animations in chat | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18938497"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:20:56Z"
+fetched_at: "2026-12-18T06:28:01Z"
 tags: ["claude-ai"]
 ---
 

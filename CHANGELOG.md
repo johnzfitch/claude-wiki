@@ -2,6 +2,555 @@
 
 Pages added, changed or removed upstream, by the date the mirror picked the change up. Files moved or renamed by the mirror itself are not listed. Covers the last 90 days.
 
+## 2026-12-18
+
+### Added (95)
+
+<details>
+<summary>Show all 95</summary>
+
+- [Accept workload authorization grants - Claude Platform Docs](04-API-Reference/Other/managed-agents-accept-workload-authorization-grants.md)
+- [Accept workload authorization grants - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-accept-workload-authorization-grants.md)
+- [Add an MCP server to a tunnel in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-add-a-server.md)
+- [Add, check, and renew your own MCP tunnel certificates in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-manage-your-certificates.md)
+- [Apply a change to an MCP tunnel in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-apply-a-change.md)
+- [Apply for Enterprise Frontier Safeguards - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-apply.md)
+- [Apply from a vendor's link - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-apply-from-a-link.md)
+- [Async tool errors - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-async-tool-errors.md)
+- [Async tools - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-async-tools.md)
+- [Async tools in Claude Managed Agents - Claude Platform Docs](04-API-Reference/Other/managed-agents-async-tools.md)
+- [Async tools with other features - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-async-tools-with-other-features.md)
+- [Async tools with other session features - Claude Platform Docs](04-API-Reference/Other/managed-agents-async-tools-features.md)
+- [Authenticate the Terraform provider - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-sdks-terraform-authentication.md)
+- [Build a client for async tools - Claude Platform Docs](04-API-Reference/Other/managed-agents-async-tools-tutorial.md)
+- [Build an async tool loop - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-async-tool-loop.md)
+- [Check an MCP tunnel in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-check-a-tunnel.md)
+- [Customer eligibility rules for Enterprise Frontier Safeguards - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms-eligibility-rules.md)
+- [Customer-held bucket lookup, linked workspaces, and setup files - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms-customer-bucket-setup-files.md)
+- [Email - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-email.md)
+- [End Enterprise Frontier Safeguards for a customer - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms-offboard.md)
+- [Enterprise Frontier Safeguards status fields and events - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms-status-fields-and-events.md)
+- [Errors in sessions with async tools - Claude Platform Docs](04-API-Reference/Other/managed-agents-async-tools-errors.md)
+- [Examples of promptable and non-promptable offerings - Claude Platform Docs](04-API-Reference/Other/manage-claude-user-profiles-promptable-offerings-examples.md)
+- [Get Enterprise Frontier Safeguards for your internal organization - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms-internal-organization.md)
+- [Guardrails that make an offering non-promptable - Claude Platform Docs](04-API-Reference/Other/manage-claude-user-profiles-promptable-offerings-guardrails.md)
+- [Handle async tool output safely - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-handle-async-tool-output-safely.md)
+- [How T-Mobile engineers use Claude Code | Claude by Anthropic](18-Industry-UseCases/t-mobile.md)
+- [How the Terraform provider behaves - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-sdks-terraform-behavior.md)
+- [Investigate a flagged agent - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-risk-detection-investigate-a-flagged-agent.md)
+- [Keep a pause through a database restore - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-keep-a-pause-through-a-database-restore.md)
+- [Let end customers apply for zero data retention - Claude Platform Docs](04-API-Reference/Other/manage-claude-user-profiles-end-customer-applications.md)
+- [Let people sign in with Claude - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-sign-in-with-claude.md)
+- [Magnific Claude Platform case study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/magnific.md)
+- [Make tool calls async - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-make-tool-calls-async.md)
+- [Manage a session with async tools - Claude Platform Docs](04-API-Reference/Other/managed-agents-async-tools-manage.md)
+- [Manage async tool calls - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-manage-async-tool-calls.md)
+- [Manage customers on Enterprise Frontier Safeguards - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms-manage-customers.md)
+- [MCP tunnel certificate requirements in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-certificate-requirements.md)
+- [MCP tunnel expiry and renewal in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-maintain.md)
+- [MCP tunnel limits and credentials in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-limits.md)
+- [MCP tunnel migration in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-migration.md)
+- [MCP tunnel network requirements in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-network-requirements.md)
+- [MCP tunnel releases in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-releases.md)
+- [MCP tunnel security model in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-security.md)
+- [MCP tunnel setup repairs in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-repairs.md)
+- [MCP tunnel stack configuration in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-configuration.md)
+- [MCP tunnel troubleshooting in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-troubleshooting.md)
+- [MCP tunnels in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-overview.md)
+- [MCP tunnels on Claude Platform - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-platform-overview.md)
+- [MCP tunnels on several clusters or hosts in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-several-installs.md)
+- [Offer Enterprise Frontier Safeguards on Amazon Bedrock - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms-amazon-bedrock.md)
+- [Offer Enterprise Frontier Safeguards on Claude Models on Google Cloud (Google managed) - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms-claude-on-google-cloud.md)
+- [Offer Enterprise Frontier Safeguards to your customers - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms.md)
+- [Onboard a customer to Enterprise Frontier Safeguards - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms-onboard.md)
+- [Operate the Terraform provider - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-sdks-terraform-operations.md)
+- [Pause an agent on your server - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-pause-an-agent.md)
+- [Promptable and non-promptable offerings - Claude Platform Docs](04-API-Reference/Other/manage-claude-user-profiles-promptable-offerings.md)
+- [Remove an MCP tunnel in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-remove-a-tunnel.md)
+- [Replace an MCP tunnel CA in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-replace-the-ca.md)
+- [Replace an MCP tunnel connect token in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-replace-a-connect-token.md)
+- [Requirements for promptable and non-promptable offerings - Claude Platform Docs](04-API-Reference/Other/manage-claude-user-profiles-promptable-offerings-requirements.md)
+- [Respond to a compromised MCP tunnel in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-respond-to-a-compromise.md)
+- [Respond to a leaked MCP tunnel credential in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-respond-to-a-leak.md)
+- [Risk detection - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-risk-detection.md)
+- [Risk detection pricing - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-risk-detection-pricing.md)
+- [Risk detection settings, results, and limits - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-risk-detection-settings-and-limits.md)
+- [Risk detection troubleshooting - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-risk-detection-troubleshooting.md)
+- [Run a session with async tools - Claude Platform Docs](04-API-Reference/Other/managed-agents-async-tools-run.md)
+- [Runway Claude Platform case study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/runway.md)
+- [Rust SDK - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-sdks-rust.md)
+- [Script and thread rules for async tools - Claude Platform Docs](04-API-Reference/Other/managed-agents-async-tools-rules.md)
+- [Set up a customer's own bucket and key - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms-customer-bucket-set-up.md)
+- [Set up a forward proxy for an MCP tunnel in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-forward-proxy.md)
+- [Set up an MCP tunnel in Claude Enterprise with Docker Compose - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-setup-docker-compose.md)
+- [Set up an MCP tunnel in Claude Enterprise with Helm - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-setup.md)
+- [Set up Keycloak for workload authorization grants - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-accept-workload-authorization-grants-keycloak.md)
+- [Set up OAuth sign-in through an MCP tunnel in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-oauth.md)
+- [Set up your organization to offer Enterprise Frontier Safeguards - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms-set-up.md)
+- [Stop a sandbox on your server - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-stop-a-sandbox.md)
+- [TAMKO CEO Q & A| Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/tamko.md)
+- [Terraform provider - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-sdks-terraform.md)
+- [Troubleshoot Enterprise Frontier Safeguards for your customers - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms-troubleshooting.md)
+- [Turn on risk detection for your agents - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-risk-detection-setup.md)
+- [Use a customer's own bucket and key - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms-customer-bucket.md)
+- [Use async tools safely - Claude Platform Docs](04-API-Reference/Other/managed-agents-async-tools-safety.md)
+- [Use live translation | Claude Help Center](15-Claude-AI-Features/use-live-translation-claude-help-center.md)
+- [Use one user profile for your whole application - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms-whole-application.md)
+- [Use quick write in Claude Desktop | Claude Help Center](16-Mobile-Desktop/use-quick-write-in-claude-desktop.md)
+- [Voice of the CEO Q & A with Wain Kellum of Canto | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/canto.md)
+- [Workload authorization grants - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-workload-authorization-grants.md)
+- [Workload authorization grants - Claude Platform Docs](04-API-Reference/Other/managed-agents-workload-authorization-grants.md)
+- [Workspace and platform rules for offering Enterprise Frontier Safeguards - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms-workspace-rules.md)
+- [World Wide Technology Claude case study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/world-wide-technology.md)
+- [Wrong MCP tunnel domain or ID in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-correct-a-domain-or-id.md)
+- [Your own certificates for MCP tunnels in Claude Enterprise - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-certificates.md)
+
+</details>
+
+### Changed (436)
+
+<details>
+<summary>Show all 436</summary>
+
+- [Add and attach an encryption key with the Admin API - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-admin-api.md)
+- [Advantage Solutions Claude case study | Claude by Anthropic](18-Industry-UseCases/advantage-solutions.md)
+- [AES Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/aes.md)
+- [Agent SDK reference - Python - Claude Code Docs](05-Agent-SDK/agent-sdk-python.md)
+- [Agent SDK reference - TypeScript - Claude Code Docs](05-Agent-SDK/agent-sdk-typescript.md)
+- [AirOps Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/airops.md)
+- [Airtree Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/airtree.md)
+- [Alexa+ Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/alexa-plus.md)
+- [All settings - Claude Code Docs](02-Claude-Code-CLI/settings-reference.md)
+- [Amazon Connect Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/amazon-q-in-connect.md)
+- [Announcements \ Anthropic](19-Reference/announcements.md)
+- [Anything Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/anything.md)
+- [API credits for Max, Ultra, and Team plans - Claude Platform Docs](04-API-Reference/About/about-claude-api-credits-for-subscribers.md)
+- [Apollo Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/apollo.md)
+- [AppFolio Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/appfolio.md)
+- [Artifacts admin guide for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md)
+- [Asana Claude Managed Agents case study | Claude by Anthropic](18-Industry-UseCases/asana-qa.md)
+- [Asana Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/asana.md)
+- [ASAPP Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/asapp.md)
+- [Assembled Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/assembled.md)
+- [Athena Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/athena.md)
+- [Atlassian Claude and Google Cloud case study | Claude by Anthropic](18-Industry-UseCases/atlassian.md)
+- [Attention Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/attention.md)
+- [Augment Code Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/augment-code.md)
+- [Aura Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/aura.md)
+- [Authentication - Claude Code Docs](02-Claude-Code-CLI/authentication.md)
+- [Auto mode classifier request charges - Claude Code Docs](17-Billing-Plans/auto-mode-classifier-billing.md)
+- [Auto-connect your organization’s apps to Claude | Claude Help Center](15-Claude-AI-Features/auto-connect-your-organization-s-apps-to-claude.md)
+- [Base44 Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/base44.md)
+- [Bito Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/bito.md)
+- [Block files and email from Claude by sensitivity label | Claude Help Center](15-Claude-AI-Features/block-files-and-email-from-claude-by-sensitivity-label.md)
+- [Bolt Claude Agent SDK case study | Claude by Anthropic](18-Industry-UseCases/bolt.md)
+- [Box Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/box.md)
+- [Brainlabs Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/brainlabs.md)
+- [Bringing memory to teams | Claude by Anthropic](19-Reference/memory.md)
+- [Browser and computer use with the SDK toolsets - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-browser-use-sdk.md)
+- [Bubble Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/bubble.md)
+- [Build and share tools in Claude with custom artifacts · Claude Academy](15-Claude-AI-Features/prototype-ai-powered-apps-with-claude-artifacts.md)
+- [Build and share tools in Claude with custom artifacts · Claude Academy](15-Claude-AI-Features/prototype-ai-powered-apps-with-claude-artifacts.md)
+- [Building AI agents for financial services | Claude by Anthropic](09-Agents-Patterns/building-ai-agents-in-financial-services.md)
+- [Business Associate Agreements (BAA) for Commercial Customers | Claude Help Center](13-Enterprise-Admin/business-associate-agreements-baa-for-commercial-customers.md)
+- [Buy usage bundles | Claude Help Center](22-Safety-Policy/buy-usage-bundles.md)
+- [Canva Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/canva.md)
+- [Canva Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/canva.md)
+- [Changelog | Claude by Anthropic](19-Reference/release-notes.md)
+- [ChatAndBuild Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/chatandbuild.md)
+- [Chatbase Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/chatbase.md)
+- [ChatPlace Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/chatplace.md)
+- [Choose a permission mode - Claude Code Docs](02-Claude-Code-CLI/permission-modes.md)
+- [Choosing an agent environment - Claude Platform Docs](04-API-Reference/Other/managed-agents-choosing-an-environment.md)
+- [Circleback Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/circleback.md)
+- [CircleCI Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/circleci.md)
+- [Classify Claude Enterprise usage and cost with project tags - Claude Platform Docs](04-API-Reference/Other/manage-claude-project-tags.md)
+- [Classmethod Claude Code case study | Claude by Anthropic](18-Industry-UseCases/classmethod.md)
+- [Claude and Slack | Claude by Anthropic](14-Connectors/claude-and-slack.md)
+- [Claude Approvals and your GitHub rules - Claude Code Docs](02-Claude-Code-CLI/approvals-github-rules.md)
+- [Claude Approvals classifiers - Claude Code Docs](02-Claude-Code-CLI/approvals-classifiers.md)
+- [Claude Approvals policy file reference - Claude Code Docs](02-Claude-Code-CLI/approvals-policy.md)
+- [Claude apps gateway configuration - Claude Code Docs](13-Enterprise-Admin/claude-apps-gateway-config.md)
+- [Claude apps gateway deployment and operations - Claude Code Docs](13-Enterprise-Admin/claude-apps-gateway-deploy.md)
+- [Claude apps gateway for Amazon Bedrock, Claude Platform on AWS, Google Cloud, and Microsoft Foundry - Claude Code Docs](13-Enterprise-Admin/claude-apps-gateway.md)
+- [Claude apps gateway spend limits - Claude Code Docs](13-Enterprise-Admin/claude-apps-gateway-spend-limits.md)
+- [Claude builds interactive visuals right in your conversation | Claude by Anthropic](15-Claude-AI-Features/claude-builds-visuals.md)
+- [Claude buttons - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-branding-samples.md)
+- [Claude can now connect to your world | Claude by Anthropic](14-Connectors/integrations.md)
+- [Claude can now use tools | Claude by Anthropic](19-Reference/tool-use-ga.md)
+- [Claude Code changelog - Claude Code Docs](02-Claude-Code-CLI/changelog.md)
+- [Claude Code for Enterprise | The AI coding agent for businesses](15-Claude-AI-Features/product-claude-code-enterprise.md)
+- [Claude Code gateway compatibility guide - Claude Code Docs](13-Enterprise-Admin/llm-gateway-protocol.md)
+- [Claude Code model configuration | Claude Help Center](20-Models/claude-code-model-configuration.md)
+- [Claude Code on Google Cloud's Agent Platform - Claude Code Docs](02-Claude-Code-CLI/google-vertex-ai.md)
+- [Claude Code on the web | Claude by Anthropic](02-Claude-Code-CLI/blog-claude-code-on-the-web.md)
+- [Claude Code power user tips | Claude Help Center](02-Claude-Code-CLI/claude-code-power-user-tips.md)
+- [Claude Code with Claude Models on Google Cloud (Anthropic managed) - Claude Code Docs](02-Claude-Code-CLI/claude-models-on-google-cloud-anthropic-managed.md)
+- [Claude Cowork | Claude by Anthropic](15-Claude-AI-Features/product-cowork.md)
+- [Claude Design | More than an AI design assistant](15-Claude-AI-Features/product-design.md)
+- [Claude Duet | Proactive AI agent for work](15-Claude-AI-Features/product-claude-duet.md)
+- [Claude Enterprise consumption guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-consumption-guide.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude for Financial Advisors | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/financial-advisors.md)
+- [Claude for K-12 Teachers | Claude by Anthropic](18-Industry-UseCases/teachers.md)
+- [Claude for life science teams | Claude by Anthropic](18-Industry-UseCases/life-sciences.md)
+- [Claude for Microsoft 365 | Claude by Anthropic](14-Connectors/claude-for-excel.md)
+- [Claude for Microsoft 365 | Claude by Anthropic](14-Connectors/claude-for-excel.md)
+- [Claude for Small Business | Claude by Anthropic](18-Industry-UseCases/small-business.md)
+- [Claude Haiku 5.5 migration guide - Claude Platform Docs](20-Models/models-haiku-5-5-migration-guide.md)
+- [Claude in Chrome permissions guide | Claude Help Center](15-Claude-AI-Features/claude-in-chrome-permissions-guide-claude-help-center.md)
+- [Claude in Chrome | Claude by Anthropic](03-IDE-Integrations/claude-for-chrome.md)
+- [Claude legal solutions | Claude by Anthropic](18-Industry-UseCases/legal.md)
+- [Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
+- [Claude Models on Google Cloud (Google managed) - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)
+- [Claude Models on Google Cloud - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-overview.md)
+- [Claude Platform OAuth - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-overview.md)
+- [Claude Security | Fix vulnerabilities with AI cybersecurity](15-Claude-AI-Features/product-claude-security.md)
+- [Claude Security | Fix vulnerabilities with AI cybersecurity](15-Claude-AI-Features/product-claude-security.md)
+- [Claude Sonnet 4.6 was removed from the model selector and model list | Claude Help Center](20-Models/claude-sonnet-4-6-was-removed-from-the-model-selector-and-model-list.md)
+- [Claude Tag API - Claude Platform Docs](04-API-Reference/Other/manage-claude-claude-tag-api.md)
+- [Claude Tag | Add @Claude in any Slack thread](15-Claude-AI-Features/product-tag.md)
+- [Claude Tag | Add @Claude in any Slack thread](15-Claude-AI-Features/product-tag.md)
+- [Claude Team plan for scientists | Claude by Anthropic](15-Claude-AI-Features/programs-team-plan-for-scientists.md)
+- [Claude web search now available globally on all plans | Claude by Anthropic](19-Reference/web-search.md)
+- [Claude | The AI assistant for work](15-Claude-AI-Features/product-overview.md)
+- [Claude | The AI assistant for work](15-Claude-AI-Features/product-overview.md)
+- [Claude | The AI assistant for work](15-Claude-AI-Features/product-overview.md)
+- [Clay Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/clay.md)
+- [Code Review - Claude Code Docs](02-Claude-Code-CLI/code-review.md)
+- [Code Review | Claude by Anthropic](08-Plugins-Skills/plugins-code-review.md)
+- [Code Simplifier | Claude by Anthropic](08-Plugins-Skills/plugins-code-simplifier.md)
+- [CodeRabbit Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/coderabbit.md)
+- [CodeWords Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/codewords.md)
+- [Cognition Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/cognition.md)
+- [Collaborate with your team in Claude artifacts · Claude Academy](15-Claude-AI-Features/intro-to-artifacts.md)
+- [Compaction at a token threshold - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-compaction-threshold.md)
+- [Compaction in the background - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-compaction-background.md)
+- [Compaction on demand - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-compaction-on-demand.md)
+- [Compaction that keeps recent turns - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-compaction-keep-recent-turns.md)
+- [Compliance API - Claude API Reference](04-API-Reference/Admin/compliance.md)
+- [Configure auto mode - Claude Code Docs](02-Claude-Code-CLI/auto-mode-config.md)
+- [Configure cloud environments - Claude Code Docs](02-Claude-Code-CLI/cloud-environments.md)
+- [Configure permissions - Claude Code Docs](02-Claude-Code-CLI/permissions.md)
+- [Configure server-managed settings - Claude Code Docs](13-Enterprise-Admin/server-managed-settings.md)
+- [Connect to Microsoft 365 | Claude Help Center](14-Connectors/connect-to-microsoft-365.md)
+- [Context7 | Claude by Anthropic](08-Plugins-Skills/plugins-context7.md)
+- [Copy.ai Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/copy-ai.md)
+- [Cove Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/cove.md)
+- [Covered Models under a Business Associate Agreement (BAA) | Claude Help Center](15-Claude-AI-Features/covered-models-under-a-business-associate-agreement-baa.md)
+- [Covered Models | Claude Help Center](15-Claude-AI-Features/covered-models.md)
+- [Cox Communications & Accenture Claude case study | Claude by Anthropic](18-Industry-UseCases/cox-and-accenture.md)
+- [Cox Communications Claude Code case study | Claude by Anthropic](18-Industry-UseCases/cox-communications-qa.md)
+- [CRED Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/cred.md)
+- [Crunched Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/crunched.md)
+- [Cubic Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/cubic.md)
+- [Cursor Claude case study | Claude by Anthropic](18-Industry-UseCases/cursor-qa.md)
+- [Custom tools in self-hosted sandboxes - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-sandboxes-custom-tools.md)
+- [Customer stories | Claude by Anthropic](18-Industry-UseCases/customers.md)
+- [Customer stories | Claude by Anthropic](18-Industry-UseCases/customers.md)
+- [Customer-owned storage - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md)
+- [Customize your status line - Claude Code Docs](02-Claude-Code-CLI/statusline.md)
+- [Cyber Verification Program | Claude Help Center](21-Account-Support/cyber-verification-program.md)
+- [Cyera Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/cyera-qa.md)
+- [Data usage - Claude Code Docs](13-Enterprise-Admin/data-usage.md)
+- [Decagon Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/decagon.md)
+- [Deepgram Claude case study | Claude by Anthropic](18-Industry-UseCases/deepgram.md)
+- [Delete your Claude account | Claude Help Center](21-Account-Support/delete-your-claude-account-claude-help-center.md)
+- [Delight.ai Claude Code case study | Claude by Anthropic](18-Industry-UseCases/delightai-qa.md)
+- [Delivery Hero Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/delivery-hero.md)
+- [Deploy Claude apps gateway on AWS - Claude Code Docs](13-Enterprise-Admin/claude-apps-gateway-on-aws.md)
+- [Deploy Claude apps gateway on Google Cloud - Claude Code Docs](13-Enterprise-Admin/claude-apps-gateway-on-gcp.md)
+- [Deploy Claude Desktop for Windows | Claude Help Center](16-Mobile-Desktop/deploy-claude-desktop-for-windows.md)
+- [Deploy managed settings - Claude Code Docs](13-Enterprise-Admin/managed-settings.md)
+- [Deploy self-hosted environments to production - Claude Code Docs](13-Enterprise-Admin/self-hosted-environments-deploy.md)
+- [Deploy self-hosted workers - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-sandboxes-workers.md)
+- [Descript Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/descript.md)
+- [Descript Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/descript.md)
+- [Desktop application - Claude Code Docs](16-Mobile-Desktop/desktop.md)
+- [Develop an Inference hooks integration - Claude Platform Docs](04-API-Reference/Other/manage-claude-inference-hooks-endpoint.md)
+- [Development containers - Claude Code Docs](02-Claude-Code-CLI/devcontainer.md)
+- [Docs Llms Txt Cc59D2A156](02-Claude-Code-CLI/llms.md)
+- [DoorDash | Office Hours with Boris Cherny | Claude by Anthropic](18-Industry-UseCases/doordash-boris-office-hours.md)
+- [Doppel Claude Platform case study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/doppel.md)
+- [Dust Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/dust.md)
+- [Duvo Claude Agent SDK case study | Claude by Anthropic](18-Industry-UseCases/duvo.md)
+- [Emergent Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/emergent.md)
+- [Enable and use web search | Claude Help Center](15-Claude-AI-Features/enable-and-use-web-search-claude-help-center.md)
+- [Enterprise configuration for Claude Desktop | Claude Help Center](13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)
+- [Enterprise Frontier Safeguards - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-overview.md)
+- [Enterprise Frontier Safeguards FAQ - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-faq.md)
+- [Enterprise Frontier Safeguards on Amazon Bedrock - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-amazon-bedrock.md)
+- [Enterprise Frontier Safeguards on Google Cloud's Agent Platform - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-google-cloud-agent-platform.md)
+- [Enterprise network configuration - Claude Code Docs](13-Enterprise-Admin/network-config.md)
+- [Environment variables - Claude Code Docs](02-Claude-Code-CLI/env-vars.md)
+- [Error reference - Claude Code Docs](02-Claude-Code-CLI/errors.md)
+- [Explore the context window - Claude Code Docs](02-Claude-Code-CLI/context-window.md)
+- [Factory Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/factory.md)
+- [Feature availability - Claude Code Docs](02-Claude-Code-CLI/feature-availability.md)
+- [Feature Dev | Claude by Anthropic](08-Plugins-Skills/plugins-feature-dev.md)
+- [Figma Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/figma.md)
+- [Financial services | Claude by Anthropic](18-Industry-UseCases/finance.md)
+- [Financial services | Claude by Anthropic](18-Industry-UseCases/finance.md)
+- [Find and join a Team or Enterprise organization | Claude Help Center](13-Enterprise-Admin/find-and-join-a-team-or-enterprise-organization.md)
+- [Firecrawl Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/firecrawl.md)
+- [Frontend Design | Claude by Anthropic](08-Plugins-Skills/plugins-frontend-design.md)
+- [Gambit Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/gambit.md)
+- [Gamma Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/gamma.md)
+- [Genspark.ai Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/genspark.md)
+- [Get started with Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/web-quickstart.md)
+- [Get started with Claude Compliance API integrations | Claude Help Center](14-Connectors/get-started-with-claude-compliance-api-integrations.md)
+- [Get started with Claude Data | Claude Help Center](22-Safety-Policy/get-started-with-claude-data.md)
+- [Get started with Claude Duet | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-duet.md)
+- [Get started with Claude Motion | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-motion-claude-help-center.md)
+- [Get started with Claude Sheets | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-sheets.md)
+- [Get started with Claude Whiteboards | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-whiteboards.md)
+- [Get started with custom connectors using remote MCP | Claude Help Center](14-Connectors/get-started-with-custom-connectors-using-remote-mcp-claude-help-center.md)
+- [Get started with skill and plugin scanning | Claude Help Center](15-Claude-AI-Features/get-started-with-skill-and-plugin-scanning-claude-help-center.md)
+- [Getting started with Claude · Claude Academy](15-Claude-AI-Features/getting-started-with-claude-ai.md)
+- [GitHub | Claude by Anthropic](08-Plugins-Skills/plugins-github.md)
+- [GitLab Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/gitlab-enterprise.md)
+- [GitLab Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/gitlab.md)
+- [GitLab Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/gitlab.md)
+- [Google Workspace SSO setup | Claude Help Center](13-Enterprise-Admin/google-workspace-sso-setup.md)
+- [Google Workspace SSO/SCIM email mismatch | Claude Help Center](13-Enterprise-Admin/google-workspace-sso-scim-email-mismatch.md)
+- [Gradial Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/gradial.md)
+- [Grafana Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/grafana.md)
+- [Graphite Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/graphite.md)
+- [Greptile Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/greptile.md)
+- [Gumroad Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/gumroad.md)
+- [Headstart Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/headstart.md)
+- [Healthcare | Claude by Anthropic](18-Industry-UseCases/healthcare.md)
+- [Home \ Anthropic](19-Reference/home-anthropic.md)
+- [Home \ Anthropic](19-Reference/home-anthropic.md)
+- [Home \ Anthropic](19-Reference/home-anthropic.md)
+- [Home \ Anthropic](19-Reference/home-anthropic.md)
+- [Hooks reference - Claude Code Docs](07-Hooks/hooks.md)
+- [Hostinger Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/hostinger.md)
+- [How Anthropic teams use Claude Code | Claude by Anthropic](02-Claude-Code-CLI/how-anthropic-teams-use-claude-code.md)
+- [How do I change the email address associated with my account? | Claude Help Center](21-Account-Support/how-do-i-change-the-email-address-associated-with-my-account.md)
+- [How do I pay for my Claude API usage? | Claude Help Center](22-Safety-Policy/how-do-i-pay-for-my-claude-api-usage.md)
+- [How large is the context window on paid Claude plans? | Claude Help Center](17-Billing-Plans/how-large-is-the-context-window-on-paid-claude-plans.md)
+- [How the agent loop works - Claude Code Docs](05-Agent-SDK/agent-sdk-agent-loop.md)
+- [How to create custom skills | Claude Help Center](02-Claude-Code-CLI/how-to-create-custom-skills.md)
+- [How to use Link by Stripe with Claude Duet | Claude Help Center](15-Claude-AI-Features/how-to-use-link-by-stripe-with-claude-duet.md)
+- [How to use Shop Pay with Claude Duet | Claude Help Center](15-Claude-AI-Features/how-to-use-shop-pay-with-claude-duet-claude-help-center.md)
+- [HubSpot Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/hubspot-qa.md)
+- [HubSpot Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/hubspot.md)
+- [Humach Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/humach.md)
+- [Human Review and Access Transparency - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md)
+- [Hume Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/hume.md)
+- [IAM permissions for Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs](04-API-Reference/Endpoints/claude-models-on-google-cloud-anthropic-managed-iam-permissions.md)
+- [IFS Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/ifs.md)
+- [Impel Claude case study | Claude by Anthropic](18-Industry-UseCases/impel.md)
+- [Import and export your memory from Claude | Claude Help Center](15-Claude-AI-Features/import-and-export-your-memory-from-claude.md)
+- [Improving frontend design through Skills | Claude by Anthropic](08-Plugins-Skills/improving-frontend-design-through-skills.md)
+- [Inference hooks - Claude Platform Docs](04-API-Reference/Other/manage-claude-inference-hooks.md)
+- [Install Claude Desktop | Claude Help Center](16-Mobile-Desktop/installing-claude-desktop.md)
+- [Intercom Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/customers-intercom.md)
+- [Intercom Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/customers-intercom.md)
+- [Introducing Agent Skills | Claude by Anthropic](19-Reference/skills.md)
+- [Introducing the analysis tool in Claude.ai | Claude by Anthropic](19-Reference/analysis-tool.md)
+- [Introducing the Message Batches API | Claude by Anthropic](19-Reference/message-batches-api.md)
+- [Jamf Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/jamf-qa.md)
+- [Jamf Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/jamf.md)
+- [Jetbrains Claude Code case study | Claude by Anthropic](18-Industry-UseCases/jetbrains-2.md)
+- [JetBrains Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/jetbrains.md)
+- [Juno Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/juno.md)
+- [Kodif Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/kodif.md)
+- [LaunchNotes Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/graph.md)
+- [Lazy AI Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lazy-ai.md)
+- [League Q&A | Claude Enterprise | Claude by Anthropic](18-Industry-UseCases/league-qa.md)
+- [Let Claude use your computer in Cowork | Claude Help Center](15-Claude-AI-Features/computer-use-safety.md)
+- [Let people sign in to your app with Claude | Claude Help Center](21-Account-Support/let-people-sign-in-to-your-app-with-claude.md)
+- [Let team members run smart reports for specific groups | Claude Help Center](13-Enterprise-Admin/let-team-members-run-smart-reports-for-specific-groups.md)
+- [Limit an AWS KMS key to specific workspaces - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-aws-kms-workspaces.md)
+- [Lindy Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lindy.md)
+- [Linked billing - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-organization-billing-connections.md)
+- [Linked billing errors - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-linked-billing-errors.md)
+- [Log in to your Claude account | Claude Help Center](21-Account-Support/logging-in-to-your-claude-account.md)
+- [Lokalise Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lokalise.md)
+- [Lovable Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lovable.md)
+- [Make your own Home Screen widgets with Claude for iOS | Claude Help Center](16-Mobile-Desktop/make-your-own-home-screen-widgets-with-claude-for-ios-claude-help-center.md)
+- [Manage costs effectively - Claude Code Docs](17-Billing-Plans/costs.md)
+- [Manage custom roles on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)
+- [Manage customer-owned storage - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-external-storage-manage.md)
+- [Manage model access for your organization | Claude Help Center](13-Enterprise-Admin/manage-model-access-for-your-organization.md)
+- [Manage plugins for your organization | Claude Help Center](22-Safety-Policy/manage-cowork-plugins-for-your-organization.md)
+- [Manage your active sessions | Claude Help Center](15-Claude-AI-Features/managing-your-active-sessions.md)
+- [Manufacturing | Claude by Anthropic](18-Industry-UseCases/manufacturing.md)
+- [Matillion Claude Code case study | Claude by Anthropic](18-Industry-UseCases/matillion.md)
+- [Mercy Corps Q&A | Claude by Anthropic](18-Industry-UseCases/prosper-global-qa.md)
+- [Message threads - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-message-threads.md)
+- [Microsoft 365 connector security guide | Claude Help Center](14-Connectors/microsoft-365-connector-security-guide.md)
+- [Mintlify Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/mintlify.md)
+- [Miro Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/miro-qa.md)
+- [Model configuration - Claude Code Docs](02-Claude-Code-CLI/model-config.md)
+- [Models overview - Claude Platform Docs](04-API-Reference/Other/how-large-is-the-claude-api-s-context-window.md)
+- [Monitor and troubleshoot self-hosted workers - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-sandboxes-operations.md)
+- [Monitoring - Claude Code Docs](13-Enterprise-Admin/monitoring-usage.md)
+- [Monthly API credits for Max, Ultra, and Team plans | Claude Help Center](17-Billing-Plans/monthly-api-credits-for-max-ultra-and-team-plans.md)
+- [Move your personal Claude account to a Team or Enterprise organization | Claude Help Center](21-Account-Support/can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md)
+- [Mutiny Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/mutiny.md)
+- [n8n Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/n8n.md)
+- [NBIM Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/nbim.md)
+- [Netomi Claude Platform Q & A | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/netomi.md)
+- [Nonprofits | Claude by Anthropic](18-Industry-UseCases/nonprofits.md)
+- [Notability Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/notability.md)
+- [Notion Claude Managed Agents case study | Claude by Anthropic](18-Industry-UseCases/notion.md)
+- [Notion Claude Managed Agents case study | Claude by Anthropic](18-Industry-UseCases/notion.md)
+- [Notion Q&A | Claude Managed Agents | Claude by Anthropic](18-Industry-UseCases/notion-qa.md)
+- [OpenTelemetry tracing for the Claude API - Claude Platform Docs](04-API-Reference/Other/manage-claude-opentelemetry.md)
+- [OpusClip Claude Code case study | Claude by Anthropic](18-Industry-UseCases/opusclip.md)
+- [Organization - Claude API Reference](04-API-Reference/Admin/http-beta-organization.md)
+- [Otter Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/otter.md)
+- [Partners | Claude by Anthropic](04-API-Reference/Other/partners.md)
+- [Pelanor Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/pelanor.md)
+- [Pendo Claude Managed Agents case study | Claude by Anthropic](18-Industry-UseCases/pendo-qa.md)
+- [Perplexity Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/perplexity.md)
+- [Piloting Claude in Chrome | Claude by Anthropic](03-IDE-Integrations/blog-claude-for-chrome.md)
+- [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing.md)
+- [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing.md)
+- [Playwright | Claude by Anthropic](08-Plugins-Skills/plugins-playwright.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Postman Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/postman.md)
+- [Presien Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/presien.md)
+- [Pressmaster Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/pressmaster.md)
+- [Progress on provable inference for large language models \ Anthropic](19-Reference/provable-inference.md)
+- [Prompt caching with Claude | Claude by Anthropic](19-Reference/prompt-caching.md)
+- [Prompting Claude Opus 5.5 - Claude Platform Docs](10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md)
+- [Qodo Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/qodo.md)
+- [RAINN Claude case study | Claude by Anthropic](18-Industry-UseCases/rainn.md)
+- [Ralph Loop | Claude by Anthropic](08-Plugins-Skills/plugins-ralph-loop.md)
+- [Ramp | Office Hours with Boris Cherny | Claude by Anthropic](18-Industry-UseCases/ramp-boris-office-hours.md)
+- [Refused saves on the Security posture page - Claude Platform Docs](04-API-Reference/Other/manage-claude-compliance-security-posture-refused-saves.md)
+- [Replit Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/replit.md)
+- [Require Bash sandboxing for your organization - Claude Code Docs](02-Claude-Code-CLI/sandbox-admin-config.md)
+- [Respond to an Enterprise domain claim on your Claude account | Claude Help Center](21-Account-Support/respond-to-an-enterprise-domain-claim-on-your-claude-account.md)
+- [Review Safety Cases - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-flagged-cases.md)
+- [Rocket Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/rocket.md)
+- [Rocket Money Claude case study | Claude by Anthropic](18-Industry-UseCases/rocket-money.md)
+- [Rocket Money Q&A | Claude Platform (API) | Claude by Anthropic](18-Industry-UseCases/rocket-money-qa.md)
+- [Rogo Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/rogo.md)
+- [Roles and permissions | Claude Help Center](13-Enterprise-Admin/roles-and-permissions.md)
+- [Roles for the Security posture page - Claude Platform Docs](04-API-Reference/Other/manage-claude-compliance-security-posture-roles.md)
+- [Run Claude Code programmatically - Claude Code Docs](02-Claude-Code-CLI/headless.md)
+- [Run Claude Code through a gateway - Claude Code Docs](13-Enterprise-Admin/gateways.md)
+- [Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop | Claude Help Center](15-Claude-AI-Features/run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork-on-claude-desktop.md)
+- [Safety Case files - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-safety-case-files.md)
+- [Safety Cases API - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-safety-cases-api.md)
+- [Salesforce Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/salesforce.md)
+- [Satispay Claude Code case study | Claude by Anthropic](18-Industry-UseCases/satispay.md)
+- [Sentry Claude Managed Agents case study | Claude by Anthropic](18-Industry-UseCases/sentry.md)
+- [Session budgets - Claude Platform Docs](04-API-Reference/Other/managed-agents-budgets.md)
+- [Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)
+- [Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans.md)
+- [Set up Claude Approvals - Claude Code Docs](02-Claude-Code-CLI/approvals-setup.md)
+- [Set up Claude Code for your organization - Claude Code Docs](13-Enterprise-Admin/admin-setup.md)
+- [Set up computer use for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-computer-use-for-team-and-enterprise-plans.md)
+- [Set up customer-owned storage - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-external-storage.md)
+- [Set up Enterprise Frontier Safeguards on Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-claude-models-on-google-cloud.md)
+- [Set up Enterprise Frontier Safeguards on Claude Platform - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-console.md)
+- [Set up Enterprise Frontier Safeguards on Claude Platform on AWS - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-claude-platform-on-aws.md)
+- [Set up role-based permissions on Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-role-based-permissions-on-enterprise-plans.md)
+- [Set up separate workspaces to offer zero data retention to your customers on Covered Models | Claude Help Center](20-Models/set-up-separate-workspaces-to-offer-zero-data-retention-to-your-customers-on-covered.md)
+- [Set up the Microsoft 365 connector | Claude Help Center](14-Connectors/set-up-the-microsoft-365-connector.md)
+- [Set up your app for Linked billing - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-linked-billing-set-up-your-app.md)
+- [Sett Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/sett.md)
+- [Share and unshare chats | Claude Help Center](15-Claude-AI-Features/sharing-and-unsharing-chats.md)
+- [Share artifacts | Claude Help Center](15-Claude-AI-Features/share-artifacts.md)
+- [Shortcut Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/shortcut.md)
+- [Sign in to other apps with Claude on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/sign-in-to-other-apps-with-claude-on-team-and-enterprise-plans-claude-help-center.md)
+- [SK Telecom Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/skt.md)
+- [Skills | Claude Platform](04-API-Reference/Other/spending-rate-limits.md)
+- [Skills | Claude Platform](04-API-Reference/Other/spending-rate-limits.md)
+- [Skills | Claude Platform](04-API-Reference/Other/spending-rate-limits.md)
+- [Skills | Claude Platform](04-API-Reference/Other/spending-rate-limits.md)
+- [Skills | Claude Platform](04-API-Reference/Other/spending-rate-limits.md)
+- [Skills | Claude Platform](04-API-Reference/Other/spending-rate-limits.md)
+- [Slack Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/slack.md)
+- [Smartsheet Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/smartsheet.md)
+- [Snowflake Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/snowflake.md)
+- [Sourcegraph Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/sourcegraph-claude-for-work.md)
+- [Sourcegraph Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/customers-sourcegraph.md)
+- [Sourcegraph Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/customers-sourcegraph.md)
+- [Speed up responses with fast mode - Claude Code Docs](02-Claude-Code-CLI/fast-mode.md)
+- [Spotify Claude Agent SDK case study | Claude by Anthropic](18-Industry-UseCases/spotify.md)
+- [Spotify | Office Hours with Boris Cherny | Claude by Anthropic](18-Industry-UseCases/spotify-boris-office-hours.md)
+- [SSH sessions in Claude Desktop - Claude Code Docs](16-Mobile-Desktop/desktop-ssh.md)
+- [Stripe Claude Code case study | Claude by Anthropic](18-Industry-UseCases/stripe.md)
+- [Supermetrics: manage ad campaigns in a Claude conversation | Claude by Anthropic](18-Industry-UseCases/supermetrics.md)
+- [Superpowers | Claude by Anthropic](08-Plugins-Skills/plugins-superpowers.md)
+- [Syracuse University Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/syracuse.md)
+- [Syracuse University Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/syracuse-university.md)
+- [Tabnine Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/tabnine.md)
+- [Tasklet Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/tasklet.md)
+- [TELUS Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/telus.md)
+- [Test iOS apps in the simulator - Claude Code Docs](16-Mobile-Desktop/desktop-ios-simulator.md)
+- [The IRC turns fragmented health data into faster decisions with Claude | Claude by Anthropic](18-Industry-UseCases/irc.md)
+- [The Patrick J. McGovern Foundation Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/pjmf.md)
+- [Tidio Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/tidio.md)
+- [Tines Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/tines.md)
+- [tl;dv Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/tldv.md)
+- [Tome Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/tome.md)
+- [Tools reference - Claude Code Docs](02-Claude-Code-CLI/tools-reference.md)
+- [Track todos - Claude Code Docs](05-Agent-SDK/agent-sdk-todo-tracking.md)
+- [Travelers Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/travelers.md)
+- [Tribe AI Q and A | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/tribe-ai.md)
+- [Troubleshoot Claude Approvals - Claude Code Docs](02-Claude-Code-CLI/approvals-troubleshooting.md)
+- [Troubleshoot SSH sessions in Claude Desktop - Claude Code Docs](16-Mobile-Desktop/desktop-ssh-troubleshooting.md)
+- [Troubleshooting - Claude Code Docs](02-Claude-Code-CLI/troubleshooting.md)
+- [TRY Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/try.md)
+- [Turn on data retention for a Workspace in a zero data retention organization | Claude Help Center](13-Enterprise-Admin/turn-on-data-retention-for-a-workspace-in-a-zero-data-retention-organization.md)
+- [Twilio Claude Code case study | Claude by Anthropic](18-Industry-UseCases/twilio-qa.md)
+- [Unified Claude Coverage for HIPAA customers | Claude Help Center](22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md)
+- [Use a customer-managed key - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md)
+- [Use analytics chat to ask Claude about usage | Claude Help Center](22-Safety-Policy/use-analytics-chat-to-ask-claude-about-usage.md)
+- [Use Claude Meetings | Claude Help Center](15-Claude-AI-Features/use-claude-meetings.md)
+- [Use Claude Security | Claude Help Center](22-Safety-Policy/use-claude-security.md)
+- [Use Claude’s chat search and memory to build on previous context | Claude Help Center](15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md)
+- [Use connectors to extend Claude's capabilities | Claude Help Center](14-Connectors/pre-built-web-connectors-using-remote-mcp.md)
+- [Use dictation on Claude Mobile | Claude Help Center](16-Mobile-Desktop/use-dictation-on-claude-mobile.md)
+- [Use plugins in Claude | Claude Help Center](15-Claude-AI-Features/use-plugins-in-claude-claude-help-center.md)
+- [Use quick entry with Claude Desktop on Mac | Claude Help Center](16-Mobile-Desktop/use-quick-entry-with-claude-desktop-on-mac.md)
+- [Use voice mode | Claude Help Center](15-Claude-AI-Features/using-voice-mode-on-claude-mobile-apps.md)
+- [Use your Claude account to sign in to other apps | Claude Help Center](21-Account-Support/use-your-claude-account-to-sign-in-to-other-apps.md)
+- [Use your Claude Platform account in a third-party app | Claude Help Center](21-Account-Support/use-your-claude-platform-account-in-a-third-party-app.md)
+- [User profiles for platforms FAQ | Claude Help Center](15-Claude-AI-Features/user-profiles-for-platforms-faq.md)
+- [UST Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/ust-case-study.md)
+- [Vambe Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vambe.md)
+- [Vapi Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vapi.md)
+- [Vercel Claude Code case study | Claude by Anthropic](18-Industry-UseCases/vercel-qa.md)
+- [Vibecode Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vibecode.md)
+- [Warp Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/warp.md)
+- [Wedia Group Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/wedia-group.md)
+- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
+- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
+- [What CMEK covers on Claude Platform - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-coverage-claude-platform.md)
+- [What happens when you rotate, disable, or delete your encryption key - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-key-lifecycle.md)
+- [What your customers see - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-linked-billing-what-your-customers-see.md)
+- [What's new in Claude Fable 5.2 - Claude Platform Docs](20-Models/models-fable-5-2-whats-new-fable-5-2.md)
+- [What's new in Claude Opus 5.5 - Claude Platform Docs](20-Models/models-opus-5-5-whats-new-opus-5-5.md)
+- [Windsurf Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/windsurf.md)
+- [Wiz Claude Code case study | Claude by Anthropic](18-Industry-UseCases/wiz.md)
+- [Wondr Health Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/wondr-health.md)
+- [Work with Claude Approvals on a pull request - Claude Code Docs](02-Claude-Code-CLI/approvals-pull-requests.md)
+- [Workato Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/workato.md)
+- [Workflow runs - Claude Platform Docs](04-API-Reference/Other/managed-agents-workflow-runs.md)
+- [Yoodli Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/yoodli.md)
+- [You.com Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/you-dot-com.md)
+- [Zapier Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/zapier-cowork-qa.md)
+- [Zapier Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/zapier.md)
+- [Zencoder Claude Agent SDK case study | Claude by Anthropic](18-Industry-UseCases/zencoder.md)
+- [Zendesk Claude and AWS case study | Claude by Anthropic](18-Industry-UseCases/zendesk.md)
+- [Zoom Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/zoom.md)
+- [Zoom Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/zoom.md)
+
+</details>
+
 ## 2026-12-17
 
 ### Added (14)
@@ -19,7 +568,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Sandbox files and time limit in self-hosted Claude Managed Agents - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-sandbox-files.md)
 - [Scheduled deployments for self-hosted Claude Managed Agents - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-scheduled-deployments.md)
 - [Sign in to other apps with Claude on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/sign-in-to-other-apps-with-claude-on-team-and-enterprise-plans-claude-help-center.md)
-- [Use your Claude account to sign in to other apps | Claude Help Center](21-Account-Support/use-your-claude-account-to-sign-in-to-other-apps-claude-help-center.md)
+- Use your Claude account to sign in to other apps | Claude Help Center — <https://support.claude.com/en/articles/19079089>
 
 ### Changed (286)
 
@@ -70,8 +619,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Code on the web | Claude by Anthropic](02-Claude-Code-CLI/blog-claude-code-on-the-web.md)
 - [Claude Code user FAQ | Claude Help Center](02-Claude-Code-CLI/claude-code-user-faq.md)
 - [Claude Enterprise consumption guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-consumption-guide.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
 - [Claude for Government | Claude by Anthropic](18-Industry-UseCases/government.md)
 - [Claude web search now available globally on all plans | Claude by Anthropic](19-Reference/web-search.md)
 - [CLI client - Model Context Protocol](06-MCP-Tools/General/draft-tools-inspector-cli.md)
@@ -91,8 +640,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Connect Claude Code to an LLM gateway - Claude Code Docs](13-Enterprise-Admin/llm-gateway-connect.md)
 - [Connect Claude Code to tools via MCP - Claude Code Docs](06-MCP-Tools/General/mcp.md)
 - [Connect to external tools with MCP - Claude Code Docs](05-Agent-SDK/agent-sdk-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Continue local sessions from any device with Remote Control - Claude Code Docs](02-Claude-Code-CLI/remote-control.md)
 - [Control MCP server access for your organization - Claude Code Docs](06-MCP-Tools/General/managed-mcp.md)
 - [Create a Claude Code plugin - Claude Code Docs](08-Plugins-Skills/plugins-create.md)
@@ -104,12 +653,12 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Customize sessions in self-hosted environments - Claude Code Docs](13-Enterprise-Admin/self-hosted-environments-configuration.md)
 - [Customize your status line - Claude Code Docs](02-Claude-Code-CLI/statusline.md)
 - [Cyber Verification Program Security Requirements | Claude Help Center](21-Account-Support/cyber-verification-program-security-requirements.md)
-- [Cyber Verification Program | Claude Help Center](21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md)
+- Cyber Verification Program | Claude Help Center — <https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet>
 - [Cyera Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/cyera-qa.md)
 - [Cyera Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/cyera.md)
 - [Data usage - Claude Code Docs](13-Enterprise-Admin/data-usage.md)
 - [Debug your configuration - Claude Code Docs](02-Claude-Code-CLI/debug-your-config.md)
-- [Delete your Claude account | Claude Help Center](21-Account-Support/how-can-i-delete-my-claude-account.md)
+- Delete your Claude account | Claude Help Center — <https://support.claude.com/en/articles/9028421-how-can-i-delete-my-claude-account>
 - [Deploy managed settings - Claude Code Docs](13-Enterprise-Admin/managed-settings.md)
 - [Desktop application - Claude Code Docs](16-Mobile-Desktop/desktop.md)
 - [Developer API keys - Claude Platform Docs](04-API-Reference/Other/manage-claude-api-keys.md)
@@ -173,12 +722,12 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Log in to your Claude account | Claude Help Center](21-Account-Support/logging-in-to-your-claude-account.md)
 - [Manage Claude Code plugins for your organization - Claude Code Docs](08-Plugins-Skills/plugins-org.md)
 - [Manage costs effectively - Claude Code Docs](17-Billing-Plans/costs.md)
-- [Manage custom roles on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)
+- Manage custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans>
 - [Manage groups and group spend limits on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)
 - [Manage model access for your organization | Claude Help Center](13-Enterprise-Admin/manage-model-access-for-your-organization.md)
 - [Manage mods for your organization - Claude Code Docs](08-Plugins-Skills/plugins-mods-admin.md)
 - [Manage multiple agents with agent view - Claude Code Docs](09-Agents-Patterns/agent-view.md)
-- [Manage plugins for your organization | Claude Help Center](22-Safety-Policy/manage-plugins-for-your-organization.md)
+- Manage plugins for your organization | Claude Help Center — <https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization>
 - [Manage pooled group budgets on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-pooled-group-budgets-on-enterprise-plans.md)
 - [Manage sessions - Claude Code Docs](02-Claude-Code-CLI/sessions.md)
 - [Manage SSH sessions for your organization - Claude Code Docs](16-Mobile-Desktop/desktop-ssh-admin.md)
@@ -213,14 +762,14 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Piloting Claude in Chrome | Claude by Anthropic](03-IDE-Integrations/blog-claude-for-chrome.md)
 - [Plan for restricted models and access programs | Claude Help Center](17-Billing-Plans/plan-for-restricted-models-and-access-programs.md)
 - [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing.md)
-- [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing-max.md)
+- [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing.md)
 - [Platforms and integrations - Claude Code Docs](02-Claude-Code-CLI/platforms.md)
 - [Plugin commands reference - Claude Code Docs](08-Plugins-Skills/plugins-cli-reference.md)
 - [Plugin loading reference - Claude Code Docs](08-Plugins-Skills/plugins-loading.md)
 - [Plugin security and trust - Claude Code Docs](08-Plugins-Skills/plugins-security.md)
 - [Plugins overview - Claude Code Docs](08-Plugins-Skills/plugins.md)
 - [Plugins overview - Claude Code Docs](08-Plugins-Skills/plugins.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Policy principles for embedding independent evaluators in frontier AI companies \ Anthropic](19-Reference/policy-principles-embedded-evaluators.md)
 - [Previewing the Model Hardware Standard \ Anthropic](19-Reference/model-hardware-standard-research-preview.md)
 - [Prompt caching with Claude | Claude by Anthropic](19-Reference/prompt-caching.md)
@@ -239,7 +788,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Run Claude Code programmatically - Claude Code Docs](02-Claude-Code-CLI/headless.md)
 - [Run parallel sessions with worktrees - Claude Code Docs](02-Claude-Code-CLI/worktrees.md)
 - [Run tool calls from code with Code Mode - Claude Code Docs](02-Claude-Code-CLI/code-mode.md)
-- [Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop | Claude Help Center](15-Claude-AI-Features/run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork.md)
+- Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop | Claude Help Center — <https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork>
 - [Salesforce Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/salesforce.md)
 - [Satispay Claude Code case study | Claude by Anthropic](18-Industry-UseCases/satispay.md)
 - [Schedule recurring tasks in Claude Code Desktop - Claude Code Docs](16-Mobile-Desktop/desktop-scheduled-tasks.md)
@@ -253,7 +802,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Self-hosted environments quickstart - Claude Code Docs](13-Enterprise-Admin/self-hosted-environments-quickstart.md)
 - [Self-hosted environments reference - Claude Code Docs](13-Enterprise-Admin/self-hosted-environments-reference.md)
 - [Set a default model for your organization | Claude Help Center](13-Enterprise-Admin/set-a-default-model-for-your-organization.md)
-- [Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)
+- Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center — <https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization>
 - [Set up Bash sandboxing - Claude Code Docs](02-Claude-Code-CLI/sandbox-setup.md)
 - [Set up Claude Code for a HIPAA-ready organization - Claude Code Docs](02-Claude-Code-CLI/hipaa-setup.md)
 - [Set up Claude Code for your organization - Claude Code Docs](13-Enterprise-Admin/admin-setup.md)
@@ -288,7 +837,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [TUI client - Model Context Protocol](06-MCP-Tools/General/draft-tools-inspector-tui.md)
 - [TUI client - Model Context Protocol](06-MCP-Tools/General/draft-tools-inspector-tui.md)
 - [Understanding the acceleration in AI capabilities \ Anthropic](19-Reference/acceleration-in-ai-capabilities.md)
-- [Unified Claude Coverage for HIPAA customers | Claude Help Center](22-Safety-Policy/unified-claude-coverage-for-hipaa-customers.md)
+- Unified Claude Coverage for HIPAA customers | Claude Help Center — <https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers>
 - [Use Claude Code features in the SDK - Claude Code Docs](05-Agent-SDK/agent-sdk-claude-code-features.md)
 - [Use Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/claude-code-on-the-web.md)
 - [Use Claude Code with Chrome - Claude Code Docs](03-IDE-Integrations/chrome.md)
@@ -296,9 +845,9 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Use Claude’s chat search and memory to build on previous context | Claude Help Center](15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md)
 - [Use connectors to extend Claude's capabilities | Claude Help Center](14-Connectors/pre-built-web-connectors-using-remote-mcp.md)
 - [Use enterprise search | Claude Help Center](13-Enterprise-Admin/using-enterprise-search.md)
-- [Use Explore to find and make your own artifacts | Claude Help Center](15-Claude-AI-Features/use-explore-to-find-and-make-your-own-artifacts-claude-help-center.md)
+- Use Explore to find and make your own artifacts | Claude Help Center — <https://support.claude.com/en/articles/18944521>
 - [Use Google Workspace connectors | Claude Help Center](13-Enterprise-Admin/using-the-google-drive-integration.md)
-- [Use plugins in Claude | Claude Help Center](15-Claude-AI-Features/use-plugins-in-claude.md)
+- Use plugins in Claude | Claude Help Center — <https://support.claude.com/en/articles/13837440-use-plugins-in-claude>
 - [Use Salesforce in Claude | Claude Help Center](15-Claude-AI-Features/use-salesforce-in-claude.md)
 - [Use the cloud browser in Claude | Claude Help Center](15-Claude-AI-Features/use-the-cloud-browser-in-claude.md)
 - [Use the mods API - Claude Code Docs](08-Plugins-Skills/plugins-mods-api.md)
@@ -394,10 +943,10 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Code on Amazon Bedrock - Claude Code Docs](02-Claude-Code-CLI/amazon-bedrock.md)
 - [Claude Code on Google Cloud's Agent Platform - Claude Code Docs](02-Claude-Code-CLI/google-vertex-ai.md)
 - [Claude Code on the web | Claude by Anthropic](02-Claude-Code-CLI/blog-claude-code-on-the-web.md)
-- Claude Cowork and chat are one Claude | Claude Help Center — <https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude>
+- [Claude Cowork and chat are one Claude | Claude Help Center](15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)
 - [Claude Design admin guide for Team and Enterprise plans | Claude Help Center](21-Account-Support/claude-design-admin-guide-for-team-and-enterprise-plans.md)
 - [Claude Enterprise consumption guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-consumption-guide.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
 - [Claude for Sales | Claude by Anthropic](18-Industry-UseCases/sales.md)
 - [Claude Haiku 5.5 - Claude Platform Docs](20-Models/models-haiku-5-5-overview.md)
 - [Claude Opus 5.5 - Claude Platform Docs](20-Models/models-opus-5-5-overview.md)
@@ -410,15 +959,15 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Commands - Claude Code Docs](02-Claude-Code-CLI/commands.md)
 - [Common workflows - Claude Code Docs](02-Claude-Code-CLI/common-workflows.md)
 - [Compaction and preserved thinking - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-compaction-thinking-blocks.md)
-- Configure custom data retention controls for Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/10440198>
+- [Configure custom data retention controls for Enterprise plans | Claude Help Center](13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterprise-plans-claude-help-center.md)
 - [Configure Inference hooks - Claude Platform Docs](04-API-Reference/Other/manage-claude-inference-hooks-configuration.md)
 - [Configure permissions - Claude Code Docs](05-Agent-SDK/agent-sdk-permissions.md)
 - [Configure your terminal for Claude Code - Claude Code Docs](02-Claude-Code-CLI/terminal-config.md)
 - [Connect Claude Code to an LLM gateway - Claude Code Docs](13-Enterprise-Admin/llm-gateway-connect.md)
 - [Connect Claude Code to tools via MCP - Claude Code Docs](06-MCP-Tools/General/mcp.md)
 - [Connect to Microsoft 365 | Claude Help Center](14-Connectors/connect-to-microsoft-365.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Continue local sessions from any device with Remote Control - Claude Code Docs](02-Claude-Code-CLI/remote-control.md)
 - Create a Claude profile and choose a username | Claude Help Center — <https://support.claude.com/en/articles/18519800>
 - [Create Action URL - Claude API Reference](04-API-Reference/Endpoints/beta-user-profiles-action-urls-create.md)
@@ -431,10 +980,10 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Customize sessions in self-hosted environments - Claude Code Docs](13-Enterprise-Admin/self-hosted-environments-configuration.md)
 - [Customize your status line - Claude Code Docs](02-Claude-Code-CLI/statusline.md)
 - [Cyber Verification Program Security Requirements | Claude Help Center](21-Account-Support/cyber-verification-program-security-requirements.md)
-- [Cyber Verification Program | Claude Help Center](21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md)
+- Cyber Verification Program | Claude Help Center — <https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet>
 - [Cyera Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/cyera-qa.md)
 - [Cyera Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/cyera.md)
-- [Delete or rename a conversation | Claude Help Center](15-Claude-AI-Features/how-can-i-delete-or-rename-a-conversation.md)
+- Delete or rename a conversation | Claude Help Center — <https://support.claude.com/en/articles/8230524-how-can-i-delete-or-rename-a-conversation>
 - [Delete Session Resource - Claude API Reference](04-API-Reference/Endpoints/beta-sessions-resources-delete.md)
 - [Delete Skill - Claude API Reference](04-API-Reference/Endpoints/skills-delete.md)
 - [Delete Skill Version - Claude API Reference](04-API-Reference/Endpoints/skills-versions-delete.md)
@@ -451,7 +1000,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [etoro Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/etoro.md)
 - [EvenUp Claude case study | Claude by Anthropic](18-Industry-UseCases/evenup.md)
 - Export your Claude data | Claude Help Center — <https://support.claude.com/en/articles/9450526>
-- [Export your organization's data | Claude Help Center](13-Enterprise-Admin/how-can-i-export-my-organization-s-data.md)
+- Export your organization's data | Claude Help Center — <https://support.claude.com/en/articles/13346720-how-can-i-export-my-organization-s-data>
 - [Extend Claude with skills - Claude Code Docs](08-Plugins-Skills/skills.md)
 - [Feature availability - Claude Code Docs](02-Claude-Code-CLI/feature-availability.md)
 - [Ferrovial Claude case study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/ferrovial.md)
@@ -459,14 +1008,14 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Find your way around Organization settings | Claude Help Center](13-Enterprise-Admin/find-your-way-around-organization-settings.md)
 - [Fullscreen rendering - Claude Code Docs](02-Claude-Code-CLI/fullscreen.md)
 - [Get started with 1Password for Claude | Claude Help Center](15-Claude-AI-Features/get-started-with-1password-for-claude.md)
-- [Get started with Centralized Management | Claude Help Center](15-Claude-AI-Features/get-started-with-centralized-management-claude-help-center.md)
+- Get started with Centralized Management | Claude Help Center — <https://support.claude.com/en/articles/18232924>
 - [Get started with Claude Compliance API integrations | Claude Help Center](14-Connectors/get-started-with-claude-compliance-api-integrations.md)
 - Get started with Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13345190-getting-started-with-cowork>
-- Get started with Claude Data | Claude Help Center — <https://support.claude.com/en/articles/17454700-get-started-with-claude-data>
+- [Get started with Claude Data | Claude Help Center](22-Safety-Policy/get-started-with-claude-data.md)
 - Get started with Claude Design | Claude Help Center — <https://support.claude.com/en/articles/14604416-get-started-with-claude-design>
 - [Get started with Claude Docs | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-docs.md)
 - Get started with Claude in Chrome | Claude Help Center — <https://support.claude.com/en/articles/12012173>
-- [Get started with Claude Sheets | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-sheets-claude-help-center.md)
+- Get started with Claude Sheets | Claude Help Center — <https://support.claude.com/en/articles/18324300>
 - [Get started with Claude Whiteboards | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-whiteboards.md)
 - Get started with custom connectors using remote MCP | Claude Help Center — <https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp>
 - [Get started with the new look in Claude | Claude Help Center](15-Claude-AI-Features/get-started-with-the-new-look-in-claude.md)
@@ -503,10 +1052,10 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [List Files - Claude API Reference](04-API-Reference/Endpoints/files-list.md)
 - [List User Profiles - Claude API Reference](04-API-Reference/Endpoints/user-profiles-list.md)
 - Make your own home screen widgets with Claude for Android | Claude Help Center — <https://support.claude.com/en/articles/18999073>
-- [Make your own Home Screen widgets with Claude for iOS | Claude Help Center](16-Mobile-Desktop/make-your-own-home-screen-widgets-with-claude-for-ios.md)
+- Make your own Home Screen widgets with Claude for iOS | Claude Help Center — <https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios>
 - [Manage Claude Code plugins for your organization - Claude Code Docs](08-Plugins-Skills/plugins-org.md)
 - [Manage costs effectively - Claude Code Docs](17-Billing-Plans/costs.md)
-- Manage custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13930452>
+- [Manage custom roles on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)
 - [Manage Explore on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/manage-explore-on-team-and-enterprise-plans.md)
 - Manage groups and group spend limits on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13799932>
 - [Manage multiple agents with agent view - Claude Code Docs](09-Agents-Patterns/agent-view.md)
@@ -537,7 +1086,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Optimizing for cost and intelligence - Claude Platform Docs](20-Models/about-claude-models-optimizing-for-cost-and-intelligence.md)
 - [Optiver Claude Code case study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/optiver.md)
 - [Orchestrate teams of Claude Code sessions - Claude Code Docs](09-Agents-Patterns/agent-teams.md)
-- Organize your tasks with projects in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/14116274>
+- [Organize your tasks with projects in Claude Cowork | Claude Help Center](15-Claude-AI-Features/organize-your-tasks-with-projects-in-claude-cowork-claude-help-center.md)
 - [Parcha Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/parcha.md)
 - [PayPal Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/paypal.md)
 - [Physical AI \ Anthropic](19-Reference/physical-ai.md)
@@ -546,7 +1095,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing.md)
 - [Platforms and integrations - Claude Code Docs](02-Claude-Code-CLI/platforms.md)
 - [Plugin security and trust - Claude Code Docs](08-Plugins-Skills/plugins-security.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Policy \ Anthropic](19-Reference/policy.md)
 - [Preview responses with event deltas - Claude Platform Docs](04-API-Reference/Other/managed-agents-event-deltas.md)
 - [Previewing the Model Hardware Standard \ Anthropic](19-Reference/model-hardware-standard-research-preview.md)
@@ -567,16 +1116,16 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Run Claude Code programmatically - Claude Code Docs](02-Claude-Code-CLI/headless.md)
 - [Run parallel sessions with worktrees - Claude Code Docs](02-Claude-Code-CLI/worktrees.md)
 - [Run tool calls from code with Code Mode - Claude Code Docs](02-Claude-Code-CLI/code-mode.md)
-- [Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop | Claude Help Center](15-Claude-AI-Features/run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork.md)
+- Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop | Claude Help Center — <https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork>
 - [Salesforce Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/salesforce.md)
 - [Satispay Claude Code case study | Claude by Anthropic](18-Industry-UseCases/satispay.md)
-- Schedule recurring tasks in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork>
+- [Schedule recurring tasks in Claude Cowork | Claude Help Center](15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)
 - [Secure your Managed Agents deployment - Claude Platform Docs](04-API-Reference/Other/managed-agents-secure-deployment.md)
 - [Security \ Anthropic](19-Reference/security.md)
 - [Security risks and sandbox boundaries - Claude Platform Docs](04-API-Reference/Other/managed-agents-secure-deployment-risks.md)
 - [Self-hosted environments reference - Claude Code Docs](13-Enterprise-Admin/self-hosted-environments-reference.md)
 - [Send an end customer a link to the Verification Portal - Claude Platform Docs](04-API-Reference/Other/manage-claude-user-profiles-verification-portal.md)
-- [Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)
+- Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center — <https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization>
 - [Set up Claude Code for a HIPAA-ready organization - Claude Code Docs](02-Claude-Code-CLI/hipaa-setup.md)
 - [Set up Claude Code for your organization - Claude Code Docs](13-Enterprise-Admin/admin-setup.md)
 - [Set up Code Review for Claude Code | Claude Help Center](02-Claude-Code-CLI/set-up-code-review-for-claude-code.md)
@@ -604,18 +1153,18 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Troubleshoot installation and login - Claude Code Docs](02-Claude-Code-CLI/troubleshoot-install.md)
 - [Troubleshooting - Claude Code Docs](02-Claude-Code-CLI/troubleshooting.md)
 - [TRY Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/try.md)
-- [Unified Claude Coverage for HIPAA customers | Claude Help Center](22-Safety-Policy/unified-claude-coverage-for-hipaa-customers.md)
+- Unified Claude Coverage for HIPAA customers | Claude Help Center — <https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers>
 - [Usage and Cost Analytics API - Claude Platform Docs](04-API-Reference/Other/manage-claude-usage-cost-analytics-api.md)
-- [Use artifacts with a keyboard or screen reader | Claude Help Center](15-Claude-AI-Features/use-artifacts-with-a-keyboard-or-screen-reader-claude-help-center.md)
+- Use artifacts with a keyboard or screen reader | Claude Help Center — <https://support.claude.com/en/articles/17457950>
 - [Use Claude app intents, shortcuts, and widgets on iOS | Claude Help Center](16-Mobile-Desktop/using-claude-app-intents-shortcuts-and-widgets-on-ios.md)
 - [Use Claude Code GitHub Actions with cloud providers - Claude Code Docs](02-Claude-Code-CLI/github-actions-cloud-providers.md)
 - [Use Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/claude-code-on-the-web.md)
 - [Use Claude Code with Chrome - Claude Code Docs](03-IDE-Integrations/chrome.md)
 - Use Claude’s chat search and memory to build on previous context | Claude Help Center — <https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context>
 - Use connectors to extend Claude's capabilities | Claude Help Center — <https://support.claude.com/en/articles/11176164>
-- Use Explore to find and make your own artifacts | Claude Help Center — <https://support.claude.com/en/articles/18944521-use-explore-to-find-and-make-your-own-artifacts>
+- [Use Explore to find and make your own artifacts | Claude Help Center](15-Claude-AI-Features/use-explore-to-find-and-make-your-own-artifacts.md)
 - [Use Google Workspace connectors | Claude Help Center](13-Enterprise-Admin/using-the-google-drive-integration.md)
-- [Use interactive connectors in Claude | Claude Help Center](14-Connectors/using-interactive-connectors-in-claude.md)
+- Use interactive connectors in Claude | Claude Help Center — <https://support.claude.com/en/articles/13454812-using-interactive-connectors-in-claude>
 - Use live artifacts in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/14729249>
 - [Use quick entry with Claude Desktop on Mac | Claude Help Center](16-Mobile-Desktop/use-quick-entry-with-claude-desktop-on-mac.md)
 - [Use Salesforce in Claude | Claude Help Center](15-Claude-AI-Features/use-salesforce-in-claude.md)
@@ -626,10 +1175,10 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Vercel Claude Code case study | Claude by Anthropic](18-Industry-UseCases/vercel-qa.md)
 - [Verify Access Transparency events with the transparency log - Claude Platform Docs](04-API-Reference/Other/manage-claude-access-transparency-log.md)
 - [Versions - Claude API Reference](04-API-Reference/Endpoints/skills-versions.md)
-- [View usage analytics for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md)
+- View usage analytics for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans>
 - [VS Code extension settings and shortcuts - Claude Code Docs](02-Claude-Code-CLI/vs-code-settings.md)
-- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
-- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
+- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them>
+- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them>
 - [What are skills? | Claude Help Center](02-Claude-Code-CLI/what-are-skills.md)
 - [What happens to a user's data when they are removed from a Team or Enterprise organization? | Claude Help Center](13-Enterprise-Admin/what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)
 - [What is the Max plan? | Claude Help Center](17-Billing-Plans/what-is-the-max-plan.md)
@@ -671,7 +1220,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [List Plugin Versions - Claude API Reference](04-API-Reference/Endpoints/organization-plugins-versions-list.md)
 - [List Plugins - Claude API Reference](04-API-Reference/Endpoints/organization-plugins-list.md)
 - [Make your own home screen widgets with Claude for Android | Claude Help Center](16-Mobile-Desktop/make-your-own-home-screen-widgets-with-claude-for-android.md)
-- [Make your own Home Screen widgets with Claude for iOS | Claude Help Center](16-Mobile-Desktop/make-your-own-home-screen-widgets-with-claude-for-ios.md)
+- Make your own Home Screen widgets with Claude for iOS | Claude Help Center — <https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios>
 - [Model router in unified Claude (beta) | Claude Help Center](20-Models/model-router-in-unified-claude-beta.md)
 - [Physical AI \ Anthropic](19-Reference/physical-ai.md)
 - [Plugin Marketplaces - Claude API Reference](04-API-Reference/Endpoints/organization-plugin-marketplaces.md)
@@ -761,12 +1310,12 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Code changelog - Claude Code Docs](02-Claude-Code-CLI/changelog.md)
 - [Claude Code gateway compatibility guide - Claude Code Docs](13-Enterprise-Admin/llm-gateway-protocol.md)
 - [Claude Code on the web | Claude by Anthropic](02-Claude-Code-CLI/blog-claude-code-on-the-web.md)
-- Claude Cowork and chat are one Claude | Claude Help Center — <https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude>
+- [Claude Cowork and chat are one Claude | Claude Help Center](15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)
 - [Claude Design admin guide for Team and Enterprise plans | Claude Help Center](21-Account-Support/claude-design-admin-guide-for-team-and-enterprise-plans.md)
 - [Claude Design | More than an AI design assistant](15-Claude-AI-Features/product-design.md)
 - [Claude Duet | Proactive AI agent for work](15-Claude-AI-Features/product-claude-duet.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
 - [Claude for Financial Advisors | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/financial-advisors.md)
 - [Claude for Sales | Claude by Anthropic](18-Industry-UseCases/sales.md)
 - [Claude Partner Network Directory](04-API-Reference/Other/partners-services.md)
@@ -781,12 +1330,12 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Cognition Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/cognition.md)
 - [Commands - Claude Code Docs](02-Claude-Code-CLI/commands.md)
 - [Configure cloud environments - Claude Code Docs](02-Claude-Code-CLI/cloud-environments.md)
-- [Configure custom data retention controls for Enterprise plans | Claude Help Center](13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterprise-plans.md)
+- Configure custom data retention controls for Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans>
 - [Connect Claude Code to an LLM gateway - Claude Code Docs](13-Enterprise-Admin/llm-gateway-connect.md)
 - [Connect Claude Code to tools via MCP - Claude Code Docs](06-MCP-Tools/General/mcp.md)
 - [Connect to Microsoft 365 | Claude Help Center](14-Connectors/connect-to-microsoft-365.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Continue local sessions from any device with Remote Control - Claude Code Docs](02-Claude-Code-CLI/remote-control.md)
 - [Copy.ai Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/copy-ai.md)
 - [Cove Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/cove.md)
@@ -802,8 +1351,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Cyera Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/cyera.md)
 - [Decagon Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/decagon.md)
 - [Deepgram Claude case study | Claude by Anthropic](18-Industry-UseCases/deepgram.md)
-- [Delete or rename a conversation | Claude Help Center](15-Claude-AI-Features/how-can-i-delete-or-rename-a-conversation.md)
-- [Delete your Claude account | Claude Help Center](21-Account-Support/how-can-i-delete-my-claude-account.md)
+- Delete or rename a conversation | Claude Help Center — <https://support.claude.com/en/articles/8230524-how-can-i-delete-or-rename-a-conversation>
+- Delete your Claude account | Claude Help Center — <https://support.claude.com/en/articles/9028421-how-can-i-delete-my-claude-account>
 - [Delight.ai Claude Code case study | Claude by Anthropic](18-Industry-UseCases/delightai-qa.md)
 - [Delivery Hero Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/delivery-hero.md)
 - [Deploy Claude apps gateway on AWS - Claude Code Docs](13-Enterprise-Admin/claude-apps-gateway-on-aws.md)
@@ -826,7 +1375,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Eve Legal Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/eve-legal.md)
 - [EvenUp Claude case study | Claude by Anthropic](18-Industry-UseCases/evenup.md)
 - [Export your Claude data | Claude Help Center](22-Safety-Policy/how-can-i-export-my-claude-data.md)
-- [Export your organization's data | Claude Help Center](13-Enterprise-Admin/how-can-i-export-my-organization-s-data.md)
+- Export your organization's data | Claude Help Center — <https://support.claude.com/en/articles/13346720-how-can-i-export-my-organization-s-data>
 - [Extend Claude with skills - Claude Code Docs](08-Plugins-Skills/skills.md)
 - [Factory Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/factory.md)
 - [Figma Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/figma.md)
@@ -837,15 +1386,15 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Gamma Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/gamma.md)
 - [Genspark.ai Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/genspark.md)
 - [Get started with 1Password for Claude | Claude Help Center](15-Claude-AI-Features/get-started-with-1password-for-claude.md)
-- Get started with Centralized Management | Claude Help Center — <https://support.claude.com/en/articles/18232924-get-started-with-centralized-management>
+- [Get started with Centralized Management | Claude Help Center](15-Claude-AI-Features/get-started-with-centralized-management.md)
 - [Get started with Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/web-quickstart.md)
 - [Get started with Claude Compliance API integrations | Claude Help Center](14-Connectors/get-started-with-claude-compliance-api-integrations.md)
-- [Get started with Claude Cowork | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-cowork-claude-help-center.md)
-- Get started with Claude Data | Claude Help Center — <https://support.claude.com/en/articles/17454700-get-started-with-claude-data>
+- Get started with Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13345190>
+- [Get started with Claude Data | Claude Help Center](22-Safety-Policy/get-started-with-claude-data.md)
 - Get started with Claude Design | Claude Help Center — <https://support.claude.com/en/articles/14604416-get-started-with-claude-design>
 - Get started with Claude Docs | Claude Help Center — <https://support.claude.com/en/articles/16923645>
 - [Get started with Claude in Chrome | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-in-chrome.md)
-- Get started with Claude Sheets | Claude Help Center — <https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets>
+- [Get started with Claude Sheets | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-sheets.md)
 - Get started with Claude Whiteboards | Claude Help Center — <https://support.claude.com/en/articles/18324319>
 - [Get started with custom connectors using remote MCP | Claude Help Center](14-Connectors/get-started-with-custom-connectors-using-remote-mcp-claude-help-center.md)
 - [Get started with the new look in Claude | Claude Help Center](15-Claude-AI-Features/get-started-with-the-new-look-in-claude.md)
@@ -900,7 +1449,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Lotte Homeshopping Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lotte-homeshopping.md)
 - [Lovable Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lovable.md)
 - [MagicSchool Q&A | Claude Platform (API) | Claude by Anthropic](18-Industry-UseCases/magicschool-qa.md)
-- [Manage custom roles on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)
+- Manage custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans>
 - [Manage Explore on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/manage-explore-on-team-and-enterprise-plans.md)
 - [Matillion Claude Code case study | Claude by Anthropic](18-Industry-UseCases/matillion.md)
 - [Mercy Corps Q&A | Claude by Anthropic](18-Industry-UseCases/prosper-global-qa.md)
@@ -929,7 +1478,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [OpusClip Claude Code case study | Claude by Anthropic](18-Industry-UseCases/opusclip.md)
 - [Orchestrate subagents at scale with dynamic workflows - Claude Code Docs](02-Claude-Code-CLI/workflows.md)
 - [Orchestrate teams of Claude Code sessions - Claude Code Docs](09-Agents-Patterns/agent-teams.md)
-- [Organize your tasks with projects in Claude Cowork | Claude Help Center](15-Claude-AI-Features/organize-your-tasks-with-projects-in-claude-cowork.md)
+- Organize your tasks with projects in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork>
 - [Other LLM gateways - Claude Code Docs](13-Enterprise-Admin/llm-gateway.md)
 - [Otter Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/otter.md)
 - [Panorama Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/panorama.md)
@@ -944,7 +1493,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Plugin security and trust - Claude Code Docs](08-Plugins-Skills/plugins-security.md)
 - [Plugins overview - Claude Code Docs](08-Plugins-Skills/plugins.md)
 - [Plugins overview - Claude Code Docs](08-Plugins-Skills/plugins.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Postman Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/postman.md)
 - [PR Steward - Claude Code Docs](02-Claude-Code-CLI/pr-steward.md)
 - [Praxis Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/praxis.md)
@@ -975,7 +1524,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Run Claude Code through a gateway - Claude Code Docs](13-Enterprise-Admin/gateways.md)
 - [Salesforce Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/salesforce.md)
 - [Sampling - Model Context Protocol](06-MCP-Tools/Spec/draft-client-sampling.md)
-- [Schedule recurring tasks in Claude Cowork | Claude Help Center](15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md)
+- Schedule recurring tasks in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork>
 - [Scribd Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/scribd.md)
 - [Section Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/section.md)
 - [Sentry Claude Managed Agents case study | Claude by Anthropic](18-Industry-UseCases/sentry.md)
@@ -1024,14 +1573,14 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Tribe AI Q and A | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/tribe-ai.md)
 - [Troubleshoot PR Steward - Claude Code Docs](02-Claude-Code-CLI/pr-steward-troubleshooting.md)
 - [Twilio Claude Code case study | Claude by Anthropic](18-Industry-UseCases/twilio-qa.md)
-- [Unified Claude Coverage for HIPAA customers | Claude Help Center](22-Safety-Policy/unified-claude-coverage-for-hipaa-customers.md)
-- Use artifacts with a keyboard or screen reader | Claude Help Center — <https://support.claude.com/en/articles/17457950-use-artifacts-with-a-keyboard-or-screen-reader>
+- Unified Claude Coverage for HIPAA customers | Claude Help Center — <https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers>
+- [Use artifacts with a keyboard or screen reader | Claude Help Center](15-Claude-AI-Features/use-artifacts-with-a-keyboard-or-screen-reader.md)
 - [Use Claude app intents, shortcuts, and widgets on iOS | Claude Help Center](16-Mobile-Desktop/using-claude-app-intents-shortcuts-and-widgets-on-ios.md)
 - [Use Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/claude-code-on-the-web.md)
 - [Use connectors to extend Claude's capabilities | Claude Help Center](14-Connectors/pre-built-web-connectors-using-remote-mcp.md)
-- Use Explore to find and make your own artifacts | Claude Help Center — <https://support.claude.com/en/articles/18944521-use-explore-to-find-and-make-your-own-artifacts>
+- [Use Explore to find and make your own artifacts | Claude Help Center](15-Claude-AI-Features/use-explore-to-find-and-make-your-own-artifacts.md)
 - [Use Google Workspace connectors | Claude Help Center](13-Enterprise-Admin/using-the-google-drive-integration.md)
-- [Use interactive connectors in Claude | Claude Help Center](14-Connectors/using-interactive-connectors-in-claude.md)
+- Use interactive connectors in Claude | Claude Help Center — <https://support.claude.com/en/articles/13454812-using-interactive-connectors-in-claude>
 - [Use live artifacts in Claude Cowork | Claude Help Center](15-Claude-AI-Features/use-live-artifacts-in-claude-cowork.md)
 - [Use quick entry with Claude Desktop on Mac | Claude Help Center](16-Mobile-Desktop/use-quick-entry-with-claude-desktop-on-mac.md)
 - [Use skills in Claude | Claude Help Center](02-Claude-Code-CLI/using-skills-in-claude.md)
@@ -1042,11 +1591,11 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Vega Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vega.md)
 - [Vercel Claude Code case study | Claude by Anthropic](18-Industry-UseCases/vercel-qa.md)
 - [Vibecode Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vibecode.md)
-- [View usage analytics for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md)
+- View usage analytics for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans>
 - [Warp Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/warp.md)
 - [Wedia Group Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/wedia-group.md)
-- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
-- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
+- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them>
+- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them>
 - [What are skills? | Claude Help Center](02-Claude-Code-CLI/what-are-skills.md)
 - [What happens to a user's data when they are removed from a Team or Enterprise organization? | Claude Help Center](13-Enterprise-Admin/what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)
 - [When to use desktop and web connectors | Claude Help Center](16-Mobile-Desktop/when-to-use-desktop-and-web-connectors.md)
@@ -1145,7 +1694,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Brand.ai Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/brand-ai.md)
 - [Brex Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/brex.md)
 - [Brian Impact Foundation Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/brian-impact-foundation.md)
-- [Bristol Myers Squib Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
+- [Bristol Myers Squibb Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
 - [Bubble Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/bubble.md)
 - [Build in Console - Claude Platform Docs](04-API-Reference/Other/managed-agents-onboarding.md)
 - [bunq Claude Code case study | Claude by Anthropic](18-Industry-UseCases/bunq.md)
@@ -1171,9 +1720,9 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Citations - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-citations.md)
 - [Classmethod Claude Code case study | Claude by Anthropic](18-Industry-UseCases/classmethod.md)
 - [Claude API skill - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
 - [Claude Fable 5 - Claude Platform Docs](20-Models/models-fable-5-overview.md)
 - [Claude Fable 5.1 - Claude Platform Docs](20-Models/models-fable-5-1-overview.md)
 - [Claude for Cybersecurity | Claude by Anthropic](18-Industry-UseCases/cybersecurity.md)
@@ -1210,8 +1759,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Compliance API FAQ - Claude Platform Docs](04-API-Reference/Other/manage-claude-compliance-faq.md)
 - [Computer use tool - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md)
 - [Configuration reference - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-configuration-reference.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Context editing - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-context-editing.md)
 - [Count tokens in a Message - Claude API Reference](04-API-Reference/Endpoints/http-beta-messages-count-tokens.md)
 - [Count tokens in a Message - Claude API Reference](04-API-Reference/Endpoints/platform-claude-com-messages-count-tokens.md)
@@ -1469,8 +2018,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [PHP SDK - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-sdks-php.md)
 - [Pictet Claude Code case study | Claude by Anthropic](18-Industry-UseCases/pictet.md)
 - [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing.md)
-- [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing-max.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Poll for Work - Claude API Reference](04-API-Reference/Endpoints/beta-environments-work-poll.md)
 - [Postman Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/postman.md)
 - [Praxis Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/praxis.md)
@@ -1668,7 +2217,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Airtree Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/airtree.md)
 - [Alexa+ Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/alexa-plus.md)
 - [Amazon Connect Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/amazon-q-in-connect.md)
-- [Anthropic Cyber Defender Program Requirements | Claude Help Center](15-Claude-AI-Features/anthropic-cyber-defender-program-requirements.md)
+- Anthropic Cyber Defender Program Requirements | Claude Help Center — <https://support.claude.com/en/articles/18991323-anthropic-cyber-defender-program-requirements>
 - [Anything Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/anything.md)
 - [Apollo Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/apollo.md)
 - [AppFolio Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/appfolio.md)
@@ -1694,7 +2243,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Braintrust Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/braintrust.md)
 - [Brand.ai Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/brand-ai.md)
 - [Brex Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/brex.md)
-- [Bristol Myers Squib Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
+- [Bristol Myers Squibb Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
 - [Bubble Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/bubble.md)
 - [bunq Claude Code case study | Claude by Anthropic](18-Industry-UseCases/bunq.md)
 - [Canva Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/canva.md)
@@ -1709,9 +2258,9 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [ClassDojo Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/classdojo.md)
 - [Classmethod Claude Code case study | Claude by Anthropic](18-Industry-UseCases/classmethod.md)
 - [Claude Enterprise consumption guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-consumption-guide.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
 - [Claude for Financial Advisors | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/financial-advisors.md)
 - [Claude legal solutions | Claude by Anthropic](18-Industry-UseCases/legal.md)
 - [Claude Managed Agents for Amazon Bedrock - Claude Platform Docs](04-API-Reference/Other/managed-agents-amazon-bedrock.md)
@@ -1721,8 +2270,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [CodeWords Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/codewords.md)
 - [Cogent Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/cogent.md)
 - [Cognition Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/cognition.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Copy.ai Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/copy-ai.md)
 - [Cove Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/cove.md)
 - [Cox Communications & Accenture Claude case study | Claude by Anthropic](18-Industry-UseCases/cox-and-accenture.md)
@@ -1734,7 +2283,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Customer stories | Claude by Anthropic](18-Industry-UseCases/customers.md)
 - [Customer stories | Claude by Anthropic](18-Industry-UseCases/customers.md)
 - [Customer story | Spring.new | Claude | Claude by Anthropic](18-Industry-UseCases/spring-new.md)
-- [Cyber Verification Program | Claude Help Center](21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md)
+- Cyber Verification Program | Claude Help Center — <https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet>
 - [Cyera Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/cyera-qa.md)
 - [Cyera Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/cyera.md)
 - [Deepgram Claude case study | Claude by Anthropic](18-Industry-UseCases/deepgram.md)
@@ -1751,7 +2300,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Epilepsy Foundation Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/epilepsy-foundation.md)
 - [Eve Legal Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/eve-legal.md)
 - [EvenUp Claude case study | Claude by Anthropic](18-Industry-UseCases/evenup.md)
-- [Export your organization's data | Claude Help Center](13-Enterprise-Admin/how-can-i-export-my-organization-s-data.md)
+- Export your organization's data | Claude Help Center — <https://support.claude.com/en/articles/13346720-how-can-i-export-my-organization-s-data>
 - [Figma Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/figma.md)
 - [Firecrawl Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/firecrawl.md)
 - [Fountain Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/fountain.md)
@@ -1760,9 +2309,9 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Gamma Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/gamma.md)
 - [GC AI Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/gc-ai.md)
 - [Genspark.ai Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/genspark.md)
-- Get started with Centralized Management | Claude Help Center — <https://support.claude.com/en/articles/18232924-get-started-with-centralized-management>
+- [Get started with Centralized Management | Claude Help Center](15-Claude-AI-Features/get-started-with-centralized-management.md)
 - [Get started with Claude Compliance API integrations | Claude Help Center](14-Connectors/get-started-with-claude-compliance-api-integrations.md)
-- [Get started with Claude Cowork | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-cowork-claude-help-center.md)
+- Get started with Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13345190>
 - Get started with Claude Docs | Claude Help Center — <https://support.claude.com/en/articles/16923645>
 - [GitLab Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/gitlab.md)
 - [Google Workspace SSO setup | Claude Help Center](13-Enterprise-Admin/google-workspace-sso-setup.md)
@@ -1782,7 +2331,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [IFS Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/ifs.md)
 - [IG Group Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/ig-group.md)
 - [Impel Claude case study | Claude by Anthropic](18-Industry-UseCases/impel.md)
-- [Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center](21-Account-Support/important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)
+- Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center — <https://support.claude.com/en/articles/10276682-important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning>
 - [Install and use Claude Duet for Mac | Claude Help Center](15-Claude-AI-Features/install-and-use-claude-duet-for-mac.md)
 - [Intercom Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/customers-intercom.md)
 - [Intercom Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/customers-intercom.md)
@@ -1834,8 +2383,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Pendo Claude Managed Agents case study | Claude by Anthropic](18-Industry-UseCases/pendo-qa.md)
 - [Perplexity Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/perplexity.md)
 - [Pictet Claude Code case study | Claude by Anthropic](18-Industry-UseCases/pictet.md)
-- [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing-max.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Pratham International Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/pratham-international.md)
 - [Praxis Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/praxis.md)
 - [Presien Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/presien.md)
@@ -1857,7 +2406,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Rocket Money Q&A | Claude Platform (API) | Claude by Anthropic](18-Industry-UseCases/rocket-money-qa.md)
 - [Rogo Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/rogo.md)
 - [Run one sandbox per session - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-sandboxes-per-session.md)
-- Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop | Claude Help Center — <https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork-on-claude-desktop>
+- [Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop | Claude Help Center](15-Claude-AI-Features/run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork-on-claude-desktop.md)
 - [Satispay Claude Code case study | Claude by Anthropic](18-Industry-UseCases/satispay.md)
 - [Scribd Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/scribd.md)
 - [Section Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/section.md)
@@ -1897,9 +2446,9 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Tribe AI Q and A | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/tribe-ai.md)
 - [TRY Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/try.md)
 - [Twilio Claude Code case study | Claude by Anthropic](18-Industry-UseCases/twilio-qa.md)
-- [Use Claude Cowork on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/use-claude-cowork-on-team-and-enterprise-plans-claude-help-center.md)
-- [Use Claude Cowork safely | Claude Help Center](15-Claude-AI-Features/use-claude-cowork-safely-claude-help-center.md)
-- [Use Claude's personalization features | Claude Help Center](15-Claude-AI-Features/use-claude-s-personalization-features-claude-help-center.md)
+- Use Claude Cowork on Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13455879>
+- Use Claude Cowork safely | Claude Help Center — <https://support.claude.com/en/articles/13364135>
+- Use Claude's personalization features | Claude Help Center — <https://support.claude.com/en/articles/10185728>
 - [UST Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/ust-case-study.md)
 - [Vanta Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vanta.md)
 - [Vapi Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vapi.md)
@@ -1928,7 +2477,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 
 ### Added (10)
 
-- [Anthropic Cyber Defender Program Requirements | Claude Help Center](15-Claude-AI-Features/anthropic-cyber-defender-program-requirements.md)
+- Anthropic Cyber Defender Program Requirements | Claude Help Center — <https://support.claude.com/en/articles/18991323-anthropic-cyber-defender-program-requirements>
 - [Bash sandboxing reference - Claude Code Docs](02-Claude-Code-CLI/sandbox-reference.md)
 - [Claude API calls that fail from limited sandboxes - Claude Platform Docs](04-API-Reference/Other/managed-agents-limited-sandbox-api-calls-rejected-calls.md)
 - [Claude API restrictions in limited sandboxes - Claude Platform Docs](04-API-Reference/Other/managed-agents-limited-sandbox-api-calls.md)
@@ -1951,7 +2500,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [All settings - Claude Code Docs](02-Claude-Code-CLI/settings-reference.md)
 - [Archive Workspace - Claude API Reference](04-API-Reference/Endpoints/organization-workspaces-archive.md)
 - [Artifacts admin guide for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md)
-- Assign a program to custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/17118092>
+- [Assign a program to custom roles on Enterprise plans | Claude Help Center](21-Account-Support/assign-a-program-to-custom-roles-on-enterprise-plans-claude-help-center.md)
 - [Audience Strategies Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/audience-strategies.md)
 - [Auto-connect your organization’s apps to Claude | Claude Help Center](15-Claude-AI-Features/auto-connect-your-organization-s-apps-to-claude.md)
 - [Automate actions with hooks - Claude Code Docs](07-Hooks/hooks-guide.md)
@@ -1959,7 +2508,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Automate work with scheduled tasks - Claude Code Docs](02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md)
 - [Bash sandboxing overview - Claude Code Docs](02-Claude-Code-CLI/sandboxing.md)
 - [Best practices for Claude Code - Claude Code Docs](02-Claude-Code-CLI/best-practices.md)
-- [Bristol Myers Squib Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
+- [Bristol Myers Squibb Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
 - [Building AI agents for financial services | Claude by Anthropic](09-Agents-Patterns/building-ai-agents-in-financial-services.md)
 - [Canva Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/canva.md)
 - [Changelog | Claude by Anthropic](19-Reference/release-notes.md)
@@ -1972,12 +2521,12 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Code on Claude Platform on AWS - Claude Code Docs](02-Claude-Code-CLI/claude-platform-on-aws.md)
 - [Claude Code power user tips | Claude Help Center](02-Claude-Code-CLI/claude-code-power-user-tips.md)
 - [Claude Code with GitHub Enterprise Server - Claude Code Docs](02-Claude-Code-CLI/github-enterprise-server.md)
-- Claude Cowork and chat are one Claude | Claude Help Center — <https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude>
+- [Claude Cowork and chat are one Claude | Claude Help Center](15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)
 - [Claude Design | More than an AI design assistant](15-Claude-AI-Features/product-design.md)
 - [Claude Enterprise consumption guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-consumption-guide.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
 - [Claude Fable 5.2 - Claude Platform Docs](20-Models/models-fable-5-2-overview.md)
 - [Claude for Sales | Claude by Anthropic](18-Industry-UseCases/sales.md)
 - [Claude legal solutions | Claude by Anthropic](18-Industry-UseCases/legal.md)
@@ -1991,8 +2540,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Configure server-managed settings - Claude Code Docs](13-Enterprise-Admin/server-managed-settings.md)
 - [Configure your terminal for Claude Code - Claude Code Docs](02-Claude-Code-CLI/terminal-config.md)
 - [Connect Claude Code to tools via MCP - Claude Code Docs](06-MCP-Tools/General/mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Continue local sessions from any device with Remote Control - Claude Code Docs](02-Claude-Code-CLI/remote-control.md)
 - [Covered Models under a Business Associate Agreement (BAA) | Claude Help Center](15-Claude-AI-Features/covered-models-under-a-business-associate-agreement-baa.md)
 - [Covered Models | Claude Help Center](15-Claude-AI-Features/covered-models.md)
@@ -2003,7 +2552,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Customize Code Review - Claude Code Docs](02-Claude-Code-CLI/code-review-customize.md)
 - [Customize keyboard shortcuts - Claude Code Docs](02-Claude-Code-CLI/keybindings.md)
 - [Cyber Verification Program Security Requirements | Claude Help Center](21-Account-Support/cyber-verification-program-security-requirements.md)
-- [Cyber Verification Program | Claude Help Center](21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md)
+- Cyber Verification Program | Claude Help Center — <https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet>
 - [Cyera Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/cyera-qa.md)
 - Data retention practices for Covered Models | Claude Help Center — <https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models>
 - [Debug your configuration - Claude Code Docs](02-Claude-Code-CLI/debug-your-config.md)
@@ -2018,14 +2567,14 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [EvenUp Claude case study | Claude by Anthropic](18-Industry-UseCases/evenup.md)
 - [Example settings files - Claude Code Docs](02-Claude-Code-CLI/settings-example.md)
 - [Explore the context window - Claude Code Docs](02-Claude-Code-CLI/context-window.md)
-- [Export your organization's data | Claude Help Center](13-Enterprise-Admin/how-can-i-export-my-organization-s-data.md)
+- Export your organization's data | Claude Help Center — <https://support.claude.com/en/articles/13346720-how-can-i-export-my-organization-s-data>
 - [Extend Claude with skills - Claude Code Docs](08-Plugins-Skills/skills.md)
 - [Feature availability - Claude Code Docs](02-Claude-Code-CLI/feature-availability.md)
 - [Find your way around Organization settings | Claude Help Center](13-Enterprise-Admin/find-your-way-around-organization-settings.md)
-- Get started with Centralized Management | Claude Help Center — <https://support.claude.com/en/articles/18232924-get-started-with-centralized-management>
+- [Get started with Centralized Management | Claude Help Center](15-Claude-AI-Features/get-started-with-centralized-management.md)
 - [Get started with Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/web-quickstart.md)
 - [Get started with Claude Compliance API integrations | Claude Help Center](14-Connectors/get-started-with-claude-compliance-api-integrations.md)
-- [Get started with Claude Cowork | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-cowork-claude-help-center.md)
+- Get started with Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13345190>
 - Get started with Claude Design | Claude Help Center — <https://support.claude.com/en/articles/14604416-get-started-with-claude-design>
 - Get started with Claude Docs | Claude Help Center — <https://support.claude.com/en/articles/16923645>
 - [Get started with Claude Duet | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-duet.md)
@@ -2041,25 +2590,25 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Hooks reference - Claude Code Docs](07-Hooks/hooks.md)
 - [How am I billed for my Enterprise plan? | Claude Help Center](17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md)
 - [How Anthropic teams use Claude Code | Claude by Anthropic](02-Claude-Code-CLI/how-anthropic-teams-use-claude-code.md)
-- [How can I create and manage projects? | Claude Help Center](22-Safety-Policy/how-can-i-create-and-manage-projects.md)
+- How can I create and manage projects? | Claude Help Center — <https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects>
 - [How Claude remembers your project - Claude Code Docs](02-Claude-Code-CLI/memory.md)
-- [How SCIM sync works for Enterprise organizations | Claude Help Center](13-Enterprise-Admin/how-scim-sync-works-for-enterprise-organizations.md)
+- How SCIM sync works for Enterprise organizations | Claude Help Center — <https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations>
 - [How the agent loop works - Claude Code Docs](05-Agent-SDK/agent-sdk-agent-loop.md)
 - [How to use Link by Stripe with Claude Duet | Claude Help Center](15-Claude-AI-Features/how-to-use-link-by-stripe-with-claude-duet.md)
-- [How to use Shop Pay with Claude Duet | Claude Help Center](15-Claude-AI-Features/how-to-use-shop-pay-with-claude-duet.md)
+- How to use Shop Pay with Claude Duet | Claude Help Center — <https://support.claude.com/en/articles/17666489-how-to-use-shop-pay-with-claude-duet>
 - [Impel Claude case study | Claude by Anthropic](18-Industry-UseCases/impel.md)
-- [Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center](21-Account-Support/important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)
+- Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center — <https://support.claude.com/en/articles/10276682-important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning>
 - [Improving frontend design through Skills | Claude by Anthropic](08-Plugins-Skills/improving-frontend-design-through-skills.md)
 - [Install and use Claude Duet for Mac | Claude Help Center](15-Claude-AI-Features/install-and-use-claude-duet-for-mac.md)
 - [Interactive mode - Claude Code Docs](02-Claude-Code-CLI/interactive-mode.md)
 - [League Q&A | Claude Enterprise | Claude by Anthropic](18-Industry-UseCases/league-qa.md)
 - [List Workspaces For Service Account - Claude API Reference](04-API-Reference/Endpoints/organization-service-accounts-workspaces-list.md)
 - [Manage Claude Code plugins for your organization - Claude Code Docs](08-Plugins-Skills/plugins-org.md)
-- [Manage members on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/manage-members-on-team-and-enterprise-plans-claude-help-center.md)
+- Manage members on Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13133750>
 - [Manage model access for your organization | Claude Help Center](13-Enterprise-Admin/manage-model-access-for-your-organization.md)
 - [Manage mods for your organization - Claude Code Docs](08-Plugins-Skills/plugins-mods-admin.md)
 - [Manage multiple agents with agent view - Claude Code Docs](09-Agents-Patterns/agent-view.md)
-- [Manage plugins for your organization | Claude Help Center](22-Safety-Policy/manage-plugins-for-your-organization.md)
+- Manage plugins for your organization | Claude Help Center — <https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization>
 - [MCP Fetch Server](06-MCP-Tools/General/servers-src-fetch-readme.md)
 - [MCP Filesystem Server](06-MCP-Tools/General/servers-src-filesystem-readme.md)
 - [Memory stores in self-hosted sandboxes - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-sandboxes-memory.md)
@@ -2080,7 +2629,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Plugin manifest reference - Claude Code Docs](08-Plugins-Skills/plugins-reference.md)
 - [Plugin manifest reference - Claude Code Docs](08-Plugins-Skills/plugins-reference.md)
 - [Plugin security and trust - Claude Code Docs](08-Plugins-Skills/plugins-security.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Previewing the Model Hardware Standard \ Anthropic](19-Reference/model-hardware-standard-research-preview.md)
 - [Prosper Global’s Claude for Nonprofits case study | Claude by Anthropic](18-Industry-UseCases/prosper-global.md)
 - [Public vulnerability reporting | Claude Help Center](22-Safety-Policy/public-vulnerability-reporting.md)
@@ -2101,16 +2650,16 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Review locally with /code-review - Claude Code Docs](02-Claude-Code-CLI/code-review-local.md)
 - [Run Claude Code programmatically - Claude Code Docs](02-Claude-Code-CLI/headless.md)
 - [Run parallel sessions with worktrees - Claude Code Docs](02-Claude-Code-CLI/worktrees.md)
-- Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop | Claude Help Center — <https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork-on-claude-desktop>
+- [Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop | Claude Help Center](15-Claude-AI-Features/run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork-on-claude-desktop.md)
 - [Satispay Claude Code case study | Claude by Anthropic](18-Industry-UseCases/satispay.md)
-- [Schedule recurring tasks in Claude Cowork | Claude Help Center](15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md)
+- Schedule recurring tasks in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork>
 - [Security - Claude Code Docs](13-Enterprise-Admin/security.md)
 - See your monthly recap | Claude Help Center — <https://support.claude.com/en/articles/15672559>
 - [Self-hosted environments reference - Claude Code Docs](13-Enterprise-Admin/self-hosted-environments-reference.md)
 - [Set up Claude Code for your organization - Claude Code Docs](13-Enterprise-Admin/admin-setup.md)
-- [Set up JIT or SCIM provisioning | Claude Help Center](13-Enterprise-Admin/setting-up-jit-or-scim-provisioning.md)
+- Set up JIT or SCIM provisioning | Claude Help Center — <https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning>
 - [Set up role-based permissions on Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-role-based-permissions-on-enterprise-plans.md)
-- [Set up separate workspaces to offer zero data retention to your customers | Claude Help Center](13-Enterprise-Admin/set-up-separate-workspaces-to-offer-zero-data-retention-to-your-customers.md)
+- Set up separate workspaces to offer zero data retention to your customers | Claude Help Center — <https://support.claude.com/en/articles/18938217-set-up-separate-workspaces-to-offer-zero-data-retention-to-your-customers>
 - Set up your design system in Claude Design | Claude Help Center — <https://support.claude.com/en/articles/14604397>
 - [Share a chat with specific people | Claude Help Center](15-Claude-AI-Features/share-a-chat-with-specific-people.md)
 - [Share and unshare chats | Claude Help Center](15-Claude-AI-Features/sharing-and-unsharing-chats.md)
@@ -2132,16 +2681,16 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [TRY Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/try.md)
 - [Update Workspace Member - Claude API Reference](04-API-Reference/Endpoints/organization-workspaces-members-update.md)
 - [Use Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/claude-code-on-the-web.md)
-- [Use Claude Cowork on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/use-claude-cowork-on-team-and-enterprise-plans-claude-help-center.md)
+- Use Claude Cowork on Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13455879>
 - [Use Claude Cowork on web, desktop, and mobile | Claude Help Center](16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md)
-- [Use Claude Cowork safely | Claude Help Center](15-Claude-AI-Features/use-claude-cowork-safely-claude-help-center.md)
+- Use Claude Cowork safely | Claude Help Center — <https://support.claude.com/en/articles/13364135>
 - [Use Claude in Google Docs, Sheets, and Slides | Claude Help Center](14-Connectors/use-claude-in-google-docs-sheets-and-slides.md)
-- Use Claude's personalization features | Claude Help Center — <https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features>
+- [Use Claude's personalization features | Claude Help Center](15-Claude-AI-Features/use-claude-s-personalization-features.md)
 - [Use Claude’s chat search and memory to build on previous context | Claude Help Center](15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md)
 - [Use connectors to extend Claude's capabilities | Claude Help Center](14-Connectors/pre-built-web-connectors-using-remote-mcp.md)
 - [Use Google Workspace connectors | Claude Help Center](13-Enterprise-Admin/using-the-google-drive-integration.md)
 - [User profiles for platforms FAQ | Claude Help Center](15-Claude-AI-Features/user-profiles-for-platforms-faq.md)
-- [View usage analytics for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md)
+- View usage analytics for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans>
 - [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
 - [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
 - [What happened to Dispatch in Claude Cowork | Claude Help Center](15-Claude-AI-Features/what-happened-to-dispatch-in-claude-cowork.md)
@@ -2164,7 +2713,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Project tag rules and limits - Claude Platform Docs](04-API-Reference/Other/manage-claude-project-tags-rules-and-limits.md)
 - [Project tags troubleshooting - Claude Platform Docs](04-API-Reference/Other/manage-claude-project-tags-troubleshooting.md)
 - [Recursive Self-Improvement and the Pace of AI Progress \ Anthropic](19-Reference/working-papers-2026-04.md)
-- [Set up separate workspaces to offer zero data retention to your customers | Claude Help Center](13-Enterprise-Admin/set-up-separate-workspaces-to-offer-zero-data-retention-to-your-customers.md)
+- Set up separate workspaces to offer zero data retention to your customers | Claude Help Center — <https://support.claude.com/en/articles/18938217-set-up-separate-workspaces-to-offer-zero-data-retention-to-your-customers>
 - [Understanding the acceleration in AI capabilities \ Anthropic](19-Reference/acceleration-in-ai-capabilities.md)
 - [Updating the alignment and AI R&D risk assessments from our August Risk Report \ Anthropic](19-Reference/risk-report-updates.md)
 - [User profiles for platforms FAQ | Claude Help Center](15-Claude-AI-Features/user-profiles-for-platforms-faq.md)
@@ -2204,7 +2753,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Asana Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/asana.md)
 - [ASAPP Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/asapp.md)
 - [Assembled Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/assembled.md)
-- [Assign a program to custom roles on Enterprise plans | Claude Help Center](21-Account-Support/assign-a-program-to-custom-roles-on-enterprise-plans.md)
+- Assign a program to custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/17118092-assign-a-program-to-custom-roles-on-enterprise-plans>
 - [Athena Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/athena.md)
 - [Atlassian Claude and Google Cloud case study | Claude by Anthropic](18-Industry-UseCases/atlassian.md)
 - [Attention Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/attention.md)
@@ -2224,7 +2773,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Box Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/box.md)
 - [Brainlabs Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/brainlabs.md)
 - [Bringing memory to teams | Claude by Anthropic](19-Reference/memory.md)
-- [Bristol Myers Squib Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
+- [Bristol Myers Squibb Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
 - [Bubble Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/bubble.md)
 - [Build and share tools in Claude with custom artifacts · Claude Academy](15-Claude-AI-Features/prototype-ai-powered-apps-with-claude-artifacts.md)
 - [Build and share tools in Claude with custom artifacts · Claude Academy](15-Claude-AI-Features/prototype-ai-powered-apps-with-claude-artifacts.md)
@@ -2266,14 +2815,14 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Code on the web | Claude by Anthropic](02-Claude-Code-CLI/blog-claude-code-on-the-web.md)
 - [Claude Code power user tips | Claude Help Center](02-Claude-Code-CLI/claude-code-power-user-tips.md)
 - [Claude Code usage analytics | Claude Help Center](22-Safety-Policy/claude-code-usage-analytics.md)
-- Claude Cowork and chat are one Claude | Claude Help Center — <https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude>
+- [Claude Cowork and chat are one Claude | Claude Help Center](15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)
 - [Claude Desktop on Linux (beta) - Claude Code Docs](16-Mobile-Desktop/desktop-linux.md)
 - [Claude Duet | Proactive AI agent for work](15-Claude-AI-Features/product-claude-duet.md)
 - [Claude Enterprise Admin API reference guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-admin-api-reference-guide.md)
 - [Claude Enterprise consumption guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-consumption-guide.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
 - [Claude Fable 5.2 and Claude Mythos 5.2 migration guide - Claude Platform Docs](20-Models/models-fable-5-2-migration-guide.md)
 - [Claude for Sales | Claude by Anthropic](18-Industry-UseCases/sales.md)
 - [Claude in Chrome troubleshooting | Claude Help Center](15-Claude-AI-Features/claude-for-chrome-troubleshooting.md)
@@ -2294,8 +2843,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Configuring session security settings | Claude Help Center](22-Safety-Policy/configuring-session-security-settings.md)
 - [Connect Claude Code to an LLM gateway - Claude Code Docs](13-Enterprise-Admin/llm-gateway-connect.md)
 - [Connect Claude Code to tools via MCP - Claude Code Docs](06-MCP-Tools/General/mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Continue local sessions from any device with Remote Control - Claude Code Docs](02-Claude-Code-CLI/remote-control.md)
 - [Control MCP server access for your organization - Claude Code Docs](06-MCP-Tools/General/managed-mcp.md)
 - [Copy.ai Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/copy-ai.md)
@@ -2321,7 +2870,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Customer stories | Claude by Anthropic](18-Industry-UseCases/customers.md)
 - [Customizing your appearance settings | Claude Help Center](15-Claude-AI-Features/customizing-your-appearance-settings.md)
 - [Cyber Verification Program Security Requirements | Claude Help Center](21-Account-Support/cyber-verification-program-security-requirements.md)
-- [Cyber Verification Program | Claude Help Center](21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md)
+- Cyber Verification Program | Claude Help Center — <https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet>
 - [Cyera Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/cyera-qa.md)
 - [Cyera Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/cyera.md)
 - Data retention practices for Covered Models | Claude Help Center — <https://support.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models>
@@ -2338,7 +2887,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Deploy self-hosted environments to production - Claude Code Docs](13-Enterprise-Admin/self-hosted-environments-deploy.md)
 - [Descript Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/descript.md)
 - [Descript Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/descript.md)
-- Designate support contacts for human support | Claude Help Center — <https://support.claude.com/en/articles/15263885>
+- [Designate support contacts for human support | Claude Help Center](21-Account-Support/designate-support-contacts-for-human-support-claude-help-center.md)
 - [Designated point of contact for users in the EU | Claude Help Center](21-Account-Support/designated-point-of-contact-for-users-in-the-eu.md)
 - [Desktop application - Claude Code Docs](16-Mobile-Desktop/desktop.md)
 - [Docs Llms Txt Cc59D2A156](02-Claude-Code-CLI/llms.md)
@@ -2356,7 +2905,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Example settings files - Claude Code Docs](02-Claude-Code-CLI/settings-example.md)
 - [Explore the .claude directory - Claude Code Docs](02-Claude-Code-CLI/claude-directory.md)
 - Export your Claude data | Claude Help Center — <https://support.claude.com/en/articles/9450526>
-- Export your organization's data | Claude Help Center — <https://support.claude.com/en/articles/13346720-export-your-organization-s-data>
+- [Export your organization's data | Claude Help Center](13-Enterprise-Admin/export-your-organization-s-data.md)
 - [Extend Claude Code - Claude Code Docs](02-Claude-Code-CLI/features-overview.md)
 - [Extend Claude with skills - Claude Code Docs](08-Plugins-Skills/skills.md)
 - [Extension Support Matrix - Model Context Protocol](06-MCP-Tools/Extensions/extensions-client-matrix.md)
@@ -2379,16 +2928,16 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Get Invite - Claude API Reference](04-API-Reference/Endpoints/organization-invites-retrieve.md)
 - [Get Service Account - Claude API Reference](04-API-Reference/Endpoints/organization-service-accounts-retrieve.md)
 - [Get Service Account Workspace Member - Claude API Reference](04-API-Reference/Endpoints/organization-workspaces-service-accounts-retrieve.md)
-- [Get started with Centralized Management | Claude Help Center](15-Claude-AI-Features/get-started-with-centralized-management-claude-help-center.md)
+- Get started with Centralized Management | Claude Help Center — <https://support.claude.com/en/articles/18232924>
 - [Get started with Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/web-quickstart.md)
-- Get started with Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13345190-get-started-with-cowork>
-- Get started with Claude Data | Claude Help Center — <https://support.claude.com/en/articles/17454700-get-started-with-claude-data>
+- [Get started with Claude Cowork | Claude Help Center](15-Claude-AI-Features/get-started-with-cowork.md)
+- [Get started with Claude Data | Claude Help Center](22-Safety-Policy/get-started-with-claude-data.md)
 - Get started with Claude Design | Claude Help Center — <https://support.claude.com/en/articles/14604416-get-started-with-claude-design>
 - [Get started with Claude Duet | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-duet.md)
 - [Get started with Claude Science | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-science.md)
 - Get started with skill and plugin scanning | Claude Help Center — <https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning>
 - [Get started with the new look in Claude | Claude Help Center](15-Claude-AI-Features/get-started-with-the-new-look-in-claude.md)
-- [Get started with the Team plan | Claude Help Center](17-Billing-Plans/how-do-i-get-started-with-the-team-plan.md)
+- Get started with the Team plan | Claude Help Center — <https://support.claude.com/en/articles/9267247-how-do-i-get-started-with-the-team-plan>
 - [Get Token Usage Over Time - Claude API Reference](04-API-Reference/Admin/beta-organization-analytics-usage-report-list.md)
 - [Get User - Claude API Reference](04-API-Reference/Endpoints/organization-users-retrieve.md)
 - [Get Workspace Member - Claude API Reference](04-API-Reference/Endpoints/organization-workspaces-members-retrieve.md)
@@ -2409,14 +2958,14 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Hosting the Agent SDK - Claude Code Docs](05-Agent-SDK/agent-sdk-hosting.md)
 - [Hostinger Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/hostinger.md)
 - [How am I billed for my Enterprise plan? | Claude Help Center](17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md)
-- [How can I create and manage projects? | Claude Help Center](22-Safety-Policy/how-can-i-create-and-manage-projects.md)
+- How can I create and manage projects? | Claude Help Center — <https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects>
 - [How Claude remembers your project - Claude Code Docs](02-Claude-Code-CLI/memory.md)
 - How do usage and length limits work? | Claude Help Center — <https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits>
 - [How enterprises are building AI agents in 2026 | Claude by Anthropic](09-Agents-Patterns/how-enterprises-are-building-ai-agents-in-2026.md)
 - [How is my Team plan bill calculated? | Claude Help Center](17-Billing-Plans/how-is-my-team-plan-bill-calculated.md)
-- How SCIM sync works for Enterprise organizations | Claude Help Center — <https://support.claude.com/en/articles/14499648>
+- [How SCIM sync works for Enterprise organizations | Claude Help Center](13-Enterprise-Admin/how-scim-sync-works-for-enterprise-organizations-claude-help-center.md)
 - [How to use Link by Stripe with Claude Duet | Claude Help Center](15-Claude-AI-Features/how-to-use-link-by-stripe-with-claude-duet.md)
-- [How to use Shop Pay with Claude Duet | Claude Help Center](15-Claude-AI-Features/how-to-use-shop-pay-with-claude-duet.md)
+- How to use Shop Pay with Claude Duet | Claude Help Center — <https://support.claude.com/en/articles/17666489-how-to-use-shop-pay-with-claude-duet>
 - [HubSpot Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/hubspot-qa.md)
 - [HubSpot Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/hubspot.md)
 - [Humach Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/humach.md)
@@ -2452,8 +3001,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Limit an AWS KMS key to specific workspaces - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-aws-kms-workspaces.md)
 - [Lindy Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lindy.md)
 - [Link and bill a customer - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md)
-- [Linked billing - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-organization-billing-connections.md)
-- [Linked billing - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-organization-billing-connections.md)
+- [Linked billing - Claude Platform Docs](04-API-Reference/Other/platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md)
+- [Linked billing - Claude Platform Docs](04-API-Reference/Other/platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md)
 - [Linked billing errors - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-linked-billing-errors.md)
 - [List API Keys - Claude API Reference](04-API-Reference/Endpoints/organization-api-keys-list.md)
 - [List External Keys - Claude API Reference](04-API-Reference/Endpoints/organization-external-keys-list.md)
@@ -2473,15 +3022,15 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Manage API key environment variables in Claude Code | Claude Help Center](02-Claude-Code-CLI/managing-api-key-environment-variables-in-claude-code.md)
 - [Manage Claude Code plugins for your organization - Claude Code Docs](08-Plugins-Skills/plugins-org.md)
 - [Manage costs effectively - Claude Code Docs](17-Billing-Plans/costs.md)
-- [Manage custom roles on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)
+- Manage custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans>
 - [Manage Explore on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/manage-explore-on-team-and-enterprise-plans.md)
 - [Manage groups and group spend limits on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)
 - [Manage linked customers - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-linked-billing-manage-customers.md)
-- Manage members on Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13133750-managing-members-on-team-and-enterprise-plans>
+- [Manage members on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/managing-members-on-team-and-enterprise-plans.md)
 - [Manage model access for your organization | Claude Help Center](13-Enterprise-Admin/manage-model-access-for-your-organization.md)
 - [Manage multiple agents with agent view - Claude Code Docs](09-Agents-Patterns/agent-view.md)
-- [Manage plugins for your organization | Claude Help Center](22-Safety-Policy/manage-plugins-for-your-organization.md)
-- Manage project visibility and sharing | Claude Help Center — <https://support.claude.com/en/articles/9519189-project-visibility-and-sharing>
+- Manage plugins for your organization | Claude Help Center — <https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization>
+- [Manage project visibility and sharing | Claude Help Center](15-Claude-AI-Features/project-visibility-and-sharing.md)
 - [Manage sessions - Claude Code Docs](02-Claude-Code-CLI/sessions.md)
 - Manage usage credits for paid Claude plans | Claude Help Center — <https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans>
 - Manage usage credits for Team and seat-based Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans>
@@ -2498,7 +3047,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Miro Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/miro-qa.md)
 - [Models, usage, and limits in Claude Code | Claude Help Center](22-Safety-Policy/models-usage-and-limits-in-claude-code.md)
 - [Monitor and troubleshoot self-hosted workers - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-sandboxes-operations.md)
-- Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center — <https://support.claude.com/en/articles/14477985-monitor-cowork-activity-with-opentelemetry>
+- [Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center](15-Claude-AI-Features/monitor-cowork-activity-with-opentelemetry.md)
 - [Monitoring - Claude Code Docs](13-Enterprise-Admin/monitoring-usage.md)
 - Move from Claude Enterprise to Claude Desktop on a cloud provider | Claude Help Center — <https://support.claude.com/en/articles/18426225-move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider>
 - [Move from standalone Claude Design to Claude | Claude Help Center](15-Claude-AI-Features/move-from-standalone-claude-design-to-claude.md)
@@ -2528,7 +3077,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing.md)
 - [Platforms and integrations - Claude Code Docs](02-Claude-Code-CLI/platforms.md)
 - [Plugins API - Claude Platform Docs](04-API-Reference/Other/manage-claude-plugins-api.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Postman Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/postman.md)
 - [Presien Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/presien.md)
 - [Pressmaster Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/pressmaster.md)
@@ -2537,7 +3086,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Prompting Claude Fable 5.2 - Claude Platform Docs](10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-fable-5-2.md)
 - [Prosper Global’s Claude for Nonprofits case study | Claude by Anthropic](18-Industry-UseCases/prosper-global.md)
 - Provision and manage skills for your organization | Claude Help Center — <https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization>
-- Purchase and manage seats on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13393991>
+- [Purchase and manage seats on Enterprise plans | Claude Help Center](17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans-claude-help-center.md)
 - Purchase and manage seats on Team plans | Claude Help Center — <https://support.claude.com/en/articles/12004354-purchase-and-manage-seats-on-team-plans>
 - [Push events into a running session with channels - Claude Code Docs](02-Claude-Code-CLI/channels.md)
 - [PwC Claude Code case study | Claude by Anthropic](18-Industry-UseCases/pwc-qa.md)
@@ -2548,8 +3097,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Remove Federation Rule Workspace - Claude API Reference](04-API-Reference/Endpoints/organization-federation-rules-workspaces-remove.md)
 - [Remove Workspace From Service Account - Claude API Reference](04-API-Reference/Endpoints/organization-service-accounts-workspaces-remove.md)
 - [Replit Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/replit.md)
-- Report, block, and remove content from Claude | Claude Help Center — <https://support.claude.com/en/articles/7996906-reporting-blocking-and-removing-content-from-claude>
-- Report, block, and remove content from Claude | Claude Help Center — <https://support.claude.com/en/articles/7996906-reporting-blocking-and-removing-content-from-claude>
+- [Report, block, and remove content from Claude | Claude Help Center](22-Safety-Policy/reporting-blocking-and-removing-content-from-claude.md)
+- [Report, block, and remove content from Claude | Claude Help Center](22-Safety-Policy/reporting-blocking-and-removing-content-from-claude.md)
 - [Respond to an Enterprise domain claim on your Claude account | Claude Help Center](21-Account-Support/respond-to-an-enterprise-domain-claim-on-your-claude-account.md)
 - [Restrict access to Claude Mobile apps | Claude Help Center](13-Enterprise-Admin/restrict-access-to-claude-mobile-apps.md)
 - [Retrieve API Key (Admin API) - Claude API Reference](04-API-Reference/Endpoints/organization-api-keys-retrieve.md)
@@ -2571,12 +3120,12 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Session threads - Claude Platform Docs](04-API-Reference/Other/managed-agents-session-threads.md)
 - [Set a default model for your organization | Claude Help Center](13-Enterprise-Admin/set-a-default-model-for-your-organization.md)
 - [Set organization instructions | Claude Help Center](13-Enterprise-Admin/set-organization-instructions.md)
-- [Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)
+- Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center — <https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization>
 - [Set up Claude Approvals - Claude Code Docs](02-Claude-Code-CLI/approvals-setup.md)
 - [Set up Claude Code for your organization - Claude Code Docs](13-Enterprise-Admin/admin-setup.md)
 - [Set up CMEK on Claude Platform on AWS - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-claude-platform-on-aws.md)
 - [Set up Code Review for Claude Code | Claude Help Center](02-Claude-Code-CLI/set-up-code-review-for-claude-code.md)
-- Set up JIT or SCIM provisioning | Claude Help Center — <https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning>
+- [Set up JIT or SCIM provisioning | Claude Help Center](13-Enterprise-Admin/set-up-jit-or-scim-provisioning.md)
 - [Set up role-based permissions on Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-role-based-permissions-on-enterprise-plans.md)
 - Set up the Microsoft 365 connector | Claude Help Center — <https://support.claude.com/en/articles/12542951-enabling-and-using-the-microsoft-365-connector>
 - [Set up your app for Linked billing - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-linked-billing-set-up-your-app.md)
@@ -2600,7 +3149,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Spotify | Office Hours with Boris Cherny | Claude by Anthropic](18-Industry-UseCases/spotify-boris-office-hours.md)
 - [Stripe Claude Code case study | Claude by Anthropic](18-Industry-UseCases/stripe.md)
 - [Supermetrics: manage ad campaigns in a Claude conversation | Claude by Anthropic](18-Industry-UseCases/supermetrics.md)
-- Switch to a different Identity Provider (IdP) | Claude Help Center — <https://support.claude.com/en/articles/13443687-switch-to-a-different-identity-provider-idp>
+- [Switch to a different Identity Provider (IdP) | Claude Help Center](15-Claude-AI-Features/switch-to-a-different-identity-provider-idp.md)
 - [Syracuse University Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/syracuse.md)
 - [Syracuse University Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/syracuse-university.md)
 - [Tabnine Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/tabnine.md)
@@ -2632,7 +3181,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Troubleshooting - Claude Code Docs](02-Claude-Code-CLI/troubleshooting.md)
 - [TRY Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/try.md)
 - [Twilio Claude Code case study | Claude by Anthropic](18-Industry-UseCases/twilio-qa.md)
-- [Unified Claude Coverage for HIPAA customers | Claude Help Center](22-Safety-Policy/unified-claude-coverage-for-hipaa-customers.md)
+- Unified Claude Coverage for HIPAA customers | Claude Help Center — <https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers>
 - [Update API Key - Claude API Reference](04-API-Reference/Endpoints/organization-api-keys-update.md)
 - [Update Compliance Settings - Claude API Reference](04-API-Reference/Endpoints/organization-compliance-settings-update.md)
 - [Update External Key - Claude API Reference](04-API-Reference/Endpoints/organization-external-keys-update.md)
@@ -2647,15 +3196,15 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Use analytics chat to ask Claude about usage | Claude Help Center](22-Safety-Policy/use-analytics-chat-to-ask-claude-about-usage.md)
 - [Use Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/claude-code-on-the-web.md)
 - Use Claude Code with your Pro, Max, or Ultra plan | Claude Help Center — <https://support.claude.com/en/articles/11145838>
-- Use Claude Cowork on Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans>
+- [Use Claude Cowork on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/use-claude-cowork-on-team-and-enterprise-plans.md)
 - Use Claude Cowork on web, desktop, and mobile | Claude Help Center — <https://support.claude.com/en/articles/15520349>
-- Use Claude Cowork safely | Claude Help Center — <https://support.claude.com/en/articles/13364135-use-cowork-safely>
+- [Use Claude Cowork safely | Claude Help Center](15-Claude-AI-Features/use-cowork-safely.md)
 - [Use Claude for Education at your university | Claude Help Center](15-Claude-AI-Features/use-claude-for-education-at-your-university.md)
 - [Use Claude for Excel - Claude.ai Documentation](15-Claude-AI-Features/claude-in-excel.md)
 - [Use Claude in Google Docs, Sheets, and Slides | Claude Help Center](14-Connectors/use-claude-in-google-docs-sheets-and-slides.md)
 - [Use Claude’s chat search and memory to build on previous context | Claude Help Center](15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md)
 - Use connectors to extend Claude's capabilities | Claude Help Center — <https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities>
-- Use Explore to find and make your own artifacts | Claude Help Center — <https://support.claude.com/en/articles/18944521-use-explore-to-find-and-make-your-own-artifacts>
+- [Use Explore to find and make your own artifacts | Claude Help Center](15-Claude-AI-Features/use-explore-to-find-and-make-your-own-artifacts.md)
 - Use plugins in Claude | Claude Help Center — <https://support.claude.com/en/articles/13837440-use-plugins-in-cowork>
 - Use skills in Claude | Claude Help Center — <https://support.claude.com/en/articles/12512180>
 - [Users - Claude API Reference](04-API-Reference/Endpoints/organization-users.md)
@@ -2665,12 +3214,12 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Vapi Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vapi.md)
 - [Vercel Claude Code case study | Claude by Anthropic](18-Industry-UseCases/vercel-qa.md)
 - [Vibecode Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vibecode.md)
-- [View usage analytics for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md)
+- View usage analytics for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans>
 - [Voice dictation - Claude Code Docs](02-Claude-Code-CLI/voice-dictation.md)
 - [Warp Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/warp.md)
 - [Wedia Group Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/wedia-group.md)
-- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
-- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
+- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them>
+- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them>
 - [What are projects? | Claude Help Center](15-Claude-AI-Features/what-are-projects.md)
 - [What CMEK covers on Claude Enterprise - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-coverage-claude-enterprise.md)
 - [What happened to Dispatch in Claude Cowork | Claude Help Center](15-Claude-AI-Features/what-happened-to-dispatch-in-claude-cowork.md)
@@ -2717,7 +3266,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Roles for the Security posture page - Claude Platform Docs](04-API-Reference/Other/manage-claude-compliance-security-posture-roles.md)
 - [The political economy of multi-agent governance \ Anthropic](19-Reference/multi-agent-governance.md)
 - [Troubleshoot the VS Code extension - Claude Code Docs](02-Claude-Code-CLI/vs-code-troubleshooting.md)
-- Use Explore to find and make your own artifacts | Claude Help Center — <https://support.claude.com/en/articles/18944521-use-explore-to-find-and-make-your-own-artifacts>
+- [Use Explore to find and make your own artifacts | Claude Help Center](15-Claude-AI-Features/use-explore-to-find-and-make-your-own-artifacts.md)
 - [Use the VS Code extension - Claude Code Docs](02-Claude-Code-CLI/vs-code-guide.md)
 - [VS Code extension settings and shortcuts - Claude Code Docs](02-Claude-Code-CLI/vs-code-settings.md)
 
@@ -2740,7 +3289,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Anthropic's marketplaces - Claude Code Docs](08-Plugins-Skills/plugins-anthropic-marketplaces.md)
 - [API credits for Max, Ultra, and Team plans - Claude Platform Docs](04-API-Reference/About/about-claude-api-credits-for-subscribers.md)
 - [Artifacts admin guide for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md)
-- Assign a program to custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/17118092>
+- [Assign a program to custom roles on Enterprise plans | Claude Help Center](21-Account-Support/assign-a-program-to-custom-roles-on-enterprise-plans-claude-help-center.md)
 - [Auto mode classifier request charges - Claude Code Docs](17-Billing-Plans/auto-mode-classifier-billing.md)
 - [Automate actions with hooks - Claude Code Docs](07-Hooks/hooks-guide.md)
 - [Automate work with scheduled tasks - Claude Code Docs](02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md)
@@ -2781,15 +3330,15 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Desktop on Linux (beta) - Claude Code Docs](16-Mobile-Desktop/desktop-linux.md)
 - [Claude Enterprise Admin API reference guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-admin-api-reference-guide.md)
 - [Claude Enterprise consumption guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-consumption-guide.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
 - [Claude Fable models on your plan | Claude Help Center](17-Billing-Plans/claude-fable-5-promotional-access.md)
 - [Claude Haiku 5.5 migration guide - Claude Platform Docs](20-Models/models-haiku-5-5-migration-guide.md)
 - [Claude in Chrome troubleshooting | Claude Help Center](15-Claude-AI-Features/claude-for-chrome-troubleshooting.md)
 - [Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
 - [Claude Models on Google Cloud (Google managed) - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)
-- [Claude Sonnet 4.6 is leaving the model selector and model list | Claude Help Center](20-Models/claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list.md)
+- Claude Sonnet 4.6 is leaving the model selector and model list | Claude Help Center — <https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list>
 - [Claude Team plan for scientists | Claude by Anthropic](15-Claude-AI-Features/programs-team-plan-for-scientists.md)
 - [Claude web search now available globally on all plans | Claude by Anthropic](19-Reference/web-search.md)
 - [Code intelligence plugins - Claude Code Docs](08-Plugins-Skills/plugins-code-intelligence.md)
@@ -2800,7 +3349,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Configure a custom OpenTelemetry collector for Office agents | Claude Help Center](22-Safety-Policy/configure-a-custom-opentelemetry-collector-for-office-agents.md)
 - [Configure auto mode - Claude Code Docs](02-Claude-Code-CLI/auto-mode-config.md)
 - [Configure cloud environments - Claude Code Docs](02-Claude-Code-CLI/cloud-environments.md)
-- Configure custom data retention controls for Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/10440198>
+- [Configure custom data retention controls for Enterprise plans | Claude Help Center](13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterprise-plans-claude-help-center.md)
 - [Configure permissions - Claude Code Docs](02-Claude-Code-CLI/permissions.md)
 - [Configure server-managed settings - Claude Code Docs](13-Enterprise-Admin/server-managed-settings.md)
 - [Bash sandboxing overview - Claude Code Docs](02-Claude-Code-CLI/sandboxing.md)
@@ -2808,8 +3357,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Connect Claude Code to an LLM gateway - Claude Code Docs](13-Enterprise-Admin/llm-gateway-connect.md)
 - [Connect Claude Code to tools via MCP - Claude Code Docs](06-MCP-Tools/General/mcp.md)
 - [Connect to MCP servers - Claude Code Docs](06-MCP-Tools/General/mcp-quickstart.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Continue local sessions from any device with Remote Control - Claude Code Docs](02-Claude-Code-CLI/remote-control.md)
 - [Control MCP server access for your organization - Claude Code Docs](06-MCP-Tools/General/managed-mcp.md)
 - [Covered Models under a Business Associate Agreement (BAA) | Claude Help Center](15-Claude-AI-Features/covered-models-under-a-business-associate-agreement-baa.md)
@@ -2822,15 +3371,15 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Create custom subagents - Claude Code Docs](09-Agents-Patterns/sub-agents.md)
 - [Create External Storage - Claude API Reference](04-API-Reference/Admin/beta-organization-external-storage-create.md)
 - [Create surveys for your organization | Claude Help Center](13-Enterprise-Admin/create-surveys-for-your-organization.md)
-- [Custom visuals in chat and Cowork | Claude Help Center](15-Claude-AI-Features/custom-visuals-in-chat.md)
+- Custom visuals in chat and Cowork | Claude Help Center — <https://support.claude.com/en/articles/13979539-custom-visuals-in-chat>
 - [Customize sessions in self-hosted environments - Claude Code Docs](13-Enterprise-Admin/self-hosted-environments-configuration.md)
 - [Customizing your appearance settings | Claude Help Center](15-Claude-AI-Features/customizing-your-appearance-settings.md)
-- [Cyber Verification Program | Claude Help Center](21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md)
+- Cyber Verification Program | Claude Help Center — <https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet>
 - Data retention practices for Covered Models | Claude Help Center — <https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models>
 - [Delete External Storage - Claude API Reference](04-API-Reference/Admin/beta-organization-external-storage-delete.md)
-- Delete your Claude account | Claude Help Center — <https://support.claude.com/en/articles/9028421>
+- [Delete your Claude account | Claude Help Center](21-Account-Support/delete-your-claude-account-claude-help-center.md)
 - [Deploy managed settings - Claude Code Docs](13-Enterprise-Admin/managed-settings.md)
-- [Designate support contacts for human support | Claude Help Center](21-Account-Support/designate-support-contacts-for-human-support.md)
+- Designate support contacts for human support | Claude Help Center — <https://support.claude.com/en/articles/15263885-designate-support-contacts-for-human-support>
 - [Designated point of contact for users in the EU | Claude Help Center](21-Account-Support/designated-point-of-contact-for-users-in-the-eu.md)
 - [Desktop application - Claude Code Docs](16-Mobile-Desktop/desktop.md)
 - [Develop an Inference hooks integration - Claude Platform Docs](04-API-Reference/Other/manage-claude-inference-hooks-endpoint.md)
@@ -2847,23 +3396,23 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Explore the .claude directory - Claude Code Docs](02-Claude-Code-CLI/claude-directory.md)
 - [Explore the context window - Claude Code Docs](02-Claude-Code-CLI/context-window.md)
 - [Export your Claude data | Claude Help Center](22-Safety-Policy/how-can-i-export-my-claude-data.md)
-- Export your organization's data | Claude Help Center — <https://support.claude.com/en/articles/13346720-export-your-organization-s-data>
+- [Export your organization's data | Claude Help Center](13-Enterprise-Admin/export-your-organization-s-data.md)
 - [Extend Claude with skills - Claude Code Docs](08-Plugins-Skills/skills.md)
 - [External Storage - Claude API Reference](04-API-Reference/Admin/beta-organization-external-storage.md)
 - [Find and join a Team or Enterprise organization | Claude Help Center](13-Enterprise-Admin/find-and-join-a-team-or-enterprise-organization.md)
 - [Fullscreen rendering - Claude Code Docs](02-Claude-Code-CLI/fullscreen.md)
 - [Get External Storage - Claude API Reference](04-API-Reference/Admin/beta-organization-external-storage-retrieve.md)
-- Get started with Centralized Management | Claude Help Center — <https://support.claude.com/en/articles/18232924-get-started-with-centralized-management>
+- [Get started with Centralized Management | Claude Help Center](15-Claude-AI-Features/get-started-with-centralized-management.md)
 - [Get started with Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/web-quickstart.md)
 - [Get started with Claude Compliance API integrations | Claude Help Center](14-Connectors/get-started-with-claude-compliance-api-integrations.md)
-- Get started with Claude Data | Claude Help Center — <https://support.claude.com/en/articles/17454700-get-started-with-claude-data>
+- [Get started with Claude Data | Claude Help Center](22-Safety-Policy/get-started-with-claude-data.md)
 - Get started with Claude Design | Claude Help Center — <https://support.claude.com/en/articles/14604416-get-started-with-claude-design>
 - Get started with Claude Docs | Claude Help Center — <https://support.claude.com/en/articles/16923645>
 - Get started with skill and plugin scanning | Claude Help Center — <https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning>
 - [Get started with smart reports | Claude Help Center](15-Claude-AI-Features/get-started-with-smart-reports.md)
 - [Get started with the desktop app - Claude Code Docs](16-Mobile-Desktop/desktop-quickstart.md)
 - [Get started with the new look in Claude | Claude Help Center](15-Claude-AI-Features/get-started-with-the-new-look-in-claude.md)
-- Get started with the Team plan | Claude Help Center — <https://support.claude.com/en/articles/9267247-get-started-with-the-team-plan>
+- [Get started with the Team plan | Claude Help Center](17-Billing-Plans/get-started-with-the-team-plan.md)
 - [Getting started with Claude · Claude Academy](15-Claude-AI-Features/getting-started-with-claude-ai.md)
 - [GitLab Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/gitlab-enterprise.md)
 - [GitLab Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/gitlab.md)
@@ -2878,11 +3427,11 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - How do usage and length limits work? | Claude Help Center — <https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits>
 - [How is my Team plan bill calculated? | Claude Help Center](17-Billing-Plans/how-is-my-team-plan-bill-calculated.md)
 - [How large is the context window on paid Claude plans? | Claude Help Center](17-Billing-Plans/how-large-is-the-context-window-on-paid-claude-plans.md)
-- [How SCIM sync works for Enterprise organizations | Claude Help Center](13-Enterprise-Admin/how-scim-sync-works-for-enterprise-organizations.md)
+- How SCIM sync works for Enterprise organizations | Claude Help Center — <https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations>
 - [How up-to-date is Claude's training data? | Claude Help Center](22-Safety-Policy/how-up-to-date-is-claude-s-training-data.md)
 - [Human Review and Access Transparency - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md)
 - [I think a user is infringing my copyright. How do I report it? | Claude Help Center](22-Safety-Policy/i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report.md)
-- Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center — <https://support.claude.com/en/articles/10276682>
+- [Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center](21-Account-Support/important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)
 - [Improving frontend design through Skills | Claude by Anthropic](08-Plugins-Skills/improving-frontend-design-through-skills.md)
 - [Inference hooks - Claude Platform Docs](04-API-Reference/Other/manage-claude-inference-hooks.md)
 - [Inference hooks overview | Claude Help Center](07-Hooks/inference-hooks-overview.md)
@@ -2903,15 +3452,15 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Manage API key environment variables in Claude Code | Claude Help Center](02-Claude-Code-CLI/managing-api-key-environment-variables-in-claude-code.md)
 - [Manage Claude Code plugins for your organization - Claude Code Docs](08-Plugins-Skills/plugins-org.md)
 - [Manage costs effectively - Claude Code Docs](17-Billing-Plans/costs.md)
-- [Manage custom roles on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)
+- Manage custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans>
 - [Manage customer-owned storage - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-external-storage-manage.md)
 - [Manage groups and group spend limits on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)
-- Manage members on Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13133750-managing-members-on-team-and-enterprise-plans>
+- [Manage members on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/managing-members-on-team-and-enterprise-plans.md)
 - [Manage model access for your organization | Claude Help Center](13-Enterprise-Admin/manage-model-access-for-your-organization.md)
 - [Manage multiple agents with agent view - Claude Code Docs](09-Agents-Patterns/agent-view.md)
-- [Manage plugins for your organization | Claude Help Center](22-Safety-Policy/manage-plugins-for-your-organization.md)
+- Manage plugins for your organization | Claude Help Center — <https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization>
 - [Manage plugins, skills, and connectors from one Plugins page | Claude Help Center](22-Safety-Policy/manage-plugins-skills-and-connectors-from-one-plugins-page.md)
-- Manage project visibility and sharing | Claude Help Center — <https://support.claude.com/en/articles/9519189-project-visibility-and-sharing>
+- [Manage project visibility and sharing | Claude Help Center](15-Claude-AI-Features/project-visibility-and-sharing.md)
 - [Manage sessions - Claude Code Docs](02-Claude-Code-CLI/sessions.md)
 - Manage usage credits for Team and seat-based Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/12005970->
 - Manage user feedback settings on Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/10504844-manage-user-feedback-settings-on-team-and-enterprise-plans>
@@ -2923,7 +3472,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Model configuration - Claude Code Docs](02-Claude-Code-CLI/model-config.md)
 - [Models overview - Claude Platform Docs](04-API-Reference/Other/how-large-is-the-claude-api-s-context-window.md)
 - [Mods reference - Claude Code Docs](08-Plugins-Skills/plugins-mods-reference.md)
-- Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center — <https://support.claude.com/en/articles/14477985-monitor-cowork-activity-with-opentelemetry>
+- [Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center](15-Claude-AI-Features/monitor-cowork-activity-with-opentelemetry.md)
 - [Monitoring - Claude Code Docs](13-Enterprise-Admin/monitoring-usage.md)
 - [Move from Claude Enterprise to Claude Desktop on a cloud provider | Claude Help Center](13-Enterprise-Admin/move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider-claude-help-center.md)
 - [Move from standalone Claude Design to Claude | Claude Help Center](15-Claude-AI-Features/move-from-standalone-claude-design-to-claude.md)
@@ -2940,17 +3489,17 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Plan identity and sign-in | Claude Help Center](21-Account-Support/plan-identity-and-sign-in.md)
 - [Plugin commands reference - Claude Code Docs](08-Plugins-Skills/plugins-cli-reference.md)
 - [Plugin loading reference - Claude Code Docs](08-Plugins-Skills/plugins-loading.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Preserved thinking: changing how the Messages API handles thinking blocks to protect against distillation | Claude Help Center](04-API-Reference/Other/preserved-thinking-changing-how-the-messages-api-handles-thinking-blocks-to-protect.md)
 - [Prompt caching with Claude | Claude by Anthropic](19-Reference/prompt-caching.md)
 - [Prompting Claude Opus 5.5 - Claude Platform Docs](10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md)
 - [Provision and manage skills for your organization | Claude Help Center](15-Claude-AI-Features/provisioning-and-managing-skills-for-your-organization.md)
-- Purchase and manage seats on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13393991>
+- [Purchase and manage seats on Enterprise plans | Claude Help Center](17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans-claude-help-center.md)
 - Purchase and manage seats on Team plans | Claude Help Center — <https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats>
 - [React to events with a mod - Claude Code Docs](08-Plugins-Skills/plugins-mods-events.md)
 - [Recommend plugins for your org - Claude Code Docs](08-Plugins-Skills/plugins-relevance.md)
-- Report, block, and remove content from Claude | Claude Help Center — <https://support.claude.com/en/articles/7996906-reporting-blocking-and-removing-content-from-claude>
-- Report, block, and remove content from Claude | Claude Help Center — <https://support.claude.com/en/articles/7996906-reporting-blocking-and-removing-content-from-claude>
+- [Report, block, and remove content from Claude | Claude Help Center](22-Safety-Policy/reporting-blocking-and-removing-content-from-claude.md)
+- [Report, block, and remove content from Claude | Claude Help Center](22-Safety-Policy/reporting-blocking-and-removing-content-from-claude.md)
 - [Respond to an Enterprise domain claim on your Claude account | Claude Help Center](21-Account-Support/respond-to-an-enterprise-domain-claim-on-your-claude-account.md)
 - [Review your organization's security posture with the security center | Claude Help Center](22-Safety-Policy/review-your-organization-s-security-posture-with-the-security-center.md)
 - [Roles and permissions | Claude Help Center](13-Enterprise-Admin/roles-and-permissions.md)
@@ -2962,14 +3511,14 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Session budgets - Claude Platform Docs](04-API-Reference/Other/managed-agents-budgets.md)
 - [Set a default model for your organization | Claude Help Center](13-Enterprise-Admin/set-a-default-model-for-your-organization.md)
 - [Set organization instructions | Claude Help Center](13-Enterprise-Admin/set-organization-instructions.md)
-- [Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)
+- Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center — <https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization>
 - [Set up and manage the new unified Claude experience for your Team organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization.md)
 - [Set up Code Review for Claude Code | Claude Help Center](02-Claude-Code-CLI/set-up-code-review-for-claude-code.md)
 - [Set up customer-owned storage - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-external-storage.md)
 - [Set up Enterprise Frontier Safeguards on Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-claude-models-on-google-cloud.md)
 - [Set up Enterprise Frontier Safeguards on Claude Platform - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-console.md)
 - [Set up Enterprise Frontier Safeguards on Claude Platform on AWS - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-setup-claude-platform-on-aws.md)
-- Set up JIT or SCIM provisioning | Claude Help Center — <https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning>
+- [Set up JIT or SCIM provisioning | Claude Help Center](13-Enterprise-Admin/set-up-jit-or-scim-provisioning.md)
 - [Set up multiple identity providers and split domains | Claude Help Center](15-Claude-AI-Features/set-up-multiple-identity-providers-and-split-domains.md)
 - [Set up PR Steward - Claude Code Docs](02-Claude-Code-CLI/pr-steward-setup.md)
 - [Set up role-based permissions on Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-role-based-permissions-on-enterprise-plans.md)
@@ -2980,7 +3529,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Share and unshare chats | Claude Help Center](15-Claude-AI-Features/sharing-and-unsharing-chats.md)
 - [Share artifacts | Claude Help Center](15-Claude-AI-Features/share-artifacts.md)
 - [Share session output as artifacts - Claude Code Docs](02-Claude-Code-CLI/artifacts.md)
-- [Share your voice recordings with Anthropic | Claude Help Center](15-Claude-AI-Features/share-your-voice-recordings-with-anthropic.md)
+- Share your voice recordings with Anthropic | Claude Help Center — <https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic>
 - [Skills | Claude Platform](04-API-Reference/Other/spending-rate-limits.md)
 - [Skills | Claude Platform](04-API-Reference/Other/spending-rate-limits.md)
 - [Skills | Claude Platform](04-API-Reference/Other/spending-rate-limits.md)
@@ -2989,7 +3538,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Skills | Claude Platform](04-API-Reference/Other/spending-rate-limits.md)
 - [Speed up responses with fast mode - Claude Code Docs](02-Claude-Code-CLI/fast-mode.md)
 - [Subagents in the SDK - Claude Code Docs](05-Agent-SDK/agent-sdk-subagents.md)
-- [Switch to a different Identity Provider (IdP) | Claude Help Center](15-Claude-AI-Features/switching-to-a-different-identity-provider-idp.md)
+- Switch to a different Identity Provider (IdP) | Claude Help Center — <https://support.claude.com/en/articles/13443687-switching-to-a-different-identity-provider-idp>
 - [Syracuse University Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/syracuse-university.md)
 - [Team plan billing FAQs | Claude Help Center](17-Billing-Plans/team-plan-billing-faqs.md)
 - [Test plugins with evals - Claude Code Docs](08-Plugins-Skills/plugin-evals.md)
@@ -3000,9 +3549,9 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Troubleshoot installation and login - Claude Code Docs](02-Claude-Code-CLI/troubleshoot-install.md)
 - [Troubleshoot plugins - Claude Code Docs](08-Plugins-Skills/plugins-troubleshooting.md)
 - [Troubleshoot PR Steward - Claude Code Docs](02-Claude-Code-CLI/pr-steward-troubleshooting.md)
-- [Unified Claude Coverage for HIPAA customers | Claude Help Center](22-Safety-Policy/unified-claude-coverage-for-hipaa-customers.md)
+- Unified Claude Coverage for HIPAA customers | Claude Help Center — <https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers>
 - [Update External Storage - Claude API Reference](04-API-Reference/Admin/beta-organization-external-storage-update.md)
-- Upload files to Claude | Claude Help Center — <https://support.claude.com/en/articles/8241126-uploading-files-to-claude>
+- [Upload files to Claude | Claude Help Center](15-Claude-AI-Features/uploading-files-to-claude.md)
 - [Usage limit best practices | Claude Help Center](17-Billing-Plans/usage-limit-best-practices.md)
 - [Use a customer-managed key - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md)
 - [Use analytics chat to ask Claude about usage | Claude Help Center](22-Safety-Policy/use-analytics-chat-to-ask-claude-about-usage.md)
@@ -3011,8 +3560,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Use Claude Code with a screen reader - Claude Code Docs](02-Claude-Code-CLI/accessibility.md)
 - [Use Claude Code with Chrome - Claude Code Docs](03-IDE-Integrations/chrome.md)
 - Use Claude Code with your Pro, Max, or Ultra plan | Claude Help Center — <https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan>
-- Use Claude Cowork on Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans>
-- Use Claude Cowork safely | Claude Help Center — <https://support.claude.com/en/articles/13364135-use-cowork-safely>
+- [Use Claude Cowork on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/use-claude-cowork-on-team-and-enterprise-plans.md)
+- [Use Claude Cowork safely | Claude Help Center](15-Claude-AI-Features/use-cowork-safely.md)
 - Use Claude’s chat search and memory to build on previous context | Claude Help Center — <https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context>
 - Use connectors to extend Claude's capabilities | Claude Help Center — <https://support.claude.com/en/articles/11176164>
 - Use Google Workspace connectors | Claude Help Center — <https://support.claude.com/en/articles/10166901-use-google-workspace-connectors>
@@ -3023,7 +3572,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Use two-step verification by text message | Claude Help Center](22-Safety-Policy/use-two-step-verification-by-text-message.md)
 - [Using Claude to find a new dwarf planet candidate in public telescope data \ Anthropic](19-Reference/new-dwarf-planet-hidden-in-public-data.md)
 - [Using FactSet for comprehensive financial research · Claude Academy](15-Claude-AI-Features/using-factset-for-comprehensive-financial-research.md)
-- [View usage analytics for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md)
+- View usage analytics for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans>
 - [Voice dictation - Claude Code Docs](02-Claude-Code-CLI/voice-dictation.md)
 - [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
 - [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
@@ -3084,7 +3633,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [AIG Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/aig-case-study.md)
 - [All settings - Claude Code Docs](02-Claude-Code-CLI/settings-reference.md)
 - Artifacts admin guide for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/16994751>
-- [Assign a program to custom roles on Enterprise plans | Claude Help Center](21-Account-Support/assign-a-program-to-custom-roles-on-enterprise-plans.md)
+- Assign a program to custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/17118092-assign-a-program-to-custom-roles-on-enterprise-plans>
 - Assign tasks from anywhere in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork>
 - [Audience Strategies Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/audience-strategies.md)
 - [Auto-connect your organization’s apps to Claude | Claude Help Center](15-Claude-AI-Features/auto-connect-your-organization-s-apps-to-claude.md)
@@ -3092,11 +3641,11 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Best practices for Claude Code - Claude Code Docs](02-Claude-Code-CLI/best-practices.md)
 - [Blank Metal Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/blank-metal-qa.md)
 - [Bringing memory to teams | Claude by Anthropic](19-Reference/memory.md)
-- [Bristol Myers Squib Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
+- [Bristol Myers Squibb Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
 - [Build commerce agents with Claude | Claude by Anthropic](18-Industry-UseCases/commerce.md)
 - [Building AI agents for financial services | Claude by Anthropic](09-Agents-Patterns/building-ai-agents-in-financial-services.md)
 - [Business Associate Agreements (BAA) for Commercial Customers | Claude Help Center](13-Enterprise-Admin/business-associate-agreements-baa-for-commercial-customers.md)
-- [Cancel your Pro, Max, or Ultra subscription | Claude Help Center](17-Billing-Plans/cancel-your-pro-or-max-subscription.md)
+- Cancel your Pro, Max, or Ultra subscription | Claude Help Center — <https://support.claude.com/en/articles/8325617-cancel-your-pro-or-max-subscription>
 - [Canva Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/canva.md)
 - [Cases - Claude API Reference](04-API-Reference/Endpoints/beta-compliance-review-cases.md)
 - [Changelog | Claude by Anthropic](19-Reference/release-notes.md)
@@ -3112,15 +3661,15 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Code changelog - Claude Code Docs](02-Claude-Code-CLI/changelog.md)
 - [Claude Code on mobile - Claude Code Docs](16-Mobile-Desktop/mobile.md)
 - [Claude Code on the web | Claude by Anthropic](02-Claude-Code-CLI/blog-claude-code-on-the-web.md)
-- Claude Cowork and chat are one Claude | Claude Help Center — <https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude>
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Fable 5.2 launch offers | Claude Help Center](15-Claude-AI-Features/claude-fable-5-2-launch-offers.md)
+- [Claude Cowork and chat are one Claude | Claude Help Center](15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- Claude Fable 5.2 launch offers | Claude Help Center — <https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers>
 - [Claude for Government | Claude by Anthropic](18-Industry-UseCases/government.md)
 - [Claude for Startups program | Claude by Anthropic](15-Claude-AI-Features/programs-startups.md)
 - [Claude in Chrome admin controls | Claude Help Center](13-Enterprise-Admin/claude-in-chrome-admin-controls.md)
-- [Claude Sonnet 4.6 is leaving the model selector and model list | Claude Help Center](20-Models/claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list.md)
+- Claude Sonnet 4.6 is leaving the model selector and model list | Claude Help Center — <https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list>
 - [Claude web search now available globally on all plans | Claude by Anthropic](19-Reference/web-search.md)
 - [Claude | The AI assistant for work](15-Claude-AI-Features/product-overview.md)
 - [Claude | The AI assistant for work](15-Claude-AI-Features/product-overview.md)
@@ -3133,8 +3682,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Configure server-managed settings - Claude Code Docs](13-Enterprise-Admin/server-managed-settings.md)
 - [Bash sandboxing overview - Claude Code Docs](02-Claude-Code-CLI/sandboxing.md)
 - [Connect Claude Code to tools via MCP - Claude Code Docs](06-MCP-Tools/General/mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Context7 | Claude by Anthropic](08-Plugins-Skills/plugins-context7.md)
 - [Continue local sessions from any device with Remote Control - Claude Code Docs](02-Claude-Code-CLI/remote-control.md)
 - [Control MCP server access for your organization - Claude Code Docs](06-MCP-Tools/General/managed-mcp.md)
@@ -3145,7 +3694,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - Custom visuals in chat and Cowork | Claude Help Center — <https://support.claude.com/en/articles/13979539-custom-visuals-in-chat-and-cowork>
 - [Customer stories | Claude by Anthropic](18-Industry-UseCases/customers.md)
 - [Customize keyboard shortcuts - Claude Code Docs](02-Claude-Code-CLI/keybindings.md)
-- [Cyber Verification Program | Claude Help Center](21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md)
+- Cyber Verification Program | Claude Help Center — <https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet>
 - [Cyera Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/cyera-qa.md)
 - [Cyera Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/cyera.md)
 - [Deepgram Claude case study | Claude by Anthropic](18-Industry-UseCases/deepgram.md)
@@ -3170,13 +3719,13 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Get Review Case - Claude API Reference](04-API-Reference/Endpoints/beta-compliance-review-cases-retrieve.md)
 - [Get Review Item - Claude API Reference](04-API-Reference/Endpoints/beta-compliance-review-items-retrieve.md)
 - [Get started with 1Password for Claude | Claude Help Center](15-Claude-AI-Features/get-started-with-1password-for-claude.md)
-- [Get started with Centralized Management | Claude Help Center](15-Claude-AI-Features/get-started-with-centralized-management-claude-help-center.md)
+- Get started with Centralized Management | Claude Help Center — <https://support.claude.com/en/articles/18232924>
 - [Get started with Claude Compliance API integrations | Claude Help Center](14-Connectors/get-started-with-claude-compliance-api-integrations.md)
-- Get started with Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13345190-get-started-with-cowork>
-- Get started with Claude Data | Claude Help Center — <https://support.claude.com/en/articles/17454700-get-started-with-claude-data>
+- [Get started with Claude Cowork | Claude Help Center](15-Claude-AI-Features/get-started-with-cowork.md)
+- [Get started with Claude Data | Claude Help Center](22-Safety-Policy/get-started-with-claude-data.md)
 - Get started with Claude Design | Claude Help Center — <https://support.claude.com/en/articles/14604416-get-started-with-claude-design>
 - [Get started with Claude Docs | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-docs.md)
-- Get started with Claude Sheets | Claude Help Center — <https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets>
+- [Get started with Claude Sheets | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-sheets.md)
 - [Get started with Claude Whiteboards | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-whiteboards.md)
 - [Get started with the new look in Claude | Claude Help Center](15-Claude-AI-Features/get-started-with-the-new-look-in-claude.md)
 - [GitHub | Claude by Anthropic](08-Plugins-Skills/plugins-github.md)
@@ -3185,7 +3734,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Host and maintain a marketplace - Claude Code Docs](08-Plugins-Skills/plugins-host-marketplace.md)
 - [How Anthropic teams use Claude Code | Claude by Anthropic](19-Reference/how-anthropic-teams-use-claude-code.md)
 - [How Anthropic teams use Claude Code | Claude by Anthropic](19-Reference/how-anthropic-teams-use-claude-code.md)
-- [How can I create and manage projects? | Claude Help Center](22-Safety-Policy/how-can-i-create-and-manage-projects.md)
+- How can I create and manage projects? | Claude Help Center — <https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects>
 - [How Claude Code works - Claude Code Docs](02-Claude-Code-CLI/how-claude-code-works.md)
 - [How Claude marks AI-generated content | Claude Help Center](15-Claude-AI-Features/how-claude-marks-ai-generated-content.md)
 - [How Claude remembers your project - Claude Code Docs](02-Claude-Code-CLI/memory.md)
@@ -3194,7 +3743,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [How user profiles work - Claude Platform Docs](04-API-Reference/Other/manage-claude-user-profiles-how-user-profiles-work.md)
 - [I think a user is infringing my copyright. How do I report it? | Claude Help Center](22-Safety-Policy/i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report.md)
 - [IG Group Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/ig-group.md)
-- [Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center](21-Account-Support/important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)
+- Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center — <https://support.claude.com/en/articles/10276682-important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning>
 - [Improving frontend design through Skills | Claude by Anthropic](08-Plugins-Skills/improving-frontend-design-through-skills.md)
 - [Inference hooks overview | Claude Help Center](07-Hooks/inference-hooks-overview.md)
 - [Install an artifact as an app | Claude Help Center](15-Claude-AI-Features/install-an-artifact-as-an-app.md)
@@ -3223,7 +3772,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Microsoft 365 connector security guide | Claude Help Center](14-Connectors/microsoft-365-connector-security-guide.md)
 - [Miro Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/miro-qa.md)
 - [Mods overview - Claude Code Docs](08-Plugins-Skills/plugins-mods-overview.md)
-- Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center — <https://support.claude.com/en/articles/14477985-monitor-cowork-activity-with-opentelemetry>
+- [Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center](15-Claude-AI-Features/monitor-cowork-activity-with-opentelemetry.md)
 - [Monitoring - Claude Code Docs](13-Enterprise-Admin/monitoring-usage.md)
 - [Move from standalone Claude Design to Claude | Claude Help Center](15-Claude-AI-Features/move-from-standalone-claude-design-to-claude.md)
 - [Move your personal Claude account to a Team or Enterprise organization | Claude Help Center](21-Account-Support/can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md)
@@ -3235,7 +3784,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Playwright | Claude by Anthropic](08-Plugins-Skills/plugins-playwright.md)
 - [Plugin commands reference - Claude Code Docs](08-Plugins-Skills/plugins-cli-reference.md)
 - [Plugin security and trust - Claude Code Docs](08-Plugins-Skills/plugins-security.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Prompt caching with Claude | Claude by Anthropic](19-Reference/prompt-caching.md)
 - [Provision and manage skills for your organization | Claude Help Center](15-Claude-AI-Features/provisioning-and-managing-skills-for-your-organization.md)
 - [PwC Claude Code case study | Claude by Anthropic](18-Industry-UseCases/pwc-qa.md)
@@ -3243,14 +3792,14 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Ralph Loop | Claude by Anthropic](08-Plugins-Skills/plugins-ralph-loop.md)
 - [Respond to Review Case - Claude API Reference](04-API-Reference/Endpoints/beta-compliance-review-cases-respond.md)
 - [Salesforce Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/salesforce.md)
-- Schedule recurring tasks in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork>
+- [Schedule recurring tasks in Claude Cowork | Claude Help Center](15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)
 - [See your monthly recap | Claude Help Center](15-Claude-AI-Features/see-your-monthly-recap.md)
-- [Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)
+- Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center — <https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization>
 - Set up and manage the new unified Claude experience for your Team organization | Claude Help Center — <https://support.claude.com/en/articles/18342806>
-- Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/16635803-set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans>
+- [Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans.md)
 - [Set up Claude Approvals - Claude Code Docs](02-Claude-Code-CLI/approvals-setup.md)
 - [Set up Claude Code in a monorepo or large codebase - Claude Code Docs](02-Claude-Code-CLI/large-codebases.md)
-- Set up JIT or SCIM provisioning | Claude Help Center — <https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning>
+- [Set up JIT or SCIM provisioning | Claude Help Center](13-Enterprise-Admin/set-up-jit-or-scim-provisioning.md)
 - [Set up multiple identity providers and split domains | Claude Help Center](15-Claude-AI-Features/set-up-multiple-identity-providers-and-split-domains.md)
 - [Set up role-based permissions on Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-role-based-permissions-on-enterprise-plans.md)
 - [Set up single sign-on (SSO) | Claude Help Center](21-Account-Support/setting-up-single-sign-on-sso.md)
@@ -3263,34 +3812,34 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Smartsheet Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/smartsheet.md)
 - [Sourcegraph Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/customers-sourcegraph.md)
 - [Superpowers | Claude by Anthropic](08-Plugins-Skills/plugins-superpowers.md)
-- [Switch to a different Identity Provider (IdP) | Claude Help Center](15-Claude-AI-Features/switching-to-a-different-identity-provider-idp.md)
+- Switching to a different Identity Provider (IdP) | Claude Help Center — <https://support.claude.com/en/articles/13443687-switching-to-a-different-identity-provider-idp>
 - [Tahoe Lead Removal Project Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/tahoe-lead-removal-project.md)
 - [The Patrick J. McGovern Foundation Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/pjmf.md)
 - [Tribe AI Q and A | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/tribe-ai.md)
 - [Troubleshoot plugins - Claude Code Docs](08-Plugins-Skills/plugins-troubleshooting.md)
 - [Update Google-Managed Data Controls - Claude API Reference](04-API-Reference/Endpoints/beta-user-profiles-providers-google-data-controls-update.md)
 - [Update Google-Managed Project Data Controls - Claude API Reference](04-API-Reference/Admin/beta-organization-providers-google-projects-data-controls-update.md)
-- [Upload files to Claude | Claude Help Center](15-Claude-AI-Features/upload-files-to-claude.md)
-- [Use artifacts with a keyboard or screen reader | Claude Help Center](15-Claude-AI-Features/use-artifacts-with-a-keyboard-or-screen-reader-claude-help-center.md)
+- Upload files to Claude | Claude Help Center — <https://support.claude.com/en/articles/8241126-upload-files-to-claude>
+- Use artifacts with a keyboard or screen reader | Claude Help Center — <https://support.claude.com/en/articles/17457950>
 - [Use Claude Code features in the SDK - Claude Code Docs](05-Agent-SDK/agent-sdk-claude-code-features.md)
 - [Use Claude Code in VS Code - Claude Code Docs](03-IDE-Integrations/vs-code.md)
-- Use Claude Cowork on Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans>
+- [Use Claude Cowork on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/use-claude-cowork-on-team-and-enterprise-plans.md)
 - Use Claude Cowork on web, desktop, and mobile | Claude Help Center — <https://support.claude.com/en/articles/15520349>
-- Use Claude Cowork safely | Claude Help Center — <https://support.claude.com/en/articles/13364135-use-cowork-safely>
-- Use Claude in Chrome safely | Claude Help Center — <https://support.claude.com/en/articles/12902428>
+- [Use Claude Cowork safely | Claude Help Center](15-Claude-AI-Features/use-cowork-safely.md)
+- [Use Claude in Chrome safely | Claude Help Center](15-Claude-AI-Features/use-claude-in-chrome-safely-claude-help-center.md)
 - Use connectors to extend Claude's capabilities | Claude Help Center — <https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities>
-- [Use interactive connectors in Claude | Claude Help Center](14-Connectors/using-interactive-connectors-in-claude.md)
+- Use interactive connectors in Claude | Claude Help Center — <https://support.claude.com/en/articles/13454812-using-interactive-connectors-in-claude>
 - [Use Intuit QuickBooks in Claude | Claude Help Center](15-Claude-AI-Features/use-intuit-quickbooks-in-claude.md)
 - Use live artifacts in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/14729249>
 - [Use Personal Finance in Claude | Claude Help Center](15-Claude-AI-Features/use-personal-finance-with-claude.md)
-- Use plugins in Claude | Claude Help Center — <https://support.claude.com/en/articles/13837440>
+- [Use plugins in Claude | Claude Help Center](15-Claude-AI-Features/use-plugins-in-claude-claude-help-center.md)
 - [Use skills in Claude | Claude Help Center](02-Claude-Code-CLI/using-skills-in-claude.md)
 - [Use the built-in browser in Claude Cowork | Claude Help Center](15-Claude-AI-Features/use-the-built-in-browser-in-claude-cowork.md)
 - [Use user profiles on a cloud platform - Claude Platform Docs](04-API-Reference/Other/manage-claude-user-profiles-platforms.md)
 - [Using the BioRender Connector in Claude · Claude Academy](14-Connectors/using-the-biorender-connector-in-claude.md)
 - [Vercel Claude Code case study | Claude by Anthropic](18-Industry-UseCases/vercel-qa.md)
-- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
-- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
+- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them>
+- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them>
 - [What is a limit reset? | Claude Help Center](15-Claude-AI-Features/what-is-a-limit-reset.md)
 - [Why Claude switched models in your conversation with Fable models | Claude Help Center](20-Models/why-claude-switched-models-in-your-conversation-with-fable-models.md)
 - [Why Claude switched models in your conversation with Opus 5 or Opus 5.5 | Claude Help Center](15-Claude-AI-Features/why-claude-switched-models-in-your-conversation-with-opus-5-or-opus-5-5.md)
@@ -3340,7 +3889,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Bito Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/bito.md)
 - [Bluenote Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/bluenote.md)
 - [Braintrust Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/braintrust.md)
-- [Bristol Myers Squib Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
+- [Bristol Myers Squibb Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
 - [Browser use tool - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-browser-use-tool.md)
 - [Building AI agents for financial services | Claude by Anthropic](09-Agents-Patterns/building-ai-agents-in-financial-services.md)
 - [Business Associate Agreements (BAA) for Commercial Customers | Claude Help Center](13-Enterprise-Admin/business-associate-agreements-baa-for-commercial-customers.md)
@@ -3366,11 +3915,11 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Code changelog - Claude Code Docs](02-Claude-Code-CLI/changelog.md)
 - [Claude Code for Enterprise | The AI coding agent for businesses](15-Claude-AI-Features/product-claude-code-enterprise.md)
 - [Claude Code gateway compatibility guide - Claude Code Docs](13-Enterprise-Admin/llm-gateway-protocol.md)
-- Claude Cowork and chat are one Claude | Claude Help Center — <https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude>
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Fable 5.2 launch offers | Claude Help Center](15-Claude-AI-Features/claude-fable-5-2-launch-offers.md)
+- [Claude Cowork and chat are one Claude | Claude Help Center](15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- Claude Fable 5.2 launch offers | Claude Help Center — <https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers>
 - [Claude Haiku 5.5 - Claude Platform Docs](20-Models/models-haiku-5-5-overview.md)
 - [Claude in Chrome admin controls | Claude Help Center](13-Enterprise-Admin/claude-in-chrome-admin-controls.md)
 - [Claude Opus 5.5 - Claude Platform Docs](20-Models/models-opus-5-5-overview.md)
@@ -3386,8 +3935,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Configure Inference hooks - Claude Platform Docs](04-API-Reference/Other/manage-claude-inference-hooks-configuration.md)
 - [Bash sandboxing overview - Claude Code Docs](02-Claude-Code-CLI/sandboxing.md)
 - [Connect Claude Code to tools via MCP - Claude Code Docs](06-MCP-Tools/General/mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Continue local sessions from any device with Remote Control - Claude Code Docs](02-Claude-Code-CLI/remote-control.md)
 - [Copy.ai Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/copy-ai.md)
 - [Cox Communications Claude Code case study | Claude by Anthropic](18-Industry-UseCases/cox-communications-qa.md)
@@ -3432,7 +3981,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Epic Systems Claude Code case study | Claude by Anthropic](18-Industry-UseCases/epic-systems.md)
 - [Error reference - Claude Code Docs](02-Claude-Code-CLI/errors.md)
 - Export your Claude data | Claude Help Center — <https://support.claude.com/en/articles/9450526-export-your-claude-data>
-- Export your organization's data | Claude Help Center — <https://support.claude.com/en/articles/13346720-export-your-organization-s-data>
+- [Export your organization's data | Claude Help Center](13-Enterprise-Admin/export-your-organization-s-data.md)
 - [Extend Claude with skills - Claude Code Docs](08-Plugins-Skills/skills.md)
 - [Figma Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/figma.md)
 - [Files - Claude API Reference](04-API-Reference/Endpoints/files.md)
@@ -3454,11 +4003,11 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Get Skill - Claude API Reference](04-API-Reference/Endpoints/skills-retrieve.md)
 - [Get Skill Version - Claude API Reference](04-API-Reference/Endpoints/skills-versions-retrieve.md)
 - [Get started with 1Password for Claude | Claude Help Center](15-Claude-AI-Features/get-started-with-1password-for-claude.md)
-- Get started with Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13345190-get-started-with-cowork>
-- Get started with Claude Data | Claude Help Center — <https://support.claude.com/en/articles/17454700-get-started-with-claude-data>
+- [Get started with Claude Cowork | Claude Help Center](15-Claude-AI-Features/get-started-with-cowork.md)
+- [Get started with Claude Data | Claude Help Center](22-Safety-Policy/get-started-with-claude-data.md)
 - Get started with Claude Design | Claude Help Center — <https://support.claude.com/en/articles/14604416-get-started-with-claude-design>
 - [Get started with Claude Docs | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-docs.md)
-- Get started with Claude Sheets | Claude Help Center — <https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets>
+- [Get started with Claude Sheets | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-sheets.md)
 - Get started with Claude Whiteboards | Claude Help Center — <https://support.claude.com/en/articles/18324319>
 - [Get Token Usage By Dimension - Claude API Reference](04-API-Reference/Admin/http-beta-organization-analytics-usage-list.md)
 - [Get Tunnel - Claude API Reference](04-API-Reference/Admin/beta-organization-mcp-tunnels-retrieve.md)
@@ -3472,7 +4021,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Hooks reference - Claude Code Docs](07-Hooks/hooks.md)
 - [How Anthropic teams use Claude Code | Claude by Anthropic](19-Reference/how-anthropic-teams-use-claude-code.md)
 - [How Anthropic teams use Claude Code | Claude by Anthropic](19-Reference/how-anthropic-teams-use-claude-code.md)
-- [How can I create and manage projects? | Claude Help Center](22-Safety-Policy/how-can-i-create-and-manage-projects.md)
+- How can I create and manage projects? | Claude Help Center — <https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects>
 - [How Claude Code works - Claude Code Docs](02-Claude-Code-CLI/how-claude-code-works.md)
 - [How Claude marks AI-generated content | Claude Help Center](15-Claude-AI-Features/how-claude-marks-ai-generated-content.md)
 - [How enterprises are building AI agents in 2026 | Claude by Anthropic](09-Agents-Patterns/how-enterprises-are-building-ai-agents-in-2026.md)
@@ -3517,7 +4066,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [List Workspaces For Service Account - Claude API Reference](04-API-Reference/Admin/beta-organization-service-accounts-workspaces-list.md)
 - [L’Oréal Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/loreal.md)
 - [MagicSchool Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/magicschool.md)
-- Manage custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13930452>
+- [Manage custom roles on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)
 - [Manage mods for your organization - Claude Code Docs](08-Plugins-Skills/plugins-mods-admin.md)
 - [Manage multiple agents with agent view - Claude Code Docs](09-Agents-Patterns/agent-view.md)
 - [Manage resources as code with ant apply - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-cli-apply.md)
@@ -3531,7 +4080,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Model configuration - Claude Code Docs](02-Claude-Code-CLI/model-config.md)
 - [Mods overview - Claude Code Docs](08-Plugins-Skills/plugins-mods-overview.md)
 - [Mods reference - Claude Code Docs](08-Plugins-Skills/plugins-mods-reference.md)
-- Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center — <https://support.claude.com/en/articles/14477985-monitor-cowork-activity-with-opentelemetry>
+- [Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center](15-Claude-AI-Features/monitor-cowork-activity-with-opentelemetry.md)
 - [Monitoring - Claude Code Docs](13-Enterprise-Admin/monitoring-usage.md)
 - [Notability Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/notability.md)
 - [OffDeal Claude Agent SDK case study | Claude by Anthropic](18-Industry-UseCases/offdeal.md)
@@ -3546,7 +4095,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Plugin commands reference - Claude Code Docs](08-Plugins-Skills/plugins-cli-reference.md)
 - [Plugin manifest reference - Claude Code Docs](08-Plugins-Skills/plugins-reference.md)
 - [Plugin manifest reference - Claude Code Docs](08-Plugins-Skills/plugins-reference.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Presien Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/presien.md)
 - [Preview responses with event deltas - Claude Platform Docs](04-API-Reference/Other/managed-agents-event-deltas.md)
 - [Pulpit AI Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/pulpit-ai.md)
@@ -3569,15 +4118,15 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Rogo Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/rogo.md)
 - [Rules - Claude API Reference](04-API-Reference/Admin/beta-organization-federation-rules.md)
 - [Run parallel sessions with worktrees - Claude Code Docs](02-Claude-Code-CLI/worktrees.md)
-- Schedule recurring tasks in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork>
+- [Schedule recurring tasks in Claude Cowork | Claude Help Center](15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)
 - [Section Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/section.md)
 - [Secure your Managed Agents deployment - Claude Platform Docs](04-API-Reference/Other/managed-agents-secure-deployment.md)
 - [Security risks and sandbox boundaries - Claude Platform Docs](04-API-Reference/Other/managed-agents-secure-deployment-risks.md)
 - [See your monthly recap | Claude Help Center](15-Claude-AI-Features/see-your-monthly-recap.md)
 - [Send an end customer a link to the Verification Portal - Claude Platform Docs](04-API-Reference/Other/manage-claude-user-profiles-verification-portal.md)
-- [Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)
+- Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center — <https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization>
 - [Set up and manage the new unified Claude experience for your Team organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization.md)
-- Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/16635803-set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans>
+- [Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans.md)
 - [Set up OpenTelemetry with the Claude API - Claude Platform Docs](04-API-Reference/Other/manage-claude-opentelemetry-api.md)
 - [Set up role-based permissions on Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-role-based-permissions-on-enterprise-plans.md)
 - [Set up the Microsoft 365 connector | Claude Help Center](14-Connectors/set-up-the-microsoft-365-connector.md)
@@ -3616,18 +4165,18 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Update Workspace Member - Claude API Reference](04-API-Reference/Admin/beta-organization-workspaces-members-update.md)
 - [Upload File - Claude API Reference](04-API-Reference/Endpoints/files-upload.md)
 - [Usage and Cost Analytics API - Claude Platform Docs](04-API-Reference/Other/manage-claude-usage-cost-analytics-api.md)
-- [Use artifacts with a keyboard or screen reader | Claude Help Center](15-Claude-AI-Features/use-artifacts-with-a-keyboard-or-screen-reader-claude-help-center.md)
+- Use artifacts with a keyboard or screen reader | Claude Help Center — <https://support.claude.com/en/articles/17457950>
 - [Use Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/claude-code-on-the-web.md)
 - [Use Claude Code in VS Code - Claude Code Docs](03-IDE-Integrations/vs-code.md)
-- Use Claude Cowork on Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans>
+- [Use Claude Cowork on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/use-claude-cowork-on-team-and-enterprise-plans.md)
 - Use Claude Cowork on web, desktop, and mobile | Claude Help Center — <https://support.claude.com/en/articles/15520349>
-- Use Claude Cowork safely | Claude Help Center — <https://support.claude.com/en/articles/13364135-use-cowork-safely>
-- Use Claude in Chrome safely | Claude Help Center — <https://support.claude.com/en/articles/12902428>
+- [Use Claude Cowork safely | Claude Help Center](15-Claude-AI-Features/use-cowork-safely.md)
+- [Use Claude in Chrome safely | Claude Help Center](15-Claude-AI-Features/use-claude-in-chrome-safely-claude-help-center.md)
 - Use connectors to extend Claude's capabilities | Claude Help Center — <https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities>
-- [Use interactive connectors in Claude | Claude Help Center](14-Connectors/using-interactive-connectors-in-claude.md)
+- Use interactive connectors in Claude | Claude Help Center — <https://support.claude.com/en/articles/13454812-using-interactive-connectors-in-claude>
 - Use live artifacts in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/14729249>
 - [Use Personal Finance in Claude | Claude Help Center](15-Claude-AI-Features/use-personal-finance-with-claude.md)
-- Use plugins in Claude | Claude Help Center — <https://support.claude.com/en/articles/13837440>
+- [Use plugins in Claude | Claude Help Center](15-Claude-AI-Features/use-plugins-in-claude-claude-help-center.md)
 - [Use skills in Claude | Claude Help Center](02-Claude-Code-CLI/using-skills-in-claude.md)
 - [Use the built-in browser in Claude Cowork | Claude Help Center](15-Claude-AI-Features/use-the-built-in-browser-in-claude-cowork.md)
 - [User Profiles - Claude API Reference](04-API-Reference/Endpoints/user-profiles.md)
@@ -3670,7 +4219,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Bito Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/bito.md)
 - [Bluenote Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/bluenote.md)
 - [Braintrust Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/braintrust.md)
-- [Bristol Myers Squib Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
+- [Bristol Myers Squibb Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
 - [Buy usage bundles | Claude Help Center](22-Safety-Policy/buy-usage-bundles.md)
 - [Canva Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/canva.md)
 - [Caylent Claude Agent SDK case study | Claude by Anthropic](18-Industry-UseCases/caylent.md)
@@ -3678,18 +4227,18 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Choose a permission mode - Claude Code Docs](02-Claude-Code-CLI/permission-modes.md)
 - [ClassDojo Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/classdojo.md)
 - [Claude Code for Enterprise | The AI coding agent for businesses](15-Claude-AI-Features/product-claude-code-enterprise.md)
-- Claude Cowork and chat are one Claude | Claude Help Center — <https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude>
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Cowork and chat are one Claude | Claude Help Center](15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
 - [Claude for Financial Advisors | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/financial-advisors.md)
 - [CodeWords Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/codewords.md)
 - [Connect Claude Code to tools via MCP - Claude Code Docs](06-MCP-Tools/General/mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Copy.ai Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/copy-ai.md)
 - [Cox Communications Claude Code case study | Claude by Anthropic](18-Industry-UseCases/cox-communications-qa.md)
-- [Create and manage Workspaces in the Claude Console | Claude Help Center](13-Enterprise-Admin/create-and-manage-workspaces-in-the-claude-console.md)
+- Create and manage Workspaces in the Claude Console | Claude Help Center — <https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console>
 - [Cursor Claude case study | Claude by Anthropic](18-Industry-UseCases/cursor-qa.md)
 - [Deepgram Claude case study | Claude by Anthropic](18-Industry-UseCases/deepgram.md)
 - [Doctolib Claude Code case study | Claude by Anthropic](18-Industry-UseCases/doctolib.md)
@@ -3698,16 +4247,16 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Epic Systems Claude Code case study | Claude by Anthropic](18-Industry-UseCases/epic-systems.md)
 - [Error reference - Claude Code Docs](02-Claude-Code-CLI/errors.md)
 - [Export your Claude data | Claude Help Center](22-Safety-Policy/how-can-i-export-my-claude-data.md)
-- Export your organization's data | Claude Help Center — <https://support.claude.com/en/articles/13346720-export-your-organization-s-data>
+- [Export your organization's data | Claude Help Center](13-Enterprise-Admin/export-your-organization-s-data.md)
 - [Figma Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/figma.md)
 - [Financial services | Claude by Anthropic](18-Industry-UseCases/finance.md)
 - [Financial services | Claude by Anthropic](18-Industry-UseCases/finance.md)
 - [Find and join a Team or Enterprise organization | Claude Help Center](13-Enterprise-Admin/find-and-join-a-team-or-enterprise-organization.md)
 - [FutureHouse Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/futurehouse.md)
 - [GC AI Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/gc-ai.md)
-- Get started with Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13345190-get-started-with-cowork>
+- [Get started with Claude Cowork | Claude Help Center](15-Claude-AI-Features/get-started-with-cowork.md)
 - Get started with custom connectors using remote MCP | Claude Help Center — <https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp>
-- [Get started with the Team plan | Claude Help Center](17-Billing-Plans/how-do-i-get-started-with-the-team-plan.md)
+- Get started with the Team plan | Claude Help Center — <https://support.claude.com/en/articles/9267247-how-do-i-get-started-with-the-team-plan>
 - [Getting Started with Local MCP Servers on Claude Desktop | Claude Help Center](16-Mobile-Desktop/getting-started-with-local-mcp-servers-on-claude-desktop.md)
 - [GitLab Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/gitlab.md)
 - [Grab Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/grab.md)
@@ -3715,7 +4264,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [How am I billed for my Enterprise plan? | Claude Help Center](17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md)
 - [HubSpot Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/hubspot.md)
 - [IFS Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/ifs.md)
-- [Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center](21-Account-Support/important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)
+- Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center — <https://support.claude.com/en/articles/10276682-important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning>
 - [Intercom Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/customers-intercom.md)
 - [JAKALA Claude case study | Claude by Anthropic](18-Industry-UseCases/jakala.md)
 - [JetBrains Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/jetbrains.md)
@@ -3723,10 +4272,10 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [LaunchNotes Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/graph.md)
 - [Lazy AI Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lazy-ai.md)
 - [Lex Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lex.md)
-- Log in to your Console account | Claude Help Center — <https://support.claude.com/en/articles/13371040-logging-in-to-your-console-account>
+- [Log in to your Console account | Claude Help Center](21-Account-Support/logging-in-to-your-console-account.md)
 - [L’Oréal Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/loreal.md)
 - [MagicSchool Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/magicschool.md)
-- Manage members on Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13133750-managing-members-on-team-and-enterprise-plans>
+- [Manage members on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/managing-members-on-team-and-enterprise-plans.md)
 - [Manage sessions - Claude Code Docs](02-Claude-Code-CLI/sessions.md)
 - [Mercado Libre Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/mercado-libre.md)
 - [Miro Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/miro-qa.md)
@@ -3734,7 +4283,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [OffDeal Claude Agent SDK case study | Claude by Anthropic](18-Industry-UseCases/offdeal.md)
 - [Panther Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/panther.md)
 - [Pendo Claude Managed Agents case study | Claude by Anthropic](18-Industry-UseCases/pendo-qa.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Presien Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/presien.md)
 - [Pulpit AI Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/pulpit-ai.md)
 - [Qualified Health Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/qualified-health.md)
@@ -3759,7 +4308,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Understanding your billing address and tax calculation | Claude Help Center](17-Billing-Plans/understanding-your-billing-address-and-tax-calculation.md)
 - [Understanding your Pro, Max, or Ultra plan invoices | Claude Help Center](17-Billing-Plans/understanding-your-pro-max-or-ultra-plan-invoices.md)
 - [Understanding your Team plan invoices | Claude Help Center](17-Billing-Plans/understanding-your-team-plan-invoices.md)
-- Use Claude Cowork safely | Claude Help Center — <https://support.claude.com/en/articles/13364135-use-cowork-safely>
+- [Use Claude Cowork safely | Claude Help Center](15-Claude-AI-Features/use-cowork-safely.md)
 - [Use Claude Security | Claude Help Center](22-Safety-Policy/use-claude-security.md)
 - Use connectors to extend Claude's capabilities | Claude Help Center — <https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities>
 - [Use Google Workspace connectors | Claude Help Center](13-Enterprise-Admin/using-the-google-drive-integration.md)
@@ -3832,8 +4381,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Cancel a Dream - Claude API Reference](04-API-Reference/Endpoints/beta-dreams-cancel.md)
 - [Cancel a Message Batch - Claude API Reference](04-API-Reference/Endpoints/beta-messages-batches-cancel.md)
 - [Cancel a Message Batch - Claude API Reference](04-API-Reference/Endpoints/messages-batches-cancel.md)
-- [Change the model, effort, and thinking settings | Claude Help Center](15-Claude-AI-Features/how-can-i-change-the-model-version-that-i-m-chatting-with.md)
-- [Change the model, effort, and thinking settings | Claude Help Center](15-Claude-AI-Features/how-can-i-change-the-model-version-that-i-m-chatting-with.md)
+- [Change the model, effort, and thinking settings | Claude Help Center](15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)
+- [Change the model, effort, and thinking settings | Claude Help Center](15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)
 - [Choose a permission mode - Claude Code Docs](02-Claude-Code-CLI/permission-modes.md)
 - [Citations - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-citations.md)
 - [Claude API errors - Claude Platform Docs](04-API-Reference/Endpoints/errors.md)
@@ -3841,9 +4390,9 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Approvals policy file reference - Claude Code Docs](02-Claude-Code-CLI/approvals-policy.md)
 - [Claude Code Analytics API - Claude Platform Docs](04-API-Reference/Other/manage-claude-claude-code-analytics-api.md)
 - [Claude Code with GitHub Enterprise Server - Claude Code Docs](02-Claude-Code-CLI/github-enterprise-server.md)
-- Claude Cowork and chat are one Claude | Claude Help Center — <https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude>
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Cowork and chat are one Claude | Claude Help Center](15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
 - [Claude Fable 5 - Claude Platform Docs](20-Models/models-fable-5-overview.md)
 - [Claude Fable 5.1 - Claude Platform Docs](20-Models/models-fable-5-1-overview.md)
 - [Claude in Amazon Bedrock (bedrock-mantle) - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)
@@ -3868,8 +4417,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Computer use tool - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md)
 - [Configure auto mode - Claude Code Docs](02-Claude-Code-CLI/auto-mode-config.md)
 - [Bash sandboxing overview - Claude Code Docs](02-Claude-Code-CLI/sandboxing.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Context windows - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-context-windows.md)
 - [Count tokens in a Message - Claude API Reference](04-API-Reference/Endpoints/http-beta-messages-count-tokens.md)
 - [Count tokens in a Message - Claude API Reference](04-API-Reference/Endpoints/platform-claude-com-messages-count-tokens.md)
@@ -3882,7 +4431,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Create a Message Batch - Claude API Reference](04-API-Reference/Endpoints/messages-batches-create.md)
 - [Create a Vault - Claude API Reference](04-API-Reference/Endpoints/beta-vaults-create.md)
 - [Create Agent - Claude API Reference](04-API-Reference/Endpoints/beta-agents-create.md)
-- [Create and manage Workspaces in the Claude Console | Claude Help Center](13-Enterprise-Admin/create-and-manage-workspaces-in-the-claude-console.md)
+- Create and manage Workspaces in the Claude Console | Claude Help Center — <https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console>
 - [Create custom subagents - Claude Code Docs](09-Agents-Patterns/sub-agents.md)
 - [Create Deployment - Claude API Reference](04-API-Reference/Endpoints/beta-deployments-create.md)
 - [Create Enrollment URL - Claude API Reference](04-API-Reference/Endpoints/http-beta-user-profiles-create-enrollment-url.md)
@@ -3912,7 +4461,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Delete a Vault - Claude API Reference](04-API-Reference/Endpoints/beta-vaults-delete.md)
 - [Delete Environment - Claude API Reference](04-API-Reference/Endpoints/beta-environments-delete.md)
 - [Delete File - Claude API Reference](04-API-Reference/Endpoints/http-beta-files-delete.md)
-- [Delete or rename a conversation | Claude Help Center](15-Claude-AI-Features/how-can-i-delete-or-rename-a-conversation.md)
+- Delete or rename a conversation | Claude Help Center — <https://support.claude.com/en/articles/8230524-how-can-i-delete-or-rename-a-conversation>
 - [Delete RBAC Group - Claude API Reference](04-API-Reference/Admin/beta-organization-rbac-groups-delete.md)
 - [Delete RBAC Group - Claude API Reference](04-API-Reference/Endpoints/organization-rbac-groups-delete.md)
 - [Delete RBAC Group Claude Code Managed Settings - Claude API Reference](04-API-Reference/Admin/beta-organization-claude-code-managed-settings-rbac-groups-delete.md)
@@ -3920,7 +4469,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Delete Skill - Claude API Reference](04-API-Reference/Endpoints/http-beta-skills-delete.md)
 - [Delete Skill Version - Claude API Reference](04-API-Reference/Endpoints/beta-skills-versions-delete.md)
 - [Delete Spend Limit - Claude API Reference](04-API-Reference/Admin/beta-organization-spend-limits-delete.md)
-- [Delete your Claude account | Claude Help Center](21-Account-Support/how-can-i-delete-my-claude-account.md)
+- Delete your Claude account | Claude Help Center — <https://support.claude.com/en/articles/9028421-how-can-i-delete-my-claude-account>
 - [Deny Spend Limit Increase Request - Claude API Reference](04-API-Reference/Admin/beta-organization-spend-limits-increase-requests-deny.md)
 - [Deny Spend Limit Increase Request - Claude API Reference](04-API-Reference/Endpoints/organization-spend-limits-increase-requests-deny.md)
 - [Deploy MCP tunnels with Docker Compose - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-deploy-compose.md)
@@ -3939,7 +4488,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Error reference - Claude Code Docs](02-Claude-Code-CLI/errors.md)
 - [Events - Claude API Reference](04-API-Reference/Endpoints/beta-sessions-events.md)
 - [Export your Claude data | Claude Help Center](22-Safety-Policy/how-can-i-export-my-claude-data.md)
-- Export your organization's data | Claude Help Center — <https://support.claude.com/en/articles/13346720-export-your-organization-s-data>
+- [Export your organization's data | Claude Help Center](13-Enterprise-Admin/export-your-organization-s-data.md)
 - [Extended thinking - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-extended-thinking.md)
 - [Fallback credit - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-fallback-credit.md)
 - [Fast mode - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-fast-mode.md)
@@ -3972,9 +4521,9 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Get Skill Version - Claude API Reference](04-API-Reference/Endpoints/beta-skills-versions-retrieve.md)
 - [Get Spend Limit - Claude API Reference](04-API-Reference/Admin/beta-organization-spend-limits-retrieve.md)
 - [Get started with Agent Skills in the API - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-quickstart.md)
-- Get started with centralized management | Claude Help Center — <https://support.claude.com/en/articles/18232924-get-started-with-centralized-management>
+- [Get started with Centralized Management | Claude Help Center](15-Claude-AI-Features/get-started-with-centralized-management.md)
 - [Get started with Claude - Claude Platform Docs](01-Getting-Started/get-started.md)
-- Get started with Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13345190-get-started-with-cowork>
+- [Get started with Claude Cowork | Claude Help Center](15-Claude-AI-Features/get-started-with-cowork.md)
 - [Get started with Claude Managed Agents - Claude Platform Docs](04-API-Reference/Other/managed-agents-quickstart.md)
 - Get started with custom connectors using remote MCP | Claude Help Center — <https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp>
 - [Get started with self-hosted Claude Managed Agents - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-quickstart.md)
@@ -4031,11 +4580,11 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [List User Profiles - Claude API Reference](04-API-Reference/Endpoints/http-beta-user-profiles-list.md)
 - [List Vaults - Claude API Reference](04-API-Reference/Endpoints/beta-vaults-list.md)
 - [List Work Items - Claude API Reference](04-API-Reference/Endpoints/beta-environments-work-list.md)
-- Log in to your Console account | Claude Help Center — <https://support.claude.com/en/articles/13371040-logging-in-to-your-console-account>
-- Manage custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13930452>
+- [Log in to your Console account | Claude Help Center](21-Account-Support/logging-in-to-your-console-account.md)
+- [Manage custom roles on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)
 - [Manage model access for your organization | Claude Help Center](13-Enterprise-Admin/manage-model-access-for-your-organization.md)
 - [Manage multiple agents with agent view - Claude Code Docs](09-Agents-Patterns/agent-view.md)
-- [Manage plugins for your organization | Claude Help Center](22-Safety-Policy/manage-plugins-for-your-organization.md)
+- Manage plugins for your organization | Claude Help Center — <https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization>
 - [Manage sessions - Claude Code Docs](02-Claude-Code-CLI/sessions.md)
 - [Manage WIF with the Admin API - Claude Platform Docs](04-API-Reference/Other/manage-claude-wif-admin-api.md)
 - [Managed Settings - Claude API Reference](04-API-Reference/Admin/beta-organization-claude-code-managed-settings.md)
@@ -4064,7 +4613,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Per-message effort - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-effort-per-message.md)
 - [Permission policies - Claude Platform Docs](04-API-Reference/Other/managed-agents-permission-policies.md)
 - [PHP SDK - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-sdks-php.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Poll for Work - Claude API Reference](04-API-Reference/Endpoints/beta-environments-work-poll.md)
 - [Prefix checks on thinking blocks - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-preserved-thinking-prefix-checks.md)
 - [Preserved thinking - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-preserved-thinking.md)
@@ -4104,7 +4653,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Rotate Tunnel Token - Claude API Reference](04-API-Reference/Endpoints/http-beta-tunnels-rotate-token.md)
 - [Ruby SDK - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-sdks-ruby.md)
 - [Run Deployment Now - Claude API Reference](04-API-Reference/Endpoints/beta-deployments-run.md)
-- Schedule recurring tasks in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork>
+- [Schedule recurring tasks in Claude Cowork | Claude Help Center](15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)
 - [Scheduled deployments - Claude Platform Docs](04-API-Reference/Other/managed-agents-scheduled-deployments.md)
 - [SDKs, CLI, and libraries - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-overview.md)
 - [Search results - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-search-results.md)
@@ -4118,7 +4667,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Session operations - Claude Platform Docs](04-API-Reference/Other/managed-agents-session-operations.md)
 - [Sessions - Claude API Reference](04-API-Reference/Endpoints/beta-sessions.md)
 - [Set RBAC Group Claude Code Managed Settings - Claude API Reference](04-API-Reference/Admin/beta-organization-claude-code-managed-settings-rbac-groups-set.md)
-- Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center — <https://support.claude.com/en/articles/17444462>
+- [Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)
 - Set up and manage the new unified Claude experience for your Team organization | Claude Help Center — <https://support.claude.com/en/articles/18342806>
 - [Set up CMEK with AWS KMS - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-aws-kms.md)
 - [Set up CMEK with Azure Key Vault - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-azure-key-vault.md)
@@ -4147,7 +4696,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Trigger a routine through the API - Claude Platform Docs](04-API-Reference/Endpoints/claude-code-routines-fire.md)
 - [TypeScript SDK - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-sdks-typescript.md)
 - [Understanding your billing address and tax calculation | Claude Help Center](17-Billing-Plans/understanding-your-billing-address-and-tax-calculation.md)
-- Unified Claude Coverage for HIPAA customers | Claude Help Center — <https://support.claude.com/en/articles/17318731>
+- [Unified Claude Coverage for HIPAA customers | Claude Help Center](22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md)
 - [Unpause Deployment - Claude API Reference](04-API-Reference/Endpoints/beta-deployments-unpause.md)
 - [Update a Credential - Claude API Reference](04-API-Reference/Endpoints/beta-vaults-credentials-update.md)
 - [Update a Memory - Claude API Reference](04-API-Reference/Endpoints/beta-memory-stores-memories-update.md)
@@ -4166,10 +4715,10 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Update User Profile - Claude API Reference](04-API-Reference/Endpoints/http-beta-user-profiles-update.md)
 - [Update Work Item - Claude API Reference](04-API-Reference/Endpoints/beta-environments-work-update.md)
 - [Upload File - Claude API Reference](04-API-Reference/Endpoints/http-beta-files-upload.md)
-- [Upload files to Claude | Claude Help Center](15-Claude-AI-Features/upload-files-to-claude.md)
+- Upload files to Claude | Claude Help Center — <https://support.claude.com/en/articles/8241126-upload-files-to-claude>
 - [Usage and Cost API - Claude Platform Docs](04-API-Reference/Other/manage-claude-usage-cost-api.md)
 - Use Claude Code with your Team or Enterprise plan | Claude Help Center — <https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan>
-- Use Claude Cowork safely | Claude Help Center — <https://support.claude.com/en/articles/13364135-use-cowork-safely>
+- [Use Claude Cowork safely | Claude Help Center](15-Claude-AI-Features/use-cowork-safely.md)
 - [Use Claude Security | Claude Help Center](22-Safety-Policy/use-claude-security.md)
 - [Use Claude’s chat search and memory to build on previous context | Claude Help Center](15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md)
 - Use connectors to extend Claude's capabilities | Claude Help Center — <https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities>
@@ -4236,8 +4785,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [bunq Claude Code case study | Claude by Anthropic](18-Industry-UseCases/bunq.md)
 - [Business Associate Agreements (BAA) for Commercial Customers | Claude Help Center](13-Enterprise-Admin/business-associate-agreements-baa-for-commercial-customers.md)
 - [Carta Healthcare Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/carta-healthcare.md)
-- [Change the model, effort, and thinking settings | Claude Help Center](15-Claude-AI-Features/how-can-i-change-the-model-version-that-i-m-chatting-with.md)
-- [Change the model, effort, and thinking settings | Claude Help Center](15-Claude-AI-Features/how-can-i-change-the-model-version-that-i-m-chatting-with.md)
+- Change the model, effort, and thinking settings | Claude Help Center — <https://support.claude.com/en/articles/8664678-how-can-i-change-the-model-version-that-i-m-chatting-with>
+- Change the model, effort, and thinking settings | Claude Help Center — <https://support.claude.com/en/articles/8664678-how-can-i-change-the-model-version-that-i-m-chatting-with>
 - [Changelog | Claude by Anthropic](19-Reference/release-notes.md)
 - [Channels reference - Claude Code Docs](02-Claude-Code-CLI/channels-reference.md)
 - [ChatAndBuild Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/chatandbuild.md)
@@ -4249,14 +4798,14 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude apps gateway deployment and operations - Claude Code Docs](13-Enterprise-Admin/claude-apps-gateway-deploy.md)
 - [Claude Code changelog - Claude Code Docs](02-Claude-Code-CLI/changelog.md)
 - [Claude Code Desktop in WSL - Claude Code Docs](16-Mobile-Desktop/desktop-wsl.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
 - [Claude for Cybersecurity | Claude by Anthropic](18-Industry-UseCases/cybersecurity.md)
 - [Claude for Teachers: your data and our terms | Claude Help Center](22-Safety-Policy/claude-for-teachers-your-data-and-our-terms.md)
 - [Claude legal solutions | Claude by Anthropic](18-Industry-UseCases/legal.md)
 - [Claude Science, an AI workbench for scientists \ Anthropic](19-Reference/claude-science-ai-workbench.md)
-- [Claude Sonnet 4.6 is leaving the model selector and model list | Claude Help Center](20-Models/claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list.md)
+- Claude Sonnet 4.6 is leaving the model selector and model list | Claude Help Center — <https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list>
 - [Claude Team plan for scientists | Claude Help Center](17-Billing-Plans/claude-team-plan-for-scientists.md)
 - [Clay Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/clay.md)
 - [Cognition Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/cognition.md)
@@ -4264,8 +4813,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Configure your agent - Claude Code Docs](05-Agent-SDK/agent-sdk-configuration.md)
 - [Connect Claude Code to tools via MCP - Claude Code Docs](06-MCP-Tools/General/mcp.md)
 - [Connect to Microsoft 365 | Claude Help Center](14-Connectors/connect-to-microsoft-365.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Cox Communications & Accenture Claude case study | Claude by Anthropic](18-Industry-UseCases/cox-and-accenture.md)
 - [Create a mod - Claude Code Docs](08-Plugins-Skills/plugins-mods-create.md)
 - [Crisis Helpline Support in Claude | Claude Help Center](22-Safety-Policy/crisis-helpline-support-in-claude.md)
@@ -4273,8 +4822,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Customer story | Spring.new | Claude | Claude by Anthropic](18-Industry-UseCases/spring-new.md)
 - [Customizing your appearance settings | Claude Help Center](15-Claude-AI-Features/customizing-your-appearance-settings.md)
 - [Cyera Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/cyera-qa.md)
-- [Delete or rename a conversation | Claude Help Center](15-Claude-AI-Features/how-can-i-delete-or-rename-a-conversation.md)
-- [Delete your Claude account | Claude Help Center](21-Account-Support/how-can-i-delete-my-claude-account.md)
+- Delete or rename a conversation | Claude Help Center — <https://support.claude.com/en/articles/8230524-how-can-i-delete-or-rename-a-conversation>
+- Delete your Claude account | Claude Help Center — <https://support.claude.com/en/articles/9028421-how-can-i-delete-my-claude-account>
 - [Delivery Hero Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/delivery-hero.md)
 - [Deploy managed settings - Claude Code Docs](13-Enterprise-Admin/managed-settings.md)
 - [Desktop application - Claude Code Docs](16-Mobile-Desktop/desktop.md)
@@ -4287,14 +4836,14 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Environment variables - Claude Code Docs](02-Claude-Code-CLI/env-vars.md)
 - [Error reference - Claude Code Docs](02-Claude-Code-CLI/errors.md)
 - [EvenUp Claude case study | Claude by Anthropic](18-Industry-UseCases/evenup.md)
-- Export your organization's data | Claude Help Center — <https://support.claude.com/en/articles/13346720-export-your-organization-s-data>
+- [Export your organization's data | Claude Help Center](13-Enterprise-Admin/export-your-organization-s-data.md)
 - [Extend agents with skills - Claude Code Docs](05-Agent-SDK/agent-sdk-skills.md)
 - [Extend Claude Code - Claude Code Docs](02-Claude-Code-CLI/features-overview.md)
 - [Extend Claude with skills - Claude Code Docs](08-Plugins-Skills/skills.md)
 - [Feature availability - Claude Code Docs](02-Claude-Code-CLI/feature-availability.md)
 - [Fountain Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/fountain.md)
 - [Gamma Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/gamma.md)
-- Get started with centralized management | Claude Help Center — <https://support.claude.com/en/articles/18232924-get-started-with-centralized-management>
+- [Get started with Centralized Management | Claude Help Center](15-Claude-AI-Features/get-started-with-centralized-management.md)
 - [Get started with Claude Science | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-science.md)
 - Get started with custom connectors using remote MCP | Claude Help Center — <https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp>
 - [Getting started with Claude for nonprofits · Claude Academy](01-Getting-Started/getting-started-with-claude-for-nonprofits.md)
@@ -4320,7 +4869,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [How to get support | Claude Help Center](15-Claude-AI-Features/how-to-get-support.md)
 - [How to redeem a Claude gift subscription | Claude Help Center](17-Billing-Plans/how-to-redeem-a-claude-gift-subscription.md)
 - [How to use Link by Stripe with Claude Duet | Claude Help Center](15-Claude-AI-Features/how-to-use-link-by-stripe-with-claude-duet.md)
-- How to use Shop Pay with Claude Duet | Claude Help Center — <https://support.claude.com/en/articles/17666489>
+- [How to use Shop Pay with Claude Duet | Claude Help Center](15-Claude-AI-Features/how-to-use-shop-pay-with-claude-duet-claude-help-center.md)
 - [Humach Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/humach.md)
 - [Impel Claude case study | Claude by Anthropic](18-Industry-UseCases/impel.md)
 - [Install an artifact as an app | Claude Help Center](15-Claude-AI-Features/install-an-artifact-as-an-app.md)
@@ -4334,12 +4883,12 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Lindy Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lindy.md)
 - [Lovable Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lovable.md)
 - [Manage Claude Code plugins for your organization - Claude Code Docs](08-Plugins-Skills/plugins-org.md)
-- Manage custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13930452>
+- [Manage custom roles on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)
 - Manage groups and group spend limits on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13799932>
 - [Manage model access for your organization | Claude Help Center](13-Enterprise-Admin/manage-model-access-for-your-organization.md)
 - [Manage mods for your organization - Claude Code Docs](08-Plugins-Skills/plugins-mods-admin.md)
 - [Manage multiple agents with agent view - Claude Code Docs](09-Agents-Patterns/agent-view.md)
-- [Manage plugins for your organization | Claude Help Center](22-Safety-Policy/manage-plugins-for-your-organization.md)
+- Manage plugins for your organization | Claude Help Center — <https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization>
 - [Manage sessions - Claude Code Docs](02-Claude-Code-CLI/sessions.md)
 - [Matillion Claude Code case study | Claude by Anthropic](18-Industry-UseCases/matillion.md)
 - [Microsoft 365 connector security guide | Claude Help Center](14-Connectors/microsoft-365-connector-security-guide.md)
@@ -4358,7 +4907,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Perplexity Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/perplexity.md)
 - [Platforms and integrations - Claude Code Docs](02-Claude-Code-CLI/platforms.md)
 - [Plugin loading reference - Claude Code Docs](08-Plugins-Skills/plugins-loading.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Pratham International Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/pratham-international.md)
 - [Qodo Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/qodo.md)
 - [Quantium Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/quantium-qa.md)
@@ -4371,13 +4920,13 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Run Claude Code programmatically - Claude Code Docs](02-Claude-Code-CLI/headless.md)
 - [Run one sandbox per session - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-sandboxes-per-session.md)
 - [Satispay Claude Code case study | Claude by Anthropic](18-Industry-UseCases/satispay.md)
-- Schedule recurring tasks in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork>
+- [Schedule recurring tasks in Claude Cowork | Claude Help Center](15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)
 - [See your monthly recap | Claude Help Center](15-Claude-AI-Features/see-your-monthly-recap.md)
-- Send files to connected apps and save files from them | Claude Help Center — <https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them>
+- [Send files to connected apps and save files from them | Claude Help Center](15-Claude-AI-Features/send-files-to-connected-apps-and-save-files-from-them.md)
 - [Sentry Claude Managed Agents case study | Claude by Anthropic](18-Industry-UseCases/sentry.md)
-- Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center — <https://support.claude.com/en/articles/17444462>
+- [Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)
 - Set up and manage the new unified Claude experience for your Team organization | Claude Help Center — <https://support.claude.com/en/articles/18342806>
-- Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/16635803-set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans>
+- [Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans.md)
 - [Set up computer use for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-computer-use-for-team-and-enterprise-plans.md)
 - [Set up single sign-on (SSO) | Claude Help Center](21-Account-Support/setting-up-single-sign-on-sso.md)
 - [Set up the Microsoft 365 connector | Claude Help Center](14-Connectors/set-up-the-microsoft-365-connector.md)
@@ -4394,10 +4943,10 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Travelers Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/travelers.md)
 - [TRY Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/try.md)
 - [Turn on the new version of projects for your Team or Enterprise organization | Claude Help Center](13-Enterprise-Admin/turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization.md)
-- Unified Claude Coverage for HIPAA customers | Claude Help Center — <https://support.claude.com/en/articles/17318731>
-- [Upload files to Claude | Claude Help Center](15-Claude-AI-Features/upload-files-to-claude.md)
+- [Unified Claude Coverage for HIPAA customers | Claude Help Center](22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md)
+- Upload files to Claude | Claude Help Center — <https://support.claude.com/en/articles/8241126-upload-files-to-claude>
 - Use Claude Code with your Team or Enterprise plan | Claude Help Center — <https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan>
-- Use Claude in Chrome safely | Claude Help Center — <https://support.claude.com/en/articles/12902428>
+- [Use Claude in Chrome safely | Claude Help Center](15-Claude-AI-Features/use-claude-in-chrome-safely-claude-help-center.md)
 - [Use Claude in Google Docs, Sheets, and Slides | Claude Help Center](14-Connectors/use-claude-in-google-docs-sheets-and-slides.md)
 - [Use Claude’s chat search and memory to build on previous context | Claude Help Center](15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md)
 - [Use Personal Finance in Claude | Claude Help Center](15-Claude-AI-Features/use-personal-finance-with-claude.md)
@@ -4408,8 +4957,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Using Research · Claude Academy](15-Claude-AI-Features/using-research.md)
 - [Vanta Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vanta.md)
 - [Vibecode Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vibecode.md)
-- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
-- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
+- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them>
+- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them>
 - [Wiz Claude Code case study | Claude by Anthropic](18-Industry-UseCases/wiz.md)
 - [Work with Claude Approvals on a pull request - Claude Code Docs](02-Claude-Code-CLI/approvals-pull-requests.md)
 - [Work with Claude Tag - Claude.ai Documentation](14-Connectors/using-claude-in-slack.md)
@@ -4461,11 +5010,11 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [bunq Claude Code case study | Claude by Anthropic](18-Industry-UseCases/bunq.md)
 - [Business Associate Agreements (BAA) for Commercial Customers | Claude Help Center](13-Enterprise-Admin/business-associate-agreements-baa-for-commercial-customers.md)
 - [Campfire Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/campfire.md)
-- Cancel your Pro, Max, or Ultra subscription | Claude Help Center — <https://support.claude.com/en/articles/8325617-how-do-i-cancel-my-paid-claude-subscription>
+- [Cancel your Pro, Max, or Ultra subscription | Claude Help Center](17-Billing-Plans/how-do-i-cancel-my-paid-claude-subscription.md)
 - [Carta Healthcare Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/carta-healthcare.md)
 - [Carvana Claude Tag case study | Claude by Anthropic](18-Industry-UseCases/carvana.md)
-- [Change the model, effort, and thinking settings | Claude Help Center](15-Claude-AI-Features/how-can-i-change-the-model-version-that-i-m-chatting-with.md)
-- [Change the model, effort, and thinking settings | Claude Help Center](15-Claude-AI-Features/how-can-i-change-the-model-version-that-i-m-chatting-with.md)
+- [Change the model, effort, and thinking settings | Claude Help Center](15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)
+- [Change the model, effort, and thinking settings | Claude Help Center](15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)
 - [Changelog | Claude by Anthropic](19-Reference/release-notes.md)
 - [ChatAndBuild Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/chatandbuild.md)
 - [Chatbase Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/chatbase.md)
@@ -4474,14 +5023,14 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Circleback Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/circleback.md)
 - [CircleCI Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/circleci.md)
 - [Claude Code changelog - Claude Code Docs](02-Claude-Code-CLI/changelog.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
 - [Claude for Teachers: your data and our terms | Claude Help Center](22-Safety-Policy/claude-for-teachers-your-data-and-our-terms.md)
 - [Claude legal solutions | Claude by Anthropic](18-Industry-UseCases/legal.md)
 - [Claude Science (beta) | Claude by Anthropic](15-Claude-AI-Features/product-claude-science.md)
 - [Claude Science, an AI workbench for scientists \ Anthropic](19-Reference/claude-science-ai-workbench.md)
-- [Claude Sonnet 4.6 is leaving the model selector and model list | Claude Help Center](20-Models/claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list.md)
+- Claude Sonnet 4.6 is leaving the model selector and model list | Claude Help Center — <https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list>
 - [Claude Team plan for scientists | Claude Help Center](17-Billing-Plans/claude-team-plan-for-scientists.md)
 - [Clay Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/clay.md)
 - [Code intelligence plugins - Claude Code Docs](08-Plugins-Skills/plugins-code-intelligence.md)
@@ -4490,8 +5039,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Coinbase Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/coinbase.md)
 - [Connect Claude Code to tools via MCP - Claude Code Docs](06-MCP-Tools/General/mcp.md)
 - [Connect to Microsoft 365 | Claude Help Center](14-Connectors/connect-to-microsoft-365.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Cox Automotive Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/cox-automotive.md)
 - [Cox Communications & Accenture Claude case study | Claude by Anthropic](18-Industry-UseCases/cox-and-accenture.md)
 - [Create and edit files with Claude to eliminate hours of busy work · Claude Academy](15-Claude-AI-Features/create-and-edit-files-with-claude-to-eliminate-hours-of-busy-work.md)
@@ -4505,9 +5054,9 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Cyber Verification Program Security Requirements | Claude Help Center](21-Account-Support/cyber-verification-program-security-requirements.md)
 - [Cyera Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/cyera-qa.md)
 - [Decagon Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/decagon.md)
-- Delete or rename a conversation | Claude Help Center — <https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation>
+- [Delete or rename a conversation | Claude Help Center](15-Claude-AI-Features/delete-or-rename-a-conversation.md)
 - [Delete Service Account Workspace Member - Claude API Reference](04-API-Reference/Endpoints/organization-workspaces-service-accounts-remove.md)
-- Delete your Claude account | Claude Help Center — <https://support.claude.com/en/articles/9028421>
+- [Delete your Claude account | Claude Help Center](21-Account-Support/delete-your-claude-account-claude-help-center.md)
 - [Delivery Hero Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/delivery-hero.md)
 - [Descript Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/descript.md)
 - [Descript Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/descript.md)
@@ -4521,7 +5070,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Eve Legal Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/eve-legal.md)
 - [EvenUp Claude case study | Claude by Anthropic](18-Industry-UseCases/evenup.md)
 - [Export your Claude data | Claude Help Center](22-Safety-Policy/how-can-i-export-my-claude-data.md)
-- [Export your organization's data | Claude Help Center](13-Enterprise-Admin/how-can-i-export-my-organization-s-data.md)
+- Export your organization's data | Claude Help Center — <https://support.claude.com/en/articles/13346720-how-can-i-export-my-organization-s-data>
 - [Extension Support Matrix - Model Context Protocol](06-MCP-Tools/Extensions/extensions-client-matrix.md)
 - [Figma Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/figma.md)
 - [Financial services | Claude by Anthropic](18-Industry-UseCases/finance.md)
@@ -4575,7 +5124,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Lovable Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lovable.md)
 - [L’Oréal Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/loreal.md)
 - [MagicSchool Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/magicschool.md)
-- [Manage custom roles on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)
+- Manage custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans>
 - [Manage groups and group spend limits on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)
 - [Matillion Claude Code case study | Claude by Anthropic](18-Industry-UseCases/matillion.md)
 - [Memory stores in self-hosted sandboxes - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-sandboxes-memory.md)
@@ -4605,7 +5154,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Perplexity Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/perplexity.md)
 - [Persist sessions to external storage - Claude Code Docs](05-Agent-SDK/agent-sdk-session-storage.md)
 - [Pictet Claude Code case study | Claude by Anthropic](18-Industry-UseCases/pictet.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Postman Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/postman.md)
 - [Pratham International Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/pratham-international.md)
 - [Pressmaster Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/pressmaster.md)
@@ -4631,15 +5180,15 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Salesforce Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/salesforce.md)
 - [Satispay Claude Code case study | Claude by Anthropic](18-Industry-UseCases/satispay.md)
 - [Schedule recurring tasks in Claude Code Desktop - Claude Code Docs](16-Mobile-Desktop/desktop-scheduled-tasks.md)
-- [Schedule recurring tasks in Claude Cowork | Claude Help Center](15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md)
+- Schedule recurring tasks in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork>
 - [See your monthly recap | Claude Help Center](15-Claude-AI-Features/see-your-monthly-recap.md)
 - [Semgrep Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/semgrep.md)
-- Send files to connected apps and save files from them | Claude Help Center — <https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them>
+- [Send files to connected apps and save files from them | Claude Help Center](15-Claude-AI-Features/send-files-to-connected-apps-and-save-files-from-them.md)
 - [Sentry Claude Managed Agents case study | Claude by Anthropic](18-Industry-UseCases/sentry.md)
 - [Set break reminders and quiet hours | Claude Help Center](15-Claude-AI-Features/set-break-reminders-and-quiet-hours.md)
-- [Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)
+- Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center — <https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization>
 - [Set up and manage the new unified Claude experience for your Team organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization.md)
-- Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/16635803-set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans>
+- [Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans.md)
 - [Set up role-based permissions on Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-role-based-permissions-on-enterprise-plans.md)
 - Set up the Microsoft 365 connector | Claude Help Center — <https://support.claude.com/en/articles/12542951-enabling-and-using-the-microsoft-365-connector>
 - [Share artifacts | Claude Help Center](15-Claude-AI-Features/share-artifacts.md)
@@ -4659,11 +5208,11 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Turn on the new version of projects for your Team or Enterprise organization | Claude Help Center](13-Enterprise-Admin/turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization.md)
 - [Understanding Authorization in MCP - Model Context Protocol](06-MCP-Tools/General/draft-tutorials-security-authorization.md)
 - [Understanding Authorization in MCP - Model Context Protocol](06-MCP-Tools/General/draft-tutorials-security-authorization.md)
-- [Unified Claude Coverage for HIPAA customers | Claude Help Center](22-Safety-Policy/unified-claude-coverage-for-hipaa-customers.md)
+- Unified Claude Coverage for HIPAA customers | Claude Help Center — <https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers>
 - [Update Bundle - Claude API Reference](04-API-Reference/Admin/beta-organization-claude-tag-bundles-update.md)
 - [Update Slack Workspace - Claude API Reference](04-API-Reference/Admin/beta-organization-claude-tag-slack-workspaces-update.md)
 - [Update Workspace Member - Claude API Reference](04-API-Reference/Endpoints/organization-workspaces-members-update.md)
-- Upload files to Claude | Claude Help Center — <https://support.claude.com/en/articles/8241126-uploading-files-to-claude>
+- [Upload files to Claude | Claude Help Center](15-Claude-AI-Features/uploading-files-to-claude.md)
 - [Use Claude Code in VS Code - Claude Code Docs](03-IDE-Integrations/vs-code.md)
 - [Use Claude Code with Chrome - Claude Code Docs](03-IDE-Integrations/chrome.md)
 - Use Claude Cowork safely | Claude Help Center — <https://support.claude.com/en/articles/13364135-using-cowork-safely>
@@ -4675,8 +5224,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Use the built-in browser in Claude Cowork | Claude Help Center](15-Claude-AI-Features/use-the-built-in-browser-in-claude-cowork.md)
 - [Use the mods API - Claude Code Docs](08-Plugins-Skills/plugins-mods-api.md)
 - [Use voice mode | Claude Help Center](15-Claude-AI-Features/using-voice-mode-on-claude-mobile-apps.md)
-- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310>
-- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310>
+- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
+- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
 - [What AWS Regions are Claude models available in Amazon Bedrock? | Claude Help Center](20-Models/what-aws-regions-are-claude-models-available-in-amazon-bedrock.md)
 - [What is Amazon Bedrock? | Claude Help Center](04-API-Reference/Other/what-is-amazon-bedrock.md)
 - [What PR Steward can access - Claude Code Docs](02-Claude-Code-CLI/pr-steward-security.md)
@@ -4734,10 +5283,10 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Build and share tools in Claude with custom artifacts · Claude Academy](15-Claude-AI-Features/prototype-ai-powered-apps-with-claude-artifacts.md)
 - [bunq Claude Code case study | Claude by Anthropic](18-Industry-UseCases/bunq.md)
 - [Business Associate Agreements (BAA) for Commercial Customers | Claude Help Center](13-Enterprise-Admin/business-associate-agreements-baa-for-commercial-customers.md)
-- Cancel your Pro, Max, or Ultra subscription | Claude Help Center — <https://support.claude.com/en/articles/8325617-how-do-i-cancel-my-paid-claude-subscription>
+- [Cancel your Pro, Max, or Ultra subscription | Claude Help Center](17-Billing-Plans/how-do-i-cancel-my-paid-claude-subscription.md)
 - [Carvana Claude Tag case study | Claude by Anthropic](18-Industry-UseCases/carvana.md)
-- Change the model, effort, and thinking settings | Claude Help Center — <https://support.claude.com/en/articles/8664678>
-- Change the model, effort, and thinking settings | Claude Help Center — <https://support.claude.com/en/articles/8664678>
+- [Change the model, effort, and thinking settings | Claude Help Center](15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)
+- [Change the model, effort, and thinking settings | Claude Help Center](15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)
 - [Channels reference - Claude Code Docs](02-Claude-Code-CLI/channels-reference.md)
 - [Chatbase Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/chatbase.md)
 - [Choose a permission mode - Claude Code Docs](02-Claude-Code-CLI/permission-modes.md)
@@ -4761,8 +5310,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Code on the web | Claude by Anthropic](02-Claude-Code-CLI/blog-claude-code-on-the-web.md)
 - [Claude Code with GitHub Enterprise Server - Claude Code Docs](02-Claude-Code-CLI/github-enterprise-server.md)
 - [Claude Desktop on Linux (beta) - Claude Code Docs](16-Mobile-Desktop/desktop-linux.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
 - [Claude Fable 5.2 and Claude Mythos 5.2 migration guide - Claude Platform Docs](20-Models/models-fable-5-2-migration-guide.md)
 - [Claude Science (beta) | Claude by Anthropic](15-Claude-AI-Features/product-claude-science.md)
 - [Claude Ship - Claude Code Docs](02-Claude-Code-CLI/claude-ship.md)
@@ -4787,8 +5336,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Connect Claude Code to tools via MCP - Claude Code Docs](06-MCP-Tools/General/mcp.md)
 - [Connect to external tools with MCP - Claude Code Docs](05-Agent-SDK/agent-sdk-mcp.md)
 - [Connect to Microsoft 365 | Claude Help Center](14-Connectors/connect-to-microsoft-365.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Continue local sessions from any device with Remote Control - Claude Code Docs](02-Claude-Code-CLI/remote-control.md)
 - [Control MCP server access for your organization - Claude Code Docs](06-MCP-Tools/General/managed-mcp.md)
 - [Cox Automotive Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/cox-automotive.md)
@@ -4806,10 +5355,10 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Customize sessions in self-hosted environments - Claude Code Docs](13-Enterprise-Admin/self-hosted-environments-configuration.md)
 - [Customize your status line - Claude Code Docs](02-Claude-Code-CLI/statusline.md)
 - [Decagon Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/decagon.md)
-- Delete or rename a conversation | Claude Help Center — <https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation>
+- [Delete or rename a conversation | Claude Help Center](15-Claude-AI-Features/delete-or-rename-a-conversation.md)
 - [Delete Plugin - Claude API Reference](04-API-Reference/Admin/beta-organization-plugins-delete.md)
 - [Delete Workspace Member - Claude API Reference](04-API-Reference/Endpoints/organization-workspaces-members-remove.md)
-- Delete your Claude account | Claude Help Center — <https://support.claude.com/en/articles/9028421>
+- [Delete your Claude account | Claude Help Center](21-Account-Support/delete-your-claude-account-claude-help-center.md)
 - [Deploy Claude apps gateway on AWS - Claude Code Docs](13-Enterprise-Admin/claude-apps-gateway-on-aws.md)
 - [Deploy managed settings - Claude Code Docs](13-Enterprise-Admin/managed-settings.md)
 - [Deploy self-hosted environments to production - Claude Code Docs](13-Enterprise-Admin/self-hosted-environments-deploy.md)
@@ -4828,7 +5377,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Example settings files - Claude Code Docs](02-Claude-Code-CLI/settings-example.md)
 - [Explore the .claude directory - Claude Code Docs](02-Claude-Code-CLI/claude-directory.md)
 - [Export your Claude data | Claude Help Center](22-Safety-Policy/how-can-i-export-my-claude-data.md)
-- [Export your organization's data | Claude Help Center](13-Enterprise-Admin/how-can-i-export-my-organization-s-data.md)
+- Export your organization's data | Claude Help Center — <https://support.claude.com/en/articles/13346720-how-can-i-export-my-organization-s-data>
 - [Extend agents with skills - Claude Code Docs](05-Agent-SDK/agent-sdk-skills.md)
 - [Extend Claude with skills - Claude Code Docs](08-Plugins-Skills/skills.md)
 - [Extension Support Matrix - Model Context Protocol](06-MCP-Tools/Extensions/extensions-client-matrix.md)
@@ -4844,10 +5393,10 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Get Plugin Marketplace - Claude API Reference](04-API-Reference/Admin/beta-organization-plugin-marketplaces-retrieve.md)
 - [Get Plugin Version - Claude API Reference](04-API-Reference/Admin/beta-organization-plugins-versions-retrieve.md)
 - [Get started with Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/web-quickstart.md)
-- [Get started with Claude Cowork | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-cowork-claude-help-center.md)
+- Get started with Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13345190>
 - [Get started with Claude Docs | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-docs.md)
-- Get started with Claude Sheets | Claude Help Center — <https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets>
-- Get started with Claude | Claude Help Center — <https://support.claude.com/en/articles/8114491-getting-started-with-claude>
+- [Get started with Claude Sheets | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-sheets.md)
+- [Get started with Claude | Claude Help Center](01-Getting-Started/getting-started-with-claude.md)
 - [Get Workspace Member - Claude API Reference](04-API-Reference/Endpoints/organization-workspaces-members-retrieve.md)
 - [Getting started with Claude for nonprofits · Claude Academy](01-Getting-Started/getting-started-with-claude-for-nonprofits.md)
 - [Give Claude custom tools - Claude Code Docs](05-Agent-SDK/agent-sdk-custom-tools.md)
@@ -4859,7 +5408,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Hooks reference - Claude Code Docs](07-Hooks/hooks.md)
 - [Host and maintain a marketplace - Claude Code Docs](08-Plugins-Skills/plugins-host-marketplace.md)
 - [Hosting the Agent SDK - Claude Code Docs](05-Agent-SDK/agent-sdk-hosting.md)
-- How can I create and manage projects? | Claude Help Center — <https://support.claude.com/en/articles/9519177>
+- [How can I create and manage projects? | Claude Help Center](22-Safety-Policy/how-can-i-create-and-manage-projects-claude-help-center.md)
 - [How Claude Code works - Claude Code Docs](02-Claude-Code-CLI/how-claude-code-works.md)
 - [How Claude remembers your project - Claude Code Docs](02-Claude-Code-CLI/memory.md)
 - [How do I get access to Claude in Amazon Bedrock? | Claude Help Center](04-API-Reference/Other/how-do-i-get-access-to-claude-in-amazon-bedrock.md)
@@ -4901,7 +5450,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [MagicSchool Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/magicschool.md)
 - [Manage Claude Code plugins for your organization - Claude Code Docs](08-Plugins-Skills/plugins-org.md)
 - [Manage Claude in Academy for your organization | Claude Help Center](22-Safety-Policy/manage-claude-in-academy-for-your-organization.md)
-- [Manage custom roles on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)
+- Manage custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans>
 - [Manage multiple agents with agent view - Claude Code Docs](09-Agents-Patterns/agent-view.md)
 - [Manage plugins, skills, and connectors from one Plugins page | Claude Help Center](22-Safety-Policy/manage-plugins-skills-and-connectors-from-one-plugins-page.md)
 - [Manage sessions - Claude Code Docs](02-Claude-Code-CLI/sessions.md)
@@ -4943,7 +5492,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Plugin manifest reference - Claude Code Docs](08-Plugins-Skills/plugins-reference.md)
 - [Plugin security and trust - Claude Code Docs](08-Plugins-Skills/plugins-security.md)
 - [Plugins API - Claude Platform Docs](04-API-Reference/Other/manage-claude-plugins-api.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Postman Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/postman.md)
 - [PR Steward - Claude Code Docs](02-Claude-Code-CLI/pr-steward.md)
 - [Pressmaster Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/pressmaster.md)
@@ -4965,7 +5514,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Run Claude Code programmatically - Claude Code Docs](02-Claude-Code-CLI/headless.md)
 - [Run parallel sessions with worktrees - Claude Code Docs](02-Claude-Code-CLI/worktrees.md)
 - [Run tool calls from code with Code Mode - Claude Code Docs](02-Claude-Code-CLI/code-mode.md)
-- Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop | Claude Help Center — <https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork-on-claude-desktop>
+- [Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop | Claude Help Center](15-Claude-AI-Features/run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork-on-claude-desktop.md)
 - [Salesforce Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/salesforce.md)
 - Schedule recurring tasks in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13854387>
 - [Securely deploying AI agents - Claude Code Docs](05-Agent-SDK/agent-sdk-secure-deployment.md)
@@ -4979,7 +5528,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - Set break reminders and quiet hours | Claude Help Center — <https://support.claude.com/en/articles/15672868>
 - [Set Plugin Installation Setting - Claude API Reference](04-API-Reference/Admin/beta-organization-plugins-installation-settings-set.md)
 - [Set Spend Limit - Claude API Reference](04-API-Reference/Admin/beta-organization-spend-limits-set.md)
-- [Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)
+- Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center — <https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization>
 - [Set up Claude Approvals - Claude Code Docs](02-Claude-Code-CLI/approvals-setup.md)
 - [Set up Claude Code for a HIPAA-ready organization - Claude Code Docs](02-Claude-Code-CLI/hipaa-setup.md)
 - [Set up Claude Code for your organization - Claude Code Docs](13-Enterprise-Admin/admin-setup.md)
@@ -5016,17 +5565,17 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Troubleshoot the Agent SDK - Claude Code Docs](05-Agent-SDK/agent-sdk-troubleshooting.md)
 - [Troubleshooting - Claude Code Docs](02-Claude-Code-CLI/troubleshooting.md)
 - [TRY Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/try.md)
-- [Unified Claude Coverage for HIPAA customers | Claude Help Center](22-Safety-Policy/unified-claude-coverage-for-hipaa-customers.md)
+- Unified Claude Coverage for HIPAA customers | Claude Help Center — <https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers>
 - [Update API Key - Claude API Reference](04-API-Reference/Endpoints/organization-api-keys-update.md)
 - [Update Plugin - Claude API Reference](04-API-Reference/Admin/beta-organization-plugins-update.md)
 - [Update Plugin Marketplace - Claude API Reference](04-API-Reference/Admin/beta-organization-plugin-marketplaces-update.md)
 - [Update Slack Channel - Claude API Reference](04-API-Reference/Admin/beta-organization-claude-tag-slack-channels-update.md)
 - [Update Workspace - Claude API Reference](04-API-Reference/Endpoints/organization-workspaces-update.md)
-- Upload files to Claude | Claude Help Center — <https://support.claude.com/en/articles/8241126-uploading-files-to-claude>
+- [Upload files to Claude | Claude Help Center](15-Claude-AI-Features/uploading-files-to-claude.md)
 - [Use Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/claude-code-on-the-web.md)
 - [Use Claude Code in VS Code - Claude Code Docs](03-IDE-Integrations/vs-code.md)
-- [Use Claude Cowork safely | Claude Help Center](15-Claude-AI-Features/use-claude-cowork-safely-claude-help-center.md)
-- [Use Claude for Apple Watch | Claude Help Center](15-Claude-AI-Features/use-claude-for-apple-watch.md)
+- Use Claude Cowork safely | Claude Help Center — <https://support.claude.com/en/articles/13364135>
+- Use Claude for Apple Watch | Claude Help Center — <https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch>
 - [Use Claude for Excel - Claude.ai Documentation](15-Claude-AI-Features/claude-in-excel.md)
 - [Use Claude for M365 with third-party platforms - Claude.ai Documentation](15-Claude-AI-Features/use-claude-for-microsoft-365-with-third-party-platforms.md)
 - [Use Claude for PowerPoint - Claude.ai Documentation](15-Claude-AI-Features/using-claude-in-powerpoint.md)
@@ -5035,7 +5584,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Use Claude with iOS apps | Claude Help Center](16-Mobile-Desktop/using-claude-with-ios-apps.md)
 - Use Claude’s chat search and memory to build on previous context | Claude Help Center — <https://support.claude.com/en/articles/11817273-how-does-claude-s-memory-work>
 - Use connectors to extend Claude's capabilities | Claude Help Center — <https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities>
-- [Use dictation on Claude Mobile | Claude Help Center](16-Mobile-Desktop/using-dictation-on-claude-mobile.md)
+- Use dictation on Claude Mobile | Claude Help Center — <https://support.claude.com/en/articles/10065434-using-dictation-on-claude-mobile>
 - [Use incognito chats | Claude Help Center](15-Claude-AI-Features/use-incognito-chats-claude-help-center.md)
 - [Use Personal Finance in Claude | Claude Help Center](15-Claude-AI-Features/use-personal-finance-with-claude.md)
 - Use plugins in Claude | Claude Help Center — <https://support.claude.com/en/articles/13837440-use-plugins-in-cowork>
@@ -5049,8 +5598,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Vanta Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vanta.md)
 - [Vibecode Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vibecode.md)
 - [Voice dictation - Claude Code Docs](02-Claude-Code-CLI/voice-dictation.md)
-- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310>
-- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310>
+- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
+- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
 - [What AWS Regions are Claude models available in Amazon Bedrock? | Claude Help Center](20-Models/what-aws-regions-are-claude-models-available-in-amazon-bedrock.md)
 - [What CMEK covers on Claude Enterprise - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-coverage-claude-enterprise.md)
 - [What is Amazon Bedrock? | Claude Help Center](04-API-Reference/Other/what-is-amazon-bedrock.md)
@@ -5070,7 +5619,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 ### Added (2)
 
 - [Manage Claude in Academy for your organization | Claude Help Center](22-Safety-Policy/manage-claude-in-academy-for-your-organization.md)
-- Use Claude for Apple Watch | Claude Help Center — <https://support.claude.com/en/articles/18637277>
+- [Use Claude for Apple Watch | Claude Help Center](15-Claude-AI-Features/use-claude-for-apple-watch-claude-help-center.md)
 
 ### Changed (343)
 
@@ -5094,7 +5643,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Anthropic launches roadshow for proposed initial public offering \ Anthropic](19-Reference/roadshow-launch.md)
 - [Anything Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/anything.md)
 - [API credits for Max, Ultra, and Team plans - Claude Platform Docs](04-API-Reference/About/about-claude-api-credits-for-subscribers.md)
-- API key best practices: keep your keys safe and secure | Claude Help Center — <https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure>
+- [API key best practices: keep your keys safe and secure | Claude Help Center](04-API-Reference/Other/api-key-best-practices-keeping-your-keys-safe-and-secure.md)
 - [Artemis Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/artemis.md)
 - Artifacts admin guide for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/16994751>
 - [Assembled Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/assembled.md)
@@ -5109,7 +5658,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Block files and email from Claude by sensitivity label | Claude Help Center](15-Claude-AI-Features/block-files-and-email-from-claude-by-sensitivity-label.md)
 - [Bluenote Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/bluenote.md)
 - [Braintrust Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/braintrust.md)
-- [Bristol Myers Squib Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
+- [Bristol Myers Squibb Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
 - [Browse skills, connectors, and plugins in one directory | Claude Help Center](14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md)
 - [Browser and computer use with the SDK toolsets - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-browser-use-sdk.md)
 - [Building effective AI agents \ Anthropic](19-Reference/building-effective-agents.md)
@@ -5131,7 +5680,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Code power user tips | Claude Help Center](02-Claude-Code-CLI/claude-code-power-user-tips.md)
 - [Claude Console roles and permissions | Claude Help Center](13-Enterprise-Admin/claude-console-roles-and-permissions.md)
 - [Claude Corps \ Anthropic](15-Claude-AI-Features/claude-corps.md)
-- Claude Cowork and chat are one Claude | Claude Help Center — <https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude>
+- [Claude Cowork and chat are one Claude | Claude Help Center](15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)
 - [Claude Enterprise Admin API reference guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-admin-api-reference-guide.md)
 - [Claude Enterprise consumption guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-consumption-guide.md)
 - [Claude for Financial Advisors | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/financial-advisors.md)
@@ -5158,8 +5707,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Connect Claude Code to tools via MCP - Claude Code Docs](06-MCP-Tools/General/mcp.md)
 - [Connect to external tools with MCP - Claude Code Docs](05-Agent-SDK/agent-sdk-mcp.md)
 - [Connect to Microsoft 365 | Claude Help Center](14-Connectors/connect-to-microsoft-365.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Constitutional Classifiers \ Anthropic](19-Reference/constitutional-classifiers.md)
 - [Contextual retrieval in AI systems \ Anthropic](19-Reference/contextual-retrieval.md)
 - [Continue local sessions from any device with Remote Control - Claude Code Docs](02-Claude-Code-CLI/remote-control.md)
@@ -5176,8 +5725,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Debug your configuration - Claude Code Docs](02-Claude-Code-CLI/debug-your-config.md)
 - [Delete a Telemetry Destination - Claude API Reference](04-API-Reference/Admin/beta-organization-telemetry-destinations-delete.md)
 - [Delete External Storage - Claude API Reference](04-API-Reference/Admin/beta-organization-external-storage-delete.md)
-- [Delete or rename a conversation | Claude Help Center](15-Claude-AI-Features/how-can-i-delete-or-rename-a-conversation.md)
-- [Delete your Claude account | Claude Help Center](21-Account-Support/how-can-i-delete-my-claude-account.md)
+- Delete or rename a conversation | Claude Help Center — <https://support.claude.com/en/articles/8230524-how-can-i-delete-or-rename-a-conversation>
+- Delete your Claude account | Claude Help Center — <https://support.claude.com/en/articles/9028421-how-can-i-delete-my-claude-account>
 - [Delight.ai Claude Code case study | Claude by Anthropic](18-Industry-UseCases/delightai-qa.md)
 - [Deploy managed settings - Claude Code Docs](13-Enterprise-Admin/managed-settings.md)
 - [Deploy self-hosted environments to production - Claude Code Docs](13-Enterprise-Admin/self-hosted-environments-deploy.md)
@@ -5222,10 +5771,10 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Get External Storage - Claude API Reference](04-API-Reference/Admin/beta-organization-external-storage-retrieve.md)
 - [Get Slack Channel - Claude API Reference](04-API-Reference/Admin/beta-organization-claude-tag-slack-channels-retrieve.md)
 - [Get started with Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/web-quickstart.md)
-- [Get started with Claude Cowork | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-cowork-claude-help-center.md)
+- Get started with Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13345190>
 - [Get started with Claude Docs | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-docs.md)
-- Get started with Claude Sheets | Claude Help Center — <https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets>
-- Get started with Claude | Claude Help Center — <https://support.claude.com/en/articles/8114491-getting-started-with-claude>
+- [Get started with Claude Sheets | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-sheets.md)
+- [Get started with Claude | Claude Help Center](01-Getting-Started/getting-started-with-claude.md)
 - Get started with custom connectors using remote MCP | Claude Help Center — <https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp>
 - [GitLab Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/gitlab.md)
 - [Glossary - Claude Code Docs](02-Claude-Code-CLI/glossary.md)
@@ -5234,7 +5783,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Hebbia Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/hebbia.md)
 - [Hooks reference - Claude Code Docs](07-Hooks/hooks.md)
 - [Host and maintain a marketplace - Claude Code Docs](08-Plugins-Skills/plugins-host-marketplace.md)
-- [How can I create and manage projects? | Claude Help Center](22-Safety-Policy/how-can-i-create-and-manage-projects.md)
+- How can I create and manage projects? | Claude Help Center — <https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects>
 - [How Claude Code works - Claude Code Docs](02-Claude-Code-CLI/how-claude-code-works.md)
 - [How do I sign up for Claude Pro on the Claude app for iOS? | Claude Help Center](21-Account-Support/how-do-i-sign-up-for-claude-pro-on-the-claude-app-for-ios.md)
 - [How the agent loop works - Claude Code Docs](05-Agent-SDK/agent-sdk-agent-loop.md)
@@ -5272,12 +5821,12 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [List Telemetry Destination Workspaces - Claude API Reference](04-API-Reference/Admin/beta-organization-telemetry-destinations-workspaces-list.md)
 - [Lovable Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lovable.md)
 - [Manage costs effectively - Claude Code Docs](17-Billing-Plans/costs.md)
-- [Manage custom roles on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)
+- Manage custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans>
 - [Manage customer-owned storage - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-external-storage-manage.md)
 - Manage groups and group spend limits on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13799932>
 - [Manage mods for your organization - Claude Code Docs](08-Plugins-Skills/plugins-mods-admin.md)
 - [Manage multiple agents with agent view - Claude Code Docs](09-Agents-Patterns/agent-view.md)
-- [Manage plugins for your organization | Claude Help Center](22-Safety-Policy/manage-plugins-for-your-organization.md)
+- Manage plugins for your organization | Claude Help Center — <https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization>
 - [Manage plugins, skills, and connectors from one Plugins page | Claude Help Center](22-Safety-Policy/manage-plugins-skills-and-connectors-from-one-plugins-page.md)
 - [Manage pooled group budgets on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-pooled-group-budgets-on-enterprise-plans.md)
 - Manage project visibility and sharing | Claude Help Center — <https://support.claude.com/en/articles/9519189>
@@ -5299,7 +5848,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Open call for guest investigators in the life sciences \ Anthropic](19-Reference/open-call-guest-investigators-life-sciences.md)
 - [Orange Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/orange.md)
 - [Orchestrate teams of Claude Code sessions - Claude Code Docs](09-Agents-Patterns/agent-teams.md)
-- [Organize your tasks with projects in Claude Cowork | Claude Help Center](15-Claude-AI-Features/organize-your-tasks-with-projects-in-claude-cowork.md)
+- Organize your tasks with projects in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork>
 - [Palo Alto Networks Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/palo-alto-networks.md)
 - [PayPal Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/paypal.md)
 - [Perplexity Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/perplexity.md)
@@ -5307,7 +5856,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Plugin loading reference - Claude Code Docs](08-Plugins-Skills/plugins-loading.md)
 - [Plugin manifest reference - Claude Code Docs](08-Plugins-Skills/plugins-reference.md)
 - [Plugin manifest reference - Claude Code Docs](08-Plugins-Skills/plugins-reference.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Pratham International Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/pratham-international.md)
 - [Publish and distribute a plugin - Claude Code Docs](08-Plugins-Skills/plugins-publish.md)
 - [Qodo Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/qodo.md)
@@ -5391,14 +5940,14 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Use Claude with iOS apps | Claude Help Center](16-Mobile-Desktop/using-claude-with-ios-apps.md)
 - Use Claude’s chat search and memory to build on previous context | Claude Help Center — <https://support.claude.com/en/articles/11817273-how-does-claude-s-memory-work>
 - Use connectors to extend Claude's capabilities | Claude Help Center — <https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities>
-- [Use dictation on Claude Mobile | Claude Help Center](16-Mobile-Desktop/using-dictation-on-claude-mobile.md)
+- Use dictation on Claude Mobile | Claude Help Center — <https://support.claude.com/en/articles/10065434-using-dictation-on-claude-mobile>
 - [Use incognito chats | Claude Help Center](15-Claude-AI-Features/use-incognito-chats-claude-help-center.md)
 - Use Personal Finance in Claude | Claude Help Center — <https://support.claude.com/en/articles/18185620-use-personal-finance-in-claude>
 - Use plugins in Claude | Claude Help Center — <https://support.claude.com/en/articles/13837440-use-plugins-in-cowork>
-- Use the GitHub integration | Claude Help Center — <https://support.claude.com/en/articles/10167454-using-the-github-integration>
+- [Use the GitHub integration | Claude Help Center](14-Connectors/using-the-github-integration.md)
 - [Use voice mode | Claude Help Center](15-Claude-AI-Features/using-voice-mode-on-claude-mobile-apps.md)
 - [Vapi Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vapi.md)
-- View usage analytics for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/12883420-usage-analytics-for-team-and-enterprise-plans>
+- [View usage analytics for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/usage-analytics-for-team-and-enterprise-plans.md)
 - [Visual and interactive content | Claude Help Center](15-Claude-AI-Features/visual-responses-and-interactive-widgets.md)
 - [Voice dictation - Claude Code Docs](02-Claude-Code-CLI/voice-dictation.md)
 - [Warp Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/warp.md)
@@ -5477,7 +6026,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Amazon Connect Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/amazon-q-in-connect.md)
 - [Amira Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/amira.md)
 - [Anything Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/anything.md)
-- API key best practices: keep your keys safe and secure | Claude Help Center — <https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure>
+- [API key best practices: keep your keys safe and secure | Claude Help Center](04-API-Reference/Other/api-key-best-practices-keeping-your-keys-safe-and-secure.md)
 - [AppFolio Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/appfolio.md)
 - [Armanino Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/armanino.md)
 - [Artemis Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/artemis.md)
@@ -5508,7 +6057,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Brex Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/brex.md)
 - [Brian Impact Foundation Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/brian-impact-foundation.md)
 - [Bringing memory to teams | Claude by Anthropic](19-Reference/memory.md)
-- [Bristol Myers Squib Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
+- [Bristol Myers Squibb Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
 - [Building AI agents for financial services | Claude by Anthropic](09-Agents-Patterns/building-ai-agents-in-financial-services.md)
 - [bunq Claude Code case study | Claude by Anthropic](18-Industry-UseCases/bunq.md)
 - [Campfire Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/campfire.md)
@@ -5535,12 +6084,12 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Code on the web | Claude by Anthropic](02-Claude-Code-CLI/blog-claude-code-on-the-web.md)
 - [Claude Code power user tips | Claude Help Center](02-Claude-Code-CLI/claude-code-power-user-tips.md)
 - [Claude Console roles and permissions | Claude Help Center](13-Enterprise-Admin/claude-console-roles-and-permissions.md)
-- Claude Cowork and chat are one Claude | Claude Help Center — <https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude>
+- [Claude Cowork and chat are one Claude | Claude Help Center](15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)
 - [Claude Enterprise Admin API reference guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-admin-api-reference-guide.md)
 - [Claude Enterprise consumption guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-consumption-guide.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
 - [Claude for Financial Advisors | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/financial-advisors.md)
 - [Claude is providing incorrect or misleading responses. What’s going on? | Claude Help Center](15-Claude-AI-Features/claude-is-providing-incorrect-or-misleading-responses-what-s-going-on.md)
 - [Claude legal solutions | Claude by Anthropic](18-Industry-UseCases/legal.md)
@@ -5553,8 +6102,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Configure permissions - Claude Code Docs](02-Claude-Code-CLI/permissions.md)
 - [Configure server-managed settings - Claude Code Docs](13-Enterprise-Admin/server-managed-settings.md)
 - [Connect to Microsoft 365 | Claude Help Center](14-Connectors/connect-to-microsoft-365.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Continue local sessions from any device with Remote Control - Claude Code Docs](02-Claude-Code-CLI/remote-control.md)
 - [Copy.ai Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/copy-ai.md)
 - [Cove Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/cove.md)
@@ -5623,7 +6172,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Hooks reference - Claude Code Docs](07-Hooks/hooks.md)
 - [How Anthropic teams use Claude Code | Claude by Anthropic](19-Reference/how-anthropic-teams-use-claude-code.md)
 - [How Anthropic teams use Claude Code | Claude by Anthropic](19-Reference/how-anthropic-teams-use-claude-code.md)
-- [How can I create and manage projects? | Claude Help Center](22-Safety-Policy/how-can-i-create-and-manage-projects.md)
+- How can I create and manage projects? | Claude Help Center — <https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects>
 - [How Claude Code uses prompt caching - Claude Code Docs](02-Claude-Code-CLI/prompt-caching.md)
 - [How Claude remembers your project - Claude Code Docs](02-Claude-Code-CLI/memory.md)
 - [How enterprises are building AI agents in 2026 | Claude by Anthropic](09-Agents-Patterns/how-enterprises-are-building-ai-agents-in-2026.md)
@@ -5669,11 +6218,11 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [MagicSchool Q&A | Claude Platform (API) | Claude by Anthropic](18-Industry-UseCases/magicschool-qa.md)
 - [Manage Claude Code plugins for your organization - Claude Code Docs](08-Plugins-Skills/plugins-org.md)
 - [Manage costs effectively - Claude Code Docs](17-Billing-Plans/costs.md)
-- [Manage custom roles on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)
+- Manage custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans>
 - [Manage groups and group spend limits on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)
 - [Manage mods for your organization - Claude Code Docs](08-Plugins-Skills/plugins-mods-admin.md)
 - [Manage multiple agents with agent view - Claude Code Docs](09-Agents-Patterns/agent-view.md)
-- [Manage plugins for your organization | Claude Help Center](22-Safety-Policy/manage-plugins-for-your-organization.md)
+- Manage plugins for your organization | Claude Help Center — <https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization>
 - [Manage pooled group budgets on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-pooled-group-budgets-on-enterprise-plans.md)
 - Manage project visibility and sharing | Claude Help Center — <https://support.claude.com/en/articles/9519189>
 - [Manage sessions - Claude Code Docs](02-Claude-Code-CLI/sessions.md)
@@ -5720,7 +6269,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Plugin commands reference - Claude Code Docs](08-Plugins-Skills/plugins-cli-reference.md)
 - [Plugin manifest reference - Claude Code Docs](08-Plugins-Skills/plugins-reference.md)
 - [Plugin manifest reference - Claude Code Docs](08-Plugins-Skills/plugins-reference.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Postman Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/postman.md)
 - [Pratham International Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/pratham-international.md)
 - [Presien Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/presien.md)
@@ -5753,7 +6302,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Run tool calls from code with Code Mode - Claude Code Docs](02-Claude-Code-CLI/code-mode.md)
 - [Salesforce Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/salesforce.md)
 - [Satispay Claude Code case study | Claude by Anthropic](18-Industry-UseCases/satispay.md)
-- Schedule recurring tasks in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork>
+- [Schedule recurring tasks in Claude Cowork | Claude Help Center](15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)
 - [Section Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/section.md)
 - [Securely deploying AI agents - Claude Code Docs](05-Agent-SDK/agent-sdk-secure-deployment.md)
 - [See your monthly recap | Claude Help Center](15-Claude-AI-Features/see-your-monthly-recap.md)
@@ -5813,14 +6362,14 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Use Claude for PowerPoint - Claude.ai Documentation](15-Claude-AI-Features/using-claude-in-powerpoint.md)
 - [Use Claude in Microsoft Foundry | Claude Help Center](15-Claude-AI-Features/using-claude-in-microsoft-foundry.md)
 - Use Claude’s chat search and memory to build on previous context | Claude Help Center — <https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context>
-- Use the GitHub integration | Claude Help Center — <https://support.claude.com/en/articles/10167454-using-the-github-integration>
+- [Use the GitHub integration | Claude Help Center](14-Connectors/using-the-github-integration.md)
 - [Use the mods API - Claude Code Docs](08-Plugins-Skills/plugins-mods-api.md)
 - [Vambe Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vambe.md)
 - [Vanta Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vanta.md)
 - [Vapi Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vapi.md)
 - [Vercel Claude Code case study | Claude by Anthropic](18-Industry-UseCases/vercel-qa.md)
 - [Vibecode Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vibecode.md)
-- [View usage analytics for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md)
+- View usage analytics for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans>
 - [Visual and interactive content | Claude Help Center](15-Claude-AI-Features/visual-responses-and-interactive-widgets.md)
 - [Warp Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/warp.md)
 - What are projects? | Claude Help Center — <https://support.claude.com/en/articles/9517075>
@@ -5900,7 +6449,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Campfire Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/campfire.md)
 - [Can I have a Claude account and a Console account? | Claude Help Center](21-Account-Support/can-i-have-a-claude-account-and-a-console-account.md)
 - [Can you delete data that I sent via Team and Enterprise plans? | Claude Help Center](17-Billing-Plans/can-you-delete-data-that-i-sent-via-team-and-enterprise-plans.md)
-- [Cancel your organization's Team plan subscription | Claude Help Center](17-Billing-Plans/how-do-i-cancel-my-organization-s-team-plan-subscription.md)
+- Cancel your organization's Team plan subscription | Claude Help Center — <https://support.claude.com/en/articles/9267323-how-do-i-cancel-my-organization-s-team-plan-subscription>
 - [Carvana Claude Tag case study | Claude by Anthropic](18-Industry-UseCases/carvana.md)
 - [Caylent Claude Agent SDK case study | Claude by Anthropic](18-Industry-UseCases/caylent.md)
 - [Chatbase Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/chatbase.md)
@@ -5913,7 +6462,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Code Wrap-Up Allowance | Claude Help Center](02-Claude-Code-CLI/claude-code-wrap-up-allowance-claude-help-center.md)
 - [Claude Design admin guide for Team and Enterprise plans | Claude Help Center](21-Account-Support/claude-design-admin-guide-for-team-and-enterprise-plans.md)
 - Claude Docs keyboard shortcuts | Claude Help Center — <https://support.claude.com/en/articles/17458093>
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
 - [Claude in Chrome troubleshooting | Claude Help Center](15-Claude-AI-Features/claude-for-chrome-troubleshooting.md)
 - [Claude Opus 5.5 migration guide - Claude Platform Docs](20-Models/models-opus-5-5-migration-guide.md)
 - [Claude Sonnet 5.5 migration guide - Claude Platform Docs](20-Models/models-sonnet-5-5-migration-guide.md)
@@ -5922,8 +6471,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [CodeWords Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/codewords.md)
 - [Coinbase Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/coinbase.md)
 - [Configure Inference hooks - Claude Platform Docs](04-API-Reference/Other/manage-claude-inference-hooks-configuration.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Copy.ai Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/copy-ai.md)
 - [Cox Automotive Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/cox-automotive.md)
 - [Cox Communications Claude Code case study | Claude by Anthropic](18-Industry-UseCases/cox-communications-qa.md)
@@ -5977,7 +6526,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - Get started with Claude Design | Claude Help Center — <https://support.claude.com/en/articles/14604416-get-started-with-claude-design>
 - Get started with Claude in Chrome | Claude Help Center — <https://support.claude.com/en/articles/12012173>
 - [Get started with Claude Science | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-science.md)
-- Get started with Claude | Claude Help Center — <https://support.claude.com/en/articles/8114491-getting-started-with-claude>
+- [Get started with Claude | Claude Help Center](01-Getting-Started/getting-started-with-claude.md)
 - [Get Token Usage By Dimension - Claude API Reference](04-API-Reference/Admin/http-beta-organization-analytics-usage-list.md)
 - [Get Tunnel - Claude API Reference](04-API-Reference/Admin/beta-organization-mcp-tunnels-retrieve.md)
 - [Get User Profile - Claude API Reference](04-API-Reference/Endpoints/user-profiles-retrieve.md)
@@ -5988,7 +6537,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Graphite Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/graphite.md)
 - [How Harvey builds on Claude for legal work | Claude by Anthropic](18-Industry-UseCases/harvey.md)
 - [Headstart Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/headstart.md)
-- How can I get higher rate limits on the Claude API? | Claude Help Center — <https://support.claude.com/en/articles/10366389-how-can-i-get-higher-rate-limits-on-the-claude-api>
+- [How can I get higher rate limits on the Claude API? | Claude Help Center](04-API-Reference/Other/how-can-i-get-higher-rate-limits-on-the-claude-api.md)
 - [How do I change the email address associated with my account? | Claude Help Center](21-Account-Support/how-do-i-change-the-email-address-associated-with-my-account.md)
 - [How do I sign up for the Max plan? | Claude Help Center](17-Billing-Plans/how-do-i-sign-up-for-the-max-plan.md)
 - [How is my Team plan bill calculated? | Claude Help Center](17-Billing-Plans/how-is-my-team-plan-bill-calculated.md)
@@ -6001,8 +6550,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [I would like to input sensitive data into my chats with Claude. Who can view my conversations? | Claude Help Center](15-Claude-AI-Features/i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my.md)
 - [IFS Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/ifs.md)
 - [IG Group Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/ig-group.md)
-- [Install Claude for Android | Claude Help Center](16-Mobile-Desktop/install-claude-for-android.md)
-- [Install Claude for iOS | Claude Help Center](16-Mobile-Desktop/installing-claude-for-ios.md)
+- Install Claude for Android | Claude Help Center — <https://support.claude.com/en/articles/9612887-install-claude-for-android>
+- Install Claude for iOS | Claude Help Center — <https://support.claude.com/en/articles/9266462-installing-claude-for-ios>
 - [Intercom Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/customers-intercom.md)
 - [Intuit Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/intuit.md)
 - [JAKALA Claude case study | Claude by Anthropic](18-Industry-UseCases/jakala.md)
@@ -6107,7 +6656,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Update User Profile - Claude API Reference](04-API-Reference/Endpoints/user-profiles-update.md)
 - [Update Workspace - Claude API Reference](04-API-Reference/Admin/beta-organization-workspaces-update.md)
 - Usage limit best practices | Claude Help Center — <https://support.claude.com/en/articles/9797557>
-- Use artifacts with a keyboard or screen reader | Claude Help Center — <https://support.claude.com/en/articles/17457950-use-artifacts-with-a-keyboard-or-screen-reader>
+- [Use artifacts with a keyboard or screen reader | Claude Help Center](15-Claude-AI-Features/use-artifacts-with-a-keyboard-or-screen-reader.md)
 - [Use Claude Code with your Pro, Max, or Ultra plan | Claude Help Center](17-Billing-Plans/using-claude-code-with-your-pro-or-max-plan.md)
 - [Use Claude Code with your Team or Enterprise plan | Claude Help Center](17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan-claude-help-center.md)
 - [Use Claude in Google Docs, Sheets, and Slides | Claude Help Center](14-Connectors/use-claude-in-google-docs-sheets-and-slides.md)
@@ -6159,7 +6708,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Anthropic announces closing of initial public offering \ Anthropic](19-Reference/ipo-close.md)
 - [Anthropic prices initial public offering \ Anthropic](19-Reference/anthropic-prices-initial-public-offering.md)
 - [Block files and email from Claude by sensitivity label | Claude Help Center](15-Claude-AI-Features/block-files-and-email-from-claude-by-sensitivity-label.md)
-- [Bristol Myers Squib Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
+- [Bristol Myers Squibb Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/bristol-myers-squibb.md)
 - [Claude Approvals - Claude Code Docs](02-Claude-Code-CLI/approvals.md)
 - [Claude Approvals and your GitHub rules - Claude Code Docs](02-Claude-Code-CLI/approvals-github-rules.md)
 - [Claude Approvals classifiers - Claude Code Docs](02-Claude-Code-CLI/approvals-classifiers.md)
@@ -6197,8 +6746,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Human Review and Access Transparency - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md)
 - [Install an artifact as an app | Claude Help Center](15-Claude-AI-Features/install-an-artifact-as-an-app.md)
 - [Link and bill a customer - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md)
-- [Link your Claude organization button - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-branding-samples.md)
-- [Linked billing - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-organization-billing-connections.md)
+- [Claude buttons - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-branding-samples.md)
+- [Linked billing - Claude Platform Docs](04-API-Reference/Other/platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md)
 - [Linked billing errors - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-linked-billing-errors.md)
 - [List External Storage - Claude API Reference](04-API-Reference/Admin/beta-organization-external-storage-list.md)
 - [List RBAC Group Claude Code Managed Settings - Claude API Reference](04-API-Reference/Admin/beta-organization-claude-code-managed-settings-rbac-groups-list.md)
@@ -6219,7 +6768,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Safety Case files - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-safety-case-files.md)
 - [Safety Cases API - Claude Platform Docs](04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-safety-cases-api.md)
 - [Salesforce Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/salesforce.md)
-- Send files to connected apps and save files from them | Claude Help Center — <https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them>
+- [Send files to connected apps and save files from them | Claude Help Center](15-Claude-AI-Features/send-files-to-connected-apps-and-save-files-from-them.md)
 - [SEP-3415: Events Extension - Model Context Protocol](06-MCP-Tools/SEPs/seps-3415-events-extension.md)
 - [Set an internal help contact for your organization | Claude Help Center](21-Account-Support/set-an-internal-help-contact-for-your-organization.md)
 - [Set RBAC Group Claude Code Managed Settings - Claude API Reference](04-API-Reference/Admin/beta-organization-claude-code-managed-settings-rbac-groups-set.md)
@@ -6265,7 +6814,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Add components to a plugin - Claude Code Docs](08-Plugins-Skills/plugins-components.md)
 - [Add Federation Rule Workspace - Claude API Reference](04-API-Reference/Admin/beta-organization-federation-rules-workspaces-add.md)
 - [Add Federation Rule Workspace - Claude API Reference](04-API-Reference/Endpoints/organization-federation-rules-workspaces-add.md)
-- [Add or update your Claude Console organization's tax or VAT ID | Claude Help Center](17-Billing-Plans/i-need-to-add-or-update-my-claude-console-organization-s-tax-or-vat-id.md)
+- Add or update your Claude Console organization's tax or VAT ID | Claude Help Center — <https://support.claude.com/en/articles/9889428-i-need-to-add-or-update-my-claude-console-organization-s-tax-or-vat-id>
 - [Add RBAC Group Member - Claude API Reference](04-API-Reference/Admin/beta-organization-rbac-groups-members-add.md)
 - [Add RBAC Group Member - Claude API Reference](04-API-Reference/Endpoints/organization-rbac-groups-members-add.md)
 - [Add Session Resource - Claude API Reference](04-API-Reference/Endpoints/beta-sessions-resources-add.md)
@@ -6293,7 +6842,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Anything Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/anything.md)
 - [API and data retention - Claude Platform Docs](04-API-Reference/Other/manage-claude-api-and-data-retention.md)
 - [API credits for Max, Ultra, and Team plans - Claude Platform Docs](04-API-Reference/About/about-claude-api-credits-for-subscribers.md)
-- API key best practices: keep your keys safe and secure | Claude Help Center — <https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure>
+- [API key best practices: keep your keys safe and secure | Claude Help Center](04-API-Reference/Other/api-key-best-practices-keeping-your-keys-safe-and-secure.md)
 - [API Keys - Claude API Reference](04-API-Reference/Endpoints/organization-api-keys.md)
 - [API overview - Claude Platform Docs](04-API-Reference/Endpoints/overview.md)
 - [API usage primer for Claude - Claude Platform Docs](04-API-Reference/Other/claude-api-primer.md)
@@ -6430,12 +6979,12 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Code on the web | Claude by Anthropic](02-Claude-Code-CLI/blog-claude-code-on-the-web.md)
 - [Claude Code with GitHub Enterprise Server - Claude Code Docs](02-Claude-Code-CLI/github-enterprise-server.md)
 - [Claude Code: Common developer use cases | Claude Help Center](02-Claude-Code-CLI/claude-code-common-developer-use-cases.md)
-- [Claude Cowork and chat are one Claude | Claude Help Center](15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude-claude-help-center.md)
+- Claude Cowork and chat are one Claude | Claude Help Center — <https://support.claude.com/en/articles/16761823>
 - [Claude Desktop on Linux (beta) - Claude Code Docs](16-Mobile-Desktop/desktop-linux.md)
 - [Claude Duet | Proactive AI agent for work](15-Claude-AI-Features/product-claude-duet.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
 - [Claude Fable 5 - Claude Platform Docs](20-Models/models-fable-5-overview.md)
 - [Claude Fable 5 system prompts - Claude Platform Docs](20-Models/release-notes-system-prompts-claude-fable-5.md)
 - [Claude Fable 5.1 - Claude Platform Docs](20-Models/models-fable-5-1-overview.md)
@@ -6450,7 +6999,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Haiku 5.5 migration guide - Claude Platform Docs](20-Models/models-haiku-5-5-migration-guide.md)
 - [Claude Haiku 5.5 system prompts - Claude Platform Docs](20-Models/release-notes-system-prompts-claude-haiku-5-5.md)
 - [Claude in Amazon Bedrock (bedrock-mantle) - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)
-- [Claude in Chrome permissions guide | Claude Help Center](15-Claude-AI-Features/claude-in-chrome-permissions-guide.md)
+- Claude in Chrome permissions guide | Claude Help Center — <https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide>
 - [Claude in Microsoft Foundry - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)
 - [Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
 - [Claude Models on Google Cloud (Google managed) - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)
@@ -6541,8 +7090,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - Connect to Microsoft 365 | Claude Help Center — <https://support.claude.com/en/articles/15183774>
 - [Connect to remote MCP Servers - Model Context Protocol](06-MCP-Tools/General/2026-07-28-develop-connect-remote-servers.md)
 - [Connect to remote MCP Servers - Model Context Protocol](06-MCP-Tools/General/2026-07-28-develop-connect-remote-servers.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Context editing - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-context-editing.md)
 - [Context windows - Claude Platform Docs](04-API-Reference/Guides/platform-claude-com-build-with-claude-context-windows.md)
 - [Context windows - Claude Platform Docs](04-API-Reference/Guides/platform-claude-com-build-with-claude-context-windows.md)
@@ -6575,7 +7124,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Create Agent - Claude API Reference](04-API-Reference/Endpoints/beta-agents-create.md)
 - [Admin API keys and tokens - Claude Platform Docs](04-API-Reference/Other/manage-claude-admin-api-keys.md)
 - [Create and edit files with Claude | Claude Help Center](15-Claude-AI-Features/create-and-edit-files-with-claude.md)
-- Create and manage Workspaces in the Claude Console | Claude Help Center — <https://support.claude.com/en/articles/9796807-creating-and-managing-workspaces-in-the-claude-console>
+- [Create and manage Workspaces in the Claude Console | Claude Help Center](13-Enterprise-Admin/creating-and-managing-workspaces-in-the-claude-console.md)
 - [Create custom subagents - Claude Code Docs](09-Agents-Patterns/sub-agents.md)
 - [Create Deployment - Claude API Reference](04-API-Reference/Endpoints/beta-deployments-create.md)
 - [Create Enrollment URL - Claude API Reference](04-API-Reference/Endpoints/http-beta-user-profiles-create-enrollment-url.md)
@@ -6622,7 +7171,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Customize Code Review - Claude Code Docs](02-Claude-Code-CLI/code-review-customize.md)
 - [Customize keyboard shortcuts - Claude Code Docs](02-Claude-Code-CLI/keybindings.md)
 - [Customize sessions in self-hosted environments - Claude Code Docs](13-Enterprise-Admin/self-hosted-environments-configuration.md)
-- Customize your Console appearance settings | Claude Help Center — <https://support.claude.com/en/articles/13346458-customizing-your-console-appearance-settings>
+- [Customize your Console appearance settings | Claude Help Center](15-Claude-AI-Features/customizing-your-console-appearance-settings.md)
 - [Customize your status line - Claude Code Docs](02-Claude-Code-CLI/statusline.md)
 - [Customizing your appearance settings | Claude Help Center](15-Claude-AI-Features/customizing-your-appearance-settings.md)
 - Cyber Verification Program | Claude Help Center — <https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude>
@@ -6652,7 +7201,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Delete File - Claude API Reference](04-API-Reference/Endpoints/files-delete.md)
 - [Delete Invite - Claude API Reference](04-API-Reference/Admin/platform-claude-com-beta-organization-invites-delete.md)
 - [Delete Invite - Claude API Reference](04-API-Reference/Endpoints/organization-invites-delete.md)
-- [Delete or rename a conversation | Claude Help Center](15-Claude-AI-Features/how-can-i-delete-or-rename-a-conversation.md)
+- Delete or rename a conversation | Claude Help Center — <https://support.claude.com/en/articles/8230524-how-can-i-delete-or-rename-a-conversation>
 - [Delete Organization Webhook Endpoint - Claude API Reference](04-API-Reference/Admin/beta-organization-webhooks-delete.md)
 - [Delete Plugin - Claude API Reference](04-API-Reference/Admin/beta-organization-plugins-delete.md)
 - [Delete project - Claude API Reference](04-API-Reference/Admin/compliance-apps-projects-delete.md)
@@ -6687,7 +7236,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Descript Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/descript.md)
 - [Descript Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/descript.md)
 - [Design your compliance integration - Claude Platform Docs](04-API-Reference/Other/manage-claude-compliance-integration-patterns.md)
-- [Designate support contacts for human support | Claude Help Center](21-Account-Support/designate-support-contacts-for-human-support.md)
+- Designate support contacts for human support | Claude Help Center — <https://support.claude.com/en/articles/15263885-designate-support-contacts-for-human-support>
 - [Designated point of contact for users in the EU | Claude Help Center](21-Account-Support/designated-point-of-contact-for-users-in-the-eu.md)
 - [Desktop application - Claude Code Docs](16-Mobile-Desktop/desktop.md)
 - [Detach Bundle - Claude API Reference](04-API-Reference/Admin/beta-organization-claude-tag-bundles-targets-delete.md)
@@ -6837,10 +7386,10 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Get started with Claude - Claude Platform Docs](01-Getting-Started/get-started.md)
 - [Get started with Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/web-quickstart.md)
 - Get started with Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13345190-getting-started-with-cowork>
-- Get started with Claude Data | Claude Help Center — <https://support.claude.com/en/articles/17454700-get-started-with-claude-data>
+- [Get started with Claude Data | Claude Help Center](22-Safety-Policy/get-started-with-claude-data.md)
 - Get started with Claude Duet | Claude Help Center — <https://support.claude.com/en/articles/17631495>
 - [Get started with Claude Managed Agents - Claude Platform Docs](04-API-Reference/Other/managed-agents-quickstart.md)
-- Get started with Claude Sheets | Claude Help Center — <https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets>
+- [Get started with Claude Sheets | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-sheets.md)
 - Get started with custom connectors using remote MCP | Claude Help Center — <https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp>
 - [Get started with self-hosted Claude Managed Agents - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-quickstart.md)
 - [Get started with skill and plugin scanning | Claude Help Center](15-Claude-AI-Features/get-started-with-skill-and-plugin-scanning-claude-help-center.md)
@@ -6896,7 +7445,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [How Claude remembers your project - Claude Code Docs](02-Claude-Code-CLI/memory.md)
 - [How CMEK works - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-how-it-works.md)
 - [How do I pay for my Claude API usage? | Claude Help Center](22-Safety-Policy/how-do-i-pay-for-my-claude-api-usage.md)
-- [How do I use the playground? | Claude Help Center](15-Claude-AI-Features/how-do-i-use-the-workbench.md)
+- How do I use the playground? | Claude Help Center — <https://support.claude.com/en/articles/8606378-how-do-i-use-the-workbench>
 - [How enterprises are building AI agents in 2026 | Claude by Anthropic](09-Agents-Patterns/how-enterprises-are-building-ai-agents-in-2026.md)
 - [How people use Claude for support and advice \ Anthropic](19-Reference/research-how-people-use-claude-for-support-advice-and-companionship.md)
 - [How the agent loop works - Claude Code Docs](05-Agent-SDK/agent-sdk-agent-loop.md)
@@ -6926,7 +7475,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Introducing the analysis tool in Claude.ai | Claude by Anthropic](19-Reference/analysis-tool.md)
 - [Introducing the Anthropic Economic Index \ Anthropic](19-Reference/research-the-anthropic-economic-index.md)
 - [Introducing the Message Batches API | Claude by Anthropic](19-Reference/message-batches-api.md)
-- [Invite members to the Claude Console | Claude Help Center](04-API-Reference/Other/invite-members-to-the-claude-console.md)
+- Invite members to the Claude Console | Claude Help Center — <https://support.claude.com/en/articles/13443764-invite-members-to-the-claude-console>
 - [Invites - Claude API Reference](04-API-Reference/Endpoints/organization-invites.md)
 - [IP addresses - Claude Platform Docs](04-API-Reference/Endpoints/ip-addresses.md)
 - [I’m encountering 429 errors, and I’m worried my rate limit is too low. What should I do? | Claude Help Center](21-Account-Support/i-m-encountering-429-errors-and-i-m-worried-my-rate-limit-is-too-low-what-should-i-do.md)
@@ -6946,7 +7495,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [League Q&A | Claude Enterprise | Claude by Anthropic](18-Industry-UseCases/league-qa.md)
 - [Let Claude coordinate ongoing work with Projects - Claude Code Docs](02-Claude-Code-CLI/claude-projects.md)
 - [Let Claude use your computer from the CLI - Claude Code Docs](02-Claude-Code-CLI/computer-use.md)
-- Let Claude use your computer in Cowork | Claude Help Center — <https://support.claude.com/en/articles/14128542-computer-use-safety>
+- [Let Claude use your computer in Cowork | Claude Help Center](15-Claude-AI-Features/computer-use-safety.md)
 - Let team members run smart reports for specific groups | Claude Help Center — <https://support.claude.com/en/articles/16948886>
 - [Lindy Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lindy.md)
 - [List Agent Versions - Claude API Reference](04-API-Reference/Endpoints/beta-agents-versions-list.md)
@@ -7061,7 +7610,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Lovable Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lovable.md)
 - [Manage Claude Code plugins for your organization - Claude Code Docs](08-Plugins-Skills/plugins-org.md)
 - [Manage costs effectively - Claude Code Docs](17-Billing-Plans/costs.md)
-- [Manage custom roles on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)
+- Manage custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans>
 - [Manage mods for your organization - Claude Code Docs](08-Plugins-Skills/plugins-mods-admin.md)
 - [Manage multiple agents with agent view - Claude Code Docs](09-Agents-Patterns/agent-view.md)
 - [Manage plugins, skills, and connectors from one Plugins page | Claude Help Center](22-Safety-Policy/manage-plugins-skills-and-connectors-from-one-plugins-page.md)
@@ -7169,7 +7718,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Plugins API - Claude Platform Docs](04-API-Reference/Other/manage-claude-plugins-api.md)
 - [Plugins overview - Claude Code Docs](08-Plugins-Skills/plugins.md)
 - [Plugins overview - Claude Code Docs](08-Plugins-Skills/plugins.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Poll for Work - Claude API Reference](04-API-Reference/Endpoints/beta-environments-work-poll.md)
 - [Postman Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/postman.md)
 - [Preserved thinking - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-preserved-thinking.md)
@@ -7282,7 +7831,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Sampling - Model Context Protocol](06-MCP-Tools/Spec/draft-client-sampling.md)
 - [Scan your codebase for vulnerabilities - Claude Code Docs](02-Claude-Code-CLI/claude-security.md)
 - [Schedule recurring tasks in Claude Code Desktop - Claude Code Docs](16-Mobile-Desktop/desktop-scheduled-tasks.md)
-- [Schedule recurring tasks in Claude Cowork | Claude Help Center](15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md)
+- Schedule recurring tasks in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork>
 - [Scheduled deployments - Claude Platform Docs](04-API-Reference/Other/managed-agents-scheduled-deployments.md)
 - [Schema Reference - Model Context Protocol](06-MCP-Tools/Spec/2026-07-28-schema.md)
 - [Schema Reference - Model Context Protocol](06-MCP-Tools/Spec/draft-schema.md)
@@ -7314,7 +7863,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Sessions - Claude API Reference](04-API-Reference/Admin/compliance-apps-sessions.md)
 - [Set Plugin Installation Setting - Claude API Reference](04-API-Reference/Admin/beta-organization-plugins-installation-settings-set.md)
 - [Set Spend Limit - Claude API Reference](04-API-Reference/Admin/beta-organization-spend-limits-set.md)
-- [Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)
+- Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center — <https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization>
 - [Set up Claude Code for your organization - Claude Code Docs](13-Enterprise-Admin/admin-setup.md)
 - [Set up Claude Code in a monorepo or large codebase - Claude Code Docs](02-Claude-Code-CLI/large-codebases.md)
 - [Set up CMEK with AWS KMS - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-aws-kms.md)
@@ -7373,7 +7922,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Subagents in the SDK - Claude Code Docs](05-Agent-SDK/agent-sdk-subagents.md)
 - [Subscribe to webhooks - Claude Platform Docs](04-API-Reference/Other/managed-agents-webhooks.md)
 - [Supermetrics: manage ad campaigns in a Claude conversation | Claude by Anthropic](18-Industry-UseCases/supermetrics.md)
-- [Switch to a different Identity Provider (IdP) | Claude Help Center](15-Claude-AI-Features/switching-to-a-different-identity-provider-idp.md)
+- Switching to a different Identity Provider (IdP) | Claude Help Center — <https://support.claude.com/en/articles/13443687-switching-to-a-different-identity-provider-idp>
 - [System prompts - Claude Platform Docs](20-Models/release-notes-system-prompts-overview.md)
 - [Tabnine Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/tabnine.md)
 - [Task budgets - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-task-budgets.md)
@@ -7422,7 +7971,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Tutorial: Build a tool-using agent - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-build-a-tool-using-agent.md)
 - [Twilio Claude Code case study | Claude by Anthropic](18-Industry-UseCases/twilio-qa.md)
 - [TypeScript SDK - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-sdks-typescript.md)
-- [Use Claude's personalization features | Claude Help Center](15-Claude-AI-Features/use-claude-s-personalization-features-claude-help-center.md)
+- Understanding Claude's personalization features | Claude Help Center — <https://support.claude.com/en/articles/10185728>
 - [Understanding your Claude API invoices | Claude Help Center](04-API-Reference/Other/understanding-your-claude-api-invoices.md)
 - [Unpause Deployment - Claude API Reference](04-API-Reference/Endpoints/beta-deployments-unpause.md)
 - [Update a Credential - Claude API Reference](04-API-Reference/Endpoints/beta-vaults-credentials-update.md)
@@ -7471,7 +8020,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Upload File - Claude API Reference](04-API-Reference/Endpoints/files-upload.md)
 - [Usage and Cost Analytics API - Claude Platform Docs](04-API-Reference/Other/manage-claude-usage-cost-analytics-api.md)
 - [Usage and Cost API - Claude Platform Docs](04-API-Reference/Other/manage-claude-usage-cost-api.md)
-- Use Claude Code (local mode) and Claude Cowork (local mode) on a HIPAA-ready Enterprise plan | Claude Help Center — <https://support.claude.com/en/articles/17318731>
+- [Unified Claude Coverage for HIPAA customers | Claude Help Center](22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md)
 - [Use Claude Code features in the SDK - Claude Code Docs](05-Agent-SDK/agent-sdk-claude-code-features.md)
 - [Use Claude Code GitHub Actions with cloud providers - Claude Code Docs](02-Claude-Code-CLI/github-actions-cloud-providers.md)
 - [Use Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/claude-code-on-the-web.md)
@@ -7479,7 +8028,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Use Claude Code in VS Code - Claude Code Docs](03-IDE-Integrations/vs-code.md)
 - [Use Claude Code with a screen reader - Claude Code Docs](02-Claude-Code-CLI/accessibility.md)
 - [Use Claude Code with Chrome - Claude Code Docs](03-IDE-Integrations/chrome.md)
-- [Use Claude Cowork on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/use-claude-cowork-on-team-and-enterprise-plans-claude-help-center.md)
+- Use Claude Cowork on Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13455879>
 - Use Claude Cowork on web, desktop, and mobile | Claude Help Center — <https://support.claude.com/en/articles/15520349>
 - Use Claude Cowork safely | Claude Help Center — <https://support.claude.com/en/articles/13364135-using-cowork-safely>
 - Use Claude for Excel - Claude.ai Documentation — <https://support.claude.com/en/articles/12650343-using-claude-in-excel>
@@ -7493,11 +8042,11 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - Use incognito chats | Claude Help Center — <https://support.claude.com/en/articles/12260368-using-incognito-chats>
 - [Use Personal Finance in Claude | Claude Help Center](15-Claude-AI-Features/use-personal-finance-with-claude.md)
 - [Use the console on your server - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-console.md)
-- [Use the GitHub integration | Claude Help Center](14-Connectors/use-the-github-integration.md)
+- Use the GitHub integration | Claude Help Center — <https://support.claude.com/en/articles/10167454-use-the-github-integration>
 - [Use the mods API - Claude Code Docs](08-Plugins-Skills/plugins-mods-api.md)
 - [Use WIF with Google Cloud - Claude Platform Docs](04-API-Reference/Other/manage-claude-wif-providers-gcp.md)
 - [Use WIF with SPIFFE - Claude Platform Docs](04-API-Reference/Other/manage-claude-wif-providers-spiffe.md)
-- Use your Claude Platform account in a third-party app | Claude Help Center — <https://support.claude.com/en/articles/18467148-use-your-claude-platform-account-in-a-third-party-app>
+- [Use your Claude Platform account in a third-party app | Claude Help Center](21-Account-Support/use-your-claude-platform-account-in-a-third-party-app.md)
 - [User Profiles - Claude API Reference](04-API-Reference/Endpoints/http-beta-user-profiles.md)
 - [User Profiles - Claude API Reference](04-API-Reference/Endpoints/user-profiles.md)
 - [User profiles - Claude Platform Docs](04-API-Reference/Other/manage-claude-user-profiles.md)
@@ -7543,7 +8092,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Versioning and Compatibility - Model Context Protocol](06-MCP-Tools/Spec/draft-basic-versioning.md)
 - [Versions - Claude API Reference](04-API-Reference/Admin/beta-organization-plugins-versions.md)
 - [Vibecode Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vibecode.md)
-- [View usage analytics for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md)
+- View usage analytics for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans>
 - [Vision - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-vision.md)
 - [Voice dictation - Claude Code Docs](02-Claude-Code-CLI/voice-dictation.md)
 - [Warp Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/warp.md)
@@ -7650,7 +8199,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [As AI models become more capable, Anthropic believes that they will create…](19-Reference/as-ai-models-become-more-capable-anthropic-believes-that-they-will-create.md)
 - [Assessing Claude Opus 4.7 against ChemDraw 25.0.2 and](19-Reference/assessing-claude-opus-4-7-against-chemdraw-25-0-2-and.md)
 - [B ·B ≤ ·# UK (C0 ) ≤ ·5 d−1 m = 5 d−1 (1+o(1)).](19-Reference/b-b-uk-c0-5-d1-m-5-d1-1-o-1.md)
-- [Link your Claude organization button - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-branding-samples.md)
+- [Claude buttons - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-branding-samples.md)
 - [Building AI in the United States is a national security and economic…](19-Reference/building-ai-in-the-united-states-is-a-national-security-and-economic.md)
 - [Building AI in the United States is a national security and economic…](19-Reference/www-cdn-anthropic-com-building-ai-in-the-united-states-is-a-national-security-and-economic.md)
 - [Building strong safety evaluations \ Anthropic](19-Reference/building-strong-safety-evaluations.md)
@@ -7665,7 +8214,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Fable 5 2 Mythos 5 2 System Card 3329Cb4066](15-Claude-AI-Features/claude-fable-5-2-mythos-5-2-system-card.md)
 - [Claude Fable 5.2 - Claude Platform Docs](20-Models/models-fable-5-2-overview.md)
 - [Claude Fable 5.2 and Claude Mythos 5.2 migration guide - Claude Platform Docs](20-Models/models-fable-5-2-migration-guide.md)
-- [Claude Fable 5.2 launch offers | Claude Help Center](15-Claude-AI-Features/claude-fable-5-2-launch-offers.md)
+- Claude Fable 5.2 launch offers | Claude Help Center — <https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers>
 - [Claude Fable 5.2 system prompts - Claude Platform Docs](20-Models/release-notes-system-prompts-claude-fable-5-2.md)
 - [Claude Mythos 5.2 - Claude Platform Docs](20-Models/models-mythos-5-2-overview.md)
 - [●​ Replaced Figure 2.10.A (ARC-AGI-1 performance) which previously showed public](19-Reference/replaced-figure-2-10-a-arc-agi-1-performance-which-previously-showed-public.md)
@@ -7673,7 +8222,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [​This system card describes Claude Opus 4.7, a large language model from…](19-Reference/claude-opus-4-7-system-card.md)
 - [​This system card describes Claude Opus 4.7, a large language model from…](19-Reference/claude-opus-4-7-system-card.md)
 - [●​ Correction to Opus 4.8’s reported performance on Long-form virology task 2 in](19-Reference/correction-to-opus-4-8s-reported-performance-on-long-form-virology-task-2-in.md)
-- [Claude Opus 5 5 System Card B473Df8343](19-Reference/claude-opus-5-5-system-card.md)
+- [This system card describes Claude Opus 5.5, the latest Opus-class large…](19-Reference/claude-opus-5-5-system-card.md)
 - [Claude Platform OAuth - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-overview.md)
 - [​●​ ​Sonnet 4.6’s BrowseComp scores updated due to running an improved cheating​](19-Reference/sonnet-4-6s-browsecomp-scores-updated-due-to-running-an-improved-cheating.md)
 - [Claude Sonnet 4.6 is the latest large language model from Anthropic. In this…](19-Reference/claude-sonnet-4-6-is-the-latest-large-language-model-from-anthropic-in-this.md)
@@ -7712,7 +8261,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Four interconnected](19-Reference/four-interconnected.md)
 - [Four interconnected competencies necessary to ensure our](19-Reference/four-interconnected-competencies-necessary-to-ensure-our.md)
 - [Get an organization's security posture - Claude API Reference](04-API-Reference/Admin/compliance-organizations-security-posture-retrieve.md)
-- Get started with Claude Sheets | Claude Help Center — <https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets>
+- [Get started with Claude Sheets | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-sheets.md)
 - Get started with Claude Whiteboards | Claude Help Center — <https://support.claude.com/en/articles/18324319>
 - [Get started with self-hosted Claude Managed Agents - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-quickstart.md)
 - [He previously co-founded the tutoring non-profit](19-Reference/he-previously-co-founded-the-tutoring-non-profit.md)
@@ -7728,7 +8277,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [January 21, 2026](19-Reference/www-cdn-anthropic-com-january-21-2026.md)
 - [January 21, 2026](19-Reference/january-21-2026-03ff02e4.md)
 - [Januka S. Athukoralage1, Peter H. Yoon1, Amir Shanehsazzadeh1, Eric…](19-Reference/januka-s-athukoralage1-peter-h-yoon1-amir-shanehsazzadeh1-eric.md)
-- [Linked billing - Claude Platform Docs](04-API-Reference/Other/manage-claude-oauth-apps-organization-billing-connections.md)
+- [Linked billing - Claude Platform Docs](04-API-Reference/Other/platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md)
 - [Manufacturing | Claude by Anthropic](18-Industry-UseCases/manufacturing.md)
 - [Map Security posture events to OCSF - Claude Platform Docs](04-API-Reference/Other/manage-claude-compliance-security-posture-ocsf-mapping.md)
 - [March 6, 2025](19-Reference/march-6-2025.md)
@@ -7794,7 +8343,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Send Security posture events to your SIEM - Claude Platform Docs](04-API-Reference/Other/manage-claude-compliance-security-posture-send-events.md)
 - [September 15, 2025](19-Reference/september-15-2025.md)
 - [Set up and manage the new unified Claude experience for your Team organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization.md)
-- [Share your voice recordings with Anthropic | Claude Help Center](15-Claude-AI-Features/share-your-voice-recordings-with-anthropic.md)
+- Share your voice recordings with Anthropic | Claude Help Center — <https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic>
 - [should do in the near term about the most serious risks](19-Reference/should-do-in-the-near-term-about-the-most-serious-risks.md)
 - [Sign Out User - Claude API Reference](04-API-Reference/Admin/beta-organization-users-sign-out.md)
 - [Single sign-on - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-configure.md)
@@ -7840,7 +8389,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Use Claude Meetings | Claude Help Center](15-Claude-AI-Features/use-claude-meetings.md)
 - [Use the cloud browser in Claude | Claude Help Center](15-Claude-AI-Features/use-the-cloud-browser-in-claude.md)
 - [Use the console on your server - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-console.md)
-- Use your Claude Platform account in a third-party app | Claude Help Center — <https://support.claude.com/en/articles/18467148-use-your-claude-platform-account-in-a-third-party-app>
+- [Use your Claude Platform account in a third-party app | Claude Help Center](21-Account-Support/use-your-claude-platform-account-in-a-third-party-app.md)
 - [UST Case Study | Claude by Anthropic | Claude by Anthropic](18-Industry-UseCases/ust-case-study.md)
 - [Vibe hacking: how cybercriminals are using AI coding agents to scale data](19-Reference/vibe-hacking-how-cybercriminals-are-using-ai-coding-agents-to-scale-data.md)
 - [We revised language that a pilot external review from METR had highlighted as…](19-Reference/we-revised-language-that-a-pilot-external-review-from-metr-had-highlighted-as.md)
@@ -7971,7 +8520,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Asana Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/asana.md)
 - [ASAPP Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/asapp.md)
 - [Assembled Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/assembled.md)
-- [Assign a program to custom roles on Enterprise plans | Claude Help Center](21-Account-Support/assign-a-program-to-custom-roles-on-enterprise-plans.md)
+- Assign a program to custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/17118092-assign-a-program-to-custom-roles-on-enterprise-plans>
 - Assign tasks from anywhere in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork>
 - [Athena Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/athena.md)
 - [Atlassian Claude and Google Cloud case study | Claude by Anthropic](18-Industry-UseCases/atlassian.md)
@@ -8028,8 +8577,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Certificates - Claude API Reference](04-API-Reference/Endpoints/beta-tunnels-certificates.md)
 - [Challenges in red teaming AI systems \ Anthropic](19-Reference/challenges-in-red-teaming-ai-systems.md)
 - [Champion kit - Claude Code Docs](13-Enterprise-Admin/champion-kit.md)
-- [Change the model, effort, and thinking settings | Claude Help Center](15-Claude-AI-Features/how-can-i-change-the-model-version-that-i-m-chatting-with.md)
-- [Change the model, effort, and thinking settings | Claude Help Center](15-Claude-AI-Features/how-can-i-change-the-model-version-that-i-m-chatting-with.md)
+- Change the model, effort, and thinking settings | Claude Help Center — <https://support.claude.com/en/articles/8664678-how-can-i-change-the-model-version-that-i-m-chatting-with>
+- Change the model, effort, and thinking settings | Claude Help Center — <https://support.claude.com/en/articles/8664678-how-can-i-change-the-model-version-that-i-m-chatting-with>
 - [Channels reference - Claude Code Docs](02-Claude-Code-CLI/channels-reference.md)
 - [ChatAndBuild Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/chatandbuild.md)
 - [Chatbase Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/chatbase.md)
@@ -8073,14 +8622,14 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Code on Microsoft Foundry - Claude Code Docs](02-Claude-Code-CLI/microsoft-foundry.md)
 - [Claude Code on the web | Claude by Anthropic](02-Claude-Code-CLI/blog-claude-code-on-the-web.md)
 - [Claude Code with GitHub Enterprise Server - Claude Code Docs](02-Claude-Code-CLI/github-enterprise-server.md)
-- Claude Cowork and chat are one Claude | Claude Help Center — <https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude>
+- [Claude Cowork and chat are one Claude | Claude Help Center](15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)
 - [Claude Design | More than an AI design assistant](15-Claude-AI-Features/product-design.md)
 - [Claude Desktop on Linux (beta) - Claude Code Docs](16-Mobile-Desktop/desktop-linux.md)
 - [Claude does cyber competitions \ Anthropic](19-Reference/cyber-competitions.md)
 - [Claude Enterprise consumption guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-consumption-guide.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
 - [Claude Fable 5 - Claude Platform Docs](20-Models/models-fable-5-overview.md)
 - [Claude Fable 5 and Claude Mythos 5 \ Anthropic](19-Reference/claude-fable-5-mythos-5.md)
 - [Claude Fable 5 one-time free credits promotion | Claude Help Center](17-Billing-Plans/claude-fable-5-one-time-free-credits-promotion-claude-help-center.md)
@@ -8105,7 +8654,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude has improved on a longstanding lower bound for the fraction of zeros of the Riemann zeta function that satisfy the Riemann hypothesis \ Anthropic](19-Reference/riemann-zeta.md)
 - [Claude in Amazon Bedrock (bedrock-mantle) - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)
 - [Claude in Chrome admin controls | Claude Help Center](13-Enterprise-Admin/claude-in-chrome-admin-controls.md)
-- [Claude in Chrome permissions guide | Claude Help Center](15-Claude-AI-Features/claude-in-chrome-permissions-guide.md)
+- Claude in Chrome permissions guide | Claude Help Center — <https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide>
 - [Claude in Microsoft Foundry - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)
 - [Claude is now available in Brazil \ Anthropic](19-Reference/claude-brazil.md)
 - [Claude is now available in the EU \ Anthropic](19-Reference/claude-europe.md)
@@ -8194,8 +8743,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Connect to MCP servers - Claude Code Docs](06-MCP-Tools/General/mcp-quickstart.md)
 - [Connect to Microsoft 365 | Claude Help Center](14-Connectors/connect-to-microsoft-365.md)
 - [Connect your tools to unlock a smarter, more capable AI companion · Claude Academy](15-Claude-AI-Features/connect-your-tools-to-unlock-a-smarter-more-capable-ai-companion.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Content moderation - Claude Platform Docs](04-API-Reference/About/about-claude-use-case-guides-content-moderation.md)
 - [Context editing - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-context-editing.md)
 - [Context windows - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-context-windows.md)
@@ -8264,7 +8813,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Customize keyboard shortcuts - Claude Code Docs](02-Claude-Code-CLI/keybindings.md)
 - [Customize sessions in self-hosted environments - Claude Code Docs](13-Enterprise-Admin/self-hosted-environments-configuration.md)
 - [Customize your status line - Claude Code Docs](02-Claude-Code-CLI/statusline.md)
-- [Cyber Verification Program | Claude Help Center](21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md)
+- Cyber Verification Program | Claude Help Center — <https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet>
 - [Data residency - Claude Platform Docs](04-API-Reference/Other/manage-claude-data-residency.md)
 - [Data residency - Claude Platform Docs](04-API-Reference/Other/manage-claude-data-residency.md)
 - Data retention practices for Covered Models | Claude Help Center — <https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models>
@@ -8364,7 +8913,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Explore the context window - Claude Code Docs](02-Claude-Code-CLI/context-window.md)
 - [Exponential parallel repetition for the entangled value](19-Reference/exponential-parallel-repetition-for-the-entangled-value.md)
 - Export your Claude data | Claude Help Center — <https://support.claude.com/en/articles/9450526-export-your-claude-data>
-- Export your organization's data | Claude Help Center — <https://support.claude.com/en/articles/13346720-export-your-organization-s-data>
+- [Export your organization's data | Claude Help Center](13-Enterprise-Admin/export-your-organization-s-data.md)
 - [Extend agents with skills - Claude Code Docs](05-Agent-SDK/agent-sdk-skills.md)
 - [Extend Claude Code - Claude Code Docs](02-Claude-Code-CLI/features-overview.md)
 - [Extend Claude with skills - Claude Code Docs](08-Plugins-Skills/skills.md)
@@ -8449,12 +8998,12 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Get Slack Channel - Claude API Reference](04-API-Reference/Admin/beta-organization-claude-tag-slack-channels-retrieve.md)
 - [Get Slack Workspace - Claude API Reference](04-API-Reference/Admin/beta-organization-claude-tag-slack-workspaces-retrieve.md)
 - [Get started with Agent Skills in the API - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-quickstart.md)
-- Get started with centralized management | Claude Help Center — <https://support.claude.com/en/articles/18232924-get-started-with-centralized-management>
+- [Get started with Centralized Management | Claude Help Center](15-Claude-AI-Features/get-started-with-centralized-management.md)
 - [Get started with Claude - Claude Platform Docs](01-Getting-Started/get-started.md)
 - [Get started with Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/web-quickstart.md)
 - [Get started with Claude Compliance API integrations | Claude Help Center](14-Connectors/get-started-with-claude-compliance-api-integrations.md)
-- Get started with Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13345190-get-started-with-cowork>
-- Get started with Claude Data | Claude Help Center — <https://support.claude.com/en/articles/17454700-get-started-with-claude-data>
+- [Get started with Claude Cowork | Claude Help Center](15-Claude-AI-Features/get-started-with-cowork.md)
+- [Get started with Claude Data | Claude Help Center](22-Safety-Policy/get-started-with-claude-data.md)
 - [Get started with Claude Docs | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-docs.md)
 - [Get started with Claude Duet | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-duet.md)
 - [Get started with Claude Managed Agents - Claude Platform Docs](04-API-Reference/Other/managed-agents-quickstart.md)
@@ -8581,7 +9130,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Lazy AI Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lazy-ai.md)
 - [Legal summarization - Claude Platform Docs](04-API-Reference/About/about-claude-use-case-guides-legal-summarization.md)
 - [Let Claude coordinate ongoing work with Projects - Claude Code Docs](02-Claude-Code-CLI/claude-projects.md)
-- [Let Claude use your computer in Cowork | Claude Help Center](15-Claude-AI-Features/let-claude-use-your-computer-in-cowork.md)
+- Let Claude use your computer in Cowork | Claude Help Center — <https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork>
 - [Lindy Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lindy.md)
 - [List Agent Versions - Claude API Reference](04-API-Reference/Endpoints/beta-agents-versions-list.md)
 - [List Agents - Claude API Reference](04-API-Reference/Endpoints/beta-agents-list.md)
@@ -8731,7 +9280,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Mods reference - Claude Code Docs](08-Plugins-Skills/plugins-mods-reference.md)
 - [Money Forward Claude Code case study | Claude by Anthropic](18-Industry-UseCases/money-forward.md)
 - [Monitor and troubleshoot self-hosted workers - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-sandboxes-operations.md)
-- Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center — <https://support.claude.com/en/articles/14477985-monitor-cowork-activity-with-opentelemetry>
+- [Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center](15-Claude-AI-Features/monitor-cowork-activity-with-opentelemetry.md)
 - [Monitoring - Claude Code Docs](13-Enterprise-Admin/monitoring-usage.md)
 - [Monthly API credits for Max, Ultra, and Team plans | Claude Help Center](17-Billing-Plans/monthly-api-credits-for-max-ultra-and-team-plans.md)
 - [MORE THAN TWO THIRDS OF THE ZEROS OF THE RIEMANN ZETA](19-Reference/more-than-two-thirds-of-the-zeros-of-the-riemann-zeta.md)
@@ -8808,7 +9357,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Plugins API - Claude Platform Docs](04-API-Reference/Other/manage-claude-plugins-api.md)
 - [Plugins overview - Claude Code Docs](08-Plugins-Skills/plugins.md)
 - [Plugins overview - Claude Code Docs](08-Plugins-Skills/plugins.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Point of Contact for Authorities and Regulators | Claude Help Center](22-Safety-Policy/point-of-contact-for-authorities-and-regulators.md)
 - [Poll for Work - Claude API Reference](04-API-Reference/Endpoints/beta-environments-work-poll.md)
 - [Postman Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/postman.md)
@@ -8835,7 +9384,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Provision and manage skills for your organization | Claude Help Center](15-Claude-AI-Features/provisioning-and-managing-skills-for-your-organization.md)
 - [Publish and distribute a plugin - Claude Code Docs](08-Plugins-Skills/plugins-publish.md)
 - [Publishing Remote Servers - Model Context Protocol](06-MCP-Tools/Registry/registry-remote-servers.md)
-- Purchase and manage seats on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13393991>
+- [Purchase and manage seats on Enterprise plans | Claude Help Center](17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans-claude-help-center.md)
 - Purchase and manage seats on Team plans | Claude Help Center — <https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats>
 - [Push events into a running session with channels - Claude Code Docs](02-Claude-Code-CLI/channels.md)
 - [Python SDK - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-sdks-python.md)
@@ -8913,7 +9462,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Scale to many tools with tool search - Claude Code Docs](05-Agent-SDK/agent-sdk-tool-search.md)
 - [Scan your codebase for vulnerabilities - Claude Code Docs](02-Claude-Code-CLI/claude-security.md)
 - [Schedule recurring tasks in Claude Code Desktop - Claude Code Docs](16-Mobile-Desktop/desktop-scheduled-tasks.md)
-- [Schedule recurring tasks in Claude Cowork | Claude Help Center](15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md)
+- Schedule recurring tasks in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork>
 - [Scheduled deployments - Claude Platform Docs](04-API-Reference/Other/managed-agents-scheduled-deployments.md)
 - [Schema Reference - Model Context Protocol](06-MCP-Tools/Spec/2026-07-28-schema.md)
 - [Schema Reference - Model Context Protocol](06-MCP-Tools/Spec/draft-schema.md)
@@ -8951,15 +9500,15 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Sessions - Claude API Reference](04-API-Reference/Endpoints/beta-sessions.md)
 - [Set Plugin Installation Setting - Claude API Reference](04-API-Reference/Admin/beta-organization-plugins-installation-settings-set.md)
 - [Set Spend Limit - Claude API Reference](04-API-Reference/Admin/beta-organization-spend-limits-set.md)
-- Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center — <https://support.claude.com/en/articles/17444462>
-- Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/16635803-set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans>
+- [Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)
+- [Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans.md)
 - [Set up Claude Code for your organization - Claude Code Docs](13-Enterprise-Admin/admin-setup.md)
 - [Set up Claude Code in a monorepo or large codebase - Claude Code Docs](02-Claude-Code-CLI/large-codebases.md)
 - [Set up Claude for Intune | Claude Help Center](15-Claude-AI-Features/set-up-claude-for-intune.md)
 - [Set up Claude for Teachers for your school or district | Claude Help Center](15-Claude-AI-Features/set-up-claude-for-teachers-for-your-school-or-district.md)
 - [Set up CMEK on Claude Platform on AWS - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-claude-platform-on-aws.md)
 - [Set up Code Review - Claude Code Docs](02-Claude-Code-CLI/code-review-setup.md)
-- [Set up JIT or SCIM provisioning | Claude Help Center](13-Enterprise-Admin/setting-up-jit-or-scim-provisioning.md)
+- Set up JIT or SCIM provisioning | Claude Help Center — <https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning>
 - [Set up OpenTelemetry with the Anthropic SDK - Claude Platform Docs](04-API-Reference/Other/manage-claude-opentelemetry-sdk.md)
 - [Set up OpenTelemetry with the Claude API - Claude Platform Docs](04-API-Reference/Other/manage-claude-opentelemetry-api.md)
 - Set up single sign-on (SSO) | Claude Help Center — <https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso>
@@ -9111,14 +9660,14 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - Use Claude for Excel - Claude.ai Documentation — <https://support.claude.com/en/articles/12650343-using-claude-in-excel>
 - [Use Claude for M365 with third-party platforms - Claude.ai Documentation](15-Claude-AI-Features/use-claude-for-microsoft-365-with-third-party-platforms.md)
 - [Use Claude for PowerPoint - Claude.ai Documentation](15-Claude-AI-Features/using-claude-in-powerpoint.md)
-- [Use Claude in Chrome safely | Claude Help Center](15-Claude-AI-Features/using-claude-in-chrome-safely.md)
+- Use Claude in Chrome safely | Claude Help Center — <https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely>
 - [Use Claude Security | Claude Help Center](22-Safety-Policy/use-claude-security.md)
 - [Use Claude’s chat search and memory to build on previous context | Claude Help Center](15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md)
 - Use connectors to extend Claude's capabilities | Claude Help Center — <https://support.claude.com/en/articles/11176164->
-- Use dictation on Claude Mobile | Claude Help Center — <https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile>
+- [Use dictation on Claude Mobile | Claude Help Center](16-Mobile-Desktop/use-dictation-on-claude-mobile.md)
 - Use enterprise search | Claude Help Center — <https://support.claude.com/en/articles/12489464>
 - [Use Google Workspace connectors | Claude Help Center](13-Enterprise-Admin/using-the-google-drive-integration.md)
-- [Use interactive connectors in Claude | Claude Help Center](14-Connectors/using-interactive-connectors-in-claude.md)
+- Use interactive connectors in Claude | Claude Help Center — <https://support.claude.com/en/articles/13454812-using-interactive-connectors-in-claude>
 - [Use live artifacts in Claude Cowork | Claude Help Center](15-Claude-AI-Features/use-live-artifacts-in-claude-cowork.md)
 - Use skills in Claude | Claude Help Center — <https://support.claude.com/en/articles/12512180>
 - [Use the built-in browser in Claude Cowork | Claude Help Center](15-Claude-AI-Features/use-the-built-in-browser-in-claude-cowork.md)
@@ -9176,8 +9725,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Webhooks - Claude API Reference](04-API-Reference/Endpoints/beta-webhooks.md)
 - [Wedia Group Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/wedia-group.md)
 - [What 81,000 people told us about AI economics \ Anthropic](19-Reference/81k-economics.md)
-- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
-- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
+- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them>
+- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them>
 - [What CMEK covers on Claude Enterprise - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-coverage-claude-enterprise.md)
 - [What is a limit reset? | Claude Help Center](15-Claude-AI-Features/what-is-a-limit-reset.md)
 - [What is the Team plan? | Claude Help Center](17-Billing-Plans/what-is-the-team-plan.md)
@@ -9276,7 +9825,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Get Slack Channel - Claude API Reference](04-API-Reference/Admin/beta-organization-claude-tag-slack-channels-retrieve.md)
 - [Get Slack Workspace - Claude API Reference](04-API-Reference/Admin/beta-organization-claude-tag-slack-workspaces-retrieve.md)
 - [Get Spend Limit Increase Request - Claude API Reference](04-API-Reference/Endpoints/organization-spend-limits-increase-requests-retrieve.md)
-- Get started with centralized management | Claude Help Center — <https://support.claude.com/en/articles/18232924-get-started-with-centralized-management>
+- [Get started with Centralized Management | Claude Help Center](15-Claude-AI-Features/get-started-with-centralized-management.md)
 - [How AI agents shape experts’ judgment calls \ Anthropic](19-Reference/agents-judgment-calls.md)
 - [How CMEK works - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-how-it-works.md)
 - [How do Anthropic-hosted browsers identify themselves when they browse the web on a user's behalf? | Claude Help Center](15-Claude-AI-Features/how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s.md)
@@ -9319,7 +9868,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Remove RBAC Group Member - Claude API Reference](04-API-Reference/Endpoints/organization-rbac-groups-members-remove.md)
 - [Remove Slack Channel - Claude API Reference](04-API-Reference/Admin/beta-organization-claude-tag-slack-channels-delete.md)
 - [Review your organization's security posture with the security center | Claude Help Center](22-Safety-Policy/review-your-organization-s-security-posture-with-the-security-center.md)
-- [Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop | Claude Help Center](15-Claude-AI-Features/run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork.md)
+- Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop | Claude Help Center — <https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork>
 - [SEP-3392: Extension Lifecycle - Model Context Protocol](06-MCP-Tools/SEPs/seps-3392-extension-lifecycle.md)
 - [SEP-3398: Release Cycle Updates - Model Context Protocol](06-MCP-Tools/SEPs/seps-3398-release-cycle-updates.md)
 - [Set up multiple identity providers and split domains | Claude Help Center](15-Claude-AI-Features/set-up-multiple-identity-providers-and-split-domains.md)
@@ -9472,7 +10021,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Asana Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/asana.md)
 - [ASAPP Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/asapp.md)
 - [Assembled Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/assembled.md)
-- Assign a program to custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/17118092>
+- [Assign a program to custom roles on Enterprise plans | Claude Help Center](21-Account-Support/assign-a-program-to-custom-roles-on-enterprise-plans-claude-help-center.md)
 - Assign tasks from anywhere in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13947068-assign-tasks-to-claude-from-anywhere-in-cowork>
 - [Athena Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/athena.md)
 - [Atlassian Claude and Google Cloud case study | Claude by Anthropic](18-Industry-UseCases/atlassian.md)
@@ -9555,7 +10104,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Cancel a Dream - Claude API Reference](04-API-Reference/Endpoints/beta-dreams-cancel.md)
 - [Cancel a Message Batch - Claude API Reference](04-API-Reference/Endpoints/beta-messages-batches-cancel.md)
 - [Cancel a Message Batch - Claude API Reference](04-API-Reference/Endpoints/messages-batches-cancel.md)
-- [Cancel your organization's Team plan subscription | Claude Help Center](17-Billing-Plans/how-do-i-cancel-my-organization-s-team-plan-subscription.md)
+- Cancel your organization's Team plan subscription | Claude Help Center — <https://support.claude.com/en/articles/9267323-how-do-i-cancel-my-organization-s-team-plan-subscription>
 - Cancel your Pro, Max, or Ultra subscription | Claude Help Center — <https://support.claude.com/en/articles/8325617>
 - [Cancellation - Model Context Protocol](06-MCP-Tools/Spec-Archive/2025-06-18-basic-utilities-cancellation.md)
 - [Cancellation - Model Context Protocol](06-MCP-Tools/Spec-Archive/2025-11-25-basic-utilities-cancellation.md)
@@ -9633,7 +10182,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Code with GitHub Enterprise Server - Claude Code Docs](02-Claude-Code-CLI/github-enterprise-server.md)
 - [Claude Code Wrap-Up Allowance | Claude Help Center](02-Claude-Code-CLI/claude-code-wrap-up-allowance-claude-help-center.md)
 - [Claude Code: Common developer use cases | Claude Help Center](02-Claude-Code-CLI/claude-code-common-developer-use-cases.md)
-- Claude Cowork and chat are one Claude | Claude Help Center — <https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude>
+- [Claude Cowork and chat are one Claude | Claude Help Center](15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)
 - [Claude Cowork architecture overview | Claude Help Center](15-Claude-AI-Features/claude-cowork-architecture-overview.md)
 - [Claude Cowork | Claude by Anthropic](15-Claude-AI-Features/product-cowork.md)
 - [Claude Design admin guide for Team and Enterprise plans | Claude Help Center](21-Account-Support/claude-design-admin-guide-for-team-and-enterprise-plans.md)
@@ -9646,9 +10195,9 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Duet | Proactive AI agent for work](15-Claude-AI-Features/product-claude-duet.md)
 - [Claude Enterprise Admin API reference guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-admin-api-reference-guide.md)
 - [Claude Enterprise consumption guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-consumption-guide.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
 - [Claude Fable 5 - Claude Platform Docs](20-Models/models-fable-5-overview.md)
 - [Claude Fable 5 system prompts - Claude Platform Docs](20-Models/release-notes-system-prompts-claude-fable-5.md)
 - [Claude Fable 5.1 - Claude Platform Docs](20-Models/models-fable-5-1-overview.md)
@@ -9679,7 +10228,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Haiku 5.5 system prompts - Claude Platform Docs](20-Models/release-notes-system-prompts-claude-haiku-5-5.md)
 - [Claude in Amazon Bedrock (bedrock-mantle) - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)
 - [Claude in Chrome admin controls | Claude Help Center](13-Enterprise-Admin/claude-in-chrome-admin-controls.md)
-- [Claude in Chrome permissions guide | Claude Help Center](15-Claude-AI-Features/claude-in-chrome-permissions-guide.md)
+- Claude in Chrome permissions guide | Claude Help Center — <https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide>
 - [Claude in Chrome troubleshooting | Claude Help Center](15-Claude-AI-Features/claude-for-chrome-troubleshooting.md)
 - [Claude in Chrome | Claude by Anthropic](03-IDE-Integrations/claude-for-chrome.md)
 - [Claude in Microsoft Foundry - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)
@@ -9797,7 +10346,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Configuration and flags - Model Context Protocol](06-MCP-Tools/General/draft-tools-inspector-configuration.md)
 - [Configure auto mode - Claude Code Docs](02-Claude-Code-CLI/auto-mode-config.md)
 - [Configure cloud environments - Claude Code Docs](02-Claude-Code-CLI/cloud-environments.md)
-- [Configure custom data retention controls for Enterprise plans | Claude Help Center](13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterprise-plans.md)
+- Configure custom data retention controls for Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans>
 - [Configure Inference hooks - Claude Platform Docs](04-API-Reference/Other/manage-claude-inference-hooks-configuration.md)
 - [Configure permissions - Claude Code Docs](05-Agent-SDK/agent-sdk-permissions.md)
 - [Configure permissions - Claude Code Docs](02-Claude-Code-CLI/permissions.md)
@@ -9813,8 +10362,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Connect to MCP servers - Claude Code Docs](06-MCP-Tools/General/mcp-quickstart.md)
 - Connect to Microsoft 365 | Claude Help Center — <https://support.claude.com/en/articles/15183774>
 - [Connectors - Claude API Reference](04-API-Reference/Admin/beta-organization-analytics-connectors.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Constitutional Classifiers \ Anthropic](19-Reference/constitutional-classifiers.md)
 - [Content moderation - Claude Platform Docs](04-API-Reference/About/about-claude-use-case-guides-content-moderation.md)
 - [Context editing - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-context-editing.md)
@@ -10046,7 +10595,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Explore the .claude directory - Claude Code Docs](02-Claude-Code-CLI/claude-directory.md)
 - [Explore the context window - Claude Code Docs](02-Claude-Code-CLI/context-window.md)
 - Export your Claude data | Claude Help Center — <https://support.claude.com/en/articles/9450526>
-- [Export your organization's data | Claude Help Center](13-Enterprise-Admin/how-can-i-export-my-organization-s-data.md)
+- Export your organization's data | Claude Help Center — <https://support.claude.com/en/articles/13346720-how-can-i-export-my-organization-s-data>
 - [Extend Claude Code - Claude Code Docs](02-Claude-Code-CLI/features-overview.md)
 - [Extend Claude with skills - Claude Code Docs](08-Plugins-Skills/skills.md)
 - [Extended thinking - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-extended-thinking.md)
@@ -10163,13 +10712,13 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Get started with Claude Duet | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-duet.md)
 - Get started with Claude in Chrome | Claude Help Center — <https://support.claude.com/en/articles/12012173-getting-started-with-claude-in-chrome>
 - [Get started with Claude Managed Agents - Claude Platform Docs](04-API-Reference/Other/managed-agents-quickstart.md)
-- [Get started with Claude Motion | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-motion.md)
+- Get started with Claude Motion | Claude Help Center — <https://support.claude.com/en/articles/17454997-get-started-with-claude-motion>
 - [Get started with Claude Science | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-science.md)
-- Get started with Claude | Claude Help Center — <https://support.claude.com/en/articles/8114491-getting-started-with-claude>
+- [Get started with Claude | Claude Help Center](01-Getting-Started/getting-started-with-claude.md)
 - [Get started with custom connectors using remote MCP | Claude Help Center](14-Connectors/get-started-with-custom-connectors-using-remote-mcp-claude-help-center.md)
 - [Get started with smart reports | Claude Help Center](15-Claude-AI-Features/get-started-with-smart-reports.md)
 - [Get started with the desktop app - Claude Code Docs](16-Mobile-Desktop/desktop-quickstart.md)
-- [Get started with the Team plan | Claude Help Center](17-Billing-Plans/how-do-i-get-started-with-the-team-plan.md)
+- Get started with the Team plan | Claude Help Center — <https://support.claude.com/en/articles/9267247-how-do-i-get-started-with-the-team-plan>
 - [Get Token Usage By Dimension - Claude API Reference](04-API-Reference/Admin/http-beta-organization-analytics-usage-list.md)
 - [Get Token Usage Over Time - Claude API Reference](04-API-Reference/Admin/beta-organization-analytics-usage-report-list.md)
 - [Get Tunnel - Claude API Reference](04-API-Reference/Admin/beta-organization-mcp-tunnels-retrieve.md)
@@ -10227,8 +10776,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [How Anthropic teams use Claude Code | Claude by Anthropic](19-Reference/how-anthropic-teams-use-claude-code.md)
 - [How Anthropic teams use Claude Code | Claude by Anthropic](19-Reference/how-anthropic-teams-use-claude-code.md)
 - [How Australia uses Claude \ Anthropic](19-Reference/how-australia-uses-claude.md)
-- [How can I create and manage projects? | Claude Help Center](22-Safety-Policy/how-can-i-create-and-manage-projects.md)
-- [How can I get higher rate limits on the Claude API? | Claude Help Center](04-API-Reference/Other/how-can-i-advance-my-claude-api-usage-to-tier-2.md)
+- How can I create and manage projects? | Claude Help Center — <https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects>
+- How can I get higher rate limits on the Claude API? | Claude Help Center — <https://support.claude.com/en/articles/10366389-how-can-i-advance-my-claude-api-usage-to-tier-2>
 - [How Canada uses Claude \ Anthropic](19-Reference/how-canada-uses-claude.md)
 - [How Claude Code is used in practice \ Anthropic](19-Reference/claude-code-expertise.md)
 - [How Claude Code uses prompt caching - Claude Code Docs](02-Claude-Code-CLI/prompt-caching.md)
@@ -10259,7 +10808,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [How to update Claude for iOS | Claude Help Center](16-Mobile-Desktop/how-to-update-claude-for-ios.md)
 - [How to use Claude in your preferred language | Claude Help Center](15-Claude-AI-Features/how-to-use-claude-in-your-preferred-language.md)
 - [How to use Link by Stripe with Claude Duet | Claude Help Center](15-Claude-AI-Features/how-to-use-link-by-stripe-with-claude-duet.md)
-- [How to use Shop Pay with Claude Duet | Claude Help Center](15-Claude-AI-Features/how-to-use-shop-pay-with-claude-duet.md)
+- How to use Shop Pay with Claude Duet | Claude Help Center — <https://support.claude.com/en/articles/17666489-how-to-use-shop-pay-with-claude-duet>
 - [How to use the single-cell-rna-qc skill with Claude · Claude Academy](15-Claude-AI-Features/how-to-use-the-single-cell-rna-qc-skill-with-claude.md)
 - [How tool use works - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-how-tool-use-works.md)
 - [How up-to-date is Claude's training data? | Claude Help Center](22-Safety-Policy/how-up-to-date-is-claude-s-training-data.md)
@@ -10276,7 +10825,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [IG Group Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/ig-group.md)
 - [Impel Claude case study | Claude by Anthropic](18-Industry-UseCases/impel.md)
 - Import and export your memory from Claude | Claude Help Center — <https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude>
-- [Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center](21-Account-Support/important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)
+- Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center — <https://support.claude.com/en/articles/10276682-important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning>
 - [Improving frontend design through Skills | Claude by Anthropic](08-Plugins-Skills/improving-frontend-design-through-skills.md)
 - [Increase output consistency - Claude Platform Docs](04-API-Reference/Test-Evaluate/test-and-evaluate-strengthen-guardrails-increase-consistency.md)
 - [Increase Requests - Claude API Reference](04-API-Reference/Admin/beta-organization-spend-limits-increase-requests.md)
@@ -10287,8 +10836,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Install and manage plugins - Claude Code Docs](08-Plugins-Skills/discover-plugins.md)
 - [Install and manage plugins - Claude Code Docs](08-Plugins-Skills/discover-plugins.md)
 - [Install Claude Desktop | Claude Help Center](16-Mobile-Desktop/installing-claude-desktop.md)
-- [Install Claude for Android | Claude Help Center](16-Mobile-Desktop/install-claude-for-android.md)
-- [Install Claude for iOS | Claude Help Center](16-Mobile-Desktop/installing-claude-for-ios.md)
+- Install Claude for Android | Claude Help Center — <https://support.claude.com/en/articles/9612887-install-claude-for-android>
+- Install Claude for iOS | Claude Help Center — <https://support.claude.com/en/articles/9266462-installing-claude-for-ios>
 - [Installation Settings - Claude API Reference](04-API-Reference/Admin/beta-organization-plugins-installation-settings.md)
 - [Interactive mode - Claude Code Docs](02-Claude-Code-CLI/interactive-mode.md)
 - [Intercept and control agent behavior with hooks - Claude Code Docs](05-Agent-SDK/agent-sdk-hooks.md)
@@ -10339,7 +10888,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Legora Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/legora.md)
 - [Let Claude coordinate ongoing work with Projects - Claude Code Docs](02-Claude-Code-CLI/claude-projects.md)
 - [Let Claude use your computer from the CLI - Claude Code Docs](02-Claude-Code-CLI/computer-use.md)
-- Let Claude use your computer in Cowork | Claude Help Center — <https://support.claude.com/en/articles/14128542-computer-use-safety>
+- [Let Claude use your computer in Cowork | Claude Help Center](15-Claude-AI-Features/computer-use-safety.md)
 - [Let team members run smart reports for specific groups | Claude Help Center](13-Enterprise-Admin/let-team-members-run-smart-reports-for-specific-groups.md)
 - [Lex Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lex.md)
 - [LG CNS Claude Code case study | Claude by Anthropic](18-Industry-UseCases/lg-cns.md)
@@ -10460,13 +11009,13 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [MagicSchool Q&A | Claude Platform (API) | Claude by Anthropic](18-Industry-UseCases/magicschool-qa.md)
 - [Manage Claude Code plugins for your organization - Claude Code Docs](08-Plugins-Skills/plugins-org.md)
 - [Manage costs effectively - Claude Code Docs](17-Billing-Plans/costs.md)
-- [Manage custom roles on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)
+- Manage custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans>
 - [Manage groups and group spend limits on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)
-- Manage members on Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13133750-managing-members-on-team-and-enterprise-plans>
+- [Manage members on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/managing-members-on-team-and-enterprise-plans.md)
 - [Manage mods for your organization - Claude Code Docs](08-Plugins-Skills/plugins-mods-admin.md)
 - [Manage multiple agents with agent view - Claude Code Docs](09-Agents-Patterns/agent-view.md)
 - [Manage pooled group budgets on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-pooled-group-budgets-on-enterprise-plans.md)
-- Manage project visibility and sharing | Claude Help Center — <https://support.claude.com/en/articles/9519189-project-visibility-and-sharing>
+- [Manage project visibility and sharing | Claude Help Center](15-Claude-AI-Features/project-visibility-and-sharing.md)
 - [Manage resources as code with ant apply - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-cli-apply.md)
 - [Manage sessions - Claude Code Docs](02-Claude-Code-CLI/sessions.md)
 - [Manage tool context - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-manage-tool-context.md)
@@ -10540,7 +11089,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Mods reference - Claude Code Docs](08-Plugins-Skills/plugins-mods-reference.md)
 - [Money Forward Claude Code case study | Claude by Anthropic](18-Industry-UseCases/money-forward.md)
 - [Monitor and troubleshoot self-hosted workers - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-sandboxes-operations.md)
-- [Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center](15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md)
+- Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center — <https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry>
 - [Monitoring - Claude Code Docs](13-Enterprise-Admin/monitoring-usage.md)
 - Monthly API credits for Max, Ultra, and Team plans | Claude Help Center — <https://support.claude.com/en/articles/17154008>
 - Move from standalone Claude Design to Claude | Claude Help Center — <https://support.claude.com/en/articles/17440474>
@@ -10591,7 +11140,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Organization - Claude API Reference](04-API-Reference/Endpoints/organization.md)
 - [Organization webhooks - Claude Platform Docs](04-API-Reference/Other/manage-claude-organization-webhooks.md)
 - [Organizations - Claude API Reference](04-API-Reference/Admin/compliance-organizations.md)
-- Organize your tasks with projects in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/14116274>
+- [Organize your tasks with projects in Claude Cowork | Claude Help Center](15-Claude-AI-Features/organize-your-tasks-with-projects-in-claude-cowork-claude-help-center.md)
 - [Otter Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/otter.md)
 - [Output styles - Claude Code Docs](02-Claude-Code-CLI/output-styles.md)
 - [Overview - Claude Code Docs](02-Claude-Code-CLI/code-home.md)
@@ -10646,7 +11195,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Ping - Model Context Protocol](06-MCP-Tools/Spec-Archive/2025-11-25-basic-utilities-ping.md)
 - [Ping - Model Context Protocol](06-MCP-Tools/Spec-Archive/2025-11-25-basic-utilities-ping.md)
 - [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing.md)
-- [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing-max.md)
+- [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing.md)
 - [Platforms and integrations - Claude Code Docs](02-Claude-Code-CLI/platforms.md)
 - [Playwright | Claude by Anthropic](08-Plugins-Skills/plugins-playwright.md)
 - [Plugin commands reference - Claude Code Docs](08-Plugins-Skills/plugins-cli-reference.md)
@@ -10661,7 +11210,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Plugins in the SDK - Claude Code Docs](05-Agent-SDK/agent-sdk-plugins.md)
 - [Plugins overview - Claude Code Docs](08-Plugins-Skills/plugins.md)
 - [Plugins overview - Claude Code Docs](08-Plugins-Skills/plugins.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Poll for Work - Claude API Reference](04-API-Reference/Endpoints/beta-environments-work-poll.md)
 - [Postman Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/postman.md)
 - [Powered by Claude | Claude by Anthropic](04-API-Reference/Other/partners-powered-by-claude.md)
@@ -10837,7 +11386,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Scaling Managed Agents with stable interfaces \ Anthropic](19-Reference/managed-agents.md)
 - [Scan your codebase for vulnerabilities - Claude Code Docs](02-Claude-Code-CLI/claude-security.md)
 - [Schedule recurring tasks in Claude Code Desktop - Claude Code Docs](16-Mobile-Desktop/desktop-scheduled-tasks.md)
-- [Schedule recurring tasks in Claude Cowork | Claude Help Center](15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md)
+- Schedule recurring tasks in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork>
 - [Scheduled deployments - Claude Platform Docs](04-API-Reference/Other/managed-agents-scheduled-deployments.md)
 - [Schema Reference - Model Context Protocol](06-MCP-Tools/Spec-Archive/2025-06-18-schema.md)
 - [Schema Reference - Model Context Protocol](06-MCP-Tools/Spec-Archive/2025-11-25-schema.md)
@@ -10889,8 +11438,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Set break reminders and quiet hours | Claude Help Center](15-Claude-AI-Features/set-break-reminders-and-quiet-hours.md)
 - [Set Plugin Installation Setting - Claude API Reference](04-API-Reference/Admin/beta-organization-plugins-installation-settings-set.md)
 - [Set Spend Limit - Claude API Reference](04-API-Reference/Admin/beta-organization-spend-limits-set.md)
-- [Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)
-- Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/16635803-set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans>
+- Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center — <https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization>
+- [Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans.md)
 - [Set up Claude Code for a HIPAA-ready organization - Claude Code Docs](02-Claude-Code-CLI/hipaa-setup.md)
 - [Set up Claude Code for your organization - Claude Code Docs](13-Enterprise-Admin/admin-setup.md)
 - [Set up Claude Code in a monorepo or large codebase - Claude Code Docs](02-Claude-Code-CLI/large-codebases.md)
@@ -11113,7 +11662,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Usage limit best practices | Claude Help Center](17-Billing-Plans/usage-limit-best-practices.md)
 - [Usage Report - Claude API Reference](04-API-Reference/Admin/beta-organization-analytics-usage-report.md)
 - [Usage Report - Claude API Reference](04-API-Reference/Admin/beta-organization-usage-report.md)
-- Use artifacts with a keyboard or screen reader | Claude Help Center — <https://support.claude.com/en/articles/17457950-use-artifacts-with-a-keyboard-or-screen-reader>
+- [Use artifacts with a keyboard or screen reader | Claude Help Center](15-Claude-AI-Features/use-artifacts-with-a-keyboard-or-screen-reader.md)
 - [Use Claude Code features in the SDK - Claude Code Docs](05-Agent-SDK/agent-sdk-claude-code-features.md)
 - [Use Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/claude-code-on-the-web.md)
 - [Use Claude Code in the cloud | Claude Help Center](02-Claude-Code-CLI/use-claude-code-in-the-cloud.md)
@@ -11122,13 +11671,13 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Use Claude Code with Chrome - Claude Code Docs](03-IDE-Integrations/chrome.md)
 - [Use Claude Code with your Pro, Max, or Ultra plan | Claude Help Center](17-Billing-Plans/using-claude-code-with-your-pro-or-max-plan.md)
 - Use Claude Code with your Team or Enterprise plan | Claude Help Center — <https://support.claude.com/en/articles/11845131-using-claude-code-with-your-team-or-enterprise-plan>
-- [Use Claude Cowork on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/use-claude-cowork-on-team-and-enterprise-plans-claude-help-center.md)
+- Use Claude Cowork on Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13455879>
 - [Use Claude Cowork on web, desktop, and mobile | Claude Help Center](16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md)
 - Use Claude Cowork safely | Claude Help Center — <https://support.claude.com/en/articles/13364135-using-cowork-safely>
 - Use Claude for Excel - Claude.ai Documentation — <https://support.claude.com/en/articles/12650343-using-claude-in-excel>
 - [Use Claude for M365 with third-party platforms - Claude.ai Documentation](15-Claude-AI-Features/use-claude-for-microsoft-365-with-third-party-platforms.md)
 - [Use Claude for PowerPoint - Claude.ai Documentation](15-Claude-AI-Features/using-claude-in-powerpoint.md)
-- [Use Claude in Chrome safely | Claude Help Center](15-Claude-AI-Features/using-claude-in-chrome-safely.md)
+- Use Claude in Chrome safely | Claude Help Center — <https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely>
 - [Use Claude in Google Docs, Sheets, and Slides | Claude Help Center](14-Connectors/use-claude-in-google-docs-sheets-and-slides.md)
 - [Use Claude in Xcode | Claude Help Center](15-Claude-AI-Features/using-claude-in-xcode.md)
 - [Use Claude Security | Claude Help Center](22-Safety-Policy/use-claude-security.md)
@@ -11136,11 +11685,11 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - Use Claude with iOS apps | Claude Help Center — <https://support.claude.com/en/articles/11869619-use-claude-with-ios-apps>
 - [Use Claude’s chat search and memory to build on previous context | Claude Help Center](15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md)
 - Use connectors to extend Claude's capabilities | Claude Help Center — <https://support.claude.com/en/articles/11176164->
-- Use dictation on Claude Mobile | Claude Help Center — <https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile>
+- [Use dictation on Claude Mobile | Claude Help Center](16-Mobile-Desktop/use-dictation-on-claude-mobile.md)
 - Use enterprise search | Claude Help Center — <https://support.claude.com/en/articles/12489464>
 - [Use Google Workspace connectors | Claude Help Center](13-Enterprise-Admin/using-the-google-drive-integration.md)
 - Use incognito chats | Claude Help Center — <https://support.claude.com/en/articles/12260368-using-incognito-chats>
-- [Use interactive connectors in Claude | Claude Help Center](14-Connectors/using-interactive-connectors-in-claude.md)
+- Use interactive connectors in Claude | Claude Help Center — <https://support.claude.com/en/articles/13454812-using-interactive-connectors-in-claude>
 - [Use live artifacts in Claude Cowork | Claude Help Center](15-Claude-AI-Features/use-live-artifacts-in-claude-cowork.md)
 - Use plugins in Claude | Claude Help Center — <https://support.claude.com/en/articles/13837440-use-plugins-in-cowork>
 - [Use quick entry with Claude Desktop on Mac | Claude Help Center](16-Mobile-Desktop/use-quick-entry-with-claude-desktop-on-mac.md)
@@ -11215,7 +11764,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [API versions - Claude Platform Docs](04-API-Reference/Endpoints/versioning.md)
 - [Vibe physics: The AI grad student \ Anthropic](19-Reference/vibe-physics.md)
 - [Vibecode Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vibecode.md)
-- [View usage analytics for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md)
+- View usage analytics for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans>
 - [Vision - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-vision.md)
 - [Warp Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/warp.md)
 - [Web client - Model Context Protocol](06-MCP-Tools/General/draft-tools-inspector-web.md)
@@ -11360,7 +11909,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [How employment is changing at Anthropic \ Anthropic](19-Reference/employment-at-anthropic.md)
 - [How scientists use Claude to accelerate research \ Anthropic](19-Reference/accelerating-scientific-research.md)
 - [How to use Link by Stripe with Claude Duet | Claude Help Center](15-Claude-AI-Features/how-to-use-link-by-stripe-with-claude-duet.md)
-- How to use Shop Pay with Claude Duet | Claude Help Center — <https://support.claude.com/en/articles/17666489>
+- [How to use Shop Pay with Claude Duet | Claude Help Center](15-Claude-AI-Features/how-to-use-shop-pay-with-claude-duet-claude-help-center.md)
 - [How we built Claude Code auto mode \ Anthropic](19-Reference/claude-code-auto-mode.md)
 - [How we built our multi-agent research system \ Anthropic](19-Reference/multi-agent-research-system.md)
 - [How we contain Claude across products \ Anthropic](19-Reference/how-we-contain-claude.md)
@@ -11472,7 +12021,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Add components to a plugin - Claude Code Docs](08-Plugins-Skills/plugins-components.md)
 - [Add Federation Rule Workspace - Claude API Reference](04-API-Reference/Admin/beta-organization-federation-rules-workspaces-add.md)
 - [Add Federation Rule Workspace - Claude API Reference](04-API-Reference/Endpoints/organization-federation-rules-workspaces-add.md)
-- Add or update your Claude Console organization's tax or VAT ID | Claude Help Center — <https://support.claude.com/en/articles/9889428-add-or-update-your-claude-console-organization-s-tax-or-vat-id>
+- [Add or update your Claude Console organization's tax or VAT ID | Claude Help Center](17-Billing-Plans/add-or-update-your-claude-console-organization-s-tax-or-vat-id.md)
 - [Add RBAC Group Member - Claude API Reference](04-API-Reference/Admin/beta-organization-rbac-groups-members-add.md)
 - [Add Session Resource - Claude API Reference](04-API-Reference/Endpoints/beta-sessions-resources-add.md)
 - [Add Workspace To Service Account - Claude API Reference](04-API-Reference/Admin/beta-organization-service-accounts-workspaces-add.md)
@@ -11569,7 +12118,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Anything Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/anything.md)
 - [API and data retention - Claude Platform Docs](04-API-Reference/Other/manage-claude-api-and-data-retention.md)
 - [API credits for Max, Ultra, and Team plans - Claude Platform Docs](04-API-Reference/About/about-claude-api-credits-for-subscribers.md)
-- API key best practices: keep your keys safe and secure | Claude Help Center — <https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure>
+- [API key best practices: keep your keys safe and secure | Claude Help Center](04-API-Reference/Other/api-key-best-practices-keeping-your-keys-safe-and-secure.md)
 - [API Keys - Claude API Reference](04-API-Reference/Admin/beta-organization-api-keys.md)
 - [API Keys - Claude API Reference](04-API-Reference/Endpoints/organization-api-keys.md)
 - [API overview - Claude Platform Docs](04-API-Reference/Endpoints/overview.md)
@@ -11765,7 +12314,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Code with GitHub Enterprise Server - Claude Code Docs](02-Claude-Code-CLI/github-enterprise-server.md)
 - [Claude computes a nine-loop amplitude in N=4 super-Yang-Mills \ Anthropic](19-Reference/yes-claude-can-do-nine-loops.md)
 - [Claude Corps \ Anthropic](15-Claude-AI-Features/claude-corps.md)
-- Claude Cowork and chat are one Claude | Claude Help Center — <https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude>
+- [Claude Cowork and chat are one Claude | Claude Help Center](15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)
 - Claude Cowork architecture overview | Claude Help Center — <https://support.claude.com/en/articles/14479288>
 - [Claude Cowork | Claude by Anthropic](15-Claude-AI-Features/product-cowork.md)
 - [Claude Design admin guide for Team and Enterprise plans | Claude Help Center](21-Account-Support/claude-design-admin-guide-for-team-and-enterprise-plans.md)
@@ -11773,9 +12322,9 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Desktop on Linux (beta) - Claude Code Docs](16-Mobile-Desktop/desktop-linux.md)
 - [Claude does cyber competitions \ Anthropic](19-Reference/cyber-competitions.md)
 - [Claude Enterprise consumption guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-consumption-guide.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
 - [Claude Fable 5 - Claude Platform Docs](20-Models/models-fable-5-overview.md)
 - [Claude Fable 5 and Claude Mythos 5 \ Anthropic](19-Reference/claude-fable-5-mythos-5.md)
 - [Claude Fable 5 system prompts - Claude Platform Docs](20-Models/release-notes-system-prompts-claude-fable-5.md)
@@ -11811,7 +12360,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude has improved on a longstanding lower bound for the fraction of zeros of the Riemann zeta function that satisfy the Riemann hypothesis \ Anthropic](19-Reference/riemann-zeta.md)
 - [Claude in Amazon Bedrock (bedrock-mantle) - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md)
 - [Claude in Amazon Bedrock: FedRAMP High and DoD IL4/5 \ Anthropic](19-Reference/claude-in-amazon-bedrock-fedramp-high.md)
-- [Claude in Chrome permissions guide | Claude Help Center](15-Claude-AI-Features/claude-in-chrome-permissions-guide.md)
+- Claude in Chrome permissions guide | Claude Help Center — <https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide>
 - [Claude in Chrome troubleshooting | Claude Help Center](15-Claude-AI-Features/claude-for-chrome-troubleshooting.md)
 - [Claude in Chrome | Claude by Anthropic](03-IDE-Integrations/claude-for-chrome.md)
 - [Claude in Microsoft Foundry - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md)
@@ -11952,8 +12501,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Connect to local MCP servers - Model Context Protocol](06-MCP-Tools/General/draft-develop-connect-local-servers.md)
 - [Connect to MCP servers - Claude Code Docs](06-MCP-Tools/General/mcp-quickstart.md)
 - [Connectors - Claude API Reference](04-API-Reference/Admin/beta-organization-analytics-connectors.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Constitutional AI: Harmlessness from AI feedback \ Anthropic](19-Reference/constitutional-ai-harmlessness-from-ai-feedback.md)
 - [Constitutional Classifiers \ Anthropic](19-Reference/constitutional-classifiers.md)
 - [Constitutional Classifiers \ Anthropic](19-Reference/constitutional-classifiers.md)
@@ -11993,7 +12542,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Create Agent - Claude API Reference](04-API-Reference/Endpoints/beta-agents-create.md)
 - [Admin API keys and tokens - Claude Platform Docs](04-API-Reference/Other/manage-claude-admin-api-keys.md)
 - [Create and edit files with Claude to eliminate hours of busy work · Claude Academy](15-Claude-AI-Features/create-and-edit-files-with-claude-to-eliminate-hours-of-busy-work.md)
-- Create and manage Workspaces in the Claude Console | Claude Help Center — <https://support.claude.com/en/articles/9796807-creating-and-managing-workspaces-in-the-claude-console>
+- [Create and manage Workspaces in the Claude Console | Claude Help Center](13-Enterprise-Admin/creating-and-managing-workspaces-in-the-claude-console.md)
 - [Create custom subagents - Claude Code Docs](09-Agents-Patterns/sub-agents.md)
 - [Create Deployment - Claude API Reference](04-API-Reference/Endpoints/beta-deployments-create.md)
 - [Create Enrollment URL - Claude API Reference](04-API-Reference/Endpoints/http-beta-user-profiles-create-enrollment-url.md)
@@ -12041,11 +12590,11 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Customer-managed encryption keys - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek.md)
 - [Customize keyboard shortcuts - Claude Code Docs](02-Claude-Code-CLI/keybindings.md)
 - [Customize sessions in self-hosted environments - Claude Code Docs](13-Enterprise-Admin/self-hosted-environments-configuration.md)
-- [Customize your Console appearance settings | Claude Help Center](15-Claude-AI-Features/customize-your-console-appearance-settings.md)
+- Customize your Console appearance settings | Claude Help Center — <https://support.claude.com/en/articles/13346458-customize-your-console-appearance-settings>
 - [Customize your status line - Claude Code Docs](02-Claude-Code-CLI/statusline.md)
 - [Cyber evaluations of Claude 4 \ Anthropic](19-Reference/claude-4-cyber.md)
 - [Cyber toolkits for LLMs \ Anthropic](19-Reference/cyber-toolkits.md)
-- [Cyber Verification Program | Claude Help Center](21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md)
+- Cyber Verification Program | Claude Help Center — <https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet>
 - [Cyera Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/cyera-qa.md)
 - [Cyera Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/cyera.md)
 - [Dario Amodei on American AI leadership \ Anthropic](19-Reference/statement-dario-amodei-american-ai-leadership.md)
@@ -12217,7 +12766,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Explore the context window - Claude Code Docs](02-Claude-Code-CLI/context-window.md)
 - [Exploring model welfare \ Anthropic](19-Reference/exploring-model-welfare.md)
 - [Export your Claude data | Claude Help Center](22-Safety-Policy/how-can-i-export-my-claude-data.md)
-- [Export your organization's data | Claude Help Center](13-Enterprise-Admin/how-can-i-export-my-organization-s-data.md)
+- Export your organization's data | Claude Help Center — <https://support.claude.com/en/articles/13346720-how-can-i-export-my-organization-s-data>
 - [Extend agents with skills - Claude Code Docs](05-Agent-SDK/agent-sdk-skills.md)
 - [Extend Claude Code - Claude Code Docs](02-Claude-Code-CLI/features-overview.md)
 - [Extend Claude with skills - Claude Code Docs](08-Plugins-Skills/skills.md)
@@ -12331,11 +12880,11 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Get started with Agent Skills in the API - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-quickstart.md)
 - [Get started with Claude - Claude Platform Docs](01-Getting-Started/get-started.md)
 - [Get started with Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/web-quickstart.md)
-- [Get started with Claude Cowork | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-cowork-claude-help-center.md)
+- Get started with Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13345190>
 - Get started with Claude Design | Claude Help Center — <https://support.claude.com/en/articles/14604416-get-started-with-claude-design>
 - [Get started with Claude Managed Agents - Claude Platform Docs](04-API-Reference/Other/managed-agents-quickstart.md)
 - [Get started with Claude Science | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-science.md)
-- [Get started with Claude | Claude Help Center](01-Getting-Started/get-started-with-claude.md)
+- Get started with Claude | Claude Help Center — <https://support.claude.com/en/articles/8114491-get-started-with-claude>
 - Get started with skill and plugin scanning | Claude Help Center — <https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning>
 - [Get started with smart reports | Claude Help Center](15-Claude-AI-Features/get-started-with-smart-reports.md)
 - [Get started with the desktop app - Claude Code Docs](16-Mobile-Desktop/desktop-quickstart.md)
@@ -12398,7 +12947,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [How Anthropic teams use Claude Code | Claude by Anthropic](19-Reference/how-anthropic-teams-use-claude-code.md)
 - [How Anthropic teams use Claude Code | Claude by Anthropic](19-Reference/how-anthropic-teams-use-claude-code.md)
 - [How Australia uses Claude \ Anthropic](19-Reference/how-australia-uses-claude.md)
-- How can I create and manage projects? | Claude Help Center — <https://support.claude.com/en/articles/9519177>
+- [How can I create and manage projects? | Claude Help Center](22-Safety-Policy/how-can-i-create-and-manage-projects-claude-help-center.md)
 - [How can I delete my Claude Console account? | Claude Help Center](21-Account-Support/how-can-i-delete-my-claude-console-account.md)
 - [How Canada uses Claude \ Anthropic](19-Reference/how-canada-uses-claude.md)
 - [How Claude Code is used in practice \ Anthropic](19-Reference/claude-code-expertise.md)
@@ -12411,7 +12960,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [How Claude's values vary by model and language \ Anthropic](19-Reference/claude-values-models-languages.md)
 - [How do I pay for my Claude API usage? | Claude Help Center](22-Safety-Policy/how-do-i-pay-for-my-claude-api-usage.md)
 - [How do I sign up for the Max plan? | Claude Help Center](17-Billing-Plans/how-do-i-sign-up-for-the-max-plan.md)
-- How do I use the playground? | Claude Help Center — <https://support.claude.com/en/articles/8606378-how-do-i-use-the-playground>
+- [How do I use the playground? | Claude Help Center](15-Claude-AI-Features/how-do-i-use-the-playground.md)
 - How do usage and length limits work? | Claude Help Center — <https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits>
 - [How people ask Claude for personal guidance \ Anthropic](19-Reference/claude-personal-guidance.md)
 - [How people use Claude for support and advice \ Anthropic](19-Reference/how-people-use-claude-for-support-advice-and-companionship.md)
@@ -12431,7 +12980,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [IG Group Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/ig-group.md)
 - [Impel Claude case study | Claude by Anthropic](18-Industry-UseCases/impel.md)
 - Import and export your memory from Claude | Claude Help Center — <https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude>
-- [Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center](21-Account-Support/important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)
+- Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center — <https://support.claude.com/en/articles/10276682-important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning>
 - [Improving Fable 5's safeguards \ Anthropic](19-Reference/improving-fable-5-s-biology-safeguards.md)
 - [Improving frontend design through Skills | Claude by Anthropic](08-Plugins-Skills/improving-frontend-design-through-skills.md)
 - [Improving our alignment and security practices \ Anthropic](19-Reference/improving-alignment-security-efforts.md)
@@ -12504,7 +13053,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Investigating three incidents in our cybersecurity evaluations \ Anthropic](19-Reference/investigating-incidents-cybersecurity-evals.md)
 - [Investigating unintended model actions in our evaluations and internal use \ Anthropic](19-Reference/investigating-unintended-model-actions.md)
 - [Investing in energy to secure America's AI future \ Anthropic](19-Reference/investing-in-energy-to-secure-america-s-ai-future.md)
-- Invite members to the Claude Console | Claude Help Center — <https://support.claude.com/en/articles/13443764-inviting-members-to-the-claude-console>
+- [Invite members to the Claude Console | Claude Help Center](04-API-Reference/Other/inviting-members-to-the-claude-console.md)
 - [Invites - Claude API Reference](04-API-Reference/Admin/beta-organization-invites.md)
 - [Invites - Claude API Reference](04-API-Reference/Endpoints/organization-invites.md)
 - [Inviting hard questions \ Anthropic](19-Reference/hard-questions.md)
@@ -12539,7 +13088,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Legal summarization - Claude Platform Docs](04-API-Reference/About/about-claude-use-case-guides-legal-summarization.md)
 - [Legora Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/legora.md)
 - [Let Claude coordinate ongoing work with Projects - Claude Code Docs](02-Claude-Code-CLI/claude-projects.md)
-- [Let Claude use your computer in Cowork | Claude Help Center](15-Claude-AI-Features/let-claude-use-your-computer-in-cowork.md)
+- Let Claude use your computer in Cowork | Claude Help Center — <https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork>
 - [Lex Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lex.md)
 - [LG CNS Claude Code case study | Claude by Anthropic](18-Industry-UseCases/lg-cns.md)
 - [Life sciences AI adoption index | Claude by Anthropic](18-Industry-UseCases/life-sciences-ai-adoption-index.md)
@@ -12648,12 +13197,12 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Making frontier cybersecurity capabilities available to defenders \ Anthropic](19-Reference/claude-code-security.md)
 - [Manage Claude Code plugins for your organization - Claude Code Docs](08-Plugins-Skills/plugins-org.md)
 - [Manage costs effectively - Claude Code Docs](17-Billing-Plans/costs.md)
-- [Manage custom roles on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)
-- Manage members on Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13133750-managing-members-on-team-and-enterprise-plans>
+- Manage custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans>
+- [Manage members on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/managing-members-on-team-and-enterprise-plans.md)
 - [Manage model access for your organization | Claude Help Center](13-Enterprise-Admin/manage-model-access-for-your-organization.md)
 - [Manage mods for your organization - Claude Code Docs](08-Plugins-Skills/plugins-mods-admin.md)
 - [Manage multiple agents with agent view - Claude Code Docs](09-Agents-Patterns/agent-view.md)
-- [Manage plugins for your organization | Claude Help Center](22-Safety-Policy/manage-plugins-for-your-organization.md)
+- Manage plugins for your organization | Claude Help Center — <https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization>
 - [Manage resources as code with ant apply - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-cli-apply.md)
 - [Manage sessions - Claude Code Docs](02-Claude-Code-CLI/sessions.md)
 - [Manage tool context - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-manage-tool-context.md)
@@ -12732,7 +13281,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Mods reference - Claude Code Docs](08-Plugins-Skills/plugins-mods-reference.md)
 - [Money Forward Claude Code case study | Claude by Anthropic](18-Industry-UseCases/money-forward.md)
 - [Monitor and troubleshoot self-hosted workers - Claude Platform Docs](04-API-Reference/Other/managed-agents-self-hosted-sandboxes-operations.md)
-- Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center — <https://support.claude.com/en/articles/14477985-monitor-cowork-activity-with-opentelemetry>
+- [Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center](15-Claude-AI-Features/monitor-cowork-activity-with-opentelemetry.md)
 - [Monitoring - Claude Code Docs](13-Enterprise-Admin/monitoring-usage.md)
 - Monthly API credits for Max and Team plans | Claude Help Center — <https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-and-team-plans>
 - [Moral self-correction in large language models \ Anthropic](19-Reference/the-capacity-for-moral-self-correction-in-large-language-models.md)
@@ -12812,7 +13361,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Piloting Claude in Chrome | Claude by Anthropic](19-Reference/claude-for-chrome.md)
 - [Piloting Claude in Chrome | Claude by Anthropic](19-Reference/claude-for-chrome.md)
 - [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing.md)
-- [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing-max.md)
+- [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing.md)
 - [Platforms and integrations - Claude Code Docs](02-Claude-Code-CLI/platforms.md)
 - [Playwright | Claude by Anthropic](08-Plugins-Skills/plugins-playwright.md)
 - [Plugin commands reference - Claude Code Docs](08-Plugins-Skills/plugins-cli-reference.md)
@@ -12827,7 +13376,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Plugins API - Claude Platform Docs](04-API-Reference/Other/manage-claude-plugins-api.md)
 - [Plugins overview - Claude Code Docs](08-Plugins-Skills/plugins.md)
 - [Plugins overview - Claude Code Docs](08-Plugins-Skills/plugins.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Point of Contact for Authorities and Regulators | Claude Help Center](22-Safety-Policy/point-of-contact-for-authorities-and-regulators.md)
 - [Poll for Work - Claude API Reference](04-API-Reference/Endpoints/beta-environments-work-poll.md)
 - [Postman Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/postman.md)
@@ -12870,7 +13419,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Protecting the wellbeing of our users \ Anthropic](19-Reference/protecting-well-being-of-users.md)
 - [Publish and distribute a plugin - Claude Code Docs](08-Plugins-Skills/plugins-publish.md)
 - [Pulpit AI Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/pulpit-ai.md)
-- [Purchase and manage seats on Enterprise plans | Claude Help Center](17-Billing-Plans/purchasing-and-managing-seats-on-enterprise-plans.md)
+- Purchase and manage seats on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans>
 - [Purchase and manage seats on Team plans | Claude Help Center](17-Billing-Plans/purchasing-and-managing-seats-on-team-plans.md)
 - [Push events into a running session with channels - Claude Code Docs](02-Claude-Code-CLI/channels.md)
 - [PwC Claude Code case study | Claude by Anthropic](18-Industry-UseCases/pwc-qa.md)
@@ -12988,7 +13537,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Scaling laws of learning from repeated data \ Anthropic](19-Reference/scaling-laws-and-interpretability-of-learning-from-repeated-data.md)
 - [Scan your codebase for vulnerabilities - Claude Code Docs](02-Claude-Code-CLI/claude-security.md)
 - [Schedule recurring tasks in Claude Code Desktop - Claude Code Docs](16-Mobile-Desktop/desktop-scheduled-tasks.md)
-- Schedule recurring tasks in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork>
+- [Schedule recurring tasks in Claude Cowork | Claude Help Center](15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)
 - [Scheduled deployments - Claude Platform Docs](04-API-Reference/Other/managed-agents-scheduled-deployments.md)
 - [Scientific Computing Charter - Model Context Protocol](06-MCP-Tools/Community/community-interest-groups-scientific-computing.md)
 - [Scribd Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/scribd.md)
@@ -13023,8 +13572,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Set a default model for your organization | Claude Help Center](13-Enterprise-Admin/set-a-default-model-for-your-organization.md)
 - [Set Plugin Installation Setting - Claude API Reference](04-API-Reference/Admin/beta-organization-plugins-installation-settings-set.md)
 - [Set Spend Limit - Claude API Reference](04-API-Reference/Admin/beta-organization-spend-limits-set.md)
-- Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center — <https://support.claude.com/en/articles/17444462>
-- Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/16635803-set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans>
+- [Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)
+- [Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans.md)
 - [Set up Claude Code for a HIPAA-ready organization - Claude Code Docs](02-Claude-Code-CLI/hipaa-setup.md)
 - [Set up Claude Code for your organization - Claude Code Docs](13-Enterprise-Admin/admin-setup.md)
 - [Set up Claude Code in a monorepo or large codebase - Claude Code Docs](02-Claude-Code-CLI/large-codebases.md)
@@ -13183,7 +13732,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [TypeScript SDK - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-sdks-typescript.md)
 - [U.S. elections readiness \ Anthropic](19-Reference/us-elections-readiness.md)
 - [Understanding and addressing AI harms \ Anthropic](19-Reference/our-approach-to-understanding-and-addressing-ai-harms.md)
-- [Use Claude's personalization features | Claude Help Center](15-Claude-AI-Features/use-claude-s-personalization-features-claude-help-center.md)
+- Understanding Claude's personalization features | Claude Help Center — <https://support.claude.com/en/articles/10185728>
 - [Understanding your Claude API invoices | Claude Help Center](04-API-Reference/Other/understanding-your-claude-api-invoices.md)
 - [Unpause Deployment - Claude API Reference](04-API-Reference/Endpoints/beta-deployments-unpause.md)
 - [Update a Credential - Claude API Reference](04-API-Reference/Endpoints/beta-vaults-credentials-update.md)
@@ -13240,7 +13789,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Use Claude Code with your Pro, Max, or Ultra plan | Claude Help Center](17-Billing-Plans/using-claude-code-with-your-pro-or-max-plan.md)
 - Use Claude Cowork on Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13455879-cowork-for-team-and-enterprise-plans>
 - [Use Claude Cowork on web, desktop, and mobile | Claude Help Center](16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md)
-- [Use Claude Cowork safely | Claude Help Center](15-Claude-AI-Features/use-claude-cowork-safely-claude-help-center.md)
+- Use Claude Cowork safely | Claude Help Center — <https://support.claude.com/en/articles/13364135>
 - [Use Claude for Education at your university | Claude Help Center](15-Claude-AI-Features/use-claude-for-education-at-your-university.md)
 - [Use Claude for M365 with third-party platforms - Claude.ai Documentation](15-Claude-AI-Features/use-claude-for-microsoft-365-with-third-party-platforms.md)
 - [Use Claude in Google Docs, Sheets, and Slides | Claude Help Center](14-Connectors/use-claude-in-google-docs-sheets-and-slides.md)
@@ -13252,7 +13801,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - Use research on Claude | Claude Help Center — <https://support.claude.com/en/articles/11088861-using-research-on-claude>
 - [Use skills in Claude | Claude Help Center](02-Claude-Code-CLI/using-skills-in-claude.md)
 - [Use the built-in browser in Claude Cowork | Claude Help Center](15-Claude-AI-Features/use-the-built-in-browser-in-claude-cowork.md)
-- [Use the GitHub integration | Claude Help Center](14-Connectors/use-the-github-integration.md)
+- Use the GitHub integration | Claude Help Center — <https://support.claude.com/en/articles/10167454-use-the-github-integration>
 - [Use the mods API - Claude Code Docs](08-Plugins-Skills/plugins-mods-api.md)
 - Use voice mode | Claude Help Center — <https://support.claude.com/en/articles/11101966-use-voice-mode>
 - [Use WIF with AWS - Claude Platform Docs](04-API-Reference/Other/manage-claude-wif-providers-aws.md)
@@ -13385,7 +13934,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Archive Service Account - Claude API Reference](04-API-Reference/Endpoints/organization-service-accounts-archive.md)
 - [Archive Workspace - Claude API Reference](04-API-Reference/Endpoints/organization-workspaces-archive.md)
 - [Artifact usage promotion | Claude Help Center](22-Safety-Policy/artifact-usage-promotion.md)
-- [Assign a program to custom roles on Enterprise plans | Claude Help Center](21-Account-Support/assign-a-program-to-custom-roles-on-enterprise-plans.md)
+- Assign a program to custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/17118092-assign-a-program-to-custom-roles-on-enterprise-plans>
 - [Barclays scales Claude to upgrade operations and improve client experience \ Anthropic](19-Reference/barclays-scales-claude.md)
 - [Browser and computer use with the SDK toolsets - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-browser-use-sdk.md)
 - [Building AI agents for financial services | Claude by Anthropic](09-Agents-Patterns/building-ai-agents-in-financial-services.md)
@@ -13455,7 +14004,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Get Service Account - Claude API Reference](04-API-Reference/Endpoints/organization-service-accounts-retrieve.md)
 - [Get Service Account Workspace Member - Claude API Reference](04-API-Reference/Endpoints/organization-workspaces-service-accounts-retrieve.md)
 - Get started with Claude Dashboards | Claude Help Center — <https://support.claude.com/en/articles/17454700-get-started-with-claude-dashboards>
-- [Get started with Claude Motion | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-motion.md)
+- Get started with Claude Motion | Claude Help Center — <https://support.claude.com/en/articles/17454997-get-started-with-claude-motion>
 - [Get Token Usage Over Time - Claude API Reference](04-API-Reference/Admin/beta-organization-analytics-usage-report-list.md)
 - [Get Token Usage Over Time - Claude API Reference](04-API-Reference/Admin/http-beta-organization-analytics-usage-report-list.md)
 - [Get User - Claude API Reference](04-API-Reference/Endpoints/organization-users-retrieve.md)
@@ -13534,7 +14083,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Session threads - Claude Platform Docs](04-API-Reference/Other/managed-agents-session-threads.md)
 - [Set Plugin Installation Setting - Claude API Reference](04-API-Reference/Admin/beta-organization-plugins-installation-settings-set.md)
 - [Set Spend Limit - Claude API Reference](04-API-Reference/Admin/beta-organization-spend-limits-set.md)
-- [Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center](13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)
+- Set up and manage the new unified Claude experience for your Enterprise organization | Claude Help Center — <https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization>
 - [Set up Claude Code for a HIPAA-ready organization - Claude Code Docs](02-Claude-Code-CLI/hipaa-setup.md)
 - [Set up Claude for Intune | Claude Help Center](15-Claude-AI-Features/set-up-claude-for-intune.md)
 - [Shares - Claude API Reference](04-API-Reference/Admin/beta-organization-plugins-shares.md)
@@ -13542,7 +14091,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Summaries - Claude API Reference](04-API-Reference/Admin/http-beta-organization-analytics-summaries.md)
 - [Test a mod - Claude Code Docs](08-Plugins-Skills/plugins-mods-test.md)
 - [This system card describes Claude Opus 5, the latest large language model from…](19-Reference/this-system-card-describes-claude-opus-5-the-latest-large-language-model-from.md)
-- [Claude Opus 5 5 System Card B473Df8343](19-Reference/claude-opus-5-5-system-card.md)
+- [This system card describes Claude Opus 5.5, the latest Opus-class large…](19-Reference/claude-opus-5-5-system-card.md)
 - [Troubleshoot a mod - Claude Code Docs](08-Plugins-Skills/plugins-mods-troubleshoot.md)
 - [Update API Key - Claude API Reference](04-API-Reference/Endpoints/organization-api-keys-update.md)
 - [Update Compliance Settings - Claude API Reference](04-API-Reference/Endpoints/organization-compliance-settings-update.md)
@@ -13558,7 +14107,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Update Workspace Member - Claude API Reference](04-API-Reference/Endpoints/organization-workspaces-members-update.md)
 - [Usage Report - Claude API Reference](04-API-Reference/Admin/beta-organization-analytics-usage-report.md)
 - [Usage Report - Claude API Reference](04-API-Reference/Admin/http-beta-organization-analytics-usage-report.md)
-- Use artifacts with a keyboard or screen reader | Claude Help Center — <https://support.claude.com/en/articles/17457950-use-artifacts-with-a-keyboard-or-screen-reader>
+- [Use artifacts with a keyboard or screen reader | Claude Help Center](15-Claude-AI-Features/use-artifacts-with-a-keyboard-or-screen-reader.md)
 - Use Claude Code (local mode) and Claude Cowork (local mode) on a HIPAA-ready Enterprise plan | Claude Help Center — <https://support.claude.com/en/articles/17318731-use-claude-code-local-mode-and-claude-cowork-local-mode-on-a-hipaa-ready-enterprise-plan>
 - [Use Claude in Google Docs, Sheets, and Slides | Claude Help Center](14-Connectors/use-claude-in-google-docs-sheets-and-slides.md)
 - [Use the mods API - Claude Code Docs](08-Plugins-Skills/plugins-mods-api.md)
@@ -13726,8 +14275,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Cancel a Dream - Claude API Reference](04-API-Reference/Endpoints/beta-dreams-cancel.md)
 - [Cancel a Message Batch - Claude API Reference](04-API-Reference/Endpoints/beta-messages-batches-cancel.md)
 - [Cancel a Message Batch - Claude API Reference](04-API-Reference/Endpoints/messages-batches-cancel.md)
-- [Cancel your organization's Team plan subscription | Claude Help Center](17-Billing-Plans/how-do-i-cancel-my-organization-s-team-plan-subscription.md)
-- Cancel your Pro or Max subscription | Claude Help Center — <https://support.claude.com/en/articles/8325617-how-do-i-cancel-my-paid-claude-subscription>
+- Cancel your organization's Team plan subscription | Claude Help Center — <https://support.claude.com/en/articles/9267323-how-do-i-cancel-my-organization-s-team-plan-subscription>
+- [Cancel your Pro, Max, or Ultra subscription | Claude Help Center](17-Billing-Plans/how-do-i-cancel-my-paid-claude-subscription.md)
 - [Canva Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/canva.md)
 - [Canva Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/canva.md)
 - [Carta Healthcare Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/carta-healthcare.md)
@@ -13789,9 +14338,9 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Desktop on Linux (beta) - Claude Code Docs](16-Mobile-Desktop/desktop-linux.md)
 - [Claude discovers a novel enzyme system \ Anthropic](19-Reference/claude-discovers-novel-enzyme-system.md)
 - [Claude Enterprise consumption guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-consumption-guide.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
 - [Claude Fable 5 - Claude Platform Docs](20-Models/models-fable-5-overview.md)
 - [Claude Fable 5 one-time free credits promotion | Claude Help Center](17-Billing-Plans/claude-fable-5-one-time-free-credits-promotion-claude-help-center.md)
 - [Claude Fable 5 system prompts - Claude Platform Docs](20-Models/release-notes-system-prompts-claude-fable-5.md)
@@ -13923,7 +14472,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Set up CMEK with AWS KMS - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-aws-kms.md)
 - [Set up CMEK with Azure Key Vault - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-azure-key-vault.md)
 - [Configure cloud environments - Claude Code Docs](02-Claude-Code-CLI/cloud-environments.md)
-- [Configure custom data retention controls for Enterprise plans | Claude Help Center](13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterprise-plans.md)
+- Configure custom data retention controls for Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans>
 - [Set up CMEK with Google Cloud KMS - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-google-cloud-kms.md)
 - [Configure Inference hooks - Claude Platform Docs](04-API-Reference/Other/manage-claude-inference-hooks-configuration.md)
 - [Configure permissions - Claude Code Docs](05-Agent-SDK/agent-sdk-permissions.md)
@@ -13939,8 +14488,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Connect your tools to unlock a smarter, more capable AI companion · Claude Academy](15-Claude-AI-Features/connect-your-tools-to-unlock-a-smarter-more-capable-ai-companion.md)
 - [Connectors - Claude API Reference](04-API-Reference/Admin/http-beta-organization-analytics-connectors.md)
 - [Connectors - Claude API Reference](04-API-Reference/Admin/http-beta-organization-analytics-connectors.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Constitutional Classifiers \ Anthropic](19-Reference/constitutional-classifiers.md)
 - [Content moderation - Claude Platform Docs](04-API-Reference/About/about-claude-use-case-guides-content-moderation.md)
 - [Context editing - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-context-editing.md)
@@ -14019,7 +14568,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Customize keyboard shortcuts - Claude Code Docs](02-Claude-Code-CLI/keybindings.md)
 - [Customize sessions in self-hosted environments - Claude Code Docs](13-Enterprise-Admin/self-hosted-environments-configuration.md)
 - [Customize your status line - Claude Code Docs](02-Claude-Code-CLI/statusline.md)
-- Cyber Verification Program | Claude Help Center — <https://support.claude.com/en/articles/14604842-cyber-verification-program>
+- [Cyber Verification Program | Claude Help Center](21-Account-Support/cyber-verification-program.md)
 - [Cyera Claude Cowork case study | Claude by Anthropic](18-Industry-UseCases/cyera-qa.md)
 - [Cyera Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/cyera.md)
 - [Data residency - Claude Platform Docs](04-API-Reference/Other/manage-claude-data-residency.md)
@@ -14216,14 +14765,14 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Get started with Claude - Claude Platform Docs](01-Getting-Started/get-started.md)
 - [Get started with Claude Code in the cloud - Claude Code Docs](02-Claude-Code-CLI/web-quickstart.md)
 - [Get started with Claude Compliance API integrations | Claude Help Center](14-Connectors/get-started-with-claude-compliance-api-integrations.md)
-- [Get started with Claude Cowork | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-cowork-claude-help-center.md)
+- Get started with Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13345190>
 - Get started with Claude Design | Claude Help Center — <https://support.claude.com/en/articles/14604416-get-started-with-claude-design>
 - [Get started with Claude Docs | Claude Help Center](15-Claude-AI-Features/get-started-with-claude-docs.md)
 - [Get started with Claude Managed Agents - Claude Platform Docs](04-API-Reference/Other/managed-agents-quickstart.md)
 - Get started with custom connectors using remote MCP | Claude Help Center — <https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp>
 - [Get started with smart reports | Claude Help Center](15-Claude-AI-Features/get-started-with-smart-reports.md)
 - [Get started with the desktop app - Claude Code Docs](16-Mobile-Desktop/desktop-quickstart.md)
-- [Get started with the Team plan | Claude Help Center](17-Billing-Plans/how-do-i-get-started-with-the-team-plan.md)
+- Get started with the Team plan | Claude Help Center — <https://support.claude.com/en/articles/9267247-how-do-i-get-started-with-the-team-plan>
 - [Get structured output from agents - Claude Code Docs](05-Agent-SDK/agent-sdk-structured-outputs.md)
 - [Get Tunnel - Claude API Reference](04-API-Reference/Admin/beta-organization-mcp-tunnels-retrieve.md)
 - [Get Tunnel - Claude API Reference](04-API-Reference/Endpoints/platform-claude-com-http-beta-tunnels-retrieve.md)
@@ -14272,8 +14821,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Hooks reference - Claude Code Docs](07-Hooks/hooks.md)
 - [Host and maintain a marketplace - Claude Code Docs](08-Plugins-Skills/plugins-host-marketplace.md)
 - [Hostinger Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/hostinger.md)
-- [How can I create and manage projects? | Claude Help Center](22-Safety-Policy/how-can-i-create-and-manage-projects.md)
-- [How can I get higher rate limits on the Claude API? | Claude Help Center](04-API-Reference/Other/how-can-i-advance-my-claude-api-usage-to-tier-2.md)
+- How can I create and manage projects? | Claude Help Center — <https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects>
+- How can I get higher rate limits on the Claude API? | Claude Help Center — <https://support.claude.com/en/articles/10366389-how-can-i-advance-my-claude-api-usage-to-tier-2>
 - [How Claude Code uses prompt caching - Claude Code Docs](02-Claude-Code-CLI/prompt-caching.md)
 - [How Claude Code works - Claude Code Docs](02-Claude-Code-CLI/how-claude-code-works.md)
 - [How Claude marks AI-generated content | Claude Help Center](15-Claude-AI-Features/how-claude-marks-ai-generated-content.md)
@@ -14282,7 +14831,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - How do usage and length limits work? | Claude Help Center — <https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits>
 - [How is my Team plan bill calculated? | Claude Help Center](17-Billing-Plans/how-is-my-team-plan-bill-calculated.md)
 - [How people use Claude for support and advice \ Anthropic](19-Reference/research-how-people-use-claude-for-support-advice-and-companionship.md)
-- How SCIM sync works for Enterprise organizations | Claude Help Center — <https://support.claude.com/en/articles/14499648>
+- [How SCIM sync works for Enterprise organizations | Claude Help Center](13-Enterprise-Admin/how-scim-sync-works-for-enterprise-organizations-claude-help-center.md)
 - [How the agent loop works - Claude Code Docs](05-Agent-SDK/agent-sdk-agent-loop.md)
 - [How to create a skill with Claude through conversation · Claude Academy](15-Claude-AI-Features/how-to-create-a-skill-with-claude-through-conversation.md)
 - [How to get support for Claude for Government | Claude Help Center](15-Claude-AI-Features/how-to-get-support-for-claude-for-government.md)
@@ -14309,7 +14858,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Inscribe Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/inscribe.md)
 - [Install and manage plugins - Claude Code Docs](08-Plugins-Skills/discover-plugins.md)
 - [Install and manage plugins - Claude Code Docs](08-Plugins-Skills/discover-plugins.md)
-- [Install Claude for iOS | Claude Help Center](16-Mobile-Desktop/installing-claude-for-ios.md)
+- Install Claude for iOS | Claude Help Center — <https://support.claude.com/en/articles/9266462-installing-claude-for-ios>
 - [Interactive mode - Claude Code Docs](02-Claude-Code-CLI/interactive-mode.md)
 - [Intercept and control agent behavior with hooks - Claude Code Docs](05-Agent-SDK/agent-sdk-hooks.md)
 - [Intercom Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/customers-intercom.md)
@@ -14440,7 +14989,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Manage Claude Code plugins for your organization - Claude Code Docs](08-Plugins-Skills/plugins-org.md)
 - [Manage costs effectively - Claude Code Docs](17-Billing-Plans/costs.md)
 - [Manage multiple agents with agent view - Claude Code Docs](09-Agents-Patterns/agent-view.md)
-- Manage plugins for your organization | Claude Help Center — <https://support.claude.com/en/articles/13837433-manage-cowork-plugins-for-your-organization>
+- [Manage plugins for your organization | Claude Help Center](22-Safety-Policy/manage-cowork-plugins-for-your-organization.md)
 - [Manage pooled group budgets on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-pooled-group-budgets-on-enterprise-plans.md)
 - [Manage resources as code with ant apply - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-cli-apply.md)
 - [Manage sessions - Claude Code Docs](02-Claude-Code-CLI/sessions.md)
@@ -14605,7 +15154,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Plugins - Claude API Reference](04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics-plugins.md)
 - [Plugins overview - Claude Code Docs](08-Plugins-Skills/plugins.md)
 - [Plugins overview - Claude Code Docs](08-Plugins-Skills/plugins.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Poll for Work - Claude API Reference](04-API-Reference/Endpoints/beta-environments-work-poll.md)
 - [Postman Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/postman.md)
 - [Powered by Claude | Claude by Anthropic](04-API-Reference/Other/partners-powered-by-claude.md)
@@ -14638,7 +15187,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Public links for shared chats | Claude Help Center](15-Claude-AI-Features/public-links-for-shared-chats.md)
 - [Publish and distribute a plugin - Claude Code Docs](08-Plugins-Skills/plugins-publish.md)
 - [Pulpit AI Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/pulpit-ai.md)
-- [Purchase and manage seats on Enterprise plans | Claude Help Center](17-Billing-Plans/purchasing-and-managing-seats-on-enterprise-plans.md)
+- Purchase and manage seats on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans>
 - [Purchase and manage seats on Team plans | Claude Help Center](17-Billing-Plans/purchasing-and-managing-seats-on-team-plans.md)
 - [Push events into a running session with channels - Claude Code Docs](02-Claude-Code-CLI/channels.md)
 - [PwC Claude Code case study | Claude by Anthropic](18-Industry-UseCases/pwc-qa.md)
@@ -14681,8 +15230,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Remove User - Claude API Reference](04-API-Reference/Admin/platform-claude-com-beta-organization-users-remove.md)
 - [Remove Workspace From Service Account - Claude API Reference](04-API-Reference/Admin/beta-organization-service-accounts-workspaces-remove.md)
 - [Replit Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/replit.md)
-- [Report, block, and remove content from Claude | Claude Help Center](22-Safety-Policy/report-block-and-remove-content-from-claude.md)
-- Report, block, and remove content from Claude | Claude Help Center — <https://support.claude.com/en/articles/7996906-reporting-blocking-and-removing-content-from-claude>
+- [Report, block, and remove content from Claude | Claude Help Center](22-Safety-Policy/reporting-blocking-and-removing-content-from-claude.md)
+- [Report, block, and remove content from Claude | Claude Help Center](22-Safety-Policy/reporting-blocking-and-removing-content-from-claude.md)
 - [Request a refund for a paid Claude plan | Claude Help Center](17-Billing-Plans/requesting-a-refund-for-a-paid-claude-plan.md)
 - [Resources - Claude API Reference](04-API-Reference/Endpoints/beta-sessions-resources.md)
 - [Restrict access to Claude with IP allowlisting | Claude Help Center](13-Enterprise-Admin/restrict-access-to-claude-with-ip-allowlisting.md)
@@ -14726,7 +15275,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Scale to many tools with tool search - Claude Code Docs](05-Agent-SDK/agent-sdk-tool-search.md)
 - [Scan your codebase for vulnerabilities - Claude Code Docs](02-Claude-Code-CLI/claude-security.md)
 - [Schedule recurring tasks in Claude Code Desktop - Claude Code Docs](16-Mobile-Desktop/desktop-scheduled-tasks.md)
-- [Schedule recurring tasks in Claude Cowork | Claude Help Center](15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md)
+- Schedule recurring tasks in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork>
 - [Scribd Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/scribd.md)
 - [SDK middleware - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-middleware.md)
 - [SDKs, CLI, and libraries - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-overview.md)
@@ -14752,7 +15301,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Sessions - Claude API Reference](04-API-Reference/Endpoints/beta-sessions.md)
 - [Sessions - Claude API Reference](04-API-Reference/Admin/compliance-apps-sessions.md)
 - [Set organization instructions | Claude Help Center](13-Enterprise-Admin/set-organization-instructions.md)
-- Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/16635803-set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans>
+- [Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans.md)
 - [Set up Claude Code for your organization - Claude Code Docs](13-Enterprise-Admin/admin-setup.md)
 - [Set up Claude Code in a monorepo or large codebase - Claude Code Docs](02-Claude-Code-CLI/large-codebases.md)
 - [Set up Code Review for Claude Code | Claude Help Center](02-Claude-Code-CLI/set-up-code-review-for-claude-code.md)
@@ -14919,7 +15468,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Use Claude Cowork on web, desktop, and mobile | Claude Help Center](16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md)
 - Use Claude Cowork safely | Claude Help Center — <https://support.claude.com/en/articles/13364135-use-claude-cowork-safely>
 - [Use Claude for Education at your university | Claude Help Center](15-Claude-AI-Features/use-claude-for-education-at-your-university.md)
-- [Use Claude in Chrome safely | Claude Help Center](15-Claude-AI-Features/using-claude-in-chrome-safely.md)
+- Use Claude in Chrome safely | Claude Help Center — <https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely>
 - Use Claude’s chat search and memory to build on previous context | Claude Help Center — <https://support.claude.com/en/articles/11817273>
 - [Use connectors to extend Claude's capabilities | Claude Help Center](14-Connectors/pre-built-web-connectors-using-remote-mcp.md)
 - Use enterprise search | Claude Help Center — <https://support.claude.com/en/articles/12489464-use-enterprise-search>
@@ -14927,7 +15476,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - Use incognito chats | Claude Help Center — <https://support.claude.com/en/articles/12260368-use-incognito-chats>
 - Use plugins in Claude | Claude Help Center — <https://support.claude.com/en/articles/13837440-use-plugins-in-cowork>
 - [Use the Claude Agent SDK with your Claude plan | Claude Help Center](17-Billing-Plans/use-the-claude-agent-sdk-with-your-claude-plan.md)
-- Use the GitHub integration | Claude Help Center — <https://support.claude.com/en/articles/10167454-using-the-github-integration>
+- [Use the GitHub integration | Claude Help Center](14-Connectors/using-the-github-integration.md)
 - [Use WIF with AWS - Claude Platform Docs](04-API-Reference/Other/manage-claude-wif-providers-aws.md)
 - [Use WIF with GitHub Actions - Claude Platform Docs](04-API-Reference/Other/manage-claude-wif-providers-github-actions.md)
 - [Use WIF with Google Cloud - Claude Platform Docs](04-API-Reference/Other/manage-claude-wif-providers-gcp.md)
@@ -14983,8 +15532,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Web search tool - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-search-tool.md)
 - [Webhooks - Claude API Reference](04-API-Reference/Endpoints/beta-webhooks.md)
 - [Wedia Group Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/wedia-group.md)
-- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
-- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
+- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them>
+- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them>
 - [What do you want from AI? \ Anthropic](19-Reference/your-thoughts-on-ai.md)
 - [What is the Enterprise plan? | Claude Help Center](17-Billing-Plans/what-is-the-enterprise-plan.md)
 - [What is the Max plan? | Claude Help Center](17-Billing-Plans/what-is-the-max-plan.md)
@@ -15041,8 +15590,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Automate work with scheduled tasks - Claude Code Docs](02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md)
 - [Automate work with scheduled tasks - Claude Code Docs](02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md)
 - [Challenges in evaluating AI systems \ Anthropic](19-Reference/evaluating-ai-systems.md)
-- Change the model, effort, and thinking settings | Claude Help Center — <https://support.claude.com/en/articles/8664678>
-- Change the model, effort, and thinking settings | Claude Help Center — <https://support.claude.com/en/articles/8664678>
+- [Change the model, effort, and thinking settings | Claude Help Center](15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)
+- [Change the model, effort, and thinking settings | Claude Help Center](15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)
 - [Channels reference - Claude Code Docs](02-Claude-Code-CLI/channels-reference.md)
 - [Choose a permission mode - Claude Code Docs](02-Claude-Code-CLI/permission-modes.md)
 - [Claude apps gateway configuration - Claude Code Docs](13-Enterprise-Admin/claude-apps-gateway-config.md)
@@ -15075,8 +15624,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Configure server-managed settings - Claude Code Docs](13-Enterprise-Admin/server-managed-settings.md)
 - [Bash sandboxing overview - Claude Code Docs](02-Claude-Code-CLI/sandboxing.md)
 - [Connect Claude Code to tools via MCP - Claude Code Docs](06-MCP-Tools/General/mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Constitutional Classifiers \ Anthropic](19-Reference/constitutional-classifiers.md)
 - [Continue local sessions from any device with Remote Control - Claude Code Docs](02-Claude-Code-CLI/remote-control.md)
 - [Control MCP server access for your organization - Claude Code Docs](06-MCP-Tools/General/managed-mcp.md)
@@ -15107,7 +15656,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Get started with Claude Compliance API integrations | Claude Help Center](14-Connectors/get-started-with-claude-compliance-api-integrations.md)
 - Get started with Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork>
 - [Get started with smart reports | Claude Help Center](15-Claude-AI-Features/get-started-with-smart-reports.md)
-- Get started with the Team plan | Claude Help Center — <https://support.claude.com/en/articles/9267247-get-started-with-the-team-plan>
+- [Get started with the Team plan | Claude Help Center](17-Billing-Plans/get-started-with-the-team-plan.md)
 - [Glossary - Claude Code Docs](02-Claude-Code-CLI/glossary.md)
 - [Hooks reference - Claude Code Docs](07-Hooks/hooks.md)
 - [Host and maintain a marketplace - Claude Code Docs](08-Plugins-Skills/plugins-host-marketplace.md)
@@ -15132,12 +15681,12 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Monitoring - Claude Code Docs](13-Enterprise-Admin/monitoring-usage.md)
 - [Move your personal Claude account to a Team or Enterprise organization | Claude Help Center](21-Account-Support/can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md)
 - [Orchestrate subagents at scale with dynamic workflows - Claude Code Docs](02-Claude-Code-CLI/workflows.md)
-- [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing-max.md)
+- [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing.md)
 - [Plugin commands reference - Claude Code Docs](08-Plugins-Skills/plugins-cli-reference.md)
 - [Plugin loading reference - Claude Code Docs](08-Plugins-Skills/plugins-loading.md)
 - Preserved thinking: changing how the Messages API handles thinking blocks to protect against distillation | Claude Help Center — <https://support.claude.com/en/articles/16761192>
 - [Prompting Claude Opus 5.5 - Claude Platform Docs](10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md)
-- [Cyber Verification Program | Claude Help Center](21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md)
+- Real-time cyber safeguards on Claude Opus and Sonnet | Claude Help Center — <https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet>
 - [Changelog | Claude by Anthropic](19-Reference/release-notes.md)
 - Request a refund for a paid Claude plan | Claude Help Center — <https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan>
 - [Retrieve a local session - Claude API Reference](04-API-Reference/Admin/compliance-apps-sessions-local-retrieve.md)
@@ -15258,7 +15807,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Compliance | Claude Platform](04-API-Reference/Other/playground.md)
 - [Claude computes a nine-loop amplitude in N=4 super-Yang-Mills \ Anthropic](19-Reference/yes-claude-can-do-nine-loops.md)
 - [Claude Corps Host Organization Application](19-Reference/claude-corps-host-organization-application.md)
-- Claude Cowork and chat are one Claude | Claude Help Center — <https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude>
+- [Claude Cowork and chat are one Claude | Claude Help Center](15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)
 - [Claude discovers a novel enzyme system \ Anthropic](19-Reference/claude-discovers-novel-enzyme-system.md)
 - [Claude Fable 5 - Claude Platform Docs](20-Models/models-fable-5-overview.md)
 - [This system card describes Claude Fable 5.1 and Claude Mythos 5.1, two…](19-Reference/this-system-card-describes-claude-fable-5-1-and-claude-mythos-5-1-two.md)
@@ -15290,7 +15839,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Opus 4.8 - Claude Platform Docs](20-Models/models-opus-4-8-overview.md)
 - [Claude Opus 4.8 system prompts - Claude Platform Docs](20-Models/release-notes-system-prompts-claude-opus-4-8.md)
 - [Claude Opus 5 - Claude Platform Docs](20-Models/models-opus-5-overview.md)
-- [Claude Opus 5 5 System Card B473Df8343](19-Reference/claude-opus-5-5-system-card.md)
+- [This system card describes Claude Opus 5.5, the latest Opus-class large…](19-Reference/claude-opus-5-5-system-card.md)
 - [Claude Opus 5 system prompts - Claude Platform Docs](20-Models/release-notes-system-prompts-claude-opus-5.md)
 - [Claude Opus 5.5 - Claude Platform Docs](20-Models/models-opus-5-5-overview.md)
 - [Claude Opus 5.5 system prompts - Claude Platform Docs](20-Models/release-notes-system-prompts-claude-opus-5-5.md)
@@ -15331,7 +15880,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Connectors - Claude API Reference](04-API-Reference/Admin/beta-organization-analytics-connectors.md)
 - [Connectors - Claude API Reference](04-API-Reference/Admin/http-admin-analytics-connectors.md)
 - [Connectors - Claude API Reference](04-API-Reference/Admin/http-beta-organization-analytics-connectors.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Context7 | Claude by Anthropic](08-Plugins-Skills/plugins-context7.md)
 - [Cost - Claude API Reference](04-API-Reference/Admin/http-beta-organization-analytics-cost.md)
 - [Cost - Claude API Reference](04-API-Reference/Admin/http-admin-analytics-cost.md)
@@ -15624,7 +16173,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Plugins - Claude API Reference](04-API-Reference/Admin/http-admin-analytics-plugins.md)
 - [Plugins - Claude API Reference](04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics-plugins.md)
 - [Plugins overview - Claude Code Docs](08-Plugins-Skills/plugins.md)
-- [Plugins | Claude Marketplace | Claude by Anthropic](08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Preserved thinking - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-preserved-thinking.md)
 - [Preserved thinking: changing how the Messages API handles thinking blocks to protect against distillation | Claude Help Center](04-API-Reference/Other/preserved-thinking-changing-how-the-messages-api-handles-thinking-blocks-to-protect.md)
 - [Previewing the Model Hardware Standard \ Anthropic](19-Reference/model-hardware-standard-research-preview.md)
@@ -15683,7 +16232,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Sessions - Claude API Reference](04-API-Reference/Admin/compliance-apps-sessions.md)
 - [Workspaces | Claude Platform](04-API-Reference/Other/settings-workspaces.md)
 - [Set Spend Limit - Claude API Reference](04-API-Reference/Admin/beta-organization-spend-limits-create.md)
-- Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/16635803-set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans>
+- [Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans.md)
 - [Set up Claude for Teachers for your school or district | Claude Help Center](15-Claude-AI-Features/set-up-claude-for-teachers-for-your-school-or-district.md)
 - [Set up Salesforce in Claude for your organization | Claude Help Center](13-Enterprise-Admin/set-up-salesforce-in-claude-for-your-organization.md)
 - [Share a chat with specific people | Claude Help Center](15-Claude-AI-Features/share-a-chat-with-specific-people.md)
@@ -15816,14 +16365,14 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [A statistical approach to model evaluations \ Anthropic](19-Reference/statistical-approach-to-model-evals.md)
 - [Accenture and Anthropic launch partnership \ Anthropic](19-Reference/anthropic-accenture-partnership.md)
 - [Accenture, AWS, and Anthropic collaboration \ Anthropic](19-Reference/accenture-aws-anthropic.md)
-- [Access Claude for iOS on your Lock Screen, Control Center, and Action button | Claude Help Center](16-Mobile-Desktop/access-claude-for-ios-on-your-lock-screen-control-center-and-action-button.md)
+- Access Claude for iOS on your Lock Screen, Control Center, and Action button | Claude Help Center — <https://support.claude.com/en/articles/10302511-access-claude-for-ios-on-your-lock-screen-control-center-and-action-button>
 - [Access the Compliance API | Claude Help Center](13-Enterprise-Admin/how-can-i-access-the-compliance-api.md)
 - [Access Transparency - Claude Platform Docs](04-API-Reference/Other/manage-claude-access-transparency.md)
 - [Accessing GitHub - Claude Platform Docs](04-API-Reference/Other/managed-agents-github.md)
 - [Account management FAQs | Claude Help Center](21-Account-Support/account-management-faqs.md)
 - [Acknowledge Work - Claude API Reference](04-API-Reference/Endpoints/beta-environments-work-ack.md)
 - [Adalat AI Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/adalat-ai.md)
-- [Adapt to new model personas after deprecations | Claude Help Center](20-Models/adapting-to-new-model-personas-after-deprecations.md)
+- Adapt to new model personas after deprecations | Claude Help Center — <https://support.claude.com/en/articles/12738598-adapting-to-new-model-personas-after-deprecations>
 - [Add Federation Rule Workspace - Claude API Reference](04-API-Reference/Admin/admin-federation-rules-workspaces-create.md)
 - [Add or update your paid Claude account’s tax or VAT ID | Claude Help Center](17-Billing-Plans/i-need-to-add-or-update-my-paid-claude-account-s-tax-or-vat-id.md)
 - [Add RBAC Group Member - Claude API Reference](04-API-Reference/Admin/admin-rbac-groups-members-create.md)
@@ -16004,8 +16553,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Cancel a Dream - Claude API Reference](04-API-Reference/Endpoints/beta-dreams-cancel.md)
 - [Cancel a Message Batch - Claude API Reference](04-API-Reference/Endpoints/beta-messages-batches-cancel.md)
 - [Cancel a Message Batch - Claude API Reference](04-API-Reference/Endpoints/messages-batches-cancel.md)
-- [Cancel your organization's Team plan subscription | Claude Help Center](17-Billing-Plans/how-do-i-cancel-my-organization-s-team-plan-subscription.md)
-- Cancel your Pro or Max subscription | Claude Help Center — <https://support.claude.com/en/articles/8325617-how-do-i-cancel-my-paid-claude-subscription>
+- Cancel your organization's Team plan subscription | Claude Help Center — <https://support.claude.com/en/articles/9267323-how-do-i-cancel-my-organization-s-team-plan-subscription>
+- [Cancel your Pro, Max, or Ultra subscription | Claude Help Center](17-Billing-Plans/how-do-i-cancel-my-paid-claude-subscription.md)
 - [Canva Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/canva.md)
 - [Canva Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/canva.md)
 - [Carta Healthcare Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/carta-healthcare.md)
@@ -16017,7 +16566,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Challenges in red teaming AI systems \ Anthropic](19-Reference/challenges-in-red-teaming-ai-systems.md)
 - [Champion kit - Claude Code Docs](13-Enterprise-Admin/champion-kit.md)
 - Change the model, effort, and thinking settings | Claude Help Center — <https://support.claude.com/en/articles/10574485-using-extended-thinking-on-claude-3-7-sonnet>
-- [Change the model, effort, and thinking settings | Claude Help Center](15-Claude-AI-Features/how-can-i-change-the-model-version-that-i-m-chatting-with.md)
+- Change the model, effort, and thinking settings | Claude Help Center — <https://support.claude.com/en/articles/8664678-how-can-i-change-the-model-version-that-i-m-chatting-with>
 - [Change your Team plan from monthly to annual billing | Claude Help Center](17-Billing-Plans/how-to-change-your-team-plan-from-monthly-to-annual-billing.md)
 - [Channels reference - Claude Code Docs](02-Claude-Code-CLI/channels-reference.md)
 - [Charm Industrial Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/charm-industrial.md)
@@ -16083,9 +16632,9 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude Desktop on Linux (beta) - Claude Code Docs](16-Mobile-Desktop/desktop-linux.md)
 - [Claude Enterprise activation promo for Claude Code and Cowork | Claude Help Center](13-Enterprise-Admin/claude-enterprise-activation-promo-for-claude-code-and-cowork.md)
 - [Claude Enterprise consumption guide | Claude Help Center](13-Enterprise-Admin/claude-enterprise-consumption-guide.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
-- [Claude Enterprise plan | Claude by Anthropic](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](17-Billing-Plans/pricing-enterprise.md)
+- [Claude Enterprise | Enterprise AI software and solutions](18-Industry-UseCases/enterprise.md)
 - [Claude Fable 5 one-time free credits promotion | Claude Help Center](17-Billing-Plans/claude-fable-5-one-time-free-credits-promotion-claude-help-center.md)
 - [Claude Fable \ Anthropic](15-Claude-AI-Features/claude-fable.md)
 - Claude Fable models on your plan | Claude Help Center — <https://support.claude.com/en/articles/15424964-claude-fable-5-promotional-access>
@@ -16183,7 +16732,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Set up CMEK with AWS KMS - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-aws-kms.md)
 - [Set up CMEK with Azure Key Vault - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-azure-key-vault.md)
 - [Configure cloud environments - Claude Code Docs](02-Claude-Code-CLI/cloud-environments.md)
-- [Configure custom data retention controls for Enterprise plans | Claude Help Center](13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterprise-plans.md)
+- Configure custom data retention controls for Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans>
 - [Set up CMEK with Google Cloud KMS - Claude Platform Docs](04-API-Reference/Other/manage-claude-cmek-google-cloud-kms.md)
 - [Configure permissions - Claude Code Docs](05-Agent-SDK/agent-sdk-permissions.md)
 - [Configure permissions - Claude Code Docs](02-Claude-Code-CLI/permissions.md)
@@ -16197,7 +16746,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Connect to Microsoft 365 | Claude Help Center](14-Connectors/connect-to-microsoft-365.md)
 - [Connect your tools to unlock a smarter, more capable AI companion · Claude Academy](15-Claude-AI-Features/connect-your-tools-to-unlock-a-smarter-more-capable-ai-companion.md)
 - [Connectors - Claude API Reference](04-API-Reference/Admin/http-admin-analytics-connectors.md)
-- [Connectors and plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
+- [Plugins | Claude Marketplace | Claude by Anthropic](04-API-Reference/Other/partners-mcp.md)
 - [Constitutional AI: Harmlessness from AI feedback \ Anthropic](19-Reference/constitutional-ai-harmlessness-from-ai-feedback.md)
 - [Constitutional Classifiers \ Anthropic](19-Reference/constitutional-classifiers.md)
 - [Constitutional Classifiers \ Anthropic](19-Reference/research-constitutional-classifiers.md)
@@ -16298,7 +16847,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Delete File - Claude API Reference](04-API-Reference/Endpoints/http-beta-files-delete.md)
 - [Delete file - Claude API Reference](04-API-Reference/Admin/compliance-apps-chats-files-delete.md)
 - [Delete Invite - Claude API Reference](04-API-Reference/Admin/beta-organization-invites-delete.md)
-- [Delete or rename a conversation | Claude Help Center](15-Claude-AI-Features/how-can-i-delete-or-rename-a-conversation.md)
+- Delete or rename a conversation | Claude Help Center — <https://support.claude.com/en/articles/8230524-how-can-i-delete-or-rename-a-conversation>
 - [Delete project - Claude API Reference](04-API-Reference/Admin/compliance-apps-projects-delete.md)
 - [Delete project document - Claude API Reference](04-API-Reference/Admin/compliance-apps-projects-documents-delete.md)
 - [Delete RBAC Group - Claude API Reference](04-API-Reference/Admin/admin-rbac-groups-delete.md)
@@ -16310,7 +16859,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Delete Spend Limit - Claude API Reference](04-API-Reference/Admin/admin-spend-limits-delete.md)
 - [Delete a Vault - Claude API Reference](04-API-Reference/Endpoints/beta-vaults-delete.md)
 - [Delete Workspace Member - Claude API Reference](04-API-Reference/Admin/admin-workspaces-members-delete.md)
-- [Delete your Claude account | Claude Help Center](21-Account-Support/how-can-i-delete-my-claude-account.md)
+- Delete your Claude account | Claude Help Center — <https://support.claude.com/en/articles/9028421-how-can-i-delete-my-claude-account>
 - [Delight.ai Claude Code case study | Claude by Anthropic](18-Industry-UseCases/delightai-qa.md)
 - [Delivery Hero Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/delivery-hero.md)
 - [Deloitte brings Claude to 470,000 people \ Anthropic](19-Reference/deloitte-anthropic-partnership.md)
@@ -16326,7 +16875,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Descript Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/descript.md)
 - [Descript Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/descript.md)
 - [Design your compliance integration - Claude Platform Docs](04-API-Reference/Other/manage-claude-compliance-integration-patterns.md)
-- [Designate support contacts for human support | Claude Help Center](21-Account-Support/designate-support-contacts-for-human-support.md)
+- Designate support contacts for human support | Claude Help Center — <https://support.claude.com/en/articles/15263885-designate-support-contacts-for-human-support>
 - [Desktop application - Claude Code Docs](16-Mobile-Desktop/desktop.md)
 - [Detecting and countering malicious uses of Claude \ Anthropic](19-Reference/detecting-and-countering-malicious-uses-of-claude-march-2025.md)
 - [Detecting and countering misuse of AI: August 2025 \ Anthropic](19-Reference/detecting-countering-misuse-aug-2025.md)
@@ -16494,10 +17043,10 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Claude for Government administrator guide - Claude.ai Documentation](14-Connectors/classification-banner-in-claude-for-government.md)
 - Get started with Claude in Chrome | Claude Help Center — <https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome>
 - [Get started with Claude Managed Agents - Claude Platform Docs](04-API-Reference/Other/managed-agents-quickstart.md)
-- Get started with Claude | Claude Help Center — <https://support.claude.com/en/articles/8114491-getting-started-with-claude>
+- [Get started with Claude | Claude Help Center](01-Getting-Started/getting-started-with-claude.md)
 - Get started with custom connectors using remote MCP | Claude Help Center — <https://support.claude.com/en/articles/11175166-getting-started-with-custom-integrations-using-remote-mcp>
 - [Get started with the desktop app - Claude Code Docs](16-Mobile-Desktop/desktop-quickstart.md)
-- [Get started with the Team plan | Claude Help Center](17-Billing-Plans/how-do-i-get-started-with-the-team-plan.md)
+- Get started with the Team plan | Claude Help Center — <https://support.claude.com/en/articles/9267247-how-do-i-get-started-with-the-team-plan>
 - [Get structured output from agents - Claude Code Docs](05-Agent-SDK/agent-sdk-structured-outputs.md)
 - [Get Token Usage Over Time - Claude API Reference](04-API-Reference/Admin/http-admin-analytics-usage-list.md)
 - [Get Tunnel - Claude API Reference](04-API-Reference/Admin/admin-mcp-tunnels-retrieve.md)
@@ -16559,7 +17108,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [How Anthropic teams use Claude Code | Claude by Anthropic](19-Reference/how-anthropic-teams-use-claude-code.md)
 - [How Australia uses Claude \ Anthropic](19-Reference/how-australia-uses-claude.md)
 - How can I access the Claude API? | Claude Help Center — <https://support.claude.com/en/articles/8114521-how-can-i-access-the-anthropic-api>
-- [How can I create and manage projects? | Claude Help Center](22-Safety-Policy/how-can-i-create-and-manage-projects.md)
+- How can I create and manage projects? | Claude Help Center — <https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects>
 - [How Canada uses Claude \ Anthropic](19-Reference/how-canada-uses-claude.md)
 - [How Claude Code is used in practice \ Anthropic](19-Reference/claude-code-expertise.md)
 - [How Claude Code uses prompt caching - Claude Code Docs](02-Claude-Code-CLI/prompt-caching.md)
@@ -16571,13 +17120,13 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [How do I pay for my Claude API usage? | Claude Help Center](22-Safety-Policy/how-do-i-pay-for-my-claude-api-usage.md)
 - [How do I sign up for the Max plan? | Claude Help Center](17-Billing-Plans/how-do-i-sign-up-for-the-max-plan.md)
 - [How do I sign up for the Pro plan? | Claude Help Center](21-Account-Support/how-do-i-sign-up-for-the-pro-plan.md)
-- How do I use the playground? | Claude Help Center — <https://support.claude.com/en/articles/8606378-how-do-i-use-the-playground>
+- [How do I use the playground? | Claude Help Center](15-Claude-AI-Features/how-do-i-use-the-playground.md)
 - How do usage and length limits work? | Claude Help Center — <https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits>
 - [How is my Team plan bill calculated? | Claude Help Center](17-Billing-Plans/how-is-my-team-plan-bill-calculated.md)
 - [How large is the context window on paid Claude plans? | Claude Help Center](17-Billing-Plans/how-large-is-the-context-window-on-paid-claude-plans.md)
 - [How people use Claude for support and advice \ Anthropic](19-Reference/research-how-people-use-claude-for-support-advice-and-companionship.md)
 - [How scientists use Claude to accelerate research \ Anthropic](19-Reference/accelerating-scientific-research.md)
-- [How SCIM sync works for Enterprise organizations | Claude Help Center](13-Enterprise-Admin/how-scim-sync-works-for-enterprise-organizations.md)
+- How SCIM sync works for Enterprise organizations | Claude Help Center — <https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations>
 - [How the agent loop works - Claude Code Docs](05-Agent-SDK/agent-sdk-agent-loop.md)
 - [How to create a skill with Claude through conversation · Claude Academy](15-Claude-AI-Features/how-to-create-a-skill-with-claude-through-conversation.md)
 - [How to create custom skills | Claude Help Center](02-Claude-Code-CLI/how-to-create-custom-skills.md)
@@ -16599,7 +17148,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [IFS Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/ifs.md)
 - [IG Group Claude Enterprise case study | Claude by Anthropic](18-Industry-UseCases/ig-group.md)
 - Import and export your memory from Claude | Claude Help Center — <https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude>
-- [Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center](21-Account-Support/important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)
+- Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center — <https://support.claude.com/en/articles/10276682-important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning>
 - [In-context learning and induction heads \ Anthropic](19-Reference/in-context-learning-and-induction-heads.md)
 - [Increase output consistency - Claude Platform Docs](04-API-Reference/Test-Evaluate/test-and-evaluate-strengthen-guardrails-increase-consistency.md)
 - [Increase Requests - Claude API Reference](04-API-Reference/Admin/admin-spend-limits-increase-requests.md)
@@ -16608,8 +17157,8 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Insights on crosscoder model diffing \ Anthropic](19-Reference/crosscoder-model-diffing.md)
 - [Install and manage plugins - Claude Code Docs](08-Plugins-Skills/discover-plugins.md)
 - [Install Claude Desktop | Claude Help Center](16-Mobile-Desktop/installing-claude-desktop.md)
-- Install Claude for Android | Claude Help Center — <https://support.claude.com/en/articles/9612887-how-do-i-install-claude-for-android>
-- [Install Claude for iOS | Claude Help Center](16-Mobile-Desktop/installing-claude-for-ios.md)
+- [Install Claude for Android | Claude Help Center](16-Mobile-Desktop/how-do-i-install-claude-for-android.md)
+- Install Claude for iOS | Claude Help Center — <https://support.claude.com/en/articles/9266462-installing-claude-for-ios>
 - [Interactive mode - Claude Code Docs](02-Claude-Code-CLI/interactive-mode.md)
 - [Intercept and control agent behavior with hooks - Claude Code Docs](05-Agent-SDK/agent-sdk-hooks.md)
 - [Interceptors Charter - Model Context Protocol](06-MCP-Tools/Community/community-working-groups-interceptors.md)
@@ -16671,7 +17220,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Legal summarization - Claude Platform Docs](04-API-Reference/About/about-claude-use-case-guides-legal-summarization.md)
 - [Legora Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/legora.md)
 - [Let Claude use your computer from the CLI - Claude Code Docs](02-Claude-Code-CLI/computer-use.md)
-- [Let Claude use your computer in Cowork | Claude Help Center](15-Claude-AI-Features/let-claude-use-your-computer-in-cowork.md)
+- Let Claude use your computer in Cowork | Claude Help Center — <https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork>
 - [Lex Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lex.md)
 - [LG CNS Claude Code case study | Claude by Anthropic](18-Industry-UseCases/lg-cns.md)
 - [Life sciences AI adoption index | Claude by Anthropic](18-Industry-UseCases/life-sciences-ai-adoption-index.md)
@@ -16740,7 +17289,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [List Workspaces For Service Account - Claude API Reference](04-API-Reference/Admin/admin-service-accounts-workspaces-list.md)
 - [LLM generalization with influence functions \ Anthropic](19-Reference/studying-large-language-model-generalization-with-influence-functions.md)
 - [Local Falcon Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/local-falcon.md)
-- Log in to your Console account | Claude Help Center — <https://support.claude.com/en/articles/13371040-logging-in-to-your-console-account>
+- [Log in to your Console account | Claude Help Center](21-Account-Support/logging-in-to-your-console-account.md)
 - [Lokalise Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lokalise.md)
 - [Lotte Homeshopping Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lotte-homeshopping.md)
 - [Lovable Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/lovable.md)
@@ -16748,13 +17297,13 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [MagicSchool Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/magicschool.md)
 - [MagicSchool Q&A | Claude Platform (API) | Claude by Anthropic](18-Industry-UseCases/magicschool-qa.md)
 - [Manage costs effectively - Claude Code Docs](17-Billing-Plans/costs.md)
-- [Manage custom roles on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)
+- Manage custom roles on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans>
 - [Manage groups and group spend limits on Enterprise plans | Claude Help Center](17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)
-- Manage members on Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13133750-managing-members-on-team-and-enterprise-plans>
+- [Manage members on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/managing-members-on-team-and-enterprise-plans.md)
 - [Manage model access for your organization | Claude Help Center](13-Enterprise-Admin/manage-model-access-for-your-organization.md)
 - [Manage multiple agents with agent view - Claude Code Docs](09-Agents-Patterns/agent-view.md)
 - Manage plugins for your organization | Claude Help Center — <https://support.claude.com/en/articles/13837433-manage-claude-cowork-plugins-for-your-organization>
-- [Manage project visibility and sharing | Claude Help Center](15-Claude-AI-Features/manage-project-visibility-and-sharing.md)
+- Manage project visibility and sharing | Claude Help Center — <https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing>
 - [Manage sessions - Claude Code Docs](02-Claude-Code-CLI/sessions.md)
 - [Manage tool context - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-tool-use-manage-tool-context.md)
 - [Manage tunnels in the Claude Console - Claude Platform Docs](04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-console.md)
@@ -16827,7 +17376,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Models, usage, and limits in Claude Code | Claude Help Center](22-Safety-Policy/models-usage-and-limits-in-claude-code.md)
 - [Modifying system prompts - Claude Code Docs](05-Agent-SDK/agent-sdk-modifying-system-prompts.md)
 - [Money Forward Claude Code case study | Claude by Anthropic](18-Industry-UseCases/money-forward.md)
-- [Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center](15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md)
+- Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center — <https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry>
 - [Monitoring - Claude Code Docs](13-Enterprise-Admin/monitoring-usage.md)
 - [Moral self-correction in large language models \ Anthropic](19-Reference/the-capacity-for-moral-self-correction-in-large-language-models.md)
 - Move your personal Claude account to a Team or Enterprise organization | Claude Help Center — <https://support.claude.com/en/articles/9267400-can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan-organizations>
@@ -16864,7 +17413,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Organization - Claude API Reference](04-API-Reference/Admin/admin.md)
 - [Organizations - Claude API Reference](04-API-Reference/Admin/admin-organizations.md)
 - [Organizations - Claude API Reference](04-API-Reference/Admin/compliance-organizations.md)
-- [Organize your tasks with projects in Claude Cowork | Claude Help Center](15-Claude-AI-Features/organize-your-tasks-with-projects-in-claude-cowork.md)
+- Organize your tasks with projects in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork>
 - [Other LLM gateways - Claude Code Docs](13-Enterprise-Admin/llm-gateway.md)
 - [Otter Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/otter.md)
 - [Our compliance framework for California's SB 53 \ Anthropic](19-Reference/compliance-framework-sb53.md)
@@ -16898,7 +17447,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [PHP SDK - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-sdks-php.md)
 - [Ping Identity SSO setup | Claude Help Center](13-Enterprise-Admin/ping-identity-sso-setup.md)
 - [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing.md)
-- [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing-max.md)
+- [Plans & pricing | Claude by Anthropic](17-Billing-Plans/pricing.md)
 - [Platforms and integrations - Claude Code Docs](02-Claude-Code-CLI/platforms.md)
 - [Plugin manifest reference - Claude Code Docs](08-Plugins-Skills/plugins-reference.md)
 - [Plugins - Claude API Reference](04-API-Reference/Admin/http-admin-analytics-plugins.md)
@@ -16935,7 +17484,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Build and share tools in Claude with custom artifacts · Claude Academy](15-Claude-AI-Features/prototype-ai-powered-apps-with-claude-artifacts.md)
 - [Provision and manage skills for your organization | Claude Help Center](15-Claude-AI-Features/provisioning-and-managing-skills-for-your-organization.md)
 - [Pulpit AI Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/pulpit-ai.md)
-- [Purchase and manage seats on Enterprise plans | Claude Help Center](17-Billing-Plans/purchasing-and-managing-seats-on-enterprise-plans.md)
+- Purchase and manage seats on Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans>
 - [Purchase and manage seats on Team plans | Claude Help Center](17-Billing-Plans/purchasing-and-managing-seats-on-team-plans.md)
 - [Push events into a running session with channels - Claude Code Docs](02-Claude-Code-CLI/channels.md)
 - [PwC Claude Code case study | Claude by Anthropic](18-Industry-UseCases/pwc-qa.md)
@@ -16961,7 +17510,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Rate Limits API - Claude Platform Docs](04-API-Reference/Other/manage-claude-rate-limits-api.md)
 - [RBAC Groups - Claude API Reference](04-API-Reference/Admin/admin-rbac-groups.md)
 - [RBAC Roles - Claude API Reference](04-API-Reference/Admin/admin-rbac-roles.md)
-- [Cyber Verification Program | Claude Help Center](21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md)
+- Real-time cyber safeguards on Claude Opus and Sonnet | Claude Help Center — <https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet>
 - [Reasoning models don't always say what they think \ Anthropic](19-Reference/reasoning-models-dont-say-think.md)
 - [Recommend plugins for your org - Claude Code Docs](08-Plugins-Skills/plugin-relevance.md)
 - [Recommend your plugin from your CLI - Claude Code Docs](08-Plugins-Skills/plugin-hints.md)
@@ -16987,7 +17536,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Replit Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/replit.md)
 - [Report a concern: Australian DIS Standard compliance | Claude Help Center](19-Reference/report-a-concern-australian-dis-standard-compliance.md)
 - Report, block, and remove content from Claude | Claude Help Center — <https://support.claude.com/en/articles/10684638-reporting-blocking-and-removing-content-from-claude>
-- Report, block, and remove content from Claude | Claude Help Center — <https://support.claude.com/en/articles/7996906-reporting-blocking-and-removing-content-from-claude>
+- [Report, block, and remove content from Claude | Claude Help Center](22-Safety-Policy/reporting-blocking-and-removing-content-from-claude.md)
 - [Request a refund for a paid Claude plan | Claude Help Center](17-Billing-Plans/requesting-a-refund-for-a-paid-claude-plan.md)
 - [Research \ Anthropic](19-Reference/anthropic-com-research.md)
 - [Resources - Claude API Reference](04-API-Reference/Endpoints/beta-sessions-resources.md)
@@ -17038,7 +17587,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Scaling laws of learning from repeated data \ Anthropic](19-Reference/scaling-laws-and-interpretability-of-learning-from-repeated-data.md)
 - [Scan your codebase for vulnerabilities - Claude Code Docs](02-Claude-Code-CLI/claude-security.md)
 - [Schedule recurring tasks in Claude Code Desktop - Claude Code Docs](16-Mobile-Desktop/desktop-scheduled-tasks.md)
-- Schedule recurring tasks in Claude Cowork | Claude Help Center — <https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork>
+- [Schedule recurring tasks in Claude Cowork | Claude Help Center](15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)
 - [Scheduled deployments - Claude Platform Docs](04-API-Reference/Other/managed-agents-scheduled-deployments.md)
 - [Scribd Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/scribd.md)
 - [SDK middleware - Claude Platform Docs](04-API-Reference/Other/cli-sdks-libraries-middleware.md)
@@ -17270,7 +17819,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Use Claude Code with Chrome - Claude Code Docs](03-IDE-Integrations/chrome.md)
 - [Use Claude Code with your Pro, Max, or Ultra plan | Claude Help Center](17-Billing-Plans/using-claude-code-with-your-pro-or-max-plan.md)
 - Use Claude Code with your Team or Enterprise plan | Claude Help Center — <https://support.claude.com/en/articles/11845131-using-claude-code-with-your-team-or-enterprise-plan>
-- Use Claude Cowork on Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans>
+- [Use Claude Cowork on Team and Enterprise plans | Claude Help Center](17-Billing-Plans/use-claude-cowork-on-team-and-enterprise-plans.md)
 - [Use Claude Cowork on web, desktop, and mobile | Claude Help Center](16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md)
 - Use Claude Cowork safely | Claude Help Center — <https://support.claude.com/en/articles/13364135-use-claude-cowork-safely>
 - Use Claude for Education at your university | Claude Help Center — <https://support.claude.com/en/articles/11139144-faqs-on-using-claude-for-education-at-your-university>
@@ -17286,16 +17835,16 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Use Claude’s chat search and memory to build on previous context | Claude Help Center](15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md)
 - Use connectors to extend Claude's capabilities | Claude Help Center — <https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities>
 - [Use dictation in Claude for M365 - Claude.ai Documentation](22-Safety-Policy/use-dictation-in-office-agents.md)
-- [Use dictation on Claude Mobile | Claude Help Center](16-Mobile-Desktop/using-dictation-on-claude-mobile.md)
+- Use dictation on Claude Mobile | Claude Help Center — <https://support.claude.com/en/articles/10065434-using-dictation-on-claude-mobile>
 - [Use enterprise search | Claude Help Center](13-Enterprise-Admin/using-enterprise-search.md)
 - [Use Google Workspace connectors | Claude Help Center](13-Enterprise-Admin/using-the-google-drive-integration.md)
 - Use incognito chats | Claude Help Center — <https://support.claude.com/en/articles/12260368-using-incognito-chats>
-- [Use interactive connectors in Claude | Claude Help Center](14-Connectors/using-interactive-connectors-in-claude.md)
+- Use interactive connectors in Claude | Claude Help Center — <https://support.claude.com/en/articles/13454812-using-interactive-connectors-in-claude>
 - [Use live artifacts in Claude Cowork | Claude Help Center](15-Claude-AI-Features/use-live-artifacts-in-claude-cowork.md)
 - Use plugins in Claude | Claude Help Center — <https://support.claude.com/en/articles/13837440-use-plugins-in-claude-cowork>
 - [Use skills in Claude | Claude Help Center](02-Claude-Code-CLI/using-skills-in-claude.md)
 - [Use the Claude widget on Android | Claude Help Center](16-Mobile-Desktop/using-the-claude-widget-on-android.md)
-- Use the GitHub integration | Claude Help Center — <https://support.claude.com/en/articles/10167454-using-the-github-integration>
+- [Use the GitHub integration | Claude Help Center](14-Connectors/using-the-github-integration.md)
 - [Use voice mode | Claude Help Center](15-Claude-AI-Features/using-voice-mode-on-claude-mobile-apps.md)
 - [Use WIF with AWS - Claude Platform Docs](04-API-Reference/Other/manage-claude-wif-providers-aws.md)
 - [Use WIF with GitHub Actions - Claude Platform Docs](04-API-Reference/Other/manage-claude-wif-providers-github-actions.md)
@@ -17354,7 +17903,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [API versions - Claude Platform Docs](04-API-Reference/Endpoints/versioning.md)
 - [Vibe physics: The AI grad student \ Anthropic](19-Reference/vibe-physics.md)
 - [Vibecode Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/vibecode.md)
-- [View usage analytics for Team and Enterprise plans | Claude Help Center](17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md)
+- View usage analytics for Team and Enterprise plans | Claude Help Center — <https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans>
 - [Vision - Claude Platform Docs](04-API-Reference/Guides/build-with-claude-vision.md)
 - [Voice dictation - Claude Code Docs](02-Claude-Code-CLI/voice-dictation.md)
 - [Warp Claude Platform (API) case study | Claude by Anthropic](18-Industry-UseCases/warp.md)
@@ -17366,7 +17915,7 @@ Pages added, changed or removed upstream, by the date the mirror picked the chan
 - [Week 20 · May 11–15, 2026 - Claude Code Docs](02-Claude-Code-CLI/whats-new-2026-w20.md)
 - [Week 24 · June 8–12, 2026 - Claude Code Docs](02-Claude-Code-CLI/whats-new-2026-w24.md)
 - [What 81,000 people told us about AI economics \ Anthropic](19-Reference/81k-economics.md)
-- [What are artifacts and how do I use them? | Claude Help Center](15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md)
+- What are artifacts and how do I use them? | Claude Help Center — <https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them>
 - [What are projects? | Claude Help Center](15-Claude-AI-Features/what-are-projects.md)
 - [What are skills? | Claude Help Center](02-Claude-Code-CLI/what-are-skills.md)
 - [What happens to a user's data when they are removed from a Team or Enterprise organization? | Claude Help Center](13-Enterprise-Admin/what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)

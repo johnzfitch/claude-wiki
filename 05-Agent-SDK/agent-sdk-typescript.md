@@ -2,8 +2,8 @@
 title: "Agent SDK reference - TypeScript - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/typescript"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-17T06:20:13Z"
-last_modified: "Thu, 17 Dec 2026 05:36:31 GMT"
+fetched_at: "2026-12-18T06:26:29Z"
+last_modified: "Fri, 18 Dec 2026 05:42:34 GMT"
 tags: ["agents", "claude-code", "sdk", "typescript"]
 ---
 
@@ -1972,7 +1972,7 @@ The `message` field is a [`BetaMessage`](../04-API-Reference/Endpoints/messages-
 - `'model_not_found'`: the selected model doesn’t exist or isn’t available to your account or deployment
 - `'overloaded'`: appears on [`api_retry` events](../02-Claude-Code-CLI/headless.md#handle-api-retries) when the API returns a 529 because the server is at capacity. When an HTTP 529 ends the turn, the assistant message carries `'server_error'`. A 429 against your quota is `'rate_limit'`
 - `'account_on_hold'`: [your account is on hold](../02-Claude-Code-CLI/errors.md#your-account-is-on-hold)
-- `'cloud_credential_error'`: Claude Code couldn’t obtain usable AWS or Google Cloud credentials on the machine it runs on, so no request reached the cloud provider. The usual cause is a cloud sign-in that expired or was never completed on that machine, though a briefly unreachable credential service reports the same value. See [Could not load AWS or Google Cloud credentials](../02-Claude-Code-CLI/errors.md#could-not-load-aws-or-google-cloud-credentials). Requires TypeScript Agent SDK v0.3.267 or later, which bundles Claude Code v2.1.267
+- `'cloud_credential_error'`: Claude Code couldn’t obtain usable AWS, Google Cloud, or Azure credentials on the machine it runs on. See the fixes for [AWS or Google Cloud credentials](../02-Claude-Code-CLI/errors.md#could-not-load-aws-or-google-cloud-credentials) and [Azure credentials](../02-Claude-Code-CLI/troubleshoot-install.md#bedrock-agent-platform-or-foundry-credentials-not-loading). Requires TypeScript Agent SDK v0.3.267 or later, which bundles Claude Code v2.1.267. For Azure, the value requires Claude Code v2.1.317 or later
 
 `aborted` is `true` when an interrupt or abort truncated the assistant message before the stream completed: the message has no `stop_reason` and the content may end mid-word. The field is absent on normally completed messages. It requires Agent SDK v0.3.214 or later. `supersedes` lists the UUIDs of earlier messages that this message replaces. Remove those messages from your display when this one arrives. `agent_id` identifies the subagent that produced the message and is absent on main-thread messages. The value equals the `task_id` on that subagent’s [`task_started`](#sdktaskstartedmessage) and other task events, and is unchanged when the subagent is [resumed](agent-sdk-subagents.md#resume-subagents). On messages from a [nested subagent](../09-Agents-Patterns/sub-agents.md#let-subagents-spawn-their-own-subagents), it names the nested subagent, not the subagent that spawned it. The field requires Agent SDK v0.3.292 or later. Match a subagent’s messages to its task events on `agent_id` rather than pairing a message’s `parent_tool_use_id` with a task event’s `tool_use_id`. When a tool call resumes the subagent, the task events carry that call’s `tool_use_id`, while the messages keep the `parent_tool_use_id` of the tool call that first started the subagent, so the two no longer match. Claude Code sets `user_message_uuid` and `user_message_uuids` on the turn’s first assistant message, under the conditions in [`user_message_uuid`](#user_message_uuid). When the turn continues one that a restart interrupted, the assistant messages that carry those fields also carry [`resume_reason`](#resume_reason). `timestamp` is the ISO 8601 time when the message’s content finished generating on the process that produced it. The value comes from that machine’s clock, so use it for display only and don’t order messages by it. One API turn can produce several assistant messages that share a `message.id`, each with its own `timestamp`. When the field is absent, fall back to the time you received the message. `context_usage` is a structured copy of the `/context` report, typed as [`SDKContextUsage`](#sdkcontextusage), and requires Agent SDK v0.3.232 or later. When you send `/context` as a prompt, Claude Code delivers the report as an assistant message whose `message.content` holds the markdown table, and attaches `context_usage` to that same message. Claude Code doesn’t set the field on any other assistant message, and earlier versions deliver the `/context` table without it, so read the breakdown from the field when it’s present and fall back to the markdown text when it isn’t. `usage_report` is a structured copy of the `/usage` report, typed as [`SDKUsageReport`](#sdkusagereport), and requires Agent SDK v0.3.273 or later. When you send `/usage` as a prompt, Claude Code delivers the report as an assistant message whose `message.content` holds the text. It attaches `usage_report` to that same message only when the session meets all of these conditions:
 
@@ -2151,6 +2151,7 @@ type SDKResultMessage =
 
 Several fields on the result carry diagnostic detail beyond `subtype`:
 
+- `is_error`: `true` on a `success` result when the turn ended in an error such as a failed API request. See [Handle the result](agent-sdk-agent-loop.md#handle-the-result).
 - `api_error_status`: the HTTP status code of the API error that terminated the conversation. Absent or `null` when the turn ended without an API error.
 - `ttft_ms`: time to first token in milliseconds, measured when the first complete assistant message arrives. Present on the success arm only.
 - `ttft_stream_ms`: time in milliseconds until the first `message_start` stream event, when the response stream opens. Lower than `ttft_ms`; the gap between the two is time spent streaming the first message. Present on the success arm only.
@@ -4828,11 +4829,12 @@ type TaskCreateOutput = {
   task: {
     id: string;
     subject: string;
+    description?: string;
   };
 };
 ```
 
-Returns the created task with its assigned ID.
+Returns the created task with its assigned ID and, on Claude Code v2.1.317 or later, the description Claude Code saved. To display a new task’s description, read the `task.description` field, and fall back to the streamed [`tool_use` input](agent-sdk-todo-tracking.md#monitor-todo-changes) when the field is absent.
 
 ### [](#taskupdate-2)TaskUpdate
 

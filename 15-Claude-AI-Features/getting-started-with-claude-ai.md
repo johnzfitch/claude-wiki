@@ -2,7 +2,7 @@
 title: "Getting started with Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12997377-getting-started-with-claude-ai"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:20:41Z"
+fetched_at: "2026-12-18T06:27:24Z"
 tags: ["claude-ai", "prompting"]
 ---
 
@@ -45,13 +45,13 @@ The work product itself, made in the conversation and opened beside the chat. Se
 - **Claude Design:** screens, flows and visuals laid out as artboards you can edit by hand, in your design system.
 - **Claude Slides:** a deck you can present in Claude, download as PowerPoint or PDF, or export to Google Slides.
 - **Claude Docs:** a document your team reads, comments on and edits in place with Claude.
-- **Claude Sheets:** a spreadsheet with formulas that you, your team and Claude edit together. In beta on paid plans.
-- **Claude Whiteboards:** a shared board where you, your team and Claude map out ideas together. In beta on paid plans.
+- **Claude Sheets:** a spreadsheet with formulas that you, your team and Claude edit together.
+- **Claude Whiteboards:** a shared board where you, your team and Claude map out ideas together. Sharing a board needs a paid plan.
 - **Claude Data:** a dashboard of your data, where each chart shows when its data was last refreshed. Available on paid plans.
-- **Claude Motion:** an animated explainer, chart or product walkthrough you can download as an MP4 file. In beta on Team and Enterprise plans.
+- **Claude Motion:** an animated explainer, chart or product walkthrough you can download as an MP4 file. On Team and Enterprise plans.
 - **Interactive artifacts:** ask for a planner, a calculator or a small tool and Claude builds it to use right there.
 
-Ask Claude to change any of them, or edit a design, deck, doc, sheet, board or dashboard directly. You can share them with your team, and you'll find them again in the Artifacts tab in the sidebar. On an Enterprise plan, an organization Owner chooses which of these are on. [More on artifacts(opens in new tab)](what-are-artifacts-and-how-do-i-use-them.md).
+Ask Claude to change any of them, or edit a design, deck, doc, sheet, board or dashboard directly. You can share them with your team, and you'll find them again in the Artifacts tab in the sidebar. On an Enterprise plan, an organization Owner chooses which of these are on. [More on artifacts(opens in new tab)](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them).
 
 ### Files[](#files)
 

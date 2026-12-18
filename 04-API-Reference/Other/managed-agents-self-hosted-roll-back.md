@@ -26,7 +26,7 @@ To request access to self-hosted Claude Managed Agents, contact your Anthropic a
 
 Roll back when an upgrade of self-hosted Claude Managed Agents causes a problem that you can’t fix. You return from the new release to the old release, the one that you ran before. If the upgrade itself failed, [troubleshoot the upgrade](managed-agents-self-hosted-troubleshooting.md#upgrades) first, because you might be able to finish it.
 
-If you use workload authorization grants, read the [rollback rules for grants](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants#if-you-roll-back-an-upgrade) before you continue. A rollback can lose their credentials or bring back access that you removed.
+If you use workload authorization grants, read the [rollback rules for grants](managed-agents-self-hosted-workload-authorization-grants.md#if-you-roll-back-an-upgrade) before you continue. A rollback can lose their credentials or bring back access that you removed.
 
 ## Choose how to roll back
 

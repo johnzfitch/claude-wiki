@@ -2,21 +2,16 @@
 title: "What's new in Claude Opus 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5"
 category: "20-Models"
-fetched_at: "2026-12-10T06:25:28Z"
+fetched_at: "2026-12-18T06:27:57Z"
 tags: ["models"]
 ---
 
+2.  [Claude models](about-claude-models-overview.md)
+3.  [Claude Opus 5.5](models-opus-5-5-overview.md)
+
 # What’s new in Claude Opus 5.5
 
-Copy page
-
-
-
 Overview of breaking changes, feature support, and behavior differences in Claude Opus 5.5.
-
-Copy page
-
-
 
 Claude Opus 5.5 is built for long-running agentic coding and knowledge work, priced at \$4 / \$20 USD per million input / output tokens. Four breaking changes can affect code already running on Claude Opus 5:
 
@@ -170,6 +165,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -218,3 +215,5 @@ How adaptive thinking works and how thinking blocks are preserved.
 [Refusals and fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md)
 
 Handle `stop_reason: "refusal"` and retry on another model.
+
+[PreviousClaude Opus 5.5](models-opus-5-5-overview.md)[NextPrompting Claude Opus 5.5](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md)

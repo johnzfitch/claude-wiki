@@ -2,13 +2,13 @@
 title: "The Patrick J. McGovern Foundation Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/pjmf"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:22:35Z"
+fetched_at: "2026-12-18T06:28:50Z"
 tags: ["case-studies", "enterprise", "evaluation"]
 ---
 
 # The Patrick J. McGovern Foundation standardizes grant evaluation with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 GovernmentBeneficial Deployments

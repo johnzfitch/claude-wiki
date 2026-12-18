@@ -2,8 +2,8 @@
 title: "Run Claude Code programmatically - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/headless"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:17Z"
-last_modified: "Thu, 17 Dec 2026 05:36:18 GMT"
+fetched_at: "2026-12-18T06:26:42Z"
+last_modified: "Fri, 18 Dec 2026 06:13:51 GMT"
 tags: ["claude-code"]
 ---
 
@@ -193,7 +193,7 @@ This example returns a project summary as JSON with session metadata, with the t
 claude -p "Summarize this project" --output-format json
 ```
 
-To get output conforming to a specific schema, use `--output-format json` with `--json-schema` and a [JSON Schema](https://json-schema.org/) definition. The response includes metadata about the request (session ID, usage, etc.) with the structured output in the `structured_output` field. This example extracts function names and returns them as an array of strings:
+To avoid treating an error as Claude’s answer, check the `is_error` field before you use the `result` field. If an [API error](../05-Agent-SDK/agent-sdk-agent-loop.md#handle-the-result) such as a failed sign-in or a rate limit ends the run, `is_error` is `true`. The `subtype` field is still `"success"`. To get output conforming to a specific schema, use `--output-format json` with `--json-schema` and a [JSON Schema](https://json-schema.org/) definition. The response includes metadata about the request (session ID, usage, etc.) with the structured output in the `structured_output` field. This example extracts function names and returns them as an array of strings:
 
 ```python
 claude -p "Extract the main function names from auth.py" \

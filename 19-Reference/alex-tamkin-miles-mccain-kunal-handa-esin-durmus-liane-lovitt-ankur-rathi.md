@@ -2,7 +2,7 @@
 title: "Alex Tamkin∗, Miles McCain∗, Kunal Handa, Esin Durmus, Liane Lovitt, Ankur Rathi"
 source_url: "https://www-cdn.anthropic.com/8167d62f0fb9c46e94e292e66ff5e26249860f94.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-17T06:21:30Z"
+fetched_at: "2026-12-18T06:28:16Z"
 tags: ["news-research"]
 ---
 

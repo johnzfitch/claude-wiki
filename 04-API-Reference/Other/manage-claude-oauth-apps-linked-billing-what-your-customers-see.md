@@ -2,38 +2,36 @@
 title: "What your customers see - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/what-your-customers-see"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:23:32Z"
+fetched_at: "2026-12-18T06:26:56Z"
 tags: ["api"]
 ---
 
+2.  [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md)
+
 # What your customers see
-
-Copy page
-
-
 
 Explain Linked billing to your customers: the approval page, their spend cap for your app, how a connection ends, and the emails they get.
 
-Copy page
-
-
-
-[Linked billing](manage-claude-oauth-apps-organization-billing-connections.md)
-
-Beta
+Feature  
+- [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md)
 
 Feature of  
-[Messages API](../Guides/build-with-claude-working-with-messages.md)
+- [Messages API](../Guides/build-with-claude-working-with-messages.md)
 
-[Models](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)  
-- All models
+Status  
+Beta
 
-[Cloud platforms](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)  
-- Claude API
+Models  
+- All models
 
-[Beta header](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)  
+Platforms  
+- Claude API
+
+Header  
 - 
   Copy`user-profiles-billing-2026-10-01`
+
+[Availability details](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)[Details](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)
 
 
 
@@ -51,10 +49,12 @@ The approval page is on `auth.claude.com`. It uses whichever Claude account is s
 
 | Screen | What the person does |
 |:---|:---|
-| **Select an organization** | Selects the Claude organization to link (appears only if they have a choice) |
-| **How billing works** | Reads that the organization pays for this usage at its own rates and clicks **Continue** |
+| **Select an organization** | Selects the Claude organization to link |
+| **How it works** | Reads that the organization pays for this usage at its own rates and clicks **Continue** |
 | **Set a monthly spend limit** | Enters your app’s spend cap in whole US dollars or clicks **Continue without a limit** and confirms |
 | The last screen | Reviews what your app can do, including the cap, and clicks **Link and authorize** |
+
+The approval page skips the **Select an organization** screen if the person belongs to only one Claude Platform organization. An organization that has only a Claude subscription doesn’t count as one. A person who belongs to several can get the screen even when only one of them can link. It then also lists the organizations that can’t link.
 
 On the **Set a monthly spend limit** screen, the amount field starts empty. **Continue without a limit** saves no new cap. A cap that the customer saved earlier for your app still applies. Without one, their [default cap](#spend-caps) applies. Until your app is live, other rules apply: see [Caps while testing](manage-claude-oauth-apps-linked-billing-test-and-publish.md#caps-while-testing).
 
@@ -134,7 +134,7 @@ Your app can’t see some of what the customer sees, so plan what your product t
 
 
 
-[Link your Claude organization button](manage-claude-oauth-apps-branding-samples.md)
+[Link your Claude organization button](manage-claude-oauth-apps-buttons.md#linked-billing)
 
 The button’s HTML, CSS, colors, and logo
 
@@ -143,3 +143,5 @@ The button’s HTML, CSS, colors, and logo
 [Link and bill a customer](manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md)
 
 Link a customer and bill requests to them, starting with a test customer
+
+[PreviousLink and bill a customer](manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md)[NextTest and publish](manage-claude-oauth-apps-linked-billing-test-and-publish.md)

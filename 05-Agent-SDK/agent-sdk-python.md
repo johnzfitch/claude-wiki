@@ -2,8 +2,8 @@
 title: "Agent SDK reference - Python - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/python"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-17T06:20:15Z"
-last_modified: "Thu, 17 Dec 2026 05:36:20 GMT"
+fetched_at: "2026-12-18T06:27:11Z"
+last_modified: "Fri, 18 Dec 2026 05:53:55 GMT"
 tags: ["agents", "claude-code", "cli", "python", "sdk"]
 ---
 
@@ -3313,9 +3313,15 @@ Wherever the tools are available, Claude Code provides the four Task tools, or `
 
 ```python
 {
-    "task": {"id": str, "subject": str},  # Created task with assigned ID
+    "task": {  # Created task with assigned ID
+        "id": str,
+        "subject": str,
+        "description": str | None,  # Optional; the description Claude Code saved
+    },
 }
 ```
+
+To display a new task’s description, read the `task.description` key, and fall back to the streamed [`tool_use` input](agent-sdk-todo-tracking.md#monitor-todo-changes) when the key is absent. The `task.description` key requires Python Agent SDK 0.2.177 or later. If you set the `cli_path` option, use Claude Code v2.1.317 or later.
 
 ### [](#taskupdate)TaskUpdate
 

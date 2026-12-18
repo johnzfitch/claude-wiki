@@ -2,8 +2,7 @@
 title: "Claude legal solutions | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/legal"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:20:03Z"
-last_modified: "Thu, 17 Dec 2026 06:12:36 GMT"
+fetched_at: "2026-12-18T06:26:26Z"
 tags: ["case-studies"]
 ---
 
@@ -125,7 +124,7 @@ Explore our gallery of ready-made legal tools, built with legal teams, for the w
 
 ## How legal teams use Claude
 
-Teams use legal artifacts, our new ready-to-use tools, across daily tasks. Ask Claude to tailor them, and add your own data and connectors to make them yours.
+Teams use legal artifacts, our new ready-to-use tools, across daily tasks. Ask Claude to tailor them, and add your own data and plugins to make them yours.
 
 [See all legal artifacts](https://claude.ai/artifacts?templates=legal)
 
@@ -189,7 +188,7 @@ Embed Claude into your legal platform or product through the API and Agent SDK.
 
 [Learn more](https://www.claude.com/platform/api)
 
-### Connectors for your legal data
+### Plugins for your legal data
 
 Bring your contract systems, document repositories, and matter data into Claude through the open Model Context Protocol (MCP).
 
@@ -233,9 +232,9 @@ Bring Claude into your contract lifecycle management, matter management, or e-di
 
 ## Connect Claude to your legal ecosystem
 
-Browse connectors for your legal research, document management, and contract tools in one place.
+Browse plugins for your legal research, document management, and contract tools in one place.
 
-[Browse the legal directory](https://claude.com/marketplace/connectors-plugins?categories=legal)
+[Browse the legal directory](https://www.claude.com/marketplace/plugins?categories=legal)
 
 ## Claude for Legal resources
 

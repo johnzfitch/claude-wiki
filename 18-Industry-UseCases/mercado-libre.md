@@ -2,7 +2,7 @@
 title: "Mercado Libre Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/mercado-libre"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:21:42Z"
+fetched_at: "2026-12-18T06:28:28Z"
 tags: ["case-studies"]
 ---
 

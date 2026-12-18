@@ -2,7 +2,7 @@
 title: "Compliance API - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/compliance"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-11-28T06:36:04Z"
+fetched_at: "2026-12-18T06:27:34Z"
 tags: ["api"]
 ---
 
@@ -10,21 +10,18 @@ To enable the Compliance API, see the setup guide.
 
 [Set up the Compliance API](../Other/manage-claude-compliance-api-access.md)
 
-Copy page
-
-
-
-API version 2026-10-21
-
-1.  [API reference](../Endpoints/http.md)
+1.  [API reference](../Endpoints/overview.md)
+2.  [Activity and directory](https://platform.claude.com/docs/en/api/http/compliance/activities)
 
 # Compliance API
 
-Copy page
+API version
 
-
+API version: Latest
 
-API version 2026-10-21
+Stability
+
+Stability: Stable
 
 #### Compliance API[Activities](https://platform.claude.com/docs/en/api/http/compliance/activities)
 

@@ -2,11 +2,13 @@
 title: "Use Claude Security | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14661296-use-claude-security"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-17T06:20:04Z"
+fetched_at: "2026-12-18T06:27:29Z"
 tags: ["safety", "security"]
 ---
 
 # Use Claude Security
+
+Updated today
 
 
 ## Overview
@@ -115,11 +117,13 @@ The earlier version was retired on November 23, 2026. It no longer runs scans, a
 
 If we moved a project that had no active scan schedule, it arrived paused. Its owner, or anyone with the Full role on it, can click "Resume scans" if they have access to the repository. Resuming turns on continuous monitoring: Claude reviews all the code in the project and keeps reviewing it, charged at token cost. A project that had a schedule on normally started continuous monitoring by itself within a day or two after it moved, and is charged the same way. To stop it, the owner or anyone with the Full role can click "Pause scans" in the project's menu. Some arrived paused instead, for example when another project already covers the same code, so check yours.
 
-If for some reason one of your projects wasn't moved, contact your account team or Support.
+Starting January 21, 2027, we'll delete the projects, findings, and scan history stored in the earlier version. Backups and scan session records may be kept longer. Projects already in the new experience aren't affected.
+
+If one of your projects wasn't moved and you still need its findings, contact your account team or Support by January 12, 2027.
 
 **Can I migrate my existing projects?**
 
-The move to the new experience has ended. Most projects were moved automatically before the earlier version was retired. If one of your projects wasn't moved, contact your account team or Support, or create a new project for its repositories. A new project doesn't include findings from the earlier version. Setup and scans in a new project are charged at token cost.
+The move to the new experience has ended. Most projects were moved automatically before the earlier version was retired. If one of your projects wasn't moved and you still need its findings, contact your account team or Support by January 12, 2027. You can also create a new project for its repositories. A new project doesn't include findings from the earlier version. Setup and scans in a new project are charged at token cost.
 
 **What comes with a project when it moves?**
 
@@ -172,6 +176,10 @@ Scans are stochastic by design. Unlike traditional static analyzers, Claude Secu
 **How should I set up a large repository or monorepo?**
 
 Set a folder scope on the repository rather than scanning the full repository, and exclude folders you don’t need covered. Claude can still pull context from the rest of the codebase as needed.
+
+**Is there a limit on repository size?**
+
+Yes. Claude Security doesn't support repositories over 50 GB.
 
 **How many repositories can a project have?**
 
@@ -229,7 +237,7 @@ Create a webhook under Claude Security settings to push new-finding events into 
 
 **How do admins control who can use Claude Security?**
 
-A member on a custom role needs both the **Claude Security** and the **Claude Code** capabilities. While Claude Security is in beta, the "All generally available" capability setting doesn't include it. Admins can decide which RBAC roles can create projects and which can view, triage, or manage all projects by configuring the capabilities in **[custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**.
+A member on a custom role needs both the **Claude Security** and the **Claude Code** capabilities. While Claude Security is in beta, the "All generally available" capability setting doesn't include it. Admins can decide which RBAC roles can create projects and which can view, triage, or manage all projects by configuring the capabilities in **[custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
 
 **How do I share a project, and what can each role do?**
 

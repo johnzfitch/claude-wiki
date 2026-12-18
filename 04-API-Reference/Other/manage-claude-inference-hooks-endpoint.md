@@ -2,21 +2,15 @@
 title: "Develop an Inference hooks integration - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-10T06:25:41Z"
+fetched_at: "2026-12-18T06:27:46Z"
 tags: ["api", "hooks", "prompting"]
 ---
 
+2.  [Inference hooks](manage-claude-inference-hooks.md)
+
 # Develop an Inference hooks integration
 
-Copy page
-
-
-
 Build the AI security server that receives signed Inference hooks requests, verifies them, and returns allow or deny verdicts.
-
-Copy page
-
-
 
 
 
@@ -43,6 +37,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -170,7 +166,7 @@ Document text can arrive in an `attachment`, `text`, or `tool_result` block, so 
 
 A turn whose every block is excluded is omitted entirely, so don’t assume strict user and assistant alternation.
 
-With [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), an application can answer a tool call right away and send the tool’s output after the conversation has moved on from the call. Each of these arrives as a `tool_result` block, so several blocks can have the same `tool_use_id`. The API can add short text for Claude to the transcript (see [Text that the API adds](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#text-that-the-api-adds)). Examples are a header in a result and a prefix on each line of late output. A rule that depends on the start of a line or that spans lines can miss that output. Match inside a line where you can.
+With [async tools](../Agents-Tools/agents-and-tools-tool-use-async-tools.md), an application can answer a tool call right away and send the tool’s output after the conversation has moved on from the call. Each of these arrives as a `tool_result` block, so several blocks can have the same `tool_use_id`. The API can add short text for Claude to the transcript (see [Text that the API adds](../Agents-Tools/agents-and-tools-tool-use-make-tool-calls-async.md#text-that-the-api-adds)). Examples are a header in a result and a prefix on each line of late output. A rule that depends on the start of a line or that spans lines can miss that output. Match inside a line where you can.
 
 Transcripts are sent untruncated, so a long conversation with large attachments produces a large request body. In practice the model’s context window keeps bodies under about 10 MB, but the protocol allows up to 64 MiB. Several common defaults are much smaller, including nginx `client_max_body_size` at 1 MB and Express `express.json()` at 100 kB, and a rejected body counts as a webhook failure, so under **Allow the request** failure handling an oversized prompt would reach the model uninspected.
 
@@ -437,7 +433,7 @@ Once your organization has a signing secret, every request Anthropic sends is si
 
 [Rotating the secret](manage-claude-inference-hooks-configuration.md#rotate-your-signing-secret) is an immediate cutover, but requests signed with the previous secret can still arrive for about a minute afterward, plus anything already in flight. Have your AI security server accept signatures from both secrets during the switchover so those stragglers aren’t rejected.
 
-The following samples are server implementations, so there is no shell tab: an AI security server is a long-running HTTPS service rather than a one-shot request. Each sample uses only the language’s standard library; the [Standard Webhooks](https://www.standardwebhooks.com/) project also publishes verification libraries for most languages.
+The following samples are server implementations: an AI security server is a long-running HTTPS service rather than a one-shot request. Where a language’s standard library has HMAC, the sample uses no other library. The [Standard Webhooks](https://www.standardwebhooks.com/) project also publishes verification libraries for most languages.
 
 Python
 
@@ -452,6 +448,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -491,6 +489,8 @@ def verify(secret: str, headers: dict[str, str], body: bytes) -> bool:
         key = base64.b64decode(secret.removeprefix("whsec_"), validate=True)
     except ValueError:
         return False  # misconfigured secret: reject rather than crash
+    if not key:
+        return False  # empty key: anyone could forge a signature
 
     payload = f"{message_id}.{timestamp}.".encode() + body
     expected = b"v1," + base64.b64encode(
@@ -532,7 +532,7 @@ Enforcement adds your AI security server’s round trip to the latency of every 
 
 ### Source IP addresses
 
-Requests to your AI security server originate from `160.79.106.0/24`, part of Anthropic’s published [outbound IP ranges](../Endpoints/ip-addresses.md). Allowlist that block, not the inbound ranges on the same page, which don’t cover it. Allowlisting narrows your server’s exposure, but it is not a substitute for signature verification: the block carries Anthropic egress traffic beyond Inference hooks.
+Requests to your AI security server originate from `160.79.104.0/21` or `153.61.216.0/21`, part of Anthropic’s published [outbound IP ranges](../Endpoints/ip-addresses.md#outbound-ip-addresses). Allowlist those blocks, not the inbound ranges on the same page, which don’t cover all of them. Allowlisting narrows your server’s exposure, but it is not a substitute for signature verification: the blocks carry Anthropic egress traffic beyond Inference hooks.
 
 ## Forward compatibility
 
@@ -575,3 +575,5 @@ Enable Inference hooks, connect and test your endpoint, and control enforcement,
 [Inference hooks overview](manage-claude-inference-hooks.md)
 
 What Inference hooks are, how the verdict round trip works, and when to use them.
+
+[PreviousFile checks (beta)](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks)[NextCompliance API](manage-claude-compliance-api.md)

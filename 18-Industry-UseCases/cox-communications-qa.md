@@ -2,13 +2,13 @@
 title: "Cox Communications Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cox-communications-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:22:18Z"
+fetched_at: "2026-12-18T06:28:19Z"
 tags: ["case-studies", "claude-code", "rag"]
 ---
 
 # Cox Communications on scaling Claude across largest privately-held telecom company in US
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Telecommunications
@@ -127,6 +127,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 [Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
+
+
+### How T-Mobile engineers use Claude to work across the systems behind every tap
 
 
 ### Cox Communications drives a 7x return on AI across its B2B funnel with Claude and Accenture

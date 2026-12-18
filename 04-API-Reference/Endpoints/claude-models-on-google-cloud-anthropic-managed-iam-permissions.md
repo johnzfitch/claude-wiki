@@ -2,21 +2,13 @@
 title: "IAM permissions for Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/claude-models-on-google-cloud-anthropic-managed-iam-permissions"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-10T06:25:21Z"
+fetched_at: "2026-12-18T06:26:45Z"
 tags: ["api"]
 ---
 
 # IAM permissions for Claude Models on Google Cloud (Anthropic managed)
 
-Copy page
-
-
-
 Look up Google Cloud IAM permissions, predefined roles, and audit log types for Claude Models on Google Cloud (Anthropic managed).
-
-Copy page
-
-
 
 Claude Models on Google Cloud (Anthropic managed) uses Google Cloud IAM for access control. Every API route needs one permission from the `claude.googleapis.com` service. If the caller doesn’t hold that permission, Google Cloud returns an HTTP 403 error. Three predefined roles bundle the permissions. For setup and authentication, see [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md).
 
@@ -40,7 +32,7 @@ In the following tables, **Admin**, **User**, and **Viewer** stand for these thr
 
 ## Permissions
 
-The following tables list 69 permissions across 113 routes.
+The following tables list 74 permissions across 118 routes.
 
 The `get` and `list` permissions are the read-only ones.
 
@@ -171,6 +163,22 @@ Google Cloud records these routes in Admin Activity audit logs.
 
 These permissions manage your organization’s encryption key registrations. Of the three predefined roles, only `roles/claude.admin` includes them.
 
+### Compliance
+
+These permissions authorize the [Safety Cases API](../Other/manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access) for every workspace in your organization. Of the three predefined roles, only `roles/claude.admin` includes them.
+
+| Permission | Roles | Routes authorized |
+|:---|:---|:---|
+| `complianceReviewCases.get` | Admin | `GET /v1/compliance/review/cases/{id}` |
+| `complianceReviewCases.list` | Admin | `GET /v1/compliance/review/cases` |
+| `complianceReviewCases.update` | Admin | `POST /v1/compliance/review/cases/{id}/respond` |
+| `complianceReviewNotices.list` | Admin | `GET /v1/compliance/review/notices` |
+| `complianceReviewItems.get` | Admin | `GET /v1/compliance/review/items/{id}` |
+
+`complianceReviewItems.get` authorizes reading the prompts and responses of flagged messages. `complianceReviewCases.update` authorizes responding to a Safety Case, which closes it.
+
+Google Cloud records the `respond` route in Admin Activity audit logs. It records the read routes in Data Access logs, which are off by default. To turn them on, see [Monitoring and logging](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#monitoring-and-logging).
+
 ### Usage reports
 
 [TABLE]
@@ -182,3 +190,5 @@ Of the three predefined roles, only `roles/claude.admin` includes `usageAnalytic
 - [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
 - [IAM roles](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#iam-roles)
 - [Monitoring and logging](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#monitoring-and-logging)
+
+[PreviousAWS IAM actions](claude-platform-on-aws-iam-actions.md)[NextAPI versions](versioning.md)

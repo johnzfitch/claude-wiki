@@ -2,8 +2,7 @@
 title: "Claude for Small Business | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/small-business"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:22:18Z"
-last_modified: "Thu, 17 Dec 2026 06:18:24 GMT"
+fetched_at: "2026-12-18T06:29:46Z"
 tags: ["case-studies"]
 ---
 
@@ -115,11 +114,11 @@ Prompt
 
 Every Monday at 6:30 AM, post my business brief to my Slack: cash position, weekend sales by café and online, what's committed this week, anything on the watch-list, and the one thing that needs me today. Keep it to what fits on my phone.
 
-Connectors
+Plugins
 
-- [Xero](https://www.claude.com/marketplace/connectors/xero)
-- [Shopify](https://www.claude.com/marketplace/connectors/shopify)
-- [Gusto](https://www.claude.com/marketplace/connectors/gusto)
+- [Xero](https://www.claude.com/marketplace/plugins/xero)
+- [Shopify](https://www.claude.com/marketplace/plugins/shopify)
+- [Gusto](https://www.claude.com/marketplace/plugins/gusto)
 
 ### Get a handle on Monday
 
@@ -189,7 +188,7 @@ Claude shows its plan before it acts. You choose how often Claude asks for appro
 
 Don't see yours? Every workflow also runs from a spreadsheet or a forwarded email, and Claude can connect more tools as you go.
 
-[Explore connectors](../04-API-Reference/Other/partners-mcp.md)
+[Explore plugins](https://www.claude.com/marketplace/plugins)
 
 ## Join a free workshop in your city
 
@@ -283,7 +282,7 @@ Set it up once, and it runs on your schedule. You choose how often Claude asks f
 
 ### Do I need IT to set this up?
 
-No. Connectors are one click. The setup guide walks you through connecting your first tools and running your first workflow.
+No. Plugins are one click. The setup guide walks you through connecting your first tools and running your first workflow.
 
 ### What if I can’t connect my tools yet?
 

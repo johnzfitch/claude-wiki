@@ -2,7 +2,7 @@
 title: "Where can I access Claude? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8461763-where-can-i-access-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:21:39Z"
+fetched_at: "2026-12-18T06:28:04Z"
 tags: ["claude-ai"]
 ---
 

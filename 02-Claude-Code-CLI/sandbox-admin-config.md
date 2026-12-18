@@ -2,8 +2,8 @@
 title: "Require Bash sandboxing for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sandbox-admin-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:30Z"
-last_modified: "Thu, 17 Dec 2026 05:39:06 GMT"
+fetched_at: "2026-12-18T06:27:22Z"
+last_modified: "Fri, 18 Dec 2026 05:40:40 GMT"
 tags: ["claude-code"]
 ---
 
@@ -15,6 +15,7 @@ Back to top
   - [Prepare Linux and WSL2 computers](#prepare-linux-and-windows-machines)
   - [Choose a rollout option for Windows computers](#plan-for-native-windows)
 - [Deploy a Bash sandboxing policy](#enforce-sandboxing-with-managed-settings)
+  - [Keep iOS Simulator tools on in the desktop app](#keep-ios-simulator-tools-on-in-the-desktop-app)
   - [Send sandboxed traffic through a corporate proxy](#use-a-corporate-proxy)
   - [Test your sandboxing policy on one computer per platform](#test-your-policy-on-one-machine-per-platform)
 - [Limit what developers and repositories can change](#limit-what-developers-and-repositories-can-change)
@@ -108,6 +109,10 @@ The following table shows what each key in the example policy does once you depl
 | The other keys set to `false` | [Settings that loosen sandboxing](#keep-developers-from-widening-the-policy) stay off |
 
 If you remove the `failIfUnavailable` key from the example, Claude Code runs Bash commands unsandboxed when sandboxing fails its startup check. Keep the `allowedDomains` list to the hosts your developers need, because sandboxed commands can send data to any allowed host. The sandbox network proxy filters by hostname, which can leave room for [domain fronting](../05-Agent-SDK/agent-sdk-secure-deployment.md#sandbox-runtime).
+
+### [](#keep-ios-simulator-tools-on-in-the-desktop-app)Keep iOS Simulator tools on in the desktop app
+
+The example policy also turns off Claude’s tools for the iOS Simulator pane on Claude Desktop v5.1231.0 or later. If your developers need them, set [`allowMobileSimulatorToolsOutsideSandbox`](../16-Mobile-Desktop/desktop-ios-simulator.md#keep-simulator-tools-on-with-a-required-sandbox). Builds and apps that Claude starts with these tools run outside the sandbox.
 
 ### [](#use-a-corporate-proxy)Send sandboxed traffic through a corporate proxy
 

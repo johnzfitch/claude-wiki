@@ -1,9 +1,8 @@
 ---
 title: "Financial services | Claude by Anthropic"
-source_url: "https://www.claude.com/solutions/finance"
+source_url: "https://www.claude.com/solutions/financial-services"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:20:03Z"
-last_modified: "Thu, 17 Dec 2026 06:10:17 GMT"
+fetched_at: "2026-12-18T06:26:34Z"
 tags: ["case-studies"]
 ---
 
@@ -311,7 +310,7 @@ Guide
 
 ### What is Claude for Financial Services?
 
-Claude for Financial Services is Anthropic’s offering for banks, insurers, asset and wealth managers, and fintech firms. It brings Claude’s models, apps, financial data connectors, and implementation support into one package. The goal is to help firms serve clients, analyze markets, and manage risk faster.
+Claude for Financial Services is Anthropic’s offering for banks, insurers, asset and wealth managers, and fintech firms. It brings Claude’s models, apps, financial data plugins, and implementation support into one package. The goal is to help firms serve clients, analyze markets, and manage risk faster.
 
 ### What can finance teams do with Claude for Financial Services?
 

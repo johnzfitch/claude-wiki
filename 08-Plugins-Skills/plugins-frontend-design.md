@@ -2,27 +2,45 @@
 title: "Frontend Design | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/frontend-design"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-17T06:19:28Z"
-last_modified: "Thu, 17 Dec 2026 06:16:00 GMT"
+fetched_at: "2026-12-18T06:26:33Z"
 tags: ["plugins"]
 ---
 
 # Frontend Design
 
-Anthropic verified
-
 Frontend design skill for UI/UX implementation
 
+[Add to Claude](https://claude.ai/plugins/id/2ca4e30e-2482-4c94-8644-6c26adf27391%40anthropic-plugin-directory)
+
+(opens in new tab)
+
+- 
+
+  Developer tier
+
+  Verified plugins come from developers whose identity Anthropic has verified. [Learn more](https://claude.com/docs/connectors/verification).
+
+  Verified
 - 
 
   Install in
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/plugins/frontend-design)
+  Categories [Design](https://www.claude.com/marketplace/plugins?department=department-design), [Designs and media](https://www.claude.com/marketplace/plugins?topic=topic-designs-media)
 - 
 
   Installs 1,134,112
+
+- 
+
+  Source [GitHub](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/plugins/frontend-design)
+- 
+
+  Version v1.1.1 (Dec 16, 2026)
+- 
+
+  Listed November 2025
 
 Generate distinctive, production-grade frontend interfaces that stand out from generic AI-generated designs. This plugin enables Claude to create polished code with bold aesthetic choices, distinctive typography and color palettes, high-impact animations, and context-aware visual details.
 
@@ -32,40 +50,70 @@ Key design areas include thoughtful typography with unexpected font pairings, or
 
 **How to use:** Simply ask Claude to build frontend interfaces and this skill activates automatically. Try prompts like "Create a dashboard for a music streaming app", "Build a landing page for an AI security startup", or "Design a settings panel with dark mode support".
 
-## Other plugins
+## What’s included
 
-### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
+frontend-designGuidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defau…Skill
 
-Anthropic verified
+## Related plugins
 
-Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques
+[View all plugins](https://www.claude.com/marketplace/plugins)
 
-### [Code Review](https://www.claude.com/marketplace/plugins/code-review)
-
-Anthropic verified
-
-Automated code review for pull requests using multiple specialized agents with confidence-based scoring
-
-### [Context7](https://www.claude.com/marketplace/plugins/context7)
+### [Canva](https://www.claude.com/marketplace/plugins/canva-connector)
 
 Anthropic verified
 
-Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Context7's hosted remote MCP server (https://mcp.context7.com/mcp) — no local Node.js or npx required — to pull version-specific documentation and code examples directly from source repositories into your LLM context. Authenticate with Context7 when prompted.
+Auto-connect
 
-### [Code Simplifier](https://www.claude.com/marketplace/plugins/code-simplifier)
+Search, create, autofill, and export Canva designs
 
-Anthropic verified
 
-Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality
+Add Canva in Claude (opens in new tab)
 
-### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
-
-Anthropic verified
-
-Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
-
-### [GitHub](https://www.claude.com/marketplace/plugins/github)
+### [Figma](https://www.claude.com/marketplace/plugins/figma-connector)
 
 Anthropic verified
 
-Official GitHub MCP server for repository management. Create issues, manage pull requests, review code, search repositories, and interact with GitHub's full API directly from Claude Code.
+Auto-connect
+
+Generate diagrams and better code from Figma context
+
+
+Add Figma in Claude (opens in new tab)
+
+### [Adobe](https://www.claude.com/marketplace/plugins/adobe-creativity)
+
+Anthropic verified
+
+Design, combine, and edit with Adobe pro tools
+
+
+Add Adobe in Claude (opens in new tab)
+
+### [Design](https://www.claude.com/marketplace/plugins/design)
+
+Anthropic verified
+
+Accelerate design workflows — critique, design system management, UX writing, accessibility audits, research synthesis, and dev handoff. From exploration to pixel-perfect specs.
+
+
+Add Design in Claude (opens in new tab)
+
+### [vidIQ](https://www.claude.com/marketplace/plugins/vidiq-connector)
+
+Anthropic verified
+
+Research and create for YouTube, Instagram & TikTok
+
+
+Add vidIQ in Claude (opens in new tab)
+
+### [Small Business](https://www.claude.com/marketplace/plugins/small-business)
+
+Anthropic verified
+
+Pre-built small business workflows to help you run and grow your business. Supports a majority of the tools you already use. You approve every step that touches money or customers. Install and then ask Claude to help you get onboarded.
+
+
+Add Small Business in Claude (opens in new tab)
+
+View more

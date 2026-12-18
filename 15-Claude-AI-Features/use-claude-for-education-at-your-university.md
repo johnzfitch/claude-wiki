@@ -2,7 +2,7 @@
 title: "Use Claude for Education at your university | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11139144-use-claude-for-education-at-your-university"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:20:47Z"
+fetched_at: "2026-12-18T06:27:15Z"
 tags: ["claude-ai"]
 ---
 
@@ -139,11 +139,11 @@ Review the following resources to help you get the most out of your usage with C
 
 - **[What are projects?](https://support.claude.com/en/articles/9517075)**
 
-- **[How can I create and manage projects?](https://support.claude.com/en/articles/9519177)**
+- **[How can I create and manage projects?](../22-Safety-Policy/how-can-i-create-and-manage-projects-claude-help-center.md)**
 
 - **[Manage project visibility and sharing](https://support.claude.com/en/articles/9519189)**
 
-- **[What are artifacts and how do I use them?](https://support.claude.com/en/articles/9487310)**
+- **[What are artifacts and how do I use them?](what-are-artifacts-and-how-do-i-use-them.md)**
 
 - **[Usage limit best practices](https://support.claude.com/en/articles/9797557)**
 
@@ -153,7 +153,7 @@ Review the following resources to help you get the most out of your usage with C
 
 - **[Use Google Workspace connectors](https://support.claude.com/en/articles/10166901)**
 
-- **[Understanding Claude's personalization features](use-claude-s-personalization-features-claude-help-center.md)**
+- **[Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728)**
 
 - **[Enable and use web search](enable-and-use-web-search-claude-help-center.md)**
 

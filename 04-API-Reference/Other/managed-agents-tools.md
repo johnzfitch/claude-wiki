@@ -55,7 +55,7 @@ The agent toolset includes the following tools. All are enabled by default when 
 
 When a tool output exceeds 100,000 characters (about 25,000 tokens), it is automatically written to a file in the [sandbox](managed-agents-environments.md). The model receives a truncated preview with the file path and can read the full content from there.
 
-In a session with [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), the agent calls its tools from scripts, and several scripts can use the shell. See [Shell commands](https://platform.claude.com/docs/en/managed-agents/async-tools-rules#shell-commands).
+In a session with [async tools](managed-agents-async-tools.md), the agent calls its tools from scripts, and several scripts can use the shell. See [Shell commands](managed-agents-async-tools-rules.md#shell-commands).
 
 ## Configuring the toolset
 

@@ -2,7 +2,7 @@
 title: "Claude Design | More than an AI design assistant"
 source_url: "https://www.claude.com/product/design"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:22:51Z"
+fetched_at: "2026-12-18T06:29:03Z"
 tags: ["claude-ai"]
 ---
 
@@ -32,8 +32,8 @@ Find my weakest revenue month from last year and plan a promo to address it. Dra
 
 Connectors
 
-- [Intuit QuickBooks](https://www.claude.com/marketplace/connectors/intuit-quickbooks-labs)
-- [Canva](https://www.claude.com/marketplace/connectors/canva)
+- [Intuit QuickBooks](https://www.claude.com/marketplace/plugins/intuit-quickbooks-labs)
+- [Canva](https://www.claude.com/marketplace/plugins/canva-connector)
 
 Run your next campaign to grow your business
 
@@ -181,15 +181,15 @@ The new, integrated Claude Design has a revamped Design Systems feature, which y
 
 ### What’s included in my plan?
 
-Claude Design, Claude Slides, and Claude Docs come with every plan, Free included.
+Claude Design, Claude Slides, Claude Docs, Claude Whiteboards, and Claude Sheets come with every plan, Free included. Claude Whiteboards and Claude Sheets are rolling out now, so you may not see them yet. On the Free plan, boards can’t be shared by link or invite.
 
-Paid plans add Claude Data. They also include Claude Sheets and Claude Whiteboards, both in beta.
+Paid plans add Claude Data.
 
-Team and Enterprise also get Claude Motion in beta. See pricing for what’s in each plan.
+Team and Enterprise also get Claude Motion. See pricing for what’s in each plan.
 
 ### Are Artifacts on for my Enterprise organization?
 
-Claude Design, Claude Slides, and Claude Docs are on by default, except in HIPAA-enabled organizations and those with organization-wide zero data retention (ZDR). Claude Data turns on by default on November 20, 2026. Claude Sheets, Claude Whiteboards, and Claude Motion stay off until an admin enables them in Organization settings \> Artifacts. On Team plans, Claude Data, Claude Sheets, and Claude Whiteboards are on from day one. In HIPAA-enabled organizations and those with organization-wide zero data retention (ZDR), nothing here turns on by default, and some types aren’t available.
+Claude Design, Claude Slides, Claude Docs, and Claude Data are on by default today. Claude Sheets, Claude Whiteboards, and Claude Motion will be on by default starting January 6, 2027, and admins can turn them on sooner or keep them off. The exceptions are organizations that are HIPAA-enabled, have organization-wide zero data retention (ZDR), or use customer-managed encryption keys (CMEK). Nothing turns on by default there, and some types aren’t available. Claude Whiteboards also isn’t available to organizations with K-12 terms or a hybrid deployment.
 
 ### What are my usage limits?
 

@@ -2,44 +2,25 @@
 title: "OpenTelemetry tracing for the Claude API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/opentelemetry"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-10T06:25:27Z"
+fetched_at: "2026-12-18T06:26:57Z"
 tags: ["api"]
 ---
 
 # OpenTelemetry tracing for the Claude API
 
-Copy page
-
-
-
 Trace your Messages API requests, tool uses, and Managed Agents sessions with OpenTelemetry spans from the Anthropic SDK and the Claude API.
 
-Copy page
+Models  
+- All models
 
-
+APIs  
+- Messages API
+- Managed Agents
 
-OpenTelemetry
+Platforms  
+- All platforms
 
-Beta
-
-[Models](#feature-availability)  
-- All models
-
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents
-
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Amazon Bedrockbedrock-runtime
-- Claude Platform on AWS
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
-
-
-
-OpenTelemetry export is in beta. It’s provided under your agreement with Anthropic, including the Beta Services section of the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 
 
@@ -47,7 +28,7 @@ OpenTelemetry export is in beta. It’s provided under your agreement with Anthr
 
 
 
-0:00 / / 3:17
+0:00 / 3:17
 
 
 
@@ -58,8 +39,6 @@ OpenTelemetry is a vendor-neutral standard that most observability platforms sup
 ## Get started
 
 You can set up SDK tracing, API tracing, or both. Set up both to see a request’s SDK and API spans in one trace, as in the [example traces](#example-traces-and-how-to-read-them).
-
-Let Claude Code set up this feature for you
 
 Set up OpenTelemetry tracing with the Claude API and Anthropic SDK
 
@@ -75,7 +54,7 @@ Install the SDK and register a tracer provider.
 
 [Set up API tracing](manage-claude-opentelemetry-api.md)
 
-Add a destination in the Claude Console.
+Add a destination in the Claude Console or with the Admin API.
 
 
 
@@ -87,11 +66,15 @@ Look up spans and their attributes.
 
 [TABLE]
 
-For Claude Code, the Agent SDK, or Cowork, see [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md), [Agent SDK observability](../../05-Agent-SDK/agent-sdk-observability.md), or [Cowork activity monitoring](../../15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md).
+For Claude Code, the Agent SDK, or Cowork, see [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md), [Agent SDK observability](../../05-Agent-SDK/agent-sdk-observability.md), or [Cowork activity monitoring](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry).
 
 ## Send traces to a partner platform
 
-Send traces to any observability platform that accepts OTLP, including these partners:
+Send traces to any platform that accepts the OpenTelemetry Protocol (OTLP), including these partners:
+
+[Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLP-ClaudePlatformTraces.html)
+
+Monitoring and observability service.
 
 [Arize AI](https://arize.com/docs/ax/integrations/platforms/claude-managed-agents/claude-managed-agents-tracing)
 
@@ -101,7 +84,7 @@ Unified observability and evaluation platform for AI.
 
 Active observability platform for agents.
 
-[Databricks](https://docs.databricks.com/aws/en/ai-gateway/unified-trace-table)
+[Databricks](https://docs.databricks.com/aws/en/ai-gateway/trace-claude-requests)
 
 Unified AI control plane for observability and evaluation.
 
@@ -133,6 +116,10 @@ Open-source agent observability and evaluation platform.
 
 LangSmith agent engineering platform.
 
+[Mixpanel](https://docs.mixpanel.com/docs/agent-intelligence/integrations/claude)
+
+Send Claude OTel traces to Mixpanel, tied to your users.
+
 [New Relic](https://docs.newrelic.com/docs/ai-monitoring/opentelemetry-ai-monitoring/#anthropic)
 
 Intelligent observability platform.
@@ -144,6 +131,10 @@ All-in-one platform for building successful products.
 [Pydantic Logfire](https://pydantic.dev/docs/logfire/integrations/llms/claude-platform/)
 
 Production-grade AI & general observability.
+
+[Raindrop](https://www.raindrop.ai/docs/integrations/claude-opentelemetry/)
+
+Agent monitoring and simulations.
 
 [Sentry](https://sentry.io/cookbook/trace-claude-platform-with-opentelemetry/)
 
@@ -170,7 +161,7 @@ With Full content, you can also see why a run failed or was slow, read full conv
 
 Your observability platform stores this content under its own access and retention settings, so check that they meet your organization’s requirements.
 
-If your organization has a HIPAA, FERPA, or K-12 data-handling restriction with Anthropic, destinations export only metadata regardless of their content mode. SDK spans aren’t affected.
+If your organization has a HIPAA or FERPA data-handling restriction with Anthropic, destinations export only metadata regardless of their content mode. They also leave out `user.id`, batch requests’ `custom_id`, and refusal categories. SDK spans aren’t affected.
 
 With [zero data retention](manage-claude-api-and-data-retention.md), you can still use Full content. For Messages API requests, the API holds the exported content only in memory until it delivers it to the destination. [Claude Managed Agents](managed-agents-overview.md) isn’t eligible for zero data retention, and its data retention stays the same when you use OpenTelemetry.
 
@@ -185,7 +176,7 @@ Change the limit in these cases:
 - **Your observability platform accepts larger payloads:** Raise or remove the limit to keep long prompts and responses whole. A full 1M-token context window needs about 4 MB.
 - **Your observability platform or a proxy in front of it rejects large requests:** Lower the limit.
 
-In the SDK, set `traces.max_content_bytes`. In the Console, set **Content mode** to **Full content** when you [add a destination](manage-claude-opentelemetry-api.md#add-a-destination), then set **Maximum content size in MB** under **Advanced settings**.
+In the SDK, set `traces.max_content_bytes`. In the Console, set **Span content** to **Full content** when you [add a destination](manage-claude-opentelemetry-api.md#add-a-destination), then set **Maximum content size in MB** under **Advanced** in the **Traces** section.
 
 ## Example traces and how to read them
 
@@ -226,7 +217,7 @@ This example follows one chat request, in which your application sends a message
 
 The SDK in your application emits the [`anthropic.custom_tool_use`](../Endpoints/opentelemetry-spans.md#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use) span and each request’s client span. To get these spans, [set up SDK tracing](manage-claude-opentelemetry-sdk.md).
 
-A session’s spans can be in several traces, for example when you send a later request from a new root trace. With [multiagent](managed-agents-multiagent-orchestration.md) on, a session can also have several threads. To find the spans you need, group them by an ID.
+A session’s spans can be in several traces, for example when you send a later request from a new root trace. With [multiagent orchestration](managed-agents-multiagent-orchestration.md) on, a session can also have several threads. To find the spans you need, group them by an ID.
 
 - **One thread:** Group spans by `gen_ai.conversation.id`, which holds the session thread ID. Sort them by start time to read the thread as a transcript.
 - **A whole session, with all its threads:** Group spans by `anthropic.session.id`, across traces.
@@ -240,94 +231,79 @@ For each span and its attributes, see the [OpenTelemetry span reference](../Endp
 
 ## Counting tokens
 
-To count each token once, sum the spans of only one source for each request. When a Messages API request has both an SDK span and an API span, sum its API spans. Both are named `anthropic.messages.create`, so tell them apart by kind: the SDK span is `CLIENT` and its child, the API span, is `SERVER`.
+A request’s tokens can be on several of its spans. To count each token once, sum `gen_ai.usage.input_tokens` and `gen_ai.usage.output_tokens` on only the following spans:
 
-For each source, sum only the following spans, because some usage attributes repeat on more than one level of the API spans:
+- **API spans:** [`anthropic.model_request`](../Endpoints/opentelemetry-spans.md#anthropic-model-request), [`anthropic.compaction`](../Endpoints/opentelemetry-spans.md#anthropic-compaction), and [`anthropic.session.outcome_evaluation`](../Endpoints/opentelemetry-spans.md#anthropic-session-outcome-evaluation).
+- **SDK spans:** [`anthropic.messages.create`](../Endpoints/opentelemetry-spans.md#anthropic-messages-create) with the kind `CLIENT`, but only for requests that have no API spans. If the API [compacts a request’s context](../Guides/build-with-claude-compaction.md), also add the span’s `anthropic.usage.compaction.input_tokens` and `anthropic.usage.compaction.output_tokens`.
 
-- **SDK spans:** Sum the [`anthropic.messages.create`](../Endpoints/opentelemetry-spans.md#anthropic-messages-create) spans. If a request has [compactions](../Guides/build-with-claude-compaction.md), also add the span’s `anthropic.usage.compaction.input_tokens` and `anthropic.usage.compaction.output_tokens`, because the `gen_ai.usage.*` attributes don’t include compaction tokens. If a [fallback model](../Guides/build-with-claude-refusals-and-fallback.md) served a request, its span has the usage of only the model that served the response.
-- **API spans for a Messages API request:** Sum either the [`anthropic.messages.create`](../Endpoints/opentelemetry-spans.md#anthropic-messages-create) spans or their [`anthropic.model_request`](../Endpoints/opentelemetry-spans.md#anthropic-model-request) spans, not both. If a request has compactions, also add its [`anthropic.compaction`](../Endpoints/opentelemetry-spans.md#anthropic-compaction) spans. Don’t add the `anthropic.usage.compaction.*` attributes of the `anthropic.messages.create` span as well, because they hold the same tokens.
-- **API spans for a Managed Agents session:** Sum the `anthropic.model_request` and [`anthropic.session.outcome_evaluation`](../Endpoints/opentelemetry-spans.md#anthropic-session-outcome-evaluation) spans.
+The input tokens already include the tokens read from and written to the prompt cache, so don’t add the cache attributes. For all usage attributes, see [Token usage](../Endpoints/opentelemetry-spans.md#token-usage).
 
 Spans can arrive more than once, for example when a delivery is retried. If your observability platform doesn’t remove duplicates, count each span once by its trace ID and span ID.
 
-`gen_ai.usage.input_tokens` already includes the tokens read from and written to the prompt cache, so don’t add the cache attributes to it. For all usage attributes, see [Token usage](../Endpoints/opentelemetry-spans.md#token-usage).
-
-
-
-Exported spans aren’t guaranteed to be a complete record of your API usage. Their delivery is [best effort](manage-claude-opentelemetry-api.md#delivery-and-health), so a span can be lost. A caller can also leave out a request’s spans by turning off the sampled flag in the request’s [`traceparent` header](manage-claude-opentelemetry-api.md#connect-api-spans-to-your-own-traces). To track each API key’s usage, for example to spot a leaked key, use the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) and group by `api_key_id`. It also counts the usage of requests without spans. Usage typically appears there within 4 hours (see [Data freshness](manage-claude-usage-cost-analytics-api.md#data-freshness)).
+Don’t rely on spans for a complete record of your API usage. Their delivery is [best effort](manage-claude-opentelemetry-api.md#delivery-and-health), and a caller can leave out a request’s spans by turning off the sampled flag in its [`traceparent` header](manage-claude-opentelemetry-api.md#connect-api-spans-to-your-own-traces). The [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) also counts requests without spans, typically [within 4 hours](manage-claude-usage-cost-analytics-api.md#data-freshness). To track each Developer API key’s usage there, for example to spot a leaked key, group by `api_key_id`.
 
 ## Availability
 
-OpenTelemetry
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
-Status  
-Beta
-
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
-Status  
-Beta
-
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock (bedrock-runtime)
 
-Status  
-Beta
-
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
-Status  
-Beta
-
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
+
+Claude Models on Google Cloud (Anthropic managed)
+
+APIs  
+- Messages API
+- Managed Agents
+
+Models  
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
-Status  
-Beta
-
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry
 
-Status  
-Beta
-
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
+
+[PreviousProject tag rules and limits](manage-claude-project-tags-rules-and-limits.md)[NextGet Anthropic SDK spans](manage-claude-opentelemetry-sdk.md)

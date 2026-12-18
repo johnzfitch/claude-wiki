@@ -2,7 +2,7 @@
 title: "What happens to a user's data when they are removed from a Team or Enterprise organization? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12053672-what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-17T06:21:06Z"
+fetched_at: "2026-12-18T06:28:05Z"
 tags: ["enterprise", "skills"]
 ---
 

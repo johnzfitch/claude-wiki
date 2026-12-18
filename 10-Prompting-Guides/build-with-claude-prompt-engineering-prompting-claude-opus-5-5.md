@@ -2,21 +2,16 @@
 title: "Prompting Claude Opus 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5"
 category: "10-Prompting-Guides"
-fetched_at: "2026-12-10T06:25:49Z"
+fetched_at: "2026-12-18T06:26:46Z"
 tags: ["agents", "prompting"]
 ---
 
+2.  [Claude models](../20-Models/about-claude-models-overview.md)
+3.  [Claude Opus 5.5](../20-Models/models-opus-5-5-overview.md)
+
 # Prompting Claude Opus 5.5
 
-Copy page
-
-
-
 Behavioral differences from Claude Opus 5 and the prompting and harness patterns that address them: effort calibration, thinking behavior in API integrations and chat, progress updates, unattended and multiagent tasks, safeguard refusals, frontend design, complex visual inputs, multiapp workflows, and pasted text in user messages.
-
-Copy page
-
-
 
 This guide covers the prompting patterns specific to Claude Opus 5.5. For the model’s capabilities and API changes, see [What’s new in Claude Opus 5.5](../20-Models/models-opus-5-5-whats-new-opus-5-5.md). For techniques that apply across all current Claude models, see [Prompting best practices](build-with-claude-prompt-engineering-claude-prompting-best-practices.md).
 
@@ -200,3 +195,5 @@ Output a vanilla HTML/CSS personal website with placeholder data. Do not use a c
 ```
 
 
+
+[PreviousWhat's new in Claude Opus 5.5](../20-Models/models-opus-5-5-whats-new-opus-5-5.md)[NextClaude Opus 5.5 migration guide](../20-Models/models-opus-5-5-migration-guide.md)

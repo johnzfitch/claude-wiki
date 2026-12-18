@@ -2,7 +2,7 @@
 title: "Safeguards \\ Anthropic"
 source_url: "https://www.anthropic.com/news/safeguards"
 category: "19-Reference"
-fetched_at: "2026-12-17T06:21:27Z"
+fetched_at: "2026-12-18T06:28:27Z"
 tags: ["news-research"]
 ---
 

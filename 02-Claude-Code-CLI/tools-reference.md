@@ -2,8 +2,8 @@
 title: "Tools reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/tools-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:38Z"
-last_modified: "Thu, 17 Dec 2026 05:45:35 GMT"
+fetched_at: "2026-12-18T06:27:28Z"
+last_modified: "Fri, 18 Dec 2026 05:38:18 GMT"
 tags: ["agents", "claude-code", "git", "hooks", "search"]
 ---
 
@@ -699,13 +699,13 @@ In [non-interactive mode](headless.md) with `-p` and in the [Agent SDK](../05-Ag
 
 ## [](#write-tool-behavior)Write tool behavior
 
-The Write tool creates a new file or overwrites an existing one with the full content provided. Write refuses to overwrite some [non-UTF-8 files](#non-utf-8-files), such as Shift-JIS text. Whether Claude must read an existing file in the current conversation before overwriting it depends on the model and the file:
+The Write tool creates a new file or overwrites an existing one with the full content provided. Write refuses to overwrite some [non-UTF-8 files](#non-utf-8-files), such as Shift-JIS text. With some models and files, Claude must read an existing file in the current conversation before overwriting it:
 
 - Claude Opus 4.6, Claude Haiku 4.5, and older models always require the read, so a Write to an unread existing file fails with an error.
 - Newer models can overwrite a file they never read this session under the same conditions as [read-before-edit](#edit-tool-behavior): reading it wouldn’t need a permission prompt and the Read tool is available.
 - Some files require the read on every model, such as Jupyter notebooks and files Claude has read only partially with a [`PARTIAL view` notice](#large-files).
 
-This constraint doesn’t apply to new files. Viewing the file with Bash also satisfies this requirement under the same rules described in [Edit tool behavior](#edit-tool-behavior). For partial changes to an existing file, Claude uses Edit instead of Write.
+This constraint doesn’t apply to new files. Viewing the file with Bash can also satisfy this requirement under the same rules described in [Edit tool behavior](#edit-tool-behavior). For partial changes to an existing file, Claude uses Edit instead of Write.
 
 ## [](#check-which-tools-are-available)Check which tools are available
 

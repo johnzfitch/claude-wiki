@@ -2,21 +2,15 @@
 title: "Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-10T06:25:12Z"
+fetched_at: "2026-12-18T06:26:52Z"
 tags: ["api", "authentication", "billing"]
 ---
 
+2.  [Google Cloud](build-with-claude-claude-models-on-google-cloud-overview.md)
+
 # Claude Models on Google Cloud (Anthropic managed)
 
-Copy page
-
-
-
 Claude Models on Google Cloud (Anthropic managed) is the Claude API, run by Anthropic and reached through your Google Cloud project.
-
-Copy page
-
-
 
 Google Cloud handles access and billing for Claude Models on Google Cloud (Anthropic managed). To compare the two Google Cloud offerings, or to check which one you use, see [Claude Models on Google Cloud](build-with-claude-claude-models-on-google-cloud-overview.md).
 
@@ -83,6 +77,8 @@ If you have an existing discount, contact your Anthropic or Google Cloud account
 
     When your Anthropic organization is active, the button on the Claude page changes to **Open Claude Console**. Click it. Google Cloud checks your IAM access. Then it redirects your browser to `platform.claude.com`. You’re signed in to the new organization.
 
+    If Google asks you to allow the Claude Console, see [Allow the Claude Console in Google Workspace](#allow-the-claude-console-in-google-workspace).
+
     While you’re in the Claude Console, [find your workspace ID](#find-your-workspace-id) and copy it. Everyone who calls Claude Models on Google Cloud (Anthropic managed) needs it. Pass it on to your developers.
 
 To add another project, repeat these steps in that project, starting from step 2.
@@ -95,6 +91,7 @@ If you run into one of the following problems while you set up Claude Models on 
 - **A permission error on your first API call:** Check that `claude.googleapis.com` is enabled on the project you’re calling. Check that the caller has `roles/claude.user` or `roles/claude.admin` on that project. For what each role allows, see [IAM roles](#iam-roles). A new grant or a newly enabled service can take a moment to apply.
 - **“Signed in as a different account” after following the setup link:** Click **Log out and continue**. Then use the email address you entered in step 3.
 - **The button says “Finish Setup” instead of “Open Claude Console”:** Your Anthropic organization exists, but its setup isn’t complete. An administrator has to finish the organization details form.
+- **“Access blocked” on a Google page:** Ask your Google Workspace or Cloud Identity administrator to follow the steps in [Allow the Claude Console in Google Workspace](#allow-the-claude-console-in-google-workspace).
 - **The Usage page shows no data after your first API call:** Usage data can take a few minutes to appear in the Claude Console.
 
 ## Manage access
@@ -124,6 +121,54 @@ Enabling `claude.googleapis.com` creates a service agent for the project. Don’
 ### Using the Claude Console
 
 With Claude Models on Google Cloud (Anthropic managed), you can’t use an email address to sign in to your Anthropic organization. Instead, click **Open Claude Console** on the [Claude page](#set-up-your-account) in the Google Cloud console. Google Cloud IAM controls who can open the Claude Console. Of the three predefined [IAM roles](#iam-roles), only `roles/claude.admin` on the project lets you open the Claude Console.
+
+#### Allow the Claude Console in Google Workspace
+
+When you open the Claude Console, Google might show a consent screen that asks you to allow it. Select the Google account you use in the Google Cloud console. If Google shows a checkbox labeled **See, create, edit, and delete your Anthropic-managed Claude Platform resources**, select it, then click **Continue**. If you don’t select it, the Claude Console can’t connect and asks you to try again.
+
+The consent screen applies only to the Claude Console, not to API and SDK calls from your own code. If you sign in with Workforce Identity Federation, you don’t get this consent screen.
+
+Google treats the Claude Console as a third-party app. Your Google Workspace or Cloud Identity administrator controls the **Unconfigured third-party apps** setting at **Security \> Access and data control \> API controls \> Settings** in the Google Admin console. If that setting is anything other than **Allow users to access any third-party apps**, Google can block people instead of showing the consent screen. Blocked people can’t use the Claude Console until the administrator allows it. An administrator who restricts Google services might also need to allow it.
+
+To allow the Claude Console, an administrator with the **Service Settings** privilege follows these steps in the Google Admin console:
+
+1.  Go to **Security \> Access and data control \> API controls**.
+
+2.  Click **Manage App Access**.
+
+3.  Under **Configured apps**, click **Configure new app**.
+
+4.  Enter the following client ID, then click **Search**:
+
+    ```
+    713353885684-ipfv4m15r2hpjl35kb76napu1lghk3mc.apps.googleusercontent.com
+    ```
+
+    
+
+5.  Click the app in the search results.
+
+6.  For **Scope**, choose one of the following, then click **Continue**:
+
+    - To cover the people with `roles/claude.admin`, click **Select org units**, click **Include organizations**, select the checkbox for each organizational unit they’re in, then click **Select**.
+    - To cover everyone, leave the top organizational unit selected.
+
+7.  For **Access to Google data**, choose one of the following, then click **Continue**:
+
+    - **Specific Google data:** The app can request only the scopes you specify. Specify all of these scopes:
+      - `openid`
+      - `email` (also written `https://www.googleapis.com/auth/userinfo.email`)
+      - `https://www.googleapis.com/auth/claude.api`
+    - **Limited:** The app can access only unrestricted Google services. Choose this if your organization doesn’t restrict any Google services.
+    - **Trusted:** The app can access all Google services, both restricted and unrestricted. Choose this only if you can’t use either of the preceding options. The Claude Console requests only the scopes listed earlier, but **Trusted** doesn’t limit it to them.
+
+8.  Review the settings, then click **Finish**.
+
+If the app is already listed under **Configured apps**, replace steps 3–5: point to it and click **Change access**. If someone requested access to it, replace steps 2–5: click **Apps pending review**, point to the app, and click **Configure access**. Then, make the same choices as in steps 6 and 7.
+
+Changes can take up to 24 hours to take effect. For more about these settings, see [Control which apps access Google Workspace data](https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data) in Google’s documentation.
+
+Google shows a blocked person an “Access blocked” page with an error code such as `access_not_configured` or `admin_policy_enforced`. The page can show a message from the administrator or offer a way to request access. To remove the block, the administrator follows the steps in this section.
 
 ### Workspaces
 
@@ -180,19 +225,21 @@ The SDK client for Claude Models on Google Cloud (Anthropic managed) is in beta.
 
 Install the package that provides the client:
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -217,7 +264,7 @@ https://claude.googleapis.com/v1/projects/{project}/locations/global/workspaces/
 
 
 
-The [organization-level routes](#iam-roles), whose paths start with `/v1/organizations/`, and the [user profile](../Other/manage-claude-user-profiles.md) routes under `/v1/user_profiles` use a base URL without the workspace:
+The [organization-level routes](#iam-roles) under `/v1/organizations/`, the [user profile](../Other/manage-claude-user-profiles.md) routes under `/v1/user_profiles`, and the routes under `/v1/compliance/` use a base URL without the workspace:
 
 ```
 https://claude.googleapis.com/v1/projects/{project}/locations/global/claudeOrganization/invoke
@@ -225,7 +272,7 @@ https://claude.googleapis.com/v1/projects/{project}/locations/global/claudeOrgan
 
 
 
-If you don’t [set the base URL](#project-location-and-workspace-resolution), the SDK client chooses between these two for each request.
+If you don’t [set the base URL](#project-location-and-workspace-resolution), the latest version of the SDK client chooses between these two for each request.
 
 Append the Claude API path to the base URL. For example, the [Messages API](../Endpoints/messages-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. is at `.../invoke/v1/messages`. Three things differ from a Claude API request:
 
@@ -264,6 +311,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -290,11 +341,11 @@ Claude Models on Google Cloud (Anthropic managed) uses the same model IDs as the
 | Model | Model ID |
 |----|----|
 | Claude Fable 5.2 | `claude-fable-5-2` |
-| Claude Mythos 5.2 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5-2` |
+| Claude Mythos 5.2 ([limited availability(opens in new tab)](https://support.claude.com/articles/14604842)) | `claude-mythos-5-2` |
 | Claude Fable 5.1 | `claude-fable-5-1` |
-| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5-1` |
+| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/articles/14604842)) | `claude-mythos-5-1` |
 | Claude Fable 5 | `claude-fable-5` |
-| Claude Mythos 5 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5` |
+| Claude Mythos 5 ([limited availability(opens in new tab)](https://support.claude.com/articles/14604842)) | `claude-mythos-5` |
 | Claude Opus 5.5 | `claude-opus-5-5` |
 | Claude Opus 5 | `claude-opus-5` |
 | Claude Opus 4.8 | `claude-opus-4-8` |
@@ -318,7 +369,7 @@ The client for Claude Models on Google Cloud (Anthropic managed) takes the setti
 | Setting | Environment variable | If unset |
 |:---|:---|:---|
 | Project ID | `ANTHROPIC_GOOGLE_CLOUD_PROJECT`, then `GOOGLE_CLOUD_PROJECT` | The project that Application Default Credentials reports, when the credential type carries one |
-| Workspace ID | `ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID` | The client raises an error unless you set the base URL. [Organization-level routes](#iam-roles) and [user profile](../Other/manage-claude-user-profiles.md) routes don’t need a workspace ID. |
+| Workspace ID | `ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID` | The client raises an error unless you set the base URL. [Organization-level routes](#iam-roles), [user profile](../Other/manage-claude-user-profiles.md) routes, and the routes under `/v1/compliance/` don’t need a workspace ID. |
 | Location | `ANTHROPIC_GOOGLE_CLOUD_LOCATION` | `global` |
 | Base URL | `ANTHROPIC_GOOGLE_CLOUD_BASE_URL` | Derived from the project, location, and workspace ID |
 
@@ -391,7 +442,7 @@ Before you use `ant` with Claude Models on Google Cloud (Anthropic managed), mak
 
 - An API key
 - An authentication token
-- `--profile` or `ANTHROPIC_PROFILE`, if it names a [configuration profile](../Other/manage-claude-wif-reference.md#profile-configuration-file) that the CLI can authenticate with
+- A [configuration profile](../Other/manage-claude-wif-reference.md#profile-configuration-file) named by `--profile` or `ANTHROPIC_PROFILE`
 - Any of Anthropic’s federation variables:
   - `ANTHROPIC_FEDERATION_RULE_ID`
   - `ANTHROPIC_ORGANIZATION_ID`
@@ -399,7 +450,7 @@ Before you use `ant` with Claude Models on Google Cloud (Anthropic managed), mak
   - `ANTHROPIC_IDENTITY_TOKEN`
   - `ANTHROPIC_IDENTITY_TOKEN_FILE`
 
-If one is set, the CLI uses that credential instead of the Google Cloud settings from [Find your workspace ID](#find-your-workspace-id). If only some of the federation variables are set, the CLI stops with an error. When more than one credential is set, the CLI prints a note naming the one it uses.
+If one is set, the CLI can use it instead of the Google Cloud settings from [Find your workspace ID](#find-your-workspace-id). The CLI can also stop with an error. For example, it stops if only some of the federation variables are set or the profile doesn’t exist. When more than one credential is set, the CLI prints a note naming the one it uses.
 
 Also leave `ANTHROPIC_WORKSPACE_ID` and the `--workspace-id` flag unset. The CLI still sends that value as an `anthropic-workspace-id` header. Requests to Claude Models on Google Cloud (Anthropic managed) must not carry that header. Set the workspace with `--google-cloud-workspace-id` or `ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID` instead.
 
@@ -412,7 +463,7 @@ The following sections list features that are available on Claude Models on Goog
 - **[Messages API features](#messages-api-features):** Model capabilities, tools, context management, files, and skills
 - **[Claude Managed Agents features](#claude-managed-agents):** Agents, sessions, sandboxes, and scheduled deployments
 - **[Claude Code](#claude-code):** Setup and feature availability
-- **[Administration and compliance](#administration-and-compliance):** Workspaces, user profiles, usage and cost reports, rate limits, the Compliance API setting and Activity Feed, encryption keys, zero data retention, and HIPAA readiness
+- **[Administration and compliance](#administration-and-compliance):** Workspaces, user profiles, reporting and compliance APIs, encryption keys, and data handling options
 
 For features that aren’t supported, see the [Features not supported](#features-not-supported) section. If none of these sections lists a feature that you need, ask your Anthropic account representative whether it’s available.
 
@@ -439,11 +490,13 @@ The [Messages API](../Endpoints/messages-create.md)Preview with links to the API
 - [Computer use tool](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md)
 - [Context editing](build-with-claude-context-editing.md) Beta
 - [Custom tools](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md)
-  - [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools)
+  - [Async tools](../Agents-Tools/agents-and-tools-tool-use-async-tools.md)
 - [Data residency](../Other/manage-claude-data-residency.md)
 - [Effort](build-with-claude-effort.md)
   - [Per-message effort](build-with-claude-effort-per-message.md) Beta
 - [Enterprise Frontier Safeguards](../Other/manage-claude-enterprise-frontier-safeguards-overview.md) Beta
+  - [Enterprise Frontier Safeguards for customer traffic](../Other/manage-claude-enterprise-frontier-safeguards-platforms.md) Beta
+  - [Safety Cases API](../Other/manage-claude-enterprise-frontier-safeguards-safety-cases-api.md) Beta
 - [Fast mode](build-with-claude-fast-mode.md)
 - [Files API](build-with-claude-files.md)
 - [Forced tool use](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md#forcing-tool-use)
@@ -460,6 +513,9 @@ The [Messages API](../Endpoints/messages-create.md)Preview with links to the API
 - [Multilingual support](build-with-claude-multilingual-support.md)
 - [On-demand compaction](build-with-claude-compaction-on-demand.md) Beta
   - [Tool runner compaction helper](build-with-claude-compaction-on-demand.md#compact-in-a-loop) Beta
+- [OpenTelemetry](../Other/manage-claude-opentelemetry.md)
+  - [API tracing](../Other/manage-claude-opentelemetry-api.md)
+  - [SDK tracing](../Other/manage-claude-opentelemetry-sdk.md)
 - [Parallel tool use](../Agents-Tools/agents-and-tools-tool-use-parallel-tool-use.md)
 - [PDF support](build-with-claude-pdf-support.md)
 - [Programmatic tool calling](../Agents-Tools/agents-and-tools-tool-use-programmatic-tool-calling.md)
@@ -497,7 +553,7 @@ The [Messages API](../Endpoints/messages-create.md)Preview with links to the API
 [Claude Managed Agents](../Other/managed-agents-overview.md) is available through Claude Models on Google Cloud (Anthropic managed), including [sessions](../Other/managed-agents-sessions.md) and the following features:
 
 - [Agent configurations](../Other/managed-agents-agent-setup.md) Beta
-- [Async tools in Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/async-tools) Beta
+- [Async tools in Claude Managed Agents](../Other/managed-agents-async-tools.md) Beta
 - [Cloud sandboxes](../Other/managed-agents-environments.md) Beta
 - [Event deltas](../Other/managed-agents-event-deltas.md) Beta
 - [GitHub access](../Other/managed-agents-github.md) Beta
@@ -546,11 +602,12 @@ The following are also available on Claude Models on Google Cloud (Anthropic man
 - [Rate Limits API](../Other/manage-claude-rate-limits-api.md), for reading limits
 - [Compliance API setting](#compliance-api) in the Claude Console
 - [Activity Feed](../Other/manage-claude-compliance-activity-feed.md) through the API (see [Set up the Compliance API](../Other/manage-claude-compliance-api-access.md))
+- [Safety Cases API](../Other/manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access) (beta)
 - [Customer-managed encryption keys](../Other/manage-claude-cmek.md) (CMEK), with Google Cloud KMS keys
 - [Zero data retention](#data-retention) (ZDR), on request
 - [HIPAA readiness](#hipaa-readiness)
 
-The workspace, usage, cost, and rate limit endpoints and the Activity Feed use the [base URL without the workspace](#making-requests). Of the three predefined [IAM roles](#iam-roles), only `roles/claude.admin` allows the usage and cost calls.
+The workspace, usage, cost, and rate limit endpoints, the Activity Feed, and the Safety Cases API use the [base URL without the workspace](#making-requests). Of the three predefined [IAM roles](#iam-roles), only `roles/claude.admin` allows the usage, cost, and Safety Cases API calls.
 
 #### Compliance API
 
@@ -602,11 +659,12 @@ Some beta features are open only to selected organizations. To use one, the Anth
 The following aren’t supported on Claude Models on Google Cloud (Anthropic managed):
 
 - **API keys, including Admin API keys:** Authenticate with [Google Cloud credentials](#authentication) instead.
+- **Signing in with Claude (beta):** To support [signing in with Claude](../Other/manage-claude-oauth-apps-sign-in-with-claude.md), create your app in an organization on the first-party Claude API instead.
 - **MCP tunnels:** [MCP tunnels](../Agents-Tools/agents-and-tools-mcp-tunnels-overview.md) aren’t available on Claude Models on Google Cloud (Anthropic managed).
 - **[Memory stores in self-hosted sandboxes](../Other/managed-agents-self-hosted-sandboxes-memory.md):** On Claude Models on Google Cloud (Anthropic managed), memory stores aren’t supported in self-hosted sandboxes. To use them, run the session in a [cloud environment](../Other/managed-agents-environments.md).
 - **Pre-built self-hosted sandbox workers:** The [self-hosted workers](../Other/managed-agents-self-hosted-sandboxes-workers.md) in the `ant` CLI and in the Python, TypeScript, and Go SDKs don’t support Claude Models on Google Cloud (Anthropic managed). Instead, implement your own worker that calls the [Environments Work endpoints](../Endpoints/beta-environments-work.md) directly. For the roles and permissions your worker needs, see [IAM permissions for environments](../Endpoints/claude-models-on-google-cloud-anthropic-managed-iam-permissions.md#environments).
 - **Linked billing (beta):** [Linked billing](../Other/manage-claude-oauth-apps-organization-billing-connections.md) isn’t available on Claude Models on Google Cloud (Anthropic managed).
-- **Workload authorization grants (beta):** [Workload authorization grants](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants) aren’t available on Claude Models on Google Cloud (Anthropic managed).
+- **Workload authorization grants (beta):** [Workload authorization grants](../Other/managed-agents-workload-authorization-grants.md) aren’t available on Claude Models on Google Cloud (Anthropic managed).
 
 ### Context window
 
@@ -656,7 +714,7 @@ If you have a Google Cloud spend commitment, usage counts toward it the way othe
 
 Anthropic is the data processor for Claude Models on Google Cloud (Anthropic managed). Some supporting services, such as Anthropic’s trust and safety systems, process data outside Google Cloud.
 
-Claude Models on Google Cloud (Anthropic managed) follows the same data retention policy as the Claude API. See [API and data retention](../Other/manage-claude-api-and-data-retention.md). Zero Data Retention (ZDR) is available on request. Contact your Anthropic account representative.
+Claude Models on Google Cloud (Anthropic managed) follows the same data retention policy as the Claude API. See [API and data retention](../Other/manage-claude-api-and-data-retention.md). Zero data retention (ZDR) is available on request. Contact your Anthropic account representative.
 
 A ZDR arrangement on another Anthropic organization doesn’t carry over to your organization for Claude Models on Google Cloud (Anthropic managed).
 
@@ -726,9 +784,11 @@ To move to Claude Models on Google Cloud (Anthropic managed), complete the follo
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -751,9 +811,11 @@ To move to Claude Models on Google Cloud (Anthropic managed), complete the follo
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -805,3 +867,5 @@ As safer and more capable models launch, Anthropic regularly retires older ones.
 [Google Cloud Marketplace](https://console.cloud.google.com/marketplace)
 
 Manage your subscription and billing.
+
+[PreviousClaude Models on Google Cloud](build-with-claude-claude-models-on-google-cloud-overview.md)[NextGoogle-managed](build-with-claude-claude-models-on-google-cloud-google-managed.md)

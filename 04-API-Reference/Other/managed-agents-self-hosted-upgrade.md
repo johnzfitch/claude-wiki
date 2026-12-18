@@ -241,7 +241,7 @@ For example, on Kubernetes, a line that contains `has invalid keys` names a sett
 
 ## Roll back
 
-With workload authorization grants, a rollback can remove `wag` credentials and bring back access that you removed. Follow [If you roll back an upgrade](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants#if-you-roll-back-an-upgrade) before, during, and after the rollback.
+With workload authorization grants, a rollback can remove `wag` credentials and bring back access that you removed. Follow [If you roll back an upgrade](managed-agents-self-hosted-workload-authorization-grants.md#if-you-roll-back-an-upgrade) before, during, and after the rollback.
 
 The `kubectl` commands in this section use the `$server` variable from [Upgrade on Kubernetes](#upgrade-on-kubernetes). Before you roll back, check [If the upgrade fails](#if-the-upgrade-fails). Then roll back by the kind of upgrade:
 
@@ -280,7 +280,7 @@ The output of `docker compose logs` might instead show `stored value is encrypte
 
 ### Restore the backup on Kubernetes
 
-If a pause request or a forced stop might be newer than the backup, even a pause by risk detection, first read [Keep a pause through a database restore](https://platform.claude.com/docs/en/managed-agents/self-hosted/keep-a-pause-through-a-database-restore). It changes the order of these steps.
+If a pause request or a forced stop might be newer than the backup, even a pause by risk detection, first read [Keep a pause through a database restore](managed-agents-self-hosted-keep-a-pause-through-a-database-restore.md). It changes the order of these steps.
 
 Your database server needs room for a second copy of the database. For `<role>` and `<database>`, use the `user` and `dbname` values of `database.url` in `cma-server-values.yaml`.
 
@@ -357,7 +357,7 @@ If the log shows that line, delete the Secret with `kubectl -n cma delete secret
 
 ### Restore the backup on Docker Compose
 
-If a pause request or a forced stop might be newer than the backup, even a pause by risk detection, first read [Keep a pause through a database restore](https://platform.claude.com/docs/en/managed-agents/self-hosted/keep-a-pause-through-a-database-restore). It changes the order of these steps.
+If a pause request or a forced stop might be newer than the backup, even a pause by risk detection, first read [Keep a pause through a database restore](managed-agents-self-hosted-keep-a-pause-through-a-database-restore.md). It changes the order of these steps.
 
 1.  1
 

@@ -2,7 +2,7 @@
 title: "Make your own home screen widgets with Claude for Android | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18999073-make-your-own-home-screen-widgets-with-claude-for-android"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-17T06:20:12Z"
+fetched_at: "2026-12-18T06:28:28Z"
 tags: ["desktop"]
 ---
 
@@ -145,7 +145,7 @@ Without credits, a widget that asks Claude says "Usage limit reached," and that 
 
 For content such as a morning digest, Claude sets up a scheduled task in the chat, and each run counts toward your usage limits. Claude is told not to send email or messages from a widget's task. It can save a Gmail draft, or show the text on the widget.
 
-The task keeps running if you remove the widget from the home screen, sign out, or uninstall the app. To stop it, delete the task under **Scheduled**. Deleting the widget in the app usually does that too. Learn more about **[scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)**.
+The task keeps running if you remove the widget from the home screen, sign out, or uninstall the app. To stop it, delete the task under **Scheduled**. Deleting the widget in the app usually does that too. Learn more about **[scheduled tasks](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)**.
 
 ## Your widget's data
 

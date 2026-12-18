@@ -2,8 +2,7 @@
 title: "Claude for K-12 Teachers | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/teachers"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:21:58Z"
-last_modified: "Thu, 17 Dec 2026 06:09:36 GMT"
+fetched_at: "2026-12-18T06:28:49Z"
 tags: ["case-studies"]
 ---
 
@@ -67,10 +66,10 @@ Prompt
 
 Plan a 45-minute 7th grade math lesson on solving two-step equations. I teach from Illustrative Math and my students have mastered one-step equations. Create student materials that include a do-now, worked example, and exit ticket. Prepare a presentation I can give in class tomorrow.
 
-Connectors
+Plugins
 
-- [Learning Commons](https://www.claude.com/marketplace/connectors/learning-commons-knowledge-graph)
-- [Coteach](https://www.claude.com/marketplace/connectors/coteach)
+- [Learning Commons](https://www.claude.com/marketplace/plugins/learning-commons-knowledge-graph)
+- [Coteach](https://www.claude.com/marketplace/plugins/coteach)
 
 Interactive demo — open this page on a larger screen to try it
 
@@ -100,7 +99,7 @@ Tell Claude your learning objective to unpack the common misconceptions for that
 
 Claude connects to trusted curriculum sources so you can build lesson plans grounded in your state’s standards.
 
-[Explore connectors](../04-API-Reference/Other/partners-mcp.md)
+[Explore plugins](https://www.claude.com/marketplace/plugins)
 
 AI fluency for pK-12 teachers
 
@@ -211,7 +210,7 @@ Free
 
 - Free account with access to premium Claude features
 - Skills for teaching workflows
-- Connectors to evidence-based curriculum (including Learning Commons)
+- Plugins for evidence-based curriculum (including Learning Commons)
 - Models are never trained on your conversations
 
 ### For US K-12 schools and districts

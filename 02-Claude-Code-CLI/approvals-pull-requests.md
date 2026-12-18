@@ -2,8 +2,8 @@
 title: "Work with Claude Approvals on a pull request - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals-pull-requests"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:12Z"
-last_modified: "Fri, 11 Dec 2026 05:00:57 GMT"
+fetched_at: "2026-12-18T06:26:30Z"
+last_modified: "Fri, 18 Dec 2026 06:23:39 GMT"
 tags: ["claude-code"]
 ---
 
@@ -60,7 +60,7 @@ With these titles, Approvals is waiting for a person. Outside observe mode, GitH
 
 | Title | What to do |
 |:---|:---|
-| **Waiting on human review from any person (1/2)** | Ask someone with write access to approve. The numbers are the approvals counted so far and the approvals that the policy asks for, and the author usually [counts as one](approvals-policy.md#whether-a-pull-request%E2%80%99s-author-counts) already. In place of “any person”, the title can name the people or the team that a rule asks for, or name nobody |
+| **Waiting on human review from any person (1/2)** | Ask someone with write access to approve. The numbers are the approvals counted so far and the approvals that the policy asks for, and the author usually [counts as one](approvals-policy.md#whether-a-pull-request%E2%80%99s-author-counts) already. The title can omit “from any person”, or name the people or the team that a rule asks for. If the title names people or a team without “any person”, the numbers count only their approvals |
 | **Claude’s approval still stands; dismiss it** | [Dismiss Claude’s review](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/dismissing-a-pull-request-review), or ask someone who may dismiss reviews on the branch. GitHub didn’t let Approvals dismiss it |
 
 To see **Claude’s approval still stands; dismiss it** less often, ask a repository admin to turn on [**Dismiss stale pull request approvals when new commits are pushed**](approvals-github-rules.md#required-reviews-and-codeowners). GitHub then dismisses everyone’s earlier approvals on most pushes, so people may have to [approve again](approvals-policy.md#earlier-approvals-after-a-new-push).

@@ -2,41 +2,43 @@
 title: "Choosing an agent environment - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-10T06:25:17Z"
+fetched_at: "2026-12-18T06:27:19Z"
 tags: ["agents", "api", "bedrock"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Environments](managed-agents-environments.md)
+
 # Choosing an agent environment
-
-Copy page
-
-
 
 Decide whether Claude Managed Agents tools and code run in an Anthropic-managed cloud environment or a self-hosted sandbox, and see what changes if you switch.
 
-Copy page
+Feature  
+- [Managed Agents](managed-agents-overview.md)
 
-
-
-[Managed Agents](managed-agents-overview.md)
-
+Status  
 Beta
 
-[Models](managed-agents-overview.md#feature-availability)  
-- All models
+Models  
+- All models
 
-[Cloud platforms](managed-agents-overview.md#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudAnthropic managed
 
-[Beta header](managed-agents-overview.md#feature-availability)  
+Header  
 - 
   Copy`managed-agents-2026-04-01`
 
-[Data handling](managed-agents-overview.md#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](managed-agents-overview.md#feature-availability)[Details](managed-agents-overview.md#feature-availability)
 
 An environment sets where your agent’s tools and code run. They run in a sandbox. A sandbox is an isolated workspace, such as a container, where the agent runs commands and works on files. You have two options:
 
@@ -118,4 +120,6 @@ To switch to a self-hosted sandbox, you keep the agent, create a `self_hosted` e
 - **What is new:** A `self_hosted` environment, an environment key that you generate in the Claude Console, and a worker that you run. The [self-hosted sandboxes quickstart](managed-agents-self-hosted-sandboxes.md#quickstart) covers all three.
 - **What stops working:** The features listed in [What you take on and give up with a self-hosted sandbox](#what-you-take-on-and-give-up-with-a-self-hosted-sandbox).
 
-If you use Managed Agents through a cloud platform, memory stores don’t carry over, and the worker doesn’t use an environment key. See [Differences on cloud platforms](#differences-on-cloud-platforms).
+On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, memory stores don’t carry over. The worker there doesn’t use an environment key. For other differences, see [Differences on cloud platforms](#differences-on-cloud-platforms).
+
+[PreviousEnvironments](managed-agents-environments.md)[NextCloud sandbox reference](managed-agents-cloud-sandboxes-reference.md)

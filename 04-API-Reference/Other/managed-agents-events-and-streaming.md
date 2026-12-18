@@ -112,7 +112,7 @@ To reconnect to an existing session without missing events, combine a new stream
 2.  [List the full event history](#list-past-events) to seed a set of seen event IDs.
 3.  Tail the live stream, skipping any events already returned by the history list.
 
-In a session with [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), also answer the calls in the history that still wait for your answer. See [how to reconnect with async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-manage#reconnect-to-a-session).
+In a session with [async tools](managed-agents-async-tools.md), also answer the calls in the history that still wait for your answer. See [how to reconnect with async tools](managed-agents-async-tools-manage.md#reconnect-to-a-session).
 
 cURL
 
@@ -226,7 +226,7 @@ A session can pause when the agent calls a [custom tool](managed-agents-tools.md
 
 If a call is still waiting when the session has nothing else to do, the session emits a `session.status_idle` event whose `stop_reason.type` is `requires_action`. Its `stop_reason.event_ids` lists the calls still waiting on you.
 
-In a session with [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), the agent can continue while a call waits for your answer. The idle event can come much later or never. Answer each call when its event arrives, as step 2 says. Several idle events can list the same call, so run each call only once.
+In a session with [async tools](managed-agents-async-tools.md), the agent can continue while a call waits for your answer. The idle event can come much later or never. Answer each call when its event arrives, as step 2 says. Several idle events can list the same call, so run each call only once.
 
 In a multiagent session, the server cross-posts a subagent’s blocking events to the primary thread. See [Tool permissions and custom tools](managed-agents-session-threads.md#tool-permissions-and-custom-tools).
 
@@ -238,7 +238,7 @@ Without waiting for `session.status_idle`, you can send the result for an allowe
 
 When you [reconnect to a paused session](#reconnect-without-missing-events), `stop_reason.event_ids` on the latest `session.status_idle` event lists the calls to answer. A call that you already approved still shows `ask`, so check the session’s events for your confirmation before you send another. Skip a call if its [session thread](managed-agents-session-threads.md#session-thread-events) has terminated or already shows an `agent.tool_result` or `user.custom_tool_result` for it that you didn’t send.
 
-In a session with async tools, the idle event’s list can be incomplete. See [how to reconnect with async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-manage#reconnect-to-a-session).
+In a session with async tools, the idle event’s list can be incomplete. See [how to reconnect with async tools](managed-agents-async-tools-manage.md#reconnect-to-a-session).
 
 The following example handles each custom tool call by its `evaluated_permission`:
 
@@ -481,7 +481,7 @@ The call returns as soon as the events are queued. The interrupt then takes effe
 
 The idle event’s `stop_reason.type` is `end_turn`, the same value as a turn that completes on its own. If workflow runs are open, the interrupt ends none of them. A run that’s running can keep the session `running`, so the `session.status_idle` event in step 2 might not arrive. See [Interrupt a session with runs open](managed-agents-workflow-runs.md#interrupt-a-session-with-runs-open).
 
-In a session with async tools, the agent calls its tools from scripts that it writes. The interrupt also ends the unfinished scripts on the threads that it reaches and closes their calls. See [how an interrupt works with async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-manage#interrupt-the-agent).
+In a session with async tools, the agent calls its tools from scripts that it writes. The interrupt also ends the unfinished scripts on the threads that it reaches and closes their calls. See [how an interrupt works with async tools](managed-agents-async-tools-manage.md#interrupt-the-agent).
 
 ## List past events
 
@@ -613,7 +613,7 @@ If the agent’s primary model does not support mid-conversation system injectio
 
 ### System messages while a tool call is pending
 
-While the session is idle with a `requires_action` stop reason, a `system.message` must trail a tool result event in the same request. If you send it on its own or with a `user.message`, the API rejects it until you resolve the pending tool events. In this state, a session with async tools can accept a `user.message` with a `system.message` after it. See [Send a message while calls are open](https://platform.claude.com/docs/en/managed-agents/async-tools-manage#send-a-message-while-calls-are-open).
+While the session is idle with a `requires_action` stop reason, a `system.message` must trail a tool result event in the same request. If you send it on its own or with a `user.message`, the API rejects it until you resolve the pending tool events. In this state, a session with async tools can accept a `user.message` with a `system.message` after it. See [Send a message while calls are open](managed-agents-async-tools-manage.md#send-a-message-while-calls-are-open).
 
 ## Next steps
 

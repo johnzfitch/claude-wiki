@@ -2,44 +2,48 @@
 title: "Message threads - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/message-threads"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-11T06:23:46Z"
+fetched_at: "2026-12-18T06:27:09Z"
 tags: ["api", "prompting", "sdk"]
 ---
 
 # Message threads
 
-Copy page
-
-
-
 Give long-running agents a faster time to first token, especially in long conversations, by sending only the new messages on each request.
 
-Copy page
+Request 1
 
-
+Request 2
 
-Message threads
+Request 3
 
-Beta
+Send only new messages
 
 Feature of  
-[Messages API](build-with-claude-working-with-messages.md)
+- [Messages API](build-with-claude-working-with-messages.md)
 
-[Models](#feature-availability)  
-- All models
+Status  
+Beta
 
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-- Microsoft Foundry
+Models  
+- All models
 
-[Beta header](#feature-availability)  
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+- Microsoft Foundry
+
+Header  
 - 
   Copy`message-threads-2026-08-12`
 
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 With a message thread, requests are smaller, and time to first token stays lower and steadier as the conversation grows. Threads help most in long agent loops. Without a thread, every turn uploads the whole conversation again, and the API validates and tokenizes all of it again. With a thread, most of that work covers only the new turn.
 
@@ -88,6 +92,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -142,6 +148,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -239,7 +249,7 @@ A continue request returns a 404 error with `error.details.error_code` set to `t
 - The previous response is still generating.
 - The request comes from a different organization or workspace.
 - The request comes from a different user or service account from the one that created the thread. A thread created with a [workspace key (legacy)](../Other/manage-claude-api-keys.md#key-types) stays with that key, so use the same key for the whole thread.
-- The new messages add something that the stored conversation can’t take. For example, the first image in a conversation that had none can return this error. With [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), so can a `tool_result` block with `status: "running"` or a later `tool_result` block for such a call. [Async tools on a message thread](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#async-tools-on-a-message-thread) lists the cases.
+- The new messages add something that the stored conversation can’t take. For example, the first image in a conversation that had none can return this error. With [async tools](../Agents-Tools/agents-and-tools-tool-use-async-tools.md), so can a `tool_result` block with `status: "running"` or a later `tool_result` block for such a call. [Async tools on a message thread](../Agents-Tools/agents-and-tools-tool-use-async-tools-with-other-features.md#async-tools-on-a-message-thread) lists the cases.
 - The previous response contains a `compaction` block, or the new messages contain one that has a summary. See [Message threads in Compaction at a token threshold](build-with-claude-compaction-threshold.md#message-threads).
 
 To recover, follow these steps:
@@ -252,7 +262,7 @@ The SDK thread helper sends this create request once by itself. When it does, it
 
 If a fallback model wrote the previous response, see [Use fallbacks with a thread](#fallbacks).
 
-With async tools, the new messages might have a `tool_result` block with `status: "running"` or a later block for such a call. If so, send them with the conversation in step 2 because a create request accepts every result that a request without `thread` accepts. Such a block in a later request can return the error again even right after a replay. That doesn’t always mean that the API couldn’t store the conversation: [Async tools on a message thread](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#async-tools-on-a-message-thread) lists the cases.
+With async tools, the new messages might have a `tool_result` block with `status: "running"` or a later block for such a call. If so, send them with the conversation in step 2 because a create request accepts every result that a request without `thread` accepts. Such a block in a later request can return the error again even right after a replay. That doesn’t always mean that the API couldn’t store the conversation: [Async tools on a message thread](../Agents-Tools/agents-and-tools-tool-use-async-tools-with-other-features.md#async-tools-on-a-message-thread) lists the cases.
 
 Some of these causes depend on who sends the request. To rule them out, use the same workspace and the same API key, user, or service account for every request of a thread. On Claude Platform on AWS, sign every request of a thread with credentials for the IAM role or IAM user that created the thread.
 
@@ -399,7 +409,7 @@ Threads don’t support these features:
 - [Context editing](build-with-claude-context-editing.md) except `clear_thinking_20251015` with `keep: "all"`. A request that includes `thread` returns a 400 error if it uses `clear_tool_uses_20250919`, or `clear_thinking_20251015` with another `keep` value or without `keep`.
 - Organizations that have [HIPAA readiness](../Other/manage-claude-api-and-data-retention.md#hipaa-readiness) enabled.
 - Organizations that have [Inference hooks](../Other/manage-claude-inference-hooks.md) turned on.
-- [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) in some cases. A continue request that sends a `tool_result` block with `status: "running"` or a later block for such a call can return a 404 error. [Async tools on a message thread](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#async-tools-on-a-message-thread) lists the cases.
+- [Async tools](../Agents-Tools/agents-and-tools-tool-use-async-tools.md) in some cases. A continue request that sends a `tool_result` block with `status: "running"` or a later block for such a call can return a 404 error. [Async tools on a message thread](../Agents-Tools/agents-and-tools-tool-use-async-tools-with-other-features.md#async-tools-on-a-message-thread) lists the cases.
 
 The API rejects most requests that threads don’t support with a 400 error and the code `thread_unsupported_request`. When `error.details.unsupported` is present, it holds one of these values:
 
@@ -438,10 +448,7 @@ For ZDR eligibility across all features, see [API and data retention](../Other/m
 
 ## Availability
 
-Message threads
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Message threads are the same across all supported platforms.
@@ -449,77 +456,74 @@ Availability requirements for Message threads are the same across all supported 
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
-
-message-threads-2026-08-12
+- 
+  Copy`message-threads-2026-08-12`
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
-
-message-threads-2026-08-12
+- 
+  Copy`message-threads-2026-08-12`
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
-
-message-threads-2026-08-12
+- 
+  Copy`message-threads-2026-08-12`
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
-
-message-threads-2026-08-12
+- 
+  Copy`message-threads-2026-08-12`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages` with `thread`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleA thread’s contents (the conversation, system prompt, and tools) are held in memory, encrypted under a server-managed key, never written to durable storage, and deleted no more than 1 hour after the thread’s last use. Using this feature does not affect your use of other ZDR eligible features. [Learn more](build-with-claude-message-threads.md#data-retention)
 
-A thread’s contents (the conversation, system prompt, and tools) are held in memory, encrypted under a server-managed key, never written to durable storage, and deleted no more than 1 hour after the thread’s last use. Using this feature does not affect your use of other ZDR eligible features. [Learn more](build-with-claude-message-threads.md#data-retention)
+HIPAA  
+Not eligible
 
-HIPAANot eligible
+[PreviousContext editing](build-with-claude-context-editing.md)[NextCompaction](build-with-claude-compaction.md)

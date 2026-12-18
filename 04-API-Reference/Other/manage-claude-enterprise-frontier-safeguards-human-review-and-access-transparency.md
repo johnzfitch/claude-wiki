@@ -2,25 +2,17 @@
 title: "Human Review and Access Transparency - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-10T06:25:15Z"
+fetched_at: "2026-12-18T06:27:42Z"
 tags: ["api"]
 ---
 
 # Human Review and Access Transparency
 
-Copy page
-
-
-
 Turn off Anthropic Human Review and check your record of Anthropic’s access to your data.
-
-Copy page
-
-
 
 
 
-Enterprise Data Controls is in beta on Claude Platform. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+Enterprise Data Controls is in beta on Claude Platform. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 
 Anthropic’s automated safety monitoring checks your prompts and responses, and a small, specialized team at Anthropic can review what it finds. This is called Anthropic Human Review, and it’s on by default for new workspaces that use Anthropic-managed storage.
 
@@ -59,6 +51,7 @@ With Enterprise Frontier Safeguards or Enterprise Data Controls, Access Transpar
 
 - **Claude Platform or Claude Models on Google Cloud (Anthropic managed):** It turns on for your entire organization the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review.
 - **Claude Platform on AWS:** It turns on for one workspace at a time, when you turn on EFS for the workspace or attach a customer-managed key to it. Your other workspaces get no records unless Access Transparency is on for your entire organization.
+- **Any of these, if you offer EFS to your customers:** [Different Access Transparency rules](manage-claude-enterprise-frontier-safeguards-platforms-workspace-rules.md#when-it-turns-on) apply only in the organization that carries your customers’ traffic, and only after Anthropic sets up that organization.
 
 After it turns on, it starts recording within 2 hours.
 
@@ -121,3 +114,5 @@ Review what automated safety monitoring finds, with your own team.
 [Check your setup](manage-claude-enterprise-frontier-safeguards-setup-console.md#check-your-setup)
 
 On Claude Platform, check that Sealed Safety Data reaches your bucket before you start production use.
+
+[PreviousTransparency log (beta)](manage-claude-access-transparency-log.md)[NextSafety Cases](manage-claude-enterprise-frontier-safeguards-flagged-cases.md)

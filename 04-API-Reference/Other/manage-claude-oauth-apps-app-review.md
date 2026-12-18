@@ -22,11 +22,11 @@ How a new Linked billing app moves out of testing and opens to your customers, a
 
 Claude Platform OAuth is a Beta Service: prerelease software provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Endpoints, parameters, and behavior can change during the beta. It might not be suitable for production use.
 
-With [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md), a customer links their Claude organization to your OAuth app. A new Linked billing app starts in testing, where only the test users that you name can link their organizations to it. To open the app to your customers, you publish it, and Anthropic reviews it.
+With [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md), a customer links their Claude organization to your OAuth app. A new Linked billing app starts in testing, where only the test users that you name can link their organizations to it. To open the app to your customers, you publish it, and Anthropic reviews it.
 
 If your organization has invoiced billing, Anthropic doesn’t review your app. See [Invoiced billing](#invoiced-billing).
 
-An app is live when Anthropic has approved it or when you have published it with invoiced billing. Any [eligible customer](manage-claude-oauth-apps-organization-billing-connections.md#eligible-customers-and-endpoints) can link their organization to a live app, and the links that its test users made stay. On the OAuth apps page in the Claude Console, a live app’s status reads **Active**.
+An app is live when Anthropic has approved it or when you have published it with invoiced billing. Any [eligible customer](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#eligible-customers-and-endpoints) can link their organization to a live app, and the links that its test users made stay. On the OAuth apps page in the Claude Console, a live app’s status reads **Active**.
 
 Until the app is live, the Console shows one of these statuses for it:
 
@@ -36,11 +36,11 @@ Until the app is live, the Console shows one of these statuses for it:
 | **In review** | Anthropic is reviewing the app or a change that you made while it was live. |
 | **Not approved** | Anthropic reviewed the app or the change and didn’t approve it. |
 
-An app that goes back to review after a change isn’t live again until Anthropic approves the change. Each Linked billing app has its own status and its own test users. See the note in [Step 1: Create the app](manage-claude-oauth-apps-organization-billing-connections.md#step-1-create-the-app) in the Linked billing guide.
+An app that goes back to review after a change isn’t live again until Anthropic approves the change. Each Linked billing app has its own status and its own test users. See the note in [Step 1: Create the app](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#step-1-create-the-app) in the Linked billing guide.
 
 ## Before you begin
 
-Complete the [Setup process](manage-claude-oauth-apps-organization-billing-connections.md#setup-process) in the Linked billing guide.
+Complete the [Setup process](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#setup-process) in the Linked billing guide.
 
 ## Manage test users
 
@@ -51,23 +51,23 @@ Complete the [Setup process](manage-claude-oauth-apps-organization-billing-conne
 3.  Enter the email address of a test user’s Claude account and click **Add**. Repeat for each test user.
 4.  Click **Save changes**.
 
-After you save, the people on the list can link their organizations to your app. Until your app is live, the Claude approval page, where a person approves the link, refuses anyone else. For what your app then receives, see [Your redirect URI receives `error=access_denied`](manage-claude-oauth-apps-organization-billing-connections.md#access-denied) in the Linked billing guide.
+After you save, the people on the list can link their organizations to your app. Until your app is live, the Claude approval page, where a person approves the link, refuses anyone else. For what your app then receives, see [Your redirect URI receives `error=access_denied`](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#access-denied) in the Linked billing guide.
 
 **Who can link** stays on **Test users only** while the app isn’t live, and you can’t change it. The list holds up to 10 test users. Each address has to match the account’s address exactly, but letter case doesn’t matter. An address with a plus tag, such as `name+test@example.com`, counts as a different address from `name@example.com`.
 
 ### Link a test user’s organization
 
-A test user links their organization from your app and approves the link on the page that your customers use. They need the Admin or Billing role in that organization. The steps are Steps 4 to 8 of the Linked billing guide. [Test as a customer](manage-claude-oauth-apps-organization-billing-connections.md#test-as-a-customer) in that guide takes you through them and says how to check that the link was made.
+A test user links their organization from your app and approves the link on the page that your customers use. They need the Admin or Billing role in that organization. The steps are Steps 4 to 8 of the Linked billing guide. [Test as a customer](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#test-as-a-customer) in that guide takes you through them and says how to check that the link was made.
 
 To test the app yourself, add your own email address to the list. The organization that owns the app can’t link to it, so use a second Claude organization of yours.
 
-After a test user has linked their organization, [send requests that you bill to it](manage-claude-oauth-apps-organization-billing-connections.md#step-3-update-calls-to-claude) to try your app. Testing uses real money. Anthropic charges each test user’s organization for the requests that you bill to it, as it does for any customer.
+After a test user has linked their organization, [send requests that you bill to it](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#step-3-update-calls-to-claude) to try your app. Testing uses real money. Anthropic charges each test user’s organization for the requests that you bill to it, as it does for any customer.
 
-Until your app is live, each new link needs a monthly spend cap of \$50 USD or less. For the cap’s rules, see [While your app is in testing](manage-claude-oauth-apps-organization-billing-connections.md#while-your-app-is-in-testing) in the guide.
+Until your app is live, each new link needs a monthly spend cap of \$50 USD or less. For the cap’s rules, see [While your app is in testing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#while-your-app-is-in-testing) in the guide.
 
 ### Remove a test user
 
-Removing a test user takes effect at once. It ends each link to your app that the person approved. After a link ends, the Claude API refuses the requests that you bill to that organization. See [Expected errors](manage-claude-oauth-apps-organization-billing-connections.md#expected-errors).
+Removing a test user takes effect at once. It ends each link to your app that the person approved. After a link ends, the Claude API refuses the requests that you bill to that organization. See [Expected errors](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#expected-errors).
 
 1.  If the **Settings** tab has unsaved changes, click **Save changes** or **Discard**. Until you do, the Console doesn’t let you remove a saved test user.
 2.  Remove the test user’s address from the **Test users** list.
@@ -156,7 +156,7 @@ These rules apply from when you send the change to review:
 - **Customers who have already linked:** Their organizations stay linked, and the requests that you bill to them keep working. A customer who unlinks can’t link again unless the person who links is on the **Test users** list.
 - **New links:** The **Who can link** setting goes back to **Test users only**. The Console shows the **Test users** list again with the people who were on it before.
 - **Test users:** You can add and remove people on the list. Removing a person also ends a link that they made to a customer’s organization while the app was live. See [Remove a test user](#remove-a-test-user).
-- **Spend caps of linked organizations:** A linked organization keeps its current [spend cap](manage-claude-oauth-apps-organization-billing-connections.md#spend-caps) setting even if its cap is above \$50 USD or it has no cap. A setting that it changes has to follow the rules in [While your app is in testing](manage-claude-oauth-apps-organization-billing-connections.md#while-your-app-is-in-testing).
+- **Spend caps of linked organizations:** A linked organization keeps its current [spend cap](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#spend-caps) setting even if its cap is above \$50 USD or it has no cap. A setting that it changes has to follow the rules in [While your app is in testing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#while-your-app-is-in-testing).
 
 ### When the review of the change ends
 

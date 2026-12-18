@@ -2,7 +2,7 @@
 title: "for security engineering"
 source_url: "https://www-cdn.anthropic.com/58284b19e702b49db9302d5b6f135ad8871e7658.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-17T06:21:28Z"
+fetched_at: "2026-12-18T06:28:14Z"
 tags: ["news-research", "security"]
 ---
 

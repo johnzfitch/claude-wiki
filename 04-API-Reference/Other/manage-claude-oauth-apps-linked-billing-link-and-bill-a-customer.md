@@ -122,7 +122,7 @@ The response holds the profile’s `id`, such as `uprof_01HV9Z`.
 
 ### Send the customer to approve
 
-Add a [Link your Claude organization button](manage-claude-oauth-apps-branding-samples.md) to your product, where your customers manage billing or integrations. Its HTML, colors, and logo are ready to copy.
+Add a [Link your Claude organization button](manage-claude-oauth-apps-linked-billing-link-button.md) to your product, where your customers manage billing or integrations. Its HTML, colors, and logo are ready to copy.
 
 The approval page offers only the organizations of the signed-in Claude account, and the organization that the customer selects pays. For what to show beside the button, see [What to tell your customers](#what-to-tell-your-customers).
 

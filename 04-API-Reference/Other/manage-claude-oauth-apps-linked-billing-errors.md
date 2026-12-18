@@ -2,38 +2,36 @@
 title: "Linked billing errors - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/errors"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:23:47Z"
+fetched_at: "2026-12-18T06:27:00Z"
 tags: ["api", "billing"]
 ---
 
+2.  [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md)
+
 # Linked billing errors
-
-Copy page
-
-
 
 Find what to do about each error that linking or billing a customer can return, with its causes in the order to check them.
 
-Copy page
-
-
-
-[Linked billing](manage-claude-oauth-apps-organization-billing-connections.md)
-
-Beta
+Feature  
+- [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md)
 
 Feature of  
-[Messages API](../Guides/build-with-claude-working-with-messages.md)
+- [Messages API](../Guides/build-with-claude-working-with-messages.md)
 
-[Models](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)  
-- All models
+Status  
+Beta
 
-[Cloud platforms](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)  
-- Claude API
+Models  
+- All models
 
-[Beta header](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)  
+Platforms  
+- Claude API
+
+Header  
 - 
   Copy`user-profiles-billing-2026-10-01`
+
+[Availability details](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)[Details](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)
 
 
 
@@ -261,3 +259,5 @@ Retry with backoff. If the response has a `retry-after` header, wait at least th
 | `403 permission_error` | Anthropic doesn’t bill your organization directly, so it can’t bill customers on your behalf | Bill customers from an organization that pays Anthropic directly |
 
 An organization that Anthropic has [limited to billing customers](manage-claude-oauth-apps-organization-billing-connections.md#limited-to-billing-customers) can’t use Message Batches. Creating a batch returns a `403 permission_error` with no error code.
+
+[PreviousPer-customer credentials](manage-claude-oauth-apps-linked-billing-credential-for-each-customer.md)[NextSign users in with Claude](manage-claude-oauth-apps-sign-in-with-claude.md)

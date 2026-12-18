@@ -8820,171 +8820,6 @@ Run `/help` in Claude Code for detailed command reference and examples.
 
 ---
 
-## Plugins | Claude Marketplace | Claude by Anthropic
-
-Source: https://www.claude.com/plugins
-Path: 08-Plugins-Skills/claude-com-plugins.md
-
-# Add new capabilities to Claude
-
-Browse plugins that bundle tools, skills, and integrations for one-click installation.
-
-[Submit a plugin](https://claude.com/docs/plugins/submit)
-
-Filter
-
-Works with
-
-Claude
-
-Claude Code
-
-799 plugins
-
-### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
-
-Anthropic verified
-
-Frontend design skill for UI/UX implementation
-
-### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
-
-Anthropic verified
-
-Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques
-
-### [Code Review](https://www.claude.com/marketplace/plugins/code-review)
-
-Anthropic verified
-
-Automated code review for pull requests using multiple specialized agents with confidence-based scoring
-
-### [Context7](https://www.claude.com/marketplace/plugins/context7)
-
-Anthropic verified
-
-Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Context7's hosted remote MCP server (https://mcp.context7.com/mcp) — no local Node.js or npx required — to pull version-specific documentation and code examples directly from source repositories into your LLM context. Authenticate with Context7 when prompted.
-
-### [Code Simplifier](https://www.claude.com/marketplace/plugins/code-simplifier)
-
-Anthropic verified
-
-Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality
-
-### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
-
-Anthropic verified
-
-Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
-
-### [GitHub](https://www.claude.com/marketplace/plugins/github)
-
-Anthropic verified
-
-Official GitHub MCP server for repository management. Create issues, manage pull requests, review code, search repositories, and interact with GitHub's full API directly from Claude Code.
-
-### [CLAUDE.md Management](https://www.claude.com/marketplace/plugins/claude-md-management)
-
-Anthropic verified
-
-Tools to maintain and improve CLAUDE.md files - audit quality, capture session learnings, and keep project memory current.
-
-### [Feature Dev](https://www.claude.com/marketplace/plugins/feature-dev)
-
-Anthropic verified
-
-Comprehensive feature development workflow with specialized agents for codebase exploration, architecture design, and quality review
-
-### [Security Guidance](https://www.claude.com/marketplace/plugins/security-guidance)
-
-Anthropic verified
-
-Security review for Claude-generated code. Pattern-based warnings on edits, LLM-powered diff review on Stop, and an agentic commit reviewer that catches injection, XSS, SSRF, hardcoded secrets, and 25+ other vulnerability classes.
-
-### [Vercel](https://www.claude.com/marketplace/plugins/vercel)
-
-Anthropic verified
-
-Build and deploy web apps and agents
-
-### [TypeScript LSP](https://www.claude.com/marketplace/plugins/typescript-lsp)
-
-Anthropic verified
-
-TypeScript/JavaScript language server for enhanced code intelligence
-
-### [Ralph Loop](https://www.claude.com/marketplace/plugins/ralph-loop)
-
-Anthropic verified
-
-Continuous self-referential AI loops for interactive iterative development, implementing the Ralph Wiggum technique. Run Claude in a while-true loop with the same prompt until task completion.
-
-### [Claude Code Setup](https://www.claude.com/marketplace/plugins/claude-code-setup)
-
-Anthropic verified
-
-Analyze codebases and recommend tailored Claude Code automations such as hooks, skills, MCP servers, and subagents.
-
-### [Commit Commands](https://www.claude.com/marketplace/plugins/commit-commands)
-
-Anthropic verified
-
-Streamline your git workflow with simple commands for committing, pushing, and creating pull requests
-
-### [Figma](https://www.claude.com/marketplace/plugins/figma)
-
-Figma integration: access design files, extract components, read tokens, translate to code. Bridge design-development gap.
-
-### [Supabase](https://www.claude.com/marketplace/plugins/supabase)
-
-Anthropic verified
-
-Official Supabase plugin for Claude Code with bundled Supabase skills and MCP access for project management, database work, auth, storage, and Postgres best practices.
-
-### [PR Review Toolkit](https://www.claude.com/marketplace/plugins/pr-review-toolkit)
-
-Anthropic verified
-
-Comprehensive PR review agents specializing in comments, tests, error handling, type design, code quality, and code simplification
-
-### [Pyright LSP](https://www.claude.com/marketplace/plugins/pyright-lsp)
-
-Anthropic verified
-
-Python language server (Pyright) for type checking and code intelligence
-
-### [Chrome DevTools](https://www.claude.com/marketplace/plugins/chrome-devtools-mcp)
-
-Control and inspect a live Chrome browser from your coding agent. Record performance traces, analyze network requests...
-
-### [Telegram](https://www.claude.com/marketplace/plugins/telegram)
-
-Anthropic verified
-
-Telegram channel for Claude Code — messaging bridge with built-in access control. Manage pairing, allowlists, and policy via /telegram:access.
-
-### [Atlassian MCP](https://www.claude.com/marketplace/plugins/atlassian)
-
-Anthropic verified
-
-Connect to Atlassian products including Jira and Confluence. Search and create issues, access documentation, manage sprints, and integrate your development workflow with Atlassian's collaboration tools.
-
-### [Slack](https://www.claude.com/marketplace/plugins/slack)
-
-Anthropic verified
-
-Slack AI tools for users and developers: interact with your workspace via the Slack MCP server and use skills to develop Slack apps.
-
-### [Serena](https://www.claude.com/marketplace/plugins/serena)
-
-Anthropic verified
-
-Semantic code analysis MCP server providing intelligent code understanding, refactoring suggestions, and codebase navigation through language server protocol integration.
-
-[View more](https://www.claude.com/marketplace/plugins?page=2)
-
----
-
 ## Skills | Claude by Anthropic
 
 Source: https://www.claude.com/skills
@@ -12155,7 +11990,7 @@ Specification
 
 ## Install and manage plugins - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/plugins/install
+Source: https://code.claude.com/docs/en/discover-plugins
 Path: 08-Plugins-Skills/discover-plugins.md
 
 ## On this page
@@ -12756,7 +12591,7 @@ With this skill active, Claude's output improves across several types of fronten
 
 ## **Improving artifact quality in [claude.ai](http://claude.ai) with Skills**
 
-Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
+Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
 
 In addition to the issue with design taste explored above, Claude has another default behavior that limits its ability to generate fantastic frontend artifacts in [claude.ai](http://claude.ai). Currently, when asked to create a frontend, Claude just builds a single HTML file with CSS and JS. This is because Claude understands that frontends must be single HTML files to be properly rendered as artifacts.
 
@@ -12812,6 +12647,22 @@ Explore more product news and best practices for teams building with Claude.
 [Explore all resources](https://www.claude.com/resources)
 
 
+Article Dec 17, 2026
+
+### How to evaluate new models: four best practices from six teams
+
+Optiver, Rogo, Deloitte, Walleye Capital, Factory, and Box on building evals from real work and finding the right balance between quality and cost.
+
+
+Article Dec 17, 2026
+
+### The path to an AI-native SDLC: where and how to start
+
+The prerequisites and three steps for getting started: agree on targets, find your biggest bottleneck, and fix it with one team.
+
+Claude Code
+
+
 Article Dec 16, 2026
 
 ### How the Claude Code team uses Artifacts
@@ -12845,29 +12696,6 @@ Article Dec 11, 2026
 Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.
 
 Claude Enterprise
-
-
-Article Dec 8, 2026
-
-### Our PRs doubled every 45 days. Here's how code review kept up.
-
-How we decide which changes need a human reviewer: across the Claude Code CLI and the Claude apps, reverts fell by about two thirds while we landed more than seven times as many changes.
-
-Claude Code
-
-(opens in new tab)[](https://claude.dev/blog/unhobbling-agent-harnesses/)
-
-Article Dec 8, 2026
-
-### Unhobbling agent harnesses
-
-Common harness anti-patterns that hobble frontier models, and two commands in the claude-api skill, harness-audit and prompt-audit, to help you find and fix them.
-
-Claude Platform
-
-1 more: Claude CodeClaude Code
-
-(opens in new tab)
 
 View more
 
@@ -15841,20 +15669,39 @@ Path: 08-Plugins-Skills/plugins-code-review.md
 
 # Code Review
 
-Anthropic verified
-
 Automated code review for pull requests using multiple specialized agents with confidence-based scoring
 
+[Add to Claude](https://claude.ai/plugins/id/59d0c87c-3069-45e4-9a6a-d5a577b71374%40anthropic-plugin-directory)
+
+(opens in new tab)
+
+- 
+
+  Developer tier
+
+  Verified plugins come from developers whose identity Anthropic has verified. [Learn more](https://claude.com/docs/connectors/verification).
+
+  Verified
 - 
 
   Install in
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/plugins/code-review)
+  Categories [Engineering](https://www.claude.com/marketplace/plugins?department=department-engineering), [Code](https://www.claude.com/marketplace/plugins?topic=topic-code), [Pull requests](https://www.claude.com/marketplace/plugins?topic=topic-pull-requests)
 - 
 
   Installs 438,525
+
+- 
+
+  Source [GitHub](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/plugins/code-review)
+- 
+
+  Version v1.0.1 (Dec 16, 2026)
+- 
+
+  Listed November 2025
 
 Automates pull request code review using multiple specialized agents working in parallel. Five independent reviewers analyze your changes from different angles: CLAUDE.md compliance checking, bug detection, git history context analysis, previous PR comment review, and code comment verification. Each finding is scored on a 0-100 confidence scale, and only high-confidence issues (default threshold: 80) are posted as comments, dramatically reducing false positives and review noise.
 
@@ -15862,13 +15709,13 @@ The plugin intelligently filters out PRs that don't need review—closed, draft,
 
 **How to use:** Run `/code-review` on any PR branch to launch the full automated review. The system will analyze your changes, score potential issues, and post actionable feedback directly to GitHub. You can customize the confidence threshold or focus areas (security, performance, accessibility) by editing the command configuration.
 
-## Other plugins
+## What’s included
 
-### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
+/code-reviewCode review a pull requestCommand
 
-Anthropic verified
+## Related plugins
 
-Frontend design skill for UI/UX implementation
+[View all plugins](https://www.claude.com/marketplace/plugins)
 
 ### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
 
@@ -15876,17 +15723,19 @@ Anthropic verified
 
 Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques
 
-### [Context7](https://www.claude.com/marketplace/plugins/context7)
+
+Add Superpowers in Claude (opens in new tab)
+
+### [Supabase](https://www.claude.com/marketplace/plugins/supabase-connector)
 
 Anthropic verified
 
-Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Context7's hosted remote MCP server (https://mcp.context7.com/mcp) — no local Node.js or npx required — to pull version-specific documentation and code examples directly from source repositories into your LLM context. Authenticate with Context7 when prompted.
+Auto-connect
 
-### [Code Simplifier](https://www.claude.com/marketplace/plugins/code-simplifier)
+Manage databases, authentication, and storage
 
-Anthropic verified
 
-Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality
+Add Supabase in Claude (opens in new tab)
 
 ### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
 
@@ -15894,11 +15743,41 @@ Anthropic verified
 
 Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
 
-### [GitHub](https://www.claude.com/marketplace/plugins/github)
+
+Add Playwright in Claude (opens in new tab)
+
+### [Cloudflare](https://www.claude.com/marketplace/plugins/cloudflare-connector)
 
 Anthropic verified
 
-Official GitHub MCP server for repository management. Create issues, manage pull requests, review code, search repositories, and interact with GitHub's full API directly from Claude Code.
+Build websites and applications, and manage your Cloudflare account
+
+
+Add Cloudflare in Claude (opens in new tab)
+
+### [Atlassian](https://www.claude.com/marketplace/plugins/atlassian-connector)
+
+Anthropic verified
+
+Auto-connect
+
+Search, read and update Jira, Confluence, Bitbucket, Loom and other Atlassian apps with your existing Atlassian permissions.
+
+
+Add Atlassian in Claude (opens in new tab)
+
+### [Figma](https://www.claude.com/marketplace/plugins/figma-connector)
+
+Anthropic verified
+
+Auto-connect
+
+Generate diagrams and better code from Figma context
+
+
+Add Figma in Claude (opens in new tab)
+
+View more
 
 ---
 
@@ -15909,20 +15788,39 @@ Path: 08-Plugins-Skills/plugins-code-simplifier.md
 
 # Code Simplifier
 
-Anthropic verified
-
 Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality
 
+[Add to Claude](https://claude.ai/plugins/id/29ab87a4-9f00-4cd8-b8f1-dbae61cffd7d%40anthropic-plugin-directory)
+
+(opens in new tab)
+
+- 
+
+  Developer tier
+
+  Verified plugins come from developers whose identity Anthropic has verified. [Learn more](https://claude.com/docs/connectors/verification).
+
+  Verified
 - 
 
   Install in
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/plugins/code-simplifier)
+  Categories [Engineering](https://www.claude.com/marketplace/plugins?department=department-engineering), [Code](https://www.claude.com/marketplace/plugins?topic=topic-code)
 - 
 
   Installs 346,763
+
+- 
+
+  Source [GitHub](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/plugins/code-simplifier)
+- 
+
+  Version v1.0.0 (Dec 16, 2026)
+- 
+
+  Listed January 2026
 
 Code Simplifier is an autonomous agent that refines and simplifies your code for improved clarity, consistency, and maintainability. It focuses on recently modified code sections, making targeted improvements while preserving all original functionality and behavior.
 
@@ -15930,13 +15828,13 @@ The agent follows established coding standards including ES modules, function de
 
 **How to use:** The agent works proactively on your recently modified code. You can also ask it directly to review specific files or code sections with prompts like "simplify this component" or "refine the recently changed functions for clarity."
 
-## Other plugins
+## What’s included
 
-### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
+code-simplifierSimplifies and refines code for clarity, consistency, and maintainability while preserving all functionality. Focuses on recently modified code unless instructed otherwise.Agent
 
-Anthropic verified
+## Related plugins
 
-Frontend design skill for UI/UX implementation
+[View all plugins](https://www.claude.com/marketplace/plugins)
 
 ### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
 
@@ -15944,17 +15842,19 @@ Anthropic verified
 
 Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques
 
-### [Code Review](https://www.claude.com/marketplace/plugins/code-review)
+
+Add Superpowers in Claude (opens in new tab)
+
+### [Supabase](https://www.claude.com/marketplace/plugins/supabase-connector)
 
 Anthropic verified
 
-Automated code review for pull requests using multiple specialized agents with confidence-based scoring
+Auto-connect
 
-### [Context7](https://www.claude.com/marketplace/plugins/context7)
+Manage databases, authentication, and storage
 
-Anthropic verified
 
-Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Context7's hosted remote MCP server (https://mcp.context7.com/mcp) — no local Node.js or npx required — to pull version-specific documentation and code examples directly from source repositories into your LLM context. Authenticate with Context7 when prompted.
+Add Supabase in Claude (opens in new tab)
 
 ### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
 
@@ -15962,11 +15862,41 @@ Anthropic verified
 
 Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
 
-### [GitHub](https://www.claude.com/marketplace/plugins/github)
+
+Add Playwright in Claude (opens in new tab)
+
+### [Cloudflare](https://www.claude.com/marketplace/plugins/cloudflare-connector)
 
 Anthropic verified
 
-Official GitHub MCP server for repository management. Create issues, manage pull requests, review code, search repositories, and interact with GitHub's full API directly from Claude Code.
+Build websites and applications, and manage your Cloudflare account
+
+
+Add Cloudflare in Claude (opens in new tab)
+
+### [Atlassian](https://www.claude.com/marketplace/plugins/atlassian-connector)
+
+Anthropic verified
+
+Auto-connect
+
+Search, read and update Jira, Confluence, Bitbucket, Loom and other Atlassian apps with your existing Atlassian permissions.
+
+
+Add Atlassian in Claude (opens in new tab)
+
+### [Figma](https://www.claude.com/marketplace/plugins/figma-connector)
+
+Anthropic verified
+
+Auto-connect
+
+Generate diagrams and better code from Figma context
+
+
+Add Figma in Claude (opens in new tab)
+
+View more
 
 ---
 
@@ -16455,20 +16385,36 @@ Path: 08-Plugins-Skills/plugins-context7.md
 
 # Context7
 
-Anthropic verified
-
 Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Context7's hosted remote MCP server (https://mcp.context7.com/mcp) — no local Node.js or npx required — to pull version-specific documentation and code examples directly from source repositories into your LLM context. Authenticate with Context7 when prompted.
 
+[Add to Claude](https://claude.ai/plugins/id/d5615f22-570b-4276-a463-7263edeba13e%40anthropic-plugin-directory)
+
+(opens in new tab)
+
+- 
+
+  Developer tier
+
+  Verified plugins come from developers whose identity Anthropic has verified. [Learn more](https://claude.com/docs/connectors/verification).
+
+  Verified
 - 
 
   Install in
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/external_plugins/context7)
+  Categories [Engineering](https://www.claude.com/marketplace/plugins?department=department-engineering), [Code](https://www.claude.com/marketplace/plugins?topic=topic-code), [Reference docs](https://www.claude.com/marketplace/plugins?topic=topic-reference-docs)
 - 
 
   Installs 417,801
+
+- 
+
+  Source [GitHub](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/external_plugins/context7)
+- 
+
+  Listed November 2025
 
 Context7 is an MCP server that delivers up-to-date, version-specific documentation and code examples directly into your prompts. It solves a common problem with LLMs: outdated training data leading to hallucinated APIs and deprecated code patterns. Instead of relying on stale information, Context7 pulls current documentation straight from source repositories.
 
@@ -16476,13 +16422,17 @@ The plugin provides two main tools: **resolve-library-id** for matching library 
 
 **How to use:** Simply add "use context7" to any prompt where you need current documentation. For example: "Create a Next.js middleware that checks for a valid JWT in cookies. use context7" or "Configure a Cloudflare Worker script to cache JSON API responses. use context7". You can also specify exact libraries with "use library /supabase/supabase for API and docs".
 
-## Other plugins
+## What’s included
 
-### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
-Anthropic verified
+Connectors (1)
 
-Frontend design skill for UI/UX implementation
+- Context7Connects to mcp.context7.com
+  [Connect Context7 (opens in new tab)](https://claude.ai/directory/37153cd7-b17c-470e-8b46-007e2859e0f3)
+
+## Related plugins
+
+[View all plugins](https://www.claude.com/marketplace/plugins)
 
 ### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
 
@@ -16490,17 +16440,39 @@ Anthropic verified
 
 Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques
 
-### [Code Review](https://www.claude.com/marketplace/plugins/code-review)
+
+Add Superpowers in Claude (opens in new tab)
+
+### [Supabase](https://www.claude.com/marketplace/plugins/supabase-connector)
 
 Anthropic verified
 
-Automated code review for pull requests using multiple specialized agents with confidence-based scoring
+Auto-connect
 
-### [Code Simplifier](https://www.claude.com/marketplace/plugins/code-simplifier)
+Manage databases, authentication, and storage
+
+
+Add Supabase in Claude (opens in new tab)
+
+### [Vercel](https://www.claude.com/marketplace/plugins/vercel-connector)
 
 Anthropic verified
 
-Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality
+Auto-connect
+
+Analyze, debug, and manage projects and deployments
+
+
+Add Vercel in Claude (opens in new tab)
+
+### [Context7](https://www.claude.com/marketplace/plugins/context7-connector)
+
+Anthropic verified
+
+Up-to-date docs for LLMs and AI code editors
+
+
+Add Context7 in Claude (opens in new tab)
 
 ### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
 
@@ -16508,11 +16480,19 @@ Anthropic verified
 
 Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
 
-### [GitHub](https://www.claude.com/marketplace/plugins/github)
+
+Add Playwright in Claude (opens in new tab)
+
+### [Cloudflare](https://www.claude.com/marketplace/plugins/cloudflare-connector)
 
 Anthropic verified
 
-Official GitHub MCP server for repository management. Create issues, manage pull requests, review code, search repositories, and interact with GitHub's full API directly from Claude Code.
+Build websites and applications, and manage your Cloudflare account
+
+
+Add Cloudflare in Claude (opens in new tab)
+
+View more
 
 ---
 
@@ -17183,20 +17163,39 @@ Path: 08-Plugins-Skills/plugins-feature-dev.md
 
 # Feature Dev
 
-Anthropic verified
-
 Comprehensive feature development workflow with specialized agents for codebase exploration, architecture design, and quality review
 
+[Add to Claude](https://claude.ai/plugins/id/81caeb93-9dc4-426d-b730-d7cc4697571e%40anthropic-plugin-directory)
+
+(opens in new tab)
+
+- 
+
+  Developer tier
+
+  Verified plugins come from developers whose identity Anthropic has verified. [Learn more](https://claude.com/docs/connectors/verification).
+
+  Verified
 - 
 
   Install in
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/plugins/feature-dev)
+  Categories [Engineering](https://www.claude.com/marketplace/plugins?department=department-engineering), [Code](https://www.claude.com/marketplace/plugins?topic=topic-code)
 - 
 
   Installs 256,017
+
+- 
+
+  Source [GitHub](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/plugins/feature-dev)
+- 
+
+  Version v1.0.1 (Dec 16, 2026)
+- 
+
+  Listed November 2025
 
 A structured 7-phase workflow for building features systematically. Rather than jumping into code, this plugin guides you through understanding the existing codebase, clarifying requirements, designing architecture thoughtfully, and conducting quality reviews before and after implementation.
 
@@ -17204,13 +17203,25 @@ The plugin deploys three specialized agents: **code-explorer** traces execution 
 
 **How to use:** Run `/feature-dev` followed by a description of what you want to build. For example: `/feature-dev Add user authentication with OAuth` or simply `/feature-dev` to start the guided workflow. The plugin will walk you through discovery, codebase exploration, clarifying questions, architecture design, implementation, quality review, and a final summary.
 
-## Other plugins
+## What’s included
 
-### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
-Anthropic verified
+Commands (1)
 
-Frontend design skill for UI/UX implementation
+- /feature-devGuided feature development with codebase understanding and architecture focus
+
+
+Agents (3)
+
+- code-architectDesigns feature architectures by analyzing existing codebase patterns and conventions, then providing comprehensive implementation blueprints with specific files to create/modify, component designs, d…
+
+- code-explorerDeeply analyzes existing codebase features by tracing execution paths, mapping architecture layers, understanding patterns and abstractions, and documenting dependencies to inform new development…
+
+- code-reviewerReviews code for bugs, logic errors, security vulnerabilities, code quality issues, and adherence to project conventions, using confidence-based filtering to report only high-priority issues that trul…
+
+## Related plugins
+
+[View all plugins](https://www.claude.com/marketplace/plugins)
 
 ### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
 
@@ -17218,29 +17229,61 @@ Anthropic verified
 
 Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques
 
-### [Code Review](https://www.claude.com/marketplace/plugins/code-review)
+
+Add Superpowers in Claude (opens in new tab)
+
+### [Supabase](https://www.claude.com/marketplace/plugins/supabase-connector)
 
 Anthropic verified
 
-Automated code review for pull requests using multiple specialized agents with confidence-based scoring
+Auto-connect
 
-### [Context7](https://www.claude.com/marketplace/plugins/context7)
+Manage databases, authentication, and storage
 
-Anthropic verified
 
-Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Context7's hosted remote MCP server (https://mcp.context7.com/mcp) — no local Node.js or npx required — to pull version-specific documentation and code examples directly from source repositories into your LLM context. Authenticate with Context7 when prompted.
-
-### [Code Simplifier](https://www.claude.com/marketplace/plugins/code-simplifier)
-
-Anthropic verified
-
-Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality
+Add Supabase in Claude (opens in new tab)
 
 ### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
 
 Anthropic verified
 
 Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
+
+
+Add Playwright in Claude (opens in new tab)
+
+### [Cloudflare](https://www.claude.com/marketplace/plugins/cloudflare-connector)
+
+Anthropic verified
+
+Build websites and applications, and manage your Cloudflare account
+
+
+Add Cloudflare in Claude (opens in new tab)
+
+### [Atlassian](https://www.claude.com/marketplace/plugins/atlassian-connector)
+
+Anthropic verified
+
+Auto-connect
+
+Search, read and update Jira, Confluence, Bitbucket, Loom and other Atlassian apps with your existing Atlassian permissions.
+
+
+Add Atlassian in Claude (opens in new tab)
+
+### [Figma](https://www.claude.com/marketplace/plugins/figma-connector)
+
+Anthropic verified
+
+Auto-connect
+
+Generate diagrams and better code from Figma context
+
+
+Add Figma in Claude (opens in new tab)
+
+View more
 
 ---
 
@@ -17251,20 +17294,39 @@ Path: 08-Plugins-Skills/plugins-frontend-design.md
 
 # Frontend Design
 
-Anthropic verified
-
 Frontend design skill for UI/UX implementation
 
+[Add to Claude](https://claude.ai/plugins/id/2ca4e30e-2482-4c94-8644-6c26adf27391%40anthropic-plugin-directory)
+
+(opens in new tab)
+
+- 
+
+  Developer tier
+
+  Verified plugins come from developers whose identity Anthropic has verified. [Learn more](https://claude.com/docs/connectors/verification).
+
+  Verified
 - 
 
   Install in
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/plugins/frontend-design)
+  Categories [Design](https://www.claude.com/marketplace/plugins?department=department-design), [Designs and media](https://www.claude.com/marketplace/plugins?topic=topic-designs-media)
 - 
 
   Installs 1,134,112
+
+- 
+
+  Source [GitHub](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/plugins/frontend-design)
+- 
+
+  Version v1.1.1 (Dec 16, 2026)
+- 
+
+  Listed November 2025
 
 Generate distinctive, production-grade frontend interfaces that stand out from generic AI-generated designs. This plugin enables Claude to create polished code with bold aesthetic choices, distinctive typography and color palettes, high-impact animations, and context-aware visual details.
 
@@ -17274,43 +17336,73 @@ Key design areas include thoughtful typography with unexpected font pairings, or
 
 **How to use:** Simply ask Claude to build frontend interfaces and this skill activates automatically. Try prompts like "Create a dashboard for a music streaming app", "Build a landing page for an AI security startup", or "Design a settings panel with dark mode support".
 
-## Other plugins
+## What’s included
 
-### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
+frontend-designGuidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defau…Skill
 
-Anthropic verified
+## Related plugins
 
-Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques
+[View all plugins](https://www.claude.com/marketplace/plugins)
 
-### [Code Review](https://www.claude.com/marketplace/plugins/code-review)
-
-Anthropic verified
-
-Automated code review for pull requests using multiple specialized agents with confidence-based scoring
-
-### [Context7](https://www.claude.com/marketplace/plugins/context7)
+### [Canva](https://www.claude.com/marketplace/plugins/canva-connector)
 
 Anthropic verified
 
-Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Context7's hosted remote MCP server (https://mcp.context7.com/mcp) — no local Node.js or npx required — to pull version-specific documentation and code examples directly from source repositories into your LLM context. Authenticate with Context7 when prompted.
+Auto-connect
 
-### [Code Simplifier](https://www.claude.com/marketplace/plugins/code-simplifier)
+Search, create, autofill, and export Canva designs
 
-Anthropic verified
 
-Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality
+Add Canva in Claude (opens in new tab)
 
-### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
-
-Anthropic verified
-
-Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
-
-### [GitHub](https://www.claude.com/marketplace/plugins/github)
+### [Figma](https://www.claude.com/marketplace/plugins/figma-connector)
 
 Anthropic verified
 
-Official GitHub MCP server for repository management. Create issues, manage pull requests, review code, search repositories, and interact with GitHub's full API directly from Claude Code.
+Auto-connect
+
+Generate diagrams and better code from Figma context
+
+
+Add Figma in Claude (opens in new tab)
+
+### [Adobe](https://www.claude.com/marketplace/plugins/adobe-creativity)
+
+Anthropic verified
+
+Design, combine, and edit with Adobe pro tools
+
+
+Add Adobe in Claude (opens in new tab)
+
+### [Design](https://www.claude.com/marketplace/plugins/design)
+
+Anthropic verified
+
+Accelerate design workflows — critique, design system management, UX writing, accessibility audits, research synthesis, and dev handoff. From exploration to pixel-perfect specs.
+
+
+Add Design in Claude (opens in new tab)
+
+### [vidIQ](https://www.claude.com/marketplace/plugins/vidiq-connector)
+
+Anthropic verified
+
+Research and create for YouTube, Instagram & TikTok
+
+
+Add vidIQ in Claude (opens in new tab)
+
+### [Small Business](https://www.claude.com/marketplace/plugins/small-business)
+
+Anthropic verified
+
+Pre-built small business workflows to help you run and grow your business. Supports a majority of the tools you already use. You approve every step that touches money or customers. Install and then ask Claude to help you get onboarded.
+
+
+Add Small Business in Claude (opens in new tab)
+
+View more
 
 ---
 
@@ -17321,20 +17413,36 @@ Path: 08-Plugins-Skills/plugins-github.md
 
 # GitHub
 
-Anthropic verified
-
 Official GitHub MCP server for repository management. Create issues, manage pull requests, review code, search repositories, and interact with GitHub's full API directly from Claude Code.
 
+[Add to Claude](https://claude.ai/plugins/id/8cc1afaf-f7a8-48ad-be6f-c3d096b6329e%40anthropic-plugin-directory)
+
+(opens in new tab)
+
+- 
+
+  Developer tier
+
+  Verified plugins come from developers whose identity Anthropic has verified. [Learn more](https://claude.com/docs/connectors/verification).
+
+  Verified
 - 
 
   Install in
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/external_plugins/github)
+  Categories [Engineering](https://www.claude.com/marketplace/plugins?department=department-engineering), [APIs](https://www.claude.com/marketplace/plugins?topic=topic-apis), [Code](https://www.claude.com/marketplace/plugins?topic=topic-code), [Pull requests](https://www.claude.com/marketplace/plugins?topic=topic-pull-requests), [Tickets and tasks](https://www.claude.com/marketplace/plugins?topic=topic-tickets-tasks)
 - 
 
   Installs 319,381
+
+- 
+
+  Source [GitHub](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/external_plugins/github)
+- 
+
+  Listed November 2025
 
 The GitHub plugin connects Claude Code directly to GitHub's platform through the official GitHub MCP server. Manage repositories, issues, pull requests, and workflows without leaving your development environment. Browse code, analyze commits, and understand project structure across all your accessible repositories.
 
@@ -17342,13 +17450,23 @@ Key capabilities include creating and updating issues and pull requests, reviewi
 
 **How to use:** After connecting your GitHub account, interact naturally with your repositories. Try prompts like "Create an issue for the login bug in my-app repo", "Review the latest PR on my project", "Show me failed GitHub Actions runs", "Search for repositories about machine learning", or "List open issues assigned to me". The plugin handles authentication and API calls automatically.
 
-## Other plugins
+## What’s included
 
-### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
+
+## Related plugins
+
+[View all plugins](https://www.claude.com/marketplace/plugins)
+
+### [Atlassian](https://www.claude.com/marketplace/plugins/atlassian-connector)
 
 Anthropic verified
 
-Frontend design skill for UI/UX implementation
+Auto-connect
+
+Search, read and update Jira, Confluence, Bitbucket, Loom and other Atlassian apps with your existing Atlassian permissions.
+
+
+Add Atlassian in Claude (opens in new tab)
 
 ### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
 
@@ -17356,29 +17474,50 @@ Anthropic verified
 
 Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques
 
-### [Code Review](https://www.claude.com/marketplace/plugins/code-review)
+
+Add Superpowers in Claude (opens in new tab)
+
+### [Supabase](https://www.claude.com/marketplace/plugins/supabase-connector)
 
 Anthropic verified
 
-Automated code review for pull requests using multiple specialized agents with confidence-based scoring
+Auto-connect
 
-### [Context7](https://www.claude.com/marketplace/plugins/context7)
+Manage databases, authentication, and storage
+
+
+Add Supabase in Claude (opens in new tab)
+
+### [Linear](https://www.claude.com/marketplace/plugins/linear-connector)
 
 Anthropic verified
 
-Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Context7's hosted remote MCP server (https://mcp.context7.com/mcp) — no local Node.js or npx required — to pull version-specific documentation and code examples directly from source repositories into your LLM context. Authenticate with Context7 when prompted.
+Auto-connect
 
-### [Code Simplifier](https://www.claude.com/marketplace/plugins/code-simplifier)
+Manage issues, projects & team workflows in Linear
+
+
+Add Linear in Claude (opens in new tab)
+
+### [Small Business](https://www.claude.com/marketplace/plugins/small-business)
 
 Anthropic verified
 
-Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality
+Pre-built small business workflows to help you run and grow your business. Supports a majority of the tools you already use. You approve every step that touches money or customers. Install and then ask Claude to help you get onboarded.
+
+
+Add Small Business in Claude (opens in new tab)
 
 ### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
 
 Anthropic verified
 
 Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
+
+
+Add Playwright in Claude (opens in new tab)
+
+View more
 
 ---
 
@@ -24578,20 +24717,36 @@ Path: 08-Plugins-Skills/plugins-playwright.md
 
 # Playwright
 
-Anthropic verified
-
 Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
 
+[Add to Claude](https://claude.ai/plugins/id/22bf1341-d051-4d92-9363-8d0dc8349035%40anthropic-plugin-directory)
+
+(opens in new tab)
+
+- 
+
+  Developer tier
+
+  Verified plugins come from developers whose identity Anthropic has verified. [Learn more](https://claude.com/docs/connectors/verification).
+
+  Verified
 - 
 
   Install in
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/7d7dbbd9bc87745d2345a36b54be642f6145fd15/external_plugins/playwright)
+  Categories [Engineering](https://www.claude.com/marketplace/plugins?department=department-engineering), [Code](https://www.claude.com/marketplace/plugins?topic=topic-code), [Websites](https://www.claude.com/marketplace/plugins?topic=topic-websites)
 - 
 
   Installs 319,887
+
+- 
+
+  Source [GitHub](https://github.com/anthropics/claude-plugins-official/tree/7d7dbbd9bc87745d2345a36b54be642f6145fd15/external_plugins/playwright)
+- 
+
+  Listed November 2025
 
 Playwright MCP enables Claude to automate browser interactions through structured accessibility data rather than screenshots. This provides fast, lightweight browser automation without requiring vision models—Claude works directly with the page's accessibility tree for deterministic, reliable interactions.
 
@@ -24599,13 +24754,13 @@ Key capabilities include navigating to URLs, clicking elements, filling forms, h
 
 **How to use:** Ask Claude to perform browser tasks naturally. Try prompts like "Navigate to example.com and take a screenshot", "Fill out the login form with username test@email.com", "Click the Submit button and wait for the confirmation message", or "Run an end-to-end test that verifies the checkout flow works correctly". Claude will use the appropriate browser automation tools to complete these tasks.
 
-## Other plugins
+## What’s included
 
-### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
+PlaywrightRuns on your computerConnector
 
-Anthropic verified
+## Related plugins
 
-Frontend design skill for UI/UX implementation
+[View all plugins](https://www.claude.com/marketplace/plugins)
 
 ### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
 
@@ -24613,29 +24768,61 @@ Anthropic verified
 
 Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques
 
-### [Code Review](https://www.claude.com/marketplace/plugins/code-review)
+
+Add Superpowers in Claude (opens in new tab)
+
+### [Supabase](https://www.claude.com/marketplace/plugins/supabase-connector)
 
 Anthropic verified
 
-Automated code review for pull requests using multiple specialized agents with confidence-based scoring
+Auto-connect
 
-### [Context7](https://www.claude.com/marketplace/plugins/context7)
+Manage databases, authentication, and storage
 
-Anthropic verified
 
-Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Context7's hosted remote MCP server (https://mcp.context7.com/mcp) — no local Node.js or npx required — to pull version-specific documentation and code examples directly from source repositories into your LLM context. Authenticate with Context7 when prompted.
+Add Supabase in Claude (opens in new tab)
 
-### [Code Simplifier](https://www.claude.com/marketplace/plugins/code-simplifier)
-
-Anthropic verified
-
-Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality
-
-### [GitHub](https://www.claude.com/marketplace/plugins/github)
+### [Cloudflare](https://www.claude.com/marketplace/plugins/cloudflare-connector)
 
 Anthropic verified
 
-Official GitHub MCP server for repository management. Create issues, manage pull requests, review code, search repositories, and interact with GitHub's full API directly from Claude Code.
+Build websites and applications, and manage your Cloudflare account
+
+
+Add Cloudflare in Claude (opens in new tab)
+
+### [Netlify](https://www.claude.com/marketplace/plugins/netlify)
+
+Anthropic verified
+
+Create, deploy, manage, and secure websites on Netlify.
+
+
+Add Netlify in Claude (opens in new tab)
+
+### [Lovable](https://www.claude.com/marketplace/plugins/lovable-connector)
+
+Anthropic verified
+
+Auto-connect
+
+Build, iterate, inspect, and deploy Lovable apps
+
+
+Add Lovable in Claude (opens in new tab)
+
+### [Atlassian](https://www.claude.com/marketplace/plugins/atlassian-connector)
+
+Anthropic verified
+
+Auto-connect
+
+Search, read and update Jira, Confluence, Bitbucket, Loom and other Atlassian apps with your existing Atlassian permissions.
+
+
+Add Atlassian in Claude (opens in new tab)
+
+View more
 
 ---
 
@@ -24898,20 +25085,42 @@ Path: 08-Plugins-Skills/plugins-ralph-loop.md
 
 # Ralph Loop
 
-Anthropic verified
-
 Continuous self-referential AI loops for interactive iterative development, implementing the Ralph Wiggum technique. Run Claude in a while-true loop with the same prompt until task completion.
 
+[Add to Claude](https://claude.ai/plugins/id/48e3588f-27ee-4b25-b847-871b82501868%40anthropic-plugin-directory)
+
+(opens in new tab)
+
+- 
+
+  Developer tier
+
+  Verified plugins come from developers whose identity Anthropic has verified. [Learn more](https://claude.com/docs/connectors/verification).
+
+  Verified
 - 
 
   Install in
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/plugins/ralph-loop)
+  Categories [Claude history](https://www.claude.com/marketplace/plugins?topic=topic-claude-history)
 - 
 
   Installs 196,527
+
+- 
+
+  Safety and access Can run code without asking
+- 
+
+  Source [GitHub](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/plugins/ralph-loop)
+- 
+
+  Version v1.0.1 (Dec 16, 2026)
+- 
+
+  Listed January 2026
 
 Ralph Loop enables iterative, self-referential AI development loops where Claude works on the same task repeatedly until completion. The plugin intercepts session exits via a stop hook and automatically re-feeds your prompt while preserving all file modifications and git history between iterations. This creates autonomous improvement cycles where Claude can refine its work based on test failures and previous attempts.
 
@@ -24919,43 +25128,81 @@ The technique is ideal for well-defined projects with clear success criteria, gr
 
 **How to use:** Start an iterative session with `/ralph-loop "your prompt here" --max-iterations 10 --completion-promise "DONE"`. The loop continues until Claude outputs the completion promise or reaches the iteration limit. Cancel anytime with `/cancel-ralph`. Write prompts with explicit completion criteria and success metrics for best results.
 
-## Other plugins
+## What’s included
 
-### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
-Anthropic verified
+Commands (3)
 
-Frontend design skill for UI/UX implementation
+- /cancel-ralphCancel active Ralph Loop
 
-### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
+- /helpExplain Ralph Loop plugin and available commands
 
-Anthropic verified
+- /ralph-loopStart Ralph Loop in current session
 
-Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques
 
-### [Code Review](https://www.claude.com/marketplace/plugins/code-review)
+Hooks (1)
 
-Anthropic verified
+- StopRuns when Claude finishes responding
 
-Automated code review for pull requests using multiple specialized agents with confidence-based scoring
+## Related plugins
 
-### [Context7](https://www.claude.com/marketplace/plugins/context7)
+[View all plugins](https://www.claude.com/marketplace/plugins)
 
-Anthropic verified
-
-Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Context7's hosted remote MCP server (https://mcp.context7.com/mcp) — no local Node.js or npx required — to pull version-specific documentation and code examples directly from source repositories into your LLM context. Authenticate with Context7 when prompted.
-
-### [Code Simplifier](https://www.claude.com/marketplace/plugins/code-simplifier)
+### [Productivity](https://www.claude.com/marketplace/plugins/productivity)
 
 Anthropic verified
 
-Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality
+Manage tasks, plan your day, and build up memory of important context about your work. Syncs with your calendar, email, and chat to keep everything organized and on track.
 
-### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
+
+Add Productivity in Claude (opens in new tab)
+
+### [Enterprise Search](https://www.claude.com/marketplace/plugins/enterprise-search)
 
 Anthropic verified
 
-Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
+Search across all of your company's tools in one place. Find anything across email, chat, documents, and wikis without switching between apps.
+
+
+Add Enterprise Search in Claude (opens in new tab)
+
+### [Lovable](https://www.claude.com/marketplace/plugins/lovable)
+
+Anthropic verified
+
+Build, run and grow real apps from Claude with Lovable. Bundles the official Lovable MCP server (remote, OAuth 2.1) with 13 skills: launch pages, a CRM filled with lookalike customers, research and hiring trackers, plain-language answers from an app's live database, a workspace security review, root-cause fixes shipped live, and idea, spreadsheet or Claude Design to a working app. Every skill asks before spending credits and before publishing.
+
+
+Add Lovable in Claude (opens in new tab)
+
+### [Session Report](https://www.claude.com/marketplace/plugins/session-report)
+
+Anthropic verified
+
+Generate an explorable HTML report of Claude Code session usage — tokens, cache efficiency, subagents, skills, and the most expensive prompts — from local ~/.claude/projects transcripts.
+
+
+Add Session Report in Claude (opens in new tab)
+
+### [Project Artifact](https://www.claude.com/marketplace/plugins/project-artifact)
+
+Anthropic verified
+
+Generate and publish a project status artifact — an opinionated, tabbed status page (overview & success criteria, the workstream sequence, next steps, plus background / plan / risks & open questions / decisions-FAQ when they earn a tab) published via the built-in Artifact tool to a default-private claude.ai page the user can share with teammates. Each artifact is backed by a per-project config, so 'refresh the artifact' re-gathers live state, redeploys the same URL, and reports only the delta.
+
+
+Add Project Artifact in Claude (opens in new tab)
+
+### [Cognee Memory](https://www.claude.com/marketplace/plugins/cognee-memory)
+
+Anthropic verified
+
+Cognee knowledge graph memory for Claude Code — session-aware storage, auto-routing recall, and persistent learning across sessions. Supports local mode and Cognee Cloud.
+
+
+Add Cognee Memory in Claude (opens in new tab)
+
+View more
 
 ---
 
@@ -26084,20 +26331,45 @@ Path: 08-Plugins-Skills/plugins-superpowers.md
 
 # Superpowers
 
-Anthropic verified
-
 Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques
 
+[Add to Claude](https://claude.ai/plugins/id/6ba53849-2ee0-4cf0-957e-31c122ea1dd1%40anthropic-plugin-directory)
+
+(opens in new tab)
+
+- 
+
+  Developer tier
+
+  Verified plugins come from developers whose identity Anthropic has verified. [Learn more](https://claude.com/docs/connectors/verification).
+
+  Verified
 - 
 
   Install in
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/obra/superpowers)
+  Categories [Engineering](https://www.claude.com/marketplace/plugins?department=department-engineering), [AI models and agents](https://www.claude.com/marketplace/plugins?topic=topic-ai-models-agents), [Code](https://www.claude.com/marketplace/plugins?topic=topic-code)
 - 
 
   Installs 1,009,371
+
+- 
+
+  Safety and access Can run code without asking
+- 
+
+  Source [GitHub](https://github.com/obra/superpowers)
+- 
+
+  Version v7.1.0 (Dec 12, 2026)
+- 
+
+  Listed January 2026
+- 
+
+  More info [Developer website (opens in new tab)](https://github.com/obra/superpowers)
 
 Superpowers is a comprehensive skills framework that teaches Claude structured software development methodologies. It provides composable skills for test-driven development (TDD), systematic debugging, brainstorming, subagent-driven development with built-in code review, and the ability to author new skills.
 
@@ -26107,31 +26379,44 @@ The plugin enforces disciplined practices like "red-green-refactor" TDD cycles w
 
 For debugging, the systematic methodology guides you through root cause investigation, pattern analysis, hypothesis testing, and implementation—with safeguards that trigger architectural review after three failed fix attempts. The writing-skills module teaches you to author and test new skills using TDD principles applied to documentation.
 
-## Other plugins
+## What’s included
 
-### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
+
+Skills (15)
+
+- brainstormingYou MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a…
+
+- diagnosing-superpowersUse when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, "it took too long", "why is it so e…
+
+- dispatching-parallel-agentsUse when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies
+
+- executing-plansUse when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available
+
+- finishing-a-development-branchUse when implementation is complete, all tests pass, and you need to decide how to integrate the work
+
+- receiving-code-reviewUse when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative…
+
+Show all 15
+
+
+Hooks (1)
+
+- SessionStartRuns when a session starts
+
+## Related plugins
+
+[View all plugins](https://www.claude.com/marketplace/plugins)
+
+### [Supabase](https://www.claude.com/marketplace/plugins/supabase-connector)
 
 Anthropic verified
 
-Frontend design skill for UI/UX implementation
+Auto-connect
 
-### [Code Review](https://www.claude.com/marketplace/plugins/code-review)
+Manage databases, authentication, and storage
 
-Anthropic verified
 
-Automated code review for pull requests using multiple specialized agents with confidence-based scoring
-
-### [Context7](https://www.claude.com/marketplace/plugins/context7)
-
-Anthropic verified
-
-Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Context7's hosted remote MCP server (https://mcp.context7.com/mcp) — no local Node.js or npx required — to pull version-specific documentation and code examples directly from source repositories into your LLM context. Authenticate with Context7 when prompted.
-
-### [Code Simplifier](https://www.claude.com/marketplace/plugins/code-simplifier)
-
-Anthropic verified
-
-Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality
+Add Supabase in Claude (opens in new tab)
 
 ### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
 
@@ -26139,11 +26424,50 @@ Anthropic verified
 
 Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
 
-### [GitHub](https://www.claude.com/marketplace/plugins/github)
+
+Add Playwright in Claude (opens in new tab)
+
+### [Cloudflare](https://www.claude.com/marketplace/plugins/cloudflare-connector)
 
 Anthropic verified
 
-Official GitHub MCP server for repository management. Create issues, manage pull requests, review code, search repositories, and interact with GitHub's full API directly from Claude Code.
+Build websites and applications, and manage your Cloudflare account
+
+
+Add Cloudflare in Claude (opens in new tab)
+
+### [Atlassian](https://www.claude.com/marketplace/plugins/atlassian-connector)
+
+Anthropic verified
+
+Auto-connect
+
+Search, read and update Jira, Confluence, Bitbucket, Loom and other Atlassian apps with your existing Atlassian permissions.
+
+
+Add Atlassian in Claude (opens in new tab)
+
+### [Figma](https://www.claude.com/marketplace/plugins/figma-connector)
+
+Anthropic verified
+
+Auto-connect
+
+Generate diagrams and better code from Figma context
+
+
+Add Figma in Claude (opens in new tab)
+
+### [ElevenLabs](https://www.claude.com/marketplace/plugins/elevenlabs)
+
+Anthropic verified
+
+Manage your ElevenAgents voice agents in your chat
+
+
+Add ElevenLabs in Claude (opens in new tab)
+
+View more
 
 ---
 
@@ -27241,7 +27565,7 @@ Loading reference
 
 ## Plugins overview - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/plugins/overview
+Source: https://code.claude.com/docs/en/plugins
 Path: 08-Plugins-Skills/plugins.md
 
 ## On this page

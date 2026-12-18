@@ -2,21 +2,15 @@
 title: "Refused saves on the Security posture page - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/refused-saves"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-10T06:25:38Z"
+fetched_at: "2026-12-18T06:27:39Z"
 tags: ["api", "security"]
 ---
 
+2.  [Compliance API](manage-claude-compliance-api.md)
+
 # Refused saves on the Security posture page
 
-Copy page
-
-
-
 Learn why the Security posture page refuses to save an attestation and what to do first for each message.
-
-Copy page
-
-
 
 You see a message about an attestation’s comment on the Security posture page in claude.ai. The sections that follow list each message and say why the page refuses the save and what to do first.
 
@@ -52,7 +46,7 @@ The following holds for each of these messages:
 
 Contact your Anthropic account team. The message itself asks you to do this before you clear the attestation.
 
-Some organizations cannot save a comment with an attestation because of data-handling settings such as customer-managed encryption keys (CMEK) or zero data retention (ZDR). A comment saved before those settings applied stays stored with its attestation. See [What Anthropic stores when someone attests](manage-claude-compliance-security-posture-overview.md#what-anthropic-stores-when-someone-attests).
+Some organizations [cannot save comments](manage-claude-compliance-security-posture-attestation-retention.md#if-your-organization-cannot-save-comments) because of their data-handling settings. A comment saved before those settings applied stays stored with its attestation, but the page hides it.
 
 Do not try the save again, and do not ask another member to try it:
 
@@ -106,3 +100,5 @@ The page asks you to confirm. Except in the case after this list, the confirmati
 One case is different. The attestation has the value Accepted risk or Failed and is on an automatic control. A note on the attestation says that the attestation is not in effect because the control’s check passes. In this case, the confirmation does not depend on the message that you got. It says that any comment saved with the attestation will be deleted and that clearing cannot be undone. It does not add the sentence about a comment that could not be loaded. For an accepted risk, it says “reason” in place of “comment.”
 
 The Activity Feed records the clear. The activity does not indicate that the clear deleted a comment.
+
+[PreviousCheck events against results](manage-claude-compliance-security-posture-check-events-against-results.md)[NextEvents reference](manage-claude-compliance-security-posture-events-reference.md)

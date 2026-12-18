@@ -2,48 +2,68 @@
 title: "Safety Cases API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-10T06:25:40Z"
+fetched_at: "2026-12-18T06:27:14Z"
 tags: ["api"]
 ---
 
+2.  [Safety Cases](manage-claude-enterprise-frontier-safeguards-flagged-cases.md)
+
 # Safety Cases API
-
-Copy page
-
-
 
 List, read, and respond to Safety Cases over HTTP with the Compliance API.
 
-Copy page
+Feature of  
+- [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md)
 
-
+Status  
+Beta
 
-The Safety Cases API serves Safety Cases over HTTP. It is in beta. You can select a [Case bucket](manage-claude-enterprise-frontier-safeguards-faq.md#glossary) for each workspace under **Safety Case and Transcript storage**. Without one, you get no Safety Cases for messages with a user profile. The API is part of the [Compliance API](manage-claude-compliance-api.md), and it’s available only on Claude Platform. To learn how your team reviews and responds to a Safety Case, see [Review Safety Cases](manage-claude-enterprise-frontier-safeguards-flagged-cases.md).
+Models  
+- All models
+
+APIs  
+- Messages API
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+[Availability details](#feature-availability)[Details](#feature-availability)
+
+Cloud platform
+
+Cloud platform: Claude PlatformClaude Platform on AWSClaude Models on Google Cloud (Anthropic managed)Claude PlatformClaude Platform on AWSGoogle Cloud (Anthropic managed)
+
+Suppose Anthropic sends you a Safety Case, and your team has 7 calendar days to notice it, investigate, and respond. With the Safety Cases API, your own tools can find each new Safety Case, read its flagged messages, and send your team’s response.
+
+The API is in beta and is part of the [Compliance API](manage-claude-compliance-api.md). To learn which Safety Cases you get and how your team reviews them, see [Review Safety Cases](manage-claude-enterprise-frontier-safeguards-flagged-cases.md).
 
 
 
-Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 
 ## Get access
 
 To get access to the Safety Cases API:
 
-1.  **Turn on the Compliance API.** You must have it on for your organization. If it’s off, see [Set up the Compliance API](manage-claude-compliance-api-access.md#set-up-the-compliance-api) to turn it on.
-2.  **Create a Console Admin API key.** As an organization admin, [create the key](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-console-organization) in the Claude Console. There are no scopes to select. The key gets access to the Safety Cases API only if you create it while the API is available to your organization. A Console Admin API key that you created earlier never gains this access. If you turn the Compliance API off, the Safety Cases API refuses your key’s requests with a 400 error.
+1.  **Turn on the Compliance API.** If it’s off, see [Set up the Compliance API](manage-claude-compliance-api-access.md#set-up-the-compliance-api).
+2.  **Create a Console Admin API key.** While the Safety Cases API is available to your organization, every such key that you create gets access to it. For that reason, limit who can create and hold these keys. As an organization admin, follow [Create a key for a Claude Console organization](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-console-organization). There are no scopes to select.
+
+A key gets this access only if you create it while the API is available to your organization. An earlier key never gains it, and a test organization’s keys don’t get it.
 
 To test the key, [list your Safety Cases](#poll) with it:
 
 | Response | What it means and what to do |
 |:---|:---|
-| 200, even with an empty list | Your key can list Safety Cases. You get Safety Cases only for workspaces without Anthropic Human Review. |
+| 200, even with an empty list | Your key can list Safety Cases. |
 | 401, 403, or 404 | Your key can’t list Safety Cases. Check that you sent the whole key, then create another Console Admin API key and try again. |
 | 403 or 404 with the new key | The API isn’t available to your organization. |
+| 403, after your organization joins a parent organization | Keys that you created before then lose access. Create another Console Admin API key. |
 
 Delete any Console Admin API keys that you don’t need.
 
-The key reaches only its own organization’s Safety Cases and messages, even under a parent organization. It’s a full Console Admin API key. While the API is available to your organization, every Console Admin API key that you create gets this access. For that reason, limit who can create and hold these keys. A test organization’s keys don’t get this access.
-
-The key gets all three of the following scopes:
+The key reaches only its own organization’s Safety Cases and messages, even under a parent organization. It’s a full Console Admin API key, and it gets these three scopes automatically:
 
 | Scope | What it allows |
 |:---|:---|
@@ -56,7 +76,23 @@ Other keys can also read this data:
 - **Safety Cases and Safety Notices:** Where the API is available, keys with [`read:org_audit`](manage-claude-enterprise-admin-api-key-scopes.md#across-several-apis) can read only their own organization’s Safety Cases and Safety Notices. They can do this only if that organization has a parent organization.
 - **Flagged messages:** In some organizations, keys with `read:org_audit` can also read the flagged messages, and so can keys with `read:compliance_user_data`. Some of these keys reach the flagged messages of every organization under their parent organization.
 
-Send the [`anthropic-version`](../Endpoints/versioning.md) header on every request. A request without it can return a 400 error. After a 429 or 503 error, retry the request later.
+1.  **Turn on the Compliance API.** If it’s off, see [Set up the Compliance API](manage-claude-compliance-api-access.md#set-up-the-compliance-api).
+2.  **Allow the IAM actions.** The calling IAM principal needs the [IAM actions for Safety Cases](../Endpoints/claude-platform-on-aws-iam-actions.md#safety-cases) and the [two AWS STS actions](../Guides/build-with-claude-claude-platform-on-aws.md#iam-policies) that every caller needs. The Safety Case actions cover every workspace, so limit who gets them.
+3.  **Choose a base URL.** Use any region’s [base URL](../Guides/build-with-claude-claude-platform-on-aws.md#making-requests), because each one returns the Safety Cases of every region.
+4.  **Authenticate with your [AWS credentials](../Guides/build-with-claude-claude-platform-on-aws.md#authentication).** You don’t need the `anthropic-workspace-id` header.
+5.  **Adapt the samples.** This page’s samples send a Console Admin API key to `https://api.anthropic.com`. Use your own credentials and base URL in each one, as the samples in [Making requests on Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#making-requests) do.
+
+To test your access, [list your Safety Cases](#poll). A 200 response means that you can list them, even if the list is empty.
+
+1.  **Turn on the Compliance API.** If it’s off, see [Set up the Compliance API](manage-claude-compliance-api-access.md#set-up-the-compliance-api).
+2.  **Grant the IAM permissions.** The caller needs the [permissions for Safety Cases](../Endpoints/claude-models-on-google-cloud-anthropic-managed-iam-permissions.md#compliance), which `roles/claude.admin` includes. The permissions cover every workspace, so limit who gets them.
+3.  **Use the [base URL without the workspace](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#making-requests).** Append the API’s path to it, such as `/v1/compliance/review/cases`.
+4.  **Authenticate with your [Google Cloud credentials](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#authentication).**
+5.  **Adapt the samples.** This page’s samples send a Console Admin API key to `https://api.anthropic.com`. Use your own credentials and base URL in each one, as the samples in [Making requests on Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#making-requests) do.
+
+To test your access, [list your Safety Cases](#poll). A 200 response means that you can list them, even if the list is empty.
+
+Send the [`anthropic-version`](../Endpoints/versioning.md) header on every request. If a request fails, see [Safety Cases API troubleshooting](manage-claude-enterprise-frontier-safeguards-safety-cases-api-troubleshooting.md).
 
 ## Poll for Safety Cases
 
@@ -81,6 +117,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -208,10 +248,11 @@ Anthropic can also write Safety Cases to a bucket in your own cloud account, as 
 
 ## Read a message
 
-Fetch each `item_id` in `transcripts`. Whether you can read a message that you sent with a user profile depends on the key:
+To investigate a Safety Case, read the flagged messages that it lists in `transcripts`.
 
-- **A Console Admin API key** can’t read such a message. That request returns a 404 error. Anthropic writes the message’s [Transcript](manage-claude-enterprise-frontier-safeguards-safety-case-files.md#transcript) to the workspace’s Case bucket, if it has one.
-- **Other keys** can read such a message in some organizations (see [Get access](#get-access)). With such a key, send the user profile’s ID in the `anthropic-user-profile-id` header. For any other message, leave the header out. A missing ID or another user profile’s ID returns a 404 error, and so does an ID on a message that you sent with no user profile.
+Messages expire, so read and save each one as soon as the Safety Case arrives. A read returns the message’s expiry time in `content_expires_at`. That time is at most 28 days after the message’s own `created_at`, and an open Safety Case doesn’t extend it. A message can stop being readable before that time.
+
+To read a message, send its `item_id`:
 
 cURL
 
@@ -230,6 +271,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -266,6 +311,7 @@ Response
   "read_reason": { "type": "safeguards_review" },
   "details": {
     "type": "message",
+    "message_id": "msg_01XFDUDYJgAACzvnptvVoYEL",
     "model": "claude-opus-5-5",
     "content": {
       "type": "create_message",
@@ -286,32 +332,64 @@ Response
 }
 ```
 
-`details.content` holds the stored request and response. It’s not an exact copy: Anthropic cuts some URLs to their host, redacts MCP server tokens, removes thinking blocks, and can replace an image or a document with resized images or a placeholder. `details.content.response` is `null` if no response was stored.
+`details.content` holds the stored request and response. Its `response` is `null` if no response was stored. The content isn’t an exact copy, because Anthropic makes these changes:
 
-Anthropic records one sender for each message, in `actor`:
+- Cuts some URLs to their host
+- Redacts MCP server tokens
+- Removes thinking blocks
+- Can replace an image or a document with resized images or a placeholder
+
+Anthropic can add other `actor`, `read_reason`, and `content_unavailable_reason` types, so accept the ones you don’t know. If a read returns an error or no content, see [Safety Cases API troubleshooting](manage-claude-enterprise-frontier-safeguards-safety-cases-api-troubleshooting.md).
+
+### Identify the sender
+
+Anthropic records at most one sender for each message, in `actor`. If Anthropic recorded no sender, `actor` is `null`.
+
+The type of `actor` depends on the sender:
 
 | Sender | `actor` |
 |:---|:---|
 | A [personal key](manage-claude-api-keys.md#key-types) or a user’s sign-in | A `user_actor`, with the account’s `user_id` and `email_address` |
 | A workspace key | An `api_actor`, with the key’s `api_key_id` |
 | A service account | A `service_account_actor`, with its `service_account_id` |
-| No sender recorded | `null` |
 
-A `user_actor` identifies the account, not the person who wrote the prompt. To find that person, use your own logs (see [Log message IDs](manage-claude-enterprise-frontier-safeguards-flagged-cases.md#log-message-ids)). `email_address` is always `null` in an organization with no parent organization, and it can be `null` in others.
+A `user_actor` identifies the account, not the person who wrote the prompt. `email_address` is always `null` in an organization with no parent organization, and it can be `null` in others.
 
-Anthropic can add other `actor`, `read_reason`, and `content_unavailable_reason` types, so accept the ones you don’t know.
+The sender is a `federated_actor`, which names the AWS caller:
 
-A Safety Case can list a message that you can’t read. This table shows what the request can return:
+| Field | What it holds |
+|:---|:---|
+| `provider.signed_principal` | The IAM principal’s ARN, which AWS signs. |
+| `subject` | The caller’s identifier. If it’s a role session’s ARN, the caller might have chosen the session name. |
 
-| Result | What it means | What to do |
-|:---|:---|:---|
-| A 404 error | For example, the message has expired or is no longer flagged. | A 404 error can be temporary, so try again later before you treat a message as unreadable. |
-| A 404 error for every message | This happens if Anthropic hasn’t turned on message reads for your organization, or if your organization no longer has Anthropic’s approval to turn off Anthropic Human Review. | See [Reach out for help](manage-claude-enterprise-frontier-safeguards-flagged-cases.md#get-help). A 404 error can be temporary, so try again later before you treat a message as unreadable. |
-| A 503 error | The error can be temporary. | Try again later before you treat a message as unreadable. If the error continues and the workspace has a customer-managed key, check that key. |
-| A 400 error with `error.details.error_code` set to `cmek_key_disabled`, `storage_bucket_unreadable`, or `customer_storage_refusal_unattributed` | Your customer-managed key refused the read, your bucket refused it, or Anthropic can’t tell which. | See [`cmek_key_disabled`](manage-claude-cmek-troubleshooting.md#cmek-key-disabled) or [If your bucket stops working](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#if-your-bucket-stops-working), then try again. If nothing changed on your side, see [Reach out for help](manage-claude-enterprise-frontier-safeguards-flagged-cases.md#get-help). |
-| The message, with `details.content` set to `null` | Anthropic can’t return the text. `details.content_unavailable_reason.type` is `not_captured` if no copy was stored, or `stored_copy_unavailable` if Anthropic can’t return the stored copy. `details.model` can be `null` too. | Use your own logs (see [Log message IDs](manage-claude-enterprise-frontier-safeguards-flagged-cases.md#log-message-ids)). |
+The sender is a `federated_actor`, which names the Google Cloud caller:
 
-Read and save each message as soon as the Safety Case arrives, and no later than `content_expires_at`. That time is at most 28 days after `created_at`, and an open Safety Case doesn’t extend it. A message can stop being readable before that time.
+| Field                     | What it holds           |
+|:--------------------------|:------------------------|
+| `subject`                 | The caller’s identifier |
+| `provider.project_number` | The project’s number    |
+
+To find the person who wrote the prompt, use your own logs (see [Log message IDs](manage-claude-enterprise-frontier-safeguards-flagged-cases.md#log-message-ids)).
+
+### Limits on message reads
+
+Whether you can read a message that you sent with a user profile depends on the key:
+
+- **A Console Admin API key** can’t read such a message. That request returns a 404 error. Anthropic writes the message’s [Transcript](manage-claude-enterprise-frontier-safeguards-safety-case-files.md#transcript) to the workspace’s Case bucket, if it has one.
+- **Other keys** can read such a message in some organizations (see [Get access](#get-access)).
+
+With a key that can read such a message, what you send in the `anthropic-user-profile-id` header depends on the message:
+
+- **A message with a user profile:** Send the user profile’s ID. A missing ID or another user profile’s ID returns a 404 error.
+- **Any other message:** Leave the header out. A read that sends an ID returns a 404 error.
+
+These limits apply to every read:
+
+- **Listed messages:** You can read a message only if one of your Safety Cases lists it.
+- **User profiles:** You can’t read a message that you sent with a user profile. If the workspace has a Case bucket, use the message’s [Transcript](manage-claude-enterprise-frontier-safeguards-safety-case-files.md#transcript) in that bucket.
+- **Rate limit:** Your organization can send 40 message reads per minute. Reads over that limit return a 429 error.
+
+Leave the `anthropic-user-profile-id` header out of every message read, because a read that sends it fails.
 
 ## Respond to a Safety Case
 
@@ -340,6 +418,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -373,3 +455,45 @@ Anthropic counts the first response, whether it arrives through the API or as a 
 |:---|:---|
 | The same response again | A 200 response. Nothing changes, so it’s safe to retry. |
 | Any other valid response to a closed Safety Case | A 400 error with `error.details.error_code` set to `case_closed`. |
+
+## Availability
+
+Cloud platform  
+Cloud platform: Claude API
+
+Availability requirements for Safety Cases API are the same across all supported platforms.
+
+Claude API
+
+Status  
+Beta
+
+API  
+- Messages API
+
+Models  
+- All models
+
+Claude Platform on AWS
+
+Status  
+Beta
+
+API  
+- Messages API
+
+Models  
+- All models
+
+Claude Models on Google Cloud (Anthropic managed)
+
+Status  
+Beta
+
+API  
+- Messages API
+
+Models  
+- All models
+
+[PreviousSafety Case files](manage-claude-enterprise-frontier-safeguards-safety-case-files.md)[NextSafety Cases API troubleshooting](manage-claude-enterprise-frontier-safeguards-safety-cases-api-troubleshooting.md)

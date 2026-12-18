@@ -2,11 +2,13 @@
 title: "Set up computer use for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-17T06:21:34Z"
+fetched_at: "2026-12-18T06:28:27Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
 # Set up computer use for Team and Enterprise plans
+
+Updated today
 
 
 Computer use lets Claude see a user's screen and work in the desktop apps they allow. Claude clicks and types like you would on Claude Desktop. This article explains how admins can turn computer use on for your organization, limit it to certain users, restrict it to specific apps, and manage it with device management (MDM).
@@ -29,7 +31,7 @@ It doesn't work in tasks started with the separate "Cowork" option. Owners can l
 
 - **[Set up and manage the new unified Claude experience for your Team organization](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization.md)**
 
-- **[Set up and manage the new unified Claude experience for your Enterprise organization](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)**
+- **[Set up and manage the new unified Claude experience for your Enterprise organization](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization)**
 
 Organizations that can't turn on computer use include those with:
 
@@ -81,11 +83,11 @@ To keep computer use off on chosen computers, see **Manage computer use with dev
 
 ## Limit computer use to certain users (Enterprise plans)
 
-Computer use is a capability in custom roles, like other features. Team plans have no custom roles, so the setting covers every user. Learn more in **[Manage custom roles on Enterprise plans](manage-custom-roles-on-enterprise-plans.md)**.
+Computer use is a capability in custom roles, like other features. Team plans have no custom roles, so the setting covers every user. Learn more in **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
 
 ### Users with a built-in role
 
-Users whose role is User, Admin, Owner, or Primary Owner get computer use as soon as you turn it on. To keep it from a user, set their role to "Custom," and wait 15 minutes before you turn it on.
+Users whose role is User, Admin, Owner, or Primary Owner get computer use as soon as you turn it on. To keep it from a user, set their role to "Custom," and wait 15 minutes before you turn it on. A user that doesn't have a custom role loses all access, including chat, so add them to a group with a custom role first.
 
 ### Users with a custom role
 
@@ -115,7 +117,7 @@ The **App access** setting has two lists of apps. Only an Owner or Primary Owner
 
 - **Allow only these apps:** Every app is denied except the ones on your allow list. Users still approve each app.
 
-Claude can't use a denied app through computer use, except as described in **Enter an app's ID** and **What the block and allow lists don’t cover**. Choosing a list in the dropdown puts it in use, and the other list stays saved. An empty allow list goes into use when you add its first app. The apps you list are sent to your users' computers. Claude Desktop doesn't show users the list, but someone could find it, so don't include anything confidential.
+Claude can't use a denied app through computer use, except as described in **Enter an app's ID** and **What the block and allow lists don’t cover**. Choosing a list in the dropdown puts it in use, and the other list stays saved. An empty allow list goes into use when you add its first app. The apps you list are sent to your users' computers, where users can see or find them, so don't include anything confidential.
 
 While an allow list is in use, users who aren't on the latest Claude Desktop lose computer use until they update.
 
@@ -155,7 +157,7 @@ A new version of an app can change its ID.
 
 - **Mac:** Enter the bundle ID, such as `com.microsoft.Excel`.
 
-- **Windows:** Enter the program's file name, such as `excel.exe`, or a Microsoft Store app's Application User Model ID (AUMID).
+- **Windows:** Enter the program's file name, such as `excel.exe`. For an app installed as a package, such as a Microsoft Store app, enter its Application User Model ID (AUMID) instead because its file name won't match. If your users could have either kind, enter both.
 
 Nothing checks that a typed ID names a real app.
 
@@ -283,7 +285,7 @@ Like any Claude Desktop policy key, `computerUseEnabled` makes Claude Desktop tr
 
 ### Prepare macOS permissions
 
-On macOS, the two permissions that computer use needs, Accessibility and Screen Recording, are granted to Claude Desktop itself, not to a Claude account. Claude Desktop's quick entry feature uses them too. See **What your users need** above.
+On macOS, the two permissions that computer use needs, Accessibility and Screen Recording, are granted to Claude Desktop itself, not to a Claude account. Claude Desktop's quick entry feature uses them too, and quick write (beta) uses Accessibility. See **What your users need** above.
 
 You can prepare both with a Privacy Preferences Policy Control (PPPC) payload. It needs user-approved MDM enrollment, and it can't be installed by hand. Add one entry for Claude Desktop. The helper tools inside the app use its permissions.
 
@@ -309,7 +311,7 @@ Keep the following in mind:
 
 - If a profile that you already deploy denies Accessibility or Screen Recording to Claude Desktop, computer use fails on those Macs. Claude Desktop can't say why. It only shows the permission as not granted.
 
-A Deny also takes the permission away from Claude Desktop's quick entry feature, so it isn't a good way to keep computer use off. Set `computerUseEnabled` to false instead.
+A Deny also takes the permission away from Claude Desktop's quick entry feature (and from quick write, if you deny Accessibility), so it isn't a good way to keep computer use off. Set `computerUseEnabled` to false instead.
 
 Preparing these permissions doesn't turn computer use on.
 
@@ -327,4 +329,4 @@ Preparing these permissions doesn't turn computer use on.
 
 Users who can use computer use in chats but not yet in the Code tab see this under the **Computer use** heading in **Settings** in Claude Desktop: "For your organization, computer use works in the new Claude experience. It isn’t available in Cowork tasks or Claude Code in the desktop app." The message goes away once they can use it in the Code tab.
 
-For users who can't turn it on, the toggle is grayed out and says why when they hover over it. For each message and what to do, see **[Let Claude use your computer in Cowork](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork.md)**.
+For users who can't turn it on, the toggle is grayed out and says why when they hover over it. For each message and what to do, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork)**.

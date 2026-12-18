@@ -2,8 +2,9 @@
 title: "Partners | Claude by Anthropic"
 source_url: "https://www.claude.com/partners"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-17T06:22:14Z"
-tags: ["api", "connectors", "mcp"]
+fetched_at: "2026-12-18T06:29:42Z"
+last_modified: "Fri, 18 Dec 2026 06:22:41 GMT"
+tags: ["api", "plugins"]
 ---
 
 # Claude Partner Network
@@ -48,11 +49,11 @@ See the list of businesses that use Claude to build better, faster, and safer pr
 
 [Learn more](partners-powered-by-claude.md)
 
-## MCP Connectors
+## Plugins
 
-Claude can work with your tools, databases, and applications—and give you more relevant responses. Choose from a variety of connectors, powered by the Model Context Protocol (MCP)
+Claude can work with your tools, databases, and applications—and give you more relevant responses. Choose from a variety of plugins, powered by the Model Context Protocol (MCP)
 
-[Explore connectors](partners-mcp.md)
+[Explore plugins](https://www.claude.com/marketplace/plugins)
 
 ## Partner news
 

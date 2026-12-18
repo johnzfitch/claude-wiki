@@ -2,8 +2,7 @@
 title: "Claude for life science teams | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/life-sciences"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:19:30Z"
-last_modified: "Thu, 17 Dec 2026 06:12:07 GMT"
+fetched_at: "2026-12-18T06:26:35Z"
 tags: ["case-studies", "search"]
 ---
 
@@ -193,10 +192,10 @@ Prompt
 
 Use the scRNA-qc skill to perform QC and filtering on my raw_feature_matrix.h5 file. Apply standard filtering thresholds: min 200 genes per cell, max 6,000 genes per cell, max 15% mitochondrial content. Generate an HTML QC report with UMAP visualization, filtered h5ad file, and metrics CSV showing cells retained vs filtered.
 
-Connectors
+Plugins
 
-- [10x Genomics Cloud](https://www.claude.com/marketplace/connectors/10x-genomics-cloud)
-- [Benchling](https://www.claude.com/marketplace/connectors/benchling)
+- [10x Genomics Cloud](https://www.claude.com/marketplace/plugins/10x-genomics-cloud)
+- [Benchling](https://www.claude.com/marketplace/plugins/benchling)
 
 ### Bioinformatics analysis
 
@@ -252,7 +251,7 @@ Refine a clinical study in Word, update trial data in Excel, build research pres
 
 Literature, lab notebooks, and analysis platforms, all working together in one place.
 
-[Explore connectors](../04-API-Reference/Other/partners-mcp.md)
+[Explore plugins](https://www.claude.com/marketplace/plugins)
 
 ### Explore the latest news in life sciences
 
@@ -278,7 +277,7 @@ For everyday productivity
 
 [Try Claude](https://claude.ai/login?plan=pro)
 
-- Life sciences connectors and skills
+- Life sciences plugins and skills
 - Access to file creation (docs, slides, spreadsheets, and PDFs)
 - Access to research
 - Access to Claude Code
@@ -305,7 +304,7 @@ For collaboration across organizations
 
 [Get Team plan](https://claude.ai/upgrade?initialPlanType=team)
 
-- Life sciences connectors and skills
+- Life sciences plugins and skills
 - Access to file creation (docs, slides, spreadsheets, and PDFs)
 - Single sign-on (SSO)
 - Central billing and administration

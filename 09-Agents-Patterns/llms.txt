@@ -1763,6 +1763,22 @@ Explore more product news and best practices for teams building with Claude.
 [Explore all resources](https://www.claude.com/resources)
 
 
+Article Dec 17, 2026
+
+### How to evaluate new models: four best practices from six teams
+
+Optiver, Rogo, Deloitte, Walleye Capital, Factory, and Box on building evals from real work and finding the right balance between quality and cost.
+
+
+Article Dec 17, 2026
+
+### The path to an AI-native SDLC: where and how to start
+
+The prerequisites and three steps for getting started: agree on targets, find your biggest bottleneck, and fix it with one team.
+
+Claude Code
+
+
 Article Dec 16, 2026
 
 ### How the Claude Code team uses Artifacts
@@ -1796,29 +1812,6 @@ Article Dec 11, 2026
 Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.
 
 Claude Enterprise
-
-
-Article Dec 8, 2026
-
-### Our PRs doubled every 45 days. Here's how code review kept up.
-
-How we decide which changes need a human reviewer: across the Claude Code CLI and the Claude apps, reverts fell by about two thirds while we landed more than seven times as many changes.
-
-Claude Code
-
-(opens in new tab)[](https://claude.dev/blog/unhobbling-agent-harnesses/)
-
-Article Dec 8, 2026
-
-### Unhobbling agent harnesses
-
-Common harness anti-patterns that hobble frontier models, and two commands in the claude-api skill, harness-audit and prompt-audit, to help you find and fix them.
-
-Claude Platform
-
-1 more: Claude CodeClaude Code
-
-(opens in new tab)
 
 View more
 

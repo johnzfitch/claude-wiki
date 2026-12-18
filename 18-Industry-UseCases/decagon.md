@@ -2,7 +2,7 @@
 title: "Decagon Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/decagon"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:20:43Z"
+fetched_at: "2026-12-18T06:28:19Z"
 tags: ["api", "case-studies", "enterprise", "security"]
 ---
 
@@ -25,10 +25,6 @@ North America
 70% reduction
 
 in over-inferencing rates
-
-98% positive
-
-developer feedback on AI comments
 
 Decagon, a software platform that powers customer support, uses Claude to create AI agents that deliver hyper-personalized, 24/7 customer service. By integrating with existing ticketing systems and customer databases, Decagon allows enterprises across diverse industries to provide white-glove support at scale, handling simple inquiries to complex processes that previously required human agents.
 
@@ -79,13 +75,13 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
-### How Doppel is building phishing defenses that repair themselves with Claude
+### Magnific moves creative production from tools to agents with Claude
 
 
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+### How Runway is directing 60+ media models from one brief with Claude
 
 
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
 
 
-### Re-engineering how a global enterprise builds itself
+### Canto rebuilds its operating model around agents with Claude

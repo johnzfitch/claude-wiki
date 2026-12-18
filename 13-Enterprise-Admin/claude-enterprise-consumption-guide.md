@@ -2,7 +2,7 @@
 title: "Claude Enterprise consumption guide | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14782391-claude-enterprise-consumption-guide"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-17T06:21:05Z"
+fetched_at: "2026-12-18T06:28:18Z"
 tags: ["enterprise"]
 ---
 
@@ -233,7 +233,7 @@ A few ways you can use organization instructions to manage consumption and usage
 
 ### Analytics page
 
-The Analytics page within the user menu (**claude.ai/analytics**) is the fastest way to get a read on your org. It shows weekly active users, seat utilization, top connectors, total spend (MTD/QTD/YTD), spend by model, and a top-10 users-by-spend leaderboard. Product-specific views for chat, Claude Code, Cowork, and Claude Design break down activity for each surface. If you've turned on the model router (beta), the Auto model page shows adoption, which models handle those chats, and usage and spend per member. **[Learn more](../17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md)**.
+The Analytics page within the user menu (**claude.ai/analytics**) is the fastest way to get a read on your org. It shows weekly active users, seat utilization, top connectors, total spend (MTD/QTD/YTD), spend by model, and a top-10 users-by-spend leaderboard. Product-specific views for chat, Claude Code, Cowork, and Claude Design break down activity for each surface. If you've turned on the model router (beta), the Auto model page shows adoption, which models handle those chats, and usage and spend per member. **[Learn more](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans)**.
 
 ### Skills analytics and per-skill ROI
 
@@ -262,6 +262,12 @@ Eligible organizations can add tags, such as a WBS code or client-matter number,
 Analytics chat lets you ask questions about your org's usage in plain language. Type a question—"show me daily spend for the last 30 days," "who are our top spenders," "what's our seat utilization rate"—and Claude returns a chart and a short written summary of what it found. You can follow up to refine, drill in, or pivot without starting over.
 
 Use this when you have a specific question and don't want to navigate the dashboard, or when you're exploring trends and want fast back-and-forth. Results cover the last 30 days by default; specify a different range in your question if you need it. Data refreshes daily. **[Learn more](../22-Safety-Policy/use-analytics-chat-to-ask-claude-about-usage.md)**.
+
+### Smart Reports MCP (beta)
+
+With Smart Reports MCP, owners, Admins, and people in custom roles with Analytics access can ask Claude how your organization uses Claude. Use it to see what people use Claude for and what it costs at list price. You can also compare usage with data from connected tools, such as deals closed in your CRM.
+
+It's off by default, and an owner turns it on and chooses a data sensitivity level. Learn more about **[Smart Reports MCP](https://support.claude.com/en/articles/19100238)**.
 
 ### Analytics API
 

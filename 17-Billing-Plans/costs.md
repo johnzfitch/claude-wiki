@@ -2,8 +2,8 @@
 title: "Manage costs effectively - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/costs"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-17T06:19:33Z"
-last_modified: "Thu, 17 Dec 2026 05:36:21 GMT"
+fetched_at: "2026-12-18T06:26:32Z"
+last_modified: "Fri, 18 Dec 2026 05:38:26 GMT"
 tags: ["billing", "claude-code", "cli"]
 ---
 
@@ -169,7 +169,7 @@ Which controls you have depends on how your organization accesses Claude Code: a
 
 | Your setup | See spend | Cap spend | Per-user reporting |
 |:---|:---|:---|:---|
-| [Claude for Teams or Enterprise](#claude-for-teams-and-enterprise) | [Spend report in org analytics](view-usage-analytics-for-team-and-enterprise-plans.md) | Spend limits in admin settings | [Spend report CSV](view-usage-analytics-for-team-and-enterprise-plans.md); [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) on Enterprise |
+| [Claude for Teams or Enterprise](#claude-for-teams-and-enterprise) | [Spend report in org analytics](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans) | Spend limits in admin settings | [Spend report CSV](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans); [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) on Enterprise |
 | [Claude Console (API)](#claude-console) | [Console Cost page](../04-API-Reference/Other/usage-cache.md) | Organization and workspace spend limits | [Console dashboard](../04-API-Reference/Other/playground.md), [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) |
 | [Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry](#cloud-providers) | Your cloud billing console | Your cloud’s budget controls | [OpenTelemetry](../13-Enterprise-Admin/monitoring-usage.md) or an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md) |
 
@@ -181,32 +181,35 @@ By default, Claude Code computes every cost figure it shows developers at list p
 
 1
 
-Take the rates from your contract
+Write the setting
 
-Enter the per-million-token rates from your contract. Claude Code doesn’t fetch them from the Claude Console, so update the setting when the contract changes.
+Enter the terms from your contract in one or both of these fields. The [`modelPricing` entry](../02-Claude-Code-CLI/settings-reference.md#modelpricing) has an example.
+
+- **`overrides`**: each model’s per-million-token rates
+- **`multiplier`**: below 1 for a flat discount or above 1 for a markup. A markup requires Claude Code v2.1.271 or later.
 
 2
 
-Write the setting
+Deploy it through managed settings
 
-Set `multiplier` below 1 for a flat discount or above 1 for a markup, list each model’s four per-token rates under `overrides`, or do both. A markup requires Claude Code v2.1.271 or later. The [`modelPricing` entry](../02-Claude-Code-CLI/settings-reference.md#modelpricing) has the shape and a paste-ready example.
+Deliver it as [managed settings](../13-Enterprise-Admin/managed-settings.md): server-managed settings, an MDM policy, `managed-settings.json`, or a [policy helper](../13-Enterprise-Admin/managed-settings.md#compute-the-policy-with-a-helper-program).
 
 3
 
-Deploy it through managed settings
+Confirm the setting loaded
 
-Deliver it as [managed settings](../13-Enterprise-Admin/managed-settings.md): server-managed settings, an MDM policy, `managed-settings.json`, or a [policy helper](../13-Enterprise-Admin/managed-settings.md#compute-the-policy-with-a-helper-program). Claude Code ignores the key in user, project, and local settings and in `--settings`.
+Run `/usage` in a session that has [received the managed settings](../13-Enterprise-Admin/managed-settings.md#read-the-source-in-%2Fstatus). The Session block’s `Estimated cost` line shows `at your organization's configured rates`.
 
-To confirm the setting loaded, run `/usage` in a session that has [received the managed settings](../13-Enterprise-Admin/managed-settings.md#read-the-source-in-%2Fstatus): the Session block’s `Estimated cost` line carries the note `at your organization's configured rates`. The figures are estimates. The per-million-token prices in the `/model` picker stay at list price.
+Update the setting when your contract changes. The figures are estimates. The per-million-token prices in the `/model` picker stay at list price.
 
 ### [](#claude-for-teams-and-enterprise)Claude for Teams and Enterprise
 
 On Claude for Teams and Enterprise plans, you use claude.ai to manage Claude Code spend. For usage limits and billing on each plan, see [Use Claude Code with your Team or Enterprise plan](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan).
 
-- **See spend**: the [spend report in org analytics](view-usage-analytics-for-team-and-enterprise-plans.md) shows estimated spend per user and per model, with CSV export, updated daily. On Team plans and on seat-based Enterprise plans, which have Standard and Premium seats, the report covers usage-credit spend and appears once an Owner turns on [usage credits](https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans).
+- **See spend**: the [spend report in org analytics](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans) shows estimated spend per user and per model, with CSV export, updated daily. On Team plans and on seat-based Enterprise plans, which have Standard and Premium seats, the report covers usage-credit spend and appears once an Owner turns on [usage credits](https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans).
 - **See adoption**: the [analytics dashboard](https://claude.ai/analytics/claude-code) shows daily active users, sessions, and contribution metrics, with CSV export of contribution data. See [track team usage with analytics](../13-Enterprise-Admin/analytics.md).
 - **Cap spend**: set spend limits at [**Organization settings \> Usage**](https://claude.ai/admin-settings/usage). For how spend limits work, see the Help Center article for [Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans) or for [usage-based Enterprise plans](how-am-i-billed-for-my-enterprise-plan.md).
-- **Pull per-user numbers**: on the Enterprise plan, the [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) returns per-user usage and cost reports across Claude surfaces, including Claude Code. A Primary Owner creates a key with the `read:analytics` scope at [claude.ai/analytics/api-keys](https://claude.ai/analytics/api-keys). On the Teams plan, export the [spend report CSV](view-usage-analytics-for-team-and-enterprise-plans.md), which lists token usage and estimated spend per user and per model.
+- **Pull per-user numbers**: on the Enterprise plan, the [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) returns per-user usage and cost reports across Claude surfaces, including Claude Code. A Primary Owner creates a key with the `read:analytics` scope at [claude.ai/analytics/api-keys](https://claude.ai/analytics/api-keys). On the Teams plan, export the [spend report CSV](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans), which lists token usage and estimated spend per user and per model.
 
 The [Claude Enterprise consumption guide](../13-Enterprise-Admin/claude-enterprise-consumption-guide.md) is the planning reference for admins. It explains how consumption differs across Claude chat, Claude Code, and Cowork.
 

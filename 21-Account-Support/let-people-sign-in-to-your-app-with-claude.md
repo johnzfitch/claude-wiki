@@ -2,13 +2,11 @@
 title: "Let people sign in to your app with Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/19079180-let-people-sign-in-to-your-app-with-claude"
 category: "21-Account-Support"
-fetched_at: "2026-12-17T06:20:57Z"
+fetched_at: "2026-12-18T06:28:02Z"
 tags: ["account"]
 ---
 
 # Let people sign in to your app with Claude
-
-Updated today
 
 
 You can let people sign up for and sign in to your app with their Claude account. This article gives developers an overview of how it works and how to set it up.
@@ -41,7 +39,7 @@ You need the Admin role in a Claude Console organization. Organizations managed 
 
 Anthropic reviews the app before everyone can use it, and we don't have a set review time. You can skip domain verification and review if your organization has invoiced billing or the app is limited to your own organization.
 
-For the full steps, see the **[Claude Platform Docs](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude)**.
+For the full steps, see the **[Claude Platform Docs](../04-API-Reference/Other/manage-claude-oauth-apps-sign-in-with-claude.md)**.
 
 ## Let people sign up from your connector
 

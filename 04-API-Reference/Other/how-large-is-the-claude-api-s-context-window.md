@@ -2,7 +2,7 @@
 title: "Models overview - Claude Platform Docs"
 source_url: "https://support.claude.com/en/articles/8606395-how-large-is-the-claude-api-s-context-window"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-17T06:21:19Z"
+fetched_at: "2026-12-18T06:28:32Z"
 tags: ["api", "prompting"]
 ---
 
@@ -10,11 +10,55 @@ tags: ["api", "prompting"]
 
 Claude is a family of state-of-the-art large language models developed by Anthropic. Compare the current lineup, find the model ID for every platform, and open each model’s page for its full specs and resources.
 
-[Choosing a model](https://support.claude.com/docs/en/about-claude/models/choosing-a-model)[Pricing](https://support.claude.com/docs/en/about-claude/pricing)[Migration guide](https://support.claude.com/docs/en/about-claude/models/migration-guide)
+[Choosing a model](https://support.claude.com/docs/en/about-claude/models/choosing-a-model)[Pricing](https://support.claude.com/docs/en/about-claude/pricing)[Migration guide](https://support.claude.com/docs/en/about-claude/models/migration-guide)
 
-Copy page
+**Fable 5.2**
 
-
+Speed  
+
+In  
+\$8
+
+Out  
+\$40
+
+1 / 4
+
+**Opus 5.5**
+
+Speed  
+
+In  
+\$4
+
+Out  
+\$20
+
+2 / 4
+
+**Sonnet 5.5**
+
+Speed  
+
+In  
+\$2
+
+Out  
+\$10
+
+3 / 4
+
+**Haiku 5.5**
+
+Speed  
+
+In  
+From \$0.10
+
+Out  
+From \$0.50
+
+4 / 4
 
 ## Latest models
 
@@ -93,3 +137,5 @@ Lifecycle status and retirement commitments for every model.
 Craft and test prompts directly in your browser.
 
 Looking to chat with Claude? Visit [claude.ai](https://claude.ai). If you have questions, contact the [support team](https://support.claude.com/) or the [Discord community](https://www.anthropic.com/discord).
+
+[PreviousGet an API key](https://support.claude.com/docs/en/get-api-key)[NextClaude Fable 5.2](https://support.claude.com/docs/en/models/fable-5-2/overview)

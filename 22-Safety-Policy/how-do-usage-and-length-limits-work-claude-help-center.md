@@ -2,7 +2,7 @@
 title: "How do usage and length limits work? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11647753"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-17T06:20:49Z"
+fetched_at: "2026-12-18T06:27:17Z"
 tags: ["safety"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["safety"]
 
 When working with Claude, you may encounter two different types of limits that work in distinct ways: **usage limits** and **length limits**. Understanding the difference between these can help you use Claude more effectively. For more information on your plan’s usage, refer to the following resources.
 
-- **[Free Claude](https://support.claude.com/en/articles/8114491-getting-started-with-claude#h_57262af5ae)**
+- **[Free Claude](../01-Getting-Started/getting-started-with-claude.md#h_57262af5ae)**
 
 - **[Pro plan](../17-Billing-Plans/what-is-the-pro-plan.md#h_62ccc00135)**
 
@@ -31,7 +31,7 @@ Your usage is affected by several factors, including the length and complexity o
 
 Note that your usage of all different Claude product surfaces (claude.ai, Claude Code, Claude Desktop) counts towards the same usage limit.
 
-Learn more about **[changing model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
+Learn more about **[changing model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
 
 ### How does the five-hour limit work?
 

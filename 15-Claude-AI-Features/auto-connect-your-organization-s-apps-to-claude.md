@@ -2,11 +2,13 @@
 title: "Auto-connect your organization’s apps to Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15537633-auto-connect-your-organization-s-apps-to-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:20:49Z"
+fetched_at: "2026-12-18T06:27:31Z"
 tags: ["claude-ai"]
 ---
 
 # Auto-connect your organization’s apps to Claude
+
+Updated today
 
 
 This article explains how auto-connect works and how admins can authorize connectors for their organization, either through their identity provider or directly with Claude-issued auto-connect. With auto-connect, you authorize a connector once for your entire organization, and your team inherits access automatically on first login.
@@ -51,7 +53,7 @@ When you set up auto-connect for a connector, you choose which roles inherit the
 
 1.  Go to **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)** and select a connector.
 
-2.  On the **Configuration** tab, click "Set up" next to **Auto-connect**.
+2.  Click "Set up" next to **Auto-connect**.
 
 3.  On the **Connect** step, choose an **Identity source**:
 
@@ -71,7 +73,7 @@ When you set up auto-connect for a connector, you choose which roles inherit the
 
 6.  Click "Save & turn on."
 
-Once set up, the connector's Configuration tab shows its current state: **Applied roles** lists which roles get auto-connect, and **Scopes** shows what's granted. To expand a pilot, click "Edit" next to **Applied roles** and add "User, Admin, Owner, Primary owner" or more custom roles.
+Once set up, the connector's settings show its current state: **Applied roles** lists which roles get auto-connect, and **Scopes** shows what's granted. To expand a pilot, click "Edit" next to **Applied roles** and add "User, Admin, Owner, Primary owner" or more custom roles.
 
 **Note:** **Browser sign-in** and **auto-connect** can be on for a connector at the same time. When they are, Claude tries **auto-connect** first and prompts the user to sign in individually if that fails, so members aren't locked out while an identity provider issue gets resolved.
 
@@ -109,7 +111,7 @@ Set up Claude-issued auto-connect once for each connector.
 
 1.  Go to **Organization settings \> Connectors** and select a connector.
 
-2.  On the **Configuration** tab, click "Set up" next to **Auto-connect**.
+2.  Click "Set up" next to **Auto-connect**.
 
 3.  On the **Connect** step, select "Claude-issued" under **Identity source**.
 
@@ -239,6 +241,16 @@ Claude-issued auto-connect works with connectors whose provider supports it. The
 
 Any MCP provider can add support for auto-connect. See **[Enterprise-Managed Authorization](../06-MCP-Tools/Extensions/extensions-auth-enterprise-managed-authorization.md)** for more details.
 
-### Personal connectors
+### Custom connectors
 
-Your team can still add personal connectors on top of what you provision. Auto-connect handles the connectors you enable for your organization, while individuals can connect additional services for their own use.
+Auto-connect also works with custom connectors, including ones your organization builds for its own use. They don't need to be listed in the Connectors Directory.
+
+Before you set up auto-connect for a custom connector, check that:
+
+- The connector's developer has added support for auto-connect. See **[Enterprise Managed Auth for connectors](https://claude.com/docs/connectors/building/enterprise-managed-auth)**.
+
+- The MCP server and its authorization server can both be reached over the public internet. Auto-connect doesn't work with MCP tunnels.
+
+- The connector requires users to sign in.
+
+Then add the connector in **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**, and set up auto-connect the same way as for any other connector.

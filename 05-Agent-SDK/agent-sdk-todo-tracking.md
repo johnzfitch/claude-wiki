@@ -2,8 +2,8 @@
 title: "Track todos - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/todo-tracking"
 category: "05-Agent-SDK"
-fetched_at: "2026-11-17T06:24:24Z"
-last_modified: "Tue, 17 Nov 2026 05:55:59 GMT"
+fetched_at: "2026-12-18T06:26:28Z"
+last_modified: "Fri, 18 Dec 2026 05:38:17 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -232,7 +232,7 @@ class TaskTracker {
     if (block.is_error) return;
     // The result's user message carries the tool's structured output as
     // tool_use_result; for TaskCreate that's TaskCreateOutput,
-    // { task: { id, subject } }.
+    // { task: { id, subject, description? } }.
     const out = result as { task?: { id: string } };
     if (!out?.task?.id) return;
     this.tasks.set(out.task.id, { ...create, status: "pending" });
@@ -346,7 +346,8 @@ class TaskTracker:
         if create is None or block.is_error:
             return
         # The result's user message carries the tool's structured output as
-        # tool_use_result; for TaskCreate that's {"task": {"id": ..., "subject": ...}}.
+        # tool_use_result; for TaskCreate that's
+        # {"task": {"id": ..., "subject": ..., "description": ...}}.
         task = (tool_use_result or {}).get("task") or {}
         if not task.get("id"):
             return
@@ -392,3 +393,9 @@ asyncio.run(main())
 - [Agent SDK reference - Python](agent-sdk-python.md): the options, types, and tool documentation for the Python SDK
 - [Send messages to a running agent](agent-sdk-streaming-vs-single-mode.md): use streaming input in place of the single-shot calls these examples use
 - [Give Claude custom tools](agent-sdk-custom-tools.md): define your own tools with the SDK’s in-process MCP server
+
+
+Observability with OpenTelemetry
+
+
+Hosting the Agent SDK

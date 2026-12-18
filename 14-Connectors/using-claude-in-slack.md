@@ -2,8 +2,8 @@
 title: "Work with Claude Tag - Claude.ai Documentation"
 source_url: "https://support.claude.com/en/articles/12461605-using-claude-in-slack"
 category: "14-Connectors"
-fetched_at: "2026-12-17T06:21:08Z"
-last_modified: "Thu, 17 Dec 2026 04:41:55 GMT"
+fetched_at: "2026-12-18T06:28:07Z"
+last_modified: "Fri, 18 Dec 2026 06:13:39 GMT"
 tags: ["billing", "connectors"]
 ---
 

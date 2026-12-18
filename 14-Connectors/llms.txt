@@ -595,7 +595,7 @@ Skills you install from the directory are view-only. You can use them, but you c
 
 On Team and Enterprise plans, the "Your organization" tab lists skills available to your entire organization. This includes skills that owners have provisioned centrally and skills that colleagues have published to the organization. You can't fully delete these skills from your list. Only an organization owner can remove them from the directory.
 
-**Note:** Skills and plugins shared with you directly by a colleague don’t appear in the directory, they go straight to your skills list. See **[Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)** and **[Use plugins in Claude](../15-Claude-AI-Features/use-plugins-in-claude.md)** for details on how shared skills and plugins work.
+**Note:** Skills and plugins shared with you directly by a colleague don’t appear in the directory, they go straight to your skills list. See **[Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)** and **[Use plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)** for details on how shared skills and plugins work.
 
 ### Connectors
 
@@ -844,6 +844,22 @@ Explore more product news and best practices for teams building with Claude.
 [Explore all resources](https://www.claude.com/resources)
 
 
+Article Dec 17, 2026
+
+### Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers
+
+Claude Platform
+
+
+Article Dec 17, 2026
+
+### Talk instead of type with Claude in more apps and languages
+
+Dictate in almost any app on your computer, have Claude help you write, and translate conversations out loud.
+
+Claude apps
+
+
 Article Dec 16, 2026
 
 ### Let users sign up and connect to your plugin with their Claude account
@@ -877,31 +893,13 @@ Sellers can now research companies, prep for calls, review pipeline, and draft C
 
 Claude Enterprise
 
-
-Article Dec 14, 2026
-
-### Introducing a model router for Claude Enterprise
-
-Claude Enterprise
-
-1 more: Claude appsClaude apps
-
-
-Article Dec 14, 2026
-
-### Make your own phone widgets with Claude
-
-You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
-
-Claude apps
-
 View more
 
 ---
 
 ## Claude for Microsoft 365 | Claude by Anthropic
 
-Source: https://www.claude.com/claude-for-excel
+Source: https://www.claude.com/claude-for-powerpoint
 Path: 14-Connectors/claude-for-excel.md
 
 # Claude for Microsoft 365
@@ -1058,11 +1056,11 @@ When a process is right, save it as a skill. The team can use it the same way in
 
 Use dictation to talk to Claude in a sidebar instead of typing.
 
-### Access connectors
+### Access plugins
 
 Pull context from outside sources directly from the sidebar.
 
-[Learn more](../04-API-Reference/Other/partners-mcp.md)
+[Learn more](https://www.claude.com/marketplace/plugins)
 
 ## FAQ
 
@@ -1095,6 +1093,8 @@ Path: 14-Connectors/connect-to-microsoft-365.md
 
 # Connect to Microsoft 365
 
+Updated today
+
 
 Connecting Microsoft 365 lets Claude search, analyze, and act on your Outlook email, calendar, and your OneDrive files, plus SharePoint and Teams with a work or school account. Ask Claude for what you need, and it pulls the right information or takes the action.
 
@@ -1110,7 +1110,7 @@ The sections after those two apply to both account types.
 
 ## Work or school account
 
-Your company or school gives you this account, which is tied to a Microsoft Entra tenant. It connects SharePoint, OneDrive, Outlook, and Teams. If your admin has enabled write tools, Claude can also draft and send emails, manage calendar events, create and update files, and send Teams messages. If you're not sure whether your account qualifies, check with your IT administrator.
+Your company or school gives you this account, which is tied to a Microsoft Entra tenant. It connects SharePoint, OneDrive, Outlook, and Teams. If write tools are on for your organization, Claude can also draft and send emails, manage calendar events, create and update files, and send Teams messages. If you're not sure whether your account qualifies, check with your IT administrator.
 
 ### Before you connect
 
@@ -1162,7 +1162,7 @@ Once your admin has finished setup:
 
 **Write tools**
 
-If your admin has enabled write tools for your organization, Claude can also:
+If write tools are on for your organization, Claude can also:
 
 - Draft, send, and organize email, including managing categories, inbox rules, and automatic replies.
 
@@ -1218,7 +1218,7 @@ Disconnecting removes Claude's access to your Microsoft 365 data. Reconnecting l
 
 **Can Claude modify my Microsoft 365 data?**
 
-Only if your admin has enabled write tools. When they're enabled, Claude can draft and send emails, manage calendar events, create and update files, and send Teams messages (a chat message, a post or reply in a channel, or a new chat), always within your existing Microsoft 365 permissions. When they're not enabled, the integration is read-only. Either way, Claude can't change Teams settings or permissions. Attachments also aren't supported in write tools, so Claude can't send, forward, or draft emails with attachments.
+Only if write tools are on for your organization. When they're enabled, Claude can draft and send emails, manage calendar events, create and update files, and send Teams messages (a chat message, a post or reply in a channel, or a new chat), always within your existing Microsoft 365 permissions. When they're not enabled, the integration is read-only. Either way, Claude can't change Teams settings or permissions. Attachments also aren't supported in write tools, so Claude can't send, forward, or draft emails with attachments.
 
 **Does Claude search shared drives and team sites?**
 
@@ -1234,7 +1234,7 @@ Yes. Claude can search shared mailboxes you have delegate access to in Microsoft
 
 **Why don't I see write tools?**
 
-Write tools require extra setup on the admin side: a Microsoft Entra administrator needs to consent to updated permissions, and your organization needs to enable write tools for your account. If you connected before write tools, or the Teams write tools, launched, ask your admin to complete both steps. On or after December 9, 2026, write tools that are still blocked by default will be turned on and will require approval, unless your admin has set them, or the whole connector, to **Blocked**. For details, see **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)**.
+Write tools may need extra setup on the admin side: a Microsoft Entra administrator needs to consent to updated permissions, and your organization needs to enable write tools for your account. If you connected before write tools, or the Teams write tools, launched, ask your admin to complete both steps. On or after December 9, 2026, write tools that are still blocked by default will be turned on and will require approval, unless your admin has set them, or the whole connector, to **Blocked**. For details, see **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)**.
 
 **Why does Claude ask me to confirm before it sends or changes something?**
 
@@ -1500,8 +1500,6 @@ Source: https://support.claude.com/en/articles/15167101-get-started-with-claude-
 Path: 14-Connectors/get-started-with-claude-compliance-api-integrations.md
 
 # Get started with Claude Compliance API integrations
-
-Updated today
 
 
 Security and compliance platforms have built integrations on top of the Claude Compliance API, so your team can monitor Claude activity within the tools you already use. Integrations are available from security and compliance providers across the categories enterprises rely on, spanning DLP, SASE, data security, SIEM and security operations, identity, eDiscovery, AI security posture management, and AI observability and telemetry infrastructure.
@@ -1822,8 +1820,6 @@ Source: https://support.claude.com/en/articles/11175166
 Path: 14-Connectors/get-started-with-custom-connectors-using-remote-mcp-claude-help-center.md
 
 # Get started with custom connectors using remote MCP
-
-Updated today
 
 
 Custom connectors using remote MCP are available on Claude, Cowork, and Claude Desktop for users on Free, Pro, Max, Ultra, Team, and Enterprise plans. Free users are limited to one custom connector.
@@ -2273,6 +2269,22 @@ Explore more product news and best practices for teams building with Claude.
 [Explore all resources](https://www.claude.com/resources)
 
 
+Article Dec 17, 2026
+
+### Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers
+
+Claude Platform
+
+
+Article Dec 17, 2026
+
+### Talk instead of type with Claude in more apps and languages
+
+Dictate in almost any app on your computer, have Claude help you write, and translate conversations out loud.
+
+Claude apps
+
+
 Article Dec 16, 2026
 
 ### Let users sign up and connect to your plugin with their Claude account
@@ -2305,24 +2317,6 @@ Article Dec 15, 2026
 Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
 
 Claude Enterprise
-
-
-Article Dec 14, 2026
-
-### Introducing a model router for Claude Enterprise
-
-Claude Enterprise
-
-1 more: Claude appsClaude apps
-
-
-Article Dec 14, 2026
-
-### Make your own phone widgets with Claude
-
-You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
-
-Claude apps
 
 View more
 
@@ -2377,6 +2371,8 @@ Source: https://support.claude.com/en/articles/12684923-microsoft-365-connector-
 Path: 14-Connectors/microsoft-365-connector-security-guide.md
 
 # Microsoft 365 connector security guide
+
+Updated today
 
 
 The Microsoft 365 connector is an **Anthropic-hosted integration** that enables Claude to securely access Microsoft 365 services (Outlook, SharePoint, OneDrive, Teams) through user-delegated permissions. Anthropic has completed Microsoft's publisher verification process, associating our verified Microsoft Partner Network account with these applications to confirm our organizational identity.
@@ -2563,7 +2559,9 @@ Organizations that have enabled HIPAA aren't part of these changes to default bl
 
 In Cowork, users can choose **Always allow** only when the organization setting **Allow “Always allow” for connector tools** is on. Changes an admin saves apply right away. A tool set to **Always allow** turns on right away if it was blocked by default. With **Always allow**, Claude may use a tool without asking anyone first, including in “Automatically approve” mode and in some scheduled tasks, such as a cloud scheduled task set to “Automatically approve” or a Claude Code routine. Scheduled tasks in the cloud may wait for approval or finish without tools on **Always ask**. On Free, Pro, Max, and Ultra plans, users can choose **Always allow** for these tools.
 
-When an organization enables write tools, the connector also exposes write tools for sending and organizing email, managing drafts and calendar events, updating mailbox settings, creating and updating files in OneDrive and SharePoint, and sending Teams messages. In organizations that added the connector before the Teams write tools launched in September 2026, Admins can set each Teams write tool individually in **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)** within “Microsoft 365”. If a Teams write tool is blocked by default, setting the connector's default restriction to No restriction doesn't turn it on. Claude can send messages in Teams but can't change Teams settings, memberships, or permissions.
+Write tools start on in organizations that added the connector for the first time after November 9, 2026, and may already be on in others. Admins can block them. When write tools are on, the connector also exposes write tools for sending and organizing email, managing drafts and calendar events, updating mailbox settings, creating and updating files in OneDrive and SharePoint, and sending Teams messages.
+
+In organizations that added the connector before the Teams write tools launched in September 2026, Admins can set each Teams write tool individually in **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)** within “Microsoft 365”. If a Teams write tool is blocked by default, setting the connector's default restriction to No restriction doesn't turn it on. Claude can send messages in Teams but can't change Teams settings, memberships, or permissions.
 
 Write tools include the following built-in safeguards:
 
@@ -2689,7 +2687,7 @@ Connecting a tenant for sensitivity labels is a separate sign-in for a Microsoft
 
 ### Current limitations
 
-- **Teams write access is limited to messaging**: Claude can send a chat message, post or reply in a channel, or start a new chat, but can't modify Teams settings, memberships, or permissions. All write tools require an admin to enable them.
+- **Teams write access is limited to messaging**: Claude can send a chat message, post or reply in a channel, or start a new chat, but can't modify Teams settings, memberships, or permissions.
 
 - **User-level access only**: Access with service principal authentication is not supported.
 
@@ -2804,8 +2802,6 @@ Path: 14-Connectors/pre-built-web-connectors-using-remote-mcp.md
 
 # Use connectors to extend Claude's capabilities
 
-Updated today
-
 
 This guide explains how to enable and use connectors with Claude to enhance its capabilities.
 
@@ -2869,7 +2865,7 @@ To connect a service from the directory:
 
 5.  Configure any specific settings or permissions as needed.
 
-If you see **No account needed**, you can create an account with the service as you connect it. Learn more about **[using your Claude account to sign in to other apps](../21-Account-Support/use-your-claude-account-to-sign-in-to-other-apps-claude-help-center.md)**.
+If you see **No account needed**, you can create an account with the service as you connect it. Learn more about **[using your Claude account to sign in to other apps](https://support.claude.com/en/articles/19079089)**.
 
 **Important:** When connecting to a service, you're granting Claude permission to access and potentially modify data within that service based on your account permissions. Only connect services you trust and need for your workflows.
 
@@ -2939,7 +2935,7 @@ To configure action restrictions:
 
 **Note:** Action restrictions work alongside source-system permissions. Even when you allow a write action in Claude, a person still needs the underlying permission in the source system to make that change. Restricting actions in Claude never grants more access than the source system permits—it only narrows it.
 
-**Note:** On Enterprise plans, a member's custom role can also limit connector permissions. Claude applies the stricter of the role's permission and the setting you choose here, so "Always allow" doesn't raise members above a role set to "Always ask". Role limits apply only to members whose role is set to “Custom,” so an Owner or Admin testing with their own account may not see what those members see. Learn more about **[connector permissions in custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md#h_979e558d00)**.
+**Note:** On Enterprise plans, a member's custom role can also limit connector permissions. Claude applies the stricter of the role's permission and the setting you choose here, so "Always allow" doesn't raise members above a role set to "Always ask". Role limits apply only to members whose role is set to “Custom,” so an Owner or Admin testing with their own account may not see what those members see. Learn more about **[connector permissions in custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_979e558d00)**.
 
 ### Turn on file transfers
 
@@ -2949,7 +2945,7 @@ On Team and Enterprise plans, file transfers with connectors (beta) are off unti
 
 2.  Under **File transfers**, turn on **File uploads to connectors**, **File downloads from connectors**, or both.
 
-Learn more about **[managing file transfers on Team and Enterprise plans](../15-Claude-AI-Features/send-files-to-connected-apps-and-save-files-from-them-claude-help-center.md)**.
+Learn more about **[managing file transfers on Team and Enterprise plans](https://support.claude.com/en/articles/18534325)**.
 
 ------------------------------------------------------------------------
 
@@ -3082,8 +3078,10 @@ Path: 14-Connectors/set-up-the-microsoft-365-connector.md
 
 # Set up the Microsoft 365 connector
 
+Updated today
 
-This article walks admins through enabling the Microsoft 365 connector for their organization in Claude—including granting Microsoft Entra consent, restricting access, and managing permissions. Once setup is complete, people in your tenant can connect Microsoft 365 to their own Claude accounts to search across SharePoint, OneDrive, Outlook, and Teams from Claude. You can also enable write tools, which let Claude send email, manage calendar events, create and update files, and send Teams messages on a member's behalf.
+
+This article walks admins through enabling the Microsoft 365 connector for their organization in Claude—including granting Microsoft Entra consent, restricting access, and managing permissions. Once setup is complete, people in your tenant can connect Microsoft 365 to their own Claude accounts to search across SharePoint, OneDrive, Outlook, and Teams from Claude. Write tools let Claude send email, manage calendar events, create and update files, and send Teams messages on a member's behalf.
 
 The Microsoft 365 connector is available on all Claude plans: Free, Pro, Max, Ultra, Team, and Enterprise.
 
@@ -3095,7 +3093,7 @@ For end-user instructions on connecting and using Microsoft 365 once setup is co
 
 ## Setup overview
 
-Two things need to happen before anyone in your organization can connect Microsoft 365, plus an optional third step if you want to enable write tools:
+Two things need to happen before anyone in your organization can connect Microsoft 365, plus a third step if write tools aren't on after that:
 
 1.  **On Team and Enterprise plans:** A Claude organization owner enables the Microsoft 365 connector for the organization.
 
@@ -3229,9 +3227,9 @@ Write tools let Claude send email, manage drafts and calendar events, update mai
 
 The connector's permission set now includes additional Microsoft Graph scopes to support write tools. If your tenant consented before write tools or the Teams write tools launched, a Microsoft Entra Global Administrator needs to review and approve the updated permission set before write tools activate. Review and approve the updated permissions for the connector in your tenant's **Enterprise Applications** consent flow.
 
-**2. Enable write tools for your organization**
+**2. Choose a setting for each write tool**
 
-Go to **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**, find “Microsoft 365,” and choose a setting for each write tool: **Always allow**, **Always ask** (previously Needs approval), or **Blocked**. Your changes apply as soon as you save. Enterprise plans can enable write tools for a subset of users through **[custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md#h_979e558d00)**.
+Go to **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**, find “Microsoft 365,” and choose a setting for each write tool: **Always allow**, **Always ask** (previously Needs approval), or **Blocked**. Your changes apply as soon as you save. Enterprise plans can enable write tools for a subset of users through **[custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_979e558d00)**.
 
 For Microsoft Teams specifically, set each Teams write tool individually: the send, post, and reply tools can be set to **Always ask** or **Blocked** (members confirm each send), and starting a new chat can also be set to **Always allow**. If your organization added the Microsoft 365 connector for the first time after November 9, 2026, the send, post, and reply tools can also be set to **Always allow**, and members can then choose **Always allow** for them. Removing the connector and adding it again usually keeps your organization's original install date.
 
@@ -3247,7 +3245,7 @@ Organizations that have enabled HIPAA aren't part of these changes to default bl
 
 If your Team or Enterprise organization added the connector before November 9, 2026, two limits apply until at least December 9, 2026:
 
-- If your organization was using the connector before write tools or the Teams write tools launched, some write tools are blocked by default until at least December 9, 2026. To turn them on sooner, go to **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**, find "Microsoft 365," and choose a setting for each tool. On or after December 9, 2026, any tool that is still blocked by default will be set to **Always ask**, unless the whole connector is set to **Blocked**. If one of these tools is among the 11 Outlook, Calendar, and Teams tools with a limit that Anthropic will remove on or after that date, you can set it to **Always allow** now. It turns on right away. Once it's saved on each of your Microsoft 365 connectors, the limit ends for that tool, and members can choose **Always allow** for it. Claude may then use it without asking anyone first, including in “Automatically approve” mode and in some scheduled tasks, such as a cloud scheduled task set to “Automatically approve” or a Claude Code routine. Scheduled tasks in the cloud may wait for approval or finish without tools on **Always ask**. Organizations that have enabled HIPAA aren't part of these changes to default blocks and limits. Enterprise plans can enable write tools for a subset of users through **[custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md#h_979e558d00)**.
+- If your organization was using the connector before write tools or the Teams write tools launched, some write tools are blocked by default until at least December 9, 2026. To turn them on sooner, go to **[Organization settings \> Connectors](https://claude.ai/admin-settings/connectors)**, find "Microsoft 365," and choose a setting for each tool. On or after December 9, 2026, any tool that is still blocked by default will be set to **Always ask**, unless the whole connector is set to **Blocked**. If one of these tools is among the 11 Outlook, Calendar, and Teams tools with a limit that Anthropic will remove on or after that date, you can set it to **Always allow** now. It turns on right away. Once it's saved on each of your Microsoft 365 connectors, the limit ends for that tool, and members can choose **Always allow** for it. Claude may then use it without asking anyone first, including in “Automatically approve” mode and in some scheduled tasks, such as a cloud scheduled task set to “Automatically approve” or a Claude Code routine. Scheduled tasks in the cloud may wait for approval or finish without tools on **Always ask**. Organizations that have enabled HIPAA aren't part of these changes to default blocks and limits. Enterprise plans can enable write tools for a subset of users through **[custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_979e558d00)**.
 
 - Users can't choose **Always allow** for 11 tools, so in chat and Cowork, they confirm each use. These are the tools that send email or Teams messages, create, change, delete, or respond to calendar events, or set automatic replies. Starting a new Teams chat is not one of them and can be set to **Always allow**.
 
@@ -3301,7 +3299,7 @@ Removing the connector and adding it again doesn't remove the limit. Organizatio
 
 ## Permissions reference
 
-The Microsoft 365 connector uses **delegated permissions**, meaning Claude acts on behalf of each individual user and can only access data that user already has permission to view in Microsoft 365. Permissions are read-only by default. Claude can only send, create, or update content if you enable write tools.
+The Microsoft 365 connector uses **delegated permissions**, meaning Claude acts on behalf of each individual user and can only access data that user already has permission to view in Microsoft 365. If your organization added the connector for the first time after November 9, 2026, write tools start on. If you added it earlier, some or all of your write tools may already be on. To keep Claude read-only, set each write tool to **Blocked**, including any we add later.
 
 During authentication, the integration requests the following permissions:
 
@@ -4340,256 +4338,10 @@ Yes. See **[Claude for Microsoft 365](https://claude.com/claude-for-microsoft-36
 
 ---
 
-## Use the GitHub integration | Claude Help Center
-
-Source: https://support.claude.com/en/articles/10167454-use-the-github-integration
-Path: 14-Connectors/use-the-github-integration.md
-
-# Use the GitHub integration
-
-
-Connect your GitHub repositories directly to Claude to provide comprehensive context for your software development tasks. You can easily add repositories by selecting them from a list, helping Claude better understand and assist with your codebase.
-
-For more information on enabling GitHub within your account, see **[Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)**.
-
-## How to add GitHub repositories
-
-**Note:** If you're currently unauthenticated with GitHub, you'll be redirected to GitHub to authenticate before you can use this integration.
-
-### Chats
-
-1.  Click the "+" button on the lower left corner of the chat interface.
-
-2.  Select "Add from GitHub" from the drop-down.
-
-3.  Search for a repository or paste its URL, then select "Add repository." Claude adds the repository's URL to your message.
-
-4.  Send your message.
-
-### Projects
-
-1.  Click the "+" button in the upper right corner of your project knowledge section.
-
-2.  Select "GitHub" from the drop-down.
-
-3.  Search through your accessible repositories, or paste a repository URL.
-
-4.  Use the file browser to select specific files and folders.
-
-5.  Your selected content will be added to the project knowledge for Claude to access and process.
-
-6.  You can use the "Sync" icon to ensure you're working with the most up-to-date version of your codebase.
-
-7.  You can use the "Configure files" icon to modify which files and folders Claude analyzes.
-
-## Connect to private repositories
-
-- **If Claude cannot access a repository after you enter a valid URL, it most likely means you're attempting to connect Claude to a private repository**: Follow the link to our GitHub App, where you can grant access to repos if you're a GitHub administrator, or send a request to your GitHub organization's administrators.
-
-- **Grant access yourself if you can**: You can choose between letting Claude access all repos or specific ones.
-
-- **Request access if you don't have the necessary permissions**: The administrators of your GitHub organization will receive an email notification about your request. Once they approve the request, you'll be able to sync and access the repository in Claude. If private repositories from an organization still don't appear, that organization may require single sign-on. See **[Repositories from an organization don't appear after connecting](#h_ccfa48205f)**.
-
-------------------------------------------------------------------------
-
-## Best practices
-
-1.  **Start small**: Begin by selecting a small subset of your codebase to analyze. This will help you get familiar with how Claude interprets and discusses your code.
-
-2.  **Iterate and refine**: If Claude's initial response doesn't fully address your question, don't hesitate to ask follow-up questions or request clarification.
-
-3.  **Combine with human expertise**: Use Claude's insights as a starting point for further investigation and discussion with your team. Please review Claude's work.
-
-4.  **Thoughtful file selection**: When using "Configure files," be strategic about your selections. Include key files and directories that are central to your current task or project, but avoid selecting unnecessary files to keep within token limits and maintain focus.
-
-5.  **Regular updates**: Remember to refresh your project's GitHub sync periodically to ensure Claude is working with the most up-to-date version of your codebase and especially before starting a new analysis or when you know there have been significant changes to your repo.
-
-------------------------------------------------------------------------
-
-## Troubleshooting
-
-### Repositories from an organization don't appear after connecting
-
-If your GitHub connection shows as connected but private repositories from a specific organization don't appear, that organization may require single sign-on (SSO). When SSO is required, each user must separately authorize the Claude app for that organization. Until you do, GitHub filters that organization's private repositories from your view, even though your connection is otherwise working.
-
-When Claude detects this state, the repository picker shows a banner prompting you to authorize SSO. To authorize the Claude app for your organization:
-
-1.  Go to **[github.com/settings/applications](https://github.com/settings/applications)** and open the **Claude** entry.
-
-2.  Under **Organization access**, click "Grant" next to the relevant GitHub organization.
-
-3.  If the button reads "Request" instead of "Grant," you don't have permission to authorize the app yourself. A GitHub organization admin must approve your request from the organization's OAuth application policy settings.
-
-**Important:** Disconnecting and reconnecting GitHub in your Claude settings won't fix this. A fresh connection doesn't automatically authorize organizations that require SSO, so you'll need to complete the authorization steps above.
-
-If your organization uses GitHub Enterprise Cloud with Enterprise Managed Users (EMU), connect GitHub while you're signed in with your managed account and have an active SSO session. An organization owner can check the Claude app under Settings \> Third-party Access \> GitHub Apps in your GitHub organization, and confirm that it has access to the repositories you need and has no pending permission requests.
-
-### Can't link GitHub to an organization with zero data retention
-
-If your organization has zero data retention (ZDR) enabled for Claude Code, you can't link the Claude GitHub App to your Claude organization. This is a restriction of ZDR, not a GitHub permissions problem: linking requires Anthropic to store your organization's GitHub connection, which ZDR doesn't allow.
-
-When you try to link GitHub in **[Organization settings \> Git providers](https://claude.ai/admin-settings/source-control)**, you may see an error saying you need to be an owner of the GitHub organization, even if you already are one.
-
-**Important:** Changing roles or app permissions on GitHub, or disconnecting and reconnecting GitHub, won't fix this. Contribution metrics in Claude Code analytics aren't available to ZDR organizations for the same reason.
-
-If your organization needs GitHub linking, contact your Anthropic account team to discuss your ZDR configuration. Learn more about **[zero data retention for Claude Code](../02-Claude-Code-CLI/zero-data-retention.md#zero-data-retention)**.
-
-------------------------------------------------------------------------
-
-## Frequently asked questions
-
-### What information is retrieved from GitHub?
-
-Only files (names and contents) in a repo on a specific branch are synced. We do not retrieve commit history, PRs, or other metadata.
-
-### What happens if my repository is updated after adding it to a project?
-
-You can click "Sync now" to fetch the latest changes from your repository. This will update all previously selected files and folders.
-
-### Can I add multiple repositories to a single project or chat?
-
-Yes, you can add multiple repositories to provide Claude with comprehensive context for your development tasks. The repositories must fit within Claude's context window.
-
-### What happens if I lose access to a repository?
-
-If you lose access to a repository, you won't be able to view its contents in projects where it was previously added. The repository preview will be removed, though the conversation history will be maintained.
-
-Browse all available connectors in the **[Connectors Directory](https://claude.ai/directory)**.
-
----
-
-## Work with Claude Tag - Claude.ai Documentation
-
-Source: https://support.claude.com/en/articles/12461605-using-claude-in-slack
-Path: 14-Connectors/using-claude-in-slack.md
-
-# Work with Claude Tag
-
-Open in Claude
-
-Claude Tag puts Claude in your Slack channels with admin-governed access. See what to hand it, how setup works, and where to start as an admin or end user.
-
-Open in Claude
-
-Tag @Claude in. Get results back in the thread.
-
-Anyone in a Slack channel can tag Claude into a problem and hand it work: reproduce a bug and open a pull request, turn a decision thread into a doc, assemble the state of a project. It posts a checklist in the thread as it goes, and the whole exchange stays visible to the channel.
-
-[I’m setting it up →](https://support.claude.com/docs/claude-tag/admins/setup-overview)[Use it in your channel ↓](#put-claude-tag-to-work)
-
-\# platform-eng38 members
-
-D
-
-Dana2:14 PM
-
-checkout has felt slow all morning — anyone else seeing it?
-
-L
-
-Leo2:15 PM
-
-same. @Claude can you investigate? Compare latency against this morning’s deploy and find what’s causing it.
-
-ClaudeAPP2:15 PM
-
-On it. I’ll compare latency before and after the deploy, track down the cause, and report back here.
-
-Done: Pulled p99 latency from DatadogDone: Diffed deploy 4f2c1 against mainDone: Reproduced the slow query locallyIn progress: Opening a pull request with the fix…
-
-## [](#plans-that-include-claude-tag)Plans that include Claude Tag
-
-[Claude Tag](../15-Claude-AI-Features/product-tag.md) is available on Team and Enterprise plans, on Anthropic’s first-party service. It isn’t available on individual plans (Free, Pro, Max, or Ultra), or for third-party deployments. To use it, your organization pairs its Slack workspace with its Claude organization; see [the setup overview](https://support.claude.com/docs/claude-tag/admins/setup-overview) for the full prerequisites. If you’re choosing between Claude products for Slack-shaped work, [how Claude Tag differs from Cowork and Claude Code](https://support.claude.com/docs/claude-tag/concepts/how-it-works#how-claude-tag-differs-from-cowork-and-claude-code) compares them directly: team work in shared channels is Claude Tag; personal work on your own files is Cowork or Claude Code.
-
-### [](#who-needs-a-claude-seat)Who needs a Claude seat
-
-Slack users don’t each need a Claude seat to work with Claude in channels.
-
-- **In channels**: by default, anyone in the paired Slack workspace can tag `@Claude` in a channel, and an Owner can [restrict who can use Claude](https://support.claude.com/docs/claude-tag/admins/restrict-access#restrict-who-can-use-claude) to people in your Claude organization or, on Enterprise, to specific roles. Channel work bills by usage to your organization’s usage balance, under a [spend limit](https://support.claude.com/docs/claude-tag/admins/set-spend-limit) an Owner sets.
-- **In group DMs**: the same restriction on who can use Claude applies, and the work bills to your organization’s usage balance. See [Group DMs](https://support.claude.com/docs/claude-tag/admins/restrict-access#group-dms).
-- **In one-to-one DMs**: a DM from a member who has connected a Claude account runs on that account and bills to that person’s seat. For the DM to work, that person needs either a seat that includes Claude Code or, on the Enterprise plan, Cowork access on a **Standard** seat or a usage-based **Chat** seat. A [DM from a member who hasn’t connected a Claude account](https://support.claude.com/docs/claude-tag/admins/restrict-access#direct-messages-from-members-without-a-claude-account) can bill to your organization for a limited time.
-
-## [](#where-claude-tag-runs)Where Claude Tag runs
-
-Claude Tag works in Slack. You interact with it by writing in a Slack channel, thread, or direct message, and it replies there. Mention `@Claude` in a channel to guarantee it picks the message up. When Claude works on a task, it runs in an ephemeral sandbox, not on your computer. The sandbox is created when a conversation starts, holds any code or files Claude is working with, and is discarded when the conversation goes idle. See [how Claude Tag works](https://support.claude.com/docs/claude-tag/concepts/how-it-works) for the full lifecycle. You extend what Claude can reach, like your repositories, ticketing systems, data warehouses, and custom tools, through [Claude Tag connectors](https://support.claude.com/docs/claude-tag/admins/add-connections), [plugins, and skills](https://support.claude.com/docs/claude-tag/admins/customize). An Owner or a [Claude Tag admin](https://support.claude.com/docs/claude-tag/admins/restrict-access#delegate-claude-tag-administration) configures these for all of Slack, for one workspace, or for one channel. Members’ own claude.ai connectors are separate from that configuration; Claude can use them in a channel for the member’s own requests, as [personal connectors in channels](https://support.claude.com/docs/claude-tag/concepts/personal-connectors) describes.
-
-[For administratorsSet up Claude Tag](https://support.claude.com/docs/claude-tag/admins/setup-overview)
-
-[Where do I start?Pair your Slack workspace, launch, and test that it works](https://support.claude.com/docs/claude-tag/admins/setup-overview)[What can Claude Tag access?How admins set access per channel, and where credentials are stored](https://support.claude.com/docs/claude-tag/concepts/agent-identity)[How do I connect each service?Credential types, allowed hosts, and what each connection lets Claude reach](https://support.claude.com/docs/claude-tag/admins/add-connections)
-
-[For end usersPut Claude Tag to work](#put-claude-tag-to-work)
-
-[How do I hand Claude Tag a task?Mention Claude in any channel it’s in, with nothing to install](https://support.claude.com/docs/claude-tag/users/getting-started)[What is Claude Tag good at?Use cases for coding, data, incidents, and go-to-market](https://support.claude.com/docs/claude-tag/users/use-cases)[How do I get good results?Good habits for scoping and reviewing work](https://support.claude.com/docs/claude-tag/users/good-habits)[What does Claude Tag remember?Channel memory, what’s shared across the workspace, and who can see what](https://support.claude.com/docs/claude-tag/users/memory)[Can Claude Tag run tasks on a schedule?Scheduled jobs, channel watching, and triggers](https://support.claude.com/docs/claude-tag/users/proactivity)
-
-## [](#billing-and-spend-limits)Billing and spend limits
-
-Adding Claude to Slack doesn’t add a per-seat charge. Channel, thread, and group DM work is billed by usage instead: it draws from a **usage balance**, an amount in your organization’s billing currency that an Owner funds. A [spend limit](https://support.claude.com/docs/claude-tag/admins/set-spend-limit) caps how much of that balance Claude Tag can use each billing period. One-to-one direct messages from members who have connected a Claude account don’t draw from this balance. Such a DM runs on the sender’s own claude.ai account and follows that seat’s usual usage limits, so the organization spend limit doesn’t apply to it. A [DM from a member who hasn’t connected a Claude account](https://support.claude.com/docs/claude-tag/admins/restrict-access#direct-messages-from-members-without-a-claude-account) can draw from this balance. To learn what your team’s usage costs, run a pilot with a spend limit set and watch the per-channel breakdown on the [usage page in your admin settings](https://claude.ai/admin-settings/usage/claude-tag). [Set a spend limit](https://support.claude.com/docs/claude-tag/admins/set-spend-limit) covers how to fund the balance on each plan, set the limit, and what happens when usage reaches it.
-
-For end users
-
-## [](#put-claude-tag-to-work)Put Claude Tag to work
-
-If Claude Tag is in your channel, you can use it now. (If it isn’t there yet, an Owner in your Claude organization runs setup: see [Set up Claude Tag](https://support.claude.com/docs/claude-tag/admins/setup-overview).) Anyone in the channel can hand it work, and channel work bills to the organization, not to you. What it can reach starts with the channel you’re in. The fastest way to find out is to ask it: `@Claude what can you access from this channel?` Or, if you’re signed in to your Claude organization, click **Configure** in the footer of a Claude reply in the channel to see its [connections](https://support.claude.com/docs/claude-tag/concepts/glossary#connection), the external services an admin has connected for that channel. Replies in org-shared channels have no Configure link. For your own requests, Claude can also [use the connectors on your claude.ai account](https://support.claude.com/docs/claude-tag/concepts/personal-connectors), after you allow it. In a one-to-one DM, Claude runs on your own claude.ai account instead of a channel’s setup. An Owner can turn off DMs for the whole organization; see [Allow or disable direct messages](https://support.claude.com/docs/claude-tag/admins/restrict-access#allow-or-disable-direct-messages).
-
-### [](#common-uses)Common uses
-
-Each link opens a guide with the prompts to paste and the connections the task needs.
-
-- [Watch monitors and alerts](https://support.claude.com/docs/claude-tag/users/use-cases/watch-monitors): scheduled dashboard checks, and alerts investigated as they arrive. Needs a monitoring connection like Datadog, Sentry, or PagerDuty.
-- [Triage requests](https://support.claude.com/docs/claude-tag/users/use-cases/triage-requests): an intake channel where Claude answers what it can, flags duplicates, and routes the rest. Works on Slack content alone.
-- [Find answers in your docs](https://support.claude.com/docs/claude-tag/users/use-cases/find-answers): policy and runbook questions answered with the source. Needs a docs connection like Google Drive, Notion, or Confluence.
-- [Answer data questions](https://support.claude.com/docs/claude-tag/users/use-cases/answer-data-questions): a plain-language question becomes a warehouse query and a chart. Needs a data warehouse connection.
-- [Track projects and chase approvals](https://support.claude.com/docs/claude-tag/users/use-cases/track-projects): standing status digests and follow-ups that run until an approval lands
-- [Turn threads into docs and tickets](https://support.claude.com/docs/claude-tag/users/use-cases/create-artifacts): a settled discussion becomes the decision doc, the customer reply, or the filed tickets
-- [Fix bugs](https://support.claude.com/docs/claude-tag/users/use-cases/fix-bugs): a bug reported in the channel comes back as a draft pull request. Needs GitHub.
-- [Work from your own channel](https://support.claude.com/docs/claude-tag/users/use-cases/your-own-channel): scratch questions, digests of channels you don’t follow, and follow-ups on what you said you’d do
-
-[Get started](https://support.claude.com/docs/claude-tag/users/getting-started) covers your first message, what you see while Claude works, and how to shape Claude’s behavior in your channel.
-
-For administrators
-
-## [](#set-claude-tag-up-once-for-everyone)Set Claude Tag up once for everyone
-
-You set up Claude Tag once, at [`claude.ai/admin-settings/claude-tag`](https://claude.ai/admin-settings/claude-tag), and you must be an Owner in your Claude organization to do it. The setup page at that URL walks you through it:
-
-- **Pair your Slack workspace**: send `@Claude connect` in Slack to get a pairing code, then enter it on the setup page.
-- **Set a monthly spend limit, add Claude to channels, and launch**.
-
-Once you launch, everyone in a channel Claude is in can use Claude Tag immediately, with no per-user setup. Claude Tag starts with no access of its own to your external systems. After you launch, you connect the services Claude will work in, such as your issue tracker or data warehouse, and grant repositories to the Claude GitHub App. Members can also let Claude use their own [personal connectors](https://support.claude.com/docs/claude-tag/concepts/personal-connectors) for their requests. [Set up Claude Tag](https://support.claude.com/docs/claude-tag/admins/setup-overview) walks through setup and connecting tools, with what to have ready, what each choice means, and how to verify Claude Tag works once you launch.
-
-Security review
-
-[Security and data handling](https://support.claude.com/docs/claude-tag/concepts/security-and-data)
-
-The security model, what admins can and can’t restrict, audit trails, and network requirements.
-
-## [](#where-to-start-with-claude-tag)Where to start with Claude Tag
-
-## Set up Claude Tag
-
-Admins: pair your Slack workspace and launch
-
-## Hand Claude Tag your first task
-
-It’s already in your channel: send your first message
-
-## How Claude Tag works
-
-The session model, what it can read, and how memory follows places
-
-## Use case library
-
-Prompts to paste, by team and connection
-
-
-How Claude Tag works
-
----
-
 ## Use interactive connectors in Claude | Claude Help Center
 
-Source: https://support.claude.com/en/articles/13454812-using-interactive-connectors-in-claude
-Path: 14-Connectors/using-interactive-connectors-in-claude.md
+Source: https://support.claude.com/en/articles/13454812-use-interactive-connectors-in-claude
+Path: 14-Connectors/use-interactive-connectors-in-claude.md
 
 # Use interactive connectors in Claude
 
@@ -4606,7 +4358,7 @@ Some interactive connectors can also open a tool’s site in Claude. You can mak
 
 Claude can also generate its own custom visuals—diagrams, charts, and simple interactive elements built from scratch for your question. When a connected service offers an interactive interface that handles your request, like an MCP app, Claude will use it. Custom visuals fill the gaps when no connector interface fits what you’re asking for.
 
-For more on Claude-generated visuals, see **[Custom visuals in chat](../15-Claude-AI-Features/custom-visuals-in-chat.md)**.
+For more on Claude-generated visuals, see **[Custom visuals in chat](https://support.claude.com/en/articles/13979539-custom-visuals-in-chat)**.
 
 ------------------------------------------------------------------------
 
@@ -4749,6 +4501,134 @@ No. Purchases through a connector's in-chat views aren't supported.
 ## I'm a developer. Where can I learn about building MCP Apps?
 
 MCP Apps is the open-source extension to the Model Context Protocol that powers interactive apps. If you are building your own interactive connector, note that it must meet additional design, security, and testing requirements. For details, see **[Submitting to the Connectors Directory](https://claude.com/docs/connectors/building/submission)** on Claude Docs.
+
+---
+
+## Work with Claude Tag - Claude.ai Documentation
+
+Source: https://support.claude.com/en/articles/12461605-using-claude-in-slack
+Path: 14-Connectors/using-claude-in-slack.md
+
+# Work with Claude Tag
+
+Open in Claude
+
+Claude Tag puts Claude in your Slack channels with admin-governed access. See what to hand it, how setup works, and where to start as an admin or end user.
+
+Open in Claude
+
+Tag @Claude in. Get results back in the thread.
+
+Anyone in a Slack channel can tag Claude into a problem and hand it work: reproduce a bug and open a pull request, turn a decision thread into a doc, assemble the state of a project. It posts a checklist in the thread as it goes, and the whole exchange stays visible to the channel.
+
+[I’m setting it up →](https://support.claude.com/docs/claude-tag/admins/setup-overview)[Use it in your channel ↓](#put-claude-tag-to-work)
+
+\# platform-eng38 members
+
+D
+
+Dana2:14 PM
+
+checkout has felt slow all morning — anyone else seeing it?
+
+L
+
+Leo2:15 PM
+
+same. @Claude can you investigate? Compare latency against this morning’s deploy and find what’s causing it.
+
+ClaudeAPP2:15 PM
+
+On it. I’ll compare latency before and after the deploy, track down the cause, and report back here.
+
+Done: Pulled p99 latency from DatadogDone: Diffed deploy 4f2c1 against mainDone: Reproduced the slow query locallyIn progress: Opening a pull request with the fix…
+
+## [](#plans-that-include-claude-tag)Plans that include Claude Tag
+
+[Claude Tag](../15-Claude-AI-Features/product-tag.md) is available on Team and Enterprise plans, on Anthropic’s first-party service. It isn’t available on individual plans (Free, Pro, Max, or Ultra), or for third-party deployments. To use it, your organization pairs its Slack workspace with its Claude organization; see [the setup overview](https://support.claude.com/docs/claude-tag/admins/setup-overview) for the full prerequisites. If you’re choosing between Claude products for Slack-shaped work, [how Claude Tag differs from Cowork and Claude Code](https://support.claude.com/docs/claude-tag/concepts/how-it-works#how-claude-tag-differs-from-cowork-and-claude-code) compares them directly: team work in shared channels is Claude Tag; personal work on your own files is Cowork or Claude Code.
+
+### [](#who-needs-a-claude-seat)Who needs a Claude seat
+
+Slack users don’t each need a Claude seat to work with Claude in channels.
+
+- **In channels**: by default, anyone in the paired Slack workspace can tag `@Claude` in a channel, and an Owner can [restrict who can use Claude](https://support.claude.com/docs/claude-tag/admins/restrict-access#restrict-who-can-use-claude) to people in your Claude organization or, on Enterprise, to specific roles. Channel work bills by usage to your organization’s usage balance, under a [spend limit](https://support.claude.com/docs/claude-tag/admins/set-spend-limit) an Owner sets.
+- **In group DMs**: the same restriction on who can use Claude applies, and the work bills to your organization’s usage balance. See [Group DMs](https://support.claude.com/docs/claude-tag/admins/restrict-access#group-dms).
+- **In one-to-one DMs**: a DM from a member who has connected a Claude account runs on that account and bills to that person’s seat. For the DM to work, that person needs either a seat that includes Claude Code or, on the Enterprise plan, Cowork access on a **Standard** seat or a usage-based **Chat** seat. A [DM from a member who hasn’t connected a Claude account](https://support.claude.com/docs/claude-tag/admins/restrict-access#direct-messages-from-members-without-a-claude-account) can bill to your organization for a limited time.
+
+## [](#where-claude-tag-runs)Where Claude Tag runs
+
+Claude Tag works in Slack. You interact with it by writing in a Slack channel, thread, or direct message, and it replies there. Mention `@Claude` in a channel to guarantee it picks the message up. When Claude works on a task, it runs in an ephemeral sandbox, not on your computer. The sandbox is created when a conversation starts, holds any code or files Claude is working with, and is discarded when the conversation goes idle. See [how Claude Tag works](https://support.claude.com/docs/claude-tag/concepts/how-it-works) for the full lifecycle. You extend what Claude can reach, like your repositories, ticketing systems, data warehouses, and custom tools, through [Claude Tag connectors](https://support.claude.com/docs/claude-tag/admins/add-connections), [plugins, and skills](https://support.claude.com/docs/claude-tag/admins/customize). An Owner or a [Claude Tag admin](https://support.claude.com/docs/claude-tag/admins/restrict-access#delegate-claude-tag-administration) configures these for all of Slack, for one workspace, or for one channel. Members’ own claude.ai connectors are separate from that configuration; Claude can use them in a channel for the member’s own requests, as [personal connectors in channels](https://support.claude.com/docs/claude-tag/concepts/personal-connectors) describes.
+
+[For administratorsSet up Claude Tag](https://support.claude.com/docs/claude-tag/admins/setup-overview)
+
+[Where do I start?Pair your Slack workspace, launch, and test that it works](https://support.claude.com/docs/claude-tag/admins/setup-overview)[What can Claude Tag access?How admins set access per channel, and where credentials are stored](https://support.claude.com/docs/claude-tag/concepts/agent-identity)[How do I connect each service?Credential types, allowed hosts, and what each connection lets Claude reach](https://support.claude.com/docs/claude-tag/admins/add-connections)
+
+[For end usersPut Claude Tag to work](#put-claude-tag-to-work)
+
+[How do I hand Claude Tag a task?Mention Claude in any channel it’s in, with nothing to install](https://support.claude.com/docs/claude-tag/users/getting-started)[What is Claude Tag good at?Use cases for coding, data, incidents, and go-to-market](https://support.claude.com/docs/claude-tag/users/use-cases)[How do I get good results?Good habits for scoping and reviewing work](https://support.claude.com/docs/claude-tag/users/good-habits)[What does Claude Tag remember?Channel memory, what’s shared across the workspace, and who can see what](https://support.claude.com/docs/claude-tag/users/memory)[Can Claude Tag run tasks on a schedule?Scheduled jobs, channel watching, and triggers](https://support.claude.com/docs/claude-tag/users/proactivity)
+
+## [](#billing-and-spend-limits)Billing and spend limits
+
+Adding Claude to Slack doesn’t add a per-seat charge. Channel, thread, and group DM work is billed by usage instead: it draws from a **usage balance**, an amount in your organization’s billing currency that an Owner funds. A [spend limit](https://support.claude.com/docs/claude-tag/admins/set-spend-limit) caps how much of that balance Claude Tag can use each billing period. One-to-one direct messages from members who have connected a Claude account don’t draw from this balance. Such a DM runs on the sender’s own claude.ai account and follows that seat’s usual usage limits, so the organization spend limit doesn’t apply to it. A [DM from a member who hasn’t connected a Claude account](https://support.claude.com/docs/claude-tag/admins/restrict-access#direct-messages-from-members-without-a-claude-account) can draw from this balance. To learn what your team’s usage costs, run a pilot with a spend limit set and watch the per-channel breakdown on the [usage page in your admin settings](https://claude.ai/admin-settings/usage/claude-tag). [Set a spend limit](https://support.claude.com/docs/claude-tag/admins/set-spend-limit) covers how to fund the balance on each plan, set the limit, and what happens when usage reaches it.
+
+For end users
+
+## [](#put-claude-tag-to-work)Put Claude Tag to work
+
+If Claude Tag is in your channel, you can use it now. (If it isn’t there yet, an Owner in your Claude organization runs setup: see [Set up Claude Tag](https://support.claude.com/docs/claude-tag/admins/setup-overview).) Anyone in the channel can hand it work, and channel work bills to the organization, not to you. What it can reach starts with the channel you’re in. The fastest way to find out is to ask it: `@Claude what can you access from this channel?` Or, if you’re signed in to your Claude organization, click **Configure** in the footer of a Claude reply in the channel to see its [connections](https://support.claude.com/docs/claude-tag/concepts/glossary#connection), the external services an admin has connected for that channel. Replies in org-shared channels have no Configure link. For your own requests, Claude can also [use the connectors on your claude.ai account](https://support.claude.com/docs/claude-tag/concepts/personal-connectors), after you allow it. In a one-to-one DM, Claude runs on your own claude.ai account instead of a channel’s setup. An Owner can turn off DMs for the whole organization; see [Allow or disable direct messages](https://support.claude.com/docs/claude-tag/admins/restrict-access#allow-or-disable-direct-messages).
+
+### [](#common-uses)Common uses
+
+Each link opens a guide with the prompts to paste and the connections the task needs.
+
+- [Watch monitors and alerts](https://support.claude.com/docs/claude-tag/users/use-cases/watch-monitors): scheduled dashboard checks, and alerts investigated as they arrive. Needs a monitoring connection like Datadog, Sentry, or PagerDuty.
+- [Triage requests](https://support.claude.com/docs/claude-tag/users/use-cases/triage-requests): an intake channel where Claude answers what it can, flags duplicates, and routes the rest. Works on Slack content alone.
+- [Find answers in your docs](https://support.claude.com/docs/claude-tag/users/use-cases/find-answers): policy and runbook questions answered with the source. Needs a docs connection like Google Drive, Notion, or Confluence.
+- [Answer data questions](https://support.claude.com/docs/claude-tag/users/use-cases/answer-data-questions): a plain-language question becomes a warehouse query and a chart. Needs a data warehouse connection.
+- [Track projects and chase approvals](https://support.claude.com/docs/claude-tag/users/use-cases/track-projects): standing status digests and follow-ups that run until an approval lands
+- [Turn threads into docs and tickets](https://support.claude.com/docs/claude-tag/users/use-cases/create-artifacts): a settled discussion becomes the decision doc, the customer reply, or the filed tickets
+- [Fix bugs](https://support.claude.com/docs/claude-tag/users/use-cases/fix-bugs): a bug reported in the channel comes back as a draft pull request. Needs GitHub.
+- [Work from your own channel](https://support.claude.com/docs/claude-tag/users/use-cases/your-own-channel): scratch questions, digests of channels you don’t follow, and follow-ups on what you said you’d do
+
+[Get started](https://support.claude.com/docs/claude-tag/users/getting-started) covers your first message, what you see while Claude works, and how to shape Claude’s behavior in your channel.
+
+For administrators
+
+## [](#set-claude-tag-up-once-for-everyone)Set Claude Tag up once for everyone
+
+You set up Claude Tag once, at [`claude.ai/admin-settings/claude-tag`](https://claude.ai/admin-settings/claude-tag), and you must be an Owner in your Claude organization to do it. The setup page at that URL walks you through it:
+
+- **Pair your Slack workspace**: send `@Claude connect` in Slack to get a pairing code, then enter it on the setup page.
+- **Set a monthly spend limit, add Claude to channels, and launch**.
+
+Once you launch, everyone in a channel Claude is in can use Claude Tag immediately, with no per-user setup. Claude Tag starts with no access of its own to your external systems. After you launch, you connect the services Claude will work in, such as your issue tracker or data warehouse, and grant repositories to the Claude GitHub App. Members can also let Claude use their own [personal connectors](https://support.claude.com/docs/claude-tag/concepts/personal-connectors) for their requests. [Set up Claude Tag](https://support.claude.com/docs/claude-tag/admins/setup-overview) walks through setup and connecting tools, with what to have ready, what each choice means, and how to verify Claude Tag works once you launch.
+
+Security review
+
+[Security and data handling](https://support.claude.com/docs/claude-tag/concepts/security-and-data)
+
+The security model, what admins can and can’t restrict, audit trails, and network requirements.
+
+## [](#where-to-start-with-claude-tag)Where to start with Claude Tag
+
+## Set up Claude Tag
+
+Admins: pair your Slack workspace and launch
+
+## Hand Claude Tag your first task
+
+It’s already in your channel: send your first message
+
+## How Claude Tag works
+
+The session model, what it can read, and how memory follows places
+
+## Use case library
+
+Prompts to paste, by team and connection
+
+
+How Claude Tag works
 
 ---
 
@@ -5772,6 +5652,124 @@ For Candid-specific questions, email [partnerships@candid.org(opens in new tab)]
 - [Understanding seals of transparency](#understanding-seals-of-transparency)
 - [Frequently asked questions](#frequently-asked-questions)
 - [Privacy and data usage](#privacy-and-data-usage)
+
+---
+
+## Use the GitHub integration | Claude Help Center
+
+Source: https://support.claude.com/en/articles/10167454-using-the-github-integration
+Path: 14-Connectors/using-the-github-integration.md
+
+# Use the GitHub integration
+
+
+Connect your GitHub repositories directly to Claude to provide comprehensive context for your software development tasks. You can easily add repositories by selecting them from a list, helping Claude better understand and assist with your codebase.
+
+For more information on enabling GitHub within your account, see **[Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)**.
+
+## How to add GitHub repositories
+
+**Note:** If you're currently unauthenticated with GitHub, you'll be redirected to GitHub to authenticate before you can use this integration.
+
+### Chats
+
+1.  Click the "+" button on the lower left corner of the chat interface.
+
+2.  Select "Add from GitHub" from the drop-down.
+
+3.  Search for a repository or paste its URL, then select "Add repository." Claude adds the repository's URL to your message.
+
+4.  Send your message.
+
+### Projects
+
+1.  Click the "+" button in the upper right corner of your project knowledge section.
+
+2.  Select "GitHub" from the drop-down.
+
+3.  Search through your accessible repositories, or paste a repository URL.
+
+4.  Use the file browser to select specific files and folders.
+
+5.  Your selected content will be added to the project knowledge for Claude to access and process.
+
+6.  You can use the "Sync" icon to ensure you're working with the most up-to-date version of your codebase.
+
+7.  You can use the "Configure files" icon to modify which files and folders Claude analyzes.
+
+## Connect to private repositories
+
+- **If Claude cannot access a repository after you enter a valid URL, it most likely means you're attempting to connect Claude to a private repository**: Follow the link to our GitHub App, where you can grant access to repos if you're a GitHub administrator, or send a request to your GitHub organization's administrators.
+
+- **Grant access yourself if you can**: You can choose between letting Claude access all repos or specific ones.
+
+- **Request access if you don't have the necessary permissions**: The administrators of your GitHub organization will receive an email notification about your request. Once they approve the request, you'll be able to sync and access the repository in Claude. If private repositories from an organization still don't appear, that organization may require single sign-on. See **[Repositories from an organization don't appear after connecting](#h_ccfa48205f)**.
+
+------------------------------------------------------------------------
+
+## Best practices
+
+1.  **Start small**: Begin by selecting a small subset of your codebase to analyze. This will help you get familiar with how Claude interprets and discusses your code.
+
+2.  **Iterate and refine**: If Claude's initial response doesn't fully address your question, don't hesitate to ask follow-up questions or request clarification.
+
+3.  **Combine with human expertise**: Use Claude's insights as a starting point for further investigation and discussion with your team. Please review Claude's work.
+
+4.  **Thoughtful file selection**: When using "Configure files," be strategic about your selections. Include key files and directories that are central to your current task or project, but avoid selecting unnecessary files to keep within token limits and maintain focus.
+
+5.  **Regular updates**: Remember to refresh your project's GitHub sync periodically to ensure Claude is working with the most up-to-date version of your codebase and especially before starting a new analysis or when you know there have been significant changes to your repo.
+
+------------------------------------------------------------------------
+
+## Troubleshooting
+
+### Repositories from an organization don't appear after connecting
+
+If your GitHub connection shows as connected but private repositories from a specific organization don't appear, that organization may require single sign-on (SSO). When SSO is required, each user must separately authorize the Claude app for that organization. Until you do, GitHub filters that organization's private repositories from your view, even though your connection is otherwise working.
+
+When Claude detects this state, the repository picker shows a banner prompting you to authorize SSO. To authorize the Claude app for your organization:
+
+1.  Go to **[github.com/settings/applications](https://github.com/settings/applications)** and open the **Claude** entry.
+
+2.  Under **Organization access**, click "Grant" next to the relevant GitHub organization.
+
+3.  If the button reads "Request" instead of "Grant," you don't have permission to authorize the app yourself. A GitHub organization admin must approve your request from the organization's OAuth application policy settings.
+
+**Important:** Disconnecting and reconnecting GitHub in your Claude settings won't fix this. A fresh connection doesn't automatically authorize organizations that require SSO, so you'll need to complete the authorization steps above.
+
+If your organization uses GitHub Enterprise Cloud with Enterprise Managed Users (EMU), connect GitHub while you're signed in with your managed account and have an active SSO session. An organization owner can check the Claude app under Settings \> Third-party Access \> GitHub Apps in your GitHub organization, and confirm that it has access to the repositories you need and has no pending permission requests.
+
+### Can't link GitHub to an organization with zero data retention
+
+If your organization has zero data retention (ZDR) enabled for Claude Code, you can't link the Claude GitHub App to your Claude organization. This is a restriction of ZDR, not a GitHub permissions problem: linking requires Anthropic to store your organization's GitHub connection, which ZDR doesn't allow.
+
+When you try to link GitHub in **[Organization settings \> Git providers](https://claude.ai/admin-settings/source-control)**, you may see an error saying you need to be an owner of the GitHub organization, even if you already are one.
+
+**Important:** Changing roles or app permissions on GitHub, or disconnecting and reconnecting GitHub, won't fix this. Contribution metrics in Claude Code analytics aren't available to ZDR organizations for the same reason.
+
+If your organization needs GitHub linking, contact your Anthropic account team to discuss your ZDR configuration. Learn more about **[zero data retention for Claude Code](../02-Claude-Code-CLI/zero-data-retention.md#zero-data-retention)**.
+
+------------------------------------------------------------------------
+
+## Frequently asked questions
+
+### What information is retrieved from GitHub?
+
+Only files (names and contents) in a repo on a specific branch are synced. We do not retrieve commit history, PRs, or other metadata.
+
+### What happens if my repository is updated after adding it to a project?
+
+You can click "Sync now" to fetch the latest changes from your repository. This will update all previously selected files and folders.
+
+### Can I add multiple repositories to a single project or chat?
+
+Yes, you can add multiple repositories to provide Claude with comprehensive context for your development tasks. The repositories must fit within Claude's context window.
+
+### What happens if I lose access to a repository?
+
+If you lose access to a repository, you won't be able to view its contents in projects where it was previously added. The repository preview will be removed, though the conversation history will be maintained.
+
+Browse all available connectors in the **[Connectors Directory](https://claude.ai/directory)**.
 
 ---
 

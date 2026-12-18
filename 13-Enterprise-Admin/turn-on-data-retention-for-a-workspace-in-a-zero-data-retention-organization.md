@@ -2,13 +2,13 @@
 title: "Turn on data retention for a Workspace in a zero data retention organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16824617-turn-on-data-retention-for-a-workspace-in-a-zero-data-retention-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-17T06:21:27Z"
+fetched_at: "2026-12-18T06:27:35Z"
 tags: ["enterprise"]
 ---
 
 # Turn on data retention for a Workspace in a zero data retention organization
 
-October 19, 2026
+Updated today
 
 
 This article shows you how to turn on 30-day data retention for a Workspace in your Claude Console organization when your organization uses zero data retention (ZDR).
@@ -17,7 +17,7 @@ This is only available to organizations on the Claude API that use zero data ret
 
 ## Why a Workspace needs data retention
 
-**[Covered Models](../15-Claude-AI-Features/covered-models.md)**, such as Claude Fable 5.1, require 30-day data retention and aren't available under zero data retention unless Anthropic has expressly authorized it for your organization (for example, under Enterprise Frontier Safeguards). If not, you need to turn on data retention. Data retention is configured at the Workspace level, so you need to turn it on for each Workspace you’d like to use Covered Models in.
+**[Covered Models](../15-Claude-AI-Features/covered-models.md)**, such as Claude Fable 5.1, require 30-day data retention and aren't available under zero data retention unless Anthropic has expressly authorized it for your organization (for example, under Enterprise Frontier Safeguards (EFS), which is now in public beta for eligible customers). If not, you need to turn on data retention. Data retention is configured at the Workspace level, so you need to turn it on for each Workspace you’d like to use Covered Models in.
 
 Requests to Covered Models from a Workspace with retention off return an error like this one:
 

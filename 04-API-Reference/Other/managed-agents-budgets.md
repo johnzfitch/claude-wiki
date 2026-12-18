@@ -2,47 +2,47 @@
 title: "Session budgets - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/budgets"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-10T06:25:42Z"
+fetched_at: "2026-12-18T06:27:00Z"
 tags: ["agents", "api"]
 ---
 
 # Session budgets
 
-Copy page
-
-
-
 Cap a session’s spend with a hard dollar budget enforced at public list rates.
 
-Copy page
+**\$3.20**of \$5.00 limit
 
-
-
-Session budgets
-
-Beta
+SessionRunning
 
 Feature of  
-[Managed Agents](managed-agents-overview.md)
+- [Managed Agents](managed-agents-overview.md)
 
-[Models](#feature-availability)  
-- All models
+Status  
+Beta
 
-[APIs](#feature-availability)  
-- Managed Agents
-- Messages API Not supported
+Models  
+- All models
 
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
+APIs  
+- Managed Agents
+- Messages API
 
-[Beta header](#feature-availability)  
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
 - 
   Copy`managed-agents-2026-04-01`
 
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 A session budget is an optional hard spend ceiling you set when you [create a session](managed-agents-sessions.md). The platform continuously prices everything the session consumes at public list rates (the session’s **list cost**) and stops issuing new model requests once that cost reaches the budget. The request in flight when the cap is crossed still completes, so the final list cost can land [a fraction past the budget](#when-a-session-reaches-its-budget). A session at its budget pauses and goes [idle](managed-agents-session-operations.md#session-statuses) rather than terminating; changing or removing the budget resumes the work that the budget paused. Deployments accept the same budget and apply it to each session they start; see [Budgets on deployments](#budgets-on-deployments).
 
@@ -67,6 +67,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -117,7 +121,7 @@ If [workflow runs](managed-agents-workflow-runs.md#budgets-and-limits) are open,
 
 A thread whose final request both crosses the cap and completes its turn reports `end_turn` on its own `session.thread_status_idle` event while the session still reports `budget_reached`; treat the session-level `stop_reason` as the signal that the session paused at its budget.
 
-In a session with [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), the platform also checks the cap before each tool call. New calls don’t run once the session reaches the cap. Open work, including a call that you allow at the cap, can add to list cost until it ends. An idle event with `requires_action` can come before `budget_reached`. After your confirmation or tool result, the session can go `running` again with no model request before it goes idle with `budget_reached`. See the [budget rules for async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-features#session-budgets).
+In a session with [async tools](managed-agents-async-tools.md), the platform also checks the cap before each tool call. New calls don’t run once the session reaches the cap. Open work, including a call that you allow at the cap, can add to list cost until it ends. An idle event with `requires_action` can come before `budget_reached`. After your confirmation or tool result, the session can go `running` again with no model request before it goes idle with `budget_reached`. See the [budget rules for async tools](managed-agents-async-tools-features.md#session-budgets).
 
 ### Events accepted at the cap
 
@@ -162,6 +166,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -198,6 +206,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -273,10 +285,7 @@ Session budgets are hard caps in US dollars (written in cents) on a single sessi
 
 ## Availability
 
-Session budgets
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Session budgets are the same across all supported platforms.
@@ -284,71 +293,67 @@ Availability requirements for Session budgets are the same across all supported 
 Claude API
 
 Status  
-Beta
+Beta
 
 APIs  
-- Managed Agents
+- Managed Agents
 
-- Messages API Not supported
+- Messages API
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 APIs  
-- Managed Agents
+- Managed Agents
 
-- Messages API Not supported
+- Messages API
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 APIs  
-- Managed Agents
+- Managed Agents
 
-- Messages API Not supported
+- Messages API
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousTask budgets](../Guides/build-with-claude-task-budgets.md)[NextMultiagent orchestration](managed-agents-multiagent-orchestration.md)

@@ -2,8 +2,8 @@
 title: "Explore the context window - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/context-window"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:19Z"
-last_modified: "Thu, 17 Dec 2026 05:39:26 GMT"
+fetched_at: "2026-12-18T06:27:15Z"
+last_modified: "Fri, 18 Dec 2026 05:38:22 GMT"
 tags: ["claude-code"]
 ---
 
@@ -59,7 +59,7 @@ Compare how many tokens each step adds in the timeline’s example session. The 
 | End of the session | `!git status` and its output    |            180 |
 | End of the session | `/commit-push` skill body       |            620 |
 
-Before `/compact`, 22,225 tokens are in use. The subagent uses another 9,890 tokens in its own context window.After `/compact`, 17,095 tokens are in use: the “Before you type” rows, a 1,725-token conversation summary, the four files read under “As Claude works”, and the `/commit-push` skill body.
+Before `/compact`, 22,225 tokens are in use. The subagent uses another 9,890 tokens in its own context window.After `/compact`, 10,195 tokens are in use: the “Before you type” rows, a 1,725-token conversation summary, and the `/commit-push` skill body.
 
 ## [](#what-survives-compaction)What survives compaction
 
@@ -75,7 +75,7 @@ When a long session compacts, Claude Code summarizes the conversation history to
 | The plan Claude wrote in [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode) | Reloaded from disk |
 | Rules with `paths:` frontmatter | Claude Code reloads them [on demand](memory.md#path-specific-rules) |
 | Nested CLAUDE.md in subdirectories | Claude Code reloads them [on demand](memory.md#how-claude-md-files-load) |
-| Files Claude read or edited | Claude gets back up to five of the most recently modified files. It gets either the file’s text, or the file’s path so it can read the file again |
+| Files Claude read or edited | On v2.1.345 or later, Claude gets the paths of up to five of the most recently modified files, so it can read them again |
 | Invoked skill bodies | Added back up to a per-skill and a total [token limit](../08-Plugins-Skills/skills.md#skill-content-lifecycle); oldest dropped first |
 | [Background commands](interactive-mode.md#background-bash-commands) and background [subagents](../09-Agents-Patterns/sub-agents.md#run-subagents-in-foreground-or-background) | Keep running. Claude Code reminds Claude which ones are still running so it doesn’t start a duplicate |
 | Context that hooks added earlier | Summarized with the rest of the conversation |

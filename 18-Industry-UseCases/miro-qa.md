@@ -2,7 +2,7 @@
 title: "Miro Claude Cowork case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/miro-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:21:42Z"
+fetched_at: "2026-12-18T06:28:29Z"
 tags: ["case-studies"]
 ---
 
@@ -130,13 +130,13 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
-### How Doppel is building phishing defenses that repair themselves with Claude
+### Magnific moves creative production from tools to agents with Claude
 
 
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
+### How Runway is directing 60+ media models from one brief with Claude
 
 
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
 
 
-### Re-engineering how a global enterprise builds itself
+### Canto rebuilds its operating model around agents with Claude

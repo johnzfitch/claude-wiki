@@ -71,7 +71,7 @@ Some of these events are named differently from the matching events on the sessi
 | `session.updated` | Session properties changed (for example, its name or configuration was updated). |
 | `session.deleted` | Session permanently deleted. There is no object left to fetch, so treat the event itself as final. |
 
-With [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), a call can wait for your answer while the session stays `running`, and `session.status_idled` might not fire for it. [Answer tool calls as they arrive](https://platform.claude.com/docs/en/managed-agents/async-tools-run#answer-tool-calls-as-they-arrive) on the event stream instead.
+With [async tools](managed-agents-async-tools.md), a call can wait for your answer while the session stays `running`, and `session.status_idled` might not fire for it. [Answer tool calls as they arrive](managed-agents-async-tools-run.md#answer-tool-calls-as-they-arrive) on the event stream instead.
 
 Vault events
 

@@ -35,7 +35,7 @@ The server connects only to these destinations:
 - The services that issue the server’s credential for model calls, if it gets that credential from a service
 - A cloud provider’s service for listing models, if your inference provider lists its models on a separate service
 - The MCP servers that you allow
-- The OAuth authorization servers that you list for [workload authorization grants](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants)
+- The OAuth authorization servers that you list for [workload authorization grants](managed-agents-self-hosted-workload-authorization-grants.md)
 - The token endpoints that those servers name, on hosts in `mcp.allowed_hostnames`
 - The Git hosts that you allow, for the repositories that sessions use
 - An OpenTelemetry collector, if you configure one
@@ -106,7 +106,7 @@ The API and data retention page lists Claude Managed Agents as [not covered by Z
 
 ### Grants and access tokens
 
-A [workload authorization grant](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants) identifies the agent, not a user. It carries the agent’s ID, a tenant ID, and a workspace ID. In the setup that the pages on grants describe, the tenant and workspace IDs are always `default`. The grant also carries any scope and authorization server tenant (`aud_tenant`) set on a `wag` vault credential.
+A [workload authorization grant](managed-agents-self-hosted-workload-authorization-grants.md) identifies the agent, not a user. It carries the agent’s ID, a tenant ID, and a workspace ID. In the setup that the pages on grants describe, the tenant and workspace IDs are always `default`. The grant also carries any scope and authorization server tenant (`aud_tenant`) set on a `wag` vault credential.
 
 An MCP server can write an access token into an answer, such as a tool result, and your Managed Agents server doesn’t always remove it. A token left in an answer joins the session history. It then reaches your inference provider, workers, your database, its backups, and anyone who can read the session.
 

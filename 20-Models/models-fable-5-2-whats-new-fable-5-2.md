@@ -2,21 +2,16 @@
 title: "What's new in Claude Fable 5.2 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2"
 category: "20-Models"
-fetched_at: "2026-12-11T06:23:36Z"
+fetched_at: "2026-12-18T06:27:07Z"
 tags: ["billing", "models"]
 ---
 
+2.  [Claude models](about-claude-models-overview.md)
+3.  [Claude Fable 5.2](models-fable-5-2-overview.md)
+
 # What’s new in Claude Fable 5.2
 
-Copy page
-
-
-
 Breaking changes, feature support, pricing, and availability for Claude Fable 5.2 and Claude Mythos 5.2, compared with Claude Fable 5.1 and Claude Mythos 5.1.
-
-Copy page
-
-
 
 Claude Fable 5.2 is built for demanding reasoning and long-horizon agentic work. For most workloads, start with the latest Claude Opus model (see [Choosing the right model](about-claude-models-choosing-a-model.md)), and move to Claude Fable 5.2 when your evals on a Claude Opus model at higher effort still don’t meet your requirements.
 
@@ -185,6 +180,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -223,3 +222,5 @@ Move code from Claude Fable 5.1, Claude Mythos 5.1, and Claude Opus models to Cl
 [Prompting Claude Fable 5.2](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-fable-5-2.md)
 
 Prompting patterns specific to Claude Fable 5.2.
+
+[PreviousClaude Fable 5.2](models-fable-5-2-overview.md)[NextPrompting Claude Fable 5.2](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-fable-5-2.md)

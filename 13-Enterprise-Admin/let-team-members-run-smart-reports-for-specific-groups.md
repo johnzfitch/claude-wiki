@@ -2,13 +2,13 @@
 title: "Let team members run smart reports for specific groups | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16948886-let-team-members-run-smart-reports-for-specific-groups"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-17T06:21:28Z"
+fetched_at: "2026-12-18T06:28:22Z"
 tags: ["enterprise"]
 ---
 
 # Let team members run smart reports for specific groups
 
-October 28, 2026
+Updated today
 
 
 Smart reports show how your organization uses Claude. By default, only Primary Owners, Owners, Admins, and custom roles with analytics view access can create and view smart reports. With delegated access, you can let team leads or department heads run smart reports without making them admins. They can only report on the groups, departments, or cost centers you choose, and they see only the reports they ran or that others share with them.
@@ -88,7 +88,7 @@ The following badges can appear on a person's row:
 
 - Delegates can share their reports with other members of your organization and download them, the same way admins can.
 
-- The attributed view, which shows user emails and session IDs, only appears when your organization's **Allow attribution to individual users** setting is on.
+- The attributed view, which shows user emails and session IDs, only appears when your organization's **Allow attribution to individual org members** setting is on.
 
 - The same privacy guardrails apply to reports delegates run. Learn more about **[privacy guardrails in smart reports](../15-Claude-AI-Features/get-started-with-smart-reports.md#h_7b22bb48c1)**.
 
@@ -101,6 +101,8 @@ Delegates cannot:
 - See reports other people ran, unless someone shares the report with them
 
 - Rename, archive, or delete reports
+
+- Ask Claude about your organization's usage with Smart Reports MCP (beta)
 
 - Open **Manage access** or change who can run reports
 
@@ -126,4 +128,4 @@ They aren't on the **Custom roles** access level, which custom roles (including 
 
 ### Can a delegate see individual users' names or emails?
 
-Only if your organization's **Allow attribution to individual users** setting is on. It is off by default.
+Emails and session IDs show only if your organization's **Allow attribution to individual org members** setting is on. It's off by default. When it's off, Claude also removes names from report text, but it can miss one.

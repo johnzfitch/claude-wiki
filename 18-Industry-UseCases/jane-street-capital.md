@@ -2,7 +2,7 @@
 title: "Jane Street Capital Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/jane-street-capital"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:21:57Z"
+fetched_at: "2026-12-18T06:28:43Z"
 tags: ["api", "case-studies"]
 ---
 

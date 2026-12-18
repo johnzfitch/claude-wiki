@@ -2,8 +2,8 @@
 title: "Troubleshoot SSH sessions in Claude Desktop - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop-ssh-troubleshooting"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-17T06:19:33Z"
-last_modified: "Thu, 17 Dec 2026 05:36:17 GMT"
+fetched_at: "2026-12-18T06:26:33Z"
+last_modified: "Fri, 18 Dec 2026 05:38:11 GMT"
 tags: ["api", "claude-code", "desktop", "hooks", "mcp"]
 ---
 
@@ -20,6 +20,7 @@ Back to top
   - [Changed or untrusted host key](#changed-or-untrusted-host-key)
   - [Check the host key from a terminal](#check-the-host-key-from-a-terminal)
   - [Check the keys that ssh already trusts](#check-the-keys-that-ssh-already-trusts)
+  - [Old encryption methods and Incompatible SSH server](#old-ssh-encryption-methods)
   - [Remote setup failure after SSH login](#failure-after-login)
 - [Stopped sessions](#stopped-sessions)
   - [Error cards in a session](#error-cards-in-a-session)
@@ -193,6 +194,14 @@ Rerun the same `ssh` command with `-v -S none` added, and don’t enter a passwo
 - **A fingerprint doesn’t match, or you can’t check it**: don’t connect again. Remove the saved key: under `Host '<name>' is known`, the line `Found key in <file>:<line>` names the file that contains it. Run `ssh-keygen -R "<name>" -f <file>`. If you keep host keys in more than one file, remove the key from each. If you can’t change a file, tell whoever manages your computer.
 - **Every fingerprint matches**: retry in Desktop. If Desktop refuses the key again, [get Desktop’s logs](#get-claude-desktops-logs).
 
+### [](#old-ssh-encryption-methods)Old encryption methods and `Incompatible SSH server`
+
+If an SSH server or your own key uses an old encryption method, you see the warning `Claude may stop connecting to <host>` or the error `Incompatible SSH server`. To see which method it is, select **Details** in the warning or **View details** in the error. Make the change for that method, then quit and reopen Claude Desktop:
+
+- **`SSH key exchange`, or `no matching key exchange method`**: update OpenSSH on the server, or on the jump host if the text says `jump host`. If its `sshd_config` has a `KexAlgorithms` line, add `ecdh-sha2-nistp521`, which Claude Desktop accepts, and reload `sshd`.
+- **`SSH key type ssh-dss (DSA)`**: create an Ed25519 key with `ssh-keygen -t ed25519`, and add its public key to `~/.ssh/authorized_keys` on the server. Set the connection’s **SSH key (optional)** field to the new private key’s path, then remove the DSA key from your SSH agent with `ssh-add -d` and that key’s path.
+- **`no matching` followed by `host key type`, `cipher`, or `MAC`**: ask the server’s administrator to update its SSH server
+
 ### [](#failure-after-login)Remote setup failure after SSH login
 
 These messages mean that the SSH login worked, but Claude Desktop couldn’t copy Claude Code to `~/.claude/remote/` on the remote machine or start it there:
@@ -229,7 +238,7 @@ If the same card keeps coming back, [get Desktop’s logs](#get-claude-desktops-
 While Claude Desktop is disconnected, a task can stop or wait, for example:
 
 - **Claude Code’s sign-in on the remote machine expired**: the task waits until Desktop reconnects, or stops with `Claude Code on <host> stopped when its sign-in ended`. To avoid this next time, follow [Keep a task running overnight](desktop-ssh.md#keep-a-task-running-overnight).
-- **Claude needs an approval or an answer from you**: to have Claude ask less often, see [Prepare a task before you disconnect](desktop-ssh.md#prepare-a-task-before-you-disconnect)
+- **Claude needs an approval or an answer from you**: to have Claude ask less often, see [Reduce permission prompts and questions](desktop-ssh.md#reduce-permission-prompts-and-questions)
 
 To continue a task that stopped while you were away, open its session, then select **Try again** or send a message in the task’s conversation.
 

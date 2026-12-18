@@ -2,8 +2,7 @@
 title: "Claude Tag | Add @Claude in any Slack thread"
 source_url: "https://www.claude.com/product/tag"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:21:57Z"
-last_modified: "Thu, 17 Dec 2026 06:17:45 GMT"
+fetched_at: "2026-12-18T06:28:47Z"
 tags: ["claude-ai", "slack"]
 ---
 
@@ -237,7 +236,7 @@ Claude has its own account in your systems, not a borrowed login. Every credenti
 
 ### Add it per channel
 
-Decide which tools Claude can reach and read. Confine sensitive connectors to a single private channel or enable broader access for specific tools and resources. Adjust any time from the admin console.
+Decide which tools Claude can reach and read. Confine sensitive plugins to a single private channel or enable broader access for specific tools and resources. Adjust any time from the admin console.
 
 What is Claude Tag?
 

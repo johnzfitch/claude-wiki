@@ -2,42 +2,41 @@
 title: "Browser and computer use with the SDK toolsets - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-sdk"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-10T06:25:19Z"
+fetched_at: "2026-12-18T06:27:04Z"
 tags: ["api", "sdk"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Browser and computer use with the SDK toolsets
-
-Copy page
-
-
 
 Run the browser use tool or the computer use tool from the Python or TypeScript SDK. The SDK runs the loop and the checks you configure, and you supply the browser or the desktop.
 
-Copy page
+
 
-
+Your browser**
 
-Browser and computer use SDK toolsets
+Your desktop**
 
-[Status](#feature-availability)  
+Status  
 Beta
 
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
+Models  
+- All latest models
+- [Some other models](#feature-availability)
 
-[APIs](#feature-availability)  
-- Messages API
-- Managed Agents Not supported
+APIs  
+- Messages API
+- Managed Agents
 
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google Cloud
+- Microsoft Foundry
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 With the browser and computer toolsets in the Python and TypeScript SDKs, you can build an agent that works in a web browser or on a desktop. It can use applications with no programmatic interface. Through the [browser use tool](agents-and-tools-tool-use-browser-use-tool.md), Claude navigates, reads, and interacts with webpages. Through the [computer use tool](agents-and-tools-tool-use-computer-use-tool.md), Claude receives screenshots of a desktop and uses the mouse and keyboard.
 
@@ -996,118 +995,154 @@ Guardrails for any application that reads untrusted content.
 
 ## Availability
 
-Browser and computer use SDK toolsets
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Beta
+Beta
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5, Opus 4.8
+- Claude Sonnet 5
 
 Amazon Bedrock
 
 Status  
-Beta
+Beta
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
-Models  
-- Claude Fable 5.1, Fable 5
-- Claude Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5, Opus 4.8
+- Claude Sonnet 5
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Opus 5, Opus 4.8
+- Claude Sonnet 5
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5, Opus 4.8
+- Claude Sonnet 5
 
 Claude Models on Google Cloud (Google managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5, Opus 4.8
+- Claude Sonnet 5
 
 Microsoft Foundry (hosted on Azure)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
-Models  
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Opus 5, Opus 4.8
+- Claude Sonnet 5
 
 Microsoft Foundry (hosted on Anthropic)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5, Opus 4.8
+- Claude Sonnet 5
+
+[PreviousBrowser use tool](agents-and-tools-tool-use-browser-use-tool.md)[NextTool reference](agents-and-tools-tool-use-tool-reference.md)

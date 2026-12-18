@@ -2,46 +2,50 @@
 title: "Workflow runs - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/workflow-runs"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:23:35Z"
+fetched_at: "2026-12-18T06:27:56Z"
 tags: ["api"]
 ---
 
+2.  [Multiagent orchestration](managed-agents-multiagent-orchestration.md)
+
 # Workflow runs
-
-Copy page
-
-
 
 Follow an agent’s workflow runs: their states and events, when the work is done, requests while a run is open, budgets, and limits.
 
-Copy page
+
 
-
+
 
-Dynamic workflows
-
-Beta
+Fan outCombine
 
 Feature of  
-[Multiagent orchestration](managed-agents-multiagent-orchestration.md)
+- [Multiagent orchestration](managed-agents-multiagent-orchestration.md)
 
-[Models](#feature-availability)  
-- All models
+Status  
+Beta
 
-[APIs](#feature-availability)  
-- Managed Agents
+Models  
+- All models
 
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
+APIs  
+- Managed Agents
 
-[Beta header](#feature-availability)  
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
 - 
   Copy`managed-agents-2026-04-01`
 
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 A **workflow** is a program that an agent writes to run many agents and combine what they return. A **workflow run** is the execution of one workflow. **[Dynamic workflows](managed-agents-multiagent-orchestration.md#dynamic-workflows)** is the feature that lets an agent write workflows and start runs. You turn it on or off with the `workflows` setting in the agent’s `multiagent` block.
 
@@ -90,7 +94,7 @@ Run events arrive on the session’s event stream, which is the primary thread�
 | `workflow_run.status_ended` | The run ended. Always the last of the run’s `workflow_run.*` events. Includes `result`. | Read `result` (next table). The agent then gets a turn to read how the run ended. At the budget, or while the primary thread waits on your client, that turn comes later. After an interrupt, that turn might not come: send a `user.message`, or read `result` yourself. After an archive or termination, it doesn’t come. |
 | `workflow_run.error` | The server reports an error of a run, or a start that it refused. A run that ends in `error` gets this event, with the same error, before its `workflow_run.status_ended`. Includes `error`: a `type` and a `message` that is safe to log. `workflow_run_id` is `None` when no run was created. | Log it, and don’t take it as the run’s end. If `workflow_run_id` is `None`, no run started. Otherwise keep tracking the run until its `workflow_run.status_ended`. |
 
-With [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), the agent can read how a run ended while a call waits on your client.
+With [async tools](managed-agents-async-tools.md), the agent can read how a run ended while a call waits on your client.
 
 | `result` | Meaning |
 |----|----|
@@ -226,6 +230,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -322,7 +330,7 @@ with client.beta.sessions.events.stream(session_id) as stream:
 
 Send [`user.interrupt`](managed-agents-events-and-streaming.md#interrupt-the-agent) with no `session_thread_id`, or with the primary thread’s ID. It stops the agent’s turn. It ends no run. The session’s runs might pause or keep running, and their events might not show which. A paused run’s lifetime keeps passing, so the run can end with `timeout_error` while it’s paused.
 
-- **Waiting tool calls:** After the interrupt, a run thread’s tool call might still wait on your client. Answer each one. To cancel a call that asks for confirmation, deny it. To cancel an allowed custom tool call, send a result with `is_error` set to `true` and text in `content` that says why. While the session is `idle` with `requires_action`, a `user.message` returns 400, so answer the calls first. A session with async tools can accept it: see [Send a message while calls are open](https://platform.claude.com/docs/en/managed-agents/async-tools-manage#send-a-message-while-calls-are-open).
+- **Waiting tool calls:** After the interrupt, a run thread’s tool call might still wait on your client. Answer each one. To cancel a call that asks for confirmation, deny it. To cancel an allowed custom tool call, send a result with `is_error` set to `true` and text in `content` that says why. While the session is `idle` with `requires_action`, a `user.message` returns 400, so answer the calls first. A session with async tools can accept it: see [Send a message while calls are open](managed-agents-async-tools-manage.md#send-a-message-while-calls-are-open).
 - **Stopping the runs:** Send a `user.message` asking the agent to stop its runs. A stopped run ends with `result` `{"type": "stopped"}`. While the session is `idle` with `budget_reached`, a `user.message` returns 400 until you raise or remove the budget. Raising or removing it also resumes the runs that the budget paused, unless the interrupt also paused them.
 - **Continuing the runs:** Send a `user.message` asking the agent to continue its runs. After an interrupt, the runs might wait for this message. If the session is `idle` with `budget_reached`, raise or remove the budget first.
 - **Run results:** A run that ends after the interrupt still sends `workflow_run.status_ended`.
@@ -386,14 +394,11 @@ A thread’s own stream can get a `session.error` when one of its model requests
 - If its `retry_status.type` is `retrying`, the server is retrying the request, and the thread is still working.
 - If it’s `exhausted`, the thread has failed. If the workflow lets that failure end the run, the run ends with `program_error`, which doesn’t name the cause. Read the failed threads’ events to find it.
 
-The server also limits how much all of your organization’s sessions do each minute. A thread that meets this limit stops, with a `session.error` on its own stream whose message names a rate limit. Wait a minute before you ask the agent to continue. With async tools, the server instead retries a tool call that meets this limit. See [how scripts run with async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-rules#how-scripts-run).
+The server also limits how much all of your organization’s sessions do each minute. A thread that meets this limit stops, with a `session.error` on its own stream whose message names a rate limit. Wait a minute before you ask the agent to continue. With async tools, the server instead retries a tool call that meets this limit. See [how scripts run with async tools](managed-agents-async-tools-rules.md#how-scripts-run).
 
 ## Availability
 
-Dynamic workflows
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Dynamic workflows are the same across all supported platforms.
@@ -401,65 +406,61 @@ Availability requirements for Dynamic workflows are the same across all supporte
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousSession threads](managed-agents-session-threads.md)[NextScheduled deployments](managed-agents-scheduled-deployments.md)

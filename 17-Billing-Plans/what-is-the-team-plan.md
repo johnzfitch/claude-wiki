@@ -2,7 +2,7 @@
 title: "What is the Team plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9266767-what-is-the-team-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-17T06:21:20Z"
+fetched_at: "2026-12-18T06:28:33Z"
 tags: ["billing"]
 ---
 
@@ -53,7 +53,7 @@ Users with Standard seats on the Team plan can access the following:
 
   - Access to Claude Code to delegate coding tasks from concept to completion directly from your terminal.
 
-  - Access to **[Cowork](https://support.claude.com/en/articles/13345190-get-started-with-cowork)**.
+  - Access to **[Cowork](../15-Claude-AI-Features/get-started-with-cowork.md)**.
 
   - Access to projects, knowledge bases, and collaboration features.
 

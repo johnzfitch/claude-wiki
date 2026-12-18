@@ -2,21 +2,15 @@
 title: "What CMEK covers on Claude Platform - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-platform"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:23:29Z"
+fetched_at: "2026-12-18T06:27:38Z"
 tags: ["api"]
 ---
 
+2.  [Encryption keys (CMEK)](manage-claude-cmek.md)
+
 # What CMEK covers on Claude Platform
 
-Copy page
-
-
-
 Look up which Claude Platform data your key encrypts, what turns off or changes, and what stays under Anthropic’s key.
-
-Copy page
-
-
 
 For Claude Enterprise, see [What CMEK covers on Claude Enterprise](manage-claude-cmek-coverage-claude-enterprise.md).
 
@@ -52,12 +46,14 @@ The features that store this data stay available, but the data isn’t encrypted
 |----|----|
 | Existing data before key setup | Written before [your key takes effect](manage-claude-cmek-how-it-works.md#when-your-key-takes-effect). |
 | Data that isn’t at rest, and data with a TTL shorter than 24 hours | For example, cache. |
-| Activity Feed, audit logs, and telemetry network traffic such as OpenTelemetry (beta) | Kept under Anthropic’s key so that you can maintain compliance even if your key can’t be used. |
+| Activity Feed, audit logs, and telemetry network traffic such as OpenTelemetry | Kept under Anthropic’s key so that you can maintain compliance even if your key can’t be used. |
 | Claude Managed Agents (beta) [vault credential](managed-agents-vaults.md) values, such as OAuth tokens and client secrets | Write-only and never returned in API responses. |
 | [User profiles](manage-claude-user-profiles.md) | Profile fields such as `name` and `metadata`. Don’t store sensitive personal data in profile `metadata`. |
 | [Organization webhooks](manage-claude-organization-webhooks.md#if-your-default-workspace-uses-an-encryption-key) (beta): endpoint URLs and event types | Every field other than the name, description, and signing secret. |
 | Claude Console feedback | Ratings and comments that members choose to send with the **Feedback** option. No setting turns it off. |
-| [OpenTelemetry destination](manage-claude-opentelemetry-api.md#add-a-destination) (beta) request headers, such as the API key header of your observability platform | Write-only and never returned in API responses. |
+| [OpenTelemetry destination](manage-claude-opentelemetry-api.md#add-a-destination) settings, including the name, endpoint URLs, and request headers | Request header values are write-only and never returned in API responses. |
 | Account data for users in your organization | Includes names, email addresses, and profile pictures. |
 | Preserved records | Anthropic can preserve specific records [in three narrow cases](manage-claude-cmek-data-retention.md#limited-preservation-outside-your-key). |
 | Claude Code telemetry | When Claude Code connects through an LLM gateway or proxy (a custom `ANTHROPIC_BASE_URL`), CMEK does not apply to Claude Code’s operational telemetry. To turn this telemetry off, set the `DISABLE_TELEMETRY` environment variable to `1`, as described under [Telemetry services](../../13-Enterprise-Admin/data-usage.md#telemetry-services) in the Claude Code documentation. |
+
+[PreviousData retention and ZDR](manage-claude-cmek-data-retention.md)[NextCoverage: Claude Enterprise](manage-claude-cmek-coverage-claude-enterprise.md)

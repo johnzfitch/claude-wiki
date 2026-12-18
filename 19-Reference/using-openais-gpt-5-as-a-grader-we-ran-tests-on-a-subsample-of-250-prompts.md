@@ -2,7 +2,7 @@
 title: "Using OpenAI’s GPT-5 as a grader, we ran tests on a subsample of 250 prompts…"
 source_url: "https://www-cdn.anthropic.com/bb224ffec0bd87a4f885bd30b187606064a86ea5.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-17T06:21:10Z"
+fetched_at: "2026-12-18T06:28:45Z"
 tags: ["news-research", "prompting"]
 ---
 

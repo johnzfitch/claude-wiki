@@ -270,7 +270,7 @@ The `web_fetch` tool also opens only URLs that have already appeared in the sess
 | An MCP tool result | No |
 | A file attached to a user message | No |
 
-In a session with [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), Claude calls custom tools from scripts and not directly. A URL in a custom tool’s result can count only after two steps. First, Claude reads that the script has ended. Then, Claude writes the whole URL in a message or a later script. The URL can then count as if its source were marked Yes unless the result is marked `is_error: true`. This holds even if the tool only repeats input that a script built.
+In a session with [async tools](managed-agents-async-tools.md), Claude calls custom tools from scripts and not directly. A URL in a custom tool’s result can count only after two steps. First, Claude reads that the script has ended. Then, Claude writes the whole URL in a message or a later script. The URL can then count as if its source were marked Yes unless the result is marked `is_error: true`. This holds even if the tool only repeats input that a script built.
 
 In a multiagent session, `web_fetch` opens a URL from another agent only if it reached that agent through a source marked Yes. A custom tool’s result from a direct call counts as a source marked Yes. This holds even if Claude wrote its text, for example when the tool repeats its input. A URL can count even when it is written without `https://`, such as `example.com/docs`. The `web_fetch` tool cannot always open a link that shows words instead of its URL, such as “Contact support.” If the agent must fetch a URL that has not appeared in the session, send it in a user message.
 
@@ -298,7 +298,7 @@ The [`auto` policy](managed-agents-permission-policies.md#let-the-server-evaluat
 
 `auto` treats text in `user.message` events and the description in a `user.define_outcome` event as your instruction, including end-user text you relay. `auto` can also read earlier tool results, and text in a result can influence how the server evaluates a later call. See [Let the server evaluate each call with `auto`](managed-agents-permission-policies.md#let-the-server-evaluate-each-call-with-auto).
 
-A paused session waits indefinitely, so an unattended session needs a client that answers paused calls or interrupts the session. In a session with async tools, a call that waits for approval doesn’t stop the agent’s other work. See [Approvals hold one call](https://platform.claude.com/docs/en/managed-agents/async-tools-safety#approvals-hold-one-call).
+A paused session waits indefinitely, so an unattended session needs a client that answers paused calls or interrupts the session. In a session with async tools, a call that waits for approval doesn’t stop the agent’s other work. See [Approvals hold one call](managed-agents-async-tools-safety.md#approvals-hold-one-call).
 
 Review each paused call before you allow it. A client that allows every call without showing it to a person is the same as `always_allow`. See [Respond to confirmation requests](managed-agents-permission-policies.md#respond-to-confirmation-requests) and [See how each call was evaluated](managed-agents-permission-policies.md#see-how-each-call-was-evaluated).
 

@@ -22,7 +22,7 @@ Anthropic provides four kinds of official tooling for building with the Claude A
 
 - **CLI:** The `ant` command-line tool for shell scripting and interactive use.
 - **Client SDKs:** General-purpose Messages API clients for Python, TypeScript, C#, Go, Java, PHP, and Ruby. They also cover [Claude Managed Agents](managed-agents-overview.md) and most of the [Admin API](manage-claude-admin-api.md). Each SDK provides idiomatic interfaces, type safety, and built-in support for streaming, retries, error handling, and [OpenTelemetry tracing](manage-claude-opentelemetry-sdk.md).
-- **Terraform provider:** The `anthropics/anthropic` [Terraform provider](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform) for managing Claude Platform resources, such as workspaces and agents, as code.
+- **Terraform provider:** The `anthropics/anthropic` [Terraform provider](cli-sdks-libraries-sdks-terraform.md) for managing Claude Platform resources, such as workspaces and agents, as code.
 - **Libraries and integrations:** Packages and compatibility layers that expose Claude inside another framework’s API surface rather than the Messages API directly.
 
 
@@ -35,7 +35,7 @@ For the full API specification, see the [API reference](../Endpoints/overview.md
 
 Shell scripting, typed flags, response transforms
 
-[Terraform](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform)
+[Terraform](cli-sdks-libraries-sdks-terraform.md)
 
 Declarative management of Claude Platform resources
 

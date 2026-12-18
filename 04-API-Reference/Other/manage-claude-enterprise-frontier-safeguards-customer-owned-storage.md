@@ -2,21 +2,15 @@
 title: "Customer-owned storage - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-owned-storage"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-10T06:25:39Z"
+fetched_at: "2026-12-18T06:26:50Z"
 tags: ["api", "rag"]
 ---
 
+2.  [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md)
+
 # Customer-owned storage
 
-Copy page
-
-
-
 Keep data in a bucket in your own cloud account.
-
-Copy page
-
-
 
 Cloud platform
 
@@ -28,7 +22,7 @@ Amazon S3Google Cloud Storage
 
 
 
-Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 
 With Enterprise Frontier Safeguards (EFS), you bring your own storage and store your own data, under your own access policies and audit logging. Anthropic deletes prompts and responses promptly after the relevant response has been generated and they are written to your bucket. You provide storage for:
 
@@ -118,3 +112,5 @@ The retention period for Sealed Safety Data is up to 28 days after you send the 
 Your bucket’s own lifecycle rules delete each object of Sealed Safety Data after it’s 28 days old and permanently remove it at least a day later.
 
 Anthropic deletes an object from your bucket once everything in it is past the retention period. You don’t set up any cleanup. [Old versions and some objects stay longer](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#what-removes-data).
+
+[PreviousEnterprise Frontier Safeguards FAQ](manage-claude-enterprise-frontier-safeguards-faq.md)[NextSet up customer-owned storage](manage-claude-enterprise-frontier-safeguards-external-storage.md)

@@ -2,8 +2,8 @@
 title: "Changelog | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 category: "19-Reference"
-fetched_at: "2026-12-17T06:19:54Z"
-last_modified: "Thu, 17 Dec 2026 06:18:42 GMT"
+fetched_at: "2026-12-18T06:27:40Z"
+last_modified: "Fri, 18 Dec 2026 06:23:34 GMT"
 tags: ["api", "claude-code", "desktop", "enterprise", "mcp", "news-research", "plugins", "sdk"]
 ---
 
@@ -140,6 +140,78 @@ Team
 Get updates by RSS
 
 
+Dec 17, 2026
+
+Dec 17, 2026
+
+## [Claude Sheets is now generally available](https://support.claude.com/changelog/claude-sheets-is-generally-available)
+
+Ask for a tracker, budget, or financial model, and Claude builds a working sheet that you, your team, and Claude can edit together.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
+Dec 17, 2026
+
+## [Claude Whiteboards is now generally available](https://support.claude.com/changelog/claude-whiteboards-is-now-generally-available)
+
+Claude Whiteboards, where your team brainstorms with Claude on a shared board, is now generally available.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
+Dec 17, 2026
+
+## [Claude Motion is now generally available](https://support.claude.com/changelog/claude-motion-is-now-generally-available)
+
+Claude Motion is now generally available on Team and Enterprise plans: animate your charts, text, shapes, and images, then change any word, number, or timing.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)
+
++2
+
+Dec 17, 2026
+
+## [Claude Data certified queries and live sharing now generally available](https://support.claude.com/changelog/claude-data-certified-queries-live-sharing-ga)
+
+Certified queries and live sharing in Claude Data are now out of beta.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
+Dec 17, 2026
+
+## [Smart Reports MCP is now available in beta](https://support.claude.com/changelog/smart-reports-mcp)
+
+Smart Reports MCP lets Claude Enterprise admins ask Claude in a chat how their organization uses Claude.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)
+
++4
+
+Dec 17, 2026
+
+## [Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers](https://support.claude.com/changelog/enterprise-frontier-safeguards-for-platforms-beta)
+
+Companies building products on Claude can now offer their eligible customers zero data retention with Enterprise Frontier Safeguards, now in beta.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Safeguards](https://support.claude.com/changelog?feature=safeguards)
+
++3
+
+Dec 17, 2026
+
+## [Dictate with quick write](https://support.claude.com/changelog/dictate-with-quick-write)
+
+Quick write, now rolling out in beta, lets you dictate with Claude in other apps on macOS, Windows, and Linux (X11), and what you say is typed where your cursor is.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Voice](https://support.claude.com/changelog?feature=voice)[Claude](https://support.claude.com/changelog?product=claude)
+
++2
+
 Dec 16, 2026
 
 Dec 16, 2026
@@ -161,6 +233,14 @@ OpenTelemetry for the Claude Platform is now generally available, so you can tra
 [Generally available](https://support.claude.com/changelog?stage=ga)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Managed Agents](https://support.claude.com/changelog?product=claude-managed-agents)
 
 +1
+
+Dec 16, 2026
+
+## [Connect multiple Google accounts](https://support.claude.com/changelog/connect-multiple-google-accounts)
+
+You can now connect more than one Gmail, Google Calendar, or Google Drive account, so you can search all your inboxes or find a time that works across your calendars in a single chat.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)[Individual](https://support.claude.com/changelog?account=individual)
 
 Dec 16, 2026
 
@@ -261,87 +341,5 @@ Now hatching on Pro, Max, and Ultra accounts through Jan 3.
 [Generally available](https://support.claude.com/changelog?stage=ga)[Claude Code](https://support.claude.com/changelog?product=claude-code)[Desktop](https://support.claude.com/changelog?surface=desktop)
 
 +4
-
-Dec 15, 2026
-
-## [Salesforce in Claude is now generally available](https://support.claude.com/changelog/salesforce-in-claude-is-generally-available)
-
-Salesforce in Claude is now generally available on Team and Enterprise plans, with new skills for Marketing, Revenue Cloud, and B2B Commerce.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
-
-Dec 15, 2026
-
-## [SSH sessions in Claude Desktop are now generally available](https://support.claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available)
-
-SSH sessions in Claude Desktop's Code tab are now generally available, so you can run Claude Code on a remote machine you manage.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Claude Code](https://support.claude.com/changelog?product=claude-code)[Desktop](https://support.claude.com/changelog?surface=desktop)
-
-+4
-
-Dec 15, 2026
-
-## [MCP events are now in beta in Claude Code](https://support.claude.com/changelog/mcp-event-subscriptions-in-claude-code)
-
-We’re testing a way for Claude Code to react to events from MCP servers, and we’d like your feedback.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude Code](https://support.claude.com/changelog?product=claude-code)
-
-+2
-
-Dec 14, 2026
-
-Dec 14, 2026
-
-## [Claude Design is now built into Claude](https://support.claude.com/changelog/claude-design-built-into-claude)
-
-You can now go from an idea to a design in the same Claude conversation, so we closed the separate site at claude.ai/design on December 14, 2026.
-
-[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Design](https://support.claude.com/changelog?feature=design)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
-
-Dec 14, 2026
-
-## [Home is now available in Organization settings](https://support.claude.com/changelog/home-in-organization-settings)
-
-Home puts next steps for your organization on one page.
-
-[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)[Team](https://support.claude.com/changelog?account=team)
-
-+1
-
-Dec 14, 2026
-
-## [Plugins API is now generally available](https://support.claude.com/changelog/plugins-api-is-generally-available)
-
-Claude Enterprise admins can now manage their organization's plugins from their own tools and release pipelines with the generally available Plugins API.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Plugins](https://support.claude.com/changelog?feature=plugins)
-
-+3
-
-Dec 14, 2026
-
-## [Move chats into projects](https://support.claude.com/changelog/move-chats-into-projects)
-
-You can now move your own chats into your private projects, in beta on Pro, Max, and Ultra plans.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Projects](https://support.claude.com/changelog?feature=projects)[Claude](https://support.claude.com/changelog?product=claude)
-
-+1
-
-Dec 14, 2026
-
-## [Ask Claude for a Home Screen widget](https://support.claude.com/changelog/home-screen-widgets-from-claude)
-
-In the Claude app for iPhone, iPad, and Android, you can now ask Claude for a personal Home Screen widget, in beta on Pro, Max, and Ultra plans.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)[Mobile](https://support.claude.com/changelog?surface=mobile)
-
-+1
 
 [View more](https://support.claude.com/changelog?page=2)

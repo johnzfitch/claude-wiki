@@ -2,21 +2,15 @@
 title: "Add and attach an encryption key with the Admin API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-admin-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-10T06:25:24Z"
+fetched_at: "2026-12-18T06:26:49Z"
 tags: ["api"]
 ---
 
+2.  [Encryption keys (CMEK)](manage-claude-cmek.md)
+
 # Add and attach an encryption key with the Admin API
 
-Copy page
-
-
-
 Create, validate, and attach a customer-managed encryption key with three Admin API calls.
-
-Copy page
-
-
 
 Use the Admin API to create, validate, and attach a customer-managed encryption key (CMEK) on Claude Platform. On Claude Enterprise, Claude Platform on AWS, or [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), [choose your setup page](manage-claude-cmek.md#set-it-up) and follow its steps.
 
@@ -25,6 +19,7 @@ Creating an external key is what **Add key** does in the Claude Console, and val
 ## Before you start
 
 - CMEK is [turned on for your organization](manage-claude-cmek.md#availability).
+- The Compliance API is on, and Anthropic has [approved your organization for Access Transparency](manage-claude-access-transparency.md#access-transparency-with-customer-managed-keys).
 - You have an [Admin API key](manage-claude-admin-api-keys.md). The samples read it from `ANTHROPIC_API_KEY`.
 - You’ve created your key in [AWS KMS](manage-claude-cmek-aws-kms.md#encryption-key-setup), [Google Cloud KMS](manage-claude-cmek-google-cloud-kms.md#encryption-key-setup), or [Azure Key Vault](manage-claude-cmek-azure-key-vault.md#encryption-key-setup), and kept the values the setup steps tell you to copy.
 - You have a workspace that [retains data](manage-claude-cmek-data-retention.md#data-retention), ideally a new one, because [existing data stays under Anthropic’s key](manage-claude-cmek-how-it-works.md#when-your-key-takes-effect).
@@ -35,9 +30,9 @@ Creating an external key is what **Add key** does in the Claude Console, and val
 
     ### Create the external key
 
-    AWS
-    Google Cloud
-    Azure
+    AWSAWS
+    Google CloudGoogle Cloud
+    AzureAzure
 
     AWS
 
@@ -52,9 +47,11 @@ Creating an external key is what **Add key** does in the Claude Console, and val
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -83,9 +80,9 @@ Creating an external key is what **Add key** does in the Claude Console, and val
     Java
     PHP
     Ruby
+    Rust
 
     Python
-
     
 
     ``` shiki
@@ -122,9 +119,9 @@ Creating an external key is what **Add key** does in the Claude Console, and val
     Java
     PHP
     Ruby
+    Rust
 
     Python
-
     
 
     ``` shiki
@@ -172,9 +169,11 @@ Creating an external key is what **Add key** does in the Claude Console, and val
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -214,9 +213,11 @@ Creating an external key is what **Add key** does in the Claude Console, and val
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -231,3 +232,5 @@ Creating an external key is what **Add key** does in the Claude Console, and val
     ```
 
     The response shows the attached key’s ID in `external_key_id`. If the request is refused, [look up the error](manage-claude-cmek-troubleshooting.md#refused).
+
+[PreviousLimit key to workspaces](manage-claude-cmek-aws-kms-workspaces.md)[NextUse a key with EFS](manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md)

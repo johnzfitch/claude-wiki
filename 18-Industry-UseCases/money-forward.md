@@ -2,7 +2,7 @@
 title: "Money Forward Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/money-forward"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:20:50Z"
+fetched_at: "2026-12-18T06:28:30Z"
 tags: ["case-studies", "claude-code", "evaluation"]
 ---
 

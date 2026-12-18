@@ -2,25 +2,19 @@
 title: "Safety Case files - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-case-files"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-10T06:25:26Z"
+fetched_at: "2026-12-18T06:26:54Z"
 tags: ["api"]
 ---
 
+2.  [Safety Cases](manage-claude-enterprise-frontier-safeguards-flagged-cases.md)
+
 # Safety Case files
-
-Copy page
-
-
 
 The files that Anthropic writes to your Case bucket and the response file that your team writes back.
 
-Copy page
-
-
-
 
 
-Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 
 This page describes the Safety Case and Transcript files in your [Case bucket](manage-claude-enterprise-frontier-safeguards-faq.md#glossary) and the format of each. You select that bucket under **Safety Case and Transcript storage**. To set up that bucket, see [Set up customer-owned storage](manage-claude-enterprise-frontier-safeguards-external-storage.md). To learn how your team reviews and responds to a Safety Case, see [Review Safety Cases](manage-claude-enterprise-frontier-safeguards-flagged-cases.md).
 
@@ -229,3 +223,5 @@ When Anthropic reads a valid response, it rewrites the Safety Case file with `st
 - **`status.reason` is `null`:** This can happen even if Anthropic has your response. On Claude Platform, read the Safety Case through the [Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md), which always gives a reason.
 
 A closed Safety Case doesn’t reopen, and Anthropic ignores a response file written after it closes.
+
+[PreviousSafety Cases](manage-claude-enterprise-frontier-safeguards-flagged-cases.md)[NextSafety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md)

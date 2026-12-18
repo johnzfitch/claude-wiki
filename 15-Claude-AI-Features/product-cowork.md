@@ -2,8 +2,7 @@
 title: "Claude Cowork | Claude by Anthropic"
 source_url: "https://www.claude.com/product/cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:21:02Z"
-last_modified: "Thu, 17 Dec 2026 06:10:13 GMT"
+fetched_at: "2026-12-18T06:28:49Z"
 tags: ["claude-ai", "plugins"]
 ---
 
@@ -73,10 +72,10 @@ Prompt
 
 Every Monday morning, build last week's marketing readout. Pull web views and signups from Amplitude, and the newsletter, social, and webinar numbers from Marketing/Channel-tracker in Drive. Compare everything to the week before. Slide one: company name and the week. Slide two: awareness metrics with anything that moved more than 10% flagged. Slide three: consideration metrics, same flags. Note any trend worth watching and anything you couldn't pull. Save to Marketing/Weekly in Drive.
 
-Connectors
+Plugins
 
-- [Amplitude](https://www.claude.com/marketplace/connectors/amplitude)
-- [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
+- [Amplitude](https://www.claude.com/marketplace/plugins/amplitude-connector)
+- [Microsoft 365](https://www.claude.com/marketplace/plugins/microsoft-365)
 
 ### Schedule recurring reports, ready for review
 
@@ -98,7 +97,7 @@ Hand off the read-back. Point Claude at a quarter of call notes and come back to
 
 Plugins bundle your tools, knowledge, and workflows into a single install so Claude shows up as a specialist from day one.
 
-[Browse plugins](../08-Plugins-Skills/claude-com-plugins.md)
+[Browse plugins](../04-API-Reference/Other/partners-mcp.md)
 
 ### Skills
 
@@ -106,11 +105,11 @@ Domain knowledge and best practices baked in
 
 [Learn more](../08-Plugins-Skills/claude-com-skills.md)
 
-### Connectors
+### Tools
 
 Claude connects to the tools you already use
 
-[Learn more](../04-API-Reference/Other/partners-mcp.md)
+[Learn more](https://www.claude.com/marketplace/plugins)
 
 ### Sub-agents
 
@@ -118,7 +117,7 @@ Specialized agents that handle specific tasks end-to-end
 
 Customize Cowork with plugins
 
-Bundle any skills, connectors, and sub-agents together to turn Claude into a specialist for your role, team, and company.
+Bundle any skills, tools, and sub-agents together to turn Claude into a specialist for your role, team, and company.
 
 [Read more](https://www.claude.com/resources/articles/cowork-plugins)
 
@@ -201,7 +200,7 @@ Claude Cowork takes real actions on your files and in connected tools. Enterpris
 
 You choose the folders and tools. Claude is designed to work only within what you choose. Deleting anything needs your approval.
 
-[Learn more (opens in new tab)](https://support.claude.com/en/articles/13364135-use-cowork-safely)
+[Learn more (opens in new tab)](use-cowork-safely.md)
 
 ### Claude asks before acting
 
@@ -307,7 +306,7 @@ Per month
 
 ### Team
 
-Claude Cowork and the Slack connector are included in your Team plan standard and premium seats. Includes self-serve seat management and extra usage of the API rates.
+Claude Cowork and the Slack plugin are included in your Team plan standard and premium seats. Includes self-serve seat management and extra usage of the API rates.
 
 \$20
 
@@ -347,7 +346,7 @@ Yes. Start a task from your phone, and Claude keeps working in the cloud even wh
 
 ### What does computer use mean?
 
-Computer use lets Claude interact directly with your screen to open apps, navigate your browser, or run tools. Claude reaches for your connectors and integrations first, falls back to your browser when needed, and only uses your screen as a last resort. This matters because using a direct integration is faster and more precise than navigating through the screen.
+Computer use lets Claude interact directly with your screen to open apps, navigate your browser, or run tools. Claude reaches for your plugins and integrations first, falls back to your browser when needed, and only uses your screen as a last resort. This matters because using a direct integration is faster and more precise than navigating through the screen.
 
 When Claude does interact with your screen, it is designed to ask permission before accessing each application. You can see what it's doing and can stop it at any step. Computer use is in research preview for both Cowork and Claude Code.
 
@@ -363,7 +362,7 @@ Cowork can understand the following file types:
 - **Notebooks:** Jupyter notebooks (.ipynb)
 - **Code files:** Pretty much any programming language: Python (.py), JavaScript (.js), TypeScript (.ts), React (.jsx, .tsx), Java, C/C++, Go, Rust, Ruby, PHP, SQL, shell scripts, etc.
 
-You can also use Connectors to view additional files.
+You can also use plugins to view additional files.
 
 ### Does Claude Cowork use more of my rate limit?
 

@@ -68,17 +68,11 @@ LLM-optimized documentation index.
 Source: https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers
 Path: 04-API-Reference/About/about-claude-api-credits-for-subscribers.md
 
+2.  [Pricing](../../17-Billing-Plans/about-claude-pricing.md)
+
 # API credits for Max, Ultra, and Team plans
 
-Copy page
-
-
-
 Claim the monthly Claude Platform credits included with Claude Max, Ultra, and Team plans, and learn what they cover.
-
-Copy page
-
-
 
 Claude Max, Ultra, and Team plans include monthly credits for the Claude API. To claim them, you link a [Claude Console](../Other/platform-claude-com-playground.md) organization to your plan. Credits then arrive in that organization each billing cycle (or monthly for annual plans), and you can use them to build and run your own applications and agents. You don’t need to add a payment method to Claude Platform.
 
@@ -230,6 +224,8 @@ Your monthly cost depends mainly on the model you choose and how often your appl
 - [Workspaces](../Other/manage-claude-workspaces.md)
 - [Pricing](../../17-Billing-Plans/about-claude-pricing.md)
 - [Help Center: API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)
+
+[PreviousPricing](../../17-Billing-Plans/about-claude-pricing.md)[NextModel cards](../Other/resources-overview.md)
 
 ---
 

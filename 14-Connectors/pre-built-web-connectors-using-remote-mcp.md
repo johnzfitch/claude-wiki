@@ -2,13 +2,11 @@
 title: "Use connectors to extend Claude's capabilities | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11176164-pre-built-web-connectors-using-remote-mcp"
 category: "14-Connectors"
-fetched_at: "2026-12-17T06:20:48Z"
+fetched_at: "2026-12-18T06:27:16Z"
 tags: ["connectors", "enterprise", "security"]
 ---
 
 # Use connectors to extend Claude's capabilities
-
-Updated today
 
 
 This guide explains how to enable and use connectors with Claude to enhance its capabilities.
@@ -73,7 +71,7 @@ To connect a service from the directory:
 
 5.  Configure any specific settings or permissions as needed.
 
-If you see **No account needed**, you can create an account with the service as you connect it. Learn more about **[using your Claude account to sign in to other apps](../21-Account-Support/use-your-claude-account-to-sign-in-to-other-apps-claude-help-center.md)**.
+If you see **No account needed**, you can create an account with the service as you connect it. Learn more about **[using your Claude account to sign in to other apps](https://support.claude.com/en/articles/19079089)**.
 
 **Important:** When connecting to a service, you're granting Claude permission to access and potentially modify data within that service based on your account permissions. Only connect services you trust and need for your workflows.
 
@@ -143,7 +141,7 @@ To configure action restrictions:
 
 **Note:** Action restrictions work alongside source-system permissions. Even when you allow a write action in Claude, a person still needs the underlying permission in the source system to make that change. Restricting actions in Claude never grants more access than the source system permits—it only narrows it.
 
-**Note:** On Enterprise plans, a member's custom role can also limit connector permissions. Claude applies the stricter of the role's permission and the setting you choose here, so "Always allow" doesn't raise members above a role set to "Always ask". Role limits apply only to members whose role is set to “Custom,” so an Owner or Admin testing with their own account may not see what those members see. Learn more about **[connector permissions in custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md#h_979e558d00)**.
+**Note:** On Enterprise plans, a member's custom role can also limit connector permissions. Claude applies the stricter of the role's permission and the setting you choose here, so "Always allow" doesn't raise members above a role set to "Always ask". Role limits apply only to members whose role is set to “Custom,” so an Owner or Admin testing with their own account may not see what those members see. Learn more about **[connector permissions in custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_979e558d00)**.
 
 ### Turn on file transfers
 
@@ -153,7 +151,7 @@ On Team and Enterprise plans, file transfers with connectors (beta) are off unti
 
 2.  Under **File transfers**, turn on **File uploads to connectors**, **File downloads from connectors**, or both.
 
-Learn more about **[managing file transfers on Team and Enterprise plans](../15-Claude-AI-Features/send-files-to-connected-apps-and-save-files-from-them-claude-help-center.md)**.
+Learn more about **[managing file transfers on Team and Enterprise plans](https://support.claude.com/en/articles/18534325)**.
 
 ------------------------------------------------------------------------
 

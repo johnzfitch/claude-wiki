@@ -2,7 +2,7 @@
 title: "Offer linked billing in your platform | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18467110-offer-linked-billing-in-your-platform"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-17T06:21:14Z"
+fetched_at: "2026-12-18T06:27:40Z"
 tags: ["api", "billing"]
 ---
 
@@ -93,7 +93,7 @@ A new app starts in testing. Only the test users you list (up to 10) can link it
 
 To pay for your own usage, send requests without `billing_policy`.
 
-For the full steps and header values, see the **[Claude Platform Docs](../04-API-Reference/Other/manage-claude-oauth-apps-organization-billing-connections.md)**.
+For the full steps and header values, see the **[Claude Platform Docs](../04-API-Reference/Other/platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md)**.
 
 ## What customers see when they link
 

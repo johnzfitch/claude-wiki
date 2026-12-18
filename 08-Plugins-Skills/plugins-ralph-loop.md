@@ -2,27 +2,49 @@
 title: "Ralph Loop | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/ralph-loop"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-17T06:20:02Z"
-last_modified: "Thu, 17 Dec 2026 06:12:21 GMT"
+fetched_at: "2026-12-18T06:26:25Z"
+last_modified: "Fri, 18 Dec 2026 06:22:41 GMT"
 tags: ["plugins"]
 ---
 
 # Ralph Loop
 
-Anthropic verified
-
 Continuous self-referential AI loops for interactive iterative development, implementing the Ralph Wiggum technique. Run Claude in a while-true loop with the same prompt until task completion.
 
+[Add to Claude](https://claude.ai/plugins/id/48e3588f-27ee-4b25-b847-871b82501868%40anthropic-plugin-directory)
+
+(opens in new tab)
+
+- 
+
+  Developer tier
+
+  Verified plugins come from developers whose identity Anthropic has verified. [Learn more](https://claude.com/docs/connectors/verification).
+
+  Verified
 - 
 
   Install in
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/plugins/ralph-loop)
+  Categories [Claude history](https://www.claude.com/marketplace/plugins?topic=topic-claude-history)
 - 
 
   Installs 196,527
+
+- 
+
+  Safety and access Can run code without asking
+- 
+
+  Source [GitHub](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/plugins/ralph-loop)
+- 
+
+  Version v1.0.1 (Dec 16, 2026)
+- 
+
+  Listed January 2026
 
 Ralph Loop enables iterative, self-referential AI development loops where Claude works on the same task repeatedly until completion. The plugin intercepts session exits via a stop hook and automatically re-feeds your prompt while preserving all file modifications and git history between iterations. This creates autonomous improvement cycles where Claude can refine its work based on test failures and previous attempts.
 
@@ -30,40 +52,78 @@ The technique is ideal for well-defined projects with clear success criteria, gr
 
 **How to use:** Start an iterative session with `/ralph-loop "your prompt here" --max-iterations 10 --completion-promise "DONE"`. The loop continues until Claude outputs the completion promise or reaches the iteration limit. Cancel anytime with `/cancel-ralph`. Write prompts with explicit completion criteria and success metrics for best results.
 
-## Other plugins
+## What’s included
 
-### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
-Anthropic verified
+Commands (3)
 
-Frontend design skill for UI/UX implementation
+- /cancel-ralphCancel active Ralph Loop
 
-### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
+- /helpExplain Ralph Loop plugin and available commands
 
-Anthropic verified
+- /ralph-loopStart Ralph Loop in current session
 
-Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques
 
-### [Code Review](https://www.claude.com/marketplace/plugins/code-review)
+Hooks (1)
 
-Anthropic verified
+- StopRuns when Claude finishes responding
 
-Automated code review for pull requests using multiple specialized agents with confidence-based scoring
+## Related plugins
 
-### [Context7](https://www.claude.com/marketplace/plugins/context7)
+[View all plugins](https://www.claude.com/marketplace/plugins)
 
-Anthropic verified
-
-Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Context7's hosted remote MCP server (https://mcp.context7.com/mcp) — no local Node.js or npx required — to pull version-specific documentation and code examples directly from source repositories into your LLM context. Authenticate with Context7 when prompted.
-
-### [Code Simplifier](https://www.claude.com/marketplace/plugins/code-simplifier)
+### [Productivity](https://www.claude.com/marketplace/plugins/productivity)
 
 Anthropic verified
 
-Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality
+Manage tasks, plan your day, and build up memory of important context about your work. Syncs with your calendar, email, and chat to keep everything organized and on track.
 
-### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
+
+Add Productivity in Claude (opens in new tab)
+
+### [Enterprise Search](https://www.claude.com/marketplace/plugins/enterprise-search)
 
 Anthropic verified
 
-Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
+Search across all of your company's tools in one place. Find anything across email, chat, documents, and wikis without switching between apps.
+
+
+Add Enterprise Search in Claude (opens in new tab)
+
+### [Lovable](https://www.claude.com/marketplace/plugins/lovable)
+
+Anthropic verified
+
+Build, run and grow real apps from Claude with Lovable. Bundles the official Lovable MCP server (remote, OAuth 2.1) with 13 skills: launch pages, a CRM filled with lookalike customers, research and hiring trackers, plain-language answers from an app's live database, a workspace security review, root-cause fixes shipped live, and idea, spreadsheet or Claude Design to a working app. Every skill asks before spending credits and before publishing.
+
+
+Add Lovable in Claude (opens in new tab)
+
+### [Session Report](https://www.claude.com/marketplace/plugins/session-report)
+
+Anthropic verified
+
+Generate an explorable HTML report of Claude Code session usage — tokens, cache efficiency, subagents, skills, and the most expensive prompts — from local ~/.claude/projects transcripts.
+
+
+Add Session Report in Claude (opens in new tab)
+
+### [Project Artifact](https://www.claude.com/marketplace/plugins/project-artifact)
+
+Anthropic verified
+
+Generate and publish a project status artifact — an opinionated, tabbed status page (overview & success criteria, the workstream sequence, next steps, plus background / plan / risks & open questions / decisions-FAQ when they earn a tab) published via the built-in Artifact tool to a default-private claude.ai page the user can share with teammates. Each artifact is backed by a per-project config, so 'refresh the artifact' re-gathers live state, redeploys the same URL, and reports only the delta.
+
+
+Add Project Artifact in Claude (opens in new tab)
+
+### [Cognee Memory](https://www.claude.com/marketplace/plugins/cognee-memory)
+
+Anthropic verified
+
+Cognee knowledge graph memory for Claude Code — session-aware storage, auto-routing recall, and persistent learning across sessions. Supports local mode and Cognee Cloud.
+
+
+Add Cognee Memory in Claude (opens in new tab)
+
+View more

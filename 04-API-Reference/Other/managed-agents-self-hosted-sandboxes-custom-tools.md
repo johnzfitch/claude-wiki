@@ -2,46 +2,48 @@
 title: "Custom tools in self-hosted sandboxes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-custom-tools"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:23:50Z"
+fetched_at: "2026-12-18T06:27:52Z"
 tags: ["api", "mcp"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Environments](managed-agents-environments.md)
+4.  [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
+
 # Custom tools in self-hosted sandboxes
-
-Copy page
-
-
 
 Serve custom tools from a self-hosted sandbox worker, and wrap an MCP server inside your network as custom tools without running a tunnel.
 
-Copy page
-
-
-
-[Prebuilt self-hosted workers](managed-agents-self-hosted-sandboxes-workers.md)
+Feature  
+- [Prebuilt self-hosted workers](managed-agents-self-hosted-sandboxes-workers.md)
 
 Feature of  
-[Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
+- [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
 
-[Status](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
+Status  
 Beta
 
-[Models](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
-- All models
+Models  
+- All models
 
-[APIs](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
-- Managed Agents
+APIs  
+- Managed Agents
 
-[Cloud platforms](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
-- Claude API
-- Claude Platform on AWS
+Platforms  
+- Claude API
+- Claude Platform on AWS
 
-[Beta header](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
+Header  
 - 
   Copy`managed-agents-2026-04-01`
 
-[Data handling](managed-agents-self-hosted-sandboxes-workers.md#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)[Details](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)
 
 [Custom tools](managed-agents-tools.md#custom-tools) are tools your own code runs: the agent emits an `agent.custom_tool_use` event and waits for a matching `user.custom_tool_result`. Your worker can be that code. Because it runs inside your sandbox, the tool reaches the internal services, credentials, and network egress you configured for the sandbox, and nothing more.
 
@@ -89,9 +91,11 @@ To serve custom tools from a prebuilt worker, you need the SDK worker. The `ant`
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -168,9 +172,11 @@ The examples connect without authentication. To send credentials, configure the 
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -244,9 +250,11 @@ The examples connect without authentication. To send credentials, configure the 
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -327,3 +335,5 @@ Set a timeout on the MCP client for a faster and clearer failure. See [A wrapped
 ### Wrap only servers you operate or trust
 
 A wrapped tool’s name, description, and results enter the model’s context like any other tool’s. They are untrusted input that can influence what the agent does with its other tools, including `bash` on the worker host. Declare only the tools you intend the agent to use.
+
+[PreviousMemory stores in self-hosted sandboxes](managed-agents-self-hosted-sandboxes-memory.md)[NextMonitor and troubleshoot](managed-agents-self-hosted-sandboxes-operations.md)

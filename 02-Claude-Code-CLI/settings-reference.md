@@ -2,8 +2,8 @@
 title: "All settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/settings-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:35Z"
-last_modified: "Thu, 17 Dec 2026 05:36:54 GMT"
+fetched_at: "2026-12-18T06:27:27Z"
+last_modified: "Fri, 18 Dec 2026 05:40:57 GMT"
 tags: ["agents", "authentication", "claude-code", "desktop", "enterprise", "git", "hooks", "mcp"]
 ---
 
@@ -36,6 +36,7 @@ Every key below links to its entry. Scope lists the [files](settings.md#settings
 | [`allowManagedHooksOnly`](#allowmanagedhooksonly) | Run only the [hooks](../07-Hooks/hooks.md) your organization deploys | Hooks and automation | Managed |
 | [`allowManagedMcpServersOnly`](#allowmanagedmcpserversonly) | Make the managed [MCP](../06-MCP-Tools/General/mcp.md) allowlist the only one that applies | MCP | Managed |
 | [`allowManagedPermissionRulesOnly`](#allowmanagedpermissionrulesonly) | Make [managed settings](../13-Enterprise-Admin/managed-settings.md) the only settings source of [permission rules](permissions.md#managed-settings) | Permission settings | Managed |
+| [`allowMobileSimulatorToolsOutsideSandbox`](#allowmobilesimulatortoolsoutsidesandbox) | Let Claude use the [desktop](../16-Mobile-Desktop/desktop.md) iOS Simulator pane where managed settings require the sandbox | Tools | Managed |
 | [`allowNestedModelAccessUnderForceLogin`](#allownestedmodelaccessunderforcelogin) | Allow [`--nested-model-access`](../13-Enterprise-Admin/self-hosted-environments-reference.md#runner-cli-flags) on a self-hosted runner host that restricts login | Authentication and providers | Managed |
 | [`alwaysThinkingEnabled`](#alwaysthinkingenabled) | Turn [extended thinking](model-config.md#extended-thinking) off for every session | Model and responses | Any file |
 | [`apiKeyHelper`](#apikeyhelper) | Generate the [API credential](authentication.md#credential-management) with your own command | Authentication and providers | Any file |
@@ -99,7 +100,7 @@ Every key below links to its entry. Scope lists the [files](settings.md#settings
 | [`disableDirectMcpSkills`](#disabledirectmcpskills) | Turn [skills from MCP servers](../06-MCP-Tools/General/mcp.md#turn-on-skills-for-an-organization) other than connectors on or off for your organization | MCP | Managed |
 | [`disabledMcpjsonServers`](#disabledmcpjsonservers) | Reject specific servers from a project’s [`.mcp.json`](../06-MCP-Tools/General/mcp.md#project-scope) | MCP | Any file |
 | [`disableMobileSimulatorTools`](#disablemobilesimulatortools) | Block Claude’s tools in the [desktop](../16-Mobile-Desktop/desktop.md) iOS Simulator pane | Tools | Managed |
-| [`disableRemoteControl`](#disableremotecontrol) | Turn off [Remote Control](remote-control.md) everywhere it can start | Remote, desktop, and notifications | Any file |
+| [`disableRemoteControl`](#disableremotecontrol) | Turn off [Remote Control](remote-control.md) | Remote, desktop, and notifications | Any file |
 | [`disableRemotePreviewScripts`](#disableremotepreviewscripts) | Turn off scripts in HTML files that people open in the [desktop](../16-Mobile-Desktop/desktop.md#preview-html-files-in-ssh-and-wsl-sessions) app’s SSH and WSL sessions | Remote, desktop, and notifications | Managed |
 | [`disableSideloadFlags`](#disablesideloadflags) | Reject the CLI flags that sideload [plugins](../08-Plugins-Skills/plugins.md), [subagents](../09-Agents-Patterns/sub-agents.md), and [MCP servers](../06-MCP-Tools/General/mcp.md) | Enterprise and managed settings | Managed |
 | [`disableSkillShellExecution`](#disableskillshellexecution) | Stop [skills](../08-Plugins-Skills/skills.md) and custom commands from running inline shell | Plugins and skills | Any file |
@@ -445,11 +446,11 @@ This key has no effect when `availableModels` is unset or empty. See [Enforce th
 
 ### [](#fallbackmodel)`fallbackModel`
 
-Name backup models for Claude Code to try, in order, when your primary model is overloaded or unavailable. Claude Code switches to the next available model in the chain for the rest of the turn and shows a notice. Without a chain, Claude Code retries the same model and then surfaces the server’s error, and you retry or switch models yourself. A switch means one turn with a cold [prompt cache](prompt-caching.md#switching-models) on the fallback model; your next message tries the primary model first again.
+Name backup models for Claude Code to try, in order, when your primary model is overloaded or unavailable. Claude Code switches to the next available backup model for the rest of the turn and shows a notice. A switch means one turn with a cold [prompt cache](prompt-caching.md#switching-models) on the fallback model; your next message tries the primary model first again.
 
 - **Scope**: [`Any file`](#scopes)
 - **Type**: array of model aliases or IDs; `"default"` expands to the default model
-- **Default**: unset, so a failed request isn’t retried on another model
+- **Default**: unset
 - **Per-session overrides**: `--fallback-model` takes precedence over this key for one session
 
 This example tries Sonnet 5 first, then Haiku 5.5, when your primary model fails:
@@ -466,11 +467,11 @@ Unlike most array settings, this key doesn’t merge across settings files: the 
 
 ### [](#fastmode)`fastMode`
 
-Turn [fast mode](fast-mode.md) on for sessions where it’s available, for interactive work such as rapid iteration or live debugging where you want speed at a higher cost per token. You don’t usually edit this key yourself. Running `/fast` writes `fastMode: true` to `~/.claude/settings.json`, and running it again to turn fast mode off removes the key. On the Anthropic API, Fable 5.2, Opus 5.5, and Opus 5 support fast mode. Running `/fast` from an unsupported model other than Opus 4.8 switches you to Opus. See [Switch models while fast mode is on](fast-mode.md#switch-models-while-fast-mode-is-on). On Google Cloud’s Agent Platform, [`/fast` switches you to Fable 5.2](fast-mode.md#use-fast-mode-on-agent-platform) instead and doesn’t write this key, and Claude Code ignores a saved `true`.
+Turn [fast mode](fast-mode.md) on for sessions where it’s available, for interactive work such as rapid iteration or live debugging where you want speed at a higher cost per token. You don’t usually edit this key yourself. Running `/fast` writes `fastMode: true` to `~/.claude/settings.json`, and running it again to turn fast mode off removes the key. On the Anthropic API, Fable 5.2, Opus 5.5, and Opus 5 support fast mode. Running `/fast` there from an unsupported model other than Opus 4.8 switches you to Opus. See [Switch models while fast mode is on](fast-mode.md#switch-models-while-fast-mode-is-on). On [Google Cloud’s Agent Platform](fast-mode.md#use-fast-mode-on-agent-platform) and [Claude Models on Google Cloud (Anthropic managed)](fast-mode.md#use-fast-mode-on-claude-models-on-google-cloud-anthropic-managed), `/fast` doesn’t write this key, and Claude Code ignores a saved `true`.
 
 - **Scope**: [`Any file`](#scopes)
 - **Type**: Boolean
-  - `true`: Claude Code turns fast mode on for sessions where it’s available. On Fable 5.2, you must also [run `/fast` while using Fable 5.2](fast-mode.md#switch-models-while-fast-mode-is-on)
+  - `true`: Claude Code turns fast mode on for sessions where it’s available. For a saved `true` on Fable 5.2, you must also [run `/fast` while using Fable 5.2](fast-mode.md#switch-models-while-fast-mode-is-on)
   - `false`: fast mode stays off
 - **Default**: unset, so fast mode is off
 - **Per-session overrides**: [`CLAUDE_CODE_DISABLE_FAST_MODE`](env-vars.md) turns fast mode off for one session, and this key can’t turn it back on
@@ -662,12 +663,14 @@ Set `multiplier` above 1, up to 10, to mark every figure up. A markup requires C
 
 #### [](#fields-for-modelpricing)Fields for `modelPricing`
 
+The `modelPricing` key takes two fields:
+
 | Field | Type | What it does |
 |:---|:---|:---|
 | `multiplier` | number greater than 0 and at most 10 | Scales every cost Claude Code computes, whether or not an `overrides` row covers it. Below 1 is a discount, above 1 a markup |
-| `overrides` | map of model ID to a rate object with `input`, `output`, `cacheRead`, and `cacheWrite`, each 0 to 10000 | The USD-per-million-token rates for that model, all four required. `cacheWrite` covers both five-minute and one-hour cache writes. See [Which models a row applies to](#which-models-a-modelpricing-row-applies-to) |
+| `overrides` | map of model ID to a rate object with `input`, `output`, `cacheRead`, `cacheWrite5m`, and `cacheWrite1h`, each 0 to 10000 | The USD-per-million-token rates for that model. See [Which models a row applies to](#which-models-a-modelpricing-row-applies-to) |
 
-Claude Code uses a row’s rates exactly as you wrote them, without adding the fast-mode surcharge or the [US-only-inference rate](../17-Billing-Plans/about-claude-pricing.md). If you also set `multiplier`, Claude Code applies it on top of the row’s rates. Claude Code drops a row with a rate it can’t parse, or a `multiplier` it can’t parse, and keeps the rest; see [Fix a broken settings file](settings.md#fix-a-broken-settings-file).
+Each `overrides` row needs all five rates, except that the legacy `cacheWrite` fills in whichever cache write rate isn’t set. Versions before v2.1.334 require `cacheWrite`. To set Haiku 5.5’s [long-prompt rates](model-config.md#haiku-5-5-context-window-and-pricing), add a `longPrompt` object to its row, containing `abovePromptTokens: 100000`, `input`, `output`, `cacheRead`, `cacheWrite5m`, and `cacheWrite1h`. Requires v2.1.334 or later. Claude Code uses a row’s rates exactly as you wrote them, without adding the fast-mode surcharge or the [US-only-inference rate](../17-Billing-Plans/about-claude-pricing.md). If you also set `multiplier`, Claude Code applies it on top of the row’s rates. Claude Code drops a row with a rate it can’t parse, or a `multiplier` it can’t parse, and keeps the rest; see [Fix a broken settings file](settings.md#fix-a-broken-settings-file).
 
 #### [](#which-models-a-modelpricing-row-applies-to)Which models a `modelPricing` row applies to
 
@@ -1455,7 +1458,7 @@ managed-settings.json
 }
 ```
 
-Commands you type at the [`!` shell-mode prompt](interactive-mode.md#shell-mode-with-prefix) run [outside the sandbox](sandbox-reference.md#what-runs-outside-the-sandbox) in most sessions, whether `allowUnsandboxedCommands` is `true` or `false`.
+Commands you type at the [`!` shell-mode prompt](interactive-mode.md#shell-mode-with-prefix) run [outside the sandbox](sandbox-reference.md#what-runs-outside-the-sandbox) in most sessions, whether `allowUnsandboxedCommands` is `true` or `false`. When you set this key to `false` and `sandbox.enabled` to `true` in managed settings, Claude’s iOS Simulator tools are off on Claude Desktop v5.1231.0 or later. To turn them back on, see [Keep simulator tools on with a required sandbox](../16-Mobile-Desktop/desktop-ios-simulator.md#keep-simulator-tools-on-with-a-required-sandbox).
 
 ### [](#sandbox-filesystem)`sandbox.filesystem`
 
@@ -5350,6 +5353,8 @@ settings.json
 }
 ```
 
+If you deploy `disableRemoteControl` only to employees’ computers, [Desktop SSH sessions](../16-Mobile-Desktop/desktop.md#ssh-sessions) can still connect to Remote Control, because Claude Code runs on the remote machine and reads that machine’s settings.
+
 ### [](#disableremotepreviewscripts)`disableRemotePreviewScripts`
 
 Keep scripts from running when people [open an HTML file](../16-Mobile-Desktop/desktop.md#preview-html-files-in-ssh-and-wsl-sessions) in an SSH or WSL session, in the desktop app’s Browser pane or [**Files** pane](../16-Mobile-Desktop/desktop.md#open-and-edit-files). With the key set to `true`, the file pane shows the file as code. External browsing in the Browser pane is unaffected. The desktop app reads this key; the terminal CLI ignores it. Requires Claude Desktop v5.1231.0 or later for the Browser pane, and v7.37095.0 or later for the file pane. To stop scripts in the Browser pane’s HTML previews on versions before v5.1231.0, also set [`disableBrowserExternalNavigation`](#disablebrowserexternalnavigation), which turns off external browsing too. Before you set `disableBrowserExternalNavigation`, check [how it affects Cowork and chat](../16-Mobile-Desktop/desktop.md#external-browsing-settings-also-apply-to-cowork-and-chat).
@@ -5606,7 +5611,7 @@ A pin is an endpoint variable’s value set in a managed [`env`](#env) block. Wh
 
 - **`"customEndpoint"` sessions**: the variable that names the host, such as `ANTHROPIC_BASE_URL`
 - **Amazon Bedrock**: the AWS SDK’s `AWS_ENDPOINT_URL`, `AWS_ENDPOINT_URL_BEDROCK`, and `AWS_ENDPOINT_URL_BEDROCK_RUNTIME` variables when they point outside Bedrock’s own service. The session stays under `"bedrock"` rather than `"customEndpoint"`
-- **A gateway sign-in’s URL**: the session stays under `"gateway"`, and [`forceLoginGatewayUrl`](#forcelogingatewayurl) also counts as the pin
+- **A gateway sign-in’s URL**: the [`forceLoginGatewayUrl`](#forcelogingatewayurl) value in the machine’s own managed settings also counts as the pin
 
 Which `env` blocks count as pins depends on where the list is set:
 
@@ -5980,7 +5985,23 @@ managed-settings.json
 
 ## [](#tools)Tools
 
-Turn off specific tools in the [Claude Code desktop app](../16-Mobile-Desktop/desktop.md). The terminal CLI ignores these keys. For the tools themselves, see [Tools available to Claude](tools-reference.md).
+Control specific tools in the [Claude Code desktop app](../16-Mobile-Desktop/desktop.md). The terminal CLI ignores these keys. For the tools themselves, see [Tools available to Claude](tools-reference.md).
+
+### [](#allowmobilesimulatortoolsoutsidesandbox)`allowMobileSimulatorToolsOutsideSandbox`
+
+Let Claude use its tools for the desktop app’s iOS Simulator pane where you require the [sandbox](sandboxing.md) in managed settings, with `sandbox.enabled` set to `true` and `sandbox.allowUnsandboxedCommands` set to `false`. The desktop app reads this key; the terminal CLI ignores it. Requires Claude Desktop v5.1231.0 or later. Builds and apps that Claude starts with these tools run outside the sandbox. See [Keep simulator tools on with a required sandbox](../16-Mobile-Desktop/desktop-ios-simulator.md#keep-simulator-tools-on-with-a-required-sandbox) for where to set the key.
+
+- **Scope**: [`Managed`](#scopes)
+- **Type**: Boolean; only the Boolean `true` takes effect, and the string `"true"` is ignored
+- **Default**: unset, so Claude’s simulator tools are off where managed settings require the sandbox
+
+managed-settings.json
+
+```python
+{
+  "allowMobileSimulatorToolsOutsideSandbox": true
+}
+```
 
 ### [](#browserexternalpagetools)`browserExternalPageTools`
 
@@ -6027,8 +6048,8 @@ Block Claude’s tools for the desktop app’s [iOS Simulator pane](../16-Mobile
 - **Scope**: [`Managed`](#scopes)
 - **Type**: Boolean; only the JSON Boolean `true` takes effect
   - `true`: the desktop app blocks Claude’s tools for the iOS Simulator pane
-  - `false`: Claude’s simulator tools follow each person’s settings toggle in the desktop app
-- **Default**: unset, so Claude’s simulator tools follow each person’s settings toggle in the desktop app
+  - `false`: Claude’s simulator tools follow each person’s settings toggle in the desktop app, unless [another organization setting](../16-Mobile-Desktop/desktop-ios-simulator.md#turn-off-simulator-access) turns them off
+- **Default**: unset, so Claude’s simulator tools follow each person’s settings toggle unless another organization setting turns them off
 
 managed-settings.json
 

@@ -2,8 +2,8 @@
 title: "Error reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/errors"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:29Z"
-last_modified: "Thu, 17 Dec 2026 05:57:43 GMT"
+fetched_at: "2026-12-18T06:26:46Z"
+last_modified: "Fri, 18 Dec 2026 05:38:10 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -592,6 +592,7 @@ The following table lists error messages and the section or step for each.
 | `tools.N.custom.name: String should have at most 128 characters` | [Request errors](#mcp-tool-name-over-128-characters) |
 | `tool_use.name: String should have at most 200 characters` | [Request errors](#tool-use-name-over-200-characters) |
 | `There's an issue with the selected model` | [Request errors](#theres-an-issue-with-the-selected-model) |
+| `Switched to <fallback> because <model> is not available` | [When a model is not available to your account](model-config.md#when-a-model-is-not-available-to-your-account) |
 | `Model ... is not a recognized model id` | [Request errors](#model-is-not-a-recognized-model-id) |
 | `Model ... not found` | [Request errors](#model-not-found) |
 | `Couldn't confirm model ... with the API` | [Request errors](#couldnt-confirm-model-with-the-api) |
@@ -4904,16 +4905,16 @@ When Claude Code refuses the Write tool, the message ends `and cannot be written
 When Claude tries to write a file and the tool call fails with this message, the path is outside the session’s [working directories](permissions.md#working-directories) and [`permissions.blockWritesOutsideWorkingDirectories`](settings-reference.md#permissions-blockwritesoutsideworkingdirectories) is on:
 
 ```python
-<path> is outside <dirs>; the permissions.blockWritesOutsideWorkingDirectories setting blocks writes outside the working directories. Ask the user to add the directory with /add-dir, or to remove that setting.
+<path> is outside <dirs>; the permissions.blockWritesOutsideWorkingDirectories setting blocks writes outside the working directories. Ask the user to add the directory with /add-dir, or to remove that setting and restart Claude Code.
 ```
 
 Claude Code refuses that write in every permission mode. The refusal can also read:
 
 ```python
-<path>: Writes outside the working directories are blocked (permissions.blockWritesOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting.
+<path>: Writes outside the working directories are blocked (permissions.blockWritesOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting and restart Claude Code.
 ```
 
-**What to do:**
+Before v2.1.347, both messages ended with `remove that setting`. **What to do:**
 
 - If Claude shouldn’t write there, do nothing
 - To let Claude write to an existing directory that contains the path, run `/add-dir <directory>` at the Claude Code prompt, or pass `--add-dir <directory>` when you start Claude Code
@@ -6270,10 +6271,12 @@ Detail: <source>: <reason>
 
 In the same state, sign-in flows, API requests from a session that is already running, and the [`claude gateway`](../13-Enterprise-Admin/claude-apps-gateway.md) server are refused with a variant of the first line that names [`allowedProviders`](settings-reference.md#allowedproviders). A read that the operating system denied, such as on a root-only file, doesn’t produce this exit: [the session starts without that source’s policies](../13-Enterprise-Admin/managed-settings.md#find-entries-claude-code-dropped). For a source that can’t be parsed, Claude Code exits with [a different message naming the source](#managed-settings-document-could-not-be-parsed). **What to do:**
 
-- If you administer the machine, fix the problem the `Detail:` line names so the deployed source can be read, or remove the source
-- If you don’t, send the message to your administrator. Nothing in your own settings files causes or clears this error
+- If your message says `Reading them timed out` or `The read did not finish`, try again, and contact your administrator if it keeps happening. On macOS, you can see a timeout such as `plutil timed out after 5 seconds` with a valid [managed preferences profile](../13-Enterprise-Admin/managed-settings.md#choose-a-delivery-mechanism)
+- Otherwise:
+  - If you administer the machine, fix the problem that the `Detail:` line names so the deployed source can be read, or remove the source
+  - If you don’t, send the message to your administrator
 
-Before v2.1.285, only sessions signed in with claude.ai or Claude Console credentials exited with this message, and a read that the operating system denied produced it too.
+Before v2.1.321, `plutil did not finish converting it` on the `Detail:` line can mean that Claude Code timed out reading a valid profile. Update to v2.1.321 or later, which names the cause and reads the profile a second time after a timeout. Before v2.1.285, only sessions signed in with claude.ai or Claude Console credentials exited with this message, and a read that the operating system denied produced it too.
 
 ### [](#managed-settings-hooks-not-loaded)Managed settings contain invalid entries, including PreToolUse/PermissionRequest hooks that are NOT loaded
 
@@ -6476,7 +6479,7 @@ In [non-interactive mode](headless.md) with text output, this warning appears on
 
 ### [](#unrecognized-model-id-on-a-request)Unrecognized model ID on a request
 
-Claude Code sent a request for a model ID that your Claude Code version doesn’t recognize, and found no [`modelOverrides`](model-config.md#override-model-ids-per-version) entry that maps that ID to a model it does recognize. Claude Code still sends the request with the ID as you configured it, and doesn’t exit or switch models.
+Claude Code sent a request for a model ID that your Claude Code version doesn’t recognize, and found no [`modelOverrides`](model-config.md#override-model-ids-per-version) entry that maps that ID to a model it does recognize. Claude Code still sends the request with the ID as you configured it.
 
 ```python
 [claude-code:unrecognized_model] {"model":"my-proxy-model","query_source":"sdk"}

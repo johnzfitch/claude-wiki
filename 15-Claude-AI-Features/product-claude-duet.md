@@ -2,7 +2,8 @@
 title: "Claude Duet | Proactive AI agent for work"
 source_url: "https://www.claude.com/product/claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:21:56Z"
+fetched_at: "2026-12-18T06:28:46Z"
+last_modified: "Fri, 18 Dec 2026 06:22:26 GMT"
 tags: ["agents", "claude-ai"]
 ---
 
@@ -68,7 +69,7 @@ Core capabilities
 
 ### Start with context
 
-Claude Duet uses memory, skills, and connectors from your Claude account, so it starts with context from the very first message.
+Claude Duet uses memory, skills, and plugins from your Claude account, so it starts with context from the very first message.
 
 ### Put it to work on long tasks
 
@@ -92,7 +93,7 @@ Give feedback like you would to a colleague. With persistent memory, Claude reme
 
 ## Works with 15,000+ tools
 
-[Explore connectors](https://www.claude.com/marketplace/connectors-plugins)
+[Explore plugins](https://www.claude.com/marketplace/plugins)
 
 - 
 
@@ -139,7 +140,7 @@ Gazi Ruhel, Senior Manager, Systems Engineering, Snyk
 | Best for | Claude Duet Keeping your day and work moving | Claude Thinking hard about one thing, right now |
 | How it starts | Claude Duet Claude proactively comes to you with briefs, follow-ups, and updates | Claude You bring a task to Claude and work through it together |
 | How it’s organized | Claude Duet Channels for running conversations that Claude keeps organized | Claude Chats and projects for focused, deep work |
-| What’s the same | Both surfaces use the same memory, skills, connectors, and artifacts |  |
+| What’s the same | Both surfaces use the same memory, skills, plugins, and artifacts |  |
 
 ## Get started with Claude Duet
 
@@ -155,7 +156,7 @@ Claude Duet is a proactive AI agent for work. It sends you a brief each morning,
 
 ### How is Claude Duet different from the Claude app?
 
-In the Claude app, you open a chat and ask. In Claude Duet, Claude messages you first, in one continuous thread it keeps organized. Hand over tasks or goals, and it keeps working while you’re away. Claude Duet is its own app, and it uses the same memory, skills, and connectors as your Claude account.
+In the Claude app, you open a chat and ask. In Claude Duet, Claude messages you first, in one continuous thread it keeps organized. Hand over tasks or goals, and it keeps working while you’re away. Claude Duet is its own app, and it uses the same memory, skills, and plugins as your Claude account.
 
 ### Which plans include Claude Duet?
 
@@ -167,7 +168,7 @@ You can use Claude Duet on iOS, Android, desktop on Mac, and the web at claude.a
 
 ### What can Claude Duet see and do in my apps?
 
-Claude Duet works in the apps you connect, like your email, calendar, chat, and files, and it can browse the web. It can read and search your apps, draft in them, and create docs, spreadsheets, slides, and prototypes for you to review. You choose [which apps to connect](https://www.claude.com/marketplace/connectors-plugins), and you can disconnect one at any time.
+Claude Duet works in the apps you connect, like your email, calendar, chat, and files, and it can browse the web. It can read and search your apps, draft in them, and create docs, spreadsheets, slides, and prototypes for you to review. You choose [which apps to connect](https://www.claude.com/marketplace/plugins), and you can disconnect one at any time.
 
 ### Will Claude Duet act without checking with me?
 

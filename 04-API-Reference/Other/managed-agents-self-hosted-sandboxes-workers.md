@@ -2,46 +2,53 @@
 title: "Deploy self-hosted workers - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:23:34Z"
+fetched_at: "2026-12-18T06:27:01Z"
 tags: ["api", "hooks"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Environments](managed-agents-environments.md)
+4.  [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
+
 # Deploy self-hosted workers
-
-Copy page
-
-
 
 Choose how self-hosted sandbox workers claim work and where sessions run, then run an always-on worker or trigger workers from webhooks.
 
-Copy page
+
 
-
+Worker 1Claimed
 
-Prebuilt self-hosted workers
+Worker 2Running
+
+Worker 3Idle
 
 Feature of  
-[Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
+- [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
 
-[Status](#feature-availability)  
+Status  
 Beta
 
-[Models](#feature-availability)  
-- All models
+Models  
+- All models
 
-[APIs](#feature-availability)  
-- Managed Agents
+APIs  
+- Managed Agents
 
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Claude Platform on AWS
+Platforms  
+- Claude API
+- Claude Platform on AWS
 
-[Beta header](#feature-availability)  
+Header  
 - 
   Copy`managed-agents-2026-04-01`
 
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 The [self-hosted sandboxes quickstart](managed-agents-self-hosted-sandboxes.md#quickstart) runs one `ant` CLI worker that polls continuously and runs every session in one process. This page helps you choose a deployment pattern and then covers always-on and webhook-triggered workers.
 
@@ -100,6 +107,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -174,9 +185,11 @@ asyncio.run(main())
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     To verify webhook signatures, install the webhooks extra: `pip install "anthropic[webhooks]"`.
@@ -269,10 +282,7 @@ Shared responsibility model for self-hosted sandbox environments.
 
 ## Availability
 
-Prebuilt self-hosted workers
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Prebuilt self-hosted workers are the same across all supported platforms.
@@ -280,49 +290,46 @@ Availability requirements for Prebuilt self-hosted workers are the same across a
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousSelf-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)[NextSandbox per session](managed-agents-self-hosted-sandboxes-per-session.md)

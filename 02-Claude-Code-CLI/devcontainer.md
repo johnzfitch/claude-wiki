@@ -2,8 +2,8 @@
 title: "Development containers - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/devcontainer"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-21T06:22:54Z"
-last_modified: "Sat, 21 Nov 2026 05:11:33 GMT"
+fetched_at: "2026-12-18T06:27:17Z"
+last_modified: "Fri, 18 Dec 2026 06:04:40 GMT"
 tags: ["authentication", "claude-code", "containers", "prompting"]
 ---
 
@@ -115,7 +115,7 @@ RUN mkdir -p /etc/claude-code
 COPY managed-settings.json /etc/claude-code/managed-settings.json
 ```
 
-Because the Dockerfile lives in the repository, anyone with write access can change or remove this step. For policy that engineers cannot bypass by editing repository files, deliver managed settings through [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) or your MDM instead. See [managed settings files](../13-Enterprise-Admin/managed-settings.md#delivery-mechanisms) for the available keys and the other delivery paths. To set [environment variables](env-vars.md) that apply to every Claude Code session in the container, add them to `containerEnv` in your `devcontainer.json`. The following example opts out of telemetry and error reporting and prevents Claude Code from auto-updating after install:
+Because the Dockerfile lives in the repository, anyone with write access can change or remove this step. To keep policy out of the repository, deliver managed settings through [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) instead. See [managed settings files](../13-Enterprise-Admin/managed-settings.md#delivery-mechanisms) for the available keys and the other delivery paths. To set [environment variables](env-vars.md) that apply to every Claude Code session in the container, add them to `containerEnv` in your `devcontainer.json`. The following example opts out of telemetry and error reporting and prevents Claude Code from auto-updating after install:
 
 devcontainer.json
 
@@ -177,7 +177,7 @@ To use this configuration with your own project, copy the `.devcontainer/` direc
 Once Claude Code is running in your dev container, the pages below cover the rest of an organization rollout: choosing an authentication path, delivering managed policy outside the repository, monitoring usage, and understanding what Claude Code stores and sends.
 
 - [Set up Claude Code for your organization](../13-Enterprise-Admin/admin-setup.md): choose an authentication provider, decide how policy reaches devices, and plan the rollout
-- [Server-managed settings](../13-Enterprise-Admin/server-managed-settings.md): deliver managed policy from the claude.ai admin console so engineers cannot bypass it by editing repository files
+- [Server-managed settings](../13-Enterprise-Admin/server-managed-settings.md): deliver managed policy from the claude.ai admin console, outside the repository
 - [Monitor usage and audit activity](../13-Enterprise-Admin/monitoring-usage.md): export OpenTelemetry metrics and review what your team is running
 - [Network access requirements](../13-Enterprise-Admin/network-config.md#network-access-requirements): the full domain allowlist for proxies and firewalls
 - [Telemetry services and opt-out](../13-Enterprise-Admin/data-usage.md#telemetry-services): what Claude Code sends by default and the environment variables that disable it
@@ -185,3 +185,9 @@ Once Claude Code is running in your dev container, the pages below cover the res
 - [Sandbox environments](sandbox-environments.md): compare dev containers with the built-in Bash sandbox, custom containers, and VMs
 - [Security model](../13-Enterprise-Admin/security.md): how Claude Code’s permission system, sandboxing, and prompt-injection protections fit together
 - [Permission modes](permission-modes.md): the full range from plan mode to auto mode to bypass, and when to use each
+
+
+Corporate launcher
+
+
+Overview

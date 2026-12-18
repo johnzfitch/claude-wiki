@@ -312,7 +312,7 @@ See [Session budgets](managed-agents-budgets.md) for how enforcement works, what
 
 ### Turn on async tools
 
-Async tools let the agent keep working and respond to messages while its tool calls run. They change how your client answers tool calls, so read [Async tools in Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/async-tools) first.
+Async tools let the agent keep working and respond to messages while its tool calls run. They change how your client answers tool calls, so read [Async tools in Claude Managed Agents](managed-agents-async-tools.md) first.
 
 To turn async tools on, set `async_tools` to `{"type": "enabled"}` when you create the session.
 

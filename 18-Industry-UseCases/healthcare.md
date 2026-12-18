@@ -2,7 +2,7 @@
 title: "Healthcare | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/healthcare"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:20:06Z"
+fetched_at: "2026-12-18T06:26:24Z"
 tags: ["case-studies"]
 ---
 
@@ -221,7 +221,7 @@ Justin Norden, MD and co-founder, Qualified Health
 
 Coverage policies, coding systems, and clinical guidelines, all in one place.
 
-[Explore connectors](../04-API-Reference/Other/partners-mcp.md)
+[Explore plugins](https://www.claude.com/marketplace/plugins)
 
 ## Built for healthcare
 

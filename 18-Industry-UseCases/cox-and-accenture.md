@@ -2,7 +2,7 @@
 title: "Cox Communications & Accenture Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cox-and-accenture"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:21:34Z"
+fetched_at: "2026-12-18T06:29:15Z"
 tags: ["case-studies"]
 ---
 
@@ -146,6 +146,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 [Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
+
+
+### How T-Mobile engineers use Claude to work across the systems behind every tap
 
 
 ### Cox Communications on scaling Claude across largest privately-held telecom company in US

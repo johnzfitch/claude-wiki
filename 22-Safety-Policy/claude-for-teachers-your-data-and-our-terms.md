@@ -2,7 +2,7 @@
 title: "Claude for Teachers: your data and our terms | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15926041-claude-for-teachers-your-data-and-our-terms"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-17T06:21:25Z"
+fetched_at: "2026-12-18T06:28:20Z"
 tags: ["safety"]
 ---
 

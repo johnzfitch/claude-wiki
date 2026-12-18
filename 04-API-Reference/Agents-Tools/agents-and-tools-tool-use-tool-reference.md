@@ -28,7 +28,7 @@ Anthropic provides two kinds of tools: **server tools** that run on Anthropic’
 
 For model compatibility, see each tool’s page. Supported models vary by tool and by tool version. To check from your code whether a model accepts web search or code execution, see [Using the Models API](../../20-Models/about-claude-models-overview.md#using-the-models-api).
 
-The wait tool is part of [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools). That page lists its models, and [Make tool calls async](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async) covers its use.
+The wait tool is part of [async tools](agents-and-tools-tool-use-async-tools.md). That page lists its models, and [Make tool calls async](agents-and-tools-tool-use-make-tool-calls-async.md) covers its use.
 
 
 

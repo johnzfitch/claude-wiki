@@ -2,7 +2,7 @@
 title: "How do I learn more about Amazon and Anthropic’s strategic collaboration? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10280779-how-do-i-learn-more-about-amazon-and-anthropic-s-strategic-collaboration"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:20:32Z"
+fetched_at: "2026-12-18T06:27:34Z"
 tags: ["claude-ai"]
 ---
 

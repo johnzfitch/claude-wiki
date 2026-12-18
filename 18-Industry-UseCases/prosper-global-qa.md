@@ -2,13 +2,13 @@
 title: "Mercy Corps Q&A | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/prosper-global-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:20:53Z"
+fetched_at: "2026-12-18T06:28:35Z"
 tags: ["case-studies"]
 ---
 
 # Prosper Global on what AI makes possible in humanitarian work
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments

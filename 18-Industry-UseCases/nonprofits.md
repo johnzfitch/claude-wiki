@@ -2,7 +2,7 @@
 title: "Nonprofits | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/nonprofits"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:20:06Z"
+fetched_at: "2026-12-18T06:26:25Z"
 tags: ["case-studies"]
 ---
 
@@ -180,9 +180,9 @@ A Staff Guide to Making Claude Useful on Day One. On November 12.
 
 ## Connect Claude to the tools you already use
 
-Work across Salesforce, your productivity suite, and nonprofit-specific connectors like Blackbaud, Benevity, and Candid, all in one place.
+Work across Salesforce, your productivity suite, and nonprofit-specific plugins like Blackbaud, Benevity, and Candid, all in one place.
 
-[Explore connectors](../04-API-Reference/Other/partners-mcp.md)
+[Explore plugins](https://www.claude.com/marketplace/plugins)
 
 Get hands-on help accelerating Claude adoption across your organization
 
@@ -204,7 +204,7 @@ Set up a map of where your records live and a voice guide, then follow a nonprof
 
 ## Get started with Claude
 
-Get started by verifying your nonprofit status with Goodstack. If you need more than 150 seats, our team can help.
+Organizations with up to 150 seats can get started now by verifying nonprofit status with Goodstack. Larger organizations can get help from our team.
 
 ### Team
 
@@ -225,7 +225,7 @@ Nonprofit access
 Per month. For nonprofits based in [low- or middle-income countries (opens in new tab)](https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups)
 
 - Claude for Nonprofits skills, pre-installed
-- Nonprofit connectors
+- Nonprofit plugins
 - Single sign-on (SSO) and domain capture
 - Includes Claude and Claude Code
 - Access to file creation (docs, slides, spreadsheets, and PDFs)
@@ -324,11 +324,11 @@ Q&A
 
 ### What is Claude for Nonprofits?
 
-Claude for Nonprofits is more than discounted access to Claude. It’s the same frontier AI the world’s largest organizations run, set up for how nonprofits work and built with nonprofits. It brings together nonprofit pricing, skills and connectors for work like fundraising, marketing and hiring, free training, and a network of partners, so your team has a clear path from first login to real impact on your mission.
+Claude for Nonprofits is more than discounted access to Claude. It’s the same frontier AI the world’s largest organizations run, set up for how nonprofits work and built with nonprofits. It brings together nonprofit pricing, skills and plugins for work like fundraising, marketing and hiring, free training, and a network of partners, so your team has a clear path from first login to real impact on your mission.
 
 ### What’s in the Claude for Nonprofits plugin?
 
-The plugin is a set of skills and connectors built with ~30 nonprofits in our design partner circle, and it comes pre-installed for every verified nonprofit. Its 14 skills cover four areas. Knowing your organization: a map of where your records live, your voice guide, and answers from your AI policy. Marketing: campaign planning, content review, and decks. Your team: job posts and interview guides, new-hire onboarding, HR policy answers, and board recruitment. Fundraising: funder and grant research, proposal writing, grant reporting, and donor and funder relations.
+The plugin is a set of skills and integrations built with ~30 nonprofits in our design partner circle, and it comes pre-installed for every verified nonprofit. Its 14 skills cover four areas. Knowing your organization: a map of where your records live, your voice guide, and answers from your AI policy. Marketing: campaign planning, content review, and decks. Your team: job posts and interview guides, new-hire onboarding, HR policy answers, and board recruitment. Fundraising: funder and grant research, proposal writing, grant reporting, and donor and funder relations.
 
 ### Which organizations qualify for Claude for Nonprofits?
 
@@ -336,7 +336,7 @@ Nonprofit pricing is open to registered 501(c)(3) organizations and their intern
 
 ### How does my nonprofit get verified?
 
-All Team and Enterprise customers complete a quick (~2-3 minute) verification through our partner [Goodstack](https://validate.poweredbypercent.com/anthropic). Once approved, Team plan customers get an email with the steps to get nonprofit pricing.
+It depends on your plan. Enterprise customers are verified directly by our nonprofit sales team during the sales process. Team plan customers complete a quick (~2-3 minute) verification through our partner [Goodstack](https://validate.poweredbypercent.com/anthropic). Once approved, you’ll get an email to finish setup with the discount already applied.
 
 ### Is Claude for Nonprofits secure?
 

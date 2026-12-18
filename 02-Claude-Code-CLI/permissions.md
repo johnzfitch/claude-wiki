@@ -2,8 +2,8 @@
 title: "Configure permissions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/permissions"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:21Z"
-last_modified: "Thu, 17 Dec 2026 05:36:21 GMT"
+fetched_at: "2026-12-18T06:26:44Z"
+last_modified: "Fri, 18 Dec 2026 06:13:18 GMT"
 tags: ["claude-code", "hooks"]
 ---
 
@@ -714,7 +714,7 @@ Commands that won’t run sandboxed, such as excluded commands, respect the bare
 
 ## [](#managed-settings)Managed settings
 
-For organizations that need centralized control, administrators deploy managed settings that user and project settings can’t override, apart from a few [security-sensitive keys](settings.md#exceptions-to-managed-settings-precedence). [Deploy managed settings](../13-Enterprise-Admin/managed-settings.md) covers the delivery mechanisms, precedence within the managed tier, and the [keys that only managed settings can set](../13-Enterprise-Admin/managed-settings.md#managed-only-settings). One of those keys, [`allowManagedPermissionRulesOnly`](settings-reference.md#allowmanagedpermissionrulesonly), makes managed settings the only settings source of permission rules. Its entry lists every source Claude Code then ignores. `disableBypassPermissionsMode` is typically placed in managed settings to enforce organizational policy, but it works from any scope. A user can set it in their own settings to lock themselves out of bypass mode.
+For organizations that need centralized control, administrators deploy managed settings, which rank above user and project settings. A developer can still [change or add to some values](../13-Enterprise-Admin/managed-settings.md#what-a-developer-can-change). Server-managed settings are a client-side control: [Security considerations](../13-Enterprise-Admin/server-managed-settings.md#security-considerations) lists cases where a session doesn’t apply them. [Deploy managed settings](../13-Enterprise-Admin/managed-settings.md) covers the delivery mechanisms, precedence within the managed tier, and the [keys that only managed settings can set](../13-Enterprise-Admin/managed-settings.md#managed-only-settings). One of those keys, [`allowManagedPermissionRulesOnly`](settings-reference.md#allowmanagedpermissionrulesonly), makes managed settings the only settings source of permission rules. Its entry lists every source Claude Code then ignores. `disableBypassPermissionsMode` is typically placed in managed settings to enforce organizational policy, but it works from any scope. A user can set it in their own settings to lock themselves out of bypass mode.
 
 ## [](#settings-precedence)Settings precedence
 

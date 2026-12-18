@@ -2,21 +2,16 @@
 title: "Set up customer-owned storage - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-10T06:25:15Z"
+fetched_at: "2026-12-18T06:27:41Z"
 tags: ["api", "rag"]
 ---
 
+2.  [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md)
+3.  [Customer-owned storage](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md)
+
 # Set up customer-owned storage
 
-Copy page
-
-
-
 Create a bucket in your own cloud account, connect it in the Claude Console, and confirm that your Sealed Safety Data arrives in it.
-
-Copy page
-
-
 
 Cloud platform
 
@@ -32,7 +27,7 @@ Claude ConsoleAdmin API
 
 
 
-Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 
 With Enterprise Frontier Safeguards (EFS), [customer-owned storage](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md) keeps a workspace’s Sealed Safety Data in a bucket in your own cloud account.
 
@@ -74,23 +69,25 @@ The first time you use a bucket, you tie the bucket, its name, its key, and its 
 
 ### Authenticate your requests
 
-cURL
+cURLcURL
 
-CLI
+CLICLI
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -126,6 +123,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -139,7 +138,7 @@ storage = client.beta.organization.external_storage.create(
         "type": "aws",
         "account_id": "111122223333",
         "bucket_name": "acme-claude-retention",
-        "region": "us-east-2",
+        "region": "us-east-1",
     },
 )
 
@@ -165,7 +164,7 @@ The response looks like this:
     "type": "aws",
     "account_id": "111122223333",
     "bucket_name": "acme-claude-retention",
-    "region": "us-east-2"
+    "region": "us-east-1"
   },
   "status": {
     "type": "pending_configuration"
@@ -242,9 +241,19 @@ To check the change, run **Test setup** in step 4. If a policy blocks Anthropic,
 
 ### 2. Create your bucket and its KMS key
 
-In this step, you create the bucket that holds your data, along with its KMS key. The KMS key is the bucket’s default encryption key, so it encrypts what Anthropic writes there. This key is separate from the [customer-managed key](manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md#attach-a-customer-managed-key) you attach to a workspace.
+In this step, you create the bucket that holds your data, along with its KMS key. Don’t use the same bucket for [Enterprise Frontier Safeguards on Amazon Bedrock](manage-claude-enterprise-frontier-safeguards-setup-amazon-bedrock.md). The KMS key is the bucket’s default encryption key, so it encrypts what Anthropic writes there. This key is separate from the [customer-managed key](manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md#attach-a-customer-managed-key) you attach to a workspace.
 
-Create your bucket and its KMS key in one of these AWS regions: `us-east-2`, `us-east-1`, `us-west-2`, `eu-central-1`, `eu-west-1`, `ap-northeast-1`, or `ap-southeast-2`. You can’t change a bucket’s region later. Your bucket’s region determines where your cloud provider stores the bucket’s objects. It doesn’t change [where model inference runs](manage-claude-data-residency.md#inference-geo) or where Anthropic processes your data. Anthropic recommends `us-east-2` because Anthropic reads and writes your bucket from `us-east-2`.
+Create your bucket and its KMS key in one of these AWS regions:
+
+- `us-east-1` (recommended)
+- `us-east-2`
+- `us-west-2`
+- `eu-central-1`
+- `eu-west-1`
+- `ap-northeast-1`
+- `ap-southeast-2`
+
+You can’t change a bucket’s region later. Your bucket’s region determines where your cloud provider stores the bucket’s objects. It doesn’t change [where model inference runs](manage-claude-data-residency.md#inference-geo) or where Anthropic processes your data.
 
 The setup file creates the key and the bucket with these settings:
 
@@ -275,7 +284,7 @@ Get the setup file and its commands from the **Create in AWS** step of the **Con
 
 Get the setup file and its commands from the Claude Console, which fills in your values. As an Organization Admin, open the [Data retention](platform-claude-com-playground.md) page and select **Organization** at the top. Click **Finish setup** beside the bucket you registered, and stop at **Create in AWS**. Run the file as [Create your bucket and its KMS key](manage-claude-enterprise-frontier-safeguards-external-storage.md#create-the-bucket) describes. You can also create the same resources another way, as long as they match the file.
 
-Create everything in the region that you entered in the dialog, even if the file’s header names `us-east-2`. For a new bucket, run only the file that the dialog gives you, which creates seven roles. If you already ran an earlier file that creates roles with fixed names, see “Test setup says that Anthropic could not assume the verify role” in [Troubleshooting](#troubleshooting).
+Create everything in the region that you entered in the dialog, even if the file’s header names another region. For a new bucket, run only the file that the dialog gives you, which creates seven roles. If you already ran an earlier file that creates roles with fixed names, see “Test setup says that Anthropic could not assume the verify role” in [Troubleshooting for customer-owned storage](#troubleshooting).
 
 
 
@@ -283,11 +292,11 @@ Don’t run a seven-role file over a setup with fixed role names
 
 If you have a setup that passed **Test setup** and its roles have fixed names, such as `anthropic-efs-ingest`, leave that setup and its storage destination as they are. In that setup’s Terraform folder, don’t apply a file that creates seven roles, because the apply deletes the fixed-name roles and cuts off Anthropic’s access.
 
-CloudFormation
+CloudFormationCloudFormation
 
-Terraform
+TerraformTerraform
 
-Your own tooling
+Your own toolingYour own tooling
 
 CloudFormation
 
@@ -343,18 +352,18 @@ This step covers the seven IAM roles that give Anthropic access to your bucket. 
 | `maintenance` | Reads and writes objects under `slab/`, `media/`, and `slab-manifest/`, and adds delete markers to them. Reads the inventory reports under `inventory/` and the bucket’s configuration. Lists `slab/`, `media/`, `slab-manifest/`, and `inventory/`. Can list unfinished multipart uploads anywhere in the bucket. It never removes an object version. | `kms:GenerateDataKey` and `kms:Decrypt` |
 | `media-erasure` | Lists `media/` and permanently deletes object versions under it, and nothing else. | Nothing |
 | `verify` | Writes, reads, and deletes test objects and their versions under `verify/`, and lists object versions there. Reads the bucket’s configuration. Can read the inventory report manifests under `inventory/`, and list `inventory/`. | `kms:GenerateDataKey`, `kms:Decrypt`, and `kms:DescribeKey` |
-| `transcripts` | Writes Transcripts under `transcripts/`. Lists and permanently deletes their versions. It can’t read a Transcript. | `kms:GenerateDataKey` and `kms:Decrypt` |
+| `transcripts` | Writes Transcripts under `transcripts/`. Can list and permanently delete their versions. It can’t read a Transcript. | `kms:GenerateDataKey` and `kms:Decrypt` |
 | `review` | Writes, reads, and lists Safety Cases under `review-cases/`. Writes summaries and Safety Notices under `review-summaries/` and `review-notices/`. Reads and lists your team’s responses under `review-responses/`. Can permanently delete cases, summaries, and Safety Notices. It can’t read a Transcript, or write, change, or delete a response. | `kms:GenerateDataKey` and `kms:Decrypt` |
 
 Each role trusts only roles in Anthropic’s AWS account, `804820989669`, whose names start with `anthropic-storage-broker-` (for the review role, `anthropic-review-broker-`). The caller must be in Anthropic’s AWS organization. Each role also requires your external ID and a source identity from that role’s permitted set. Your setup file has each role’s full policy.
 
 For each of the first five roles in the table, the permissions also apply to the same prefixes under `safeguards-data/`, such as `safeguards-data/slab/`. The lifecycle rules and the bucket policy cover those prefixes too. [What protects object versions in your bucket](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#what-protects-object-versions) says what Anthropic’s roles can’t delete.
 
-CloudFormation
+CloudFormationCloudFormation
 
-Terraform
+TerraformTerraform
 
-Your own tooling
+Your own toolingYour own tooling
 
 CloudFormation
 
@@ -431,6 +440,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -469,9 +480,7 @@ Saving turns Anthropic Human Review off, which [can take up to 2 hours](#how-lon
 
 Attach your bucket to each workspace that should use it. Attaching tells Anthropic to store that workspace’s Sealed Safety Data in your bucket.
 
-If the workspace is on [Legacy Zero Data Retention (ZDR)](manage-claude-enterprise-frontier-safeguards-faq.md#glossary), do this step in the Claude Console instead, as [Turn on EFS for a workspace](manage-claude-enterprise-frontier-safeguards-setup-console.md#turn-on-efs-for-a-workspace) describes.
-
-Some organizations that already have access to EFS must turn it on in the Claude Console. This applies if your organization has both a Legacy ZDR arrangement and a Business Associate Agreement (BAA). Each time, you [select a checkbox about protected health information](manage-claude-enterprise-frontier-safeguards-setup-console.md#turn-on-efs-for-a-workspace). For a workspace on the **Anthropic managed** card, the attach request returns the error code `baa_confirmation_required` and changes nothing.
+If the workspace is on [Legacy Zero Data Retention (ZDR)](manage-claude-enterprise-frontier-safeguards-faq.md#glossary), attaching your bucket moves the workspace to EFS. If the request fails and its `message` says the workspace can’t move to your own storage, [create a workspace with your bucket already attached](#api-create-workspace-attached) instead.
 
 
 
@@ -497,6 +506,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -521,18 +532,19 @@ if privacy and privacy.safeguards_storage:
     print(f"safeguards_storage: {privacy.safeguards_storage.type}")
 ```
 
-When the request succeeds, your bucket’s status becomes `active`. The example request also sets `inference_data_privacy.human_review` to type `disabled`, because in the Admin API an attach alone doesn’t turn [Anthropic Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review) off. With Enterprise Frontier Safeguards (EFS), Anthropic Human Review is always off and your own team reviews the workspace’s [Safety Cases](manage-claude-enterprise-frontier-safeguards-flagged-cases.md).
+When the request succeeds, your bucket’s status becomes `active`. The example request also sets `inference_data_privacy.human_review` to type `disabled`. EFS needs [Anthropic Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review) off, and in the Admin API an attach alone doesn’t turn it off. Your own team then reviews the workspace’s [Safety Cases](manage-claude-enterprise-frontier-safeguards-flagged-cases.md).
 
-An attach [doesn’t take effect right away](manage-claude-enterprise-frontier-safeguards-external-storage.md#how-long-changes-take). Until it does, Sealed Safety Data from a workspace that had no [safety data bucket](manage-claude-enterprise-frontier-safeguards-faq.md#glossary) might go to Anthropic-managed storage. Until 10 minutes after the first new object arrives, send only test requests with no sensitive data, because Anthropic’s servers don’t all pick up the change at once. To confirm that the attach has taken effect, watch for new objects arriving under `slab/` or `safeguards-data/slab/` in your bucket. Neither the `active` status nor reading the workspace back shows that the attach has taken effect. If another workspace already sends data to this bucket, new objects don’t show it either, so ask your Anthropic account team before you send real traffic.
+An attach [doesn’t take effect right away](manage-claude-enterprise-frontier-safeguards-external-storage.md#how-long-changes-take). Until it does, Sealed Safety Data from a workspace that had no [safety data bucket](manage-claude-enterprise-frontier-safeguards-faq.md#glossary) might go to Anthropic-managed storage. Until 10 minutes after the first new object arrives, send only test requests with no sensitive data, because Anthropic’s servers don’t all pick up the change at once. To confirm that the attach has taken effect, watch for new objects arriving under `slab/` or `safeguards-data/slab/` in your bucket. Neither the `active` status nor reading the workspace back shows that the attach has taken effect. If another workspace already sends data to this bucket, new objects don’t show that this attach has taken effect, so ask your Anthropic account team before you send real traffic.
 
-To move a workspace to another bucket, follow [Change your bucket](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#change-your-bucket). At step 1, [register](#api-register) and [activate](#api-activate) your new bucket. At step 2, send the attach request with the new bucket’s ID instead. If `transcripts_storage` names your old bucket, set it to the new bucket’s ID in the same request. Don’t [detach](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#api-stop) first, or new Sealed Safety Data can go to Anthropic-managed storage.
+To move a workspace to another bucket, follow [Change your bucket](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#change-your-bucket). At step 1, [register your new bucket](#api-register) and [activate the bucket](#api-activate). At step 2, send the attach request with the new bucket’s ID. If `transcripts_storage` names your old bucket, set it to the new bucket’s ID in the same request. Don’t [detach the old bucket](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#api-stop) first, or new Sealed Safety Data can go to Anthropic-managed storage.
 
-The attach request can return errors such as these:
+If the request fails, check `error.details.error_code`. Unless the `message` lists changes that were saved, a request that fails with one of these codes changes nothing:
 
-- `human_review_on_with_external_storage`: Anthropic can return this if you leave `human_review` out while Anthropic Human Review is on.
-- `approval_required`: Your organization doesn’t have Anthropic’s approval to turn off Anthropic Human Review. The request changes nothing.
+- `human_review_on_with_external_storage`: Anthropic Human Review is on. Set `human_review` to type `disabled` in the same request.
+- `approval_required`: Your organization doesn’t have Anthropic’s approval to turn off Anthropic Human Review.
+- `baa_confirmation_required`: Your organization has a Business Associate Agreement (BAA). [Turn on EFS in the Claude Console](manage-claude-enterprise-frontier-safeguards-setup-console.md#turn-on-efs-for-a-workspace) and select the checkbox about protected health information.
 - `workspace_policy_violation`: Your organization’s policy refuses the request, for example because it requires Anthropic Human Review.
-- `transcripts_storage_required`: Nothing changes. [Set `transcripts_storage` too](#api-attach-transcripts) in the same request.
+- `transcripts_storage_required`: [Set `transcripts_storage` too](#api-attach-transcripts) in the same request.
 - `storage_not_attachable`: Your bucket isn’t activated, or `external_storage_id` doesn’t name External Storage in your organization. [Activate your bucket](#api-activate) or correct the ID, then send the request again. If the `message` gives another reason, contact your Anthropic account team.
 - `storage_profile_mismatch`: Your bucket and the workspace must have the same user profile, or both have none. Do what the `message` says.
 
@@ -544,11 +556,15 @@ To send Transcripts and Safety Cases to your bucket, set `inference_data_privacy
 
 #### Create a workspace with your bucket already attached
 
-To create a workspace with your bucket already attached, send the same `inference_data_privacy` settings to `POST /v1/organizations/workspaces`. The attach still [doesn’t take effect right away](manage-claude-enterprise-frontier-safeguards-external-storage.md#how-long-changes-take). In an organization with a Legacy ZDR arrangement, create the workspace in the Claude Console instead, as [Turn on EFS for a workspace](manage-claude-enterprise-frontier-safeguards-setup-console.md#turn-on-efs-for-a-workspace) describes.
+To create a workspace with your bucket already attached, send the same `inference_data_privacy` settings in a [Create Workspace](../Admin/beta-organization-workspaces-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. request. The new workspace uses EFS, even if your organization has Legacy ZDR. The attach still [doesn’t take effect right away](manage-claude-enterprise-frontier-safeguards-external-storage.md#how-long-changes-take).
 
-If the create request returns `approval_required`, `grant_required`, `authorization_check_unavailable`, `human_review_on_with_external_storage`, or `transcripts_storage_required`, the workspace isn’t created.
+If the request returns one of these error codes, the workspace isn’t created:
 
-Approval for chosen workspaces can’t cover a workspace that doesn’t exist yet. If the create request returns `grant_required`, create the workspace without `inference_data_privacy`, ask your Anthropic account team to have the workspace approved, and then attach your bucket as [Attach your bucket to a workspace](#api-attach) describes.
+- `approval_required`, `baa_confirmation_required`, `human_review_on_with_external_storage`, or `transcripts_storage_required`: See the same code in the errors for [an attach request](#api-attach).
+- `authorization_check_unavailable`: Wait the number of seconds in the `Retry-After` header. Then, send the request again.
+- `grant_required`: If Anthropic approved only specific workspaces, that approval doesn’t cover a new one. If your organization has Legacy ZDR, contact your Anthropic account team. Otherwise, create the workspace without a bucket and ask your account team to have it approved. Then, [attach your bucket](#api-attach).
+
+If the request returns `workspace_created_incomplete`, the workspace exists, so don’t send the request again. See [Troubleshooting on Manage customer-owned storage](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#api-troubleshooting).
 
 For the full steps, including the workspace’s other settings, see [Set up Enterprise Frontier Safeguards on Claude Platform](manage-claude-enterprise-frontier-safeguards-setup-console.md#turn-on-efs-for-a-workspace).
 
@@ -752,23 +768,25 @@ Make sure that you have the following:
 
 ### Authenticate your requests
 
-cURL
+cURLcURL
 
-CLI
+CLICLI
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -861,6 +879,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -1000,6 +1020,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -1073,6 +1095,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -1098,11 +1122,7 @@ If the delete fails, check `error.details.error_code`:
 
 Once your bucket passes its test, select it for each workspace that should use it. If your organization has a Legacy Zero Data Retention (ZDR) arrangement, use a new workspace, and select the **Enterprise Frontier Safeguards** card and your bucket as you create it.
 
-Once your bucket is activated, attach it to each workspace that should use it. If a workspace is on [Legacy Zero Data Retention (ZDR)](manage-claude-enterprise-frontier-safeguards-faq.md#glossary), do this step in the Claude Console instead, as [Turn on EFS for a workspace](manage-claude-enterprise-frontier-safeguards-setup-console.md#turn-on-efs-for-a-workspace) describes.
-
-Some organizations that already have access to EFS must turn it on in the Claude Console. This applies if your organization has both a Legacy ZDR arrangement and a Business Associate Agreement (BAA). Each time, you [select a checkbox about protected health information](manage-claude-enterprise-frontier-safeguards-setup-console.md#turn-on-efs-for-a-workspace). For a workspace on the **Anthropic managed** card, the attach request returns the error code `baa_confirmation_required` and changes nothing.
-
-Some organizations that already have access to EFS must turn it on in the Claude Console. This applies if your organization has both a Legacy ZDR arrangement and a Business Associate Agreement (BAA). Each time, you [select a checkbox about protected health information](manage-claude-enterprise-frontier-safeguards-setup-console.md#turn-on-efs-for-a-workspace). For a workspace on the **Anthropic managed** card, the attach request returns the error code `baa_confirmation_required` and changes nothing.
+Once your bucket is activated, attach it to each workspace that should use it. If a workspace is on [Legacy Zero Data Retention (ZDR)](manage-claude-enterprise-frontier-safeguards-faq.md#glossary), attaching your bucket moves the workspace to EFS. If the request fails and its `message` says the workspace can’t move to your own storage, [create a workspace with your bucket already attached](#gcs-api-create-workspace-attached) instead.
 
 With EFS, Anthropic Human Review is always off, so reviewing [Safety Cases](manage-claude-enterprise-frontier-safeguards-flagged-cases.md) is your own team’s job.
 
@@ -1145,6 +1165,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -1173,6 +1195,8 @@ Your bucket’s status becomes `active`. The example also sets `inference_data_p
 
 To send Transcripts and Safety Cases to your bucket, also set `inference_data_privacy.transcripts_storage` to type `external` with the same `id` in the same request. This field is the Claude Console’s **Safety Case and Transcript storage**.
 
+To create a workspace with your bucket already attached, send the same `inference_data_privacy` settings in a [Create Workspace](../Admin/beta-organization-workspaces-create.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. request. The new workspace uses EFS, even if your organization has Legacy ZDR. If the request returns `workspace_created_incomplete`, the workspace exists, so don’t send the request again.
+
 An attach doesn’t take effect right away, so [confirm that objects arrive](#confirm-that-objects-arrive) before you send traffic that you need stored in your bucket.
 
 If the request fails, check `error.details.error_code`. Unless the `message` lists changes that were saved, a request that fails with one of these codes changes nothing:
@@ -1182,11 +1206,12 @@ If the request fails, check `error.details.error_code`. Unless the `message` lis
 | `storage_verification_failed` | Do what `error.details.failed_checks` says. Contact your Anthropic account team before you register another bucket. |
 | `human_review_on_with_external_storage` | Set `human_review` to type `disabled` in the same request. |
 | `approval_required` | Get Anthropic’s approval to turn Anthropic Human Review off. See [Set up Enterprise Frontier Safeguards on Claude Platform](manage-claude-enterprise-frontier-safeguards-setup-console.md#get-access). |
+| `baa_confirmation_required` | Your organization has a Business Associate Agreement (BAA). [Turn on EFS in the Claude Console](manage-claude-enterprise-frontier-safeguards-setup-console.md#turn-on-efs-for-a-workspace) and select the checkbox about protected health information. |
 | `workspace_policy_violation` | Your organization’s policy refuses the request, for example because it requires Anthropic Human Review. [Change the policy](manage-claude-enterprise-frontier-safeguards-setup-console.md#set-organization-defaults) first. |
 | `storage_not_attachable` | Your bucket isn’t activated, or `external_storage_id` doesn’t name External Storage in your organization. [Activate your bucket](#gcs-api-activate) or correct the ID, then send the request again. If the `message` gives another reason, contact your Anthropic account team. |
 | `storage_profile_mismatch` | Your bucket and the workspace must have the same user profile, or both have none. Do what the `message` says. |
 
-[Troubleshooting for the Admin API](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#api-troubleshooting) covers `grant_required` and errors on `transcripts_storage`.
+[Troubleshooting for the Admin API](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#api-troubleshooting) covers `grant_required`, `workspace_created_incomplete`, and errors on `transcripts_storage`.
 
 Saving turns Anthropic Human Review off, which can take up to 2 hours. To check that your save worked, make sure that **Case review by** reads **My organization** in the workspace’s side panel on the [Workspaces](settings-workspaces.md) page. If it doesn’t read **My organization**, open the workspace on the [Data retention](platform-claude-com-playground.md) page and click **Save** again, even if you’ve changed nothing. If you can’t, or **Case review by** still doesn’t read **My organization**, contact your Anthropic account team before you send real traffic.
 
@@ -1231,6 +1256,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -1305,9 +1332,9 @@ Without the file, Terraform plans to destroy everything still in the state, and 
     Java
     PHP
     Ruby
+    Rust
 
     Python
-
     
 
     ``` shiki
@@ -1350,3 +1377,5 @@ terraform destroy \
 
 
 The plan must add and change nothing, and destroy only `google_storage_bucket_iam_member` resources. Disabling the key doesn’t end Anthropic’s access, because the accounts can still list and delete.
+
+[PreviousCustomer-owned storage](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md)[NextManage](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md)

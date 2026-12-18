@@ -2,45 +2,42 @@
 title: "Compaction on demand - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-10T06:25:13Z"
+fetched_at: "2026-12-18T06:26:53Z"
 tags: ["api", "prompting"]
 ---
 
+2.  [Compaction](build-with-claude-compaction.md)
+
 # Compaction on demand
-
-Copy page
-
-
 
 Ask Claude to summarize a conversation when your application chooses, then continue from the summary.
 
-Copy page
+
 
-
-
-On-demand compaction
+Summary
 
 Feature of  
-[Messages API](build-with-claude-working-with-messages.md)
+- [Messages API](build-with-claude-working-with-messages.md)
 
-[Status](#feature-availability)  
+Status  
 Beta
 
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
+Models  
+- All latest models
+- [Some other models](#feature-availability)
 
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google Cloud
+- Microsoft Foundry
 
-[Beta header](#feature-availability)  
+Header  
 - 
   Copy`compact-2026-09-04`
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 With on-demand compaction, your application determines when a conversation is summarized: you send one request with the `compaction` parameter, and Claude returns a summary in place of a reply.
 
@@ -73,6 +70,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -218,6 +219,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -349,150 +354,179 @@ You have a working loop that compacts a conversation and handles a missing summa
 - **Mid-conversation system messages and tool changes.** `role: "system"` messages inside the summarized range are summarized too, so their text instructions stop applying once the block replaces them. A [per-message effort](build-with-claude-effort-per-message.md) level they set isn’t carried over either: until a later message sets a level, turns run at the request’s top-level `output_config.effort`, or the model’s default if you don’t set one. If an instruction or effort level still matters, state it again in a `role: "system"` message. Send that message right after your next new `user` turn, and leave it in your history from then on. For [tool changes](build-with-claude-mid-conversation-system-messages.md#mid-conversation-tool-changes), and for where that message goes when you keep turns after the block, see [Change the system prompt or tools](build-with-claude-compaction-thinking-blocks.md#change-the-system-prompt-or-tools).
 - **Task budgets.** Don’t send the `remaining` value of a [task budget](build-with-claude-task-budgets.md) (`output_config.task_budget.remaining`) with `compaction` or on requests that carry the block. Doing so returns a 400 error.
 - **Token counting.** The [token counting](build-with-claude-token-counting.md) endpoint ignores the `compaction` parameter.
-- **Async tools.** With [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), a `tool_result` block can have `status: "running"`. A request that sets `compaction` returns a 400 error if its `messages` contain such a block. Even after the tool has finished, this applies for as long as the block stays in `messages`. A token counting request that sets `compaction` gets the same error, though that endpoint otherwise ignores the parameter.
+- **Async tools.** With [async tools](../Agents-Tools/agents-and-tools-tool-use-async-tools.md), a `tool_result` block can have `status: "running"`. A request that sets `compaction` returns a 400 error if its `messages` contain such a block. Even after the tool has finished, this applies for as long as the block stays in `messages`. A token counting request that sets `compaction` gets the same error, though that endpoint otherwise ignores the parameter.
 - **Content the summary can’t carry.** Images, documents, `container_upload` blocks, and fetched URLs inside the summarized messages are gone once the block replaces them. Restate or re-upload anything a later turn still needs.
 
 ## Availability
 
-On-demand compaction
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5, Mythos Preview
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5, Mythos Preview
+- Claude Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5, Sonnet 4.6
 
 Amazon Bedrock
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.1, Fable 5
-- Claude Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5, Opus 4.8, Opus 4.7
+- Claude Sonnet 5
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5, Sonnet 4.6
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5, Sonnet 4.6
 
 Claude Models on Google Cloud (Google managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5, Sonnet 4.6
 
 Microsoft Foundry (hosted on Azure)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Additional models  
+- Claude Opus 5, Opus 4.8
+- Claude Sonnet 5
 
 Microsoft Foundry (hosted on Anthropic)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5, Sonnet 4.6
+
+[PreviousCompaction](build-with-claude-compaction.md)[NextKeep recent turns](build-with-claude-compaction-keep-recent-turns.md)

@@ -2,7 +2,7 @@
 title: "MagicSchool Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/magicschool"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:21:42Z"
+fetched_at: "2026-12-18T06:29:26Z"
 tags: ["api", "case-studies", "security"]
 ---
 

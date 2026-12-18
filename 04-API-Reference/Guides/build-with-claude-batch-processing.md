@@ -97,7 +97,7 @@ A small number of Messages API parameters are **not** supported in batch request
 | `speed` ([Fast mode](build-with-claude-fast-mode.md)) | Fast mode tunes synchronous latency, which doesn’t apply to asynchronous batch processing. |
 | `fallbacks` ([Server-side fallback](build-with-claude-refusals-and-fallback.md#server-side-fallback)) | Server-side fallback doesn’t apply to batches. To retry refused requests, see [Refusals in Message Batches](build-with-claude-refusals-and-fallback.md#refusals-in-message-batches). |
 | `max_tokens: 0` | See [Batch limitations](#batch-limitations). |
-| `status` on a `tool_result` block and the `wait_20261101` tool ([Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools)) | Async tools aren’t available in batch requests. |
+| `status` on a `tool_result` block and the `wait_20261101` tool ([Async tools](../Agents-Tools/agents-and-tools-tool-use-async-tools.md)) | Async tools aren’t available in batch requests. |
 
 Because batches can take longer than 5 minutes to process, consider using the [1-hour cache duration](build-with-claude-prompt-caching.md#1-hour-cache-duration) with prompt caching for better cache hit rates when processing batches with shared context.
 
@@ -734,7 +734,7 @@ See [Supported models](#supported-models) for the list of supported models.
 
 ### Can I use the Message Batches API with other API features?
 
-Yes, the Message Batches API supports nearly all features available in the Messages API, including most beta features. A small number of parameters (`stream`, `speed`, `fallbacks`, and `max_tokens: 0`) are not supported. [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) aren’t available either. See [What can be batched](#what-can-be-batched) for the full list.
+Yes, the Message Batches API supports nearly all features available in the Messages API, including most beta features. A small number of parameters (`stream`, `speed`, `fallbacks`, and `max_tokens: 0`) are not supported. [Async tools](../Agents-Tools/agents-and-tools-tool-use-async-tools.md) aren’t available either. See [What can be batched](#what-can-be-batched) for the full list.
 
 ### How does the Message Batches API affect pricing?
 

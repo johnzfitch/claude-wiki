@@ -2,44 +2,46 @@
 title: "Monitor and troubleshoot self-hosted workers - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-operations"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:23:33Z"
+fetched_at: "2026-12-18T06:27:01Z"
 tags: ["api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Environments](managed-agents-environments.md)
+4.  [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
+
 # Monitor and troubleshoot self-hosted workers
-
-Copy page
-
-
 
 Read queue depth, stop sessions and workers without losing work, and fix common self-hosted sandbox failures.
 
-Copy page
-
-
-
-[Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
+Feature  
+- [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
 
 Feature of  
-[Managed Agents](managed-agents-overview.md)
+- [Managed Agents](managed-agents-overview.md)
 
-[Status](managed-agents-self-hosted-sandboxes.md#feature-availability)  
+Status  
 Beta
 
-[Models](managed-agents-self-hosted-sandboxes.md#feature-availability)  
-- All models
+Models  
+- All models
 
-[Cloud platforms](managed-agents-self-hosted-sandboxes.md#feature-availability)  
-- Claude API
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
 
-[Beta header](managed-agents-self-hosted-sandboxes.md#feature-availability)  
+Header  
 - 
   Copy`managed-agents-2026-04-01`
 
-[Data handling](managed-agents-self-hosted-sandboxes.md#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](managed-agents-self-hosted-sandboxes.md#feature-availability)[Details](managed-agents-self-hosted-sandboxes.md#feature-availability)
 
 The queue statistics and stop calls on this page run from your monitoring or operations tooling, authenticated with your organization API key. The worker helpers handle the claim and keep-alive loop, so you don’t call those endpoints directly.
 
@@ -77,6 +79,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -132,6 +138,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -210,3 +220,5 @@ Without a timeout on the MCP client, a hung call to a [wrapped MCP server](manag
 | Python     | The worker’s tool call limit          | 325 seconds    |
 | TypeScript | The MCP SDK’s default request timeout | About a minute |
 | Go         | The worker’s tool call limit          | 325 seconds    |
+
+[PreviousCustom tools and MCP servers](managed-agents-self-hosted-sandboxes-custom-tools.md)[NextWorker reference](managed-agents-self-hosted-sandboxes-reference.md)

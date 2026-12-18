@@ -6,8 +6,8 @@
 
 ## Access Claude for iOS on your Lock Screen, Control Center, and Action button | Claude Help Center
 
-Source: https://support.claude.com/en/articles/10302511-access-claude-for-ios-on-your-lock-screen-control-center-and-action-button
-Path: 16-Mobile-Desktop/access-claude-for-ios-on-your-lock-screen-control-center-and-action-button.md
+Source: https://support.claude.com/en/articles/10302511-accessing-claude-app-on-ios-lock-screen-control-center-and-action-button
+Path: 16-Mobile-Desktop/accessing-claude-app-on-ios-lock-screen-control-center-and-action-button.md
 
 # Access Claude for iOS on your Lock Screen, Control Center, and Action button
 
@@ -137,6 +137,8 @@ Path: 16-Mobile-Desktop/deploy-claude-desktop-for-windows.md
 
 # Deploy Claude Desktop for Windows
 
+November 17, 2026
+
 
 Administrators on Team or Enterprise plans can deploy Claude Desktop automatically across their organization to manage installations and updates centrally. We offer MSIX packages for Windows deployments via Microsoft Intune, SCCM, Group Policy, or PowerShell.
 
@@ -154,7 +156,7 @@ Claude Desktop for Windows requires the **[Virtual Machine Platform](https://sup
 
 The feature takes effect after the machine restarts. The `-NoRestart` flag suppresses the automatic restart for silent deployment, so schedule one through your management tool.
 
-**Note:** You can run your endpoint detection and response (EDR) sensor in Cowork in beta. Learn more about **[running your EDR sensor in Claude Cowork](../15-Claude-AI-Features/run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork.md)**.
+**Note:** You can run your endpoint detection and response (EDR) sensor in Cowork in beta. Learn more about **[running your EDR sensor in Claude Cowork](https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork)**.
 
 ## Download
 
@@ -289,6 +291,7 @@ Back to top
   - [Use a device without giving Claude access](#use-a-device-without-giving-claude-access)
   - [Actions that follow your permission mode](#actions-that-follow-your-permission-mode)
   - [Turn off simulator access](#turn-off-simulator-access)
+  - [Keep simulator tools on with a required sandbox](#keep-simulator-tools-on-with-a-required-sandbox)
 - [Test your app on an iPhone Duo](#test-your-app-on-an-iphone-duo)
   - [Fold an iPhone Duo](#fold-an-iphone-duo)
   - [When Claude asks to export Xcode agent skills](#expect-a-prompt-to-export-xcode-agent-skills)
@@ -320,7 +323,7 @@ The iOS Simulator pane shows your app running in Apple’s iOS Simulator next to
 The simulator pane uses Apple’s simulator tooling, which the desktop app doesn’t include. Before starting a session, make sure you have:
 
 - Claude Desktop v1.24012.0 or later
-- A Mac, since Apple’s iOS Simulator runs only on macOS
+- A Mac with macOS 15 or later
 - [Xcode](https://developer.apple.com/xcode/) with the iOS platform installed, which provides the simulator devices. If Xcode lists no simulators yet, see [The simulator pane says no simulators were found](#the-simulator-pane-says-no-simulators-were-found)
   - Xcode 26.x or Xcode 27 is recommended, and the pane works with either. If you have more than one Xcode installed, see [Choose which Xcode the simulator pane uses](#choose-which-xcode-the-simulator-pane-uses)
   - To test on an iPhone Duo, you need Xcode 27.1 or later. See [Test your app on an iPhone Duo](#test-your-app-on-an-iphone-duo) for what else you need.
@@ -446,12 +449,44 @@ Three actions follow your session’s [permission mode](../02-Claude-Code-CLI/pe
 
 ### [](#turn-off-simulator-access)Turn off simulator access
 
-You can turn Claude’s simulator access off in the desktop app’s settings. Organizations have two ways to turn it off for everyone:
+To take away Claude’s simulator tools, turn off simulator access in the desktop app’s settings. If the simulator pane shows “Claude’s iOS Simulator tools are turned off by your organization.”, your organization set one of these settings:
 
+- If your organization requires the [sandbox](../02-Claude-Code-CLI/sandboxing.md), Claude’s simulator tools are off on Claude Desktop v5.1231.0 or later. The sandbox is required when an administrator sets `sandbox.enabled` to `true` and `sandbox.allowUnsandboxedCommands` to `false` in [managed settings](../13-Enterprise-Admin/managed-settings.md). You can still tap in the simulator pane yourself.
+- If your organization sets Claude Desktop’s [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedworkspacefolders) policy on the Mac, Claude’s simulator tools are off on Claude Desktop v5.1231.0 or later.
 - The `disableMobileSimulatorTools` [managed setting](desktop.md#managed-settings) blocks Claude’s simulator tools. The simulator pane stays usable for your own taps, and the setting can’t be overridden from within the app.
-- The `requireCoworkFullVmSandbox` policy key, which runs Claude’s tools inside an isolated virtual machine instead of on your Mac, disables the simulator pane and Claude’s simulator tools entirely, so the pane can’t attach a device while it’s set.
 
-Claude tells you when either applies.
+To turn the tools back on, ask your administrator to remove the sandbox requirement, `allowedWorkspaceFolders`, or `disableMobileSimulatorTools`, whichever your organization set. If you’re the administrator and you require the sandbox, you can instead [keep simulator tools on with a required sandbox](#keep-simulator-tools-on-with-a-required-sandbox). If the pane shows “The simulator isn’t available while the full VM sandbox is required.”, your organization set the `requireCoworkFullVmSandbox` policy key. That key disables the simulator pane and Claude’s simulator tools until your administrator removes the key.
+
+### [](#keep-simulator-tools-on-with-a-required-sandbox)Keep simulator tools on with a required sandbox
+
+If you require the sandbox in managed settings, Claude’s iOS Simulator tools are off on Claude Desktop v5.1231.0 or later. To turn them back on and still require the sandbox, set [`allowMobileSimulatorToolsOutsideSandbox`](../02-Claude-Code-CLI/settings-reference.md#allowmobilesimulatortoolsoutsidesandbox) to `true` in your managed settings.
+
+When you set `allowMobileSimulatorToolsOutsideSandbox` to `true`, build scripts and apps that Claude runs with the simulator tools run on the Mac outside the sandbox.
+
+Add the key wherever you require the sandbox, which can be server-managed settings, the Mac, or both:
+
+- **[Server-managed settings](../13-Enterprise-Admin/server-managed-settings.md)**: add the key if you set `sandbox.enabled` to `true` and `sandbox.allowUnsandboxedCommands` to `false` there.
+- **The Mac**: add the key if you set `sandbox.enabled` to `true` and `sandbox.allowUnsandboxedCommands` to `false` in the Mac’s [MDM profile or managed settings file](../13-Enterprise-Admin/managed-settings.md#where-each-mechanism-stores-the-policy). Add it to the `com.anthropic.claudecode` MDM profile if that profile [sets any policy key](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources). Otherwise, add it to the managed settings file.
+
+If you set `disableMobileSimulatorTools` to `true`, or `allowedWorkspaceFolders` on the Mac, remove whichever you set: the tools stay off while either is set, even with `allowMobileSimulatorToolsOutsideSandbox`. This `managed-settings.json` keeps the required sandbox and turns Claude’s simulator tools back on:
+
+managed-settings.json
+
+```python
+{
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false
+  },
+  "allowMobileSimulatorToolsOutsideSandbox": true
+}
+```
+
+On each Mac, have the user quit and reopen Claude Desktop so it reloads managed settings. To confirm the change, have a developer open the simulator pane and ask Claude to build and run their app. If the pane still shows “Claude’s iOS Simulator tools are turned off by your organization.” after a restart, check for a misconfiguration, for example:
+
+- You require the sandbox in server-managed settings and on the Mac, and you set the key in only one. Add it to both.
+- You set the key in the managed settings file on a Mac whose MDM profile sets a policy key. Move it to the profile.
+- You set the key to the string `"true"`. Use the Boolean `true`.
 
 ## [](#test-your-app-on-an-iphone-duo)Test your app on an iPhone Duo
 
@@ -1703,6 +1738,7 @@ Back to top
   - [Changed or untrusted host key](#changed-or-untrusted-host-key)
   - [Check the host key from a terminal](#check-the-host-key-from-a-terminal)
   - [Check the keys that ssh already trusts](#check-the-keys-that-ssh-already-trusts)
+  - [Old encryption methods and Incompatible SSH server](#old-ssh-encryption-methods)
   - [Remote setup failure after SSH login](#failure-after-login)
 - [Stopped sessions](#stopped-sessions)
   - [Error cards in a session](#error-cards-in-a-session)
@@ -1876,6 +1912,14 @@ Rerun the same `ssh` command with `-v -S none` added, and don’t enter a passwo
 - **A fingerprint doesn’t match, or you can’t check it**: don’t connect again. Remove the saved key: under `Host '<name>' is known`, the line `Found key in <file>:<line>` names the file that contains it. Run `ssh-keygen -R "<name>" -f <file>`. If you keep host keys in more than one file, remove the key from each. If you can’t change a file, tell whoever manages your computer.
 - **Every fingerprint matches**: retry in Desktop. If Desktop refuses the key again, [get Desktop’s logs](#get-claude-desktops-logs).
 
+### [](#old-ssh-encryption-methods)Old encryption methods and `Incompatible SSH server`
+
+If an SSH server or your own key uses an old encryption method, you see the warning `Claude may stop connecting to <host>` or the error `Incompatible SSH server`. To see which method it is, select **Details** in the warning or **View details** in the error. Make the change for that method, then quit and reopen Claude Desktop:
+
+- **`SSH key exchange`, or `no matching key exchange method`**: update OpenSSH on the server, or on the jump host if the text says `jump host`. If its `sshd_config` has a `KexAlgorithms` line, add `ecdh-sha2-nistp521`, which Claude Desktop accepts, and reload `sshd`.
+- **`SSH key type ssh-dss (DSA)`**: create an Ed25519 key with `ssh-keygen -t ed25519`, and add its public key to `~/.ssh/authorized_keys` on the server. Set the connection’s **SSH key (optional)** field to the new private key’s path, then remove the DSA key from your SSH agent with `ssh-add -d` and that key’s path.
+- **`no matching` followed by `host key type`, `cipher`, or `MAC`**: ask the server’s administrator to update its SSH server
+
 ### [](#failure-after-login)Remote setup failure after SSH login
 
 These messages mean that the SSH login worked, but Claude Desktop couldn’t copy Claude Code to `~/.claude/remote/` on the remote machine or start it there:
@@ -1912,7 +1956,7 @@ If the same card keeps coming back, [get Desktop’s logs](#get-claude-desktops-
 While Claude Desktop is disconnected, a task can stop or wait, for example:
 
 - **Claude Code’s sign-in on the remote machine expired**: the task waits until Desktop reconnects, or stops with `Claude Code on <host> stopped when its sign-in ended`. To avoid this next time, follow [Keep a task running overnight](desktop-ssh.md#keep-a-task-running-overnight).
-- **Claude needs an approval or an answer from you**: to have Claude ask less often, see [Prepare a task before you disconnect](desktop-ssh.md#prepare-a-task-before-you-disconnect)
+- **Claude needs an approval or an answer from you**: to have Claude ask less often, see [Reduce permission prompts and questions](desktop-ssh.md#reduce-permission-prompts-and-questions)
 
 To continue a task that stopped while you were away, open its session, then select **Try again** or send a message in the task’s conversation.
 
@@ -2165,6 +2209,7 @@ Back to top
   - [Set up skills, hooks, MCP servers, and Git credentials](#set-up-skills-hooks-mcp-servers-and-git-credentials)
 - [Leave a task running](#leave-a-task-running)
   - [Keep a task running overnight](#keep-a-task-running-overnight)
+  - [Reduce permission prompts and questions](#reduce-permission-prompts-and-questions)
   - [Prepare a task before you disconnect](#prepare-a-task-before-you-disconnect)
   - [Continue a task when you come back](#continue-a-task-when-you-come-back)
 - [Next steps](#next-steps)
@@ -2190,8 +2235,8 @@ To start an SSH session, you need a remote machine that you can log in to with `
 | Component | Requirement |
 |----|----|
 | Platform | Linux, macOS, or Windows on x86_64 or arm64, meeting the [system requirements](../01-Getting-Started/setup.md#system-requirements). If the remote machine runs Windows, check [what works differently](desktop-ssh-admin.md#windows-remote-machines). |
-| SSH server | SFTP enabled, which some features and connections need. Without SFTP on a Linux or macOS remote machine, you can’t preview images or documents, attach files, use the diff view, or use [your computer’s plugins](desktop-ssh-admin.md#plugins-and-skills-that-desktop-copies). If your computer runs Windows and you use [Claude Desktop’s built-in SSH client](#use-your-ssh-config-keys-or-a-jump-host), you can’t connect without SFTP. |
-| Home directory | About 1 GB free, on a file system that isn’t mounted `noexec`, because Claude Code runs from `~/.claude/remote/`. The first time you connect, Desktop installs Claude Code and a [helper program](desktop-ssh-admin.md#what-claude-desktop-puts-on-a-remote-machine) there. |
+| SSH server | SFTP enabled |
+| Home directory | About 1 GB free, on a file system that isn’t mounted `noexec`. When you first connect, Claude Desktop installs Claude Code and a [helper program](desktop-ssh-admin.md#what-claude-desktop-puts-on-a-remote-machine) in `~/.claude/remote/`. |
 | Shell | The shell set for your account has to [run commands sent over SSH](desktop-ssh-troubleshooting.md#failure-after-login). |
 | Network | The [network access that Claude Code requires](../13-Enterprise-Admin/network-config.md#network-access-requirements). If the remote machine runs Linux and needs a proxy or a CA certificate, [set it for SSH sessions](desktop-ssh-troubleshooting.md#set-a-proxy-or-a-ca-certificate-for-ssh-sessions). |
 
@@ -2213,7 +2258,13 @@ In Desktop’s **Code** tab, open the [environment selector](desktop.md#start-a-
 
 Enter the host
 
-In the **SSH host** field, enter a name from `~/.ssh/config`, such as `devbox`, or `user@hostname`, such as `dev@build.example.com`.If your `ssh` command sets only a port, a user, or a key file, you can paste it whole, such as `ssh -p 2222 -i ~/.ssh/id_ed25519 dev@build.example.com`. If it has any other option, such as `-J`, put all its settings in a `Host` entry in [`~/.ssh/config`](#use-your-ssh-configuration), and enter that entry’s name.
+In the **SSH host** field, enter one of the following:
+
+- A name from `~/.ssh/config`, such as `devbox`
+- A `user@hostname` address, such as `dev@build.example.com`
+- An `ssh` command that sets only a port, a user, or a key file, such as `ssh -p 2222 -i ~/.ssh/id_ed25519 dev@build.example.com`
+
+For any other `ssh` option, such as `-J`, use a `Host` entry in [`~/.ssh/config`](#use-your-ssh-configuration).
 
 3
 
@@ -2231,13 +2282,13 @@ If `Connection failed` appears, see [Troubleshoot SSH sessions](desktop-ssh-trou
 
 Save the connection
 
-To choose where Desktop creates a [worktree](desktop.md#run-a-session-in-its-own-worktree) when a new session uses one, enter a folder on the remote machine, such as `~/worktrees`, in the optional **Worktree folder** field. On a Windows remote machine, Desktop ignores this field and creates the worktree inside your project folder.Select **Add SSH connection** to save the connection.
+Select the **Add SSH connection** button.
 
 5
 
 Choose the project folder
 
-If the **Select remote folder** dialog doesn’t open by itself after you save, select **Choose folder** beside the environment selector. If that opens a menu, select **Folders** if you see it, then the **Open a folder on** item that names your connection.In the **Select remote folder** dialog, open the folder that contains your code, then select **Select folder**.
+In the **Select remote folder** dialog, open the folder that contains your code, then select **Select folder**.If you don’t see the dialog, select **Choose folder** beside the environment selector. If a menu opens, select **Folders** if you see it, then the **Open a folder on** item for your connection.
 
 6
 
@@ -2257,76 +2308,65 @@ To open the remote machine’s dev server in your browser, [forward its port](de
 
 ### [](#set-the-worktree-folder-on-an-existing-connection)Set the worktree folder on an existing connection
 
-To set the worktree folder on an SSH connection that you already have, open its settings. Open the [environment selector](desktop.md#start-a-session), hover over the connection under **SSH** or **Other machines**, and click the gear icon. If you see **Edit connection…**, select it. In **Worktree folder**, enter a folder on the remote machine, such as `~/worktrees`, and select **Save changes**. If your organization restricts which folders sessions may use, Desktop hides the field and keeps worktrees inside the project. On a [Windows remote machine](desktop-ssh-admin.md#windows-remote-machines), Desktop ignores the field and creates the worktree inside your project folder.
-
-### [](#check-a-new-host-key)Check a new host key
-
-To check a new host key, compare the fingerprint that Claude Desktop or `ssh` shows with the machine’s own fingerprint. A host key is the key that a remote machine presents to prove which machine it is, and its fingerprint is a short form of that key.
-
-Your computer saves a host key that you trust. After that, it connects to whatever presents that key, without asking again. Something may be intercepting the connection, so check the key before you select **Trust and connect**.
-
-You check the key with the same steps in Desktop and in the terminal:
+To choose where Desktop creates [worktrees](desktop.md#run-a-session-in-its-own-worktree) on a remote machine, follow these steps:
 
 1
 
-See which machine the key belongs to
+Open the connection's settings
 
-Read the machine’s name in the title of Desktop’s dialog, or in the message that `ssh` prints. If the title is `Connect through <jump host> for the first time?`, the key belongs to the jump host, the machine that your connection passes through. Note the key type beside the fingerprint, such as `ED25519`, which you need in the next step.
+In the [environment selector](desktop.md#start-a-session), hover over the connection under **SSH** or **Other machines**, and click the gear icon. If you see **Edit connection…**, select it.
 
 2
 
-Get the machine's fingerprint
+Enter the folder
 
-Get the fingerprint from the machine itself, not over the connection that you’re checking:
+In the **Worktree folder** field, enter a folder on the remote machine, such as `~/worktrees`, and select **Save changes**.
+
+On a Windows remote machine, or if your organization restricts which folders sessions may use, Desktop keeps worktrees inside the project folder.
+
+### [](#check-a-new-host-key)Check a new host key
+
+A host key proves which machine you’re connecting to. To check a new host key, compare the fingerprint that Claude Desktop or `ssh` shows with the machine’s own fingerprint. Desktop’s dialog or the `ssh` message names the machine, which can be a [jump host](#use-your-ssh-configuration). To get that machine’s own fingerprint, do one of the following:
 
 - **Someone else manages the machine**: ask them for its host key fingerprint
-- **You manage it, and it runs Linux or macOS**: run `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the machine, at its console or over a connection that you already trust. For an ECDSA or RSA key, replace `ed25519` with `ecdsa` or `rsa`.
+- **You manage it, and it runs Linux or macOS**: run `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the machine, at its console or over a connection that you already trust. If you were shown an ECDSA or RSA key, replace `ed25519` with `ecdsa` or `rsa`.
 
-3
+If the fingerprints match, select **Trust and connect** or **Trust new key** in Desktop, or answer `yes` in the terminal.
 
-Compare the fingerprints
-
-Trust the key only if the two fingerprints match:
-
-- **They match**: select **Trust and connect** or **Trust new key** in Desktop, or answer `yes` in the terminal
-- **They differ, or you can’t check**: don’t connect. Select **Cancel** in Desktop, or answer `no` in the terminal. If someone else manages the machine, tell them which fingerprint you were shown.
-
-If a troubleshooting step sent you here, go back to that step after either result.
+If the fingerprints differ, or you can’t check them, don’t connect: something may be intercepting the connection.
 
 ### [](#use-your-ssh-config-keys-or-a-jump-host)Use your SSH config, keys, or a jump host
 
 Except in some cases on Windows, Claude Desktop connects by running the `ssh` program on your computer, so it uses your SSH config, keys, SSH agent, and jump host. Enter the name of a `Host` entry in the **SSH host** field to connect with that entry’s settings, such as `IdentityFile`, `CertificateFile`, `ProxyCommand`, and [`ProxyJump`](desktop-ssh-troubleshooting.md#timeout-through-a-jump-host). Kerberos sign-in works too, if you’ve turned it on for the remote machine in your SSH config.
 
-If you sign in with a Claude account on Windows, you connect through a built-in SSH client instead of Microsoft’s OpenSSH client when either of these is true:
-
-- You installed Desktop from the Microsoft Store
-- You don’t have Microsoft’s OpenSSH 9.4 or later
-
-The built-in client doesn’t support some setups, such as `ProxyJump`, Kerberos, and SSH certificates (`CertificateFile`). If you need one of them, or the built-in client ignores another setting in your SSH config, [connect through Microsoft’s OpenSSH client](desktop-ssh-troubleshooting.md#connect-on-windows-without-the-openssh-client).
+If you sign in with a Claude account on Windows, Desktop can use its built-in SSH client instead of `ssh`, for example when you installed Desktop from the Microsoft Store. To use setups such as `ProxyJump`, Kerberos, and SSH certificates (`CertificateFile`), [connect through Microsoft’s OpenSSH client](desktop-ssh-troubleshooting.md#connect-on-windows-without-the-openssh-client).
 
 Forwarding and `RemoteCommand` work differently from `ssh` in a terminal:
 
-- **Forwarding**: on its connection to the remote machine, Desktop leaves agent, port, and X11 forwarding off, whatever your SSH config sets. Some forwarding can [stay on](desktop-ssh-admin.md#forwarding-that-desktop-doesnt-turn-off), for example through a `ProxyCommand` that runs `ssh`.
-- **`RemoteCommand`**: Desktop doesn’t run it. If you use it to get into a container, see [Sessions in a container](desktop-ssh-troubleshooting.md#sessions-in-a-container).
+- **Forwarding**: Desktop turns off agent, port, and X11 forwarding on its connection to the remote machine. See [what can stay on](desktop-ssh-admin.md#forwarding-that-desktop-doesnt-turn-off).
+- **`RemoteCommand`**: Desktop skips it. If you use it to get into a container, see [Sessions in a container](desktop-ssh-troubleshooting.md#sessions-in-a-container).
 
 ## [](#bring-your-setup-to-the-remote-machine)Use your plugins, MCP servers, skills, and hooks in an SSH session
+
+Claude Desktop brings part of your setup to an SSH session, and you set up the rest on the remote machine.
 
 ### [](#plugins-connectors-and-mcp-servers-from-desktop)Plugins, connectors, and MCP servers from Desktop
 
 In an SSH session, you can use plugins, connectors, and MCP servers from Claude Desktop as follows:
 
 - **Plugins and skills**: when each session starts, Desktop copies most of your enabled [user-scope](../08-Plugins-Skills/discover-plugins.md#choose-an-install-scope) plugins, and most of your Claude account’s [plugins](../08-Plugins-Skills/discover-plugins.md#plugins-from-your-claude-ai-account) and [skills](../08-Plugins-Skills/skills.md#how-synced-skills-behave), to the remote machine. The session lists the plugins that Desktop omitted. If a plugin’s hooks don’t run in the session, see [Plugin hooks that don’t run in an SSH session](desktop-ssh-troubleshooting.md#plugin-hooks-that-dont-run-in-an-ssh-session).
-- **[Connectors](desktop.md#connect-external-tools) from your Claude account**: keep Desktop connected to the remote machine while a task calls a connector, because connector calls usually go through Desktop on your computer
+- **[Connectors](desktop.md#connect-external-tools) from your Claude account**: these work while Desktop is connected to the remote machine
 - **MCP servers from `claude_desktop_config.json`**: on the remote machine, install the commands that these servers run, because most of the servers start on that machine. If a server is missing from the session, [find out why](desktop-ssh-troubleshooting.md#mcp-servers-that-are-missing-or-wait-for-sign-in).
 
-Desktop doesn’t redact the plugins and skills that it copies, so a secret in a copied file, such as a plugin’s `.mcp.json`, is copied too. Connect only to machines that you trust with those files.Desktop also sends each MCP server’s arguments, and its environment variables that start with `MCP_`, from `claude_desktop_config.json` to the remote machine unchanged. Keep secrets out of them unless you trust the remote machine with those secrets.
+Desktop copies plugin and skill files as they are, and sends the arguments and `MCP_` environment variables of the MCP servers in `claude_desktop_config.json` to the remote machine. Keep secrets out of them unless you trust the machine with those secrets.
 
 ### [](#set-up-skills-hooks-mcp-servers-and-git-credentials)Set up skills, hooks, MCP servers, and Git credentials
 
-Claude Desktop doesn’t copy the following skills, hooks, settings, MCP servers, and Git credentials from your computer, so set them up on the remote machine, then start a new session:
+Claude Desktop doesn’t copy the following from your computer, so set them up on the remote machine, then start a new session:
 
-- **Skills, hooks, and settings**: copy your `~/.claude/skills/` folder to `~/.claude/` on the remote machine, and copy your hooks and other settings from `~/.claude/settings.json` into the same file there. Copy your hook scripts too, and update the script paths in your hooks.
-- **MCP servers**: add the servers in your `~/.claude.json` or a project’s `.mcp.json` to the same file on the remote machine, and on that machine install the commands that those servers run
+- **Skills in `~/.claude/skills/`**: copy the folder to `~/.claude/` on the remote machine
+- **Hooks and settings in `~/.claude/settings.json`**: copy them into the same file on the remote machine. Copy your hook scripts too, and update the script paths in your hooks.
+- **MCP servers in `~/.claude.json` or a project’s `.mcp.json`**: add them to the same file on the remote machine, and on that machine install the commands that those servers run
 - **Git credentials**: set up a credential on the remote machine for commands that need one, such as `git push`, because Desktop connects with SSH agent forwarding off
 
 Only the SSH session itself is signed in through Desktop, so if a hook or script runs `claude`, [sign in to Claude Code](../02-Claude-Code-CLI/authentication.md) on the remote machine too. That sign-in is saved on the remote machine until you log out there.
@@ -2340,22 +2380,30 @@ When you close your laptop, go offline, or quit Claude Desktop, your task can ke
 
 ### [](#keep-a-task-running-overnight)Keep a task running overnight
 
-To keep a task running overnight, keep Claude Code signed in on the remote machine, because a task can’t continue while that sign-in is expired. Claude Desktop on your computer signs Claude Code in for you, unless your organization runs Desktop on a [third-party provider](../02-Claude-Code-CLI/third-party-integrations.md): in that case, see the [third-party SSH guide](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions). Desktop can give Claude Code a sign-in that lasts up to 30 days, so that a task can keep running with the computer asleep or off. Not every plan and organization gets this sign-in. If yours does, it comes at your next sign-in to Desktop with an SSH connection saved. To get it sooner, sign out of Desktop and sign in again while no SSH session is running a task. Desktop doesn’t show whether you have the longer sign-in, so also do one of the following before you leave:
+With a Claude account, Claude Desktop signs Claude Code in on the remote machine, and a task waits or stops when that sign-in expires. Some plans and organizations get a sign-in that lasts up to 30 days. If yours does, it comes at your next sign-in to Desktop with an SSH connection saved. Desktop doesn’t show whether you have the longer sign-in, so do one of the following before you leave:
 
 - **The task needs six hours or less**: before you close your laptop or quit Desktop, send your last message, then wait two minutes after Claude starts to respond, so that Desktop can renew the sign-in.
-- **The task needs more than six hours**: keep Desktop connected, because Desktop can renew the sign-in only while it’s running, signed in, and connected to the machine. Keep your computer awake and online, with the lid open. For the remote machine and any [jump host](#use-your-ssh-configuration), use a login that works without a prompt, so that Desktop can reconnect on its own after a network loss.
+- **The task needs more than six hours**: keep Desktop running and connected, and your computer awake and online with the lid open, so that Desktop can renew the sign-in. For the machine and any jump host, use a login that doesn’t ask for a password, passphrase, or code, so that Desktop can reconnect after a network loss.
 
 Desktop doesn’t show how much time the sign-in has left, so for a task that must not stop, start a [cloud session](desktop.md#run-long-running-tasks-in-the-cloud).
 
+### [](#reduce-permission-prompts-and-questions)Reduce permission prompts and questions
+
+Claude can stop to ask you something in every permission mode. To have Claude ask less often while you’re away, do one or both of the following:
+
+- **Allow more steps**: choose [Auto mode](desktop.md#choose-a-permission-mode), or add [allow rules](../02-Claude-Code-CLI/permissions.md#manage-permissions) to `~/.claude/settings.json` on the remote machine
+- **Deny steps that need your approval**: before you start the session, set [`permissions.denyInsteadOfPrompting`](../02-Claude-Code-CLI/settings-reference.md#permissions-denyinsteadofprompting) to `true` in the remote machine’s `~/.claude/settings.json`. Requires Claude Code v2.1.319 or later on the remote machine.
+
+If you set the `permissions.denyInsteadOfPrompting` key, remove it when you’re back. Until then, Claude Code denies steps that need your approval and [omits its question and plan tools](../02-Claude-Code-CLI/settings-reference.md#what-else-denyinsteadofprompting-stops).
+
 ### [](#prepare-a-task-before-you-disconnect)Prepare a task before you disconnect
 
-Update Claude Desktop before you start a long task: if it updates while the task is running, it can’t always reconnect to the task. The following can delay or end a task while you’re away, or keep Desktop from reconnecting to it:
+The following can delay or end a task while you’re away, or keep Claude Desktop from reconnecting to it:
 
-- **Permission prompts**: to reduce permission prompts, choose [Auto mode](desktop.md#choose-a-permission-mode), if it’s available to you, or add [allow rules](../02-Claude-Code-CLI/permissions.md#manage-permissions) to `~/.claude/settings.json` on the remote machine
-- **Other permission prompts**: to have Claude Code deny a step instead of prompting you, set [`permissions.denyInsteadOfPrompting`](../02-Claude-Code-CLI/settings-reference.md#permissions-denyinsteadofprompting) to `true` in `~/.claude/settings.json` on the remote machine, before you start the session. Until you remove the key, Claude Code also denies those steps while you’re there to answer. Claude works without the [tools that ask you a question or present a plan](../02-Claude-Code-CLI/settings-reference.md#what-else-denyinsteadofprompting-stops). Requires Claude Code v2.1.319 or later [on the remote machine](desktop-ssh-admin.md#files-and-processes-on-the-remote-machine).
-- **Questions and plans**: Claude can still stop and wait for you in every permission mode, for example with a question or a plan when [`permissions.denyInsteadOfPrompting`](../02-Claude-Code-CLI/settings-reference.md#permissions-denyinsteadofprompting) isn’t set
-- **Worktrees and folder restrictions**: start the session without a [worktree](desktop.md#run-a-session-in-its-own-worktree), because edits in a worktree can fail while Desktop is disconnected. Keep Desktop connected if your organization restricts which folders sessions may use, because edits, reads, and searches can fail while it’s disconnected, with or without a worktree.
-- **Workflows**: keep Desktop connected if the task starts a [workflow](../02-Claude-Code-CLI/workflows.md), because while Desktop is disconnected, a new workflow can fail after up to 10 minutes
+- **Desktop updates**: update Desktop before you start a long task, because it can’t always reconnect to a task that was running when it updated
+- **Worktrees**: start the session without a [worktree](desktop.md#run-a-session-in-its-own-worktree), because edits in a worktree can fail while Desktop is disconnected
+- **Folder restrictions**: if your organization restricts which folders sessions may use, keep Desktop connected, because Claude can otherwise fail to edit or read files
+- **Workflows**: keep Desktop connected if the task starts a [workflow](../02-Claude-Code-CLI/workflows.md), because a new workflow can fail while Desktop is disconnected
 - **Login nodes**: if your **SSH host** leads to several machines, such as a cluster’s login nodes, save one machine’s hostname instead, so Desktop reconnects to the machine running the task
 - **[Connectors](desktop.md#connect-external-tools)**: keep Desktop connected if the task calls a connector, because connector calls usually go through Desktop and can fail while Desktop is disconnected
 
@@ -2522,6 +2570,7 @@ Back to top
   - [Start a task that Claude suggests](#start-a-task-that-claude-suggests)
   - [Run long-running tasks in the cloud](#run-long-running-tasks-in-the-cloud)
   - [Continue in another surface](#continue-in-another-surface)
+  - [Move a chat to Claude Code](#move-a-chat-to-claude-code)
   - [Control which sessions appear on your other devices](#control-which-sessions-appear-on-your-other-devices)
   - [Choose what Remote Control does](#choose-what-remote-control-does)
   - [Keep sessions off your other devices](#keep-sessions-off-your-other-devices)
@@ -2773,7 +2822,7 @@ Outside Auto and Bypass permissions modes, a permission card appears before Clau
 - **Allow for this session**: approves that site in this session for up to 24 hours, ending sooner if you quit the app or archive the session
 - **Always allow**: saves the approval for that site on your device, and you can revoke it in Settings
 
-Each site needs its own approval. Your local dev servers and project files don’t need approval. Even on an approved site, Claude won’t purchase items, create accounts, or bypass CAPTCHAs without your input. Browsing in the Browser pane uses the same safety model as the [Claude in Chrome extension](../03-IDE-Integrations/chrome.md). See [Using Claude in Chrome safely](../15-Claude-AI-Features/using-claude-in-chrome-safely.md) for how Claude handles sensitive sites and risky actions.
+Each site needs its own approval. Your local dev servers and project files don’t need approval. Even on an approved site, Claude won’t purchase items, create accounts, or bypass CAPTCHAs without your input. Browsing in the Browser pane uses the same safety model as the [Claude in Chrome extension](../03-IDE-Integrations/chrome.md). See [Using Claude in Chrome safely](https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely) for how Claude handles sensitive sites and risky actions.
 
 #### [](#choose-between-the-browser-and-the-chrome-extension)Choose between the Browser and the Chrome extension
 
@@ -2854,7 +2903,7 @@ To get the full pane back, click **Expand** in the minimized pane’s header. To
 
 ### [](#run-commands-in-the-terminal)Run commands in the terminal
 
-The integrated terminal lets you run commands alongside your session without switching to another app. To open it, [select **Terminal**](#arrange-your-workspace) or press **Ctrl+\`** on macOS or Windows. The terminal opens in your session’s working directory and shares the same environment as Claude, so commands like `npm test` or `git status` see the same files Claude is editing. To open a second terminal tab, click **+** above the terminal, then select **Terminal** if a menu opens. The terminal is available in local and [SSH](#ssh-sessions) sessions, but it can be unavailable in these cases:
+The integrated terminal lets you run commands alongside your session without switching to another app. To open it, [select **Terminal**](#arrange-your-workspace) or press **Ctrl+\`** on macOS or Windows. The terminal opens in your session’s working directory, so commands like `npm test` or `git status` see the same files that Claude is editing. To open a second terminal tab, click **+** above the terminal, then select **Terminal** if a menu opens. The terminal is available in local and [SSH](#ssh-sessions) sessions, but it can be unavailable in these cases:
 
 - **Some WSL sessions**: see [If the terminal or connectors are unavailable](desktop-wsl.md#check-for-the-terminal-and-connectors)
 - **Some SSH sessions on a Windows remote machine**: ask Claude to run your commands, or use `ssh` in your own terminal
@@ -3132,6 +3181,15 @@ To continue a session somewhere else, open the **⋯** menu after the session ti
 
 - Select **Continue in cloud** to start a [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md) with your conversation carried over as a summary. Before you confirm, the dialog states whether your files move too and whether this session is archived once the cloud one is ready. You can’t move a session that runs over [SSH](#ssh-sessions) or in [WSL](desktop-wsl.md) this way.
 - Select **Open in**, then an installed editor or your file manager, to open the session’s folder in that app
+
+### [](#move-a-chat-to-claude-code)Move a chat to Claude Code
+
+To continue a claude.ai chat in the **Code** tab, move it to a new [local session](#start-a-session) or add it to a local session’s prompt with `@`. Both options are rolling out gradually.
+
+- **Move the chat**: right-click it in the sidebar’s list of chats and select **Move to Claude Code**. If the move succeeds, a new session opens and the original chat is archived. To restore it, select **Move back to Chat** in the [session menu](#continue-in-another-surface). If you move the chat back, the Code session remains.
+- **Add the chat**: type `@` in a local session’s prompt box and pick the chat. The original chat stays where it is.
+
+Claude Code saves a copy of the chat on your computer, which later sessions can read. Deleting the chat leaves the copy. To remove the copy, delete the session, on [claude.ai/code](https://claude.ai/code) too if it’s listed there. Other copies may remain. Anthropic also keeps a copy of the session: see [Data usage](../13-Enterprise-Admin/data-usage.md) for how it’s used and [how to delete it](../13-Enterprise-Admin/data-usage.md#data-retention).
 
 ### [](#control-which-sessions-appear-on-your-other-devices)Control which sessions appear on your other devices
 
@@ -3592,6 +3650,7 @@ Managed settings override project and user settings and apply to Claude Code ses
 | `model` | set a [starting model ID for new local sessions](#set-the-model-that-new-sessions-start-on) |
 | `browserExternalPageTools` | set to `"disabled"` to prevent Claude from using tools to read or act on external pages in the [Browser pane](#browse-external-sites). Users can still go to external sites themselves, and local dev server previews in the Code tab are unaffected. In [Cowork and chat](#external-browsing-settings-also-apply-to-cowork-and-chat), Claude can’t use its tools on pages in the built-in browser, including localhost pages. |
 | `disableMobileSimulatorTools` | set to `true` to block Claude’s tools for controlling and capturing devices in the [iOS Simulator pane](desktop-ios-simulator.md#turn-off-simulator-access). The pane stays usable for the user’s own taps; only Claude’s access is removed. The value must be the JSON boolean `true`; the string `"true"` is ignored. |
+| `allowMobileSimulatorToolsOutsideSandbox` | set to the JSON boolean `true` to keep Claude’s iOS Simulator tools on where you require the sandbox in managed settings. [Set it wherever you require the sandbox](desktop-ios-simulator.md#keep-simulator-tools-on-with-a-required-sandbox). Requires Claude Desktop v5.1231.0 or later. |
 | `disableBrowserExternalNavigation` | set to `true` to block external sites for users and Claude in the [Browser pane](#browse-external-sites). Code tab localhost previews still load. In [Cowork and chat](#external-browsing-settings-also-apply-to-cowork-and-chat), it turns off the built-in browser. HTML files that users open in Desktop’s SSH and WSL sessions [don’t run scripts](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization). For the file pane, that requires Claude Desktop v7.37095.0 or later. The value must be the JSON boolean `true`; the string `"true"` is ignored. |
 | `disableRemotePreviewScripts` | set to `true` to [turn off scripts in HTML files](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) that users open in Desktop’s SSH and WSL sessions, without turning off external browsing. Desktop doesn’t read it from the remote machine or the WSL distribution. The value must be the JSON boolean `true`; the string `"true"` is ignored. Requires Claude Desktop v5.1231.0 or later for the Browser pane, and v7.37095.0 or later for the file pane. |
 | `sshConfigs` | pre-configure [SSH connections](desktop-ssh-admin.md#pre-configure-ssh-connections-for-your-team) that appear in the environment selector. Users can’t delete managed connections or edit anything but their own **Worktree folder**. |
@@ -4261,6 +4320,36 @@ Note that if you have an active Claude Pro subscription and would like to uninst
 
 ---
 
+## Install Claude for Android | Claude Help Center
+
+Source: https://support.claude.com/en/articles/9612887-how-do-i-install-claude-for-android
+Path: 16-Mobile-Desktop/how-do-i-install-claude-for-android.md
+
+# Install Claude for Android
+
+October 30, 2026
+
+
+## Install the Claude for Android app
+
+You can install the Claude app onto your device by navigating to the Play Store and searching for "Claude by Anthropic," or by navigating directly to our **[Play Store listing](https://play.google.com/store/apps/details?id=com.anthropic.claude)**. Click on “Install” from the app listing to prompt your download.
+
+## Why can’t I find Claude for Android in the Play Store?
+
+If you’re unable to locate Claude for Android in your Play Store, you may be located in an **[unsupported region](https://support.claude.com/en/articles/8461763)**, using an unsupported device, or using an unsupported version of Android.
+
+## What versions of Android are supported?
+
+We currently support Android 8.0 Oreo and above.
+
+## Uninstall the Claude for Android app
+
+To uninstall the Claude app from your Android device, hold down on the app from your screen until you see the menu options. Click on "App Info." From the next series of options, select "Uninstall."
+
+Note that if you have an active paid subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription, follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription on Claude for Android](https://support.claude.com/en/articles/8325617-cancel-your-pro-or-max-subscription#h_916bc20742)**.
+
+---
+
 ## How to update Claude for Android | Claude Help Center
 
 Source: https://support.claude.com/en/articles/11825394-how-to-update-claude-for-android
@@ -4309,33 +4398,47 @@ If you aren’t seeing the latest features on Claude for iOS, you may need to up
 
 ---
 
-## Install Claude for Android | Claude Help Center
+## Install Claude for iOS | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9612887-install-claude-for-android
-Path: 16-Mobile-Desktop/install-claude-for-android.md
+Source: https://support.claude.com/en/articles/9266462-install-claude-for-ios
+Path: 16-Mobile-Desktop/install-claude-for-ios.md
 
-# Install Claude for Android
+# Install Claude for iOS
 
 October 30, 2026
 
 
-## Install the Claude for Android app
+## How do I install the Claude for iOS app?
 
-You can install the Claude app onto your device by navigating to the Play Store and searching for "Claude by Anthropic," or by navigating directly to our **[Play Store listing](https://play.google.com/store/apps/details?id=com.anthropic.claude)**. Click on “Install” from the app listing to prompt your download.
+You can install the Claude app onto your iOS device by navigating to the App Store and searching for “Claude by Anthropic”, or by navigating directly to our **[App Store listing](https://apps.apple.com/us/app/claude/id6473753684)**. Click on “Get” from the app listing to prompt your download.
 
-## Why can’t I find Claude for Android in the Play Store?
+## Which Claude app should I install?
 
-If you’re unable to locate Claude for Android in your Play Store, you may be located in an **[unsupported region](https://support.claude.com/en/articles/8461763)**, using an unsupported device, or using an unsupported version of Android.
+Anthropic has two Claude apps on the App Store:
 
-## What versions of Android are supported?
+- **[Claude by Anthropic](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684)** is the standard Claude app.
 
-We currently support Android 8.0 Oreo and above.
+- **[Claude for Intune](https://apps.apple.com/us/app/claude-intune/id6812855318)** is a managed version of Claude for iOS for Enterprise plans that use Microsoft Intune.
 
-## Uninstall the Claude for Android app
+If your organization hasn't asked you to use Claude for Intune, install Claude by Anthropic.
 
-To uninstall the Claude app from your Android device, hold down on the app from your screen until you see the menu options. Click on "App Info." From the next series of options, select "Uninstall."
+**Note:** If your organization uses Microsoft Intune, it may require you to use Claude for Intune instead of the standard Claude app. Check with your IT team before you install. Admins can learn more in **[Set up Claude for Intune](https://support.claude.com/en/articles/17203415)**.
 
-Note that if you have an active paid subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription, follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription on Claude for Android](../17-Billing-Plans/cancel-your-pro-or-max-subscription.md#h_916bc20742)**.
+## Why can’t I find Claude for iOS in the App Store?
+
+If you’re unable to locate Claude for iOS or Claude for Intune in your App Store, you may be located in an **[unsupported region](../15-Claude-AI-Features/where-can-i-access-claude.md)**, using an unsupported device, or using an unsupported version of iOS.
+
+If your organization requires Claude for Intune and you can't find it, contact your IT administrator.
+
+## What versions of iOS are supported?
+
+We currently support iOS version 18.0 and above, and iPadOS 18.0 and above. This applies to both the standard Claude app and Claude for Intune.
+
+## How do I uninstall the Claude for iOS app?
+
+To uninstall the Claude for iOS from your device, hold down on the app from your home screen until you see the menu options. Click on “Remove App.” From the next series of options, select “Delete App.”
+
+Note that if you have an active paid Claude subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription](https://support.claude.com/en/articles/8325617)**.
 
 ---
 
@@ -4345,6 +4448,8 @@ Source: https://support.claude.com/en/articles/10065433-installing-claude-deskto
 Path: 16-Mobile-Desktop/installing-claude-desktop.md
 
 # Install Claude Desktop
+
+Updated today
 
 
 The Claude desktop apps bring Claude's capabilities directly to your computer, allowing for seamless integration with your workflow.
@@ -4427,7 +4532,7 @@ Verify the signing key fingerprint before trusting it:
 
 - Computer use isn't available.
 
-- Dictation in chats works, but the "Dictate a new chat message" shortcut isn't available.
+- Dictation in chats works, but the **Dictate a new chat message** shortcut isn't available. On Free, Pro, Max, and Ultra plans, you can use quick write (beta) to dictate in almost any app on X11. Learn more about **[using quick write in Claude Desktop](https://support.claude.com/en/articles/18981055)**.
 
 - Quick Entry, the global hotkey, works on X11. On native Wayland, it relies on your desktop's GlobalShortcuts portal.
 
@@ -4499,7 +4604,7 @@ Claude Cowork is available for all paid plans (Pro, Max, Ultra, Team, Enterprise
 
 Users on paid Claude plans can access Cowork in Claude Desktop. Cowork brings Claude Code's agentic capabilities to a visual interface, allowing you to hand off complex, multi-step tasks without using a terminal.
 
-**Note:** If your message box doesn’t show "Chat" and "Cowork" options, you have the new Claude experience. What Cowork does is available from any conversation, and tasks run in the cloud. Tasks that use files or apps on your computer need Claude Desktop open. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude)**.
+**Note:** If your message box doesn’t show "Chat" and "Cowork" options, you have the new Claude experience. What Cowork does is available from any conversation, and tasks run in the cloud. Tasks that use files or apps on your computer need Claude Desktop open. Learn more in **[Claude Cowork and chat are one Claude](../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)**.
 
 With Cowork, Claude can:
 
@@ -4513,7 +4618,7 @@ With Cowork, Claude can:
 
 When Cowork runs code on your computer, it uses an isolated virtual machine. File reads and writes are limited to folders you connect, and network access follows your egress settings.
 
-To learn more, see **[Get started with Cowork](https://support.claude.com/en/articles/13345190-get-started-with-cowork)**.
+To learn more, see **[Get started with Cowork](../15-Claude-AI-Features/get-started-with-cowork.md)**.
 
 **Setup requirements for Claude Cowork and Unified Claude on Linux**
 
@@ -4532,50 +4637,6 @@ Cowork and Unified Claude on Linux has its own setup requirements. Before it can
     - If you installed the .deb file directly on x64, run `sudo apt install qemu-system-x86 ovmf virtiofsd`
 
     - On arm64, run `qemu-system-arm qemu-efi-aarch64 virtiofsd` instead
-
----
-
-## Install Claude for iOS | Claude Help Center
-
-Source: https://support.claude.com/en/articles/9266462-installing-claude-for-ios
-Path: 16-Mobile-Desktop/installing-claude-for-ios.md
-
-# Install Claude for iOS
-
-October 30, 2026
-
-
-## How do I install the Claude for iOS app?
-
-You can install the Claude app onto your iOS device by navigating to the App Store and searching for “Claude by Anthropic”, or by navigating directly to our **[App Store listing](https://apps.apple.com/us/app/claude/id6473753684)**. Click on “Get” from the app listing to prompt your download.
-
-## Which Claude app should I install?
-
-Anthropic has two Claude apps on the App Store:
-
-- **[Claude by Anthropic](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684)** is the standard Claude app.
-
-- **[Claude for Intune](https://apps.apple.com/us/app/claude-intune/id6812855318)** is a managed version of Claude for iOS for Enterprise plans that use Microsoft Intune.
-
-If your organization hasn't asked you to use Claude for Intune, install Claude by Anthropic.
-
-**Note:** If your organization uses Microsoft Intune, it may require you to use Claude for Intune instead of the standard Claude app. Check with your IT team before you install. Admins can learn more in **[Set up Claude for Intune](https://support.claude.com/en/articles/17203415)**.
-
-## Why can’t I find Claude for iOS in the App Store?
-
-If you’re unable to locate Claude for iOS or Claude for Intune in your App Store, you may be located in an **[unsupported region](../15-Claude-AI-Features/where-can-i-access-claude.md)**, using an unsupported device, or using an unsupported version of iOS.
-
-If your organization requires Claude for Intune and you can't find it, contact your IT administrator.
-
-## What versions of iOS are supported?
-
-We currently support iOS version 18.0 and above, and iPadOS 18.0 and above. This applies to both the standard Claude app and Claude for Intune.
-
-## How do I uninstall the Claude for iOS app?
-
-To uninstall the Claude for iOS from your device, hold down on the app from your home screen until you see the menu options. Click on “Remove App.” From the next series of options, select “Delete App.”
-
-Note that if you have an active paid Claude subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription](https://support.claude.com/en/articles/8325617)**.
 
 ---
 
@@ -4723,7 +4784,7 @@ Without credits, a widget that asks Claude says "Usage limit reached," and that 
 
 For content such as a morning digest, Claude sets up a scheduled task in the chat, and each run counts toward your usage limits. Claude is told not to send email or messages from a widget's task. It can save a Gmail draft, or show the text on the widget.
 
-The task keeps running if you remove the widget from the home screen, sign out, or uninstall the app. To stop it, delete the task under **Scheduled**. Deleting the widget in the app usually does that too. Learn more about **[scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)**.
+The task keeps running if you remove the widget from the home screen, sign out, or uninstall the app. To stop it, delete the task under **Scheduled**. Deleting the widget in the app usually does that too. Learn more about **[scheduled tasks](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)**.
 
 ## Your widget's data
 
@@ -4779,10 +4840,12 @@ Requests the widget already sent to Claude, including safety checks, are kept ac
 
 ## Make your own Home Screen widgets with Claude for iOS | Claude Help Center
 
-Source: https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios
-Path: 16-Mobile-Desktop/make-your-own-home-screen-widgets-with-claude-for-ios.md
+Source: https://support.claude.com/en/articles/18999074
+Path: 16-Mobile-Desktop/make-your-own-home-screen-widgets-with-claude-for-ios-claude-help-center.md
 
 # Make your own Home Screen widgets with Claude for iOS
+
+Updated today
 
 
 You can ask Claude to make a widget in a chat, then add it to the Home Screen on your iPhone or iPad. This article explains how to make, change, and delete a widget, what it can access, and where its data is saved.
@@ -4903,7 +4966,7 @@ Add the widget like any other, then tap "Allow." iOS asks for location access on
 
 If the widget shows "Tap to use location," "Turn on location," or "Allow location for widgets," tap it. A widget that uses your location can send it to Claude and to the sites you allowed, even while the app is closed. By default, the location is rounded to about one kilometer.
 
-To give a widget your exact location, turn on **Exact location** on its page. To update a widget as you move, turn on **Update when you move**. iOS then asks to always allow location. Turning it on applies to all your location widgets, and will allow the widget to access your location in the background. You can change this permission at any time in iOS Settings.
+To give a widget your exact location, turn on **Exact location** on its page. To update a widget as you move, turn on **Update when you move**. iOS then asks to always allow location. Turning it on applies only to that widget (or to all your location widgets in app versions before 1.261218), and will allow the widget to access your location in the background. You can change this permission at any time in iOS Settings.
 
 ## How often a widget updates
 
@@ -4921,7 +4984,7 @@ Past your plan's limit, new widgets, changes, answers, and safety checks use you
 
 For content such as a morning digest, Claude sets up a scheduled task. Each run counts toward your usage limits, and past them it uses usage credits if you have them on.
 
-The task keeps running if you remove the widget from the Home Screen, sign out, or delete the app. To stop it, ask Claude, delete the task under **Scheduled**, or delete the widget. Deleting the widget doesn't stop a task in a project or a task you made yourself. Learn more about **[scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)**.
+The task keeps running if you remove the widget from the Home Screen, sign out, or delete the app. To stop it, ask Claude, delete the task under **Scheduled**, or delete the widget. Deleting the widget doesn't stop a task in a project or a task you made yourself. Learn more about **[scheduled tasks](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)**.
 
 ## Report a widget
 
@@ -5324,7 +5387,7 @@ Once Claude can see a folder, you can ask Claude to:
 - *Sort a cluttered Downloads folder into clearly named subfolders.*
 - *Each month, add the new invoices to that same spreadsheet, building a running record.*
 
-A task like that can later [run on a schedule(opens in new tab)](../15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md).
+A task like that can later [run on a schedule(opens in new tab)](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork).
 
 ### Apps[](#apps)
 
@@ -5374,7 +5437,7 @@ Things to ask:
 
 
 
-By default, Claude asks before it uses an app. Once you approve, it can keep using that app in the same session without asking again, and you can stop Claude at any time. Through the apps you approve, Claude can open, change, or delete files outside the folders you've connected, and it may delete a file without asking you first. Claude can see what's on your screen while it works, so close anything sensitive first. See [Let Claude use your computer(opens in new tab)](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork.md).
+By default, Claude asks before it uses an app. Once you approve, it can keep using that app in the same session without asking again, and you can stop Claude at any time. Through the apps you approve, Claude can open, change, or delete files outside the folders you've connected, and it may delete a file without asking you first. Claude can see what's on your screen while it works, so close anything sensitive first. See [Let Claude use your computer(opens in new tab)](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork).
 
 ### Record a skill[](#record-a-skill)
 
@@ -5402,7 +5465,7 @@ Working in your folders, the built-in browser, computer use, and Record a skill 
 
 - Folders come with every paid plan.
 - The built-in browser is on Pro, Max, Ultra, Team, and Enterprise. On Team and Enterprise plans, your admin controls whether it's available.
-- Computer use is on Mac and Windows. Check [Let Claude use your computer(opens in new tab)](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork.md) to see whether your plan includes it. On Team and Enterprise plans, it's in beta, and your admin decides whether to turn it on.
+- Computer use is on Mac and Windows. Check [Let Claude use your computer(opens in new tab)](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork) to see whether your plan includes it. On Team and Enterprise plans, it's in beta, and your admin decides whether to turn it on.
 - Record a skill is on Pro, Max, Ultra, and Team, on Mac.
 
 On Team and Enterprise plans, your admin can limit which extensions are allowed. See [Install Claude Desktop(opens in new tab)](https://support.claude.com/en/articles/10065433-install-claude-desktop).
@@ -5462,7 +5525,7 @@ Claude Cowork is available on paid plans (Pro, Max, Ultra, Team, and Enterprise)
 
 - **Claude in Chrome side panel:** All paid plans. On Enterprise plans, an owner needs to enable Claude in Chrome and Cowork in the cloud. See **[Claude in Chrome admin controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls.md#h_bdb63199e1)**.
 
-The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude-claude-help-center.md)**.
+The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
 ------------------------------------------------------------------------
 
@@ -5500,7 +5563,7 @@ When using Cowork in the cloud, Claude's work runs on Anthropic's servers instea
 
 There’s no setting to choose where a task runs on Pro, Max, and Ultra plans.
 
-For details on how cloud and local sessions are isolated and what each can access, see **[Claude Cowork architecture overview](https://support.claude.com/en/articles/14479288)**. For safety guidance, see **[Use Claude Cowork safely](../15-Claude-AI-Features/use-claude-cowork-safely-claude-help-center.md)**.
+For details on how cloud and local sessions are isolated and what each can access, see **[Claude Cowork architecture overview](https://support.claude.com/en/articles/14479288)**. For safety guidance, see **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135)**.
 
 ------------------------------------------------------------------------
 
@@ -5540,7 +5603,7 @@ A few notes on the table:
 
 - \*Local file access, local connectors, browser use, and computer use from web and mobile work through the Claude Desktop app. A cloud session can read and write files in folders you've connected on your computer only while the desktop app is open on that computer. If the app is closed, the session keeps running but can't reach your local files.
 
-- Projects are available on every surface. From a project you can start a chat or a Cowork session, and Claude uses the project's knowledge as context. Projects tied to a local folder support Cowork sessions on desktop only, and Cowork won't change a project's contents, so add anything you want to keep to the project yourself. For more information, see **[Organize your tasks with projects in Claude Cowork](https://support.claude.com/en/articles/14116274)** and **[Use live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
+- Projects are available on every surface. From a project you can start a chat or a Cowork session, and Claude uses the project's knowledge as context. Projects tied to a local folder support Cowork sessions on desktop only, and Cowork won't change a project's contents, so add anything you want to keep to the project yourself. For more information, see **[Organize your tasks with projects in Claude Cowork](../15-Claude-AI-Features/organize-your-tasks-with-projects-in-claude-cowork-claude-help-center.md)** and **[Use live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
 
 - Artifacts created on or after August 19, 2026 are available on the desktop app and web. Live artifacts created before that date are available on the desktop app only. For more information, see **[Use artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
 
@@ -5574,7 +5637,69 @@ When using Cowork in the cloud, sessions follow your account, so you can switch 
 
 For example, start a task in the Chrome side panel while you're looking at a dashboard, then pick it up on desktop to work with the downloaded files.
 
-When Claude finishes a task or needs your input, you'll get a notification on your phone. To get started, see **[Get started with Claude Cowork](../15-Claude-AI-Features/get-started-with-claude-cowork-claude-help-center.md)**.
+When Claude finishes a task or needs your input, you'll get a notification on your phone. To get started, see **[Get started with Claude Cowork](https://support.claude.com/en/articles/13345190)**.
+
+---
+
+## Use dictation on Claude Mobile | Claude Help Center
+
+Source: https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile
+Path: 16-Mobile-Desktop/use-dictation-on-claude-mobile.md
+
+# Use dictation on Claude Mobile
+
+Updated today
+
+
+Dictation allows you to speak your prompts instead of typing them when using Claude for iOS or Android.
+
+Dictation is available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans). Support for languages other than English is in beta.
+
+Dictation is different from voice mode. Dictation turns your speech into text so you can send a written prompt, and Claude replies in text. Voice mode is a full spoken conversation—you talk to Claude and Claude talks back, and it can use your connected tools. Learn more about **[voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode)**.
+
+## Get started with dictation
+
+1.  Open Claude for iOS or Android.
+
+2.  Start a new chat with Claude.
+
+3.  Tap the microphone icon on the right side of the chat input field.
+
+    - If this is your first time using dictation, you'll need to select your preferred language. You can change this later in Settings.
+
+4.  Dictate your prompt.
+
+5.  Tap the arrow icon to send your prompt.
+
+    - To cancel without sending, tap the "X" icon.
+
+Your prompt will automatically appear as text in the chat window. Claude will respond to your prompt in text format.
+
+## Supported languages
+
+Dictation is currently available in these languages:
+
+Amharic, Arabic, Armenian, Assamese, Belarusian, Bengali, Bosnian, Bulgarian, Cantonese, Catalan, Chinese (Mandarin), Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, Galician, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Kannada, Kazakh, Korean, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi, Norwegian, Persian, Polish, Portuguese, Punjabi, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tagalog, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Uzbek, Vietnamese
+
+After you dictate in some languages, we may ask you how it went.
+
+## Change your language settings
+
+To change your dictation language on Claude for iOS or Android:
+
+1.  Open the side menu and tap the gear (or your initials or photo) to open Settings.
+
+2.  Tap "Voice and dictation," then "Language" under **Dictation**.
+
+3.  Choose your preferred language.
+
+## Data privacy
+
+By default, after converting your speech input to text, we delete your audio recording. Your prompt is saved as text in your chat history.
+
+On Free, Pro, Max, and Ultra plans, you can choose to share your dictation recordings to help us improve dictation and voice mode. Learn more in **[Share your voice recordings with Anthropic](../15-Claude-AI-Features/share-your-voice-recordings-with-anthropic-claude-help-center.md)**.
+
+Learn more about our privacy practices by visiting our **[Privacy Policy](https://www.anthropic.com/legal/privacy)** and **[Privacy Center](https://privacy.anthropic.com/en/)**.
 
 ---
 
@@ -5584,6 +5709,8 @@ Source: https://support.claude.com/en/articles/12626668-use-quick-entry-with-cla
 Path: 16-Mobile-Desktop/use-quick-entry-with-claude-desktop-on-mac.md
 
 # Use quick entry with Claude Desktop on Mac
+
+Updated today
 
 
 Quick entry is a redesigned experience for Claude Desktop on Mac that lets you access Claude instantly from anywhere on your computer. With quick entry, you can start chats, capture screenshots, share application windows, and use voice dictation to interact with Claude without navigating away from your current task.
@@ -5743,7 +5870,7 @@ Yes. Claude Desktop needs to be running on your Mac, but it can run in the backg
 
 ### Can I use quick entry on Windows?
 
-No. Quick entry is currently only available for macOS users. Windows users can still access Claude Desktop, but without the quick entry features.
+No. Quick entry is currently only available for macOS users. Windows users can still access Claude Desktop, but without the quick entry features. On Free, Pro, Max, and Ultra plans, you can use quick write (beta) to dictate or ask Claude to write in almost any app. Learn more about **[using quick write in Claude Desktop](https://support.claude.com/en/articles/18981055)**.
 
 ### Is my voice recorded when I use dictation?
 
@@ -5756,6 +5883,136 @@ Yes. You can disable quick entry shortcuts at any time in **Settings \> Desktop 
 ### What if the shortcuts conflict with other apps?
 
 You can customize the quick access shortcut to use Option + Space or create a custom keyboard shortcut that doesn't conflict with your other applications. The **Dictate a new chat message** shortcut can use Caps Lock or a custom keyboard shortcut, or be disabled.
+
+---
+
+## Use quick write in Claude Desktop | Claude Help Center
+
+Source: https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop
+Path: 16-Mobile-Desktop/use-quick-write-in-claude-desktop.md
+
+# Use quick write in Claude Desktop
+
+Updated today
+
+
+Quick write lets you hold a key, speak, and have your words typed at your cursor in almost any app. Two more keys ask Claude to write, edit, or answer right where you're working.
+
+Quick write is in beta on the Free, Pro, Max, and Ultra plans. You need Claude Desktop 19.28495.0 or later on macOS 14 or later, Windows, or Linux with X11 (Wayland isn't supported).
+
+## Set up quick write
+
+To turn on quick write:
+
+1.  In Claude Desktop, go to **Settings \> Desktop app** (or **Settings \> System**, under **This computer**, in the older **Settings** layout).
+
+2.  Under **Quick write**, turn on **Dictate anywhere**.
+
+3.  Read the notice about what's sent, then click "Got it."
+
+4.  On macOS, allow **Accessibility** and **Microphone** access when asked.
+
+While quick write is on, Claude checks which key you press, but doesn't keep what you type. To stop it, turn off **Dictate anywhere**.
+
+## Use quick write
+
+Click where you want text, hold a key, and let go when you're done.
+
+- **Dictate:** Hold Right Command (macOS) or Right Ctrl (Windows and Linux) and speak. Your words are typed as you said them, or tidied up by Claude first if **Clean up dictation** is on. If there's nowhere to type, they're copied to your clipboard.
+
+- **Write for me:** Tell Claude what you need, and it drafts or edits for you.
+
+- **Speak:** Hold Right Command + Right Option (macOS) or Right Ctrl + Right Shift (Windows and Linux), then say what you want, such as "reply that Thursday works."
+
+- **Type:** Hold Right Option (macOS) or Right Alt (Windows and Linux), then type your request.
+
+To cancel, press Esc. If Claude is cleaning up your dictation, Esc types your words as you said them. Dictation stops by itself after two minutes.
+
+Select text first to have Claude change it or answer a question about it. Replacements are plain text, so links, bold, and other formatting in the selection are lost.
+
+Short new text is usually typed right away. Otherwise, you'll see a preview or an answer card.
+
+Requests and cleaned-up dictations don't appear in chat history, but they count toward your usage limits. Claude can make mistakes, and text on your screen can steer it, so check the result. You're responsible for following the terms of the apps you use.
+
+## Change your settings
+
+Change or turn off keys in **Settings \> Desktop app**, under **Quick write**. There you can also turn **Clean up dictation** on or off, add **Words to recognize**, pick a model, and list apps Claude should never type into.
+
+## Your data
+
+### What's sent
+
+When you hold the key to dictate or speak to Claude, up to 30 of your Words to recognize are sent right away. Audio, including people speaking nearby, is sent after 0.7 seconds. With **Clean up dictation** on, your dictated words, your Words to recognize, and the kind of app are also sent to Claude.
+
+A request to Claude includes:
+
+- Your request
+
+- Selected text, or the last text quick write inserted
+
+- Anything you pasted into the typing field
+
+- Window text you allowed
+
+- Your Words to recognize
+
+- Your account instructions
+
+- The kind of app
+
+- Your model choice
+
+### What's kept
+
+Audio isn't stored. Dictated text isn't either, unless Claude cleans it up or you then ask Claude to work on it. You can find and delete saved dictations in **Settings \> Privacy**.
+
+Your quick write list keeps each request or cleaned-up dictation, its source text, the response, date, kind of app, and kind of result until you delete it. It doesn't keep clipboard content, images, or window text.
+
+We also keep a record of the full request or cleaned-up dictation, including anything you pasted and window text you allowed, for a limited time, even if you delete it from your list. Canceled requests may still be saved. Requests flagged by our safety systems can be kept longer, even if you delete them. Learn more about **[how long we store your data](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
+
+### Model training
+
+Quick write requests and dictation aren't used to train our models, whatever your **Help improve our AI models** setting is, unless they're flagged for safety review. Content flagged for safety review is handled as described in the **[Privacy Center](https://privacy.claude.com/)**.
+
+### Usage information
+
+Claude Desktop records the outcome, key, kind of app, hold time, and character count, but never the app's name or what was said, selected, or written.
+
+To see or delete requests in your list:
+
+1.  Navigate to **Settings \> Privacy.**
+
+2.  Go to **Your data \> Quick write \> Manage**.
+
+Your quick write settings, saved answers about reading windows, and Words to recognize are saved on your computer. They're shared by Claude accounts in the same computer user profile.
+
+## Frequently asked questions
+
+### Where doesn't quick write work?
+
+It won't type into terminals, password managers, secure fields, apps on your never-type list, or anything that isn't a text field. In code editors, it offers a Copy button for text with more than one line.
+
+In Claude Desktop, it doesn't work in previews or embedded pages, and only dictation works in artifacts and incognito chats.
+
+In Google Docs, paste the text you want changed into the typing field.
+
+### Can Claude see my screen?
+
+Quick write doesn't take screenshots. With nothing selected, Claude may ask to read the window's text, and only does so if you say yes. "Always" covers every window of that app, or every page on that site. Window text can include other people's messages.
+
+You can change your answers, or choose "Never," in settings.
+
+Quick write is designed not to read password fields, clipboard entries a password manager marked hidden, or private windows in browsers it recognizes. On macOS and Windows, it never reads claude.ai or claude.com pages in your browser. Text you select there is still sent with your request.
+
+### Why does nothing happen when I hold a key?
+
+Hold a little longer without pressing other keys. Check that **Dictate anywhere** is on, the key isn't set to **Off**, Claude has microphone access, and you're online.
+
+If you don't see Quick write in Settings, check your plan, update Claude Desktop, or ask whether your computer is managed. Learn more about **[controlling quick write on managed computers](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md#h_4097e36d61)**.
+
+### How is quick write different from quick entry?
+
+Quick entry starts a chat with Claude from anywhere on your Mac. Quick write types at your cursor in the app you're using and doesn't start a chat. Learn more about **[using quick entry with Claude Desktop on Mac](use-quick-entry-with-claude-desktop-on-mac.md)**.
 
 ---
 
@@ -5839,7 +6096,7 @@ The Claude widget provides quick access to chat and voice features directly from
 
 - Taking a photo to share with Claude
 
-You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs iOS 26.4 or later. Learn more about **[making your own Home Screen widgets with Claude](https://support.claude.com/en/articles/18999074)**.
+You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs iOS 26.4 or later. Learn more about **[making your own Home Screen widgets with Claude](make-your-own-home-screen-widgets-with-claude-for-ios-claude-help-center.md)**.
 
 ### Add the Claude widget to your Home Screen
 
@@ -6252,7 +6509,7 @@ Claude can help you:
 
 - **Read and analyze your health data** to help you understand fitness patterns, track progress toward goals, and visualize trends with native charts (Pro, Max, and Ultra plans only).
 
-**Note:** On Apple Watch, Claude can read your location, calendar, and reminders but can't create or change them. Learn more about **[Claude for Apple Watch](https://support.claude.com/en/articles/18637277)**.
+**Note:** On Apple Watch, Claude can read your location, calendar, and reminders but can't create or change them. Learn more about **[Claude for Apple Watch](../15-Claude-AI-Features/use-claude-for-apple-watch-claude-help-center.md)**.
 
 ### Limitations
 
@@ -6509,86 +6766,6 @@ Claude will only request permissions if needed for specific features, and you ca
 - Try asking about a specific data type to confirm which categories Claude can access.
 
 **Need more help?** If you're experiencing issues with these features, try restarting Claude for iOS or **[updating to the latest version from the App Store](https://support.claude.com/en/articles/11825384-)**.
-
----
-
-## Use dictation on Claude Mobile | Claude Help Center
-
-Source: https://support.claude.com/en/articles/10065434-using-dictation-on-claude-mobile
-Path: 16-Mobile-Desktop/using-dictation-on-claude-mobile.md
-
-# Use dictation on Claude Mobile
-
-
-Dictation is available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans). Support for languages other than English is in beta.
-
-Dictation allows you to speak your prompts instead of typing them when using Claude for iOS or Android.
-
-**Note:** Dictation is different from voice mode. Dictation turns your speech into text so you can send a written prompt, and Claude replies in text. Voice mode is a full spoken conversation—you talk to Claude and Claude talks back, and it can use your connected tools. Learn more about **[voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode)**.
-
-## Get started with dictation
-
-1.  Open Claude for iOS or Android.
-
-2.  Start a new chat with Claude.
-
-3.  Tap the microphone icon on the right side of the chat input field.
-
-    - If this is your first time using dictation, you'll need to select your preferred language. You can change this later in Settings.
-
-4.  Dictate your prompt.
-
-5.  Tap the arrow icon to send your prompt.
-
-    - To cancel without sending, tap the "X" icon.
-
-Your prompt will automatically appear as text in the chat window. Claude will respond to your prompt in text format.
-
-## Supported languages
-
-Dictation is currently available in these languages:
-
-- English
-
-- French
-
-- German
-
-- Hindi
-
-- Italian
-
-- Japanese
-
-- Korean
-
-- Portuguese
-
-- Russian
-
-- Spanish
-
-- Turkish
-
-- Ukrainian
-
-## Change your language settings
-
-To change your dictation language on Claude for iOS or Android:
-
-1.  Open the side menu and tap the gear (or your initials or photo) to open Settings.
-
-2.  On Free, Pro, Max, and Ultra plans, tap “Voice and dictation,” then “Language” under Dictation. On Team and Enterprise plans, tap “Voice,” then “Language.”
-
-3.  Choose your preferred language.
-
-## Data privacy
-
-By default, after converting your speech input to text, we delete your audio recording. Your prompt is saved as text in your chat history.
-
-On Free, Pro, Max, and Ultra plans, you can choose to share your dictation recordings to help us improve dictation and voice mode. Learn more in **[Share your voice recordings with Anthropic](https://support.claude.com/en/articles/17644704)**.
-
-Learn more about our privacy practices by visiting our **[Privacy Policy](https://www.anthropic.com/legal/privacy)** and **[Privacy Center](https://privacy.anthropic.com/en/)**.
 
 ---
 

@@ -205,9 +205,9 @@ Run the weekly compliance scan.
 
 ### Run sessions with async tools
 
-[Async tools](https://platform.claude.com/docs/en/managed-agents/async-tools) can add [runtime and token costs](https://platform.claude.com/docs/en/managed-agents/async-tools-run#cost-and-budgets) to each run. To run the deployment’s sessions with them, set `async_tools` to `{"type": "enabled"}` when you create or update the deployment. Each session copies the value when it starts, so a change applies from the next run. To turn them off, set `{"type": "disabled"}`. A request that sends `null` gets a 400 error.
+[Async tools](managed-agents-async-tools.md) can add [runtime and token costs](managed-agents-async-tools-run.md#cost-and-budgets) to each run. To run the deployment’s sessions with them, set `async_tools` to `{"type": "enabled"}` when you create or update the deployment. Each session copies the value when it starts, so a change applies from the next run. To turn them off, set `{"type": "disabled"}`. A request that sends `null` gets a 400 error.
 
-The API [checks the agent’s models](https://platform.claude.com/docs/en/managed-agents/async-tools-errors#while-you-create-a-session) when you turn async tools on and when you change the agent while they’re on. If a model doesn’t support them, the request gets a 400 error.
+The API [checks the agent’s models](managed-agents-async-tools-errors.md#while-you-create-a-session) when you turn async tools on and when you change the agent while they’re on. If a model doesn’t support them, the request gets a 400 error.
 
 ## Deployment runs
 

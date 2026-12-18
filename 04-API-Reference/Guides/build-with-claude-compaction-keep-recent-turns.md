@@ -2,47 +2,47 @@
 title: "Compaction that keeps recent turns - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction-keep-recent-turns"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-10T06:25:37Z"
+fetched_at: "2026-12-18T06:27:35Z"
 tags: ["api"]
 ---
 
+2.  [Compaction](build-with-claude-compaction.md)
+
 # Compaction that keeps recent turns
-
-Copy page
-
-
 
 Summarize the older turns of a conversation with on-demand compaction and send the most recent turns after the summary, word for word.
 
-Copy page
+Summary of turns 1–18
 
-
+Turn 19Word for word
 
-Keep-tail compaction
+Turn 20Word for word
 
 Feature of  
-[On-demand compaction](build-with-claude-compaction-on-demand.md)
+- [On-demand compaction](build-with-claude-compaction-on-demand.md)
 
-[Status](#feature-availability)  
+Status  
 Beta
 
-[Models](#feature-availability)  
-- All latest models
-- Limited support for other models; see details
+Models  
+- All latest models
+- [Some other models](#feature-availability)
 
-[APIs](#feature-availability)  
-- Messages API
+APIs  
+- Messages API
 
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudGoogle managed
-- Microsoft Foundry
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudGoogle managed
+- Microsoft Foundry
 
-[Beta header](#feature-availability)  
+Header  
 - 
   Copy`compact-2026-09-04`
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Keep-tail compaction keeps the last few turns of a conversation word for word after the summary. It changes two things in the [compaction loop](build-with-claude-compaction-on-demand.md#compact-in-a-loop): which messages go into the compaction request, and what you send after the block. Everything in [Continue from the summary](build-with-claude-compaction-on-demand.md#continue-from-the-summary) applies unchanged.
 
@@ -99,6 +99,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -172,125 +174,149 @@ The program’s cut, between a reply and the next `user` message, meets that con
 
 ## Availability
 
-Keep-tail compaction
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5, Mythos Preview
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5, Mythos Preview
+- Claude Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5, Sonnet 4.6
 
 Amazon Bedrock
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.1, Fable 5
-- Claude Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5, Opus 4.8, Opus 4.7
+- Claude Sonnet 5
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5, Sonnet 4.6
 
 Claude Models on Google Cloud (Google managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5, Sonnet 4.6
 
 Microsoft Foundry (hosted on Azure)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Additional models  
+- Claude Opus 5, Opus 4.8
+- Claude Sonnet 5
 
 Microsoft Foundry (hosted on Anthropic)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5, Sonnet 4.6
+
+[PreviousCompact on demand](build-with-claude-compaction-on-demand.md)[NextCompact in the background](build-with-claude-compaction-background.md)

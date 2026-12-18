@@ -2,11 +2,13 @@
 title: "Monthly API credits for Max, Ultra, and Team plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-17T06:20:08Z"
+fetched_at: "2026-12-18T06:27:36Z"
 tags: ["api", "billing"]
 ---
 
 # Monthly API credits for Max, Ultra, and Team plans
+
+November 17, 2026
 
 
 Max, Ultra, and Team plans include monthly credits for the Claude Platform. Use them to build Claude into your own apps and agents with the Claude API. This article explains who's eligible, how to claim your credit, what it covers, and what happens when it runs out.

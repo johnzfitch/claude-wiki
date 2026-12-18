@@ -2,8 +2,8 @@
 title: "Enterprise network configuration - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/network-config"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-17T06:20:20Z"
-last_modified: "Thu, 17 Dec 2026 05:36:21 GMT"
+fetched_at: "2026-12-18T06:26:44Z"
+last_modified: "Fri, 18 Dec 2026 06:19:54 GMT"
 tags: ["agents", "authentication", "claude-code", "desktop", "enterprise"]
 ---
 
@@ -14,6 +14,7 @@ Back to top
 - [Proxy configuration](#proxy-configuration)
   - [Environment variables](#environment-variables)
   - [Basic authentication](#basic-authentication)
+  - [Set a proxy or NO_PROXY for Claude Desktop local sessions](#set-a-proxy-or-no_proxy-for-claude-desktop-local-sessions)
 - [CA certificate store](#ca-certificate-store)
 - [Custom CA certificates](#custom-ca-certificates)
 - [mTLS authentication](#mtls-authentication)
@@ -83,7 +84,32 @@ export HTTPS_PROXY=http://username:password@proxy.example.com:8080
 
 Avoid hardcoding passwords in scripts. Use environment variables or secure credential storage instead.
 
-For proxies requiring advanced authentication (NTLM, Kerberos, etc.), consider using an LLM Gateway service that supports your authentication method.
+For proxies requiring advanced authentication (NTLM, Kerberos, etc.), consider using an [LLM gateway](llm-gateway.md) service that supports your authentication method.
+
+### [](#set-a-proxy-or-no_proxy-for-claude-desktop-local-sessions)Set a proxy or `NO_PROXY` for Claude Desktop local sessions
+
+To set proxy variables for your organization’s [local Code tab sessions](../16-Mobile-Desktop/desktop.md#environment-configuration), add them to the `env` block of Claude Code’s managed settings [deployed through MDM or as a file](managed-settings.md#where-each-mechanism-stores-the-policy). Developers need Claude Desktop v1.44121.0 or later.
+
+If a computer has no Claude Code managed settings yet, also set the [`parentSettingsBehavior`](../02-Claude-Code-CLI/settings-reference.md#parentsettingsbehavior) key to `"merge"`, so [the policy that Desktop passes to sessions](managed-settings.md#let-an-embedding-host-add-policy) still applies.On Windows, if you create a managed settings file, developers also lose WSL sessions until you [allow them](admin-setup.md#wsl-sessions-in-claude-code-desktop).
+
+By default, Desktop reads its own proxy settings, such as the operating system’s or a proxy auto-config (PAC) file. Desktop passes one address to local sessions: the HTTP or HTTPS proxy, if any, for the host that they send model requests to. Claude Code’s requests to hosts outside the `NO_PROXY` list go through that proxy. To change that default, deploy one of these sets of variables:
+
+- **To bypass that proxy for some hosts**: `NO_PROXY` alone
+- **To change the proxy address**: `HTTPS_PROXY`, `HTTP_PROXY`, and `NO_PROXY`
+
+In the `NO_PROXY` variable, list every host that must bypass the proxy, such as the ones that your PAC file sends direct. If you deploy a proxy address, keep `localhost`, `127.0.0.1`, `::1`, and `.local` so that local requests, such as to an MCP server at `http://localhost`, bypass the proxy. This example changes the proxy address and lets requests to `git.example.com` bypass it:
+
+```python
+{
+  "env": {
+    "HTTPS_PROXY": "http://proxy.example.com:8080",
+    "HTTP_PROXY": "http://proxy.example.com:8080",
+    "NO_PROXY": "localhost,127.0.0.1,::1,.local,git.example.com"
+  }
+}
+```
+
+To apply a change, have developers quit and reopen Claude Desktop, then start a new local session. To confirm that Desktop read your variables, search the `main.log` file in [a zip file of Desktop’s logs](../16-Mobile-Desktop/desktop-ssh-troubleshooting.md#get-claude-desktops-logs) for `env from Claude Code managed settings`. That log line lists your variables’ names after the word `set`. If you don’t find the line, check [Desktop’s version](../16-Mobile-Desktop/desktop.md#check-your-version) and that [your policy reached the computer](managed-settings.md#check-that-a-policy-is-in-force).
 
 ## [](#ca-certificate-store)CA certificate store
 
@@ -154,16 +180,19 @@ Wherever you start an Anthropic-hosted [cloud session](../02-Claude-Code-CLI/cla
 - `NODE_TLS_REJECT_UNAUTHORIZED`
 - `CLAUDE_CODE_OAUTH_SCOPES`
 
-Claude Code notes each ignored key in the session’s debug log. When the [Claude Desktop](../16-Mobile-Desktop/desktop.md) app manages the provider connection, set the [proxy variables](#environment-variables) and the listed `CLAUDE_CODE_CLIENT_*` and `NODE_*` TLS variables in the settings for your session type:
+In [Claude Desktop](../16-Mobile-Desktop/desktop.md), set the [proxy variables](#environment-variables) and the listed `CLAUDE_CODE_CLIENT_*` and `NODE_*` TLS variables in the settings for your session type:
 
-- **Code tab on a [third-party provider](../02-Claude-Code-CLI/third-party-integrations.md)**: [managed settings](managed-settings.md) or `~/.claude/settings.json`
-- **Cowork on your machine**: [managed settings](managed-settings.md#where-and-when-a-policy-applies)
+- **Local, SSH, or WSL Code tab session signed in through claude.ai**: any settings file
+- **Code tab on a [third-party provider](../02-Claude-Code-CLI/third-party-integrations.md)**: [managed settings](managed-settings.md) or `~/.claude/settings.json`, with Claude Code v2.1.217 or later
+- **Cowork on your machine**: [managed settings](managed-settings.md#where-and-when-a-policy-applies), with Claude Code v2.1.217 or later
 
-You need Claude Code v2.1.217 or later to set the variables in managed settings or `~/.claude/settings.json`. When the app manages the connection, Claude Code ignores the proxy and TLS variables in repository settings.
+When the environment that Desktop starts a session with already sets a proxy or TLS variable, Claude Code [can ignore the variable’s value in any settings file](../02-Claude-Code-CLI/settings-reference.md#how-env-values-interact-with-your-shell). To use your own proxy or certificate value in a local session, [add it to a saved local environment](../16-Mobile-Desktop/desktop.md#set-environment-variables-for-local-sessions).
+
+If your organization [deploys a proxy variable](#set-a-proxy-or-no_proxy-for-claude-desktop-local-sessions) that you also add to a saved local environment, local sessions use your organization’s value.
+
+When the app manages the provider connection, such as for a third-party provider or Cowork on your machine, Claude Code ignores the proxy and TLS variables in repository settings.
 
 Before you deploy managed settings, check [how to keep the restrictions Claude Desktop passes to its sessions](managed-settings.md#let-an-embedding-host-add-policy).
-
-In a local, SSH, or WSL Code tab session signed in through claude.ai, you can set the same proxy and TLS variables in any settings file. Desktop sets `CLAUDE_CODE_OAUTH_SCOPES` itself in Code tab and Cowork sessions, so you can’t set it. When a Desktop session’s launch environment already sets a proxy or TLS variable, Claude Code [can ignore the variable’s value in any settings file](../02-Claude-Code-CLI/settings-reference.md#how-env-values-interact-with-your-shell). To use your own proxy or certificate value in a local session, [add it to a saved local environment](../16-Mobile-Desktop/desktop.md#set-environment-variables-for-local-sessions).
 
 ## [](#verify-your-configuration)Verify your configuration
 

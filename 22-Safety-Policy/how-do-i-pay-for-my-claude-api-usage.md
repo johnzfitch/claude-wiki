@@ -2,11 +2,13 @@
 title: "How do I pay for my Claude API usage? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-17T06:20:15Z"
+fetched_at: "2026-12-18T06:27:44Z"
 tags: ["api", "safety"]
 ---
 
 # How do I pay for my Claude API usage?
+
+November 17, 2026
 
 
 This article explains how billing works for the Claude API, the playground, and Claude Code when you use them through a Claude Console account. Most organizations pay with prepaid usage credits. Organizations with an invoicing arrangement are billed monthly instead.

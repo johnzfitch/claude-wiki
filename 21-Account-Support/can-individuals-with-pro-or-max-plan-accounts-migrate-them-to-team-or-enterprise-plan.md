@@ -2,11 +2,13 @@
 title: "Move your personal Claude account to a Team or Enterprise organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization"
 category: "21-Account-Support"
-fetched_at: "2026-12-17T06:21:01Z"
+fetched_at: "2026-12-18T06:27:46Z"
 tags: ["account", "enterprise"]
 ---
 
 # Move your personal Claude account to a Team or Enterprise organization
+
+Updated today
 
 
 If you're using Claude with a personal account (Free, Pro, Max, or Ultra) on the same email address you use with your organization, you may be able to bring much of your work into your organization's Team or Enterprise workspace. Not everything can move. There are two paths: you can start a migration yourself (Team and Enterprise) or your admin can claim accounts on your domain (Enterprise only).
@@ -27,13 +29,13 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 ### What moves
 
-- Most chats
+- Most chats, including the ratings (thumbs up or down) and comments you gave on Claude’s responses in them.
 
 - Artifacts within chats that move
 
 - Artifacts in your **Artifacts** tab, including artifacts created using incognito chats, if artifacts are available to you in your organization. You get private copies under new links, so old links, and previews in moved chats, may say you no longer have access.
 
-- Claude Docs, if your organization has it. Some docs may not move, or may move without their charts or pictures. Each copy is private, and comments and version history don't come with it. Docs from Claude for Teachers don't move yet.
+- Claude Docs, if your organization has it. Some docs may not move, or may move without their charts or pictures. Each copy is private, and comments and version history don't come with it.
 
 - Projects, project instructions, and files, including projects created through or used with Cowork. Most projects on the **[new version of projects (beta)](../15-Claude-AI-Features/what-are-projects.md#h_e9fb2a161e)** move too, with their messages, instructions, memory, and most files. To use your computer or its folders in a moved project, link them again.
 
@@ -43,7 +45,7 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Claude's memory from chats and projects, unless your organization has memory turned off. Your organization's settings may stop some of it from moving.
 
-- Claude Code memory and personal settings such as tool settings, notification preferences, and consents, unless your organization account already has its own values set
+- Personal settings, such as tool settings, notification preferences, and consents, unless your organization account already has its own values set
 
 - Your instructions for Claude
 
@@ -57,17 +59,13 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Claude Data artifacts, other artifacts that [**store data**](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_97446f855f), and a few other kinds of artifacts.
 
-- Some projects on the new version of projects (beta), and the chats in them. If we switched one of these to the new version, only its earlier version moves: an archived project with the chats from before the switch. None move if your organization uses the Compliance API or has settings that don't allow them. Otherwise, examples of projects that don't move include:
+- Some projects on the new version of projects (beta), and the chats in them, like very large, shared, or bank- or health-connected ones. The last screen names the ones we know won't move.
 
-  - Very large projects
+- Projects that only work on verified devices, unless the last screen offers a device check.
 
-  - Projects Claude is still working in, or that change during the move
+- Any new-version projects if your organization uses the Compliance API, is a school district, or doesn't allow them.
 
-  - Projects where Claude used a browser, a task list, or a bank or health connection
-
-  - Projects where Claude searched your other chats and projects
-
-- Some parts of a project, even if the project itself moves: tool activity, scheduled tasks, connectors, files over 11 MB, and memory about sensitive topics.
+- Some parts of a project, even if the project itself moves: tool activity, connectors, files over 11 MB, some messages, and some memory about sensitive topics. Scheduled tasks stop, but their instructions can move.
 
 - Chats that are too large to move. The last screen says how many.
 
@@ -81,7 +79,7 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Published legacy artifacts (made in a chat). Their public links stop working permanently. Publishing a legacy artifact isn't available on Team and Enterprise plans.
 
-- Public share links to chats. These stop working permanently.
+- Public share links to chats. They stop being public, but people in your organization or people you invited may still open them.
 
 - Public links to artifacts you shared with anyone who has the link. These usually stop working. The artifact itself can still move, as a private copy.
 
@@ -92,6 +90,8 @@ Both paths move the same content for each person. Before you confirm, the last s
 - Cowork tasks in the cloud, including scheduled tasks. On Pro, Max, and Ultra plans, tasks started since October 6, 2026 **[run in the cloud](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md#h_fd499216c4)**, even in Claude Desktop. They sit beside your chats, so they're easy to mistake for chats. Download any files or outputs you want to keep before you migrate.
 
 - Cowork tasks that run only on your computer. Each one shows a banner saying so. These, and the folders you've connected, stay on your computer but don't move. Copy anything you want to keep.
+
+- Claude Code's memory
 
 - Claude Code cloud sessions (web, scheduled tasks, and mobile)
 
@@ -117,13 +117,13 @@ Before you migrate, do the following in **[your personal account](#h_c20f7490d4)
 
 8.  Make a note of the apps you've connected so you can reconnect them.
 
-9.  Some shared links may keep working, so **[turn off sharing](../15-Claude-AI-Features/share-artifacts.md#h_93fcc84306)** on any artifact you don't want left shared. You can't change it once your personal account closes.
+9.  Some shared links may keep working, so **[turn off sharing](../15-Claude-AI-Features/share-artifacts.md#h_93fcc84306)** on any chat or artifact you don't want left shared. You can't change it once your personal account closes.
 
 10. Save anything you need from your projects, in case a project or some of its files don't move.
 
 11. Let Claude finish working in your projects, and don't change them until the move is done.
 
-**Note:** A migration usually takes a few minutes. When it's done, you're signed out on all your devices. Sign in again with the same email address. After a migration, your chat list can take a little while to fill in. Searching by chat title works right away. The first time Claude searches your past chats in your new organization, it rebuilds its search index, so Claude might not find everything at first. If chats still seem to be missing, sign out, sign back in, and search again.
+**Note:** A migration usually takes a few minutes, and very large projects can take a few hours. When it's done, you're signed out on all your devices. Sign in again with the same email address. After a migration, your chat list can take a little while to fill in. Searching by chat title works right away. The first time Claude searches your past chats in your new organization, it rebuilds its search index, so Claude might not find everything at first. If chats still seem to be missing, sign out, sign back in, and search again.
 
 ### Will my organization be able to see my old conversations?
 
@@ -189,7 +189,7 @@ If you don't see it:
 
 If you still don't see it, your organization's settings may be the reason. Ask your admin.
 
-If a move fails, try again. If it fails again, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)**, and don't choose "Start fresh" in the meantime: what hasn't moved yet wouldn't move at all.
+If a move fails, your personal account stays open, and we usually send you an email. Some of your work may already be in your organization. Try again. If it fails again, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)**, and don't choose "Start fresh" in the meantime: what hasn't moved yet wouldn't move at all.
 
 ### If you own both accounts
 
@@ -217,7 +217,7 @@ If you subscribed to the Pro, Max, or Ultra plan through the Apple App Store, yo
 
 - **Cancel your subscription yourself:** We can't cancel or refund it. **[Cancel your iOS subscription](https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription#h_54384c9962)** in your Apple ID settings. Until you do, Apple keeps charging you, even after your personal account closes. To ask Apple for a refund, see **[Request a refund for a paid Claude plan](https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan#h_0d726f5bbf)**.
 
-- **When your personal account closes:** A few weeks after you move. It's then deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. Chats you start in your personal account before it closes usually move to your organization too, and your organization can access them. Credits you buy after you move aren't refunded.
+- **When your personal account closes:** A few weeks after you move. It's then deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. Chats you start in your personal account before it closes usually move to your organization too, and your organization can access them.
 
 **Start fresh** isn't offered until your App Store plan has ended.
 

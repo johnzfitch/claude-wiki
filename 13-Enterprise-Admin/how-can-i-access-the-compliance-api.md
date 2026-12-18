@@ -2,7 +2,7 @@
 title: "Access the Compliance API | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13015708-how-can-i-access-the-compliance-api"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-17T06:20:56Z"
+fetched_at: "2026-12-18T06:28:10Z"
 tags: ["api", "enterprise", "security"]
 ---
 

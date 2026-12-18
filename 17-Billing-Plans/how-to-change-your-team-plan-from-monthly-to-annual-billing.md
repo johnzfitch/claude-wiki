@@ -2,7 +2,7 @@
 title: "Change your Team plan from monthly to annual billing | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12083917-how-to-change-your-team-plan-from-monthly-to-annual-billing"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-17T06:20:51Z"
+fetched_at: "2026-12-18T06:27:19Z"
 tags: ["billing"]
 ---
 

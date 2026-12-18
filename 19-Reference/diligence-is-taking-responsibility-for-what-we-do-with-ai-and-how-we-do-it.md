@@ -2,7 +2,7 @@
 title: "Diligence is taking responsibility for what we do with AI and how we do it."
 source_url: "https://www-cdn.anthropic.com/97ccae9e659f590c192de721eff980ba7549535b.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-17T06:21:10Z"
+fetched_at: "2026-12-18T06:28:45Z"
 tags: ["news-research"]
 ---
 

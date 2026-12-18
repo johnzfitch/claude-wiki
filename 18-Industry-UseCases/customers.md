@@ -2,7 +2,8 @@
 title: "Customer stories | Claude by Anthropic"
 source_url: "https://www.claude.com/customers"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:22:10Z"
+fetched_at: "2026-12-18T06:28:12Z"
+last_modified: "Fri, 18 Dec 2026 06:23:40 GMT"
 tags: ["case-studies"]
 ---
 
@@ -10,9 +11,41 @@ tags: ["case-studies"]
 
 [Skip to stories](#countOnHero-skip)
 
+Over 140 million customers count on T-Mobile T-Mobile counts on Claude
+
 The world’s top lawyers count on Harvey Harvey counts on Claude
 
-\$1.9 trillion a year counts on Stripe Stripe counts on Claude
+Over 140 million
+
+customers
+
+count
+
+on
+
+T-Mobile
+
+counts
+
+on
+
+Claude
+
+Over 140 million
+
+customers
+
+count
+
+on
+
+T-Mobile
+
+counts
+
+on
+
+Claude
 
 The world’s
 
@@ -39,38 +72,6 @@ count
 on
 
 Harvey
-
-counts
-
-on
-
-Claude
-
-\$1.9 trillion
-
-a year
-
-counts
-
-on
-
-Stripe
-
-counts
-
-on
-
-Claude
-
-\$1.9 trillion
-
-a year
-
-counts
-
-on
-
-Stripe
 
 counts
 
@@ -80,7 +81,7 @@ Claude
 
 [Contact sales](https://www.claude.com/contact-sales)
 
-[Read customer story Harvey](harvey.md)
+[Read customer story T-Mobile](t-mobile.md)
 
 ## Browse more customer stories
 
@@ -207,7 +208,25 @@ Grid
 
 List
 
-304 stories
+310 stories
+
+
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
+### TAMKO puts AI to work on its biggest manufacturing problems with Claude
+
+
+### Canto rebuilds its operating model around agents with Claude
+
+
+### How T-Mobile engineers use Claude to work across the systems behind every tap
 
 
 ### Driving Growth in Private Markets with Claude and Amazon Bedrock
@@ -235,24 +254,6 @@ List
 
 
 ### Speeding up new medicine discovery
-
-
-### Re-engineering how a global enterprise builds itself
-
-
-### Transforming e-commerce in Latin America
-
-
-### Deepening risk expertise through AI
-
-
-### Scaling AI for over 12K employees
-
-
-### Reinventing commercial underwriting
-
-
-### Mid-Ohio Food Collective rebuilds the software behind 2,500 food pantries with Claude
 
 [View more](customers.md)
 

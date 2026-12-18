@@ -2,8 +2,8 @@
 title: "Customize your status line - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/statusline"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:43Z"
-last_modified: "Thu, 17 Dec 2026 06:19:15 GMT"
+fetched_at: "2026-12-18T06:26:54Z"
+last_modified: "Fri, 18 Dec 2026 06:22:52 GMT"
 tags: ["claude-code"]
 ---
 
@@ -620,7 +620,7 @@ process.stdin.on('end', () => {
 
 ### [](#cost-and-duration-tracking)Cost and duration tracking
 
-Track your session’s API costs and elapsed time. The `cost.total_cost_usd` field accumulates the estimated cost of all API calls in the current session. The `cost.total_duration_ms` field measures the total time the session has been running, while `cost.total_api_duration_ms` tracks only the time spent waiting for API responses. Each script formats cost as currency and converts milliseconds to minutes and seconds:
+Track your session’s estimated cost and elapsed time with the `cost.total_cost_usd` and `cost.total_duration_ms` [fields](#available-data). Each script formats cost as currency and converts milliseconds to minutes and seconds:
 
 Bash
 

@@ -2,21 +2,13 @@
 title: "Inference hooks - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/inference-hooks"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-10T06:25:53Z"
+fetched_at: "2026-12-18T06:26:56Z"
 tags: ["api", "hooks"]
 ---
 
 # Inference hooks
 
-Copy page
-
-
-
 Send governed prompts and tool calls, and, in beta, details of some uploaded files, to your organization’s AI security server for an allow or deny verdict before Claude acts on them.
-
-Copy page
-
-
 
 
 
@@ -145,3 +137,5 @@ Check files that members upload on claude.ai, and learn what a file check covers
 [Develop an Inference hooks integration](manage-claude-inference-hooks-endpoint.md)
 
 The request and verdict schemas, signature verification, operational semantics, and integration patterns for building the AI security server.
+
+[PreviousTroubleshoot CMEK](manage-claude-cmek-troubleshooting.md)[NextConfigure Inference hooks](manage-claude-inference-hooks-configuration.md)

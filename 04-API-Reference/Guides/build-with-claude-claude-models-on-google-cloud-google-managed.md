@@ -2,21 +2,15 @@
 title: "Claude Models on Google Cloud (Google managed) - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-10T06:25:48Z"
+fetched_at: "2026-12-18T06:26:46Z"
 tags: ["api", "billing"]
 ---
 
+2.  [Google Cloud](build-with-claude-claude-models-on-google-cloud-overview.md)
+
 # Claude Models on Google Cloud (Google managed)
 
-Copy page
-
-
-
 Set up Claude Models on Google Cloud (Google managed), which Google operates as part of Google Cloud’s Agent Platform. Then, call Claude with the Anthropic SDK or cURL.
-
-Copy page
-
-
 
 [Claude Models on Google Cloud](build-with-claude-claude-models-on-google-cloud-overview.md) compares the two Google Cloud offerings. It also shows how to tell which one you use.
 
@@ -33,19 +27,21 @@ To use Claude Models on Google Cloud (Google managed), you need:
 
 The [client SDK](../Other/cli-sdks-libraries-overview.md) supports Claude Models on Google Cloud (Google managed) through `AnthropicVertex`. Install the package that provides it:
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -90,6 +86,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -120,11 +120,11 @@ print(message)
 | Model | Agent Platform API model ID |
 |----|----|
 | Claude Fable 5.2 | `claude-fable-5-2` |
-| Claude Mythos 5.2 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5-2` |
+| Claude Mythos 5.2 ([limited availability(opens in new tab)](https://support.claude.com/articles/14604842)) | `claude-mythos-5-2` |
 | Claude Fable 5.1 | `claude-fable-5-1` |
-| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5-1` |
+| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/articles/14604842)) | `claude-mythos-5-1` |
 | Claude Fable 5 | `claude-fable-5` |
-| Claude Mythos 5 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5` |
+| Claude Mythos 5 ([limited availability(opens in new tab)](https://support.claude.com/articles/14604842)) | `claude-mythos-5` |
 | Claude Opus 5.5 | `claude-opus-5-5` |
 | Claude Opus 5 | `claude-opus-5` |
 | Claude Opus 4.8 | `claude-opus-4-8` |
@@ -147,8 +147,6 @@ Google sets the lifecycle dates for the models that Claude Models on Google Clou
 
 
 Claude Mythos Preview is a research preview. Claude Models on Google Cloud (Google managed) offers it to invited customers. For more information, see [Project Glasswing](../../22-Safety-Policy/glasswing.md).
-
-Let Claude Code migrate your code to a newer model
 
 /claude-api migrate this project to the latest Claude Opus model
 
@@ -195,6 +193,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -321,9 +323,11 @@ For what changes when you move, see [How the two Google Cloud offerings differ](
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -343,9 +347,11 @@ For what changes when you move, see [How the two Google Cloud offerings differ](
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -397,3 +403,5 @@ Read Google Cloud’s Agent Platform documentation.
 [Global endpoint for Claude models](https://cloud.google.com/blog/products/ai-machine-learning/global-endpoint-for-claude-models-generally-available-on-vertex-ai)
 
 Read Google Cloud’s blog post about the global endpoint for Claude models.
+
+[PreviousAnthropic-managed](build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)

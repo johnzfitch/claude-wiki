@@ -2,8 +2,8 @@
 title: "Test iOS apps in the simulator - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop-ios-simulator"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-16T06:20:52Z"
-last_modified: "Wed, 16 Dec 2026 05:19:59 GMT"
+fetched_at: "2026-12-18T06:27:16Z"
+last_modified: "Fri, 18 Dec 2026 05:44:23 GMT"
 tags: ["claude-code", "desktop"]
 ---
 
@@ -25,6 +25,7 @@ Back to top
   - [Use a device without giving Claude access](#use-a-device-without-giving-claude-access)
   - [Actions that follow your permission mode](#actions-that-follow-your-permission-mode)
   - [Turn off simulator access](#turn-off-simulator-access)
+  - [Keep simulator tools on with a required sandbox](#keep-simulator-tools-on-with-a-required-sandbox)
 - [Test your app on an iPhone Duo](#test-your-app-on-an-iphone-duo)
   - [Fold an iPhone Duo](#fold-an-iphone-duo)
   - [When Claude asks to export Xcode agent skills](#expect-a-prompt-to-export-xcode-agent-skills)
@@ -56,7 +57,7 @@ The iOS Simulator pane shows your app running in Apple’s iOS Simulator next to
 The simulator pane uses Apple’s simulator tooling, which the desktop app doesn’t include. Before starting a session, make sure you have:
 
 - Claude Desktop v1.24012.0 or later
-- A Mac, since Apple’s iOS Simulator runs only on macOS
+- A Mac with macOS 15 or later
 - [Xcode](https://developer.apple.com/xcode/) with the iOS platform installed, which provides the simulator devices. If Xcode lists no simulators yet, see [The simulator pane says no simulators were found](#the-simulator-pane-says-no-simulators-were-found)
   - Xcode 26.x or Xcode 27 is recommended, and the pane works with either. If you have more than one Xcode installed, see [Choose which Xcode the simulator pane uses](#choose-which-xcode-the-simulator-pane-uses)
   - To test on an iPhone Duo, you need Xcode 27.1 or later. See [Test your app on an iPhone Duo](#test-your-app-on-an-iphone-duo) for what else you need.
@@ -182,12 +183,44 @@ Three actions follow your session’s [permission mode](../02-Claude-Code-CLI/pe
 
 ### [](#turn-off-simulator-access)Turn off simulator access
 
-You can turn Claude’s simulator access off in the desktop app’s settings. Organizations have two ways to turn it off for everyone:
+To take away Claude’s simulator tools, turn off simulator access in the desktop app’s settings. If the simulator pane shows “Claude’s iOS Simulator tools are turned off by your organization.”, your organization set one of these settings:
 
+- If your organization requires the [sandbox](../02-Claude-Code-CLI/sandboxing.md), Claude’s simulator tools are off on Claude Desktop v5.1231.0 or later. The sandbox is required when an administrator sets `sandbox.enabled` to `true` and `sandbox.allowUnsandboxedCommands` to `false` in [managed settings](../13-Enterprise-Admin/managed-settings.md). You can still tap in the simulator pane yourself.
+- If your organization sets Claude Desktop’s [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedworkspacefolders) policy on the Mac, Claude’s simulator tools are off on Claude Desktop v5.1231.0 or later.
 - The `disableMobileSimulatorTools` [managed setting](desktop.md#managed-settings) blocks Claude’s simulator tools. The simulator pane stays usable for your own taps, and the setting can’t be overridden from within the app.
-- The `requireCoworkFullVmSandbox` policy key, which runs Claude’s tools inside an isolated virtual machine instead of on your Mac, disables the simulator pane and Claude’s simulator tools entirely, so the pane can’t attach a device while it’s set.
 
-Claude tells you when either applies.
+To turn the tools back on, ask your administrator to remove the sandbox requirement, `allowedWorkspaceFolders`, or `disableMobileSimulatorTools`, whichever your organization set. If you’re the administrator and you require the sandbox, you can instead [keep simulator tools on with a required sandbox](#keep-simulator-tools-on-with-a-required-sandbox). If the pane shows “The simulator isn’t available while the full VM sandbox is required.”, your organization set the `requireCoworkFullVmSandbox` policy key. That key disables the simulator pane and Claude’s simulator tools until your administrator removes the key.
+
+### [](#keep-simulator-tools-on-with-a-required-sandbox)Keep simulator tools on with a required sandbox
+
+If you require the sandbox in managed settings, Claude’s iOS Simulator tools are off on Claude Desktop v5.1231.0 or later. To turn them back on and still require the sandbox, set [`allowMobileSimulatorToolsOutsideSandbox`](../02-Claude-Code-CLI/settings-reference.md#allowmobilesimulatortoolsoutsidesandbox) to `true` in your managed settings.
+
+When you set `allowMobileSimulatorToolsOutsideSandbox` to `true`, build scripts and apps that Claude runs with the simulator tools run on the Mac outside the sandbox.
+
+Add the key wherever you require the sandbox, which can be server-managed settings, the Mac, or both:
+
+- **[Server-managed settings](../13-Enterprise-Admin/server-managed-settings.md)**: add the key if you set `sandbox.enabled` to `true` and `sandbox.allowUnsandboxedCommands` to `false` there.
+- **The Mac**: add the key if you set `sandbox.enabled` to `true` and `sandbox.allowUnsandboxedCommands` to `false` in the Mac’s [MDM profile or managed settings file](../13-Enterprise-Admin/managed-settings.md#where-each-mechanism-stores-the-policy). Add it to the `com.anthropic.claudecode` MDM profile if that profile [sets any policy key](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources). Otherwise, add it to the managed settings file.
+
+If you set `disableMobileSimulatorTools` to `true`, or `allowedWorkspaceFolders` on the Mac, remove whichever you set: the tools stay off while either is set, even with `allowMobileSimulatorToolsOutsideSandbox`. This `managed-settings.json` keeps the required sandbox and turns Claude’s simulator tools back on:
+
+managed-settings.json
+
+```python
+{
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false
+  },
+  "allowMobileSimulatorToolsOutsideSandbox": true
+}
+```
+
+On each Mac, have the user quit and reopen Claude Desktop so it reloads managed settings. To confirm the change, have a developer open the simulator pane and ask Claude to build and run their app. If the pane still shows “Claude’s iOS Simulator tools are turned off by your organization.” after a restart, check for a misconfiguration, for example:
+
+- You require the sandbox in server-managed settings and on the Mac, and you set the key in only one. Add it to both.
+- You set the key in the managed settings file on a Mac whose MDM profile sets a policy key. Move it to the profile.
+- You set the key to the string `"true"`. Use the Boolean `true`.
 
 ## [](#test-your-app-on-an-iphone-duo)Test your app on an iPhone Duo
 

@@ -2,11 +2,13 @@
 title: "Covered Models | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15425695-covered-models"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:21:24Z"
+fetched_at: "2026-12-18T06:28:19Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
 # Covered Models
+
+Updated today
 
 
 Anthropic may designate certain models as “Covered Models” when they cross capability thresholds that warrant additional safeguards or other treatment. This page lists the models currently designated as Covered Models and describes the data handling, privacy, and access policies that apply to them.
@@ -67,7 +69,11 @@ All commercial customers can use Claude Fable 5.2, Fable 5.1, and Fable 5 today 
 
 EFS is now in public beta on the Claude Platform, Claude Platform on AWS, Amazon Bedrock, and Claude on Google Cloud. Support for EFS in Microsoft Foundry is coming soon. On Amazon Bedrock and Claude on Google Cloud (Google Managed), EFS is operated by your cloud provider, and some controls and data retention may differ during public beta. Eligible customers will be notified with instructions on how to get started. To learn more, see the **[developer docs](../04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-overview.md)** and **[security whitepaper](https://trust.anthropic.com/resources?s=a7lwkeieqk3ggz29k954j&name=enterprise-frontier-safeguards:-technical-overview)**.
 
-To make the transition smooth, eligible customers will receive the option to use Legacy ZDR with Fable 5.2, Fable 5.1, and Fable 5 for their own internal business applications. This arrangement is available for a limited time and is intended to be a transition to EFS. Anthropic or your cloud provider will contact eligible organizations directly; you can also request consideration using **[this form](https://claude.com/form/enterprise-frontier-safeguards)**.
+Companies building products on Claude can now offer their eligible customers zero data retention (ZDR) with Enterprise Frontier Safeguards (EFS), available today in public beta. Read the developer docs to learn **[how to set up EFS](../04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms.md)**.
+
+To make the transition smooth, eligible customers will receive the option to use Legacy ZDR with Fable 5.2, Fable 5.1, and Fable 5 for their own internal business applications. This arrangement is available for a limited time and is intended to be a transition to EFS. Anthropic or your cloud provider will contact eligible organizations directly. Companies can also apply using the **[form in the Verification Portal](https://portal.anthropic.com/programs/efs-application)**. Individuals can register their interest using **[this form](https://claude.com/form/enterprise-frontier-safeguards)**.
+
+**Important:** Enterprise Frontier Safeguards (EFS) isn't a HIPAA-eligible service and isn't covered under your Business Associate Agreement (BAA). Don't send protected health information (PHI) to an organization that uses EFS. If your BAA coverage relies on a Legacy Zero Data Retention (ZDR) arrangement, continue to use a Legacy ZDR organization for workloads that process PHI. Otherwise, use a separate organization with HIPAA readiness turned on.
 
 Certain products built on Claude may extend the option to use ZDR with these models to their own eligible business customers under terms agreed with Anthropic, and we are working to broaden product support over time.
 

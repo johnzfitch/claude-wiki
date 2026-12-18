@@ -2,7 +2,7 @@
 title: "Get started with Claude for Education at your university (for Owners/Admins) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11139094-getting-started-with-claude-for-education-at-your-university-for-owners-admins"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-17T06:19:51Z"
+fetched_at: "2026-12-18T06:27:36Z"
 tags: ["enterprise"]
 ---
 
@@ -21,13 +21,13 @@ This guide helps Admins, Owners, and Primary Owners set up and manage Claude for
 
 Before setting up your Claude for Education account, review these essential resources:
 
-- **[Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning](https://support.claude.com/en/articles/10276682)**
+- **[Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning](../21-Account-Support/important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)**
 
 - **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**
 
 - **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195)**
 
-Note the following information from **[Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning](https://support.claude.com/en/articles/10276682)**:
+Note the following information from **[Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning](../21-Account-Support/important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)**:
 
 When enforcing SSO on your Education account, there are two distinct categories to consider for existing users who are using their university email:
 
@@ -50,7 +50,7 @@ When enforcing SSO on your Education account, there are two distinct categories 
 
 After getting started with your plan, choose which Education features you’d like use and configure them in your account:
 
-- **[Project visibility and sharing](https://support.claude.com/en/articles/9519189-project-visibility-and-sharing)**
+- **[Project visibility and sharing](../15-Claude-AI-Features/project-visibility-and-sharing.md)**
 
 - **[Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164)**
 
@@ -60,9 +60,9 @@ Familiarize yourself with audit logs, data retention controls, and other adminis
 
 - **[How to access audit logs](how-to-access-audit-logs.md)**
 
-- **[Purchase and manage seats on Enterprise plans](https://support.claude.com/en/articles/13393991)**
+- **[Purchase and manage seats on Enterprise plans](../17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans-claude-help-center.md)**
 
-- **[Configure custom data retention controls](https://support.claude.com/en/articles/10440198)**
+- **[Configure custom data retention controls](configure-custom-data-retention-controls-for-enterprise-plans-claude-help-center.md)**
 
 - **[Manage user feedback settings](https://support.claude.com/en/articles/10504844)**
 

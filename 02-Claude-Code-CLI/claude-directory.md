@@ -2,8 +2,8 @@
 title: "Explore the .claude directory - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-directory"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:14Z"
-last_modified: "Thu, 17 Dec 2026 05:36:18 GMT"
+fetched_at: "2026-12-18T06:26:40Z"
+last_modified: "Fri, 18 Dec 2026 05:42:51 GMT"
 tags: ["claude-code"]
 ---
 
@@ -131,7 +131,7 @@ Claude Code deletes the files in the paths below once they’re older than [`cle
 | `projects/<project>/<session>/subagents/` | [Subagent](../09-Agents-Patterns/sub-agents.md) transcripts in the same format as the session transcript, removed with the parent session transcript when it ages out |
 | `projects/<project>/<session>/tool-results/` | Large tool outputs spilled to separate files, and full-size copies of [images that MCP tools return](../06-MCP-Tools/General/mcp.md#images-in-tool-results) |
 | `projects/<project>/<session>/mcp-tasks/` | What a resumed session needs to follow its running [MCP tasks](../06-MCP-Tools/General/mcp.md#mcp-tasks-that-run-on-the-server) again, and the results of finished tasks that Claude hasn’t read yet |
-| `projects/<project>.<hash>/connector-downloads/` | Files Claude [saved from a connector](https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them#h_4c5bd074f6) |
+| `projects/<project>.<hash>/connector-downloads/` | Files Claude [saved from a connector](../15-Claude-AI-Features/send-files-to-connected-apps-and-save-files-from-them.md#h_4c5bd074f6) |
 | `file-history/<session>/` | Pre-edit snapshots of files Claude changed, used for [checkpoint restore](checkpointing.md). Holds snapshots for the 100 most recent checkpoints; snapshot files that no retained checkpoint references are deleted, except each file’s first snapshot |
 | `plans/` | Plan files written during [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode) |
 | `debug/` | Per-session debug logs, written while debug logging is on, such as when you start with [`--debug`](cli-reference.md#cli-flags) or run `/debug` |

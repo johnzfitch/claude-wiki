@@ -2,21 +2,15 @@
 title: "What happens when you rotate, disable, or delete your encryption key - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-key-lifecycle"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:23:30Z"
+fetched_at: "2026-12-18T06:27:38Z"
 tags: ["api"]
 ---
 
+2.  [Encryption keys (CMEK)](manage-claude-cmek.md)
+
 # What happens when you rotate, disable, or delete your encryption key
 
-Copy page
-
-
-
 What each action on your key does to your data, how soon, and whether you can undo it.
-
-Copy page
-
-
 
 With customer-managed encryption keys (CMEK), your key lives in your key management service (KMS), and Claude keeps a record that points to it. Deleting the key and deleting the record are different actions.
 
@@ -47,3 +41,5 @@ On the Messages API, requests that fail this way return a 503 error with the cod
 ## Change keys or stop using CMEK
 
 A workspace or organization can’t switch to a different key or go back to having none. On Claude Platform, you can create a new workspace with a different key, or with no key, and move your traffic to it. On Claude Enterprise, there’s no way to change keys or stop using CMEK within the organization.
+
+[PreviousUse a key with EFS](manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md)[NextTroubleshoot CMEK](manage-claude-cmek-troubleshooting.md)

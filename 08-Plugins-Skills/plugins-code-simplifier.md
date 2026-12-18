@@ -2,26 +2,45 @@
 title: "Code Simplifier | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/code-simplifier"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-17T06:20:05Z"
+fetched_at: "2026-12-18T06:27:03Z"
 tags: ["plugins"]
 ---
 
 # Code Simplifier
 
-Anthropic verified
-
 Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality
 
+[Add to Claude](https://claude.ai/plugins/id/29ab87a4-9f00-4cd8-b8f1-dbae61cffd7d%40anthropic-plugin-directory)
+
+(opens in new tab)
+
+- 
+
+  Developer tier
+
+  Verified plugins come from developers whose identity Anthropic has verified. [Learn more](https://claude.com/docs/connectors/verification).
+
+  Verified
 - 
 
   Install in
   Claude Code
 - 
 
-  Plugin source [View source](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/plugins/code-simplifier)
+  Categories [Engineering](https://www.claude.com/marketplace/plugins?department=department-engineering), [Code](https://www.claude.com/marketplace/plugins?topic=topic-code)
 - 
 
   Installs 346,763
+
+- 
+
+  Source [GitHub](https://github.com/anthropics/claude-plugins-official/tree/03ee161f621d745fa84a4b88e935cebdbf446fd3/plugins/code-simplifier)
+- 
+
+  Version v1.0.0 (Dec 16, 2026)
+- 
+
+  Listed January 2026
 
 Code Simplifier is an autonomous agent that refines and simplifies your code for improved clarity, consistency, and maintainability. It focuses on recently modified code sections, making targeted improvements while preserving all original functionality and behavior.
 
@@ -29,13 +48,13 @@ The agent follows established coding standards including ES modules, function de
 
 **How to use:** The agent works proactively on your recently modified code. You can also ask it directly to review specific files or code sections with prompts like "simplify this component" or "refine the recently changed functions for clarity."
 
-## Other plugins
+## What’s included
 
-### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
+code-simplifierSimplifies and refines code for clarity, consistency, and maintainability while preserving all functionality. Focuses on recently modified code unless instructed otherwise.Agent
 
-Anthropic verified
+## Related plugins
 
-Frontend design skill for UI/UX implementation
+[View all plugins](https://www.claude.com/marketplace/plugins)
 
 ### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
 
@@ -43,17 +62,19 @@ Anthropic verified
 
 Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques
 
-### [Code Review](https://www.claude.com/marketplace/plugins/code-review)
+
+Add Superpowers in Claude (opens in new tab)
+
+### [Supabase](https://www.claude.com/marketplace/plugins/supabase-connector)
 
 Anthropic verified
 
-Automated code review for pull requests using multiple specialized agents with confidence-based scoring
+Auto-connect
 
-### [Context7](https://www.claude.com/marketplace/plugins/context7)
+Manage databases, authentication, and storage
 
-Anthropic verified
 
-Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Context7's hosted remote MCP server (https://mcp.context7.com/mcp) — no local Node.js or npx required — to pull version-specific documentation and code examples directly from source repositories into your LLM context. Authenticate with Context7 when prompted.
+Add Supabase in Claude (opens in new tab)
 
 ### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
 
@@ -61,8 +82,38 @@ Anthropic verified
 
 Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
 
-### [GitHub](https://www.claude.com/marketplace/plugins/github)
+
+Add Playwright in Claude (opens in new tab)
+
+### [Cloudflare](https://www.claude.com/marketplace/plugins/cloudflare-connector)
 
 Anthropic verified
 
-Official GitHub MCP server for repository management. Create issues, manage pull requests, review code, search repositories, and interact with GitHub's full API directly from Claude Code.
+Build websites and applications, and manage your Cloudflare account
+
+
+Add Cloudflare in Claude (opens in new tab)
+
+### [Atlassian](https://www.claude.com/marketplace/plugins/atlassian-connector)
+
+Anthropic verified
+
+Auto-connect
+
+Search, read and update Jira, Confluence, Bitbucket, Loom and other Atlassian apps with your existing Atlassian permissions.
+
+
+Add Atlassian in Claude (opens in new tab)
+
+### [Figma](https://www.claude.com/marketplace/plugins/figma-connector)
+
+Anthropic verified
+
+Auto-connect
+
+Generate diagrams and better code from Figma context
+
+
+Add Figma in Claude (opens in new tab)
+
+View more

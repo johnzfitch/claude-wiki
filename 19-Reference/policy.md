@@ -2,7 +2,7 @@
 title: "Policy \\ Anthropic"
 source_url: "https://www.anthropic.com/news/policy"
 category: "19-Reference"
-fetched_at: "2026-12-17T06:20:36Z"
+fetched_at: "2026-12-18T06:29:06Z"
 tags: ["news-research"]
 ---
 

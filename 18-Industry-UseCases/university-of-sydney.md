@@ -321,7 +321,7 @@ Products
 
 - Max plan
 
-  [Max plan](../17-Billing-Plans/pricing-max.md)
+  [Max plan](../17-Billing-Plans/pricing.md)
   Max plan
 
 - Team plan
@@ -331,7 +331,7 @@ Products
 
 - Enterprise plan
 
-  [Enterprise plan](enterprise.md)
+  [Enterprise plan](../17-Billing-Plans/pricing-enterprise.md)
   Enterprise plan
 
 - Download app
@@ -540,7 +540,7 @@ Resources
 
 - Plugins
 
-  [Plugins](../08-Plugins-Skills/claude-com-plugins.md)
+  [Plugins](../04-API-Reference/Other/partners-mcp.md)
   Plugins
 
 - Powered by Claude

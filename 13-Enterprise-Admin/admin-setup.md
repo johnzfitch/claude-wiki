@@ -2,8 +2,8 @@
 title: "Set up Claude Code for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/admin-setup"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-17T06:20:04Z"
-last_modified: "Thu, 17 Dec 2026 05:36:18 GMT"
+fetched_at: "2026-12-18T06:26:28Z"
+last_modified: "Fri, 18 Dec 2026 05:38:13 GMT"
 tags: ["api", "claude-code", "enterprise"]
 ---
 
@@ -162,7 +162,7 @@ Above the table, turn on **Only allowed accounts can be linked**, which is off b
 
 Unlink accounts you don't approve
 
-When you unlink an account, features such as Code Review stop working on its repositories for your Claude organization. Scheduled tasks that a [Claude agent identity](https://claude.com/docs/claude-tag/concepts/agent-identity) runs on those repositories turn off. Members’ own [cloud scheduled tasks](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) stay on.To see the accounts that aren’t allowed, expand **Not allowed** for organizations and **Linked personal accounts** for personal accounts. Select the linked accounts to remove and click **Unlink**, or click **Allow** for the ones to keep.
+When you unlink an account, features such as Code Review stop working on its repositories for your Claude organization. Scheduled tasks that a [Claude agent identity](https://claude.com/docs/claude-tag/concepts/agent-identity) runs on those repositories turn off. Members’ own [cloud scheduled tasks](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) stay on.If your organization runs [Claude Approvals](../02-Claude-Code-CLI/approvals.md) on the account’s repositories, [turn off Approvals](../02-Claude-Code-CLI/approvals-setup.md#turn-off-approvals) there before you unlink, or a required check can block merges.To see the accounts that aren’t allowed, expand **Not allowed** for organizations and **Linked personal accounts** for personal accounts. Select the linked accounts to remove and click **Unlink**, or click **Allow** for the ones to keep.
 
 5
 
@@ -183,7 +183,7 @@ Choose monitoring based on what you need to report on. The dashboards, APIs, and
 | Programmatic reporting | Per-user usage and cost data over an API | [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) for Enterprise, [Claude Code Analytics API](../04-API-Reference/Guides/build-with-claude-claude-code-analytics-api.md) for Console | [Costs](../17-Billing-Plans/costs.md#manage-costs-for-your-organization) |
 | Spend controls | Spend limits and rate limits | [Organization settings](https://claude.ai/admin-settings/usage) for Teams / Enterprise, organization and workspace limits for Console; on third-party clouds, cloud budget controls or a [Claude apps gateway](claude-apps-gateway.md) with per-user [spend limits](claude-apps-gateway-spend-limits.md) | [Costs](../17-Billing-Plans/costs.md#manage-costs-for-your-organization) |
 
-On Teams and Enterprise, per-user usage and spend numbers come from the [spend report](../17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md) in your organization’s analytics settings. Cloud providers expose spend through AWS Cost Explorer, GCP Billing, or Azure Cost Management. For planning enterprise budgets across Claude chat, Claude Code, and Cowork, see the [Claude Enterprise consumption guide](claude-enterprise-consumption-guide.md).
+On Teams and Enterprise, per-user usage and spend numbers come from the [spend report](https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans) in your organization’s analytics settings. Cloud providers expose spend through AWS Cost Explorer, GCP Billing, or Azure Cost Management. For planning enterprise budgets across Claude chat, Claude Code, and Cowork, see the [Claude Enterprise consumption guide](claude-enterprise-consumption-guide.md).
 
 ## [](#review-data-handling)Review data handling
 
@@ -212,7 +212,7 @@ For login issues, point developers to [authentication troubleshooting](../02-Cla
 - Run `claude update` if the enterprise auth option is missing
 - Restart the terminal after updating
 
-If a developer sees “You haven’t been added to your organization yet,” confirm that you added them the way your [provisioning mode](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning) requires and that a seat is available.
+If a developer sees “You haven’t been added to your organization yet,” confirm that you added them the way your [provisioning mode](set-up-jit-or-scim-provisioning.md) requires and that a seat is available.
 
 ## [](#next-steps)Next steps
 

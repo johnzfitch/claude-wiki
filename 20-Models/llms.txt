@@ -2108,7 +2108,7 @@ Each model’s `capabilities` object also includes [`server_tools`](../04-API-Re
 
 The top-level [`code_execution`](../04-API-Reference/Endpoints/platform-claude-com-models.md#model_capabilities.code_execution)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. capability is a different check. It reports whether code that Claude runs in the code execution tool can call the request’s other tools, as in [programmatic tool calling](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-programmatic-tool-calling.md). For Claude Haiku 4.5, for example, the Models API reports `server_tools.code_execution.supported` as `true` and `code_execution.supported` as `false`.
 
-Each model’s `capabilities` object also includes `async_tools`, which reports whether the model supports [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools). With async tools, you answer a slow tool call right away and send its result later. When `async_tools.supported` is `false`, a request returns a 400 error if it has the `wait_20261101` tool or a `tool_result` block with `status: "running"`. Even when `supported` is `true`, the API can still reject such a request for another reason. Examples are a call that [can’t be async](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#which-calls-can-be-async) and an organization with HIPAA readiness enabled.
+Each model’s `capabilities` object also includes `async_tools`, which reports whether the model supports [async tools](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-async-tools.md). With async tools, you answer a slow tool call right away and send its result later. When `async_tools.supported` is `false`, a request returns a 400 error if it has the `wait_20261101` tool or a `tool_result` block with `status: "running"`. Even when `supported` is `true`, the API can still reject such a request for another reason. Examples are a call that [can’t be async](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-make-tool-calls-async.md#which-calls-can-be-async) and an organization with HIPAA readiness enabled.
 
 The API reference lists the List Models endpoint’s parameters and full response.
 
@@ -3699,8 +3699,8 @@ Complete pricing, including batch processing and prompt caching rates.
 
 ## Adapt to new model personas after deprecations | Claude Help Center
 
-Source: https://support.claude.com/en/articles/12738598-adapting-to-new-model-personas-after-deprecations
-Path: 20-Models/adapting-to-new-model-personas-after-deprecations.md
+Source: https://support.claude.com/en/articles/12738598-adapt-to-new-model-personas-after-deprecations
+Path: 20-Models/adapt-to-new-model-personas-after-deprecations.md
 
 # Adapt to new model personas after deprecations
 
@@ -3717,7 +3717,7 @@ Below are a set of strategies and recommendations for adapting to model transiti
 
 - **[Enabling memory and allowing Claude to search past chats](../15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md)** can help new models to learn and immediately adapt to your preferences and communication style.
 
-- **[Projects](../22-Safety-Policy/how-can-i-create-and-manage-projects.md)** offer another means of personalization, and can include custom instructions for Claude as well as custom context, which again can help new models understand and adapt to your needs and preferences.
+- **[Projects](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)** offer another means of personalization, and can include custom instructions for Claude as well as custom context, which again can help new models understand and adapt to your needs and preferences.
 
 - Using these personalization strategies can be thought of as giving feedback to new models. If you find that a new model is more or less talkative than you’d prefer, or has a different tone, you can shape the model’s behavior within a conversation, within a project, or across your entire account using the strategies above. If you’re not sure how to describe the qualities you’re looking for, you can ask Claude to review some of the conversations you’ve most appreciated and to craft instructions for itself based on those.
 
@@ -4419,7 +4419,7 @@ Path: 20-Models/claude-code-model-configuration.md
 
 # Claude Code model configuration
 
-November 9, 2026
+Updated today
 
 
 This guide shows you three ways to change which Claude model you're using with Claude Code: the quick `/model` command for instant changes, the `--model` flag for one-time session changes, and environment variables to set your preferred model as the permanent default.
@@ -4460,13 +4460,13 @@ The simplest way to change models is to use the `/model` command directly within
 
 - Sonnet 4.6, `claude-sonnet-4-6`
 
+  - In the model list, Sonnet 4.6 is available on Team and Enterprise plans only.
+
 - Opus 4.6, `claude-opus-4-6`
 
 - Opus 4.5, `claude-opus-4-5-20251101`
 
 - Haiku 4.5, `claude-haiku-4-5-20251001`
-
-- Sonnet 4.5, `claude-sonnet-4-5-20250929`
 
 ## Change model for current session only
 
@@ -4503,8 +4503,6 @@ Use the `--model` flag when starting Claude Code. The `--model` flag and the env
     - **For Opus 4.5**: `claude --model claude-opus-4-5-20251101`
 
     - **For Haiku 4.5:** `claude --model `` claude-haiku-4-5-20251001`
-
-    - **For Sonnet 4.5**: `claude --model claude-sonnet-4-5-20250929`
 
 ## Change default model for all future sessions
 
@@ -4546,8 +4544,6 @@ Use the `--model` flag when starting Claude Code. The `--model` flag and the env
 
 - Haiku 4.5: `echo 'export ANTHROPIC_MODEL="claude-haiku-4-5-20251001"' >> ~/.zshrc`
 
-- Sonnet 4.5: `echo 'export ANTHROPIC_MODEL="claude-sonnet-4-5-20250929"' >> ~/.zshrc`
-
 ### For BASH users (Linux)
 
 - Fable 5.2: `echo 'export ANTHROPIC_MODEL="claude-fable-5-2"' >> ~/.bashrc`
@@ -4577,8 +4573,6 @@ Use the `--model` flag when starting Claude Code. The `--model` flag and the env
 - Opus 4.5: `echo 'export ANTHROPIC_MODEL="claude-opus-4-5-20251101"' >> ~/.bashrc`
 
 - Haiku 4.5: `echo 'export ANTHROPIC_MODEL="claude-haiku-4-5-20251001"' >> ~/.bashrc`
-
-- Sonnet 4.5: `echo 'export ANTHROPIC_MODEL="claude-sonnet-4-5-20250929"' >> ~/.bashrc`
 
 **Step 3)** Apply the changes:
 
@@ -5231,23 +5225,25 @@ You can change the model at any point in a chat. The change applies starting wit
 
 2.  Choose a model, or click “More models” to see additional options.
 
-Learn more about **[changing the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
+Learn more about **[changing the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
 
 ---
 
-## Claude Sonnet 4.6 is leaving the model selector and model list | Claude Help Center
+## Claude Sonnet 4.6 was removed from the model selector and model list | Claude Help Center
 
-Source: https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list
-Path: 20-Models/claude-sonnet-4-6-is-leaving-the-model-selector-and-model-list.md
+Source: https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-was-removed-from-the-model-selector-and-model-list
+Path: 20-Models/claude-sonnet-4-6-was-removed-from-the-model-selector-and-model-list.md
 
-# Claude Sonnet 4.6 is leaving the model selector and model list
+# Claude Sonnet 4.6 was removed from the model selector and model list
+
+Updated today
 
 
-We removed Claude Sonnet 4.6 from the model selector in Claude, and we're removing it from the model list in Claude Code, for some plans. We recommend Claude Sonnet 5.5 as a replacement. This article explains what’s changing and when, where Sonnet 4.6 stays available, and what happens to your existing chats and Claude Code sessions.
+We removed Claude Sonnet 4.6 from the model selector in Claude and the model list in Claude Code for some plans. We recommend Claude Sonnet 5.5 as a replacement. This article explains what changed and when, where Sonnet 4.6 is still available, and what happened to your existing chats and Claude Code sessions.
 
-Sonnet 4.6 was removed from the model selector in chat and Claude Cowork on the Free, Pro, Max, and Ultra plans, including in Claude Desktop and Claude Mobile. It will also be removed from the model list in Claude Code on the Pro, Max, and Ultra plans.
+Sonnet 4.6 was removed from the model selector in chat and Claude Cowork on the Free, Pro, Max, and Ultra plans, including in Claude Desktop and Claude Mobile. It was also removed from the model list in Claude Code on the Pro, Max, and Ultra plans.
 
-## What’s changing and when
+## What changed and when
 
 ### In Claude
 
@@ -5255,11 +5251,11 @@ As of December 8, 2026, you can no longer select Sonnet 4.6 in the model selecto
 
 ### In Claude Code
 
-Until December 17, 2026, you can still select Sonnet 4.6 in the model list in Claude Code. Starting December 17, Sonnet 4.6 no longer appears in the model list.
+As of December 17, 2026, you can no longer select Sonnet 4.6 in the model list in Claude Code.
 
-## Where Sonnet 4.6 stays available
+## Where Sonnet 4.6 is still available
 
-This change doesn’t affect Sonnet 4.6 in:
+This change didn't affect Sonnet 4.6 in:
 
 - Team and Enterprise plans, including Claude Code
 
@@ -5271,11 +5267,11 @@ Your Sonnet 4.6 chats are still in your account, and nothing was deleted. As of 
 
 To keep a copy of your chats, you can export your data at any time. Learn more about **[exporting your Claude data](https://support.claude.com/en/articles/9450526)**.
 
-## What happens in Claude Code
+## What happened in Claude Code
 
-Starting December 17, 2026, Sonnet 4.6 no longer appears in the Claude Code model list on the Pro, Max, and Ultra plans.
+As of December 17, 2026, Sonnet 4.6 no longer appears in the Claude Code model list on the Pro, Max, and Ultra plans.
 
-Sessions you started on Sonnet 4.6 may not switch automatically. Use `/model` to switch to Sonnet 5.5.
+Sessions you started on Sonnet 4.6 may not have switched automatically. Use `/model` to switch to Sonnet 5.5.
 
 ## Switch models
 
@@ -5287,7 +5283,7 @@ You can change the model at any point in a chat. The change applies starting wit
 
 2.  Choose a model, or click “More models” to see additional options.
 
-Learn more about **[changing the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
+Learn more about **[changing the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
 
 ### In Claude Code
 
@@ -6581,7 +6577,7 @@ Path: 20-Models/model-router-in-unified-claude-beta.md
 
 Learn how the model router in unified Claude picks a model and effort level for each chat, and how to turn it on.
 
-The model router is in beta for Enterprise plan organizations. It's available only in the **[new unified Claude experience](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)**, not in the separate chat and Cowork products or Claude Code. It isn’t available for some organizations, including those that use zero data retention, a HIPAA-ready configuration, or customer-managed encryption keys.
+The model router is in beta for Enterprise plan organizations. It's available only in the **[new unified Claude experience](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization)**, not in the separate chat and Cowork products or Claude Code. It isn’t available for some organizations, including those that use zero data retention, a HIPAA-ready configuration, or customer-managed encryption keys.
 
 **Important note:**
 
@@ -6610,7 +6606,7 @@ The router shows up as "auto," a new option in the model picker. When someone st
 
 4.  Save your changes.
 
-To start with fewer members, turn it on for a **[custom role](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**. If you don't have a custom role yet, create one and add members to it first. To test the model router as an admin before rolling it out to members, choose "Default for specific roles" and select Owners, Admins, or both.
+To start with fewer members, turn it on for a **[custom role](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**. If you don't have a custom role yet, create one and add members to it first. To test the model router as an admin before rolling it out to members, choose "Default for specific roles" and select Owners, Admins, or both.
 
 Auto now appears in the model picker for those members and becomes their default. Members can still choose any other model they have access to.
 
@@ -8251,17 +8247,12 @@ Lifecycle status and retirement commitments for every Claude model.
 Source: https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2
 Path: 20-Models/models-fable-5-2-whats-new-fable-5-2.md
 
+2.  [Claude models](about-claude-models-overview.md)
+3.  [Claude Fable 5.2](models-fable-5-2-overview.md)
+
 # What’s new in Claude Fable 5.2
 
-Copy page
-
-
-
 Breaking changes, feature support, pricing, and availability for Claude Fable 5.2 and Claude Mythos 5.2, compared with Claude Fable 5.1 and Claude Mythos 5.1.
-
-Copy page
-
-
 
 Claude Fable 5.2 is built for demanding reasoning and long-horizon agentic work. For most workloads, start with the latest Claude Opus model (see [Choosing the right model](about-claude-models-choosing-a-model.md)), and move to Claude Fable 5.2 when your evals on a Claude Opus model at higher effort still don’t meet your requirements.
 
@@ -8430,6 +8421,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -8468,6 +8463,8 @@ Move code from Claude Fable 5.1, Claude Mythos 5.1, and Claude Opus models to Cl
 [Prompting Claude Fable 5.2](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-fable-5-2.md)
 
 Prompting patterns specific to Claude Fable 5.2.
+
+[PreviousClaude Fable 5.2](models-fable-5-2-overview.md)[NextPrompting Claude Fable 5.2](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-fable-5-2.md)
 
 ---
 
@@ -9422,21 +9419,16 @@ Claude Haiku 4.5 is also on the `bedrock-runtime` endpoint (the InvokeModel and 
 Source: https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide
 Path: 20-Models/models-haiku-5-5-migration-guide.md
 
+2.  [Claude models](about-claude-models-overview.md)
+3.  [Claude Haiku 5.5](models-haiku-5-5-overview.md)
+
 # Claude Haiku 5.5 migration guide
-
-Copy page
-
-
 
 Switch to Claude Haiku 5.5 from earlier Haiku models with this migration guide. The guidance to enable Claude Haiku 5.5 includes the new model ID, settings that return errors, thinking changes, and a checklist for each starting model.
 
-Copy page
-
-
+/claude-api migrate this project to claude-haiku-5-5
 
 Migrate an existing projectMigrate
-
-/claude-api migrate this project to claude-haiku-5-5
 
 claude.ai/codeWeb
 
@@ -9606,6 +9598,8 @@ From either model, first apply every preceding section, then these changes:
 - **Stop reasons:** Handle `refusal` and `model_context_window_exceeded`. See [Stop reasons and fallback](../04-API-Reference/Guides/build-with-claude-handling-stop-reasons.md).
 - **Trailing newlines:** Claude 4.5 and later models keep trailing newlines in tool call string parameters. If your code matches those strings exactly, allow for them.
 - **Prompts:** Claude 4 and later models have a more concise, direct communication style and need explicit direction. Review your prompts against [Prompting Claude Haiku 5.5](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-haiku-5-5.md) and [Prompting best practices](../10-Prompting-Guides/build-with-claude-prompt-engineering-claude-prompting-best-practices.md).
+
+[PreviousPrompting Claude Haiku 5.5](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-haiku-5-5.md)[NextChoosing a model](about-claude-models-choosing-a-model.md)
 
 ---
 
@@ -10888,7 +10882,7 @@ Work down the groups and stop after the one that names your current model: every
 - If your application sends images, re-budget for [high-resolution image support](../04-API-Reference/Guides/build-with-claude-vision.md#high-resolution-image-support-on-claude-opus-4-7) (up to approximately 3x more image tokens per full-resolution image). Downsample before sending if you do not need the additional fidelity.
 - If your code rescales point or bounding-box coordinates, [use Claude Opus 5.5’s long-edge and visual-token limits](../04-API-Reference/Guides/build-with-claude-vision-coordinates.md#rescale-coordinates-when-you-cannot-pre-resize).
 - Review the [behavior changes](#behavior-changes) that started in Claude Opus 4.7.
-- If your product does legitimate security work, apply to the [Cyber Verification Program](../21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md) for access to lower restrictions on cyber content.
+- If your product does legitimate security work, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet) for access to lower restrictions on cyber content.
 
 ### Claude Opus 4.5 or earlier
 
@@ -11322,7 +11316,7 @@ Claude Opus 4.7 introduced behavioral differences from Claude Opus 4.6 that are 
 
 1.  **Built-in progress updates in agentic traces:** Claude Opus 4.7 provides more regular, higher-quality updates to the user throughout long agentic traces. If you’ve added scaffolding to force interim status messages (“After every 3 tool calls, summarize progress”), try removing it. On Claude Opus 5.5 these updates arrive in `thinking` blocks, which are empty at the default `thinking.display`. To receive them, see [Text between tool calls is returned in thinking blocks](#text-between-tool-calls). To shape their length and contents, see [User-facing progress updates](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md#user-facing-progress-updates).
 
-2.  **Real-time cybersecurity safeguards:** These safeguards are new in Claude Opus 4.7: requests that involve prohibited or high-risk topics might lead to refusals. For legitimate security work such as penetration testing, vulnerability research, or red-teaming, apply to the [Cyber Verification Program](../21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md) to request reduced restrictions. The application route depends on how you access Claude.
+2.  **Real-time cybersecurity safeguards:** These safeguards are new in Claude Opus 4.7: requests that involve prohibited or high-risk topics might lead to refusals. For legitimate security work such as penetration testing, vulnerability research, or red-teaming, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet) to request reduced restrictions. The application route depends on how you access Claude.
 
 3.  **High-resolution image support:** Claude Opus 4.7 is the first Claude model with high-resolution image support. Maximum image resolution is 2,576 pixels on the long edge, up from 1,568 pixels on prior models. This unlocks gains on vision-heavy workloads and is particularly valuable for computer use, screenshot understanding, and document analysis.
 
@@ -11638,17 +11632,12 @@ Lifecycle status and retirement commitments for every Claude model.
 Source: https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5
 Path: 20-Models/models-opus-5-5-whats-new-opus-5-5.md
 
+2.  [Claude models](about-claude-models-overview.md)
+3.  [Claude Opus 5.5](models-opus-5-5-overview.md)
+
 # What’s new in Claude Opus 5.5
 
-Copy page
-
-
-
 Overview of breaking changes, feature support, and behavior differences in Claude Opus 5.5.
-
-Copy page
-
-
 
 Claude Opus 5.5 is built for long-running agentic coding and knowledge work, priced at \$4 / \$20 USD per million input / output tokens. Four breaking changes can affect code already running on Claude Opus 5:
 
@@ -11802,6 +11791,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -11850,6 +11841,8 @@ How adaptive thinking works and how thinking blocks are preserved.
 [Refusals and fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md)
 
 Handle `stop_reason: "refusal"` and retry on another model.
+
+[PreviousClaude Opus 5.5](models-opus-5-5-overview.md)[NextPrompting Claude Opus 5.5](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md)
 
 ---
 
@@ -13762,7 +13755,7 @@ Claude Sonnet 5.5 declines in more categories than Claude Sonnet 5. A decline re
 
 [Server-side fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#server-side-fallback) (`fallbacks: "default"`), in beta on the Claude API and on [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), retries `"cyber"` and `"frontier_llm"` declines on Claude Sonnet 5. It doesn’t retry `"bio"`, `"reasoning_extraction"`, or `"general_harms"` declines. See [Refusals and fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md) and [How refusals are billed](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#how-refusals-are-billed).
 
-Real-time cyber safeguards are new for code from Claude Sonnet 4.6, Claude Sonnet 4.5, and Claude Haiku 4.5. For legitimate security work, apply to the [Cyber Verification Program](../21-Account-Support/real-time-cyber-safeguards-on-claude-opus-and-sonnet.md).
+Real-time cyber safeguards are new for code from Claude Sonnet 4.6, Claude Sonnet 4.5, and Claude Haiku 4.5. For legitimate security work, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet).
 
 ### Other changes
 
@@ -16117,20 +16110,20 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 - We’ve added permission policies to custom tools in Claude Managed Agents. Use `auto` to have the server check each call or `always_ask` to approve each one yourself. In your application, run only the calls that are allowed. API responses now show `always_allow` on custom tools with no policy, so [update `ant`](../04-API-Reference/Other/cli-sdks-libraries-cli-quickstart.md#installation) before your next `ant apply`. See [Custom tools](../04-API-Reference/Other/managed-agents-permission-policies.md#custom-tools).
 - You can now read and replace the IP allowlist of your Claude Console or Claude Enterprise (claude.ai) organization with the Admin API. This capability is in beta. See [Manage the IP allowlist with the Admin API](../04-API-Reference/Other/manage-claude-ip-allowlist-api.md) for the credentials, the beta header, and the limits.
-- We’ve launched [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) on the Messages API. Your application can now answer a slow tool call right away with a `tool_result` block whose `status` is `"running"`. Claude keeps working, and you send the tool’s result when it’s ready. Declare the new wait tool in `tools`, and Claude calls it when it has nothing else to do or say until a result arrives. See [API support for async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools#availability-feature-support) for the platforms and models that support them. To check a model in code on the Claude API, read its `capabilities.async_tools.supported` value from the [Models API](../04-API-Reference/Endpoints/models-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.. To get the types, update to the [latest version of the SDK](../04-API-Reference/Other/cli-sdks-libraries-overview.md#latest-versions).
+- We’ve launched [async tools](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-async-tools.md) on the Messages API. Your application can now answer a slow tool call right away with a `tool_result` block whose `status` is `"running"`. Claude keeps working, and you send the tool’s result when it’s ready. Declare the new wait tool in `tools`, and Claude calls it when it has nothing else to do or say until a result arrives. See [API support for async tools](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-async-tools.md#availability-feature-support) for the platforms and models that support them. To check a model in code on the Claude API, read its `capabilities.async_tools.supported` value from the [Models API](../04-API-Reference/Endpoints/models-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.. To get the types, update to the [latest version of the SDK](../04-API-Reference/Other/cli-sdks-libraries-overview.md#latest-versions).
 - A Compliance Access Key with the `read:compliance_org_data` scope can now read your organization’s connectors and connector requests through the Admin API’s Connectors API. The Connectors API is in beta for Claude Enterprise organizations. The [Activity Feed](../04-API-Reference/Other/manage-claude-compliance-activity-feed.md) records the approvals, denials, and blocks that Enterprise Admin API keys make. See [Read connectors and connector requests](../04-API-Reference/Other/manage-claude-compliance-org-data.md#read-connectors-and-connector-requests).
 - The Compliance API [Activity Feed](../04-API-Reference/Other/manage-claude-compliance-activity-feed.md) now shows the Microsoft Purview sensitivity labels (MIP labels) of files that members upload to a chat or project. The file metadata and chat messages endpoints can return the labels of files in chats too. Labels are in beta for Claude Enterprise organizations. See [Microsoft Purview sensitivity labels (MIP labels)](../04-API-Reference/Other/manage-claude-compliance-content-data.md#sensitivity-labels).
-- We’ve launched async tools in beta for Claude Managed Agents. With async tools, the agent can keep working and respond to your messages while its tool calls run. To turn them on, set `async_tools` to `{"type": "enabled"}` when you create a session. Async tools change how your client answers tool calls, so read [Async tools in Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/async-tools) first.
+- We’ve launched async tools in beta for Claude Managed Agents. With async tools, the agent can keep working and respond to your messages while its tool calls run. To turn them on, set `async_tools` to `{"type": "enabled"}` when you create a session. Async tools change how your client answers tool calls, so read [Async tools in Claude Managed Agents](../04-API-Reference/Other/managed-agents-async-tools.md) first.
 - API keys from the Claude Console, including Admin API keys, can now only view and test telemetry destinations. To add, change, disable, or delete one, use the Console, sign in to the `ant` CLI as an admin, or use a service account’s `org:admin` token. With a sign-in or a token, leave `ANTHROPIC_API_KEY` unset. See [Admin API and CLI](../04-API-Reference/Other/manage-claude-opentelemetry-api.md#admin-api-and-cli).
 - Security center is out of beta for Claude Enterprise organizations. See [Security posture in the Compliance API](../04-API-Reference/Other/manage-claude-compliance-security-posture-overview.md).
-- You can now [pause an agent](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent) in self-hosted Claude Managed Agents. One request interrupts the agent’s running sessions and refuses new work until you unpause the agent. Some work can continue during a pause.
-- We’ve added [workload authorization grants](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants) in beta to self-hosted Claude Managed Agents, as part of agent identity. Your server can get an OAuth access token for each agent, in place of a token that you supply. Agents can then call MCP servers that an authorization server protects.
+- You can now [pause an agent](../04-API-Reference/Other/managed-agents-self-hosted-pause-an-agent.md) in self-hosted Claude Managed Agents. One request interrupts the agent’s running sessions and refuses new work until you unpause the agent. Some work can continue during a pause.
+- We’ve added [workload authorization grants](../04-API-Reference/Other/managed-agents-self-hosted-workload-authorization-grants.md) in beta to self-hosted Claude Managed Agents, as part of agent identity. Your server can get an OAuth access token for each agent, in place of a token that you supply. Agents can then call MCP servers that an authorization server protects.
 
 ### December 8, 2026
 
-- [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management) is out of beta. Once your parent organization is enrolled and includes a Claude Enterprise organization, you can create Admin API keys at admin.claude.com that work across all its organizations. New Admin API keys from claude.ai and the Claude Console cover one organization. Existing keys keep their access. See [Keys under Centralized Management](../04-API-Reference/Other/manage-claude-admin-api-keys.md#keys-under-centralized-management).
+- [Centralized Management](../15-Claude-AI-Features/get-started-with-centralized-management.md) is out of beta. Once your parent organization is enrolled and includes a Claude Enterprise organization, you can create Admin API keys at admin.claude.com that work across all its organizations. New Admin API keys from claude.ai and the Claude Console cover one organization. Existing keys keep their access. See [Keys under Centralized Management](../04-API-Reference/Other/manage-claude-admin-api-keys.md#keys-under-centralized-management).
 - Compliance API keys restricted to one organization can read more of the [Activity Feed](../04-API-Reference/Other/manage-claude-compliance-activity-feed.md). They return sign-ins, sign-outs, and changes to the parent organization’s security settings. The change reaches parent organizations gradually. Keys for the parent organization return the same activities as before. A page can hold fewer than `limit` activities, so keep paging until `has_more` is `false`. See [Activities copied to each organization](../04-API-Reference/Other/manage-claude-compliance-activity-feed.md#activities-copied-to-each-organization).
-- We’ve launched [workload authorization grants](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants) in beta for Claude Managed Agents on the Claude API, as part of agent identity. An agent can call an OAuth-protected MCP server as itself, with no secret for you to store. To use them, [request access](https://claude.com/form/workload-authorization-grants).
+- We’ve launched [workload authorization grants](../04-API-Reference/Other/managed-agents-workload-authorization-grants.md) in beta for Claude Managed Agents on the Claude API, as part of agent identity. An agent can call an OAuth-protected MCP server as itself, with no secret for you to store. To use them, [request access](https://claude.com/form/workload-authorization-grants).
 
 ### December 4, 2026
 
@@ -16139,7 +16132,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 ### December 3, 2026
 
 - The Compliance API’s [remote session list](../04-API-Reference/Other/manage-claude-compliance-sessions.md#retrieve-remote-sessions) can now return only the sessions with activity since a given time: use `order_by=updated_at` with `updated_at.gte` or `updated_at.gt`. See [Poll for sessions with new activity](../04-API-Reference/Other/manage-claude-compliance-sessions.md#poll-for-sessions-with-new-activity).
-- We’ve launched the [Terraform provider](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform) in beta, so you can manage Claude Platform resources as code. It manages organization resources, such as workspaces, service accounts, Workload Identity Federation issuers, and federation rules. It also manages Claude Managed Agents resources, such as agents, environments, vaults, and skills. On [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/authentication#claude-models-on-google-cloud-anthropic-managed) and [Claude Platform on AWS](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/authentication#claude-platform-on-aws), you can manage [many of these resources](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior#resources-on-each-cloud-platform). On [Claude Managed Agents on Amazon Bedrock](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/authentication#claude-managed-agents-on-amazon-bedrock), you can manage agents, memory stores, and memories. Install it from the Terraform Registry with the source address `anthropics/anthropic`.
+- We’ve launched the [Terraform provider](../04-API-Reference/Other/cli-sdks-libraries-sdks-terraform.md) in beta, so you can manage Claude Platform resources as code. It manages organization resources, such as workspaces, service accounts, Workload Identity Federation issuers, and federation rules. It also manages Claude Managed Agents resources, such as agents, environments, vaults, and skills. On [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Other/cli-sdks-libraries-sdks-terraform-authentication.md#claude-models-on-google-cloud-anthropic-managed) and [Claude Platform on AWS](../04-API-Reference/Other/cli-sdks-libraries-sdks-terraform-authentication.md#claude-platform-on-aws), you can manage [many of these resources](../04-API-Reference/Other/cli-sdks-libraries-sdks-terraform-behavior.md#resources-on-each-cloud-platform). On [Claude Managed Agents on Amazon Bedrock](../04-API-Reference/Other/cli-sdks-libraries-sdks-terraform-authentication.md#claude-managed-agents-on-amazon-bedrock), you can manage agents, memory stores, and memories. Install it from the Terraform Registry with the source address `anthropics/anthropic`.
 
 ### December 1, 2026
 
@@ -16460,7 +16453,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### July 17, 2026
 
-- The legacy **Workbench** ([platform.claude.com/workbench](https://platform.claude.com/workbench)) in the Claude Console is being sunset with access ending on August 17, 2026. Saved prompts, variables, and evals are not supported in the updated [Workbench](../04-API-Reference/Other/spending-rate-limits.md) in the Console. You can export any data you want to keep from the banner and under your **Organizational Settings**. For more, see [How do I use the Workbench?](../15-Claude-AI-Features/how-do-i-use-the-workbench.md) in the Claude Help Center.
+- The legacy **Workbench** ([platform.claude.com/workbench](https://platform.claude.com/workbench)) in the Claude Console is being sunset with access ending on August 17, 2026. Saved prompts, variables, and evals are not supported in the updated [Workbench](../04-API-Reference/Other/spending-rate-limits.md) in the Console. You can export any data you want to keep from the banner and under your **Organizational Settings**. For more, see [How do I use the Workbench?](https://support.claude.com/en/articles/8606378-how-do-i-use-the-workbench) in the Claude Help Center.
 - The experimental prompt tools APIs for generating, improving, and templatizing prompts (`/v1/experimental/generate_prompt`, `/v1/experimental/improve_prompt`, and `/v1/experimental/templatize_prompt`) are being retired along with the Workbench on August 17, 2026. After removal, requests to these endpoints will return an error.
 
 ### July 15, 2026
@@ -26733,6 +26726,110 @@ Claude Opus 3
 Claude Haiku 3
 
 ### July 12, 2024
+
+---
+
+## Set up separate workspaces to offer zero data retention to your customers on Covered Models | Claude Help Center
+
+Source: https://support.claude.com/en/articles/18938217-set-up-separate-workspaces-to-offer-zero-data-retention-to-your-customers-on-covered-models
+Path: 20-Models/set-up-separate-workspaces-to-offer-zero-data-retention-to-your-customers-on-covered.md
+
+# Set up separate workspaces to offer zero data retention to your customers on Covered Models
+
+Updated today
+
+
+If you build a product on Claude and offer zero data retention (ZDR) on **[Covered Models](../15-Claude-AI-Features/covered-models.md)** to your eligible customers, you need to send those customers' traffic through a separate workspace. This article shows how to set up the workspaces in the Claude Console. These steps apply to Legacy ZDR, not Enterprise Frontier Safeguards (EFS). Read the developer docs to learn **[how to set up EFS](../04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms.md)**.
+
+Offering ZDR on these models to your customers is only available to eligible platforms under terms agreed with Anthropic.
+
+## Before you start
+
+- Accept the Platform Zero Data Retention terms at **[portal.anthropic.com](https://portal.anthropic.com)**. If you don't see them, you use Claude through a cloud platform, or you already signed ZDR terms outside the portal, check with your account team first.
+
+- Confirm which of your customers are eligible. Learn more about **[checking customer eligibility](../04-API-Reference/Other/manage-claude-user-profiles-check-eligibility.md)**.
+
+- Sign in to the Console as an organization Admin or Owner.
+
+- Accept the terms first and complete the required steps for each model by the dates provided by Anthropic.
+
+## Split your traffic into three workspaces
+
+Use a separate workspace for each group. All three can be in the same organization.
+
+[TABLE]
+
+## 1. Create the workspaces
+
+To create your workspaces in the Claude Console:
+
+1.  Go to the **[Workspaces page](../04-API-Reference/Other/settings-workspaces.md)**.
+
+2.  Click "Create workspace."
+
+3.  Enter a name, such as "Eligible customers."
+
+4.  Click "Create workspace" again to finish.
+
+5.  Repeat these steps for each group.
+
+New workspaces don't copy settings from your other workspaces, so check **[data residency](../04-API-Reference/Other/manage-claude-data-residency.md#workspace-level-restrictions)** and **[spend and rate limits](../04-API-Reference/Other/manage-claude-workspaces.md#setting-workspace-limits)** before you send traffic.
+
+## 2. Turn on 30-day retention for customers who aren't eligible
+
+If your organization has Legacy ZDR, new workspaces follow that setting. After you accept the terms, you can use the Covered Models named in those terms in your ZDR workspaces. This applies to all your ZDR workspaces, including the default one, so don't send Covered Model requests for customers who aren't eligible until their workspace has 30-day retention.
+
+To turn on 30-day retention for their workspace:
+
+1.  Go to the **[Data retention page](../04-API-Reference/Other/platform-claude-com-playground.md)**.
+
+2.  Select your "All other customers" workspace from the dropdown.
+
+3.  Select "Standard data retention (30-day retention)."
+
+4.  Click "Save."
+
+5.  Accept the terms in the confirmation dialog.
+
+If your organization doesn't have Legacy ZDR, or you signed a separate ZDR addendum for your customers, ask your account team before you send traffic through a new workspace.
+
+Learn more about **[API and data retention](../04-API-Reference/Other/manage-claude-api-and-data-retention.md)**.
+
+## 3. Route your traffic
+
+To send each request through the right workspace:
+
+1.  Create an API key in each workspace. If you use a key scoped to your organization, send a **[workspace ID header](../04-API-Reference/Other/manage-claude-api-keys.md#select-a-workspace)** on each request instead.
+
+2.  In your product, choose the workspace for each Covered Model request based on whether that customer is eligible for ZDR.
+
+3.  Send the customer's **[user profile ID](../04-API-Reference/Other/manage-claude-user-profiles.md)** with every request you make on their behalf, and **[mark eligible customers](../04-API-Reference/Other/manage-claude-user-profiles-check-eligibility.md#mark-each-eligible-end-customer)** on their profiles.
+
+## 4. Check your setup
+
+Before you send customer traffic:
+
+1.  On the **[Data retention page](../04-API-Reference/Other/platform-claude-com-playground.md)**, confirm that your "All other customers" workspace has 30-day retention and your "Eligible customers" workspace doesn't.
+
+2.  Send a test Covered Model request through both workspaces. The anthropic-workspace-id response header shows which one handled it.
+
+If you get a 404 or 400 error in your "Eligible customers" workspace, don't turn on 30-day retention to clear it.
+
+## If you use a cloud platform
+
+Contact your Anthropic account team before you accept the terms, and wait for them to confirm ZDR is on before you move eligible traffic. How you separate your ZDR traffic depends on which cloud platform you use:
+
+- **Amazon Bedrock or Claude Models on Google Cloud (Google managed):** Use a separate AWS account or Google Cloud project for each group, and send the IDs to your Anthropic account team.
+
+- **Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed):** Use workspaces as described in this article, but **[specify the workspace on each request](../04-API-Reference/Other/manage-claude-workspaces.md#access-on-cloud-platforms)** instead of creating a key for each one.
+
+- **Microsoft Foundry:** Ask your Anthropic account team.
+
+Learn more about **[using user profiles on a cloud platform](../04-API-Reference/Other/manage-claude-user-profiles-platforms.md)**.
+
+## Questions
+
+If you have questions, contact your Anthropic account team.
 
 ---
 

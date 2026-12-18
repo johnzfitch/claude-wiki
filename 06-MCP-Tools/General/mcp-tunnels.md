@@ -2,7 +2,7 @@
 title: "MCP tunnels | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14290952-mcp-tunnels"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-12-17T06:21:02Z"
+fetched_at: "2026-12-18T06:27:27Z"
 tags: ["mcp"]
 ---
 

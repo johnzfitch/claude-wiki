@@ -2,13 +2,13 @@
 title: "Impel Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/impel"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:22:26Z"
+fetched_at: "2026-12-18T06:28:26Z"
 tags: ["case-studies"]
 ---
 
 # How Impel is building an agent for every job with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Automotive

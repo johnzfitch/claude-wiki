@@ -580,7 +580,7 @@ Resources
 
 - Plugins
 
-  [Plugins](../08-Plugins-Skills/claude-com-plugins.md)
+  [Plugins](../04-API-Reference/Other/partners-mcp.md)
   Plugins
 
 - Powered by Claude

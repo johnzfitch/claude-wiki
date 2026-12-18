@@ -2,21 +2,13 @@
 title: "Classify Claude Enterprise usage and cost with project tags - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/project-tags"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:23:33Z"
+fetched_at: "2026-12-18T06:27:49Z"
 tags: ["api", "enterprise"]
 ---
 
 # Classify Claude Enterprise usage and cost with project tags
 
-Copy page
-
-
-
 Track spend by cost center or any other category. Tag claude.ai projects through the Admin API, and reports group your Claude Enterprise usage and cost by project tag.
-
-Copy page
-
-
 
 Suppose your finance team asks which cost center each project’s spend belongs to. A project tag is a label that your organization puts on a claude.ai project, such as `cost_code` set to `CC-4410`. Project tags let you classify Claude Enterprise usage and cost by the codes that your organization already uses. The Admin API lets your own systems set them.
 
@@ -86,6 +78,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -160,6 +156,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -226,6 +226,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -281,6 +285,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -326,6 +334,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -346,7 +358,9 @@ The response holds the tags that are left.
 
 ## See usage and cost by project tag
 
-To see the totals, open the [spend by project or tag](https://claude.ai/admin-settings/usage/projects) page under **Organization settings** in claude.ai, and group by your tag key. To get them from your own systems, see the sample API request in [Track spend by cost code with project tags](../../15-Claude-AI-Features/track-spend-by-cost-code-with-project-tags.md) in the Claude Help Center.
+To see the totals, open the [spend by project or tag](https://claude.ai/admin-settings/usage/projects) page under **Organization settings** in claude.ai and group by your tag key. To get usage and cost by project tag from your own systems, see [Report usage and cost by project and project tag](manage-claude-usage-cost-analytics-api-projects-and-project-tags.md).
+
+The spend page’s totals include tags on chats and sessions. To include them in your own reports, see [Include chat and session tags in a report](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags).
 
 ## Considerations
 
@@ -398,3 +412,5 @@ Look up limits, value rules, archiving, and report timing
 [Enterprise Admin API key scopes](manage-claude-enterprise-admin-api-key-scopes.md)
 
 See what each scope allows and who can select it
+
+[PreviousSpend Limits API](manage-claude-spend-limits-api.md)[NextProject IDs](manage-claude-project-tags-project-ids.md)

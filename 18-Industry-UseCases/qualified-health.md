@@ -2,7 +2,7 @@
 title: "Qualified Health Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/qualified-health"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:22:37Z"
+fetched_at: "2026-12-18T06:28:52Z"
 tags: ["api", "case-studies", "cli"]
 ---
 

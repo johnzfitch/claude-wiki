@@ -2,8 +2,8 @@
 title: "Choose a permission mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/permission-modes"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:26Z"
-last_modified: "Thu, 17 Dec 2026 05:39:10 GMT"
+fetched_at: "2026-12-18T06:27:21Z"
+last_modified: "Fri, 18 Dec 2026 05:38:13 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -867,19 +867,20 @@ In `auto` mode, the [classifier](#eliminate-prompts-with-auto-mode) can approve 
 |:---|:---|
 | `default`, `acceptEdits` | Asks you to approve it |
 | `plan` | Asks you to approve it. When [the classifier reviews commands during planning](#analyze-before-you-edit-with-plan-mode) and no bypass permissions are available, handles it as in `auto` mode |
-| `auto` | Asks you to approve it in the terminal, with a [time limit](#time-limits-and-denials-in-auto-and-bypasspermissions-modes). Elsewhere, denies it |
+| `auto` | Asks you to approve it in the terminal, with a [time limit](#time-limits-and-denials-in-auto-and-bypasspermissions-modes). Denies it when that permission prompt isn’t available, such as outside the terminal, or for an [in-process teammate](../09-Agents-Patterns/agent-teams.md#choose-a-display-mode) or a subagent started in the background |
 | `dontAsk` | Denies it |
-| `bypassPermissions` | In the terminal, asks you to approve it before a time limit runs out. Elsewhere, see [what happens in each place](#time-limits-and-denials-in-auto-and-bypasspermissions-modes) |
+| `bypassPermissions` | In the terminal, asks you to approve it. See [the time limit and what happens elsewhere](#time-limits-and-denials-in-auto-and-bypasspermissions-modes) |
 
 If an explicit [ask rule](permissions.md#manage-permissions) matches the command, Claude Code asks you instead, even in `auto` mode and without a time limit. In modes that ask, a [`PermissionRequest` hook](../07-Hooks/hooks.md#permissionrequest) can answer the prompt. In `auto` mode with no matching ask rule, Claude Code can ignore the hook’s `"allow"`, and you then answer the prompt yourself. To run these removals with no prompt in `bypassPermissions` mode, see [Turn off the critical-path removal prompt](#turn-off-the-critical-path-removal-prompt-in-bypasspermissions-mode). Outside plan mode, and outside auto mode from v2.1.345, the sandbox’s auto-allow mode [can approve some removals in inline scripts](#critical-paths) with no prompt.
 
 ### [](#time-limits-and-denials-in-auto-and-bypasspermissions-modes)Time limits and denials in auto and bypassPermissions modes
 
-In `auto` and `bypassPermissions` modes, the terminal prompt for a critical-path removal shows a two-minute countdown:
+In `auto` and `bypassPermissions` modes, the terminal’s permission prompt for a [critical-path](#which-paths-are-critical) removal can show a two-minute countdown:
 
 - If the countdown runs out before you answer, Claude Code denies the command and tells Claude what to do instead, so an unattended session keeps working.
 - Press any key while the prompt is open to stop the countdown and keep the prompt waiting for your answer.
 - After three of these prompts run out unanswered in a session, Claude Code stops showing them and immediately denies the removals it would have prompted for. Sending a new message starts the count over.
+- In `bypassPermissions` mode, a permission prompt from an [in-process teammate](../09-Agents-Patterns/agent-teams.md#choose-a-display-mode) or a [subagent started in the background](../09-Agents-Patterns/sub-agents.md#which-subagents-run-in-the-background) has no countdown. For the `auto` mode denial in these cases, see [Critical-path removals in each permission mode](#critical-path-removals-in-each-permission-mode).
 
 The time limit applies in Claude Code v2.1.281 and later, and so does the `auto` mode denial outside the terminal. Away from the terminal, you don’t get that prompt:
 

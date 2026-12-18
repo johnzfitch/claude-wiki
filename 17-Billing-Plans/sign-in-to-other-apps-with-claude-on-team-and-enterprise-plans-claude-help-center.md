@@ -2,13 +2,11 @@
 title: "Sign in to other apps with Claude on Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/19079163"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-17T06:21:36Z"
+fetched_at: "2026-12-18T06:27:42Z"
 tags: ["billing", "enterprise"]
 ---
 
 # Sign in to other apps with Claude on Team and Enterprise plans
-
-Updated today
 
 
 This article explains how signing in to other apps with Claude works on Team and Enterprise plans, including what those apps receive and what owners can control.
@@ -47,4 +45,4 @@ No. If you require SSO, users still log in to Claude through it. To require SSO 
 
 Removing a user doesn't unlink the apps they signed in to or close their accounts with those apps. Remove them from each app as part of off-boarding.
 
-Learn more about **[using your Claude account to sign in to other apps](../21-Account-Support/use-your-claude-account-to-sign-in-to-other-apps-claude-help-center.md)**.
+Learn more about **[using your Claude account to sign in to other apps](https://support.claude.com/en/articles/19079089)**.

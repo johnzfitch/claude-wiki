@@ -2,7 +2,7 @@
 title: "Progress on provable inference for large language models \\ Anthropic"
 source_url: "https://www.anthropic.com/research/provable-inference"
 category: "19-Reference"
-fetched_at: "2026-11-10T06:29:40Z"
+fetched_at: "2026-12-18T06:28:11Z"
 tags: ["news-research"]
 ---
 
@@ -23,15 +23,13 @@ tags: ["news-research"]
 Published  
 Nov 2, 2026
 
-Team  
-[Frontier Red Team](team-frontier-red-team.md)
-
 Topics  
 - [Transparency](https://www.anthropic.com/search?topic=transparency)
 - [Cybersecurity](https://www.anthropic.com/search?topic=cybersecurity)
 - [Global stability](https://www.anthropic.com/search?topic=global-stability)
 - [Open source](https://www.anthropic.com/search?topic=open-source)
 - [Coding](https://www.anthropic.com/search?topic=coding)
+- [Compute verification](https://www.anthropic.com/search?topic=compute-verification)
 
 See more...
 
@@ -39,9 +37,9 @@ Related articles
 
 - Frontier Red Team
 
-  Oct 22, 2026
+  Nov 30, 2026
 
-  [LLMs are making formal software verification feasible at a much larger scale](formal-verification.md)
+  [Finding and fixing an 18-year-old vulnerability in server firmware](server-firmware-vulnerability.md)
 
 [View more](https://www.anthropic.com/search?topic=transparency)
 

@@ -2,7 +2,7 @@
 title: "Using Aiera for earnings intelligence and market analysis · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12651818-using-aiera-for-earnings-intelligence-and-market-analysis"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:19:57Z"
+fetched_at: "2026-12-18T06:27:19Z"
 tags: ["claude-ai"]
 ---
 

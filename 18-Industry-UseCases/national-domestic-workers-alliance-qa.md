@@ -2,8 +2,7 @@
 title: "National Domestic Workers Alliance Q&A | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/national-domestic-workers-alliance-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:21:43Z"
-last_modified: "Thu, 17 Dec 2026 06:16:01 GMT"
+fetched_at: "2026-12-18T06:28:30Z"
 tags: ["case-studies"]
 ---
 

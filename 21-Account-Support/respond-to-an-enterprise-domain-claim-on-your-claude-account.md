@@ -2,11 +2,13 @@
 title: "Respond to an Enterprise domain claim on your Claude account | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14625626-respond-to-an-enterprise-domain-claim-on-your-claude-account"
 category: "21-Account-Support"
-fetched_at: "2026-12-17T06:20:48Z"
+fetched_at: "2026-12-18T06:27:32Z"
 tags: ["account", "enterprise"]
 ---
 
 # Respond to an Enterprise domain claim on your Claude account
+
+Updated today
 
 
 If your organization has set up Claude Enterprise, they may claim your existing personal Claude account (Free, Pro, Max, or Ultra). This article explains what to expect and what your options are.
@@ -27,7 +29,7 @@ The notification is a banner at the top of Claude, on the web and in Claude Desk
 
 ### Bring what you can
 
-Bring your existing data into your organization's Enterprise workspace. Some things don't move. Most importantly, custom skills, Claude Docs, Cowork tasks in the cloud, and your connected apps are left in your personal account. To bring your data, you need a seat in your organization. Ask your admin for one. Before you confirm, you’ll see the list of what will and won’t move from your account. Save what won’t move first (see **[Before you migrate](can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md#h_c1ec8a383d)**). For the full list of what does and doesn’t move, see **[What moves when you migrate](can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md#h_4e63ef6e87)**.
+Bring your existing data into your organization's Enterprise workspace. Some things don't move. Most importantly, custom skills, Claude Sheets, Cowork tasks in the cloud, and your connected apps are left in your personal account. To bring your data, you need a seat in your organization. Ask your admin for one. Before you confirm, you’ll see the list of what will and won’t move from your account. Save what won’t move first (see **[Before you migrate](can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md#h_c1ec8a383d)**). For the full list of what does and doesn’t move, see **[What moves when you migrate](can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md#h_4e63ef6e87)**.
 
 After the move, your personal account closes and will be deleted, along with anything that didn’t move, per our data retention practices. **This can’t be undone.** If you subscribed through the Apple App Store, your personal account closes a few weeks after you move, then it's deleted, per our data retention practices. What moved stays in your organization’s workspace. Learn more about **[how long Anthropic stores your data](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
 

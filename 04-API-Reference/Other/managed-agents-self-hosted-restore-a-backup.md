@@ -36,9 +36,9 @@ A restore returns your deployment to the moment that the backup started:
 - Sessions created since then lose their `/workspace` files unless you copy them out.
 - Turns that were unfinished run again, so their tool calls can repeat.
 
-A restore also lifts later agent pauses, including those from risk detection. Unless you’re sure that no agent was paused and no sandbox was force-stopped since the backup, follow [Keep a pause through a database restore](https://platform.claude.com/docs/en/managed-agents/self-hosted/keep-a-pause-through-a-database-restore). That page sends you back here for the restore steps.
+A restore also lifts later agent pauses, including those from risk detection. Unless you’re sure that no agent was paused and no sandbox was force-stopped since the backup, follow [Keep a pause through a database restore](managed-agents-self-hosted-keep-a-pause-through-a-database-restore.md). That page sends you back here for the restore steps.
 
-If you use workload authorization grants, a restore can remove their credentials. Read the [rollback rules for grants](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants#if-you-roll-back-an-upgrade) first.
+If you use workload authorization grants, a restore can remove their credentials. Read the [rollback rules for grants](managed-agents-self-hosted-workload-authorization-grants.md#if-you-roll-back-an-upgrade) first.
 
 ## Before you begin
 

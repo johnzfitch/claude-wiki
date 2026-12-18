@@ -26,7 +26,7 @@ For the full response schema, see the [Messages API reference](../Endpoints/mess
 
 | Value | When it occurs | What to do |
 |----|----|----|
-| [`end_turn`](#end-turn) | Claude completed its response naturally. | Use the response. With async tools, a tool call can still be running: [send the call’s result when it’s ready](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#continue-after-claude-ends-its-turn). |
+| [`end_turn`](#end-turn) | Claude completed its response naturally. | Use the response. With async tools, a tool call can still be running: [send the call’s result when it’s ready](../Agents-Tools/agents-and-tools-tool-use-make-tool-calls-async.md#continue-after-claude-ends-its-turn). |
 | [`max_tokens`](#max-tokens) | The response reached your `max_tokens` limit. | Raise `max_tokens` or [continue the response](#ensuring-complete-responses). |
 | [`stop_sequence`](#stop-sequence) | Claude emitted one of your `stop_sequences`. | Read `stop_sequence` to see which one fired. |
 | [`tool_use`](#tool-use) | Claude is calling a tool. | Run the tool and return the result. A server tool call still missing its result block completes in a later response. |
@@ -106,7 +106,7 @@ if response.stop_reason == "end_turn":
             print(block.text)
 ```
 
-If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), Claude can end its turn while a tool call that you answered with `status: "running"` hasn’t finished. The samples on this page don’t wait for such a call, so follow [Continue after Claude ends its turn](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#continue-after-claude-ends-its-turn) in Make tool calls async instead.
+If you use [async tools](../Agents-Tools/agents-and-tools-tool-use-async-tools.md), Claude can end its turn while a tool call that you answered with `status: "running"` hasn’t finished. The samples on this page don’t wait for such a call, so follow [Continue after Claude ends its turn](../Agents-Tools/agents-and-tools-tool-use-make-tool-calls-async.md#continue-after-claude-ends-its-turn) in Make tool calls async instead.
 
 ### Empty responses with end_turn
 
@@ -187,7 +187,7 @@ messages = [
 ]
 ```
 
-If you use async tools and a tool call is still running, don’t use the continuation prompt that follows. Instead, see [If the response is empty](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#if-the-response-is-empty) in Make tool calls async.
+If you use async tools and a tool call is still running, don’t use the continuation prompt that follows. Instead, see [If the response is empty](../Agents-Tools/agents-and-tools-tool-use-make-tool-calls-async.md#if-the-response-is-empty) in Make tool calls async.
 
 If you still get empty responses after fixing the message structure, add a continuation prompt in a new user message rather than retrying with the empty response:
 
@@ -916,7 +916,7 @@ with client.messages.stream(
 
 **Simpler with tool runner:** The following example shows manual tool handling. For most use cases, the [tool runner](../Agents-Tools/agents-and-tools-tool-use-tool-runner.md) automatically handles tool execution with much less code.
 
-Neither the following loop nor the tool runner supports async tools. The loop ends at the first response whose `stop_reason` isn’t `tool_use`, and a tool call can still be running then. For a loop that supports them, see [Build an async tool loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop).
+Neither the following loop nor the tool runner supports async tools. The loop ends at the first response whose `stop_reason` isn’t `tool_use`, and a tool call can still be running then. For a loop that supports them, see [Build an async tool loop](../Agents-Tools/agents-and-tools-tool-use-async-tool-loop.md).
 
 Python
 

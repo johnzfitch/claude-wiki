@@ -2,7 +2,7 @@
 title: "Set up Salesforce in Claude for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16952184-set-up-salesforce-in-claude-for-your-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-17T06:20:51Z"
+fetched_at: "2026-12-18T06:27:34Z"
 tags: ["enterprise"]
 ---
 
@@ -79,7 +79,7 @@ This setting doesn't add the connector, so complete the steps above too.
 
 3.  Click "Default access" or "Set access."
 
-4.  Choose "Installed by default," "Available to install," or "Required." Learn more about **[controlling plugin distribution](../22-Safety-Policy/manage-plugins-for-your-organization.md#h_cef6a5f497)**.
+4.  Choose "Installed by default," "Available to install," or "Required." Learn more about **[controlling plugin distribution](https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization#h_cef6a5f497)**.
 
 After that, each user signs in to Salesforce with their own account. Users can't connect until you add the connector.
 

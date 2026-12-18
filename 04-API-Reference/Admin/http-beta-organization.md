@@ -2,24 +2,25 @@
 title: "Organization - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/organization"
 category: "04-API-Reference/Admin"
-fetched_at: "2026-12-08T06:25:35Z"
+fetched_at: "2026-12-18T06:27:05Z"
 tags: ["api"]
 ---
 
-cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-
-1.  [API reference](../Endpoints/http.md)
-2.  [Beta](../Endpoints/platform-claude-com-http-beta.md)
-
 # Organization
 
-Copy page
+API version
 
-
+API version: Latest
 
-API version 2026-10-21
+Language
 
-cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+Language: cURL
+
+Stability
+
+Stability: Beta
+
+##### Endpoints
 
 ##### [Get Current Organization](http-beta-organization-retrieve.md)
 
@@ -62,6 +63,26 @@ BetaHumanReviewNotAvailableErrorDetails object{ error_code }
 
 
 error_code: "human_review_not_available"
+
+
+
+
+
+BetaInvalidTagValueErrorDetails object{ error_code }
+
+
+
+error_code: "invalid_tag_value"
+
+
+
+
+
+BetaLegalAttestationRequiredErrorDetails object{ error_code }
+
+
+
+error_code: "legal_attestation_required"
 
 
 
@@ -219,6 +240,42 @@ error_code: "human_review_not_available"
 
 
 
+HTTP status 400error_code: "invalid_tag_value"
+
+
+
+A tag value is not a string of 1 to 256 characters with no leading or trailing whitespace, no `anthropic:` prefix in any letter case, and no control, line-break, invisible or blank-looking characters. A project's tags also take `null`, which removes a key's value.
+
+
+
+details: [BetaInvalidTagValueErrorDetails](platform-claude-com-http-beta-organization.md#beta_invalid_tag_value_error_details) { error_code }
+
+
+
+error_code: "invalid_tag_value"
+
+
+
+
+
+HTTP status 400error_code: "legal_attestation_required"
+
+
+
+The organization must accept legal terms each time it enables a connector, which only a signed-in owner can do, so the connector cannot be enabled through this API. An owner who enables it in claude.ai approves the Connector Request.
+
+
+
+details: [BetaLegalAttestationRequiredErrorDetails](platform-claude-com-http-beta-organization.md#beta_legal_attestation_required_error_details) { error_code }
+
+
+
+error_code: "legal_attestation_required"
+
+
+
+
+
 HTTP status 400error_code: "organization_not_eligible"
 
 
@@ -277,7 +334,7 @@ HTTP status 503error_code: "authorization_check_unavailable"
 
 
 
-One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 
 
@@ -304,6 +361,12 @@ Retrieve information about a single API key in your organization, looked up by i
 ##### [Update API Key](https://platform.claude.com/docs/en/api/http/beta/organization/api_keys/update)
 
 POST/v1/organizations/api_keys/{api_key_id}
+
+##### [Delete Admin API Key](https://platform.claude.com/docs/en/api/http/beta/organization/api_keys/delete)
+
+DELETE/v1/organizations/api_keys/{api_key_id}
+
+Only an Admin API key can be deleted. Archive any other API key instead.
 
 #### Organization[External Keys](https://platform.claude.com/docs/en/api/http/beta/organization/external_keys)
 
@@ -719,6 +782,24 @@ Retrieve your organization's Compliance Settings.
 
 Update your organization's Compliance Settings.
 
+#### Organization[IP Allowlist](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist)
+
+##### [Get IP Allowlist](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist/retrieve)
+
+GET/v1/organizations/ip_allowlist
+
+Requires `anthropic-beta: ``admin-ip-allowlist-2026-10-22`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Retrieve the organization's IP allowlist and whether it is enforced.
+
+##### [Replace IP Allowlist](https://platform.claude.com/docs/en/api/http/beta/organization/ip_allowlist/update)
+
+POST/v1/organizations/ip_allowlist
+
+Requires `anthropic-beta: ``admin-ip-allowlist-2026-10-22`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Replace the organization's IP allowlist with a new list, in one atomic write. Ranges the request leaves out are removed. This does not turn enforcement on or off.
+
 #### Organization[Usage Report](https://platform.claude.com/docs/en/api/http/beta/organization/usage_report)
 
 ##### [Get Messages Usage Report](https://platform.claude.com/docs/en/api/http/beta/organization/usage_report/retrieve_messages)
@@ -1093,15 +1174,11 @@ List the permissions an RBAC Role grants.
 
 POST/v1/organizations/plugins
 
-Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
-
 Create an organization-owned Plugin and its first version by uploading the version's files.
 
 ##### [Get Plugin](https://platform.claude.com/docs/en/api/http/beta/organization/plugins/retrieve)
 
 GET/v1/organizations/plugins/{plugin_id}
-
-Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
 Retrieve a Plugin by ID.
 
@@ -1109,23 +1186,17 @@ Retrieve a Plugin by ID.
 
 POST/v1/organizations/plugins/{plugin_id}
 
-Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
-
 Change which stored version of an organization-owned Plugin is served to members, for example to roll back to an earlier one. This pins the served version: later uploads through this API are stored but no longer change what is served, and pinning cannot currently be undone, here or in claude.ai.
 
 ##### [List Plugins](https://platform.claude.com/docs/en/api/http/beta/organization/plugins/list)
 
 GET/v1/organizations/plugins
 
-Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
-
 List the Plugins created under the organization, newest first: those in the organization's own plugin marketplaces and those in members' personal plugin marketplaces.
 
 ##### [Delete Plugin](https://platform.claude.com/docs/en/api/http/beta/organization/plugins/delete)
 
 DELETE/v1/organizations/plugins/{plugin_id}
-
-Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
 Permanently delete a Plugin and every version it holds, exactly as when an administrator deletes it in claude.ai. The Plugin may belong to the organization or to a member, including a member who has since left the organization. Do not delete a Plugin only because your pipeline did not create it: a member or an administrator might have added it in claude.ai.
 
@@ -1135,15 +1206,11 @@ Permanently delete a Plugin and every version it holds, exactly as when an admin
 
 POST/v1/organizations/plugins/{plugin_id}/versions
 
-Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
-
 Add a version to an organization-owned Plugin by uploading the new version's files; it becomes the version served to members unless the Plugin's served version has been pinned.
 
 ##### [List Plugin Versions](https://platform.claude.com/docs/en/api/http/beta/organization/plugins/versions/list)
 
 GET/v1/organizations/plugins/{plugin_id}/versions
-
-Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
 List a Plugin's versions, newest first.
 
@@ -1151,15 +1218,11 @@ List a Plugin's versions, newest first.
 
 GET/v1/organizations/plugins/{plugin_id}/versions/{version}
 
-Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
-
 Retrieve one version of a Plugin by its ID, or the Plugin's newest version.
 
 ##### [Download Plugin Version Archive](https://platform.claude.com/docs/en/api/http/beta/organization/plugins/versions/download)
 
 GET/v1/organizations/plugins/{plugin_id}/versions/{version}/content
-
-Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
 Download one version's `.zip` archive, exactly as stored. Downloads of Plugins from members' personal plugin marketplaces can be recorded on the Compliance API activity feed.
 
@@ -1169,23 +1232,17 @@ Download one version's `.zip` archive, exactly as stored. Downloads of Plugins f
 
 GET/v1/organizations/plugins/{plugin_id}/installation_settings
 
-Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
-
 List an organization-owned Plugin's installation settings, which say which members it is for, most recently created first.
 
-##### [Set Plugin Installation Setting](https://platform.claude.com/docs/en/api/http/beta/organization/plugins/installation_settings/set)
+##### [Set Plugin Installation Setting](https://platform.claude.com/docs/en/api/http/beta/organization/plugins/installation_settings/update)
 
 POST/v1/organizations/plugins/{plugin_id}/installation_settings/{target}
-
-Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
 Set or change an organization-owned Plugin's installation setting for the whole organization or for one RBAC Group.
 
 ##### [Remove Plugin Installation Setting](https://platform.claude.com/docs/en/api/http/beta/organization/plugins/installation_settings/remove)
 
 DELETE/v1/organizations/plugins/{plugin_id}/installation_settings/{target}
-
-Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
 Remove an organization-owned Plugin's own installation setting for the whole organization or for one RBAC Group.
 
@@ -1195,8 +1252,6 @@ Remove an organization-owned Plugin's own installation setting for the whole org
 
 GET/v1/organizations/plugins/{plugin_id}/shares
 
-Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
-
 List the shares the owner of a member-owned Plugin has given — to every member of the organization, to an RBAC Group, or to one member — most recently granted first.
 
 #### Organization[Plugin Marketplaces](https://platform.claude.com/docs/en/api/http/beta/organization/plugin_marketplaces)
@@ -1205,15 +1260,11 @@ List the shares the owner of a member-owned Plugin has given — to every member
 
 GET/v1/organizations/plugin_marketplaces
 
-Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
-
 List the plugin marketplaces Plugins live in, newest first: the organization's own and its members' personal ones.
 
 ##### [Get Plugin Marketplace](https://platform.claude.com/docs/en/api/http/beta/organization/plugin_marketplaces/retrieve)
 
 GET/v1/organizations/plugin_marketplaces/{marketplace_id}
-
-Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
 Retrieve a plugin marketplace by ID.
 
@@ -1221,15 +1272,11 @@ Retrieve a plugin marketplace by ID.
 
 POST/v1/organizations/plugin_marketplaces/{marketplace_id}
 
-Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
-
 Set the default installation setting of one of the organization's own plugin marketplaces. Every Plugin in it without a setting of its own gets this default as its organization-wide setting, including Plugins added later.
 
 ##### [Validate Plugin Marketplace Repository](https://platform.claude.com/docs/en/api/http/beta/organization/plugin_marketplaces/validate_repository)
 
 POST/v1/organizations/plugin_marketplaces/validate_repository
-
-Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
 Check whether a plugin marketplace held in a public GitHub repository would synchronize into claude.ai, without connecting or storing it.
 
@@ -1237,9 +1284,113 @@ Check whether a plugin marketplace held in a public GitHub repository would sync
 
 POST/v1/organizations/plugin_marketplaces/validate_archive
 
-Requires `anthropic-beta: ``ce-plugins-2026-09-01`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
-
 Check whether a plugin marketplace, uploaded as a `.zip` of the marketplace directory, would synchronize into claude.ai, without connecting or storing it.
+
+#### Organization[Connectors](https://platform.claude.com/docs/en/api/http/beta/organization/connectors)
+
+##### [List Connectors](https://platform.claude.com/docs/en/api/http/beta/organization/connectors/list)
+
+GET/v1/organizations/connectors
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+List the organization's Connectors, the most recently added first.
+
+##### [Get Connector](https://platform.claude.com/docs/en/api/http/beta/organization/connectors/retrieve)
+
+GET/v1/organizations/connectors/{connector_id}
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Retrieve one of the organization's Connectors by ID.
+
+#### OrganizationConnectors[RBAC Roles](https://platform.claude.com/docs/en/api/http/beta/organization/connectors/rbac_roles)
+
+##### [List Connector RBAC Roles](https://platform.claude.com/docs/en/api/http/beta/organization/connectors/rbac_roles/list)
+
+GET/v1/organizations/connectors/{connector_id}/rbac_roles
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+List what each of the organization's RBAC Roles grants for one Connector.
+
+#### Organization[Connector Requests](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests)
+
+##### [List Connector Requests](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests/list)
+
+GET/v1/organizations/connector_requests
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+List the organization's Connector Requests, the most recently requested first.
+
+##### [Get Connector Request](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests/retrieve)
+
+GET/v1/organizations/connector_requests/{directory_connector_id}
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Retrieve the organization's Connector Request for one directory connector.
+
+##### [Approve Connector Request](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests/approve)
+
+POST/v1/organizations/connector_requests/{directory_connector_id}/approve
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Approve the organization's Connector Request for one directory connector: enable the connector for the organization and approve every member waiting on it.
+
+##### [Deny Connector Request](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests/deny)
+
+POST/v1/organizations/connector_requests/{directory_connector_id}/deny
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Deny the organization's Connector Request for one directory connector: every member waiting on it is denied, and with `block` the connector is also blocked, so that members can no longer ask for it.
+
+#### OrganizationConnector Requests[Requesters](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests/requesters)
+
+##### [List Connector Request Requesters](https://platform.claude.com/docs/en/api/http/beta/organization/connector_requests/requesters/list)
+
+GET/v1/organizations/connector_requests/{directory_connector_id}/requesters
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+List the members who asked for one directory connector, one entry per request, newest first.
+
+#### Organization[Connector Request Blocks](https://platform.claude.com/docs/en/api/http/beta/organization/connector_request_blocks)
+
+##### [List Connector Request Blocks](https://platform.claude.com/docs/en/api/http/beta/organization/connector_request_blocks/list)
+
+GET/v1/organizations/connector_request_blocks
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+List the organization's Connector Request Blocks, the most recently set first.
+
+##### [Get Connector Request Block](https://platform.claude.com/docs/en/api/http/beta/organization/connector_request_blocks/retrieve)
+
+GET/v1/organizations/connector_request_blocks/{directory_connector_id}
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Retrieve the organization's Connector Request Block for one directory connector.
+
+##### [Set Connector Request Block](https://platform.claude.com/docs/en/api/http/beta/organization/connector_request_blocks/set)
+
+POST/v1/organizations/connector_request_blocks/{directory_connector_id}
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Block one directory connector for the organization, whether or not any member asked for it.
+
+##### [Delete Connector Request Block](https://platform.claude.com/docs/en/api/http/beta/organization/connector_request_blocks/delete)
+
+DELETE/v1/organizations/connector_request_blocks/{directory_connector_id}
+
+Requires `anthropic-beta: ``ce-connectors-2026-09-16`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Remove the organization's Connector Request Block for one directory connector, so that members can ask for the connector again.
 
 #### Organization[Telemetry Destinations](https://platform.claude.com/docs/en/api/http/beta/organization/telemetry_destinations)
 
@@ -1247,15 +1398,11 @@ Check whether a plugin marketplace, uploaded as a `.zip` of the marketplace dire
 
 POST/v1/organizations/telemetry_destinations
 
-Requires `anthropic-beta: ``telemetry-destinations-2026-08-11`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
-
 Register an OpenTelemetry destination for the organization.
 
 ##### [List Telemetry Destinations](https://platform.claude.com/docs/en/api/http/beta/organization/telemetry_destinations/list)
 
 GET/v1/organizations/telemetry_destinations
-
-Requires `anthropic-beta: ``telemetry-destinations-2026-08-11`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
 List the organization's destinations, newest first, optionally only those that cover given workspaces.
 
@@ -1263,15 +1410,11 @@ List the organization's destinations, newest first, optionally only those that c
 
 GET/v1/organizations/telemetry_destinations/{destination_id}
 
-Requires `anthropic-beta: ``telemetry-destinations-2026-08-11`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
-
 Read a destination's configuration, state, and most recent delivery results.
 
 ##### [Update a Telemetry Destination](https://platform.claude.com/docs/en/api/http/beta/organization/telemetry_destinations/update)
 
 POST/v1/organizations/telemetry_destinations/{destination_id}
-
-Requires `anthropic-beta: ``telemetry-destinations-2026-08-11`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
 Change a telemetry destination's settings, its state, or which workspaces it covers.
 
@@ -1279,15 +1422,11 @@ Change a telemetry destination's settings, its state, or which workspaces it cov
 
 DELETE/v1/organizations/telemetry_destinations/{destination_id}
 
-Requires `anthropic-beta: ``telemetry-destinations-2026-08-11`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
-
 Delete a destination and its workspace list.
 
 ##### [Test a Telemetry Destination](https://platform.claude.com/docs/en/api/http/beta/organization/telemetry_destinations/test)
 
 POST/v1/organizations/telemetry_destinations/{destination_id}/test
-
-Requires `anthropic-beta: ``telemetry-destinations-2026-08-11`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
 Send one test span, named `anthropic.test`, to the destination with its registered headers, once and without retries, and report the destination's answer. The response is 200 whether or not the destination answered with a 2xx status: its `result` has the type `success`, or the type `failure` and the reason in `error`. The destination's configuration, `state` and `delivery_health` do not change. A disabled destination can be tested too. Wait 10 seconds between tests of one destination; a request that comes sooner may be answered with status 429.
 
@@ -1297,23 +1436,17 @@ Send one test span, named `anthropic.test`, to the destination with its register
 
 GET/v1/organizations/telemetry_destinations/{destination_id}/workspaces
 
-Requires `anthropic-beta: ``telemetry-destinations-2026-08-11`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
-
 List the workspaces on a destination's workspace list, newest entry first.
 
 ##### [Add a Telemetry Destination Workspace](https://platform.claude.com/docs/en/api/http/beta/organization/telemetry_destinations/workspaces/add)
 
 POST/v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}
 
-Requires `anthropic-beta: ``telemetry-destinations-2026-08-11`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
-
 Add one workspace to a destination's workspace list.
 
 ##### [Remove a Telemetry Destination Workspace](https://platform.claude.com/docs/en/api/http/beta/organization/telemetry_destinations/workspaces/remove)
 
 DELETE/v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}
-
-Requires `anthropic-beta: ``telemetry-destinations-2026-08-11`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
 Remove one workspace from a destination's workspace list.
 
@@ -1366,6 +1499,60 @@ Delete an organization webhook endpoint.
 Requires `anthropic-beta: ``webhooks-2026-10-07`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
 Replace an organization webhook endpoint's signing secret. The old secret stops working immediately. The new secret is returned only in this response.
+
+#### OrganizationApps[Project Tag Keys](https://platform.claude.com/docs/en/api/http/beta/organization/apps/project_tag_keys)
+
+##### [List Project Tag Keys](https://platform.claude.com/docs/en/api/http/beta/organization/apps/project_tag_keys/list)
+
+GET/v1/organizations/apps/project_tag_keys
+
+Requires `anthropic-beta: ``ce-project-tags-2026-10-09`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+List the organization's tag keys, newest first.
+
+##### [Get Project Tag Key](https://platform.claude.com/docs/en/api/http/beta/organization/apps/project_tag_keys/retrieve)
+
+GET/v1/organizations/apps/project_tag_keys/{project_tag_key_id}
+
+Requires `anthropic-beta: ``ce-project-tags-2026-10-09`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Retrieve a tag key, archived or not.
+
+#### OrganizationAppsProject Tag Keys[Values](https://platform.claude.com/docs/en/api/http/beta/organization/apps/project_tag_keys/values)
+
+##### [List Project Tag Values](https://platform.claude.com/docs/en/api/http/beta/organization/apps/project_tag_keys/values/list)
+
+GET/v1/organizations/apps/project_tag_keys/{project_tag_key_id}/values
+
+Requires `anthropic-beta: ``ce-project-tags-2026-10-09`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+List the values on a tag key's list, ordered by their lower-case form.
+
+##### [Add Project Tag Value](https://platform.claude.com/docs/en/api/http/beta/organization/apps/project_tag_keys/values/create)
+
+POST/v1/organizations/apps/project_tag_keys/{project_tag_key_id}/values
+
+Requires `anthropic-beta: ``ce-project-tags-2026-10-09`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Add a value to a tag key's list. A value that's already on the list is returned unchanged. If it's archived, it stays archived, so check `archived_at` in the response.
+
+#### OrganizationAppsProjects[Tags](https://platform.claude.com/docs/en/api/http/beta/organization/apps/projects/tags)
+
+##### [Get Project Tags](https://platform.claude.com/docs/en/api/http/beta/organization/apps/projects/tags/retrieve)
+
+GET/v1/organizations/apps/projects/{claude_project_id}/tags
+
+Requires `anthropic-beta: ``ce-project-tags-2026-10-09`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Retrieve a project's tags.
+
+##### [Update Project Tags](https://platform.claude.com/docs/en/api/http/beta/organization/apps/projects/tags/update)
+
+POST/v1/organizations/apps/projects/{claude_project_id}/tags
+
+Requires `anthropic-beta: ``ce-project-tags-2026-10-09`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Set or remove a project's tags, merging the changes into the tags it has. Values for keys you don't name are kept.
 
 #### OrganizationClaude CodeManaged Settings[Configuration](https://platform.claude.com/docs/en/api/http/beta/organization/claude_code/managed_settings/configuration)
 
@@ -1521,7 +1708,7 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
 Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
-Get one Bundle. What the Bundle grants (connectors, repositories and credentials) is never returned.
+Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and Get Bundle Repositories return its Plugins and repositories.
 
 ##### [Update Bundle](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/update)
 
@@ -1530,6 +1717,42 @@ Get one Bundle. What the Bundle grants (connectors, repositories and credentials
 Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
 Change a Bundle's instructions. The update is partial: a field left out is unchanged, and `instructions` sent as null or as an empty string clears them. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
+
+#### OrganizationClaude TagBundles[Plugins](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/plugins)
+
+##### [Get Bundle Plugins](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/plugins/retrieve)
+
+GET/v1/organizations/claude_tag/bundles/{bundle_id}/plugins
+
+Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Get the identifiers of the Plugins a Bundle holds.
+
+##### [Update Bundle Plugins](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/plugins/update)
+
+POST/v1/organizations/claude_tag/bundles/{bundle_id}/plugins
+
+Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Replace the Plugins a Bundle holds. `plugin_ids` replaces the whole list, null or an empty list clears it, and leaving it out changes nothing. Each Plugin the update adds must be available to the organization; one the Bundle already holds can always be kept. The later of two updates wins. Some Bundles are managed in claude.ai, and an update of one returns 400.
+
+#### OrganizationClaude TagBundles[Repositories](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/repositories)
+
+##### [Get Bundle Repositories](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/repositories/retrieve)
+
+GET/v1/organizations/claude_tag/bundles/{bundle_id}/repositories
+
+Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Get the GitHub repositories a Bundle grants Claude write access or read-only access to, by their current names. Access to a personal account's repositories and access that Claude's GitHub App cannot use now are not returned.
+
+##### [Update Bundle Repositories](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/repositories/update)
+
+POST/v1/organizations/claude_tag/bundles/{bundle_id}/repositories
+
+Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
+
+Replace the GitHub repositories a Bundle grants Claude write access or read-only access to. A list left out is unchanged, and null or an empty list clears it. To move a repository from one list to the other, send both lists. An entry the list does not hold must be available to the organization. Access that a read does not return is left as it is, except that adding `owner/*` removes access to a repository that Claude's GitHub App no longer reaches in that GitHub organization. The later of two updates wins. Some Bundles are managed in claude.ai, and an update of one returns 400.
 
 #### OrganizationClaude TagBundles[Targets](https://platform.claude.com/docs/en/api/http/beta/organization/claude_tag/bundles/targets)
 
@@ -1564,3 +1787,5 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
 Requires `anthropic-beta: ``experimental-claude-tag-2026-10-21`. Learn [how to send beta headers](../Endpoints/beta-headers.md).
 
 Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach returns 404.
+
+[PreviousParse Unverified](../Endpoints/http-beta-webhooks-parse-unverified.md)[NextGet Current Organization](http-beta-organization-retrieve.md)

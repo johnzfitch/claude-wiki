@@ -2,8 +2,7 @@
 title: "Claude Security | Fix vulnerabilities with AI cybersecurity"
 source_url: "https://www.claude.com/product/claude-security"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:22:51Z"
-last_modified: "Thu, 17 Dec 2026 06:13:41 GMT"
+fetched_at: "2026-12-18T06:29:03Z"
 tags: ["claude-ai", "security"]
 ---
 
@@ -115,7 +114,7 @@ Traditional tools often use rule-based pattern matching, which catches known vul
 
 Yes. The Claude Security API lets you pull findings into your ticketing, vulnerability management, and reporting tools. You can also resolve or reopen them from there. Webhooks notify your systems when you receive a new finding.
 
-Claude Security is also available as an MCP connector in Claude and Claude Code, so an engineer can pull up a finding, start the fix, and mark it resolved in the same session.
+Claude Security is also available as a plugin in Claude and Claude Code, so an engineer can pull up a finding, start the fix, and mark it resolved in the same session.
 
 ### Do I need to schedule scans?
 

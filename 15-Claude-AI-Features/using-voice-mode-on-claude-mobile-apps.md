@@ -2,16 +2,18 @@
 title: "Use voice mode | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11101966-using-voice-mode-on-claude-mobile-apps"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:19:51Z"
+fetched_at: "2026-12-18T06:27:36Z"
 tags: ["claude-ai"]
 ---
 
 # Use voice mode
 
+Updated today
+
 
 Voice mode allows you to have complete spoken conversations with Claude. Instead of typing a prompt and reading a written response, you can speak to Claude and listen to its responses, making it easier to use when your hands are busy but your mind isn't.
 
-Voice mode is available to all plans (Free, Pro, Max, Ultra, Team, and Enterprise) on Claude Mobile (iOS and Android), Claude Desktop, and the web, but is built to work best from your phone. You can also talk with Claude from your Apple Watch. Learn more about **[Claude for Apple Watch](https://support.claude.com/en/articles/18637277)**.
+Voice mode is available to all plans (Free, Pro, Max, Ultra, Team, and Enterprise) on Claude Mobile (iOS and Android), Claude Desktop, and the web, but is built to work best from your phone. You can also talk with Claude from your Apple Watch. Learn more about **[Claude for Apple Watch](use-claude-for-apple-watch-claude-help-center.md)**.
 
 ## What is voice mode?
 
@@ -23,7 +25,9 @@ Voice mode transforms how you interact with Claude by:
 
 - Using web search and the tools you've connected, like Gmail, Google Calendar, Google Docs, and Slack, during a voice conversation.
 
-- Talking with Claude in many more languages
+- Talking with Claude in many more languages.
+
+- Giving Claude tasks, like making a presentation, and talking while it works (Pro, Max, Ultra, and Team plans).
 
 ## Enable voice mode
 
@@ -31,15 +35,13 @@ Voice mode transforms how you interact with Claude by:
 
 1.  Log in to your Claude account and start a new chat.
 
-2.  Tap the sound wave symbol in the lower right corner of the chat window to activate voice mode:
-
+2.  Tap the sound wave symbol in the lower right corner of the chat window to activate voice mode.
 
 3.  Start talking and see your prompt automatically populate in the chat input.
 
 4.  Once you finish telling Claude your prompt, it will respond to continue the conversation.
 
-5.  Claude will remain in voice mode until you click the “Stop” button in the lower right corner of the chat window:
-
+5.  Claude will remain in voice mode until you click the “Stop” button in the lower right corner of the chat window.
 
 ### On mobile (iOS and Android)
 
@@ -75,13 +77,31 @@ Push-to-talk gives you more control over when Claude listens, which makes it mor
 
 ## Choose a voice
 
-Claude offers several voice options you can choose from when you first start voice mode.
+Claude offers several voice options you can choose from when you first start voice mode. Each language has its own voices.
 
 To change the voice later:
 
 - **On the web and desktop:** Go to **Settings \> Capabilities** and scroll down to **Voice settings**. If **Voice** isn't there, go to **Settings \> General** instead. Select your preferred voice from the options. You’ll hear a preview when you click each option; click it again to stop the preview.
 
 - **On mobile:** While in voice mode, tap the gear in the top right corner (on iPhone, it's at the bottom left in some chats). Then choose your preferred voice and speed.
+
+## Choose a language
+
+Voice mode supports these languages on all plans, on Claude Mobile, Claude Desktop, and the web. Languages other than English are in beta.
+
+Amharic, Arabic, Belarusian, Bosnian, Bulgarian, Cantonese, Catalan, Chinese (Mandarin), Croatian, Czech, Danish, Dutch, Egyptian Arabic, English, Estonian, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Kannada, Korean, Latvian, Macedonian, Malay, Marathi, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tagalog, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu
+
+To set your voice language:
+
+- **On mobile:** Go to **Settings \> Voice and dictation**, then tap "Language" under **Voice mode**.
+
+- **On the web and desktop:** Go to **[Settings \> Capabilities](https://claude.ai/settings/capabilities)**, then find **Voice \> Spoken language**. If **Voice** isn't there, go to **Settings \> General**, then **Voice \> Language**.
+
+Until you choose a language, voice mode may start in your device's language. Changing your app's display language doesn't change a voice language you've chosen. You can also ask Claude to switch languages during a voice conversation.
+
+After a voice conversation in some languages, we may ask you how it went.
+
+To talk in person with someone who speaks another language, you can use live translation on your phone. Learn more about **[live translation](use-live-translation-claude-help-center.md)**.
 
 ## Choose a model
 
@@ -100,6 +120,24 @@ You can switch between text and voice within the same conversation. Your previou
 In voice mode, Claude can use the tools you've connected, like Gmail, Google Calendar, Google Docs, and Slack. You can ask Claude to catch you up on your email, check your calendar before a meeting, or summarize a thread without leaving the conversation. Connected tools work the same way in voice mode as they do in text chat and follow the rules of your plan. On the Free plan you can connect one tool, and paid plans can connect more.
 
 **Note:** Not every result can be shown on screen in voice mode, and using several tools at once can add a short delay.
+
+## Give Claude tasks in voice mode
+
+In voice mode, you can ask Claude to make or update things like documents, presentations, and spreadsheets, and keep talking while it works.
+
+Giving Claude tasks in voice mode is available on Pro, Max, Ultra, and Team plans. It works on Claude Mobile, Claude Desktop, the web, and CarPlay. It isn't available on Free or Enterprise plans, or in Claude for Apple Watch.
+
+To give Claude a task:
+
+1.  Start voice mode in a chat.
+
+2.  Say what you need. For example, "I'm meeting a customer tomorrow. Find my notes from our last few calls and make me some slides."
+
+3.  Keep talking while Claude works. Claude tells you about the results during the conversation.
+
+4.  Open the finished work in the same chat.
+
+**Note:** Tasks count toward your usage limits, so you may reach them sooner than in a regular voice conversation.
 
 ## Use cases
 
@@ -139,7 +177,7 @@ Voice mode has been developed with safety as a top priority. Several safeguards 
 
 By default, we don't keep the audio from your voice conversations. Your speech is converted to text, the recording is deleted, and the transcript is saved in your chat history.
 
-On Free, Pro, Max, and Ultra plans, you can choose to share your voice recordings to help us improve voice mode and dictation. Learn more in **[Share your voice recordings with Anthropic](https://support.claude.com/en/articles/17644704)**.
+On Free, Pro, Max, and Ultra plans, you can choose to share your voice recordings to help us improve voice mode and dictation. Learn more in **[Share your voice recordings with Anthropic](share-your-voice-recordings-with-anthropic-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 
@@ -175,13 +213,23 @@ On Free, Pro, Max, and Ultra plans, you can choose to share your voice recording
 
 - Move to a quieter environment if possible — background noise can sometimes cause false interruptions.
 
+### Update the Claude app to use voice mode
+
+Voice mode needs a recent version of Claude for iOS or Claude for Android. Update the app, then try again:
+
+- **[Update Claude for iOS](../16-Mobile-Desktop/how-to-update-claude-for-ios.md)** (requires iOS 18 or later)
+
+- **[Update Claude for Android](../16-Mobile-Desktop/how-to-update-claude-for-android.md)** (requires Android 8.0 or later)
+
+You may see a different error in CarPlay or on a very old version of the app. If your organization manages your app, ask your IT team to update it.
+
 ------------------------------------------------------------------------
 
 ## Frequently asked questions
 
 ### Will my voice conversations be saved?
 
-Yes, as text. The transcript is saved in your chat history just like a typed chat. The audio itself isn't kept unless you choose to share it. On Apple Watch, your iPhone sharing choice applies. With "Ask each time," the watch doesn't ask, so nothing is shared, and any recording is typically deleted within two days. Learn more in **[Share your voice recordings with Anthropic](https://support.claude.com/en/articles/17644704)**.
+Yes, as text. The transcript is saved in your chat history just like a typed chat. The audio itself isn't kept unless you choose to share it. On Apple Watch, your iPhone sharing choice applies. With "Ask each time," the watch doesn't ask, so nothing is shared, and any recording is typically deleted within two days. Learn more in **[Share your voice recordings with Anthropic](share-your-voice-recordings-with-anthropic-claude-help-center.md)**.
 
 ### What's the difference between dictation and voice mode?
 
@@ -189,14 +237,26 @@ Dictation converts your speech to text so you can type prompts by speaking. Voic
 
 ### Can I use voice mode in languages other than English?
 
-Yes. Voice mode supports many more languages, on all plans and on Claude Mobile, Claude Desktop, and web. Support for languages other than English is in beta.
-
-To set your voice language, go to **Settings \> Capabilities**, then find **Voice \> Spoken language** and choose a language. If **Voice** isn't there, go to **Settings \> General**, then **Voice \> Language**. Changing your app's display language doesn't change your voice language, so set it here. You can also ask Claude to switch languages during a voice conversation.
+Yes. See **[Choose a language](#h_b4c1c10304)** in this article for the full list and how to set yours.
 
 ### Can I use voice mode with Claude Cowork or Claude Code?
 
-In the new Claude experience, voice mode works in any conversation, including ones where Claude is working on a task. In Claude Cowork and Claude Code, dictation is available but voice mode isn't.
+In the new Claude experience, voice mode works in any conversation, including ones where Claude is working on a task. In Claude Cowork, dictation is available but voice mode isn't.
 
-### Can Enterprise Admins disable voice mode for their organizations?
+In Claude Code, you can talk to Claude in a voice call. Voice calls are in beta on Pro, Max, Ultra, and Team plans, on the web and in Claude Desktop.
 
-If you are an Enterprise owner and would like to disable voice mode for your organization, please **[reach out to Support](how-to-get-support.md)**.
+To start a voice call:
+
+1.  Open a Claude Code session in Claude Desktop or at **[claude.ai/code](https://claude.ai/code)**.
+
+2.  Click "Talk to Claude" in the prompt box.
+
+3.  Start talking. Claude answers out loud and passes your requests to the session. Permission prompts and plan approvals still appear on screen for you to answer.
+
+4.  To hang up, click "End call."
+
+Learn more about **[voice calls in Claude Code](../16-Mobile-Desktop/desktop.md#talk-to-claude-in-a-voice-call)**.
+
+### Can I turn off voice mode for my organization?
+
+Yes. On Team and Enterprise plans, an Owner or Primary Owner can turn off voice mode in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. This also turns off voice calls in Claude Code. It doesn't turn off dictation or read aloud.

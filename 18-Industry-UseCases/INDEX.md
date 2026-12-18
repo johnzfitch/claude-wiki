@@ -1,6 +1,6 @@
 # Industry Use Cases
 
-334 pages. The full text of every page is in [llms.txt](llms.txt).
+340 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [A conversation with IRC on frontline health data | Claude by Anthropic](irc-qa.md) — health facilities across 40 countries
 - [Adalat AI Claude Platform (API) case study | Claude by Anthropic](adalat-ai.md) — 50–200% productivity gains
@@ -11,7 +11,7 @@
 - [AIG Case Study | Claude by Anthropic | Claude by Anthropic](aig-case-study.md) — - 8: AIG business lines using Claude¹
 - [AirOps Claude Platform (API) case study | Claude by Anthropic](airops.md) — 2x productivity across the team
 - [Airtree Claude Cowork case study | Claude by Anthropic](airtree.md) — Give Claude access to your local files and let it complete tasks autonomously. Agentic capabilities for non-technical knowledge work.
-- [Alexa+ Claude Platform (API) case study | Claude by Anthropic](alexa-plus.md) — starting in the next few weeks, with wider availability coming
+- [Alexa+ Claude Platform (API) case study | Claude by Anthropic](alexa-plus.md) — jailbreaking resistance and advanced safety capabilities
 - [Alter Domus Claude Platform case study | Claude by Anthropic | Claude by Anthropic](alter-domus.md) — of Alter Domus employees actively use DomusAI, the company’s AI assistant platform
 - [Amazon Connect Claude Platform (API) case study | Claude by Anthropic](amazon-q-in-connect.md) — supported without additional training
 - [Amira Claude Platform (API) case study | Claude by Anthropic](amira.md) — read aloud and analyzed worldwide
@@ -47,7 +47,7 @@
 - [Brand.ai Claude Platform (API) case study | Claude by Anthropic](brand-ai.md) — annual brand compliance cost reduction
 - [Brex Claude Platform (API) case study | Claude by Anthropic](brex.md) — in annual salary savings across customers
 - [Brian Impact Foundation Claude Platform (API) case study | Claude by Anthropic](brian-impact-foundation.md) — Professional servicesBeneficial Deployments
-- [Bristol Myers Squib Case Study | Claude by Anthropic | Claude by Anthropic](bristol-myers-squibb.md) — - 30,000+: Employees with Claude access (all)
+- [Bristol Myers Squibb Case Study | Claude by Anthropic | Claude by Anthropic](bristol-myers-squibb.md) — - 30,000+: Employees with Claude access (all)
 - [Bubble Claude Platform (API) case study | Claude by Anthropic](bubble.md) — ~30% increase in user satisfaction
 - [Build commerce agents with Claude | Claude by Anthropic](commerce.md) — Claude helps retail, travel, telecom, and entertainment companies build and deploy consumer and merchant AI agents in your app, connected to your systems, in…
 - [bunq Claude Code case study | Claude by Anthropic](bunq.md) — ~80% automated support resolution
@@ -67,7 +67,7 @@
 - [CircleCI Claude Platform (API) case study | Claude by Anthropic](circleci.md) — 90% of the engineering team uses Claude Code
 - [ClassDojo Claude Platform (API) case study | Claude by Anthropic](classdojo.md) — kids, families, and teachers in 180 countries
 - [Classmethod Claude Code case study | Claude by Anthropic](classmethod.md) — in time spent reviewing code
-- [Claude Enterprise plan | Claude by Anthropic](enterprise.md) — The frontier, on every desk
+- [Claude Enterprise | Enterprise AI software and solutions](enterprise.md) — Built for the work you have to get right
 - [Claude for Cybersecurity | Claude by Anthropic](cybersecurity.md) — Frontier AI models have surpassed all but the most skilled humans at finding and exploiting software vulnerabilities. Within months, we expect these…
 - [Claude for Financial Advisors | Claude by Anthropic | Claude by Anthropic](financial-advisors.md) — Claude works across the systems your advisory team runs on, so your time goes to clients.
 - [Claude for Government | Claude by Anthropic](government.md) — Serve people better with AI built for government
@@ -94,7 +94,7 @@
 - [Crunched Claude Platform (API) case study | Claude by Anthropic](crunched.md) — on Excel modeling for finance and consulting workflows by leveraging Claude Opus 4.5 and Sonnet 4.5
 - [Cubic Claude Platform (API) case study | Claude by Anthropic](cubic.md) — feedback cycle - 2 min vs 2 hours
 - [Cursor Claude case study | Claude by Anthropic](cursor-qa.md) — builds software with Cursor
-- [Customer stories | Claude by Anthropic](customers.md) — The world’s top lawyers count on Harvey Harvey counts on Claude
+- [Customer stories | Claude by Anthropic](customers.md) — Over 140 million customers count on T-Mobile T-Mobile counts on Claude
 - [Customer story | Sendbird | Claude](sendbird.md) — competitive win rate increase
 - [Customer story | Spring.new | Claude | Claude by Anthropic](spring-new.md) — time savings on R&D projects
 - [Customer story | StackBlitz | Claude](stackblitz.md) — in application development costs
@@ -150,6 +150,7 @@
 - [Hebbia Claude Platform (API) case study | Claude by Anthropic](hebbia.md) — Hebbia is the AI platform for knowledge work, servicing over 1/3 of the top 50 asset managers as well as Tier 1 Investment Banks and Law Firms. Hebbia uses…
 - [Hostinger Claude Platform (API) case study | Claude by Anthropic](hostinger.md) — Served across 150+ countries
 - [How Harvey builds on Claude for legal work | Claude by Anthropic](harvey.md) — A lawyer answers for everything they sign off on, so AI only saves time if it delivers work that lawyers can trust. Since the release of Claude Opus 4.5…
+- [How T-Mobile engineers use Claude Code | Claude by Anthropic](t-mobile.md) — Millions of customers count on T-Mobile’s T-Life app, and behind every tap sit thousands of connected systems. T-Mobile’s engineers work with Claude to…
 - [HubSpot Claude Cowork case study | Claude by Anthropic](hubspot-qa.md) — Hundreds of marketers using Claude Cowork
 - [HubSpot Claude Platform (API) case study | Claude by Anthropic](hubspot.md) — Up to 40% productivity increase
 - [Humach Claude Platform (API) case study | Claude by Anthropic](humach.md) — in operational efficiency
@@ -189,6 +190,7 @@
 - [L’Oréal Claude Platform (API) case study | Claude by Anthropic](loreal.md) — across L’Oréal’s AI platform with 2.5 million messages per month
 - [MagicSchool Claude Platform (API) case study | Claude by Anthropic](magicschool.md) — EducationBeneficial Deployments
 - [MagicSchool Q&A | Claude Platform (API) | Claude by Anthropic](magicschool-qa.md) — EducationBeneficial Deployments
+- [Magnific Claude Platform case study | Claude by Anthropic | Claude by Anthropic](magnific.md) — creative tasks completed end to end
 - [Manufacturing | Claude by Anthropic](manufacturing.md) — Claude helps your teams price new jobs, write up quality issues, and diagnose machine breakdowns from your facility’s records. It works through the steps, and…
 - [Matillion Claude Code case study | Claude by Anthropic](matillion.md) — 41% faster pull request completion with Claude Code
 - [Medgate Claude Code case study | Claude by Anthropic](medgate.md) — 90% faster bug resolution
@@ -262,6 +264,7 @@
 - [Rocket Money Claude case study | Claude by Anthropic](rocket-money.md) — 11x increase in code commits
 - [Rocket Money Q&A | Claude Platform (API) | Claude by Anthropic](rocket-money-qa.md) — Read how Rocket Money built its personal finance agent with Claude.
 - [Rogo Claude Platform (API) case study | Claude by Anthropic](rogo.md) — across research, analysis, and artifact generation
+- [Runway Claude Platform case study | Claude by Anthropic | Claude by Anthropic](runway.md) — Weekly Runway Agent tasks in the four weeks after Claude Sonnet 5.5 became the default
 - [Salesforce Case Study | Claude by Anthropic | Claude by Anthropic](salesforce.md) — - +151%: Effective output per developer year over year
 - [Satispay Claude Code case study | Claude by Anthropic](satispay.md) — 75%+ of code committed each month
 - [Scribd Claude Platform (API) case study | Claude by Anthropic](scribd.md) — improved with AI-generated metadata
@@ -294,6 +297,7 @@
 - [Syracuse University Claude Enterprise case study | Claude by Anthropic](syracuse.md) — EducationBeneficial Deployments
 - [Tabnine Claude Platform (API) case study | Claude by Anthropic](tabnine.md) — answers than other models tested
 - [Tahoe Lead Removal Project Claude Enterprise case study | Claude by Anthropic](tahoe-lead-removal-project.md) — vs traditional mining campaign
+- [TAMKO CEO Q & A| Claude by Anthropic | Claude by Anthropic](tamko.md) — TAMKO Building Products has made asphalt roofing shingles for 82 years, mostly for homes, from its headquarters in Galena, Kansas, and plants across the…
 - [Tasklet Claude Platform (API) case study | Claude by Anthropic](tasklet.md) — 450,000 agent actions per day
 - [TELUS Claude Platform (API) case study | Claude by Anthropic](telus.md) — team members actively using generative AI
 - [The IRC turns fragmented health data into faster decisions with Claude | Claude by Anthropic](irc.md) — To prepare management-ready analysis that previously took a full working day
@@ -318,6 +322,7 @@
 - [Vega Claude Platform (API) case study | Claude by Anthropic](vega.md) — Claude Agent SDKClaude Platform
 - [Vercel Claude Code case study | Claude by Anthropic](vercel-qa.md) — power Vercel’s internal data science agent
 - [Vibecode Claude Platform (API) case study | Claude by Anthropic](vibecode.md) — vs. traditional development typically costing \$10K–\$50K
+- [Voice of the CEO Q & A with Wain Kellum of Canto | Claude by Anthropic | Claude by Anthropic](canto.md) — Thousands of organizations use Canto’s digital asset management software to organize, find, and share their brand content. Founded in 1990, the JMI…
 - [Warp Claude Platform (API) case study | Claude by Anthropic](warp.md) — build software using Warp
 - [Wedia Group Claude Platform (API) case study | Claude by Anthropic](wedia-group.md) — processed monthly with automated metadata
 - [Windsurf Claude Platform (API) case study | Claude by Anthropic](windsurf.md) — of code written by AI in companies
@@ -325,6 +330,7 @@
 - [Wondr Health Claude Platform (API) case study | Claude by Anthropic](wondr-health.md) — 700+ questions tested by Wondr’s team
 - [Wordsmith Claude Code case study | Claude by Anthropic](wordsmith.md) — 4 minutes instead of 4 days
 - [Workato Claude Platform (API) case study | Claude by Anthropic](workato.md) — In employee adoption after deploying MCP servers
+- [World Wide Technology Claude case study | Claude by Anthropic | Claude by Anthropic](world-wide-technology.md) — using Claude, WWT’s most-used AI tool
 - [WRTN Claude Platform (API) case study | Claude by Anthropic](wrtn.md) — with larger competitors in Asian market
 - [YMCA South Australia Claude case study | Claude by Anthropic](ymca-south-australia.md) — 10–15 hours saved per week for key users
 - [Yoodli Claude Platform (API) case study | Claude by Anthropic](yoodli.md) — by sales reps who practice three or more scenarios per week on Yoodli

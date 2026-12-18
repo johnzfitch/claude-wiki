@@ -2,21 +2,15 @@
 title: "Roles for the Security posture page - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/roles"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-10T06:25:50Z"
+fetched_at: "2026-12-18T06:26:50Z"
 tags: ["api", "security"]
 ---
 
+2.  [Compliance API](manage-claude-compliance-api.md)
+
 # Roles for the Security posture page
 
-Copy page
-
-
-
 Learn what each role lets a member do on the Security posture page and who can read, change, and delete its comments.
-
-Copy page
-
-
 
 You might want a member of your organization to attest on the Security posture page in claude.ai without making that member an Owner. A custom role can do that.
 
@@ -24,13 +18,13 @@ A member’s role determines whether the member can see the page, attest on it, 
 
 Use the table in [How it works](#how-it-works) to choose a role for a member. A role gives access to the page only if Security posture is available to your organization. See [Security posture availability](manage-claude-compliance-security-posture-overview.md#availability).
 
-The page is at [claude.ai \> Organization settings \> Security posture](https://claude.ai/admin-settings/security-center). The sidebar item is **Security posture**, and the page it opens is headed **Security Center**.
+In claude.ai, the [Security posture](https://claude.ai/admin-settings/security-center) item under **Organization settings** opens a page headed **Security Center**.
 
 ## How it works
 
 You can let a member attest on the page without letting that member turn the page off. What a member can do on the page depends on where the member’s access comes from.
 
-You set up custom roles at [claude.ai \> Organization settings \> Roles](https://claude.ai/admin-settings/roles) and assign them to groups there. If custom roles there have a **Security posture** row on their **Admin permissions** tab, that row can give a custom role access to the page. A custom role gives access to the page only to a member whose role type on the Members page is **Custom**. To a member with another role type, such as **User** or **Admin**, custom roles give no access to the page.
+You set up custom roles on the [Roles settings](https://claude.ai/admin-settings/roles) page under **Organization settings** in claude.ai and assign them to groups there. If custom roles there have a **Security posture** row on their **Admin permissions** tab, that row can give a custom role access to the page. A custom role gives access to the page only to a member whose role type on the Members page is **Custom**. To a member with another role type, such as **User** or **Admin**, custom roles give no access to the page.
 
 The **Security posture** row is not available in organizations on a [HIPAA-ready Enterprise plan](../../17-Billing-Plans/hipaa-ready-enterprise-plans.md).
 
@@ -80,10 +74,12 @@ A member with **Can view** or **Can manage** sees every comment that the page di
 
 When you give a member **Can view** or **Can manage**, you give that member access to all of these comments.
 
-A member with **Can manage** can also replace and delete comments, including comments that other members saved. See [What Anthropic stores when someone attests](manage-claude-compliance-security-posture-overview.md#what-anthropic-stores-when-someone-attests).
+A member with **Can manage** can also replace and delete comments, including comments that other members saved. See [Attestation retention and encryption](manage-claude-compliance-security-posture-attestation-retention.md).
 
 
 
 Clearing an attestation deletes its comment, whoever clears it. The deletion cannot be undone. For the other costs of a clear, see [Before you clear an attestation](manage-claude-compliance-security-posture-refused-saves.md#before-you-clear-an-attestation).
 
 The page can refuse to save an attestation because of its comment. Role does not affect these refusals, so they also apply to an Owner. See [Refused saves on the Security posture page](manage-claude-compliance-security-posture-refused-saves.md).
+
+[PreviousSecurity posture in the Compliance API](manage-claude-compliance-security-posture-overview.md)[NextSend events to your SIEM](manage-claude-compliance-security-posture-send-events.md)

@@ -2,13 +2,11 @@
 title: "Log in to your Claude account | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13189465-logging-in-to-your-claude-account"
 category: "21-Account-Support"
-fetched_at: "2026-12-17T06:19:59Z"
+fetched_at: "2026-12-18T06:27:25Z"
 tags: ["account"]
 ---
 
 # Log in to your Claude account
-
-Updated today
 
 
 You can log in to your Claude account with Google, Apple, or your email address. The options you see depend on whether you're using a web browser (claude.ai), Claude Desktop, or Claude Mobile.
@@ -85,7 +83,7 @@ To use your Claude account across multiple devices, enter the same email address
 
 ### Can I use my Claude account to sign in to other apps?
 
-Yes, in apps that offer it. Signing in confirms who you are and doesn't let the app use your Claude plan. Learn more about **[using your Claude account to sign in to other apps](use-your-claude-account-to-sign-in-to-other-apps-claude-help-center.md)**.
+Yes, in apps that offer it. Signing in confirms who you are and doesn't let the app use your Claude plan. Learn more about **[using your Claude account to sign in to other apps](https://support.claude.com/en/articles/19079089)**.
 
 ### I have multiple accounts – how can I switch between them?
 

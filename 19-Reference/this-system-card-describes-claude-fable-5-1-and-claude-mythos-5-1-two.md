@@ -2,7 +2,7 @@
 title: "This system card describes Claude Fable 5.1 and Claude Mythos 5.1, two…"
 source_url: "https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude+Fable+5.1+&+Claude+Mythos+5.1+System+Card.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-17T06:21:24Z"
+fetched_at: "2026-12-18T06:28:09Z"
 tags: ["news-research"]
 ---
 

@@ -1,189 +1,29 @@
 ---
-title: "Claude Enterprise plan | Claude by Anthropic"
+title: "Claude Enterprise | Enterprise AI software and solutions"
 source_url: "https://www.claude.com/solutions/enterprise"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:21:58Z"
-last_modified: "Thu, 17 Dec 2026 06:16:51 GMT"
+fetched_at: "2026-12-18T06:28:48Z"
+last_modified: "Fri, 18 Dec 2026 06:23:39 GMT"
 tags: ["case-studies", "enterprise"]
 ---
 
-# Claude enterprise solutions
+# Claude Enterprise
 
-The frontier, on every desk
+Built for the work you have to get right
 
-Put Claude to work across your organization. Help everyone think deeper, do more, and build securely.
+Help your teams tackle their hardest problems on Claude’s frontier models, with safeguards built in. Stay in control of data, access, and spend.
 
-[Get Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_solutions_enterprise)[Build on Claude Platform](https://www.claude.com/platform/api)
+[Explore resources](https://www.claude.com/resources/collections/top-claude-enterprise-ai-articles)[Contact sales](https://www.claude.com/contact-sales)
 
-## Trusted by the world’s leading organizations
+- 
 
-> “We saw 12 hours of prototyping work collapse into about 20 minutes. Then your whole team can jump in and refine it together.”
+- 
 
-30+ concurrent agent tasks from a single task board
+- 
 
-97% reduction in prototyping time
+- 
 
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Managed Agents
-
-Location:  
-North America
-
-> “In a highly regulated industry, we can't just throw our data and information into a large language model and hope for the best. Our conversations with Anthropic really guided in the ways we can securely use Claude for planning, for strategic tasks, for code generation.”
-
-1000x clinical study documentation down from 10 weeks to 10 minutes
-
-Industry:  
-Life sciences
-
-Company size:  
-Large
-
-Product:  
-Claude Code
-
-Location:  
-Europe
-
-> “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
-
-97 minutes per week saved by the average user through summarization and recap features
-
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
-
-90% week-over-week growth company-wide deployment, with rapid global adoption
-
-Industry:  
-Insurance
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-EMEA
-
-> “Through using Claude, we’ve saved millions, which we have reinvested in upskilling our customer support agents. We’ve empowered our agents to focus on those more complex issues that really require human care.”
-
-87% reduction in customer support time
-
-30% more accurate teams making sharper calls
-
-Industry:  
-Transportation
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-> “As AI becomes the interface for decisions, trust becomes the standard. Moody’s decision-grade connected intelligence is key to unlocking AI for high‑stakes credit and compliance decision‑making.”
-
-1,200x faster credit memo prep time cut from 40 hours to 2 minutes with Claude-built agents
-
-Industry:  
-Financial services
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-> “We saw 12 hours of prototyping work collapse into about 20 minutes. Then your whole team can jump in and refine it together.”
-
-30+ concurrent agent tasks from a single task board
-
-97% reduction in prototyping time
-
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Managed Agents
-
-Location:  
-North America
-
-> “In a highly regulated industry, we can't just throw our data and information into a large language model and hope for the best. Our conversations with Anthropic really guided in the ways we can securely use Claude for planning, for strategic tasks, for code generation.”
-
-1000x clinical study documentation down from 10 weeks to 10 minutes
-
-Industry:  
-Life sciences
-
-Company size:  
-Large
-
-Product:  
-Claude Code
-
-Location:  
-Europe
-
-> “Slack’s close collaboration with Anthropic has helped our Engineering and Product teams accelerate prototyping and model testing.”
-
-97 minutes per week saved by the average user through summarization and recap features
-
-Industry:  
-Software
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-North America
-
-> “With this partnership, Allianz is taking a decisive step to address critical AI challenges in insurance. Anthropic's focus on safety and transparency complements our strong dedication to customer excellence and stakeholder trust.”
-
-90% week-over-week growth company-wide deployment, with rapid global adoption
-
-Industry:  
-Insurance
-
-Company size:  
-Large
-
-Product:  
-Claude Platform
-
-Location:  
-EMEA
-
-1 of 6
+## Leading companies use Claude
 
 - 
 
@@ -197,345 +37,375 @@ EMEA
 
 - 
 
-- 
+## Standards you can count on
 
-- 
+- ### Claude is tested to resist misuse
 
-- 
+  We see risks early and build safeguards for them.
 
-- 
+- ### Ask your biggest questions in one go
 
-- 
+  Claude can take in your whole codebase or a long set of documents at once—up to one million tokens per request. With multiple models to choose from, you can pick the one that fits best.
 
-## Built for enterprise
+  [Explore our models](#models)
 
-### Built on leading models
+- ### You won’t start from scratch
 
-Claude is a leader on reasoning, coding, and analysis benchmarks. The same frontier models power every surface, from business apps to developer tools.
+  36,000+ certified practitioners help you choose your first projects, get through compliance review, and roll Claude out to your teams.
 
-### No model training by default
+  [Find a partner](https://www.claude.com/marketplace/service-partners)
 
-Your prompts, data, and results are not used to train our models by default. Review our data practices at the Trust Center.
+From Pilot to Production
 
-### Flexible by design
+Deploying AI from pilot to production, with Accenture
 
-Pick the products and platform that are right for your teams, whether you’re collaborating with Claude at work or building your own products and offerings.
+[Read the guide](https://www.claude.com/resources/articles/deploying-ai-from-pilot-to-production)
 
-### Made to pass security review
-
-The security, compliance, and admin controls your organization needs.
-
-[Learn more (opens in new tab)](https://trust.anthropic.com/)
-
-\*Data retention controls and audit logs are currently available on Claude Enterprise only.
-
-- 
-
-  Single sign-on (SSO/SAML) and domain capture
-- 
-
-  SOC 2, ISO 27001, GDPR, and CCPA compliance
-- 
-
-  Usage analytics and reporting
-- 
-
-  Directory sync (SCIM)
-- 
-
-  Spend controls
-- 
-
-  Data retention controls\*
-- 
-
-  Compliance API
-- 
-
-  HIPAA-ready offering
-- 
-
-  Audit logs and OpenTelemetry monitoring\*
-- 
-
-  Role-based access control
-
-## Bring Claude to your enterprise two ways
-
-Deploy Claude to your workforce or build it into your products.
-
-### Claude Enterprise
-
-Give every employee secure access to Chat, Claude Cowork, Claude Code, and your company's connectors. Get the admin controls, management, and visibility your IT and security teams need.
-
-[See plans](#pricing)
-
-### Claude Platform
-
-Access the Claude API to power new experiences, ship production-grade agents, and integrate Claude into the workflows and applications you're building.
-
-[Explore the platform](https://www.claude.com/platform/api)
-
-Results with Claude Code
-
-90%
-
-less time spent on complex code migrations
-
-## Secure products for employees, everywhere your teams work
-
-Claude Code
-
-Claude Cowork
-
-Claude Chat
-
-Claude Security
-
-### Code faster across your enterprise stack
-
-Build, debug, and ship using natural language from your terminal, IDE, Slack, or the web. Claude Code works wherever your team does.
-
-[Learn more](../15-Claude-AI-Features/product-claude-code-enterprise.md)
-
-### Delegate tasks to Claude with Cowork
-
-Connect your files and tools, then hand off research, documents, and repetitive work. Get polished deliverables back while you focus on the work that needs your judgment.
-
-[Learn more](../15-Claude-AI-Features/product-cowork.md)
-
-### Chat: A thinking partner for everyday work
-
-Chat with Claude to develop ideas, draft content, tighten reports, work through hard problems, and more.
-
-[Learn more](../15-Claude-AI-Features/product-overview.md)
-
-### Find and fix vulnerabilities with Claude Security
-
-Claude helps security teams and developers by reviewing code for security issues, drafts patches, and explains the risk in language your whole team can act on.
-
-[Learn more](../15-Claude-AI-Features/product-claude-security.md)
-
-Tailor Claude to your business
-
-Connect to Gmail, Google Drive, Slack and more to give Claude context from across your stack. Use Claude directly inside Microsoft 365 or with Google Chrome.
-
-[Learn more](../04-API-Reference/Other/partners-mcp.md)
-
-## Real work, across every function
+## Start with the work that matters most
 
 Engineering
 
-Marketing
+Business teams
 
-Sales
+Cybersecurity
 
-Product Management
+Life sciences
 
-Human Resources
+Financial services
 
-Security
+Technology companies
 
-Prompt
+### Tackle your legacy code
 
-Audit our use of the deprecated legacy-auth library across the monorepo. Generate a migration plan to move all 47 services to auth-v2, prioritized by risk and ordered by dependencies.
+Your engineers and Claude Code work through legacy migrations and technical debt together, and your team decides what ships.
 
-``` CodePanel-module-scss-module__SPquYW__terminalBody
-✻ Migration plan: legacy-auth → auth-v2
-
-  Audited 47 services, 312 call sites, 8 distinct usage patterns.
-
-  Recommended order
-
-    Phase 1 — Low risk (weeks 1–2, 12 services)
-      Internal admin tools with no external dependencies. Safe to validate the auth-v2 codemod and surface unknown patterns.
-    Phase 2 — Leaf services (weeks 3–5, 18 services)
-      No downstream consumers in the dependency graph. Failures stay contained; single staged rollout per service.
-    Phase 3 — Core services (weeks 6–9, 17 services)
-      Auth-critical paths with downstream impact. Requires feature flags, shadow traffic comparison, and per-team rollback plans.
-
-  Risk callouts
-
-    payments-api — blocker
-      Uses undocumented legacy-auth.signWithRotation() not present in auth-v2. Needs design discussion before migration.
-    mobile-bff — needs review
-      Integration tests pinned to legacy-auth response format. Token envelope changed (token.claims → token.payload); 23 fixtures to update.
-    identity-gateway — coordinated cutover
-      Sits in front of 31 of 47 services. Recommend cutover at the Phase 2 → 3 boundary with a 48-hour dual-write window.
-
-  Suggested next steps
-
-    1. Open an RFC for the signWithRotation equivalent in auth-v2.
-    2. Run the codemod against Phase 1 services, one PR per service.
-    3. Add a CI check that fails on new legacy-auth imports in week 2.
-    4. Schedule identity-gateway cutover with platform for week 5.
-```
-
-### Engineering
-
-- Convert project requirements into technical specifications
-- Design system architecture and component interactions
-- Troubleshoot errors and runtime issues
-- Identify code optimizations and performance improvements
-
-[Claude Code for Enterprise](../15-Claude-AI-Features/product-claude-code-enterprise.md)
-
-### Marketing
-
-- Interpret market trends and consumer behavior patterns
-- Brainstorm multi-platform content items
-- Develop marketing campaign strategies
-- Create post campaign performance reports
-
-### Sales
-
-- Analyze sales calls to craft tailored account plans
-- Develop objection handling strategies
-- Build compelling and tailored pitches
-- Interpret sales metrics and KPIs
-
-### Product Management
-
-- Define product vision and objectives
-- Analyze user feedback and usage data
-- Create product specifications and requirements documents
-- Interpret product usage metrics and KPIs
-
-### Human Resources
-
-- Summarize candidate feedback into hiring recommendations
-- Create performance review templates and calibration summaries
-- Develop learning and development programs
-- Interpret headcount and workforce planning metrics
-
-### Security
-
-- Triage alerts and prioritize real threats
-- Investigate incidents and trace attack paths
-- Correlate signals across logs and tools
-- Draft incident reports and post-mortems
-- Build detection rules and tune existing ones
-
-## Get the Enterprise plan
-
-[Explore features](../17-Billing-Plans/pricing.md#team-enterprise-features)
-
-### Enterprise
-
-Get started today. Includes Enterprise security and compliance, chat, Claude Code, Cowork, connectors, SSO, directory sync (SCIM), audit logs, and more.
-
-US\$20 + tax
-
-Per seat / month, billed annually.  
-Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
-
-[Get the Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_solutions_enterprise)[Chat about your plan](https://claude.ai/account-advisor)
-
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
-
-## Build on the Claude Platform
-
-Give developers access to the API to build AI-enabled products, services, and agents.
-
-[View documentation](../04-API-Reference/Other/home.md)
-
-### Primitives
-
-Building blocks to integrate Claude, including the Messages API and tools, with full control over every layer.
-
-[Learn more](../04-API-Reference/Other/home.md)
-
-### Harnesses and infrastructure
-
-Everything you need to ship production-grade agents, including Claude Managed Agents.
-
-[Learn more](https://www.claude.com/resources/articles/claude-managed-agents)
-
-### Operating system
-
-Controls to deploy and manage agents across your organization, including authorization, governance, and observability.
-
-[Learn more](../04-API-Reference/Other/platform-claude-com-playground.md)
+[Learn how teams modernize code](code-modernization.md)
 
 Customer story
 
-Canva empowers employees across teams with Claude
+1000s
 
-[Read story](canva.md)
+of engineers using Claude Code
+
+[Read story](stripe.md)
 
 Customer story
 
-GitLab enhances productivity with Claude
+Palo Alto Networks accelerates secure software development with Claude and Google Cloud
 
-[Read story](gitlab-enterprise.md)
+[Read story](palo-alto-networks.md)
 
 1 of 2
 
-Code modernization
+### Skip the blank page
 
-Modernize legacy code without starting over. Claude Code handles large-scale refactoring while keeping your existing business logic intact.
+In [finance](finance.md), [legal](legal.md), and [sales](sales.md), the work often starts with a document. Claude brings a solid first draft to contracts, forecasts, and proposals, so your teams have something to build on.
 
-[Learn more](code-modernization.md)
+[See what Claude can draft](../15-Claude-AI-Features/product-overview.md)
 
-### Build on your own
+Customer story
 
-Launch your own generative AI-enabled products with:
+70,000+
 
-------------------------------------------------------------------------
+labor hours a year on track to be redirected
 
-- 
+[Read story](advantage-solutions.md)
 
-  Access to all Claude models
+Customer story
 
-- 
+Cyera scales agentic AI across 1,500 employees with Claude Enterprise
 
-  Usage-based tiers
+[Read story](cyera.md)
 
-- 
+1 of 2
 
-  Automatically increasing rate limits
+### Find and fix vulnerabilities in your code
 
-- 
+Claude Security (beta) scans your codebase, validates what it finds, and recommends patches, so your security team can start from a fix, not just a finding.
 
-  Pay-as-you-go pricing
+[Learn how Claude Security works](../15-Claude-AI-Features/product-claude-security.md)
 
-- 
+Customer story
 
-  Self-serve deployment through the Claude Console
+97%
 
-- 
+faster threat resolution
 
-  [Prompting guides and developer docs](../04-API-Reference/Other/home.md)
+[Read story](cogent.md)
+
+Customer story
+
+How eSentire runs expert-level threat investigations at scale with Claude
+
+[Read story](esentire.md)
+
+1 of 2
+
+### Pursue the hard questions
+
+Combing through literature and drafting protocols is slow, careful work. Claude for Life Sciences gives your scientists a head start on both.
+
+[Explore Claude for Life Sciences](life-sciences.md)
+
+Customer story
+
+~5 min
+
+to answer a real-world evidence question, down from up to 2 months
+
+[Read story](bristol-myers-squibb.md)
+
+Customer story
+
+Bluenote powers intelligent agents for life sciences with Claude
+
+[Read story](bluenote.md)
+
+1 of 2
+
+### Analysis you can stand behind
+
+Claude for Financial Services works alongside your analysts on due diligence, modeling, and risk work, so more of their time goes to judgment.
+
+[Explore Claude for Financial Services](finance.md)
+
+Customer story
+
+90%+
+
+cut in underwriting review time where the tool is live
+
+[Read story](aig-case-study.md)
+
+Customer story
+
+Coinbase enhances customer support and operational efficiency with Claude
+
+[Read story](coinbase.md)
+
+Customer story
+
+How Capitec uses Claude to safely serve 26 million bank clients
+
+[Read story](capitec.md)
+
+1 of 3
+
+### Build Claude into your own products
+
+Claude Platform gives your engineers model access, the Agent SDK, and the building blocks for agents your customers use.
+
+[Explore Claude Platform](https://www.claude.com/platform/api)
+
+Customer story
+
+1 million
+
+custom agent executions in the first 7 weeks of early access
+
+[Read story](zendesk.md)
+
+Don’t see your challenge?
+
+Browse enterprise AI solutions by industry: [Government](government.md), [Healthcare](healthcare.md), [Commerce](commerce.md), or [Manufacturing](manufacturing.md).
+
+[Contact sales](https://www.claude.com/contact-sales)
+
+## Explore Claude products
+
+A tool for every team.
+
+### Claude Code
+
+Build features and fix bugs wherever your engineers work: terminal, desktop, or web.
+
+[See how it works](../15-Claude-AI-Features/product-claude-code-enterprise.md)
+
+### Claude
+
+Think through problems and create documents, pages, and tools.
+
+[See what you can make](../15-Claude-AI-Features/product-overview.md)
+
+### Claude Platform
+
+Build your own products, services, and agents on Claude.
 
 [Start building](https://www.claude.com/platform/api)
 
-### Get extra support
+### Claude Security (beta)
 
-Need custom rate limits or hands-on help? Contact our sales team for:
+A security reviewer for your codebase, working alongside your team.
+
+[Secure your code](../15-Claude-AI-Features/product-claude-security.md)
+
+### Claude Tag
+
+Tag @Claude in any Slack thread to take on tasks with your team.
+
+[Meet Claude Tag](../15-Claude-AI-Features/product-tag.md)
+
+### Claude Duet (private beta)
+
+Hand off tasks of any size and approve what needs your ok.
+
+[Request access](../15-Claude-AI-Features/product-claude-duet.md)
+
+Models
+
+## The right model for every job your teams take on
+
+Every Claude product runs on our models. Some go deeper on hard problems. Others excel at high-volume everyday tasks. Fable, Opus, Sonnet, and Haiku are available on the Claude Platform, Amazon Web Services, Google Cloud, and Microsoft Foundry.
+
+- ### Claude Mythos
+
+  Available to vetted organizations through our verification programs. It also helps power [Claude Security](../15-Claude-AI-Features/product-claude-security.md) (beta) for Enterprise customers.
+
+  [Explore Mythos](../15-Claude-AI-Features/claude-mythos.md)
+
+- ### Claude Fable
+
+  Our most capable generally available model, built for your hardest problems and multi-day projects.
+
+  [Explore Fable](../15-Claude-AI-Features/claude-fable.md)
+
+- ### Claude Opus
+
+  The daily driver for complex coding, long-running agents, and enterprise knowledge work.
+
+  [Explore Opus](../15-Claude-AI-Features/claude-opus.md)
+
+- ### Claude Sonnet
+
+  Fast, cost-efficient intelligence for well-scoped, everyday coding and knowledge work.
+
+  [Explore Sonnet](../15-Claude-AI-Features/claude-sonnet.md)
+
+- ### Claude Haiku
+
+  Our fastest, most efficient model for high-volume tasks and real-time experiences.
+
+  [Explore Haiku](../15-Claude-AI-Features/claude-haiku.md)
+
+## Controls that keep pace with your business
+
+As an AI safety lab, protection is built in, so you can go further with controls that fit the way you work.
+
+### Your data stays yours
+
+By default, we don’t train on your data. HIPAA-ready configuration is available, so you can use our models for your organization’s most consequential work.
+
+[Read our data policy (opens in new tab)](https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training)
+
+### Permissions that fit every team
+
+Claude works with your identity provider, so you decide which products and connected tools each team can use. Admins adjust access by role as teams change.
+
+[See how roles work (opens in new tab)](../17-Billing-Plans/set-up-role-based-permissions-on-enterprise-plans.md)
+
+### Spending you can predict
+
+Set a maximum for your organization, then control token use by group or individual. Analytics and audit logs offer a clear picture of usage and costs.
+
+[Read the cost guide](https://www.claude.com/resources/articles/a-guide-to-cost-visibility-and-control-in-claude)
+
+### Safeguards on your terms
+
+Now in beta for eligible Claude Platform customers, Enterprise Frontier Safeguards detects misuse and sends flags to your team, with zero data retention.
+
+[Read the white paper (opens in new tab)](https://trust.anthropic.com/resources?s=a7lwkeieqk3ggz29k954j&name=enterprise-frontier-safeguards:-technical-overview)
+
+- 
+
+  > “Enterprise AI requires pairing frontier intelligence with inline runtime security and agent governance. Our collaboration with Anthropic helps to turn the promise of secure autonomous AI into an enterprise reality.”
+
+  Jaimin Patel, VP of Product, Prisma AIRS
+
+  [Read story](palo-alto-networks.md)
+
+- 
+
+  > “As a company that runs critical infrastructure, safety matters as much to us as model capability. That’s one of many reasons why we like Claude.”
+
+  Noopur Davis, EVP, Chief Information Security and Product Privacy Officer
+
+- 
+
+  > “Where we have regulated or highly sensitive data, having Enterprise Frontier Safeguards with zero data retention will allow us to confidently accelerate our AI deployment across those highly regulated and sensitive client engagements.”
+
+  Todd Lohr, US Vice Chair and Head of Client Technology & Innovation
+
+Dig into the details
+
+SOC 2 and ISO 27001, plus sub-processors and data handling policies, all in one place. HIPAA-ready configuration is available.
+
+[Visit the Trust Center (opens in new tab)](https://trust.anthropic.com/)
+
+## Hear it from our customers
+
+Leaders at Spotify, Lyft, and Notion share what changed when their teams started using Claude.
+
+[See all customer stories](customers.md)
+
+### Spotify cuts migration time by 90% with Claude Agent SDK
+
+Spotify merges 650+ agent-generated pull requests into production each month.
+
+[Read story](spotify.md)
+
+### Lyft reduces customer support time by 87% with Claude
+
+Lyft resolves support requests faster, with decisions over 30% more accurate.
+
+[Read story](lyft.md)
+
+### Notion teams run 30+ agent tasks at once from one board
+
+Notion teams delegate real work, from coding to client deliverables, right from their task boards.
+
+[Read story](notion.md)
+
+## Get started with a Claude Enterprise plan
+
+### Set up your organization
+
+Start your plan online and invite your team to join today. Includes:
 
 ------------------------------------------------------------------------
 
 - 
 
-  Anthropic-supported onboarding
+  Single sign-on and role-based access for every team
 
 - 
 
-  Custom rate limits
+  Spend limits by team or person
 
 - 
 
-  Billing via monthly invoices
+  Claude, Claude Code, connectors, and more
+
+[Get Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_solutions_enterprise)
+
+### Connect with our experts
+
+Work through security reviews, contracts, and rollout. Contact our team for:
+
+------------------------------------------------------------------------
 
 - 
 
-  Prompting support
+  Hands-on support from Anthropic
 
 - 
 
-  Deployment support
+  Answers to additional questions from your security team
 
 [Contact sales](https://www.claude.com/contact-sales)
+
+**Prefer to buy through AWS?** Available directly from Anthropic and through AWS Marketplace.
+
+[Visit AWS Marketplace (opens in new tab)](https://aws.amazon.com/marketplace/pp/prodview-nnvi6wff6ef6m)
 
 ## FAQ
 
@@ -545,113 +415,78 @@ Products and capabilities
 
 Getting started
 
-### Security and compliance
+### Does Anthropic train on our company’s data?
 
-### Does Anthropic train on our data?
+Your inputs and outputs are not used to train our models by default. Your security team can check the details in our [Trust Center](https://trust.anthropic.com/) before the first call.
 
-No. Your inputs and outputs are not used to train our models by default. Review our data practices at the [Trust Center (opens in new tab)](https://trust.anthropic.com/).
+### Which compliance standards does Claude meet?
 
-### What security and compliance controls does Claude Enterprise include?
+Our [Trust Center](https://trust.anthropic.com/) lists compliance frameworks including SOC 2 Type II, ISO 27001, ISO 42001, and UK Cyber Essentials. HIPAA-ready configuration is available. Check the live list for what applies to your deployment, since some cover only partner hosting.
 
-Enterprise is built for organizations with real compliance obligations:
+### How do we control who can use Claude and what it can do?
 
-- **Identity and access** — SSO and domain capture, directory sync (SCIM) and JIT provisioning, and role-based access control. Admins define groups, roles, and capabilities to govern exactly which people can use which products and connectors.
-- **Visibility and logging** — audit logs, a Compliance API for programmatic access to activity logs, chats, files, and projects, OpenTelemetry, and an Analytics API for aggregated adoption and engagement data. Both feed the DLP, SIEM, and monitoring tools your security team already runs.
-- **Data controls** — custom data retention, customer-managed encryption keys, and US-only inference.
-- **Network controls** — IP allowlisting and network-level access control, which prevents access to personal or non-corporate Claude instances from enterprise networks.
-- **Connector governance** — admins approve which connectors are available org-wide and set per-tool permissions. Connectors respect the permissions users already have in the underlying systems.
+Your IT team connects your identity provider, sets permissions by team, and chooses which actions and connected tools Claude can use. Usage analytics show where Claude is working across your organization.
 
 ### Do you support HIPAA? Can we get a BAA?
 
-Yes, for both the Claude Platform and Claude Enterprise. Claude Platform: Healthcare customers can sign a BAA with no Zero Data Retention requirement. The HIPAA-ready feature set in the Messages API includes prompt caching, web search, and structured outputs, with coverage expanding over time. Claude Enterprise: HIPAA-ready configuration is available with a BAA from Anthropic. Once enabled, your organization can process Protected Health Information (PHI) through Claude in accordance with HIPAA.
-
-### Products and capabilities
+Yes. HIPAA-ready configuration is available for Claude Enterprise with a BAA from Anthropic.
 
 ### What is the Claude Enterprise plan?
 
-Claude Enterprise is Anthropic's complete offering for organizations deploying Claude at scale. One seat gives every employee the full suite: Chat for everyday thinking work, Claude Code for engineering, Claude Cowork for delegating multi-step knowledge work, Claude Design for turning a prompt into polished visuals, and Claude in the tools your teams already use including Microsoft 365, Chrome, and Slack.
-
-Underneath all of it sits one identity, one policy, and one set of admin controls. Connectors bring in your organization's data, skills encode how your teams actually work, and enterprise-grade security, governance, and analytics give IT and security teams the visibility they need. Please reference [pricing](../17-Billing-Plans/pricing.md#team-&-enterprise) for a full feature breakdown.
+Claude Enterprise is enterprise AI software for your whole organization. One seat gives each person access to Claude, Claude Code, Claude Design, and Claude in tools like Microsoft 365, Chrome, and Slack, with one identity and one set of admin controls.
 
 ### What’s included in the Enterprise plan?
 
-The Claude Enterprise plan supports deep, cross-functional workflows and provides one seat for every surface:
+Claude and Claude Code, plus your organization’s context through connectors, skills, and memory, and the controls IT expects from enterprise AI tools: single sign-on, role-based access, audit logs, Compliance and Analytics APIs, and data controls.
 
-**One seat, every surface**
+### What’s the difference between Claude and Claude Code?
 
-- **Chat** — a thinking partner for everyday work, on web, desktop, and mobile
-- **Claude Code** — agentic coding in the terminal, IDE, Slack, and on the web
-- **Claude Cowork** — delegate your tasks such as research, analysis, and documents; get finished deliverables back
-- **Claude Design** — go from prompt to polished visuals, prototypes, and slides
-- **Claude for Microsoft 365** — Work with Claude in Excel, PowerPoint, Word, and Outlook
-- **Claude in Chrome** — Claude navigates, clicks, and fills out forms across your tabs
-
-**Context from your organization**
-
-- Pre-built connectors, plus custom connectors via MCP for internal systems
-- Skills that capture your templates, standards, and workflows so every team runs them the same way
-- Memory across conversations, so Claude carries context forward
-
-**Security, governance, and administration**
-
-- Single sign-on (SSO), domain capture, directory sync (SCIM) and JIT provisioning
-- Role-based access control for fine-grained user, feature, and spend management
-- Audit logs, Compliance API, and Analytics API
-- Custom data retention, customer-managed encryption keys, IP allowlisting, network-level access control
-
-### What's the difference between Chat, Claude Code, and Claude Cowork?
-
-Chat is meant for research, brainstorming, writing, and analysis. Claude Code is for software development from your terminal, desktop app, or the web. Claude Cowork is for delegating complex tasks that run in the background. All three are included in every Enterprise plan and entitlements are managed with role-based access controls from organization settings.
+Claude is for research, writing, analysis, and tasks you delegate, which it works on in the background. Claude Code is for software development. Both come with the Enterprise plan. If you still see separate Chat and Cowork options, your organization hasn’t moved to the unified Claude experience yet.
 
 ### Can we connect Claude to the tools we already use?
 
-Yes. Connectors bring context from Google Drive, Gmail, Slack, Microsoft 365 and many more into Claude. You can also use Claude directly inside Excel, PowerPoint, Outlook, Slack, and Chrome. See the [Enterprise administrator guide (opens in new tab)](https://academy.claude.com/tutorials/claude-enterprise-administrator-guide) for setup.
+Yes. Connectors link Claude to tools like Google Drive, Gmail, Slack, and Microsoft 365, and Claude also works inside Excel, PowerPoint, Outlook, Slack, and Chrome.
 
-### What is Claude for Work?
+### How can we build Claude into our own products?
 
-Claude for Work was the earlier name for our business plans — what are now the Team and Enterprise plans. The name has been retired, but the plans still exist: Team for collaboration across smaller organizations, and Enterprise for organizations operating at scale that need advanced security, compliance, and administrative controls.
+Start with the Claude Platform, which gives you model access, the Agent SDK, and building blocks for production agents.
 
-### Getting started
+### How do we get access to Claude Duet?
 
-### Can we buy Claude through AWS Marketplace, Google Cloud, or Azure?
+Claude Duet is in private beta, and Enterprise plans can request to join. Contact our sales team and tell us about your organization, and we’ll follow up with next steps.
+
+### Can we buy through AWS, Google Cloud, or Microsoft?
 
 Claude Enterprise is available directly from Anthropic and through AWS Marketplace, where it can draw down from your existing AWS commit. Claude Platform (the API) is also available on Amazon Bedrock, Gemini Enterprise Agent Platform, and Microsoft Foundry.
 
+### How do we get started, and who helps?
+
+Contact sales to talk through your use cases and your security review. Anthropic experts and certified partners can help you plan and roll out Claude, and buyers who don’t need a sales conversation can choose a plan on their own.
+
 ### Do you support invoice billing on Claude Enterprise?
 
-Yes. Sales-assisted Claude Enterprise plans include invoice billing. Self-serve Enterprise plans accept credit card or ACH bank transfer.
-
-### How can I integrate Claude into my own products or services?
-
-If you're a developer building user-facing experiences or new products with Claude, the Claude Platform is the right starting point. It gives you direct access to our models, the Claude Agent SDK, and the building blocks for production agents.
-
-[Explore the developer docs](https://docs.claude.com/en/home) to get started, or [contact our Sales team](https://claude.com/contact-sales) to talk through platform plans and volume commitments.
-
-### Where do I get an API key for Claude Platform and how does billing work?
-
-Create an API key in the [Claude Console (opens in new tab)](../04-API-Reference/Other/playground.md). For production workloads, you can use [Workload Identity Federation (opens in new tab)](../04-API-Reference/Other/manage-claude-workload-identity-federation.md) to exchange your cloud provider's identity for short-lived tokens instead of managing static keys. Self-serve accounts are prepaid: add a payment method, purchase credits, and optionally enable auto-reload. Credits cover API usage, the Workbench, and Claude Code (when authenticated with an API key). Enterprise customers can use monthly invoicing instead, [contact sales (opens in new tab)](https://claude.com/contact-sales) to set this up.
-
-## Enterprise resources
-
-Everything you need to integrate AI thoughtfully into your organization.
-
-
-Claude Enterprise administrator guide
-
-Tutorial
-
-
-Claude Academy
-
-Resource
-
+Yes, for plans set up with our sales team. Self-serve plans take a credit card or ACH.
 
 Zero trust AI agents
 
-Guide
+How a zero trust approach applies to AI agents
+
+[Read the guide](https://www.claude.com/resources/guides/zero-trust-for-ai-agents)
+
+Zero trust AI agents
+
+How a zero trust approach applies to AI agents
+
+[Read the guide](https://www.claude.com/resources/guides/zero-trust-for-ai-agents)
+
+## Enterprise resources
+
+Research and training to help your team decide, secure, and roll out Claude.
+
+[Browse resources](https://www.claude.com/resources)
 
 
-Deploying Claude across your organization
+From Pilot to Production
 
 Guide
 
@@ -661,32 +496,27 @@ The Enterprise AI transformation guide
 Guide
 
 
+Zero trust AI agents
+
+Guide
+
+
 The 2026 state of AI agents report
 
 Report
 
-## Ready to bring Claude to your organization?
 
-[Get Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_solutions_enterprise)[Build on Claude Platform](https://www.claude.com/platform/api)
+AI Fluency: Framework and foundations
 
-- 
+Course
 
-- 
 
-- 
+IDC Business Value of Claude Code
 
-- 
+Report
 
-- 
+## Take on your biggest challenges with Claude
 
-- 
+Bring us the work that matters most. We’ve been a public-benefit corporation since 2021, so our principles hold when the market shifts.
 
-- 
-
-- 
-
-- 
-
-- 
-
--
+[Get Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_solutions_enterprise)[Contact sales](https://www.claude.com/contact-sales)

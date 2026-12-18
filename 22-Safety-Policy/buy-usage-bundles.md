@@ -2,16 +2,16 @@
 title: "Buy usage bundles | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14246112-buy-usage-bundles"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-17T06:21:20Z"
+fetched_at: "2026-12-18T06:27:30Z"
 tags: ["safety"]
 ---
 
 # Buy usage bundles
 
-November 6, 2026
+Updated today
 
 
-You can pre-purchase usage credits in bundles and save up to 30% compared to standard usage credit rates. Larger bundles come with bigger discounts, and your balance works across Claude, Claude Code, Claude Cowork, and third-party products.
+You can pre-purchase usage credits in bundles and save compared to standard usage credit rates. Your balance works across Claude, Claude Code, Claude Cowork, and third-party products.
 
 Usage bundles are available on Pro, Max, Ultra, and Team plans
 
@@ -23,13 +23,11 @@ Your usage bundle balance is a single pool that applies across Claude, Claude De
 
 ## Available bundles
 
-The discount you receive depends on the bundle size you purchase. Bigger bundles save you more.
+Discounts vary by bundle size and can differ between accounts. You'll see your discount before you pay. On Team plans, some setup screens show the full price, and the discount comes off when you pay.
 
-[TABLE]
+Individual Pro, Max, and Ultra plan subscribers can purchase up to \$2000 worth of discounted bundles per month. A purchase that takes you past this limit gets no discount.
 
-Individual Pro, Max, and Ultra plan subscribers can purchase up to \$2000 worth of discounted bundles per month. Any usage beyond this limit is billed at standard rates.
-
-On Team plans, Owners and Primary Owners can purchase up to \$3000 worth of discounted bundles per month. Any usage beyond this limit is billed at standard rates.
+On Team plans, Owners and Primary Owners can purchase up to \$3000 worth of discounted bundles per month for the whole team. A purchase that takes the team past this limit gets no discount.
 
 Price and plans are subject to change at Anthropic's discretion.
 
@@ -47,7 +45,7 @@ Once usage credits are enabled:
 
 1.  Navigate to **[Settings \> Usage](https://claude.ai/settings/usage)**.
 
-2.  Click "Buy usage."
+2.  Click "Buy usage credits."
 
 3.  Select a bundle size.
 
@@ -65,7 +63,7 @@ Bundle purchases are non-refundable. When a bundle expires depends on your plan 
 
 ### What happens if I reach the monthly purchase cap?
 
-You can still use usage credits beyond the cap, but any additional usage is billed at standard usage credit rates without a discount.
+You can still buy usage credits, but a purchase that takes you past the cap gets no discount.
 
 ### Can I buy multiple bundles in the same month?
 

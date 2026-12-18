@@ -2,25 +2,20 @@
 title: "Claude Haiku 5.5 migration guide - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide"
 category: "20-Models"
-fetched_at: "2026-12-10T06:25:27Z"
+fetched_at: "2026-12-18T06:27:56Z"
 tags: ["models"]
 ---
 
+2.  [Claude models](about-claude-models-overview.md)
+3.  [Claude Haiku 5.5](models-haiku-5-5-overview.md)
+
 # Claude Haiku 5.5 migration guide
-
-Copy page
-
-
 
 Switch to Claude Haiku 5.5 from earlier Haiku models with this migration guide. The guidance to enable Claude Haiku 5.5 includes the new model ID, settings that return errors, thinking changes, and a checklist for each starting model.
 
-Copy page
-
-
+/claude-api migrate this project to claude-haiku-5-5
 
 Migrate an existing projectMigrate
-
-/claude-api migrate this project to claude-haiku-5-5
 
 claude.ai/codeWeb
 
@@ -190,3 +185,5 @@ From either model, first apply every preceding section, then these changes:
 - **Stop reasons:** Handle `refusal` and `model_context_window_exceeded`. See [Stop reasons and fallback](../04-API-Reference/Guides/build-with-claude-handling-stop-reasons.md).
 - **Trailing newlines:** Claude 4.5 and later models keep trailing newlines in tool call string parameters. If your code matches those strings exactly, allow for them.
 - **Prompts:** Claude 4 and later models have a more concise, direct communication style and need explicit direction. Review your prompts against [Prompting Claude Haiku 5.5](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-haiku-5-5.md) and [Prompting best practices](../10-Prompting-Guides/build-with-claude-prompt-engineering-claude-prompting-best-practices.md).
+
+[PreviousPrompting Claude Haiku 5.5](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-haiku-5-5.md)[NextChoosing a model](about-claude-models-choosing-a-model.md)

@@ -235,7 +235,7 @@ Pricing depends on how you want to use Claude Fable 5.1. To learn more, check ou
 - [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
-- [Plugins](../08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins](../04-API-Reference/Other/partners-mcp.md)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](../04-API-Reference/Other/partners-services.md)
 - [Tutorials](https://claude.com/resources/tutorials)

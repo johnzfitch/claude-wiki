@@ -2,7 +2,7 @@
 title: "Data retention practices for Covered Models | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15425996"
 category: "20-Models"
-fetched_at: "2026-12-17T06:21:06Z"
+fetched_at: "2026-12-18T06:27:33Z"
 tags: ["models"]
 ---
 

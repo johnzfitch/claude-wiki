@@ -2,11 +2,13 @@
 title: "User profiles for platforms FAQ | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18938226-user-profiles-for-platforms-faq"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:21:15Z"
-tags: ["claude-ai"]
+fetched_at: "2026-12-18T06:27:40Z"
+tags: ["claude-ai", "enterprise"]
 ---
 
 # User profiles for platforms FAQ
+
+Updated today
 
 
 This article answers common questions about user profiles for platforms that build products on Claude.
@@ -22,6 +24,10 @@ To get started, see the **[user profiles guide](../04-API-Reference/Other/manage
 ## Do we need to implement user profiles?
 
 User profiles are designed for platforms that offer Claude in a product or service to people outside their company. They're **[required in some cases](../04-API-Reference/Other/manage-claude-user-profiles-how-user-profiles-work.md#when-to-use-it)**, including when Anthropic has told you to use them. If only your own company uses Claude, you don't need them.
+
+## Do we need user profiles to offer Enterprise Frontier Safeguards (EFS)?
+
+Yes. With EFS ZDR, you control who manages the storage and assign each customer a user profile. You mark which customers are eligible, then route their requests to an EFS workspace. Read the developer docs to learn **[how to set up EFS](../04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-platforms.md)**.
 
 ## Do user profiles apply to gateways and resellers?
 

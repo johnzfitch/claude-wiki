@@ -2,7 +2,7 @@
 title: "Amira Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/amira"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:20:38Z"
+fetched_at: "2026-12-18T06:29:09Z"
 tags: ["api", "case-studies"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Manufacturing | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/manufacturing"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:22:53Z"
+fetched_at: "2026-12-18T06:29:04Z"
 tags: ["case-studies"]
 ---
 
@@ -18,7 +18,7 @@ Claude helps your teams price new jobs, write up quality issues, and diagnose ma
 
 Start from the ERP records, drawings, and procedures you have today. Claude meets your team where the work already happens. Vendors’ systems remain the system of record.
 
-[Explore connectors](https://www.claude.com/marketplace/connectors-plugins)
+[Explore plugins](https://www.claude.com/marketplace/plugins)
 
 ### Skills adapt to your procedures
 
@@ -34,7 +34,7 @@ See where figures came from: drafts can link to the drawing, requirement, or rec
 
 ### Approvals stay with your team
 
-Quality, estimating, and production teams can review drafts. On Team and Enterprise plans, owners can require approval before a connector changes anything, or block changes.
+Quality, estimating, and production teams can review drafts. On Team and Enterprise plans, owners can require approval before a plugin changes anything, or block changes.
 
 [Visit the Trust Center (opens in new tab)](https://trust.anthropic.com/)
 
@@ -60,10 +60,10 @@ Prompt
 
 Draft the 8D for the INSP-1105 bore nonconformance.
 
-Connectors
+Plugins
 
-- [Infor](https://www.claude.com/marketplace/connectors/infor)
-- [Microsoft 365](https://www.claude.com/marketplace/connectors/microsoft-365)
+- [Infor](https://www.claude.com/marketplace/plugins/infor)
+- [Microsoft 365](https://www.claude.com/marketplace/plugins/microsoft-365)
 
 8D: DRAFT customer version
 
@@ -210,7 +210,7 @@ Set your target parameters. Claude generates variants in Autodesk Fusion from yo
 
 Claude connects to ERP, CAD, and document systems.
 
-[Explore connectors](https://www.claude.com/marketplace/connectors-plugins)
+[Explore plugins](https://www.claude.com/marketplace/plugins)
 
 - 
 
@@ -226,9 +226,9 @@ Anthropic was founded to build AI that’s reliable and safe. In your facility, 
 
 ### Choose what Claude can see
 
-Your team chooses which systems to connect, and connectors generally follow each person’s permissions in those systems.
+Your team chooses which systems to connect, and plugins generally follow each person’s permissions in those systems.
 
-[Browse connectors](https://www.claude.com/marketplace/connectors-plugins)
+[Browse plugins](https://www.claude.com/marketplace/plugins)
 
 ### Review every draft before it goes out
 
@@ -321,7 +321,7 @@ No. Claude drafts documents for your team to review. It doesn’t run production
 
 ### Which plans include the plugin, and how do we install it?
 
-The plugin is available on [paid plans](../17-Billing-Plans/pricing.md), including Enterprise bought through [AWS Marketplace](../04-API-Reference/Other/partners-claude-on-aws.md). Admins install it from the [plugin directory](https://claude.com/marketplace/plugins). After that, anyone with access can say “set us up,” and Claude asks which systems you run, tests the connectors, and lists anything still missing.
+The plugin is available on [paid plans](../17-Billing-Plans/pricing.md), including Enterprise bought through [AWS Marketplace](../04-API-Reference/Other/partners-claude-on-aws.md). Admins install it from the [plugin directory](https://claude.com/marketplace/plugins). After that, anyone with access can say “set us up,” and Claude asks which systems you run, tests the connections, and lists anything still missing.
 
 ### We’re a process manufacturer. Is this for us?
 

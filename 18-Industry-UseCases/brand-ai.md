@@ -2,7 +2,7 @@
 title: "Brand.ai Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/brand-ai"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:21:47Z"
+fetched_at: "2026-12-18T06:28:15Z"
 tags: ["api", "case-studies"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Available beta and research preview features | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14503520-available-beta-and-research-preview-features"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:20:46Z"
+fetched_at: "2026-12-18T06:27:51Z"
 tags: ["claude-ai", "search"]
 ---
 

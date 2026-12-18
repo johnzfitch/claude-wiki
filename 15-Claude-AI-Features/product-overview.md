@@ -2,8 +2,8 @@
 title: "Claude | The AI assistant for work"
 source_url: "https://www.claude.com/product/overview"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-17T06:22:16Z"
-last_modified: "Thu, 17 Dec 2026 06:17:01 GMT"
+fetched_at: "2026-12-18T06:29:45Z"
+last_modified: "Fri, 18 Dec 2026 06:23:44 GMT"
 tags: ["claude-ai"]
 ---
 
@@ -33,7 +33,7 @@ Build on your ideas, clarify problems, uncover insights, expand logic, and take 
 
 ## Put Claude to work
 
-Hand off tasks on the go or on a schedule, steer from anywhere, and edit anything before it goes out. See how people collaborate with Claude.
+Hand off tasks on the go or on a schedule, steer from anywhere, and edit anything before it goes out. See how people collaborate with Claude. [Browse connectors](https://www.claude.com/marketplace/connectors-plugins) for the tools you already use.
 
 Everyone Hand off a task of any size.
 
@@ -97,7 +97,7 @@ Post the running list to \#product-team
 
 Now standing: after every meeting this week
 
-[From Calendar](https://claude.com/marketplace/connectors-plugins)[From Slack](product-tag.md)
+[From Calendar](https://claude.com/marketplace/plugins)[From Slack](product-tag.md)
 
 [Try it in Claude](https://claude.ai/new?q=After+each+of+my+meetings+this+week%2C+read+the+transcript+and+pull+out+action+items+and+owners.+Post+a+running+list+to+my+team+channel+and+remind+owners+two+days+before+the+next+meeting+if+their+item%E2%80%99s+still+open.&utm_source=claude_com&utm_medium=web&utm_campaign=product_overview&utm_content=roles_action-tracking)
 
@@ -125,7 +125,7 @@ Read 46 support threads and survey replies
 
 Write the digest, what-to-watch first
 
-[From Slack](product-tag.md)[From Gmail](https://claude.com/marketplace/connectors-plugins)[From Word](https://claude.com/marketplace/connectors-plugins)
+[From Slack](product-tag.md)[From Gmail](https://claude.com/marketplace/plugins)[From Word](https://claude.com/marketplace/plugins)
 
 [Try it in Claude](https://claude.ai/new?q=Pull+customer+feedback+from+Slack%2C+email%2C+and+support+from+the+last+week.+Group+it+into+themes+with+counts%2C+tie+each+to+a+roadmap+item%2C+and+post+the+digest+to+my+team+channel.&utm_source=claude_com&utm_medium=web&utm_campaign=product_overview&utm_content=roles_feedback-digest)
 
@@ -153,7 +153,7 @@ Open headcount-plan-v3.xlsx
 
 Re-phase H2, flag every cell I touched
 
-[From Drive](https://claude.com/marketplace/connectors-plugins)[From Excel](https://claude.com/marketplace/connectors-plugins)
+[From Drive](https://claude.com/marketplace/plugins)[From Excel](https://claude.com/marketplace/plugins)
 
 [Try it in Claude](https://claude.ai/new?q=Roll+the+H2+budget+with+the+new+headcount+plan.&utm_source=claude_com&utm_medium=web&utm_campaign=product_overview&utm_content=roles_h2-reforecast)
 
@@ -239,7 +239,7 @@ Claude keeps context, projects, and preferences, repeats a saved skill your way,
 
 [See all capabilities](#library)
 
-Get it doneAccess toolsMake it yoursStay in controlWork where you wantDon’t start overQuick answers or long tasksParallel tasksFrontier intelligenceScheduled tasksVoiceFinished, editable workArtifactsInteractive visualsThe webConnectorsFiles and foldersBrowser useComputer useSkillsPluginsCustom connectors and MCPsPermissions controlAccess controlsAdministrative tools for Team and EnterpriseCloud providersDesktop, web, mobileClaude in ChromeClaude for Microsoft 365Claude TagMemoryProjectsInstructions for Claude
+Get it doneAccess toolsMake it yoursStay in controlWork where you wantDon’t start overQuick answers or long tasksParallel tasksFrontier intelligenceScheduled tasksVoiceFinished, editable workArtifactsInteractive visualsThe webConnected appsFiles and foldersBrowser useComputer useSkillsPluginsCustom plugins and MCPsPermissions controlAccess controlsAdministrative tools for Team and EnterpriseCloud providersDesktop, web, mobileClaude in ChromeClaude for Microsoft 365Claude TagMemoryProjectsInstructions for Claude
 
 Learn more
 
@@ -248,25 +248,25 @@ Learn more
 - [Quick answers or long tasks](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) — Ask something quick, or hand off a long, complex task that keeps working after you close your laptop.
 - [Parallel tasks](product-cowork.md) — Run several tasks with Claude at the same time.
 - Frontier intelligence — Access to Claude’s latest models for reasoning, coding, and writing.
-- [Scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork) — Set up work Claude runs again on a schedule you choose.
+- [Scheduled tasks](schedule-recurring-tasks-in-claude-cowork.md) — Set up work Claude runs again on a schedule you choose.
 - [Voice](https://support.claude.com/en/articles/11101966-use-voice-mode) — Talk to Claude instead of typing.
 - [Finished, editable work](create-and-edit-files-with-claude.md) — Get editable, polished files, ready for your review.
-- [Artifacts](what-are-artifacts-and-how-do-i-use-them.md) — Shareable, on-brand designs, slides, and documents. Edit yourself or tell Claude what to change.
+- [Artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) — Shareable, on-brand designs, slides, and documents. Edit yourself or tell Claude what to change.
 - [Interactive visuals](visual-responses-and-interactive-widgets.md) — Build charts, diagrams, and interactive visuals right in the conversation.
 
 ### Access tools
 
 - The web — Search the web for current information.
-- [Connectors](https://claude.com/marketplace/connectors-plugins) — Connect the apps you already use, including interactive MCP apps.
+- [Connected apps](https://claude.com/marketplace/plugins) — Connect the apps you already use, including interactive MCP apps.
 - [Files and folders](https://academy.claude.com/use-cases/organize-files-by-whats-in-them) — Work with the files and folders already on your desktop.
 - [Browser use](https://claude.com/claude-in-chrome) — Browse and act on the web through Claude in Chrome and the built-in browser.
-- [Computer use](let-claude-use-your-computer-in-cowork.md) — See and use your screen (beta).
+- [Computer use](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork) — See and use your screen (beta).
 
 ### Make it yours
 
 - [Skills](../08-Plugins-Skills/claude-com-skills.md) — Teach Claude new skills, record them, and share with your team.
 - [Plugins](https://claude.com/marketplace/plugins) — Add plugins from the marketplace to extend what Claude can do.
-- [Custom connectors and MCPs](https://claude.com/marketplace/connectors-plugins) — Build your own connectors and MCPs, including local desktop extensions.
+- [Custom plugins and MCPs](https://claude.com/marketplace/plugins) — Build your own plugins and MCPs, including local desktop extensions.
 
 ### Stay in control
 

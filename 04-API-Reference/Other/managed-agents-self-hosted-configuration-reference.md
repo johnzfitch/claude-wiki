@@ -169,7 +169,7 @@ See [MCP servers need an allowlist entry](managed-agents-self-hosted-differences
 
 ## Workload authorization grant settings
 
-To set up grants, see [Workload authorization grants](https://platform.claude.com/docs/en/managed-agents/self-hosted/workload-authorization-grants). They also need the [agent identity settings](#agent-identity) and entries in [`mcp.allowed_hostnames`](#mcp-servers).
+To set up grants, see [Workload authorization grants](managed-agents-self-hosted-workload-authorization-grants.md). They also need the [agent identity settings](#agent-identity) and entries in [`mcp.allowed_hostnames`](#mcp-servers).
 
 The file-only setting `agent_identity.wag.authorization_servers` lists the OAuth authorization servers to ask for an agent’s access token. Without it, your server accepts no new vault credential of type `wag`, and calls under a stored one fail. Each entry takes these fields:
 

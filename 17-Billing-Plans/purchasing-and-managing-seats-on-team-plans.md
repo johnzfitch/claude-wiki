@@ -2,7 +2,7 @@
 title: "Purchase and manage seats on Team plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats-on-team-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-17T06:20:50Z"
+fetched_at: "2026-12-18T06:27:18Z"
 tags: ["billing"]
 ---
 
@@ -13,7 +13,7 @@ Seat management allows Team plan owners to control their organization's seat all
 
 **Permissions note:** Only Owners and Primary Owners can purchase seats and access **[Organization settings \> Billing](https://claude.ai/admin-settings/billing)**. Admins and above can reassign seat types for members in **[Organization settings \> Members](https://claude.ai/admin-settings/members)**.
 
-For information on adding and removing members from your organization, see **[Manage members on Team and Enterprise plans](manage-members-on-team-and-enterprise-plans-claude-help-center.md)**.
+For information on adding and removing members from your organization, see **[Manage members on Team and Enterprise plans](https://support.claude.com/en/articles/13133750)**.
 
 ------------------------------------------------------------------------
 

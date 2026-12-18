@@ -2,7 +2,7 @@
 title: "Plan for restricted models and access programs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18466097-plan-for-restricted-models-and-access-programs"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-17T06:21:13Z"
+fetched_at: "2026-12-18T06:27:40Z"
 tags: ["billing"]
 ---
 
@@ -21,7 +21,7 @@ Custom roles and model access settings are set in your Claude Enterprise organiz
 
 ## Cyber Verification Program (CVP)
 
-For eligibility, access tiers, data retention, and how to apply, see **[Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program)**. For the move, plan for these points:
+For eligibility, access tiers, data retention, and how to apply, see **[Cyber Verification Program](../21-Account-Support/cyber-verification-program.md)**. For the move, plan for these points:
 
 - **Link each cloud account:** In the Verification Portal, link your AWS account, Google Cloud project, or Azure subscription. The article gives the steps for each platform. You need an Anthropic account to use the portal, even if you only use a cloud provider.
 

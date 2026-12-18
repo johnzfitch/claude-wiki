@@ -2,7 +2,7 @@
 title: "Understanding your Team plan invoices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16607668-understanding-your-team-plan-invoices"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-17T06:20:50Z"
+fetched_at: "2026-12-18T06:27:35Z"
 tags: ["billing"]
 ---
 

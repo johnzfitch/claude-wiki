@@ -2,7 +2,7 @@
 title: "Accelerating open-source biomolecular models with Claude"
 source_url: "https://www-cdn.anthropic.com/c93593cb8990d6c0e2644c22b1e4e74228eeb013.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-17T06:21:12Z"
+fetched_at: "2026-12-18T06:28:47Z"
 tags: ["news-research"]
 ---
 

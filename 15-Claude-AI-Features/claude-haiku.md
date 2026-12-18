@@ -196,7 +196,7 @@ On the Claude Platform, Haiku 5.5 costs \$0.10 per million input tokens and \$0.
 - [Developer blog](https://claude.dev)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
-- [Plugins](../08-Plugins-Skills/claude-com-plugins.md)
+- [Plugins](../04-API-Reference/Other/partners-mcp.md)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](../04-API-Reference/Other/partners-services.md)
 - [Tutorials](https://claude.com/resources/tutorials)

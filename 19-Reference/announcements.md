@@ -2,13 +2,13 @@
 title: "Announcements \\ Anthropic"
 source_url: "https://www.anthropic.com/news/announcements"
 category: "19-Reference"
-fetched_at: "2026-12-17T06:22:07Z"
+fetched_at: "2026-12-18T06:28:07Z"
 tags: ["news-research"]
 ---
 
 # Announcements
 
-84
+85
 
 ARTICLES
 
@@ -26,6 +26,18 @@ Title
 Description
 
 
+  ### Introducing Claude Conjectures
+
+  Our scientists have been working with Claude to search public scientific data for noteworthy patterns. This has produced tens of thousands of candidate discoveries in biology. Today, we’re sharing the most promising ideas in an open catalog and providing up to \$100 million in grants so that scientists can pursue them.
+
+  Dec 17, 2026
+
+  Dec 17, 2026
+
+  ### Introducing Claude Conjectures
+
+  Our scientists have been working with Claude to search public scientific data for noteworthy patterns. This has produced tens of thousands of candidate discoveries in biology. Today, we’re sharing the most promising ideas in an open catalog and providing up to \$100 million in grants so that scientists can pursue them.
+
   ### Advancing the Model Hardware Standard with Arm
 
   We’re working with Arm and HHMI Janelia to expand the range of physical devices AI agents can operate through the Model Hardware Standard.
@@ -301,18 +313,6 @@ Description
   ### Expanding our support for scientists
 
   Starting today, 10,000 scientists around the world can get Claude at no cost to start. Verified principal investigators qualify for a Claude Team subscription plan and then add their research team to Standard seats for free, or Premium seats for \$15 per month, for up to a year.
-
-  ### Funding better evaluations of AI’s impact on wellbeing
-
-  We’re launching a \$5 million grant program to fund independent research into how AI impacts users’ wellbeing.
-
-  Aug 25, 2026
-
-  Aug 25, 2026
-
-  ### Funding better evaluations of AI’s impact on wellbeing
-
-  We’re launching a \$5 million grant program to fund independent research into how AI impacts users’ wellbeing.
 
 See more
 

@@ -2,8 +2,7 @@
 title: "Claude for Sales | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/sales"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:20:04Z"
-last_modified: "Thu, 17 Dec 2026 06:12:37 GMT"
+fetched_at: "2026-12-18T06:26:27Z"
 tags: ["agents", "case-studies"]
 ---
 
@@ -63,8 +62,8 @@ Research Lakeshore Industrial Group across the web, filings, recent news, and ou
 
 Connectors
 
-- [Hubspot](https://www.claude.com/marketplace/connectors/hubspot)
-- [Salesforce](https://www.claude.com/marketplace/connectors/salesforce)
+- [Hubspot](https://www.claude.com/marketplace/plugins/hubspot)
+- [Salesforce](https://www.claude.com/marketplace/plugins/salesforce-connector)
 
 ### Account Brief: Lakeshore Industrial Group
 

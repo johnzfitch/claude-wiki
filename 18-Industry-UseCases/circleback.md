@@ -2,7 +2,7 @@
 title: "Circleback Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/circleback"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-17T06:21:33Z"
+fetched_at: "2026-12-18T06:29:14Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -86,6 +86,9 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Canto rebuilds its operating model around agents with Claude
+
+
 ### How Doppel is building phishing defenses that repair themselves with Claude
 
 
@@ -93,6 +96,3 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 
 ### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
-
-
-### Re-engineering how a global enterprise builds itself

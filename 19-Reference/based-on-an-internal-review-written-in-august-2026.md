@@ -2,7 +2,7 @@
 title: "Based on an internal review written in August 2026"
 source_url: "https://www-cdn.anthropic.com/abf2c73cf2c04f003491bd1cfa2ce9cb045252dd.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-17T06:21:10Z"
+fetched_at: "2026-12-18T06:28:45Z"
 tags: ["news-research"]
 ---
 

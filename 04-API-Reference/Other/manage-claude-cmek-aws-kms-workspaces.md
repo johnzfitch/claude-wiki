@@ -2,21 +2,15 @@
 title: "Limit an AWS KMS key to specific workspaces - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-aws-kms-workspaces"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:23:29Z"
+fetched_at: "2026-12-18T06:27:37Z"
 tags: ["api"]
 ---
 
+2.  [Encryption keys (CMEK)](manage-claude-cmek.md)
+
 # Limit an AWS KMS key to specific workspaces
 
-Copy page
-
-
-
 Add a key policy condition that names the workspaces allowed to use your AWS KMS key.
-
-Copy page
-
-
 
 The [key policy from setup](manage-claude-cmek-aws-kms.md#key-policy) lets every workspace in your organization use the key. With this optional condition, a workspace that isn’t listed can’t use it.
 
@@ -61,3 +55,5 @@ Replace the `AllowAnthropicCMEKCrypto` statement with this one. Fill in your Ant
 3.  Click **Edit**.
 4.  Replace the JSON with your key policy.
 5.  Click **Save changes**.
+
+[PreviousSet up CMEK on Claude Platform on AWS](manage-claude-cmek-claude-platform-on-aws.md)[NextAdd and attach an encryption key with the Admin API](manage-claude-cmek-admin-api.md)

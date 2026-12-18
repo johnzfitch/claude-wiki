@@ -2,21 +2,13 @@
 title: "Claude Models on Google Cloud - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/overview"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-10T06:25:22Z"
+fetched_at: "2026-12-18T06:27:06Z"
 tags: ["api"]
 ---
 
 # Claude Models on Google Cloud
 
-Copy page
-
-
-
 Compare Claude Models on Google Cloud (Anthropic managed) and Claude Models on Google Cloud (Google managed), and find out which one you use.
-
-Copy page
-
-
 
 You can use Claude through your Google Cloud project in two ways:
 
@@ -85,3 +77,5 @@ Install an SDK and make your first request.
 [IAM permissions for Claude Models on Google Cloud (Anthropic managed)](../Endpoints/claude-models-on-google-cloud-anthropic-managed-iam-permissions.md)
 
 Look up permissions, roles, and audit log types.
+
+[PreviousMicrosoft Foundry](build-with-claude-claude-in-microsoft-foundry.md)[NextAnthropic-managed](build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
