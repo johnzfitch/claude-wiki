@@ -2,13 +2,13 @@
 title: "How do I pay for my Claude API usage? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-18T06:27:44Z"
+fetched_at: "2026-12-19T06:27:48Z"
 tags: ["api", "safety"]
 ---
 
 # How do I pay for my Claude API usage?
 
-November 17, 2026
+Updated today
 
 
 This article explains how billing works for the Claude API, the playground, and Claude Code when you use them through a Claude Console account. Most organizations pay with prepaid usage credits. Organizations with an invoicing arrangement are billed monthly instead.
@@ -27,13 +27,13 @@ If you run out of credits, you can no longer call the API or use the playground 
 
 Claude Max, Ultra, and Team plans include monthly credits for the Claude API. To claim your credits, you link a Claude Console organization to your plan. For usage they cover, your monthly credits are spent before any credits you’ve purchased, and unused credits expire at the end of each billing cycle. Monthly API credits can’t be used in Claude Code or the Claude apps, including for extra usage. They also can’t pay for Claude usage in third-party apps that’s billed through **[linked billing](https://support.claude.com/en/articles/18467110)**.
 
-If your organization is invoiced through Anthropic sales, usage beyond the credits is billed as usual. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
+If your organization is invoiced through Anthropic sales, usage beyond the credits is billed as usual. Learn more about **[monthly API credits for Max, Ultra, and Team plans](../17-Billing-Plans/monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
 
 ## Buy credits
 
 1.  Log in to the Console with an Admin or Billing role.
 
-2.  Go to the **Billing** page (platform.claude.com/settings/billing).
+2.  Go to the **Billing** page (platform.claude.com/spending/billing).
 
 3.  Click "Buy credits."
 
@@ -45,7 +45,7 @@ Purchased credits are available immediately. Your organization's available credi
 
 Auto-reload purchases additional credits automatically when your balance falls below a threshold you set.
 
-1.  Go to the **[Billing page](../04-API-Reference/Other/playground.md)**.
+1.  Go to the **[Billing page](../04-API-Reference/Other/spending-cost.md)**.
 
 2.  In the **Credit balance** section, click “Set up auto-reload.” If auto-reload is already on, the button reads “Manage auto-reload.”
 
@@ -71,7 +71,7 @@ Some organizations are billed monthly in arrears instead of buying credits upfro
 
 On monthly invoicing, we aggregate your usage across API calls, Console usage, and any other services associated with your account, and bill it at our standard **[pay-as-you-go pricing](../17-Billing-Plans/pricing.md#api)**. At the end of each calendar month, you'll receive an invoice from Stripe. Enter your payment details in Stripe to pay it.
 
-You can view charges for the current billing period on the **Billing** page (platform.claude.com/settings/billing) in the Claude Console.
+You can view charges for the current billing period on the **Billing** page (platform.claude.com/spending/billing) in the Claude Console.
 
 If you need custom rate limits, monthly invoicing, or hands-on support, **[contact our Sales team](https://claude.com/contact-sales)**.
 
@@ -79,7 +79,7 @@ If you need custom rate limits, monthly invoicing, or hands-on support, **[conta
 
 1.  Log in to the Console with an Admin or Billing role.
 
-2.  Go to the Billing page (platform.claude.com/settings/billing).
+2.  Go to the Billing page (platform.claude.com/spending/billing).
 
 3.  Click the pencil icon next to your current payment method.
 

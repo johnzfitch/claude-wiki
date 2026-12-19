@@ -2,7 +2,8 @@
 title: "Claude Enterprise | Enterprise AI software and solutions"
 source_url: "https://www.claude.com/pricing/enterprise"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-18T06:28:48Z"
+fetched_at: "2026-12-19T06:28:03Z"
+last_modified: "Sat, 19 Dec 2026 06:22:03 GMT"
 tags: ["billing", "enterprise"]
 ---
 
@@ -342,7 +343,7 @@ SOC 2 and ISO 27001, plus sub-processors and data handling policies, all in one 
 
 ## Hear it from our customers
 
-Leaders at Spotify, Lyft, and Notion share what changed when their teams started using Claude.
+Leaders at Spotify and Lyft share what changed when their teams started using Claude.
 
 [See all customer stories](../18-Industry-UseCases/customers.md)
 
@@ -357,12 +358,6 @@ Spotify merges 650+ agent-generated pull requests into production each month.
 Lyft resolves support requests faster, with decisions over 30% more accurate.
 
 [Read story](../18-Industry-UseCases/lyft.md)
-
-### Notion teams run 30+ agent tasks at once from one board
-
-Notion teams delegate real work, from coding to client deliverables, right from their task boards.
-
-[Read story](../18-Industry-UseCases/notion.md)
 
 ## Get started with a Claude Enterprise plan
 

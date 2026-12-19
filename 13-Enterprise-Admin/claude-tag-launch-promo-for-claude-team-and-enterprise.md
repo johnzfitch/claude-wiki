@@ -89,4 +89,4 @@ Yes. All billing types are in scope, including legacy contracts, AWS Marketplace
 
 ### Where can I get help?
 
-Contact your account team, or **[reach out to Support](https://support.claude.com/en/articles/9015913)**.
+Contact your account team, or **[reach out to Support](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)**.

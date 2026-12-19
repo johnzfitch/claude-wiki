@@ -2,8 +2,8 @@
 title: "Work with PR Steward on a pull request - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/pr-steward-pull-requests"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:19:41Z"
-last_modified: "Thu, 17 Dec 2026 05:36:20 GMT"
+fetched_at: "2026-12-19T06:26:22Z"
+last_modified: "Sat, 19 Dec 2026 04:48:33 GMT"
 tags: ["claude-code"]
 ---
 
@@ -126,7 +126,7 @@ Go to [**PR Steward**](https://claude.ai/settings/claude-code#pr-steward) in **S
 |:---|:---|
 | **Off** | Starts only when you add the `claude-pr-steward-watching` label or comment `@claude steward` yourself |
 | **Only when tagged** | Starts only when you or a teammate with write access adds the `claude-pr-steward-watching` label or comments `@claude steward` |
-| **Act on its own** | Starts on each [eligible pull request](pr-steward.md#when-pr-steward-starts), including in repositories that an Owner [set to **Manual**](pr-steward-setup.md#choose-when-pr-steward-starts-in-each-repository) |
+| **Act on its own** | Starts on each [eligible pull request](pr-steward.md#when-pr-steward-starts), including in repositories that an Owner or [Claude Ship admin](claude-ship.md#delegate-claude-ship-administration) [set to **Manual**](pr-steward-setup.md#choose-when-pr-steward-starts-in-each-repository) |
 | **Customize** | Follows each repository’s own setting for when to start. You [choose what it works on](#choose-what-pr-steward-works-on) |
 
 Before you choose an option, the settings page shows **Act on its own** as selected. Until you choose one, PR Steward follows each repository’s own setting. PR Steward reads your settings when it starts on a pull request, so a change applies to later starts.

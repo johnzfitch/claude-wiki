@@ -70,7 +70,7 @@ sign-in-with-claude.html
 
 ## Linked billing button
 
-For [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md), use this phrase: **Link your Claude organization**.
+For [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md), use this phrase: **Link your Claude organization**.
 
 The `href`, `/claude/billing/link` in the sample, points to your back end’s [route that starts the approval](manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md#send-them-to-approve). For how you may use the Claude name and logo, see the [Linked Billing Beta Terms](https://www.anthropic.com/legal/linked-billing-terms). The sample needs the [button CSS](#copy-the-html-and-css).
 
@@ -271,4 +271,4 @@ The approval page, spend caps, and emails that your customers see, so that you c
 
 For Linked billing: add test users, publish your app, and change or delete it
 
-[PreviousEndpoints and parameters](manage-claude-oauth-apps-endpoints-and-parameters.md)[NextLinked billing](manage-claude-oauth-apps-organization-billing-connections.md)
+[PreviousEndpoints and parameters](manage-claude-oauth-apps-endpoints-and-parameters.md)[NextLinked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md)

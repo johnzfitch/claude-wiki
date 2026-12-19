@@ -2,7 +2,7 @@
 title: "Manufacturing | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/manufacturing"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:29:04Z"
+fetched_at: "2026-12-19T06:28:04Z"
 tags: ["case-studies"]
 ---
 

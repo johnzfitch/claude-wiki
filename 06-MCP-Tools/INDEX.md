@@ -1,6 +1,6 @@
 # Model Context Protocol (MCP)
 
-336 pages. The full text of every page is in [llms.txt](llms.txt).
+337 pages. The full text of every page is in [llms.txt](llms.txt).
 
 ## Community
 
@@ -95,6 +95,7 @@
 - [Example Clients](General/clients.md) — A list of applications that support MCP integrations
 - [Example Servers - Model Context Protocol](General/examples.md) — A list of example servers and implementations
 - [Extended Thinking with Tool Use](General/claude-cookbooks-extended-thinking-extended-thinking-with-tool-use.md) — This notebook demonstrates how to use Claude 3.7 Sonnet\'s extended
+- [Get started with Smart Reports MCP | Claude Help Center](General/get-started-with-smart-reports-mcp.md) — With Smart Reports MCP, admins can ask Claude how their organization uses Claude. They can also compare the answers with data from connected tools, such as a…
 - [Giving Claude a Crop Tool for Better Image Analysis](General/claude-cookbooks-multimodal-crop-tool.md) — When Claude analyzes images, it sees the entire image at once. For
 - [Load testing - Model Context Protocol](General/draft-tools-inspector-load-testing.md) — Call a tool, or a weighted mix of tools, resources and prompts, repeatedly and concurrently from the web client, the CLI or mcpdo, and read the latency and…
 - [Local MCP Server Submission Guide | Claude Help Center](General/local-mcp-server-submission-guide.md) — The local MCP server submission guide has moved to the Claude developer docs.

@@ -2,7 +2,7 @@
 title: "Alexa+ Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/alexa-plus"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:28:12Z"
+fetched_at: "2026-12-19T06:27:31Z"
 tags: ["api", "case-studies"]
 ---
 
@@ -25,6 +25,8 @@ North America
 Best-in-class
 
 jailbreaking resistance and advanced safety capabilities
+
+Published February 2025
 
 Today, we’re announcing that Claude models are helping power Alexa+. This collaboration is part of our ongoing partnership with Amazon to deliver advanced AI technology to businesses and consumers around the world.
 
@@ -52,13 +54,13 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude

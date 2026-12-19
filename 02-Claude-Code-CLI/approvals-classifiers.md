@@ -2,8 +2,8 @@
 title: "Claude Approvals classifiers - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals-classifiers"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:26:29Z"
-last_modified: "Fri, 18 Dec 2026 05:38:20 GMT"
+fetched_at: "2026-12-19T06:26:13Z"
+last_modified: "Sat, 19 Dec 2026 04:40:57 GMT"
 tags: ["claude-code"]
 ---
 
@@ -219,14 +219,11 @@ List an entry under `tools` to let a run do more:
 | `labels` | Add labels that the repository already has, and remove the ones it added | 8 labels. None whose name starts with `approvals:` or `claude-` |
 | `reviewers` | Add reviewers, and remove the ones it added | 8 reviewers |
 
-Approvals holds back some of a run’s `tools` in observe mode and on some pull requests:
-
-- **In observe mode**: a run keeps only `findings` and `code` from its `tools`. Approvals can list the findings in its own comment, and opens no new review threads. That holds while your policy file, or every rule that names the classifier and matches a changed file, says [`mode: observe`](approvals-policy.md#rule-keys).
-- **On some pull requests**: a run adds no comment, label, review thread, or GitHub review request. Examples are a pull request from a fork, and one where an author lacks write access
+Approvals lets a run use its `tools` entries, including `comment` and `labels`, on [pull requests from forks and outside contributors](approvals-pull-requests.md#pull-requests-from-forks-and-outside-contributors), whose authors can write text that steers the run. In observe mode, a run keeps only `findings` and `code` from its `tools`. Approvals can list new findings in the comment that explains its verdict, in place of new review threads. That applies while your policy file, or every rule that names the classifier and matches a changed file, says [`mode: observe`](approvals-policy.md#rule-keys).
 
 #### [](#labels)`labels`
 
-Don’t grant `labels` where a label gates a merge, a deploy, or a workflow. A label that a run adds is a real label on the pull request, and anything that reads labels can act on it.
+Don’t grant `labels` where a label gates a merge, a deploy, or a workflow. A label that a run adds is a real label on the pull request, and anything that reads labels can act on it. For example, once a maintainer [vouches for a fork’s commit](approvals-pull-requests.md#pull-requests-from-forks-and-outside-contributors), the pull request’s text could steer a run into adding a `safe-to-test` label that starts a workflow with your secrets.
 
 #### [](#reviewers)`reviewers`
 

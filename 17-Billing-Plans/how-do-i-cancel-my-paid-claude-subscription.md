@@ -2,11 +2,13 @@
 title: "Cancel your Pro, Max, or Ultra subscription | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8325617-how-do-i-cancel-my-paid-claude-subscription"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-18T06:27:44Z"
+fetched_at: "2026-12-19T06:27:47Z"
 tags: ["billing", "desktop"]
 ---
 
 # Cancel your Pro, Max, or Ultra subscription
+
+Updated today
 
 
 You may cancel your Pro, Max, or Ultra plan subscription at any time by following the cancellation instructions for the platform you signed up on. Your cancellation will take effect at the end of your current billing period and you can continue using your paid plan until then.
@@ -22,6 +24,8 @@ You may cancel your Pro, Max, or Ultra plan subscription at any time by followin
 - If you have unused limit resets, use them before your plan ends. We can't guarantee they'll be available if you resubscribe. Learn more about **[limit resets](https://support.claude.com/en/articles/17007452)**.
 
 - If you use Personal Finance, you can’t open it after your paid plan ends, and your banks stay linked until you unlink them. If you don’t plan to come back, unlink your banks before your plan ends. Learn more in **[Use Personal Finance in Claude](../15-Claude-AI-Features/use-personal-finance-with-claude.md)**.
+
+- If you use Claude Duet, you can't open it after your paid plan ends, and your scheduled tasks are put on hold. Your Claude Duet data is kept, so it's there if you resubscribe. If you don't want us to keep it, **[delete your Claude Duet data](../15-Claude-AI-Features/get-started-with-claude-duet-claude-help-center.md#h_74900eacac)** before your plan ends.
 
 ## Cancel your Pro, Max, or Ultra subscription on Claude and Claude Desktop
 

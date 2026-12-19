@@ -2,7 +2,7 @@
 title: "Pendo Claude Managed Agents case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/pendo-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:28:50Z"
+fetched_at: "2026-12-19T06:28:19Z"
 tags: ["agents", "case-studies"]
 ---
 

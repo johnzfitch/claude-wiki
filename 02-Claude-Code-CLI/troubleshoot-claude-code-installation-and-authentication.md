@@ -2,7 +2,7 @@
 title: "Troubleshoot Claude Code installation and authentication | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14552646-troubleshoot-claude-code-installation-and-authentication"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:27:31Z"
+fetched_at: "2026-12-19T06:27:30Z"
 tags: ["api", "authentication", "bedrock", "claude-code", "vertex"]
 ---
 

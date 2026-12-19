@@ -6,14 +6,14 @@ fetched_at: "2026-12-18T06:27:47Z"
 tags: ["api", "authentication", "billing", "cli"]
 ---
 
-2.  [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md)
+2.  [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md)
 
 # Set up your app for Linked billing
 
 Register your product as an OAuth app in the Claude Console and give your back end an identity that can bill your customers with Linked billing.
 
 Feature  
-- [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md)
+- [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md)
 
 Feature of  
 - [Messages API](../Guides/build-with-claude-working-with-messages.md)
@@ -31,13 +31,13 @@ Header
 - 
   Copy`user-profiles-billing-2026-10-01`
 
-[Availability details](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)[Details](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)
+[Availability details](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)[Details](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)
 
 
 
 Claude Platform OAuth is a Beta Service: prerelease software provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Endpoints, parameters, and behavior can change during the beta. It might not be suitable for production use.
 
-With [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md), your customers pay for the Claude usage in your product through their own Claude organization. Before any customer can link, you set up your app once in the Claude Console.
+With [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md), your customers pay for the Claude usage in your product through their own Claude organization. Before any customer can link, you set up your app once in the Claude Console.
 
 When you’re done, your app has a client ID, [client authentication](#set-up-client-authentication), an [operator service account](#service-account), and a [default workspace](#default-workspace). You’ve also chosen [whether to get refresh tokens](#choose-whether-to-get-refresh-tokens). The end of the page covers changes to an app that customers already use.
 
@@ -195,7 +195,7 @@ After you change or archive the operator service account, `auth.claude.com` refu
 
 To recover, make sure that your back end authenticates as the new operator service account. The account must be a member of the app’s default workspace. Then, link again each customer whose tokens you use. Customers whom you bill only as the operator service account need nothing more.
 
-**If you archived it:** Nothing can bill as your app, and `auth.claude.com` refuses every code exchange, until the app has a new operator service account. The Console says that the service account no longer exists and displays a **Delete app** button, but you don’t need to delete the app. If the app’s default workspace is archived too, the Console can’t select a new service account: contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
+**If you archived it:** Nothing can bill as your app, and `auth.claude.com` refuses every code exchange, until the app has a new operator service account. The Console says that the service account no longer exists and displays a **Delete app** button, but you don’t need to delete the app. If the app’s default workspace is archived too, the Console can’t select a new service account: contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
 
 A person with the Admin or Billing role at each customer has to link again, so agree on a time with them first. Then:
 
@@ -251,4 +251,4 @@ To give such a customer their own tokens:
 
 The button that sends a customer from your product to approve your app
 
-[PreviousLinked billing](manage-claude-oauth-apps-organization-billing-connections.md)[NextLink and bill a customer](manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md)
+[PreviousLinked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md)[NextLink and bill a customer](manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md)

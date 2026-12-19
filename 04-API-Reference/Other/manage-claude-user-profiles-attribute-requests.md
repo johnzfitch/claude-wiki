@@ -36,7 +36,7 @@ Let Claude Code add user profiles to your code
 
 You need the following:
 
-- **An organization for end-customer traffic:** You create user profiles in the organization that serves your end customers. To find out whether your own usage needs an organization of its own, ask your account team or, if you don’t have one, [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
+- **An organization for end-customer traffic:** You create user profiles in the organization that serves your end customers. To find out whether your own usage needs an organization of its own, ask your account team or, if you don’t have one, [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
 - **Credentials for that organization:** To create and manage user profiles, use a [workload identity federation](manage-claude-workload-identity-federation.md) or OAuth token with the `workspace:developer` scope, or a Developer API key. A workload identity federation token is a short-lived Anthropic token that you get in exchange for one from your own identity provider. The credential also needs [the developer role or higher](#which-role-a-credential-needs). A person needs it in the organization, because a workspace role isn’t enough. To send user profile IDs, any credential from that organization that can call the Messages API works. You don’t need an Admin API key.
 - **On a Microsoft Foundry deployment hosted on Anthropic, a linked organization:** The organization that holds your Foundry resource has to be linked to the one that holds your user profiles. Until then, your Foundry requests can’t carry those user profile IDs. See [If you use Microsoft Foundry](manage-claude-user-profiles-platforms.md#microsoft-foundry).
 
@@ -213,7 +213,7 @@ Here’s how the API handles the ID:
 - **No ID:** The request isn’t attributed to any end customer.
 - **A malformed or unrecognized ID:** The Claude API rejects the request with a `400`. See [If a request returns a `400`](#if-a-request-returns-a-400).
 
-To bill a user profile’s requests to that customer’s own Claude organization, see [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md).
+To bill a user profile’s requests to that customer’s own Claude organization, see [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md).
 
 ### Identify one person within a company
 
@@ -231,7 +231,7 @@ You can also check in these ways, which don’t need the usage report:
 
 - **Count in your own logs:** Log the ID with each request, and then count the end-customer requests that went out without it. Your logs show what you sent, though, not what arrived.
 - **Test each code path:** Send one request with a malformed ID, such as `not-a-profile`, and the same request with a real ID. If the first returns a `400` and the second succeeds, the API reads the ID on that path. If the first succeeds, it doesn’t.
-- **Spot-check one request:** On the Claude API, open a request on the [**Logs**](platform-claude-com-playground.md) page in the Claude Console. If it carried a user profile ID, it shows the ID as **User profile**. The page lists Messages API requests from the last 30 days, but not batch, Claude Code, Claude Agent SDK, or Claude Managed Agents requests.
+- **Spot-check one request:** On the Claude API, open a request on the [**Logs**](spending-cost.md) page in the Claude Console. If it carried a user profile ID, it shows the ID as **User profile**. The page lists Messages API requests from the last 30 days, but not batch, Claude Code, Claude Agent SDK, or Claude Managed Agents requests.
 - **Ask for confirmation:** Ask your account team what share of your end-customer requests carry a user profile ID.
 
 ## Rules and special cases

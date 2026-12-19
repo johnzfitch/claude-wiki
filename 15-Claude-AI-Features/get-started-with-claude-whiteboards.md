@@ -2,13 +2,11 @@
 title: "Get started with Claude Whiteboards | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:27:39Z"
+fetched_at: "2026-12-19T06:27:40Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with Claude Whiteboards
-
-Updated today
 
 
 Claude Whiteboards is a shared board for thinking through ideas with Claude. Talk, type, or sketch, and Claude organizes your ideas into diagrams, flows, and groups on the board. This guide covers starting a whiteboard, working on it with Claude and your team, using it in a call, and turning it into a doc or deck.

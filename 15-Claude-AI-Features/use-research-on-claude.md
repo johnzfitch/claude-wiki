@@ -2,7 +2,7 @@
 title: "Use research on Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11088861-use-research-on-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:27:15Z"
+fetched_at: "2026-12-19T06:27:11Z"
 tags: ["claude-ai", "search"]
 ---
 
@@ -15,7 +15,7 @@ Research is available for users with paid Claude plans (Pro, Max, Ultra, Team, o
 
 ## Enable or disable research
 
-**Important:** You must have **[web search](enable-and-use-web-search-claude-help-center.md)** turned on for research to function.
+**Important:** You must have **[web search](https://support.claude.com/en/articles/10684626)** turned on for research to function.
 
 Click the “+” button on the bottom left of your chat interface, then "Research." On Claude Mobile, if you don't see it, tap “More” first. A blue indicator will appear on the bottom of the chat window. Click the indicator again to disable research.
 

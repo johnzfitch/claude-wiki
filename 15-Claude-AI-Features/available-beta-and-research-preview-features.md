@@ -2,7 +2,7 @@
 title: "Available beta and research preview features | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14503520-available-beta-and-research-preview-features"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:27:51Z"
+fetched_at: "2026-12-19T06:27:29Z"
 tags: ["claude-ai", "search"]
 ---
 
@@ -49,4 +49,4 @@ This table below lists the beta and research preview features currently availabl
 
 ## Share feedback
 
-Feedback on beta and research preview features helps inform our decisions. You can share feedback with **[our Support team](how-to-get-support.md)**.
+Feedback on beta and research preview features helps inform our decisions. You can share feedback with **[our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.

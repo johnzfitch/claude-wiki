@@ -2,7 +2,7 @@
 title: "Claude Cowork | Claude by Anthropic"
 source_url: "https://www.claude.com/product/cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:28:49Z"
+fetched_at: "2026-12-19T06:26:17Z"
 tags: ["claude-ai", "plugins"]
 ---
 
@@ -14,7 +14,7 @@ Claude Cowork completes tasks you can steer from anywhere. Give it a goal, and i
 
 [Download for macOS](https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect)[Talk to sales](https://www.claude.com/contact-sales)
 
-Works with a paid plan. Rolling out on web, mobile. Not on a paid plan? [Upgrade now](../17-Billing-Plans/pricing.md)
+Claude Cowork is now part of Claude. Some organizations still have it separately. [Read what changed](https://www.claude.com/resources/articles/cowork-is-now-claude).
 
 ## Core capabilities
 

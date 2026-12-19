@@ -2,8 +2,7 @@
 title: "Claude in Chrome | Claude by Anthropic"
 source_url: "https://www.claude.com/claude-for-chrome"
 category: "03-IDE-Integrations"
-fetched_at: "2026-12-18T06:27:02Z"
-last_modified: "Fri, 18 Dec 2026 06:20:44 GMT"
+fetched_at: "2026-12-19T06:26:13Z"
 tags: ["claude-code", "ide"]
 ---
 
@@ -145,7 +144,7 @@ Claude in Chrome is a browser extension that lets Claude work on the web pages y
 
 Claude uses a browser two ways:
 
-If you already use Claude in Chrome, that stays your default and Claude keeps working in your Chrome browser, where you're already signed in. Switch anytime in Settings → Capabilities → Preferred browser.
+If you already use Claude in Chrome, that stays your default and Claude keeps working in your Chrome browser, where you're already signed in. Switch anytime in Settings → Capabilities (or Settings → Cowork if you still see Chat and Cowork separately) → Preferred browser.
 
 Claude now includes its own built-in browser, so it can spin up work on its own without taking over your screen, and your work stays safe. There’s nothing to install. If you're new to browser use, Claude uses the built-in browser by default.
 

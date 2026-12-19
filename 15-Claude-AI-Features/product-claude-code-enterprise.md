@@ -2,7 +2,8 @@
 title: "Claude Code for Enterprise | The AI coding agent for businesses"
 source_url: "https://www.claude.com/product/claude-code/enterprise"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:29:44Z"
+fetched_at: "2026-12-19T06:26:10Z"
+last_modified: "Sat, 19 Dec 2026 06:18:38 GMT"
 tags: ["agents", "claude-ai", "claude-code", "enterprise"]
 ---
 

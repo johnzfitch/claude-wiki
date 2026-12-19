@@ -74,7 +74,7 @@ Attaching a key is permanent. You can’t detach the key or swap it for a differ
 
     To attach your key, follow these steps for each workspace that will use it:
 
-    1.  Go to the [Data retention](platform-claude-com-playground.md) page in the Claude Console and select the workspace at the top.
+    1.  Go to the [Data retention](spending-cost.md) page in the Claude Console and select the workspace at the top.
     2.  Select your key under **Encryption key** and save.
 
     If the workspace uses Anthropic-managed storage, there’s nothing more to do.

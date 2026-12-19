@@ -2,11 +2,13 @@
 title: "Get started with Claude in Chrome | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:27:19Z"
+fetched_at: "2026-12-19T06:27:16Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
 # Get started with Claude in Chrome
+
+Updated today
 
 
 Claude in Chrome is a browser extension that allows Claude to read, click, and navigate websites alongside you. You can launch Claude in Chrome tasks from the side panel in your Chrome browser, or through Claude Cowork or Claude Code.
@@ -15,7 +17,7 @@ Claude in Chrome is a browser extension that allows Claude to read, click, and n
 
 Claude in Chrome is available on paid plans (Pro, Max, Ultra, Team, and Enterprise), in the Chrome side panel, Claude Cowork, and Claude Code. The side panel runs as a Claude Cowork session. On Enterprise plans, this requires an owner to enable Claude in Chrome and Cowork in the cloud; until then, the side panel uses the classic experience.
 
-**Important:** Claude in Chrome allows Claude to interact directly with websites on your behalf. Claude in Chrome is enhanced with our safety classifiers but is still risky. Please review **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely)** before use.
+**Important:** Claude in Chrome allows Claude to interact directly with websites on your behalf. Claude in Chrome is enhanced with our safety classifiers but is still risky. Please review **[Use Claude in Chrome safely](using-claude-in-chrome-safely.md)** before use.
 
 ------------------------------------------------------------------------
 
@@ -72,7 +74,7 @@ The side panel is a good fit for in-the-moment browsing tasks:
 
 - Walk through a task on a site step by step while you watch.
 
-The side panel starts in "Automatically approve" mode: Claude works continuously, reviews each action for safety, and pauses to ask you when something needs your approval. If you switch to a different mode, **the side panel keeps your choice for future sessions**. Learn more in the [**Claude in Chrome permissions guide**](claude-in-chrome-permissions-guide-claude-help-center.md).
+The side panel starts in "Automatically approve" mode: Claude works continuously, reviews each action for safety, and pauses to ask you when something needs your approval. If you switch to a different mode, **the side panel keeps your choice for future sessions**. Learn more in the [**Claude in Chrome permissions guide**](https://support.claude.com/en/articles/12902446).
 
 **Note:** On Enterprise plans, the Cowork side panel requires your admin to enable Cowork in the cloud and Claude in Chrome for your organization. If you see the classic side panel, contact your admin. Learn more in **[Claude in Chrome admin controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls.md#h_bdb63199e1)**.
 
@@ -159,6 +161,14 @@ Claude has built-in knowledge of how to navigate popular platforms including Sla
 ### Sign in with 1Password
 
 When a task requires signing in, Claude can request the login from 1Password instead of stopping at the login page. You approve each request with biometrics, and 1Password fills the credential directly so Claude never sees your password or one-time code. 1Password for Claude is in beta on macOS. Learn more in **[Get started with 1Password for Claude](https://support.claude.com/en/articles/15936181)**.
+
+### Sign in with the secure form
+
+When a task requires signing in, Claude can show you a secure sign-in form in Claude Desktop, on the computer where Chrome is open. Check that the form names the site you expect, then enter your password or one-time code. The browser fills it in for you. Support for PINs and API keys is rolling out gradually. Claude can also look for a one-time code in your connected apps, such as email, and ask you to approve it.
+
+The form and codes work in chats and Cowork tasks when Claude Desktop is open on macOS or Windows. They aren't available for some organizations, including those that have enabled HIPAA. Learn more about what Claude can see in **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)**.
+
+The form isn't available on every site. If it doesn't appear, sign in on the site yourself, and don't type your password into the chat.
 
 ### Background workflows
 

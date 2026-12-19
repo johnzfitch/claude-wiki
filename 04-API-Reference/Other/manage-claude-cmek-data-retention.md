@@ -2,21 +2,15 @@
 title: "CMEK, data retention, and ZDR - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-data-retention"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:24:27Z"
+fetched_at: "2026-12-19T06:26:23Z"
 tags: ["api"]
 ---
 
+2.  [Encryption keys (CMEK)](manage-claude-cmek.md)
+
 # CMEK, data retention, and ZDR
 
-Copy page
-
-
-
 Why a workspace with a key retains data, what that means for ZDR, and what Anthropic can preserve outside your key.
-
-Copy page
-
-
 
 On Claude Platform, customer-managed encryption keys (CMEK) and [legacy zero data retention (Legacy ZDR)](manage-claude-api-and-data-retention.md) can’t share a workspace. On Claude Enterprise, an organization can use CMEK and Claude Code ZDR together.
 
@@ -30,9 +24,13 @@ After you attach a key, you can’t turn off data retention for that workspace. 
 
 ## In a Legacy ZDR organization
 
-A Legacy ZDR organization on Claude Platform can use CMEK. You switch one workspace to **Standard data retention**, accept the data retention terms, and attach your key to it. The workspace you switch can’t be the default workspace, whose retention follows the organization’s. Your other workspaces keep Legacy ZDR.
+A Legacy ZDR organization on Claude Platform can use CMEK in a workspace that you switch to **Standard data retention**. Your other workspaces keep Legacy ZDR.
 
-[Choose your setup page](manage-claude-cmek.md#set-it-up) and follow its attach step.
+
+
+If you attach a key to the default workspace, you can’t turn off retention there, even for [requests from people who didn’t choose a workspace](manage-claude-api-and-data-retention.md#retention-in-the-default-workspace).
+
+To start, [choose your setup page](manage-claude-cmek.md#set-it-up). In its attach step, you switch the workspace, attach your key, and accept the data retention terms.
 
 ## Limited preservation outside your key
 
@@ -43,3 +41,5 @@ In three narrow cases, Anthropic may preserve specific records under Anthropic-m
 - Violations of Section D.4 of Anthropic’s [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) or equivalent terms in a customer’s other applicable agreement with Anthropic
 
 Outside of [CSAM screening](../../22-Safety-Policy/csam-detection-and-reporting.md), preservation requires a human reviewer’s explicit decision and follows Anthropic’s [retention policy for commercial data](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data). For every instance of preservation, a corresponding [Compliance API Activity Feed](manage-claude-compliance-activity-feed.md) event is generated with a reason code conveying the purpose of the preservation. See [CMEK content preservation](manage-claude-access-transparency.md#cmek-content-preservation) for details. Safety screening metadata is retained under Anthropic-managed encryption and remains readable after key revocation. These are records derived from Anthropic’s automated safety scans, such as pattern identifiers and match indicators, not conversation content.
+
+[PreviousHow it works](manage-claude-cmek-how-it-works.md)[NextCoverage: Claude Platform](manage-claude-cmek-coverage-claude-platform.md)

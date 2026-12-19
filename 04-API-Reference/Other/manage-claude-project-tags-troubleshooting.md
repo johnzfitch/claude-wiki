@@ -2,21 +2,15 @@
 title: "Project tags troubleshooting - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/project-tags/troubleshooting"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:24:20Z"
+fetched_at: "2026-12-19T06:26:38Z"
 tags: ["api"]
 ---
 
+2.  [Classify cost with project tags](manage-claude-project-tags.md)
+
 # Project tags troubleshooting
 
-Copy page
-
-
-
 Fix errors from the Admin API for project tags, and find out why a report shows usage under an unexpected value.
-
-Copy page
-
-
 
 This page lists the errors that the Admin API returns for [project tags](manage-claude-project-tags.md) and the unexpected results that you can see in reports.
 
@@ -90,3 +84,5 @@ If you changed the project tag recently, check the report again later. See [When
 - **The usage came before the tag:** See [Set a project’s tags](manage-claude-project-tags.md#set-a-projects-tags).
 - **The usage has no project:** See [Project tags considerations](manage-claude-project-tags.md#considerations).
 - **The project was upgraded:** See [Upgraded projects](manage-claude-project-tags-project-ids.md#upgraded-projects).
+
+[PreviousProject IDs](manage-claude-project-tags-project-ids.md)[NextProject tag rules and limits](manage-claude-project-tags-rules-and-limits.md)

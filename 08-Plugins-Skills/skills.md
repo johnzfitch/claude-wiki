@@ -2,8 +2,8 @@
 title: "Extend Claude with skills - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/skills"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-17T06:20:26Z"
-last_modified: "Thu, 17 Dec 2026 05:36:22 GMT"
+fetched_at: "2026-12-19T06:26:16Z"
+last_modified: "Sat, 19 Dec 2026 04:43:10 GMT"
 tags: ["claude-code", "plugins", "skills"]
 ---
 
@@ -343,7 +343,7 @@ In a terminal or VS Code session, a synced skill’s `!` lines, `@` file referen
 
 ### [](#skills-from-mcp-servers)Skills from MCP servers
 
-[MCP servers can provide skills](../06-MCP-Tools/General/mcp.md#use-skills-from-mcp-servers). Using them requires Claude Code v2.1.331 or later. Claude reads a skill’s supporting files from the server as [MCP resources](../06-MCP-Tools/General/mcp.md#use-mcp-resources). For prompts and rules, see [Approvals for MCP skills](../06-MCP-Tools/General/mcp.md#approvals-for-mcp-skills).
+[MCP servers can provide skills](../06-MCP-Tools/General/mcp.md#use-skills-from-mcp-servers). Using them requires Claude Code v2.1.331 or later. Skills from [claude.ai connectors](../06-MCP-Tools/General/mcp.md#use-mcp-servers-from-claude-ai) require v2.1.347 or later. Claude reads a skill’s supporting files from the server as [MCP resources](../06-MCP-Tools/General/mcp.md#use-mcp-resources). For prompts and rules, see [Approvals for MCP skills](../06-MCP-Tools/General/mcp.md#approvals-for-mcp-skills).
 
 #### [](#features-claude-code-ignores-in-mcp-skills)Features Claude Code ignores in MCP skills
 

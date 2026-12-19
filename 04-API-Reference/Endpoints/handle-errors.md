@@ -2,21 +2,13 @@
 title: "Handle errors - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/handle-errors"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-11T06:23:57Z"
+fetched_at: "2026-12-19T06:26:31Z"
 tags: ["api"]
 ---
 
 # Handle errors
 
-Copy page
-
-
-
 Use the SDK to catch Claude API errors by error code, HTTP status, or connection failure and to handle an error that arrives in a stream.
-
-Copy page
-
-
 
 Use the SDK to catch Claude API errors by error code, HTTP status, or connection failure and to handle an error that arrives in a stream. To learn what each error means or to call the API without the SDK, see [Claude API errors](errors.md).
 
@@ -41,6 +33,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -108,6 +102,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -139,3 +135,5 @@ A stream can fail in two other ways:
 - **The connection drops in mid-stream:** No error event arrives, and the connection branch in [Catch errors by kind](#catch-errors-by-kind) might not catch the error. To find what does, see [SDK error types](errors.md#sdk-error-types).
 
 To continue the response after a stream fails, see [Error recovery](../Guides/build-with-claude-streaming.md#error-recovery).
+
+[PreviousClaude API errors](errors.md)[NextMessages API](https://platform.claude.com/docs/en/api/http/messages)

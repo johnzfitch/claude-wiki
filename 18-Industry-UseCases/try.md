@@ -2,13 +2,13 @@
 title: "TRY Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/try"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:29:39Z"
+fetched_at: "2026-12-19T06:27:43Z"
 tags: ["case-studies", "enterprise"]
 ---
 
 # TRY accelerates creative excellence with Claude
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services

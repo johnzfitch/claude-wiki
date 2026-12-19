@@ -2,7 +2,8 @@
 title: "Inscribe Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/inscribe"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:28:42Z"
+fetched_at: "2026-12-19T06:28:11Z"
+last_modified: "Sat, 19 Dec 2026 06:17:09 GMT"
 tags: ["api", "case-studies", "security"]
 ---
 

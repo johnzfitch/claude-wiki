@@ -2,13 +2,13 @@
 title: "Safeguards \\ Anthropic"
 source_url: "https://www.anthropic.com/news/safeguards"
 category: "19-Reference"
-fetched_at: "2026-12-18T06:28:27Z"
+fetched_at: "2026-12-19T06:27:27Z"
 tags: ["news-research"]
 ---
 
 # Safeguards
 
-22
+23
 
 ARTICLES
 
@@ -25,6 +25,18 @@ Title
 
 Description
 
+
+  ### Expanding our safeguards on AI research
+
+  Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.
+
+  Dec 18, 2026
+
+  Dec 18, 2026
+
+  ### Expanding our safeguards on AI research
+
+  Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.
 
   ### Preparing for the 2026 US midterms
 
@@ -298,7 +310,7 @@ Description
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 

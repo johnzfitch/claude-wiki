@@ -2,11 +2,13 @@
 title: "Use Claude Cowork on Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-18T06:27:27Z"
+fetched_at: "2026-12-19T06:27:27Z"
 tags: ["billing", "enterprise", "plugins", "security"]
 ---
 
 # Use Claude Cowork on Team and Enterprise plans
+
+Updated today
 
 
 This article explains important limitations and considerations for Team and Enterprise organizations using Claude Cowork.
@@ -25,7 +27,7 @@ The new Claude experience, which combines chat and Cowork, is available on Pro, 
 
 - **[Set up and manage the new unified Claude experience for your Team organization](https://support.claude.com/en/articles/18342806)**
 
-- **[Set up and manage the new unified Claude experience for your Enterprise organization](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)**
+- **[Set up and manage the new unified Claude experience for your Enterprise organization](https://support.claude.com/en/articles/17444462)**
 
 ------------------------------------------------------------------------
 
@@ -51,7 +53,7 @@ Claude Cowork is on by default, but organization owners can manually disable it.
 
 4.  Toggle off to disable Cowork for all users in your organization.
 
-This toggle controls whether Cowork is available at all. Whether sessions can run in the cloud is a separate control.
+This toggle controls whether Cowork is available at all. It doesn't turn off Claude Duet. Whether sessions can run in the cloud is a separate control.
 
 **Note:** This is an organization-wide setting. On Enterprise plans, you can use groups and custom roles to enable Cowork for specific teams. See **[Access controls](#h_8465b1b558)** below.
 
@@ -61,13 +63,13 @@ For Team and Enterprise plans, there's a separate organization-wide toggle in **
 
 - **Team plans:** on by default. An owner can turn it off any time from the "Run Cowork in the cloud" toggle.
 
-- **Enterprise plans:** off by default. When an owner turns on "Cowork in the cloud," it's on for every member with the User, Admin, Owner, or Primary Owner role. Members whose role is set to "Custom" get it only if one of their custom roles includes the Cowork in the cloud capability. See **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**. With the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode), Cowork in the cloud isn't available, and no setting turns it on.
+- **Enterprise plans:** off by default. When an owner turns on "Cowork in the cloud," it's on for every member with the User, Admin, Owner, or Primary Owner role. Members whose role is set to "Custom" get it only if one of their custom roles includes the Cowork in the cloud capability. See **[Manage custom roles on Enterprise plans](manage-custom-roles-on-enterprise-plans.md)**. With the HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode), Cowork in the cloud isn't available, and no setting turns it on.
 
 ### Enable or disable the built-in browser
 
 Claude can use the web in Cowork in two ways: a browser built into the Claude Desktop app, or your users' own Chrome browser through the Claude in Chrome extension. You can enable one, both, or neither.
 
-- **Built-in browser:** Controlled from **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. On Team plans, it's on by default. Team owners can turn it off anytime. On Enterprise plans, it's on by default unless you've turned it off. In organizations that have enabled HIPAA, the built-in browser stays off until an Owner turns it on in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. With the **[HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md)**, the built-in browser isn't available, and no setting turns it on. When it's off, users can't open the built-in browser and Claude can't use it.
+- **Built-in browser:** Controlled from **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. On Team plans, it's on by default. Team owners can turn it off anytime. On Enterprise plans, it's on by default unless you've turned it off. In organizations that have enabled HIPAA, the built-in browser stays off until an Owner turns it on in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. With the **[HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)](https://support.claude.com/en/articles/17318731)**, the built-in browser isn't available, and no setting turns it on. When it's off, users can't open the built-in browser and Claude can't use it.
 
 - **Claude in Chrome:** Controlled from **[Organization settings](https://claude.ai/admin-settings/browser-extension)**, and users' browsers still need the extension deployed or installed. See **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128)**.
 
@@ -103,7 +105,7 @@ When the setting is off:
 
 Read-only tools are exempt only when the connector annotates them as read-only. Most custom connectors don't annotate their tools, so every tool on those connectors is gated.
 
-On Enterprise plans, this setting works alongside custom role grants, and the most restrictive layer wins. Role grants can't override it. For the full layering model, see **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_979e558d00)**.
+On Enterprise plans, this setting works alongside custom role grants, and the most restrictive layer wins. Role grants can't override it. For the full layering model, see **[Manage custom roles on Enterprise plans](manage-custom-roles-on-enterprise-plans.md#h_979e558d00)**.
 
 ### Plugins
 
@@ -117,7 +119,7 @@ For details on what members can do with plugins, see **[Use plugins in Claude](h
 
 Projects in Cowork let users organize tasks into dedicated workspaces with their own files, links, instructions, and memory. Projects are available to all Cowork users. There are no separate admin controls for projects, so owners cannot restrict project creation at the organization level at this time.
 
-Projects are available wherever members use Cowork. Projects tied to a local folder support Cowork sessions on desktop only. For local sessions, project data is stored on the user's computer; for sessions in the cloud, projects are saved with the member's Claude account. For full details, see **[Organize your tasks with projects in Cowork](https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-cowork).**
+Projects are available wherever members use Cowork. Projects tied to a local folder support Cowork sessions on desktop only. For local sessions, project data is stored on the user's computer; for sessions in the cloud, projects are saved with the member's Claude account. For full details, see **[Organize your tasks with projects in Cowork](../15-Claude-AI-Features/organize-your-tasks-with-projects-in-cowork.md).**
 
 ------------------------------------------------------------------------
 
@@ -133,7 +135,7 @@ Owners can create plugin marketplaces to distribute curated plugins across their
 
 - **Not available** — Hidden from members. Useful for staging or deprecating plugins.
 
-On Enterprise plans, admins can also override these preferences for specific groups—for example, auto-installing a plugin for one team while hiding it from everyone else. For details, see **[Manage plugins for your organization](../22-Safety-Policy/manage-cowork-plugins-for-your-organization.md)**.
+On Enterprise plans, admins can also override these preferences for specific groups—for example, auto-installing a plugin for one team while hiding it from everyone else. For details, see **[Manage plugins for your organization](https://support.claude.com/en/articles/13837433-manage-cowork-plugins-for-your-organization)**.
 
 ------------------------------------------------------------------------
 
@@ -147,7 +149,7 @@ Cowork now surfaces your organization's branding, including a redesigned home sc
 
 **Note:** For the most up-to-date and extensive guide see **[Cowork security best practices](https://trust.anthropic.com/resources?s=uukz8hyx7jmdmo80lys36s&name=claude-cowork-security-best-practices)**.
 
-**Important:** On a HIPAA-ready Enterprise plan, after the Primary Owner applies the HIPAA configuration to Claude Code (local mode) and Cowork (local mode), your Business Associate Agreement (BAA) covers Cowork sessions in Claude Desktop. Without that configuration, Cowork is available but not covered under your BAA. With that configuration applied, Cowork in the cloud isn't available. See **[Use Claude Code (local mode) and Cowork (local mode) on a HIPAA-ready Enterprise plan](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md)**.
+**Important:** On a HIPAA-ready Enterprise plan, after the Primary Owner applies the HIPAA configuration to Claude Code (local mode) and Cowork (local mode), your Business Associate Agreement (BAA) covers Cowork sessions in Claude Desktop. Without that configuration, Cowork is available but not covered under your BAA. With that configuration applied, Cowork in the cloud isn't available. See **[Use Claude Code (local mode) and Cowork (local mode) on a HIPAA-ready Enterprise plan](https://support.claude.com/en/articles/17318731)**.
 
 ### Monitoring
 
@@ -191,4 +193,4 @@ Cowork respects your organization's current network egress permissions. Before e
 
 Network settings are applied when a new Cowork session is created. If you change the network access mode or add domains to the allowlist during an active conversation, those changes won't take effect in that session. Start a new conversation for the updated settings to apply.
 
-Network egress permissions don't apply to the web fetch or **[web search](https://support.claude.com/en/articles/10684626-enabling-and-using-web-search)** tools, to artifacts, or to MCPs, including Claude in Chrome. Web fetch runs server-side and is limited to search results and URLs you've shared. Team and Enterprise owners can turn off web search for Cowork and Chat in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. They can also turn off Claude in Chrome in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**.
+Network egress permissions don't apply to the web fetch or **[web search](../15-Claude-AI-Features/enabling-and-using-web-search.md)** tools, to artifacts, or to MCPs, including Claude in Chrome. Web fetch runs server-side and is limited to search results and URLs you've shared. Team and Enterprise owners can turn off web search for Cowork and Chat in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. They can also turn off Claude in Chrome in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**.

@@ -2,7 +2,7 @@
 title: "How can I access the Claude API? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8114521-how-can-i-access-the-claude-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-18T06:27:43Z"
+fetched_at: "2026-12-19T06:27:45Z"
 tags: ["api"]
 ---
 

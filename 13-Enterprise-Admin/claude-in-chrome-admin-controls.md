@@ -2,11 +2,13 @@
 title: "Claude in Chrome admin controls | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-18T06:28:10Z"
+fetched_at: "2026-12-19T06:27:23Z"
 tags: ["desktop", "enterprise"]
 ---
 
 # Claude in Chrome admin controls
+
+Updated today
 
 
 This article explains how Team and Enterprise owners can manage Claude in Chrome for their organization. Claude in Chrome is a browser extension that allows Claude to read, click, and navigate websites on behalf of your users. As an owner, you control whether the extension is available for users to install and which sites they can access.
@@ -27,7 +29,7 @@ To manage Claude in Chrome settings for your organization:
 
 ## Enable or disable the extension
 
-**Important:** Before enabling Claude in Chrome for your organization, review **[Use Claude in Chrome safely](../15-Claude-AI-Features/use-claude-in-chrome-safely-claude-help-center.md)** to understand the risks of browser-based AI, including the prompt injection classifiers, the safeguards in place, and remaining risks.
+**Important:** Before enabling Claude in Chrome for your organization, review **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)** to understand the risks of browser-based AI, including the prompt injection classifiers, the safeguards in place, and remaining risks.
 
 Under **Browser access**, use the **Claude in Chrome** toggle to turn it on or off for your entire organization.
 
@@ -53,6 +55,10 @@ The list applies to your whole organization, and it also limits which sites Clau
 
 **Note:** The allowlist and blocklist govern what URLs Claude can navigate to and act on. If a user manually types a blocked URL into the built-in browser, the page still loads with a "This site is blocked by your organization's policy" banner and Claude's tools are disabled on that page.
 
+## Control CAPTCHA attempts
+
+Owners can choose whether users can let Claude try CAPTCHAs. It's off by default. Learn more in **[Set up browser use in Claude Cowork for Team and Enterprise plans](../17-Billing-Plans/set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans.md)**.
+
 ## Enable the Cowork side panel
 
 On Enterprise plans, the Claude in Chrome side panel can run as a Claude Cowork session once it’s enabled for your organization. Side panel sessions are saved to users' history, move with them across surfaces, and support their skills, plugins, and connectors. Until you enable it, users see the classic side panel.
@@ -63,7 +69,7 @@ With the HIPAA configuration applied to Claude Code (local mode) and Cowork (loc
 
 1.  Enable Cowork in the cloud for your organization in **[Organization settings \> Cowork](https://claude.ai/admin-settings/cowork)**. See **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879)**.
 
-2.  Navigate to **[Organization settings \> Capabilities](https://claude.ai/admin-settings/browser-extension)** and, under **Browser access**, turn **Claude in Chrome** on.
+2.  Navigate to **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)** and, under **Browser access**, turn **Claude in Chrome** on.
 
 3.  Deploy the extension through your Chrome management tools, or have users install it from the **Chrome Web Store**.
 
@@ -74,6 +80,12 @@ If your organization already uses Claude in Chrome, users will see the Cowork si
 1Password for Claude lets macOS users complete tasks that require signing in, with 1Password filling the credential directly on the page so Claude never sees the password or one-time code. The integration is off by default for your organization.
 
 Once enabled, eligible users will see the integration surfaced in Claude Desktop. Users also need the 1Password desktop app, the 1Password browser extension, Claude Desktop, and Claude in Chrome installed on a Mac. For setup details and requirements, see **[Get started with 1Password for Claude](https://support.claude.com/en/articles/15936181)**.
+
+## Control one-time sign-in codes
+
+Claude can look for a one-time sign-in code in a user's connected apps, such as email, and ask the user to approve it. To turn this on or off, navigate to **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)** and find **One-time sign-in codes**. The default depends on your plan.
+
+Users can also enter passwords and codes themselves in a secure sign-in form, which doesn't have its own setting. Learn more about both in **[Set up browser use in Claude Cowork for Team and Enterprise plans](https://support.claude.com/en/articles/16635803)**.
 
 ## Manage user access on Claude Desktop
 
@@ -109,7 +121,7 @@ To test Claude in Chrome with a subset of users before broader rollout:
 
 3.  Use your IT controls to limit which employees can install the extension.
 
-4.  Share **[Use Claude in Chrome safely](../15-Claude-AI-Features/use-claude-in-chrome-safely-claude-help-center.md)** with pilot users.
+4.  Share **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)** with pilot users.
 
 5.  Gather feedback and expand access over time.
 
@@ -127,6 +139,6 @@ We recommend sharing these resources with users before they start using Claude i
 
 - **[Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome)**: Installation and core capabilities
 
-- **[Use Claude in Chrome safely](../15-Claude-AI-Features/use-claude-in-chrome-safely-claude-help-center.md)**: Risks and best practices
+- **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)**: Risks and best practices
 
 - **[Claude in Chrome permissions guide](https://support.claude.com/en/articles/12902446-claude-for-chrome-permissions-guide)**: How users control what Claude can access

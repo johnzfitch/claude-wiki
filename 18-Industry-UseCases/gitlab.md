@@ -2,8 +2,7 @@
 title: "GitLab Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/gitlab"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:28:23Z"
-last_modified: "Fri, 18 Dec 2026 06:23:33 GMT"
+fetched_at: "2026-12-19T06:28:11Z"
 tags: ["api", "case-studies", "git"]
 ---
 

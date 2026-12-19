@@ -2,21 +2,15 @@
 title: "Project tag rules and limits - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/project-tags/rules-and-limits"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:23:49Z"
+fetched_at: "2026-12-19T06:26:28Z"
 tags: ["api"]
 ---
 
+2.  [Classify cost with project tags](manage-claude-project-tags.md)
+
 # Project tag rules and limits
 
-Copy page
-
-
-
 The endpoints, limits, and rules of the Admin API for project tags, including archiving and report timing.
-
-Copy page
-
-
 
 This page lists the rules and limits that apply when you manage [project tags](manage-claude-project-tags.md) through the Admin API.
 
@@ -84,6 +78,7 @@ The Admin API can’t create tag keys or projects. An organization owner also do
 - Archive or restore a value on a tag key’s list
 - Switch a tag key between **Predefined values only** and **Any value**
 - Make a tag key required on newly created projects
+- Allow a tag key on chats and sessions or require it on new ones
 
 ## Rate limits
 
@@ -104,3 +99,5 @@ Follow these rules in code that calls the project tag endpoints:
 - List your tag keys at the start of a run. If that request returns a `404` error, stop the run (see [Every request returns a `404` error](manage-claude-project-tags-troubleshooting.md#every-request-returns-404)).
 - Don’t store `allow_any_value` between runs. An owner can switch it at any time.
 - Treat a project ID as an opaque string, and send it unchanged.
+
+[PreviousProject tags troubleshooting](manage-claude-project-tags-troubleshooting.md)[NextOpenTelemetry](manage-claude-opentelemetry.md)

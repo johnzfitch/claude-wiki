@@ -2,7 +2,7 @@
 title: "Move your personal Claude account to a Team or Enterprise organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization"
 category: "21-Account-Support"
-fetched_at: "2026-12-18T06:27:46Z"
+fetched_at: "2026-12-19T06:27:50Z"
 tags: ["account", "enterprise"]
 ---
 
@@ -74,6 +74,8 @@ Both paths move the same content for each person. Before you confirm, the last s
 - Connections to apps and services. They're turned off, and you'll reconnect each one from your organization account.
 
 - Personal Finance. It isn’t available on Team and Enterprise plans. Unlink your banks before you move.
+
+- Claude Duet chats, tasks, and working notes. Save anything you need before you migrate.
 
 - Custom connectors you added yourself. You'll need to add them again in your organization account, and your organization's policy may not allow them.
 
@@ -189,7 +191,7 @@ If you don't see it:
 
 If you still don't see it, your organization's settings may be the reason. Ask your admin.
 
-If a move fails, your personal account stays open, and we usually send you an email. Some of your work may already be in your organization. Try again. If it fails again, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)**, and don't choose "Start fresh" in the meantime: what hasn't moved yet wouldn't move at all.
+If a move fails, your personal account stays open, and we usually send you an email. Some of your work may already be in your organization. Try again. If it fails again, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)**, and don't choose "Start fresh" in the meantime: what hasn't moved yet wouldn't move at all.
 
 ### If you own both accounts
 
@@ -250,10 +252,10 @@ If you're in a Team or Enterprise organization and want to close your personal a
 
 1.  From your organization account, go to **[Settings \> Account \> Close your personal account](https://claude.ai/settings/account)** and choose "Start fresh." If you bought a paid plan directly from us, it's canceled for you. If you bought it through Google Play, we ask Google Play to cancel it. Check Google Play, and cancel there if your plan is still active (see **[How do refunds work for migrated accounts?](#h_c0aa7afb70)**).
 
-2.  On the next step, choose "Download your data" to get a copy of your chats, projects, and memory, or "Delete your data" if you don't want one. Either way, your personal account closes and its data will be deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. We'll email you the download link after that. The download doesn't include copies of your artifacts or the original files you uploaded. Even if it lists artifacts as links, don't rely on the links to open. Download the file right away: the link expires after 24 hours and may work only once. If it has expired or won't open, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** (an Owner of your organization may need to reach out for you). If you don't see "Download your data," a download isn't available for your account.
+2.  On the next step, choose "Download your data" to get a copy of your chats, projects, and memory, or "Delete your data" if you don't want one. Either way, your personal account closes and its data will be deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. We'll email you the download link after that. The download doesn't include copies of your artifacts or the original files you uploaded. Even if it lists artifacts as links, don't rely on the links to open. Download the file right away: the link expires after 24 hours and may work only once. If it has expired or won't open, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** (an Owner of your organization may need to reach out for you). If you don't see "Download your data," a download isn't available for your account.
 
 3.  Confirm and click "Delete account." This can't be undone. Your organization account isn't affected.
 
 If you don't see **Close your personal account**, see **[How to start a migration](#h_13d479a758)**.
 
-If you're not in an organization, or your personal account is on a different email address from your organization, log in to your personal account and see **[Delete your Claude account](https://support.claude.com/en/articles/9028421-delete-your-claude-account)**.
+If you're not in an organization, or your personal account is on a different email address from your organization, log in to your personal account and see **[Delete your Claude account](delete-your-claude-account.md)**.

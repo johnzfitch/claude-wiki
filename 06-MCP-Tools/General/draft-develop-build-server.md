@@ -2,8 +2,8 @@
 title: "Build an MCP server - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/docs/draft/develop/build-server"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-25T06:25:22Z"
-last_modified: "Wed, 25 Nov 2026 06:23:45 GMT"
+fetched_at: "2026-12-19T06:26:48Z"
+last_modified: "Sat, 19 Dec 2026 01:37:35 GMT"
 tags: ["agents", "cli", "desktop", "mcp", "skills", "testing"]
 ---
 
@@ -97,7 +97,7 @@ logger.info("Processing request")  # writes to stderr
 ### [](#system-requirements)System requirements
 
 - Python 3.10 or higher installed.
-- You must use the Python MCP SDK 2.0.0 or higher.
+- You must use the [Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk) 2.0.0 or higher (see the [SDK documentation](https://py.sdk.modelcontextprotocol.io/)).
 
 ### [](#set-up-your-environment)Set up your environment
 

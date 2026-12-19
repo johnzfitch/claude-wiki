@@ -1,9 +1,9 @@
 ---
 title: "Claude | The AI assistant for work"
-source_url: "https://www.claude.com/product/overview"
+source_url: "https://www.anthropic.com/product"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:29:45Z"
-last_modified: "Fri, 18 Dec 2026 06:23:44 GMT"
+fetched_at: "2026-12-19T06:27:58Z"
+last_modified: "Sat, 19 Dec 2026 06:16:35 GMT"
 tags: ["claude-ai"]
 ---
 
@@ -33,7 +33,7 @@ Build on your ideas, clarify problems, uncover insights, expand logic, and take 
 
 ## Put Claude to work
 
-Hand off tasks on the go or on a schedule, steer from anywhere, and edit anything before it goes out. See how people collaborate with Claude. [Browse connectors](https://www.claude.com/marketplace/connectors-plugins) for the tools you already use.
+Hand off tasks on the go or on a schedule, steer from anywhere, and edit anything before it goes out. See how people collaborate with Claude. [Browse connectors](https://www.anthropic.com/marketplace/connectors-plugins) for the tools you already use.
 
 Everyone Hand off a task of any size.
 
@@ -251,7 +251,7 @@ Learn more
 - [Scheduled tasks](schedule-recurring-tasks-in-claude-cowork.md) — Set up work Claude runs again on a schedule you choose.
 - [Voice](https://support.claude.com/en/articles/11101966-use-voice-mode) — Talk to Claude instead of typing.
 - [Finished, editable work](create-and-edit-files-with-claude.md) — Get editable, polished files, ready for your review.
-- [Artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) — Shareable, on-brand designs, slides, and documents. Edit yourself or tell Claude what to change.
+- [Artifacts](what-are-artifacts-and-how-do-i-use-them.md) — Shareable, on-brand designs, slides, and documents. Edit yourself or tell Claude what to change.
 - [Interactive visuals](visual-responses-and-interactive-widgets.md) — Build charts, diagrams, and interactive visuals right in the conversation.
 
 ### Access tools
@@ -260,7 +260,7 @@ Learn more
 - [Connected apps](https://claude.com/marketplace/plugins) — Connect the apps you already use, including interactive MCP apps.
 - [Files and folders](https://academy.claude.com/use-cases/organize-files-by-whats-in-them) — Work with the files and folders already on your desktop.
 - [Browser use](https://claude.com/claude-in-chrome) — Browse and act on the web through Claude in Chrome and the built-in browser.
-- [Computer use](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork) — See and use your screen (beta).
+- [Computer use](let-claude-use-your-computer-in-cowork.md) — See and use your screen (beta).
 
 ### Make it yours
 

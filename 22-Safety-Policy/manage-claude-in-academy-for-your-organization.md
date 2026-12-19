@@ -2,7 +2,7 @@
 title: "Manage Claude in Academy for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18692342-manage-claude-in-academy-for-your-organization"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-17T06:20:56Z"
+fetched_at: "2026-12-19T06:27:06Z"
 tags: ["safety"]
 ---
 

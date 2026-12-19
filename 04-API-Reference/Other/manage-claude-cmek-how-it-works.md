@@ -2,21 +2,15 @@
 title: "How CMEK works - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:24:15Z"
+fetched_at: "2026-12-19T06:26:46Z"
 tags: ["api"]
 ---
 
+2.  [Encryption keys (CMEK)](manage-claude-cmek.md)
+
 # How CMEK works
 
-Copy page
-
-
-
 How your key protects stored data, what one key covers, when it takes effect, and what you can see.
-
-Copy page
-
-
 
 ## Your key wraps the keys that encrypt your data
 
@@ -68,3 +62,5 @@ Changes to your CMEK configuration appear in the [Compliance API Activity Feed](
 Each wrap or unwrap is a round trip to your KMS, which can add a little latency to reading and writing stored data. For cryptographic standards such as FIPS, see the CMEK whitepaper in the [Trust Center](https://trust.anthropic.com/resources).
 
 Next, read [what each key action does](manage-claude-cmek-key-lifecycle.md#what-each-action-does).
+
+[PreviousEncryption keys (CMEK)](manage-claude-cmek.md)[NextData retention and ZDR](manage-claude-cmek-data-retention.md)

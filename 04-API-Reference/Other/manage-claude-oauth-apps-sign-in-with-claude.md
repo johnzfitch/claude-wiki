@@ -24,7 +24,7 @@ Signing in with Claude helps you do the following:
 - **Reduce drop-off at sign-up:** New users sign up with their Claude account instead of creating a separate login.
 - **Offer one login everywhere:** The same account works from your connector and from your app or website.
 
-To let customers pay for the Claude usage in your product, use [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md), a separate feature.
+To let customers pay for the Claude usage in your product, use [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md), a separate feature.
 
 ## How signing in with Claude works
 

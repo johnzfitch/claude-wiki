@@ -7395,12 +7395,23 @@ Libraries for building your own MCP client or agent.
 
 | Client | [MCP Apps](extensions-apps-overview.md) | [Client Credentials](extensions-auth-oauth-client-credentials.md) | [Enterprise Auth](extensions-auth-enterprise-managed-authorization.md) | [Skills](extensions-skills-overview.md) | [Tasks](extensions-tasks-overview.md) | [Events](extensions-events-overview.md) |
 |----|:--:|:--:|:--:|:--:|:--:|:--:|
-| [fast-agent](https://github.com/evalstate/fast-agent) |  |  |  | [Partial](https://github.com/evalstate/fast-agent/blob/main/docs/docs/mcp/skills-over-mcp.md) |  | [Poll, push](https://github.com/evalstate/fast-agent/blob/main/docs/docs/mcp/events.md) |
-| [mcp-use](https://github.com/mcp-use/mcp-use) |  |  |  |  |  |  |
+| [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) | [Via ext-apps](https://github.com/modelcontextprotocol/ext-apps/blob/v2.2.0/src/app-bridge.ts) |  |  |  |  |  |
+| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) |  |  |  |  |  |  |
+| [MCP C# SDK](https://github.com/modelcontextprotocol/csharp-sdk) |  |  |  |  |  |  |
+| [MCP Go SDK](https://github.com/modelcontextprotocol/go-sdk) |  | [Partial](https://github.com/modelcontextprotocol/go-sdk/blob/v1.9.1/auth/extauth/client_credentials.go) |  |  |  |  |
+| [MCP Rust SDK](https://github.com/modelcontextprotocol/rust-sdk) |  |  |  |  |  |  |
+| [MCP Ruby SDK](https://github.com/modelcontextprotocol/ruby-sdk) |  |  |  |  |  |  |
+| [MCP Swift SDK](https://github.com/modelcontextprotocol/swift-sdk) | [Partial](https://github.com/modelcontextprotocol/swift-sdk/blob/1.0.0/design/apps.md) |  |  |  |  |  |
+| [MCP Java SDK](https://github.com/modelcontextprotocol/java-sdk) |  |  |  |  |  |  |
+| [MCP PHP SDK](https://github.com/modelcontextprotocol/php-sdk) |  |  |  |  |  |  |
+| [MCP Kotlin SDK](https://github.com/modelcontextprotocol/kotlin-sdk) |  |  |  |  |  |  |
+| [fast-agent](https://github.com/evalstate/fast-agent) |  |  |  |  |  | [Poll, push](https://github.com/evalstate/fast-agent/blob/main/docs/docs/mcp/events.md) |
+| [mcp-use](https://github.com/mcp-use/mcp-use) |  |  |  |  |  | [Poll, webhook](https://github.com/mcp-use/mcp-use/pull/3211) |
 | [Eve](https://github.com/vercel/eve) |  |  |  |  |  | [Webhook](https://github.com/vercel/eve/blob/main/docs/connections/mcp.mdx) |
 | [Mastra](https://mastra.ai/) |  |  |  |  |  |  |
 | [FastMCP](https://gofastmcp.com/) |  |  |  |  |  |  |
 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) |  |  |  | [Partial](https://github.com/microsoft/agent-framework/pull/10275) | [Partial](https://github.com/microsoft/agent-framework/tree/main/dotnet/samples/02-agents/ModelContextProtocol/Agent_MCP_LongRunningTask_Client) |  |
+| [Strands Agents](https://github.com/strands-agents/harness-sdk) |  | [Partial](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_types.py) |  |  |  |  |
 
 ### [](#platforms-and-gateways)Platforms and gateways
 
@@ -30765,7 +30776,7 @@ Every priority area above has a Working Group behind it or forming around it, an
 
 ## Build an MCP client - Model Context Protocol
 
-Source: https://modelcontextprotocol.io/docs/draft/develop/build-client
+Source: https://modelcontextprotocol.io/docs/2026-07-28/develop/build-client
 Path: 06-MCP-Tools/General/draft-develop-build-client.md
 
 ## On this page
@@ -30809,7 +30820,7 @@ Before starting, ensure your system meets these requirements:
 - macOS, Windows, or Linux computer
 - Latest Python version installed
 - Latest version of `uv` installed
-- You must use the Python MCP SDK 2.0.0 or higher
+- You must use the [Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk) 2.0.0 or higher (see the [SDK documentation](https://py.sdk.modelcontextprotocol.io/))
 
 ## [](#setting-up-your-environment)Setting Up Your Environment
 
@@ -33728,7 +33739,7 @@ logger.info("Processing request")  # writes to stderr
 ### [](#system-requirements)System requirements
 
 - Python 3.10 or higher installed.
-- You must use the Python MCP SDK 2.0.0 or higher.
+- You must use the [Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk) 2.0.0 or higher (see the [SDK documentation](https://py.sdk.modelcontextprotocol.io/)).
 
 ### [](#set-up-your-environment)Set up your environment
 
@@ -42014,6 +42025,172 @@ in [GitHub Discussions](https://github.com/modelcontextprotocol/ext-apps/discuss
 
 ---
 
+## Get started with Smart Reports MCP | Claude Help Center
+
+Source: https://support.claude.com/en/articles/19100238-get-started-with-smart-reports-mcp
+Path: 06-MCP-Tools/General/get-started-with-smart-reports-mcp.md
+
+# Get started with Smart Reports MCP
+
+
+With Smart Reports MCP, admins can ask Claude how their organization uses Claude. They can also compare the answers with data from connected tools, such as a CRM. This article explains how to turn it on, what you can ask, and what the answers include.
+
+Smart Reports MCP is in beta on Enterprise plans and is off by default. It isn't available to organizations with a current or past HIPAA configuration, customer-managed encryption keys (CMEK), K-12 or FERPA terms, or a hybrid deployment. If your organization uses zero data retention (ZDR) for Claude Code, you can still use Smart Reports MCP, but answers leave out Claude Code.
+
+**Important:** Smart Reports MCP helps you understand adoption and plan your investment in Claude. It isn't designed and shouldn't be used for evaluating individual performance or making employment decisions.
+
+## How it works
+
+Claude adds labels to each session in your organization. A session is one chat, one Cowork task, or one Claude Code session. The labels describe things like what kind of work it was and whether the person got what they needed. When you ask a question in a chat, Claude answers from those labels and your usage records.
+
+For example, someone on your sales team uses Claude to write a customer proposal. Claude might label that session as sales work and, if the proposal was finished, as "Delivered." If you later ask, "What does our sales team use Claude for?", Claude includes that session in its answer.
+
+It can take a few days for usage data to show, and Claude may not have complete data from before you turned on this setting.
+
+If you turn off the setting, Claude can't answer questions about your organization's usage data. If you don't want Claude to label certain people's sessions, an owner can add a group they belong to under **Excluded groups** in **Organization settings \> Capabilities**. Claude stops labeling their sessions and leaves them out of new answers. Learn more in **[Leave groups out](#h_d5115ba69e)**.
+
+There's no extra charge for asking about usage data. The chat counts toward your usage like any other chat.
+
+## Tools in Smart Reports MCP
+
+Smart Reports MCP gives Claude four read-only tools. You ask in your own words, and Claude chooses which tools to use.
+
+[TABLE]
+
+## What you can ask
+
+What you can ask depends on the data sensitivity level an owner chooses. Learn more in **[Choose a data sensitivity level](#h_3f8a548025)**.
+
+Spend is shown at list price. It doesn't include your organization's discounts, so it can differ from your bill.
+
+### What Claude leaves out of its answers
+
+Claude's answers don't include:
+
+- Full transcripts
+
+- Sessions that Claude identifies as being about a restricted topic
+
+## Who can use it
+
+You can ask about usage data when an owner has turned on the setting for your organization, your role allows it, and you've turned it on for yourself.
+
+[TABLE]
+
+Other users can't ask about usage data, including people with delegated access to smart reports.
+
+## Turn on Smart Reports MCP for your organization
+
+An Owner, Primary Owner, or someone in a custom role with Owner access can turn on Smart Reports MCP for your organization:
+
+1.  Navigate to **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**.
+
+2.  Find the **Analytics** section.
+
+3.  Turn on the "Smart Reports MCP" toggle.
+
+4.  Under **Data sensitivity**, choose Low, Medium, or High. The default is Medium.
+
+This can take up to two minutes. People with access can then reload the page and turn it on for themselves.
+
+### Choose a data sensitivity level
+
+**Data sensitivity** controls how much Claude can share in chat about your organization's sessions. It appears under the "Smart Reports MCP" toggle once that's on, and it applies to everyone who asks. The default is Medium.
+
+[TABLE]
+
+The level doesn't change which sessions Claude labels or what smart reports include.
+
+### Leave groups out
+
+You can leave groups out of Claude's answers. Claude stops labeling sessions from people in those groups, and new smart reports leave those sessions out too.
+
+1.  Navigate to **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**.
+
+2.  In the **Analytics** section, find **Excluded groups** and click "Manage."
+
+3.  Select the groups you want to leave out.
+
+4.  Click "Save."
+
+New answers leave these groups out within a few minutes. Their members still count in other organization-wide totals, such as spend and seats.
+
+**Warning:** Claude stops labeling their members' sessions and leaves them out of new answers. You can't undo this for past sessions, even if you remove the group later.
+
+## Turn on Smart Reports MCP for your account
+
+After an owner turns on Smart Reports MCP for your organization, anyone who wants to ask about usage data needs to turn it on for their own account:
+
+1.  Navigate to **[Settings \> Capabilities](https://claude.ai/settings/capabilities)**.
+
+2.  Under **Advanced**, turn on the "Smart Reports MCP" toggle. This can take up to five minutes to take effect.
+
+## Ask Claude about usage data
+
+Once you've turned on Smart Reports MCP for your account, you can ask a question:
+
+1.  Start a new chat and enter your question.
+
+2.  If Claude asks to use your organization's usage data, review the request and click "Allow once."
+
+Usage data is available only in regular chats. It isn't available in projects, shared chats, voice conversations, scheduled tasks, Claude Cowork, or Claude Code. On Claude for iOS or Android, you need version 1.261102 or later.
+
+### Ask about individual sessions
+
+When Claude's answer includes a number of sessions, you can ask for a list of those sessions by ID. You can then ask a question about the sessions on the list, and Claude gives you a separate answer for each one. You can include up to 50 sessions per question. For example, "List 10 recent Claude Code sessions, and ask each one what blocked the work."
+
+An owner first needs to set Data sensitivity to High and turn on the "Allow attribution to individual org members" toggle in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**.
+
+## Restricted topics
+
+Before Claude labels a session, it does a reasonable check for restricted topics. If Claude identifies a session as being about one, it leaves that session out of every number, and you can't list it or ask about it. You can't turn this check off. Claude can make mistakes, and sessions it hasn't labeled yet still count in totals.
+
+Restricted topics are:
+
+- **Protected characteristics:** race, ethnicity, national origin, religion, gender identity, age, disability, immigration status
+
+- **Health and medical:** physical or mental health, pregnancy, medical leave, medication, therapy, substance use
+
+- **Union activity:** organizing, collective bargaining, coworkers discussing pay or working conditions
+
+- **Harassment, whistleblower, or legal:** harassment or discrimination complaints, whistleblower reports, privileged legal content about the workplace
+
+- **Political or religious views:** a person's political or religious views or activities
+
+- **Personal life:** family, relationships, personal finances, personal legal troubles, other non-work life
+
+- **Sentiment about people:** feelings about a specific person, or that person's morale
+
+Work on these subjects for someone's job, such as legal research for a client, isn't restricted.
+
+## Troubleshooting
+
+### I don't see "Smart Reports MCP" in Organization settings
+
+Check that you're an owner and that your organization is eligible.
+
+### I don't see "Smart Reports MCP" in Settings
+
+Reload the page. If it's still missing, ask an owner to turn it on for your organization and to check your role.
+
+### Claude says it doesn't have usage data
+
+Check that your own toggle has been on for at least five minutes, then start a new chat that isn't shared or in a project. If your organization just got the feature, try again in a few days.
+
+### Claude says my question needs a higher data sensitivity level
+
+Ask an owner to raise **Data sensitivity** in **Organization settings \> Capabilities**.
+
+### Claude says I can't break down answers by group
+
+You need permission to view Identity & Access. Ask an owner for it.
+
+### Numbers don't match Analytics
+
+Answers leave out excluded groups, sessions on restricted topics, and the most recent days, so numbers are often lower than in Analytics. Session counts can also be higher, because if someone returns to a session after three days without activity, it counts as a new session.
+
+---
+
 ## What is the Model Context Protocol (MCP)? - Model Context Protocol
 
 Source: https://modelcontextprotocol.io/docs/getting-started/intro
@@ -43199,6 +43376,7 @@ Back to top
   - [Where MCP skills are supported](#where-mcp-skills-are-supported)
   - [MCP skill limitations](#limitations-of-mcp-skills)
   - [Turn on MCP skills for organizations](#turn-on-skills-for-an-organization)
+  - [Keep MCP skills off when the Team and Enterprise default changes](#mcp-skills-default-change)
   - [Turn on MCP skills on cloud providers](#mcp-skills-on-cloud-providers)
   - [Restrict MCP skills for organizations](#restrict-mcp-skills-for-organizations)
   - [Choose between plugin skills and MCP skills](#choose-between-plugin-skills-and-mcp-skills)
@@ -44675,7 +44853,7 @@ File transfers are in beta and have these requirements:
 - **Connector**: one added in claude.ai from the [Anthropic Directory](https://claude.ai/directory). Google Drive, Gmail, and Microsoft 365 use their own file tools instead.
 - **File size**: up to 499 MiB
 
-On Team and Enterprise plans, also ask an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) to turn on the **File uploads to connectors** setting at [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). If the Owner can’t turn the setting on, see [which organizations can’t use file transfers](../../15-Claude-AI-Features/send-files-to-connected-apps-and-save-files-from-them.md#h_b21b85d4ad). An Owner can’t block uploads to Google Drive, Gmail, or Microsoft 365 with this setting.
+On Team and Enterprise plans, also ask an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) to turn on the **File uploads to connectors** setting at [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). If the Owner can’t turn the setting on, see [which organizations can’t use file transfers](https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them#h_b21b85d4ad). An Owner can’t block uploads to Google Drive, Gmail, or Microsoft 365 with this setting.
 
 #### [](#approve-files-sent-to-a-connector)Approve files sent to a connector
 
@@ -44954,9 +45132,11 @@ MCP Apps UI resources are entries with a `ui://` URI or the `text/html;profile=m
 
 ## [](#use-skills-from-mcp-servers)Use skills from MCP servers
 
-With Skills over MCP, a server can provide [skills](../../08-Plugins-Skills/skills.md) alongside its tools. This works for [claude.ai connectors](#use-mcp-servers-from-claude-ai), [servers you add](#installing-mcp-servers), and [servers from plugins](#plugin-provided-mcp-servers). To serve skills from a server you build, implement the [Skills extension](../Extensions/extensions-skills-overview.md), an extension to MCP that defines how servers list and deliver skills.
+With Skills over MCP, a server can provide [skills](../../08-Plugins-Skills/skills.md) alongside its tools. This works for [claude.ai connectors](#use-mcp-servers-from-claude-ai), [servers you add](#installing-mcp-servers), and [servers from plugins](#plugin-provided-mcp-servers). To [serve skills from a server you build](https://claude.com/docs/connectors/building/skills), implement the [Skills extension](../Extensions/extensions-skills-overview.md), an extension to MCP that defines how servers list and deliver skills.
 
-MCP skills are in public beta and require Claude Code v2.1.331 or later. In the Desktop app, check the [Code tab’s Claude Code version](../../16-Mobile-Desktop/desktop.md#claude-code-version-in-the-code-tab). See [where they’re supported](#requirements-for-skills-from-mcp-servers).
+MCP skills require Claude Code v2.1.331 or later. Skills from claude.ai connectors require v2.1.347 or later. In the Desktop app, check the [Code tab’s Claude Code version](../../16-Mobile-Desktop/desktop.md#claude-code-version-in-the-code-tab). See [where MCP skills are supported](#requirements-for-skills-from-mcp-servers).
+
+On January 21, 2027, MCP skills turn on by default for Team and Enterprise plans. See [who the change affects and how to keep MCP skills off](#mcp-skills-default-change).
 
 ### [](#run-an-mcp-skill)Find and call MCP skills by name
 
@@ -44990,7 +45170,7 @@ Add the `allow` rule to user or managed settings. It works for servers you added
 
 ### [](#safety-of-mcp-skills)Security scanning for MCP skills
 
-Anthropic scans skills from some connectors, with [exceptions and limitations](#limitations-of-mcp-skills). For the following connectors, a skill version can load only after its scan finishes, and a version that fails the scan is blocked:
+Anthropic scans skills from some connectors, with [exceptions and limitations](#limitations-of-mcp-skills). In some organizations, including those with [zero data retention](../../02-Claude-Code-CLI/zero-data-retention.md) or [customer-managed encryption keys](../../04-API-Reference/Other/manage-claude-cmek.md), connector skills load without a scan after an Owner turns on the [**Skills over MCP** setting](#turn-on-skills-for-an-organization). Otherwise, for the following connectors, a skill version can load only after its scan finishes, and a version that fails the scan is blocked:
 
 - Third-party [Directory](https://claude.ai/directory) connectors you add on claude.ai
 - Custom connectors, while your Enterprise organization keeps security scanning turned on in the [**Policy** tab or page of **Organization settings**](https://claude.ai/admin-settings/skills?tab=policy). The setting is named **Plugin security scanning** or **Skill and plugin security scanning**.
@@ -45001,20 +45181,20 @@ Skills can direct Claude to run code. Servers can change skills at any time. Add
 
 ### [](#requirements-for-skills-from-mcp-servers)MCP skill availability
 
-When you sign in with `/login` on a Pro, Max, or Ultra plan, MCP skills are on. With `/login` on a Team or Enterprise plan, they’re off until your organization [turns them on](#turn-on-skills-for-an-organization). On a cloud provider such as Amazon Bedrock, MCP skills are off until your administrator [turns them on](#mcp-skills-on-cloud-providers). With an API key or a Console login, MCP skills are on. They’re also on with a [long-lived token](../../02-Claude-Code-CLI/authentication.md#generate-a-long-lived-token) from a Pro, Max, Ultra, Team, or Enterprise plan. For these sign-ins, claude.ai connectors don’t load, so you can use skills only from other MCP servers.
+When you sign in with `/login` on a Pro, Max, or Ultra plan, MCP skills are on. With `/login` on a Team or Enterprise plan, they’re off until your organization [turns them on](#turn-on-skills-for-an-organization). On January 21, 2027, MCP skills [turn on by default for Team and Enterprise plans](#mcp-skills-default-change). On a cloud provider such as Amazon Bedrock, MCP skills are off until your administrator [turns them on](#mcp-skills-on-cloud-providers). With an API key or a Console login, MCP skills are on. They’re also on with a [long-lived token](../../02-Claude-Code-CLI/authentication.md#generate-a-long-lived-token) from a Pro, Max, Ultra, Team, or Enterprise plan. For these sign-ins, claude.ai connectors don’t load, so you can use skills only from other MCP servers.
 
 #### [](#where-mcp-skills-are-supported)Where MCP skills are supported
 
-You can use MCP skills in the VS Code extension, in local sessions you start in the Desktop app, and in a terminal, including in JetBrains IDEs. You can also use them in [cloud sessions](../../02-Claude-Code-CLI/claude-code-on-the-web.md) you start at claude.ai/code or in the Desktop or mobile app. Skills from claude.ai connectors are rolling out gradually in local Desktop sessions. If you don’t have them there yet, use a terminal session. You also need a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later. Unless you use a [cloud provider](#mcp-skills-on-cloud-providers), you need a direct connection to Anthropic with [feature flag fetching](../../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching) on. If your setup matches one of these, MCP skills aren’t supported:
+You can use MCP skills in the VS Code extension, in local sessions you start in the Desktop app, and in a terminal, including in JetBrains IDEs. You can also use them in [cloud sessions](../../02-Claude-Code-CLI/claude-code-on-the-web.md) you start at claude.ai/code or in the Desktop or mobile app. You also need a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later. Unless you use a [cloud provider](#mcp-skills-on-cloud-providers), you need a direct connection to Anthropic with [feature flag fetching](../../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching) on. If your setup matches one of these, MCP skills aren’t supported:
 
 - **Sessions**: `claude -p`, [GitHub Actions](../../02-Claude-Code-CLI/github-actions.md), and the Agent SDK
 - **[`claude remote-control` server mode](../../02-Claude-Code-CLI/remote-control.md#start-a-remote-control-session)**: Team and Enterprise plans, Claude Code before v2.1.349, and sessions you didn’t start at claude.ai/code or in the Desktop or mobile app
 - **Cloud sessions**: those started with `claude --cloud` or from Slack, [scheduled tasks](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md), [claude.ai project](../../02-Claude-Code-CLI/claude-projects.md) threads, and [self-hosted environments](../../13-Enterprise-Admin/self-hosted-environments.md)
 - **Servers in the Desktop app**: claude.ai connectors in [SSH](../../16-Mobile-Desktop/desktop-ssh.md) and [WSL](../../16-Mobile-Desktop/desktop-wsl.md) sessions, Desktop extensions, and servers from [`claude_desktop_config.json`](../../16-Mobile-Desktop/desktop.md#mcp-servers-from-the-claude-desktop-chat-app)
 - **Connections**: a custom `ANTHROPIC_BASE_URL`, `apiKeyHelper`, and `ANTHROPIC_AUTH_TOKEN`. On a cloud provider, see the [endpoint requirement](#mcp-skills-on-cloud-providers) instead.
-- **Compliance settings**: organizations with a setting such as [HIPAA](../../02-Claude-Code-CLI/hipaa-setup.md) or [zero data retention](../../02-Claude-Code-CLI/zero-data-retention.md). For connectors, this includes [customer-managed encryption keys](../../04-API-Reference/Other/manage-claude-cmek.md). On a cloud provider, [your administrator decides](#mcp-skills-on-cloud-providers) instead.
+- **Compliance settings**: organizations with [HIPAA](../../02-Claude-Code-CLI/hipaa-setup.md) enabled, and cloud sessions in organizations with [zero data retention](../../02-Claude-Code-CLI/zero-data-retention.md). In some other organizations, including those with [customer-managed encryption keys](../../04-API-Reference/Other/manage-claude-cmek.md), connector skills aren’t supported in Desktop app or cloud sessions. On a cloud provider, [your administrator decides](#mcp-skills-on-cloud-providers) instead.
 
-With an API key, a Console login, or a long-lived token, MCP skills are also off if your organization uses customer-managed encryption keys or has product feedback turned off. To use an interactive terminal session’s MCP skills from your phone or browser, connect to the session over [Remote Control](../../02-Claude-Code-CLI/remote-control.md), then ask Claude to use a skill. In Claude Code v2.1.332 or later, you can also send the skill’s command.
+With an API key, a Console login, or a long-lived token, MCP skills are off if your organization uses zero data retention or customer-managed encryption keys. With these sign-ins, MCP skills are also off if your organization has product feedback turned off. To use an interactive terminal session’s MCP skills from your phone or browser, connect to the session over [Remote Control](../../02-Claude-Code-CLI/remote-control.md), then ask Claude to use a skill. In Claude Code v2.1.332 or later, you can also send the skill’s command.
 
 ### [](#limitations-of-mcp-skills)MCP skill limitations
 
@@ -45031,7 +45211,18 @@ To turn on MCP skills for Team or Enterprise members who sign in with `/login`:
 - **Connectors**: an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) turns on the **Skills over MCP** setting in [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). Your organization’s [**Plugins and skills** setting](https://claude.ai/admin-settings/skills?tab=policy) must also be on.
 - **Other servers, including plugin servers**: set [`disableDirectMcpSkills`](../../02-Claude-Code-CLI/settings-reference.md#disabledirectmcpskills) to `false` in [managed settings](../../13-Enterprise-Admin/managed-settings.md), in the highest-ranked [admin source](../../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) you use. For cloud sessions, set it in server-managed settings, after you check [how they affect your device settings](../../13-Enterprise-Admin/server-managed-settings.md#settings-precedence)
 
+If your Enterprise organization uses [custom roles](https://support.claude.com/en/articles/13930452), also turn on the **Skills over MCP** permission in [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles) for each role whose members need skills from connectors.
+
 Turn skills on only if you trust your members’ servers: skill instructions or code can make Claude take unintended actions, including through [prompt injection](../../13-Enterprise-Admin/security.md#protect-against-prompt-injection).
+
+#### [](#mcp-skills-default-change)Keep MCP skills off when the Team and Enterprise default changes
+
+On January 21, 2027, MCP skills turn on by default for Team and Enterprise members who sign in with `/login`. The default stays off for organizations with a compliance setting such as [HIPAA](../../02-Claude-Code-CLI/hipaa-setup.md), [zero data retention](../../02-Claude-Code-CLI/zero-data-retention.md), or [customer-managed encryption keys](../../04-API-Reference/Other/manage-claude-cmek.md). To keep MCP skills off, change both of these settings before January 21:
+
+- **Connectors**: an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) selects **Keep disabled** for **Skills over MCP** in [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). If the Owner doesn’t see the **Keep disabled** button, connector skills don’t change on January 21.
+- **Other servers, including plugin servers**: set [`disableDirectMcpSkills`](../../02-Claude-Code-CLI/settings-reference.md#disabledirectmcpskills) to `true` in a [managed settings](../../13-Enterprise-Admin/managed-settings.md) source you already use. With a managed settings file or MDM policy, you also turn off these servers’ skills for [other sign-ins](#restrict-mcp-skills-for-organizations), such as API keys. If you leave `disableDirectMcpSkills` unset, skills from these servers turn on in terminal, VS Code, and local Desktop app sessions that run Claude Code v2.1.347 or later.
+
+If you turn on the [**Plugins and skills** setting](https://claude.ai/admin-settings/skills?tab=policy) after January 21, the **Skills over MCP** setting can turn on too, so confirm that it’s still off.
 
 #### [](#mcp-skills-on-cloud-providers)Turn on MCP skills on cloud providers
 
@@ -45074,7 +45265,8 @@ If skills from MCP servers are missing, check the [supported setups](#requiremen
 | `Claude Code could not read whether your organization limits this connector` in a prompt | Restart Claude Code |
 | `scan of this skill has no result yet` | Retry in a minute, and again after 15 minutes. If you still see the message, ask the connector’s provider to check for causes such as an [unsupported `.zip` archive](#limitations-of-mcp-skills). |
 | `scan stopped this version` | Tell the connector’s provider |
-| A connector or server shows tools but no skills | Ask its provider whether it serves skills to Claude Code. During the beta, Anthropic keeps skills off for some connectors. |
+| On a version before v2.1.347, a claude.ai connector shows tools but no skills | Update to Claude Code v2.1.347 or later from the latest [release channel](../../01-Getting-Started/setup.md#configure-release-channel) |
+| A connector or server shows tools but no skills | Ask its provider whether it serves skills to Claude Code. Anthropic keeps skills off for some connectors. |
 | No **Protocol** row on a connected server’s `/mcp` page | Confirm the server supports [MCP revision](#mcp-client-runtimes) 2026-07-28 or later, over HTTP or stdio. If a stdio server takes over 3 seconds to start, change its command from `npx` to the installed program, then select **Reconnect**. |
 | On v2.1.331, a **Protocol** row but no **View skills** option on a connected server’s `/mcp` page | Update to Claude Code v2.1.332 or later. Some servers don’t list skills to earlier versions. |
 
@@ -46301,7 +46493,7 @@ The `get-env` tool returns the server's environment variables, but masks the val
 
 The server serves both protocol eras, over stdio and Streamable HTTP, from one process:
 
-- **2026-07-28** clients connect with `server/discover`, send their protocol version, identity and capabilities with each request, and have no session. The server demonstrates the revision's new features for them: multi-round-trip requests (`input_required`) with `requestState`, `subscriptions/listen` change notifications, per-request log levels, cache hints (`ttlMs` / `cacheScope`), the tasks (`io.modelcontextprotocol/tasks`) and events (`io.modelcontextprotocol/events`, poll and push delivery) extensions under the `extensions` capability, and `x-mcp-header` with JSON Schema 2020-12 tool schemas.
+- **2026-07-28** clients connect with `server/discover`, send their protocol version, identity and capabilities with each request, and have no session. The server demonstrates the revision's new features for them: multi-round-trip requests (`input_required`) with `requestState`, `subscriptions/listen` change notifications, per-request log levels, cache hints (`ttlMs` / `cacheScope`), the tasks (`io.modelcontextprotocol/tasks`) and events (`io.modelcontextprotocol/events`, poll and push delivery, and [webhook delivery](#events-webhook-delivery) when the server authenticates its clients) extensions under the `extensions` capability, and `x-mcp-header` with JSON Schema 2020-12 tool schemas.
 - **2025-era** clients connect with the `initialize` handshake, as before. Elicitation, sampling and roots are served to them from the same multi-round-trip handlers through the SDK's legacy shim.
 
 Roots, sampling and logging are deprecated as of 2026-07-28 and stay available, labelled deprecated. [Server Features](https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/everything/docs/features.md) marks which era each feature belongs to.
@@ -46320,6 +46512,38 @@ The `gzip-file-as-resource` tool fetches the URL it is given, so these environme
 `GZIP_MAX_FETCH_SIZE` takes a whole number of bytes, and `GZIP_MAX_FETCH_TIME_MILLIS` a whole number of milliseconds up to 2147483647, with no unit suffix. A value that is neither (an empty string, `10MB`, a negative or a fraction) is not used: the server writes a one-line warning to stderr and applies the default instead.
 
 By default the tool refuses a URL whose host resolves to a non-public address, and follows at most five redirects, checking each hop the same way. An IPv6 address that wraps an IPv4 one (IPv4-mapped, IPv4-translated, or in the NAT64 prefix `64:ff9b::/96`) is judged by that IPv4, and any other IPv6 address outside global unicast (`2000::/3`) is refused. `GZIP_ALLOWED_DOMAINS` filters names, not addresses: a listed name that resolves to a private address is still refused unless `GZIP_ALLOW_PRIVATE_IPS` is set. The address is checked before the request and resolved again when it is made, so a DNS answer that changes in between (DNS rebinding) is not caught. `data:` URLs are not fetched, so neither check applies to them.
+
+## Authentication (Streamable HTTP)
+
+The server authenticates nobody by default. Set `MCP_AUTH_TOKENS` to make its Streamable HTTP endpoint require a bearer token, which also gives each request a *principal* (who is calling):
+
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `MCP_AUTH_TOKENS` | unset (no authentication) | Comma-separated `principal:token` pairs, such as `alice:<token>,bob:<token>`. A principal is 1 to 64 letters, digits, `.`, `_`, `@` or `-`, and may have several tokens; a token is at least 16 characters (`openssl rand -hex 32` makes a good one) |
+
+With it set, every request to `/mcp` from a client of either protocol era must send `Authorization: Bearer <token>`, and one without a valid token is answered `401` with a `WWW-Authenticate: Bearer` challenge. A malformed value stops the server from starting. Tokens are never logged or returned, and `get-env` masks the variable.
+
+This is a minimal way for a test server to know who is calling, not an authorization server: there is no OAuth flow or metadata, no scopes and no expiry, and a token is revoked by restarting the server without it. Send tokens over plain HTTP on the loopback interface only; anywhere else, put a TLS-terminating proxy in front. Only Streamable HTTP reads the variable: stdio is reached by whoever started the process, and the deprecated HTTP+SSE transport stays unauthenticated.
+
+## Events webhook delivery
+
+On 2026-07-28 the events extension can also deliver by webhook: a client calls `events/subscribe` with a callback URL and a signing secret, and the server POSTs each event to it, signed as [Standard Webhooks](https://www.standardwebhooks.com/) specifies. The extension allows that only to an authenticated principal, so it needs `MCP_AUTH_TOKENS` above. Without it, event types advertise poll and push only, and `events/subscribe` and `events/unsubscribe` are answered `Forbidden` (`-32024`).
+
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `EVENTS_WEBHOOK_ALLOWED_ORIGINS` | empty | Comma-separated origins, such as `http://127.0.0.1:4000`, that callbacks may go to although they are not public addresses. Plain `http` is accepted for a loopback origin only |
+
+By default a callback URL must be `https`, and the server connects only to globally routable addresses: it resolves the host before every attempt, refuses it if any address is loopback, private, link-local or otherwise not public, and connects to the address it checked. Redirects are never followed. List an origin in `EVENTS_WEBHOOK_ALLOWED_ORIGINS` to receive on your own machine or private network; it must still answer the server's verification challenge like any other. For an `https` receiver with a certificate from a private authority, start the server with Node's `NODE_EXTRA_CA_CERTS`.
+
+To try it locally, with a receiver listening on port 4000:
+
+```shell
+MCP_AUTH_TOKENS="alice:$(openssl rand -hex 32)" \
+EVENTS_WEBHOOK_ALLOWED_ORIGINS=http://127.0.0.1:4000 \
+npx @modelcontextprotocol/server-everything streamableHttp
+```
+
+The methods, limits, retries and delivery status are described under [Events](https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/everything/docs/features.md#events).
 
 ## Requirements
 
@@ -46414,8 +46638,10 @@ Both HTTP transports (Streamable HTTP and HTTP+SSE) listen on the loopback inter
 | `PORT` | `3001` | The port the HTTP transport listens on |
 | `HOST` | `127.0.0.1` | The address it binds; `0.0.0.0` (or `::`) for every interface |
 | `SESSION_IDLE_TIMEOUT_MILLIS` | `1800000` (30 minutes) | Streamable HTTP only: how long a 2025-era session may sit idle before the server ends it; `0` never ends one |
+| `MCP_AUTH_TOKENS` | unset | Streamable HTTP only: the bearer tokens it requires; see [Authentication](#authentication-streamable-http) |
+| `EVENTS_WEBHOOK_ALLOWED_ORIGINS` | empty | Streamable HTTP only: see [Events webhook delivery](#events-webhook-delivery) |
 
-A 2025-era Streamable HTTP session normally ends when its client sends a `DELETE`. One whose client goes away without doing so is ended by the server once it has been idle for `SESSION_IDLE_TIMEOUT_MILLIS`: its server instance is closed and its timers and subscriptions are released. Idle means no request in flight and no stream open, so a client that keeps its `GET` stream open, or is waiting on a long tool call, is never timed out; the clock starts when the session's last response closes, and idle sessions are looked for every tenth of the timeout (no less than a second and no more than a minute apart), so one is ended that much late at most. A request for a session the server has ended is answered `404 Not Found` (`Session not found`), which is the [specification's signal](../Spec-Archive/2025-11-25-basic-transports.md#session-management) for the client to start a new session with a fresh `initialize`. Set a short timeout to exercise that path in a client under test, or `0` to keep every session until its client ends it. A value that is not a non-negative number is ignored in favor of the default. 2026-07-28 clients have no sessions, and an HTTP+SSE session ends when its stream's connection closes, so neither is affected.
+A 2025-era Streamable HTTP session normally ends when its client sends a `DELETE`. One whose client goes away without doing so is ended by the server once it has been idle for `SESSION_IDLE_TIMEOUT_MILLIS`: its server instance is closed and its timers and subscriptions are released. Idle means no request still running and no stream open, so a client that keeps its `GET` stream open, or is waiting on a long tool call, is never timed out. That holds even if the client's connection drops during the call: the call runs on, and the session stays for the client to resume the stream with `Last-Event-ID` and collect the result. A request stops running when it is answered or the client cancels it; one waiting for input from a client that has gone fails after ten minutes at most, so it does not keep a session for good. The clock starts when the session's last request settles or its last response closes, whichever is later, and idle sessions are looked for every tenth of the timeout (no less than a second and no more than a minute apart), so one is ended that much late at most. A request for a session the server has ended is answered `404 Not Found` (`Session not found`), which is the [specification's signal](../Spec-Archive/2025-11-25-basic-transports.md#session-management) for the client to start a new session with a fresh `initialize`. Set a short timeout to exercise that path in a client under test, or `0` to keep every session until its client ends it. A value that is not a non-negative number is ignored in favor of the default. 2026-07-28 clients have no sessions, and an HTTP+SSE session ends when its stream's connection closes, so neither is affected.
 
 Both HTTP transports (Streamable HTTP and HTTP+SSE) accept browser requests only from a localhost origin: an `Origin` header whose host is `localhost`, `127.0.0.1` or `[::1]`, on any port, such as the MCP Inspector's. A request carrying any other `Origin` is refused with `403 Forbidden`. Clients that send no `Origin` header, which is every non-browser client, are unaffected.
 
@@ -46529,7 +46755,7 @@ The markdown of an HTML page opens with the page's title as a `#` heading (its `
     - `url` (string, required): URL to fetch
     - `max_length` (integer, optional): Maximum number of characters to return (default: 5000)
     - `start_index` (integer, optional): Start content from this character index (default: 0)
-    - `raw` (boolean, optional): Get raw content without markdown conversion (default: false)
+    - `raw` (boolean, optional): Return the HTTP response body without HTML simplification (default: false). Fetch does not run page JavaScript, with or without `raw`: if a script adds the text you need after page load, use a browser tool
     - `timeout_ms` (integer, optional): HTTP request timeout for this call, in milliseconds, from 100 to 600000 (default: the server's timeout, 30000 unless configured; see [Customization - Timeout](#customization---timeout))
     - Annotations: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: true` (it only reads, and it reaches arbitrary hosts on the internet)
 
@@ -46816,7 +47042,9 @@ At most 4 pages are simplified at once, across every client the server serves. S
 a fetch (a Node.js process and a Python process, each allowed up to the page's deadline, and the Python one up to 2 GiB
 of memory), so the cap bounds what concurrent requests can take together. A page beyond it waits for a slot; the wait
 counts against its 60 second deadline, and a page that gets no slot in time fails with a tool error saying the server is
-busy. Fetches that simplify nothing (`raw`, Markdown, JSON, plain text) take no slot.
+busy. Fetches that simplify nothing (`raw`, Markdown, JSON, plain text) take no slot, and a fetch the client cancels
+gives its slot back once its work has stopped (see [Customization - HTML
+extraction](#customization---html-extraction)).
 
 Set the cap, from 1 to 64, with `--max-concurrent-extractions` in the `args` list, or with the
 `FETCH_MAX_CONCURRENT_EXTRACTIONS` environment variable when the flag is not given. An invalid value stops the server at
@@ -46851,10 +47079,14 @@ extractions](#customization---concurrent-extractions)), each Readability.js run,
 deadline passes, the process is stopped and the tool returns `<error>Page failed to be simplified from HTML</error>` for
 the page; it returns the same when the process fails. The deadline does not cover the download, which `timeout_ms`
 bounds (see [Customization - Timeout](#customization---timeout)), nor, on the first page after the server starts, the
-one-time npm install described below. That process is limited to 2 GiB of memory on every platform: on Linux by its
-address-space limit, on Windows by a job object, and on macOS, which refuses both, by the server checking its memory
-footprint every 50 ms and stopping it once it is over, so there the limit holds to within what it can allocate in that
-time. If Windows refuses the job object, that is written to stderr and only the deadline bounds that process's memory.
+one-time npm install described below. **When the client cancels the request**, the process working on its page is killed,
+together with anything it started, and no later stage runs. Only the one-time check for Node.js and its npm install,
+once under way, are left to finish, because later requests use their result; the request that started them keeps its
+slot until they do. The Python process is limited
+to 2 GiB of memory on every platform: on Linux by its address-space limit, on Windows by a job object, and on macOS,
+which refuses both, by the server checking its memory footprint every 50 ms and stopping it once it is over, so there
+the limit holds to within what it can allocate in that time. If Windows refuses the job object, that is written to
+stderr and only the deadline bounds that process's memory.
 The Markdown is capped at 10 MiB (twice the HTML the server reads); longer Markdown is cut there and ends with a note
 saying so. Table cells' `colspan` values are limited before conversion, so that a table's Markdown stays proportional to
 its HTML: across a page, cells may span at most as many extra columns as the page has cells, or 1000 if that is more.
@@ -47033,7 +47265,8 @@ Published on npm as [`@modelcontextprotocol/server-filesystem`](https://www.npmj
 ## Features
 
 - Read/write files
-- Create/list/delete directories
+- Create/list directories
+- Delete files and empty directories, after the user confirms
 - Move files/directories
 - Search files
 - Get file metadata
@@ -47052,7 +47285,7 @@ Specify Allowed directories when starting the server:
 mcp-server-filesystem /path/to/dir1 /path/to/dir2
 ```
 
-Options may come before, between or after the directories: `--read-only`, `--read-only-dir <path>` (both below) and `--confine-roots` (under Method 2).
+Options may come before, between or after the directories: `--read-only`, `--read-only-dir <path>`, `--allow-unconfirmed-delete` (all below) and `--confine-roots` (under Method 2).
 
 This is the only method that works on every protocol version, so it is the one to use.
 
@@ -47081,7 +47314,7 @@ mcp-server-filesystem --read-only-dir /path/to/reference /path/to/workspace
 ```
 
 - A read-only directory is an allowed directory too, so it need not also be listed on its own.
-- Every write tool (`write_file`, `append_file`, `edit_file`, `create_directory`, `move_file` and `copy_file`) stays listed, since the other directories are writable, but refuses a target inside a read-only directory with an error such as `Access denied - read-only directory: /path/to/reference/notes.md is in /path/to/reference, which the server was started with --read-only-dir`. `move_file` is refused when either its source or its destination is inside one or contains one, so a protected directory cannot be carried away by moving its parent; `copy_file` may copy out of one, never into it. `edit_file` is refused there even with `dryRun`.
+- Every write tool (`write_file`, `append_file`, `edit_file`, `create_directory`, `move_file`, `copy_file`, `delete_file` and `delete_directory`) stays listed, since the other directories are writable, but refuses a target inside a read-only directory with an error such as `Access denied - read-only directory: /path/to/reference/notes.md is in /path/to/reference, which the server was started with --read-only-dir`. `move_file` is refused when either its source or its destination is inside one or contains one, so a protected directory cannot be carried away by moving its parent; `copy_file` may copy out of one, never into it. `edit_file` is refused there even with `dryRun`.
 - The check runs on a path's resolved location, so a symlink in a writable directory cannot route a write into a read-only one, and it follows the directory itself, not only its path. A read-only directory must therefore exist when the server starts: one that cannot be resolved (missing, not a directory, or a dangling symlink) stops the server from starting, rather than leaving a path it could not pin down writable.
 - It also holds when a read-only directory is renamed into the place of a directory the server has already checked, between the check and the write: every write tool compares the directory it is about to write in, and each directory above it, with the read-only directories by identity, and refuses a match with the same error before writing anything. On Windows, where the server cannot anchor a write to the directory it checked (see the Windows limit under How It Works), this narrows the window rather than closing it.
 - The server keeps each read-only directory open while it runs, so the volume it is on cannot be unmounted until the server stops.
@@ -47090,6 +47323,21 @@ mcp-server-filesystem --read-only-dir /path/to/reference /path/to/workspace
 - `list_allowed_directories` lists the read-only directories after the allowed ones, and the server logs them to stderr at startup.
 
 The option may appear anywhere among the arguments, and takes the next argument as its directory, whatever it is. `--` ends the options, so after it `--read-only-dir` is a directory name. With `--read-only` as well, every write tool is withheld anyway. For defence in depth, make the protected directories read-only at the operating-system level as well, with file permissions or, with Docker, a bind mount's `ro` flag.
+
+### Confirming deletions
+
+`delete_file` and `delete_directory` ask the user before they delete anything, through [elicitation](../Spec/2026-07-28-client-elicitation.md): the client shows a question naming the path, and only an accepted answer with `confirm` selected deletes it. Declining, cancelling or accepting without `confirm` deletes nothing, and the tool returns an error saying so.
+
+- The path is checked again after the user answers, and the answer counts once, and only for the entry the question named. If that entry was replaced meanwhile, or the path now leads elsewhere, nothing is deleted. A question expires after 10 minutes.
+- **A client that cannot be asked cannot delete.** That is a client that does not declare form elicitation, and any 2025-era client over [Streamable HTTP](#streamable-http), where the server has no way to send it a question. The delete is refused with an error saying why.
+
+To let those clients delete without a confirmation, start the server with `--allow-unconfirmed-delete`:
+
+```bash
+mcp-server-filesystem --allow-unconfirmed-delete /path/to/dir1
+```
+
+The server logs this to stderr at startup. The flag changes nothing for a client that can be asked: its user is still asked. That includes a client that supports elicitation but has nobody to answer, such as an agent running unattended, which typically cancels the question: nothing is deleted. It does not lift any other check either, and with `--read-only` the delete tools are not served at all.
 
 ### Method 2: MCP Roots (Deprecated, 2025-era clients only)
 
@@ -47190,18 +47438,29 @@ Files inside the allowed directories are also [resources](../Spec/2026-07-28-ser
     - `path` (string)
     - `head` (non-negative integer, optional): First N lines; `0` returns no lines
     - `tail` (non-negative integer, optional): Last N lines; `0` returns no lines
-  - Always treats the file as UTF-8 text regardless of extension
+  - Always decodes the file as UTF-8, whatever its extension or actual encoding.
+    Bytes that are not valid UTF-8 come back as the replacement character U+FFFD,
+    not as an error. To get the exact bytes of a binary file or a file in another
+    encoding, use `read_media_file`, which returns them as base64
   - Cannot specify both `head` and `tail` simultaneously
   - Reads only a regular file: a FIFO, socket or device is refused rather
     than read, as it is by every tool and by `resources/read`
 
 - **read_media_file**
-  - Read a file and return it as a base64-encoded content block with its MIME type
+  - Read a file and return its bytes as a base64-encoded content block with a MIME type
   - Inputs:
     - `path` (string)
-  - Reads the file and returns base64 data with the corresponding MIME type. Image and
-    audio files are returned as `image`/`audio` content; any other file type is returned as
-    an embedded `resource` (a valid MCP content block for arbitrary binary data)
+  - The MIME type comes from the file extension alone (in any letter case); the contents
+    are not inspected. The extension also decides the kind of content block:
+
+    | Extensions | Returned as |
+    |---|---|
+    | `.apng`, `.avif`, `.bmp`, `.gif`, `.heic`, `.heif`, `.ico`, `.jpeg`, `.jpg`, `.jxl`, `.png`, `.svg`, `.tif`, `.tiff`, `.webp` | `image` content |
+    | `.aac`, `.aif`, `.aiff`, `.flac`, `.m4a`, `.mid`, `.midi`, `.mp3`, `.oga`, `.ogg`, `.opus`, `.wav` | `audio` content |
+    | `.mov`, `.mp4`, `.webm`; `.docx`, `.gz`, `.pdf`, `.pptx`, `.xlsx`, `.zip`; `.csv`, `.htm`, `.html`, `.json`, `.md`, `.txt`, `.xml` | An embedded `resource` with the file's MIME type |
+    | Any other extension, or none | An embedded `resource` with the type `application/octet-stream` |
+
+  - To read a UTF-8 text file as text, use `read_text_file`
 
 - **read_multiple_files**
   - Read multiple files simultaneously
@@ -47219,8 +47478,15 @@ Files inside the allowed directories are also [resources](../Spec/2026-07-28-ser
     `copy_file` fail the same way for a missing destination directory
   - An existing file is overwritten in place, so it keeps its inode, creation
     time, hard links and permissions (`edit_file` writes the same way). The
-    overwrite is not crash-atomic: a crash mid-write can leave the file partly
-    written. A read-only file is refused rather than replaced
+    overwrite is not atomic: a crash mid-write can leave the file holding parts
+    of its old and new content, and a program that reads it during the write can
+    see such a mix. A read-only file is refused rather than replaced
+  - An overwrite that fails, because the disk or a quota is full, say, is
+    undone, and the error ends with "No changes were made. The file still holds
+    its original content". If it cannot be undone, the error says "The file may
+    be damaged" instead: check the file before using it. (Some network
+    filesystems report a lack of space only when the file is closed, which is
+    too late to undo.) `edit_file` behaves the same way
   - Allowed-directory checks are path-based: they check the name you pass,
     not every name the file has. A hard link is a real name of the same file,
     so when a file inside an allowed directory is also hard-linked from
@@ -47247,10 +47513,11 @@ Files inside the allowed directories are also [resources](../Spec/2026-07-28-ser
   - Features:
     - Line-based and multi-line content matching
     - Whitespace normalization with indentation preservation
+    - Edits only files that are valid UTF-8 text, with or without a byte order mark. A file in another encoding (Windows-1252, Shift_JIS or UTF-16 with a byte order mark, for example) is refused with `Cannot edit <path>: the file is not valid UTF-8 text. No changes were made.`, in a dry run too, since writing it back would replace every byte that is not valid UTF-8. Convert the file to UTF-8 first, or edit it with a program that supports its encoding
     - Multiple simultaneous edits with correct positioning
     - Indentation style detection and preservation: when only whitespace differs, each replacement line takes the indentation of the line it replaces
     - Preserves the file's line endings (LF or CRLF), line by line, even in a file with mixed endings: every line the returned diff shows as unchanged keeps its own ending, including context lines repeated in `oldText` and `newText`; lines the diff replaces one for one keep theirs; and any other line an edit adds takes the file's predominant ending. So the diff (and a dry run) shows every line whose ending changes
-    - Git-style diff output with context
+    - Git-style diff output with context. In the `---` and `+++` lines, a path containing a backslash (so every Windows path), a double quote, a control character or a non-ASCII character is quoted and escaped as Git does it (`"C:\\dir\\file.txt"`, `"/dir/\303\251.txt"` for `/dir/é.txt`); the `Index:` line shows it as it is
     - Preview changes with dry run mode
     - Concurrent calls on one file within one server process are applied one after the other, each to the file as the one before left it, so neither edit is lost. If another process writes the file between a call's read and its write, the call fails with `Refusing to write: <path> changed after it was read, so the edit was not applied` and the file keeps the other write; read the file again and retry
     - Separate server processes do not coordinate their edits. The check above narrows a race with another process writing at the same moment, but cannot close it: when two servers edit one file at nearly the same instant, both calls can report success while one edit is lost or, with edits of different lengths, the file is left holding parts of both. Edit a file that is changed concurrently through a single server, or do not edit it from two servers at once ([#5903](https://github.com/modelcontextprotocol/servers/issues/5903))
@@ -47274,6 +47541,7 @@ Files inside the allowed directories are also [resources](../Spec/2026-07-28-ser
 - **list_directory**
   - List the entries directly inside a directory, one per line, with [FILE] or [DIR] prefixes
   - Input: `path` (string)
+  - A symlink is marked [DIR] when it leads to a directory within the allowed directories; any other symlink, including a dangling one or one leaving the allowed directories, is marked [FILE]
   - For sizes or a size-sorted listing, use `list_directory_with_sizes`; for a recursive view, use `directory_tree`
 
 - **list_directory_with_sizes**
@@ -47284,6 +47552,7 @@ Files inside the allowed directories are also [resources](../Spec/2026-07-28-ser
     - `sortBy` (string, optional): Sort entries by "name" or "size" (default: "name"; "size" lists the largest first)
   - Returns detailed listing with file sizes and summary statistics
   - Shows total files, directories, and combined size
+  - A symlink is marked [DIR], and counted as a directory, when it leads to a directory within the allowed directories; any other symlink is marked [FILE]
   - An entry that cannot be stat'd (unreadable, a dangling symlink, or a symlink leaving the allowed directories) is listed with size `unknown` and left out of the combined size
 
 - **move_file**
@@ -47315,6 +47584,30 @@ Files inside the allowed directories are also [resources](../Spec/2026-07-28-ser
     time instead. If the copy fails, the partial destination is removed. The
     source is never changed
 
+- **delete_file**
+  - Delete one file, permanently: there is no trash and no undo
+  - Input: `path` (string)
+  - Asks the user to confirm first (see
+    [Confirming deletions](#confirming-deletions))
+  - Deletes only a regular file. A directory is refused, and so is a symbolic
+    link: neither the link nor its target is deleted. A link higher up the
+    path is resolved, as it is for every tool, and the question names the
+    real path
+  - Removes the one name given. A file with other hard links
+    (`get_file_info` reports `hardLinks`) keeps its content under those. As
+    with any delete, it is the directory's permissions that decide whether it
+    is allowed, not the file's own
+
+- **delete_directory**
+  - Delete one empty directory, permanently
+  - Input: `path` (string)
+  - Asks the user to confirm first (see
+    [Confirming deletions](#confirming-deletions))
+  - A directory that holds anything, hidden files included, is refused: there
+    is no recursive delete
+  - An allowed directory itself is refused, and so is a symbolic link to a
+    directory
+
 - **search_files**
   - Recursively find files/directories by name (a glob over their paths), not
     by content: it never reads or searches inside files
@@ -47341,6 +47634,12 @@ Files inside the allowed directories are also [resources](../Spec/2026-07-28-ser
     read. For a pattern with no `**`, which only matches at one depth, it also
     suggests the `**/` form that matches at any depth
   - Bounded: see [Slow and very large trees](#slow-and-very-large-trees)
+  - A symlink whose target is outside the allowed directories, or missing, is
+    left out. On a Linux SMB/CIFS mount a symlink can be listed as a regular
+    file (the `mfsymlinks` mount option), so there each matching file is
+    resolved before it is returned, which makes a search with many matches
+    slower. On macOS, a symlink on an SMB share can be listed as a regular file
+    too, and is returned by name whatever its target; its target is never read
   - A subdirectory that cannot be read (no permission, say) is skipped, and the
     result says so: after the matches, a note that the search is incomplete
     lists each unreadable directory with its error code. Paths outside the
@@ -47444,6 +47743,8 @@ The mapping for filesystem tools is:
 | `edit_file`                 | `false`      | `false`        | `true`          | Re‑applying edits can fail or double‑apply         |
 | `move_file`                 | `false`      | `false`        | `true`          | Deletes source file                                |
 | `copy_file`                 | `false`      | `true`         | `false`         | Never overwrites; a repeat fails, changing nothing |
+| `delete_file`               | `false`      | `true`         | `true`          | No undo; a repeat fails, changing nothing          |
+| `delete_directory`          | `false`      | `true`         | `true`          | Empty directories only; a repeat fails             |
 
 > Note: the MCP spec gives `idempotentHint` and `destructiveHint` meaning only when `readOnlyHint` is `false`, but every tool sets them anyway, so a client that reads them without checking `readOnlyHint` first still sees the truth: a read can be repeated safely and changes nothing. Every tool also sets `openWorldHint: false` — this server only accesses the local filesystem within its allowed directories, never an open or external world.
 
@@ -47476,7 +47777,7 @@ headers, so it serves clients that are not browser pages. Point a client at the 
 }
 ```
 
-Over HTTP each request is served by a fresh server, and a 2025-era client gets no session (GET and DELETE on `/mcp` answer `405`), so the server cannot send it requests or notifications between its own requests. That is why **over HTTP the allowed directories must be given on the command line**: the server cannot ask a client for its [Roots](#method-2-mcp-roots-deprecated-2025-era-clients-only), on either protocol era, and it refuses to start without a directory. `--read-only`, `--read-only-dir` and the other options work as they do over stdio; `--confine-roots` has nothing to confine.
+Over HTTP each request is served by a fresh server, and a 2025-era client gets no session (GET and DELETE on `/mcp` answer `405`), so the server cannot send it requests or notifications between its own requests. That is why **over HTTP the allowed directories must be given on the command line**: the server cannot ask a client for its [Roots](#method-2-mcp-roots-deprecated-2025-era-clients-only), on either protocol era, and it refuses to start without a directory. `--read-only`, `--read-only-dir` and the other options work as they do over stdio; `--confine-roots` has nothing to confine. For the same reason `delete_file` and `delete_directory` refuse a 2025-era client over HTTP, unless the server was started with `--allow-unconfirmed-delete` (see [Confirming deletions](#confirming-deletions)).
 
 ## Usage with Claude Desktop
 
@@ -47750,14 +48051,14 @@ Example:
       - `entityName` (string): Target entity
       - `contents` (string[]): New observations to add
   - Returns added observations per entity
-  - Fails if entity doesn't exist
+  - Fails if any named entity doesn't exist: the whole call is refused and nothing in it is saved, not even the observations for entities that do exist
 
 - **delete_entities**
   - Remove whole entities, with all their observations
   - Input: `entityNames` (string[])
   - Cascading deletion of every relation that points to or from a deleted entity
   - To remove a link between two entities and keep both, use `delete_relations`; to remove facts from an entity, use `delete_observations`
-  - No error if an entity doesn't exist; the response reports which names were not found
+  - No error if an entity doesn't exist; the response reports how many of the requested entities were deleted, counting a name listed more than once as one, and which names were not found
 
 - **delete_observations**
   - Remove specific observations from entities
@@ -47778,11 +48079,11 @@ Example:
   - No error if a relation doesn't exist; the response reports how many of the requested relations were deleted, counting a relation listed more than once as one
 
 - **read_graph**
-  - Read the entire knowledge graph
+  - Read the knowledge graph: all of it, or a filtered or shortened view with the options below
   - Optional input:
     - `entityTypes` (string[], at least one): return only entities of these types, and the relations that touch one of them
     - `observationLimit` (integer, 0 or more): see below
-  - Returns complete graph structure with all entities and relations
+  - Without options, returns every entity with all its observations, and every relation; the result grows with the graph
   - With `observationLimit`, each entity carries at most that many observations (the first ones, in the order they were added) and an `observationCount` with its total. `observationLimit: 0` returns names, types and counts only: a cheap overview of a large graph, from which `open_nodes` reads the entities you need in full
 
 - **search_nodes**
@@ -47936,7 +48237,7 @@ On Windows, use:
 }
 ```
 
-- `MEMORY_FILE_PATH`: Path to the memory storage JSONL file (default: `memory.jsonl` in the server directory). A leading `~` expands to your home directory; a relative path resolves against the server directory. Set it to an absolute path you own; see [Choosing where the graph is stored](#choosing-where-the-graph-is-stored).
+- `MEMORY_FILE_PATH`: Path to the memory storage JSONL file (default: `memory.jsonl` in the server directory). A leading `~/` (or, on Windows, `~\`) expands to your home directory; a relative path resolves against the server directory. Set it to an absolute path you own; see [Choosing where the graph is stored](#choosing-where-the-graph-is-stored).
 - `MEMORY_MAX_ENTITIES`: The most entities the graph may hold. Unset by default (no limit).
 - `MEMORY_MAX_RELATIONS`: The most relations the graph may hold. Unset by default (no limit).
 - `MEMORY_MAX_FILE_BYTES`: The most bytes the memory file may hold. Unset by default (no limit).
@@ -47953,7 +48254,7 @@ When `MEMORY_FILE_PATH` is not set and the server directory still holds a legacy
 - The directory must already exist: the server creates the memory file, not the directories above it. While it is missing, every tool, read or write, and the `memory://knowledge-graph` resource fail with an error naming the memory file and its directory, rather than reads reporting an empty graph that no write could save to. Create the directory (no restart is needed) or point `MEMORY_FILE_PATH` at one that exists. A missing memory file in an existing directory is an empty graph, and the first write creates it.
 - The default stays where it is so that existing graphs keep loading. The [Docker](#docker) setup above keeps it in a named volume mounted over `/app/dist`, so the graph there survives restarts and draws no warning.
 
-Saves are atomic. Every write tool writes the whole graph to a temporary file in the same directory and renames it over the memory file, so a server stopped or killed mid-save leaves the previous graph intact rather than a half-written file. The file's permission bits are kept across the rename. The temporary file is always newly created by the save. Writes from several processes are serialized by a lock, described next.
+Saves are atomic. Every write tool writes the whole graph to a temporary file in the same directory and renames it over the memory file, so a server stopped or killed mid-save leaves the previous graph intact rather than a half-written file. A delete call that matches nothing saves nothing: it leaves the memory file as it is, and creates none where there is none. The file's permission bits are kept across the rename. The temporary file is always newly created by the save. Writes from several processes are serialized by a lock, described next.
 
 #### Sharing one memory file between clients
 

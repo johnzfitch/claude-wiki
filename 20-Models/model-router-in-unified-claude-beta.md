@@ -2,7 +2,7 @@
 title: "Model router in unified Claude (beta) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18415222-model-router-in-unified-claude-beta"
 category: "20-Models"
-fetched_at: "2026-12-17T06:21:32Z"
+fetched_at: "2026-12-19T06:27:40Z"
 tags: ["billing", "models"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["billing", "models"]
 
 Learn how the model router in unified Claude picks a model and effort level for each chat, and how to turn it on.
 
-The model router is in beta for Enterprise plan organizations. It's available only in the **[new unified Claude experience](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization)**, not in the separate chat and Cowork products or Claude Code. It isn’t available for some organizations, including those that use zero data retention, a HIPAA-ready configuration, or customer-managed encryption keys.
+The model router is in beta for Enterprise plan organizations. It's available only in the **[new unified Claude experience](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)**, not in the separate chat and Cowork products or Claude Code. It isn’t available for some organizations, including those that use zero data retention, a HIPAA-ready configuration, or customer-managed encryption keys.
 
 **Important note:**
 
@@ -40,7 +40,7 @@ The router shows up as "auto," a new option in the model picker. When someone st
 
 4.  Save your changes.
 
-To start with fewer members, turn it on for a **[custom role](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**. If you don't have a custom role yet, create one and add members to it first. To test the model router as an admin before rolling it out to members, choose "Default for specific roles" and select Owners, Admins, or both.
+To start with fewer members, turn it on for a **[custom role](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**. If you don't have a custom role yet, create one and add members to it first. To test the model router as an admin before rolling it out to members, choose "Default for specific roles" and select Owners, Admins, or both.
 
 Auto now appears in the model picker for those members and becomes their default. Members can still choose any other model they have access to.
 

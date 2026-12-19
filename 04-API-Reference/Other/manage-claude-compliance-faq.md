@@ -163,7 +163,7 @@ Activities are returned newest first, with ties in `created_at` broken by activi
 
 ### How do I get a sandbox to test the Compliance API?
 
-To test only the [Activity Feed](manage-claude-compliance-activity-feed.md), you do not need a Claude Enterprise organization: an organization admin can [enable the Compliance API](manage-claude-compliance-api-access.md#set-up-the-compliance-api) on an eligible standalone Claude Console test organization and query the feed with a new Admin API key. If that organization’s [Compliance](platform-claude-com-playground.md) page (`platform.claude.com/data-controls/compliance`) in the Claude Console shows a page-not-found error, or doesn’t show the **Compliance API** section, the organization is not eligible for self-service enablement.
+To test only the [Activity Feed](manage-claude-compliance-activity-feed.md), you do not need a Claude Enterprise organization: an organization admin can [enable the Compliance API](manage-claude-compliance-api-access.md#set-up-the-compliance-api) on an eligible standalone Claude Console test organization and query the feed with a new Admin API key. If that organization’s [Compliance](spending-cost.md) page (`platform.claude.com/data-controls/compliance`) in the Claude Console shows a page-not-found error, or doesn’t show the **Compliance API** section, the organization is not eligible for self-service enablement.
 
 To test every endpoint, set up a Claude Enterprise sandbox organization linked to a Claude Console organization under the same parent. This lets the sandbox exercise both the Activity Feed (through an Admin API key) and the chat, file, project, and session endpoints (through a Compliance Access Key).
 

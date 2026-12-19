@@ -2,11 +2,13 @@
 title: "Claude Cowork and chat are one Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:28:21Z"
+fetched_at: "2026-12-19T06:27:36Z"
 tags: ["claude-ai"]
 ---
 
 # Claude Cowork and chat are one Claude
+
+Updated today
 
 
 We’re introducing a new way to use Claude that removes the distinction between Cowork and chat. In the new experience, Cowork and chat are merged into a single entry point so you don’t need to decide which option suits your task before getting started. Ask Claude for what you need, and it can decide which tool to use. Claude can answer a quick question, and it can also take on more complex work, like research, reports, spreadsheets, and presentations, and hand it back as finished files you can edit.
@@ -41,7 +43,7 @@ Claude can create documents, spreadsheets with working formulas, and presentatio
 
 ### Create designs, decks, and docs
 
-Claude can build charts, diagrams, and interactive visuals right in the conversation. Learn more in **[Custom visuals in chat and Cowork](custom-visuals-in-chat-and-cowork-claude-help-center.md)**. On paid plans, you can also ask for a design, deck, or doc for work you'll put in front of others. Claude Design makes on-brand visuals and mockups, Claude Slides makes presentations, and Claude Docs makes living documents you write with Claude and your team. Edit the result yourself or tell Claude what to change, then share it by link or export it. Learn more in **[What are artifacts and how do I use them?](what-are-artifacts-and-how-do-i-use-them.md)**
+Claude can build charts, diagrams, and interactive visuals right in the conversation. Learn more in **[Custom visuals in chat and Cowork](https://support.claude.com/en/articles/13979539)**. On paid plans, you can also ask for a design, deck, or doc for work you'll put in front of others. Claude Design makes on-brand visuals and mockups, Claude Slides makes presentations, and Claude Docs makes living documents you write with Claude and your team. Edit the result yourself or tell Claude what to change, then share it by link or export it. Learn more in **[What are artifacts and how do I use them?](https://support.claude.com/en/articles/9487310)**
 
 *Try: "Make a one-page visual summary of this launch plan."*
 
@@ -55,7 +57,7 @@ Apps you've connected to Claude (like Google Drive, Gmail, Microsoft 365, or Sla
 
 - **Files and folders:** In Claude Desktop, give Claude access to a folder on your computer so it can read, organize, and create files there.
 
-- **Browsing:** Claude can open sites, read pages, click, and fill in forms, using the browser built into Claude Desktop or your own Chrome browser through Claude in Chrome. Learn more in **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)**.
+- **Browsing:** Claude can open sites, read pages, click, and fill in forms. It can use the browser built into Claude Desktop, your own Chrome browser through Claude in Chrome, or the cloud browser, which runs on Anthropic's servers and is rolling out gradually in beta on Pro, Max, and Ultra plans. Learn more about **[using the built-in browser](use-the-built-in-browser-in-claude-cowork.md)**, **[using the cloud browser](use-the-cloud-browser-in-claude.md)**, and **[using saved logins in Claude](https://support.claude.com/en/articles/19073289)**.
 
 - **Computer use:** On Pro, Max, and Ultra plans, Claude can use apps on your computer directly by clicking, typing, and navigating your screen. On Team and Enterprise plans, it's rolling out to organizations gradually in beta, and works once an owner turns it on. Learn more in **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542)**.
 

@@ -2,7 +2,7 @@
 title: "Matillion Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/matillion"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:28:46Z"
+fetched_at: "2026-12-19T06:28:14Z"
 tags: ["case-studies", "claude-code"]
 ---
 

@@ -2,38 +2,31 @@
 title: "Linked billing - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/organization-billing-connections"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:24:31Z"
+fetched_at: "2026-12-19T06:26:37Z"
 tags: ["api", "billing"]
 ---
 
 # Linked billing
 
-Copy page
-
-
-
 Learn who pays, which customers are eligible, and whose terms apply so that you can decide whether Linked billing fits your business.
 
-Copy page
+Feature of  
+- [Messages API](../Guides/build-with-claude-working-with-messages.md)
 
-
-
-Linked billing
-
+Status  
 Beta
 
-Feature of  
-[Messages API](../Guides/build-with-claude-working-with-messages.md)
+Models  
+- All models
 
-[Models](#feature-availability)  
-- All models
+Platforms  
+- Claude API
 
-[Cloud platforms](#feature-availability)  
-- Claude API
-
-[Beta header](#feature-availability)  
+Header  
 - 
   Copy`user-profiles-billing-2026-10-01`
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 
 
@@ -43,7 +36,7 @@ Linked billing lets your customers pay for the Claude usage in your product thro
 
 ## How it works
 
-Suppose Acme uses your product and already pays Anthropic for its own Claude usage. You create a [user profile](manage-claude-user-profiles.md) for Acme: a record in your organization that stands for that customer. Someone at Acme clicks the [Link your Claude organization button](manage-claude-oauth-apps-linked-billing-link-button.md) in your product. On Claude’s approval page, they approve your app. Approving needs the Admin or Billing role in Acme’s Claude organization. They can also set a monthly [spend cap](manage-claude-oauth-apps-linked-billing-what-your-customers-see.md#spend-caps) for it.
+Suppose Acme uses your product and already pays Anthropic for its own Claude usage. You create a [user profile](manage-claude-user-profiles.md) for Acme: a record in your organization that stands for that customer. Someone at Acme clicks the [Link your Claude organization button](manage-claude-oauth-apps-buttons.md#linked-billing) in your product. On Claude’s approval page, they approve your app. Approving needs the Admin or Billing role in Acme’s Claude organization. They can also set a monthly [spend cap](manage-claude-oauth-apps-linked-billing-what-your-customers-see.md#spend-caps) for it.
 
 From then on, your back end sends Acme’s Claude API requests as your app’s [operator service account](manage-claude-oauth-apps-linked-billing-set-up-your-app.md#service-account), a non-human account in your Claude organization. Only that account can bill linked customers. A customer’s own OAuth access token counts as that account, so a request with it can bill that customer and no other. Your back end marks the requests that Acme pays for, and Anthropic bills those to Acme’s organization, not to yours, at Acme’s own rates. The [Linked Billing Beta Terms](https://www.anthropic.com/legal/linked-billing-terms) set out how customers are charged.
 
@@ -118,7 +111,7 @@ When nothing on that organization’s account can pay for a request, the Claude 
 | [Message Batches](#if-you-use-message-batches) | No |
 | Claude Managed Agents | No |
 
-To ask for another endpoint, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
+To ask for another endpoint, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
 
 ## Whose terms and limits apply
 
@@ -160,7 +153,7 @@ An organization that is *limited to billing customers* must bill every model req
 - **Features that can’t bill a customer:** You can’t use anything that the [endpoint table](#which-endpoints-can-bill-a-customer) lists as unable to bill a customer.
 - **Testing:** While your app’s status is **Testing**, you can bill a user profile that is linked to the organization that owns the app. With any other status, those requests get `linked_billing_required`.
 
-To ask about the limit, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or your Anthropic account team if you have one.
+To ask about the limit, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or your Anthropic account team if you have one.
 
 ### If you use Message Batches
 
@@ -176,27 +169,25 @@ The token counting endpoint (`/v1/messages/count_tokens`) accepts the `billing_p
 
 ## Availability
 
-Linked billing
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
-
-user-profiles-billing-2026-10-01
+- 
+  Copy`user-profiles-billing-2026-10-01`
 
 Models  
-- All models
+- All models
 
 Note  
 Only requests that send `billing_policy` need the beta header.
+
+[PreviousButtons](manage-claude-oauth-apps-buttons.md)[NextSet up your app](manage-claude-oauth-apps-linked-billing-set-up-your-app.md)

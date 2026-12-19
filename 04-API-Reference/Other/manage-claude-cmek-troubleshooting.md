@@ -2,21 +2,15 @@
 title: "Troubleshoot CMEK - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-troubleshooting"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:24:28Z"
+fetched_at: "2026-12-19T06:26:24Z"
 tags: ["api"]
 ---
 
+2.  [Encryption keys (CMEK)](manage-claude-cmek.md)
+
 # Troubleshoot CMEK
 
-Copy page
-
-
-
 Find the cause and fix for a CMEK error message, a failed verification, or an unexpected log entry.
-
-Copy page
-
-
 
 **Verify** in the Claude Console, **Add** on claude.ai, and the Admin API’s validate call all run the same check. When it fails (**Connection failed** in the Claude Console), see the causes for [AWS KMS](#aws-kms), [Google Cloud KMS](#google-cloud-kms), or [Azure Key Vault](#azure-key-vault).
 
@@ -129,6 +123,7 @@ gcloud kms keys get-iam-policy <your-key-name> \
 | Cause | Fix |
 |----|----|
 | Wrong organization tag | The key’s current version needs the [organization tag](manage-claude-cmek-azure-key-vault.md#organization-tag). |
+| Unsupported key type, or an AES key shorter than 256 bits | [Create a key](manage-claude-cmek-azure-key-vault.md#create-the-key-and-grant-access) of a [supported type](manage-claude-cmek-azure-key-vault.md#choose-a-key-type), then add that key instead. |
 | Role assignment not yet in effect | A new role assignment can take a few minutes. Wait, then try again. |
 | The vault’s network rules block Anthropic | Check the rules against the [vault settings Anthropic needs](manage-claude-cmek-azure-key-vault.md#check-your-vault-configuration). |
 
@@ -161,7 +156,7 @@ CMEK keys can only be attached to workspaces in this organization that have infe
 
 ### The workspace has no Encryption key setting
 
-Only [a workspace that retains data](manage-claude-cmek-data-retention.md#data-retention) has this setting, so select **Standard data retention** for the workspace first. A Legacy ZDR organization’s default workspace can’t be switched, so use another.
+Only [a workspace that retains data](manage-claude-cmek-data-retention.md#data-retention) has this setting, so select **Standard data retention** for the workspace first.
 
 ### There is no Encryption keys section
 
@@ -198,3 +193,5 @@ To filter them out, match all three values:
 - `resources.ARN`: `arn:aws:kms:<REGION>:<AWS_ACCOUNT_ID>:key/<KEY_ID>`
 
 The first value alone isn’t enough, because any caller can set it.
+
+[PreviousRotate, disable, delete](manage-claude-cmek-key-lifecycle.md)[NextInference hooks](manage-claude-inference-hooks.md)

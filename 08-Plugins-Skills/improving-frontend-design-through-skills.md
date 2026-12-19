@@ -2,7 +2,8 @@
 title: "Improving frontend design through Skills | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/improving-frontend-design-through-skills"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-18T06:26:21Z"
+fetched_at: "2026-12-19T06:26:20Z"
+last_modified: "Sat, 19 Dec 2026 06:17:01 GMT"
 tags: ["plugins", "prompting", "skills"]
 ---
 
@@ -161,7 +162,7 @@ With this skill active, Claude's output improves across several types of fronten
 
 ## **Improving artifact quality in [claude.ai](http://claude.ai) with Skills**
 
-Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
+Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
 
 In addition to the issue with design taste explored above, Claude has another default behavior that limits its ability to generate fantastic frontend artifacts in [claude.ai](http://claude.ai). Currently, when asked to create a frontend, Claude just builds a single HTML file with CSS and JS. This is because Claude understands that frontends must be single HTML files to be properly rendered as artifacts.
 
@@ -217,6 +218,15 @@ Explore more product news and best practices for teams building with Claude.
 [Explore all resources](https://www.claude.com/resources)
 
 
+Article Dec 18, 2026
+
+### Seven security projects for defenders to start now
+
+Anthropic Cybersecurity Lead Michael Moore shares seven longer-term projects that security teams should start now to keep hardening against AI-enabled attacks.
+
+Claude Enterprise
+
+
 Article Dec 17, 2026
 
 ### How to evaluate new models: four best practices from six teams
@@ -257,14 +267,5 @@ Article Dec 14, 2026
 Enterprise agent projects are rarely delayed because the agent is too hard to build. More often, they are blocked on data, access, and infrastructure.
 
 Claude Platform
-
-
-Article Dec 11, 2026
-
-### Giving defenders the advantage in the AI transition
-
-Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.
-
-Claude Enterprise
 
 View more

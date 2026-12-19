@@ -2,13 +2,11 @@
 title: "Set a default model for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15330088-set-a-default-model-for-your-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-17T06:20:48Z"
+fetched_at: "2026-12-19T06:27:33Z"
 tags: ["claude-code", "enterprise"]
 ---
 
 # Set a default model for your organization
-
-Updated today
 
 
 This guide explains how to choose the Claude model that new conversations start on across your organization. You can set one default for your whole organization, or set different defaults for specific custom roles. You can also make every new conversation start on your default model and effort level, even after users pick a different model.
@@ -43,7 +41,7 @@ Alongside the default model, you can set a default effort level. New conversatio
 
 For member-facing CLI instructions, see **[Claude Code model configuration](https://support.claude.com/en/articles/11940350)**.
 
-For member-facing instructions on switching models, see **[Change the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings)**.
+For member-facing instructions on switching models, see **[Change the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings.md)**.
 
 ------------------------------------------------------------------------
 
@@ -97,7 +95,7 @@ By default, each user's next conversation starts on the model they last used. Tu
 
 With this setting on:
 
-- Every new conversation starts on the default model at the default effort level.
+- Every new conversation starts on the default model at the default effort level. The exception is members who have Auto through the **[model router (beta)](https://support.claude.com/en/articles/18415222)**: on web and desktop, their new chats in the unified Claude experience start on Auto, even if they switched models in their last chat.
 
 - Users can still change the model and effort level within a conversation. Their next conversation starts on the default again.
 
@@ -151,7 +149,7 @@ The role's effort cap for the default model, if any, still applies. A role can't
 
 **Note:** Custom roles only affect members whose role is set to "Custom." Members with the User, Admin, or Owner roles get the default model from the organization setting, not from custom roles.
 
-For details on creating roles and assigning them to groups, see **[Manage custom roles on Enterprise plans](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)**.
+For details on creating roles and assigning them to groups, see **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452)**.
 
 ------------------------------------------------------------------------
 

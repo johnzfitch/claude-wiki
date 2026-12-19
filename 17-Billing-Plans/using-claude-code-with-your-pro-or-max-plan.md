@@ -2,11 +2,13 @@
 title: "Use Claude Code with your Pro, Max, or Ultra plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-18T06:27:16Z"
+fetched_at: "2026-12-19T06:27:12Z"
 tags: ["billing", "claude-code"]
 ---
 
 # Use Claude Code with your Pro, Max, or Ultra plan
+
+Updated today
 
 
 This article applies to individual consumers using Pro, Max, or Ultra plan subscriptions to access Claude Code. If you’re a member of a Team or Enterprise plan organization, see **[Use Claude Code with your Team or Enterprise plan](use-claude-code-with-your-team-or-enterprise-plan-claude-help-center.md)**.
@@ -99,7 +101,7 @@ When you reach your usage limits, you can select from a few options based on you
 
 - Switch to a Claude Console account and **[purchase API usage credits](../22-Safety-Policy/how-do-i-pay-for-my-claude-api-usage.md)** for intensive coding sprints.
 
-- Monthly API credits included with the Max plan can’t be used in Claude Code or the Claude apps, including for usage credits. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
+- Monthly API credits included with the Max plan can’t be used in Claude Code or the Claude apps, including for usage credits. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
 
 - Wait until your usage limits reset.
 
@@ -109,7 +111,7 @@ When you reach your usage limits, you can select from a few options based on you
 
 - Switch to a Claude Console account and **[purchase API usage credits](../22-Safety-Policy/how-do-i-pay-for-my-claude-api-usage.md)** for intensive coding sprints.
 
-- Monthly API credits included with the Ultra plan can’t be used in Claude Code or the Claude apps, including for usage credits. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
+- Monthly API credits included with the Ultra plan can’t be used in Claude Code or the Claude apps, including for usage credits. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
 
 - Wait until your usage limits reset.
 
@@ -149,9 +151,9 @@ To maintain usage strictly within your Pro, Max, or Ultra plan allocation:
 
 If you prefer to prevent the API credit option from appearing entirely:
 
-- Run `claude auth logout` in your terminal.
+- Run claude auth logout in your terminal.
 
-- Run `claude auth login` and authenticate using only your Pro, Max, or Ultra plan credentials.
+- Run claude auth login and authenticate using only your Pro, Max, or Ultra plan credentials.
 
 - Avoid adding any Claude Console credentials during the login process.
 
@@ -161,7 +163,7 @@ This ensures Claude Code will only use your plan allocation and you won't be pro
 
 Auto-reload functionality is managed within your Claude Console account, not through Claude Code:
 
-- Review your **[Console Billing settings](../04-API-Reference/Other/playground.md)** to check auto-reload status.
+- Review your **[Console Billing settings](../04-API-Reference/Other/spending-cost.md)** to check auto-reload status.
 
 - Adjust these settings in the Console if you prefer to avoid automatic credit purchases.
 

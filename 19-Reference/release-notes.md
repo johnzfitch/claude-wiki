@@ -2,9 +2,9 @@
 title: "Changelog | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 category: "19-Reference"
-fetched_at: "2026-12-18T06:27:40Z"
-last_modified: "Fri, 18 Dec 2026 06:23:34 GMT"
-tags: ["api", "claude-code", "desktop", "enterprise", "mcp", "news-research", "plugins", "sdk"]
+fetched_at: "2026-12-19T06:26:56Z"
+last_modified: "Sat, 19 Dec 2026 06:23:29 GMT"
+tags: ["agents", "api", "claude-code", "connectors", "enterprise", "mcp", "news-research", "plugins"]
 ---
 
 # Changelog
@@ -140,6 +140,96 @@ Team
 Get updates by RSS
 
 
+Dec 18, 2026
+
+Dec 18, 2026
+
+## [Privacy mode for Personal Finance is now available](https://support.claude.com/changelog/personal-finance-privacy-mode)
+
+You can now open Personal Finance, in beta, without showing your balances to everyone nearby.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)[Individual](https://support.claude.com/changelog?account=individual)
+
+Dec 18, 2026
+
+## [Transfer files with connectors](https://support.claude.com/changelog/files-now-work-with-connectors)
+
+Now generally available, you can ask Claude to send your files to supported connected apps and save files from those apps.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
+
++4
+
+Dec 18, 2026
+
+## [Claude can now see images returned through the MCP connector](https://support.claude.com/changelog/mcp-tool-images-on-the-messages-api)
+
+In beta on the Messages API, Claude now gets the actual image when a tool on a remote MCP server returns one, instead of a line of text.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Engineering](https://support.claude.com/changelog?department=engineering)
+
++1
+
+Dec 18, 2026
+
+## [The self-hosted Agent Proxy for Claude Code is now available in beta](https://support.claude.com/changelog/proxy-for-self-hosted-claude-code)
+
+The self-hosted Agent Proxy for Claude Code is now in beta, and it lets sessions on your self-hosted runners use your internal APIs and tools without being given your services' credentials.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude Code](https://support.claude.com/changelog?product=claude-code)
+
++4
+
+Dec 18, 2026
+
+## [Saved logins for Claude's browser tasks](https://support.claude.com/changelog/saved-logins-for-browser-tasks)
+
+You can now save a login once, and on later visits Claude's cloud browser can sign in to that site for you.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Browser and computer use](https://support.claude.com/changelog?feature=browser-and-computer-use)[Claude](https://support.claude.com/changelog?product=claude)
+
++1
+
+Dec 18, 2026
+
+## [Auto mode changes on February 16, 2027](https://support.claude.com/changelog/auto-mode-changes-february-16)
+
+Update your Claude products and check any gateway you use before February 16, 2027, to keep using auto mode.
+
+[Deprecated](https://support.claude.com/changelog?stage=deprecated)[Claude Code](https://support.claude.com/changelog?product=claude-code)[Engineering](https://support.claude.com/changelog?department=engineering)
+
++1
+
+Dec 18, 2026
+
+## [You can now enter PINs and API keys in a secure form](https://support.claude.com/changelog/secure-form-pins-and-api-keys)
+
+During a browser task, you can now enter PINs and API keys in a secure form instead of the chat.
+
+[Browser and computer use](https://support.claude.com/changelog?feature=browser-and-computer-use)[Claude](https://support.claude.com/changelog?product=claude)[Enterprise](https://support.claude.com/changelog?account=enterprise)
+
++2
+
+Dec 18, 2026
+
+## [Have Claude find verification codes on Team plans](https://support.claude.com/changelog/claude-finds-verification-codes)
+
+On Team plans, Claude can now find a two-step verification code during a browser task and fill it once you give your OK.
+
+[Browser and computer use](https://support.claude.com/changelog?feature=browser-and-computer-use)[Claude](https://support.claude.com/changelog?product=claude)[Individual](https://support.claude.com/changelog?account=individual)
+
++1
+
+Dec 18, 2026
+
+## [Project tags is now generally available](https://support.claude.com/changelog/project-tags-is-now-generally-available)
+
+Project tags is now generally available for eligible Claude Enterprise organizations, so you can tag projects, chats, and sessions with codes your organization already uses and see most of their spend by tag.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)
+
++5
+
 Dec 17, 2026
 
 Dec 17, 2026
@@ -212,6 +302,34 @@ Quick write, now rolling out in beta, lets you dictate with Claude in other apps
 
 +2
 
+Dec 17, 2026
+
+## [Claude can now translate conversations out loud](https://support.claude.com/changelog/claude-translates-face-to-face-conversations)
+
+With live translation, now in beta, you and someone who speaks another language can share one phone, and Claude translates out loud for both of you.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Voice](https://support.claude.com/changelog?feature=voice)[Claude](https://support.claude.com/changelog?product=claude)
+
++1
+
+Dec 17, 2026
+
+## [Usage and estimated spend views are now available in Claude for Government](https://support.claude.com/changelog/government-usage-and-spend-views)
+
+Organization Owners in Claude for Government can now see usage and estimated spend, and pull the same figures through the Analytics API, both in beta.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)
+
+Dec 17, 2026
+
+## [More voice and dictation languages](https://support.claude.com/changelog/more-voice-and-dictation-languages)
+
+Voice mode and dictation now work in more languages, in beta on all plans.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Voice](https://support.claude.com/changelog?feature=voice)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
 Dec 16, 2026
 
 Dec 16, 2026
@@ -223,123 +341,5 @@ Now in beta: sign up for or sign in to supported plugins with your Claude accoun
 [Beta](https://support.claude.com/changelog?stage=beta)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
 
 +3
-
-Dec 16, 2026
-
-## [OpenTelemetry for the Claude Platform is generally available](https://support.claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available)
-
-OpenTelemetry for the Claude Platform is now generally available, so you can trace Claude requests in the observability platform you already use.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Managed Agents](https://support.claude.com/changelog?product=claude-managed-agents)
-
-+1
-
-Dec 16, 2026
-
-## [Connect multiple Google accounts](https://support.claude.com/changelog/connect-multiple-google-accounts)
-
-You can now connect more than one Gmail, Google Calendar, or Google Drive account, so you can search all your inboxes or find a time that works across your calendars in a single chat.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)[Individual](https://support.claude.com/changelog?account=individual)
-
-Dec 16, 2026
-
-## [Rust SDK for the Claude API is now available](https://support.claude.com/changelog/rust-sdk-for-claude-api)
-
-The Rust SDK for the Claude API is now available in public beta, so you can build with Claude in Rust using typed requests and responses.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Engineering](https://support.claude.com/changelog?department=engineering)
-
-+1
-
-Dec 16, 2026
-
-## [Claude for PowerPoint now builds slides in parallel](https://support.claude.com/changelog/claude-for-powerpoint-parallel-slides)
-
-Claude for PowerPoint now builds several slides at once, so you can get a full deck back sooner.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Claude](https://support.claude.com/changelog?product=claude)[Claude for Microsoft 365](https://support.claude.com/changelog?surface=claude-for-microsoft-365)
-
-+3
-
-Dec 16, 2026
-
-## [Security center now covers Claude for Microsoft 365](https://support.claude.com/changelog/security-center-covers-microsoft-365)
-
-Claude Enterprise admins can now review the security controls for Claude in Excel, Word, PowerPoint, and Outlook in the security center.
-
-[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
-
-Dec 16, 2026
-
-## [MCP tunnels are now generally available on Claude Enterprise](https://support.claude.com/changelog/mcp-tunnels-is-generally-available)
-
-Connect Claude to MCP servers inside your private network with MCP tunnels, now generally available on Claude Enterprise.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)
-
-+4
-
-Dec 16, 2026
-
-## [Claude for Word now lists its redlines in one place](https://support.claude.com/changelog/claude-for-word-redlining)
-
-Claude for Word now lists its edits to a counterparty's markup as tracked changes in one place, so you can accept or reject each one.
-
-[Claude](https://support.claude.com/changelog?product=claude)[Claude for Microsoft 365](https://support.claude.com/changelog?surface=claude-for-microsoft-365)[Legal](https://support.claude.com/changelog?department=legal)
-
-+3
-
-Dec 16, 2026
-
-## [You can now send and save files with managed MCP servers](https://support.claude.com/changelog/desktop-3p-mcp-file-transfers)
-
-In Claude Desktop on third-party (3P), you can now send files to the HTTP servers among your managed Model Context Protocol (MCP) servers and save the files they return.
-
-[Claude](https://support.claude.com/changelog?product=claude)[Desktop](https://support.claude.com/changelog?surface=desktop)[IT and admins](https://support.claude.com/changelog?department=it-and-admins)
-
-Dec 15, 2026
-
-Dec 15, 2026
-
-## [Design and Slides are now generally available in Claude Desktop on 3P](https://support.claude.com/changelog/design-and-slides-desktop-3p-generally-available)
-
-Design and Slides, for making designs and slide decks with Claude, are now generally available in Claude Desktop on third-party (3P).
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Design](https://support.claude.com/changelog?feature=design)[Claude](https://support.claude.com/changelog?product=claude)
-
-+2
-
-Dec 15, 2026
-
-## [Voice conversations in Claude Code](https://support.claude.com/changelog/voice-conversations-in-claude-code)
-
-You can now have a voice conversation with Claude in Claude Code on web and desktop, in beta on Pro, Max, Ultra, and Team plans.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Voice](https://support.claude.com/changelog?feature=voice)[Claude Code](https://support.claude.com/changelog?product=claude-code)
-
-+2
-
-Dec 15, 2026
-
-## [Claude profiles now available on Max plans](https://support.claude.com/changelog/claude-profiles-on-max-plans)
-
-Claude profiles and usernames, in beta, now come with Max plans as well as Ultra, so Max subscribers can set up their own profile.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)
-
-+1
-
-Dec 15, 2026
-
-## [/buddy is back](https://support.claude.com/changelog/buddy-is-now-available-in-claude-code)
-
-Now hatching on Pro, Max, and Ultra accounts through Jan 3.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Claude Code](https://support.claude.com/changelog?product=claude-code)[Desktop](https://support.claude.com/changelog?surface=desktop)
-
-+4
 
 [View more](https://support.claude.com/changelog?page=2)

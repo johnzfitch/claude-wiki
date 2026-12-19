@@ -2,7 +2,7 @@
 title: "What is the Max plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11049741-what-is-the-max-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-18T06:27:35Z"
+fetched_at: "2026-12-19T06:26:51Z"
 tags: ["billing"]
 ---
 
@@ -25,11 +25,11 @@ The Max plan is designed for users who collaborate with Claude frequently and ne
 
 - **Longer, multi-step tasks:** Hand Claude work like reports, spreadsheets, and presentations, and it keeps going in the background. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
-- **Monthly API credits:** Claude Max, Ultra, and Team plans include monthly credits for the Claude API. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
+- **Monthly API credits:** Claude Max, Ultra, and Team plans include monthly credits for the Claude API. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
 
 - **Claude profile (beta):** Choose a username and add artifacts you've made to your profile. Public profiles aren't available in all regions. Learn more about **[creating a Claude profile and choosing a username](../15-Claude-AI-Features/create-a-claude-profile-and-choose-a-username.md)**.
 
-**Need more usage?** Learn more about the **[Ultra plan](https://support.claude.com/en/articles/17728952)**.
+**Need more usage?** Learn more about the **[Ultra plan](what-is-the-ultra-plan-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 
@@ -71,7 +71,7 @@ Eligible nonprofit organizations can get discounted pricing on Team and Enterpri
 
 ## Does the Max plan have any usage limits?
 
-Yes. The Max plan includes five times the Pro plan's usage every five hours and every week. If you need more usage, learn more about the **[Ultra plan](https://support.claude.com/en/articles/17728952)**.
+Yes. The Max plan includes five times the Pro plan's usage every five hours and every week. If you need more usage, learn more about the **[Ultra plan](what-is-the-ultra-plan-claude-help-center.md)**.
 
 Max plans have a five-hour limit, a weekly usage limit that applies across all models, and a separate weekly limit for Fable. The weekly limit resets at a fixed time each week that is assigned to your account. Your reset day and time stay the same regardless of when you start using Claude or when your subscription begins, and you receive your full weekly allowance each cycle. You can see your next reset time in **[Settings \> Usage](https://claude.ai/new#settings/usage)**.
 

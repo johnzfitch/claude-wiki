@@ -2,11 +2,13 @@
 title: "Get started with Claude Compliance API integrations | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15167101-get-started-with-claude-compliance-api-integrations"
 category: "14-Connectors"
-fetched_at: "2026-12-18T06:28:18Z"
+fetched_at: "2026-12-19T06:27:08Z"
 tags: ["api", "connectors"]
 ---
 
 # Get started with Claude Compliance API integrations
+
+Updated today
 
 
 Security and compliance platforms have built integrations on top of the Claude Compliance API, so your team can monitor Claude activity within the tools you already use. Integrations are available from security and compliance providers across the categories enterprises rely on, spanning DLP, SASE, data security, SIEM and security operations, identity, eDiscovery, AI security posture management, and AI observability and telemetry infrastructure.
@@ -28,6 +30,8 @@ The Compliance API provides access to different data depending on the product:
   - **Session content from the Claude for Microsoft 365 add-ins (Excel, Word, PowerPoint, and Outlook) and Claude Science**, in beta. Includes prompts and responses, plus drafted emails, formulas, and document text from the Microsoft 365 add-ins.
 
   - **Activity feed events** covering user logins, admin actions, and configuration changes
+
+  - **Session content from Claude Duet**, in beta. Includes users' messages, Claude's replies, and tool calls, such as a search in a connected app. Some content isn't included, and some tool calls show only the tool's name.
 
 - **Claude Platform:**
 

@@ -41,7 +41,7 @@ Set up self-hosted Claude Managed Agents on this machine by following this pageâ
 ## Prerequisitesî‚š
 
 - **The release archive:** To request access to the download, contact your Anthropic account team. If your organization already has access, follow the note at the top of this page.
-- **A Claude API key:** The server uses it for model calls. Create one in the [Claude Console](platform-claude-com-playground.md).
+- **A Claude API key:** The server uses it for model calls. Create one in the [Claude Console](spending-cost.md).
 - **Docker:** The [latest version of Docker Engine](https://docs.docker.com/engine/install/) with the Compose plugin (`docker compose`, not the older `docker-compose`).
 - **A host with at least two CPUs:** x86-64 or Arm. On a smaller host, set `CMA_SANDBOX_CPUS` to its CPU count when you create `.env`.
 - **Network access on first start:** The first build pulls from Docker Hub, the Alpine package repositories, and GitHub releases.

@@ -2,7 +2,7 @@
 title: "Set up computer use for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-18T06:28:27Z"
+fetched_at: "2026-12-19T06:27:42Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
@@ -17,7 +17,7 @@ Computer use is in beta on Team and Enterprise plans, and it's off by default. T
 
 ## Availability
 
-Computer use works in chats in the new Claude experience, which is available where the **Chat and Cowork unified** capability is turned on. It also works in Claude Code. Users can use it from:
+Computer use works in chats in the new Claude experience, which is available where the **Chat and Cowork unified** capability is turned on. It also works in Claude Code and Claude Duet for Mac. Users can use it from:
 
 - **Claude Desktop**, on macOS 14 or later and Windows.
 
@@ -27,11 +27,13 @@ Computer use works in chats in the new Claude experience, which is available whe
 
 - **Claude Code in the terminal**, on a Mac.
 
+- **Claude Duet for Mac**, on a Mac with Apple silicon and macOS 26.5 or later.
+
 It doesn't work in tasks started with the separate "Cowork" option. Owners can learn more about the new Claude experience in the article that applies to your plan:
 
 - **[Set up and manage the new unified Claude experience for your Team organization](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization.md)**
 
-- **[Set up and manage the new unified Claude experience for your Enterprise organization](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization)**
+- **[Set up and manage the new unified Claude experience for your Enterprise organization](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md)**
 
 Organizations that can't turn on computer use include those with:
 
@@ -42,6 +44,8 @@ Organizations that can't turn on computer use include those with:
 - Customer-managed encryption keys (CMEK)
 
 - FERPA or K-12 settings
+
+Computer use in Claude Duet for Mac also isn't available to organizations that have a custom data retention period or block unattended use.
 
 **Note:** **Computer use** and **Computer access** are different settings. Computer use lets Claude see the screen and work in apps. Computer access lets users reach their computer from scheduled tasks, Claude on the web, or Claude Mobile.
 
@@ -75,7 +79,7 @@ To turn computer use on or off for your organization:
 
 5.  On Enterprise plans, if a list of roles opens, clear every role that shouldn't have computer use, then click "Turn on."
 
-Only an Owner or Primary Owner can change this setting. If the setting isn't there or can't be turned on, it hasn't reached your organization yet, or your organization can't have it. See **Availability** above.
+Only an Owner or Primary Owner can change this setting. If the setting isn't there or can't be turned on, it hasn't reached your organization yet, or your organization can't have it. See **Availability** above. This setting also covers computer use and folders in Claude Duet for Mac. Learn more about **[Claude Duet for Mac](https://support.claude.com/en/articles/18942477)**.
 
 When you turn computer use off, the change can take about an hour, sometimes longer, to reach each user's Claude Desktop. Until then, Claude can still see their screen and use the apps they allow.
 
@@ -83,7 +87,7 @@ To keep computer use off on chosen computers, see **Manage computer use with dev
 
 ## Limit computer use to certain users (Enterprise plans)
 
-Computer use is a capability in custom roles, like other features. Team plans have no custom roles, so the setting covers every user. Learn more in **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
+Computer use is a capability in custom roles, like other features. Team plans have no custom roles, so the setting covers every user. Learn more in **[Manage custom roles on Enterprise plans](manage-custom-roles-on-enterprise-plans.md)**.
 
 ### Users with a built-in role
 
@@ -187,6 +191,8 @@ Adding or removing an app, or switching lists, can take about an hour, sometimes
 
 - **Windows notifications:** A denied app's Windows notifications stay visible in screenshots, and so do the Start menu, search, and File Explorer.
 
+- **Screen sharing in Claude Duet for Mac:** The block and allow lists don't apply when a user shares their screen on a call.
+
 ## What your users need
 
 For chats and the Code tab, users need the latest Claude Desktop, open on the computer Claude will use. Each user turns on **Enable computer use** there, on each computer and for each account, if it isn't already on. For the terminal, see **[Computer use in Claude Code](#h_b1acfe9d7b)** below.
@@ -234,7 +240,7 @@ To keep computer use on in chats but off in Claude Code:
 3.  Add the following, along with any settings you already have there:  
     ​`{"permissions": {"deny": ["mcp__computer-use"]}, "deniedMcpServers": [{"serverName": "computer-use"}]}`
 
-The change can take about an hour to reach each user.
+The change can take about an hour to reach each user. This also turns off computer use in Claude Duet for Mac, but not folders.
 
 ## Manage computer use with device management (MDM)
 
@@ -279,7 +285,7 @@ If Claude Desktop finds a Claude policy on the computer but can't read it, it tu
 
 **What the key doesn't cover**
 
-The key doesn't cover Record a skill, Claude in Chrome, the built-in browser, Claude Code in a terminal, local MCP servers, or desktop extensions. The key changes how Claude Desktop behaves. It isn't a lock against someone who can change the app or the computer's settings.
+The key doesn't cover Record a skill, folders in Claude Duet for Mac, Claude in Chrome, the built-in browser, Claude Code in a terminal, local MCP servers, or desktop extensions. The key changes how Claude Desktop behaves. It isn't a lock against someone who can change the app or the computer's settings.
 
 Like any Claude Desktop policy key, `computerUseEnabled` makes Claude Desktop treat the computer as managed, whether it's true or false. On a managed computer, users can't choose a release channel, and Claude Desktop stops reading users' own values for other app behavior settings. On a managed Windows computer, Code tab sessions in WSL are refused unless `disableWslSessions` is set to false under `HKEY_LOCAL_MACHINE`.
 
@@ -329,4 +335,4 @@ Preparing these permissions doesn't turn computer use on.
 
 Users who can use computer use in chats but not yet in the Code tab see this under the **Computer use** heading in **Settings** in Claude Desktop: "For your organization, computer use works in the new Claude experience. It isn’t available in Cowork tasks or Claude Code in the desktop app." The message goes away once they can use it in the Code tab.
 
-For users who can't turn it on, the toggle is grayed out and says why when they hover over it. For each message and what to do, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork)**.
+For users who can't turn it on, the toggle is grayed out and says why when they hover over it. For each message and what to do, see **[Let Claude use your computer in Cowork](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork.md)**.

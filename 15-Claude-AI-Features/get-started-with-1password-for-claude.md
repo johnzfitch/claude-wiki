@@ -2,16 +2,18 @@
 title: "Get started with 1Password for Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15936181-get-started-with-1password-for-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:27:54Z"
+fetched_at: "2026-12-19T06:27:35Z"
 tags: ["agents", "claude-ai"]
 ---
 
 # Get started with 1Password for Claude
 
+Updated today
+
 
 1Password for Claude lets Claude complete browser tasks that require signing in, using logins you've stored in 1Password. 1Password fills the credential directly on the page, so Claude never sees your password or one-time code.
 
-1Password for Claude is in beta for paid plans (Pro, Max, Ultra, Team, Enterprise) using Claude Desktop on macOS. It's available to 1Password customers on individual, family, and business plans, and requires Claude in Chrome. 1Password for Claude is off by default for Team and Enterprise plans.
+1Password for Claude is in beta for paid plans (Pro, Max, Ultra, Team, Enterprise) using Claude Desktop on macOS. It's available to 1Password customers on individual, family, and business plans, and requires Claude in Chrome. 1Password for Claude is off by default for Team and Enterprise plans. In Claude Duet, you can use 1Password without Claude Desktop, Claude in Chrome, or a Mac. For now, you need a personal or family 1Password account, and you can connect it only in the United States and its territories.
 
 ## How it works
 
@@ -23,7 +25,7 @@ After filling a login, 1Password checks that no credentials were exposed on the 
 
 ## Requirements
 
-To use 1Password for Claude, you'll need:
+To use 1Password for Claude outside Claude Duet, you'll need:
 
 - A Mac
 
@@ -101,4 +103,4 @@ Credentials are injected through a secure channel handled by 1Password, outside 
 
 ## Stay safe
 
-1Password for Claude reduces credential exposure, but browser-based AI still carries risk. Check each approval prompt so you know which credential Claude is requesting before it's used, and review **[Use Claude in Chrome safely](use-claude-in-chrome-safely-claude-help-center.md)** before working with sensitive accounts.
+1Password for Claude reduces credential exposure, but browser-based AI still carries risk. Check each approval prompt so you know which credential Claude is requesting before it's used, and review **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)** before working with sensitive accounts.

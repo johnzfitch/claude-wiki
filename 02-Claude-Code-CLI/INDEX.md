@@ -1,6 +1,6 @@
 # Claude Code CLI
 
-167 pages. The full text of every page is in [llms.txt](llms.txt).
+175 pages. The full text of every page is in [llms.txt](llms.txt).
 
 - [All settings - Claude Code Docs](settings-reference.md) — Reference for Claude Code settings.json keys: where each one goes, its type and default, and a paste-ready example, with an index of keys.
 - [Authentication - Claude Code Docs](authentication.md) — Log in to Claude Code and configure authentication for individuals, teams, and organizations.
@@ -50,10 +50,12 @@
 - [Configure permissions - Claude Code Docs](permissions.md) — Permissions and sandboxing
 - [Configure your terminal for Claude Code - Claude Code Docs](terminal-config.md) — Fix Shift+Enter for newlines, get a terminal bell when Claude finishes, configure tmux, match the color theme, and enable Vim mode in the Claude Code CLI.
 - [Continue local sessions from any device with Remote Control - Claude Code Docs](remote-control.md) — Platforms and integrations
+- [Credentials for the self-hosted Agent Proxy - Claude Code Docs](self-hosted-agent-proxy-credentials.md) — Keep credential values on the self-hosted Agent Proxy’s side with secret references, and give the proxy its own AWS or Google Cloud identity.
 - [Customize Code Review - Claude Code Docs](code-review-customize.md) — Tune what Code Review flags on your pull requests with REVIEW.md and CLAUDE.md: recalibrate severity, skip paths, add checks, and see which copy applies.
 - [Customize keyboard shortcuts - Claude Code Docs](keybindings.md) — Customize keyboard shortcuts in Claude Code with a keybindings configuration file.
 - [Customize your status line - Claude Code Docs](statusline.md) — Configure a custom status bar to monitor context window usage, costs, and git status in Claude Code
 - [Debug your configuration - Claude Code Docs](debug-your-config.md) — Diagnose why CLAUDE.md, settings, hooks, MCP servers, or skills aren’t taking effect. Use /context, /doctor, /hooks, and /mcp to see what actually loaded.
+- [Deploy the self-hosted Agent Proxy to production - Claude Code Docs](self-hosted-agent-proxy-deploy.md) — Check how runners register through the self-hosted Agent Proxy, plan for open paths and GitHub limits, and run the proxy in a Kubernetes pod.
 - [Development containers - Claude Code Docs](devcontainer.md) — Run Claude Code inside a dev container for consistent, isolated environments across your team.
 - [Docs Llms Txt Cc59D2A156](llms.md) — \# Claude Code Docs \> Official documentation for Claude Code, Anthropic's agentic coding tool available in the terminal, IDE, desktop app, and browser. Covers…
 - [Enterprise deployment overview - Claude Code Docs](third-party-integrations.md) — Learn how Claude Code can integrate with various third-party services and infrastructure to meet enterprise deployment requirements.
@@ -94,6 +96,7 @@
 - [Prompt library - Claude Code Docs](prompt-library.md) — Copy-paste prompts for Claude Code, tagged by task and role.
 - [Push events into a running session with channels - Claude Code Docs](channels.md) — Use channels to push messages, alerts, and webhooks into your Claude Code session from an MCP server. Forward CI results, chat messages, and monitoring events…
 - [Read and request reviews on a pull request - Claude Code Docs](code-review-pull-requests.md) — Read Code Review findings on your GitHub pull request, respond to or dismiss them, and request a review with @claude review.
+- [Request hooks and redaction for the self-hosted Agent Proxy - Claude Code Docs](self-hosted-agent-proxy-hooks.md) — Write a request hook for the self-hosted Agent Proxy, redact header and query values in the proxy’s checks, or strip headers from requests.
 - [Require Bash sandboxing for your organization - Claude Code Docs](sandbox-admin-config.md) — Require Bash sandboxing with managed settings, limit which settings developers can change, and test your policy.
 - [Review locally with /code-review - Claude Code Docs](code-review-local.md) — Run /code-review in a Claude Code session to find bugs in your branch’s changes, point the review at a pull request or path, and have Claude apply the fixes.
 - [Run Claude Code programmatically - Claude Code Docs](headless.md) — Use the Agent SDK to run Claude Code programmatically from the CLI, Python, or TypeScript.
@@ -101,6 +104,8 @@
 - [Run prompts on a schedule - Claude Code Docs](scheduled-tasks.md) — Use /loop and the cron scheduling tools to run prompts repeatedly, poll for status, or set one-time reminders within a Claude Code session.
 - [Run tool calls from code with Code Mode - Claude Code Docs](code-mode.md) — Try Code Mode, an experimental feature in which Claude writes JavaScript that makes several tool calls in one step.
 - [Scan your codebase for vulnerabilities - Claude Code Docs](claude-security.md) — Install the Claude Security plugin to scan your codebase for vulnerabilities in a Claude Code session and turn findings into patches you review and apply.
+- [Self-hosted Agent Proxy - Claude Code Docs](self-hosted-agent-proxy.md) — Understand the self-hosted Agent Proxy for self-hosted sessions: how requests flow through it, where credentials come from, and its main limits.
+- [Self-hosted Agent Proxy reference - Claude Code Docs](self-hosted-agent-proxy-reference.md) — Reference for the self-hosted Agent Proxy: settings, files, service setup, ports, and network.
 - [Session Memory Compaction](claude-cookbooks-misc-session-memory-compaction.md) — Long-running conversations with Claude can exceed context limits,
 - [Set up Bash sandboxing - Claude Code Docs](sandbox-setup.md) — Choose a sandbox mode, turn on Bash sandboxing, check that it works, and change which folders, hosts, and credentials sandboxed commands can reach.
 - [Set up Claude Approvals - Claude Code Docs](approvals-setup.md) — Turn on Claude Approvals in a GitHub repository: start in observe mode, enforce the policy, require the check, limit what it spends, and turn it off
@@ -109,6 +114,7 @@
 - [Set up Code Review - Claude Code Docs](code-review-setup.md) — Turn on Code Review for your Claude organization: connect GitHub, install the Claude GitHub App, choose repositories, and set when reviews run
 - [Set up Code Review for Claude Code | Claude Help Center](set-up-code-review-for-claude-code.md) — Code Review analyzes your GitHub pull requests and posts findings as inline comments on the lines of code where it found issues. A fleet of specialized agents…
 - [Set up PR Steward - Claude Code Docs](pr-steward-setup.md) — Turn on PR Steward for your Claude organization: require reviews, add a repository, set spend limits, and choose when it starts and for which authors
+- [Set up the self-hosted Agent Proxy - Claude Code Docs](self-hosted-agent-proxy-setup.md) — Set up a self-hosted Agent Proxy on a Linux VM, place its key, and point your self-hosted runners at it.
 - [Settings files and precedence - Claude Code Docs](settings.md) — Change Claude Code settings, pick the scope a key belongs in, verify the change, and learn which value Claude Code uses when a key is set in several places.
 - [Share a cloud or Remote Control session - Claude Code Docs](share-sessions.md) — Check what recipients of a shared Claude Code session can read, choose who can open the link, and stop sharing.
 - [Share session output as artifacts - Claude Code Docs](artifacts.md) — Artifacts turn Claude Code’s work into live, interactive pages on claude.ai that you can keep private, share with your organization, or publish to a public…
@@ -122,9 +128,10 @@
 - [Troubleshoot Claude Code installation and authentication | Claude Help Center](troubleshoot-claude-code-installation-and-authentication.md) — These ten issues account for the large majority of installation and authentication support tickets related to Claude Code. Each entry includes the most…
 - [Troubleshoot Code Review - Claude Code Docs](code-review-troubleshooting.md) — Fix a Code Review that didn’t start, failed, or was skipped for budget, find missing findings, and resolve setup and REVIEW.md problems.
 - [Troubleshoot installation and login - Claude Code Docs](troubleshoot-install.md) — Fix command not found, PATH, permission, network, and authentication errors when installing or signing in to Claude Code.
-- [Troubleshoot PR Steward - Claude Code Docs](pr-steward-troubleshooting.md) — Fix a PR Steward that didn’t start, stopped, or paused on a GitHub pull request, and resolve the messages that an Owner sees while setting it up
+- [Troubleshoot PR Steward - Claude Code Docs](pr-steward-troubleshooting.md) — Fix a PR Steward that didn’t start, stopped, or paused on a GitHub pull request, and resolve the messages that you see while setting it up
 - [Troubleshoot the VS Code extension - Claude Code Docs](vs-code-troubleshooting.md) — Fix the Claude Code VS Code extension when you can’t install it, start it, or sign in, or when a button, shortcut, or conversation is missing.
 - [Troubleshooting - Claude Code Docs](troubleshooting.md) — Fix high CPU or memory usage, hangs, auto-compact thrashing, and search problems in Claude Code, and find the right page for other issues.
+- [Update and troubleshoot the self-hosted Agent Proxy - Claude Code Docs](self-hosted-agent-proxy-troubleshooting.md) — Update or roll back the self-hosted Agent Proxy, respond to a leaked key or exposed machine, and look up the errors the proxy shows.
 - [Use Claude Code CLI with a screen reader | Claude Help Center](use-claude-code-cli-with-a-screen-reader.md) — The screen reader mode brings Claude Code back to the basic terminal experience: plain, sequential text with added labels and cues and no visual…
 - [Use Claude Code GitHub Actions with cloud providers - Claude Code Docs](github-actions-cloud-providers.md) — Run Claude in your own CI
 - [Use Claude Code in the cloud - Claude Code Docs](claude-code-on-the-web.md) — Run Claude Code sessions in the cloud from your browser, phone, Desktop app, or terminal, move them with --cloud and --teleport, and auto-fix pull requests.
@@ -162,6 +169,7 @@
 - [Week 37 · September 7–11, 2026 - Claude Code Docs](whats-new-2026-w37.md) — Test your plugins with claude plugin eval and pop Claude Code Desktop panes out into their own windows.
 - [What are skills? | Claude Help Center](what-are-skills.md) — Skills are folders of instructions, scripts, and resources that Claude loads dynamically to improve performance on specialized tasks. Skills teach Claude how…
 - [What PR Steward can access - Claude Code Docs](pr-steward-security.md) — Check which GitHub identity, permissions, and repositories PR Steward uses, where its sessions run, and what limits approvals and merges
+- [What the self-hosted Agent Proxy sends to Anthropic - Claude Code Docs](self-hosted-agent-proxy-data.md) — See what a self-hosted Agent Proxy sends to Anthropic: request checks, API calls, and relayed GitHub traffic, and how to keep values out.
 - [What's new](whats-new-index.md) — A weekly digest of notable Claude Code features, with code snippets, demos, and context on why they matter.
 - [What's new - Claude Code Docs](whats-new.md) — A weekly digest of notable Claude Code features, with code snippets, demos, and context on why they matter.
 - [Why was my card declined? | Claude Help Center](why-was-my-card-declined.md) — There are several reasons your card may have been declined when trying to process this transaction. While we don't receive detailed information from issuing…

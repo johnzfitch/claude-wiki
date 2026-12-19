@@ -2,7 +2,7 @@
 title: "UST Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/ust-case-study"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:28:43Z"
+fetched_at: "2026-12-19T06:28:30Z"
 tags: ["case-studies"]
 ---
 

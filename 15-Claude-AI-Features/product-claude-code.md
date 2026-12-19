@@ -1,9 +1,8 @@
 ---
 title: "Claude Code by Anthropic | AI coding agent and assistant"
-source_url: "https://www.claude.com/product/claude-code"
+source_url: "https://www.anthropic.com/product/claude-code"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:29:02Z"
-last_modified: "Fri, 18 Dec 2026 06:23:39 GMT"
+fetched_at: "2026-12-19T06:27:29Z"
 tags: ["agents", "claude-ai", "claude-code", "slack"]
 ---
 
@@ -11,7 +10,7 @@ tags: ["agents", "claude-ai", "claude-code", "slack"]
 
 Hand Claude a bug fix, test, or multi-day migration. You set its permissions. Steer and review from your desktop, terminal, IDE, Slack, or the web.
 
-[Download for macOS](https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect?utm_source=claude_code&utm_medium=product_page_direct&utm_term=hero)[Read documentation](../02-Claude-Code-CLI/code-home.md)
+[Download for macOS](https://claude.ai/claude-code/desktop-download?platform=mac&utm_source=claude_code&utm_medium=product_page&utm_content=hero)[Read documentation](../02-Claude-Code-CLI/code-home.md)
 
 (opens in new tab)
 
@@ -266,13 +265,13 @@ Per seat / month if billed annually. For teams of 2 to 150.
 
 ### Enterprise
 
-Everything in Team, plus Claude Security, usage and ROI analytics, role-based access, spend limits, and custom data controls. [Learn more](product-claude-code-enterprise.md)
+Everything in Team, plus Claude Security, usage and ROI analytics, role-based access, spend limits, and custom data controls. [Learn more](https://www.anthropic.com/product/claude-code/enterprise)
 
 [Get Enterprise plan (opens in new tab)](https://claude.ai/create/enterprise)
 
 ### Available on Team and Enterprise
 
-[See all features and pricing](../17-Billing-Plans/pricing.md#team-&-enterprise)
+[See all features and pricing](https://www.anthropic.com/pricing#team-&-enterprise)
 
 - Code Review
 - Claude Code on web and mobile
@@ -302,7 +301,7 @@ Blog Nov 24, 2026
 
 Blog Nov 23, 2026
 
-[View changelog](https://www.claude.com/changelog?product=claude-code)
+[View changelog](https://www.anthropic.com/changelog?product=claude-code)
 
 ## What Claude Code can take on
 
@@ -310,7 +309,7 @@ Claude Code builds the plan, asks clarifying questions, and handles work that ru
 
 Get Claude Code
 
-- [Desktop](https://www.claude.com/download?from=claude_code)
+- [Desktop](https://www.anthropic.com/download?from=claude_code)
 - [VS Code](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)
 - [JetBrains](https://plugins.jetbrains.com/plugin/27310-claude-code-beta-)
 - [On the web](https://claude.ai/code)
@@ -399,13 +398,47 @@ The architecture allows for both using Excalidraw as a component in other applic
 
 - ### Turn issues into PRs
 
-  Stop bouncing between tools. Claude Code works with GitHub, GitLab, and your command line tools to read issues, write code, run tests, and open pull requests. For Team and Enterprise plans using GitHub, [Code Review](product-code-review.md) checks pull requests for bugs, and [Claude Ship](product-claude-ship.md) (beta) helps get them ready to merge.
+  Stop bouncing between tools. Claude Code works with GitHub, GitLab, and your command line tools to read issues, write code, run tests, and open pull requests. For Team and Enterprise plans using GitHub, [Code Review](https://www.anthropic.com/product/code-review) checks pull requests for bugs, and [Claude Ship](https://www.anthropic.com/product/claude-ship) (beta) helps get them ready to merge.
 
 - ### Run multi-hour refactors and migrations
 
   Claude Code is designed to follow imports across the repo, run your tests, and keep going when something breaks, checking with you when it needs a decision.
 
 ## Meets you where you code
+
+**Claude Code**
+
+Opus · Claude Max
+
+~/acme/apps
+
+the login test fails in CI, can you fix it?
+
+**Bash**(gh run view 482136 --log-failed)
+
+FAIL login.test.ts: 401 Unauthorized
+
+**Update**(src/auth/request.ts)
+
+Added **1** line, removed **1** line
+
+41 async function request(url) {
+
+42 - const { token } = session
+
+42 + const { token } = await refresh(session)
+
+43 return fetch(url, withAuth(token))
+
+44 }
+
+The token expired mid-test. It now refreshes first.
+
+✻︎ Baked for 14s
+
+commit and open a PR
+
+auto mode on(shift+tab to cycle)
 
 ### Start in your terminal
 
@@ -417,21 +450,95 @@ Or read the [documentation](../02-Claude-Code-CLI/code-home.md)
 
 [Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../02-Claude-Code-CLI/code-home.md)
 
+apps
+
+TSlocalizationUtils.ts
+
+Claude Code
+
+can you add tests for @localizationUtils.ts?
+
+Read
+
+localizationUtils.ts
+
+src
+
+Write
+
+localizationUtils.test.ts
+
+src
+
+``` EditorScene-module-scss-module__7W_QyW__code
+import { getSymbol } from './localizationUtils';
+
+describe('getSymbol', () => {
+  it('finds the symbol for a code', () => {
+    expect(getSymbol('EUR')).toBe('€');
+  });
+});
+```
+
+Pondering…
+
+Queue another message…
+
+Opus MediumlocalizationUtils.tsAuto
+
 ### Integrate with your editor
 
 Native extensions for VS Code (+ Cursor, Devin Desktop) and JetBrains IDEs.
 
 [VS Code (opens in new tab)](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)[JetBrains (opens in new tab)](https://plugins.jetbrains.com/plugin/27310-claude-code-beta-)
 
+**acme/apps** / Fix menu focus
+
+The Tab key skips the menu. Can you fix it?
+
+I can reproduce it. `Nav.tsx` stops every Tab press while the menu is open, so focus never reaches its links.
+
+src/components/Nav.tsx
+
+18 function onKeyDown(event) {
+
+19 - if (event.key === 'Tab') event.preventDefault()
+
+19 + if (event.key === 'Escape') closeMenu()
+
+20 }
+
+The change is small: Escape closes the menu, and Tab moves on its own again.
+
+The mobile menu has the same bug. Fix it too?
+
+Describe a task or ask a question
+
+9:41
+
+**Fix menu focus**
+
+The Tab key skips the menu. Can you fix it?
+
+Edited a file
+
+Fixed. Tab reaches every link, and Escape closes the menu.
+
+The mobile menu has the same bug. Fix it too?
+
+*1*Yes, fix both
+
+*2*Not in this PR
+
 ### Access anywhere
 
 Quick access from browser, mobile app, or Claude on desktop. Great for parallel work or on-the-go coding.
 
-[Open in browser (opens in new tab)](https://claude.ai/code)[Download app](https://www.claude.com/download?from=claude_code)
+[Open in browser (opens in new tab)](https://claude.ai/code)[Download app](https://www.anthropic.com/download?from=claude_code)
 
 ## Kick off coding tasks in Slack
 
-[Add to Slack (opens in new tab)](https://slack.com/oauth/v2/authorize?client_id=1601185624273.8899143856786&scope=app_mentions:read,assistant:write,channels:history,channels:read,chat:write,files:read,files:write,groups:history,groups:read,im:history,im:read,im:write,mpim:history,reactions:write,users:read,users:read.email,commands,search:read.public&user_scope=bookmarks:read,channels:history,channels:read,chat:write,emoji:read,files:read,groups:history,groups:read,groups:write,im:history,im:read,im:write,links:read,mpim:history,mpim:read,mpim:write,mpim:write.topic,pins:read,reactions:read,reactions:write,remote_files:read,team:read,users:read,users:read.email,search:read.public,search:read.private,search:read.im,search:read.mpim,search:read.files,search:read.users,canvases:read,canvases:write)[Learn more](product-tag.md)
+[Add to Slack (opens in new tab)](https://slack.com/oauth/v2/authorize?client_id=1601185624273.8899143856786&scope=app_mentions:read,assistant:write,channels:history,channels:read,chat:write,files:read,files:write,groups:history,groups:read,im:history,im:read,im:write,mpim:history,reactions:write,users:read,users:read.email,commands,search:read.public&user_scope=bookmarks:read,channels:history,channels:read,chat:write,emoji:read,files:read,groups:history,groups:read,groups:write,im:history,im:read,im:write,links:read,mpim:history,mpim:read,mpim:write,mpim:write.topic,pins:read,reactions:read,reactions:write,remote_files:read,team:read,users:read,users:read.email,search:read.public,search:read.private,search:read.im,search:read.mpim,search:read.files,search:read.users,canvases:read,canvases:write)[Learn more](https://www.anthropic.com/claude-for-slack)
 
 ## What developers are saying
 
@@ -441,7 +548,7 @@ Quick access from browser, mobile app, or Claude on desktop. Great for parallel 
 
   Anton Biryukov, Staff Software Engineer
 
-  [Read story](../18-Industry-UseCases/ramp.md)
+  [Read story](https://www.anthropic.com/customers/ramp)
 
 - 
 
@@ -571,7 +678,7 @@ Use Claude Code where you work
 
 Get Claude Code
 
-- [Desktop](https://www.claude.com/download?from=claude_code)
+- [Desktop](https://www.anthropic.com/download?from=claude_code)
 - [VS Code](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)
 - [JetBrains](https://plugins.jetbrains.com/plugin/27310-claude-code-beta-)
 - [On the web](https://claude.ai/code)

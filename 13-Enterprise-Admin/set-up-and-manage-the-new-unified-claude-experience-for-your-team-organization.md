@@ -2,11 +2,13 @@
 title: "Set up and manage the new unified Claude experience for your Team organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-18T06:28:26Z"
+fetched_at: "2026-12-19T06:27:15Z"
 tags: ["enterprise"]
 ---
 
 # Set up and manage the new unified Claude experience for your Team organization
+
+Updated today
 
 
 The new unified Claude experience brings chat and Cowork together on web, desktop, and mobile. Users no longer choose between chat and Cowork before they start. Every chat starts the same way, and when a task needs to run code or work with files, Claude continues the same chat in an Anthropic-managed cloud environment and returns the finished work for review.

@@ -2,25 +2,21 @@
 title: "Claude Mythos 5.2 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/mythos-5-2/overview"
 category: "20-Models"
-fetched_at: "2026-12-12T06:21:18Z"
+fetched_at: "2026-12-19T06:26:51Z"
 tags: ["models"]
 ---
+
+2.  [Claude models](about-claude-models-overview.md)
 
 # Claude Mythos 5.2Verification required
 
 Claude Fable 5.2 for verified organizations
 
-Copy page
-
-
+Cloud platform: Claude API
 
 claude-mythos-5-2
 
 [How refusals and fallback work](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md)
-
-Copy page
-
-
 
 [Announcement(opens in new tab)](../15-Claude-AI-Features/claude-fable-and-mythos-5-2.md)[What’s new](models-fable-5-2-whats-new-fable-5-2.md)[Migration guide](models-fable-5-2-migration-guide.md#migrating-from-claude-mythos-5-1-to-claude-mythos-5-2)
 
@@ -36,25 +32,59 @@ Input pricing
 Output pricing  
 \$40/ MTok
 
-
+Context  
+- 1M tokens
 
-Claude Mythos 5.2 is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program(opens in new tab)](https://support.claude.com/articles/14604842). It has the same specifications and pricing as Claude Fable 5.2. To request access, apply to the program that covers your use case.
+Max output  
+- 128K tokens
 
-[See Claude Fable 5.2](models-fable-5-2-overview.md)
+Price  
+- \$8 input
+- \$40 output
+
+Per million tokens
+
+Status  
+- ActiveVerification required
+
+Released  
+- November 9, 2026
+
+Retires  
+- Not sooner than November 9, 2027
+
+[Announcement(opens in new tab)](../15-Claude-AI-Features/claude-fable-and-mythos-5-2.md)[What’s new](models-fable-5-2-whats-new-fable-5-2.md)[Migration guide](models-fable-5-2-migration-guide.md#migrating-from-claude-mythos-5-1-to-claude-mythos-5-2)
+
+
+
+Claude Mythos 5.2 is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program(opens in new tab)](https://support.claude.com/articles/14604842). It has the same specifications and pricing as Claude Fable 5.2. To request access, apply to the program that covers your use case. [See Claude Fable 5.2](models-fable-5-2-overview.md)
 
 ## How it compares
 
-[TABLE]
+| Model | Context | Max output | Price / MTok | Latency | Thinking | Default effort | Knowledge cutoff |
+|----|----|----|----|----|----|----|----|
+| [Claude Fable 5.2](models-fable-5-2-overview.md) | 1M | 128K | \$8 / \$40 | Moderate | Adaptive (always on) | `high` | Jun 2026 |
+| Claude Mythos 5.2 | 1M | 128K | \$8 / \$40 | Moderate | Adaptive (always on) | `high` | Jun 2026 |
+| [Claude Opus 5.5](models-opus-5-5-overview.md) | 1M | 128K | \$4 / \$20 | Moderate | Adaptive (always on) | `medium` | Jun 2026 |
+| [Claude Sonnet 5.5](models-sonnet-5-5-overview.md) | 1M | 128K | \$2 / \$10 | Fast | Adaptive | `high` | Jun 2026 |
+| [Claude Haiku 5.5](models-haiku-5-5-overview.md) | 1M | 128K | From \$0.10 / \$0.50 | Fastest | Adaptive | `medium` | Jun 2026 |
 
 ## Specifications
 
-### Model IDs
+### Model ID
 
-- Claude API `claude-mythos-5-2`
-- [Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md) `global.anthropic.claude-mythos-5-2`
-- [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md) `claude-mythos-5-2`
-- [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md) `claude-mythos-5-2`
-- [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) `claude-mythos-5-2`
+- Cloud platform 
+  Cloud platform: Claude API
+- Model ID 
+  claude-mythos-5-2
+
+[Model IDs and versioning](about-claude-models-model-ids-and-versions.md)
+
+- Claude API claude-mythos-5-2
+- Amazon Bedrock (bedrock-runtime) global.anthropic.claude-mythos-5-2
+- Claude Models on Google Cloud (Anthropic managed) claude-mythos-5-2
+- Claude Models on Google Cloud (Google managed) claude-mythos-5-2
+- Microsoft Foundry claude-mythos-5-2
 
 ### Pricing
 

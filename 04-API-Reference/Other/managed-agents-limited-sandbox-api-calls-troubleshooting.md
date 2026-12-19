@@ -2,21 +2,17 @@
 title: "Troubleshoot Claude API calls from limited sandboxes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls/troubleshooting"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-12T06:20:39Z"
+fetched_at: "2026-12-19T06:26:38Z"
 tags: ["api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Environments](managed-agents-environments.md)
+4.  [Claude API restrictions](managed-agents-limited-sandbox-api-calls.md)
+
 # Troubleshoot Claude API calls from limited sandboxes
 
-Copy page
-
-
-
 Match an error from a Claude API call in a limited cloud sandbox to its cause and fix.
-
-Copy page
-
-
 
 These fixes apply to calls that code in a `limited` cloud sandbox makes to the Claude API. [How the Claude API restrictions work](managed-agents-limited-sandbox-api-calls.md#how-the-claude-api-restrictions-work) says what counts as another organization.
 
@@ -53,6 +49,7 @@ The [Claude API calls that fail from limited sandboxes](managed-agents-limited-s
 | 400 | Starts with `Requests sent from a sandbox with restricted network access are not allowed to use this endpoint.` | Other calls listed with 400 |
 | 403 | Starts with `The organization that sent this request is not allowed from this sandbox.` | Vault or vault credential requests that fail because another organization owns the key |
 | 403 | Starts with `Requests sent from a sandbox with restricted network access are not allowed to set` | Vault credential requests that fail because of what they set in `auth` |
+| 403 | Starts with `Requests sent from a sandbox with restricted network access are not allowed to use this endpoint.` | Requests that create or update a vault or vault credential |
 | 403 | Starts with `This credential's organization is not allowed from this sandbox or network.` | Memory store, memory, or memory version requests that fail because another organization owns the key |
 | 403 | Starts with `Requests sent from a sandbox with restricted network access are not allowed to create, change or delete memory stores or memories.` | Other memory store, memory, or memory version requests that make a change |
 | 403 | `Access restricted by network policy. Contact IT Administrator.` | Other calls listed with 403 |
@@ -77,3 +74,5 @@ Find the calls in your sandbox code and move them
 [Claude API calls that fail from limited sandboxes](managed-agents-limited-sandbox-api-calls-rejected-calls.md)
 
 Look up calls that fail, their errors, and when the errors apply
+
+[PreviousMove API calls](managed-agents-limited-sandbox-api-calls-migration.md)[NextCalls that fail](managed-agents-limited-sandbox-api-calls-rejected-calls.md)

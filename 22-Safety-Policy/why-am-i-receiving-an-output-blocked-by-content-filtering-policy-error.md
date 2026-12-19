@@ -2,7 +2,7 @@
 title: "Why am I receiving an 'Output blocked by content filtering policy' error? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9205721-why-am-i-receiving-an-output-blocked-by-content-filtering-policy-error"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-18T06:28:33Z"
+fetched_at: "2026-12-19T06:27:21Z"
 tags: ["safety"]
 ---
 

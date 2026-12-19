@@ -88,7 +88,7 @@ Only eligible organizations can get Enterprise Frontier Safeguards. If Anthropic
 
 - EFS is for your organization’s internal use only, unless Anthropic approves your company to [offer EFS to your customers](manage-claude-enterprise-frontier-safeguards-platforms.md).
 - An organization with [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) turned on can’t get EFS.
-- You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team or [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) which programs your organizations use. You can combine it with the [Cyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md).
+- You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team or [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) which programs your organizations use. You can combine it with the [Cyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md).
 
 Accepting the terms changes more than the workspaces you plan to use. Read these main changes before you accept:
 
@@ -128,11 +128,11 @@ Some cases need another step:
 
 - If the portal’s **Enterprise Frontier Safeguards** card shows **Apply**, go to [Apply for Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-apply.md).
 - If the card shows **View**, your company already applied. If the application’s page shows **Finish setup**, click it to reach the terms. Otherwise, see [Wait for the decision](manage-claude-enterprise-frontier-safeguards-apply.md#wait-for-the-decision).
-- If you can’t open the portal or none of these cases explains why you have no access, ask your Anthropic account team or [contact support](../../15-Claude-AI-Features/how-to-get-support.md).
+- If you can’t open the portal or none of these cases explains why you have no access, ask your Anthropic account team or [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).
 
 ## 1. Add cloud resources
 
-To use Enterprise Frontier Safeguards, you need your own bucket. Your own encryption key is optional. Without one, a workspace uses an Anthropic-managed key. To add your bucket and key, go to the [Data retention](platform-claude-com-playground.md) page in the Claude Console and select **Organization** at the top of the page.
+To use Enterprise Frontier Safeguards, you need your own bucket. Your own encryption key is optional. Without one, a workspace uses an Anthropic-managed key. To add your bucket and key, go to the [Data retention](spending-cost.md) page in the Claude Console and select **Organization** at the top of the page.
 
 To use your own key, create a [customer-managed key](manage-claude-cmek-google-cloud-kms.md) in Google Cloud KMS, then register it with Anthropic under **Encryption keys**. Follow the **Claude Platform** tab and stop before **Attach the key to a workspace**. Use a different key from your bucket’s own key, which you create with the bucket.
 
@@ -162,7 +162,7 @@ Some organizations that already have access to EFS have one more step. It applie
 
     ### Select Enterprise Frontier Safeguards
 
-    Go to the [Data retention](platform-claude-com-playground.md) page in the Claude Console. At the top of the page, switch from **Organization** to the workspace that you created for EFS. Then, select the **Enterprise Frontier Safeguards** card. Stay on this page for the remaining steps, and don’t save until the last one.
+    Go to the [Data retention](spending-cost.md) page in the Claude Console. At the top of the page, switch from **Organization** to the workspace that you created for EFS. Then, select the **Enterprise Frontier Safeguards** card. Stay on this page for the remaining steps, and don’t save until the last one.
 
     If you can’t select the card, check that your bucket passed **Test setup**. If it did, contact your Anthropic account team.
 
@@ -182,7 +182,7 @@ Some organizations that already have access to EFS have one more step. It applie
     If the Claude Console doesn’t show **Safety Case and Transcript storage**, contact your Anthropic account team before you save. If it refuses your bucket, contact them before you connect another bucket. After you save a bucket under **Safety Case and Transcript storage**, you can’t clear that setting while the workspace is on EFS.
 
     
-    Check that the [Compliance API](manage-claude-compliance-api.md) is on before you send requests, and keep it on. Requests that you send while it’s off might not have a Transcript, even after you turn it on. In another tab, find the **Compliance API** toggle on the [Compliance](platform-claude-com-playground.md) page.
+    Check that the [Compliance API](manage-claude-compliance-api.md) is on before you send requests, and keep it on. Requests that you send while it’s off might not have a Transcript, even after you turn it on. In another tab, find the **Compliance API** toggle on the [Compliance](spending-cost.md) page.
 
 4.  4
 

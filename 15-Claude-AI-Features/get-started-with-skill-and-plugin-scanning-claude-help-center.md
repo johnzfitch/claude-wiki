@@ -2,13 +2,11 @@
 title: "Get started with skill and plugin scanning | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15927065"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:27:34Z"
+fetched_at: "2026-12-19T06:27:34Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with skill and plugin scanning
-
-Updated today
 
 
 Skill and plugin scanning automatically checks third-party skills and plugins for malicious content when someone uploads or edits them, before they can run in your organization. This article explains what scanning checks for, how to turn it on, and what the results mean.
@@ -49,7 +47,7 @@ Once it's on, every new skill and plugin upload or edit in your organization is 
 
 ## Control which roles scanning applies to
 
-Turning on skill and plugin scanning in organization settings applies it across your whole organization, except for what members upload, create, or edit for themselves when their custom roles don't have the scanning capability. When you create or edit a custom role, turn on the **Skill and plugin security scanning** capability for roles whose members' uploads should be scanned. Learn more about **[managing custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
+Turning on skill and plugin scanning in organization settings applies it across your whole organization, except for what members upload, create, or edit for themselves when their custom roles don't have the scanning capability. When you create or edit a custom role, turn on the **Skill and plugin security scanning** capability for roles whose members' uploads should be scanned. Learn more about **[managing custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**.
 
 ## What you'll see after an upload
 

@@ -2,7 +2,7 @@
 title: "Financial analysis workflows with Claude · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12220298-financial-analysis-workflows-with-claude"
 category: "01-Getting-Started"
-fetched_at: "2026-12-18T06:28:06Z"
+fetched_at: "2026-12-19T06:27:17Z"
 tags: ["getting-started"]
 ---
 

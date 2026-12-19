@@ -2,8 +2,8 @@
 title: "Claude apps gateway for Amazon Bedrock, Claude Platform on AWS, Google Cloud, and Microsoft Foundry - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-18T06:26:30Z"
-last_modified: "Fri, 18 Dec 2026 05:38:07 GMT"
+fetched_at: "2026-12-19T06:26:14Z"
+last_modified: "Sat, 19 Dec 2026 04:44:14 GMT"
 tags: ["bedrock", "claude-code", "enterprise"]
 ---
 
@@ -536,6 +536,7 @@ The table covers which Claude Code features work when developers connect through
 | Standard prompt caching | Available | The gateway forwards `cache_control` breakpoints to every upstream. [Where the cache lives](../02-Claude-Code-CLI/prompt-caching.md#where-the-cache-lives) covers which blocks the CLI marks |
 | 1-hour cache TTL | Available with opt-in | The CLI uses the 5-minute TTL on gateway sessions by default. To request the 1-hour TTL, set it [in a policy](claude-apps-gateway-config.md#one-hour-prompt-cache). Set it only if your upstreams offer the 1-hour TTL for every model the gateway serves, because the request fails if an upstream rejects the TTL |
 | Auto mode | Available | See [Auto mode on Bedrock, Agent Platform, or Foundry](../02-Claude-Code-CLI/permission-modes.md#enable-auto-mode-on-bedrock-agent-platform-or-foundry) for the supported models and the Claude Code versions that some of them need on the developer machine. Before v2.1.207, auto mode on gateway sessions required setting `CLAUDE_CODE_ENABLE_AUTO_MODE=1`, deliverable through the managed policy `env` block |
+| Auto mode server-side checks | Available | The gateway forwards what the upstream needs to [check actions in auto mode](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review) |
 | First-party-only optimizations such as global cache scope and token-efficient tools | Not available | The CLI doesn’t enable them on gateway sessions; see the beta-header note above |
 | OTLP/gRPC | Not supported | OTLP over HTTP only |
 | SAML, LDAP, and other non-OIDC auth | Not supported | OIDC only. Front with an OIDC bridge if needed |

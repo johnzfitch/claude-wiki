@@ -100,7 +100,7 @@ While Anthropic reviews the app, its status is **In review**. For the outcomes, 
 
 - **The domain still shows Not proven yet:** A DNS change can take up to 48 hours to take effect. You can close the dialog box and come back later. If you were publishing, click **Publish app** again. If you were changing a live app, make the same edit again, and the Console gives you the same record until it expires.
 - **Check says that the record has expired:** The DNS record works for 30 days from when the Console first shows it. After that, click **Get a new record** and add the new record. A domain that shows **Proven** stays proven.
-- **The dialog box shows a message in place of a record:** For example, the message can say that your organization already has 20 domain names. You can’t continue until that is resolved. If you need help, [contact support](../../15-Claude-AI-Features/how-to-get-support.md).
+- **The dialog box shows a message in place of a record:** For example, the message can say that your organization already has 20 domain names. You can’t continue until that is resolved. If you need help, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).
 
 ### Domain rules
 
@@ -122,7 +122,7 @@ During the review and after a **Not approved** result, your test users keep thei
 
 ### If the app isn’t approved
 
-You can’t publish the app again yourself. To ask about the decision, [contact support](../../15-Claude-AI-Features/how-to-get-support.md). You can still [change the app](#change-an-app-that-isnt-live), but a change doesn’t start a new review.
+You can’t publish the app again yourself. To ask about the decision, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support). You can still [change the app](#change-an-app-that-isnt-live), but a change doesn’t start a new review.
 
 ## Change a live app
 

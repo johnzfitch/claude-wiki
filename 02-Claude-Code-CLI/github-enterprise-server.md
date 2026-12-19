@@ -2,8 +2,8 @@
 title: "Claude Code with GitHub Enterprise Server - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/github-enterprise-server"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:20Z"
-last_modified: "Thu, 17 Dec 2026 05:36:54 GMT"
+fetched_at: "2026-12-19T06:26:31Z"
+last_modified: "Sat, 19 Dec 2026 05:05:48 GMT"
 tags: ["claude-code", "enterprise", "git", "github"]
 ---
 
@@ -91,7 +91,7 @@ From the GitHub App page on your GHES instance, install the app on the repositor
 
 Enable Code Review
 
-Go to [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-code#code-review) and enable [Code Review](code-review-setup.md) for your GHES repositories using the same configuration as github.com.
+Go to [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-ship#code-review) and enable [Code Review](code-review-setup.md) for your GHES repositories using the same configuration as github.com.
 
 ### [](#github-app-permissions)GitHub App permissions
 

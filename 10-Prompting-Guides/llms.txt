@@ -1294,7 +1294,7 @@ Claude Opus 4.5 and Claude Opus 4.6 build complex, real-world web applications w
 
 For a detailed guide on improving frontend design, see the blog post on [improving frontend design through skills](../08-Plugins-Skills/improving-frontend-design-through-skills.md).
 
-For frontend design work outside the API, [Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design) provides a canvas and design tools where Claude generates and iterates on designs interactively.
+For frontend design work outside the API, [Claude Design](../15-Claude-AI-Features/get-started-with-claude-design.md) provides a canvas and design tools where Claude generates and iterates on designs interactively.
 
 Here’s a system prompt snippet you can use to encourage better frontend design:
 
@@ -2012,17 +2012,12 @@ On complex visual inputs such as dense charts, Claude Fable 5.1 does its best wo
 Source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
 Path: 10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-fable-5-2.md
 
+2.  [Claude models](../20-Models/about-claude-models-overview.md)
+3.  [Claude Fable 5.2](../20-Models/models-fable-5-2-overview.md)
+
 # Prompting Claude Fable 5.2
 
-Copy page
-
-
-
 Prompting patterns specific to Claude Fable 5.2 and Claude Mythos 5.2: effort, early stopping, approvals, code ownership, progress updates, subagents, caution that builds up, prompts and harnesses designed for earlier models, final reports, and refusals.
-
-Copy page
-
-
 
 This guide covers the prompting patterns specific to Claude Fable 5.2. For the model’s capabilities and API changes, see [What’s new in Claude Fable 5.2](../20-Models/models-fable-5-2-whats-new-fable-5-2.md) and the [Claude Fable 5.2 and Claude Mythos 5.2 migration guide](../20-Models/models-fable-5-2-migration-guide.md). For techniques that apply across all current Claude models, see [Prompting best practices](build-with-claude-prompt-engineering-claude-prompting-best-practices.md).
 
@@ -2228,14 +2223,14 @@ Claude Fable 5.2 runs safety classifiers that can decline a request. A declined 
 - `cyber`: the request could enable cyber harm, such as malware or exploit development.
 - `cryptanalysis`: the request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes. This category also covers research aimed at solving the math problems that this cryptography relies on.
 - `bio`: the request could enable biological harm, such as dangerous lab methods.
-- `frontier_llm`: the request could assist the development of competing AI models.
+- `frontier_llm`: the request might involve work that could speed up frontier AI development.
 - `reasoning_extraction`: the request asks the model to reproduce its internal reasoning in the response text.
 - `general_harms`: the request falls under another usage-policy area.
 - `null`: the refusal doesn’t map to a named category.
 
 Benign cybersecurity and life sciences work can also trigger the `cyber` and `bio` classifiers. If that blocks your organization’s legitimate work, see Anthropic’s [Cyber Verification Program](https://support.claude.com/en/articles/14604842) and [Life Sciences Verification Program](../19-Reference/life-sciences-verification-program.md). [Claude Mythos 5.2](../20-Models/models-mythos-5-2-overview.md) offers the same capabilities as Claude Fable 5.2 only to organizations verified through these programs.
 
-On Claude Fable 5.2 and Claude Mythos 5.2, a narrow safeguard can return a `cryptanalysis` or a `cyber` refusal for research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes. Some benign math research can get one too. This safeguard isn’t meant to decline using cryptography in software, though other safeguards might still apply. The Cyber Verification Program doesn’t lift it.
+On Claude Fable 5.2 and Claude Mythos 5.2, a narrow safeguard can return a `cryptanalysis` refusal for research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes. Some benign math research can get one too. This safeguard isn’t meant to decline using cryptography in software, though other safeguards might still apply. The Cyber Verification Program doesn’t lift it.
 
 If your prompts, skills, or tool descriptions ask the model to write out its reasoning in the response, remove those instructions. To see how the model reasoned, set `display: "summarized"` and read the thinking blocks. See [Keep reasoning in thinking blocks](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#keep-reasoning-in-thinking-blocks).
 
@@ -2247,6 +2242,8 @@ To retry a declined request on another model, see [Refusals, fallback, and billi
 2.  Read the system prompts, skills, agent files, memory files, notes, and harness text you carry over, and remove or test what [Review prompts and harnesses designed for earlier models](#review-instructions-written-for-earlier-models) describes.
 3.  Run your longest agentic tasks, and note where the model stops early, asks for approvals it doesn’t need, goes quiet, delegates more than the task needs, or adds to existing code where you wanted it restructured.
 4.  Add the text or follow the advice for each behavior you observed, one at a time, and measure its effect and its token cost on your own tasks.
+
+[PreviousWhat's new in Claude Fable 5.2](../20-Models/models-fable-5-2-whats-new-fable-5-2.md)[NextClaude Fable 5.2 and Claude Mythos 5.2 migration guide](../20-Models/models-fable-5-2-migration-guide.md)
 
 ---
 

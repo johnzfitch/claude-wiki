@@ -24,7 +24,7 @@ Without user profiles, all of those requests arrive under your organization, and
 
 You create a user profile once for each end customer, and Anthropic gives it an opaque ID that holds none of the details you provide. You send that ID on every request you make for that end customer. Any details you add, such as a name or metadata, are optional. To start, see [Create user profiles and attribute requests](manage-claude-user-profiles-attribute-requests.md).
 
-On their own, user profiles don’t change billing or pricing. If you use [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md), a user profile is also how you identify the customer to bill.
+On their own, user profiles don’t change billing or pricing. If you use [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md), a user profile is also how you identify the customer to bill.
 
 ### What a user profile contains and how Anthropic uses it
 
@@ -68,6 +68,6 @@ Whether you need user profiles depends on who the requests are for:
 
 An end customer’s approval for an Anthropic program, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842), belongs to them, not to your platform. For how it might apply through your platform, see [Send an end customer a link to the Verification Portal](manage-claude-user-profiles-verification-portal.md).
 
-If Anthropic hasn’t told you that your platform needs user profiles, or you aren’t sure about part of your product, ask your account team. If you don’t have one, ask [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
+If Anthropic hasn’t told you that your platform needs user profiles, or you aren’t sure about part of your product, ask your account team. If you don’t have one, ask [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
 
 End users are the people outside your company who use your product or service. If your end users cannot direct or prompt the model, ask your account team before you create any user profiles.

@@ -2,7 +2,8 @@
 title: "Claude Team plan for scientists | Claude by Anthropic"
 source_url: "https://www.claude.com/programs/team-plan-for-scientists"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:28:48Z"
+fetched_at: "2026-12-19T06:28:34Z"
+last_modified: "Sat, 19 Dec 2026 06:22:30 GMT"
 tags: ["claude-ai", "search"]
 ---
 
@@ -24,7 +25,7 @@ Claude generates and tests hypotheses, writes code, and runs analyses on your da
 
 ### Grounded in scientific research
 
-Claude cites its sources, shows the math behind results, and pushes back when the evidence doesn't support the claim.
+Claude cites its sources, shows the math behind results, and pushes back when the evidence doesn’t support the claim.
 
 ### One plan that grows with you
 
@@ -79,6 +80,23 @@ Work backward from target properties to candidate structures, validate them with
 Work across your literature databases, research platforms, and productivity tools in one place.
 
 [Explore plugins](https://www.claude.com/marketplace/plugins)
+
+## Scientists working with Claude
+
+
+Andi Gu, Nazli Koyluoglu, Varun Menon, and Rohan Mehta run numerical experiments with Claude Code on a shared cluster
+
+Read story
+
+
+Hyun-Hwan Jeong and Zachary Everton built MARRVEL-MCP with Claude so more people can query rare disease evidence
+
+Read story
+
+
+Yang-Joon Kim built a team of specialist agents with Claude to design regulatory DNA that colleagues test in zebrafish
+
+Read story
 
 ## Products and programs to support scientists
 
@@ -157,11 +175,11 @@ Maia Madison, MD PhD Student, University of California, San Francisco
 
 Kyle Cranmer, Professor and Director of the Data Science Institute, University of Wisconsin, Madison
 
-> “'I figured out how to do \[insert X\] with Claude' has become a frequent refrain in discussions with my team. Claude is enabling my academic research group to acquire new skills and accomplish analysis tasks far more quickly.”
+> “‘I figured out how to do \[insert X\] with Claude’ has become a frequent refrain in discussions with my team. Claude is enabling my academic research group to acquire new skills and accomplish analysis tasks far more quickly.”
 
 Abby Buchwalter, Assistant Professor, University of California, San Francisco
 
-> “After collaborating with Claude Code for the past 3 months, turning one idea after another into research projects, I am totally hooked. I cannot imagine research anymore without it! Claude's coding and reasoning capabilities are out of this world, and it's dramatically expanded my conception of what's possible.”
+> “After collaborating with Claude Code for the past 3 months, turning one idea after another into research projects, I am totally hooked. I cannot imagine research anymore without it! Claude’s coding and reasoning capabilities are out of this world, and it’s dramatically expanded my conception of what’s possible.”
 
 David Shih, Professor of Physics, Rutgers University
 
@@ -173,7 +191,7 @@ Hannah Lawrence, Computer Science Ph.D. student, Massachusetts Institute of Tech
 
 Iain Cheeseman, Herman and Margaret Sokol Professor of Biology; Core Member, Whitehead Institute; Associate Department Head
 
-> “Claude has become a useful tool for our medicinal chemistry work. It pulls structure-activity trends out of dense SAR tables and can read chemistry from images into SMILES and reaction steps. We've even built a med chem agent using Claude that reasons over structures, computed and predicted properties, and experimental data to flag liabilities and surface which series are worth advancing.”
+> “Claude has become a useful tool for our medicinal chemistry work. It pulls structure-activity trends out of dense SAR tables and can read chemistry from images into SMILES and reaction steps. We’ve even built a med chem agent using Claude that reasons over structures, computed and predicted properties, and experimental data to flag liabilities and surface which series are worth advancing.”
 
 Akhila Kosaraju, CEO, Phare Bio
 
@@ -197,11 +215,11 @@ Maia Madison, MD PhD Student, University of California, San Francisco
 
 Kyle Cranmer, Professor and Director of the Data Science Institute, University of Wisconsin, Madison
 
-> “'I figured out how to do \[insert X\] with Claude' has become a frequent refrain in discussions with my team. Claude is enabling my academic research group to acquire new skills and accomplish analysis tasks far more quickly.”
+> “‘I figured out how to do \[insert X\] with Claude’ has become a frequent refrain in discussions with my team. Claude is enabling my academic research group to acquire new skills and accomplish analysis tasks far more quickly.”
 
 Abby Buchwalter, Assistant Professor, University of California, San Francisco
 
-> “After collaborating with Claude Code for the past 3 months, turning one idea after another into research projects, I am totally hooked. I cannot imagine research anymore without it! Claude's coding and reasoning capabilities are out of this world, and it's dramatically expanded my conception of what's possible.”
+> “After collaborating with Claude Code for the past 3 months, turning one idea after another into research projects, I am totally hooked. I cannot imagine research anymore without it! Claude’s coding and reasoning capabilities are out of this world, and it’s dramatically expanded my conception of what’s possible.”
 
 David Shih, Professor of Physics, Rutgers University
 
@@ -263,11 +281,11 @@ The plan includes everything in Claude Team: shared projects, Claude Science, Co
 
 ### If I don’t qualify, which plan is right for me?
 
-If you're at a for-profit organization or don't meet the eligibility criteria, Claude Team and Claude Enterprise offer the same capabilities at standard pricing. Visit [claude.com/pricing](../17-Billing-Plans/pricing.md#team-&-enterprise) to compare plans, or contact our sales team for help choosing the right fit.
+If you’re at a for-profit organization or don’t meet the eligibility criteria, Claude Team and Claude Enterprise offer the same capabilities at standard pricing. Visit [claude.com/pricing](../17-Billing-Plans/pricing.md#team-&-enterprise) to compare plans, or contact our sales team for help choosing the right fit.
 
 ### How does verification work, and how long does it take?
 
-You'll confirm your institutional affiliation and tell us briefly about your research. Most applications are reviewed within 5-7 business days. You'll get an email when you're approved and can add seats right away.
+You’ll confirm your institutional affiliation and tell us briefly about your research. Most applications are reviewed within 5-7 business days. You’ll get an email when you’re approved and can add seats right away.
 
 ### What does it cost and how many seats can I have?
 
@@ -277,11 +295,11 @@ This promotional pricing has limited availability and is not guaranteed. Final p
 
 ### What is AI for Science, and how does it relate to this plan?
 
-[AI for Science](../19-Reference/ai-for-science-program.md) is Anthropic's grant program for ambitious research projects that need more credits than a seat provides. Groups on this plan can apply for extra usage or API credits to support months of sustained work. It's application-based and reviewed on merit.
+[AI for Science](../19-Reference/ai-for-science-program.md) is Anthropic’s grant program for ambitious research projects that need more credits than a seat provides. Groups on this plan can apply for extra usage or API credits to support months of sustained work. It’s application-based and reviewed on merit.
 
 ### What if I stop using it?
 
-If a group has no activity for 90 days, we may return it to standard Team pricing so the promotional seats go to active researchers. We'll email the admin before that happens.
+If a group has no activity for 90 days, we may return it to standard Team pricing so the promotional seats go to active researchers. We’ll email the admin before that happens.
 
 ### Does Claude train on my data?
 

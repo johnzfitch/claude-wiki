@@ -2,7 +2,7 @@
 title: "Move from Claude Enterprise to Claude Desktop on a cloud provider | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18426225"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-18T06:27:39Z"
+fetched_at: "2026-12-19T06:27:40Z"
 tags: ["desktop", "enterprise"]
 ---
 
@@ -312,7 +312,7 @@ We recommend moving in **waves**, one set of users at a time, with an **overlap 
 
 - Some work may have to stay on Claude Enterprise, for example under an access program your cloud provider doesn't support yet, or for users who need the mobile apps. If so, keep those seats and reduce the size of the organization instead of closing it.
 
-- Remove users. With SCIM, users you remove from your IdP app **[are removed automatically](set-up-jit-or-scim-provisioning.md)**. With JIT, they stay in your member list until an admin removes them. A user you remove only in Claude is added again the next time they log in with SSO. If your Enterprise Admin Console organization shares the SCIM directory, check how removing users from the IdP app affects it first. Removed users **[lose access immediately](https://support.claude.com/en/articles/13133750-manage-members-on-team-and-enterprise-plans)**, but removal **[doesn't delete their account or data](what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)**.
+- Remove users. With SCIM, users you remove from your IdP app **[are removed automatically](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)**. With JIT, they stay in your member list until an admin removes them. A user you remove only in Claude is added again the next time they log in with SSO. If your Enterprise Admin Console organization shares the SCIM directory, check how removing users from the IdP app affects it first. Removed users **[lose access immediately](https://support.claude.com/en/articles/13133750-manage-members-on-team-and-enterprise-plans)**, but removal **[doesn't delete their account or data](what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)**.
 
 - To clear stored data sooner, you can shorten your **[custom data retention period](https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans)**. Anything outside the new period is scheduled for permanent deletion as soon as you save, so finish your exports first. The minimum period is 30 days, and it doesn't cover the memory of users you've already removed. Chats in projects follow the project retention period instead, and artifacts published with a public link aren't deleted.
 
@@ -342,7 +342,7 @@ After the move, contact your cloud provider about the inference service, and con
 
 - **[Export your organization's data](export-your-organization-s-data.md)**
 
-- **[Switching to a different Identity Provider (IdP)](https://support.claude.com/en/articles/13443687-switching-to-a-different-identity-provider-idp)**
+- **[Switching to a different Identity Provider (IdP)](../15-Claude-AI-Features/switching-to-a-different-identity-provider-idp.md)**
 
 - **[Cyber Verification Program](../21-Account-Support/cyber-verification-program.md)**
 

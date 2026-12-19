@@ -2,8 +2,8 @@
 title: "Self-hosted environments - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/self-hosted-environments"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-17T06:20:24Z"
-last_modified: "Thu, 17 Dec 2026 05:36:23 GMT"
+fetched_at: "2026-12-19T06:26:16Z"
+last_modified: "Sat, 19 Dec 2026 06:24:37 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -19,6 +19,7 @@ Back to top
   - [Session lifecycle](#session-lifecycle)
   - [Runner lifecycle](#runner-lifecycle)
   - [Network paths](#network-paths)
+  - [Network paths with a self-hosted Agent Proxy](#network-paths-with-a-self-hosted-agent-proxy)
 - [What stays on your infrastructure](#what-stays-on-your-infrastructure)
 - [Get started](#get-started)
 
@@ -44,13 +45,14 @@ To learn how self-hosting works and when to choose it, read [How self-hosted env
 
 ## [](#how-self-hosted-environments-work)How self-hosted environments work
 
-Self-hosting has three parts:
+Self-hosting has three required parts and a recommended [self-hosted Agent Proxy](../02-Claude-Code-CLI/self-hosted-agent-proxy.md):
 
 - **Environment**: a named destination that cloud sessions can be sent to. Your organization creates environments in claude.ai admin settings, and each one groups a set of runners.
 - **Runner**: a program running on hosts inside your network. Runners execute the sessions; the idea is the same as a self-hosted CI runner.
 - **Session**: one Claude Code task a developer started.
+- **Self-hosted Agent Proxy**: a proxy you run in your network that adds saved credentials to sessions’ requests. Use one by default, unless [its limits](../02-Claude-Code-CLI/self-hosted-agent-proxy.md#limits-of-the-self-hosted-agent-proxy) rule it out. It’s in public beta, needs [Claude Tag](../02-Claude-Code-CLI/self-hosted-agent-proxy-setup.md#what-setup-needs), and [sends request details to Anthropic](../02-Claude-Code-CLI/self-hosted-agent-proxy-data.md).
 
-When a developer starts a cloud session, the session-start UI shows an environment picker listing Anthropic-hosted environments alongside any your organization has created. If they choose yours, Anthropic’s control plane places the session on your environment’s queue, where a runner claims it, clones the repository the developer chose, and starts a Claude Code process on your host to run it. The runner authenticates to your git host with credentials you configure; [Configure git](self-hosted-environments-deploy.md#configure-git) covers the options. Sessions reach your internal services from inside your network, and your git host the same way when it’s internal; the traffic to Anthropic, queue polling, the session’s event stream, and by default model inference, is outbound HTTPS to `api.anthropic.com`, with the short list of further hosts sessions can reach in [Network requirements](self-hosted-environments-deploy.md#network-requirements). Anthropic never connects into your network.
+When a developer starts a cloud session, the session-start UI shows an environment picker listing Anthropic-hosted environments alongside any your organization has created. If they choose yours, Anthropic’s control plane places the session on your environment’s queue, where a runner claims it, clones the repository the developer chose, and starts a Claude Code process on your host to run it. The runner authenticates to your git host with credentials you configure; [Configure git](self-hosted-environments-deploy.md#configure-git) covers the options. Sessions reach your internal services from inside your network, and your git host the same way when it’s internal; the traffic to Anthropic, queue polling, the session’s event stream, and by default model inference, is outbound HTTPS to `api.anthropic.com`, with the short list of further hosts sessions can reach in [Network requirements](self-hosted-environments-deploy.md#network-requirements). Anthropic never connects into your network. This diagram shows network paths without a self-hosted Agent Proxy:
 
 The two Claude Code boxes in the diagram are session processes: one runner executing two sessions at once, up to its configured capacity. A runner serves one [owner](#key-concepts) at a time and locks to that owner when it claims its first session, so checked-out code never mixes between owners; [Runner lifecycle](#runner-lifecycle) covers the rule. You can start runners yourself and keep them running, or run the [autoscaling orchestrator](self-hosted-environments-configuration.md#on-demand-runners), a second process you host, which starts runners as sessions queue. Either way, you set the environment up once, and it appears in the picker on every supported surface.
 
@@ -61,7 +63,7 @@ Check these before planning a rollout:
 - **Plans**: public beta for Team and Enterprise organizations. Self-hosted environments are off by default; an [Owner](../02-Claude-Code-CLI/cloud-environments.md#organization-shared-environments) turns on **Allow self-hosted environments** on the [**Cloud environments** admin page](https://claude.ai/admin-settings/cloud-environments), which requires [cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md) to be enabled for the organization.
 - **Zero Data Retention and HIPAA**: unavailable for organizations with [Zero Data Retention](../02-Claude-Code-CLI/zero-data-retention.md) enabled or with the [HIPAA configuration](../02-Claude-Code-CLI/hipaa-setup.md) applied.
 - **Model inference**: sessions use the Anthropic API by default. You can configure a runner to [send model requests to Amazon Bedrock or Google Cloud’s Agent Platform](self-hosted-environments-configuration.md#send-model-requests-to-bedrock-or-agent-platform). Session content goes to Anthropic in both cases. On a runner configured this way, [server-managed settings](server-managed-settings.md) and organization policies from claude.ai don’t reach sessions.
-- **Surfaces**: sessions started from [claude.ai/code](https://claude.ai/code), the mobile and desktop apps, [cloud scheduled tasks](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md), and the terminal, with [`claude --cloud`](../02-Claude-Code-CLI/claude-code-on-the-web.md#from-terminal-to-cloud) or an [`--environment` dispatch](self-hosted-environments-testing.md#run-the-test-loop), can run in self-hosted environments. [Claude Tag](https://claude.com/docs/claude-tag/overview) sessions can run in them too, but Claude can’t use [Access bundles](https://claude.com/docs/claude-tag/concepts/glossary#access-bundle) in those sessions yet. [Claude Security](../02-Claude-Code-CLI/claude-security.md) and [Code Review](../02-Claude-Code-CLI/code-review.md) sessions don’t route to them yet. Support for those two surfaces follows separately.
+- **Surfaces**: sessions started from [claude.ai/code](https://claude.ai/code), the mobile and desktop apps, [cloud scheduled tasks](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md), and the terminal, with [`claude --cloud`](../02-Claude-Code-CLI/claude-code-on-the-web.md#from-terminal-to-cloud) or an [`--environment` dispatch](self-hosted-environments-testing.md#run-the-test-loop), can run in self-hosted environments. [Claude Tag](https://claude.com/docs/claude-tag/overview) sessions can run in them too, but Claude can use [Claude Tag bundles](https://claude.com/docs/claude-tag/concepts/glossary#bundle) in those sessions only through a [self-hosted Agent Proxy](../02-Claude-Code-CLI/self-hosted-agent-proxy.md). [Claude Security](../02-Claude-Code-CLI/claude-security.md) and [Code Review](../02-Claude-Code-CLI/code-review.md) sessions don’t route to them yet. Support for those two surfaces follows separately.
 - **Repositories**: sessions check out repositories from GitHub or GitHub Enterprise Server. Sessions started with an `--environment` dispatch can also use another git host:
   - **GitHub**: see [GitHub authentication options](../02-Claude-Code-CLI/claude-code-on-the-web.md#github-authentication-options).
   - **GitHub Enterprise Server**: see its [network requirements](../02-Claude-Code-CLI/github-enterprise-server.md#network-requirements).
@@ -140,9 +142,20 @@ See [Network requirements](self-hosted-environments-deploy.md#network-requiremen
 - **Proxy authentication**: if your proxy also requires a `Proxy-Authorization` header, the runner can add it to each connection it opens to the proxy; see [Authenticate to an egress proxy](self-hosted-environments-deploy.md#authenticate-to-an-egress-proxy).
 - **Long-lived responses**: if a runner picks up a session but Claude never answers its first message, your proxy may be the cause. See [A session is picked up, but Claude never answers its first message](self-hosted-environments-deploy.md#when-a-sessions-first-message-is-never-answered).
 
+#### [](#network-paths-with-a-self-hosted-agent-proxy)Network paths with a self-hosted Agent Proxy
+
+When you point a runner at a [self-hosted Agent Proxy](../02-Claude-Code-CLI/self-hosted-agent-proxy.md), the runner [registers](../02-Claude-Code-CLI/self-hosted-agent-proxy-deploy.md#how-runners-register-through-the-agent-proxy) and polls through it by default. Claude Code on that runner sends each session’s requests to the Agent Proxy, requests to `api.anthropic.com` included. Apply the [runner egress rule](../02-Claude-Code-CLI/self-hosted-agent-proxy-setup.md#apply-the-runner-egress-rule) to each runner, because only that rule stops a session from reaching other hosts directly. This diagram shows network paths with a self-hosted Agent Proxy:
+
+Check how the self-hosted Agent Proxy works with [Anthropic-managed git](self-hosted-environments-deploy.md#use-the-anthropic-git-proxy) and with a corporate egress proxy:
+
+- **Anthropic-managed git**: the self-hosted Agent Proxy [relays GitHub traffic](../02-Claude-Code-CLI/self-hosted-agent-proxy-data.md#github-traffic-the-proxy-relays) to Anthropic in place of the [session child’s WebSocket connection](#network-paths).
+- **Corporate egress proxy**: the self-hosted Agent Proxy is separate from your corporate egress proxy. The runner and its sessions connect to the Agent Proxy directly and ignore `HTTPS_PROXY` for it. You can’t combine the runner’s [`--agent-proxy-url`](self-hosted-environments-reference.md#runner-cli-flags) flag with `--proxy-authorization-command` or `--proxy-authorization-file`. See [Runner requirements behind the Agent Proxy](../02-Claude-Code-CLI/self-hosted-agent-proxy-setup.md#runner-requirements-behind-the-agent-proxy).
+
 ## [](#what-stays-on-your-infrastructure)What stays on your infrastructure
 
 Repository checkouts, build artifacts, secrets, and any files a session creates or modifies stay on the machines you provision. The conversation itself, including prompts, responses, and tool results, goes to `api.anthropic.com`, and Anthropic stores the session transcript so you can resume the session from another [supported surface](#availability-and-limitations). When a runner [sends model requests to Amazon Bedrock or Google Cloud’s Agent Platform](self-hosted-environments-configuration.md#send-model-requests-to-bedrock-or-agent-platform), the conversation still goes to `api.anthropic.com` in the session’s event stream. A self-hosted environment moves session execution into your network. The control plane remains Anthropic-hosted: session orchestration, queueing, and the claude.ai interface continue to run on Anthropic’s infrastructure.
+
+When sessions go through a [self-hosted Agent Proxy](../02-Claude-Code-CLI/self-hosted-agent-proxy.md), Anthropic also receives the proxy’s [checks](../02-Claude-Code-CLI/self-hosted-agent-proxy-data.md#request-details-in-each-check) and the [GitHub traffic the proxy relays](../02-Claude-Code-CLI/self-hosted-agent-proxy-data.md#github-traffic-the-proxy-relays). What it receives can include secrets your sessions send, such as cookies, API keys in headers, and query-string tokens. See [What the self-hosted Agent Proxy sends to Anthropic](../02-Claude-Code-CLI/self-hosted-agent-proxy-data.md).
 
 ## [](#get-started)Get started
 
@@ -150,6 +163,7 @@ The self-hosted environments pages are organized by what you’re doing:
 
 - [Quickstart](self-hosted-environments-quickstart.md): install Claude Code, create an environment, start a runner, and route your first session
 - [Deploy to production](self-hosted-environments-deploy.md): security hardening, network egress, git credentials, Kubernetes and Compose recipes, known issues, and troubleshooting
+- [Self-hosted Agent Proxy](../02-Claude-Code-CLI/self-hosted-agent-proxy.md): run a proxy in your network that adds credentials from your [Claude Tag bundles](https://claude.com/docs/claude-tag/concepts/glossary#bundle) to sessions’ requests
 - [Customize sessions](self-hosted-environments-configuration.md): wrapper scripts for per-session credentials, lifecycle hooks, on-demand runners, MCP servers, and permissions
 - [Test end to end](self-hosted-environments-testing.md): a CI smoke test that verifies a runner image before you promote it
 - [Reference](self-hosted-environments-reference.md): every CLI flag, environment variable, metric, and the health endpoint

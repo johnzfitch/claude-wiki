@@ -2,11 +2,13 @@
 title: "Use Claude Cowork safely | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13364135-use-cowork-safely"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:27:26Z"
+fetched_at: "2026-12-19T06:27:25Z"
 tags: ["claude-ai"]
 ---
 
 # Use Claude Cowork safely
+
+Updated today
 
 
 Cowork sessions run in the cloud on Anthropic's servers, and Claude reaches your files, browser, and apps through the Claude Desktop app. These capabilities come with risks worth understanding. This article covers what we've built to keep you safe, what you should watch for, and how to protect yourself when using Cowork.
@@ -57,9 +59,9 @@ For prompt injection attacks to be successful, two things must be true at the sa
 
 - Ensure you’re using trusted MCPs (as always).
 
-- Be especially cautious with computer use—Claude clicks, types, and navigates your screen directly, without the permission checks that gate other Cowork tools. For details on how computer use works and how to manage permissions, see **[Let Claude use your computer in Cowork](computer-use-safety.md)**.
+- Be especially cautious with computer use—Claude clicks, types, and navigates your screen directly, without the permission checks that gate other Cowork tools. For details on how computer use works and how to manage permissions, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-computer-use-safety)**.
 
-**Important:** Cowork can work in the browser built into the Claude Desktop app and in Claude in Chrome. Both run the same safeguards, and the same guidance applies to both: we strongly advise against using either to manage or take actions involving sensitive information. See **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely#h_044f6a88a7)** and **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)** for more information about the potential risks.
+**Important:** Cowork can work in the browser built into the Claude Desktop app and in Claude in Chrome. Both run the same safeguards, and the same guidance applies to both: we strongly advise against using either to manage or take actions involving sensitive information. See **[Use Claude in Chrome safely](using-claude-in-chrome-safely.md#h_044f6a88a7)** and **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)** for more information about the potential risks.
 
 Cowork via mobile and web is captured in Compliance API. Learn more about **[retrieving remote sessions in the Compliance API](../04-API-Reference/Other/manage-claude-compliance-content-data.md)**.
 
@@ -81,7 +83,7 @@ We've implemented multiple layers of protection:
 
 - **Deletion protection:** By default, Claude asks for your permission before permanently deleting files in folders you've connected from your computer. You'll see a permission prompt and must select "Allow." Claude doesn't ask before deleting the files a task keeps for itself, in the cloud or on your computer.
 
-- **Computer use safeguards:** When Claude uses your computer, it asks for your permission before accessing each application. For full details, see **[Let Claude use your computer in Cowork](computer-use-safety.md)**.
+- **Computer use safeguards:** When Claude uses your computer, it asks for your permission before accessing each application. For full details, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-computer-use-safety)**.
 
 **Important:** While we've enacted these safety measures to reduce risks, the chances of an attack are still non-zero. Always exercise caution when using Cowork.
 
@@ -106,6 +108,8 @@ Scheduled tasks run in the cloud, which means Claude can work when you're away f
 - **Avoid sensitive data and consequential actions.** Don't schedule tasks that access sensitive files, send messages on your behalf, make purchases, or take other actions that are difficult to undo.
 
 - **Be specific when a task browses the web.** Name the sites Claude should use and the actions it should take there. This lowers the chance that Claude follows misleading instructions on a page or does something you didn't intend.
+
+- **Be careful with saved logins.** A scheduled task you approve can sign in to a site on your behalf on later runs, including when you're away, usually without asking. Learn more about **[using saved logins in Claude](https://support.claude.com/en/articles/19073289)**.
 
 - **Review outputs after each run.** Check the results of scheduled tasks regularly to make sure Claude is performing as expected. You can review past runs from **[your scheduled tasks page](https://claude.ai/scheduled-task)**.
 
@@ -139,7 +143,7 @@ When Claude uses your computer, it interacts directly with your apps, browser, a
 
 - Monitor Claude's actions. Although it can only use apps that you’ve given it permission to use, if it clicks a link in one app that link will open, even if you haven’t given Claude permission to access that app.
 
-For more information, see **[Let Claude use your computer in Cowork](computer-use-safety.md)**.
+For more information, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-computer-use-safety)**.
 
 **6. Limit browser and web access to trusted sources**
 
@@ -147,9 +151,11 @@ Only give Claude internet access to sites you trust. Web content is a primary ve
 
 When you run a Cowork session in the Chrome side panel, Claude can see the page you're on, including pages behind a login. Be deliberate about which tabs are open when you use it, and remember that the session is saved to your history.
 
-When you type into a page in the built-in browser or Claude in Chrome, Claude is designed not to see passwords in password fields, credit card information, one-time codes, and other information we detect as sensitive. Detection won't catch everything, so don't enter information you don't want Claude to see. Learn more about **[sensitive information in the built-in browser](https://support.claude.com/en/articles/16607400)** and **[sensitive information in Claude in Chrome](use-claude-in-chrome-safely-claude-help-center.md)**.
+When you type into a page in the built-in browser or Claude in Chrome, Claude is designed not to see passwords in password fields, credit card information, one-time codes, and other information we detect as sensitive. Detection won't catch everything, so don't enter information you don't want Claude to see. Learn more about **[sensitive information in the built-in browser](https://support.claude.com/en/articles/16607400)** and **[sensitive information in Claude in Chrome](https://support.claude.com/en/articles/12902428)**.
 
-**Important:** Network egress permissions don't apply to the web fetch or **[web search](https://support.claude.com/en/articles/10684626-enabling-and-using-web-search)** tools, artifacts, or MCPs, including Claude in Chrome. Web fetch runs server-side and is limited to search results and URLs you've shared. Team or Enterprise plan owners can turn off web search for Cowork and Chat in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. They can also turn off Claude in Chrome in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**.
+When Claude needs you to sign in to a site, it can show you a secure sign-in form. The form is designed to keep your password or one-time code out of your chat, but Claude may see it if the site displays it. Claude can also look for a one-time code in your connected apps, such as email, and ask you to approve it. Claude sees the codes it finds, and they stay in your chat.
+
+**Important:** Network egress permissions don't apply to the web fetch or **[web search](enabling-and-using-web-search.md)** tools, artifacts, or MCPs, including Claude in Chrome. Web fetch runs server-side and is limited to search results and URLs you've shared. Team or Enterprise plan owners can turn off web search for Cowork and Chat in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. They can also turn off Claude in Chrome in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**.
 
 **7. Be especially cautious with unfamiliar MCPs and plugins**
 
@@ -173,7 +179,7 @@ If your organization manages your computer, note that connecting local folders m
 
 **10. Report suspicious behavior immediately**
 
-If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information unprompted, stop the task and report it to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#7e0b0d1b0c0d1f181b0a073e1f100a160c110e171d501d1113) or use the in-app feedback button. Your reports help us improve our defenses.
+If Claude suddenly starts discussing unrelated topics, attempts to access unexpected resources, or requests sensitive information you didn't expect to enter, stop the task and report it to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#aadfd9cfd8d9cbcccfded3eacbc4dec2d8c5dac3c984c9c5c7) or use the in-app feedback button. Your reports help us improve our defenses.
 
 ------------------------------------------------------------------------
 

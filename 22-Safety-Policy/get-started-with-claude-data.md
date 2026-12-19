@@ -2,13 +2,11 @@
 title: "Get started with Claude Data | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17454700-get-started-with-claude-data"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-18T06:28:23Z"
+fetched_at: "2026-12-19T06:27:38Z"
 tags: ["safety"]
 ---
 
 # Get started with Claude Data
-
-Updated today
 
 
 Claude Data turns questions about your company’s data into dashboards, data stories, narrated short videos, and letters. Connect a data warehouse or another app, ask a question in plain language, and Claude writes the queries and builds the result.
@@ -153,4 +151,4 @@ Claude Data counts toward your plan’s usage limits, like the rest of your work
 
 This section is for Owners and Primary Owners on Team and Enterprise plans.
 
-Owners manage Claude Data in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. Certified queries and live sharing are in **Organization settings \> Artifacts \> Data**. On Enterprise plans, owners can limit Claude Data to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+Owners manage Claude Data in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. Certified queries and live sharing are in **Organization settings \> Artifacts \> Data**. On Enterprise plans, owners can limit Claude Data to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.

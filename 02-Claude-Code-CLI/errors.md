@@ -2,8 +2,8 @@
 title: "Error reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/errors"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:26:46Z"
-last_modified: "Fri, 18 Dec 2026 05:38:10 GMT"
+fetched_at: "2026-12-19T06:26:32Z"
+last_modified: "Sat, 19 Dec 2026 04:41:00 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -125,6 +125,7 @@ Back to top
   - [Couldn’t confirm model with the API](#couldnt-confirm-model-with-the-api)
   - [API error when checking the picked model](#api-error-model-not-changed)
   - [Claude Opus is not available with the Claude Pro plan](#claude-opus-is-not-available-with-the-claude-pro-plan)
+  - [Auto mode needs a newer version of Claude Code](#auto-mode-needs-a-newer-version-of-claude-code)
   - [Claude Code does not support this model](#claude-code-does-not-support-this-model)
   - [Model is restricted by your organization’s settings](#model-is-restricted-by-your-organizations-settings)
   - [Can’t switch to the default model](#cant-switch-to-the-default-model)
@@ -391,7 +392,7 @@ The following table lists error messages and the section or step for each.
 | `Auto mode can't check this action because the conversation is too long for its safety check` | [Server errors](#the-server-returned-no-safety-verdict) |
 | `Something on the network between this self-hosted runner and Anthropic may be blocking auto mode's safety check` | [Make the session eligible](../17-Billing-Plans/auto-mode-classifier-billing.md#make-the-session-eligible) |
 | `Auto mode fell back to billed classifier requests` | [What else `denyInsteadOfPrompting` stops](settings-reference.md#what-else-denyinsteadofprompting-stops) |
-| `Auto mode's built-in safety check ends by <date>` | [Server-side classifier review](permission-modes.md#server-side-classifier-review) |
+| `Auto mode's built-in safety check ends by <date>` / `Starting <date>, auto mode will require server-side safety checks`, from v2.1.348 | [Server-side classifier review](permission-modes.md#server-side-classifier-review) |
 | `<tool> was not reviewed and did not run: the conversation is too long for auto mode's classifier` | [Server errors](#was-not-reviewed-and-did-not-run) |
 | `Auto mode is unavailable — the server returned no safety verdict for the last 10 responses` | [Server errors](#the-server-returned-no-safety-verdict) |
 | `Agent terminated early due to an API error` | [Server errors](#agent-terminated-early-due-to-an-api-error) |
@@ -408,7 +409,7 @@ The following table lists error messages and the section or step for each.
 | `You've hit your monthly spend limit` / `You've hit your individual spend limit` / `You've hit your org's monthly spend limit` / `You've hit your channel's monthly spend limit` / `You've hit your team's shared budget` / `You've hit your individual usage limit` | [Usage limits](#youve-hit-your-monthly-spend-limit) |
 | `Could not update your spend limit` / `Could not remove your spend limit` | [Usage limits](#could-not-update-your-spend-limit) |
 | `spend limit reached` / `spend limit unavailable` / `This request exceeds your group's budget` | [Usage limits](#spend-limit-reached) |
-| `Usage is paused for your organization` | [Contact support](../15-Claude-AI-Features/how-to-get-support.md) |
+| `Usage is paused for your organization` | [Contact support](https://support.claude.com/en/articles/9015913-how-to-get-support) |
 | `Not logged in · Please run /login` | [Authentication](#not-logged-in) |
 | `Couldn't save your login` | [Authentication](#couldnt-save-your-login) |
 | `Sign in again to take your previous account or API key off the config file.` | [Authentication](#sign-in-again-to-take-your-previous-account-or-api-key-off-the-config-file) |
@@ -552,7 +553,7 @@ The following table lists error messages and the section or step for each.
 | `403` with `x-deny-reason: host_not_allowed` in a cloud session or cloud scheduled task | [Network](#host-not-allowed-in-a-cloud-session) |
 | `proxy refused the connection` | [Network](#the-proxy-refused-the-connection) |
 | `403` with `GitHub GraphQL is not available from Claude Code sessions` in a cloud session | [GitHub proxy](cloud-environments.md#github-proxy) |
-| `403` with `Access restricted by network policy. Contact IT Administrator.` in a cloud session or cloud scheduled task | [Fix blocked Claude API calls](cloud-environments.md#call-the-claude-api) |
+| `403` with `Access restricted by network policy. Contact IT Administrator.` in a cloud session or cloud scheduled task | [Fix blocked Claude API calls](cloud-environments.md#call-the-claude-api). Behind a [self-hosted Agent Proxy](self-hosted-agent-proxy.md), see [Claude API errors for programs in a session](self-hosted-agent-proxy-troubleshooting.md#claude-api-errors-for-programs-in-a-session). |
 | `ENOTFOUND` with `In this cloud session a host fails to resolve like this` | [Network](#host-not-allowed-in-a-cloud-session) |
 | `The cloud environments service returned an empty response` / `The cloud environments service returned a response in an unexpected format` | [Network](#the-cloud-environments-service-returned-an-empty-or-unexpected-response) |
 | `Failed to fetch session from Sessions API: Failed to fetch session logs` | [Network](#failed-to-fetch-session-from-sessions-api) |
@@ -598,6 +599,7 @@ The following table lists error messages and the section or step for each.
 | `Couldn't confirm model ... with the API` | [Request errors](#couldnt-confirm-model-with-the-api) |
 | `API error: ... · model not changed` | [Request errors](#api-error-model-not-changed) |
 | `Claude Opus is not available with the Claude Pro plan` | [Request errors](#claude-opus-is-not-available-with-the-claude-pro-plan) |
+| `Auto mode needs a newer version of Claude Code` | [Request errors](#auto-mode-needs-a-newer-version-of-claude-code) |
 | `Claude Code ... does not support this model; version ... or newer is required` | [Request errors](#claude-code-does-not-support-this-model) |
 | `Claude Code ... or later is required for your organization` | [Request errors](#claude-code-does-not-support-this-model) |
 | `Claude Code ... is older than the minimum version required by your organization's policy` | [Request errors](#claude-code-does-not-support-this-model) |
@@ -3081,6 +3083,19 @@ In a session the Claude Desktop app runs, the message says to `sign out and sign
 - Run `/model` and select a model your plan includes
 - If you upgraded your plan recently and still see this, run `/logout` then `/login`. The stored token reflects your plan at the time you signed in, so upgrading on claude.ai does not take effect in an existing session until you re-authenticate.
 - See [claude.com/pricing](../17-Billing-Plans/pricing.md) for which models each plan includes
+
+### [](#auto-mode-needs-a-newer-version-of-claude-code)Auto mode needs a newer version of Claude Code
+
+The API refused this [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode) request because your Claude Code version is below the minimum it accepts, or because the request is missing auto mode’s server-side check. For the date and version, see [When Claude Code’s own classifier requests end](../17-Billing-Plans/auto-mode-classifier-billing.md#when-the-fallback-ends). The message starts with these words:
+
+```python
+API Error: 400 Auto mode needs a newer version of Claude Code
+```
+
+**What to do:**
+
+- Update Claude Code with the [steps for your install](#claude-code-does-not-support-this-model), then restart it or rerun your `claude -p` command
+- On v2.1.345 or later, your gateway may be removing auto mode’s server-side check: follow [Debug auto mode checks](../13-Enterprise-Admin/llm-gateway-protocol.md#debug-auto-mode-checks)
 
 ### [](#claude-code-does-not-support-this-model)Claude Code does not support this model
 

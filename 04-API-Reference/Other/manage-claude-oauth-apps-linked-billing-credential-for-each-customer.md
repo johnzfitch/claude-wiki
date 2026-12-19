@@ -2,27 +2,21 @@
 title: "Use a separate credential for each customer - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/credential-for-each-customer"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:24:29Z"
+fetched_at: "2026-12-19T06:26:48Z"
 tags: ["agents", "api", "authentication", "oauth"]
 ---
 
+2.  [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md)
+
 # Use a separate credential for each customer
 
-Copy page
-
-
-
 Call Claude with each customer’s own OAuth access token, so that code you don’t fully control can bill only that customer.
-
-Copy page
-
-
 
 
 
 Claude Platform OAuth is a Beta Service: prerelease software provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Endpoints, parameters, and behavior can change during the beta. It might not be suitable for production use.
 
-Each customer you link with [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md) comes with their own credential: an OAuth access token that can bill only that customer. Use it when code that you don’t fully control calls Claude for one customer, for example in an agent’s sandbox or a single-tenant deployment. A bug or a leak in that code can then bill only that customer.
+Each customer you link with [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md) comes with their own credential: an OAuth access token that can bill only that customer. Use it when code that you don’t fully control calls Claude for one customer, for example in an agent’s sandbox or a single-tenant deployment. A bug or a leak in that code can then bill only that customer.
 
 If every request that bills a customer comes from your own back end, you don’t need these credentials. [Bill customers as your operator service account](manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md#bill-a-request), and skip this page.
 
@@ -68,6 +62,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -94,7 +92,7 @@ A customer’s access token works on these endpoints only:
 
 On `/v1/messages` and `/v1/chat/completions`, the access token alone bills the customer. You don’t need the `anthropic-user-profile-id` header or [`billing_policy`](manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md#bill-a-request).
 
-Send every other request and every request that you pay for as your operator service account. That includes requests that use billable code execution, which [can’t bill a customer](manage-claude-oauth-apps-organization-billing-connections.md#if-you-use-code-execution).
+Send every other request and every request that you pay for as your operator service account. That includes requests that use billable code execution, which [can’t bill a customer](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#if-you-use-code-execution).
 
 Requests with the token run in the workspace that you set as your app’s default. Archiving it revokes every token in it: see [If you move to another workspace](manage-claude-oauth-apps-linked-billing-set-up-your-app.md#if-you-move-to-another-workspace). If a request with the token is refused, see [Linked billing errors](manage-claude-oauth-apps-linked-billing-errors.md).
 
@@ -131,6 +129,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -268,7 +270,7 @@ These rules then apply:
 - The service account can still manage user profiles and send the requests that you pay for.
 - To go back to the default, turn the same setting off.
 
-## Implementation details, rules, and special cases
+## Technical details, rules, and special cases
 
 The rest of this page is the detail behind the steps. It covers failed refreshes, a full refresh sample, and how an API key or a refresh affects a running client. A customer who approved only the deprecated scope has no access token of their own: see [If you still use the deprecated scope](manage-claude-oauth-apps-linked-billing-set-up-your-app.md#if-you-still-use-the-deprecated-scope).
 
@@ -313,7 +315,7 @@ If you changed or archived the operator service account, every refresh of a work
 
 **Stop sending it:** Stop refreshing that customer. `invalid_grant` usually means one of these, and the response doesn’t say which, so check the first two before you link anyone again:
 
-- The customer’s organization is suspended. Don’t unlink the customer, and keep the refresh token: it works again after the suspension ends. To find out, ask [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or your Anthropic account team if you have one.
+- The customer’s organization is suspended. Don’t unlink the customer, and keep the refresh token: it works again after the suspension ends. To find out, ask [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or your Anthropic account team if you have one.
 - Every customer’s refresh got `invalid_grant` at the same time. Look for a cause on your side, such as an [archived workspace](manage-claude-oauth-apps-linked-billing-set-up-your-app.md#if-you-move-to-another-workspace).
 - The token expired or was already used, the connection ended, or its workspace was archived. [Link the customer again](manage-claude-oauth-apps-linked-billing-manage-customers.md#link-a-customer-again).
 
@@ -363,6 +365,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -439,6 +445,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -589,6 +599,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -632,3 +646,5 @@ Add test users, publish your app, and change or delete it
 [What your customers see](manage-claude-oauth-apps-linked-billing-what-your-customers-see.md)
 
 The approval page, spend caps, and emails that your customers see, so that you can support them
+
+[PreviousManage customers](manage-claude-oauth-apps-linked-billing-manage-customers.md)[NextLinked billing errors](manage-claude-oauth-apps-linked-billing-errors.md)

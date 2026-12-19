@@ -2,7 +2,7 @@
 title: "Use Claude’s chat search and memory to build on previous context | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:27:18Z"
+fetched_at: "2026-12-19T06:27:14Z"
 tags: ["claude-ai", "enterprise", "search"]
 ---
 
@@ -29,6 +29,8 @@ You can prompt Claude to search conversations within these boundaries:
 
 Claude is designed not to search chats in which it has used your linked accounts in Personal Finance.
 
+Claude Duet can search both your Claude Duet chats and your chats in Claude.
+
 ## Search and reference past chats
 
 In most Team and Enterprise organizations created on or after December 8, 2026 (Pacific Time), **Search and reference chats** is on by default. If it's off for you, turn it on in **Settings \> Your Claude** (or **Settings \> Capabilities** on Claude Mobile). Then just ask Claude about your previous conversations naturally, such as:
@@ -45,7 +47,7 @@ When Claude searches your previous chats, you will see this reflected in your cu
 
 Yes, navigate to **Settings \> Your Claude** (or **Settings \> Memory** in the older Settings layout) and switch the toggle next to **Search and reference chats** off.
 
-**Note:** This setting also controls whether Claude Duet can search your past chats. Learn more about **[getting started with Claude](https://support.claude.com/en/articles/17631495)** [**Duet**](https://support.claude.com/en/articles/17631495).
+**Note:** This setting also controls whether Claude Duet can search your past chats. Learn more about **[getting started with Claude](get-started-with-claude-duet-claude-help-center.md)** [**Duet**](get-started-with-claude-duet-claude-help-center.md).
 
 ## Can I exclude a specific past chat from searches?
 
@@ -81,9 +83,9 @@ This is rolling out gradually on Pro, Max, and Ultra plans. It doesn't apply in 
 
 ### How Claude reviews your memory
 
-From time to time, Claude reviews your memory in the background on Pro, Max, and Ultra plans. It links related notes, merges duplicates, and moves outdated lines under a History heading in the same note. It doesn't add new facts.
+From time to time, Claude reviews your memory in the background on Pro, Max, and Ultra plans. It links related notes, merges duplicates, and moves outdated lines under a History heading in the same note.
 
-Lines it removes are kept for up to 30 days and may be restored, then deleted. To ask for a restore, contact **[our support team](how-to-get-support.md)** within 14 days.
+Lines it removes are kept for up to 30 days and may be restored, then deleted. To ask for a restore, contact **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** within 14 days.
 
 You can review and edit your memory any time in Settings. Pausing or resetting memory stops this, and the lines that are kept are usually deleted within a week.
 
@@ -91,7 +93,7 @@ As with other deleted data, copies can remain in our systems for up to 30 more d
 
 ### Project memory
 
-Each project has its own memory. While working in a project, Claude uses the project's memory alongside your memory from chats outside of projects, but not memory from other projects. New memory is saved to the project, and if you have memory turned on, Claude can reference it in chats outside of projects too. To keep a project's memory fully separate, turn off "Use account memory" under **Memory** on the project's page.
+Each project has its own memory. While working in a project, Claude uses the project's memory alongside your memory from chats outside of projects, but not memory from other projects. New memory is saved to the project, and if you have memory turned on, Claude can reference it in chats outside of projects too. To keep a project's memory separate, turn off "Use account memory" under **Memory** on the project's page.
 
 ### One memory across chat, Claude Duet, and Claude Cowork
 
@@ -215,7 +217,7 @@ Once Claude has used your linked accounts in Personal Finance in a chat, it's de
 
 - Enterprise data retention policies apply to chat search and incognito chats.
 
-- On Team and Enterprise plans, if memory is on, Claude may use it to pick artifacts for you on Explore. Learn more in **[Use Explore to find and make your own artifacts](https://support.claude.com/en/articles/18944521)**.
+- On Team and Enterprise plans, if memory is on, Claude may use it to pick artifacts for you on Explore. Learn more in **[Use Explore to find and make your own artifacts](use-explore-to-find-and-make-your-own-artifacts-claude-help-center.md)**.
 
 **Important:** If your organization has set a custom data retention period that covers chats, it also applies to your memory, except project memory, while the new unified Claude experience is on for your organization. A memory entry that hasn’t been updated for longer than that period is deleted, and parts of an entry can be removed while the rest stays. This includes entries saved before the period was set, and it still applies while your memory is paused. Project memory is deleted when the project is deleted. As with chat, we may retain content flagged by our trust and safety systems or as required by law.
 
@@ -227,7 +229,7 @@ You have several mechanisms for managing and overseeing Claude's memory.
 
 ### View and manage your memory
 
-See exactly what Claude remembers about you in **Settings \> Your Claude** by selecting "Open" next to **Claude's memory** (or in **Settings \> Memory** in the older Settings layout). Everything Claude remembers is listed under **Topics**. Select any topic to read it, then use the edit icon to change it or select "Delete" to remove it. Fix something in one topic and the change applies to every conversation from then on.
+See what Claude remembers about you in **Settings \> Your Claude** by selecting "Open" next to **Claude's memory** (or in **Settings \> Memory** in the older Settings layout). Everything Claude remembers is listed under **Topics**, except for some working notes that Claude Duet keeps. To remove those, **[delete your Claude Duet data](get-started-with-claude-duet-claude-help-center.md#h_74900eacac)**. Select any topic to read it, then use the edit icon to change it or select "Delete" to remove it. Fix something in one topic and the change applies to every conversation from then on.
 
 You can also update memory directly from a chat. Tell Claude what you'd like it to remember, change, or forget, and the update applies to your next conversation. Text already used in a chat stays in that chat.
 
@@ -255,7 +257,7 @@ Owners and Primary Owners can turn memory on or off for the organization in **[O
 
 Enabling memory doesn't enable sensitive topics, and even if you allow sensitive topics for your organization, nothing in those categories is saved until each user opts in themselves. Once a user has opted in, they control their own sensitive memories: they can view and delete individual entries, or turn sensitive topics off to stop saving new ones. Owners can't view or edit a user’s individual memories.
 
-When an owner turns memory off for the organization, Claude stops using and saving memory for all users, and users can’t turn it back on for themselves. This doesn’t apply to Claude products that have their own memory, like Claude Tag and Claude Science. Some projects also keep using their own project memory.
+When an owner turns memory off for the organization, Claude stops using and saving memory for all users, and users can’t turn it back on for themselves. This doesn’t apply to Claude products that have their own memory, like Claude Tag and Claude Science. Claude Duet also stops using its working notes, but they aren't deleted. Some projects also keep using their own project memory.
 
 **Important:** Turning off memory at the organization level doesn’t delete existing memory entries. Claude can use them again if an owner turns memory back on. While memory is off, users can’t view or delete their entries in Settings.  
 ​  
@@ -267,7 +269,7 @@ The new memory experience isn’t available to organizations with HIPAA or publi
 
 - **Memory entries** are stored with encryption at rest. When a conversation is deleted, including under a retention period, memory entries generated from it aren’t removed, but members can delete individual memories while memory is on.
 
-- If your organization has a custom data retention period that covers chats, it also applies to current members’ memory, except project memory, while the new unified Claude experience is on for your organization. Project memory is deleted when the project is deleted, including under a data retention period that covers projects. For what custom data retention doesn’t cover, see “Data retention and deletion” in **[Set up and manage the new unified Claude experience](https://support.claude.com/en/articles/17444462-set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization#h_aeff3368a6)**.
+- If your organization has a custom data retention period that covers chats, it also applies to current members’ memory, except project memory, while the new unified Claude experience is on for your organization. Project memory is deleted when the project is deleted, including under a data retention period that covers projects. For what custom data retention doesn’t cover, see “Data retention and deletion” in **[Set up and manage the new unified Claude experience](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md#h_aeff3368a6)**.
 
 - **Incognito chats** don't contribute to memory and aren't visible in members' chat histories, but they remain available to owners through data export and are subject to your data retention policies (retained for at least 30 days for safety purposes).
 

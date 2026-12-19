@@ -2,8 +2,8 @@
 title: "Work with Claude Approvals on a pull request - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals-pull-requests"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:26:30Z"
-last_modified: "Fri, 18 Dec 2026 06:23:39 GMT"
+fetched_at: "2026-12-19T06:26:01Z"
+last_modified: "Sat, 19 Dec 2026 06:24:36 GMT"
 tags: ["claude-code"]
 ---
 
@@ -135,7 +135,7 @@ Before Claude can approve a pull request that `claude[bot]` opened, you need a s
 Until you add a second GitHub App, the **Claude Approvals** check on a pull request that `claude[bot]` opened can pass with the title **Passed; no approval from Claude**. To get Claude’s approval on those pull requests, add a second app:
 
 1.  **Install it**: ask an owner of your GitHub organization to install the [Claude Approvals GitHub App](https://github.com/apps/claude-approvals/installations/new) on the repository.
-2.  **Link it**: ask someone who is an owner of the GitHub organization and an Owner or Primary Owner of the Claude organization to [link the app to your Claude organization](https://claude.ai/settings/claude-approvals/github/finish). If they can’t link it, contact [Anthropic support](https://support.claude.com).
+2.  **Link it**: ask an Owner or [Claude Ship admin](claude-ship.md#delegate-claude-ship-administration) who also owns the GitHub organization to [link the app to your Claude organization](https://claude.ai/settings/claude-approvals/github/finish). If they can’t link it, contact [Anthropic support](https://support.claude.com).
 
 Then [rerun the check](#comment-commands-for-approvals) on an open pull request that `claude[bot]` opened. Leave the required check’s source as it is, because the [Claude GitHub App](https://github.com/apps/claude) still reports the check.
 

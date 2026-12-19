@@ -2,8 +2,8 @@
 title: "Extension Support Matrix - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/extensions/client-matrix"
 category: "06-MCP-Tools/Extensions"
-fetched_at: "2026-12-17T06:20:41Z"
-last_modified: "Thu, 17 Dec 2026 05:32:50 GMT"
+fetched_at: "2026-12-19T06:26:49Z"
+last_modified: "Sat, 19 Dec 2026 01:37:26 GMT"
 tags: ["cli", "mcp", "mcp-extensions"]
 ---
 
@@ -71,12 +71,23 @@ Libraries for building your own MCP client or agent.
 
 | Client | [MCP Apps](extensions-apps-overview.md) | [Client Credentials](extensions-auth-oauth-client-credentials.md) | [Enterprise Auth](extensions-auth-enterprise-managed-authorization.md) | [Skills](extensions-skills-overview.md) | [Tasks](extensions-tasks-overview.md) | [Events](extensions-events-overview.md) |
 |----|:--:|:--:|:--:|:--:|:--:|:--:|
-| [fast-agent](https://github.com/evalstate/fast-agent) |  |  |  | [Partial](https://github.com/evalstate/fast-agent/blob/main/docs/docs/mcp/skills-over-mcp.md) |  | [Poll, push](https://github.com/evalstate/fast-agent/blob/main/docs/docs/mcp/events.md) |
-| [mcp-use](https://github.com/mcp-use/mcp-use) |  |  |  |  |  |  |
+| [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) | [Via ext-apps](https://github.com/modelcontextprotocol/ext-apps/blob/v2.2.0/src/app-bridge.ts) |  |  |  |  |  |
+| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) |  |  |  |  |  |  |
+| [MCP C# SDK](https://github.com/modelcontextprotocol/csharp-sdk) |  |  |  |  |  |  |
+| [MCP Go SDK](https://github.com/modelcontextprotocol/go-sdk) |  | [Partial](https://github.com/modelcontextprotocol/go-sdk/blob/v1.9.1/auth/extauth/client_credentials.go) |  |  |  |  |
+| [MCP Rust SDK](https://github.com/modelcontextprotocol/rust-sdk) |  |  |  |  |  |  |
+| [MCP Ruby SDK](https://github.com/modelcontextprotocol/ruby-sdk) |  |  |  |  |  |  |
+| [MCP Swift SDK](https://github.com/modelcontextprotocol/swift-sdk) | [Partial](https://github.com/modelcontextprotocol/swift-sdk/blob/1.0.0/design/apps.md) |  |  |  |  |  |
+| [MCP Java SDK](https://github.com/modelcontextprotocol/java-sdk) |  |  |  |  |  |  |
+| [MCP PHP SDK](https://github.com/modelcontextprotocol/php-sdk) |  |  |  |  |  |  |
+| [MCP Kotlin SDK](https://github.com/modelcontextprotocol/kotlin-sdk) |  |  |  |  |  |  |
+| [fast-agent](https://github.com/evalstate/fast-agent) |  |  |  |  |  | [Poll, push](https://github.com/evalstate/fast-agent/blob/main/docs/docs/mcp/events.md) |
+| [mcp-use](https://github.com/mcp-use/mcp-use) |  |  |  |  |  | [Poll, webhook](https://github.com/mcp-use/mcp-use/pull/3211) |
 | [Eve](https://github.com/vercel/eve) |  |  |  |  |  | [Webhook](https://github.com/vercel/eve/blob/main/docs/connections/mcp.mdx) |
 | [Mastra](https://mastra.ai/) |  |  |  |  |  |  |
 | [FastMCP](https://gofastmcp.com/) |  |  |  |  |  |  |
 | [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) |  |  |  | [Partial](https://github.com/microsoft/agent-framework/pull/10275) | [Partial](https://github.com/microsoft/agent-framework/tree/main/dotnet/samples/02-agents/ModelContextProtocol/Agent_MCP_LongRunningTask_Client) |  |
+| [Strands Agents](https://github.com/strands-agents/harness-sdk) |  | [Partial](https://github.com/strands-agents/harness-sdk/blob/main/strands-py/src/strands/tools/mcp/mcp_types.py) |  |  |  |  |
 
 ### [](#platforms-and-gateways)Platforms and gateways
 

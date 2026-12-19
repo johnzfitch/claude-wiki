@@ -2,7 +2,7 @@
 title: "Use your Claude account to sign in to other apps | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/19079089-use-your-claude-account-to-sign-in-to-other-apps"
 category: "21-Account-Support"
-fetched_at: "2026-12-18T06:28:28Z"
+fetched_at: "2026-12-19T06:27:44Z"
 tags: ["account"]
 ---
 
@@ -13,7 +13,7 @@ You can use your Claude account to sign up for and sign in to other apps, so you
 
 Signing in to other apps with Claude is in beta, and not every app offers it. On Enterprise plans, you can't sign up for an app while you connect it to Claude.
 
-Learn more about **[signing in to other apps on Team and Enterprise plans](../17-Billing-Plans/sign-in-to-other-apps-with-claude-on-team-and-enterprise-plans-claude-help-center.md)**.
+Learn more about **[signing in to other apps on Team and Enterprise plans](https://support.claude.com/en/articles/19079163)**.
 
 ## What apps can see
 
@@ -167,4 +167,4 @@ Click "Decline." If you already approved it and it's in your list of external ap
 
 ## Get help
 
-For help with your account, data, or bill with an app, contact the app's team. For help with the Claude login or approval page, **[contact our support team](https://support.claude.com/en/articles/9015913)**.
+For help with your account, data, or bill with an app, contact the app's team. For help with the Claude login or approval page, **[contact our support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)**.

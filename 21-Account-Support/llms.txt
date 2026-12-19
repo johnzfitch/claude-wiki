@@ -64,8 +64,8 @@ While the account creator must use a business email address, you can add public 
 
 ## Assign a program to custom roles on Enterprise plans | Claude Help Center
 
-Source: https://support.claude.com/en/articles/17118092
-Path: 21-Account-Support/assign-a-program-to-custom-roles-on-enterprise-plans-claude-help-center.md
+Source: https://support.claude.com/en/articles/17118092-assign-a-program-to-custom-roles-on-enterprise-plans
+Path: 21-Account-Support/assign-a-program-to-custom-roles-on-enterprise-plans.md
 
 # Assign a program to custom roles on Enterprise plans
 
@@ -263,7 +263,7 @@ Path: 21-Account-Support/assign-a-program-to-workspaces-in-claude-console.md
 
 # Assign a program to workspaces in Claude Console
 
-October 21, 2026
+Updated today
 
 
 This article explains how to apply grants and enable programs for the Anthropic Console and API.
@@ -286,15 +286,13 @@ Follow these steps:
 
 1.  **[Sign in to the Console](../04-API-Reference/Other/platform-claude-com-playground.md)** as an organization Admin.
 
-2.  Go to **[Organization settings \> Programs](https://platform.claude.com/settings/programs)**.
+2.  Go to **[Organization settings \> Programs](https://platform.claude.com/settings/programs)**. If you don't see your program or grant there, go to the **[Grants](https://platform.claude.com/settings/grants)** page instead.
 
-3.  Select the program to open its page. The **Workspaces** table shows each workspace's status. A workspace marked with an issue does not meet a requirement yet.
+3.  Select the card for your program or grant to open its page. The **Workspaces** table lists your workspaces.
 
-4.  Hover over the issue to see which requirement is not met.
+4.  If a workspace's row shows "Fix access," "See why," or a number of issues, select it to see which requirements aren't met.
 
-5.  On the program's page, click the workspace's name in the **Workspaces** table, and check the **Qualifications** panel.
-
-Unmet requirements are flagged with remediation steps.
+5.  Follow the fix, if one is offered. Some fixes are a button that asks you to confirm, and you can't undo them in the Console. Others link to the page where you make the change.
 
 ## Assign Programs to a workspace
 
@@ -316,11 +314,9 @@ Some programs can’t be assigned to the default workspace. If your program is o
 
 6.  Add the approved users to the new Workspace.
 
-**Important:** Some programs have a seat cap. If your organization goes over the cap, assigned workspaces lose access until it’s back under the limit.
+**Important:** Some programs have a seat cap. If your organization goes over the cap, assigned workspaces lose access until it’s back under the limit. Learn more about **[creating and managing Workspaces in the Claude Console](https://support.claude.com/en/articles/9796807-creating-and-managing-workspaces-in-the-claude-console)**.
 
-Learn more about **[creating and managing Workspaces in the Claude Console](../13-Enterprise-Admin/creating-and-managing-workspaces-in-the-claude-console.md)**.
-
-**Note:** If support asks for your workspace ID, go to the **Workspaces** page (platform.claude.com/settings/workspaces) and select your workspace. Workspace IDs start with `wrkspc_`. Your organization ID is on the **Organization** page (platform.claude.com/settings/organization).
+If support asks for your workspace ID, go to the **[Workspaces](../04-API-Reference/Other/settings-workspaces.md)** page and select your workspace. Workspace IDs start with `wrkspc_`. Your organization ID is on the **[Organization](../04-API-Reference/Other/spending-rate-limits.md)** page.
 
 ### 2. Enable access in your organization
 
@@ -328,35 +324,85 @@ You add the grant to a workspace in your existing Anthropic organization. For AP
 
 1.  **[Sign in to the Console](../04-API-Reference/Other/platform-claude-com-playground.md)** as an organization Admin.
 
-2.  Go to the **Programs** page (platform.claude.com/settings/programs), and you’ll see the approved access Grants available for your organization and the model’s codename.
+2.  Go to the **[Programs](https://platform.claude.com/settings/programs)** page, and you’ll see the approved access Grants available for your organization and the model’s codename. If you don't see your program or grant there, go to the **[Grants](https://platform.claude.com/settings/grants)** page instead.
 
-3.  On the program's page, click the name of the workspace you set up in Step 1 in the **Workspaces** table.
+3.  Select the card for the program or grant you want to use. If you have both a program and a model's grant, do these steps for the program first.
 
-4.  Click “Add grant.”
+4.  In the **Workspaces** table, find the workspace you set up in Step 1.
 
-5.  Select the program or grant to attach it to the workspace.
+    1.  If its row shows "Fix access," select it and follow the fix first.
 
-6.  Make sure the grant is set to **Active**.
+    2.  If a program's page has no **Access** column, open the grant under **Included grants** and use the table there.
+
+5.  Turn on the workspace's **Access** switch.
+
+    1.  If you're asked to, select a use case and click "Activate."
+
+    2.  If the switch is unavailable, hover over it to see why.
+
+    3.  If you're asked to set key expiry, read what it changes and select "Set expiry."
+
+    4.  If the row then shows "Fix access" or a number of issues, select it and follow the fix.
+
+6.  Check the count of active workspaces under the page's title, such as "1 of 1 workspace active." A workspace stays inactive until it meets the requirements.
 
 After the grant is active, you can use the program through the API with that workspace. If Anthropic sent you setup instructions for your program, follow those next.
 
+------------------------------------------------------------------------
+
 ## Troubleshooting
 
-- **The Grants page is missing.** Your organization does not have a grant yet, or you are not an organization Admin. Contact your Anthropic account team or your admin.
+### The Grants page is missing.
 
-- **You don’t see your program, the Other grants section is empty, or the Programs tab is missing.** Your organization may not have a program yet, or you might not be an organization Admin. Contact your Anthropic account team or your organization Admin.
+Your organization does not have a grant yet, or you are not an organization Admin. Contact your Anthropic account team or your admin.
 
-- **The workspace shows as inactive.** On the program's page, click the workspace's name in the **Workspaces** table, and check the **Qualifications** panel for an unmet requirement.
+### You don’t see your program, the Other grants section is empty, or the Programs tab is missing.
 
-- **The grant is over its seat limit.** Some programs have a seat cap. Assigned workspaces lose access until your organization is back under the limit. Reduce the number of members counted toward the grant, then check again.
+Your organization may not have a program yet, or you might not be an organization Admin. Contact your Anthropic account team or your organization Admin.
 
-- **You are trying to use the default Console workspace.** Some programs don't allow the program to be assigned to the default workspace. If the default workspace isn’t working, assign a different workspace or create a new one.
+### The workspace shows as inactive.
 
-- **You can’t assign the program to a workspace.** Confirm that you’re an organization Admin and that you aren’t selecting the default workspace. Some programs can’t be assigned to the default workspace, so create a dedicated workspace if you need one.
+Open the program's or grant's page. If the workspace's row shows "Fix access," "See why," or a number of issues, select it and follow any fix it offers. Then check that its **Access** switch is on. If a program's page still shows the workspace as inactive, open the grant under **Included grants** and check its row there.
 
-- **The API returns a 401 error.** Confirm your SSO session is active (interactive) or your federated token hasn't expired (workload), and that your credential is scoped to the workspace.
+### Access is on, but the workspace isn't active.
 
-- **The API returns a 404 error for the model.** Double-check the model string and confirm your request is scoped to the workspace, not the default workspace.
+Some programs require API keys to expire within seven days. You can't undo this setting in the Console. Once the expiry is set:
+
+- New API keys in the workspace expire within seven days.
+
+- Organization-scoped keys with no expiry, or with more than seven days left, stop working in the workspace.
+
+- You can't add new external OAuth apps to the workspace.
+
+To set it, select "Fix access" or the number of issues in the workspace's row, then select "Set expiry" or "Set expiry to 7 days." Confirm if you're asked.
+
+- If you see "Review API keys" instead, first delete the workspace's keys that last longer than seven days.
+
+- If you see a link to a grant's page, follow it and select "Fix access" there.
+
+- For grants that don't allow API keys, "Fix access" offers "Disable API keys" instead.
+
+- A model's grant page can also offer "Disable API keys" for a workspace that doesn't have your program on yet. Turn on **Access** on the program's page first.
+
+### The grant is over its seat limit.
+
+Some programs have a seat cap. Assigned workspaces lose access until your organization is back under the limit. Reduce the number of members counted toward the grant, then check again.
+
+### You are trying to use the default Console workspace.
+
+Some programs don't allow the program to be assigned to the default workspace. If the default workspace isn’t working, assign a different workspace or create a new one.
+
+### You can’t assign the program to a workspace.
+
+Confirm that you’re an organization Admin and that you aren’t selecting the default workspace. Some programs can’t be assigned to the default workspace, so create a dedicated workspace if you need one.
+
+### The API returns a 401 error.
+
+Confirm your SSO session is active (interactive) or your federated token hasn't expired (workload), and that your credential is scoped to the workspace.
+
+### The API returns a 404 error for the model.
+
+Double-check the model string and confirm your request is scoped to the workspace, not the default workspace.
 
 ---
 
@@ -372,7 +418,7 @@ October 30, 2026
 
 Yes. You can have a Claude account (free, Pro, Max, Ultra, Team, or Enterprise) and a Console account (to access the Claude API) with the same email address. These two accounts will operate independently.
 
-Claude Max, Ultra, and Team plans include monthly credits for the Claude API. To claim your credits, you link a Claude Console organization to your plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
+Claude Max, Ultra, and Team plans include monthly credits for the Claude API. To claim your credits, you link a Claude Console organization to your plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](../17-Billing-Plans/monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
 
 **Tip:** Sign in to the Claude Console with the same email you use for your Claude account.
 
@@ -451,6 +497,8 @@ Both paths move the same content for each person. Before you confirm, the last s
 - Connections to apps and services. They're turned off, and you'll reconnect each one from your organization account.
 
 - Personal Finance. It isn’t available on Team and Enterprise plans. Unlink your banks before you move.
+
+- Claude Duet chats, tasks, and working notes. Save anything you need before you migrate.
 
 - Custom connectors you added yourself. You'll need to add them again in your organization account, and your organization's policy may not allow them.
 
@@ -566,7 +614,7 @@ If you don't see it:
 
 If you still don't see it, your organization's settings may be the reason. Ask your admin.
 
-If a move fails, your personal account stays open, and we usually send you an email. Some of your work may already be in your organization. Try again. If it fails again, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)**, and don't choose "Start fresh" in the meantime: what hasn't moved yet wouldn't move at all.
+If a move fails, your personal account stays open, and we usually send you an email. Some of your work may already be in your organization. Try again. If it fails again, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)**, and don't choose "Start fresh" in the meantime: what hasn't moved yet wouldn't move at all.
 
 ### If you own both accounts
 
@@ -627,13 +675,13 @@ If you're in a Team or Enterprise organization and want to close your personal a
 
 1.  From your organization account, go to **[Settings \> Account \> Close your personal account](https://claude.ai/settings/account)** and choose "Start fresh." If you bought a paid plan directly from us, it's canceled for you. If you bought it through Google Play, we ask Google Play to cancel it. Check Google Play, and cancel there if your plan is still active (see **[How do refunds work for migrated accounts?](#h_c0aa7afb70)**).
 
-2.  On the next step, choose "Download your data" to get a copy of your chats, projects, and memory, or "Delete your data" if you don't want one. Either way, your personal account closes and its data will be deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. We'll email you the download link after that. The download doesn't include copies of your artifacts or the original files you uploaded. Even if it lists artifacts as links, don't rely on the links to open. Download the file right away: the link expires after 24 hours and may work only once. If it has expired or won't open, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** (an Owner of your organization may need to reach out for you). If you don't see "Download your data," a download isn't available for your account.
+2.  On the next step, choose "Download your data" to get a copy of your chats, projects, and memory, or "Delete your data" if you don't want one. Either way, your personal account closes and its data will be deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. We'll email you the download link after that. The download doesn't include copies of your artifacts or the original files you uploaded. Even if it lists artifacts as links, don't rely on the links to open. Download the file right away: the link expires after 24 hours and may work only once. If it has expired or won't open, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** (an Owner of your organization may need to reach out for you). If you don't see "Download your data," a download isn't available for your account.
 
 3.  Confirm and click "Delete account." This can't be undone. Your organization account isn't affected.
 
 If you don't see **Close your personal account**, see **[How to start a migration](#h_13d479a758)**.
 
-If you're not in an organization, or your personal account is on a different email address from your organization, log in to your personal account and see **[Delete your Claude account](https://support.claude.com/en/articles/9028421-delete-your-claude-account)**.
+If you're not in an organization, or your personal account is on a different email address from your organization, log in to your personal account and see **[Delete your Claude account](delete-your-claude-account.md)**.
 
 ---
 
@@ -665,7 +713,7 @@ Before you can enable domain claiming, your organization must have all of the fo
 
 3.  Enforce SSO (not just configured—SSO must be actively enforced). See **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**.
 
-4.  Enable JIT provisioning or SCIM. See **[Set up JIT or SCIM provisioning](../13-Enterprise-Admin/set-up-jit-or-scim-provisioning.md)**.
+4.  Enable JIT provisioning or SCIM. See **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)**.
 
 These prerequisites exist to prevent people from being locked out of Claude during the migration process. If SSO is enforced and provisioning is active, everyone on your domain will have a path to sign in after their accounts are migrated.
 
@@ -715,7 +763,7 @@ During this window, each person on the domain can sign in and choose how to migr
 
 - Once all accounts are migrated or closed, no personal accounts exist on your domain. App Store subscribers’ accounts stay open for a few weeks after they move.
 
-- People who don’t choose before the deadline are emailed a link to download their data. The link only opens if they can sign in, so before the deadline, make sure anyone who needs their data is in your IdP and can be added to your organization, with a seat available (see **[SSO and provisioning sequencing](#h_3eceece083)** below). To use Claude in your organization, they'll sign in with single sign-on (SSO). Ask people to export and download their data before the deadline: Claude for Teachers and FERPA-covered accounts don’t get a download link. For Claude for Teachers, they go to **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. For FERPA-covered accounts, they go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**. If they can’t export, they should **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** before the deadline.
+- People who don’t choose before the deadline are emailed a link to download their data. The link only opens if they can sign in, so before the deadline, make sure anyone who needs their data is in your IdP and can be added to your organization, with a seat available (see **[SSO and provisioning sequencing](#h_3eceece083)** below). To use Claude in your organization, they'll sign in with single sign-on (SSO). Ask people to export and download their data before the deadline: Claude for Teachers and FERPA-covered accounts don’t get a download link. For Claude for Teachers, they go to **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. For FERPA-covered accounts, they go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**. If they can’t export, they should **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** before the deadline.
 
 New accounts created on the domain after domain capture is enabled go directly through SSO and your Enterprise workspace—no personal account is created.
 
@@ -759,7 +807,7 @@ Domain claiming integrates with your existing SSO and provisioning setup:
 
 ### What happens if my organization doesn’t have enough seats available for migrated users?
 
-If you purchased your Enterprise plan directly through Anthropic, you'll see an error message in organization settings prompting you to **[buy more seats](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans)**.
+If you purchased your Enterprise plan directly through Anthropic, you'll see an error message in organization settings prompting you to **[buy more seats](../17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans.md)**.
 
 If you purchased your Enterprise plan through the AWS Marketplace, migrated users will see a message asking them to contact their admin when they try to log in after the migration.
 
@@ -777,7 +825,7 @@ Claude Design lets your team create on-brand designs, prototypes, and interactiv
 
 Claude Design is available on Free, Pro, Max, Ultra, Team, and Enterprise plans. It's on by default on Team and Enterprise plans.
 
-**Note:** Settings for artifacts, templates (including **Design**), design systems, and sharing live in one place now. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**. This guide covers how to roll out Claude Design with a design system in place.
+**Note:** Settings for artifacts, templates (including **Design**), design systems, and sharing live in one place now. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**. This guide covers how to roll out Claude Design with a design system in place.
 
 Claude Design works best when a **design system** is set up for your organization first. This ensures every project your team creates stays true to your brand, typography, color palette, and component patterns. This guide walks you through enabling Claude Design, setting up the right foundation, and rolling it out to your team.
 
@@ -789,7 +837,7 @@ Claude Design works best when a **design system** is set up for your organizatio
 
 ### Claude Design in conversations and the Artifacts tab
 
-To turn on the **Design** template, see the instructions in **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+To turn on the **Design** template, see the instructions in **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
 
 ### Projects from the standalone version
 
@@ -805,7 +853,7 @@ On Enterprise plans with custom roles, each user's role needs these capabilities
 
 With the HIPAA-ready configuration, moved projects and design systems aren't covered under your BAA, so keep protected health information (PHI) out of them.
 
-**Important:** If your organization has a retention period that covers artifacts, a project or design system that moves, or has already moved, to Claude can be permanently deleted if nobody opens it for that period. Learn more in [**Move from standalone Claude Design to Claude**](https://support.claude.com/en/articles/17440474) and **[Configure custom data retention controls for Enterprise plans](../13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterprise-plans-claude-help-center.md)**.
+**Important:** If your organization has a retention period that covers artifacts, a project or design system that moves, or has already moved, to Claude can be permanently deleted if nobody opens it for that period. Learn more in [**Move from standalone Claude Design to Claude**](https://support.claude.com/en/articles/17440474) and **[Configure custom data retention controls for Enterprise plans](https://support.claude.com/en/articles/10440198)**.
 
 Before you turn on broad access, read through the rollout approach below. Turning on Claude Design without a design system in place means your team gets functional but generic output.
 
@@ -827,7 +875,7 @@ For best results, we recommend pulling in designers across both brand and produc
 
 2.  Gather brand assets, such as codebases, slide decks, or other design references.
 
-3.  Create the design system from a chat or from Claude Code. See **[Set up your design system in Claude Design](set-up-your-design-system-in-claude-design.md)**.
+3.  Create the design system from a chat or from Claude Code. See **[Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)**.
 
 4.  Validate that Claude generates designs consistent with your brand.
 
@@ -837,7 +885,7 @@ Anyone with access to design systems can create one. Only an Owner or Primary Ow
 
 ## Recommended rollout phases
 
-On Enterprise plans, you can phase access to Claude Design using **[custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**, with the **Design** capability (under **Artifacts**).
+On Enterprise plans, you can phase access to Claude Design using **[custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**, with the **Design** capability (under **Artifacts**).
 
 ### Phase 1: Design system setup
 
@@ -919,7 +967,7 @@ There are no strict limits, but we recommend the phased approach outlined above 
 
 ### Can we export or archive generated designs?
 
-Claude Design supports export to HTML bundles, PPTX, PDF, and Google Slides, hand-off to Claude Code, and sending designs to the partner tools listed in **[Get started with Claude Design](../15-Claude-AI-Features/get-started-with-claude-design-claude-help-center.md)**.
+Claude Design supports export to HTML bundles, PPTX, PDF, and Google Slides, hand-off to Claude Code, and sending designs to the partner tools listed in **[Get started with Claude Design](https://support.claude.com/en/articles/14604416)**.
 
 ---
 
@@ -944,6 +992,8 @@ Path: 21-Account-Support/cyber-verification-program-security-requirements.md
 
 # Cyber Verification Program Security Requirements
 
+Updated today
+
 
 Customer must meet and maintain the following security requirements for each Cyber Verification Program access level that Customer holds (“**Access Level**”). These requirements apply to Approved Users and to Granted Workspaces.
 
@@ -951,7 +1001,7 @@ Customer must meet and maintain the following security requirements for each Cyb
 
 1.  **Security Contact.** Customer must provide Anthropic with a named security contact who may receive security and misuse alerts and is able to act on them.
 
-2.  **Incident Reporting.** Customer must report suspected breaches or misuse involving the grant to Anthropic within 72 hours, or within 24 hours for a security incident. Reporting can be done at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#7201171107001b060b32131c061a001d021b115c111d1f) or your Account team contact.
+2.  **Incident Reporting.** Customer must report suspected breaches or misuse involving the grant to Anthropic within 72 hours, or within 24 hours for a security incident. Reporting can be done at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#d0a3b5b3a5a2b9a4a990b1bea4b8a2bfa0b9b3feb3bfbd) or your Account team contact.
 
 3.  **Cooperation.** Customer must investigate any abuse that Anthropic identifies within 48 hours, work with Anthropic to remediate it, and respond to misuse inquiries within seven (7) days.
 
@@ -1085,7 +1135,7 @@ Updated today
 
 This article explains what the Cyber Verification Program (CVP) is, who can join, how to apply, and how to turn on access after you're approved.
 
-The Cyber Verification Program is available on paid Claude plans (Pro, Max, Ultra, Team, and Enterprise), in Claude Console with billing set up, and through linked cloud accounts and third-party platforms. It isn't available on the Free plan.
+The Cyber Verification Program is available on paid Claude plans (Pro, Max, Ultra, Team, and Enterprise), in Claude Console with billing set up, and through linked cloud accounts and third-party platforms.
 
 **Updated October 6, 2026.** The Cyber Verification Program (CVP) previously covered Claude Opus 5, 4.8, and 4.7, and Sonnet 5 with a single level of access. CVP now offers three access tiers for Claude Mythos, Opus, and Sonnet models starting with Claude Mythos 5.1, Claude Opus 5.5, and Claude Sonnet 5.5.
 
@@ -1203,7 +1253,7 @@ If you're applying for Specialized Access, ensure your organization can attest i
 
 ### External use: what to prepare
 
-Each service or product you offer needs its own approval. You can apply in the **[Verification Portal](https://portal.anthropic.com/programs)** once your organization is approved for a CVP tier. Services and products approved under the Anthropic Cyber Defender Partner Addendum must meet the **[Anthropic Cyber Defender Program Requirements](../15-Claude-AI-Features/anthropic-cyber-defender-program-requirements-claude-help-center.md)**.
+Each service or product you offer needs its own approval. You can apply in the **[Verification Portal](https://portal.anthropic.com/programs)** once your organization is approved for a CVP tier. Services and products approved under the Anthropic Cyber Defender Partner Addendum must meet the **[Anthropic Cyber Defender Program Requirements](https://support.claude.com/en/articles/18991323)**.
 
 [TABLE]
 
@@ -1287,7 +1337,7 @@ Then, follow these steps with your cloud provider account:
 
 You must be an Owner or Primary Owner of a Claude account or an Admin of a Claude Console account that’s approved for CVP. Then you can:
 
-1.  Review the **[Anthropic Cyber Defender Program Requirements](../15-Claude-AI-Features/anthropic-cyber-defender-program-requirements-claude-help-center.md)** that apply to your offering and access tier.
+1.  Review the **[Anthropic Cyber Defender Program Requirements](https://support.claude.com/en/articles/18991323)** that apply to your offering and access tier.
 
 2.  Open Cyber Productization in the Verification Portal.
 
@@ -1360,7 +1410,7 @@ To turn on access to CVP in Claude Enterprise:
 
 6.  Check that your tier's status is "Active." Select its name to see who has access.
 
-For details, see **[assign a program to a custom role](assign-a-program-to-custom-roles-on-enterprise-plans-claude-help-center.md).**
+For details, see **[assign a program to a custom role](https://support.claude.com/en/articles/17118092).**
 
 #### Google Cloud Agent Platform
 
@@ -1454,10 +1504,12 @@ Apply again from the organization where you’ll use CVP, or ask your account te
 
 ## Delete your Claude account | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9028421
-Path: 21-Account-Support/delete-your-claude-account-claude-help-center.md
+Source: https://support.claude.com/en/articles/9028421-delete-your-claude-account
+Path: 21-Account-Support/delete-your-claude-account.md
 
 # Delete your Claude account
+
+Updated today
 
 
 This article shows you how to permanently delete your account on the web and in the Claude mobile apps, and explains what happens to your data when you do.
@@ -1520,11 +1572,13 @@ These steps apply to Claude for Android, listed on Google Play as Claude by Anth
 
 When you delete your account, you’ll no longer have access to your conversations, projects, account information, or any remaining usage credits. Learn more about **[how long Anthropic stores your data](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
 
+If you only want to delete your Claude Duet data, you can do that without deleting your account. Learn more about **[deleting your Claude Duet data](../15-Claude-AI-Features/get-started-with-claude-duet-claude-help-center.md#h_74900eacac)**.
+
 Deleting your account also removes your Claude profile. Closing only your personal account while you stay in a Team or Enterprise organization keeps your username and profile, but the artifacts from that account come off it. Copies other people made of your artifacts may remain.
 
 ## When you need to contact support
 
-In some scenarios you'll need to contact our team to delete your account. If this applies to you, it'll be noted in your account settings. Learn more about **[how to get support](../15-Claude-AI-Features/how-to-get-support.md)**.
+In some scenarios you'll need to contact our team to delete your account. If this applies to you, it'll be noted in your account settings. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
 
 If you're in a Team or Enterprise organization and only want to close your personal account, you can usually do it yourself. Switch to your organization, go to **[Settings \> Account \> Close your personal account](https://claude.ai/settings/account)**, and see **[Close your personal account without moving your work](can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md#h_ca32360002)**.
 
@@ -1534,8 +1588,8 @@ If you have multiple accounts associated with the same email address, you'll nee
 
 ## Designate support contacts for human support | Claude Help Center
 
-Source: https://support.claude.com/en/articles/15263885
-Path: 21-Account-Support/designate-support-contacts-for-human-support-claude-help-center.md
+Source: https://support.claude.com/en/articles/15263885-designate-support-contacts-for-human-support
+Path: 21-Account-Support/designate-support-contacts-for-human-support.md
 
 # Designate support contacts for human support
 
@@ -1562,7 +1616,7 @@ To grant human support access to additional users (such as a central IT team), d
 
 ## Configure support contacts
 
-Before configuring support contacts, make sure the groups you want to designate already exist in organization settings. Groups can be synced from your identity provider through SCIM or created manually. For more information, see **[Manage groups and group spend limits on Enterprise plans](../17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)**.
+Before configuring support contacts, make sure the groups you want to designate already exist in organization settings. Groups can be synced from your identity provider through SCIM or created manually. For more information, see **[Manage groups and group spend limits on Enterprise plans](https://support.claude.com/en/articles/13799932-manage-groups-and-group-spend-limits-on-enterprise-plans)**.
 
 To configure support contacts:
 
@@ -1596,7 +1650,7 @@ Path: 21-Account-Support/designated-point-of-contact-for-users-in-the-eu.md
 
 Users in the EU can open a support inquiry from this page via the chat tool, which serves as our single point of contact for EU users under the DSA.
 
-Follow these **[instructions](../15-Claude-AI-Features/how-to-get-support.md)** to get support.
+Follow these **[instructions](https://support.claude.com/en/articles/9015913-how-to-get-support)** to get support.
 
 ## European Union monthly active recipients
 
@@ -1633,7 +1687,7 @@ Path: 21-Account-Support/how-can-i-delete-my-claude-console-account.md
 
 # How can I delete my Claude Console account?
 
-October 19, 2026
+Updated today
 
 
 This article explains how a Claude Console Admin can delete their organization via Console settings. Note that deletion impacts all members of a Console organization.
@@ -1668,11 +1722,11 @@ Only Console Admins can request deletion. For a full overview of your role's cap
 
 ### I accidentally deleted my Console organization – what should I do?
 
-If you followed the steps above to delete your Console organization but want to revert this action, our Support team can restore your account data within seven days of deletion. Please **[contact Support](../15-Claude-AI-Features/how-to-get-support.md)** for further assistance.
+If you followed the steps above to delete your Console organization but want to revert this action, our Support team can restore your account data within seven days of deletion. Please **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)** for further assistance.
 
 ### I have an outstanding balance; how can I delete my Console organization?
 
-If you have an outstanding balance, you will see a message during the deletion flow that prompts you to pay the balance first by routing you to the **Billing** page (platform.claude.com/settings/billing).
+If you have an outstanding balance, you will see a message during the deletion flow that prompts you to pay the balance first by routing you to the **Billing** page (platform.claude.com/spending/billing).
 
 You must pay this outstanding balance before you’re able to move forward with the deletion process.
 
@@ -1723,7 +1777,7 @@ After cancelling your previous subscription and unlinking your phone number, you
 If you use your Claude account to sign in to other apps, add another way to log in to each app first. A new Claude account gets a new ID, so an app may treat you as a new user. Learn more about **[using your Claude account to sign in to other apps](https://support.claude.com/en/articles/19079089)**.
 
   
-If you see "Contact support" instead of a "Delete account" button, you'll need to **[reach out to our Support team](../15-Claude-AI-Features/how-to-get-support.md)** to request assistance with deletion.
+If you see "Contact support" instead of a "Delete account" button, you'll need to **[reach out to our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)** to request assistance with deletion.
 
 ---
 
@@ -1969,10 +2023,12 @@ If you have questions about identity verification, your data, or the verificatio
 
 ## Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center
 
-Source: https://support.claude.com/en/articles/10276682
+Source: https://support.claude.com/en/articles/10276682-important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning
 Path: 21-Account-Support/important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md
 
 # Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning
+
+Updated today
 
 
 Before setting up SSO for your Claude or Claude Console organization, review this guide to understand key concepts, plan your approach, and complete any prerequisite steps.
@@ -1991,7 +2047,7 @@ Our single sign-on feature uses the concept of a "parent organization." This is 
 
 - **Each parent organization can only be linked to one Identity Provider**, unless it's enrolled in Centralized Management and has a Claude Enterprise organization or an eligible Claude Platform organization. Otherwise, every organization linked to a single parent organization must be managed through the same IdP.
 
-- **Enabling group mappings** allows you to control which users are provisioned to which organizations under your parent, and with which roles. See **[Configure groups and assign users in your IdP](https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning#h_0178209cfa)** for details.
+- **Enabling group mappings** allows you to control which users are provisioned to which organizations under your parent, and with which roles. See **[Configure groups and assign users in your IdP](../13-Enterprise-Admin/setting-up-jit-or-scim-provisioning.md#h_0178209cfa)** for details.
 
 - **Parent organizations manage identity and access only**—specifically, domain verification, SSO configuration, and user provisioning. Billing, invoicing, and usage tracking are handled at the individual organization level and aren't affected by parent organization relationships.
 
@@ -2001,7 +2057,7 @@ You'll need to check the parent organization dynamic depending on your plan:
 
 - **If you have a Team or Enterprise plan:** You can proceed directly to the **[Setting up single sign-on (SSO)](setting-up-single-sign-on-sso.md)** guide. Your parent organization is already in place (or, for Team plans, will be created the first time you start domain setup).
 
-- **If you have a Claude Console organization and an existing Team or Enterprise plan:** Your Console organization may already be linked to your Team or Enterprise parent organization. Check if you can access **[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**. If so, this indicates that the org is linked to the parent organization and SSO is already configured. If not, an Owner on your Team or Enterprise plan can initiate a merge to link your Console organization (see **[Merge organizations](#h_3bad8701c8)** below) to their parent organization and the existing SSO configuration.
+- **If you have a Claude Console organization and an existing Team or Enterprise plan:** Your Console organization may already be linked to your Team or Enterprise parent organization. If it isn't linked, an Owner on your Team or Enterprise plan can initiate a merge to link your Console organization (see **[Merge organizations](#h_3bad8701c8)** below) to their parent organization and the existing SSO configuration.
 
 - **If you have a Claude Console organization without a Team or Enterprise plan:** **[Contact our Sales team](https://claude.com/contact-sales)** to request a parent organization for your Console account. Once we create your parent organization, you'll see the Identity settings page in Claude Console and can proceed with SSO setup.
 
@@ -2029,7 +2085,7 @@ If an organization you want to invite doesn’t appear in the invite list, check
 
 - **Every member needs a verified-domain email address.** If any member has an email address outside your parent organization’s verified domains, the organization doesn’t appear.
 
-- **The organization may already belong to another parent organization** with separate verified domains and SSO. **[Contact support](https://support.claude.com/en/articles/9015913)** to have it detached. Detaching clears that organization’s existing domain verification and SSO/SCIM configuration, so confirm its admins are aware before you request it.
+- **The organization may already belong to another parent organization** with separate verified domains and SSO. **[Contact support](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** to have it detached. Detaching clears that organization’s existing domain verification and SSO/SCIM configuration, so confirm its admins are aware before you request it.
 
 ### To initiate a merge proposal
 
@@ -2053,7 +2109,7 @@ Approving a merge takes two steps, one on each side, and completes only after bo
 
 2.  **Parent organization:** An Owner or Admin of an organization already under the parent approves from Organization settings \> Organization and access \> Pending Organizations, or from the link in the "Parent Organization Update: New Member Organization Proposed" email.
 
-Once a Console organization is merged, it gains access to the **[Identity and access page](https://platform.claude.com/settings/identity)**, in the Organization settings, to configure SSO and provisioning settings.
+Once a Console organization is merged, its admins can configure SSO and provisioning settings on the **[Security page](../04-API-Reference/Other/playground.md)** in the Console.
 
 ------------------------------------------------------------------------
 
@@ -2077,7 +2133,7 @@ Once SSO is configured, you can choose how users are provisioned to your organiz
 
 **\*Note:** Only Enterprise plan organizations and eligible Console organizations can enable SCIM provisioning; if a Console organization is merged with a Team plan's parent organization, it won't have access to SCIM provisioning.
 
-For detailed information on how each provisioning method works, see **[Set up JIT or SCIM provisioning](../13-Enterprise-Admin/set-up-jit-or-scim-provisioning.md)**.
+For detailed information on how each provisioning method works, see **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)**.
 
 ------------------------------------------------------------------------
 
@@ -2103,7 +2159,7 @@ On Enterprise plans, to close every personal account on your domain. Learn more 
 
 To view or download information about your verified domains and their usage across Claude organizations:
 
-1.  Navigate to the **Organization and access** section in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or the **Identity and access** section in Console (**[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**).
+1.  Navigate to the **Organization and access** section in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or the **Security** section in Console (**[platform.claude.com/settings/security](../04-API-Reference/Other/playground.md)**).
 
 2.  Click “Domain memberships” in the **Domains** section.
 
@@ -2556,7 +2612,7 @@ OneLogin's Email field is the most reliable source for both SCIM and SAML, as it
 
 After correcting the attribute mapping and completing the full sync:
 
-- **Rogue free accounts:** If organization creation was not restricted before the fix, some people may have inadvertently created free personal Claude accounts. Contact **[our Support team](https://support.claude.com/en/articles/9015913)** to have these removed.
+- **Rogue free accounts:** If organization creation was not restricted before the fix, some people may have inadvertently created free personal Claude accounts. Contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** to have these removed.
 
 - **Ghost accounts (wrong-email seats):** The originally provisioned accounts with the incorrect email may still exist in your organization, occupying seats that can never be used. Contact our Support team to deprovision these.
 
@@ -2588,7 +2644,7 @@ After correcting the attribute mapping and completing the full sync:
 
 ## When to contact Support
 
-Contact **[our Support team](https://support.claude.com/en/articles/9015913)** with your organization's domain, the affected person's email, and screenshots of your attribute mappings when:
+Contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** with your organization's domain, the affected person's email, and screenshots of your attribute mappings when:
 
 - SCIM and SSO attributes appear identical but people still cannot access their seats.
 
@@ -2614,7 +2670,7 @@ This guide walks through configuring SSO and SCIM for Claude with OneLogin as yo
 
 ## Prerequisites
 
-- A Claude Team plan, Enterprise plan, or Console organization with a parent organization (see **[Important considerations before enabling SSO](important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)** for Console parent org requirements)
+- A Claude Team plan, Enterprise plan, or Console organization with a parent organization (see **[Important considerations before enabling SSO](https://support.claude.com/en/articles/10276682)** for Console parent org requirements)
 
 - Owner or Primary Owner role (Team and Enterprise) or Admin role (Console)
 
@@ -2688,7 +2744,7 @@ In the **Users** tab, assign individual people or use **Rules** to automatically
 
 ## Need help?
 
-See **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full end-to-end flow including domain verification and choosing a provisioning approach. If you run into issues, contact **[our Support team](https://support.claude.com/en/articles/9015913)** with your OneLogin domain and a screenshot of your SAML configuration.
+See **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full end-to-end flow including domain verification and choosing a provisioning approach. If you run into issues, contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** with your OneLogin domain and a screenshot of your SAML configuration.
 
 ---
 
@@ -2724,11 +2780,11 @@ Each provider's setup guide explains how to connect your IdP.
 
 ## If you're changing IdPs
 
-- **By default, claude.ai takes one IdP.** **[Each parent organization links to one IdP](https://support.claude.com/en/articles/10276682-important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning)**, and **[all verified domains must use it](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**. The exception is parent organizations enrolled in Centralized Management that have a Claude Enterprise organization or an eligible Claude Platform organization. They can **[connect more than one IdP](../15-Claude-AI-Features/set-up-multiple-identity-providers-and-split-domains.md)**. A domain can't get a second IdP while any organization uses JIT provisioning, or while Microsoft Login is turned on for that domain. Parent organizations outside that exception can't run the old and new IdPs side by side on claude.ai.
+- **By default, claude.ai takes one IdP.** **[Each parent organization links to one IdP](important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)**, and **[all verified domains must use it](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**. The exception is parent organizations enrolled in Centralized Management that have a Claude Enterprise organization or an eligible Claude Platform organization. They can **[connect more than one IdP](../15-Claude-AI-Features/set-up-multiple-identity-providers-and-split-domains.md)**. A domain can't get a second IdP while any organization uses JIT provisioning, or while Microsoft Login is turned on for that domain. Parent organizations outside that exception can't run the old and new IdPs side by side on claude.ai.
 
-- **Follow our steps for switching IdPs.** See **[Switching to a different Identity Provider (IdP)](https://support.claude.com/en/articles/13443687-switching-to-a-different-identity-provider-idp)**. Resetting the SSO connection signs out all users. They can sign in by email link until you turn on Require SSO. For Entra ID, see **[Microsoft Entra ID SSO setup](../13-Enterprise-Admin/microsoft-entra-id-sso-setup.md)**.
+- **Follow our steps for switching IdPs.** See **[Switching to a different Identity Provider (IdP)](../15-Claude-AI-Features/switching-to-a-different-identity-provider-idp.md)**. Resetting the SSO connection signs out all users. They can sign in by email link until you turn on Require SSO. For Entra ID, see **[Microsoft Entra ID SSO setup](../13-Enterprise-Admin/microsoft-entra-id-sso-setup.md)**.
 
-- **Make sure email addresses match exactly.** Claude **[matches SSO logins to seats by email](../13-Enterprise-Admin/microsoft-entra-id-sso-scim-email-mismatch.md)**. A mismatch in the new IdP **[creates duplicate accounts](https://support.claude.com/en/articles/13443687-switching-to-a-different-identity-provider-idp)**, and a SCIM email change **[removes the old user and creates a new one](https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations)**. Fix mismatches before anyone imports.
+- **Make sure email addresses match exactly.** Claude **[matches SSO logins to seats by email](../13-Enterprise-Admin/microsoft-entra-id-sso-scim-email-mismatch.md)**. A mismatch in the new IdP **[creates duplicate accounts](../15-Claude-AI-Features/switching-to-a-different-identity-provider-idp.md)**, and a SCIM email change **[removes the old user and creates a new one](../13-Enterprise-Admin/how-scim-sync-works-for-enterprise-organizations.md)**. Fix mismatches before anyone imports.
 
 - **Check whether your Enterprise Admin Console organization shares the connection.** If it **[uses the existing SSO connection, SCIM directory, and verified domains](https://claude.com/docs/third-party/claude-desktop/admin-console)**, one IdP serves both. Before you reset SSO or close the older organization, ask your Anthropic account team how it affects the Enterprise Admin Console organization and the devices it manages.
 
@@ -2929,7 +2985,7 @@ The notification is a banner at the top of Claude, on the web and in Claude Desk
 
 ### Bring what you can
 
-Bring your existing data into your organization's Enterprise workspace. Some things don't move. Most importantly, custom skills, Claude Sheets, Cowork tasks in the cloud, and your connected apps are left in your personal account. To bring your data, you need a seat in your organization. Ask your admin for one. Before you confirm, you’ll see the list of what will and won’t move from your account. Save what won’t move first (see **[Before you migrate](can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md#h_c1ec8a383d)**). For the full list of what does and doesn’t move, see **[What moves when you migrate](can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md#h_4e63ef6e87)**.
+Bring your existing data into your organization's Enterprise workspace. Some things don't move. Most importantly, custom skills, Claude Sheets, Claude Duet chats and tasks, Cowork tasks in the cloud, and your connected apps are left in your personal account. To bring your data, you need a seat in your organization. Ask your admin for one. Before you confirm, you’ll see the list of what will and won’t move from your account. Save what won’t move first (see **[Before you migrate](can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md#h_c1ec8a383d)**). For the full list of what does and doesn’t move, see **[What moves when you migrate](can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md#h_4e63ef6e87)**.
 
 After the move, your personal account closes and will be deleted, along with anything that didn’t move, per our data retention practices. **This can’t be undone.** If you subscribed through the Apple App Store, your personal account closes a few weeks after you move, then it's deleted, per our data retention practices. What moved stays in your organization’s workspace. Learn more about **[how long Anthropic stores your data](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
 
@@ -2941,7 +2997,7 @@ If you want a copy, you can get one in two ways:
 
 - Before you choose "Start fresh," sign in to your personal account, go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**, export your data, and download the file.
 
-- After you choose "Start fresh," pick "Download your data." We’ll email you a link after your personal account closes. The link expires after 24 hours and may work only once, so download the file right away. Claude for Teachers and FERPA-covered accounts don’t get a download link. Export and download your data before you choose **Start fresh**. For Claude for Teachers, go to **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. For FERPA-covered accounts, go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**. If you can’t export, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** before you choose **Start fresh**.
+- After you choose "Start fresh," pick "Download your data." We’ll email you a link after your personal account closes. The link expires after 24 hours and may work only once, so download the file right away. Claude for Teachers and FERPA-covered accounts don’t get a download link. Export and download your data before you choose **Start fresh**. For Claude for Teachers, go to **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. For FERPA-covered accounts, go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**. If you can’t export, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** before you choose **Start fresh**.
 
 Note that exported data can’t be imported into your organization’s workspace, and it’s for your personal records only. Neither copy includes the files in your artifacts or the original files you uploaded.
 
@@ -2951,9 +3007,9 @@ Whichever option you pick, you keep your Claude username, and a public profile s
 
 **If you don’t make a choice before the deadline, your personal account closes and will be deleted, along with its data**, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data).** You’ll get an email with a link to download your data. The download doesn’t include copies of your artifacts or the original files you uploaded. Even if it lists artifacts as links, don’t rely on the links to open.
 
-Download the file right away: the link expires after 24 hours and may work only once. It opens only when you’re signed in to Claude with the same email address. If it has expired or won’t open, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** (an Owner of your organization may need to reach out for you). Claude for Teachers and FERPA-covered accounts don’t get a download link. Export and download your data before the deadline.
+Download the file right away: the link expires after 24 hours and may work only once. It opens only when you’re signed in to Claude with the same email address. If it has expired or won’t open, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** (an Owner of your organization may need to reach out for you). Claude for Teachers and FERPA-covered accounts don’t get a download link. Export and download your data before the deadline.
 
-For Claude for Teachers, go to **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. For FERPA-covered accounts, go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**. If you can’t export, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** before the deadline. To use Claude in your organization, sign in with single sign-on (SSO). If you can't sign in or don’t see your organization after you sign in, ask your admin to add you. The download link won’t open until you can sign in.
+For Claude for Teachers, go to **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**. For FERPA-covered accounts, go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**. If you can’t export, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** before the deadline. To use Claude in your organization, sign in with single sign-on (SSO). If you can't sign in or don’t see your organization after you sign in, ask your admin to add you. The download link won’t open until you can sign in.
 
 Sign in before the deadline to make your choice.
 
@@ -3009,6 +3065,170 @@ You can choose "Bring what you can." What can move is added to your organization
 
 ---
 
+## Save logins so Claude can sign in for you | Claude Help Center
+
+Source: https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you
+Path: 21-Account-Support/save-logins-so-claude-can-sign-in-for-you.md
+
+# Save logins so Claude can sign in for you
+
+Updated today
+
+
+You can save a website login so Claude can sign in for you when it uses its browser. This article explains how saving works, what you can save, and how to remove a login.
+
+Saved logins are in beta and are rolling out gradually on Pro, Max, and Ultra plans in the US.
+
+Saved logins are for the sites you want Claude to use. They don't replace your password manager, and you can't view or export a saved password.
+
+## Where you can use saved logins
+
+Saved logins work in:
+
+- Claude on the web
+
+- Claude for Mac (macOS 15 or later)
+
+- Claude for iOS
+
+- Claude Duet, except in the Android and Windows apps
+
+Claude can use your saved logins in the cloud browser, and in the built-in browser in Claude for Mac. They don't work in Claude for Android, Claude for Windows, or Claude in Chrome yet.
+
+## Save a login
+
+You can save a login by doing the following:
+
+1.  Ask Claude to do something that needs a sign-in.
+
+2.  When the sign-in card appears, open the form and type your details.
+
+3.  Check "Save for next time" and select "Continue."
+
+4.  Choose "Ask every time" or "Always allow."
+
+5.  Select "Save and sign in" or "Always allow and sign in."
+
+To skip saving, leave the box unchecked or select "Sign in without saving." You can save one login per site. If the site rejects the password, Claude may remove the login you just saved.
+
+## Choose how Claude uses a saved login
+
+You choose for each login, and you can change it later.
+
+[TABLE]
+
+When you save a login with either permission mode, Anthropic can see the site and your username. After Claude signs in to a site, it can stay signed in without asking again. See **[How long Claude stays signed in](#h_e62a5af128)** below.
+
+### Ask every time
+
+This mode requires using a passkey, which you confirm with your face, fingerprint, screen lock, or phone. Claude helps you set one up the first time you save. Use Apple Passwords, 1Password, or Google Password Manager. A Google passkey works only in Chrome. Choose one that works on all your devices. We recommend 1Password, or Apple Passwords if you only use Apple devices.
+
+When Claude needs to use a stored login saved with this permission mode, check the site and username on the card, then select "Allow once" and confirm it's you with your passkey. You can also select "Enter manually" or "Deny."
+
+### Always allow
+
+To save a login in this mode, confirm it’s you by signing in to Claude again. “Always allow” applies to that site only.
+
+Claude may still ask you to approve a sign-in. For example, it may ask if your message doesn’t name the site, on a new device, if you haven't signed in to Claude recently, or when a site splits sign-in across multiple pages.
+
+**Important:** With "Always allow," Claude can sign in and act on your behalf on that site without confirming with you first. Only use it for sites where you're comfortable with this level of autonomy. Learn more in **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely)**.
+
+## Scheduled tasks
+
+A scheduled task that uses the cloud browser can use a login set to "Always allow." The first time a task needs the login, Claude asks you to approve it for that task. You can approve it on the web, in Claude for Mac, or in Claude for iOS. Later runs usually don't need to ask. Claude asks again if you edit the task or the login, log out of all devices, or haven't used Claude in about 45 days.
+
+**Important:** Once you approve using a saved login for a task, Claude can sign in and act as you on that site while you're away. To stop this, switch the login to "Ask every time," remove the login, or delete the task.
+
+## Claude Duet
+
+Claude Duet uses the same saved logins as Claude. With "Always allow," Claude Duet can sign in without asking after you send it a message, including in tasks it starts for you. It may still ask you to approve a sign-in.
+
+## What you can save
+
+You can save a website username and password. Saved logins may not be available on all sites. If Claude can't save a login for a site, you won't see the option to save it.
+
+## What Claude can see
+
+Your password goes to the site's sign-in page, not into your chat. We hide password fields from Claude, but Claude may see your password if the site shows it on the page. A saved login is only filled in on the exact site you saved it for.
+
+When Claude uses the cloud browser, your password is entered in a browser that runs on Anthropic's servers. This is true for both choices. After sign-in, Claude can see and use what's on the site.
+
+We don't use saved passwords to train our models. Learn more in **[Is my data used for model training?](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training)**
+
+## How your login information is encrypted
+
+- **All saved passwords** are encrypted at rest and in transit. At rest, we use AES-256-GCM. Each login has its own key, which Anthropic holds. Usernames are also encrypted with a key Anthropic holds.
+
+- **Ask every time** adds a second lock. The password is also encrypted with AES-256-GCM, using a key that your passkey unlocks and Anthropic doesn't hold.
+
+## When logins expire
+
+- **Saved** **passwords** expire **90** days after you last saved them, regardless of permission mode. Passwords can't be used once they expire, and we delete them from our database.
+
+- **Sites and associated usernames** don't automatically expire. They stay in your list until you remove the login.
+
+After a password expires, you can enter it again the next time Claude tries to sign in. You may need to turn "Always allow" on again.
+
+## How long Claude stays signed in
+
+Saving a login and signing in to a site are separate actions. After Claude signs in to a site, the browser it used can stay signed in until the site ends the session or someone signs out. The behavior depends in part on the browser Claude uses:
+
+- **Cloud browser (Claude and Claude Duet):** for up to seven days after it’s last used. In Claude Duet, this applies across your chats and tasks.
+
+- **Built-in browser in** **Claude for Mac:** in future sessions on that computer.
+
+To end a session, ask Claude to sign out, or take control of the browser and sign out yourself. Deleting a Claude chat clears only that chat’s cloud browser. It doesn’t clear Claude Duet’s browser or the built-in browser, and it doesn’t remove the saved login.
+
+## Manage or remove a login
+
+1.  Go to **[Settings \> Capabilities](https://claude.ai/settings/capabilities) \> Saved logins**.
+
+2.  Select the login.
+
+3.  Switch between "Ask every time" and "Always allow," select "Update password," or select "Remove."
+
+Switching needs your passkey, and you may need to enter the password again. If you switch back to "Ask every time," finish the step that locks the login with your passkey. Until then, Anthropic still holds the key to decrypt the password.
+
+**Note:** Removing a login deletes the password, site, and username from your saved logins. This can't be undone. It doesn't sign Claude out of sites where it's already signed in. Claude and Claude Duet share the same saved logins. Selecting "Delete data" in Claude Duet doesn’t remove them, but it turns off "Always allow" for all of them, so Claude asks before using them again.
+
+## Backups
+
+We back up the database that holds saved logins so we can recover this data in the event of an outage. Removed, replaced, or expired passwords can remain in these encrypted backups for up to about three weeks.
+
+To learn more about how we handle your data, see our **[Privacy Policy](https://www.anthropic.com/legal/privacy)**.
+
+## Emails about your logins
+
+We email you when a passkey is set up for your logins, a login is set to "Always allow," a login is removed, or you select "Start over" after losing your passkey, which deletes the logins it locked. We also email you about once a month for each device that uses a login, and up to once a day when a scheduled task signs in.
+
+If you don't recognize the activity:
+
+1.  Go to **[Settings \> Account](https://claude.ai/settings/account)** and select "Log out of all devices." Claude then asks before using any login set to "Always allow."
+
+2.  Remove the login.
+
+3.  Change your password on that site.
+
+------------------------------------------------------------------------
+
+## Troubleshooting
+
+### I don't see the option to save
+
+The site may be one that can't be saved, or saved logins may not have reached your account yet. Some browsers and older apps can't use passkeys for this, so try updating or using Claude on the web.
+
+Saved logins are only available while you're in the US. If you travel, you won't see or be able to manage them until you’re back. Scheduled tasks you already approved keep signing in while you’re away. To stop one, delete the task or log out of all devices.
+
+### I lost my passkey
+
+Check your other devices first, or select "Use your phone" and scan the code. If it's gone, select "Start over" on the sign-in card or in your saved logins. This deletes the logins locked with that passkey and can't be undone. Claude may stay signed in to sites where it’s already signed in. Your accounts on those sites aren't affected. If you also lost the device, go to **[Settings \> Account](https://claude.ai/settings/account)** and log it out, because it may still be able to use your saved logins.
+
+### I changed my password on a site where I saved the login
+
+Select "Update password" in your saved logins. This changes the saved copy only, not the password on the site. It also restarts the 90 days before your saved password expires.
+
+---
+
 ## Set an internal help contact for your organization | Claude Help Center
 
 Source: https://support.claude.com/en/articles/18559929-set-an-internal-help-contact-for-your-organization
@@ -3021,7 +3241,7 @@ Available on Team and Enterprise plans, and configurable by Primary Owners and O
 
 An internal help contact is the person or team inside your organization that members contact about access, seats, and features your organization manages. When you set one, members see it in **[Settings \> Account](https://claude.ai/settings/account)** in place of your Primary Owner's name and email.
 
-**Note:** Setting a help contact doesn't change who your Primary Owner is, or anyone's role or permissions. It's also separate from support contacts, which control who can reach Anthropic's human support team on Enterprise plans. See **[Designate support contacts for human support](https://support.claude.com/en/articles/15263885-designate-support-contacts-for-human-support)**.
+**Note:** Setting a help contact doesn't change who your Primary Owner is, or anyone's role or permissions. It's also separate from support contacts, which control who can reach Anthropic's human support team on Enterprise plans. See **[Designate support contacts for human support](designate-support-contacts-for-human-support.md)**.
 
 ## Set a help contact
 
@@ -3061,8 +3281,8 @@ Members see your Primary Owner's name and email again.
 
 ## Set up your design system in Claude Design | Claude Help Center
 
-Source: https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design
-Path: 21-Account-Support/set-up-your-design-system-in-claude-design.md
+Source: https://support.claude.com/en/articles/14604397
+Path: 21-Account-Support/set-up-your-design-system-in-claude-design-claude-help-center.md
 
 # Set up your design system in Claude Design
 
@@ -3117,7 +3337,7 @@ If your organization has a retention period that covers artifacts, a design syst
 
 Manage your design systems in **Settings \> Capabilities** by selecting "Manage" next to **Design systems**. If **Design systems** isn't there, go to **Settings \> Design systems**.
 
-Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
 
 While the **Design systems** setting is off, no one can pick a design system for new decks, designs, or chats, and no default applies. Nothing is deleted, and existing design systems still open from their links. If your organization uses the HIPAA-ready configuration, existing design systems don't open until the setting is turned back on. Custom roles control who can create and move design systems. Custom roles don't hide design systems that are shared with everyone in your organization.
 
@@ -3143,7 +3363,7 @@ To test your design system, start a design with it and check that the result mat
 
 - "Make a one-pager about \[a topic your team commonly presents on\]."
 
-On Team and Enterprise plans, ask an Owner to share it with everyone in your organization and set it as the default. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+On Team and Enterprise plans, ask an Owner to share it with everyone in your organization and set it as the default. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
 
 ## Update your design system
 
@@ -3181,6 +3401,8 @@ Path: 21-Account-Support/setting-up-single-sign-on-sso.md
 
 # Set up single sign-on (SSO)
 
+Updated today
+
 
 Single sign-on is available for Team plans, Enterprise plans, and Console organizations.
 
@@ -3192,7 +3414,7 @@ This guide covers the steps to configure SSO for Team and Enterprise plans, and 
 
 Before proceeding with SSO setup, complete the following:
 
-**Review the considerations guide:** Read **[Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning](https://support.claude.com/en/articles/10276682-important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning)** to understand parent organizations, determine your setup path, and complete any prerequisite steps such as merging organizations.
+**Review the considerations guide:** Read **[Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning](important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)** to understand parent organizations, determine your setup path, and complete any prerequisite steps such as merging organizations.
 
 **Confirm you have the required role:**
 
@@ -3220,7 +3442,7 @@ You can verify multiple domains for a single organization, but all domains must 
 
 **Note:** Verifying your domain by itself will not impact existing users' ability to access our products. End users’ access is only affected once SSO is set up and explicitly enforced.
 
-1.  Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Identity and access** settings in Console (**[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**) – note this page will only appear on Console if you've worked with Sales to enable SSO or completed a merge proposal.
+1.  Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Security** settings in Console (**[platform.claude.com/settings/security](../04-API-Reference/Other/playground.md)**). SSO is only available in Console if you've worked with Sales to enable it or completed a merge proposal.
 
 2.  In the **Domains** section, click “Add or edit domains.”
 
@@ -3265,7 +3487,7 @@ If the record is correct and propagated but the status still shows Pending, cont
 
 ## Step 3: Set up SSO with your Identity Provider
 
-1.  Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Identity and access** settings in Console (**[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**).
+1.  Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Security** settings in Console (**[platform.claude.com/settings/security](../04-API-Reference/Other/playground.md)**).
 
 2.  In the **Authentication** section, click “Setup SSO” (or “Manage SSO”).
 
@@ -3275,7 +3497,7 @@ If the record is correct and propagated but the status still shows Pending, cont
 
 5.  Once complete, navigate back to the **Organization and access** settings page for further configuration options.
 
-**Important:** SSO enforcement might result in users being unable to log in if they are not correctly assigned to the Anthropic app in the IdP. If you have more than one Claude/Console org connected to your “parent org,” you will want to consider creating a unique IdP Group for each. For more information, see **[enable group mappings](https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning#h_adee31eeba)**.
+**Important:** SSO enforcement might result in users being unable to log in if they are not correctly assigned to the Anthropic app in the IdP. If you have more than one Claude/Console org connected to your “parent org,” you will want to consider creating a unique IdP Group for each. For more information, see **[enable group mappings](../13-Enterprise-Admin/setting-up-jit-or-scim-provisioning.md#h_adee31eeba)**.
 
 For IdP-specific setup instructions, see:
 
@@ -3300,7 +3522,7 @@ You can now choose to toggle on **Require SSO for Console** and/or **Require SSO
 
 When SSO is required, users must use the “Continue with SSO” option to log in to their Claude/Console accounts. When SSO is not required, they will have the option to choose “Continue with SSO” or “Continue with email.”
 
-Before you decide, review **[What happens to existing users when SSO is enabled](https://support.claude.com/en/articles/10276682-important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning#h_644f467167)**.
+Before you decide, review **[What happens to existing users when SSO is enabled](important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md#h_644f467167)**.
 
 ------------------------------------------------------------------------
 
@@ -3314,7 +3536,7 @@ Once SSO is enabled, you need to decide how users will be added to your organiza
 
 ### Enable group mappings - when to configure additional provisioning features
 
-For more control over provisioning, see **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning)**. You'll want to review this guide if you need to:
+For more control over provisioning, see **[Set up JIT or SCIM provisioning](../13-Enterprise-Admin/setting-up-jit-or-scim-provisioning.md)**. You'll want to review this guide if you need to:
 
 - Automatically assign roles or seat tiers based on IdP group membership.
 
@@ -3334,7 +3556,7 @@ When your Identity Provider’s X.509 signing certificate (SAML) or client secre
 
     - For Team and Enterprise plans: **[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**
 
-    - For Claude Console: **[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**
+    - For Claude Console: **[platform.claude.com/settings/security](../04-API-Reference/Other/playground.md)**
 
 2.  In the **Authentication** section, click “Manage SSO.”
 
@@ -3348,7 +3570,7 @@ When your Identity Provider’s X.509 signing certificate (SAML) or client secre
 
 5.  Click "Test sign-in" on the same page to confirm everything is working.
 
-**Important:** If **Require SSO** is turned on and your certificate or client secret has already expired, no one in your organization can sign in to update it, because every sign-in option routes through SSO. **[Contact Support](https://support.claude.com/en/articles/9015913)** from an Owner’s or Primary Owner’s email address and we’ll help you regain access so an Owner can update it. To avoid this, note the expiry date of your certificate or client secret in your Identity Provider and rotate it ahead of time.
+**Important:** If **Require SSO** is turned on and your certificate or client secret has already expired, no one in your organization can sign in to update it, because every sign-in option routes through SSO. **[Contact Support](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** from an Owner’s or Primary Owner’s email address and we’ll help you regain access so an Owner can update it. To avoid this, note the expiry date of your certificate or client secret in your Identity Provider and rotate it ahead of time.
 
 ------------------------------------------------------------------------
 
@@ -3386,7 +3608,7 @@ You can use your Claude account to sign up for and sign in to other apps, so you
 
 Signing in to other apps with Claude is in beta, and not every app offers it. On Enterprise plans, you can't sign up for an app while you connect it to Claude.
 
-Learn more about **[signing in to other apps on Team and Enterprise plans](../17-Billing-Plans/sign-in-to-other-apps-with-claude-on-team-and-enterprise-plans-claude-help-center.md)**.
+Learn more about **[signing in to other apps on Team and Enterprise plans](https://support.claude.com/en/articles/19079163)**.
 
 ## What apps can see
 
@@ -3540,7 +3762,7 @@ Click "Decline." If you already approved it and it's in your list of external ap
 
 ## Get help
 
-For help with your account, data, or bill with an app, contact the app's team. For help with the Claude login or approval page, **[contact our support team](https://support.claude.com/en/articles/9015913)**.
+For help with your account, data, or bill with an app, contact the app's team. For help with the Claude login or approval page, **[contact our support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)**.
 
 ---
 
@@ -3550,8 +3772,6 @@ Source: https://support.claude.com/en/articles/18467148-use-your-claude-platform
 Path: 21-Account-Support/use-your-claude-platform-account-in-a-third-party-app.md
 
 # Use your Claude Platform account in a third-party app
-
-Updated today
 
 
 This article explains linked billing, which lets an administrator (Admin or Billing member) link your Claude Console organization to an app. You pay Anthropic directly for your usage in that app, and you never share an API key.
@@ -3640,7 +3860,7 @@ Linked usage is billed to your organization's prepaid balance or invoice. Some p
 
 ### What can't pay
 
-- **[Monthly API credits that come with Max, Ultra, and Team plans](../17-Billing-Plans/monthly-api-credits-for-max-ultra-and-team-plans.md)**
+- **[Monthly API credits that come with Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)**
 
 - Sign-up credits limited to specific products
 
@@ -3666,7 +3886,7 @@ Not during the beta. Linked requests run in the app's organization, so your orga
 
 ## Get help
 
-For questions about the app, contact the app's team. For questions about your organization or your bill, contact **[our support team](../15-Claude-AI-Features/how-to-get-support.md)**.
+For questions about the app, contact the app's team. For questions about your organization or your bill, contact **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
 
 ---
 
@@ -3904,7 +4124,7 @@ On Claude for Education, by default, the following capabilities are disabled by 
 
 - Thumbs Feedback
 
-These settings reflect Anthropic’s default approach to Claude for Education, but we understand that universities may have legitimate needs to access data. In these situations, the Primary Owner will need to reach out to [Anthropic support](../15-Claude-AI-Features/how-to-get-support.md) to request and enable access.
+These settings reflect Anthropic’s default approach to Claude for Education, but we understand that universities may have legitimate needs to access data. In these situations, the Primary Owner will need to reach out to [Anthropic support](https://support.anthropic.com/en/articles/9015913-how-to-get-support) to request and enable access.
 
 This includes the ability to request access to your user data through data exports, which may contain your conversations with Claude, uploaded files, and usage patterns. Primary Owners can also remove your access to the Claude for Education account if necessary.
 

@@ -2,7 +2,7 @@
 title: "Models overview - Claude Platform Docs"
 source_url: "https://support.claude.com/en/articles/8606395-how-large-is-the-claude-api-s-context-window"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-18T06:28:32Z"
+fetched_at: "2026-12-19T06:27:21Z"
 tags: ["api", "prompting"]
 ---
 
@@ -94,11 +94,11 @@ The API reference lists the List Models endpoint’s parameters and full respons
 
 ## Prompt and output performance
 
-Current Claude models excel in:
+Current Claude models excel at reasoning, coding, multilingual tasks, long-context handling, honesty, and image processing. For general and model-specific prompting guidance, see [Prompting best practices](https://support.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
-- **Performance:** Top-tier results in reasoning, coding, multilingual tasks, long-context handling, honesty, and image processing. See [Prompting best practices](https://support.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) for general and model-specific prompting guidance.
-- **Engaging responses:** Claude models are ideal for applications that require rich, human-like interactions. If you prefer more concise responses, adjust your prompts to guide the model toward the output length you want. Refer to the [prompt engineering guides](https://support.claude.com/docs/en/build-with-claude/prompt-engineering) for details.
-- **Output quality:** When migrating from a previous model generation, you might notice larger improvements in overall performance. If you’re on Claude Opus 5 or earlier, see the [Claude Opus 5.5 migration guide](https://support.claude.com/docs/en/models/opus-5-5/migration-guide).
+Claude’s engaging responses suit applications that need rich, human-like interactions. If you prefer shorter responses, use [prompt engineering](https://support.claude.com/docs/en/build-with-claude/prompt-engineering) to guide the model toward the length you want.
+
+When migrating from a previous model generation, you might notice larger improvements in overall performance. If you’re on Claude Opus 5 or earlier, see the [Claude Opus 5.5 migration guide](https://support.claude.com/docs/en/models/opus-5-5/migration-guide).
 
 ## Get started with Claude
 

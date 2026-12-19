@@ -2,7 +2,8 @@
 title: "Claude for higher education | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/education"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:27:06Z"
+fetched_at: "2026-12-19T06:26:26Z"
+last_modified: "Sat, 19 Dec 2026 06:17:08 GMT"
 tags: ["case-studies"]
 ---
 

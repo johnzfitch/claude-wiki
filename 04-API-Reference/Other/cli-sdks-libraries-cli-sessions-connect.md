@@ -2,21 +2,15 @@
 title: "Connect to a Managed Agents session from your terminal - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/sessions-connect"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:24:14Z"
+fetched_at: "2026-12-19T06:26:55Z"
 tags: ["agents", "api"]
 ---
 
+2.  [CLI](cli-sdks-libraries-cli-quickstart.md)
+
 # Connect to a Managed Agents session from your terminal
 
-Copy page
-
-
-
 Attach the ant CLI to a Claude Managed Agents session to follow its transcript live, send messages, allow or deny tool calls, or open the session viewer in your browser.
-
-Copy page
-
-
 
 `ant beta:sessions connect` attaches your terminal to an existing Claude Managed Agents [session](managed-agents-sessions.md). It loads the session’s transcript and follows it live as the agent works. You can also step in: send a message, interrupt the agent, or allow or deny a tool call that is waiting for approval. With `--web`, it opens the session in the Claude Console’s session viewer in your browser instead.
 
@@ -67,3 +61,13 @@ ant beta:sessions connect sesn_011CZkZAtmR3yMPDzynEDxu7 --web
 `--web` serves the Console’s session viewer from a local server on `127.0.0.1`, prints its URL, and opens it in your browser. Add `--no-browser` to skip opening the browser. You can also send messages, interrupt the agent, and allow or deny a tool call from the browser. Unlike the terminal view, the browser viewer follows every thread of a multiagent session.
 
 The URL can be opened once, within 2 minutes of being printed. Reloading that tab works, but to open the viewer anywhere else, run the command again. Your credentials never leave the CLI: the page sends requests only to the local `ant` process, which makes the API requests. The server runs until you press Ctrl+C.
+
+If the viewer doesn’t open or a browser tab displays an error, follow these steps in order on the machine that runs the CLI:
+
+1.  Paste the URL from your terminal into a browser’s address bar within 2 minutes of the CLI printing the URL. If that machine has no browser, skip to step 3: the local server accepts no connections from other machines.
+2.  If the viewer still doesn’t open or those 2 minutes have passed, press Ctrl+C, run the command again with `--no-browser`, and paste the new URL.
+3.  If the new URL fails too, press Ctrl+C, run the command without `--web`, and use the terminal view.
+
+The [latest version of `ant`](cli-sdks-libraries-cli-quickstart.md#installation) opens the viewer through a file in your system’s temporary directory, and the file redirects the browser to the URL. A browser that can’t access that directory displays an error such as “File not found” or `ERR_FILE_NOT_FOUND` instead of the viewer. That failed attempt doesn’t count as opening the URL, so step 1 still works.
+
+[PreviousManage resources as code](cli-sdks-libraries-cli-apply.md)[NextSDKs](cli-sdks-libraries-overview.md)

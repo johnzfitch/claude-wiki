@@ -2,7 +2,7 @@
 title: "Plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/mcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-18T06:28:45Z"
+fetched_at: "2026-12-19T06:28:02Z"
 tags: ["api", "plugins", "skills"]
 ---
 
@@ -155,6 +155,8 @@ Science
 
 Servers and cloud
 
+The arts
+
 Tickets and tasks
 
 Trips
@@ -173,7 +175,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Popular plugins
 
-Show all 2138
+Show all 2161
 
 ### [Google Drive](https://www.claude.com/marketplace/plugins/google-drive)
 
@@ -319,15 +321,6 @@ Shop Amazon, Walmart, Target, Best Buy and more in one place: compare prices, fi
 
 Add Shopping by Supraise in Claude (opens in new tab)
 
-### [Taskaid](https://www.claude.com/marketplace/plugins/taskaid-connector)
-
-Anthropic verified
-
-Personal workspace for task management and day-planning between you and your agents, so work continues across conversations and assistants
-
-
-Add Taskaid in Claude (opens in new tab)
-
 ### [Rampify](https://www.claude.com/marketplace/plugins/rampify)
 
 Anthropic verified
@@ -337,9 +330,18 @@ SEO and AI search visibility: site audits, keyword research, Search Console insi
 
 Add Rampify in Claude (opens in new tab)
 
+### [Taskaid](https://www.claude.com/marketplace/plugins/taskaid-connector)
+
+Anthropic verified
+
+Personal workspace for task management and day-planning between you and your agents, so work continues across conversations and assistants
+
+
+Add Taskaid in Claude (opens in new tab)
+
 ## Plugins with skills
 
-Show all 664
+Show all 681
 
 ### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
 
@@ -440,154 +442,154 @@ Slack AI tools for users and developers: interact with your workspace via the Sl
 
 Add Slack in Claude (opens in new tab)
 
-### [Adobe](https://www.claude.com/marketplace/plugins/adobe-for-creativity)
+### [Unity](https://www.claude.com/marketplace/plugins/unity)
 
 Anthropic verified
 
-Brings together Adobe Creative Cloud tools for images, vectors, design, and video. Edit multiple assets at once, adapt for different platforms, and complete multi-step creative workflows for polished results.
+Unity's official plugin for Claude Code, with curated skills for game development, monetization, and performance optimization.
 
 
-Add Adobe in Claude (opens in new tab)
+Add Unity in Claude (opens in new tab)
 
 ## New plugins
 
-Show all 210
+Show all 217
 
-### [Clip Editing Studio](https://www.claude.com/marketplace/plugins/clip-editing-studio)
-
-Anthropic verified
-
-New
-
-Clip editing studio: trim and edit a video from your MegaScenes library with cuts, transitions and effects, saved as a finished MP4. No generative media model in the initial renderer.
-
-
-Add Clip Editing Studio in Claude (opens in new tab)
-
-### [Song Generator — MegaScenes](https://www.claude.com/marketplace/plugins/song-generator-megascenes)
+### [Senior Digital Skills Class](https://www.claude.com/marketplace/plugins/senior-digital-skills-class)
 
 Anthropic verified
 
 New
 
-Vocal arranger: mix the person's own voice recording with their accompaniment audio, adjusting levels, saved in your MegaScenes library. It does not create speech or music from a prompt.
+Plan, fund, run and measure a hands-on digital-skills class for older adults: phone basics, QR menus, parking and transit apps, wallet passes, store app deals, video calls, photos and scam safety, with learner-safety boundaries, honest funding leads, a cost sheet and pre/post outcomes. By Lex from SigmaStudioz.
 
 
-Add Song Generator — MegaScenes in Claude (opens in new tab)
+Add Senior Digital Skills Class in Claude (opens in new tab)
 
-### [Image Generator — MegaScenes](https://www.claude.com/marketplace/plugins/image-generator-megascenes)
-
-Anthropic verified
-
-New
-
-Shape illustration: assemble a modular pattern tile from explicit shapes, repetitions, layout and palette, saved in your MegaScenes library. Pattern tiles composed without a generative media model.
-
-
-Add Image Generator — MegaScenes in Claude (opens in new tab)
-
-### [Brand Mark Studio](https://www.claude.com/marketplace/plugins/brand-mark-studio)
+### [Delegating to Agents](https://www.claude.com/marketplace/plugins/delegating-to-agents)
 
 Anthropic verified
 
 New
 
-Brand mark studio: draw a vector symbol and wordmark from your brand name and palette, saved in your MegaScenes library. Brand marks drawn without a generative media model.
+Hand bounded work to another AI agent CLI or TUI (Codex, Cursor, Pi, Claude Code, Hermes) with a complete brief, an isolated workspace, watchable progress and results reported back up the chain. Adapted by Lex from SigmaStudioz from davidondrej/skills (MIT).
 
 
-Add Brand Mark Studio in Claude (opens in new tab)
+Add Delegating to Agents in Claude (opens in new tab)
 
-### [Chord Arranger](https://www.claude.com/marketplace/plugins/chord-arranger)
-
-Anthropic verified
-
-New
-
-Chord arranger: turn explicit MIDI notes into an instrumental audio file with the chosen instrument, saved in your MegaScenes library. It arranges the notes you supply, without a text-to-music model.
-
-
-Add Chord Arranger in Claude (opens in new tab)
-
-### [Room Plan Studio](https://www.claude.com/marketplace/plugins/room-plan-studio)
+### [ModelMancer](https://www.claude.com/marketplace/plugins/modelmancer)
 
 Anthropic verified
 
 New
 
-Room plan studio: turn a room brief into a finished top-down furniture plan with a style palette, saved in your MegaScenes library. Room plans composed without a generative media model.
+Picks the right Claude model and effort for every task and helper agent: best quality at the lowest cost, learning from your outcomes.
 
 
-Add Room Plan Studio in Claude (opens in new tab)
+Add ModelMancer in Claude (opens in new tab)
 
-### [Cirra AI Salesforce Admin](https://www.claude.com/marketplace/plugins/cirra-ai-salesforce-admin)
-
-Anthropic verified
-
-New
-
-Salesforce admin plugin for use with the Cirra AI MCP Server.
-
-
-Add Cirra AI Salesforce Admin in Claude (opens in new tab)
-
-### [Interior Layout Studio](https://www.claude.com/marketplace/plugins/interior-layout-studio)
+### [Google Ads Optimizer - Automations.app](https://www.claude.com/marketplace/plugins/google-ads-optimizer-automations-app)
 
 Anthropic verified
 
 New
 
-Interior layout studio: turn a room brief into a finished top-down furniture plan with a style palette, saved in your MegaScenes library. Room plans composed without a generative media model.
+Audit Google Ads campaigns, validate conversion tracking, and prioritize profitable improvements from exports or authorized read-only reports. Includes 10 instruction-only skills.
 
 
-Add Interior Layout Studio in Claude (opens in new tab)
+Add Google Ads Optimizer - Automations.app in Claude (opens in new tab)
 
-### [Redo](https://www.claude.com/marketplace/plugins/redo)
-
-Anthropic verified
-
-New
-
-Manage returns, analytics and the rest of your Redo store from Claude.
-
-
-Add Redo in Claude (opens in new tab)
-
-### [Nextflow](https://www.claude.com/marketplace/plugins/nextflow)
+### [Timebase Historian](https://www.claude.com/marketplace/plugins/timebase-historian)
 
 Anthropic verified
 
 New
 
-Build, migrate, test, debug, and run Nextflow pipelines with Nextflow Platform, Wave, and nf-core.
+Timebase Historian is a time series historian for industrial manufacturing data management and DataOps, built for easy adoption, fast industrial data ingestion, and millisecond queries. Run it on-premises or in your own environment.
 
 
-Add Nextflow in Claude (opens in new tab)
+Add Timebase Historian in Claude (opens in new tab)
 
-### [GrowthX](https://www.claude.com/marketplace/plugins/growthx)
-
-Anthropic verified
-
-New
-
-GrowthX for Claude: write and edit briefs and articles, check drafts against the workspace's Learned Rules, keep the Context current, plan the strategy, analyze the site and read reports, through the GrowthX connector.
-
-
-Add GrowthX in Claude (opens in new tab)
-
-### [Business Websites by Sitelas](https://www.claude.com/marketplace/plugins/business-websites-by-sitelas)
+### [Timebase Atlas](https://www.claude.com/marketplace/plugins/timebase-atlas)
 
 Anthropic verified
 
 New
 
-Build and run your business website from Claude: for plumbers, electricians, HVAC, roofers, handymen, painters, landscapers, movers, auto shops, spas, gyms, clinics and other local businesses. Quote forms, replies to new enquiries drafted here, price and service updates by chat, and your own domain.
+Timebase Atlas is the knowledge model for industrial manufacturing data - a DataOps modeling tool that turns tags, rows and topics from across your plant into a knowledge graph people and agents can actually reason over. Run it on-premises or in your own environment.
 
 
-Add Business Websites by Sitelas in Claude (opens in new tab)
+Add Timebase Atlas in Claude (opens in new tab)
+
+### [Delulus Director](https://www.claude.com/marketplace/plugins/delulus-director)
+
+Anthropic verified
+
+New
+
+Course guidance for students of the Delulus Productions filmmaking course: story, Script Draft, characters, directing, performance, editing and video prompts.
+
+
+Add Delulus Director in Claude (opens in new tab)
+
+### [TouchDesigner](https://www.claude.com/marketplace/plugins/touchdesigner)
+
+Anthropic verified
+
+New
+
+Build and refine TouchDesigner projects with Claude. TouchDesigner must be installed, with the tdmcp.tox component running in it. Claude gets full control of the project you allow: it writes and runs Python inside TouchDesigner on your computer, which can reach your files, the network and other programs.
+
+
+Add TouchDesigner in Claude (opens in new tab)
+
+### [Convertfile](https://www.claude.com/marketplace/plugins/convertfile)
+
+Anthropic verified
+
+New
+
+Convert a picture, a sound or a text file, and learn how any conversion goes in the Convertfile app.
+
+
+Add Convertfile in Claude (opens in new tab)
+
+### [E2e](https://www.claude.com/marketplace/plugins/e2e)
+
+Anthropic verified
+
+New
+
+Write, run and debug tests. Installs e2e@0.26.1 in Claude's plugin cache and starts its MCP server. Asks before saving a telemetry ID, installing other tools or writing config, skills, tests or reports.
+
+
+Add E2e in Claude (opens in new tab)
+
+### [Automation Anywhere Code](https://www.claude.com/marketplace/plugins/automation-anywhere-code)
+
+Anthropic verified
+
+New
+
+Build, run, test and maintain Automation Anywhere solutions from plain-language requests or a design document (PDD or SDD), working directly in your Control Room through its API: Processes (forms, approvals, decisions, AI agent steps) that call API Tasks and TaskBots for Windows/macOS, plus AI Skills, AI Agents, Document Automation and schedules. Every solution is built inside a Process so it can grow. Includes guided onboarding, a build playbook, and a self-improving learnings log.
+
+
+Add Automation Anywhere Code in Claude (opens in new tab)
+
+### [MakeBox for GoHighLevel](https://www.claude.com/marketplace/plugins/makebox-for-gohighlevel)
+
+Anthropic verified
+
+New
+
+Connect GoHighLevel CRM to Claude: work with contacts, conversations, SMS, appointments, pipelines and supported workflows through MakeBox MCP.
+
+
+Add MakeBox for GoHighLevel in Claude (opens in new tab)
 
 ## All plugins
 
-2138 plugins
+2161 plugins
 
 ### [Google Drive](https://www.claude.com/marketplace/plugins/google-drive)
 

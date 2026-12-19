@@ -1,0 +1,100 @@
+---
+title: "Set up your design system in Claude Design | Claude Help Center"
+source_url: "https://support.claude.com/en/articles/14604397"
+category: "21-Account-Support"
+fetched_at: "2026-12-19T06:27:30Z"
+tags: ["account"]
+---
+
+# Set up your design system in Claude Design
+
+
+A design system captures your colors, typography, components, and layout patterns, so Claude applies them to every new design and deck. Claude extracts them from the assets you provide, like codebases, slide decks, or other design references.
+
+Design systems are available in beta on Pro, Max, Ultra, Team, and Enterprise plans. They're on by default on Pro, Max, Ultra, and Team plans. On Enterprise plans, they're off until an owner turns on **Design systems** in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**.
+
+This guide is for the designer or brand owner who will set up the design system. On Team and Enterprise plans, you only need to do this once, and everyone's work picks it up after that.
+
+## Before you start
+
+- On Team and Enterprise plans, **Design systems** needs to be on for your organization, and only an Owner or Primary Owner can share one with everyone or set the default.
+
+- You’ll need at least one of the following as source material:
+
+  - A codebase with your design system or component library
+
+  - A slide deck or document that reflects your visual identity
+
+  - Brand guideline assets (logos, color palettes, typography specs)
+
+------------------------------------------------------------------------
+
+## Create a design system
+
+### From a chat
+
+Ask Claude to build a design system from your connected apps, uploaded files, Figma files, decks, logos, and fonts. This works best for brand design systems with fonts, colors, and guidelines.
+
+### From Claude Code
+
+If your design system already exists as React components, run /design-sync in Claude Code. It reads your tokens and components directly, and works best for product design systems in code. `/design-sync` needs Claude Code version 2.1.329 or later.
+
+### Move a design system from the standalone version
+
+The standalone version of Claude Design closed on December 14, 2026. To move a design system you own:
+
+1.  Open the Artifacts page (called "Your library" for some accounts) in Claude on the web.
+
+2.  Open the "…" menu on the design system's row.
+
+3.  Choose "Move to Claude," and follow the review.
+
+With the HIPAA-ready configuration, these steps don't apply. Design systems move only when an Owner or Primary Owner uses "Move everything."
+
+The design system becomes an artifact Claude can use in any chat, including in Claude Code. To preview and edit its sections, click "Finish setting up" on its page. Learn more in **[Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474)**.
+
+If your organization has a retention period that covers artifacts, a design system you moved can be permanently deleted if nobody opens it for that period. Opening a design or deck that uses the design system doesn't count as opening it.
+
+## Manage your design systems
+
+Manage your design systems in **Settings \> Capabilities** by selecting "Manage" next to **Design systems**. If **Design systems** isn't there, go to **Settings \> Design systems**.
+
+Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
+
+While the **Design systems** setting is off, no one can pick a design system for new decks, designs, or chats, and no default applies. Nothing is deleted, and existing design systems still open from their links. If your organization uses the HIPAA-ready configuration, existing design systems don't open until the setting is turned back on. Custom roles control who can create and move design systems. Custom roles don't hide design systems that are shared with everyone in your organization.
+
+------------------------------------------------------------------------
+
+## Use a design system with a keyboard
+
+To get into and out of the artifact panel, see **[Use artifacts with a keyboard or screen reader](https://support.claude.com/en/articles/17457950)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how shortcuts are written.
+
+A design system opens as a list of sections beside the section you're reading. Return on a section in the list moves into it, Cmd+F6 (Ctrl+F6 on Windows) moves between the list and the section, and Cmd+Z (Ctrl+Z on Windows) undoes a change when you're not in a text box.
+
+**Note:** Live component previews in a design system can't be reached with Tab, so they can't be operated from the keyboard. Each component's name and notes can be read.
+
+------------------------------------------------------------------------
+
+## Test and share your design system
+
+To test your design system, start a design with it and check that the result matches your brand. Try prompts like:
+
+- "Create a landing page for \[your product\]."
+
+- "Design a dashboard showing \[relevant metrics\]."
+
+- "Make a one-pager about \[a topic your team commonly presents on\]."
+
+On Team and Enterprise plans, ask an Owner to share it with everyone in your organization and set it as the default. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
+
+## Update your design system
+
+To update a design system, open it from the list in **Settings**. Then edit it on its page or ask Claude to make the changes. If you sync it from Claude Code, its page is read-only. Change the code, then run `/design-sync` again.
+
+------------------------------------------------------------------------
+
+## Tips for best results
+
+- **Include real examples, not just specs.** A finished landing page or marketing site tells Claude more about your brand’s feel than a color palette alone.
+
+- **Iterate.** If the first extraction doesn’t capture your brand well, try uploading additional or different assets.

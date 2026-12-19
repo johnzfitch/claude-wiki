@@ -166,7 +166,7 @@ Four organization settings can block turning fast mode on with `/fast`:
 
 Where you enable fast mode depends on which product your organization uses:
 
-- **Console** (API customers): an admin enables it at [**Capabilities \> Claude Code**](../04-API-Reference/Other/platform-claude-com-playground.md)
+- **Console** (API customers): an admin enables it at [**Capabilities \> Claude Code**](../04-API-Reference/Other/spending-cost.md)
 - **Claude AI** (Team and Enterprise): an Owner enables it at [**Organization settings \> Claude Code**](https://claude.ai/admin-settings/claude-code)
 
 Console organizations that use Claude Opus 5 also need provisioned access, as described in [fast mode on the Claude API](../04-API-Reference/Guides/build-with-claude-fast-mode.md). Until your organization has that access, fast mode requests on Opus 5 hit the [fast mode rate limit](#handle-rate-limits) and fall back to standard speed. Another option to disable fast mode entirely is to set `CLAUDE_CODE_DISABLE_FAST_MODE=1`. See [Environment variables](env-vars.md).

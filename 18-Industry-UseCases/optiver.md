@@ -2,7 +2,7 @@
 title: "Optiver Claude Code case study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/optiver"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:28:49Z"
+fetched_at: "2026-12-19T06:28:18Z"
 tags: ["case-studies", "claude-code"]
 ---
 

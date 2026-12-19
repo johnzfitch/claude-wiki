@@ -2,8 +2,8 @@
 title: "Claude Approvals policy file reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals-policy"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:27:12Z"
-last_modified: "Fri, 18 Dec 2026 06:23:42 GMT"
+fetched_at: "2026-12-19T06:26:28Z"
+last_modified: "Sat, 19 Dec 2026 04:41:00 GMT"
 tags: ["claude-code"]
 ---
 
@@ -501,7 +501,7 @@ To use another config repository or stop applying the organization’s rules, fo
 
 1.  In your repositories’ policy files, remove each `"@name"` and `org/<name>` reference to the current config repository, unless you’re moving to one that defines the same name.
 2.  In each repository that will be left with no rules, [check how GitHub treats stale approvals and stop requiring the **Claude Approvals** check](approvals-setup.md#turn-off-approvals).
-3.  With an [Owner role](../13-Enterprise-Admin/server-managed-settings.md#access-control), go to [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-ship) and click **Edit** on the GitHub organization’s row. Pick another **Config repository**, or turn off **Organization policy**.
+3.  With an [Owner role](../13-Enterprise-Admin/server-managed-settings.md#access-control) or the [Claude Ship Admin permission](claude-ship.md#delegate-claude-ship-administration), go to [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-ship) and click **Edit** on the GitHub organization’s row. Turn off **Organization policy**, or have an Owner pick another **Config repository**.
 4.  In each repository left with no rules, dismiss Claude’s approving reviews on open pull requests.
 
 While the **Organization policy** switch is off, a **Claude Approvals** check that’s required on the default branch normally ends neutral in a repository that has no policy file. GitHub counts that as passing. The organization’s rules also stop applying if you delete its policy file or remove the Claude GitHub App from the config repository. Complete steps 1 and 2 before you do either, and step 4 afterward.

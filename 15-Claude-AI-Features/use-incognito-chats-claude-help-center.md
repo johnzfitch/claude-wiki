@@ -2,7 +2,7 @@
 title: "Use incognito chats | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12260368"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:27:20Z"
+fetched_at: "2026-12-19T06:27:17Z"
 tags: ["claude-ai", "enterprise"]
 ---
 

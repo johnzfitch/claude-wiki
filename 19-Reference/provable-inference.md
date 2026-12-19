@@ -2,7 +2,7 @@
 title: "Progress on provable inference for large language models \\ Anthropic"
 source_url: "https://www.anthropic.com/research/provable-inference"
 category: "19-Reference"
-fetched_at: "2026-12-18T06:28:11Z"
+fetched_at: "2026-12-19T06:27:18Z"
 tags: ["news-research"]
 ---
 
@@ -60,9 +60,9 @@ Today we are releasing five artifacts:
 
 - The current blog post, which outlines our system and its potential applications;
 - A [technical report](https://www.anthropic.com/document/flashprove-technical-report) explaining the details of our system;
-- A (Claude-written) [protocol specification](https://github.com/anthropics/FlashProve/blob/main/paper/paper.pdf) document;
-- [Executable code](https://github.com/anthropics/FlashProve) that includes: a [prover](https://github.com/anthropics/FlashProve/tree/main/prover) and two verifiers, a [fast verifier](https://github.com/anthropics/FlashProve/tree/main/verifier) in C++, and a [provably correct verifier](https://github.com/anthropics/FlashProve/tree/main/tools/lean-verify) in Lean; and
-- [Lean proofs](https://github.com/anthropics/FlashProve/tree/main/lean) for the top level mathematical statements, along with an [interactive visualizer](https://github.com/anthropics/FlashProve/blob/main/lean/STATEMENTS.html) of the Lean theorems to aid with auditing.
+- A (Claude-written) [protocol specification](https://github.com/anthropics/FlashProve/blob/9e2bdd8ff5bf9c62f18263d7dac189b0400b260c/paper/paper.pdf) document;
+- [Executable code](https://github.com/anthropics/FlashProve/tree/9e2bdd8ff5bf9c62f18263d7dac189b0400b260c) that includes: a [prover](https://github.com/anthropics/FlashProve/tree/9e2bdd8ff5bf9c62f18263d7dac189b0400b260c/prover) and two verifiers, a [fast verifier](https://github.com/anthropics/FlashProve/tree/9e2bdd8ff5bf9c62f18263d7dac189b0400b260c/verifier) in C++, and a [provably correct verifier](https://github.com/anthropics/FlashProve/tree/9e2bdd8ff5bf9c62f18263d7dac189b0400b260c/tools/lean-verify) in Lean; and
+- [Lean proofs](https://github.com/anthropics/FlashProve/tree/9e2bdd8ff5bf9c62f18263d7dac189b0400b260c/lean) for the top level mathematical statements, along with an [interactive visualizer](https://github.com/anthropics/FlashProve/blob/9e2bdd8ff5bf9c62f18263d7dac189b0400b260c/lean/STATEMENTS.html) of the Lean theorems to aid with auditing.
 
 We release our code, Lean proofs, and documentation under the Apache 2.0 license.^([^1]) This research post is meant to share intermediate progress, and not a completed research agenda. We are sharing this explicitly with the goal that others look at what we have done, take it, and improve it.
 
@@ -178,7 +178,7 @@ The answer is **formal verification**: we use the Lean proof assistant to specif
 
 These properties are stated in the so-called random oracle model, an information-theoretic way to analyze cryptographic protocols that rely on hash functions.
 
-Formal verification leaves two important trust gaps. First, the formal statements must be audited to ensure that they match their intent. This has to be done manually (though it is dramatically less onerous than auditing proofs); we provide an [interactive visualizer](https://github.com/anthropics/FlashProve/blob/main/lean/STATEMENTS.html) to assist with this.
+Formal verification leaves two important trust gaps. First, the formal statements must be audited to ensure that they match their intent. This has to be done manually (though it is dramatically less onerous than auditing proofs); we provide an [interactive visualizer](https://github.com/anthropics/FlashProve/blob/9e2bdd8ff5bf9c62f18263d7dac189b0400b260c/lean/STATEMENTS.html) to assist with this.
 
 Second, the executable code must be audited to ensure it matches the formally-defined protocol for which the security properties are proven. How to best assist with this depends on the property, because soundness depends solely on the verifier, zero-knowledge depends solely on the prover, and completeness depends on their interaction.
 
@@ -210,6 +210,8 @@ This release is a research prototype, and has the following technical limitation
 - **Architecture hiding.** Our system assumes the served model uses a Mixture-of-Experts (MoE) architecture, in which each transformer layer’s feed-forward block is replaced by multiple expert sub-networks and a *router* that activates only a small subset of experts for each token and our system uses the MoE structure for efficiency gains. Other architectures, such as the dense models, are also widely used and its description may contain intellectual-property the model provider would like to keep secret. Indeed, one could also imagine a system that further hides the architecture of the model: the prover commits to both the weights and the architecture (i.e., the “executable code” for inference) via a hiding commitment and the verifier’s claim is about checking the execution of that committed executable on the commitment model.
 - **Side channel attacks.** The current guarantee of the protocol is that the proof itself reveals nothing about the weights of the committed model. However, “side channel attacks”, such as measuring the time it takes to produce a proof, could potentially reveal information about the weights. We consider this out of scope for this release.
 - **Longer contexts.** The system currently proves inference over contexts of up to 1,024 tokens. This is quite short in comparison to the contexts accumulated in chat settings. Ideally, this context length could be increased to full context windows for frontier models (which regularly have context windows of 100s of thousands to millions of tokens).
+
+**Updated on December 18, 2026:** We’ve added this note to credit VerInf’s role in the development of FlashProve. An early prototype of FlashProve was built on [VerInf](https://github.com/JamesPetrie/VerInf), an open-source project by Eduard Kapelko, Levi Neuwirth, and James Petrie. We later rebuilt FlashProve on a different proof system: VerInf is built on Ligero, and FlashProve is based on \[[CFW26](https://eprint.iacr.org/2026/391.pdf)\]. At the conceptual level, FlashProve also shares two ideas that VerInf described. One is keeping in the proof only the values of the expert that ran, while hiding which expert it was. The other is encoding the same weights again with fresh randomness, with a proof that links the new encoding to an earlier one. FlashProve ultimately implements both via different mechanisms.
 
 ## Footnotes
 

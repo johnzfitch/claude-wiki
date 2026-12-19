@@ -2,7 +2,7 @@
 title: "Trellix Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/trellix"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:28:40Z"
+fetched_at: "2026-12-19T06:27:57Z"
 tags: ["agents", "api", "case-studies", "security"]
 ---
 
@@ -49,9 +49,9 @@ Instead of adding more security products that generate additional alerts, Trelli
 
 ## Choosing Claude for intelligence, reliability, and precision
 
-After evaluating multiple AI models, Trellix selected Claude for its superior performance in complex cybersecurity contexts. Martin Holste, CTO of Cloud & AI at Trellix, highlights Claude’s advantages, saying, “Claude is skilled at understanding and following intricate, multi-step processes with high accuracy. It can navigate the nuanced business logic of each company’s support processes while catching potential errors before they happen.”
+After evaluating multiple AI models, Trellix selected Claude for its superior performance in complex cybersecurity contexts.
 
-Trellix values Claude’s ability to make nuanced recommendations when faced with ambiguous data. Holste explains, “What impresses us about Claude is how it avoids absolute declarations. When analyzing security data with unclear signals, Claude will say ‘based on these patterns, this outcome is likely’ rather than making rigid pronouncements. This approach combines general security principles with our customers’ specific contextual knowledge for better decision-making.”
+Trellix values Claude’s ability to make nuanced recommendations when faced with ambiguous data. Martin Holste, CTO of Cloud & AI at Trellix, explains, “What impresses us about Claude is how it avoids absolute declarations. When analyzing security data with unclear signals, Claude will say ‘based on these patterns, this outcome is likely’ rather than making rigid pronouncements. This approach combines general security principles with our customers’ specific contextual knowledge for better decision-making.”
 
 Security considerations also influenced the decision. Trellix accesses Claude through Amazon Bedrock, which provides enterprise-grade security and scalability. “Amazon Bedrock offered Trellix the latency, scalability, and reliability to introduce AI-powered security analysis to its customers,” says Krider.
 

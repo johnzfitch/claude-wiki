@@ -2,7 +2,7 @@
 title: "Manage usage credits for Team and seat-based Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12005970-extra-usage-for-team-and-seat-based-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-18T06:27:19Z"
+fetched_at: "2026-12-19T06:27:16Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -73,7 +73,7 @@ Once an organization owner has enabled usage credits:
 
 Owners and Primary Owners of Team and seat-based Enterprise plans can set organization-wide spend limits to ensure predictable costs while providing flexibility for critical work.
 
-**Note:** If you're on an Enterprise plan, you can also set spend limits at the group level. See **[Manage groups and group spend limits on Enterprise plans](manage-groups-and-group-spend-limits-on-enterprise-plans.md)**.
+**Note:** If you're on an Enterprise plan, you can also set spend limits at the group level. See **[Manage groups and group spend limits on Enterprise plans](https://support.claude.com/en/articles/13799932-manage-groups-and-group-spend-limits-on-enterprise-plans)**.
 
 ### Spend limits
 

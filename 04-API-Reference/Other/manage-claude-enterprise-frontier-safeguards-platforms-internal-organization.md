@@ -55,7 +55,7 @@ If the portal says it copies ZDR to the organization you create, wait until Lega
 
 Until Legacy ZDR is on, don’t set up EFS or a [customer-managed key](manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md) there, or [turn off Anthropic Human Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review). Any of these stops the copy.
 
-To check whether Legacy ZDR is on, switch to your internal organization in the Console and reload its [Data retention](platform-claude-com-playground.md) page. Under **Policy for new workspaces**, **Legacy ZDR** replaces **Anthropic managed** once it’s on. If it doesn’t turn on, ask your Anthropic account team.
+To check whether Legacy ZDR is on, switch to your internal organization in the Console and reload its [Data retention](spending-cost.md) page. Under **Policy for new workspaces**, **Legacy ZDR** replaces **Anthropic managed** once it’s on. If it doesn’t turn on, ask your Anthropic account team.
 
 ## 3. Set up EFS in your internal organization
 

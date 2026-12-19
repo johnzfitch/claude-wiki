@@ -2,7 +2,8 @@
 title: "Claude for life science teams | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/life-sciences"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:26:35Z"
+fetched_at: "2026-12-19T06:26:19Z"
+last_modified: "Sat, 19 Dec 2026 06:18:23 GMT"
 tags: ["case-studies", "search"]
 ---
 
@@ -84,12 +85,6 @@ Ashu Singhal, Co-founder and President
 
 Emmanuel Frenehard, Chief Digital Officer
 
-> “We’ve consistently been one of the first movers when it comes to document and content automation in pharma development. Our work with Anthropic and Claude has set a new standard—we’re not just automating tasks, we’re transforming how medicines get from discovery to the patients who need them.”
-
-Louise Lind Skov, Director Content Digitalisation
-
-[Read story](novo-nordisk.md)
-
 > “Claude Code has become a powerful accelerator for us at Schrödinger. For the projects where it fits best, Claude Code allows us to turn ideas into working code in minutes instead of hours, enabling us to move up to 10x faster in some cases. As we continue to work with Claude, we are excited to see how we can further transform the way we build and customize our software.”
 
 Pat Lorton, Executive Vice President, Chief Technology Officer, and Chief Operating Officer
@@ -126,7 +121,7 @@ Greg Meyers, EVP and Chief Digital & Technology Officer
 
 Aviv Regev, EVP and Head of Genentech Research and Early Development
 
-1/22
+1/21
 
 ## Built for breakthroughs
 
@@ -146,12 +141,6 @@ Claude Science is designed for scientific discovery across research, publication
 
 Case study
 
-Novo Nordisk accelerates clinical documentation and drug development with Claude
-
-[Read story (opens in new tab)](novo-nordisk.md)
-
-Case study
-
 Bluenote powers intelligent agents for life sciences with Claude
 
 [Read story (opens in new tab)](bluenote.md)
@@ -168,7 +157,13 @@ Biomni accelerates biomedical discoveries by 100x with Claude
 
 [Read story (opens in new tab)](biomni.md)
 
-1 of 4
+1 of 3
+
+Draft clinical trial protocols with Claude
+
+See how to use Claude to draft protocols, flag risky endpoints, and trace findings back to their sources.
+
+[Learn more](https://academy.claude.com/use-cases/draft-clinical-trial-protocols-with-claude)
 
 Advancing life sciences with Claude Opus 4.8
 

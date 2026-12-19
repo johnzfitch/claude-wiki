@@ -2,18 +2,20 @@
 title: "Make your own home screen widgets with Claude for Android | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18999073-make-your-own-home-screen-widgets-with-claude-for-android"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-18T06:28:28Z"
+fetched_at: "2026-12-19T06:27:17Z"
 tags: ["desktop"]
 ---
 
 # Make your own home screen widgets with Claude for Android
+
+Updated today
 
 
 You can ask Claude to make a widget in a chat, then add it to the home screen of your Android phone or tablet. This article explains how to make, change, and delete a widget, what it can access, and where its data is saved.
 
 Widgets are in beta on the Pro, Max, and Ultra plans.
 
-These widgets are separate from the Claude widget that starts a new chat. Learn more about **[using the Claude widget on Android](https://support.claude.com/en/articles/10534883-use-the-claude-widget-on-android)**.
+These widgets are separate from the Claude widget that starts a new chat. Learn more about **[using the Claude widget on Android](use-the-claude-widget-on-android.md)**.
 
 ## Before you begin
 
@@ -131,7 +133,7 @@ A timer or reminder on a widget doesn't ring or send a notification.
 
 A widget usually loads new data every 15 to 60 minutes, even while the screen is off. It loads less often when the phone isn't being used. With Battery Saver on, it updates only when you tap a button on it or open Claude.
 
-Open the Claude app while you're online at least once a week. Otherwise, the widget can stop getting new content from connected apps, Claude, or a scheduled task, and say "Update in Claude." A scheduled task keeps running until you delete it.
+Open the Claude app while you're online at least once a week. Otherwise, the widget can stop getting new content from connected apps, Claude, or a scheduled task, and say "Update in Claude." A scheduled task may keep running until you delete it.
 
 ## Usage and limits
 
@@ -145,7 +147,7 @@ Without credits, a widget that asks Claude says "Usage limit reached," and that 
 
 For content such as a morning digest, Claude sets up a scheduled task in the chat, and each run counts toward your usage limits. Claude is told not to send email or messages from a widget's task. It can save a Gmail draft, or show the text on the widget.
 
-The task keeps running if you remove the widget from the home screen, sign out, or uninstall the app. To stop it, delete the task under **Scheduled**. Deleting the widget in the app usually does that too. Learn more about **[scheduled tasks](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)**.
+The task may keep running if you remove the widget from the home screen, sign out, or uninstall the app. To stop it, delete the task under **Scheduled**. Deleting the widget in the app usually does that too. Learn more about **[scheduled tasks](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)**.
 
 ## Your widget's data
 
@@ -191,7 +193,7 @@ Open the widget's page, tap the menu at the top, then tap "Report content."
 
 ## Remove or delete a widget
 
-To remove a widget, drag it to **Remove** on your home screen. This doesn't delete the widget or stop its scheduled task.
+To remove a widget, drag it to **Remove** on your home screen. This doesn't delete the widget and may not stop its scheduled task.
 
 To delete a widget, open its page, tap the menu at the top, then tap "Delete widget." This also deletes its artifact, its copies on your other devices, and usually its scheduled task with the past runs and their chats. It can't be undone. If you delete the artifact somewhere else, delete its task under **Scheduled** too.
 

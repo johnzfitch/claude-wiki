@@ -2,44 +2,42 @@
 title: "Test and publish your app - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:24:17Z"
+fetched_at: "2026-12-19T06:26:56Z"
 tags: ["api", "testing"]
 ---
 
+2.  [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md)
+
 # Test and publish your app
-
-Copy page
-
-
 
 Add test users, publish your Linked billing app so that any eligible customer can link it, and change the app once customers depend on it.
 
-Copy page
-
-
-
-[Linked billing](manage-claude-oauth-apps-organization-billing-connections.md)
-
-Beta
+Feature  
+- [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md)
 
 Feature of  
-[Messages API](../Guides/build-with-claude-working-with-messages.md)
+- [Messages API](../Guides/build-with-claude-working-with-messages.md)
 
-[Models](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)  
-- All models
+Status  
+Beta
 
-[Cloud platforms](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)  
-- Claude API
+Models  
+- All models
 
-[Beta header](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)  
+Platforms  
+- Claude API
+
+Header  
 - 
   Copy`user-profiles-billing-2026-10-01`
+
+[Availability details](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)[Details](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)
 
 
 
 Claude Platform OAuth is a Beta Service: prerelease software provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Endpoints, parameters, and behavior can change during the beta. It might not be suitable for production use.
 
-A new [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md) app starts in testing, where only the [test users](#manage-test-users) you name can link their organizations to it. To open it to your customers, you prove your domain and [publish the app](#publish-the-app), and Anthropic reviews it. This page also covers how the [spend cap works while you test](#caps-while-testing) and how to change or delete the app.
+A new [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md) app starts in testing, where only the [test users](#manage-test-users) you name can link their organizations to it. To open it to your customers, you prove your domain and [publish the app](#publish-the-app), and Anthropic reviews it. This page also covers how the [spend cap works while you test](#caps-while-testing) and how to change or delete the app.
 
 The [OAuth apps](https://platform.claude.com/customers/oauth-apps) page in the Claude Console displays each app’s status:
 
@@ -48,7 +46,7 @@ The [OAuth apps](https://platform.claude.com/customers/oauth-apps) page in the C
 | **Testing** | You haven’t published the app |
 | **In review** | Anthropic is reviewing the app or a change to it |
 | **Not approved** | Anthropic reviewed the app or the change and didn’t approve it |
-| **Active** | The app is live: any [eligible customer](manage-claude-oauth-apps-organization-billing-connections.md#eligible-customers) can link to it |
+| **Active** | The app is live: any [eligible customer](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#eligible-customers) can link to it |
 
 If Anthropic invoices your organization for its API usage, your app skips the review: see [If your organization has invoiced billing](#with-invoiced-billing).
 
@@ -64,6 +62,8 @@ Until your app is live, its **Who can link** setting reads **Test users only**, 
 
 Testing uses real money: Anthropic charges each test user’s organization for the requests that you bill to it, as for any customer. A test user [links an organization](manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md) where they have the Admin or Billing role. Until the app is live, that can be the organization that owns the app. To test the app yourself, see [what a test customer needs](manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md#before-you-begin).
 
+To add test users, follow these steps:
+
 1.  Open the app from the [OAuth apps](https://platform.claude.com/customers/oauth-apps) page in the Console.
 2.  On the **Settings** tab, find the **Test users** list under **Who can link**.
 3.  Enter the email address of a test user’s Claude account and click **Add**. Repeat for each test user.
@@ -74,7 +74,7 @@ The list has these rules:
 - It holds up to 10 people.
 - An address must match the account’s address exactly, but letter case doesn’t matter. `name+test@example.com` is a different address from `name@example.com`.
 
-If Anthropic has [limited your organization to billing customers](manage-claude-oauth-apps-organization-billing-connections.md#limited-to-billing-customers), a link to the organization that owns the app works only in the **Testing** status. After you publish the app, requests billed through that link get [`linked_billing_required`](manage-claude-oauth-apps-linked-billing-errors.md#linked-billing-required).
+If Anthropic has [limited your organization to billing customers](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#limited-to-billing-customers), a link to the organization that owns the app works only in the **Testing** status. After you publish the app, requests billed through that link get [`linked_billing_required`](manage-claude-oauth-apps-linked-billing-errors.md#linked-billing-required).
 
 ### Remove a test user
 
@@ -90,21 +90,48 @@ During a live app’s change review, that can include a connection to a customer
 
 ## Publish the app
 
-Publishing can ask you to add a DNS record that proves you control your app’s domain. A DNS change can take up to 48 hours to take effect, so publish well before you need customers to link. Before you publish, check these things:
+Publishing can ask you to add a DNS record that proves you control your app’s domain. A DNS change can take up to 48 hours to take effect, so start well before you need the app to be live. To set the homepage and get the record early, use the **Prove your domain** step in the checklist on the app’s page.
+
+Before you publish, check the homepage:
+
+- It’s set in that step or on the **Appearance** tab.
+- It’s on a domain of your own. A hosting service’s shared domain doesn’t qualify.
+- You can change the DNS records of its domain, unless your organization has already proven it.
+
+Check these things too:
 
 - [Client authentication](manage-claude-oauth-apps-linked-billing-set-up-your-app.md#set-up-client-authentication) is set up. You can’t publish until it is.
-- The app has a homepage, set on its **Appearance** tab, on a domain of your own. A hosting service’s shared domain doesn’t qualify.
-- You can change the DNS records of the homepage’s domain.
 - Each redirect URI is on the homepage’s hostname, without a leading `www.`, or a subdomain of it. For the exceptions, see [Domain rules](#domain-rules).
 
-To publish the app:
+When you publish, a dialog box might ask you to accept the [Linked Billing Beta Terms](https://www.anthropic.com/legal/linked-billing-terms), which it calls the Linked Billing Terms. To publish the app, follow these steps:
 
-1.  Save any unsaved changes on the app’s tabs, because the Console doesn’t let you publish until you do. Then, click **Publish app** on the app’s page.
-2.  If the dialog box displays **Prove your domain**, add the DNS TXT record that it gives you, where you manage DNS for your domain. Then, click **Check**. If the domain doesn’t read **Proven**, see [If you can’t prove the domain](#if-you-cant-prove-the-domain). When it reads **Proven**, click **Continue**.
-3.  If the dialog box displays a checkbox to accept the Linked Billing Terms, select it. They’re the [Linked Billing Beta Terms](https://www.anthropic.com/legal/linked-billing-terms).
-4.  Click **Publish app** in the dialog box.
+1.  1
 
-The app’s status is then **In review**. During the review and after a **Not approved** result, your test users keep their connections, and you can still add and remove test users. When the review ends, the app’s page displays the result, and Anthropic usually emails it to the person who published the app:
+    ### Start the submission
+
+    Save any unsaved changes on the app’s tabs because the Console doesn’t let you publish until you do. Then, click **Submit for review** on the app’s page.
+
+2.  2
+
+    ### Prove your domain
+
+    If the dialog box displays **Prove your domain**, add the TXT record that it gives you where you manage your domain’s DNS. Then, click **Check**. When the domain reads **Proven**, click **Continue**.
+
+3.  3
+
+    ### Choose whether to include connectors
+
+    If the dialog box displays **Include your connectors**, see [Submit connectors with the app’s review](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-from-your-connector-test#include-connectors) before you select any.
+
+4.  4
+
+    ### Submit the app
+
+    If the dialog box displays a checkbox to accept terms, select it. Then, click **Submit for review**.
+
+If the domain doesn’t read **Proven**, see [If you can’t prove the domain](#if-you-cant-prove-the-domain).
+
+After you submit, the app’s status is **In review**. During the review and after a **Not approved** result, your test users keep their connections, and you can still add and remove test users. When the review ends, the app’s page displays the result, and Anthropic usually emails it to the person who published the app:
 
 - **Approved:** The app is live, and its status on the OAuth apps page reads **Active**. **Who can link** reads **Any Claude user**, the Console hides the **Test users** list, and test users’ connections stay.
 - **Not approved:** You can’t publish the app again yourself: see [If the app isn’t approved](#if-the-app-isnt-approved).
@@ -165,7 +192,7 @@ The rest of this page covers the rules behind publishing and changing an app. It
 
 ### Domain rules
 
-A domain is a hostname without a leading `www.`, so a homepage at `https://www.example.com` has the domain `example.com`. Your domain is your homepage’s. A proven domain covers itself and its subdomains, and it stays proven.
+A domain is a hostname without a leading `www.`, so a homepage at `https://www.example.com` has the domain `example.com`. Your app’s domain is the domain of its homepage. A proven domain covers itself and its subdomains, and it stays proven.
 
 - **Local redirect URIs:** Redirect URIs on `localhost`, `127.0.0.1`, or `[::1]` don’t have to be on the homepage’s domain.
 - **Sibling subdomains:** A homepage on `app.example.com` doesn’t cover a redirect URI on `auth.example.com`. Put the homepage on `example.com` to cover both.
@@ -177,11 +204,11 @@ When you change a live app, the Console asks you to prove a domain only if you c
 
 - **The domain still reads Not proven:** The DNS change hasn’t taken effect. Close the dialog box and come back later. If you were publishing, click **Publish app** again. If you were changing a live app, make the same edit again: the Console gives you the same record until it expires.
 - **Check says that the record has expired:** A record works for 30 days from when the Console first displays it. Click **Get a new record** and add the new record.
-- **The dialog box displays a message in place of a record:** The message might say, for example, that your organization already has 20 domain names. You can’t continue until that’s resolved. For help, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
+- **The dialog box displays a message in place of a record:** The message might say, for example, that your organization already has 20 domain names. You can’t continue until that’s resolved. For help, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
 
 ### If the app isn’t approved
 
-You can’t publish the app again yourself, and a change doesn’t start a new review. To ask for another review, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md). After a rejected change to a live app, the change stays in effect, and new connections stay limited to your test users.
+You can’t publish the app again yourself, and a change doesn’t start a new review. To ask for another review, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support). After a rejected change to a live app, the change stays in effect, and new connections stay limited to your test users.
 
 ### While a change is in review or not approved
 
@@ -231,3 +258,5 @@ See usage, check whether a customer is linked, and unlink or link them again
 [Use a separate credential for each customer](manage-claude-oauth-apps-linked-billing-credential-for-each-customer.md)
 
 Limit a credential to one customer, for single-tenant products and sandboxes
+
+[PreviousWhat your customers see](manage-claude-oauth-apps-linked-billing-what-your-customers-see.md)[NextManage customers](manage-claude-oauth-apps-linked-billing-manage-customers.md)

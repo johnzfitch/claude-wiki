@@ -2,8 +2,8 @@
 title: "Channels reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/channels-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:20:47Z"
-last_modified: "Wed, 16 Dec 2026 05:42:23 GMT"
+fetched_at: "2026-12-19T06:26:23Z"
+last_modified: "Sat, 19 Dec 2026 04:41:02 GMT"
 tags: ["claude-code", "prompting", "search"]
 ---
 
@@ -172,7 +172,7 @@ claude --dangerously-load-development-channels server:webhook
 
 Before the session opens, answer these dialogs, which appear in this order:
 
-- **Folder trust**: appears when you haven’t [trusted this folder](permissions.md#project-allow-rules-and-workspace-trust) or one above it. Select the option that starts with **Yes, I trust this folder**.
+- **Folder trust**: appears when you haven’t [trusted this folder](permissions.md#project-allow-rules-and-workspace-trust) or one above it. Select the option that starts with **Yes**.
 - **Project server consent**: appears the first time you start a session after adding the server to a project-level `.mcp.json` file. The dialog reports “New MCP server found in this project: webhook”. Select **Use this MCP server**.
 - **Development channels warning**: lists the development channels you’re loading. Select **I am using this for local development** to continue, or **Exit** to quit.
 

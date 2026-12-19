@@ -2,8 +2,8 @@
 title: "Let Claude use your computer from the CLI - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/computer-use"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:20Z"
-last_modified: "Thu, 17 Dec 2026 05:48:06 GMT"
+fetched_at: "2026-12-19T06:26:25Z"
+last_modified: "Sat, 19 Dec 2026 04:40:56 GMT"
 tags: ["claude-code", "cli", "desktop"]
 ---
 
@@ -102,7 +102,7 @@ The first time Claude tries to use your computer, you’ll see a prompt to grant
 - **Accessibility**: lets Claude click, type, and scroll. On macOS 27.0 to 27.2, look for **Device Control and Data Access** in System Settings instead.
 - **Screen Recording**: lets Claude see what’s on your screen
 
-The prompt includes links to open the relevant System Settings pane. Grant both, then select **Try again** in the prompt. macOS may require you to restart Claude Code after granting Screen Recording.
+To grant Accessibility on macOS 27.3 or later, open **System Settings \> Privacy & Security \> System & App Protection Override**, click **+**, and add your terminal app. Then click **Override System Protections**, which lets your terminal app control your whole Mac.Claude can’t click or type reliably if you click **Choose Apps**. If you already clicked **Choose Apps**, remove your terminal app from **System & App Protection Override** and add it again with **+**.The prompt includes links to open the relevant System Settings pane. Grant both permissions, then select **Try again** in the prompt. macOS may require you to restart Claude Code after granting Screen Recording.
 
 After setup, ask Claude to do something that needs the GUI:
 

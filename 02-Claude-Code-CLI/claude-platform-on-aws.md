@@ -2,8 +2,8 @@
 title: "Claude Code on Claude Platform on AWS - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-platform-on-aws"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:19Z"
-last_modified: "Thu, 17 Dec 2026 05:41:12 GMT"
+fetched_at: "2026-12-19T06:26:24Z"
+last_modified: "Sat, 19 Dec 2026 04:41:05 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -42,6 +42,8 @@ Claude Platform on AWS is the Anthropic-operated Claude API with AWS authenticat
 Subscribing through AWS Marketplace provisions a new Anthropic organization tied to your AWS account. This organization is separate from any organization you already have with Anthropic, and credentials don’t transfer between them. Use the workspace ID and API keys from the AWS-linked organization, not from a pre-existing Claude Console account.
 
 Some Claude Code features are unavailable or work differently on Claude Platform on AWS. See the [feature availability matrix](feature-availability.md#summary-by-provider) and the [features that need feature-flag fetching](env-vars.md#features-that-need-feature-flag-fetching).
+
+To use Claude Platform on AWS in the **Code** tab of the Claude Desktop app, see [Deploy Claude Desktop on 3P with Claude Platform on AWS](https://claude.com/docs/third-party/claude-desktop/claude-platform-on-aws).
 
 ## [](#prerequisites)Prerequisites
 

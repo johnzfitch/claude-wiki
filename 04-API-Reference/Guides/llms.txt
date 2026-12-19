@@ -4453,7 +4453,7 @@ While the [Compliance API](../Other/manage-claude-compliance-api.md) is off, it 
 To change the Compliance API setting for the Anthropic organization that setup creates, follow these steps:
 
 1.  [Open the Claude Console](#using-the-claude-console).
-2.  Go to [Compliance in the Claude Console](../Other/platform-claude-com-playground.md) (`platform.claude.com/data-controls/compliance`).
+2.  Go to [Compliance in the Claude Console](../Other/spending-cost.md) (`platform.claude.com/data-controls/compliance`).
 3.  Use the **Compliance API** toggle.
 
 #### Customer-managed encryption keys
@@ -4500,7 +4500,7 @@ The following aren’t supported on Claude Models on Google Cloud (Anthropic man
 - **MCP tunnels:** [MCP tunnels](../Agents-Tools/agents-and-tools-mcp-tunnels-overview.md) aren’t available on Claude Models on Google Cloud (Anthropic managed).
 - **[Memory stores in self-hosted sandboxes](../Other/managed-agents-self-hosted-sandboxes-memory.md):** On Claude Models on Google Cloud (Anthropic managed), memory stores aren’t supported in self-hosted sandboxes. To use them, run the session in a [cloud environment](../Other/managed-agents-environments.md).
 - **Pre-built self-hosted sandbox workers:** The [self-hosted workers](../Other/managed-agents-self-hosted-sandboxes-workers.md) in the `ant` CLI and in the Python, TypeScript, and Go SDKs don’t support Claude Models on Google Cloud (Anthropic managed). Instead, implement your own worker that calls the [Environments Work endpoints](../Endpoints/beta-environments-work.md) directly. For the roles and permissions your worker needs, see [IAM permissions for environments](../Endpoints/claude-models-on-google-cloud-anthropic-managed-iam-permissions.md#environments).
-- **Linked billing (beta):** [Linked billing](../Other/manage-claude-oauth-apps-organization-billing-connections.md) isn’t available on Claude Models on Google Cloud (Anthropic managed).
+- **Linked billing (beta):** [Linked billing](../Other/platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md) isn’t available on Claude Models on Google Cloud (Anthropic managed).
 - **Workload authorization grants (beta):** [Workload authorization grants](../Other/managed-agents-workload-authorization-grants.md) aren’t available on Claude Models on Google Cloud (Anthropic managed).
 
 ### Context window
@@ -4515,7 +4515,7 @@ Anthropic manages rate limits for Claude Models on Google Cloud (Anthropic manag
 
 Claude Models on Google Cloud (Anthropic managed) is also subject to [ramp limits](../Endpoints/rate-limits.md#ramp-limits), which cap how fast your Anthropic organization’s token usage on a model can grow.
 
-To see your organization’s rate limits, [open the Claude Console](#using-the-claude-console) and go to [Rate limits in the Claude Console](../Other/platform-claude-com-playground.md) (`platform.claude.com/spending/rate-limits`). The badge on that page shows **Custom tier** for every organization on Claude Models on Google Cloud (Anthropic managed), whatever its [usage tier](../Endpoints/rate-limits.md#about-rate-limits).
+To see your organization’s rate limits, [open the Claude Console](#using-the-claude-console) and go to [Rate limits in the Claude Console](../Other/spending-cost.md) (`platform.claude.com/spending/rate-limits`). The badge on that page shows **Custom tier** for every organization on Claude Models on Google Cloud (Anthropic managed), whatever its [usage tier](../Endpoints/rate-limits.md#about-rate-limits).
 
 To read your limits from code, use the [Rate Limits API](../Other/manage-claude-rate-limits-api.md).
 
@@ -4679,7 +4679,7 @@ To move to Claude Models on Google Cloud (Anthropic managed), complete the follo
 
 ## Support
 
-[Google Cloud Support](https://cloud.google.com/support) handles your Google Cloud account, access, and billing. [Anthropic Support](../../15-Claude-AI-Features/how-to-get-support.md) handles Claude itself, including models, API errors, and rate limits. To request higher limits, see the [rate limits for Claude Models on Google Cloud (Anthropic managed)](#rate-limits).
+[Google Cloud Support](https://cloud.google.com/support) handles your Google Cloud account, access, and billing. [Anthropic Support](https://support.claude.com/en/articles/9015913-how-to-get-support) handles Claude itself, including models, API errors, and rate limits. To request higher limits, see the [rate limits for Claude Models on Google Cloud (Anthropic managed)](#rate-limits).
 
 ## Next steps
 
@@ -6875,7 +6875,7 @@ The following capabilities are not currently available on Claude Platform on AWS
 - **Fast mode:** Not available on Claude Platform on AWS.
 - **OpenAI-compatible API endpoints:** Not available on Claude Platform on AWS.
 - **MCP tunnels:** Only MCP servers exposed over the public internet are supported.
-- **Linked billing (beta):** [Linked billing](../Other/manage-claude-oauth-apps-organization-billing-connections.md) is not available on Claude Platform on AWS.
+- **Linked billing (beta):** [Linked billing](../Other/platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md) is not available on Claude Platform on AWS.
 - **Workload authorization grants (beta):** [Workload authorization grants](../Other/managed-agents-workload-authorization-grants.md) are not available on Claude Platform on AWS.
 
 ## Data residency
@@ -6987,8 +6987,8 @@ The **Through AWS gateway** column indicates whether the page reads and writes d
 | **Rate limits** | Yes | No (except the **Request higher limits** button) | View rate limits. With the Admin role, you can also request higher limits; see [Rate limits and quotas](#rate-limits-and-quotas). |
 | **Logs** | Yes (Admin role) | No | View per-request metadata such as time, model, workspace, token counts, and status. Log entries do not include prompts or responses. |
 | **Workspaces** | Yes | Yes (except spend limits) | View per-region workspaces. With the Admin role, you can also create, rename, and archive workspaces. |
-| **Encryption keys** | Yes | Yes | A section of the [Data retention](../Other/platform-claude-com-playground.md#encryption-keys) page (`platform.claude.com/data-controls/retention`) in the Claude Console, shown while **Organization** is selected in the dropdown menu at the top of the page. Register AWS KMS keys there (Admin role), as described in [Set up CMEK on Claude Platform on AWS](../Other/manage-claude-cmek-claude-platform-on-aws.md). To attach a registered key to a workspace, select the workspace from that dropdown menu, then select the key under **Encryption key**. |
-| **HIPAA compliance** | Yes (Admin role) | No | A card in [Data retention in the Claude Console](../Other/platform-claude-com-playground.md) (`platform.claude.com/data-controls/retention`), for organizations with an active private offer. See [how to enable HIPAA readiness](#hipaa-readiness). |
+| **Encryption keys** | Yes | Yes | A section of the [Data retention](../Other/spending-cost.md#encryption-keys) page (`platform.claude.com/data-controls/retention`) in the Claude Console, shown while **Organization** is selected in the dropdown menu at the top of the page. Register AWS KMS keys there (Admin role), as described in [Set up CMEK on Claude Platform on AWS](../Other/manage-claude-cmek-claude-platform-on-aws.md). To attach a registered key to a workspace, select the workspace from that dropdown menu, then select the key under **Encryption key**. |
+| **HIPAA compliance** | Yes (Admin role) | No | A card in [Data retention in the Claude Console](../Other/spending-cost.md) (`platform.claude.com/data-controls/retention`), for organizations with an active private offer. See [how to enable HIPAA readiness](#hipaa-readiness). |
 | **Files** | Yes | Yes | View and manage uploaded files. |
 | **Skills** | Yes | Yes | View and manage Agent Skills. |
 | **Batches** | Yes | Yes | View and manage batch processing jobs. |
@@ -7023,7 +7023,7 @@ To request higher limits or a higher tier, use the form in the Claude Console:
 
 1.  [Sign in to the Claude Console](#signing-in) with the Admin role.
 
-2.  Go to [Rate limits in the Claude Console](../Other/platform-claude-com-playground.md) (`platform.claude.com/spending/rate-limits`) and click **Request higher limits**.
+2.  Go to [Rate limits in the Claude Console](../Other/spending-cost.md) (`platform.claude.com/spending/rate-limits`) and click **Request higher limits**.
 
 3.  Fill in every field. Rough estimates are fine for the numbers:
 
@@ -13551,7 +13551,7 @@ The response includes headers that indicate your fast mode rate limit status:
 | `anthropic-fast-output-tokens-remaining` | Remaining fast mode output tokens |
 | `anthropic-fast-output-tokens-reset` | Time when the fast mode output token limit resets |
 
-To see your fast mode rate limits, go to the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console.
+To see your fast mode rate limits, go to the [Rate limits](../Other/spending-cost.md) page in the Claude Console.
 
 Fast mode also has its own [ramp limits](../Endpoints/rate-limits.md#ramp-limits). After a sharp increase in fast mode usage, requests can return a `429` error even while you’re under your fast mode rate limit.
 
@@ -18152,7 +18152,7 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | [Context editing](build-with-claude-context-editing.md) | Clears selected content, such as old tool results or old thinking blocks, from the conversation history as it grows. |
 | [Enterprise Frontier Safeguards](../Other/manage-claude-enterprise-frontier-safeguards-overview.md) | Zero Data Retention (ZDR) for eligible organizations that use Claude’s most capable models. Sealed Safety Data, the encrypted copies of your prompts and responses, is written to storage that you own. Anthropic Human Review is always off, so your own team reviews flagged cases that automated safety monitoring finds. |
 | [Forced tool use](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md#forcing-tool-use) | Makes Claude call a tool, or one specific tool, instead of answering directly. |
-| [Linked billing](../Other/manage-claude-oauth-apps-organization-billing-connections.md) | Lets your customers pay for the Claude usage in your product through their own Claude organization. |
+| [Linked billing](../Other/platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md) | Lets your customers pay for the Claude usage in your product through their own Claude organization. |
 | [Memory tool](../Agents-Tools/agents-and-tools-tool-use-memory-tool.md) | Lets Claude store and read information across conversations in a directory of memory files. |
 | Part of Memory tool: [Memory tool helpers](../Agents-Tools/agents-and-tools-tool-use-memory-tool.md#implement-the-memory-handler) | SDK helpers that handle the memory tool’s interface and tool-use loop, so your code supplies only the storage. |
 | [Message streaming](build-with-claude-streaming.md) | Receiving a Messages API response incrementally, as server-sent events, while it is generated. |
@@ -21704,7 +21704,7 @@ These models might return this category:
 - Claude Sonnet 5.5
 - Claude Haiku 5.5
 
-You can still ask Claude to explain its answer. Ask for a short explanation, the evidence behind a result, or a summary of the actions it took. To see a summary of the model’s reasoning, set `thinking: {"type": "adaptive", "display": "summarized"}` and read the [`thinking` blocks](build-with-claude-thinking.md#summarized-thinking). This category has no recommended fallback model, so change the prompt rather than retry the request. If a reworded request is still declined, [contact support](../../15-Claude-AI-Features/how-to-get-support.md) and include the [request ID](../Endpoints/errors.md#request-id).
+You can still ask Claude to explain its answer. Ask for a short explanation, the evidence behind a result, or a summary of the actions it took. To see a summary of the model’s reasoning, set `thinking: {"type": "adaptive", "display": "summarized"}` and read the [`thinking` blocks](build-with-claude-thinking.md#summarized-thinking). This category has no recommended fallback model, so change the prompt rather than retry the request. If a reworded request is still declined, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support) and include the [request ID](../Endpoints/errors.md#request-id).
 
 ## How refusals are billed
 
@@ -25028,6 +25028,1295 @@ Models
 
 ---
 
+## Classifying content with structured outputs - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/classify-content
+Path: 04-API-Reference/Guides/build-with-claude-structured-outputs-classify-content.md
+
+2.  [Structured outputs](build-with-claude-structured-outputs.md)
+
+# Classifying content with structured outputs
+
+Classify feedback by category, tags, and sentiment in JSON that matches a schema.
+
+Feature  
+- [Structured outputs](build-with-claude-structured-outputs.md)
+
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible[With conditions](build-with-claude-structured-outputs.md#feature-data-handling)
+
+HIPAA  
+- Eligible
+
+[Availability details](build-with-claude-structured-outputs.md#feature-availability)[Details](build-with-claude-structured-outputs.md#feature-availability)
+
+[Structured outputs](build-with-claude-structured-outputs.md) make Claude’s response follow a JSON schema that you send with the request. Use them to sort content, such as feedback, into categories that your code can act on.
+
+## Classify customer feedback
+
+This request asks for the feedback’s category, confidence score, tags, and sentiment:
+
+cURL
+
+CLI
+
+Python
+
+TypeScript
+
+C#
+
+Go
+
+Java
+
+PHP
+
+Ruby
+
+Rust
+
+LanguagePython
+
+Python
+
+
+
+```python
+from pydantic import BaseModel
+
+client = Anthropic()
+
+
+class Classification(BaseModel):
+    category: str
+    confidence: float
+    tags: list[str]
+    sentiment: str
+
+
+feedback_text = "Great product, but the delivery was slow."
+response = client.messages.parse(
+    model="claude-opus-5-5",
+    max_tokens=1024,
+    output_format=Classification,
+    messages=[{"role": "user", "content": f"Classify this feedback: {feedback_text}"}],
+)
+
+print(response.parsed_output)
+```
+
+## Next steps
+
+
+
+[Structured outputs schema rules](build-with-claude-structured-outputs-schema-rules.md)
+
+Supported JSON Schema features, property order, complexity limits, and caching.
+
+
+
+[Troubleshooting structured outputs](build-with-claude-structured-outputs-troubleshooting.md)
+
+Fix schema errors and output that doesn’t match your schema.
+
+[PreviousExtract data](build-with-claude-structured-outputs-extract-data.md)[NextFormat API responses](build-with-claude-structured-outputs-format-api-responses.md)
+
+---
+
+## Combining JSON outputs and strict tool use - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/combine-with-strict-tool-use
+Path: 04-API-Reference/Guides/build-with-claude-structured-outputs-combine-with-strict-tool-use.md
+
+2.  [Structured outputs](build-with-claude-structured-outputs.md)
+
+# Combining JSON outputs and strict tool use
+
+Get valid tool parameters and a structured JSON response in the same request.
+
+Feature  
+- [Structured outputs](build-with-claude-structured-outputs.md)
+
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible[With conditions](build-with-claude-structured-outputs.md#feature-data-handling)
+
+HIPAA  
+- Eligible
+
+[Availability details](build-with-claude-structured-outputs.md#feature-availability)[Details](build-with-claude-structured-outputs.md#feature-availability)
+
+[Structured outputs](build-with-claude-structured-outputs.md) include two features that solve different problems and work together. JSON outputs (`output_config.format`) control Claude’s response format (what Claude says). [Strict tool use](../Agents-Tools/agents-and-tools-tool-use-strict-tool-use.md) validates tool parameters (how Claude calls your functions). Combine them in agentic workflows that need both reliable tool calls and structured final outputs.
+
+## Send a schema and a strict tool
+
+Set `output_config.format` and mark the tool `strict: true`. Claude can then call tools with guaranteed-valid parameters and return structured JSON responses. Claude might call the tool first (a `tool_use` block) or respond with the JSON (a `text` block), so check each block’s type.
+
+cURL
+
+CLI
+
+Python
+
+TypeScript
+
+C#
+
+Go
+
+Java
+
+PHP
+
+Ruby
+
+Rust
+
+LanguagePython
+
+Python
+
+
+
+```python
+client = anthropic.Anthropic()
+
+response = client.messages.create(
+    model="claude-opus-5-5",
+    max_tokens=1024,
+    messages=[
+        {
+            "role": "user",
+            "content": "Help me plan a trip to Paris departing May 15, 2026",
+        }
+    ],
+    # JSON outputs: structured response format
+    output_config={
+        "format": {
+            "type": "json_schema",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "summary": {"type": "string"},
+                    "next_steps": {"type": "array", "items": {"type": "string"}},
+                },
+                "required": ["summary", "next_steps"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    # Strict tool use: guaranteed tool parameters
+    tools=[
+        {
+            "name": "search_flights",
+            "description": "Search for available flights to a destination on a specific date",
+            "strict": True,
+            "input_schema": {
+                "type": "object",
+                "properties": {
+                    "destination": {"type": "string"},
+                    "date": {"type": "string", "format": "date"},
+                },
+                "required": ["destination", "date"],
+                "additionalProperties": False,
+            },
+        }
+    ],
+)
+
+print(response)
+```
+
+## Next steps
+
+
+
+[Structured outputs schema rules](build-with-claude-structured-outputs-schema-rules.md)
+
+Supported JSON Schema features, property order, complexity limits, and caching.
+
+
+
+[Troubleshooting structured outputs](build-with-claude-structured-outputs-troubleshooting.md)
+
+Fix schema errors and output that doesn’t match your schema.
+
+[PreviousFormat API responses](build-with-claude-structured-outputs-format-api-responses.md)[NextSchema rules](build-with-claude-structured-outputs-schema-rules.md)
+
+---
+
+## Extracting data with structured outputs - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/extract-data
+Path: 04-API-Reference/Guides/build-with-claude-structured-outputs-extract-data.md
+
+2.  [Structured outputs](build-with-claude-structured-outputs.md)
+
+# Extracting data with structured outputs
+
+Extract invoice fields from unstructured text into JSON that matches a schema.
+
+Feature  
+- [Structured outputs](build-with-claude-structured-outputs.md)
+
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible[With conditions](build-with-claude-structured-outputs.md#feature-data-handling)
+
+HIPAA  
+- Eligible
+
+[Availability details](build-with-claude-structured-outputs.md#feature-availability)[Details](build-with-claude-structured-outputs.md#feature-availability)
+
+[Structured outputs](build-with-claude-structured-outputs.md) make Claude’s response follow a JSON schema that you send with the request. Use them to turn unstructured text, such as an invoice, into fields that your code can read.
+
+## Extract invoice fields
+
+This request extracts the invoice number, date, customer name, line items, and total from the text of an invoice:
+
+cURL
+
+CLI
+
+Python
+
+TypeScript
+
+C#
+
+Go
+
+Java
+
+PHP
+
+Ruby
+
+Rust
+
+LanguagePython
+
+Python
+
+
+
+```python
+from pydantic import BaseModel
+
+
+class LineItem(BaseModel):
+    description: str
+    quantity: float
+    unit_price: float
+
+
+class Invoice(BaseModel):
+    invoice_number: str
+    date: str
+    total_amount: float
+    line_items: list[LineItem]
+    customer_name: str
+
+
+client = anthropic.Anthropic()
+invoice_text = """
+Invoice #12345
+Date: 2024-01-15
+Customer: Acme Corp
+2 widgets at $150.00 each
+1 setup fee at $200.00
+Total: $500.00
+"""
+
+response = client.messages.parse(
+    model="claude-opus-5-5",
+    max_tokens=4096,
+    output_format=Invoice,
+    messages=[
+        {"role": "user", "content": f"Extract invoice data from: {invoice_text}"}
+    ],
+)
+
+print(response.parsed_output)
+```
+
+## Next steps
+
+
+
+[Structured outputs schema rules](build-with-claude-structured-outputs-schema-rules.md)
+
+Supported JSON Schema features, property order, complexity limits, and caching.
+
+
+
+[Troubleshooting structured outputs](build-with-claude-structured-outputs-troubleshooting.md)
+
+Fix schema errors and output that doesn’t match your schema.
+
+[PreviousRaw JSON schema](build-with-claude-structured-outputs-raw-json-schema.md)[NextClassify content](build-with-claude-structured-outputs-classify-content.md)
+
+---
+
+## Formatting API responses with structured outputs - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/format-api-responses
+Path: 04-API-Reference/Guides/build-with-claude-structured-outputs-format-api-responses.md
+
+2.  [Structured outputs](build-with-claude-structured-outputs.md)
+
+# Formatting API responses with structured outputs
+
+Generate an API-ready response body in JSON that matches a schema.
+
+Feature  
+- [Structured outputs](build-with-claude-structured-outputs.md)
+
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible[With conditions](build-with-claude-structured-outputs.md#feature-data-handling)
+
+HIPAA  
+- Eligible
+
+[Availability details](build-with-claude-structured-outputs.md#feature-availability)[Details](build-with-claude-structured-outputs.md#feature-availability)
+
+[Structured outputs](build-with-claude-structured-outputs.md) make Claude’s response follow a JSON schema that you send with the request. Use them when Claude’s answer needs the format of an API response.
+
+## Generate an API-ready response
+
+This request asks for a response body with `status`, `data`, `errors`, and `metadata` fields:
+
+cURL
+
+CLI
+
+Python
+
+TypeScript
+
+C#
+
+Go
+
+Java
+
+PHP
+
+Ruby
+
+Rust
+
+LanguagePython
+
+Python
+
+
+
+```python
+from pydantic import BaseModel
+
+client = Anthropic()
+
+
+class Payload(BaseModel):
+    message: str
+
+
+class APIError(BaseModel):
+    code: str
+    detail: str
+
+
+class Metadata(BaseModel):
+    request_id: str
+
+
+class APIResponse(BaseModel):
+    status: str
+    data: Payload
+    errors: list[APIError] | None = None
+    metadata: Metadata
+
+
+response = client.messages.parse(
+    model="claude-opus-5-5",
+    max_tokens=1024,
+    output_format=APIResponse,
+    messages=[
+        {
+            "role": "user",
+            "content": "Write an API response: request req_2abc3def has an invalid email.",
+        }
+    ],
+)
+
+print(response.parsed_output)
+```
+
+## Next steps
+
+
+
+[Structured outputs schema rules](build-with-claude-structured-outputs-schema-rules.md)
+
+Supported JSON Schema features, property order, complexity limits, and caching.
+
+
+
+[Troubleshooting structured outputs](build-with-claude-structured-outputs-troubleshooting.md)
+
+Fix schema errors and output that doesn’t match your schema.
+
+[PreviousClassify content](build-with-claude-structured-outputs-classify-content.md)[NextWith strict tool use](build-with-claude-structured-outputs-combine-with-strict-tool-use.md)
+
+---
+
+## Using a raw JSON schema for structured outputs - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/raw-json-schema
+Path: 04-API-Reference/Guides/build-with-claude-structured-outputs-raw-json-schema.md
+
+2.  [Structured outputs](build-with-claude-structured-outputs.md)
+
+# Using a raw JSON schema for structured outputs
+
+Send a JSON schema from a file, an OpenAPI spec, or code that builds it at runtime.
+
+Feature  
+- [Structured outputs](build-with-claude-structured-outputs.md)
+
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible[With conditions](build-with-claude-structured-outputs.md#feature-data-handling)
+
+HIPAA  
+- Eligible
+
+[Availability details](build-with-claude-structured-outputs.md#feature-availability)[Details](build-with-claude-structured-outputs.md#feature-availability)
+
+[Structured outputs](build-with-claude-structured-outputs.md) make Claude’s response follow a JSON schema that you send with the request. Send the schema as plain JSON when it comes from a file, an OpenAPI spec, or code that builds it at runtime, and not from a type in your language.
+
+## Pass the schema in the request
+
+Set `additionalProperties` to `false` on every object, and remove any [unsupported features](build-with-claude-structured-outputs-schema-rules.md#unsupported-features), which return a 400 error. Then, pass the schema in `output_config.format`:
+
+cURLcURL
+
+CLICLI
+
+PythonPython
+
+TypeScriptTypeScript
+
+C#C#
+
+GoGo
+
+JavaJava
+
+PHPPHP
+
+RubyRuby
+
+RustRust
+
+Python
+
+```python
+client = anthropic.Anthropic()
+
+response = client.messages.create(
+    model="claude-opus-5-5",
+    max_tokens=1024,
+    messages=[
+        {
+            "role": "user",
+            "content": (
+                "Extract the key information from this email: "
+                "John Smith (john@example.com) is interested in our Enterprise plan "
+                "and wants to schedule a demo for next Tuesday at 2pm."
+            ),
+        }
+    ],
+    output_config={
+        "format": {
+            "type": "json_schema",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "name": {"type": "string"},
+                    "email": {"type": "string"},
+                    "plan_interest": {"type": "string"},
+                    "demo_requested": {"type": "boolean"},
+                },
+                "required": ["name", "email", "plan_interest", "demo_requested"],
+                "additionalProperties": False,
+            },
+        }
+    },
+)
+text = next(block.text for block in response.content if block.type == "text")
+contact = json.loads(text)
+print(contact)
+```
+
+
+
+The previous example outputs:
+
+Output
+
+
+
+```
+{'name': 'John Smith', 'email': 'john@example.com', 'plan_interest': 'Enterprise', 'demo_requested': True}
+```
+
+To move [constraints not supported by the API](build-with-claude-structured-outputs-schema-rules.md#json-schema-limitations) into field descriptions, pass the schema through `transform_schema()` from the `anthropic` package before sending it, and edit the result if you need to. `transform_schema()` also accepts a Pydantic model. Unlike `client.messages.parse()`, it returns the transformed schema rather than sending it.
+
+## Next steps
+
+
+
+[Structured outputs schema rules](build-with-claude-structured-outputs-schema-rules.md)
+
+Supported JSON Schema features, property order, complexity limits, and caching.
+
+
+
+[Structured outputs SDK helpers](build-with-claude-structured-outputs-sdk-helpers.md)
+
+How the SDKs transform schemas, and the Java, PHP, and Ruby options.
+
+[PreviousStructured outputs](build-with-claude-structured-outputs.md)[NextExtract data](build-with-claude-structured-outputs-extract-data.md)
+
+---
+
+## Structured outputs schema rules - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules
+Path: 04-API-Reference/Guides/build-with-claude-structured-outputs-schema-rules.md
+
+2.  [Structured outputs](build-with-claude-structured-outputs.md)
+
+# Structured outputs schema rules
+
+The JSON Schema features that structured outputs support, property order, complexity limits, and schema caching.
+
+Feature  
+- [Structured outputs](build-with-claude-structured-outputs.md)
+
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible[With conditions](build-with-claude-structured-outputs.md#feature-data-handling)
+
+HIPAA  
+- Eligible
+
+[Availability details](build-with-claude-structured-outputs.md#feature-availability)[Details](build-with-claude-structured-outputs.md#feature-availability)
+
+## JSON Schema limitations
+
+Structured outputs support standard JSON Schema with some limitations. JSON outputs and [strict tool use](../Agents-Tools/agents-and-tools-tool-use-strict-tool-use.md) share these limitations.
+
+### Supported features
+
+You can use these features in a schema:
+
+- All basic types: object, array, string, integer, number, boolean, null
+- `enum` and `const` (strings, numbers, booleans, or nulls only), with a [capitalization caveat](build-with-claude-structured-outputs-troubleshooting.md#enum-value-casing)
+- `anyOf` and `allOf`, except the uses listed under [Unsupported features](#unsupported-features)
+- `$ref`, `$defs`, and `definitions`
+- `default` property for all supported types
+- `required` and `additionalProperties` (must be set to `false` for objects)
+- String formats: `date-time`, `time`, `date`, `duration`, `email`, `hostname`, `uri`, `ipv4`, `ipv6`, `uuid`
+- `pattern`, with the features listed under [Regex patterns](#regex-patterns)
+- Array `minItems` (only values 0 and 1 supported)
+
+### Unsupported features
+
+These features return a 400 error with details:
+
+- Recursive schemas
+- `oneOf` (use `anyOf` instead)
+- `not`
+- `anyOf` in the same schema object as keywords such as `type` or `properties` (annotations such as `title` and `description` are fine)
+- `allOf` with schemas that conflict (for example, different `type` values)
+- `allOf` with two or more schemas when one of them directly contains `$ref`, `anyOf`, or `allOf`
+- Complex types within enums
+- External `$ref` (for example, `'$ref': 'http://...'`)
+- Numerical constraints (such as `minimum`, `maximum`, `multipleOf`)
+- String constraints (`minLength`, `maxLength`)
+- Array constraints beyond `minItems` of 0 or 1
+- `additionalProperties` set to anything other than `false` (see [Objects with arbitrary keys](#objects-with-arbitrary-keys))
+
+Most SDK helpers can [transform a schema](build-with-claude-structured-outputs-sdk-helpers.md#how-sdk-transformation-works) that uses unsupported constraints.
+
+### Regex patterns
+
+The `pattern` keyword supports these regex features:
+
+- Full matching (`^...$`) and partial matching
+- Quantifiers: `*`, `+`, `?`, simple `{n,m}` cases
+- Character classes: `[]`, `.`, `\d`, `\w`, `\s`
+- Groups: `(...)`
+
+It doesn’t support these features:
+
+- Backreferences to groups (for example, `\1`, `\2`)
+- Lookahead/lookbehind assertions (for example, `(?=...)`, `(?!...)`)
+- Word boundaries: `\b`, `\B`
+- Complex `{n,m}` quantifiers with large ranges
+
+Simple regex patterns work well. Complex patterns might result in 400 errors.
+
+## Objects with arbitrary keys
+
+List every key of an object, either in `properties` or as a field of the class or schema you pass to the SDK. Because `additionalProperties` must be `false`, Claude can only return the keys you list.
+
+The API accepts an object with empty or missing `properties`, but Claude can only return `{}` for it. A map, dictionary, or record type lists no keys:
+
+- **Python and TypeScript:** The SDK sends a `dict` or `z.record()` field as an object with empty `properties`. If you know the keys, use a nested Pydantic model or `z.object()`.
+- **Java and Ruby:** The SDK raises an error.
+
+If you don’t know the keys in advance, use an array instead. Give each item a `key` and a `value`, as in this schema:
+
+```python
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "key": { "type": "string" },
+      "value": { "type": "string" }
+    },
+    "required": ["key", "value"],
+    "additionalProperties": false
+  }
+}
+```
+
+
+
+## Property ordering
+
+Properties keep the order of your schema, with one caveat: **required properties appear first, followed by optional properties**.
+
+For example, given this schema:
+
+```python
+{
+  "type": "object",
+  "properties": {
+    "notes": { "type": "string" },
+    "name": { "type": "string" },
+    "email": { "type": "string" },
+    "age": { "type": "integer" }
+  },
+  "required": ["name", "email"],
+  "additionalProperties": false
+}
+```
+
+
+
+The output lists `name` and `email` (required, in schema order), then `notes` and `age` (optional, in schema order):
+
+```python
+{
+  "name": "John Smith",
+  "email": "john@example.com",
+  "notes": "Interested in enterprise plan",
+  "age": 35
+}
+```
+
+
+
+If property order in the output is important to your application, mark all properties as required, or account for this reordering in your parsing logic.
+
+## Schema complexity limits
+
+Structured outputs work by compiling your JSON schemas into a grammar. More complex schemas produce larger grammars that take longer to compile. To protect against excessive compilation times, the API enforces several complexity limits.
+
+### Explicit limits
+
+The following limits apply to all requests with `output_config.format` or `strict: true`:
+
+| Limit | Value | Description |
+|----|----|----|
+| Strict tools per request | 20 | Maximum number of tools with `strict: true`. Non-strict tools don’t count toward this limit. |
+| Optional parameters | 24 | Total optional parameters across all strict tool schemas and JSON output schemas. Each parameter not listed in `required` counts toward this limit. |
+| Parameters with union types | 16 | Total parameters that use `anyOf` or type arrays (for example, `"type": ["string", "null"]`) across all strict schemas. These are especially expensive because they create exponential compilation cost. |
+
+These limits apply to the combined total across all strict schemas in a single request. For example, four strict tools with six optional parameters each reach the 24-parameter limit, even though no single tool seems complex.
+
+### Additional internal limits
+
+Additional internal limits apply to the compiled grammar size. Features such as optional parameters, union types, nested objects, and the number of tools interact in ways that can make the compiled grammar disproportionately large. A request can exceed these limits even if it meets each explicit limit.
+
+A request that exceeds the internal limits returns a 400 error with the message `Schema is too complex for compilation.` The error means that the combined complexity of your schemas exceeds what can be efficiently compiled. As a final limit, the API also enforces a **compilation timeout of 180 seconds**. Schemas that pass all explicit checks but produce very large compiled grammars might reach it. To fix either one, [reduce your schema’s complexity](build-with-claude-structured-outputs-troubleshooting.md#tips-for-reducing-schema-complexity).
+
+## Grammar compilation and caching
+
+The API compiles each schema into a grammar and caches it:
+
+- **First request latency:** The first time you use a specific schema, there is additional latency while the grammar compiles.
+- **Automatic caching:** Compiled grammars are cached for 24 hours from last use, making subsequent requests much faster.
+- **Cache invalidation:** Changing the JSON schema structure invalidates the grammar cache. When a request uses both structured outputs and tool use, changing its set of tools does too. Changing only `name` or `description` fields doesn’t.
+- **Grammar state:** Grammar state resets between sections, so [thinking](build-with-claude-thinking.md) stays free of the schema.
+
+## Next steps
+
+
+
+[Troubleshooting structured outputs](build-with-claude-structured-outputs-troubleshooting.md)
+
+Fix schema errors and output that doesn’t match your schema.
+
+
+
+[Structured outputs SDK helpers](build-with-claude-structured-outputs-sdk-helpers.md)
+
+How the SDKs transform schemas, and the Java, PHP, and Ruby options.
+
+[PreviousWith strict tool use](build-with-claude-structured-outputs-combine-with-strict-tool-use.md)[NextSDK helpers](build-with-claude-structured-outputs-sdk-helpers.md)
+
+---
+
+## Structured outputs SDK helpers - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/sdk-helpers
+Path: 04-API-Reference/Guides/build-with-claude-structured-outputs-sdk-helpers.md
+
+2.  [Structured outputs](build-with-claude-structured-outputs.md)
+
+# Structured outputs SDK helpers
+
+How the SDKs transform schemas for structured outputs, and the schema options in Java, PHP, and Ruby.
+
+Feature  
+- [Structured outputs](build-with-claude-structured-outputs.md)
+
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible[With conditions](build-with-claude-structured-outputs.md#feature-data-handling)
+
+HIPAA  
+- Eligible
+
+[Availability details](build-with-claude-structured-outputs.md#feature-availability)[Details](build-with-claude-structured-outputs.md#feature-availability)
+
+## How SDK transformation works
+
+Most SDK helpers transform schemas that use unsupported features, in these steps:
+
+1.  **Remove unsupported constraints** (for example, `minimum`, `maximum`, `minLength`, `maxLength`).
+2.  **Update descriptions** by adding each unsupported constraint to the field’s description (for example, `{minimum: 100}`).
+3.  **Add `additionalProperties: false`** to all objects.
+4.  **Filter string formats** to the supported list only.
+5.  **Validate responses** against your original schema and all its constraints, if the helper validates responses.
+
+Claude receives a simplified schema. For example, a field with `minimum: 100` becomes a plain integer in the sent schema, and the SDK adds `{minimum: 100}` to the field’s description. A helper that validates responses still checks the response against `minimum: 100` in your code.
+
+The Java SDK doesn’t transform schemas. Its [local schema validation](#local-schema-validation) rejects unsupported constraints.
+
+## Java
+
+Declare your schema classes as top-level classes or `static` nested classes. The SDK uses the Jackson Databind library (`com.fasterxml.jackson.databind`) to deserialize JSON responses into your class instances, and Jackson can’t instantiate non-static inner classes.
+
+### Generic type erasure
+
+Java retains generic type information for fields in the class’s metadata, but generic type erasure applies in other scopes. Although a JSON schema can be derived from a `BookList.books` field with type `List<Book>`, a valid JSON schema cannot be derived from a local variable of that same type.
+
+### Conversion errors
+
+If an error occurs while converting a JSON response to a Java class instance, the error message includes the JSON response to help with diagnosis. If your JSON response might contain sensitive information, avoid logging it directly, or ensure that you redact any sensitive details from the error message.
+
+### Local schema validation
+
+Structured outputs support a [subset of the JSON Schema language](build-with-claude-structured-outputs-schema-rules.md#json-schema-limitations). The SDK generates schemas automatically from classes to align with this subset. The `outputConfig(Class<T>)` method performs a validation check on the schema derived from the specified class.
+
+- **Local validation:** The SDK validates the schema without sending a request.
+- **Remote validation:** The API also validates the JSON schema when it receives the request.
+- **Version compatibility:** If the SDK version is outdated, local validation might reject a schema that remote validation accepts.
+- **Disabling local validation:** Pass `JsonSchemaLocalValidation.NO` if you encounter compatibility issues:
+
+```python
+import com.anthropic.core.JsonSchemaLocalValidation;
+// ...
+
+static class BookList {
+    public List<String> books;
+}
+
+void main() {
+    StructuredMessageCreateParams<BookList> createParams = MessageCreateParams.builder()
+        .model(Model.CLAUDE_OPUS_5_5)
+        .maxTokens(2048)
+        .outputConfig(BookList.class, JsonSchemaLocalValidation.NO)
+        .addUserMessage("List some famous late twentieth century novels.")
+        .build();
+}
+```
+
+
+
+### Streaming
+
+Structured outputs also work with streaming. As responses arrive in stream events, you need to accumulate the full response before deserializing the JSON.
+
+Use `MessageAccumulator` to collect the JSON strings from the stream. Once accumulated, call `MessageAccumulator.message(Class<T>)` to convert the accumulated `Message` into a `StructuredMessage`, which automatically deserializes the JSON into your Java class.
+
+### JSON schema properties
+
+When the SDK derives a JSON schema from your Java classes, it includes all properties represented by `public` fields or `public` getter methods by default and excludes non-`public` fields and getter methods.
+
+To change what’s included, use [Jackson annotations](#annotations-jackson-and-swagger).
+
+If you define `private` fields with `public` getter methods, the SDK derives the property name from the getter (for example, `private` field `myValue` with `public` method `getMyValue()` produces a `"myValue"` property). To use a non-conventional getter name, annotate the method with `@JsonProperty`.
+
+Each class must define at least one property for the JSON schema. A validation error occurs if no fields or getter methods can produce schema properties, such as when:
+
+- There are no fields or getter methods in the class
+- All `public` members are annotated with `@JsonIgnore`
+- All non-`public` members lack `@JsonProperty` annotations
+- A field uses a `Map` type, which produces an empty `"properties"` field (to avoid this, see [Objects with arbitrary keys](build-with-claude-structured-outputs-schema-rules.md#objects-with-arbitrary-keys))
+
+### Composition and inheritance
+
+Your Java classes can use composition and inheritance to share structure when defining JSON schemas. Each pattern affects the output structure differently.
+
+**Composition** produces nested JSON output. Deriving a schema from class `Composed` that composes `A` and `B`:
+
+```python
+static class A {
+    public String a;
+}
+
+static class B {
+    public String b;
+}
+
+static class Composed {
+    public A composedA;
+    public B composedB;
+}
+```
+
+
+
+The JSON output has this nested structure:
+
+Output
+
+
+
+```python
+{
+  "composedA": { "a": "hello" },
+  "composedB": { "b": "world" }
+}
+```
+
+**Inheritance** produces flat JSON output. Deriving a schema from class `Derived` that extends `Base`:
+
+```python
+static class Base {
+    public String a;
+}
+
+static class Derived extends Base {
+    public String b;
+}
+```
+
+
+
+The JSON output has this flat structure:
+
+Output
+
+
+
+```python
+{
+  "a": "hello",
+  "b": "world"
+}
+```
+
+### Annotations (Jackson and Swagger)
+
+You can use Jackson Databind annotations to enrich the JSON schema derived from your Java classes:
+
+```python
+import com.fasterxml.jackson.annotation.JsonClassDescription;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonPropertyDescription;
+
+static class Person {
+
+    @JsonPropertyDescription("The first name and surname of the person")
+    public String name;
+
+    public int birthYear;
+
+    @JsonPropertyDescription("The year the person died, or 'present' if the person is living.")
+    public String deathYear;
+}
+
+@JsonClassDescription("The details of one published book")
+static class Book {
+
+    public String title;
+    public Person author;
+
+    @JsonPropertyDescription("The year in which the book was first published.")
+    public int publicationYear;
+
+    @JsonIgnore
+    public String genre;
+}
+
+static class BookList {
+    public List<Book> books;
+}
+```
+
+
+
+Annotation summary:
+
+- `@JsonClassDescription`: Add a description to a class
+- `@JsonPropertyDescription`: Add a description to a field or getter method
+- `@JsonIgnore`: Exclude a `public` field or getter from the schema
+- `@JsonProperty`: Include a non-`public` field or getter in the schema
+
+If you use `@JsonProperty(required = false)`, the SDK ignores the `false` value. Class-derived schemas always mark all properties as required.
+
+You can also use Swagger Core (OpenAPI 3) `@Schema` and `@ArraySchema` annotations for type-specific constraints:
+
+```python
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+static class Article {
+
+    @ArraySchema(minItems = 1)
+    public List<String> authors;
+
+    public String title;
+
+    @Schema(format = "date")
+    public String publicationDate;
+
+    public int pageCount;
+}
+```
+
+
+
+Local validation checks that you haven’t used any unsupported constraint keywords, but constraint values aren’t validated locally. For example, an unsupported `"format"` value might pass local validation but cause a remote error.
+
+If you use both Jackson and Swagger annotations to set the same schema field, the Jackson annotation takes precedence.
+
+## PHP
+
+### Type inference
+
+The SDK maps native PHP 8 property types to JSON Schema:
+
+| PHP type | JSON Schema |
+|----|----|
+| `string` | `"string"` |
+| `int` | `"integer"` |
+| `float` | `"number"` |
+| `bool` | `"boolean"` |
+| `array` | `"array"` (see the paragraph after this table) |
+| `?type` (nullable) | Optional field |
+| Class implementing `StructuredOutputModel` | Nested object |
+
+For `array` properties, the SDK adds an `items` schema only when the element type is a nested `StructuredOutputModel`, declared with `#[Constrained(itemClass: MyModel::class)]` or a `/** @var MyModel[] */` docblock. Arrays of scalars (`string[]`, `int[]`) emit an unconstrained `{"type":"array"}`.
+
+All non-nullable properties become required fields.
+
+### Constraints
+
+Add constraints with the `#[Constrained]` attribute:
+
+```python
+use Anthropic\Lib\Attributes\Constrained;
+use Anthropic\Lib\Concerns\StructuredOutputModelTrait;
+use Anthropic\Lib\Contracts\StructuredOutputModel;
+
+class Address implements StructuredOutputModel { use StructuredOutputModelTrait; public string $street; }
+
+class Profile implements StructuredOutputModel
+{
+    use StructuredOutputModelTrait;
+
+    #[Constrained(description: 'Age in years', minimum: 0, maximum: 150)]
+    public int $age;
+
+    #[Constrained(format: 'email')]
+    public string $email;
+
+    #[Constrained(itemClass: Address::class, minItems: 1)]
+    public array $addresses;
+}
+```
+
+
+
+**API-enforced constraints** (sent in the schema): `description`, `format`, `const`, `itemClass`, `minItems` (0 or 1 only).
+
+**SDK-validated constraints** (removed from the sent schema, appended to the description, and validated against the response): `minimum`, `maximum`, `multipleOf`, `minLength`, `maxLength`.
+
+## Ruby
+
+The Ruby SDK supports additional model definition features for richer schemas:
+
+- **`doc:` keyword:** Add descriptions to fields for more informative schema output
+- **`Anthropic::ArrayOf[T]`:** Typed arrays. Pass array-level constraints (`min_items:`, `max_items:`) as keywords on `required`/`optional`, not on `ArrayOf` itself
+- **`Anthropic::EnumOf[:a, :b]`:** Enum fields with constrained values
+- **`Anthropic::UnionOf[T1, T2]`:** Union types mapped to `anyOf`
+
+```python
+class FamousNumber < Anthropic::BaseModel
+  required :value, Float
+  optional :reason, String, doc: "why is this number mathematically significant?"
+end
+
+class Output < Anthropic::BaseModel
+  required :numbers, Anthropic::ArrayOf[FamousNumber], min_items: 3, max_items: 5
+end
+
+message = client.messages.create(
+  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  max_tokens: 1024,
+  messages: [{ role: "user", content: "give me some famous numbers" }],
+  output_config: { format: Output }
+)
+
+message.parsed_output
+# => #<Output numbers=[#<FamousNumber value=3.14159... reason="Pi is...">...]>
+```
+
+
+
+## Next steps
+
+
+
+[Structured outputs schema rules](build-with-claude-structured-outputs-schema-rules.md)
+
+Supported JSON Schema features, property order, complexity limits, and caching.
+
+
+
+[Using a raw JSON schema for structured outputs](build-with-claude-structured-outputs-raw-json-schema.md)
+
+Send a schema from a file, an OpenAPI spec, or code.
+
+[PreviousSchema rules](build-with-claude-structured-outputs-schema-rules.md)[NextTroubleshooting structured outputs](build-with-claude-structured-outputs-troubleshooting.md)
+
+---
+
+## Troubleshooting structured outputs - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting
+Path: 04-API-Reference/Guides/build-with-claude-structured-outputs-troubleshooting.md
+
+2.  [Structured outputs](build-with-claude-structured-outputs.md)
+
+# Troubleshooting structured outputs
+
+Fix responses that don’t match your schema, unexpected values, and schema errors.
+
+Feature  
+- [Structured outputs](build-with-claude-structured-outputs.md)
+
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible[With conditions](build-with-claude-structured-outputs.md#feature-data-handling)
+
+HIPAA  
+- Eligible
+
+[Availability details](build-with-claude-structured-outputs.md#feature-availability)[Details](build-with-claude-structured-outputs.md#feature-availability)
+
+Structured outputs guarantee schema compliance in most cases. Parse JSON output only when `stop_reason` is `end_turn`, and a strict tool’s input only when it’s `tool_use`. With any other stop reason, the output might not match your schema.
+
+## The JSON is cut off
+
+Retry with a higher `max_tokens` value to get the complete structured output. Leave room for both thinking and the JSON: thinking tokens count toward that limit, and [thinking is on by default for many models](build-with-claude-thinking.md#configuring-thinking).
+
+A response that reaches the limit has `stop_reason: "max_tokens"`. Its output might be incomplete and not match your schema.
+
+## Claude refuses the request
+
+If a property asks for the model’s thinking or step-by-step reasoning, ask for a short explanation instead. Such a property might lead to a `reasoning_extraction` refusal. For the details, see [Keep reasoning in thinking blocks](build-with-claude-refusals-and-fallback.md#keep-reasoning-in-thinking-blocks) in Refusals and fallback.
+
+Claude keeps its safety and helpfulness properties with structured outputs. If Claude refuses a request for safety reasons:
+
+- The response has a 200 status code and `stop_reason: "refusal"`.
+- You’re billed for the tokens generated.
+- The output might not match your schema, because the refusal message takes precedence over schema constraints.
+
+## An enum value has different capitalization
+
+Compare enum values case-insensitively, and avoid enum values that differ only in capitalization.
+
+Structured outputs don’t guarantee the capitalization of string `enum` and `const` values. Claude might return a value that differs from your schema only in capitalization, typically in the first letter of a word following a space. For example, given this schema:
+
+```python
+{
+  "type": "string",
+  "enum": ["Conversation Topic 1", "Conversation Topic 2", "Conversation topic 3"]
+}
+```
+
+
+
+The output might contain `"Conversation Topic 3"` (capital “T”) even though that exact value isn’t in the enum. The response completes normally, with no error and no special `stop_reason`. This applies to both JSON outputs and strict tool use.
+
+## A field comes back as an empty object
+
+List the object’s keys, or use an array if you don’t know them. See [Objects with arbitrary keys](build-with-claude-structured-outputs-schema-rules.md#objects-with-arbitrary-keys) in Structured outputs schema rules.
+
+## The API rejects the schema with a 400 error
+
+Remove the [unsupported features](build-with-claude-structured-outputs-schema-rules.md#unsupported-features) from your schema. Most SDK helpers can [transform a schema](build-with-claude-structured-outputs-sdk-helpers.md#how-sdk-transformation-works) that uses unsupported constraints.
+
+## The schema is too complex
+
+If a request hits the [complexity limits](build-with-claude-structured-outputs-schema-rules.md#schema-complexity-limits) or returns `Schema is too complex for compilation.`, try these strategies in order:
+
+1.  **Mark only critical tools as strict.** If you have many tools, reserve strict tool use for those where schema violations cause real problems, and rely on Claude’s natural adherence for simpler tools.
+2.  **Reduce optional parameters.** Make parameters `required` where possible. Each optional parameter roughly doubles a portion of the grammar’s state space. If a parameter always has a reasonable default, consider making it required and having Claude provide that default explicitly.
+3.  **Simplify nested structures.** Deeply nested objects with optional fields compound the complexity. Flatten structures where possible.
+4.  **Split into multiple requests.** If you have many strict tools, consider splitting them across separate requests or subagents.
+
+For persistent issues with valid schemas, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support) with your schema definition.
+
+## Next steps
+
+
+
+[Structured outputs schema rules](build-with-claude-structured-outputs-schema-rules.md)
+
+Supported JSON Schema features, property order, complexity limits, and caching.
+
+
+
+[Structured outputs](build-with-claude-structured-outputs.md)
+
+What structured outputs are, when to use them, and a first request.
+
+[PreviousSDK helpers](build-with-claude-structured-outputs-sdk-helpers.md)[NextTool use](../Agents-Tools/agents-and-tools-tool-use-overview.md)
+
+---
+
 ## Structured outputs - Claude Platform Docs
 
 Source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
@@ -25744,7 +27033,7 @@ If you’re hitting complexity limits, try these strategies in order:
 
 4.  **Split into multiple requests.** If you have many strict tools, consider splitting them across separate requests or subagents.
 
-For persistent issues with valid schemas, [contact support](../../15-Claude-AI-Features/how-to-get-support.md) with your schema definition.
+For persistent issues with valid schemas, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support) with your schema definition.
 
 ## Migrating from the beta
 

@@ -2,7 +2,7 @@
 title: "Disrupting a deceptive recruitment operation \\ Anthropic"
 source_url: "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
 category: "19-Reference"
-fetched_at: "2026-12-17T06:21:26Z"
+fetched_at: "2026-12-19T06:27:26Z"
 tags: ["cli", "news-research"]
 ---
 
@@ -233,7 +233,7 @@ Disrupting such networks will take coordinated work among governments, technolog
 
 We will keep working with partners to act on what we learned from this investigation, and to disrupt this and similar networks.
 
-*Download the GTG-23003 [Indicators of Compromise](https://assets.claude.com/75a49f7dab893ae591e509fb1603a791255d61ea.zip) and [YARA rule](https://assets.claude.com/a7e20869b15c9d21dbed8dc5ab20224257df0d39.zip) here*.
+*Download the GTG-23003 [Indicators of Compromise](https://assets.claude.com/ff2bdcd8252ebb4b9f50f4ef892e67afda606874.zip) and [YARA rule](https://assets.claude.com/a7e20869b15c9d21dbed8dc5ab20224257df0d39.zip) here*.
 
 ## Footnotes
 

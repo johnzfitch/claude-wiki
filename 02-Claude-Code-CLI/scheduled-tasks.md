@@ -2,8 +2,8 @@
 title: "Run prompts on a schedule - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/scheduled-tasks"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-04T06:21:35Z"
-last_modified: "Fri, 04 Dec 2026 04:40:49 GMT"
+fetched_at: "2026-12-19T06:26:22Z"
+last_modified: "Sat, 19 Dec 2026 04:47:22 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -25,7 +25,7 @@ Back to top
   - [Jitter](#jitter)
   - [How late a recurring task runs](#how-late-a-recurring-task-runs)
   - [When a one-shot task runs early](#when-a-one-shot-task-runs-early)
-  - [Recurring task expiry](#recurring-task-expiry)
+  - [When a recurring task expires](#when-a-recurring-task-expires)
 - [Cron expression reference](#cron-expression-reference)
 - [Disable session-scoped scheduled tasks](#disable-session-scoped-scheduled-tasks)
 - [Limitations](#limitations)
@@ -222,9 +222,9 @@ For example, `7,37 * * * *` schedules a task for `:07` and `:37`, which are 30 m
 
 A one-shot task scheduled for `:00` or `:30` runs up to 90 seconds early. Claude Code doesn’t shift a one-shot task scheduled for any other minute, so when the timing matters, schedule it off the hour and half hour: `3 9 * * *` instead of `0 9 * * *`.
 
-### [](#recurring-task-expiry)Recurring task expiry
+### [](#when-a-recurring-task-expires)When a recurring task expires
 
-Recurring tasks automatically expire 30 days after creation. The task fires one final time, then deletes itself. This bounds how long a forgotten loop can run. Before v2.1.330, the limit was 7 days, and recurring tasks created with `CronCreate` on those versions keep it. If you need a recurring task to last longer, cancel and recreate it before it expires, or use [cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md) or [Desktop scheduled tasks](../16-Mobile-Desktop/desktop-scheduled-tasks.md) for durable scheduling.
+A recurring task expires 30 days after you create it. If your session is still running, the task runs one last time, then deletes itself. To keep the task going, [cancel](#manage-scheduled-tasks) and recreate it before it expires, or use [cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md) or [Desktop scheduled tasks](../16-Mobile-Desktop/desktop-scheduled-tasks.md) instead. Before v2.1.330, recurring tasks expired after 7 days. Fixed-interval loops and other recurring tasks created on those versions keep that limit.
 
 ## [](#cron-expression-reference)Cron expression reference
 

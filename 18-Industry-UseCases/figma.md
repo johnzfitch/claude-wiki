@@ -2,7 +2,7 @@
 title: "Figma Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/figma"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:29:19Z"
+fetched_at: "2026-12-19T06:27:27Z"
 tags: ["api", "case-studies"]
 ---
 

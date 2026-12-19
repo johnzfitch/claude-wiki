@@ -18,20 +18,20 @@ Add the button that sends a customer from your product to Claude’s approval pa
 
 
 
-[Linked billing](manage-claude-oauth-apps-organization-billing-connections.md)
+[Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md)
 
 Beta
 
 Feature of  
 [Messages API](../Guides/build-with-claude-working-with-messages.md)
 
-[Models](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)  
+[Models](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)  
 - All models
 
-[Cloud platforms](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)  
+[Cloud platforms](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)  
 - Claude API
 
-[Beta header](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)  
+[Beta header](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)  
 - 
   Copy`user-profiles-billing-2026-10-01`
 
@@ -39,7 +39,7 @@ Feature of
 
 Claude Platform OAuth is a Beta Service: prerelease software provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Endpoints, parameters, and behavior can change during the beta. It might not be suitable for production use.
 
-This page lists the HTML, CSS, colors, sizes, and logo of the **Link your Claude organization** button for [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md).
+This page lists the HTML, CSS, colors, sizes, and logo of the **Link your Claude organization** button for [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md).
 
 ## HTML and CSS
 

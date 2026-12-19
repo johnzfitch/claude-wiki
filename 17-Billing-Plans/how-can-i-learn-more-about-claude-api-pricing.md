@@ -2,7 +2,7 @@
 title: "How can I learn more about Claude API pricing? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8114523-how-can-i-learn-more-about-claude-api-pricing"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-18T06:27:42Z"
+fetched_at: "2026-12-19T06:27:08Z"
 tags: ["api", "billing"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Get started with Claude for Education at your university (for Owners/Admins) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11139094-getting-started-with-claude-for-education-at-your-university-for-owners-admins"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-18T06:27:36Z"
+fetched_at: "2026-12-19T06:26:52Z"
 tags: ["enterprise"]
 ---
 
@@ -21,13 +21,13 @@ This guide helps Admins, Owners, and Primary Owners set up and manage Claude for
 
 Before setting up your Claude for Education account, review these essential resources:
 
-- **[Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning](../21-Account-Support/important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)**
+- **[Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning](https://support.claude.com/en/articles/10276682)**
 
 - **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**
 
 - **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195)**
 
-Note the following information from **[Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning](../21-Account-Support/important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)**:
+Note the following information from **[Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning](https://support.claude.com/en/articles/10276682)**:
 
 When enforcing SSO on your Education account, there are two distinct categories to consider for existing users who are using their university email:
 
@@ -50,19 +50,19 @@ When enforcing SSO on your Education account, there are two distinct categories 
 
 After getting started with your plan, choose which Education features you’d like use and configure them in your account:
 
-- **[Project visibility and sharing](../15-Claude-AI-Features/project-visibility-and-sharing.md)**
+- **[Project visibility and sharing](https://support.claude.com/en/articles/9519189-project-visibility-and-sharing)**
 
 - **[Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164)**
 
-- **[Enable and use web search](../15-Claude-AI-Features/enable-and-use-web-search-claude-help-center.md)**
+- **[Enable and use web search](https://support.claude.com/en/articles/10684626)**
 
 Familiarize yourself with audit logs, data retention controls, and other administrative features:
 
 - **[How to access audit logs](how-to-access-audit-logs.md)**
 
-- **[Purchase and manage seats on Enterprise plans](../17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans-claude-help-center.md)**
+- **[Purchase and manage seats on Enterprise plans](https://support.claude.com/en/articles/13393991)**
 
-- **[Configure custom data retention controls](configure-custom-data-retention-controls-for-enterprise-plans-claude-help-center.md)**
+- **[Configure custom data retention controls](https://support.claude.com/en/articles/10440198)**
 
 - **[Manage user feedback settings](https://support.claude.com/en/articles/10504844)**
 
@@ -70,7 +70,7 @@ Familiarize yourself with audit logs, data retention controls, and other adminis
 
 ## Set up support paths
 
-Anthropic Support assists Primary Owners and Owners directly. See **[How to get support](../15-Claude-AI-Features/how-to-get-support.md)** for more information on your support options.
+Anthropic Support assists Primary Owners and Owners directly. See **[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)** for more information on your support options.
 
 Individual users should follow one of two paths to receive support:
 

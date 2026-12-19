@@ -670,8 +670,6 @@ Path: 18-Industry-UseCases/aig-case-study.md
 
 # Reinventing commercial underwriting
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
-
 ### Results
 
 - 8: AIG business lines using Claude¹
@@ -1023,6 +1021,8 @@ Best-in-class
 
 jailbreaking resistance and advanced safety capabilities
 
+Published February 2025
+
 Today, we’re announcing that Claude models are helping power Alexa+. This collaboration is part of our ongoing partnership with Amazon to deliver advanced AI technology to businesses and consumers around the world.
 
 Teams from Amazon and Anthropic worked closely throughout the past year. Our Chief Product Officer, Mike Krieger, led a team that helped Alexa+ to get the full benefits of Claude’s capabilities.
@@ -1049,16 +1049,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -1736,16 +1736,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -2286,16 +2286,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -2396,16 +2396,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -2510,16 +2510,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -2755,16 +2755,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
 ### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
 
 
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
 
 ---
 
@@ -2775,7 +2775,7 @@ Path: 18-Industry-UseCases/audience-strategies.md
 
 # Audience Strategies expands the electronic music industry’s policy influence with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Entertainment
@@ -3795,16 +3795,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -3815,7 +3815,7 @@ Path: 18-Industry-UseCases/blank-metal-qa.md
 
 # How Blank Metal, a lean professional services firm, runs on Claude Cowork
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services
@@ -4375,16 +4375,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -4519,7 +4519,7 @@ Path: 18-Industry-UseCases/brainlabs.md
 
 # How Brainlabs gave 1k+ marketers at its media agency an AI coworker with Claude Cowork and skills
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services
@@ -5077,6 +5077,8 @@ Source: https://www.claude.com/customers/bristol-myers-squibb
 Path: 18-Industry-UseCases/bristol-myers-squibb.md
 
 # Speeding up new medicine discovery
+
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 ### Results
 
@@ -6531,16 +6533,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -6671,7 +6673,7 @@ Path: 18-Industry-UseCases/chronograph.md
 
 # Chronograph scales operations and accelerates decision-making with Claude
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Financial services
@@ -6860,16 +6862,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -7646,16 +7648,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -8162,13 +8164,13 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ### Magnific moves creative production from tools to agents with Claude
 
 
+### How Runway is directing 60+ media models from one brief with Claude
+
+
 ### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
 
 
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
 
 ---
 
@@ -8803,13 +8805,13 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ### Magnific moves creative production from tools to agents with Claude
 
 
+### How Runway is directing 60+ media models from one brief with Claude
+
+
 ### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
 
 
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
 
 ---
 
@@ -9196,7 +9198,7 @@ Path: 18-Industry-UseCases/cox-communications-qa.md
 
 # Cox Communications on scaling Claude across largest privately-held telecom company in US
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Telecommunications
@@ -9961,6 +9963,115 @@ Customer stories
 
 ---
 
+## Canva Claude Enterprise case study | Claude by Anthropic
+
+Source: https://www.claude.com/customers/canva
+Path: 18-Industry-UseCases/customers-canva.md
+
+# Canva empowers employees across teams with Claude
+
+[Try Claude](https://claude.ai)
+
+Industry:  
+Software
+
+Company size:  
+Medium
+
+Product:  
+Claude Enterprise
+
+Location:  
+Asia Pacific
+
+5,000 employees
+
+empowered with Claude for Work across all teams
+
+65% adoption
+
+reporting daily AI use for productivity
+
+Canva, a leading design and collaboration platform with over 5,000 employees, empowered their teams with Claude for Work, resulting in rapid demand and widespread adoption across the organization. Claude quickly became a highly popular ‘go-to’ tool, with employees showing remarkable enthusiasm for its capabilities. From engineers to product managers, teams across Canva use Claude to bring their ideas to life.
+
+With Claude, Canva:
+
+- Democratizes prototyping, allowing employees to create designs without specialized tools
+- Boosts engineering productivity with powerful code generation
+- Allows team members to quickly write copy in the correct tone and nuance, ideal for polishing content and allowing brand voice consistency
+- Empowers business teams to create custom solutions independently
+
+## Building an experimental AI ecosystem
+
+When Canva began formalizing and expanding their AI assistant tooling in mid-2024, they approached it differently than traditional technology rollouts. They embraced a top-down philosophy driven by their founders, which aimed to help empower Canva’s workforce through familiarity with the technology. Samantha Garrett, who heads Canva’s internal AI Solutions team within the IT Department explains, “We knew it was up to us to give our team the space and time to test, learn and discover what good prompting looks like.”
+
+Instead of locking in a single AI vendor, Canva deliberately created an ecosystem of AI tools to offer their employees. Garrett explains, “We knew there would be rapid developments in different tools that would benefit different groups. We wanted to provide room for experimentation.”
+
+## Why Claude stood out in Canva’s AI toolbox
+
+In this multi-vendor environment, Claude stood out as a great ‘go-to tool’ for many employees. Garrett notes, “Claude has been an extremely popular choice over the last six months.”
+
+Demand for Claude licenses quickly outpaced supply, creating enthusiasm within the company. As Garrett recalls, “We had people begging for Claude accounts—literally.”
+
+Beyond its technical capabilities, Claude’s approachable interface and communication style were key differentiators. “People can’t pinpoint it, but Claude has this vibe in the way it responds. The way it communicates leaves you feeling warm afterwards.”
+
+Another crucial factor was the enterprise-ready nature of [Claude for Work](enterprise.md). “We felt Claude was built enterprise-first, with all the features we truly care about. Even though it was very early days for Claude for Work, we were impressed by their roadmap and saw it as a product that would continue to evolve in ways that would align with what we needed,” said Garrett.
+
+## How Claude enhances work across Canva
+
+Claude’s integration into Canva employees’ workflows supports several key use cases:
+
+- **Design prototyping**: Designers use Claude to simulate and iterate user testing of Canva templates, with Claude populating templates with content from screenshots.
+- **Component building**: Teams build interactive components that can be tested with real users without developer resources.
+- **Product visualization**: Product managers use Claude to develop prototypes of new features and visually explain concepts to engineers or designers.
+- **Collaboration**: Product managers and designers use Claude’s Projects feature to maintain context about product design styles, principles, and philosophies, creating reusable workspaces for consistent outputs.
+- **Code generation**: Engineers provide “overwhelming feedback about Claude’s excellent capabilities” in writing and optimizing code.
+
+Garrett explains: “One product manager commented, ‘Claude has allowed me to create prototypes I wouldn’t have attempted otherwise, giving me a visual way to communicate my ideas to the team.’” The Projects feature has been valuable, allowing teams to build design knowledge repositories for Claude. “It’s enabling people from non-design backgrounds to express concepts in a completely new way.”
+
+## From AI everywhere to AI impact
+
+Encouragement in testing, learning and experimenting with AI tools has quickly cultivated a culture of collaboration among Canva’s team, with employees regularly sharing their AI successes with one another. Garrett says, “We have internal Slack channels for sharing AI success stories. People regularly post videos showing ‘here’s this cool thing I did with Claude.’” Canva’s internal education team, Canva University, has also put together ‘AI school’ content for employees to learn and implement AI. This has contributed to 65% of team members recounting that they use AI to increase productivity and effectiveness either “everyday” or “often”.
+
+Looking ahead, the company is shifting from “AI everywhere” to “AI impact,” to better quantify the productivity gains and business benefits of their AI investments.
+
+## Navigating the AI future with Claude
+
+Canva’s AI journey represents a shift in technology adoption within organizations. Garrett reflects, “Never before have we seen new technologies adopted so quickly and integrated so meaningfully as part of the day-to-day.”
+
+In this evolving landscape, Canva employees value Claude’s enterprise capabilities, user-friendly interface, and high-quality outputs. Garrett concludes, “It’s key to encourage teams to experiment and learn as they go in a space that’s changing so quickly. Rather than waiting for all the answers, giving people the space to test ideas and adapt helps us grow with the technology—and shape where it goes next, together.”
+
+### Enterprise
+
+Security, compliance and admin controls for your whole team.
+
+US\$20 + tax
+
+Per seat / month, billed annually.  
+Usage is charged at API rates, based on what your team uses. Annual commitment required. Minimum 20 seats.
+
+[Get the Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_customers_canva)
+
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+
+## Related stories
+
+
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
+### Canto rebuilds its operating model around agents with Claude
+
+---
+
 ## Intercom Claude Platform (API) case study | Claude by Anthropic
 
 Source: https://www.claude.com/customers/intercom
@@ -10175,7 +10286,7 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 ## Customer stories | Claude by Anthropic
 
-Source: https://www.claude.com/customers
+Source: https://www.anthropic.com/customers
 Path: 18-Industry-UseCases/customers.md
 
 # Customer stories
@@ -10250,9 +10361,9 @@ on
 
 Claude
 
-[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.anthropic.com/contact-sales)
 
-[Read customer story T-Mobile](t-mobile.md)
+[Read customer story T-Mobile](https://www.anthropic.com/customers/t-mobile)
 
 ## Browse more customer stories
 
@@ -10443,7 +10554,7 @@ Usage is charged at API rates, based on what your team uses. Annual commitment r
 
 [Get the Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_customers)
 
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
 
 [Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
@@ -10738,7 +10849,7 @@ The internet runs on critical software maintained by people with limited resourc
 - [Enroll your project in OSS Scanner](http://red.anthropic.com/oss-scanner)
 
   (opens in new tab)
-- [Apply for a free Claude Max account for maintainers](https://claude.com/contact-sales/claude-for-oss)
+- [Apply for a free Claude Ultra account for maintainers](https://claude.com/contact-sales/claude-for-oss)
 
   (opens in new tab)
 - [Read our CVD policy](https://www.anthropic.com/coordinated-vulnerability-disclosure)
@@ -10764,63 +10875,24 @@ Our Advanced AI Framework proposes policies for binding obligations on frontier 
 
 ## Go deeper on cyberdefense
 
-Everything you need to strengthen your defense posture, from research to implementation guides.
+Resources to help strengthen your defense posture, from research to implementation guides.
 
-Research
+[Explore cybersecurity collection](https://www.claude.com/resources/collections/top-claude-cybersecurity-articles)
 
-Guides
 
-In the field
+Getting started with Claude Security
 
-TitleDate
+Tutorial
 
-- [Updating our coordinated vulnerability disclosure policy timelinesDateNovember 16, 2026](../19-Reference/coordinated-vulnerability-disclosure-timelines.md)
-- [Discovering and exploiting vulnerabilities in critical, real-world software with ClaudeDateOctober 27, 2026](../19-Reference/discovering-vulnerabilities-with-claude.md)
-- [LLMs are making formal software verification feasible at a much larger scaleDateOctober 22, 2026](../19-Reference/formal-verification.md)
-- [Using Claude to reduce the attack surface of codeDateOctober 20, 2026](../19-Reference/attack-surface-reduction.md)
-- [Launching an opt-in vulnerability-finding service for open-source softwareDateOctober 8, 2026](../19-Reference/launching-opt-in-vuln-finding-service-for-open-source.md)
-- [GLM-5.3 and the spread of advanced cyber capabilitiesDateSeptember 29, 2026](../19-Reference/glm-5-3-and-the-spread-of-advanced-cyber-capabilities.md)
-- [Countering misuse of AI: September 2026DateSeptember 10, 2026](https://www.anthropic.com/threat-intelligence-report-september-2026)
-- [Discovering cryptographic weaknesses with ClaudeDateJuly 28, 2026](../19-Reference/discovering-cryptographic-weaknesses.md)
-- [Measuring LLMs’ impact on N-day exploitsDateJune 8, 2026](https://red.anthropic.com/2026/n-days/)
-- [Mapping AI-enabled cyber threats: Insights from the LLM ATT&CK NavigatorDateJune 3, 2026](../19-Reference/attack-navigator.md)
-- [Expanding Project GlasswingDateJune 2, 2026](../19-Reference/expanding-project-glasswing.md)
-- [Project Glasswing: An initial updateDateMay 22, 2026](../19-Reference/research-glasswing-initial-update.md)
-- [Measuring LLMs’ ability to develop exploitsDateMay 22, 2026](https://red.anthropic.com/2026/exploit-evals/)
-- [Anthropic's coordinated vulnerabilty disclosure dashboardDateMay 22, 2026](https://red.anthropic.com/2026/cvd/)
-- [Assessing Claude Mythos Preview’s cybersecurity capabilitiesDateApril 7, 2026](../19-Reference/2026-mythos-preview.md)
-- [Reverse engineering Claude's CVE-2026-2796 exploitDateMarch 6, 2026](https://red.anthropic.com/2026/exploit/)
-- [LLM-discovered 0-daysDateFebruary 5, 2026](https://red.anthropic.com/2026/zero-days/)
-- [AI models on realistic cyber rangesDateJanuary 16, 2026](../19-Reference/2026-cyber-toolkits-update.md)
-- [Finding Bugs with Claude and Property-based TestingDateJanuary 14, 2026](https://red.anthropic.com/2026/property-based-testing/)
-- [Experimenting with AI to Defend Critical InfrastructureDateJanuary 8, 2026](../19-Reference/2026-critical-infrastructure-defense.md)
 
-Titlecontent typeDate
+Build a vulnerability detection agent
 
-- [The enterprise guide to securing coding agentscontent typeBlogDateNovember 23, 2026](https://www.claude.com/resources/articles/enterprise-guide-to-securing-coding-agents)
-- [The State of Cybersecurity: What Frontier AI Changes for Security Leaderscontent typeWebinarDateNovember 5, 2026](https://www.claude.com/resources/webinars/the-state-of-cybersecurity)
-- [Developing Enterprise Frontier Safeguards with our customerscontent typeGuideDateSeptember 1, 2026](../19-Reference/enterprise-frontier-safeguards.md)
-- [Getting started with Claude Securitycontent typeTutorialDateOctober 7, 2026](https://academy.claude.com/tutorials/getting-started-with-claude-security)
-- [Zero risk isn't the job: a CISO's guide to agentic AIcontent typeBlogDateJuly 17, 2026](https://www.claude.com/resources/articles/ciso-guide-to-agentic-ai)
-- [Using LLMs to secure source codecontent typeBlogDateMay 27, 2026](https://www.claude.com/resources/articles/using-llms-to-secure-source-code)
-- [Zero Trust for AI Agentscontent typeeBookDateMay 27, 2026](https://www.claude.com/resources/articles/zero-trust-for-ai-agents)
-- [Secure the Advantage: A CISO's Guide to Agentic AIcontent typeBlogDateMay 12, 2026](https://claude.com/resources/webinars/secure-the-advantage-a-cisos-guide-to-agentic-ai)
-- [Vulnerability Detection Agentcontent typeCookbookDateApril 22, 2026](https://platform.claude.com/cookbook/claude-agent-sdk-06-the-vulnerability-detection-agent)
-- [Preparing Your Security Program for AI-Accelerated Offensecontent typeBlogDateApril 10, 2026](https://www.claude.com/resources/articles/preparing-your-security-program-for-ai-accelerated-offense)
-- [Threat Intelligence Enrichment Agentcontent typeCookbookDateApril 7, 2026](https://platform.claude.com/cookbook/tool-use-threat-intel-enrichment-agent)
+Cookbook
 
-Titlecontent typeDate
 
-- [Introducing the Anthropic Cyber Missioncontent typeBlogDateOctober 8, 2026](../19-Reference/anthropic-cyber-mission.md)
-- [Expanding the Cyber Verification Programcontent typeBlogDateOctober 6, 2026](../19-Reference/cyber-verification-program.md)
-- [How Comcast and Booz Allen use Claude Mythos to find exploit chains and secure their codebasescontent typeBlogDateOctober 6, 2026](https://www.claude.com/resources/articles/how-comcast-booz-allen-use-claude-mythos-to-secure-their-codebases)
-- [Bringing the cybersecurity capabilities of Claude Mythos 5 to more defenderscontent typeBlogDateAugust 21, 2026](https://claude.com/resources/articles/bringing-claude-mythos-5-to-more-defenders)
-- [Government of Alberta uses Claude to find and fix cybersecurity vulnerabilities across government systemscontent typeBlogDateJuly 6, 2026](../19-Reference/alberta-government-claude-cybersecurity.md)
-- [Claude Security: Putting Claude to Work for Defenderscontent typeWebinarDateMay 28, 2026](https://claude.com/resources/webinars/claude-security-putting-claude-to-work-for-defenders)
-- [How our partners are putting Opus to work for cybersecuritycontent typeBlogDateMay 21, 2026](https://www.claude.com/resources/articles/how-our-partners-are-putting-opus-to-work-for-cybersecurity)
-- [How Anthropic's cybersecurity team built a threat detection platform with Claude Codecontent typeBlogDateMay 12, 2026](https://www.claude.com/resources/articles/how-anthropic-uses-claude-cybersecurity)
-- [Long Running Agents: How Outtake built a Cyber investigator on Claudecontent typeWebinarDateApril 28, 2026](https://claude.com/resources/webinars/outtake-built-cyber-investigator-claude)
-- [Partnering with Mozilla to improve Firefox's securitycontent typeBlogDateMarch 6, 2026](../19-Reference/2026-firefox.md)
+Threat intelligence enrichment agent
+
+Cookbook
 
 ## Give defenders an edge with Claude
 
@@ -10848,7 +10920,7 @@ Path: 18-Industry-UseCases/cyera-qa.md
 
 # Cyera on making Claude Cowork the front door to 40 tools
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Cybersecurity
@@ -10997,7 +11069,7 @@ Path: 18-Industry-UseCases/cyera.md
 
 # Cyera scales agentic AI across 1,500 employees with Claude Enterprise
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Cybersecurity
@@ -11227,7 +11299,7 @@ Path: 18-Industry-UseCases/deepgram.md
 
 # Deepgram ships 4–10x more durable code with Claude
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -11620,7 +11692,7 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 ## Descript Claude Platform (API) case study | Claude by Anthropic
 
-Source: https://www.claude.com/customers/descript
+Source: https://www.anthropic.com/customers/descript
 Path: 18-Industry-UseCases/descript.md
 
 # Descript brings creative taste to agentic video editing with Claude
@@ -11671,7 +11743,7 @@ Claude Platform
 
 Use the Claude API to create new user experiences, products, and ways to work with the most advanced AI models on the market.
 
-[Read more](https://www.claude.com/platform/api)
+[Read more](https://www.anthropic.com/platform/api)
 
 ## The solution
 
@@ -11722,7 +11794,7 @@ Usage is charged at API rates, based on what your team uses. Annual commitment r
 
 [Get the Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_customers_descript)
 
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
 
 [Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
@@ -13058,15 +13130,26 @@ Built for the work you have to get right
 
 Help your teams tackle their hardest problems on Claude’s frontier models, with safeguards built in. Stay in control of data, access, and spend.
 
-[Explore resources](https://www.claude.com/resources/collections/top-claude-enterprise-ai-articles)[Contact sales](https://www.claude.com/contact-sales)
+[Get Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_solutions_enterprise)[Contact sales](https://www.claude.com/contact-sales)
 
-- 
+- [](#engineering)
 
-- 
+  Engineering10,000 lines of code migrated in 4 days
+- [](#business-teams)
 
-- 
+  Business teamsOn track to redirect 70,000+ labor hours a year
+- [](#cybersecurity)
 
-- 
+  CybersecuritySecurity threats resolved 97% faster
+- [](#life-sciences)
+
+  Life sciencesAbout 5 minutes to answer a real-world evidence question, down from up to 2 months
+- [](#financial-services)
+
+  Financial servicesCall-center handling time down about 30%
+- [](#technology-companies)
+
+  Technology companies1 million custom agent executions in 7 weeks of early access
 
 ## Leading companies use Claude
 
@@ -13388,7 +13471,7 @@ SOC 2 and ISO 27001, plus sub-processors and data handling policies, all in one 
 
 ## Hear it from our customers
 
-Leaders at Spotify, Lyft, and Notion share what changed when their teams started using Claude.
+Leaders at Spotify and Lyft share what changed when their teams started using Claude.
 
 [See all customer stories](customers.md)
 
@@ -13403,12 +13486,6 @@ Spotify merges 650+ agent-generated pull requests into production each month.
 Lyft resolves support requests faster, with decisions over 30% more accurate.
 
 [Read story](lyft.md)
-
-### Notion teams run 30+ agent tasks at once from one board
-
-Notion teams delegate real work, from coding to client deliverables, right from their task boards.
-
-[Read story](notion.md)
 
 ## Get started with a Claude Enterprise plan
 
@@ -14285,7 +14362,7 @@ Path: 18-Industry-UseCases/evenup.md
 
 # EvenUp cuts document drafting from 15 hours to 15 minutes with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Legal
@@ -14832,7 +14909,7 @@ Claude processes data, runs complex analyses, and generates models and reports i
 
 ### Trusted AI for finance
 
-Anthropic holds SOC 2 Type II and FedRAMP certification. Safety is trained into the model, and Claude can link figures and claims back to the underlying data and documents so teams can verify work before they act.
+Anthropic holds SOC 2 Type II and ISO 27001 certification. Safety is trained into the model, and Claude can link figures and claims back to the underlying data and documents so teams can verify work before they act.
 
 ### Performance at market speed
 
@@ -16410,7 +16487,7 @@ Path: 18-Industry-UseCases/gitlab-enterprise.md
 
 # GitLab enhances productivity with Claude
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -18567,13 +18644,13 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ### Magnific moves creative production from tools to agents with Claude
 
 
+### How Runway is directing 60+ media models from one brief with Claude
+
+
 ### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
 
 
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
 
 ---
 
@@ -19179,7 +19256,7 @@ Path: 18-Industry-UseCases/ig-group.md
 
 # IG Group boosts productivity and saves operational costs with Claude for Work
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Financial services
@@ -19301,7 +19378,7 @@ Path: 18-Industry-UseCases/impel.md
 
 # How Impel is building an agent for every job with Claude
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Automotive
@@ -19613,7 +19690,7 @@ Path: 18-Industry-UseCases/irc-qa.md
 
 # A conversation with IRC on turning frontline health data into action in Burkina Faso
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Nonprofit
@@ -19736,7 +19813,7 @@ Path: 18-Industry-UseCases/irc.md
 
 # The International Rescue Committee turns fragmented health data into faster decisions with Claude
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Nonprofit
@@ -20093,7 +20170,7 @@ Path: 18-Industry-UseCases/jamf.md
 
 # How Jamf reached 89% active usage in eight weeks with Claude Enterprise in AWS Marketplace
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -21280,7 +21357,7 @@ Path: 18-Industry-UseCases/league-qa.md
 
 # How League went all in on Claude in a regulated industry
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Healthcare
@@ -21388,7 +21465,7 @@ Path: 18-Industry-UseCases/league.md
 
 # League cuts product development cycle times in half with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Healthcare
@@ -22324,12 +22401,6 @@ Ashu Singhal, Co-founder and President
 
 Emmanuel Frenehard, Chief Digital Officer
 
-> “We’ve consistently been one of the first movers when it comes to document and content automation in pharma development. Our work with Anthropic and Claude has set a new standard—we’re not just automating tasks, we’re transforming how medicines get from discovery to the patients who need them.”
-
-Louise Lind Skov, Director Content Digitalisation
-
-[Read story](novo-nordisk.md)
-
 > “Claude Code has become a powerful accelerator for us at Schrödinger. For the projects where it fits best, Claude Code allows us to turn ideas into working code in minutes instead of hours, enabling us to move up to 10x faster in some cases. As we continue to work with Claude, we are excited to see how we can further transform the way we build and customize our software.”
 
 Pat Lorton, Executive Vice President, Chief Technology Officer, and Chief Operating Officer
@@ -22366,7 +22437,7 @@ Greg Meyers, EVP and Chief Digital & Technology Officer
 
 Aviv Regev, EVP and Head of Genentech Research and Early Development
 
-1/22
+1/21
 
 ## Built for breakthroughs
 
@@ -22386,12 +22457,6 @@ Claude Science is designed for scientific discovery across research, publication
 
 Case study
 
-Novo Nordisk accelerates clinical documentation and drug development with Claude
-
-[Read story (opens in new tab)](novo-nordisk.md)
-
-Case study
-
 Bluenote powers intelligent agents for life sciences with Claude
 
 [Read story (opens in new tab)](bluenote.md)
@@ -22408,7 +22473,13 @@ Biomni accelerates biomedical discoveries by 100x with Claude
 
 [Read story (opens in new tab)](biomni.md)
 
-1 of 4
+1 of 3
+
+Draft clinical trial protocols with Claude
+
+See how to use Claude to draft protocols, flag risky endpoints, and trace findings back to their sources.
+
+[Learn more](https://academy.claude.com/use-cases/draft-clinical-trial-protocols-with-claude)
 
 Advancing life sciences with Claude Opus 4.8
 
@@ -24845,6 +24916,8 @@ Path: 18-Industry-UseCases/mercado-libre.md
 
 # Transforming e-commerce in Latin America
 
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+
 ### Results
 
 - 100%: Merged code up year over year
@@ -25924,7 +25997,7 @@ Path: 18-Industry-UseCases/miro-qa.md
 
 # How Miro’s champions run their week with Claude Cowork
 
-[Contact sales](https://www.claude.com/contact-sales)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Software
@@ -26916,7 +26989,7 @@ Path: 18-Industry-UseCases/nbim.md
 
 # NBIM accelerates sovereign wealth management with enterprise-wide AI transformation
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Financial services
@@ -27950,7 +28023,7 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 ## Notion Claude Managed Agents case study | Claude by Anthropic
 
-Source: https://www.anthropic.com/customers/notion
+Source: https://www.claude.com/customers/notion
 Path: 18-Industry-UseCases/notion.md
 
 # Notion builds agent orchestration where teams and Claude collaborate on real work
@@ -28059,7 +28132,7 @@ Usage is charged at API rates, based on what your team uses. Annual commitment r
 
 [Get the Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_customers_notion)
 
-Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
 
 [Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
@@ -30144,7 +30217,7 @@ Path: 18-Industry-UseCases/pjmf.md
 
 # The Patrick J. McGovern Foundation standardizes grant evaluation with Claude
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 GovernmentBeneficial Deployments
@@ -30877,7 +30950,7 @@ Path: 18-Industry-UseCases/prosper-global-qa.md
 
 # Prosper Global on what AI makes possible in humanitarian work
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments
@@ -30984,7 +31057,7 @@ Path: 18-Industry-UseCases/prosper-global.md
 
 # Prosper Global accelerates global humanitarian response to community feedback with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments
@@ -31201,7 +31274,7 @@ Path: 18-Industry-UseCases/pwc-qa.md
 
 # How PwC trained 400 consultants on Claude Code in a single session
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Professional services
@@ -31693,7 +31766,7 @@ Path: 18-Industry-UseCases/quantium-qa.md
 
 # Quantium scales Claude across Australia’s largest enterprises
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services
@@ -32046,7 +32119,7 @@ Path: 18-Industry-UseCases/rainn.md
 
 # RAINN brings crisis support to encrypted messaging platforms with Claude
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments
@@ -33264,16 +33337,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -33668,7 +33741,7 @@ Ads per week in Runway’s own marketing with Runway Ads
 - Saw weekly Runway Agent tasks rise about 23% with the same number of people, and costs fall, in the four weeks after making Claude Sonnet 5.5 the default reasoning layer
 - Raised the share of Agent video sessions that become a finished, multi-shot piece by about 20% since July
 - Defaults to Claude Opus 5.5 in Runway Ads to create, publish and measure ads on Meta, Google, TikTok and LinkedIn
-- Grew its own ad output from 77 to about 900 ads a week with Runway Ads, with 2x return on ad spend, 34% higher conversion, 41% lower cost per subscriber and more than \$100M in additional annual recurring revenue attributed to its performance marketing
+- Grew its own ad output from 77 to about 900 ads a week with Runway Ads, with 2x return on ad spend, 34% higher conversion, 41% lower cost per subscriber
 
 ## The challenge
 
@@ -33977,6 +34050,8 @@ Path: 18-Industry-UseCases/salesforce.md
 
 # Re-engineering how a global enterprise builds itself
 
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+
 ### Results
 
 - +151%: Effective output per developer year over year
@@ -34036,7 +34111,7 @@ Path: 18-Industry-UseCases/satispay.md
 
 # How Satispay’s engineers write 75% of their code with Claude
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Financial services
@@ -35494,16 +35569,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -36125,7 +36200,7 @@ Pro for one person, Team for a business with more than one; both are month to mo
 
 ### What happens if I get stuck?
 
-Visit the resources section for support, review the [small business tutorial](https://academy.claude.com/tutorials/how-to-install-the-claude-for-small-business-plugin), or [file a ticket](../15-Claude-AI-Features/how-to-get-support.md).
+Visit the resources section for support, review the [small business tutorial](https://academy.claude.com/tutorials/how-to-install-the-claude-for-small-business-plugin), or [file a ticket](https://support.claude.com/en/articles/9015913-how-to-get-support).
 
 ### Privacy & security
 
@@ -36158,7 +36233,7 @@ Path: 18-Industry-UseCases/smartsheet.md
 
 # Smartsheet builds conversational AI into work management with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -36612,7 +36687,7 @@ Path: 18-Industry-UseCases/sourcegraph-claude-for-work.md
 
 # Sourcegraph streamlines product and community insights with Claude
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -37125,13 +37200,13 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ### Magnific moves creative production from tools to agents with Claude
 
 
+### How Runway is directing 60+ media models from one brief with Claude
+
+
 ### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
 
 
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
 
 ---
 
@@ -38577,7 +38652,7 @@ Path: 18-Industry-UseCases/syracuse-university.md
 
 # Why Syracuse University gave Claude to 30,000 students, faculty, and staff
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Education
 
@@ -38699,7 +38774,7 @@ Path: 18-Industry-UseCases/syracuse.md
 
 # How Syracuse University deployed Claude to every student, faculty member, and staff
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 EducationBeneficial Deployments
@@ -38996,16 +39071,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
 ### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
 
 
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
 
 ---
 
@@ -39016,7 +39091,7 @@ Path: 18-Industry-UseCases/tahoe-lead-removal-project.md
 
 # Tahoe Lead Removal Project cleans up Lake Tahoe with Claude
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments
@@ -39320,16 +39395,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -39370,7 +39445,7 @@ You can connect to Learning Commons, which gives Claude access to academic stand
 
 ### Built to protect student data
 
-No model training on your content by default and student data stays protected.
+No model training on your content and student data stays protected.
 
 ### Ready for your school or district
 
@@ -39447,7 +39522,7 @@ Protecting student data matters. Claude for Teachers is built to meet that bar.
 
 ### Your data doesn’t train our models
 
-Training is off by default for every verified educator account. Your conversations stay yours.
+Training is off for every verified educator account. Your conversations stay yours.
 
 ### Built with FERPA in mind
 
@@ -39543,7 +39618,7 @@ Free
 - Free account with access to premium Claude features
 - Skills for teaching workflows
 - Plugins for evidence-based curriculum (including Learning Commons)
-- Models are never trained on your conversations
+- We don’t train our models on your conversations
 
 ### For US K-12 schools and districts
 
@@ -39556,7 +39631,7 @@ Free
 - Claude for Teachers for every educator on your school or district domain
 - Centrally managed accounts with enterprise-level features like role-based access controls and single sign-on
 - K-12 terms and student data privacy agreement
-- Models are never trained on your conversations
+- We don’t train our models on your conversations
 
 Claude for Teachers is free for verified US K-12 educators, schools, and districts through July 30, 2028.  
 \*Extra usage limits apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic’s discretion.
@@ -40060,13 +40135,13 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ### Magnific moves creative production from tools to agents with Claude
 
 
+### How Runway is directing 60+ media models from one brief with Claude
+
+
 ### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
 
 
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
 
 ---
 
@@ -40390,16 +40465,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -40409,8 +40484,6 @@ Source: https://www.claude.com/customers/travelers
 Path: 18-Industry-UseCases/travelers.md
 
 # Deepening risk expertise through AI
-
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 ### Results
 
@@ -40501,9 +40574,9 @@ Instead of adding more security products that generate additional alerts, Trelli
 
 ## Choosing Claude for intelligence, reliability, and precision
 
-After evaluating multiple AI models, Trellix selected Claude for its superior performance in complex cybersecurity contexts. Martin Holste, CTO of Cloud & AI at Trellix, highlights Claude’s advantages, saying, “Claude is skilled at understanding and following intricate, multi-step processes with high accuracy. It can navigate the nuanced business logic of each company’s support processes while catching potential errors before they happen.”
+After evaluating multiple AI models, Trellix selected Claude for its superior performance in complex cybersecurity contexts.
 
-Trellix values Claude’s ability to make nuanced recommendations when faced with ambiguous data. Holste explains, “What impresses us about Claude is how it avoids absolute declarations. When analyzing security data with unclear signals, Claude will say ‘based on these patterns, this outcome is likely’ rather than making rigid pronouncements. This approach combines general security principles with our customers’ specific contextual knowledge for better decision-making.”
+Trellix values Claude’s ability to make nuanced recommendations when faced with ambiguous data. Martin Holste, CTO of Cloud & AI at Trellix, explains, “What impresses us about Claude is how it avoids absolute declarations. When analyzing security data with unclear signals, Claude will say ‘based on these patterns, this outcome is likely’ rather than making rigid pronouncements. This approach combines general security principles with our customers’ specific contextual knowledge for better decision-making.”
 
 Security considerations also influenced the decision. Trellix accesses Claude through Amazon Bedrock, which provides enterprise-grade security and scalability. “Amazon Bedrock offered Trellix the latency, scalability, and reliability to introduce AI-powered security analysis to its customers,” says Krider.
 
@@ -40580,7 +40653,7 @@ Path: 18-Industry-UseCases/tribe-ai.md
 
 # A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -40791,7 +40864,7 @@ Path: 18-Industry-UseCases/try.md
 
 # TRY accelerates creative excellence with Claude
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services
@@ -41796,16 +41869,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -42043,16 +42116,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -42822,7 +42895,7 @@ Path: 18-Industry-UseCases/vercel-qa.md
 
 # How Vercel built an ecosystem on the open skills standard
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -42928,16 +43001,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -43156,16 +43229,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -43260,16 +43333,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -43628,13 +43701,13 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ### Magnific moves creative production from tools to agents with Claude
 
 
+### How Runway is directing 60+ media models from one brief with Claude
+
+
 ### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
 
 
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
 
 ---
 
@@ -44275,16 +44348,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -44382,16 +44455,16 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ## Related stories
 
 
+### Magnific moves creative production from tools to agents with Claude
+
+
+### How Runway is directing 60+ media models from one brief with Claude
+
+
+### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
+
+
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude
-
-
-### A conversation with Puneet Mehta and Justin Wexler about how Netomi is enabling the agentic web with Claude
-
-
-### A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
 ---
 
@@ -44520,7 +44593,7 @@ Path: 18-Industry-UseCases/zapier-cowork-qa.md
 
 # How Zapier’s marketing and engineering teams use Claude Cowork to delegate real work
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -44660,7 +44733,7 @@ Path: 18-Industry-UseCases/zapier.md
 
 # Zapier builds an AI-first remote culture with Claude Enterprise
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -45209,10 +45282,10 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 ### Magnific moves creative production from tools to agents with Claude
 
 
+### How Runway is directing 60+ media models from one brief with Claude
+
+
 ### World Wide Technology brings enterprise infrastructure customers faster quotes and sharper insight with Claude
 
 
 ### Canto rebuilds its operating model around agents with Claude
-
-
-### How Doppel is building phishing defenses that repair themselves with Claude

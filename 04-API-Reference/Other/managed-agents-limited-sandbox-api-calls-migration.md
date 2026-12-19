@@ -2,21 +2,17 @@
 title: "Move Claude API calls out of limited sandboxes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls/migration"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-12T06:21:16Z"
+fetched_at: "2026-12-19T06:26:57Z"
 tags: ["api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Environments](managed-agents-environments.md)
+4.  [Claude API restrictions](managed-agents-limited-sandbox-api-calls.md)
+
 # Move Claude API calls out of limited sandboxes
 
-Copy page
-
-
-
 Find the keys and Claude API calls in your limited cloud sandboxes, move the calls out, and remove other organizations’ keys.
-
-Copy page
-
-
 
 ## Who needs to migrate
 
@@ -114,3 +110,5 @@ Match an error to its cause and fix
 [Claude API calls that fail from limited sandboxes](managed-agents-limited-sandbox-api-calls-rejected-calls.md)
 
 Look up calls that fail, their errors, and when the errors apply
+
+[PreviousClaude API restrictions](managed-agents-limited-sandbox-api-calls.md)[NextTroubleshoot Claude API calls from limited sandboxes](managed-agents-limited-sandbox-api-calls-troubleshooting.md)

@@ -2,7 +2,7 @@
 title: "Bringing memory to teams | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/memory"
 category: "19-Reference"
-fetched_at: "2026-12-18T06:28:08Z"
+fetched_at: "2026-12-19T06:27:16Z"
 tags: ["news-research"]
 ---
 

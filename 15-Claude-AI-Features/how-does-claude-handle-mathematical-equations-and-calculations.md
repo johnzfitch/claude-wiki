@@ -2,7 +2,7 @@
 title: "How does Claude handle mathematical equations and calculations? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10366421-how-does-claude-handle-mathematical-equations-and-calculations"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:27:59Z"
+fetched_at: "2026-12-19T06:26:41Z"
 tags: ["claude-ai"]
 ---
 

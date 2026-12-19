@@ -2,21 +2,13 @@
 title: "Manage the IP allowlist with the Admin API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:24:29Z"
+fetched_at: "2026-12-19T06:26:36Z"
 tags: ["api"]
 ---
 
 # Manage the IP allowlist with the Admin API
 
-Copy page
-
-
-
 Read and replace your organization’s IP allowlist from the systems that manage your networks.
-
-Copy page
-
-
 
 Suppose your organization’s [IP allowlist](manage-claude-ip-allowlist.md) is on and your office moves to a new IP address. The allowlist blocks requests from that address until someone adds it. With the Admin API, your own systems can make that change or any other change to the list, such as removing ranges that you no longer use. They can also read the list to audit it.
 
@@ -67,9 +59,11 @@ Every request must include the [`anthropic-version` header](../Endpoints/version
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -119,9 +113,11 @@ Every request must include the [`anthropic-version` header](../Endpoints/version
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -253,3 +249,5 @@ Errors follow the format in [Claude API errors](../Endpoints/errors.md). The cod
 | 409 `ip_allowlist_busy` | Another change to the organization was in progress. Wait a few seconds, and send the request again. |
 | 429 | You are over a rate limit. Wait for the time in the `retry-after` header. |
 | 503 | The list couldn’t be read or saved, or the save couldn’t be confirmed. Read the list, and then try again. |
+
+[PreviousIP allowlisting (beta)](manage-claude-ip-allowlist.md)

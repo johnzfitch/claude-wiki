@@ -1,9 +1,8 @@
 ---
 title: "Descript Claude Platform (API) case study | Claude by Anthropic"
-source_url: "https://www.claude.com/customers/descript"
+source_url: "https://www.anthropic.com/customers/descript"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:28:20Z"
-last_modified: "Fri, 18 Dec 2026 06:23:40 GMT"
+fetched_at: "2026-12-19T06:27:54Z"
 tags: ["agents", "api", "case-studies"]
 ---
 
@@ -55,7 +54,7 @@ Claude Platform
 
 Use the Claude API to create new user experiences, products, and ways to work with the most advanced AI models on the market.
 
-[Read more](https://www.claude.com/platform/api)
+[Read more](https://www.anthropic.com/platform/api)
 
 ## The solution
 
@@ -106,7 +105,7 @@ Usage is charged at API rates, based on what your team uses. Annual commitment r
 
 [Get the Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_customers_descript)
 
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
 
 [Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 

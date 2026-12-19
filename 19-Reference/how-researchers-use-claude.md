@@ -2,7 +2,7 @@
 title: "How scientists use Claude \\ Anthropic"
 source_url: "https://www.anthropic.com/research/how-researchers-use-claude"
 category: "19-Reference"
-fetched_at: "2026-11-14T06:26:28Z"
+fetched_at: "2026-12-19T06:27:29Z"
 tags: ["news-research", "search"]
 ---
 
@@ -40,7 +40,7 @@ See more...
 
 Related articles
 
-- Societal Impacts
+- Economics
 
   May 27, 2026
 
@@ -301,9 +301,9 @@ Wang, Hanchen et al., “Scientific Discovery in the Age of Artificial Intellige
 
 09To identify artifacts for each Claude session, we use a classifier introduced in our [prior work](economic-index-june-2026-report.md) (Massenkoff et al. 2026). The classifier identifies the most prominent output Claude produced in the exchange. We categorize the more granular responses into two buckets: written artifacts and technical artifacts. Written artifacts primarily include documents, reports, academic papers, or presentations. Technical artifacts primarily include software output, such as scripts, code fixes, and data and charts. Artifacts that are not written or technical artifacts include analyses or summaries and explanations or advice.[](#footnote-ref-9)
 
-## Authors & acknowledgements
+## Acknowledgments
 
-### Acknowledgements
+### Acknowledgments
 
 Cristian Alamos, Bailey Bova, Tom Chivers, Lauren Cottrell, Eleanor Dorfman, Adam Farina, Deep Ganguli, Rebecca Hiscott, Chad Jones, Anneke Jong, Aisling Keenan, Anton Korinek, Eva Lyubich, Paruul Maheshwary, Miles McCain, Teddy McGuire, Ankur Rathi, Santi Ruiz, Szymon Sacher, David Saunders, Monika Tuchowska, Nick Turner, Heather Whitney, Kim Withee, Jack Clark.
 

@@ -2,7 +2,7 @@
 title: "What are skills? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12512176-what-are-skills"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:27:21Z"
+fetched_at: "2026-12-19T06:26:48Z"
 tags: ["agents", "claude-code", "skills"]
 ---
 

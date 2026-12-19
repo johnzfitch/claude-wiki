@@ -2,7 +2,7 @@
 title: "Microsoft 365 connector security guide | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide"
 category: "14-Connectors"
-fetched_at: "2026-12-18T06:27:44Z"
+fetched_at: "2026-12-19T06:27:21Z"
 tags: ["connectors", "security"]
 ---
 
@@ -23,7 +23,9 @@ This guide has a section for each account type:
 
 ## Work or school accounts
 
-The connector operates as a **secure proxy**, and your original Microsoft 365 documents, emails, and files remain in your tenant. The connector only retrieves data on-demand during active queries and doesn’t cache file content. For some files and email attachments, Claude can request the original through the connector and save a copy outside Microsoft 365, in the cloud environment or on the computer where Claude is running. This is rolling out gradually and isn't available to every organization. Credentials are encrypted and managed by Anthropic's backend infrastructure. The MCP server itself doesn’t store or manage these credentials. Microsoft's Azure SDK handles the On-Behalf-Of token exchange and caching on a per-user basis for accessing the Graph API.
+The connector operates as a **secure proxy**, and your original Microsoft 365 documents, emails, and files remain in your tenant. The connector retrieves data on-demand during active queries and doesn’t cache file content. Claude Duet also checks your connected apps every few hours and for its morning brief.
+
+For some files and email attachments, Claude can request the original through the connector and save a copy outside Microsoft 365, in the cloud environment or on the computer where Claude is running. This is rolling out gradually and isn't available to every organization. Credentials are encrypted and managed by Anthropic's backend infrastructure. The MCP server itself doesn’t store or manage these credentials. Microsoft's Azure SDK handles the On-Behalf-Of token exchange and caching on a per-user basis for accessing the Graph API.
 
 ### Restrict access
 
@@ -123,7 +125,7 @@ Owners and Primary Owners can connect a Microsoft Entra tenant and choose Micros
 
 **Data flow**
 
-- Documents and other content are retrieved **only during active queries**
+- Documents and other content are retrieved **during active queries and when Claude Duet checks your connected apps**
 
 - **Tool call results** from the connector that are **part of stored chats are retained**
 

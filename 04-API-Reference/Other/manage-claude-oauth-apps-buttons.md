@@ -22,11 +22,11 @@ Add the button that sends a customer from your product to Claude’s approval pa
 
 Claude Platform OAuth is a Beta Service: prerelease software provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Endpoints, parameters, and behavior can change during the beta. It might not be suitable for production use.
 
-This page lists the HTML, CSS, colors, sizes, and logo of the **Link your Claude organization** button for [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md).
+This page lists the HTML, CSS, colors, sizes, and logo of the **Link your Claude organization** button for [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md).
 
 ## Linked billing button
 
-For [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md), use this phrase: **Link your Claude organization**.
+For [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md), use this phrase: **Link your Claude organization**.
 
 The `href`, `/claude/billing/link` in the sample, points to your back end’s [route that starts the approval](manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md#send-them-to-approve). For how you may use the Claude name and logo, see the [Linked Billing Beta Terms](https://www.anthropic.com/legal/linked-billing-terms). The sample needs the [button CSS](#copy-the-html-and-css).
 

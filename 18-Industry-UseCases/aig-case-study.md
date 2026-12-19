@@ -2,13 +2,11 @@
 title: "AIG Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/aig-case-study"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:28:11Z"
+fetched_at: "2026-12-19T06:27:59Z"
 tags: ["case-studies"]
 ---
 
 # Reinventing commercial underwriting
-
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 ### Results
 

@@ -12,7 +12,7 @@ Claude Platform gives you programmatic access to the same Claude models used in 
 
 Search⌘KCtrlK
 
-[Quickstart](../../01-Getting-Started/get-started.md)[Get API key](platform-claude-com-playground.md)
+[Quickstart](../../01-Getting-Started/get-started.md)[Get API key](spending-cost.md)
 
 /claude-api build an agent that triages our support queue nightly. Start a new project for it.
 

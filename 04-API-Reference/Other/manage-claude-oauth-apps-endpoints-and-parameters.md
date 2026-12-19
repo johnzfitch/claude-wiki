@@ -2,27 +2,21 @@
 title: "OAuth endpoints and parameters - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/endpoints-and-parameters"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:24:16Z"
+fetched_at: "2026-12-19T06:26:25Z"
 tags: ["api", "authentication", "authorization", "cli", "oauth"]
 ---
 
+2.  [Claude Platform OAuth](manage-claude-oauth-apps-overview.md)
+
 # OAuth endpoints and parameters
 
-Copy page
-
-
-
 The endpoints, parameters, scopes, OAuth tokens, lifetimes, and errors of Claude Platform OAuth, in the order a request uses them.
-
-Copy page
-
-
 
 
 
 Claude Platform OAuth is a Beta Service: prerelease software provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Endpoints, parameters, and behavior can change during the beta. It might not be suitable for production use.
 
-In request order, this page lists the values that [Claude Platform OAuth](manage-claude-oauth-apps-overview.md) requests use and then the [terms used on these pages](#terms).
+In request order, this page lists the values that [Claude Platform OAuth](manage-claude-oauth-apps-overview.md) requests use and then the [terms used on these pages](#terms). For sign-in requests, also use [Sign-in scopes, tokens, and claims](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-scopes-tokens-and-claims) and follow that page where the two differ.
 
 ## Endpoints
 
@@ -51,6 +45,8 @@ These rules apply to each request:
 - **Body:** It can be JSON or form-encoded (`application/x-www-form-urlencoded`). Set the `Content-Type` header to match.
 - **Query string:** `auth.claude.com` rejects credentials in a URL query string.
 - **HTTP Basic:** Don’t send an HTTP Basic `Authorization` header. `auth.claude.com` doesn’t read credentials from it, and the PAR endpoint can refuse a request that has one.
+
+This page shows client assertions. A confidential client can use a [client secret](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-setup#use-a-client-secret) instead: send `client_secret` in the request body in place of `client_assertion_type` and `client_assertion`.
 
 ### Client assertion claims
 
@@ -125,7 +121,7 @@ After the person approves, `auth.claude.com` redirects the browser to your `redi
 ### Scopes
 
 | Scope | Description |
-|:---|:---|
+|----|----|
 | `billing:attribution` | A connection that lets you bill a customer’s Claude organization for the Claude API requests that the customer directs you to make. Send it alone or with `offline_access`. |
 | `offline_access` | Also gives your app a refresh token. On a billing connection, send it only together with `billing:attribution`. |
 | `org:billing_attribution` | Deprecated: use `billing:attribution`. See [If you still use the deprecated scope](manage-claude-oauth-apps-linked-billing-set-up-your-app.md#if-you-still-use-the-deprecated-scope). |
@@ -267,7 +263,7 @@ For most refusals, the revocation endpoint returns HTTP 400 and a JSON body with
 | `invalid_request` | A parameter is missing or invalid: none or more than one of `token`, `connection_id`, and `user_profile_id`, a malformed ID, or a credential in the URL query string |
 | `invalid_request` | The user profile has too many connections for one request. It might have ended some, so end the rest with each `connection_id`. |
 | `invalid_client` | `auth.claude.com` couldn’t authenticate your app. Check your client assertion against [Client assertion claims](#client-assertion-claims). Your app’s **Client authentication history** doesn’t record this endpoint. |
-| `unauthorized_client` | Your app isn’t set up for this request. Contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or your Anthropic account team if you have one. |
+| `unauthorized_client` | Your app isn’t set up for this request. Contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or your Anthropic account team if you have one. |
 
 Other refusals carry only a status, and their body might not be JSON. When such a body is JSON, its `error` is an object, not a string:
 
@@ -310,6 +306,8 @@ These meanings apply only to Claude Platform OAuth.
 | Pushed authorization request (PAR) | A request in which your back end sends the authorization parameters to `auth.claude.com` and gets a `request_uri` to use in the browser redirect |
 | Workload Identity Federation | The Claude Console feature where your organization registers your identity provider so that Anthropic accepts JWTs signed with your keys |
 | User profile | A record in your own Claude organization that stands for one of your customers |
-| Connection | The record that ties a customer’s Claude organization to one of your user profiles, created when the customer links your app. Its ID starts with `ocon_`. |
+| Connection | The record of a link to your app, with an ID that starts with `ocon_`. A customer’s connection ties their Claude organization to one of your user profiles. A [sign-in connection](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-connections) ties a person’s Claude account to your app. |
 | Service account | A non-human account in your Claude organization. Your app’s operator service account is the one your back end authenticates as to bill a customer. |
-| Connection’s OAuth tokens | The access token that `auth.claude.com` returns for a connection and the refresh token it returns with `offline_access`. The access token can bill only that connection’s customer. |
+| Connection’s OAuth tokens | The access token that `auth.claude.com` returns for a connection and the refresh token it returns with `offline_access`. A customer’s access token can bill only that customer. A sign-in connection’s access token can’t bill anyone. |
+
+[PreviousClaude Platform OAuth](manage-claude-oauth-apps-overview.md)[NextButtons](manage-claude-oauth-apps-buttons.md)

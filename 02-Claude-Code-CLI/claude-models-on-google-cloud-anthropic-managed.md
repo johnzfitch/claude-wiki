@@ -2,8 +2,8 @@
 title: "Claude Code with Claude Models on Google Cloud (Anthropic managed) - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:26:31Z"
-last_modified: "Fri, 18 Dec 2026 05:38:07 GMT"
+fetched_at: "2026-12-19T06:26:15Z"
+last_modified: "Sat, 19 Dec 2026 04:48:17 GMT"
 tags: ["claude-code"]
 ---
 
@@ -17,6 +17,7 @@ Back to top
 - [Pin model versions](#pin-model-versions)
 - [Environment variables](#environment-variables)
 - [Claude Code features that aren’t available](#claude-code-features-that-aren%E2%80%99t-available)
+- [Auto mode checks](#auto-mode-checks)
 - [Troubleshooting](#troubleshooting)
   - [No workspace ID found](#no-workspace-id-found)
   - [No project was given](#no-project-was-given)
@@ -35,20 +36,23 @@ Configure Claude Code to use the Claude API that Anthropic runs through your Goo
 
 Copy pageCopy page
 
-Claude Models on Google Cloud (Anthropic managed) is the Claude API, run by Anthropic and reached through your Google Cloud project. To use it from Claude Code, sign in to Google Cloud and set three environment variables.
+Claude Models on Google Cloud (Anthropic managed) is the Claude API, run by Anthropic and reached through your Google Cloud project. To use it from Claude Code, sign in to Google Cloud and set three environment variables. To use it in the **Code** tab of the Claude Desktop app, follow the [Claude Desktop setup guide](https://claude.com/docs/third-party/claude-desktop/google-cloud-anthropic-managed).
 
 Google Cloud also offers Claude through Google Cloud’s Agent Platform, formerly Vertex AI, which Google manages. If you use Agent Platform, follow [Claude Code on Google Cloud’s Agent Platform](google-vertex-ai.md) instead. To find out which one you use, see [Which offering are you using?](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-overview.md#which-offering-are-you-using)
 
-Before you start, [install Claude Code](../01-Getting-Started/setup.md#install-claude-code) v2.1.307 or later. To check your version, run `claude --version` in your shell. To update, run `claude update`.
-
 ## [](#prerequisites)Prerequisites
 
+Before you start, make sure you have the following:
+
+- [Claude Code](../01-Getting-Started/setup.md#install-claude-code) v2.1.307 or later
 - A Google Cloud project where the [account setup](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#set-up-your-account) is complete
 - The `roles/claude.user` [IAM role](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#iam-roles) on that project, for each Google account or service account that runs Claude Code
 - Your project ID and your [workspace ID](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#find-your-workspace-id), which starts with `wrkspc_`
 - The [gcloud CLI](https://cloud.google.com/sdk/docs/install), if you sign in with a Google account rather than with a service account key file
 
 ## [](#set-up-claude-code)Set up Claude Code
+
+To connect Claude Code to your Google Cloud project, follow these steps:
 
 1
 
@@ -64,7 +68,7 @@ Run this command in your shell, and sign in with the Google account that has the
 gcloud auth application-default login
 ```
 
-Run it even if you’ve already run `gcloud auth login`.If `GOOGLE_APPLICATION_CREDENTIALS` is set, unset it. While that variable is set, Claude Code uses the file it names and ignores the credentials that the command saves.
+If `GOOGLE_APPLICATION_CREDENTIALS` is set, unset it. While that variable is set, Claude Code uses the file it names and ignores the credentials that the command saves.
 
 In the shell or CI job that runs Claude Code, set `GOOGLE_APPLICATION_CREDENTIALS` to the path of a [service account key file](https://docs.cloud.google.com/iam/docs/keys-create-delete). For other credential sources, see [how to authenticate](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#authentication).
 
@@ -84,13 +88,21 @@ Add three variables to the `env` block of your [user settings file](settings.md)
 }
 ```
 
-Use your own project ID and [workspace ID](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#find-your-workspace-id) in place of `my-project-id` and the `wrkspc_` value. To configure a single shell or a CI job instead, set the same three variables in that environment.You don’t need to log in to an Anthropic account, or to log out of one.
+Use your own project ID and [workspace ID](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#find-your-workspace-id) in place of `my-project-id` and the `wrkspc_` value.To configure a single shell or a CI job instead, set the same three variables in that environment.
 
 3
 
-Start Claude Code and check the provider
+Check the provider
 
-Run `claude` in your shell, then run `/status` at the Claude Code prompt. The `API provider` line contains `on Google Cloud`, and the lines after it show your `Workspace ID`, `GCP project`, and `GCP location`. To print the same lines from your shell or a CI job, run [`claude auth status --text`](cli-reference.md).If you see `on Google Cloud`, send a prompt, or run `claude -p "hello"` in a CI job. A reply confirms that your credentials and IAM role work. If you don’t see it, or Claude Code shows an error, [troubleshoot the provider setup](#troubleshooting).
+Run `claude` in your shell, then run `/status` at the Claude Code prompt. In a CI job, run [`claude auth status --text`](cli-reference.md) instead. Confirm that the `API provider` line contains `on Google Cloud`.
+
+4
+
+Send a test prompt
+
+If the `API provider` line contains `on Google Cloud`, send a prompt, or run `claude -p "hello"` in a CI job. A reply confirms that your credentials and IAM role work.
+
+If you don’t see `on Google Cloud`, or Claude Code shows an error, [troubleshoot the provider setup](#troubleshooting).
 
 ### [](#set-up-claude-code-for-a-team)Set up Claude Code for a team
 
@@ -115,6 +127,8 @@ Use the Claude API model IDs that you want from [Models overview](../20-Models/a
 
 ## [](#environment-variables)Environment variables
 
+This table lists the environment variables for this provider:
+
 | Variable | Required | Description |
 |----|----|----|
 | `CLAUDE_CODE_USE_ANTHROPIC_GOOGLE_CLOUD` | Yes | Set to `1` to send model requests to Claude Models on Google Cloud (Anthropic managed) |
@@ -136,6 +150,13 @@ With Claude Models on Google Cloud (Anthropic managed), the features you can’t
 - [Server-managed settings](../13-Enterprise-Admin/server-managed-settings.md). To enforce settings for your team, use [managed settings](../13-Enterprise-Admin/managed-settings.md) on each machine instead
 
 To see other features that are unavailable or partially supported, select the **Google Cloud (Anthropic managed)** tab in the [feature availability summary](feature-availability.md#summary-by-provider).
+
+## [](#auto-mode-checks)Auto mode checks
+
+In [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode), Claude Code asks Claude Models on Google Cloud (Anthropic managed) by default to check Claude’s actions before they run. For what happens in a session without the checks, see [Server-side classifier review](permission-modes.md#server-side-classifier-review). To confirm the checks are running for the main conversation, use the test that matches how you connect:
+
+- **Directly**: on Claude Code v2.1.319 or later, send a prompt in auto mode and wait for the reply. Then run `/status` and look for `Enabled` in the **Auto mode server** row.
+- **Through a gateway or proxy**: follow [Debug auto mode checks](../13-Enterprise-Admin/llm-gateway-protocol.md#debug-auto-mode-checks).
 
 ## [](#troubleshooting)Troubleshooting
 

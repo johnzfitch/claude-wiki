@@ -2,47 +2,51 @@
 title: "Session threads - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/session-threads"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:24:32Z"
+fetched_at: "2026-12-19T06:26:59Z"
 tags: ["api"]
 ---
 
+2.  [Multiagent orchestration](managed-agents-multiagent-orchestration.md)
+
 # Session threads
-
-Copy page
-
-
 
 List, interrupt, and archive the threads of a multiagent session, read their events, and handle tool permissions across them.
 
-Copy page
+Primary threadRunning
 
-
+ResearcherIdle
 
-Session threads
-
-Beta
+ReviewerArchived
 
 Feature of  
-[Multiagent orchestration](managed-agents-multiagent-orchestration.md)
+- [Multiagent orchestration](managed-agents-multiagent-orchestration.md)
 
-[Models](#feature-availability)  
-- All models
+Status  
+Beta
 
-[APIs](#feature-availability)  
-- Managed Agents
+Models  
+- All models
 
-[Cloud platforms](#feature-availability)  
-- Claude API
-- Amazon Bedrock
-- Claude Platform on AWS
-- Claude Models on Google CloudAnthropic managed
+APIs  
+- Managed Agents
 
-[Beta header](#feature-availability)  
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
 - 
   Copy`managed-agents-2026-04-01`
 
-[Data handling](#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 In a [multiagent session](managed-agents-multiagent-orchestration.md), each agent works in its own **session thread**. This page covers how to list, interrupt, and archive threads, the events they send, and how tool permissions work across them. A [workflow run](managed-agents-workflow-runs.md) creates session threads too.
 
@@ -82,6 +86,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -119,6 +127,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -154,6 +166,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -182,6 +198,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -228,9 +248,9 @@ In a workflow run, the server runs a workflow: a program that the primary thread
 
 A thread’s stream doesn’t replay earlier events. Right after `session.thread_created`, the event list of a run’s thread can be empty, because the server writes the thread’s first event after it. So open the thread’s stream first, then list the thread’s events, and skip each streamed event whose `id` the list returned.
 
-Stream session thread events
+Stream session thread eventsStream session thread events
 
-List session thread events
+List session thread eventsList session thread events
 
 Stream session thread events
 
@@ -251,6 +271,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -292,6 +316,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -350,6 +376,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -372,10 +402,7 @@ The previous pattern answers the calls that an idle event lists. On the primary 
 
 ## Availability
 
-Session threads
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Session threads are the same across all supported platforms.
@@ -383,81 +410,76 @@ Availability requirements for Session threads are the same across all supported 
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousMultiagent orchestration](managed-agents-multiagent-orchestration.md)[NextWorkflow runs](managed-agents-workflow-runs.md)

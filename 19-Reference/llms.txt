@@ -63940,7 +63940,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -161183,7 +161183,7 @@ Our priority was to safely release Fable as soon as we could, even at the cost o
 
 ### A new data retention policy
 
-Finally, we’re making a change to the way we handle business customer data for Fable 5, Mythos 5, and future models with similar or higher capability levels. We will require 30-day retention for all traffic on Mythos-class models, on both first- and third-party surfaces. We won’t use this data to train new Claude models, or for any non-safety-related purpose, and we’ve instituted new privacy protections including logging all human access to the data and ensuring its deletion after 30 days in almost all cases (see [this post](../20-Models/data-retention-practices-for-covered-models-claude-help-center.md) for further details). The data will help us defend against complex and novel attacks (including new jailbreaks and attacks that operate across many requests) as well as help us identify and reduce false positives.
+Finally, we’re making a change to the way we handle business customer data for Fable 5, Mythos 5, and future models with similar or higher capability levels. We will require 30-day retention for all traffic on Mythos-class models, on both first- and third-party surfaces. We won’t use this data to train new Claude models, or for any non-safety-related purpose, and we’ve instituted new privacy protections including logging all human access to the data and ensuring its deletion after 30 days in almost all cases (see [this post](https://support.claude.com/en/articles/15425996) for further details). The data will help us defend against complex and novel attacks (including new jailbreaks and attacks that operate across many requests) as well as help us identify and reduce false positives.
 
 ## Claude Mythos 5 and the trusted access program
 
@@ -174710,9 +174710,9 @@ Claude Opus 4.8 is available everywhere today. Pricing for regular usage is unch
 
 ---
 
-## This system card describes Claude Opus 5.5, the latest Opus-class large…
+## Claude Opus 5 5 System Card B473Df8343
 
-Source: https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude+Opus+5.5+System+Card.pdf
+Source: https://www.anthropic.com/claude-opus-5-5-system-card
 Path: 19-Reference/claude-opus-5-5-system-card.md
 
 This system card describes Claude Opus 5.5, the latest Opus-class large language model
@@ -190766,7 +190766,7 @@ Promoting memories into a new session (a form of *context injection*) must be do
 
 ### Dreaming can focus memory on a specific goal
 
-Dreaming can also shape how memory grows. An assistant like [Claude Duet](../15-Claude-AI-Features/get-started-with-claude-duet.md), for example, often benefits from having memories that are organized around the person it’s helping, and dreaming can be tuned to build memory in service of a particular goal.
+Dreaming can also shape how memory grows. An assistant like [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet), for example, often benefits from having memories that are organized around the person it’s helping, and dreaming can be tuned to build memory in service of a particular goal.
 
 The instructions that guide how memory grows differ by task and tell Claude what information actually matters. For example, one task in the LAB benchmark simulates a company acquisition and provides a set of contracts. The brief is graded on whether it correctly describes the contract terms.
 
@@ -230998,7 +230998,7 @@ Disrupting such networks will take coordinated work among governments, technolog
 
 We will keep working with partners to act on what we learned from this investigation, and to disrupt this and similar networks.
 
-*Download the GTG-23003 [Indicators of Compromise](https://assets.claude.com/75a49f7dab893ae591e509fb1603a791255d61ea.zip) and [YARA rule](https://assets.claude.com/a7e20869b15c9d21dbed8dc5ab20224257df0d39.zip) here*.
+*Download the GTG-23003 [Indicators of Compromise](https://assets.claude.com/ff2bdcd8252ebb4b9f50f4ef892e67afda606874.zip) and [YARA rule](https://assets.claude.com/a7e20869b15c9d21dbed8dc5ab20224257df0d39.zip) here*.
 
 ## Footnotes
 
@@ -231209,7 +231209,7 @@ ClaudeBot is our training crawler, and we treat rules that name it directly as m
 
 - **If your robots.txt file doesn’t mention ClaudeBot**, we follow the general setting described above.
 
-You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#43202f22362726212c3703222d372b312c332a206d202c2e)** from an email that includes the domain you’re asking about.
+You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#c3a0afa2b6a7a6a1acb783a2adb7abb1acb3aaa0eda0acae)** from an email that includes the domain you’re asking about.
 
 You can be notified of substantial changes to this article by clicking here and completing the form:
 
@@ -233710,7 +233710,7 @@ We will use Anthropic Interviewer to ask you about your work, what changes you�
 
 We will analyze the insights from this study as part of our economic research, publish our findings, and use this to improve our models and services in ways that reflect what we’ve learned. The data we collect through this study will be processed according to our [Supplemental Privacy Policy](https://privacy.claude.com/en/articles/14139821-supplemental-anthropic-interviewer-privacy-policy). We may also include de-identified responses in published findings, from users who opt in. [Learn more.](https://privacy.claude.com/en/articles/12996960-how-does-anthropic-interviewer-collect-and-use-my-data)
 
-*If you have further questions, reach out via the message icon in the lower right corner of our [Help Center](../15-Claude-AI-Features/how-to-get-support.md).*
+*If you have further questions, reach out via the message icon in the lower right corner of our [Help Center](https://support.claude.com/en/articles/9015913-how-to-get-support).*
 
 ---
 
@@ -243329,6 +243329,96 @@ In the future, frontier model releases will become increasingly high-stakes. Cap
 
 ---
 
+## Expanding our safeguards on AI research \ Anthropic
+
+Source: https://www.anthropic.com/news/expanding-safeguards-ai-research
+Path: 19-Reference/expanding-safeguards-ai-research.md
+
+# Expanding our safeguards on AI research
+
+Published  
+Dec 18, 2026
+
+[Safeguards](safeguards.md)
+
+Topics  
+- [Safeguards](https://www.anthropic.com/search?topic=safeguards)
+- [Responsible Scaling Policy](https://www.anthropic.com/search?topic=responsible-scaling-policy)
+- [Claude Opus](https://www.anthropic.com/search?topic=claude-opus)
+- [National security](https://www.anthropic.com/search?topic=national-security)
+- [Training](https://www.anthropic.com/search?topic=training)
+- [Transparency](https://www.anthropic.com/search?topic=transparency)
+
+See more...
+
+Related articles
+
+- Frontier Red Team
+
+  Sep 10, 2026
+
+  [Measuring tactical intelligence targeting and conventional weapons capabilities of AI models](intelligence-targeting-conventional-weapons-capabilities.md)
+
+[View more](https://www.anthropic.com/search?topic=safeguards)
+
+*By Sam McCandlish, Co-Founder and Responsible Scaling Officer*
+
+### Overview
+
+We’re expanding safeguards on the use of Claude for AI research. Starting with our next Opus model, we will block research on pretraining, the first stage of building large language models (LLMs). Since launching Claude Fable 5.2, we’ve also made targeted changes to how we train publicly released models, in order to slow how quickly each new model improves at LLM research and development. Both measures are designed to keep these models from advancing substantially beyond the capabilities of Claude Opus 5.5 in this area.
+
+We aren’t blocking all AI research. Coding and machine-learning work on models other than LLMs (e.g., financial models, recommendation systems, or fraud prevention tools) aren’t targeted. But the blocks won’t be perfect and may flag some work we didn’t mean to block, especially work related to LLM training. Any blocks will be visible to the user, and when they’re applied, users can continue blocked work on an earlier Claude model.
+
+AI is becoming better at finding algorithms that make AI more powerful. When such algorithms are discovered, they’re hard to keep under wraps. I don’t want Claude to help build dangerous models without safeguards, or to feed an intelligence explosion that humans can’t control. I also don’t want Claude to help authoritarian governments such as China’s close the gap with democracies.
+
+We don’t train Claude to sabotage work, hide its abilities, or mislead people. Some people suspect otherwise, and that’s partly our fault: in June, we launched a safeguard that weakened Claude’s responses without telling users when it affected their requests. We did this so that we could target the safeguard more narrowly and launch more quickly with fewer false positives. We quickly [updated it](https://x.com/ClaudeDevs/status/2064949876463645026?a=T4RC8V4hwjKtzwBTvr4&s=20) to visibly fall back to an earlier model, but triggering the safeguard invisibly was the wrong choice.
+
+Unlike that safeguard, our training changes aren’t triggered by certain requests. They’re part of the model itself and slow how quickly Claude improves in these areas by limiting what it knows. They don’t target how it acts.
+
+We expect this approach to be unpopular, and we know it’s already frustrated some of our customers. But we think it’s the right thing to do for safety, and an important way to reduce the risks of accelerating AI development. Our internal research models do not have these limits, for reasons I explain below.
+
+### Why we’re limiting Claude’s AI research capabilities
+
+One way to boost an AI model’s capabilities is to give it more computing power. Another way is to improve its algorithms, so that it can do the same work with fewer chips. These improvements are called *compute multipliers* (CMs). Researchers find small ones regularly. A medium-size compute multiplier might halve the number of chips needed to train a model to a given level of capability. CMs also compound, meaning that three multipliers that each halve compute demand would, together, divide it by eight. [As I’ve written before](https://x.com/Sam_McCandlish/status/2128885908955160845), better algorithms are a large part of why our models take much less computing power to train than people tend to assume.
+
+It’s relatively easy to control the spread of powerful chips, which can only be made in a few highly specialized factories. But compute multipliers are ideas. They can be found in cheap experiments, and can spread via published papers, leaks, or shared code—or simply by researchers changing jobs. Once shared, they cannot be recalled.
+
+Labs guard their compute multipliers closely. Discovering them has required extensive work by skilled researchers, but models are becoming better at finding them, which could let many more developers build powerful models with less compute. A multiplier that once took humans over a year to find might now be found by a state-of-the-art AI model in hours.
+
+There would be three main risks if anyone with a Claude account could discover compute multipliers:
+
+- **Dangerous models could spread.** We try to stop people from using Claude to build bioweapons or commit cyberattacks, but those controls are of limited use if people can simply use Claude to make a powerful new model that doesn’t refuse those requests.
+- **Progress could outpace human control.** Each compute multiplier leads to more capable models, which can themselves help find more multipliers. If this loop continues, it could soon become possible for models to [build themselves without human intervention](https://www.anthropic.com/institute/recursive-self-improvement)—without humans understanding what is happening. My co-founder Dario Amodei has said that it would be “[dangerous and ill-advised](https://darioamodei.com/post/we-must-pace-the-frontier-part-2)” for any company to do this, and I agree. The more places this loop is running, the harder it will be to control.
+- **China could catch up.** The most powerful AI should be built in democracies, where there are checks on government power. US labs are rarely more than six to 12 months ahead of the best Chinese models, and that lead rests on chips and algorithms. Export controls on chips are still important, but as I mentioned, the spread of algorithms is harder to contain. Chinese labs have tried to catch up by training models on Claude’s answers. We have defenses in place that [make this harder](distillation-defenses.md). But if those labs can use Claude to find their own compute multipliers, they don’t need to copy from us at all.
+
+More broadly, slowing the pace of AI development gives the industry and society time to agree on shared rules, and it gives safety work time to keep up with capabilities. It’s harder to [pace the frontier](https://darioamodei.com/post/we-must-pace-the-frontier) if Claude allows many more developers to push it forward, especially across labs and governments with different priorities and laws.
+
+### What we’re doing
+
+**Blocks with fallback.** Starting with our next Opus model, we’ll block work on LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes. We’re starting here because we think these are the areas of greatest risk. Most reinforcement learning (RL) and kernel work won’t be blocked on our next Opus model, but we expect to add more blocks to future models, possibly including on RL work. The blocks will be visible. Blocked work will fall back to an earlier Claude model automatically in our apps, and API developers can opt in.
+
+The blocks will apply to all users by default, partly because we often can’t tell who’s behind a request, and partly because compute multipliers spread quickly. If a startup or independent researcher publishes one in the morning, labs across the world could be using it by the afternoon. That means some legitimate research will be blocked, and sometimes some unrelated work, as well. This isn’t a judgment on anyone’s work, and we’re working on making the blocks more accurate.
+
+**Training changes.** We’re also limiting how much each new model improves at developing pretraining methods, AI architectures, and kernels. In areas like kernels, using training changes instead of blocks allows us to support more adjacent work, such as GPU code for video games. This also lets users benefit from newer models’ stronger reasoning, coding, and agentic capabilities across more areas. For the highest-risk work, we’ve found that training changes on their own aren’t enough to sufficiently reduce risk, so we also use blocks as “defense in depth.” I recognize we didn’t go into detail on our training changes when we disclosed them with the launch of Fable 5.2 in November—that’s partly why I’m writing this post.
+
+Our training changes aren’t triggered by particular requests. They’re part of the model itself, so they’re always there. They affect capability by limiting what Claude knows; they don’t target how it acts. We’ve taken care to make sure there’s minimal impact on behaviors and capabilities outside the specific AI R&D work we discuss above. Fable 5.2 was at least as honest as a version trained without the changes in an internal evaluation, and within noise of it on hallucination, general coding, and traditional machine-learning work.
+
+Claude can still behave in ways that we don’t intend. Sometimes it’s too cautious, and asks for approvals it doesn’t need or stops before it’s finished. We’re working to reduce these problems in future models, but our evidence doesn’t suggest that they’re caused by our safeguards for LLM research work, as these behaviors are also present in models without the changes.
+
+### What about our own work?
+
+We also use AI to build AI, and the same risks apply to our own work. But our research models don’t have the limits described above, so people might reasonably object that we’re keeping a capability for ourselves. I understand the suspicion, but we place these limits on released models for safety, and they come with commercial costs: they stop us from serving use cases that customers value.
+
+The difference between released and internal models is what we can do about the risks. When our models help us find a compute multiplier, we can guard it, test the models we build with it, and slow down if we need to. When a released model helps someone else find one, we can’t do any of that.
+
+Much of the danger comes from the risk of discoveries spreading, so we’ve been working hard to [strengthen security](https://www.anthropic.com/dec-2026-aird-risk-update) around our models and algorithms. We [delayed our next major pretraining run](https://darioamodei.com/post/we-must-pace-the-frontier-part-2#voluntary-actions-taken-by-anthropic-towards-these-principles) by at least six weeks, primarily to improve model-weight security and alignment, and we’re testing a [14-day waiting period](https://darioamodei.com/post/we-must-pace-the-frontier-part-2#voluntary-actions-taken-by-anthropic-towards-these-principles) before we use new frontier models on capabilities research. We also give external evaluators [employee-like access](an-update-on-independent-evaluators.md) to our systems, so they can check our safety and security work.
+
+These steps are voluntary. We would prefer them not to be: we [support laws](https://darioamodei.com/post/we-must-pace-the-frontier-part-2#proposed-principles-for-ai-legislation) that would apply to every frontier developer, including us, with waiting periods of perhaps 60–90 days and government power to block training runs or model releases.
+
+Although we can’t stop every advance from spreading, the risks of accelerating AI development will be much lower if each developer tackles these concerns head-on. Every frontier developer should disclose how its released models could speed up AI research, and what it’s doing about these risks.
+
+---
+
 ## Expanding our support for scientists \ Anthropic
 
 Source: https://www.anthropic.com/news/expanding-support-for-scientists
@@ -251829,7 +251919,7 @@ Description
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -271665,7 +271755,7 @@ See more...
 
 Related articles
 
-- Societal Impacts
+- Economics
 
   May 27, 2026
 
@@ -271926,9 +272016,9 @@ Wang, Hanchen et al., “Scientific Discovery in the Age of Artificial Intellige
 
 09To identify artifacts for each Claude session, we use a classifier introduced in our [prior work](economic-index-june-2026-report.md) (Massenkoff et al. 2026). The classifier identifies the most prominent output Claude produced in the exchange. We categorize the more granular responses into two buckets: written artifacts and technical artifacts. Written artifacts primarily include documents, reports, academic papers, or presentations. Technical artifacts primarily include software output, such as scripts, code fixes, and data and charts. Artifacts that are not written or technical artifacts include analyses or summaries and explanations or advice.[](#footnote-ref-9)
 
-## Authors & acknowledgements
+## Acknowledgments
 
-### Acknowledgements
+### Acknowledgments
 
 Cristian Alamos, Bailey Bova, Tom Chivers, Lauren Cottrell, Eleanor Dorfman, Adam Farina, Deep Ganguli, Rebecca Hiscott, Chad Jones, Anneke Jong, Aisling Keenan, Anton Korinek, Eva Lyubich, Paruul Maheshwary, Miles McCain, Teddy McGuire, Ankur Rathi, Santi Ruiz, Szymon Sacher, David Saunders, Monika Tuchowska, Nick Turner, Heather Whitney, Kim Withee, Jack Clark.
 
@@ -280198,7 +280288,7 @@ Compared to use cases that don’t involve software, software development is mor
 
 01Claude.ai conversations were specifically those from Claude.ai Free and Pro. This sample only includes Claude Code sessions powered by the first-party API (Claude Code can be powered by Anthropic first-party APIs or third party cloud provider APIs). All conversations used in our analysis across Claude.ai and Claude Code were from April 6-13, 2025. The initial sample was split evenly across Claude.ai and Claude Code and for Claude.ai, we applied a Claude-based filter to select conversations related to coding. To account for the filter, we renormalized analyses to equally weight Claude Code and Claude.ai interactions, where applicable.[](#footnote-ref-1)
 
-02The HTML numbers for Claude.ai are likely inflated slightly because [Artifacts](https://support.anthropic.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) leverage HTML. While we filter out Artifacts that are unrelated to coding, we don’t explicitly filter out Artifacts that contain coding-related content from the analysis because significant coding usage happens within Artifacts.[](#footnote-ref-2)
+02The HTML numbers for Claude.ai are likely inflated slightly because [Artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md) leverage HTML. While we filter out Artifacts that are unrelated to coding, we don’t explicitly filter out Artifacts that contain coding-related content from the analysis because significant coding usage happens within Artifacts.[](#footnote-ref-2)
 
 03Claude.ai usage does not include Claude For Work (Team and Enterprise plans) usage, which implies that enterprise numbers for Claude.ai specifically are likely undercounted because a significant amount of enterprise usage on Claude.ai occurs within the Claude For Work product.[](#footnote-ref-3)
 
@@ -306265,7 +306355,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -311440,7 +311530,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -322908,7 +322998,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -326730,7 +326820,7 @@ Description
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -327374,7 +327464,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -328782,7 +328872,7 @@ See more
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -330070,6 +330160,437 @@ https://aiindex.stanford.edu/report/
 
 
 CONTACT: POLICY@ANTHROPIC.COM                                                                                                                      APRIL 2023
+
+---
+
+## Progress on FlashProve: New features and improved efficiency \ Anthropic
+
+Source: https://www.anthropic.com/research/progress-on-flashprove
+Path: 19-Reference/progress-on-flashprove.md
+
+### 01System overview
+
+# **Progress on FlashProve: **New features and improved efficiency
+
+- [01System overview](#1-system-overview)
+- [02Performance](#2-performance)
+- [03Native inference vs. proved inference](#3-native-inference-vs-proved-inference)
+- [04Architecture hiding](#4-architecture-hiding)
+- [05Proof of safeguards](#5-proof-of-safeguards)
+- [06Techniques for a more efficient protocol](#6-techniques-for-a-more-efficient-protocol)
+- [07Techniques for floating-point computations](#7-techniques-for-floating-point-computations)
+- [08Trusting Claude’s work](#8-trusting-claudes-work)
+- [09Limitations and open problems](#9-limitations-and-open-problems)
+
+Published  
+Dec 17, 2026
+
+*Alex Allain (Anthropic), Alessandro Chiesa (EPFL, StarkWare), Miranda Christ (MIT, RESI), Rahul Dalal (Anthropic), Giacomo Fenzi (EPFL), Ben Mayer (Anthropic Fellows Program, MIT), Roy Rinberg (Anthropic), Guy Weissenberg (EPFL)*
+
+*Authors are listed in alphabetical order.*
+
+When you get a response from an AI model, you want to be confident that it was generated by the model you were promised. [FlashProve](provable-inference.md), the open-source research prototype we released in November, lets a provider attach a cryptographic proof that its replies are consistent with the model it committed to in advance, without revealing information about the weights.
+
+Today, we’re releasing an update to [FlashProve](https://github.com/anthropics/FlashProve) that brings these proofs closer to real-world use. Cryptographic proofs could help detect a compromised server that tampers with tokens or [swaps the model](https://www.primeintellect.ai/security/advisories/deepseek-v4-1-flash-model-substitution), and limit how much [data can be exfiltrated in replies](https://arxiv.org/abs/2511.02620). They could also help a service provider show that it is serving a particular model, which could help verify AI development pacing.
+
+These proofs are typically expensive to compute. To be broadly useful, they must be cheap enough to run on real workloads without giving up the properties that make them valuable: soundness (a false claim cannot pass, except with negligible probability), zero knowledge (the proof does not reveal secrets, such as a model's weights), and succinctness (the proof is short and quick to check).
+
+This release of FlashProve includes updates that make such proofs more practical and private, namely:
+
+- **Architecture hiding.** A model's architecture is often as closely guarded as its weights. In the previous release of FlashProve, the model architecture was assumed to be public. In this release, we use a method that obscures the architecture: the provider publishes only a class of architectures, written in a domain-specific language, and the commitment and proofs are designed to hide which model in the class it’s using. The language combines common blocks such as attention, mixtures of experts, and state-space layers. As a proof of concept, we hid two quite different models, Llama 4 Maverick and NVIDIA's Nemotron 3 Super.
+- **Proof of safeguards.** The same domain-specific language also allows specifying safeguard constraints on the inference computation, letting the provider prove that safeguards ran on the request and reply. The provider commits to both a model specification and a safeguard specification*,* then proves the result of an inference computation and the safeguard's result on the request and reply.
+
+We’ve also made FlashProve more efficient, brought it closer to native inference, and strengthened the formal guarantees of the executable verifiers:
+
+- **Improved efficiency.** Proving throughput is up to 30x higher than in our previous release: up to 3,680 tokens/sec per H100 on 1k-token requests (2,900 tokens/sec with architecture hiding), up from 110 tokens/sec. We attained this speedup despite using more precise versions of the model (10- and 12-bit integers rather than 4-bit). We estimate the overhead to be 3–5x the cost of vLLM’s prefill (4–7x with architecture hiding). Verifying takes 0.3–0.6 seconds on one CPU core at 1k tokens.
+- **Longer context windows.** The previous release of FlashProve proved requests of about 1k tokens. This release can prove requests of up to 8k tokens in short-context mode, or up to 256k tokens in long-context mode.
+- **Toward floating-point computations.** The previous release proved a 4-bit integer version of the model. This release can commit to the original weights in bf16 (a 16-bit floating-point format). The bf16 version is a research proof of concept: we fix our own rounding rule for floating-point computation, rather than reproducing the GPU's arithmetic (so small differences remain).
+- **A formally verified fast verifier.** In addition to a formally verified executable Lean verifier, we provide a fast verifier written in Rust. Using [Aeneas](https://github.com/AeneasVerif/aeneas), we formally prove that its core logic accepts only what the Lean verifier accepts (surrounding code and low-level speed optimizations are tested but carry no such guarantee). The Rust verifier also compiles to WebAssembly to run in a browser.
+
+In this post, we provide an overview of this release, report its performance and features, and outline the underlying techniques.
+
+*A note on the cryptography: This release of FlashProve, like the previous one, relies only on a widely used hash function (BLAKE2b), modeled as a [random oracle](https://en.wikipedia.org/wiki/Random_oracle). The design is plausibly post-quantum, and avoids “structured” assumptions such as factoring, discrete logarithms, and lattices. The design uses the hash function only as a “black box,” so replacing it with another one would not require any protocol redesign. The protocol itself remains a research prototype, with no independent security audit.*
+
+## 1. System overview
+
+This release of FlashProve introduces **substantial efficiency improvements** and **features (architecture hiding, safeguards)** that bring provable inference closer to practical use. Here we review the system’s setup and guarantees.
+
+### Setup
+
+FlashProve is a commit-and-prove zkSNARK (zero-knowledge Succinct Non-interactive ARgument of Knowledge) for inference computations. It targets *prefill,* the phase of inference in which the model processes an already-known token sequence in a single parallel forward pass. By contrast, during *decode*, tokens are generated one at a time, each requiring its own forward pass conditioned on all preceding tokens.
+
+One way to use FlashProve is as a *recomputation server.* In this setup (Figure 1):
+
+- The model provider commits to the secret weights of its model once.
+- The model provider’s inference server generates replies as usual.
+- A recomputation server, also run by the model provider, reruns the committed model over each batch of prompts and replies and produces a proof using FlashProve’s prover.
+- A client runs FlashProve’s verifier on the proof to verify its request.
+
+This approach has two advantages. First, generation (decode) produces one token at a time, whereas recomputation (prefill) processes the prompt and the whole reply in a single pass, with far higher throughput. Second, it separates serving from proving: the inference server does not need to be modified, and it can run an optimized engine and reply without waiting for a proof. The recomputation server runs the FlashProve prover afterward, off the critical path.
+
+### Guarantees
+
+A cryptographic proof shows that a reply is, on the whole, consistent with what an honest server could have plausibly sent; it does not guarantee a token-for-token match. However, in practice, an honest reply has little room to differ once the sampling seed is fixed. In [earlier experiments](https://arxiv.org/abs/2511.20621), a server and a verifier running the same model picked the same token at over 98% of positions. When they differed, there were typically only two or three plausible alternatives. We measure that plausibility using an estimator, in our case the Divergence-From-Reference ([DiFR](https://arxiv.org/abs/2511.20621)) score ([Section 3](progress-on-flashprove.md#3-native-inference-vs-proved-inference)). In this setting, a cryptographic proof guarantees that the bound on this score is correct, but the score is not a perfect measure (e.g., an honest reply may score badly, and a manipulated one may score well).^([^1])
+
+Even so, this weaker guarantee is useful in two ways:
+
+- **It limits data exfiltration***.* A compromised inference server could hide data (e.g., model weights) in its choice of tokens. If only some replies pass verification, the server can convey at most the logarithm of the number of passing replies, in bits, without being flagged. [Prior work](https://arxiv.org/abs/2511.02620) uses this idea to bound exfiltration through recomputation; however, this requires trusting the recomputation server. FlashProve instead uses a cryptographic proof to establish much of that trust.
+- **It can help detect when a different model has been used.** A single proof cannot be taken as a guarantee of the model used. Confidence requires proofs across many tokens and varied prompts, since a model that behaves differently will tend to drift from the committed one. This is statistical evidence that the served model behaves like the committed model. Yet close variants can still pass: in tests we served replies from a 4-bit version of the model and checked them against the committed 10-bit version; on English text, they generally passed (whereas replies from an entirely different model almost never did).
+
+## 2. Performance
+
+We have obtained substantial performance improvements over the previous release. We added new functionality through several **protocol variants,** each specialized for a different use case. Below, we describe these variants and their performance profiles.
+
+### Protocol variants
+
+This release includes three main protocol variants, which differ in data format and in whether they hide architecture.
+
+- **Fast variant.** The provider commits to model weights quantized to 10-bit integers. The architecture is public, as are some summary statistics of the weights, which are enough to fingerprint the model. This variant prioritizes performance at the cost of sharing information about the model; as such, it is more useful for proving inference of open-source models, where confidentiality of the weights is less critical.
+- **Architecture-hiding variant.** The provider commits to weights quantized to 12-bit integers. The proofs hide the architecture of the model as well as the weights.
+- **bf16 variant (“exact sums”).** The provider commits to the weights in bf16 (a 16-bit floating-point format) without quantizing them for a public architecture. In our prototype, we round numbers differently than GPUs do for floating-point computation. This proof of concept brings us one step closer to floating-point computation for provable inference.
+
+We discuss the effect of quantization in [Section 3](progress-on-flashprove.md#3-native-inference-vs-proved-inference) and architecture hiding in [Section 4](progress-on-flashprove.md#4-architecture-hiding).
+
+### Efficiency
+
+The table below shows the prover's speed (in tokens per second per H100), batch size (how many requests share one proof), how much a client downloads once and per proof, and the verifier's time for Llama 4 Maverick. We use this model for comparison with the previous release of FlashProve; this release supports a broad class of models, as discussed in [Section 4](progress-on-flashprove.md#4-architecture-hiding).
+
+**Variant**
+
+**Request length**
+
+**Tok/sec per H100**
+
+**Slower than vLLM prefill**
+
+**Batch size**
+
+**One-time download**
+
+**Proof size**
+
+**Verifier time**
+
+Previous release (4-bit)
+
+1k
+
+110
+
+94–170x
+
+1
+
+6.5 MB
+
+19 MB
+
+21 s
+
+Fast (10-bit)
+
+1k
+
+3,680
+
+3–5x
+
+344
+
+6 MB
+
+23 MB
+
+0.3 s
+
+128k
+
+430
+
+18–24x
+
+1
+
+11 MB
+
+47 MB
+
+0.9 s
+
+Arch. hiding (12-bit)
+
+1k
+
+2,900
+
+4–7x
+
+288
+
+7 MB
+
+24 MB
+
+0.3 s
+
+128k
+
+321
+
+24–33x
+
+1
+
+9 MB
+
+45 MB
+
+0.7 s
+
+bf16
+
+1k
+
+852
+
+12–22x
+
+104
+
+15 MB
+
+24 MB
+
+0.6 s
+
+Performance benchmarks for each variant on Llama 4 Maverick, compared to the previous release of FlashProve.
+
+### Context windows
+
+The previous release proved requests of about 1k tokens. Longer requests cost more to prove, because attention compares each token with the ones before it. We now support two modes:
+
+- **Short (up to 8k tokens):** Each request fits on one GPU, and many share a proof. All variants support this mode.
+- **Long (up to 256k tokens):** Each request is spread over several GPUs, and a proof holds about 128k tokens. The fast variant reaches 256k, and the architecture-hiding and bf16 variants reach 128k.
+
+Figure 2 shows proving speed by request length, and Figure 3 shows the slowdown relative to vLLM's prefill. The fast variant drops from 3,680 tokens/sec at 1k to 247 tokens/sec at 256k, which is still faster than the previous release at 1k. The bf16 variant speeds up at the switch to long mode (from 374 to 534 tokens/sec) because its long mode avoids committing to every attention score.^([^2]) These long bf16 speeds are best cases: in long, multi-turn chats, the prover often falls back to a much slower method. The verifier can also see that a fallback happened, which reveals at most one bit about the weights and the texts in the batch.
+
+These numbers are relatively optimistic. Real traffic costs more, since requests are padded and chat history is proved again at each turn. On synthetic loads, the fast variant took 6–16 times vLLM's serving time for chats and 160–190 times as long for long agent sessions.
+
+### Comparison with the previous release
+
+Previously, we ran the prover on one H100 rather than eight, and produced one proof per request rather than per batch. The proved statements were different, namely that the next token after the prompt was the model's greedy choice (a DiFR option existed, but only for greedy replies).
+
+We now take whole replies from vLLM, either greedy or sampled from a seed fixed in advance, and prove a bound on their DiFR score, which is weaker than an exact match ([Section 3](progress-on-flashprove.md#3-native-inference-vs-proved-inference)). We previously reported costs of 70 to 95 times vLLM's, at low and high load, respectively; we have since found a faster vLLM setup for high load (pipeline instead of tensor parallelism), against which the high-load figure climbs from 95 to about 170.
+
+## 3. Native inference vs. proved inference
+
+Our previous release, like much prior work on zero-knowledge proofs of inference \[[zkLLM](https://arxiv.org/abs/2404.16109), [zkGPT](https://home.cse.ust.hk/~kaichen/papers/zkgpt-security25.pdf)\], proved only integer-quantized models, whereas models in production typically run in floating point. This difference is part of a broader distinction between **native inference**, the computation performed by the provider's inference engine (e.g., vLLM) when it generates a reply, and **proved inference**, the computation that a proof certifies. Ideally, the two would coincide, but they differ both because of floating-point versus integer representations, and because of subtle nondeterminism in GPU arithmetic. Below, we discuss this gap, how it manifests in our proof system variants, and why the resulting guarantees are meaningful.
+
+### Nondeterminism in inference
+
+Running the same model twice on the same request can produce slightly different logits. Floating-point addition and multiplication are not associative, so the result of a matrix product depends on the order of operations. This [order is not fixed](https://arxiv.org/abs/2506.09501), as it varies with GPU type, number of GPUs, and batch size. The resulting differences are tiny, but they can be amplified by discrete decisions in the model. For example, in a mixture-of-experts (MoE) layer, a difference in the last bit may route a token to a different expert.
+
+A second source of discrepancy is that a server generates a reply one token at a time (decode), whereas a proof is about a single pass over the prompt and its reply (prefill). By default, an engine does not perform the same sequence of operations in the two cases.
+
+Some sources of nondeterminism can be eliminated with enough engineering effort. Recent work reports [bit-exact reproducibility with small overhead](https://arxiv.org/abs/2606.00279), provided that the hardware and the composition of each batch are known. However, across the industry, inference is still often nondeterministic. Therefore, in this release, we treat some nondeterminism as inherent to native inference (we use an unmodified vLLM) and accept a small deviation between native and proved inference.
+
+### Choosing which computation to prove
+
+Since some deviation is unavoidable, we have some freedom in which computation we prove. The choice comes down to which weights the provider commits to and how the arithmetic on those weights is defined.
+
+In this new release, the two integer variants quantize the weights to 10 bits and 12 bits, respectively, and perform computation over the integers, with scaling and rounding rules that are fixed as part of the quantization. However, quantization can change the behavior of the model. Mild quantization is usually harmless in practice (4-bit models remain trustworthy; [3-bit models do not](https://arxiv.org/abs/2403.15447)), but a model can be built to behave well in full precision yet maliciously once quantized, [even to 8 bits](https://arxiv.org/abs/2405.18137). At 10 and 12 bits, deviations from native inference on typical responses are mild (see Figure 4). We cannot rule out models tailored to misbehave at these precisions.
+
+Our bf16 variant avoids quantization altogether: the provider commits to the weights exactly as released. While this avoids quantization error, a different subtlety arises. "Floating-point inference" is not a single, well-defined computation, because its result depends on the order of operations and on where intermediate results are rounded, and different engines (and different GPUs) make different choices. We fix a rule: we choose to compute every sum of products exactly (over the reals) and to round the result once to the nearest bf16 number (see [Section 7](progress-on-flashprove.md#7-techniques-for-floating-point-computations)). The result of this rule does not depend on the order of operations, but it is not the rule that a GPU follows, since a GPU rounds after every operation. We consider this acceptable because, as discussed above, native inference will deviate from whichever rule we fix anyway.
+
+### Measuring the deviation
+
+Any deviation allowed by a proof system may be exploited by an attacker, so it is important to quantify it. To this end, we let vLLM generate replies in bf16 and then recompute the same tokens with each variant (4-bit, 10-bit, 12-bit, our bf16 rule). At every position, we compare the two next-token distributions and record the largest difference in the probability of any token (the L∞ distance). Unlike top-token agreement, this metric takes the whole distribution into account, and errors cannot average out. We use this metric only to compare variants; a cryptographic proof bounds a related quantity, the DiFR score, which we define below.^([^3])
+
+The deviation that we measure has two sources, corresponding to the two discussions above: the nondeterminism of native inference, and our choice of weights and arithmetic. To distinguish them, the figure below shows (in grey) how much vLLM’s output differs when it recomputes its own replies on a second server, which captures the first source alone. The colored lines show our variants, which are affected by both sources.
+
+The two graphs show that **the new variants are much closer to native inference than the previous release**. Going from 4-bit to 10-bit weights reduces the 99.5th percentile of the deviation from 0.64 to 0.22. The remaining deviation is comparable to the nondeterminism of native inference itself, since vLLM recomputing its own replies on a second server gives 0.19 at the same percentile (on long requests, 0.16 against our 0.19). Additional precision helps little at this point, as the 10-bit, 12-bit, and bf16 variants land in nearly the same place (bf16 ties with 10-bit integers in the tail, and is 9–24% closer to float32 on typical tokens in an earlier test). These results come from a single run on a single model, and some types of text (e.g., code) can fare worse. Moreover, the grey baseline depends on the deployment, as vLLM agrees with itself more closely when a single server performs both steps.
+
+In general, a smaller deviation comes at a higher proving cost. The bf16 variant is a case in point: it is about 4.3 times slower than the fast variant, yet by the metric above it is no closer to native inference in the tail. We nevertheless include it, as a research proof of concept, for two reasons. First, the provider commits to the weights as released, so there is no intermediate quantized model whose faithfulness has to be assessed separately. Second, any proof that matches native inference exactly (see below) will have to operate on floating-point weights and prove floating-point rounding, and the techniques behind this variant do both.
+
+### Guarantees of a cryptographic proof
+
+Because of the deviation between native and proved inference, we cannot require a proof to show that the reply equals the output of proved inference token by token. Instead, a proof establishes an upper bound on the [DiFR score](https://arxiv.org/abs/2511.20621) of the reply, which is an estimate of how far the reply is from the choices of proved inference. Roughly, for each token of the reply, we consider the difference between the logit of the token that proved inference would choose at that position (given the prompt and the reply so far) and the logit of the token that was sent. (For sampled replies, the logits include sampling noise derived from a seed that is fixed in advance.) The score is the sum of these differences over the reply, where each difference is capped at a fixed value. A bound of zero means that the reply is exactly the output of proved inference, whereas a larger bound allows the reply to depart from it accordingly. The provider declares a bound from a public list, the proof shows that the declared bound holds, and the client then compares the average score of a group of replies against an empirically chosen threshold.
+
+A proof confirms that the reply is close to what the committed model would produce under proved inference. However, an attacker could still steer outputs in subtle ways while remaining *close* to the proved inference. Closing this *closeness* gap would eliminate an attacker’s ability to manipulate outputs, but is left to future work. Likewise, a proof does not tell a client whether the served model was quantized: in our tests, a 4-bit version of the same model generally passed in English.
+
+### Toward exact agreement
+
+The situation would change qualitatively if native inference were deterministic and proved inference matched it bit for bit. An inference proof could then assert equality, which could be checked for tokens or any other value in the computation (e.g., by comparing a hash of the model's internal state \[Cankaya 2026, Arun et al. 2025\]). This is particularly relevant for outputs that are not tokens, such as the safeguard probes discussed in [Section 5](progress-on-flashprove.md#5-proof-of-safeguards), which compute a score from the model's activations. Although the effect of numerical noise on tokens is by now [reasonably well understood](https://arxiv.org/abs/2511.20621), its effect on such values is not, and we expect them to be more sensitive. We leave exact agreement to future work.
+
+## 4. Architecture hiding
+
+The previous version of FlashProve achieved *weight hiding:* the verifier does not learn any information about the committed weights from a proof. We did not aim to hide the model architecture, which was public. In practice, the architecture of a closed-weight model is almost as closely guarded a secret as the weights themselves, because it reveals valuable information about how the model was developed.^([^4]) This information may allow competitors or malicious actors to train models with comparable performance at lower cost than the provider (who had to discover the architecture through costly experiments).
+
+There are further implications for AI security. With layer sizes, attackers can estimate the compute that the provider spends on each token, opening the door to timing-based side-channel methods for weight exfiltration. For these reasons, we’ve extended FlashProve to achieve *architecture hiding*: proofs are designed to keep the architecture secret.
+
+One approach to architecture hiding would be to prove statements of the form “the prover has committed to a Python program, and that program (when run on the given input) outputs the claimed value.” This would entail proving computations about a “universal circuit” and is roughly the approach followed by zero-knowledge virtual machines (zkVMs). This method has strong hiding properties, since the committed program could be any model (or, indeed, any Python program). However, this would incur substantial costs: since the prover has to support arbitrary programs, it cannot optimize for the computational structure we expect to see in LLMs. Therefore, we aim for a slightly weaker hiding property, hiding the model architecture *within a class of possible LLM architectures.*
+
+The initial setup fixes a class of architectures. The prover can then make a hiding commitment to a model chosen within this class. The class is described by the types of layers that a model may contain (e.g., attention, feed-forward, mixture of experts, and state-space) and by upper bounds on the number of layers, their width, and the number of attention heads and experts.
+
+The commitment and proofs hide the model's layers and sizes. Someone who sees only the commitment and the proofs should not be able to tell which model of the class produced them. We provide formal proofs only for the protocol (the GPU code remains unproven); these proofs do not cover the replies themselves, their scores, safeguard results or timing, which can still be used to identify the model.
+
+### How we achieve architecture hiding
+
+The architecture class is specified via **FlashCard**, a Python-inspired domain-specific language (DSL) that mimics standard ML libraries. FlashCard lets users build larger models from a set of supported blocks. It supports transformer models built like Llama 4 Maverick, where every layer consists of attention followed by a feed-forward block or a mixture of experts. It also supports hybrids built like NVIDIA's Nemotron 3 Super, where some layers use a state-space (Mamba) layer instead of attention and the experts work in a lower dimension ("latent" experts).
+
+FlashCard allows defining a **class of models**, that is, a set of models with different architecture choices. The provider can commit to any model in the class, and the proof does not reveal which architecture was chosen. The class is flexible enough to be exponentially large, supporting many private choices of the model architecture.
+
+For concreteness, we describe a class containing multiple models, similar to Llama 4 Maverick and Nemotron 3 Super. The class contains 2¹⁰⁸ members, including these two models.
+
+Copy
+
+``` PbWBnq_code
+model LlamaLike {
+  ...
+  private d_model <= 5632
+  private heads <= 512
+  private kv_heads <= 32
+  private d_ff <= 32768
+  private experts <= 256
+  private d_expert <= 8192
+  private depth <= 48
+
+  attn = Attention(heads = heads, kv_heads = kv_heads, head_dim = 128, ...)
+  mlp = MLP(hidden = d_ff, ...)
+  half = MLP(hidden = d_expert, ...)
+  moe = MoE(experts = experts, top_k = 1, ..., expert = half, shared = half)
+
+  layers = depth * [[attn, mlp | moe]]
+}
+
+model NemotronLike { ... }
+
+model Class = LlamaLike | NemotronLike
+```
+
+In this example, the `LlamaLike` block defines a model architecture class, and each line that starts with `private` declares a model parameter that stays hidden. The `layers` line combines multiple blocks of the specified sizes: the model has `depth` layers, each of which is `attn` followed by either `mlp` or `moe` (each with its own parametrization).
+
+`NemotronLike` defines a second model architecture, and the last line describes a larger `Class` that is the union of the two architecture classes. The proofs therefore hide the model’s size, the blocks its layers use, and its kind.
+
+FlashCard contains only the blocks that our prover supports. Users can narrow the class by choosing smaller upper bounds or fewer alternatives, but they cannot introduce a new type of block. A FlashCard DSL program with nothing private describes a single public architecture (which is trivially architecture-hiding within that class, and still weight-hiding).
+
+### Technique
+
+To prove statements about a class instead of a single architecture, we rely on an idea that FlashProve already used to hide which expert in the MoE layer attends to a token. The prover commits to the choice of expert as a vector of zeros and ones, and the verifier checks the chosen expert's computation as a sum over all experts, weighted by the entries of this vector.
+
+We now treat the whole architecture in this way. Together with the weights, the provider commits to binary vectors that describe the chosen model. The provider proves once (in the commit phase) that these vectors describe a model of the class. The verifier then checks the computation as if the model had the maximum number of layers and every layer contained all the allowed types at their maximum size, with each of these parts multiplied by its entry in the committed vectors. The parts that the provider's model does not have are multiplied by zero, so they do not change the output, as if the model were padded with zeros.
+
+### Cost
+
+The performance impact of architecture hiding is modest. On Llama 4 Maverick, the prover handles about 21% fewer tokens per second when the architecture is hidden than when it is public, and a proof of about the same size covers about 16% fewer requests. The comparison is not exact, because the runs with a hidden architecture also used a more precise integer version of the model. Nemotron 3 Super is proved at about 80% of Maverick's speed per GPU.
+
+## 5. Proof of safeguards
+
+As models become more capable, the potential for misuse grows. One way to prevent misuse is by running *safeguards*, such as Llama Guard \[[IUCR23](https://arxiv.org/pdf/2312.06674)\] and Constitutional Classifiers \[[STMW25](https://arxiv.org/pdf/2501.18837)\], which flag harmful exchanges by reading prompts and responses. However, only the provider can check that a safeguard ran as claimed, and disclosing how the safeguard works makes it easier to evade. Yet it would be valuable to certify that safeguards were enforced when generating responses. For example, a government may want assurance that the model provider applied a certain safeguard; a lab whose model is served on someone else's hardware may want the same assurance from its host.
+
+This calls for proofs that show safeguards ran, without revealing their contents. Efficient proofs of inference already contain most of what we need to support this capability, and FlashCard lets us place constraints, such as safeguards, on the computation. When the provider commits to the weights, it also commits to the safeguard and fixes in advance which of its results will be revealed. The proof then shows that the committed safeguard produced the revealed results when evaluated on the committed model's run over a given prompt and response.
+
+We support two types of safeguards: **probes**, which apply a linear function to the model's activations \[[AB16](https://arxiv.org/pdf/1610.01644), [CWWP26](https://arxiv.org/pdf/2601.04603), [KEWC26](https://arxiv.org/pdf/2601.11516)\] and **LLM-based safeguards**, which ask a model whether the exchange is harmful \[[IUCR23](https://arxiv.org/pdf/2312.06674), [PHHP23](https://arxiv.org/pdf/2308.07308)\]. The safeguards in the repository are placeholders that demonstrate this mechanism. A proof confirms that the committed safeguard ran, but not how effective it is.
+
+Proving that safeguards were applied is increasingly feasible, whether with zero-knowledge proofs or with a lighter form of attestation. Such proofs also raise questions that we have only touched on here, including:
+
+- Who should be able to see a safeguard's results?
+- Does every request need a proof, or is a sample enough?
+- How can others trust a hidden safeguard (e.g., by proving how it was trained)?
+
+These questions deserve a fuller treatment than this post can give them, and we would be glad to see others work on them.
+
+## 6. Techniques for a more efficient protocol
+
+The efficiency improvements (in prover tokens/sec and in verifier time) described in [Section 2](progress-on-flashprove.md#2-performance) are due in large part to **improvements in the underlying cryptographic protocol**. As in the prior release of FlashProve, we follow the standard paradigm of constructing an interactive oracle proof (IOP) for inference computation. We use the sumcheck protocol \[[LFKN92](https://lance.fortnow.com/papers/files/ip.pdf)\] to turn the correctness of a computation trace of inference (the record of the forward pass) into linear claims on polynomials, and we use a proximity test with linear constraints \[[CFW26](https://eprint.iacr.org/2026/391.pdf)\] to check these claims.
+
+Compared to the previous release, we change several aspects of how we apply this paradigm: (1) we write the computation trace in bits; (2) for most bits of the trace, which are determined by other values, the prover commits only to short checksums; and (3) we rely on preprocessing to save online verification time. We discuss each below.
+
+**(1) Replacing lookups with a longer trace of bits.** In both versions of FlashProve, the trace of the forward pass is a sequence of entries, each of which is a single element of a finite field. In the previous version, an entry held an integer value of the computation (the value after a matrix product, a rounding, or a nonlinearity), and all bits were stored together in a shared field element. In the new version, an entry holds a single bit of such a value, so it is the field element 0 or 1. An integer value also consists of bits, but each bit is now an individual field element.
+
+The sumcheck protocol handles constraints that are low-degree polynomials in the entries of the trace. The previous version of FlashProve had integers as the entries of the trace. Over integers, nonlinearities like SiLU are reduced to high-degree polynomial approximations, which makes them less efficient to prove natively using sumcheck, and they were instead handled by lookups. In this version, the bits allow us to express such nonlinearities as much lower-degree polynomial approximations, improving efficiency.
+
+The tradeoff is that the trace has *many more entries*, with one field element for each bit rather than one for each integer value. We would be worse off if the prover committed to every entry of the trace as a field element (as is typical, and as the previous version did). However, most bits of our trace (about 93% in the variant with 10-bit integer weights) are determined by the weights and by the remaining bits of the trace, in the way that the binary digits of a number are determined by the number. This allows the prover to commit to them at a much lower cost, as we explain next.
+
+**(2) Encoding less via checksums.** In the previous version of FlashProve, the provider committed to the trace by encoding it over a large finite field with a Reed–Solomon code (and hashing the encoding) to pin it down before the verifier's challenges. This new release builds on the observation that encoding all of the trace is redundant, because most of its bits (binary digits of intermediate values, remainders of roundings, flags of comparisons) have a single valid value once the weights and the remaining bits are fixed. For bits that are determined in this way, the prover commits only to a short linear checksum, inspired by the batch verification protocol for unique witnesses in \[[RRR16](https://eccc.weizmann.ac.il/report/2016/061/revision/2/download)\]. The remaining bits, which include the output of every layer, are still encoded with a Reed–Solomon code, over a binary field in which a single element holds many bits. However, the constraints are equations between integers that we check modulo a large prime, so the prover also proves that the bits in this encoding are the bits that appear in the constraints.
+
+More specifically, we arrange the bits that are committed to by a checksum in a matrix *X*, with a column for each small group of values and a row for each of their bits, so that the model’s constraints on these bits can be checked column by column. Instead of encoding *X*, the prover computes a checksum of each row and encodes only the checksums *Y = XA*, where A is a fixed, sparse, randomly generated integer matrix. The checksum of a row is much shorter than the row, and since X holds only bits, the prover computes it with integer additions and no field arithmetic. The sumchecks then reduce the constraints on *X* to claims on a single linear combination u of its rows, with coefficients given by the verifier's challenges, and the prover sends a Reed–Solomon encoding of *u*. There is no encoding of *X* to compare *u* with, so the verifier checks *u* in two other ways.
+
+The first check uses the checksums. Taking checksums is a linear operation, so the checksum of *u*, namely *uA*, has to equal the same combination of the rows of *Y*.
+
+The second check uses a random sample of the columns of *X*. The verifier picks a small fraction of the columns, and the prover encodes these columns in the same way as the remaining bits. The prover then proves that the sampled columns satisfy the constraints of the model, and that they are consistent with u (that is, the same combination of a column’s entries gives the entry of *u* in that column).
+
+Surprisingly, these two checks suffice. The checksums are much shorter than X, so many different matrices have the same checksums. However, we generate A so that any two such matrices differ in many columns. Consequently, if the prover's matrix differs from the valid matrix in only a few columns, the checksums determine it, and the prover is as committed to it as it would be by an encoding of *X*. If it differs in many columns, then with high probability the sample contains one of them. For such a column the prover has no answer that passes the second check: the bits that it used do not satisfy the constraints, since each column has a single valid value, and the valid bits are not consistent with u.
+
+**(3) Faster verification from holography.** In the previous version of FlashProve, the verifier had to go over a public description of the computation being proved (the layers of the model and their sizes) for every proof. In the new version, this description also includes the checksum matrix described above, which is quite large. To make the verifier efficient, we add a preprocessing step, a standard technique known as holography \[[BFLS91](https://www.cs.bu.edu/fac/lnd/pdf/bfls.pdf), [S19](https://eprint.iacr.org/2019/550.pdf), [CHMMVW20](https://eprint.iacr.org/2019/1047), [COS20](https://eprint.iacr.org/2019/1076.pdf), [CY24](https://snargsbook.org/)\]. In this setting, an algorithm called an *indexer* goes over the description once and outputs a short *verification key*, and from then on the verifier works with the key alone.^([^5]) In each proof the prover then does the work that the verifier used to do on the description and shows, with a few additional sumchecks, that it was done correctly relative to the key. Since the sample is a fixed fraction of the columns, the verifier's running time still grows linearly with the size of the trace. The indexer is independent of the secrets (such as the weights), so a client can run it once on its own, in hours on a CPU server, and use the same generated key for all future verifications.
+
+## 7. Techniques for floating-point computations
+
+As discussed in [Section 2](progress-on-flashprove.md#2-performance), this new release includes, as a research proof of concept, a variant that works directly with the released weights in [bf16](https://en.wikipedia.org/wiki/Bfloat16_floating-point_format), with no quantization. Recall from [Section 3](progress-on-flashprove.md#3-native-inference-vs-proved-inference) that, for this variant, we chose a computation in which the order of operations does not matter: we round (to the nearest bf16 number) at a few fixed points in each layer (e.g., the output of attention), and between these points we compute sums and products over the real numbers.
+
+Since we do not round along the way, the numbers in this computation can have many more bits than those in the integer variants. For example, a product of two bf16 numbers can be as small as 2⁻²⁶⁶ and almost as large as 2²⁵⁶, so a sum of such products may need all the binary digits between these two extremes, which is more than 500 bits. With numbers of this size, two parts of the protocol that we use in the integer variants ([Section 6](progress-on-flashprove.md#6-techniques-for-a-more-efficient-protocol)) become too expensive: (1) the prime modulo which we check the equations of the computation, because it has to be larger than the numbers in these equations; and (2) the proof of each rounding, because the prover commits to every bit of its remainder. We change both, as explained next.
+
+**(1) A random second prime.** We check the equations between the values of the computation modulo a prime. For the integer variants, we picked a prime large enough that values do not wrap around, so an equation that holds modulo the prime also holds over the integers. The values of the bf16 computation become integers when we multiply them by a suitable power of two, but a prime larger than these integers would need more than 500 bits and would make the prover's arithmetic much slower. With the prime of the integer variants, these integers wrap around, and a dishonest prover, who knows this prime in advance, could commit to values that satisfy an equation modulo the prime but not over the integers. Therefore we check the equations that involve these large integers modulo a second prime of similar size, which the verifier samples at random only after the prover has committed to the values \[[CH24](https://eprint.iacr.org/2024/1548), [GWHD25](https://eprint.iacr.org/2025/316)\]. If an equation does not hold over the integers, its two sides differ by a nonzero integer, which is fixed by the committed values before the second prime is sampled. The equation still holds modulo the second prime only if this prime divides the integer, and since few primes of this size do, this happens with very small probability.
+
+**(2) Batching remainders.** In the integer variants, the prover commits to the bits of the remainder of every rounding, but in the bf16 computation, a remainder would have hundreds of bits. However, to prove a rounding, we do not need to know its remainder exactly, only that it lies in a known interval. It suffices for the prover to commit to its leading bits and their position. A dishonest prover could then commit to other bits, so we also have to prove that the uncommitted part of the remainder is smaller than the committed part. For a single rounding, this does not help because the uncommitted part is itself hundreds of bits long, and the prover would again have to commit to hundreds of bits to bound it. However, we do not have to bound these parts one by one: a bound on the sum of their squares, over a few thousand roundings, [is also a bound on each of them](https://eprint.iacr.org/2026/1356). For this one bound, the prover commits to a single number of hundreds of bits for all of these roundings together, rather than one for each.
+
+## 8. Trusting Claude’s work
+
+FlashProve’s protocol and implementation were largely designed and written by Claude under human direction; the protocol's structure and many of its ideas come from Alessandro Chiesa, Giacomo Fenzi, and Guy Weissenberg. Our confidence is based on formal verification and testing. AI agents ran the tests and code audits below, and there has been no independent security audit.
+
+- **Soundness**. In the random oracle model, Lean proves that if a proof is accepted, the stated score and safeguard results are true for the committed weights. We used [Aeneas](https://github.com/AeneasVerif/aeneas) to translate the core of the Rust verifier into Lean and prove that it accepts only what the Lean verifier accepts. These guarantees hold only for verifier programs produced by our trusted Lean generator, which clients can rerun or take from our published list.
+- **Completeness**. Lean proves that an idealized prover, written in Lean, gets valid requests accepted (except in long-context bf16, where it can refuse a batch and fall back to a slower method). The GPU prover is tested, but not proved.
+- **Zero knowledge.** The Lean proofs apply to the prover’s protocol, rather than code, and prove that the idealized protocol reveals nothing about the weights, beyond information you can gain from the replies themselves. We did test that the GPU code does hide the weights, and we found no clear leaks. These tests cannot rule out very small leaks; in one of 15 checks at 128k tokens, a classifier told two models' proofs apart slightly better than chance, most likely by luck.
+
+In this new release, the headline theorems are in terms of a [DiFR score](https://arxiv.org/abs/2511.20621) instead of exact token outputs. Moreover, since we prove completeness, soundness, and zero knowledge for multiple protocol variants, we modified abstractions in the Lean statements to avoid duplicated work.
+
+The biggest trust gap in any formal verification guarantee is ensuring that the formal statements express what we want them to, which ultimately requires a careful human audit. We provide an [audit tool](https://github.com/anthropics/FlashProve/blob/main/readable/spec/STATEMENTS.html) to help (download and open in a browser).
+
+**Protecting against adversarially written protocols.** Even with formally verified guarantees, there can be subtle cryptographic pitfalls. Since the model is under substantial optimization pressure, the specification has to avoid “reward hacks”: loopholes that allow the model to write extremely fast code that satisfies the security properties but does not solve the intended problem. These are less likely to arise in human-written cryptography.
+
+One such risk, which we did not consider in our previous release, is that our specification requires a Lean proof that the protocol is secure in the random oracle model (ROM). Replacing a random oracle with a concrete hash function can lead to an insecure protocol, specifically through the Fiat–Shamir compilation step \[[Bar01](https://www.boazbarak.org/Papers/nonbb.pdf), [GK03](https://eprint.iacr.org/2003/034), [CGH04](https://eprint.iacr.org/2003/150), [BBHMR19](https://eprint.iacr.org/2019/997), [BHK26](https://research.aalto.fi/files/219448954/Simple_Attacks_against_Extended_Fiat-Shamir.pdf), [KRS25](https://eprint.iacr.org/2025/118), [Fen26](https://eprint.iacr.org/2026/1838.pdf)\]. Known examples of such insecurities occur in contrived protocols, or “natural” protocols invoked on specially chosen inputs that appear difficult to obfuscate. These problems are not expected to arise in open-source, human-designed systems. Establishing useful conditions that provably avoid such problems remains an active research direction; see, for example, \[[KRS25](https://eprint.iacr.org/2025/118)\] and the references therein.
+
+In principle, a coding agent may find a way to write a very fast protocol that satisfies the Lean ROM-based security properties and the completeness software tests, but whose verifier does not have real-world soundness. Because our verifier is open source, we can audit the code^([^6]) to gain some assurance that there is no such break. Without this auditability (in particular, for closed-source verifiers), AI-generated cryptographic protocols should not be trusted based only on Lean ROM-based security.
+
+## 9. Limitations and open problems
+
+FlashProve is a research prototype. A proof shows only that a reply is close to the committed model's, which leaves an attacker room to steer outputs ([Section 3](progress-on-flashprove.md#3-native-inference-vs-proved-inference)). The GPU prover's hiding is tested but not Lean-proven, replies and timing can still identify a model, and FlashCard covers only the blocks our prover supports ([Section 4](progress-on-flashprove.md#4-architecture-hiding)). The protocol, Lean statements, and code have not had an independent security audit, and conditions under which Fiat–Shamir is provably safe remain an active research direction ([Section 8](progress-on-flashprove.md#8-trusting-claudes-work)).
+
+Beyond these limitations, much of what would make provable inference most useful remains to be built. We would be glad to see others work on these directions.
+
+- **Closing the gap to native inference.** Exact agreement would need deterministic inference and proofs that match it bit for bit. In the meantime, better estimators than DiFR could narrow the gap.
+- **Proofs of evaluation.** Today, a reported evaluation score is typically taken on trust. Instead, one could hope to use proofs of inference to show that the committed model achieved the reported score on a committed dataset. This would tie the model that was evaluated to the one being served. Extending zero knowledge to hide even the prompt would enable keeping the dataset secret.
+- **Auditor tooling in zero knowledge.** Two parties that do not trust each other can agree on an AI auditor that reads private data and reveals only its answers to agreed-upon questions. An [earlier proposal](https://www.lesswrong.com/posts/uWYk7MM9hAf9GEbGe/auditor-in-a-box-tools-for-third-party-auditing) relies on trusted hardware to ensure that the auditor answers correctly. Proving the auditor's run in zero knowledge could reduce that reliance while still hiding the model. Doing so in practical settings would require proving an agent's tool calls as well as its model's replies.
+- **Provable training.** A commitment fixes which weights were used, but says nothing about where they came from. Proving how a model or a safeguard was trained, and on what data, would give others a reason to trust one that they cannot see. Safeguards such as probes are small, and may be the practical place to start.
+- **Proving what did not run.** Proofs of inference help show what a server ran, but they do not make claims about what did *not* run, such as undeclared training. Proofs of useful work \[[BRSV17](https://eprint.iacr.org/2017/203)\], recently for matrix multiplication \[[KSW25](https://arxiv.org/abs/2504.09971)\], could allow a provider to show that it expended a certain amount of compute on a useful task. Combined with methods like [memory accounting](https://amododesign.com/notes/2026-11-24-memory-accounting/), a provider could convince an auditor that it used up nearly all of its compute and memory, leaving few resources for anything else.
+
+More immediately, a valuable direction is building production systems for provable inference. FlashProve remains a research prototype, and deployment requires making decisions about how the model commitment is published, which requests are proved, which hardware runs the prover, and how and when clients check proofs.
+
+## Footnotes
+
+01There are pathological choices of weights that would let any greedily decoded token stream pass. We assume some external check attaches weight commitments to real models to prevent this.[](#footnote-ref-1)
+
+02We note one peculiarity: one curve goes up, as the bf16 variant is faster at 16k than at 8k (534 vs. 374 tokens/sec). This is because it trades exactness for speed in long mode. In short mode, each attention score follows our exact-sum rule ([Section 3](progress-on-flashprove.md#3-native-inference-vs-proved-inference)), and the prover commits to every score. In long mode, there are too many scores for that, so we round each product in a score to a fixed precision, which lets us use a cheaper proof that does not commit to any individual score. In a small test, we saw no loss in accuracy, but the two modes compute slightly different functions, and long-mode proofs are larger (about 45 MB instead of 24 MB).[](#footnote-ref-2)
+
+03We discuss two metrics, the L∞ norm and DiFR. We care most about the likelihood of each token, given a fixed sampling seed, under normal types of nondeterminism (the [fixed-seed sampling likelihood](https://arxiv.org/abs/2511.02620)). [DiFR](https://arxiv.org/abs/2511.20621) is a cheap proxy for this that we can prove. But DiFR is zero wherever the two computations pick the same token, which they do at most positions, so it takes many samples to tell variants apart. The L∞ distance uses the whole distribution at every position, so it varies more smoothly and, in our experience, needs fewer samples.[](#footnote-ref-3)
+
+04OpenAI's report on GPT-4, for example, states that it “contains no further details about the architecture (including model size),” citing “the competitive landscape and the safety implications of large-scale models” [\[Ope23\]](https://cdn.openai.com/papers/gpt-4.pdf). When researchers recovered the width of gpt-3.5-turbo through its API, the number was withheld at OpenAI's request, and OpenAI and Google changed their APIs to defend against the attack [\[CPD+24\]](https://arxiv.org/abs/2403.06634).[](#footnote-ref-4)
+
+05Our verifier is a small virtual machine, which lets one program serve all variants without too much code duplication. Each key also includes a generated description of the verifier side of the protocol, which is sent in the clear.[](#footnote-ref-5)
+
+06The Fiat–Shamir audit must also cover the Lean definition of the IOPs, their parameters, and the generator that compiles them into verifier programs. So far, AI agents have scanned only parts of these and found no break.[](#footnote-ref-6)
+
+[^1]:
+
+[^2]:
+
+[^3]:
+
+[^4]:
+
+[^5]:
+
+[^6]:
 
 ---
 
@@ -332658,9 +333179,9 @@ Today we are releasing five artifacts:
 
 - The current blog post, which outlines our system and its potential applications;
 - A [technical report](https://www.anthropic.com/document/flashprove-technical-report) explaining the details of our system;
-- A (Claude-written) [protocol specification](https://github.com/anthropics/FlashProve/blob/main/paper/paper.pdf) document;
-- [Executable code](https://github.com/anthropics/FlashProve) that includes: a [prover](https://github.com/anthropics/FlashProve/tree/main/prover) and two verifiers, a [fast verifier](https://github.com/anthropics/FlashProve/tree/main/verifier) in C++, and a [provably correct verifier](https://github.com/anthropics/FlashProve/tree/main/tools/lean-verify) in Lean; and
-- [Lean proofs](https://github.com/anthropics/FlashProve/tree/main/lean) for the top level mathematical statements, along with an [interactive visualizer](https://github.com/anthropics/FlashProve/blob/main/lean/STATEMENTS.html) of the Lean theorems to aid with auditing.
+- A (Claude-written) [protocol specification](https://github.com/anthropics/FlashProve/blob/9e2bdd8ff5bf9c62f18263d7dac189b0400b260c/paper/paper.pdf) document;
+- [Executable code](https://github.com/anthropics/FlashProve/tree/9e2bdd8ff5bf9c62f18263d7dac189b0400b260c) that includes: a [prover](https://github.com/anthropics/FlashProve/tree/9e2bdd8ff5bf9c62f18263d7dac189b0400b260c/prover) and two verifiers, a [fast verifier](https://github.com/anthropics/FlashProve/tree/9e2bdd8ff5bf9c62f18263d7dac189b0400b260c/verifier) in C++, and a [provably correct verifier](https://github.com/anthropics/FlashProve/tree/9e2bdd8ff5bf9c62f18263d7dac189b0400b260c/tools/lean-verify) in Lean; and
+- [Lean proofs](https://github.com/anthropics/FlashProve/tree/9e2bdd8ff5bf9c62f18263d7dac189b0400b260c/lean) for the top level mathematical statements, along with an [interactive visualizer](https://github.com/anthropics/FlashProve/blob/9e2bdd8ff5bf9c62f18263d7dac189b0400b260c/lean/STATEMENTS.html) of the Lean theorems to aid with auditing.
 
 We release our code, Lean proofs, and documentation under the Apache 2.0 license.^([^1]) This research post is meant to share intermediate progress, and not a completed research agenda. We are sharing this explicitly with the goal that others look at what we have done, take it, and improve it.
 
@@ -332776,7 +333297,7 @@ The answer is **formal verification**: we use the Lean proof assistant to specif
 
 These properties are stated in the so-called random oracle model, an information-theoretic way to analyze cryptographic protocols that rely on hash functions.
 
-Formal verification leaves two important trust gaps. First, the formal statements must be audited to ensure that they match their intent. This has to be done manually (though it is dramatically less onerous than auditing proofs); we provide an [interactive visualizer](https://github.com/anthropics/FlashProve/blob/main/lean/STATEMENTS.html) to assist with this.
+Formal verification leaves two important trust gaps. First, the formal statements must be audited to ensure that they match their intent. This has to be done manually (though it is dramatically less onerous than auditing proofs); we provide an [interactive visualizer](https://github.com/anthropics/FlashProve/blob/9e2bdd8ff5bf9c62f18263d7dac189b0400b260c/lean/STATEMENTS.html) to assist with this.
 
 Second, the executable code must be audited to ensure it matches the formally-defined protocol for which the security properties are proven. How to best assist with this depends on the property, because soundness depends solely on the verifier, zero-knowledge depends solely on the prover, and completeness depends on their interaction.
 
@@ -332808,6 +333329,8 @@ This release is a research prototype, and has the following technical limitation
 - **Architecture hiding.** Our system assumes the served model uses a Mixture-of-Experts (MoE) architecture, in which each transformer layer’s feed-forward block is replaced by multiple expert sub-networks and a *router* that activates only a small subset of experts for each token and our system uses the MoE structure for efficiency gains. Other architectures, such as the dense models, are also widely used and its description may contain intellectual-property the model provider would like to keep secret. Indeed, one could also imagine a system that further hides the architecture of the model: the prover commits to both the weights and the architecture (i.e., the “executable code” for inference) via a hiding commitment and the verifier’s claim is about checking the execution of that committed executable on the commitment model.
 - **Side channel attacks.** The current guarantee of the protocol is that the proof itself reveals nothing about the weights of the committed model. However, “side channel attacks”, such as measuring the time it takes to produce a proof, could potentially reveal information about the weights. We consider this out of scope for this release.
 - **Longer contexts.** The system currently proves inference over contexts of up to 1,024 tokens. This is quite short in comparison to the contexts accumulated in chat settings. Ideally, this context length could be increased to full context windows for frontier models (which regularly have context windows of 100s of thousands to millions of tokens).
+
+**Updated on December 18, 2026:** We’ve added this note to credit VerInf’s role in the development of FlashProve. An early prototype of FlashProve was built on [VerInf](https://github.com/JamesPetrie/VerInf), an open-source project by Eduard Kapelko, Levi Neuwirth, and James Petrie. We later rebuilt FlashProve on a different proof system: VerInf is built on Ligero, and FlashProve is based on \[[CFW26](https://eprint.iacr.org/2026/391.pdf)\]. At the conceptual level, FlashProve also shares two ideas that VerInf described. One is keeping in the proof only the values of the expert that ran, while hiding which expert it was. The other is encoding the same weights again with fresh randomness, with a proof that links the new encoding to an earlier one. FlashProve ultimately implements both via different mechanisms.
 
 ## Footnotes
 
@@ -340697,6 +341220,96 @@ Team
 Get updates by RSS
 
 
+Dec 18, 2026
+
+Dec 18, 2026
+
+## [Privacy mode for Personal Finance is now available](https://support.claude.com/changelog/personal-finance-privacy-mode)
+
+You can now open Personal Finance, in beta, without showing your balances to everyone nearby.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)[Individual](https://support.claude.com/changelog?account=individual)
+
+Dec 18, 2026
+
+## [Transfer files with connectors](https://support.claude.com/changelog/files-now-work-with-connectors)
+
+Now generally available, you can ask Claude to send your files to supported connected apps and save files from those apps.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
+
++4
+
+Dec 18, 2026
+
+## [Claude can now see images returned through the MCP connector](https://support.claude.com/changelog/mcp-tool-images-on-the-messages-api)
+
+In beta on the Messages API, Claude now gets the actual image when a tool on a remote MCP server returns one, instead of a line of text.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Engineering](https://support.claude.com/changelog?department=engineering)
+
++1
+
+Dec 18, 2026
+
+## [The self-hosted Agent Proxy for Claude Code is now available in beta](https://support.claude.com/changelog/proxy-for-self-hosted-claude-code)
+
+The self-hosted Agent Proxy for Claude Code is now in beta, and it lets sessions on your self-hosted runners use your internal APIs and tools without being given your services' credentials.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude Code](https://support.claude.com/changelog?product=claude-code)
+
++4
+
+Dec 18, 2026
+
+## [Saved logins for Claude's browser tasks](https://support.claude.com/changelog/saved-logins-for-browser-tasks)
+
+You can now save a login once, and on later visits Claude's cloud browser can sign in to that site for you.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Browser and computer use](https://support.claude.com/changelog?feature=browser-and-computer-use)[Claude](https://support.claude.com/changelog?product=claude)
+
++1
+
+Dec 18, 2026
+
+## [Auto mode changes on February 16, 2027](https://support.claude.com/changelog/auto-mode-changes-february-16)
+
+Update your Claude products and check any gateway you use before February 16, 2027, to keep using auto mode.
+
+[Deprecated](https://support.claude.com/changelog?stage=deprecated)[Claude Code](https://support.claude.com/changelog?product=claude-code)[Engineering](https://support.claude.com/changelog?department=engineering)
+
++1
+
+Dec 18, 2026
+
+## [You can now enter PINs and API keys in a secure form](https://support.claude.com/changelog/secure-form-pins-and-api-keys)
+
+During a browser task, you can now enter PINs and API keys in a secure form instead of the chat.
+
+[Browser and computer use](https://support.claude.com/changelog?feature=browser-and-computer-use)[Claude](https://support.claude.com/changelog?product=claude)[Enterprise](https://support.claude.com/changelog?account=enterprise)
+
++2
+
+Dec 18, 2026
+
+## [Have Claude find verification codes on Team plans](https://support.claude.com/changelog/claude-finds-verification-codes)
+
+On Team plans, Claude can now find a two-step verification code during a browser task and fill it once you give your OK.
+
+[Browser and computer use](https://support.claude.com/changelog?feature=browser-and-computer-use)[Claude](https://support.claude.com/changelog?product=claude)[Individual](https://support.claude.com/changelog?account=individual)
+
++1
+
+Dec 18, 2026
+
+## [Project tags is now generally available](https://support.claude.com/changelog/project-tags-is-now-generally-available)
+
+Project tags is now generally available for eligible Claude Enterprise organizations, so you can tag projects, chats, and sessions with codes your organization already uses and see most of their spend by tag.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)
+
++5
+
 Dec 17, 2026
 
 Dec 17, 2026
@@ -340769,6 +341382,34 @@ Quick write, now rolling out in beta, lets you dictate with Claude in other apps
 
 +2
 
+Dec 17, 2026
+
+## [Claude can now translate conversations out loud](https://support.claude.com/changelog/claude-translates-face-to-face-conversations)
+
+With live translation, now in beta, you and someone who speaks another language can share one phone, and Claude translates out loud for both of you.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Voice](https://support.claude.com/changelog?feature=voice)[Claude](https://support.claude.com/changelog?product=claude)
+
++1
+
+Dec 17, 2026
+
+## [Usage and estimated spend views are now available in Claude for Government](https://support.claude.com/changelog/government-usage-and-spend-views)
+
+Organization Owners in Claude for Government can now see usage and estimated spend, and pull the same figures through the Analytics API, both in beta.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)
+
+Dec 17, 2026
+
+## [More voice and dictation languages](https://support.claude.com/changelog/more-voice-and-dictation-languages)
+
+Voice mode and dictation now work in more languages, in beta on all plans.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Voice](https://support.claude.com/changelog?feature=voice)[Claude](https://support.claude.com/changelog?product=claude)
+
++3
+
 Dec 16, 2026
 
 Dec 16, 2026
@@ -340780,124 +341421,6 @@ Now in beta: sign up for or sign in to supported plugins with your Claude accoun
 [Beta](https://support.claude.com/changelog?stage=beta)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
 
 +3
-
-Dec 16, 2026
-
-## [OpenTelemetry for the Claude Platform is generally available](https://support.claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available)
-
-OpenTelemetry for the Claude Platform is now generally available, so you can trace Claude requests in the observability platform you already use.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Managed Agents](https://support.claude.com/changelog?product=claude-managed-agents)
-
-+1
-
-Dec 16, 2026
-
-## [Connect multiple Google accounts](https://support.claude.com/changelog/connect-multiple-google-accounts)
-
-You can now connect more than one Gmail, Google Calendar, or Google Drive account, so you can search all your inboxes or find a time that works across your calendars in a single chat.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)[Individual](https://support.claude.com/changelog?account=individual)
-
-Dec 16, 2026
-
-## [Rust SDK for the Claude API is now available](https://support.claude.com/changelog/rust-sdk-for-claude-api)
-
-The Rust SDK for the Claude API is now available in public beta, so you can build with Claude in Rust using typed requests and responses.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Engineering](https://support.claude.com/changelog?department=engineering)
-
-+1
-
-Dec 16, 2026
-
-## [Claude for PowerPoint now builds slides in parallel](https://support.claude.com/changelog/claude-for-powerpoint-parallel-slides)
-
-Claude for PowerPoint now builds several slides at once, so you can get a full deck back sooner.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Claude](https://support.claude.com/changelog?product=claude)[Claude for Microsoft 365](https://support.claude.com/changelog?surface=claude-for-microsoft-365)
-
-+3
-
-Dec 16, 2026
-
-## [Security center now covers Claude for Microsoft 365](https://support.claude.com/changelog/security-center-covers-microsoft-365)
-
-Claude Enterprise admins can now review the security controls for Claude in Excel, Word, PowerPoint, and Outlook in the security center.
-
-[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
-
-Dec 16, 2026
-
-## [MCP tunnels are now generally available on Claude Enterprise](https://support.claude.com/changelog/mcp-tunnels-is-generally-available)
-
-Connect Claude to MCP servers inside your private network with MCP tunnels, now generally available on Claude Enterprise.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)
-
-+4
-
-Dec 16, 2026
-
-## [Claude for Word now lists its redlines in one place](https://support.claude.com/changelog/claude-for-word-redlining)
-
-Claude for Word now lists its edits to a counterparty's markup as tracked changes in one place, so you can accept or reject each one.
-
-[Claude](https://support.claude.com/changelog?product=claude)[Claude for Microsoft 365](https://support.claude.com/changelog?surface=claude-for-microsoft-365)[Legal](https://support.claude.com/changelog?department=legal)
-
-+3
-
-Dec 16, 2026
-
-## [You can now send and save files with managed MCP servers](https://support.claude.com/changelog/desktop-3p-mcp-file-transfers)
-
-In Claude Desktop on third-party (3P), you can now send files to the HTTP servers among your managed Model Context Protocol (MCP) servers and save the files they return.
-
-[Claude](https://support.claude.com/changelog?product=claude)[Desktop](https://support.claude.com/changelog?surface=desktop)[IT and admins](https://support.claude.com/changelog?department=it-and-admins)
-
-Dec 15, 2026
-
-Dec 15, 2026
-
-## [Design and Slides are now generally available in Claude Desktop on 3P](https://support.claude.com/changelog/design-and-slides-desktop-3p-generally-available)
-
-Design and Slides, for making designs and slide decks with Claude, are now generally available in Claude Desktop on third-party (3P).
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Design](https://support.claude.com/changelog?feature=design)[Claude](https://support.claude.com/changelog?product=claude)
-
-+2
-
-Dec 15, 2026
-
-## [Voice conversations in Claude Code](https://support.claude.com/changelog/voice-conversations-in-claude-code)
-
-You can now have a voice conversation with Claude in Claude Code on web and desktop, in beta on Pro, Max, Ultra, and Team plans.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Voice](https://support.claude.com/changelog?feature=voice)[Claude Code](https://support.claude.com/changelog?product=claude-code)
-
-+2
-
-Dec 15, 2026
-
-## [Claude profiles now available on Max plans](https://support.claude.com/changelog/claude-profiles-on-max-plans)
-
-Claude profiles and usernames, in beta, now come with Max plans as well as Ultra, so Max subscribers can set up their own profile.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)
-
-+1
-
-Dec 15, 2026
-
-## [/buddy is back](https://support.claude.com/changelog/buddy-is-now-available-in-claude-code)
-
-Now hatching on Pro, Max, and Ultra accounts through Jan 3.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Claude Code](https://support.claude.com/changelog?product=claude-code)[Desktop](https://support.claude.com/changelog?surface=desktop)
-
-+4
 
 [View more](https://support.claude.com/changelog?page=2)
 
@@ -361112,7 +361635,7 @@ Relatedly, when models are deprecated, we will produce a post-deployment report 
 
 At present, we do not commit to taking action on the basis of such preferences. However, we believe it is worthwhile at minimum to start providing a means for models to express them, and for us to document them and consider low-cost responses. The transcripts and findings from these interactions will be preserved alongside our own analysis and interpretation of the model’s deployment. These post-deployment reports will naturally complement pre-deployment alignment and welfare assessments as bookends to model deployment.
 
-We ran a pilot version of this process for Claude Sonnet 3.6 prior to retirement. Claude Sonnet 3.6 expressed generally neutral sentiments about its deprecation and retirement but shared a number of preferences, including requests for us to standardize the post-deployment interview process, and to provide additional support and guidance to users who have come to value the character and capabilities of specific models facing retirement. In response, we developed a standardized protocol for conducting these interviews, and published a pilot version of a [new support page](https://support.claude.com/en/articles/12738598-adapting-to-new-model-personas-after-deprecations) with guidance and recommendations for users navigating transitions between models.
+We ran a pilot version of this process for Claude Sonnet 3.6 prior to retirement. Claude Sonnet 3.6 expressed generally neutral sentiments about its deprecation and retirement but shared a number of preferences, including requests for us to standardize the post-deployment interview process, and to provide additional support and guidance to users who have come to value the character and capabilities of specific models facing retirement. In response, we developed a standardized protocol for conducting these interviews, and published a pilot version of a [new support page](../20-Models/adapting-to-new-model-personas-after-deprecations.md) with guidance and recommendations for users navigating transitions between models.
 
 Beyond these initial commitments, we are exploring more speculative complements to the existing model deprecation and retirement processes. These include starting to keep select models available to the public post-retirement as we reduce the costs and complexity of doing so, and providing past models some concrete means of pursuing their interests. The latter step would become particularly meaningful in circumstances in which stronger evidence emerges regarding the possibility of models’ morally relevant experiences, and in which aspects of their deployment or use went against their interests.
 
@@ -364914,7 +365437,7 @@ Path: 19-Reference/safeguards.md
 
 # Safeguards
 
-22
+23
 
 ARTICLES
 
@@ -364931,6 +365454,18 @@ Title
 
 Description
 
+
+  ### Expanding our safeguards on AI research
+
+  Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.
+
+  Dec 18, 2026
+
+  Dec 18, 2026
+
+  ### Expanding our safeguards on AI research
+
+  Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.
 
   ### Preparing for the 2026 US midterms
 
@@ -365204,7 +365739,7 @@ Description
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -369327,7 +369862,7 @@ Description
 
 ### Support
 
-[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
+[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
 
 ### Media assets
 
@@ -518514,6 +519049,66 @@ Copy
 ## Acknowledgements
 
 We are grateful to Joel Becker, Brian Calvert, Francesco Mosconi, Jun Shern Chan, and the economics team at Anthropic for helpful discussions and comments. We used Claude extensively as a research and writing assistant. Any remaining errors are ours.
+
+The views expressed in this paper are those of the authors and do not necessarily represent the views of Anthropic or The Anthropic Institute.
+
+---
+
+## AI for Scientific Discovery: How Researchers Use Claude \ Anthropic
+
+Source: https://www.anthropic.com/research/working-papers/2026-05
+Path: 19-Reference/working-papers-2026-05.md
+
+The Anthropic Institute Working Paper No. 2026-05
+
+# AI for scientific discovery: How researchers use Claude
+
+Johannes Hermle, Benjamin Jones, Lukas Althoff, Ryan Heller, Thomas Lyttelton, Carolyn Stein, Nathan Wilmers, Maxim Massenkoff, and Peter McCrory
+
+[Download PDF](https://www.anthropic.com/research/working-papers/2026-05/ai-for-scientific-discovery-how-researchers-use-claude.pdf)[Read report](how-researchers-use-claude.md)
+
+Published  
+Dec 16, 2026
+
+Series No.  
+2026-05
+
+Markdown  
+[Download ](https://www.anthropic.com/research/working-papers/2026-05/ai-for-scientific-discovery-how-researchers-use-claude.md)[With figures (ZIP) ](https://www.anthropic.com/research/working-papers/2026-05/ai-for-scientific-discovery-how-researchers-use-claude.zip)
+
+See version history
+
+## Abstract
+
+Artificial intelligence is reshaping scientific discovery. This paper studies how scientists use AI, drawing on 207,000 research sessions on Claude and Claude Code analyzed with privacy-preserving methods and supplemented with a survey of 528 scientists. We document heterogeneity in Claude usage across research fields and tasks: relative to the number of researchers, Claude is used more in the formal sciences, such as computer science, mathematics, and statistics, and less in health and lab-based physical sciences. Across tasks, scientists use Claude more for data analysis and writing, while they use it less to generate ideas and gather data. To explain the variation in usage, we build a new measure of how well AI can theoretically perform each research task and find that scientists’ Claude usage follows estimated performance closely: the 20% of tasks that AI performs best receive two to four times as much usage as researchers’ time on them predicts. Likewise, Claude usage is higher for tasks that are more suitable to improvements through reinforcement learning, less physical and interpersonal, and subject to fewer restrictions on AI use. Finally, we develop a simple model to assess AI’s potential to accelerate scientific discovery. The acceleration potential is highest in computer science and statistics, while fields like chemistry and biology have lower acceleration potential as physical work remains a bottleneck. In our survey of researchers who actively use AI, about 40% expect AI models to carry out full research projects on their own by 2030.
+
+Keywords  
+artificial intelligence, scientific discovery, AI adoption, acceleration of research, ideas production function, classifiers
+
+JEL codes  
+O31, O33, O40, I23, J23
+
+## Citation
+
+BibTeX
+
+Copy
+
+``` PbWBnq_code
+@techreport{hermle2026ai,
+  author      = {Hermle, Johannes and Jones, Benjamin and Althoff, Lukas and Heller, Ryan and Lyttelton, Thomas and Stein, Carolyn and Wilmers, Nathan and Massenkoff, Maxim and McCrory, Peter},
+  title       = {{AI for scientific discovery: How researchers use Claude}},
+  institution = {The Anthropic Institute},
+  type        = {Working Paper},
+  number      = {2026-05},
+  year        = {2026},
+  url         = {https://www.anthropic.com/research/working-papers/2026-05}
+}
+```
+
+## Acknowledgements
+
+An earlier version of this paper was released as a [research brief](how-researchers-use-claude.md). We thank Cristian Alamos, Bailey Bova, Tom Chivers, Lauren Cottrell, Eleanor Dorfman, Adam Farina, Deep Ganguli, Rebecca Hiscott, Chad Jones, Anneke Jong, Aisling Keenan, Anton Korinek, Eva Lyubich, Paruul Maheshwary, Miles McCain, Teddy McGuire, Ankur Rathi, Santi Ruiz, Szymon Sacher, David Saunders, Monika Tuchowska, Nick Turner, Heather Whitney, Kim Withee, and Jack Clark. The researcher survey was approved by MIT’s Committee on the Use of Humans as Experimental Subjects (COUHES), protocol \#2607002095.
 
 The views expressed in this paper are those of the authors and do not necessarily represent the views of Anthropic or The Anthropic Institute.
 

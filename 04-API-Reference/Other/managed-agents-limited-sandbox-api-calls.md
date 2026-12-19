@@ -2,21 +2,16 @@
 title: "Claude API restrictions in limited sandboxes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-12T06:21:09Z"
+fetched_at: "2026-12-19T06:26:48Z"
 tags: ["api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Environments](managed-agents-environments.md)
+
 # Claude API restrictions in limited sandboxes
 
-Copy page
-
-
-
 Check whether the Claude API rejects calls from your limited cloud sandboxes, how the errors look, and what to do about them.
-
-Copy page
-
-
 
 Suppose your agent runs a script in a cloud sandbox with `limited` networking, and the script calls the Messages API with a key from your company’s second Claude organization. The call fails with a 403 error, even though the key is valid and `api.anthropic.com` is an allowed host.
 
@@ -93,3 +88,5 @@ Match an error to its cause and fix
 [Claude API calls that fail from limited sandboxes](managed-agents-limited-sandbox-api-calls-rejected-calls.md)
 
 Look up calls that fail, their errors, and when the errors apply
+
+[PreviousCloud sandbox reference](managed-agents-cloud-sandboxes-reference.md)[NextMove API calls](managed-agents-limited-sandbox-api-calls-migration.md)

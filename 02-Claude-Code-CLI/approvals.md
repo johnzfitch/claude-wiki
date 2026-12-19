@@ -2,8 +2,8 @@
 title: "Claude Approvals - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:12Z"
-last_modified: "Fri, 11 Dec 2026 05:01:33 GMT"
+fetched_at: "2026-12-19T06:26:01Z"
+last_modified: "Sat, 19 Dec 2026 06:24:36 GMT"
 tags: ["claude-code"]
 ---
 
@@ -95,7 +95,7 @@ Approvals is in public beta for Claude organizations on [Team and Enterprise](fe
 
 ### [](#who-can-turn-approvals-on-or-off)Who can turn Approvals on or off
 
-Once the [prerequisites](approvals-setup.md#prerequisites) are met, anyone who can merge a policy file into the default branch can turn Approvals on. An Owner of the Claude organization can [turn Approvals off](approvals-setup.md#turn-off-approvals) for the whole organization, and it then stays off when a policy file merges.
+Once the [prerequisites](approvals-setup.md#prerequisites) are met, anyone who can merge a policy file into the default branch can turn Approvals on. An Owner or [Claude Ship admin](claude-ship.md#delegate-claude-ship-administration) of the Claude organization can [turn Approvals off](approvals-setup.md#turn-off-approvals) for the whole organization, and it then stays off when a policy file merges.
 
 ### [](#merges-without-human-review)Merges without human review
 

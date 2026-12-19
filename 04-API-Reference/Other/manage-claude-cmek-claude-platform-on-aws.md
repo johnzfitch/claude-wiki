@@ -2,21 +2,15 @@
 title: "Set up CMEK on Claude Platform on AWS - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-claude-platform-on-aws"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:23:46Z"
+fetched_at: "2026-12-19T06:26:34Z"
 tags: ["api"]
 ---
 
+2.  [Encryption keys (CMEK)](manage-claude-cmek.md)
+
 # Set up CMEK on Claude Platform on AWS
 
-Copy page
-
-
-
 Create an AWS KMS key in your AWS account and attach it to a workspace on Claude Platform on AWS.
-
-Copy page
-
-
 
 If your Claude Console sidebar doesn’t show **Account managed by AWS**, follow [Set up CMEK with AWS KMS](manage-claude-cmek-aws-kms.md) instead.
 
@@ -38,11 +32,11 @@ If your Claude Console sidebar doesn’t show **Account managed by AWS**, follow
 
   To scope them, see [IAM actions](../Endpoints/claude-platform-on-aws-iam-actions.md#encryption-keys).
 
-- If you got access through [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md), you also need the [Compliance API](manage-claude-compliance-api-access.md#set-up-the-compliance-api) turned on and a workspace other than the Default Workspace. Otherwise, Anthropic can refuse to attach the key.
+- The [Compliance API](manage-claude-compliance-api-access.md#set-up-the-compliance-api) is on, and Anthropic has [approved your organization for Access Transparency](manage-claude-access-transparency.md#access-transparency-with-customer-managed-keys). Otherwise, Anthropic can refuse to attach the key.
 
-- You have a workspace with no key attached, ideally a new one, because [existing data stays under Anthropic’s key](manage-claude-cmek-how-it-works.md#when-your-key-takes-effect). You need its compartment ID for the sample key policy.
+- You have a workspace with no key attached, ideally a new one, because [existing data stays under Anthropic’s key](manage-claude-cmek-how-it-works.md#when-your-key-takes-effect). The workspace can’t be the Default Workspace. You need your workspace’s compartment ID for the sample key policy.
 
-In the Claude Console, open the [Data retention](platform-claude-com-playground.md) page and select the workspace from the dropdown menu at the top. Copy the **Compartment ID** under **Encryption key**. The [Get Workspace](../Endpoints/organization-workspaces-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint returns it as `compartment_id`.
+In the Claude Console, open the [Data retention](spending-cost.md) page and select the workspace from the dropdown menu at the top. Copy the **Compartment ID** under **Encryption key**. The [Get Workspace](../Endpoints/organization-workspaces-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint returns it as `compartment_id`.
 
 ## In AWS: create the key
 
@@ -130,9 +124,9 @@ In each list, include every workspace the key is already attached to. Don’t us
 
 Create the key in the AWS account that hosts your organization, in the same region as the workspace.
 
-AWS Console
+AWS ConsoleAWS Console
 
-AWS CLI
+AWS CLIAWS CLI
 
 AWS Console
 
@@ -215,7 +209,7 @@ Sign in to the Claude Console through AWS. To script this part instead, use the 
 
     ### Open the encryption key settings
 
-    In the Claude Console, open [Encryption keys](platform-claude-com-playground.md#encryption-keys) on the Data retention page. If the section isn’t there, select **Organization** from the dropdown menu at the top.
+    In the Claude Console, open [Encryption keys](spending-cost.md#encryption-keys) on the Data retention page. If the section isn’t there, select **Organization** from the dropdown menu at the top.
 
 2.  2
 
@@ -253,3 +247,5 @@ If your key policy lists workspaces:
 1.  If the workspace doesn’t exist yet, create it without the key. A workspace gets its compartment ID and ARN at creation.
 2.  [Edit the key policy](manage-claude-cmek-aws-kms-workspaces.md#replace-the-key-policy). Add the workspace to each list your key policy has: its compartment ID in the `StringEquals` entry and its ARN in each `aws:SourceArn` array.
 3.  Attach the key in the last step of [In Claude: add and attach the key](#register-the-key-with-anthropic).
+
+[PreviousAzure Key Vault](manage-claude-cmek-azure-key-vault.md)[NextLimit key to workspaces](manage-claude-cmek-aws-kms-workspaces.md)

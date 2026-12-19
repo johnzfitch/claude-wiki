@@ -2,36 +2,52 @@
 title: "Memory stores in self-hosted sandboxes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-memory"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-12T06:21:17Z"
+fetched_at: "2026-12-19T06:26:58Z"
 tags: ["api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Environments](managed-agents-environments.md)
+4.  [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
+
 # Memory stores in self-hosted sandboxes
-
-Copy page
-
-
 
 Attach memory stores to Claude Managed Agents sessions that run in self-hosted sandboxes: prepare the host, configure sync, and handle read-only stores and conflicts.
 
-Copy page
+
 
-
+Your sandbox
 
-Memory stores in self-hosted sandboxes
+`notes.md`Synced
 
-- Feature of [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
-- [Status](#feature-availability) Beta
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Managed Agents
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-- [Beta header](#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+`todo.md`Synced
+
+Feature of  
+- [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
+
+Status  
+Beta
+
+Models  
+- All models
+
+APIs  
+- Managed Agents
+
+Platforms  
+- Claude API
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Sessions on a self-hosted environment attach [memory stores](managed-agents-memory.md) exactly as sessions on cloud environments do. List them in `resources` when you create the session, as shown in [Attach a memory store to a session](managed-agents-memory.md#attach-a-memory-store-to-a-session). A session accepts up to 8 memory stores.
 
@@ -208,6 +224,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -275,42 +295,37 @@ See [Memory stores fail to mount or sync](managed-agents-self-hosted-sandboxes-o
 
 ## Availability
 
-Memory stores in self-hosted sandboxes
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousSandbox per session](managed-agents-self-hosted-sandboxes-per-session.md)[NextCustom tools and MCP servers](managed-agents-self-hosted-sandboxes-custom-tools.md)

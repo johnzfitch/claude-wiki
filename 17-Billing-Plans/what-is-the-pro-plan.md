@@ -2,13 +2,13 @@
 title: "What is the Pro plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8325606-what-is-the-pro-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-18T06:28:31Z"
+fetched_at: "2026-12-19T06:27:47Z"
 tags: ["billing"]
 ---
 
 # What is the Pro plan?
 
-October 30, 2026
+Updated today
 
 
 This article is about paid Pro plans for individual consumers. If you're part of an organization looking to use Claude with your team, refer to **[Team and Enterprise Plans](https://support.claude.com/en/collections/9387370-team-and-enterprise-plans)**.
@@ -28,6 +28,8 @@ The benefits of the Pro plan are:
 - **[Claude Code access](using-claude-code-with-your-pro-or-max-plan.md)**
 
 - **[Longer, multi-step tasks](https://support.claude.com/en/articles/16761823)**
+
+- Create a Claude profile (beta), choose a username, and add artifacts you've made to your profile. Public profiles aren't available in all regions. Learn more about **[creating a Claude profile and choosing a username](https://support.claude.com/en/articles/18519800)**.
 
 Learn how to **[sign up for the Pro plan](../21-Account-Support/how-do-i-sign-up-for-the-pro-plan.md)**.
 
@@ -69,6 +71,6 @@ For more information about usage and length limits, refer to **[Understanding us
 
 ### How do I increase my Pro plan usage limits?
 
-Our Max and Ultra plans offer more usage for individuals than Pro plans. For additional information, see **[What is the Max plan?](what-is-the-max-plan.md)** and **[What is the Ultra plan?](https://support.claude.com/en/articles/17728952)**
+Our Max and Ultra plans offer more usage for individuals than Pro plans. For additional information, see **[What is the Max plan?](what-is-the-max-plan.md)** and **[What is the Ultra plan?](what-is-the-ultra-plan-claude-help-center.md)**
 
 Pro subscribers can also enable usage credits to continue working with Claude beyond the plan’s included usage limits. For more information and instructions for enabling this feature, see **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-)**.

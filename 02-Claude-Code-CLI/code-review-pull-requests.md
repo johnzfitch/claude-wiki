@@ -2,8 +2,8 @@
 title: "Read and request reviews on a pull request - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-review-pull-requests"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-29T06:23:09Z"
-last_modified: "Sun, 29 Nov 2026 05:14:49 GMT"
+fetched_at: "2026-12-19T06:26:16Z"
+last_modified: "Sat, 19 Dec 2026 04:41:00 GMT"
 tags: ["claude-code"]
 ---
 
@@ -33,7 +33,7 @@ Read Code Review findings on your GitHub pull request, respond to or dismiss the
 
 Copy pageCopy page
 
-Code Review is a managed service that an Owner in your Claude organization turns on for a set of GitHub repositories. Once it’s on, Claude reviews pull requests in those repositories. It posts its findings as inline comments, a summary in the review body, and a check run named **Claude Code Review**. An Owner controls [when reviews run](code-review-setup.md#set-when-reviews-run) and [how thorough they are](code-review-setup.md#set-the-default-review-level) for each repository. By itself, a review doesn’t approve or block your pull request. If a repository has a [Claude Approvals](approvals.md#keep-automatic-code-reviews) policy file, the policy can use a review’s result to decide who has to approve. It can also change which pull requests get an automatic review.
+Code Review is a managed service that your Claude organization turns on for a set of GitHub repositories. Once it’s on, Claude reviews pull requests in those repositories. It posts its findings as inline comments, a summary in the review body, and a check run named **Claude Code Review**. An Owner or [Claude Ship admin](claude-ship.md#delegate-claude-ship-administration) controls [when reviews run](code-review-setup.md#set-when-reviews-run) and [how thorough they are](code-review-setup.md#set-the-default-review-level) for each repository. By itself, a review doesn’t approve or block your pull request. If a repository has a [Claude Approvals](approvals.md#keep-automatic-code-reviews) policy file, the policy can use a review’s result to decide who has to approve. It can also change which pull requests get an automatic review.
 
 If your plan doesn’t include Code Review, you can still have Claude review your branch from a Claude Code session: see [Review locally with `/code-review`](code-review-local.md).
 
@@ -191,7 +191,7 @@ If the repository also runs the [Claude Code GitHub Action](github-actions.md) i
 
 - [Troubleshoot Code Review](code-review-troubleshooting.md): a review that didn’t start, failed, or was skipped for budget
 - [Code Review](code-review.md): what the service is and how a review runs
-- [Set up Code Review](code-review-setup.md): for Owners, turn on Code Review and choose when reviews run and at what level
+- [Set up Code Review](code-review-setup.md): for Owners and Claude Ship admins, turn on Code Review and choose when reviews run and at what level
 - [Customize Code Review](code-review-customize.md): change what Claude flags with `REVIEW.md` and `CLAUDE.md`
 - [Code Review costs and usage](code-review-costs.md): how reviews are billed and where the spend limit is set
 - [Review locally with `/code-review`](code-review-local.md): run a review of your branch from a Claude Code session

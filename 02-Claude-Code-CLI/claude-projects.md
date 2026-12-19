@@ -2,8 +2,8 @@
 title: "Let Claude coordinate ongoing work with Projects - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-projects"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:17Z"
-last_modified: "Thu, 17 Dec 2026 05:36:19 GMT"
+fetched_at: "2026-12-19T06:26:29Z"
+last_modified: "Sat, 19 Dec 2026 04:50:48 GMT"
 tags: ["claude-code"]
 ---
 
@@ -49,7 +49,6 @@ Back to top
   - [Members keep classic projects](#members-keep-classic-projects)
   - [Turn Projects off](#turn-projects-off)
   - [Stop threads that are already running](#stop-threads-that-are-already-running)
-  - [Keep Projects off on a Team plan](#keep-projects-off-on-a-team-plan)
 - [Usage and cost](#usage-and-cost)
   - [What draws on your plan](#what-draws-on-your-plan)
   - [See and reduce a project’s usage](#see-and-reduce-a-project%E2%80%99s-usage)
@@ -488,7 +487,7 @@ After you pause or archive the project, a [thread on your computer](#run-a-threa
 
 ## [](#turn-projects-on-for-your-organization)Turn Projects on for your organization
 
-To turn Projects on for a Team or Enterprise organization, an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) needs to turn on three settings in this order: **Cloud sessions**, **Chat and Cowork unified**, and **Project coordinator**. Some organizations can’t use Projects, so check the [organization and seat requirements](#organization-and-seat-requirements) before you start.
+To turn Projects on for a Team or Enterprise organization, an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) needs to turn on three settings in this order: **Cloud sessions**, **Chat and Cowork unified**, and **Project coordinator**. On a Team plan, the **Project coordinator** setting can be on by default, and you can [turn it off](#turn-projects-off). Some organizations can’t use Projects, so check the [organization and seat requirements](#organization-and-seat-requirements) before you start.
 
 1
 
@@ -519,11 +518,11 @@ Projects aren’t available to some organizations, including those that have:
 - Customer-managed encryption keys (CMEK)
 - Some [custom data retention](https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans) settings. If yours is one of them, you see “Projects isn’t available for organizations with a custom data retention period” when you turn on the **Project coordinator** setting.
 
-On Enterprise, members need a [seat type](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans) other than **Lite**, such as **Standard** or **Chat**. To change a member’s seat type, go to [**Organization settings \> Members**](https://claude.ai/admin-settings/members).
+On Enterprise, members need a [seat type](../17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans.md) other than **Lite**, such as **Standard** or **Chat**. To change a member’s seat type, go to [**Organization settings \> Members**](https://claude.ai/admin-settings/members).
 
 ### [](#give-custom-roles-access-to-projects)Give custom roles access to Projects
 
-If your Enterprise organization uses [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), a member on a custom role needs six permissions to use Projects. Turn the permissions on in the role at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles):
+If your Enterprise organization uses [custom roles](https://support.claude.com/en/articles/13930452), a member on a custom role needs six permissions to use Projects. Turn the permissions on in the role at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles):
 
 - **Chat section**: **Chat**, **Code execution and file creation**, **Chat and Cowork unified**, and **Projects**
 - **Claude Code section**: **Claude Code** and **Claude Code cloud sessions**. A member on a **Standard** or **Chat** seat needs these two permissions too.
@@ -547,10 +546,6 @@ When you turn the **Project coordinator** setting off, threads that are already 
 
 - **Cloud threads**: [pause their projects](#pause-archive-or-delete-a-project), then resume them after you turn the **Project coordinator** setting back on.
 - **Threads on their own computer**: [quit the desktop app or `claude remote-control`](#run-a-thread-on-your-own-computer), whichever they connected the folder with.
-
-#### [](#keep-projects-off-on-a-team-plan)Keep Projects off on a Team plan
-
-If a notice under the **Project coordinator** toggle says Projects will be turned on for your team, select **Keep disabled** under the notice to keep them off.
 
 ## [](#usage-and-cost)Usage and cost
 

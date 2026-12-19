@@ -2,11 +2,13 @@
 title: "Delete or rename a conversation | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:27:43Z"
+fetched_at: "2026-12-19T06:27:46Z"
 tags: ["claude-ai"]
 ---
 
 # Delete or rename a conversation
+
+Updated today
 
 
 *This article is about our consumer products (e.g. Claude Free, Claude Pro). For our commercial products (e.g. Claude for Work, Claude API), see **[here](https://privacy.claude.com/en/articles/11117329-how-can-i-delete-or-rename-a-conversation)**.*
@@ -80,7 +82,7 @@ These steps apply to the Claude for Android, listed on Google Play as Claude by 
 
 ## What happens when you delete a conversation
 
-When you delete a conversation, it's removed from your conversation history immediately and deleted from our back-end systems within 30 days. Other data associated with your account, like your projects and account information, is kept until you delete it or delete your account.
+When you delete a conversation, it's removed from your conversation history immediately and deleted from our back-end systems within 30 days. Other data associated with your account, like your projects and account information, is kept until you delete it or delete your account. Claude Duet has its own way to delete data. Learn more about **[deleting your Claude Duet data](get-started-with-claude-duet-claude-help-center.md#h_74900eacac)**.
 
 Learn more about **[how Anthropic deletes your data](https://privacy.claude.com/en/articles/7996878-can-you-delete-data-sent-via-claude)**.
 

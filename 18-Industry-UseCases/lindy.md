@@ -2,7 +2,7 @@
 title: "Lindy Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/lindy"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:28:28Z"
+fetched_at: "2026-12-19T06:28:16Z"
 tags: ["agents", "api", "case-studies"]
 ---
 

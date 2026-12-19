@@ -2,7 +2,7 @@
 title: "Usage limit best practices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-18T06:28:36Z"
+fetched_at: "2026-12-19T06:27:52Z"
 tags: ["billing", "prompting", "search"]
 ---
 
@@ -19,7 +19,7 @@ The number of messages you can send will vary based on your Claude plan. For mor
 
 - **[Max plan](what-is-the-max-plan.md#h_cfd2904008)**
 
-- **[Ultra plan](what-is-the-ultra-plan.md)**
+- **[Ultra plan](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan)**
 
 - **[Team plan](what-is-the-team-plan.md#h_b59203dff2)**
 
@@ -117,7 +117,7 @@ Projects offer significant caching benefits:
 
 - If you're using a Pro, Max, Ultra, Team, or seat-based Enterprise plan, you can navigate to **[Settings \> Usage](https://claude.ai/settings/usage)** to view progress bars showing how much of your five-hour session and weekly usage limits you’ve consumed.
 
-  - On the Ultra plan, verified accounts won’t see a five-hour session limit. **[Learn more](what-is-the-ultra-plan.md#h_ff4fcea367)**.
+  - On the Ultra plan, verified accounts won’t see a five-hour session limit. **[Learn more](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan#h_ff4fcea367)**.
 
 - The **Plan usage limits** section at the top shows your progress towards both your session limit and weekly limits.
 

@@ -2,11 +2,13 @@
 title: "Get started with Claude Docs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16923645-get-started-with-claude-docs"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:27:56Z"
+fetched_at: "2026-12-19T06:27:36Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with Claude Docs
+
+Updated today
 
 
 Claude Docs lets you write living documents with Claude and the people you work with. Ask for a doc in any conversation, and Claude drafts it in front of you, asks clarifying questions up front, and leaves comments explaining its choices. You can edit the doc yourself, ask Claude for the next pass, and share it by link, without moving your work into another tool.
@@ -25,7 +27,7 @@ A doc is a rich-text document saved to your Claude account. It can include headi
 
 Claude starts from the context it already has. When you ask for a doc, Claude can draw on your files, memory, projects, skills, and the apps you've connected, so you don't start from a blank page.
 
-The person who creates a doc is its owner. Anyone the owner shares it with can view, comment on, or edit it. Claude works on a doc only when a signed-in person asks it to, and it can't do anything that person doesn't have permission to do. Every change is attributed to whoever made it, whether that's a person or Claude.
+The person who creates a doc is its owner. Anyone the owner shares it with can view, comment on, or edit it. Claude works on a doc when a signed-in person asks it to, and it can't do anything that person doesn't have permission to do. In Claude Duet, Claude can also create a doc without being asked, such as to help you prepare for a meeting. Every change is attributed to whoever made it, whether that's a person or Claude.
 
 ## Create a doc
 
@@ -231,7 +233,7 @@ Claude Docs counts toward your plan's usage limits, like the rest of your work w
 
 This section is for Owners and Primary Owners on Team and Enterprise plans.
 
-Owners turn Claude Docs on or off in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**. On Enterprise plans, owners can also limit it to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**, which also covers offboarding and the Compliance API.
+Owners turn Claude Docs on or off in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**. On Enterprise plans, owners can also limit it to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**, which also covers offboarding and the Compliance API.
 
 ------------------------------------------------------------------------
 

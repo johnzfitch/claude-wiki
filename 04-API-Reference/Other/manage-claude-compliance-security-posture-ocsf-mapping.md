@@ -2,21 +2,15 @@
 title: "Map Security posture events to OCSF - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/ocsf-mapping"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-12T06:20:38Z"
+fetched_at: "2026-12-19T06:26:35Z"
 tags: ["api", "security"]
 ---
 
+2.  [Compliance API](manage-claude-compliance-api.md)
+
 # Map Security posture events to OCSF
 
-Copy page
-
-
-
 Map each Security posture activity in the Compliance API to its Open Cybersecurity Schema Framework (OCSF) class and attributes before you store it.
-
-Copy page
-
-
 
 
 
@@ -134,3 +128,5 @@ An `attested` activity maps to an event like this one, with sample values:
 ```
 
 
+
+[PreviousDetect changes](manage-claude-compliance-security-posture-detect-changes.md)[NextCheck events against results](manage-claude-compliance-security-posture-check-events-against-results.md)

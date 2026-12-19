@@ -2,8 +2,8 @@
 title: "Configure cloud environments - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/cloud-environments"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:27:14Z"
-last_modified: "Fri, 18 Dec 2026 05:41:33 GMT"
+fetched_at: "2026-12-19T06:26:30Z"
+last_modified: "Sat, 19 Dec 2026 04:41:32 GMT"
 tags: ["claude-code"]
 ---
 
@@ -81,7 +81,7 @@ Each [cloud session](claude-code-on-the-web.md) runs in a cloud environment. You
 - [Cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md)
 - [Claude Tag](https://claude.com/docs/claude-tag/overview)
 
-Each of these surfaces can also route to a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md). [Availability and limitations](../13-Enterprise-Admin/self-hosted-environments.md#availability-and-limitations) covers what Claude can’t use yet when a Claude Tag session runs in one.
+Each of these surfaces can also route to a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md). [Availability and limitations](../13-Enterprise-Admin/self-hosted-environments.md#availability-and-limitations) covers what a Claude Tag session there needs before it can use [Claude Tag bundles](https://claude.com/docs/claude-tag/concepts/glossary#bundle).
 
 [Remote Control](remote-control.md) sessions connect the web and mobile interfaces to a session on your own machine, which uses your machine’s network and files, not a cloud environment. To choose the environment a Claude Tag channel uses, see [Set the environment a Claude Tag channel uses](#set-the-environment-a-claude-tag-channel-uses).
 
@@ -259,7 +259,7 @@ To limit what members can do in cloud sessions, such as which domains their sess
 
 Set up an environment for members
 
-At [**Organization settings \> Cloud environments**](https://claude.ai/admin-settings/cloud-environments), add or edit a shared environment. To limit its domains, [select **Limited** and list the domains you allow](#allow-specific-domains). You can use a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) instead.
+At [**Organization settings \> Cloud environments**](https://claude.ai/admin-settings/cloud-environments), add or edit a shared environment. To limit its domains, [select **Limited** and list the domains you allow](#allow-specific-domains). If [self-hosted environments](../13-Enterprise-Admin/self-hosted-environments.md) are available to your organization, you can use one instead.With the unified HIPAA configuration applied, follow [Allow a domain in a shared environment](#allow-a-domain-in-a-shared-environment), because shared environments don’t get the domains you allowed under **Allow network egress**.
 
 2
 

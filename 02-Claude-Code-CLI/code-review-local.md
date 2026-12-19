@@ -2,8 +2,8 @@
 title: "Review locally with /code-review - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-review-local"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:15Z"
-last_modified: "Thu, 17 Dec 2026 05:36:19 GMT"
+fetched_at: "2026-12-19T06:26:09Z"
+last_modified: "Sat, 19 Dec 2026 06:24:36 GMT"
 tags: ["claude-code"]
 ---
 
@@ -37,7 +37,7 @@ Copy pageCopy page
 
 `/code-review` is a command you type at the Claude Code prompt, in the session where you’re working. Claude reviews the changes on your branch, looks for correctness bugs, and reports what it found in your conversation. The command works on any plan. The review runs in your own session, so it counts toward your plan’s usage or API billing the same way the rest of the session does.
 
-To have every pull request in a repository reviewed automatically on GitHub, see [Code Review](code-review.md), a managed service that an Owner of a Claude organization turns on.
+To have every pull request in a repository reviewed automatically on GitHub, see [Code Review](code-review.md), a managed service that an Owner or [Claude Ship admin](claude-ship.md#delegate-claude-ship-administration) turns on.
 
 `/review` is an alias of `/code-review`.
 

@@ -2,7 +2,7 @@
 title: "What are some things I can use Claude for? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/7996845-what-are-some-things-i-can-use-claude-for"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:27:41Z"
+fetched_at: "2026-12-19T06:27:44Z"
 tags: ["claude-ai"]
 ---
 

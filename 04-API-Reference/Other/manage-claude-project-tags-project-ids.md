@@ -2,21 +2,15 @@
 title: "Project IDs for project tags - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/project-tags/project-ids"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:24:31Z"
+fetched_at: "2026-12-19T06:26:57Z"
 tags: ["api"]
 ---
 
+2.  [Classify cost with project tags](manage-claude-project-tags.md)
+
 # Project IDs for project tags
 
-Copy page
-
-
-
 Where to get claude.ai project IDs for the project tag endpoints, and how protected, upgraded, and archived projects behave.
-
-Copy page
-
-
 
 This page lists the sources of project IDs for [project tags](manage-claude-project-tags.md) and the kinds of project that need special handling.
 
@@ -72,3 +66,5 @@ An upgrade archives the classic project and creates the upgraded project, a proj
 - **No field links the two IDs:** Copy the upgraded project’s ID from its claude.ai URL after `/project/` and before any question mark, or see [Sources of project IDs](#sources-of-project-ids).
 - **Tags normally carry over:** The upgraded project normally gets the classic project’s tags. Projects upgraded on or before November 30, 2026, might need their tags added again.
 - **Older chats and sessions stay:** Usage from chats and sessions that started before the upgrade still counts under the classic project and its tags.
+
+[PreviousClassify cost with project tags](manage-claude-project-tags.md)[NextProject tags troubleshooting](manage-claude-project-tags-troubleshooting.md)

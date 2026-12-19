@@ -2,11 +2,13 @@
 title: "Understanding your billing address and tax calculation | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12997130-understanding-your-billing-address-and-tax-calculation"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-18T06:28:10Z"
+fetched_at: "2026-12-19T06:27:22Z"
 tags: ["billing"]
 ---
 
 # Understanding your billing address and tax calculation
+
+Updated today
 
 
 Your billing address determines how taxes are calculated on your Claude purchases. This address should represent the primary place of business receiving the product.
@@ -23,7 +25,7 @@ You can't change your billing address in settings. Contact your Anthropic accoun
 
 ### API (usage tiers / self-serve)
 
-Your billing address is tied to your payment method. Update your payment method by navigating to **[Settings \> Billing in the Claude Console](../04-API-Reference/Other/playground.md)** and clicking the pencil icon to the right of your current card number to change your billing address.
+Your billing address is tied to your payment method. Update your payment method by navigating to the **[Billing page in the Claude Console](../04-API-Reference/Other/spending-cost.md)** and clicking the pencil icon to the right of your current card number to change your billing address.
 
 ### Paid API contracts
 

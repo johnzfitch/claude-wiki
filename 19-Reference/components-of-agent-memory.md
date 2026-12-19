@@ -138,7 +138,7 @@ Promoting memories into a new session (a form of *context injection*) must be do
 
 ### Dreaming can focus memory on a specific goal
 
-Dreaming can also shape how memory grows. An assistant like [Claude Duet](../15-Claude-AI-Features/get-started-with-claude-duet.md), for example, often benefits from having memories that are organized around the person it’s helping, and dreaming can be tuned to build memory in service of a particular goal.
+Dreaming can also shape how memory grows. An assistant like [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet), for example, often benefits from having memories that are organized around the person it’s helping, and dreaming can be tuned to build memory in service of a particular goal.
 
 The instructions that guide how memory grows differ by task and tell Claude what information actually matters. For example, one task in the LAB benchmark simulates a company acquisition and provides a set of contracts. The brief is graded on whether it correctly describes the contract terms.
 

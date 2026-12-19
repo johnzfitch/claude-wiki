@@ -283,7 +283,7 @@ If they’re still listed, select **Sign out everywhere** in their row’s menu 
 
 Contact support
 
-If they’re still listed after the sync, [contact Anthropic support](../15-Claude-AI-Features/how-to-get-support.md).
+If they’re still listed after the sync, [contact Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
 
 ### [](#plugins-and-skills-that-desktop-copies)Plugins, skills, and MCP server values that Claude Desktop copies
 

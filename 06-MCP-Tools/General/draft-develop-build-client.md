@@ -1,9 +1,9 @@
 ---
 title: "Build an MCP client - Model Context Protocol"
-source_url: "https://modelcontextprotocol.io/docs/draft/develop/build-client"
+source_url: "https://modelcontextprotocol.io/docs/2026-07-28/develop/build-client"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-11-29T06:23:31Z"
-last_modified: "Sun, 29 Nov 2026 06:22:34 GMT"
+fetched_at: "2026-12-19T06:26:45Z"
+last_modified: "Sat, 19 Dec 2026 01:37:33 GMT"
 tags: ["api", "cli", "mcp"]
 ---
 
@@ -48,7 +48,7 @@ Before starting, ensure your system meets these requirements:
 - macOS, Windows, or Linux computer
 - Latest Python version installed
 - Latest version of `uv` installed
-- You must use the Python MCP SDK 2.0.0 or higher
+- You must use the [Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk) 2.0.0 or higher (see the [SDK documentation](https://py.sdk.modelcontextprotocol.io/))
 
 ## [](#setting-up-your-environment)Setting Up Your Environment
 

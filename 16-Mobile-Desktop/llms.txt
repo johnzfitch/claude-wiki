@@ -244,7 +244,7 @@ To resolve it:
 
 2.  Run the current installer elevated.
 
-3.  If the install fails again with the same error, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md)** and include the `ClaudeSetup.log` file from the user’s Temp folder. IT needs to recover the device in system context, and Support will provide the steps.
+3.  If the install fails again with the same error, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support)** and include the `ClaudeSetup.log` file from the user’s Temp folder. IT needs to recover the device in system context, and Support will provide the steps.
 
 ### Cowork reports missing HCS services or virtualization errors
 
@@ -290,6 +290,7 @@ Back to top
   - [Allow a device the first time](#allow-a-device-the-first-time)
   - [Use a device without giving Claude access](#use-a-device-without-giving-claude-access)
   - [Actions that follow your permission mode](#actions-that-follow-your-permission-mode)
+  - [Test your app with strict sandbox mode on](#test-your-app-with-strict-sandbox-mode-on)
   - [Turn off simulator access](#turn-off-simulator-access)
   - [Keep simulator tools on with a required sandbox](#keep-simulator-tools-on-with-a-required-sandbox)
 - [Test your app on an iPhone Duo](#test-your-app-on-an-iphone-duo)
@@ -441,11 +442,18 @@ The device attaches and works for your own taps, and Claude’s access stays off
 
 ### [](#actions-that-follow-your-permission-mode)Actions that follow your permission mode
 
-Three actions follow your session’s [permission mode](../02-Claude-Code-CLI/permissions.md#permission-modes) even after you allow a device:
+Unless [strict sandbox mode blocks them](#test-your-app-with-strict-sandbox-mode-on), three actions follow your session’s [permission mode](../02-Claude-Code-CLI/permissions.md#permission-modes) even after you allow a device:
 
 - Opening a URL on the device, for example to test a deep link or load a page in the device’s Safari, because a URL can carry data off the device.
 - Building the app, because `xcodebuild` runs your project’s build scripts on your Mac. Checking on a build already in progress doesn’t prompt.
 - Installing and launching the app, because Claude can run any app it names, not only the one you’re building.
+
+### [](#test-your-app-with-strict-sandbox-mode-on)Test your app with strict sandbox mode on
+
+If [Bash sandboxing](../02-Claude-Code-CLI/sandboxing.md) and [strict sandbox mode](../02-Claude-Code-CLI/sandbox-setup.md#turn-off-the-retry-with-strict-sandbox-mode) are on in your [user, project, or local settings](../02-Claude-Code-CLI/settings.md#find-or-create-your-settings-files), Claude’s simulator tools refuse the [build, run, and open URL actions](#actions-that-follow-your-permission-mode). Those actions are blocked because they would run on your Mac outside the sandbox. To keep testing with strict sandbox mode on, run your app on a simulator from Xcode, then ask Claude to tap, type, and take screenshots on that simulator. To let Claude build and run your app, turn strict sandbox mode off, which also lets Claude [retry shell commands outside the sandbox](../02-Claude-Code-CLI/sandbox-setup.md#the-unsandboxed-retry-escape-hatch):
+
+1.  In the desktop app, open **Settings \> Code** or **Settings \> Claude Code**, whichever you see, and turn off the **Strict sandbox mode** toggle. When you turn it off, you change your user settings, which apply across your projects.
+2.  Remove `"allowUnsandboxedCommands": false` from the `sandbox` object in any user, project, or local settings file that still sets it. If you commit that edit to `.claude/settings.json`, it also applies to your teammates.
 
 ### [](#turn-off-simulator-access)Turn off simulator access
 
@@ -1408,7 +1416,7 @@ If they’re still listed, select **Sign out everywhere** in their row’s menu 
 
 Contact support
 
-If they’re still listed after the sync, [contact Anthropic support](../15-Claude-AI-Features/how-to-get-support.md).
+If they’re still listed after the sync, [contact Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
 
 ### [](#plugins-and-skills-that-desktop-copies)Plugins, skills, and MCP server values that Claude Desktop copies
 
@@ -2744,7 +2752,7 @@ To set a default permission mode for new local sessions, add `permissions.defaul
 | **Accept edits** | `acceptEdits` | Claude auto-accepts file edits and common filesystem commands like `mkdir`, `touch`, and `mv`, but outside a cloud session still asks before running other terminal commands that aren’t read-only. Use this when you trust file changes and want faster iteration. |
 | **Plan** | `plan` | Claude reads files and runs commands to explore, then proposes a plan before starting the work. Good for complex tasks where you want to review the approach first. |
 | **Auto** | `auto` | Claude runs without routine permission prompts; before actions such as most shell commands and network requests run, a background classifier checks that they align with your request. If the **Auto** option is grayed out or missing in the mode selector, see [Auto mode availability](#auto-mode-availability). |
-| **Bypass permissions** | `bypassPermissions` | Claude runs without permission prompts, except for the [actions no mode auto-approves](../02-Claude-Code-CLI/permission-modes.md#actions-no-mode-auto-approves), safety classifiers when Claude [acts on external sites](#browse-external-sites), or desktop actions such as deleting a session, though not [archiving one](#work-across-sessions). Equivalent to `--dangerously-skip-permissions` in the CLI. On Pro, Max, and Ultra plans, enable “Allow bypass permissions mode” in **Settings \> Code** or **Settings \> Claude Code**. On Team and Enterprise plans there is no Settings toggle, and organization policy controls it instead. Only use this in sandboxed containers or VMs. |
+| **Bypass permissions** | `bypassPermissions` | Claude skips most permission prompts. Checks can still stop [actions no mode auto-approves](../02-Claude-Code-CLI/permission-modes.md#actions-no-mode-auto-approves) and desktop actions such as deleting a session, though [archiving one](#work-across-sessions) runs. Equivalent to `--dangerously-skip-permissions`. On Pro, Max, and Ultra plans, enable “Allow bypass permissions mode” in **Settings \> Code** or **Settings \> Claude Code**. On Team and Enterprise plans, organization policy controls it. Only use this in sandboxed containers or VMs. |
 
 The mode selector lists [`dontAsk` mode](../02-Claude-Code-CLI/permission-modes.md#allow-only-pre-approved-tools-with-dontask-mode) for a new local, SSH, or WSL session when you set the `permissions.defaultMode` key to `dontAsk` in one of these places:
 
@@ -2811,7 +2819,7 @@ After the restart, [open any HTML file](#preview-html-files-in-ssh-and-wsl-sessi
 
 The Browser pane is a tabbed browser, so you can open documentation, issue trackers, or any other site next to your running app. To open the Browser, press **Cmd+Shift+B** on macOS or **Ctrl+Shift+B** on Windows, or [select **Browser**](#arrange-your-workspace). You can sign in to sites in the pane, including popup sign-in flows such as Google OAuth. The first time you click an external link in the chat, a dialog asks whether links open in the Browser pane or in your default browser. To change your choice later, use **Open links in built-in browser** in the Browser pane’s **⋯** menu. If it isn’t there, open **More settings** in that menu. **Cmd**-click on macOS or **Ctrl**-click on Windows opens a link in your default browser directly. Claude can read and interact with external pages using the same tools it uses to [verify your app](#preview-your-app), with two additional safety checks:
 
-- When [auto mode is available](#auto-mode-availability) for the session, its safety classifiers review Claude’s write actions on external pages, such as typing, in every permission mode. A flagged action is blocked, or prompts you after [repeated blocks](../02-Claude-Code-CLI/permission-modes.md#when-auto-mode-falls-back).
+- When [auto mode is available](#auto-mode-availability) for the session, its safety classifiers review Claude’s write actions on external pages, such as typing. The review applies in every permission mode, though Claude Code v2.1.345 or later [can skip it in Bypass permissions mode](../02-Claude-Code-CLI/permission-modes.md#skip-all-checks-with-bypasspermissions-mode). A flagged action is blocked, or needs your approval after [repeated blocks](../02-Claude-Code-CLI/permission-modes.md#when-auto-mode-falls-back).
 - In permission modes other than Auto and Bypass permissions, a domain allowlist check also applies before Claude navigates to a new site.
 
 #### [](#approve-claude’s-actions-on-a-site)Approve Claude’s actions on a site
@@ -2822,7 +2830,7 @@ Outside Auto and Bypass permissions modes, a permission card appears before Clau
 - **Allow for this session**: approves that site in this session for up to 24 hours, ending sooner if you quit the app or archive the session
 - **Always allow**: saves the approval for that site on your device, and you can revoke it in Settings
 
-Each site needs its own approval. Your local dev servers and project files don’t need approval. Even on an approved site, Claude won’t purchase items, create accounts, or bypass CAPTCHAs without your input. Browsing in the Browser pane uses the same safety model as the [Claude in Chrome extension](../03-IDE-Integrations/chrome.md). See [Using Claude in Chrome safely](https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely) for how Claude handles sensitive sites and risky actions.
+Each site needs its own approval. Your local dev servers and project files don’t need approval. Even on an approved site, Claude won’t purchase items, create accounts, or bypass CAPTCHAs without your input. Browsing in the Browser pane uses the same safety model as the [Claude in Chrome extension](../03-IDE-Integrations/chrome.md). See [Using Claude in Chrome safely](../15-Claude-AI-Features/using-claude-in-chrome-safely.md) for how Claude handles sensitive sites and risky actions.
 
 #### [](#choose-between-the-browser-and-the-chrome-extension)Choose between the Browser and the Chrome extension
 
@@ -4300,7 +4308,7 @@ For more in-depth information on building your own MCP clients and servers, we r
 
 - [Guide to debugging MCP integrations](https://modelcontextprotocol.io/docs/tools/debugging) - Troubleshooting tips and solutions for common implementation challenges.
 
-If you need further guidance, visit our guide on [How to Get Support](../15-Claude-AI-Features/how-to-get-support.md) for additional support options.
+If you need further guidance, visit our guide on [How to Get Support](https://support.claude.com/en/articles/9015913-how-to-get-support) for additional support options.
 
 ---
 
@@ -4317,36 +4325,6 @@ Path: 16-Mobile-Desktop/how-can-i-uninstall-claude-for-android.md
 To uninstall the Claude app from your Android device, hold down on the app from your screen until you see the menu options. Click on “App Info.” From the next series of options, select “Uninstall.”
 
 Note that if you have an active Claude Pro subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription, follow the cancellation instructions [here](https://support.anthropic.com/en/articles/9612898-how-can-i-cancel-my-claude-pro-subscription-on-claude-for-android).
-
----
-
-## Install Claude for Android | Claude Help Center
-
-Source: https://support.claude.com/en/articles/9612887-how-do-i-install-claude-for-android
-Path: 16-Mobile-Desktop/how-do-i-install-claude-for-android.md
-
-# Install Claude for Android
-
-October 30, 2026
-
-
-## Install the Claude for Android app
-
-You can install the Claude app onto your device by navigating to the Play Store and searching for "Claude by Anthropic," or by navigating directly to our **[Play Store listing](https://play.google.com/store/apps/details?id=com.anthropic.claude)**. Click on “Install” from the app listing to prompt your download.
-
-## Why can’t I find Claude for Android in the Play Store?
-
-If you’re unable to locate Claude for Android in your Play Store, you may be located in an **[unsupported region](https://support.claude.com/en/articles/8461763)**, using an unsupported device, or using an unsupported version of Android.
-
-## What versions of Android are supported?
-
-We currently support Android 8.0 Oreo and above.
-
-## Uninstall the Claude for Android app
-
-To uninstall the Claude app from your Android device, hold down on the app from your screen until you see the menu options. Click on "App Info." From the next series of options, select "Uninstall."
-
-Note that if you have an active paid subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription, follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription on Claude for Android](https://support.claude.com/en/articles/8325617-cancel-your-pro-or-max-subscription#h_916bc20742)**.
 
 ---
 
@@ -4398,47 +4376,33 @@ If you aren’t seeing the latest features on Claude for iOS, you may need to up
 
 ---
 
-## Install Claude for iOS | Claude Help Center
+## Install Claude for Android | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9266462-install-claude-for-ios
-Path: 16-Mobile-Desktop/install-claude-for-ios.md
+Source: https://support.claude.com/en/articles/9612887-install-claude-for-android
+Path: 16-Mobile-Desktop/install-claude-for-android.md
 
-# Install Claude for iOS
+# Install Claude for Android
 
 October 30, 2026
 
 
-## How do I install the Claude for iOS app?
+## Install the Claude for Android app
 
-You can install the Claude app onto your iOS device by navigating to the App Store and searching for “Claude by Anthropic”, or by navigating directly to our **[App Store listing](https://apps.apple.com/us/app/claude/id6473753684)**. Click on “Get” from the app listing to prompt your download.
+You can install the Claude app onto your device by navigating to the Play Store and searching for "Claude by Anthropic," or by navigating directly to our **[Play Store listing](https://play.google.com/store/apps/details?id=com.anthropic.claude)**. Click on “Install” from the app listing to prompt your download.
 
-## Which Claude app should I install?
+## Why can’t I find Claude for Android in the Play Store?
 
-Anthropic has two Claude apps on the App Store:
+If you’re unable to locate Claude for Android in your Play Store, you may be located in an **[unsupported region](https://support.claude.com/en/articles/8461763)**, using an unsupported device, or using an unsupported version of Android.
 
-- **[Claude by Anthropic](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684)** is the standard Claude app.
+## What versions of Android are supported?
 
-- **[Claude for Intune](https://apps.apple.com/us/app/claude-intune/id6812855318)** is a managed version of Claude for iOS for Enterprise plans that use Microsoft Intune.
+We currently support Android 8.0 Oreo and above.
 
-If your organization hasn't asked you to use Claude for Intune, install Claude by Anthropic.
+## Uninstall the Claude for Android app
 
-**Note:** If your organization uses Microsoft Intune, it may require you to use Claude for Intune instead of the standard Claude app. Check with your IT team before you install. Admins can learn more in **[Set up Claude for Intune](https://support.claude.com/en/articles/17203415)**.
+To uninstall the Claude app from your Android device, hold down on the app from your screen until you see the menu options. Click on "App Info." From the next series of options, select "Uninstall."
 
-## Why can’t I find Claude for iOS in the App Store?
-
-If you’re unable to locate Claude for iOS or Claude for Intune in your App Store, you may be located in an **[unsupported region](../15-Claude-AI-Features/where-can-i-access-claude.md)**, using an unsupported device, or using an unsupported version of iOS.
-
-If your organization requires Claude for Intune and you can't find it, contact your IT administrator.
-
-## What versions of iOS are supported?
-
-We currently support iOS version 18.0 and above, and iPadOS 18.0 and above. This applies to both the standard Claude app and Claude for Intune.
-
-## How do I uninstall the Claude for iOS app?
-
-To uninstall the Claude for iOS from your device, hold down on the app from your home screen until you see the menu options. Click on “Remove App.” From the next series of options, select “Delete App.”
-
-Note that if you have an active paid Claude subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription](https://support.claude.com/en/articles/8325617)**.
+Note that if you have an active paid subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription, follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription on Claude for Android](https://support.claude.com/en/articles/8325617-cancel-your-pro-or-max-subscription#h_916bc20742)**.
 
 ---
 
@@ -4448,8 +4412,6 @@ Source: https://support.claude.com/en/articles/10065433-installing-claude-deskto
 Path: 16-Mobile-Desktop/installing-claude-desktop.md
 
 # Install Claude Desktop
-
-Updated today
 
 
 The Claude desktop apps bring Claude's capabilities directly to your computer, allowing for seamless integration with your workflow.
@@ -4640,6 +4602,50 @@ Cowork and Unified Claude on Linux has its own setup requirements. Before it can
 
 ---
 
+## Install Claude for iOS | Claude Help Center
+
+Source: https://support.claude.com/en/articles/9266462-installing-claude-for-ios
+Path: 16-Mobile-Desktop/installing-claude-for-ios.md
+
+# Install Claude for iOS
+
+October 30, 2026
+
+
+## How do I install the Claude for iOS app?
+
+You can install the Claude app onto your iOS device by navigating to the App Store and searching for “Claude by Anthropic”, or by navigating directly to our **[App Store listing](https://apps.apple.com/us/app/claude/id6473753684)**. Click on “Get” from the app listing to prompt your download.
+
+## Which Claude app should I install?
+
+Anthropic has two Claude apps on the App Store:
+
+- **[Claude by Anthropic](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684)** is the standard Claude app.
+
+- **[Claude for Intune](https://apps.apple.com/us/app/claude-intune/id6812855318)** is a managed version of Claude for iOS for Enterprise plans that use Microsoft Intune.
+
+If your organization hasn't asked you to use Claude for Intune, install Claude by Anthropic.
+
+**Note:** If your organization uses Microsoft Intune, it may require you to use Claude for Intune instead of the standard Claude app. Check with your IT team before you install. Admins can learn more in **[Set up Claude for Intune](https://support.claude.com/en/articles/17203415)**.
+
+## Why can’t I find Claude for iOS in the App Store?
+
+If you’re unable to locate Claude for iOS or Claude for Intune in your App Store, you may be located in an **[unsupported region](../15-Claude-AI-Features/where-can-i-access-claude.md)**, using an unsupported device, or using an unsupported version of iOS.
+
+If your organization requires Claude for Intune and you can't find it, contact your IT administrator.
+
+## What versions of iOS are supported?
+
+We currently support iOS version 18.0 and above, and iPadOS 18.0 and above. This applies to both the standard Claude app and Claude for Intune.
+
+## How do I uninstall the Claude for iOS app?
+
+To uninstall the Claude for iOS from your device, hold down on the app from your home screen until you see the menu options. Click on “Remove App.” From the next series of options, select “Delete App.”
+
+Note that if you have an active paid Claude subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription](https://support.claude.com/en/articles/8325617)**.
+
+---
+
 ## Make your own home screen widgets with Claude for Android | Claude Help Center
 
 Source: https://support.claude.com/en/articles/18999073-make-your-own-home-screen-widgets-with-claude-for-android
@@ -4647,12 +4653,14 @@ Path: 16-Mobile-Desktop/make-your-own-home-screen-widgets-with-claude-for-androi
 
 # Make your own home screen widgets with Claude for Android
 
+Updated today
+
 
 You can ask Claude to make a widget in a chat, then add it to the home screen of your Android phone or tablet. This article explains how to make, change, and delete a widget, what it can access, and where its data is saved.
 
 Widgets are in beta on the Pro, Max, and Ultra plans.
 
-These widgets are separate from the Claude widget that starts a new chat. Learn more about **[using the Claude widget on Android](https://support.claude.com/en/articles/10534883-use-the-claude-widget-on-android)**.
+These widgets are separate from the Claude widget that starts a new chat. Learn more about **[using the Claude widget on Android](use-the-claude-widget-on-android.md)**.
 
 ## Before you begin
 
@@ -4770,7 +4778,7 @@ A timer or reminder on a widget doesn't ring or send a notification.
 
 A widget usually loads new data every 15 to 60 minutes, even while the screen is off. It loads less often when the phone isn't being used. With Battery Saver on, it updates only when you tap a button on it or open Claude.
 
-Open the Claude app while you're online at least once a week. Otherwise, the widget can stop getting new content from connected apps, Claude, or a scheduled task, and say "Update in Claude." A scheduled task keeps running until you delete it.
+Open the Claude app while you're online at least once a week. Otherwise, the widget can stop getting new content from connected apps, Claude, or a scheduled task, and say "Update in Claude." A scheduled task may keep running until you delete it.
 
 ## Usage and limits
 
@@ -4784,7 +4792,7 @@ Without credits, a widget that asks Claude says "Usage limit reached," and that 
 
 For content such as a morning digest, Claude sets up a scheduled task in the chat, and each run counts toward your usage limits. Claude is told not to send email or messages from a widget's task. It can save a Gmail draft, or show the text on the widget.
 
-The task keeps running if you remove the widget from the home screen, sign out, or uninstall the app. To stop it, delete the task under **Scheduled**. Deleting the widget in the app usually does that too. Learn more about **[scheduled tasks](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)**.
+The task may keep running if you remove the widget from the home screen, sign out, or uninstall the app. To stop it, delete the task under **Scheduled**. Deleting the widget in the app usually does that too. Learn more about **[scheduled tasks](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)**.
 
 ## Your widget's data
 
@@ -4830,7 +4838,7 @@ Open the widget's page, tap the menu at the top, then tap "Report content."
 
 ## Remove or delete a widget
 
-To remove a widget, drag it to **Remove** on your home screen. This doesn't delete the widget or stop its scheduled task.
+To remove a widget, drag it to **Remove** on your home screen. This doesn't delete the widget and may not stop its scheduled task.
 
 To delete a widget, open its page, tap the menu at the top, then tap "Delete widget." This also deletes its artifact, its copies on your other devices, and usually its scheduled task with the past runs and their chats. It can't be undone. If you delete the artifact somewhere else, delete its task under **Scheduled** too.
 
@@ -4840,8 +4848,8 @@ Requests the widget already sent to Claude, including safety checks, are kept ac
 
 ## Make your own Home Screen widgets with Claude for iOS | Claude Help Center
 
-Source: https://support.claude.com/en/articles/18999074
-Path: 16-Mobile-Desktop/make-your-own-home-screen-widgets-with-claude-for-ios-claude-help-center.md
+Source: https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios
+Path: 16-Mobile-Desktop/make-your-own-home-screen-widgets-with-claude-for-ios.md
 
 # Make your own Home Screen widgets with Claude for iOS
 
@@ -4972,7 +4980,7 @@ To give a widget your exact location, turn on **Exact location** on its page. To
 
 iOS decides when a widget loads new data. For a widget you look at often, expect new data every 15 to 60 minutes. This may take longer at certain times of day, for example at night.
 
-Open the Claude app at least once a week if the widget uses a connected app, Claude, or your location, or gets its content from a scheduled task or a chat. After about seven days without the app, the widget can stop getting new content and say "Update in Claude." It stops reading your location after seven days. A scheduled task keeps running until you delete it.
+Open the Claude app at least once a week if the widget uses a connected app, Claude, or your location, or gets its content from a scheduled task or a chat. After about seven days without the app, the widget can stop getting new content and say "Update in Claude." It stops reading your location after seven days. A scheduled task may keep running until you delete it.
 
 ## Usage and limits
 
@@ -4984,7 +4992,7 @@ Past your plan's limit, new widgets, changes, answers, and safety checks use you
 
 For content such as a morning digest, Claude sets up a scheduled task. Each run counts toward your usage limits, and past them it uses usage credits if you have them on.
 
-The task keeps running if you remove the widget from the Home Screen, sign out, or delete the app. To stop it, ask Claude, delete the task under **Scheduled**, or delete the widget. Deleting the widget doesn't stop a task in a project or a task you made yourself. Learn more about **[scheduled tasks](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)**.
+The task may keep running if you remove the widget from the Home Screen, sign out, or delete the app. To stop it, ask Claude, delete the task under **Scheduled**, or delete the widget. Deleting the widget doesn't stop a task in a project or a task you made yourself. Learn more about **[scheduled tasks](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)**.
 
 ## Report a widget
 
@@ -5028,7 +5036,7 @@ Claude is told not to show passwords or bank, card, or government ID numbers in 
 
 ## Remove or delete a widget
 
-To remove a widget from your Home Screen, touch and hold it, tap "Remove Widget," then tap "Remove." This doesn't delete the widget or stop its scheduled task.
+To remove a widget from your Home Screen, touch and hold it, tap "Remove Widget," then tap "Remove." This doesn't delete the widget and may not stop its scheduled task.
 
 To delete a widget:
 
@@ -5038,7 +5046,7 @@ To delete a widget:
 
 3.  Tap "Delete."
 
-If the alert names a scheduled task, that task and its past runs are deleted too. Chats from those runs can be deleted too.
+If the alert names a scheduled task, that task and its past runs are deleted too. Chats from those runs can be deleted too. If you delete the artifact somewhere else, delete its task under Scheduled too.
 
 Requests that the widget already sent to Claude, including safety checks, are kept according to our data retention practices, even after you delete it. Learn more in **[How long do you store my data?](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**
 
@@ -5437,7 +5445,7 @@ Things to ask:
 
 
 
-By default, Claude asks before it uses an app. Once you approve, it can keep using that app in the same session without asking again, and you can stop Claude at any time. Through the apps you approve, Claude can open, change, or delete files outside the folders you've connected, and it may delete a file without asking you first. Claude can see what's on your screen while it works, so close anything sensitive first. See [Let Claude use your computer(opens in new tab)](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork).
+By default, Claude asks before it uses an app. Once you approve, it can keep using that app in the same session without asking again, and you can stop Claude at any time. Through the apps you approve, Claude can open, change, or delete files outside the folders you've connected, and it may delete a file without asking you first. Claude can see what's on your screen while it works, so close anything sensitive first. See [Let Claude use your computer(opens in new tab)](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork.md).
 
 ### Record a skill[](#record-a-skill)
 
@@ -5465,7 +5473,7 @@ Working in your folders, the built-in browser, computer use, and Record a skill 
 
 - Folders come with every paid plan.
 - The built-in browser is on Pro, Max, Ultra, Team, and Enterprise. On Team and Enterprise plans, your admin controls whether it's available.
-- Computer use is on Mac and Windows. Check [Let Claude use your computer(opens in new tab)](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork) to see whether your plan includes it. On Team and Enterprise plans, it's in beta, and your admin decides whether to turn it on.
+- Computer use is on Mac and Windows. Check [Let Claude use your computer(opens in new tab)](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork.md) to see whether your plan includes it. On Team and Enterprise plans, it's in beta, and your admin decides whether to turn it on.
 - Record a skill is on Pro, Max, Ultra, and Team, on Mac.
 
 On Team and Enterprise plans, your admin can limit which extensions are allowed. See [Install Claude Desktop(opens in new tab)](https://support.claude.com/en/articles/10065433-install-claude-desktop).
@@ -5603,7 +5611,7 @@ A few notes on the table:
 
 - \*Local file access, local connectors, browser use, and computer use from web and mobile work through the Claude Desktop app. A cloud session can read and write files in folders you've connected on your computer only while the desktop app is open on that computer. If the app is closed, the session keeps running but can't reach your local files.
 
-- Projects are available on every surface. From a project you can start a chat or a Cowork session, and Claude uses the project's knowledge as context. Projects tied to a local folder support Cowork sessions on desktop only, and Cowork won't change a project's contents, so add anything you want to keep to the project yourself. For more information, see **[Organize your tasks with projects in Claude Cowork](../15-Claude-AI-Features/organize-your-tasks-with-projects-in-claude-cowork-claude-help-center.md)** and **[Use live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
+- Projects are available on every surface. From a project you can start a chat or a Cowork session, and Claude uses the project's knowledge as context. Projects tied to a local folder support Cowork sessions on desktop only, and Cowork won't change a project's contents, so add anything you want to keep to the project yourself. For more information, see **[Organize your tasks with projects in Claude Cowork](https://support.claude.com/en/articles/14116274)** and **[Use live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
 
 - Artifacts created on or after August 19, 2026 are available on the desktop app and web. Live artifacts created before that date are available on the desktop app only. For more information, see **[Use artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
 
@@ -5641,76 +5649,12 @@ When Claude finishes a task or needs your input, you'll get a notification on yo
 
 ---
 
-## Use dictation on Claude Mobile | Claude Help Center
-
-Source: https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile
-Path: 16-Mobile-Desktop/use-dictation-on-claude-mobile.md
-
-# Use dictation on Claude Mobile
-
-Updated today
-
-
-Dictation allows you to speak your prompts instead of typing them when using Claude for iOS or Android.
-
-Dictation is available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans). Support for languages other than English is in beta.
-
-Dictation is different from voice mode. Dictation turns your speech into text so you can send a written prompt, and Claude replies in text. Voice mode is a full spoken conversation—you talk to Claude and Claude talks back, and it can use your connected tools. Learn more about **[voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode)**.
-
-## Get started with dictation
-
-1.  Open Claude for iOS or Android.
-
-2.  Start a new chat with Claude.
-
-3.  Tap the microphone icon on the right side of the chat input field.
-
-    - If this is your first time using dictation, you'll need to select your preferred language. You can change this later in Settings.
-
-4.  Dictate your prompt.
-
-5.  Tap the arrow icon to send your prompt.
-
-    - To cancel without sending, tap the "X" icon.
-
-Your prompt will automatically appear as text in the chat window. Claude will respond to your prompt in text format.
-
-## Supported languages
-
-Dictation is currently available in these languages:
-
-Amharic, Arabic, Armenian, Assamese, Belarusian, Bengali, Bosnian, Bulgarian, Cantonese, Catalan, Chinese (Mandarin), Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, Galician, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Kannada, Kazakh, Korean, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi, Norwegian, Persian, Polish, Portuguese, Punjabi, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tagalog, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Uzbek, Vietnamese
-
-After you dictate in some languages, we may ask you how it went.
-
-## Change your language settings
-
-To change your dictation language on Claude for iOS or Android:
-
-1.  Open the side menu and tap the gear (or your initials or photo) to open Settings.
-
-2.  Tap "Voice and dictation," then "Language" under **Dictation**.
-
-3.  Choose your preferred language.
-
-## Data privacy
-
-By default, after converting your speech input to text, we delete your audio recording. Your prompt is saved as text in your chat history.
-
-On Free, Pro, Max, and Ultra plans, you can choose to share your dictation recordings to help us improve dictation and voice mode. Learn more in **[Share your voice recordings with Anthropic](../15-Claude-AI-Features/share-your-voice-recordings-with-anthropic-claude-help-center.md)**.
-
-Learn more about our privacy practices by visiting our **[Privacy Policy](https://www.anthropic.com/legal/privacy)** and **[Privacy Center](https://privacy.anthropic.com/en/)**.
-
----
-
 ## Use quick entry with Claude Desktop on Mac | Claude Help Center
 
 Source: https://support.claude.com/en/articles/12626668-use-quick-entry-with-claude-desktop-on-mac
 Path: 16-Mobile-Desktop/use-quick-entry-with-claude-desktop-on-mac.md
 
 # Use quick entry with Claude Desktop on Mac
-
-Updated today
 
 
 Quick entry is a redesigned experience for Claude Desktop on Mac that lets you access Claude instantly from anywhere on your computer. With quick entry, you can start chats, capture screenshots, share application windows, and use voice dictation to interact with Claude without navigating away from your current task.
@@ -5984,6 +5928,14 @@ To see or delete requests in your list:
 
 2.  Go to **Your data \> Quick write \> Manage**.
 
+To get a copy of your quick write requests:
+
+1.  Navigate to **Settings \> Privacy**.
+
+2.  Select "Export data."
+
+Your export includes each request and cleaned-up dictation in your quick write list, with its source text, the response, date, kind of app, and kind of result. It doesn't include which model answered, clipboard content, window text, your Words to recognize, or your account instructions.
+
 Your quick write settings, saved answers about reading windows, and Words to recognize are saved on your computer. They're shared by Claude accounts in the same computer user profile.
 
 ## Frequently asked questions
@@ -6013,6 +5965,64 @@ If you don't see Quick write in Settings, check your plan, update Claude Desktop
 ### How is quick write different from quick entry?
 
 Quick entry starts a chat with Claude from anywhere on your Mac. Quick write types at your cursor in the app you're using and doesn't start a chat. Learn more about **[using quick entry with Claude Desktop on Mac](use-quick-entry-with-claude-desktop-on-mac.md)**.
+
+---
+
+## Use the Claude widget on Android | Claude Help Center
+
+Source: https://support.claude.com/en/articles/10534883-use-the-claude-widget-on-android
+Path: 16-Mobile-Desktop/use-the-claude-widget-on-android.md
+
+# Use the Claude widget on Android
+
+
+The Claude Android widget is available on Android 8.0 Oreo and above.
+
+The Claude Android widget provides quick and convenient access to core features directly from your home screen, allowing you to start new chats, capture images, and use voice dictation with a single tap.
+
+## Add the Claude widget
+
+The Claude widget puts Claude's key features right on your home screen. To add it:
+
+1.  Touch and hold an empty area on your home screen
+
+2.  Tap "Widgets"
+
+3.  Find and tap "Claude"
+
+4.  Drag the widget to your desired location
+
+5.  Release to place it
+
+6.  Optional: Drag the edges of the widget to resize it
+
+## Widget features
+
+The widget offers three quick-access buttons:
+
+- A primary chat button (with Claude's spark icon) to start a new conversation
+
+- A camera button for capturing and sharing images with Claude
+
+- A microphone button for voice dictation
+
+You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs Android 12 or later. Learn more about **[making your own home screen widgets with Claude for Android](https://support.claude.com/en/articles/18999073)**.
+
+## Use the widget
+
+### Start a chat
+
+Tap the main chat button (with the spark icon) to instantly start a new conversation with Claude.
+
+### Take photos
+
+Tap the camera button to start a new chat and immediately open your camera. You can capture an image and share it with Claude for analysis.
+
+### Voice dictation
+
+Tap the microphone button to start a new chat and begin voice dictation. The first time you use this feature, you'll see a brief explanation about how automatic recording works. You may also need to grant voice permissions if you haven't already done so.
+
+**Note:** All interactions started through the widget will count toward your usage limit.
 
 ---
 
@@ -6096,7 +6106,7 @@ The Claude widget provides quick access to chat and voice features directly from
 
 - Taking a photo to share with Claude
 
-You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs iOS 26.4 or later. Learn more about **[making your own Home Screen widgets with Claude](make-your-own-home-screen-widgets-with-claude-for-ios-claude-help-center.md)**.
+You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs iOS 26.4 or later. Learn more about **[making your own Home Screen widgets with Claude](https://support.claude.com/en/articles/18999074)**.
 
 ### Add the Claude widget to your Home Screen
 
@@ -6509,7 +6519,7 @@ Claude can help you:
 
 - **Read and analyze your health data** to help you understand fitness patterns, track progress toward goals, and visualize trends with native charts (Pro, Max, and Ultra plans only).
 
-**Note:** On Apple Watch, Claude can read your location, calendar, and reminders but can't create or change them. Learn more about **[Claude for Apple Watch](../15-Claude-AI-Features/use-claude-for-apple-watch-claude-help-center.md)**.
+**Note:** On Apple Watch, Claude can read your location, calendar, and reminders but can't create or change them. Learn more about **[Claude for Apple Watch](https://support.claude.com/en/articles/18637277)**.
 
 ### Limitations
 
@@ -6769,61 +6779,63 @@ Claude will only request permissions if needed for specific features, and you ca
 
 ---
 
-## Use the Claude widget on Android | Claude Help Center
+## Use dictation on Claude Mobile | Claude Help Center
 
-Source: https://support.claude.com/en/articles/10534883-using-the-claude-widget-on-android
-Path: 16-Mobile-Desktop/using-the-claude-widget-on-android.md
+Source: https://support.claude.com/en/articles/10065434-using-dictation-on-claude-mobile
+Path: 16-Mobile-Desktop/using-dictation-on-claude-mobile.md
 
-# Use the Claude widget on Android
+# Use dictation on Claude Mobile
 
 
-The Claude Android widget is available on Android 8.0 Oreo and above.
+Dictation allows you to speak your prompts instead of typing them when using Claude for iOS or Android.
 
-The Claude Android widget provides quick and convenient access to core features directly from your home screen, allowing you to start new chats, capture images, and use voice dictation with a single tap.
+Dictation is available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans). Support for languages other than English is in beta.
 
-## Add the Claude widget
+Dictation is different from voice mode. Dictation turns your speech into text so you can send a written prompt, and Claude replies in text. Voice mode is a full spoken conversation—you talk to Claude and Claude talks back, and it can use your connected tools. Learn more about **[voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode)**.
 
-The Claude widget puts Claude's key features right on your home screen. To add it:
+## Get started with dictation
 
-1.  Touch and hold an empty area on your home screen
+1.  Open Claude for iOS or Android.
 
-2.  Tap "Widgets"
+2.  Start a new chat with Claude.
 
-3.  Find and tap "Claude"
+3.  Tap the microphone icon on the right side of the chat input field.
 
-4.  Drag the widget to your desired location
+    - If this is your first time using dictation, you'll need to select your preferred language. You can change this later in Settings.
 
-5.  Release to place it
+4.  Dictate your prompt.
 
-6.  Optional: Drag the edges of the widget to resize it
+5.  Tap the arrow icon to send your prompt.
 
-## Widget features
+    - To cancel without sending, tap the "X" icon.
 
-The widget offers three quick-access buttons:
+Your prompt will automatically appear as text in the chat window. Claude will respond to your prompt in text format.
 
-- A primary chat button (with Claude's spark icon) to start a new conversation
+## Supported languages
 
-- A camera button for capturing and sharing images with Claude
+Dictation is currently available in these languages:
 
-- A microphone button for voice dictation
+Amharic, Arabic, Armenian, Assamese, Belarusian, Bengali, Bosnian, Bulgarian, Cantonese, Catalan, Chinese (Mandarin), Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, Galician, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Kannada, Kazakh, Korean, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi, Norwegian, Persian, Polish, Portuguese, Punjabi, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Tagalog, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Uzbek, Vietnamese
 
-You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs Android 12 or later. Learn more about **[making your own home screen widgets with Claude for Android](https://support.claude.com/en/articles/18999073)**.
+After you dictate in some languages, we may ask you how it went.
 
-## Use the widget
+## Change your language settings
 
-### Start a chat
+To change your dictation language on Claude for iOS or Android:
 
-Tap the main chat button (with the spark icon) to instantly start a new conversation with Claude.
+1.  Open the side menu and tap the gear (or your initials or photo) to open Settings.
 
-### Take photos
+2.  Tap "Voice and dictation," then "Language" under **Dictation**.
 
-Tap the camera button to start a new chat and immediately open your camera. You can capture an image and share it with Claude for analysis.
+3.  Choose your preferred language.
 
-### Voice dictation
+## Data privacy
 
-Tap the microphone button to start a new chat and begin voice dictation. The first time you use this feature, you'll see a brief explanation about how automatic recording works. You may also need to grant voice permissions if you haven't already done so.
+By default, after converting your speech input to text, we delete your audio recording. Your prompt is saved as text in your chat history.
 
-**Note:** All interactions started through the widget will count toward your usage limit.
+On Free, Pro, Max, and Ultra plans, you can choose to share your dictation recordings to help us improve dictation and voice mode. Learn more in **[Share your voice recordings with Anthropic](https://support.claude.com/en/articles/17644704)**.
+
+Learn more about our privacy practices by visiting our **[Privacy Policy](https://www.anthropic.com/legal/privacy)** and **[Privacy Center](https://privacy.anthropic.com/en/)**.
 
 ---
 
@@ -6848,6 +6860,8 @@ Path: 16-Mobile-Desktop/when-to-use-desktop-and-web-connectors.md
 
 # When to use desktop and web connectors
 
+Updated today
+
 
 Claude can connect to your tools in two ways: through the web (remote connectors) or through the Claude Desktop app (desktop extensions). Most connectors are remote—they're the default choice and work everywhere you use Claude.
 
@@ -6859,7 +6873,7 @@ Claude can connect to your tools in two ways: through the web (remote connectors
 
 - You're connecting something from the **[Connectors Directory](https://claude.ai/directory)**
 
-Remote connectors work across all Claude surfaces. Once connected, they're available everywhere without extra setup.
+Remote connectors work across Claude surfaces, although some have limited features in Claude Duet. Once connected, they're available everywhere without extra setup.
 
 ## Use a desktop extension when
 

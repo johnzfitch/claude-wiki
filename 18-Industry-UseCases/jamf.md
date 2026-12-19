@@ -2,13 +2,13 @@
 title: "Jamf Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/jamf"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:28:25Z"
+fetched_at: "2026-12-19T06:27:43Z"
 tags: ["case-studies", "enterprise"]
 ---
 
 # How Jamf reached 89% active usage in eight weeks with Claude Enterprise in AWS Marketplace
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Software

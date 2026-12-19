@@ -2,7 +2,7 @@
 title: "Use quick write in Claude Desktop | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-18T06:28:28Z"
+fetched_at: "2026-12-19T06:27:43Z"
 tags: ["desktop"]
 ---
 
@@ -98,6 +98,14 @@ To see or delete requests in your list:
 1.  Navigate to **Settings \> Privacy.**
 
 2.  Go to **Your data \> Quick write \> Manage**.
+
+To get a copy of your quick write requests:
+
+1.  Navigate to **Settings \> Privacy**.
+
+2.  Select "Export data."
+
+Your export includes each request and cleaned-up dictation in your quick write list, with its source text, the response, date, kind of app, and kind of result. It doesn't include which model answered, clipboard content, window text, your Words to recognize, or your account instructions.
 
 Your quick write settings, saved answers about reading windows, and Words to recognize are saved on your computer. They're shared by Claude accounts in the same computer user profile.
 

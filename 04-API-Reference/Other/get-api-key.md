@@ -40,7 +40,7 @@ Your role must allow you to create a key. To check which roles can, see [Who can
 
     ### Open the API keys page
 
-    In the Claude Console, open the [API keys](platform-claude-com-playground.md) page (`platform.claude.com/keys/api-keys`).
+    In the Claude Console, open the [API keys](spending-cost.md) page (`platform.claude.com/keys/api-keys`).
 
 3.  3
 

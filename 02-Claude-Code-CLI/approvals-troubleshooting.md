@@ -2,8 +2,8 @@
 title: "Troubleshoot Claude Approvals - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals-troubleshooting"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:26:37Z"
-last_modified: "Fri, 18 Dec 2026 06:23:38 GMT"
+fetched_at: "2026-12-19T06:26:22Z"
+last_modified: "Sat, 19 Dec 2026 04:41:00 GMT"
 tags: ["claude-code", "git", "github"]
 ---
 
@@ -14,7 +14,7 @@ Back to top
 - [No Claude Approvals check appeared](#no-claude-approvals-check-appeared)
   - [Check your pull request and policy file](#check-your-pull-request-and-policy-file)
   - [Claude left a comment and no Approvals check](#claude-left-a-comment-and-no-approvals-check)
-  - [Ask an Owner to check your Claude organization](#ask-an-owner-to-check-your-claude-organization)
+  - [Ask an Owner or Claude Ship admin to check your Claude organization](#ask-an-owner-or-claude-ship-admin-to-check-your-claude-organization)
   - [Check for a GitHub IP allow list](#check-for-a-github-ip-allow-list)
 - [Approvals doesn’t pass after you resolve a review thread](#approvals-doesn%E2%80%99t-pass-after-you-resolve-a-review-thread)
 - [Approvals passed and GitHub still blocks merging](#approvals-passed-and-github-still-blocks-merging)
@@ -58,11 +58,11 @@ The following table gives the next step for comments Claude posts on your pull r
 | Comment says | What to do |
 |:---|:---|
 | Approvals “did not run on this change” | Do what the comment says. One cause is a pull request that moves a file into or out of the paths that the policy’s rules cover. Make that move in two pull requests, one that adds the file under its new name and one that removes the old one |
-| ”More than one Claude organization is connected to this GitHub account” | Ask an Owner of the Claude organization that should run Approvals to click **Connect** next to the repository’s GitHub organization on [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-ship). Then push a commit |
+| ”More than one Claude organization is connected to this GitHub account” | Ask an Owner or [Claude Ship admin](claude-ship.md#delegate-claude-ship-administration) of the Claude organization that should run Approvals to click **Connect** next to the repository’s GitHub organization on [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-ship). Then push a commit |
 
-### [](#ask-an-owner-to-check-your-claude-organization)Ask an Owner to check your Claude organization
+### [](#ask-an-owner-or-claude-ship-admin-to-check-your-claude-organization)Ask an Owner or Claude Ship admin to check your Claude organization
 
-Ask an Owner to check each of these for your Claude organization:
+Ask an Owner or Claude Ship admin to check each of these for your Claude organization:
 
 | What to check | Where |
 |:---|:---|

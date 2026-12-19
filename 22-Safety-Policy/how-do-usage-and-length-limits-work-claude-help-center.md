@@ -2,11 +2,13 @@
 title: "How do usage and length limits work? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11647753"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-18T06:27:17Z"
+fetched_at: "2026-12-19T06:27:13Z"
 tags: ["safety"]
 ---
 
 # How do usage and length limits work?
+
+Updated today
 
 
 When working with Claude, you may encounter two different types of limits that work in distinct ways: **usage limits** and **length limits**. Understanding the difference between these can help you use Claude more effectively. For more information on your plan’s usage, refer to the following resources.
@@ -17,7 +19,7 @@ When working with Claude, you may encounter two different types of limits that w
 
 - **[Max plan](../17-Billing-Plans/what-is-the-max-plan.md#h_cfd2904008)**
 
-- **[Ultra plan](../17-Billing-Plans/what-is-the-ultra-plan.md)**
+- **[Ultra plan](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan)**
 
 - **[Team plan](../17-Billing-Plans/what-is-the-team-plan.md#h_b59203dff2)**
 
@@ -29,9 +31,9 @@ Usage limits control how much you can interact with Claude over a specific time 
 
 Your usage is affected by several factors, including the length and complexity of your conversations, the features you use, which Claude model you're chatting with, and the effort level you've selected. Different subscription plans (Pro, Max, Ultra, Team, etc.) have different usage allowances, with paid plans offering higher limits.
 
-Note that your usage of all different Claude product surfaces (claude.ai, Claude Code, Claude Desktop) counts towards the same usage limit.
+Note that your usage of all different Claude product surfaces (claude.ai, Claude Code, Claude Desktop, Claude Duet) counts towards the same usage limit. Claude Duet's proactive work, like the morning brief and check-ins, counts toward your weekly limit but not your five-hour limit.
 
-Learn more about **[changing model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
+Learn more about **[changing model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
 
 ### How does the five-hour limit work?
 
@@ -39,7 +41,7 @@ The five-hour limit controls how much you can use Claude within a five-hour peri
 
 You can see how much you've used and the time remaining under Current session in **[Settings \> Usage](https://claude.ai/settings/usage)**.
 
-Verified Ultra accounts don't have a five-hour limit. Learn more about **[verified Ultra accounts](../17-Billing-Plans/what-is-the-ultra-plan.md#h_ff4fcea367)**.
+Verified Ultra accounts don't have a five-hour limit. Learn more about **[verified Ultra accounts](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan#h_ff4fcea367)**.
 
 ### How do weekly limits work?
 
@@ -101,4 +103,4 @@ While you can't increase the fixed context window size for your plan, you can us
 
 The main distinction is that usage limits control *how much* you can use Claude across all your conversations, while length limits control *how long* any single conversation can become. Usage limits are about quantity over time, while length limits are about the depth and complexity of individual conversations.
 
-If you hit your session limit or weekly limit, you can wait for it to reset or upgrade your plan. If you upgrade, your new plan’s limits apply right away. With usage credits enabled, your work continues on usage credits instead of stopping. If you hit a length limit, you can start a new conversation or use **[features like projects](../15-Claude-AI-Features/what-are-projects.md)** to work with larger amounts of information more efficiently.
+If you hit your session limit or weekly limit, you can wait for it to reset or upgrade your plan. If you upgrade, your new plan’s limits apply right away. With usage credits enabled, your work continues on usage credits instead of stopping. If you reach your weekly limit, Claude Duet's morning brief and check-ins pause until it resets, unless a Team plan admin lets them use usage credits. If you hit a length limit, you can start a new conversation or use **[features like projects](../15-Claude-AI-Features/what-are-projects.md)** to work with larger amounts of information more efficiently.

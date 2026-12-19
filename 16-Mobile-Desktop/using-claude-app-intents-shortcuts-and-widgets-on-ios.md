@@ -2,7 +2,7 @@
 title: "Use Claude app intents, shortcuts, and widgets on iOS | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10263469-using-claude-app-intents-shortcuts-and-widgets-on-ios"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-18T06:27:59Z"
+fetched_at: "2026-12-19T06:26:49Z"
 tags: ["desktop"]
 ---
 
@@ -81,7 +81,7 @@ The Claude widget provides quick access to chat and voice features directly from
 
 - Taking a photo to share with Claude
 
-You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs iOS 26.4 or later. Learn more about **[making your own Home Screen widgets with Claude](make-your-own-home-screen-widgets-with-claude-for-ios-claude-help-center.md)**.
+You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs iOS 26.4 or later. Learn more about **[making your own Home Screen widgets with Claude](https://support.claude.com/en/articles/18999074)**.
 
 ### Add the Claude widget to your Home Screen
 

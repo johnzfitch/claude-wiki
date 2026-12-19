@@ -2,13 +2,11 @@
 title: "Auto-connect your organization’s apps to Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15537633-auto-connect-your-organization-s-apps-to-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:27:31Z"
+fetched_at: "2026-12-19T06:26:58Z"
 tags: ["claude-ai"]
 ---
 
 # Auto-connect your organization’s apps to Claude
-
-Updated today
 
 
 This article explains how auto-connect works and how admins can authorize connectors for their organization, either through their identity provider or directly with Claude-issued auto-connect. With auto-connect, you authorize a connector once for your entire organization, and your team inherits access automatically on first login.

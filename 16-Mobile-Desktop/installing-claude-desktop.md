@@ -2,13 +2,11 @@
 title: "Install Claude Desktop | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10065433-installing-claude-desktop"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-18T06:27:58Z"
+fetched_at: "2026-12-19T06:26:49Z"
 tags: ["desktop"]
 ---
 
 # Install Claude Desktop
-
-Updated today
 
 
 The Claude desktop apps bring Claude's capabilities directly to your computer, allowing for seamless integration with your workflow.

@@ -2,7 +2,8 @@
 title: "Claude for K-12 Teachers | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/teachers"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:28:49Z"
+fetched_at: "2026-12-19T06:28:36Z"
+last_modified: "Sat, 19 Dec 2026 06:20:27 GMT"
 tags: ["case-studies"]
 ---
 
@@ -38,7 +39,7 @@ You can connect to Learning Commons, which gives Claude access to academic stand
 
 ### Built to protect student data
 
-No model training on your content by default and student data stays protected.
+No model training on your content and student data stays protected.
 
 ### Ready for your school or district
 
@@ -115,7 +116,7 @@ Protecting student data matters. Claude for Teachers is built to meet that bar.
 
 ### Your data doesn’t train our models
 
-Training is off by default for every verified educator account. Your conversations stay yours.
+Training is off for every verified educator account. Your conversations stay yours.
 
 ### Built with FERPA in mind
 
@@ -211,7 +212,7 @@ Free
 - Free account with access to premium Claude features
 - Skills for teaching workflows
 - Plugins for evidence-based curriculum (including Learning Commons)
-- Models are never trained on your conversations
+- We don’t train our models on your conversations
 
 ### For US K-12 schools and districts
 
@@ -224,7 +225,7 @@ Free
 - Claude for Teachers for every educator on your school or district domain
 - Centrally managed accounts with enterprise-level features like role-based access controls and single sign-on
 - K-12 terms and student data privacy agreement
-- Models are never trained on your conversations
+- We don’t train our models on your conversations
 
 Claude for Teachers is free for verified US K-12 educators, schools, and districts through July 30, 2028.  
 \*Extra usage limits apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic’s discretion.

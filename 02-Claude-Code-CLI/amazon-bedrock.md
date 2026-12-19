@@ -2,8 +2,8 @@
 title: "Claude Code on Amazon Bedrock - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/amazon-bedrock"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:20:46Z"
-last_modified: "Wed, 16 Dec 2026 05:19:53 GMT"
+fetched_at: "2026-12-19T06:26:21Z"
+last_modified: "Sat, 19 Dec 2026 04:41:00 GMT"
 tags: ["bedrock", "claude-code"]
 ---
 
@@ -41,7 +41,8 @@ Back to top
   - [Select a Mantle model](#select-a-mantle-model)
   - [Run Mantle alongside the Invoke API](#run-mantle-alongside-the-invoke-api)
   - [Route Mantle through a gateway](#route-mantle-through-a-gateway)
-  - [Mantle environment variables](#mantle-environment-variables)
+- [Auto mode checks](#auto-mode-checks)
+  - [Auto mode checks for subagents](#auto-mode-checks-for-subagents)
 - [Troubleshooting](#troubleshooting)
   - [Authentication loop with SSO and corporate proxies](#authentication-loop-with-sso-and-corporate-proxies)
   - [Certificate errors behind a TLS-inspecting proxy](#certificate-errors-behind-a-tls-inspecting-proxy)
@@ -196,9 +197,7 @@ Claude Code supports automatic credential refresh for AWS SSO and corporate iden
 - **`awsAuthRefresh`**: runs only when Claude Code detects that your AWS credentials are expired, either locally based on their timestamp or when the API returns a credential error, then retries the request with refreshed credentials.
 - **`awsCredentialExport`**: runs at session start and on each credential reload, even when the credentials in your AWS default credential provider chain are still valid. Use this when your Amazon Bedrock account requires cross-account credentials that differ from the ones the default provider chain would resolve.
 
-Before running the `awsAuthRefresh` command, Claude Code makes an STS `GetCallerIdentity` call to confirm that your credentials are actually expired, and skips the command when they still work. Claude Code sends this check through your [proxy configuration](../13-Enterprise-Admin/network-config.md#proxy-configuration), honoring `HTTPS_PROXY` and `NO_PROXY`. Before v2.1.239, Claude Code sent this check directly and hung at startup on networks that only allow egress through a proxy.
-
-##### Example configuration
+Before running the `awsAuthRefresh` command, Claude Code makes an STS `GetCallerIdentity` call to confirm that your credentials are actually expired, and skips the command when they still work. Claude Code sends this check through your [proxy configuration](../13-Enterprise-Admin/network-config.md#proxy-configuration), honoring `HTTPS_PROXY` and `NO_PROXY`. Before v2.1.239, Claude Code sent this check directly and hung at startup on networks that only allow egress through a proxy. Use the `awsAuthRefresh` setting for a command that modifies the `.aws` directory, such as a browser-based SSO sign-in. In an interactive session, you see the command’s output, such as a URL or code. You can’t type input to the command. This example runs `aws sso login` for the `myprofile` profile:
 
 ```python
 {
@@ -209,9 +208,7 @@ Before running the `awsAuthRefresh` command, Claude Code makes an STS `GetCaller
 }
 ```
 
-##### Configuration settings explained
-
-**`awsAuthRefresh`**: Use this for commands that modify the `.aws` directory, such as updating credentials, SSO cache, or config files. The command’s output is displayed to the user, but interactive input isn’t supported. This works well for browser-based SSO flows where the CLI displays a URL or code and you complete authentication in the browser. **`awsCredentialExport`**: Only use this if you can’t modify `.aws` and must directly return credentials. Output is captured silently and not shown to the user. The command must output JSON in this format:
+Use the `awsCredentialExport` setting for a command that prints credentials. Claude Code captures the output without showing it. The command must output JSON in this format:
 
 ```python
 {
@@ -224,7 +221,7 @@ Before running the `awsAuthRefresh` command, Claude Code makes an STS `GetCaller
 }
 ```
 
-The flat output from `aws configure export-credentials --format process` is also accepted, with the same keys at the top level instead of nested under `Credentials`. `Expiration` is optional. When the command returns a valid ISO 8601 `Expiration`, Claude Code caches the credentials until five minutes before that time. Without it, credentials are cached for one hour. When you configure `awsCredentialExport` without `awsAuthRefresh`, Claude Code uses the exported credentials directly and doesn’t re-resolve the AWS default credential provider chain at startup.
+The flat output from `aws configure export-credentials --format process` is also accepted, with the same keys at the top level instead of nested under `Credentials`. `Expiration` is optional. When the command returns a valid ISO 8601 `Expiration`, Claude Code caches the credentials until five minutes before that time. Without it, credentials are cached for one hour.
 
 ### [](#3-configure-claude-code)3. Configure Claude Code
 
@@ -363,14 +360,14 @@ For aliases, version prefixes, and `modelOverrides` entries, see [Pin models for
 
 ### [](#when-a-model-is-disabled-mid-session)When a model is disabled mid-session
 
-When Amazon Bedrock rejects your session’s model as unavailable to your account, Claude Code switches your session to another model, and you can keep working. You see a message that starts with `Switched to <fallback> because <model> is not available`. This happens, for example, when an administrator disables the model or the newest model isn’t yet available to your account. If you configured a [fallback model chain](model-config.md#fallback-model-chains), Claude Code switches to your configured fallback instead. Without a chain, the request fails in cases such as these:
+When Amazon Bedrock rejects your session’s model as unavailable to your account, Claude Code switches your session to another model, and you can keep working. You see a message that starts with `Switched to <fallback> because <model> is not available`. If you configured a [fallback model chain](model-config.md#fallback-model-chains), Claude Code switches to your configured fallback instead. Without a chain, the cases where the request fails include the following:
 
 - Your session is on a [pinned model](#4-pin-model-versions) or an [application inference profile ARN](#map-each-model-version-to-an-inference-profile)
 - Your session is still on the [specific Sonnet or Opus version you started it on](#start-a-session-on-a-specific-model), such as with the `--model` flag
 - In this session, you last set `/model` to a specific [non-default](#4-pin-model-versions) Sonnet or Opus version, such as Opus 4.8
 - None of the [models Claude Code tries](#startup-model-checks) is available. In [auto mode](permission-modes.md#enable-auto-mode-on-bedrock-agent-platform-or-foundry), Claude Code only switches to a model auto mode supports on Amazon Bedrock.
 
-If the request fails because the model is unavailable, run [`/model`](model-config.md#setting-your-model), highlight a model your account can use, and press `s` to switch this session. A `403` shows as [AWS authentication failed](errors.md#aws-authentication-failed). To have rejected requests fail instead of switching, set [`CLAUDE_CODE_DISABLE_MODEL_ACCESS_FALLBACK=1`](env-vars.md). If you configured a fallback model chain, remove it as well, because Claude Code still moves to that fallback.
+If the request fails because the model is unavailable, run [`/model`](model-config.md#setting-your-model), highlight a model your account can use, and press `s` to switch this session. A `403` shows as [AWS authentication failed](errors.md#aws-authentication-failed). To have rejected requests fail instead of switching, set [`CLAUDE_CODE_DISABLE_MODEL_ACCESS_FALLBACK=1`](env-vars.md) and remove any fallback model chain you configured.
 
 ## [](#cross-region-inference-profile-prefixes)Cross-region inference profile prefixes
 
@@ -472,7 +469,7 @@ Claude Code sends this as the `X-Amzn-Bedrock-Service-Tier` header on every [Inv
 
 ## [](#aws-guardrails)AWS Guardrails
 
-[Amazon Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) let you implement content filtering for Claude Code. Create a Guardrail in the [Amazon Bedrock console](https://console.aws.amazon.com/bedrock/) and publish a version. Enable Cross-Region inference on your Guardrail if you’re using cross-region inference profiles. To apply the Guardrail through a [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md), follow [Apply an Amazon Bedrock guardrail](../13-Enterprise-Admin/claude-apps-gateway-config.md#apply-an-amazon-bedrock-guardrail). Without a Claude apps gateway, add the Guardrail headers to your [settings file](settings.md). Example settings file configuration:
+[Amazon Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) let you implement content filtering for Claude Code. Create a Guardrail in the [Amazon Bedrock console](https://console.aws.amazon.com/bedrock/) and publish a version. Enable Cross-Region inference on your Guardrail if you’re using cross-region inference profiles. To apply the Guardrail through a [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md), follow [Apply an Amazon Bedrock guardrail](../13-Enterprise-Admin/claude-apps-gateway-config.md#apply-an-amazon-bedrock-guardrail). Without a Claude apps gateway, add the Guardrail headers to your [settings file](settings.md):
 
 ```python
 {
@@ -536,22 +533,22 @@ export CLAUDE_CODE_SKIP_MANTLE_AUTH=1
 export ANTHROPIC_BEDROCK_MANTLE_BASE_URL=https://your-gateway.example.com
 ```
 
-### [](#mantle-environment-variables)Mantle environment variables
+## [](#auto-mode-checks)Auto mode checks
 
-These variables are specific to the Mantle endpoint. See [Environment variables](env-vars.md) for the full list.
+In [auto mode](permission-modes.md#enable-auto-mode-on-bedrock-agent-platform-or-foundry), Claude Code asks Amazon Bedrock by default to check Claude’s actions before they run. For what happens in a session without the checks, see [Server-side classifier review](permission-modes.md#server-side-classifier-review). To confirm the checks are running for the main conversation, use the test that matches how you connect:
 
-| Variable | Purpose |
-|:---|:---|
-| `CLAUDE_CODE_USE_MANTLE` | Enable the Mantle endpoint. Set to `1` or `true`. |
-| `ANTHROPIC_BEDROCK_MANTLE_BASE_URL` | Override the default Mantle endpoint URL |
-| `CLAUDE_CODE_SKIP_MANTLE_AUTH` | Skip client-side authentication for proxy setups |
-| `ANTHROPIC_SMALL_FAST_MODEL_AWS_REGION` | Override AWS region for the Haiku-class model (shared with Amazon Bedrock) |
+- **Directly**: on Claude Code v2.1.319 or later, send a prompt in auto mode on a [supported model](permission-modes.md#enable-auto-mode-on-bedrock-agent-platform-or-foundry) and wait for the reply. Then run `/status` and look for `Enabled` in the **Auto mode server** row.
+- **Through a gateway or proxy**: follow [Debug auto mode checks](../13-Enterprise-Admin/llm-gateway-protocol.md#debug-auto-mode-checks).
+
+### [](#auto-mode-checks-for-subagents)Auto mode checks for subagents
+
+In auto mode, Claude Code doesn’t ask Amazon Bedrock to check subagents on Sonnet 4.5, Opus 4.1, or older models. To get the checks for a subagent, [set its `model` field](../09-Agents-Patterns/sub-agents.md#choose-a-model) to the full ID of a newer model, such as Sonnet 5. Checks for subagents on Haiku 4.5 and Opus 4.5 require Claude Code v2.1.341 or later.
 
 ## [](#troubleshooting)Troubleshooting
 
 ### [](#authentication-loop-with-sso-and-corporate-proxies)Authentication loop with SSO and corporate proxies
 
-If browser sign-in tabs keep opening when you use AWS SSO, remove the `awsAuthRefresh` setting from your [settings file](settings.md). The loop can occur when corporate VPNs or TLS inspection proxies interrupt the SSO browser flow. Claude Code treats the interrupted connection as an authentication failure. When a later request finds the credentials still expired, Claude Code re-runs `awsAuthRefresh`, which opens another tab. If your network environment interferes with automatic browser-based SSO flows, use `aws sso login` manually before starting Claude Code instead of relying on `awsAuthRefresh`.
+If browser sign-in tabs keep opening when you use AWS SSO, remove the `awsAuthRefresh` setting from your [settings file](settings.md). Before you start Claude Code, run `aws sso login --profile=your-profile-name` in your shell with the name of your AWS profile. The loop can occur when corporate VPNs or TLS inspection proxies interrupt the SSO browser flow. When a later request finds the credentials still expired, Claude Code re-runs `awsAuthRefresh`, which opens another tab.
 
 ### [](#certificate-errors-behind-a-tls-inspecting-proxy)Certificate errors behind a TLS-inspecting proxy
 
@@ -586,12 +583,12 @@ The `/context` command counts tokens for each tool group by sending the tool sch
 
 ### [](#mantle-endpoint-errors)Mantle endpoint errors
 
-If `/status` does not show `Amazon Bedrock (Mantle)` after you set `CLAUDE_CODE_USE_MANTLE`, the variable is not reaching the process. Confirm it is exported in the shell where you launched `claude`, or set it in the `env` block of your [settings file](settings.md). What a `403` from the Mantle endpoint means depends on whether the error names an IAM action:
+If `/status` does not show `Amazon Bedrock (Mantle)` after you set `CLAUDE_CODE_USE_MANTLE`, the variable is not reaching the process. Confirm it is exported in the shell where you launched `claude`, or set it in the `env` block of your [settings file](settings.md). To fix a `403` from the Mantle endpoint, check whether the error names an IAM action:
 
 - If the error names a `bedrock-mantle:` action, grant your IAM identity that action.
 - If the error names no action and your credentials are valid, your AWS account has not been granted access to the model you requested. Contact your AWS account team to request access.
 
-A `400` that names the model ID means that model isn’t served on Mantle. Mantle has its own model lineup separate from the standard Amazon Bedrock catalog, so inference profile IDs such as `us.anthropic.claude-sonnet-4-6` don’t work. The fix depends on whether you connect through a gateway:
+A `400` that names the model ID means that model isn’t served on Mantle. Mantle has its own model lineup separate from the standard Amazon Bedrock catalog, so inference profile IDs such as `us.anthropic.claude-sonnet-4-6` don’t work. To fix the `400`, check whether you connect through a gateway:
 
 - **Without a gateway**: use a [Mantle-format ID](#select-a-mantle-model) that Mantle serves, or [run Mantle alongside the Invoke API](#run-mantle-alongside-the-invoke-api) to send IDs in other formats to that API.
 - **Through a gateway**: ask its operator which model IDs to use.

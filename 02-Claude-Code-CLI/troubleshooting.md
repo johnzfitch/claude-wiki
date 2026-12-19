@@ -207,7 +207,7 @@ If you’re experiencing issues not covered here:
 3.  Check the [GitHub repository](https://github.com/anthropics/claude-code) for known issues
 4.  Ask Claude directly about its capabilities and features
 
-For account, billing, or subscription problems, contact Anthropic support instead. See [How to get support](../15-Claude-AI-Features/how-to-get-support.md) for the steps and who can reach a human agent on each plan.
+For account, billing, or subscription problems, contact Anthropic support instead. See [How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support) for the steps and who can reach a human agent on each plan.
 
 
 Troubleshoot installation and login

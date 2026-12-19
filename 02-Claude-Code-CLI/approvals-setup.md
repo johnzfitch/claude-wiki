@@ -2,8 +2,8 @@
 title: "Set up Claude Approvals - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals-setup"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:26:29Z"
-last_modified: "Fri, 18 Dec 2026 05:38:15 GMT"
+fetched_at: "2026-12-19T06:26:13Z"
+last_modified: "Sat, 19 Dec 2026 04:41:00 GMT"
 tags: ["claude-code"]
 ---
 
@@ -178,7 +178,7 @@ Set the required check’s source to the Claude app. If you allow **any source**
 
 ## [](#control-what-approvals-spends)Control what Approvals spends
 
-Approvals bills your organization’s usage credits for the model runs that a policy starts, and observe mode is billed. Billing can start, and [continues, while usage credits are turned off](claude-ship.md#how-each-claude-ship-agent-is-billed). To keep any policy file from starting billing, an Owner can [turn off Approvals](#turn-off-approvals) for the whole organization. You can stop the billed runs that a policy starts in the following ways:
+Approvals bills your organization’s usage credits for the model runs that a policy starts, and observe mode is billed. Billing can start, and [continues, while usage credits are turned off](claude-ship.md#how-each-claude-ship-agent-is-billed). To keep any policy file from starting billing, an Owner or [Claude Ship admin](claude-ship.md#delegate-claude-ship-administration) can [turn off Approvals](#turn-off-approvals) for the whole organization. You can stop the billed runs that a policy starts in the following ways:
 
 - **Remove the classifiers**: take `claude/code_review` and any other [classifiers](approvals-classifiers.md) out of your policy files. That can change who has to approve, and normally also [stops automatic Code Reviews](approvals.md#keep-automatic-code-reviews).
 - **Delete the policy files or turn off Approvals**: follow the order in [Turn off Approvals](#turn-off-approvals), for a repository or your organization. Code Review then runs by [its own settings](code-review-setup.md#set-when-reviews-run), and those reviews are billed.
@@ -223,9 +223,9 @@ The following table shows how to turn off Approvals for a repository or an organ
 
 | Scope | How to turn off Approvals |
 |:---|:---|
-| One repository, without an Owner | Delete every policy file from the default branch. If you have an [organization policy](approvals-policy.md#organization-policy), also add `"!org:<repository>/**"` to the `paths` of each of its rules, in its config repository |
-| A GitHub organization, or a repository whose **Edit** dialog shows **Claude Approvals** | With an [Owner role](../13-Enterprise-Admin/server-managed-settings.md#access-control), go to [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-ship), click **Edit** on its row, and turn off **Claude Approvals** |
-| The whole Claude organization | With an Owner role, go to [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-ship) and click **Block globally** in the **Approve** row. To turn it back on, click **Allow policy files** in the same row |
+| One repository, without an Owner or Claude Ship admin | Delete every policy file from the default branch. If you have an [organization policy](approvals-policy.md#organization-policy), also add `"!org:<repository>/**"` to the `paths` of each of its rules, in its config repository |
+| A GitHub organization, or a repository whose **Edit** dialog shows **Claude Approvals** | With an [Owner role](../13-Enterprise-Admin/server-managed-settings.md#access-control) or the [Claude Ship Admin permission](claude-ship.md#delegate-claude-ship-administration), go to [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-ship), click **Edit** on its row, and turn off **Claude Approvals** |
+| The whole Claude organization | With an Owner role or the Claude Ship Admin permission, go to [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-ship) and click **Block globally** in the **Approve** row. To turn it back on, click **Allow policy files** in the same row |
 
 After you turn off Approvals for the whole Claude organization, it stays off when a policy file merges later. If you’re turning off Code Review too, turn off Approvals first, because a policy can start billed reviews where Code Review is off.
 

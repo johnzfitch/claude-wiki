@@ -2,13 +2,11 @@
 title: "Buy usage bundles | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14246112-buy-usage-bundles"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-18T06:27:30Z"
+fetched_at: "2026-12-19T06:27:06Z"
 tags: ["safety"]
 ---
 
 # Buy usage bundles
-
-Updated today
 
 
 You can pre-purchase usage credits in bundles and save compared to standard usage credit rates. Your balance works across Claude, Claude Code, Claude Cowork, and third-party products.

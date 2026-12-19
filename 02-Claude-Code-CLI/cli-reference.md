@@ -2,8 +2,8 @@
 title: "CLI reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/cli-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:19Z"
-last_modified: "Thu, 17 Dec 2026 05:38:23 GMT"
+fetched_at: "2026-12-19T06:26:24Z"
+last_modified: "Sat, 19 Dec 2026 04:40:56 GMT"
 tags: ["claude-code", "cli"]
 ---
 
@@ -66,6 +66,7 @@ You can start sessions, pipe content, resume conversations, and manage updates w
 | `claude remote-control` | Start a [Remote Control](remote-control.md) server to control Claude Code from claude.ai or the Claude app. Alias: `claude rc`. Runs in server mode (no local interactive session). See [Server mode flags](remote-control.md#start-a-remote-control-session). After you stop the server, you can bring back the sessions it was serving. See [Resume sessions after stopping the server](remote-control.md#resume-sessions-after-stopping-the-server) | `claude remote-control --name "My Project"` |
 | `claude respawn <id>` | Restart a [background session](../09-Agents-Patterns/agent-view.md#manage-sessions-from-the-shell), running or stopped. Use `--all` to restart running sessions, for example to pick up an updated Claude Code binary | `claude respawn 7c5dcf5d` |
 | `claude rm <id>` | Remove a [background session](../09-Agents-Patterns/agent-view.md#manage-sessions-from-the-shell) from the list. If Claude Code refuses to delete the session because of its worktree, see [Delete a session after Claude Code refuses](../09-Agents-Patterns/agent-view.md#delete-a-session-after-claude-code-refuses). The conversation transcript stays on your local machine, available through `claude --resume` | `claude rm 7c5dcf5d` |
+| `claude self-hosted-agent-proxy` | Run a [self-hosted Agent Proxy](self-hosted-agent-proxy.md), which adds saved credentials to requests from sessions in your [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md). Use `run` to start it, `download` to fetch the pinned proxy version, `status` to show whether it’s ready, and `doctor` to [check its health](self-hosted-agent-proxy-troubleshooting.md#health-checks-for-the-agent-proxy). Linux only, in public beta. Use Claude Code v2.1.352 or later. See [Set up the self-hosted Agent Proxy](self-hosted-agent-proxy-setup.md) | `claude self-hosted-agent-proxy status` |
 | `claude self-hosted-runner` | Start a runner process that registers this machine or container with a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) and hosts Claude Code cloud sessions on your infrastructure. Run `claude self-hosted-runner setup` for a guided operator walkthrough, `claude self-hosted-runner doctor` to [diagnose a deployed runner](../13-Enterprise-Admin/self-hosted-environments-deploy.md#troubleshooting), and `claude self-hosted-runner orchestrator` to spawn [on-demand runners](../13-Enterprise-Admin/self-hosted-environments-configuration.md#on-demand-runners). Requires Claude Code v2.1.224 or later | `claude self-hosted-runner setup` |
 | `claude setup-token` | Generate a long-lived OAuth token for CI and scripts. Prints the token to the terminal without saving it. Requires a Claude subscription. See [Generate a long-lived token](authentication.md#generate-a-long-lived-token) | `claude setup-token` |
 | `claude stop <id>` | Stop a [background session](../09-Agents-Patterns/agent-view.md#manage-sessions-from-the-shell). Also accepts `claude kill` | `claude stop 7c5dcf5d` |

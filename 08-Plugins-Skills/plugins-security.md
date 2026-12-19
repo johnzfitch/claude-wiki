@@ -2,8 +2,8 @@
 title: "Plugin security and trust - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/security"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-17T06:20:40Z"
-last_modified: "Thu, 17 Dec 2026 05:36:18 GMT"
+fetched_at: "2026-12-19T06:26:33Z"
+last_modified: "Sat, 19 Dec 2026 04:41:02 GMT"
 tags: ["claude-code", "plugins", "security"]
 ---
 
@@ -134,7 +134,7 @@ After you install a plugin, run `claude plugin details <plugin name>` in your sh
 
 In your shell, run [`claude plugin uninstall <plugin>`](plugins-cli-reference.md#plugin-uninstall) with the `--scope` you installed it at. Add `--prune` to also remove auto-installed [dependencies](plugins-dependencies.md) that no remaining plugin needs. Then restart any open sessions, which still run the plugin, and check what the uninstall removed and what it left:
 
-- **Persistent data**: by default, when that was the last scope the plugin was installed at, uninstalling also deletes the plugin’s persistent data directory. For `--keep-data` and the other cases where it stays, see [plugin uninstall](plugins-cli-reference.md#plugin-uninstall).
+- **Persistent data**: by default, uninstalling the plugin’s only remaining installation also deletes its persistent data directory. For `--keep-data` and the other cases where it’s kept, see [plugin uninstall](plugins-cli-reference.md#plugin-uninstall).
 - **Cached files**: the plugin’s files stay on disk under `~/.claude/plugins/cache/` for at least 14 days before a [background sweep removes them](plugins-loading.md#cleanup-of-previous-versions). After you uninstall your last plugin, orphaned directories stay until you install another. To delete the files now, remove the plugin’s directory under `~/.claude/plugins/cache/<marketplace>/<plugin>/` yourself.
 - **The marketplace**: if you don’t trust the marketplace’s owner either, [remove the marketplace](discover-plugins.md#manage-marketplaces) too.
 

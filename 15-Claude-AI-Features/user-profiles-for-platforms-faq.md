@@ -2,13 +2,11 @@
 title: "User profiles for platforms FAQ | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18938226-user-profiles-for-platforms-faq"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-18T06:27:40Z"
+fetched_at: "2026-12-19T06:27:43Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
 # User profiles for platforms FAQ
-
-Updated today
 
 
 This article answers common questions about user profiles for platforms that build products on Claude.

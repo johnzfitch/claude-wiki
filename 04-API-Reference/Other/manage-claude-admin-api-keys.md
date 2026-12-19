@@ -63,7 +63,7 @@ Before you start:
 
     ### Open Admin keys settings
 
-    Sign in to the Claude Console and go to the [Admin keys](platform-claude-com-playground.md) page (`platform.claude.com/keys/admin-keys`).
+    Sign in to the Claude Console and go to the [Admin keys](spending-cost.md) page (`platform.claude.com/keys/admin-keys`).
 
 2.  2
 
@@ -298,5 +298,5 @@ An Enterprise Admin API key doesn’t expire. To replace a key of either kind, f
 1.  **Create a new key.** Follow this page’s steps for your kind of organization. To replace a key that reads other organizations too, see [Keys under Centralized Management](#keys-under-centralized-management).
 2.  **Switch your program to the new key.** Check that its calls succeed.
 3.  **Delete the old key.** Where you delete it depends on its kind:
-    - **Console Admin API key:** Delete it on the [Admin keys](platform-claude-com-playground.md) page in the Claude Console.
+    - **Console Admin API key:** Delete it on the [Admin keys](spending-cost.md) page in the Claude Console.
     - **Enterprise Admin API key:** Delete it on the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**API** under **Organization settings**).

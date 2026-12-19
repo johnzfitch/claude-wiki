@@ -2,7 +2,8 @@
 title: "Atlassian Claude and Google Cloud case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/atlassian"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:28:31Z"
+fetched_at: "2026-12-19T06:27:58Z"
+last_modified: "Sat, 19 Dec 2026 06:24:27 GMT"
 tags: ["agents", "case-studies"]
 ---
 

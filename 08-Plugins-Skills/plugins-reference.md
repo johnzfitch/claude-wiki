@@ -1,9 +1,9 @@
 ---
 title: "Plugin manifest reference - Claude Code Docs"
-source_url: "https://code.claude.com/docs/en/plugins-reference"
+source_url: "https://code.claude.com/docs/en/plugins/manifest-reference"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-18T06:26:35Z"
-last_modified: "Fri, 18 Dec 2026 05:38:20 GMT"
+fetched_at: "2026-12-19T06:26:20Z"
+last_modified: "Sat, 19 Dec 2026 04:41:00 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -545,7 +545,7 @@ This manifest binds a channel to the plugin’s `telegram` MCP server and prompt
 
 ## [](#environment-variables)Environment variables
 
-Claude Code provides three path variables to plugin components. Reference them as `${NAME}` in the fields listed under [Where each variable resolves](#where-each-variable-resolves), and read them as environment variables in the processes that receive them.
+To refer to a plugin’s files, its data, or the project, use these path variables in the [fields that resolve them](#where-each-variable-resolves):
 
 | Variable | Resolves to | Use it for |
 |:---|:---|:---|
@@ -553,7 +553,7 @@ Claude Code provides three path variables to plugin components. Reference them a
 | `${CLAUDE_PLUGIN_DATA}` | `~/.claude/plugins/data/<id>/`, created on first reference and kept across plugin updates. `<id>` is the plugin identifier with every character other than a letter, digit, `_`, or `-` replaced by `-` | Installed dependencies such as `node_modules`, generated code, and caches |
 | `${CLAUDE_PROJECT_DIR}` | The project root | Project-local scripts and config files |
 
-`${CLAUDE_PLUGIN_ROOT}` changes when the plugin updates, so don’t write state there. For where the root moves and when the old directory is cleaned up, see the [loading page](plugins-loading.md). By default, Claude Code deletes the `${CLAUDE_PLUGIN_DATA}` directory when you uninstall the plugin from the last place it’s installed. For `--keep-data` and the other cases where it stays, see [plugin uninstall](plugins-cli-reference.md#plugin-uninstall).
+To keep files across updates, write them to the `${CLAUDE_PLUGIN_DATA}` directory, because the `${CLAUDE_PLUGIN_ROOT}` path [changes when the plugin updates](plugins-loading.md#find-plugins-on-disk). By default, Claude Code deletes the `${CLAUDE_PLUGIN_DATA}` directory when you uninstall the plugin’s only remaining installation. For `--keep-data` and the other cases where it’s kept, see [plugin uninstall](plugins-cli-reference.md#plugin-uninstall).
 
 ### [](#where-each-variable-resolves)Where each variable resolves
 

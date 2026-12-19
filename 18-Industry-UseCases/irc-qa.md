@@ -2,13 +2,14 @@
 title: "A conversation with IRC on frontline health data | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/irc-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:28:43Z"
+fetched_at: "2026-12-19T06:28:11Z"
+last_modified: "Sat, 19 Dec 2026 06:15:00 GMT"
 tags: ["case-studies", "testing"]
 ---
 
 # A conversation with IRC on turning frontline health data into action in Burkina Faso
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Nonprofit

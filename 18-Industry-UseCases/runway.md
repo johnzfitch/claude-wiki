@@ -2,7 +2,7 @@
 title: "Runway Claude Platform case study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/runway"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:29:34Z"
+fetched_at: "2026-12-19T06:27:39Z"
 tags: ["case-studies"]
 ---
 
@@ -39,7 +39,7 @@ Ads per week in Runway’s own marketing with Runway Ads
 - Saw weekly Runway Agent tasks rise about 23% with the same number of people, and costs fall, in the four weeks after making Claude Sonnet 5.5 the default reasoning layer
 - Raised the share of Agent video sessions that become a finished, multi-shot piece by about 20% since July
 - Defaults to Claude Opus 5.5 in Runway Ads to create, publish and measure ads on Meta, Google, TikTok and LinkedIn
-- Grew its own ad output from 77 to about 900 ads a week with Runway Ads, with 2x return on ad spend, 34% higher conversion, 41% lower cost per subscriber and more than \$100M in additional annual recurring revenue attributed to its performance marketing
+- Grew its own ad output from 77 to about 900 ads a week with Runway Ads, with 2x return on ad spend, 34% higher conversion, 41% lower cost per subscriber
 
 ## The challenge
 

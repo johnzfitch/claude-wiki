@@ -2,21 +2,15 @@
 title: "Manage linked customers - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/manage-customers"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:24:30Z"
+fetched_at: "2026-12-19T06:26:36Z"
 tags: ["api", "billing"]
 ---
 
+2.  [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md)
+
 # Manage linked customers
 
-Copy page
-
-
-
 Check and manage linked customers: see their usage, unlink them or link them again, and move them to another organization or off their API key.
-
-Copy page
-
-
 
 
 
@@ -114,6 +108,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -195,8 +193,8 @@ The first organization’s spend cap for your app doesn’t carry over. For the 
 
 Before you move a customer off their own API key, weigh two costs:
 
-- **You pay for what can’t bill a customer:** [Message Batches](../Guides/build-with-claude-batch-processing.md), Claude Managed Agents, and billable code execution. An organization that Anthropic has [limited to billing customers](manage-claude-oauth-apps-organization-billing-connections.md#limited-to-billing-customers) can’t use these features.
-- **The requests run in your organization:** Your rate limits and data terms apply. The customer’s zero data retention, business associate agreement (BAA), customer-managed encryption keys (CMEK), and IP allowlist don’t. See [Whose terms and limits apply](manage-claude-oauth-apps-organization-billing-connections.md#whose-data-terms-and-rate-limits-apply).
+- **You pay for what can’t bill a customer:** [Message Batches](../Guides/build-with-claude-batch-processing.md), Claude Managed Agents, and billable code execution. An organization that Anthropic has [limited to billing customers](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#limited-to-billing-customers) can’t use these features.
+- **The requests run in your organization:** Your rate limits and data terms apply. The customer’s zero data retention, business associate agreement (BAA), customer-managed encryption keys (CMEK), and IP allowlist don’t. See [Whose terms and limits apply](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#whose-data-terms-and-rate-limits-apply).
 
 To move a customer:
 
@@ -216,7 +214,7 @@ A customer can unlink your app at any time on their [Linked platforms](https://p
 
 Checking more often shows an unlink sooner, at the cost of more requests.
 
-## Implementation details, rules, and special cases
+## Technical details, rules, and special cases
 
 The rest of this page covers the API details behind these tasks. It also covers special cases, such as a failed unlink.
 
@@ -293,3 +291,5 @@ The API has no field or filter for who paid. A row whose `amount` is 0 and whose
 [Test and publish your app](manage-claude-oauth-apps-linked-billing-test-and-publish.md)
 
 Add test users, publish your app, and change or delete it
+
+[PreviousTest and publish](manage-claude-oauth-apps-linked-billing-test-and-publish.md)[NextPer-customer credentials](manage-claude-oauth-apps-linked-billing-credential-for-each-customer.md)

@@ -2,7 +2,7 @@
 title: "JetBrains Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/jetbrains"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:29:24Z"
+fetched_at: "2026-12-19T06:27:31Z"
 tags: ["agents", "api", "bedrock", "case-studies"]
 ---
 

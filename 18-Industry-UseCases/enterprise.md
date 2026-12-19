@@ -2,8 +2,7 @@
 title: "Claude Enterprise | Enterprise AI software and solutions"
 source_url: "https://www.claude.com/solutions/enterprise"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:28:48Z"
-last_modified: "Fri, 18 Dec 2026 06:23:39 GMT"
+fetched_at: "2026-12-19T06:28:35Z"
 tags: ["case-studies", "enterprise"]
 ---
 
@@ -13,15 +12,26 @@ Built for the work you have to get right
 
 Help your teams tackle their hardest problems on Claude’s frontier models, with safeguards built in. Stay in control of data, access, and spend.
 
-[Explore resources](https://www.claude.com/resources/collections/top-claude-enterprise-ai-articles)[Contact sales](https://www.claude.com/contact-sales)
+[Get Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_solutions_enterprise)[Contact sales](https://www.claude.com/contact-sales)
 
-- 
+- [](#engineering)
 
-- 
+  Engineering10,000 lines of code migrated in 4 days
+- [](#business-teams)
 
-- 
+  Business teamsOn track to redirect 70,000+ labor hours a year
+- [](#cybersecurity)
 
-- 
+  CybersecuritySecurity threats resolved 97% faster
+- [](#life-sciences)
+
+  Life sciencesAbout 5 minutes to answer a real-world evidence question, down from up to 2 months
+- [](#financial-services)
+
+  Financial servicesCall-center handling time down about 30%
+- [](#technology-companies)
+
+  Technology companies1 million custom agent executions in 7 weeks of early access
 
 ## Leading companies use Claude
 
@@ -343,7 +353,7 @@ SOC 2 and ISO 27001, plus sub-processors and data handling policies, all in one 
 
 ## Hear it from our customers
 
-Leaders at Spotify, Lyft, and Notion share what changed when their teams started using Claude.
+Leaders at Spotify and Lyft share what changed when their teams started using Claude.
 
 [See all customer stories](customers.md)
 
@@ -358,12 +368,6 @@ Spotify merges 650+ agent-generated pull requests into production each month.
 Lyft resolves support requests faster, with decisions over 30% more accurate.
 
 [Read story](lyft.md)
-
-### Notion teams run 30+ agent tasks at once from one board
-
-Notion teams delegate real work, from coding to client deliverables, right from their task boards.
-
-[Read story](notion.md)
 
 ## Get started with a Claude Enterprise plan
 

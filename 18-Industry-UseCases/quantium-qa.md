@@ -2,13 +2,13 @@
 title: "Quantium Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/quantium-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:28:33Z"
+fetched_at: "2026-12-19T06:27:51Z"
 tags: ["agents", "case-studies", "claude-code", "enterprise"]
 ---
 
 # Quantium scales Claude across Australia’s largest enterprises
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services

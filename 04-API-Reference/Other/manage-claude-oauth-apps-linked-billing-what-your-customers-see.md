@@ -6,14 +6,14 @@ fetched_at: "2026-12-18T06:26:56Z"
 tags: ["api"]
 ---
 
-2.  [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md)
+2.  [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md)
 
 # What your customers see
 
 Explain Linked billing to your customers: the approval page, their spend cap for your app, how a connection ends, and the emails they get.
 
 Feature  
-- [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md)
+- [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md)
 
 Feature of  
 - [Messages API](../Guides/build-with-claude-working-with-messages.md)
@@ -31,13 +31,13 @@ Header
 - 
   Copy`user-profiles-billing-2026-10-01`
 
-[Availability details](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)[Details](manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)
+[Availability details](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)[Details](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#feature-availability)
 
 
 
 Claude Platform OAuth is a Beta Service: prerelease software provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Endpoints, parameters, and behavior can change during the beta. It might not be suitable for production use.
 
-With [Linked billing](manage-claude-oauth-apps-organization-billing-connections.md), your customers approve your app, set any [spend cap](#spend-caps) for it, and unlink it on Anthropic’s pages, not in your product. Anthropic also sends them emails. Your product and support teams can use this page to explain Linked billing to customers. Your engineers can use it to plan for what your app can’t see.
+With [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md), your customers approve your app, set any [spend cap](#spend-caps) for it, and unlink it on Anthropic’s pages, not in your product. Anthropic also sends them emails. Your product and support teams can use this page to explain Linked billing to customers. Your engineers can use it to plan for what your app can’t see.
 
 ## How it works
 
@@ -64,7 +64,7 @@ In these cases, the approval goes differently:
 
 - **The wrong account is signed in:** The person might be signed in with a personal account instead of a work account, for example. The page displays which account is signed in and lets the person switch. Your app can’t choose the account: the OpenID Connect parameters `prompt=select_account` and `login_hint` don’t change it. The page can also ask a signed-in person to sign in again.
 - **The account belongs to no Claude Platform organization:** The page offers **Set up Claude Platform**, which opens the Claude Console to create an organization and then returns to the approval. Until that organization has billing set up, requests billed to it get [`user_profile_not_billable`](manage-claude-oauth-apps-linked-billing-errors.md#user-profile-not-billable).
-- **The person has no organization that they can link:** They don’t have the Admin or Billing role in any Claude organization that’s [eligible to link](manage-claude-oauth-apps-organization-billing-connections.md#eligible-customers), so the page has no organization to offer. If they go back to your app, it receives the `access_denied` error. For its other causes, see [`access_denied` in Linked billing errors](manage-claude-oauth-apps-linked-billing-errors.md#access-denied).
+- **The person has no organization that they can link:** They don’t have the Admin or Billing role in any Claude organization that’s [eligible to link](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#eligible-customers), so the page has no organization to offer. If they go back to your app, it receives the `access_denied` error. For its other causes, see [`access_denied` in Linked billing errors](manage-claude-oauth-apps-linked-billing-errors.md#access-denied).
 - **The person clicks Cancel:** No connection is made. When the browser comes back, your app receives `access_denied`.
 
 ### After linking
@@ -89,10 +89,10 @@ If your app still exists and no new connection replaces the ended one, requests 
 
 Your app’s spend cap is an amount in US dollars that limits what your app can bill a customer each month. The approval page labels it a monthly spend limit. Two other settings are easy to confuse with it:
 
-- **The organization’s Monthly spend limit:** It limits all of the organization’s usage and is set under [Spend limits](platform-claude-com-playground.md#spend-limits). Your app’s cap can be higher than it.
+- **The organization’s Monthly spend limit:** It limits all of the organization’s usage and is set under [Spend limits](spending-cost.md#spend-limits). Your app’s cap can be higher than it.
 - **The customer’s default cap:** It applies in full to each linked app that has no cap of its own.
 
-Your app’s cap or the organization’s limit can refuse the requests that you bill to the customer, with the [`linked_organization_spend_limit_reached`](manage-claude-oauth-apps-linked-billing-errors.md#linked-organization-spend-limit-reached) error. So can a lack of [credit that can pay](manage-claude-oauth-apps-organization-billing-connections.md#which-credits-can-pay). The error doesn’t say which. Your app’s cap works this way:
+Your app’s cap or the organization’s limit can refuse the requests that you bill to the customer, with the [`linked_organization_spend_limit_reached`](manage-claude-oauth-apps-linked-billing-errors.md#linked-organization-spend-limit-reached) error. So can a lack of [credit that can pay](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#which-credits-can-pay). The error doesn’t say which. Your app’s cap works this way:
 
 - Refusals last until 00:00 UTC on the first day of the next month or until the customer raises or removes the cap.
 - The cap counts token costs and web search fees at list prices, before any negotiated discount. The customer’s bill can therefore differ from what the cap counts, and a customer with a discount can reach the cap before their bill does.

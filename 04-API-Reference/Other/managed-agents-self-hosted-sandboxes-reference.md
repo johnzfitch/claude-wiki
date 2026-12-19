@@ -2,46 +2,48 @@
 title: "Self-hosted worker reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-reference"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-11T06:23:51Z"
+fetched_at: "2026-12-19T06:26:49Z"
 tags: ["api", "cli", "sdk"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Environments](managed-agents-environments.md)
+4.  [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
+
 # Self-hosted worker reference
-
-Copy page
-
-
 
 Reference for self-hosted sandbox workers: ant CLI flags, environment variables, host requirements, filesystem paths, and SDK helper options.
 
-Copy page
-
-
-
-[Prebuilt self-hosted workers](managed-agents-self-hosted-sandboxes-workers.md)
+Feature  
+- [Prebuilt self-hosted workers](managed-agents-self-hosted-sandboxes-workers.md)
 
 Feature of  
-[Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
+- [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
 
-[Status](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
+Status  
 Beta
 
-[Models](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
-- All models
+Models  
+- All models
 
-[APIs](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
-- Managed Agents
+APIs  
+- Managed Agents
 
-[Cloud platforms](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
-- Claude API
-- Claude Platform on AWS
+Platforms  
+- Claude API
+- Claude Platform on AWS
 
-[Beta header](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)  
+Header  
 - 
   Copy`managed-agents-2026-04-01`
 
-[Data handling](managed-agents-self-hosted-sandboxes-workers.md#feature-data-handling)  
-ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)[Details](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)
 
 This page documents the prebuilt workers that serve a `self_hosted` environment. For task-oriented guides, start with [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md) and [Deploy self-hosted workers](managed-agents-self-hosted-sandboxes-workers.md).
 
@@ -162,6 +164,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -242,6 +248,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -273,3 +283,5 @@ async with AgentToolContext(
 The confinement is a guardrail for the file tools only, not a sandbox. It does not constrain `bash`.
 
 `beta_agent_toolset_20260401(env)` takes an `AgentToolContext` and returns the standard tool implementations (`bash`, `read`, `write`, `edit`, `glob`, `grep`).
+
+[PreviousMonitor and troubleshoot](managed-agents-self-hosted-sandboxes-operations.md)[NextSecurity model](managed-agents-self-hosted-sandboxes-security.md)

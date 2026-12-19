@@ -2,7 +2,7 @@
 title: "Financial services | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/financial-services"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-18T06:26:34Z"
+fetched_at: "2026-12-19T06:26:18Z"
 tags: ["case-studies"]
 ---
 
@@ -124,7 +124,7 @@ Claude processes data, runs complex analyses, and generates models and reports i
 
 ### Trusted AI for finance
 
-Anthropic holds SOC 2 Type II and FedRAMP certification. Safety is trained into the model, and Claude can link figures and claims back to the underlying data and documents so teams can verify work before they act.
+Anthropic holds SOC 2 Type II and ISO 27001 certification. Safety is trained into the model, and Claude can link figures and claims back to the underlying data and documents so teams can verify work before they act.
 
 ### Performance at market speed
 
