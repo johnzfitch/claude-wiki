@@ -2,7 +2,7 @@
 title: "Safeguards warnings and appeals | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:46Z"
+fetched_at: "2026-12-20T06:23:41Z"
 tags: ["claude-ai"]
 ---
 
@@ -47,4 +47,4 @@ Click "Request a review" on the affected organization to ask our Safeguards team
 
 As part of our safety process, we warn users if we believe their prompts are violating our **[Usage Policy](https://www.anthropic.com/legal/aup)**. For API customers, these warnings are linked to ongoing thresholds of violative behavior across their entire API account.
 
-If you believe we’ve made a mistake in issuing you a warning, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#354046504746545350414c75545b415d475a455c561b565a58)** with the details of your situation and your account information.
+If you believe we’ve made a mistake in issuing you a warning, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#582d2b3d2a2b393e3d2c211839362c302a3728313b763b3735)** with the details of your situation and your account information.

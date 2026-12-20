@@ -6466,7 +6466,7 @@ Testing with Claude
 npx cloudflared tunnel --url http://localhost:3001
 ```
 
-Copy the generated URL (e.g., `https://random-name.trycloudflare.com`) and add it as a [custom connector](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) in Claude - click on your profile, go to **Settings**, **Connectors**, and finally **Add custom connector**.
+Copy the generated URL (e.g., `https://random-name.trycloudflare.com`) and add it as a [custom connector](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md) in Claude - click on your profile, go to **Settings**, **Connectors**, and finally **Add custom connector**.
 
 Custom connectors are available on paid Claude plans (Pro, Max, or Team).
 
@@ -21557,7 +21557,7 @@ What are Custom Connectors?
 
 Custom Connectors serve as the bridge between Claude and remote MCP servers. They allow you to connect Claude directly to the tools and data sources that matter most to your workflows, enabling Claude to operate within your favorite software and draw insights from the complete context of your external tools. With Custom Connectors, you can:
 
-- [Connect Claude to existing remote MCP servers](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) provided by third-party developers
+- [Connect Claude to existing remote MCP servers](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md) provided by third-party developers
 - [Build your own remote MCP servers to connect with any tool](2025-11-25-develop-build-server.md)
 
 
@@ -25079,7 +25079,7 @@ Remote MCP servers function similarly to local MCP servers but are hosted on the
 
 Custom Connectors serve as the bridge between Claude and remote MCP servers. They allow you to connect Claude directly to the tools and data sources that matter most to your workflows, enabling Claude to operate within your favorite software and draw insights from the complete context of your external tools. With Custom Connectors, you can:
 
-- [Connect Claude to existing remote MCP servers](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) provided by third-party developers
+- [Connect Claude to existing remote MCP servers](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md) provided by third-party developers
 - [Build your own remote MCP servers to connect with any tool](draft-develop-build-server.md)
 
 ## [](#connecting-to-a-remote-mcp-server)Connecting to a Remote MCP Server
@@ -41824,7 +41824,7 @@ npx cloudflared tunnel --url http://localhost:3001
 ```
 
 Copy the generated URL (e.g., `https://random-name.trycloudflare.com`) and add it
-as a [custom connector](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)
+as a [custom connector](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md)
 in Claude - click on your profile, go to **Settings**, **Connectors**, and
 finally **Add custom connector**.
 
@@ -125326,7 +125326,7 @@ What are Custom Connectors?
 
 Custom Connectors serve as the bridge between Claude and remote MCP servers. They allow you to connect Claude directly to the tools and data sources that matter most to your workflows, enabling Claude to operate within your favorite software and draw insights from the complete context of your external tools. With Custom Connectors, you can:
 
-- [Connect Claude to existing remote MCP servers](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) provided by third-party developers
+- [Connect Claude to existing remote MCP servers](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md) provided by third-party developers
 - [Build your own remote MCP servers to connect with any tool](../../14-Connectors/building-custom-connectors-via-remote-mcp-servers.md)
 
 

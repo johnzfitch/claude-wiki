@@ -1,6 +1,6 @@
 # API Reference
 
-2410 pages. The full text of every page is in [llms.txt](llms.txt).
+2411 pages. The full text of every page is in [llms.txt](llms.txt).
 
 ## About
 
@@ -2134,7 +2134,7 @@
 - [Claude buttons - Claude Platform Docs](Other/manage-claude-oauth-apps-branding-samples.md) — 2.  Claude Platform OAuth
 - [Claude Code Analytics API - Claude Platform Docs](Other/manage-claude-claude-code-analytics-api.md) — Programmatically access your organization’s Claude Code usage analytics and productivity metrics with the Claude Code Analytics Admin API.
 - [Claude in Microsoft Foundry | Claude by Anthropic](Other/partners-microsoft-foundry.md) — Deploy frontier AI solutions safely and simply, using your existing Azure ecosystem.
-- [Claude Managed Agents for Amazon Bedrock - Claude Platform Docs](Other/managed-agents-amazon-bedrock.md) — Set up the SDK to call Claude Managed Agents on Amazon Bedrock, and see the default permission policies there.
+- [Claude Managed Agents for Amazon Bedrock - Claude Platform Docs](Other/managed-agents-amazon-bedrock.md) — Set up the SDK to call Claude Managed Agents on Amazon Bedrock, and see what differs from the other guides.
 - [Claude Managed Agents overview - Claude Platform Docs](Other/managed-agents-overview.md) — Pre-built, configurable agent harness that runs in managed infrastructure. Best for long-running tasks and asynchronous work.
 - [Claude on AWS | Claude by Anthropic](Other/partners-claude-on-aws.md) — Give your team a thinking partner, build agents, and ship AI products to customers in your AWS environment.
 - [Claude Partner Network Directory](Other/partners-services.md) — Find a Claude certified consulting partner or system integrator to help you build your AI strategy and successfully implement Claude.
@@ -2199,7 +2199,7 @@
 - [Handle Compliance API errors - Claude Platform Docs](Other/manage-claude-compliance-errors.md) — Compliance API error responses by HTTP status code, with the cause and fix for each.
 - [How can I access the Claude API? | Claude Help Center](Other/how-can-i-access-the-claude-api.md) — Organizations interested in building with the Claude API can create a Claude Console account. The Claude Console is where you can create API keys, add users to…
 - [How can I check connectivity to the Claude API? | Claude Help Center](Other/how-can-i-check-connectivity-to-the-claude-api.md) — You can programmatically verify your connection to the Claude API by following these steps:
-- [How can I get higher rate limits on the Claude API? | Claude Help Center](Other/how-can-i-get-higher-rate-limits-on-the-claude-api.md) — Usage tiers are assigned automatically. There's no deposit or purchase that moves you up, and you don't need to take any action.
+- [How can I get higher rate limits on the Claude API? | Claude Help Center](Other/how-can-i-advance-my-claude-api-usage-to-tier-2.md) — Usage tiers are assigned automatically. There's no deposit or purchase that moves you up, and you don't need to take any action.
 - [How CMEK works - Claude Platform Docs](Other/manage-claude-cmek-how-it-works.md) — 2.  Encryption keys (CMEK)
 - [How do I get access to Claude in Amazon Bedrock? | Claude Help Center](Other/how-do-i-get-access-to-claude-in-amazon-bedrock.md) — Get started with Claude in Amazon Bedrock by visiting the Amazon Bedrock console. For a step-by-step walkthrough on how to request Claude model access in the…
 - [How the Terraform provider behaves - Claude Platform Docs](Other/cli-sdks-libraries-sdks-terraform-behavior.md) — Facts to look up about the Anthropic Terraform provider: where it finds credentials, what destroy does, and what state holds.
@@ -2209,6 +2209,7 @@
 - [I created a Claude Console organization - how do I start using the Claude API? | Claude Help Center](Other/i-created-a-claude-console-organization-how-do-i-start-using-the-claude-api.md) — To use the Claude API and the playground, add usage credits to your organization's balance. You’ll need to fill out some additional information about your…
 - [I use Claude in Amazon Bedrock. Who do I contact for customer support inquiries? | Claude Help Center](Other/i-use-claude-in-amazon-bedrock-who-do-i-contact-for-customer-support-inquiries.md) — If you use Claude via AWS AI Factories, contact AWS Support or your AWS account team for service issues, and your Anthropic account team about your Anthropic…
 - [I'm getting an API connection error. How can I fix it? | Claude Help Center](Other/i-m-getting-an-api-connection-error-how-can-i-fix-it.md) — This error usually indicates an issue on your end, potentially related to your firewall, network, or VPN. Try these steps:
+- [Include chat and session tags in a report - Claude Platform Docs](Other/manage-claude-usage-cost-analytics-api-projects-and-project-tags-chat-and-session-tags.md) — 2.  Usage and Cost Analytics API
 - [Inference hooks - Claude Platform Docs](Other/manage-claude-inference-hooks.md) — Send governed prompts and tool calls, and, in beta, details of some uploaded files, to your organization’s AI security server for an allow or deny verdict…
 - [Inference provider - Claude Platform Docs](Other/managed-agents-self-hosted-inference-provider.md) — Send model calls from your self-hosted Claude Managed Agents server to Amazon Bedrock, Claude Models on Google Cloud (Google managed), Microsoft Foundry, or a…
 - [Inspect sessions and track usage - Claude Platform Docs](Other/managed-agents-session-observability.md) — Inspect a session in the Claude Console, read its token usage and list cost, and debug unexpected agent behavior.
@@ -2306,7 +2307,7 @@
 - [Ruby SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-ruby.md) — Install and configure the Anthropic Ruby SDK with Sorbet types, streaming helpers, and connection pooling
 - [Rules and limits for reports by project and project tag - Claude Platform Docs](Other/manage-claude-usage-cost-analytics-api-projects-and-project-tags-rules-and-limits.md) — The parameters, limits, and rules for grouping and filtering usage and cost by project and project tag, including parent organizations and upgraded projects.
 - [Run a session with async tools - Claude Platform Docs](Other/managed-agents-async-tools-run.md) — Turn on async tools when you create a session, and answer each tool call when its event arrives.
-- [Run one sandbox per session - Claude Platform Docs](Other/managed-agents-self-hosted-sandboxes-per-session.md) — Give each session its own self-hosted sandbox with the Helm chart on Kubernetes, a spawn script, or the SDK poller.
+- [Run one sandbox per session - Claude Platform Docs](Other/managed-agents-self-hosted-sandboxes-per-session.md) — 4.  Self-hosted sandboxes
 - [Run sandboxes under runc - Claude Platform Docs](Other/managed-agents-self-hosted-kubernetes-runc.md) — Set up sandboxes as ordinary containers on Kubernetes nodes that can’t run gVisor or Kata.
 - [Rust SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-rust.md) — Install and configure the Anthropic Rust SDK with async calls, typed requests and responses, and streaming helpers
 - [Safety Case files - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-safety-case-files.md) — The files that Anthropic writes to your Case bucket and the response file that your team writes back.

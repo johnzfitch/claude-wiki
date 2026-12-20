@@ -51,4 +51,4 @@ You control which of your connected apps Claude can bring into a conversation.
 
 **Disconnect an app entirely**: Go to **[your connectors](https://claude.ai/customize/connectors/yours)**, find the app, and disconnect it. Claude stops accessing it immediately.
 
-For more on managing connected apps, see **[Use connectors to extend Claude’s capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)**.
+For more on managing connected apps, see **[Use connectors to extend Claude’s capabilities](../14-Connectors/use-connectors-to-extend-claude-s-capabilities.md)**.

@@ -2,8 +2,8 @@
 title: "Automate work with scheduled tasks - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/web-scheduled-tasks"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:27Z"
-last_modified: "Sat, 19 Dec 2026 04:47:16 GMT"
+fetched_at: "2026-12-20T06:22:39Z"
+last_modified: "Sat, 19 Dec 2026 19:49:15 GMT"
 tags: ["claude-code"]
 ---
 

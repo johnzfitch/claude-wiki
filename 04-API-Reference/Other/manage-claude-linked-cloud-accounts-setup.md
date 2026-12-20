@@ -99,7 +99,7 @@ Linking can leave one more thing to do:
 
 You can remove the access that you granted in step 4 at any time. The account’s page in the portal says how, under **How to revoke**. The account stays linked. For an AWS account or a Google Cloud project, you can’t [refresh the linked account](manage-claude-linked-cloud-accounts.md#refresh-a-linked-account) until you grant the access again.
 
-To unlink an account or move it to another organization, contact your account team or [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+To unlink an account or move it to another organization, contact your account team or [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 ## More on linked cloud accounts
 

@@ -2,8 +2,8 @@
 title: "GitHub | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/github"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-19T06:26:15Z"
-last_modified: "Sat, 19 Dec 2026 06:21:19 GMT"
+fetched_at: "2026-12-20T06:23:02Z"
+last_modified: "Sun, 20 Dec 2026 06:21:01 GMT"
 tags: ["git", "github", "plugins"]
 ---
 
@@ -95,15 +95,6 @@ Manage issues, projects & team workflows in Linear
 
 Add Linear in Claude (opens in new tab)
 
-### [Small Business](https://www.claude.com/marketplace/plugins/small-business)
-
-Anthropic verified
-
-Pre-built small business workflows to help you run and grow your business. Supports a majority of the tools you already use. You approve every step that touches money or customers. Install and then ask Claude to help you get onboarded.
-
-
-Add Small Business in Claude (opens in new tab)
-
 ### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
 
 Anthropic verified
@@ -112,5 +103,14 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 
 Add Playwright in Claude (opens in new tab)
+
+### [Small Business](https://www.claude.com/marketplace/plugins/small-business)
+
+Anthropic verified
+
+Pre-built small business workflows to help you run and grow your business. Supports a majority of the tools you already use. You approve every step that touches money or customers. Install and then ask Claude to help you get onboarded.
+
+
+Add Small Business in Claude (opens in new tab)
 
 View more

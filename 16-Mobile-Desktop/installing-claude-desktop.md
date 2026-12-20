@@ -2,7 +2,7 @@
 title: "Install Claude Desktop | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10065433-installing-claude-desktop"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-19T06:26:49Z"
+fetched_at: "2026-12-20T06:22:54Z"
 tags: ["desktop"]
 ---
 
@@ -175,7 +175,7 @@ With Cowork, Claude can:
 
 When Cowork runs code on your computer, it uses an isolated virtual machine. File reads and writes are limited to folders you connect, and network access follows your egress settings.
 
-To learn more, see **[Get started with Cowork](../15-Claude-AI-Features/get-started-with-cowork.md)**.
+To learn more, see **[Get started with Cowork](https://support.claude.com/en/articles/13345190-get-started-with-cowork)**.
 
 **Setup requirements for Claude Cowork and Unified Claude on Linux**
 

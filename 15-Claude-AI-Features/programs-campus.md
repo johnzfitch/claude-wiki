@@ -2,7 +2,7 @@
 title: "Claude Campus program | Claude by Anthropic"
 source_url: "https://www.claude.com/programs/campus"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:46Z"
+fetched_at: "2026-12-20T06:24:14Z"
 tags: ["claude-ai"]
 ---
 

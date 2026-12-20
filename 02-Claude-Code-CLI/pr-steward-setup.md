@@ -2,8 +2,8 @@
 title: "Set up PR Steward - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/pr-steward-setup"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:33Z"
-last_modified: "Sat, 19 Dec 2026 05:05:53 GMT"
+fetched_at: "2026-12-20T06:22:48Z"
+last_modified: "Sat, 19 Dec 2026 20:20:46 GMT"
 tags: ["claude-code"]
 ---
 
@@ -52,7 +52,7 @@ To set up [PR Steward](pr-steward.md), turn it on for your Claude organization a
 Check that your organization [qualifies for PR Steward](pr-steward.md#availability). In your Claude organization, which you manage at [claude.ai](https://claude.ai/admin-settings), you need:
 
 - An [Owner role](../13-Enterprise-Admin/server-managed-settings.md#access-control) or the [Claude Ship Admin permission](claude-ship.md#delegate-claude-ship-administration)
-- [Usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md), which pay for PR Steward’s work
+- [Usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans), which pay for PR Steward’s work
 - The GitHub connector, turned on at [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). With it on, people in your organization can [connect their GitHub accounts](web-quickstart.md#connect-github) to Claude
 
 If you have only the Claude Ship Admin permission, ask an Owner to add usage credits and turn on the GitHub connector before you start. During setup, ask that Owner to set the [monthly spend limit](#set-pr-steward%E2%80%99s-spend-limits) and to choose a [build environment](#set-up-pr-steward%E2%80%99s-build-environment) if PR Steward needs one. On GitHub, you need this access, or someone who has it:
@@ -291,13 +291,15 @@ To add a setup script, environment variables, or different network access, use a
 
 ### [](#run-pr-steward-in-a-self-hosted-environment)Run PR Steward in a self-hosted environment
 
-For the environment that PR Steward runs in, you can select a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md). Its runners need Claude Code v2.1.317 or later. The [limits on approvals and merges](pr-steward-security.md#limits-on-approvals-and-merges) are described for Anthropic-hosted sessions only. On a runner without [Anthropic-managed git](../13-Enterprise-Admin/self-hosted-environments-deploy.md#use-the-anthropic-git-proxy), PR Steward pushes with the runner’s own git credentials.
+For the environment that PR Steward runs in, you can select a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md). Its runners need Claude Code v2.1.317 or later.
+
+From [February 16, 2027](../17-Billing-Plans/auto-mode-classifier-billing.md#when-the-fallback-ends), your runners need Claude Code v2.1.345 or later to run PR Steward. Before that date, follow the steps in [Update runners for auto mode](../13-Enterprise-Admin/self-hosted-environments-deploy.md#update-runners-for-auto-mode). To stay at or above PR Steward’s minimum version, [upgrade your runners](../13-Enterprise-Admin/self-hosted-environments-deploy.md#pin-the-version) as new Claude Code releases come out.If your runners set [`CLAUDE_CODE_AUTO_MODE_SERVER`](env-vars.md) to `0`, make sure that any proxy or gateway [passes auto mode’s server review through](../17-Billing-Plans/auto-mode-classifier-billing.md#make-the-session-eligible), then remove the variable. It’s a temporary setting.
+
+The [limits on approvals and merges](pr-steward-security.md#limits-on-approvals-and-merges) are described for Anthropic-hosted sessions only. On a runner without [Anthropic-managed git](../13-Enterprise-Admin/self-hosted-environments-deploy.md#use-the-anthropic-git-proxy), PR Steward pushes with the runner’s own git credentials.
 
 In a self-hosted environment, Claude can reach GitHub directly with [any GitHub credential that a session can read](../13-Enterprise-Admin/self-hosted-environments-deploy.md#harden-your-deployment). Anthropic’s service can’t refuse an approval that’s made that way. GitHub can count it toward the approvals that you require.
 
 In a self-hosted environment, PR Steward doesn’t load a `CLAUDE.md` or rules file from the runner or from the runner’s checkout of the pull request. It doesn’t load a [managed `CLAUDE.md`](memory.md#deploy-organization-wide-claude-md). Put what PR Steward should follow [on the repository’s default branch](pr-steward-pull-requests.md#save-pr-steward-instructions-for-everyone-in-a-repository).
-
-To stay at or above PR Steward’s minimum version, [upgrade your runners](../13-Enterprise-Admin/self-hosted-environments-deploy.md#pin-the-version) as new Claude Code releases come out.If your runners set [`CLAUDE_CODE_AUTO_MODE_SERVER`](env-vars.md) to `0`, make sure that any proxy or gateway [passes auto mode’s server review through](../17-Billing-Plans/auto-mode-classifier-billing.md#make-the-session-eligible), then remove the variable. It’s a temporary setting.
 
 ### [](#give-pr-steward-credentials-from-a-claude-tag-bundle)Give PR Steward credentials from a Claude Tag bundle
 

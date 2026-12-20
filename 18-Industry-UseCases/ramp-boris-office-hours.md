@@ -2,7 +2,7 @@
 title: "Ramp | Office Hours with Boris Cherny | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/ramp-boris-office-hours"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-19T06:28:22Z"
+fetched_at: "2026-12-20T06:24:07Z"
 tags: ["case-studies"]
 ---
 

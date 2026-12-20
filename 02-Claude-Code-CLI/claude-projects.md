@@ -516,9 +516,9 @@ Projects aren’t available to some organizations, including those that have:
 - [HIPAA enabled](hipaa-setup.md)
 - [Zero Data Retention](zero-data-retention.md)
 - Customer-managed encryption keys (CMEK)
-- Some [custom data retention](https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans) settings. If yours is one of them, you see “Projects isn’t available for organizations with a custom data retention period” when you turn on the **Project coordinator** setting.
+- Some [custom data retention](../13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterprise-plans.md) settings. If yours is one of them, you see “Projects isn’t available for organizations with a custom data retention period” when you turn on the **Project coordinator** setting.
 
-On Enterprise, members need a [seat type](../17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans.md) other than **Lite**, such as **Standard** or **Chat**. To change a member’s seat type, go to [**Organization settings \> Members**](https://claude.ai/admin-settings/members).
+On Enterprise, members need a [seat type](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans) other than **Lite**, such as **Standard** or **Chat**. To change a member’s seat type, go to [**Organization settings \> Members**](https://claude.ai/admin-settings/members).
 
 ### [](#give-custom-roles-access-to-projects)Give custom roles access to Projects
 

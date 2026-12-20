@@ -2,9 +2,9 @@
 title: "Changelog | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 category: "19-Reference"
-fetched_at: "2026-12-19T06:26:56Z"
-last_modified: "Sat, 19 Dec 2026 06:23:29 GMT"
-tags: ["agents", "api", "claude-code", "connectors", "enterprise", "mcp", "news-research", "plugins"]
+fetched_at: "2026-12-20T06:23:02Z"
+last_modified: "Sun, 20 Dec 2026 06:21:43 GMT"
+tags: ["agents", "api", "claude-code", "connectors", "enterprise", "mcp", "news-research", "skills"]
 ---
 
 # Changelog
@@ -140,6 +140,16 @@ Team
 Get updates by RSS
 
 
+Dec 19, 2026
+
+Dec 19, 2026
+
+## [Also shipped this week: December 14–18](https://support.claude.com/changelog/also-shipped-december-14-2026)
+
+Developers can now use the keyboard to select text and open links in Claude Code's fullscreen mode and bring back older messages in VS Code, and admins can set up company sign-in for Claude Code through their LLM gateway.
+
+[Claude](https://support.claude.com/changelog?product=claude)
+
 Dec 18, 2026
 
 Dec 18, 2026
@@ -227,6 +237,16 @@ Dec 18, 2026
 Project tags is now generally available for eligible Claude Enterprise organizations, so you can tag projects, chats, and sessions with codes your organization already uses and see most of their spend by tag.
 
 [Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)
+
++5
+
+Dec 18, 2026
+
+## [Skills from MCP servers are now generally available](https://support.claude.com/changelog/skills-from-mcp-servers-are-generally-available)
+
+Skills that MCP servers deliver alongside their tools are now generally available, on by default for Pro, Max, and Ultra plans.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
 
 +5
 
@@ -319,27 +339,5 @@ Dec 17, 2026
 Organization Owners in Claude for Government can now see usage and estimated spend, and pull the same figures through the Analytics API, both in beta.
 
 [Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)
-
-Dec 17, 2026
-
-## [More voice and dictation languages](https://support.claude.com/changelog/more-voice-and-dictation-languages)
-
-Voice mode and dictation now work in more languages, in beta on all plans.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Voice](https://support.claude.com/changelog?feature=voice)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
-
-Dec 16, 2026
-
-Dec 16, 2026
-
-## [Sign in to plugins with your Claude account](https://support.claude.com/changelog/sign-in-with-claude-is-now-available)
-
-Now in beta: sign up for or sign in to supported plugins with your Claude account, so you have one less login to manage.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
 
 [View more](https://support.claude.com/changelog?page=2)

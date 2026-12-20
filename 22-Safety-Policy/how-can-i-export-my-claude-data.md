@@ -2,16 +2,14 @@
 title: "Export your Claude data | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-19T06:27:50Z"
+fetched_at: "2026-12-20T06:23:35Z"
 tags: ["enterprise", "safety"]
 ---
 
 # Export your Claude data
 
-Updated today
 
-
-Data exports are available to individual Claude users on Free, Pro, Max, and Ultra plans. Data exports include conversation data and the user data for your account, along with any voice recordings you've shared with Anthropic. They don't include the original files you uploaded. Data exports don’t yet include your saved Personal Finance dashboard. On Pro, Max, and Ultra plans, they include your Claude Duet chats, working notes, and scheduled tasks, but not your files. They include your saved monthly recaps, with some exceptions. For details, see **Is my recap in my data export?** in **[See your monthly recap](../15-Claude-AI-Features/see-your-monthly-recap.md)**. Exports list artifacts as links.
+Data exports are available to individual Claude users on Free, Pro, Max, and Ultra plans. Data exports include conversation data and the user data for your account, along with any voice recordings you've shared with Anthropic. They don't include the original files you uploaded. Data exports don’t yet include your saved Personal Finance dashboard. On Pro, Max, and Ultra plans, they include your Claude Duet chats, working notes, and scheduled tasks, but not your files. They include your saved monthly recaps, with some exceptions. For details, see **Is my recap in my data export?** in **[See your monthly recap](https://support.claude.com/en/articles/15672559-see-your-monthly-recap)**. Exports list artifacts as links.
 
 If you’re on a Team or Enterprise plan, you can export your own data once an organization Owner or Primary Owner turns this on. Primary Owners export the whole organization’s data instead.
 
@@ -39,7 +37,7 @@ Please note:
 
 - The export we email when a personal account closes may be missing some newer chats or their messages, so export your data before it closes.
 
-- If your link expires, you can request a new one by repeating the export process. If the link was emailed to you because your personal account closed, you can't repeat the export. If it has expired or won't open, **[contact Support](https://support.claude.com/en/articles/9015913-how-to-get-support#h_d6fc679aa4)** soon: once the account's data is deleted, the export can't be sent again. An owner of your organization may need to reach out for you.
+- If your link expires, you can request a new one by repeating the export process. If the link was emailed to you because your personal account closed, you can't repeat the export. If it has expired or won't open, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** soon: once the account's data is deleted, the export can't be sent again. An owner of your organization may need to reach out for you.
 
 ------------------------------------------------------------------------
 

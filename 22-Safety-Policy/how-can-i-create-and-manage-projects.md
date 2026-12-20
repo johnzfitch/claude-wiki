@@ -2,13 +2,11 @@
 title: "How can I create and manage projects? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-19T06:27:23Z"
+fetched_at: "2026-12-20T06:23:14Z"
 tags: ["safety"]
 ---
 
 # How can I create and manage projects?
-
-Updated today
 
 
 Projects are available to all users, including those with free Claude accounts. Free users can create a maximum of five projects.
@@ -31,7 +29,7 @@ This article describes classic projects. On Team and Enterprise plans where an o
 
 5.  If you're on an Enterprise plan and your organization requires project tags, set a value for each required tag. See **[Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)**. Tag names and values are visible to all users in your organization, so keep sensitive information out of them.
 
-Once your project is set up, you can initiate chats with Claude within the project. Claude Duet can also work with your projects, and you can choose which ones it sees. It can't message classic projects. Learn more about **[using Claude Duet with your projects](../15-Claude-AI-Features/get-started-with-claude-duet-claude-help-center.md#h_b19d961867)**.
+Once your project is set up, you can initiate chats with Claude within the project. Claude Duet can also work with your projects, and you can choose which ones it sees. It can't message classic projects. Learn more about **[using Claude Duet with your projects](https://support.claude.com/en/articles/17631495#h_b19d961867)**.
 
 ## Add content to project knowledge
 

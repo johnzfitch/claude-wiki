@@ -2,13 +2,11 @@
 title: "Get started with Claude Docs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16923645-get-started-with-claude-docs"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:36Z"
+fetched_at: "2026-12-20T06:23:41Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with Claude Docs
-
-Updated today
 
 
 Claude Docs lets you write living documents with Claude and the people you work with. Ask for a doc in any conversation, and Claude drafts it in front of you, asks clarifying questions up front, and leaves comments explaining its choices. You can edit the doc yourself, ask Claude for the next pass, and share it by link, without moving your work into another tool.
@@ -95,7 +93,7 @@ People with edit access can work on the same doc at the same time as you and Cla
 
 ## Use Claude Docs with a keyboard
 
-To get into and out of the artifact panel, see **[Use artifacts with a keyboard or screen reader](https://support.claude.com/en/articles/17457950)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how shortcuts are written. For the full list of shortcuts, including the keys for tables, images, links, and the list of doc tabs, see **[Claude Docs keyboard shortcuts](https://support.claude.com/en/articles/17458093)**.
+To get into and out of the artifact panel, see **[Use artifacts with a keyboard or screen reader](use-artifacts-with-a-keyboard-or-screen-reader-claude-help-center.md)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how shortcuts are written. For the full list of shortcuts, including the keys for tables, images, links, and the list of doc tabs, see **[Claude Docs keyboard shortcuts](https://support.claude.com/en/articles/17458093)**.
 
 This section calls a doc's tabs doc tabs, so they aren't confused with the Tab key.
 

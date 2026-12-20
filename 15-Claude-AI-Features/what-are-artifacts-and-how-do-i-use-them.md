@@ -2,7 +2,7 @@
 title: "What are artifacts and how do I use them? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:37Z"
+fetched_at: "2026-12-20T06:23:22Z"
 tags: ["claude-ai", "claude-code"]
 ---
 
@@ -53,9 +53,9 @@ Templates are starting points for work you'll share with others. Ask for one in 
 
 - **Slides:** Presentations built from your notes, reports, or the work already in your chat. Edit any slide directly, present without leaving Claude, and export to PowerPoint or PDF. To edit and present with a keyboard or screen reader, see **[Use Claude Slides with a keyboard](#h_11975db891)** below.
 
-- **Design:** Visuals, mockups, prototypes, one-pagers, and landing pages, built with your design system. Learn more in **[Get started with Claude Design](https://support.claude.com/en/articles/14604416)**.
+- **Design:** Visuals, mockups, prototypes, one-pagers, and landing pages, built with your design system. Learn more in **[Get started with Claude Design](get-started-with-claude-design-claude-help-center.md)**.
 
-- **Data:** Dashboards, data stories, narrated short videos, and letters built from your data platforms or connected apps, like Salesforce. Claude writes the queries, and each chart shows its query and when it was last refreshed. Learn more in **[Get started with Claude Data](https://support.claude.com/en/articles/17454700)**.
+- **Data:** Dashboards, data stories, narrated short videos, and letters built from your data platforms or connected apps, like Salesforce. Claude writes the queries, and each chart shows its query and when it was last refreshed. Learn more in **[Get started with Claude Data](../22-Safety-Policy/get-started-with-claude-data-claude-help-center.md)**.
 
 - **Sheets:** Spreadsheets Claude builds with you, with formulas across tabs, that you and Claude edit in the same cells. Learn more in **[Get started with Claude Sheets](get-started-with-claude-sheets-claude-help-center.md)**.
 
@@ -65,7 +65,7 @@ Templates are starting points for work you'll share with others. Ask for one in 
 
 Whichever template you start from, the artifact works the same way: edit it by talking to Claude or directly in the artifact, and it updates live as you work. When it's ready, share it or export it.
 
-Designs and decks can use a design system, so new work picks up your colors, fonts, and components. Learn more about **[setting up your design system](../21-Account-Support/set-up-your-design-system-in-claude-design-claude-help-center.md)**.
+Designs and decks can use a design system, so new work picks up your colors, fonts, and components. Learn more about **[setting up your design system](https://support.claude.com/en/articles/14604397)**.
 
 ## Find your artifacts
 
@@ -75,7 +75,7 @@ On Pro, Max, and Ultra plans, this includes interactive animations (beta) that C
 
 ## Find artifacts others made
 
-Explore (beta) is a page of artifacts people made with Claude that you can open, use, and make your own. It's on the web and Claude Desktop, and some regions get only part of it, or none. Anyone can browse the public collection on the web, signed in or out. On Team and Enterprise plans, users can also find artifacts shared within their organization if Explore is turned on. Learn more about **[using Explore to find and make your own artifacts](use-explore-to-find-and-make-your-own-artifacts-claude-help-center.md)**.
+Explore (beta) is a page of artifacts people made with Claude that you can open, use, and make your own. It's on the web and Claude Desktop, and some regions get only part of it, or none. Anyone can browse the public collection on the web, signed in or out. On Team and Enterprise plans, users can also find artifacts shared within their organization if Explore is turned on. Learn more about **[using Explore to find and make your own artifacts](https://support.claude.com/en/articles/18944521)**.
 
 ## Artifacts made by people outside Anthropic
 
@@ -151,7 +151,7 @@ If an artifact generates an error, look for the "Try fixing with Claude" button 
 
 ## Use Claude Slides with a keyboard
 
-To get into and out of the artifact panel, and to comment from the panel's header, see **[Use artifacts with a keyboard or screen reader](https://support.claude.com/en/articles/17457950)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how the tables show keys.
+To get into and out of the artifact panel, and to comment from the panel's header, see **[Use artifacts with a keyboard or screen reader](use-artifacts-with-a-keyboard-or-screen-reader-claude-help-center.md)**. That article also explains what focus means, what to do on a Mac laptop or in Safari, and how the tables show keys.
 
 The editor is divided into areas: the toolbar at the top, the slide you're editing, a formatting toolbar that floats over whatever is selected, the list of slide thumbnails, and the properties panel.
 
@@ -201,7 +201,7 @@ While you're presenting, press the Right arrow key or Space for the next slide, 
 
 ### Comment on a slide
 
-To comment on a slide or on something on it, see "Comment on a deck or a design" in **[Use artifacts with a keyboard or screen reader](https://support.claude.com/en/articles/17457950)**.
+To comment on a slide or on something on it, see "Comment on a deck or a design" in **[Use artifacts with a keyboard or screen reader](use-artifacts-with-a-keyboard-or-screen-reader-claude-help-center.md)**.
 
 ### Get an overview of a deck
 
@@ -245,7 +245,7 @@ Some artifacts ask you for permission the first time they want to use Claude. On
 
 Available on Pro, Max, Ultra, Team, and Enterprise plans, on Claude on web and desktop. Home screen widgets (beta) can also use connected apps, in Claude for iOS and Claude for Android.
 
-Artifacts can connect to the apps you've connected to Claude, so they can read from and write to tools like Asana, Google Calendar, and Slack. They can also connect to any **[custom connectors](../14-Connectors/get-started-with-custom-connectors-using-remote-mcp-claude-help-center.md)** you've set up.
+Artifacts can connect to the apps you've connected to Claude, so they can read from and write to tools like Asana, Google Calendar, and Slack. They can also connect to any **[custom connectors](https://support.claude.com/en/articles/11175166)** you've set up.
 
 The first time an artifact needs a connected app, Claude shows which apps and tools it will use and asks you to approve them. You can turn individual tools off, and your choice carries over to later uses of that artifact. If your organization requires approval for a tool, you're asked each time an artifact uses it, unless "Always allow" is offered and you choose it. With live sharing, the sharer approves the queries up front instead of each time they run.
 

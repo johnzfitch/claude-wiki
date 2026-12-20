@@ -55,4 +55,4 @@ Learn more about **[letting people sign up from your connector](https://platform
 
 - You decide how to match and merge accounts. Only treat an email address as verified if Claude marks it as verified.
 
-To bill customers' Claude usage to their own organization, learn more about **[offering linked billing in your platform](https://support.claude.com/en/articles/18467110)**.
+To bill customers' Claude usage to their own organization, learn more about **[offering linked billing in your platform](../17-Billing-Plans/offer-linked-billing-in-your-platform-claude-help-center.md)**.

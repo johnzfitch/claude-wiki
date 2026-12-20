@@ -61,7 +61,7 @@ Claude Code charges by API token consumption. For subscription plan pricing (Pro
 
 ### [](#using-the-/usage-command)Using the `/usage` command
 
-The Session block in `/usage` shows API token usage and is intended for API users. On Pro, Max, and Ultra, the `Estimated cost` figure isn’t your bill. For how usage credits are billed, see [Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans). Subscribers see plan usage bars, activity stats, and a usage breakdown on the same screen.
+The Session block in `/usage` shows API token usage and is intended for API users. On Pro, Max, and Ultra, the `Estimated cost` figure isn’t your bill. For how usage credits are billed, see [Manage usage credits for paid Claude plans](manage-usage-credits-for-paid-claude-plans.md). Subscribers see plan usage bars, activity stats, and a usage breakdown on the same screen.
 
 Run `/usage` at the Claude Code prompt and look under the **Session** heading for your current session’s token usage. Claude Code computes the dollar figure locally from token counts at list price, unless a [`modelPricing`](../02-Claude-Code-CLI/settings-reference.md#modelpricing) table is in effect. An administrator sets one in your organization’s managed settings so the figure uses your contracted rates, and while a table is in effect the `Estimated cost` line carries the note `at your organization's configured rates`. The figure is an estimate, so for authoritative billing see [Manage costs for your organization](#manage-costs-for-your-organization).
 
@@ -153,7 +153,7 @@ Run [`/insights`](../02-Claude-Code-CLI/commands.md#all-commands) for a report o
 
 ### [](#add-usage-credits-to-your-subscription)Add usage credits to your subscription
 
-[Usage credits](extra-usage-for-paid-claude-plans.md) let you keep working past your plan’s usage limit. To manage them, run `/usage-credits` after signing in with your claude.ai subscription through `/login`. The command isn’t available with API key authentication, and it can be missing if your organization can’t turn on usage credits. In self-serve Enterprise organizations, Enterprise trials, and Enterprise organizations billed through AWS Marketplace, the command requires Claude Code v2.1.248 or later; earlier versions reject it with [`Unknown command: /usage-credits`](../02-Claude-Code-CLI/errors.md#unknown-command). This table shows what the command does for each role:
+[Usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) let you keep working past your plan’s usage limit. To manage them, run `/usage-credits` after signing in with your claude.ai subscription through `/login`. The command isn’t available with API key authentication, and it can be missing if your organization can’t turn on usage credits. In self-serve Enterprise organizations, Enterprise trials, and Enterprise organizations billed through AWS Marketplace, the command requires Claude Code v2.1.248 or later; earlier versions reject it with [`Unknown command: /usage-credits`](../02-Claude-Code-CLI/errors.md#unknown-command). This table shows what the command does for each role:
 
 | Your role | What `/usage-credits` does |
 |:---|:---|
@@ -206,9 +206,9 @@ Update the setting when your contract changes. The figures are estimates. The pe
 
 On Claude for Teams and Enterprise plans, you use claude.ai to manage Claude Code spend. For usage limits and billing on each plan, see [Use Claude Code with your Team or Enterprise plan](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan).
 
-- **See spend**: the [spend report in org analytics](view-usage-analytics-for-team-and-enterprise-plans.md) shows estimated spend per user and per model, with CSV export, updated daily. On Team plans and on seat-based Enterprise plans, which have Standard and Premium seats, the report covers usage-credit spend and appears once an Owner turns on [usage credits](https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans). To see spend by cost code on eligible Enterprise plans, see [Track spend by cost code with project tags](../15-Claude-AI-Features/track-spend-by-cost-code-with-project-tags.md).
+- **See spend**: the [spend report in org analytics](view-usage-analytics-for-team-and-enterprise-plans.md) shows estimated spend per user and per model, with CSV export, updated daily. On Team plans and on seat-based Enterprise plans, which have Standard and Premium seats, the report covers usage-credit spend and appears once an Owner turns on [usage credits](manage-usage-credits-for-team-and-seat-based-enterprise-plans.md). To see spend by cost code on eligible Enterprise plans, see [Track spend by cost code with project tags](../15-Claude-AI-Features/track-spend-by-cost-code-with-project-tags.md).
 - **See adoption**: the [analytics dashboard](https://claude.ai/analytics/claude-code) shows daily active users, sessions, and contribution metrics, with CSV export of contribution data. See [track team usage with analytics](../13-Enterprise-Admin/analytics.md).
-- **Cap spend**: set spend limits at [**Organization settings \> Usage**](https://claude.ai/admin-settings/usage). For how spend limits work, see the Help Center article for [Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans) or for [usage-based Enterprise plans](how-am-i-billed-for-my-enterprise-plan.md).
+- **Cap spend**: set spend limits at [**Organization settings \> Usage**](https://claude.ai/admin-settings/usage). For how spend limits work, see the Help Center article for [Team and seat-based Enterprise plans](manage-usage-credits-for-team-and-seat-based-enterprise-plans.md) or for [usage-based Enterprise plans](how-am-i-billed-for-my-enterprise-plan.md).
 - **Pull per-user numbers**: on the Enterprise plan, the [Enterprise Analytics API](../04-API-Reference/Admin/platform-claude-com-http-beta-organization-analytics.md) returns per-user usage and cost reports across Claude surfaces, including Claude Code. A Primary Owner creates a key with the `read:analytics` scope at [claude.ai/analytics/api-keys](https://claude.ai/analytics/api-keys). On the Teams plan, export the [spend report CSV](view-usage-analytics-for-team-and-enterprise-plans.md), which lists token usage and estimated spend per user and per model.
 
 The [Claude Enterprise consumption guide](../13-Enterprise-Admin/claude-enterprise-consumption-guide.md) is the planning reference for admins. It explains how consumption differs across Claude chat, Claude Code, and Cowork.
@@ -400,7 +400,7 @@ To see what to change on a Pro, Max, Ultra, Team, or Enterprise plan, run [`/usa
 
 ## [](#understanding-changes-in-claude-code-behavior)Understanding changes in Claude Code behavior
 
-Claude Code regularly receives updates that may change how features work, including cost reporting. Run `claude --version` to check your current version. For billing questions about your account, contact Anthropic support. See [How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support) for the steps and who can reach a human agent on each plan.
+Claude Code regularly receives updates that may change how features work, including cost reporting. Run `claude --version` to check your current version. For billing questions about your account, contact Anthropic support. See [How to get support](../15-Claude-AI-Features/how-to-get-support.md) for the steps and who can reach a human agent on each plan.
 
 
 Monitoring

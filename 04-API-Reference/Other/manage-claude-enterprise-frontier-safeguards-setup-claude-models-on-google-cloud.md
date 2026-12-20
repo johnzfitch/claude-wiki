@@ -88,7 +88,7 @@ Only eligible organizations can get Enterprise Frontier Safeguards. If Anthropic
 
 - EFS is for your organization’s internal use only, unless Anthropic approves your company to [offer EFS to your customers](manage-claude-enterprise-frontier-safeguards-platforms.md).
 - An organization with [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) turned on can’t get EFS.
-- You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team or [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) which programs your organizations use. You can combine it with the [Cyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md).
+- You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team or [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) which programs your organizations use. You can combine it with the [Cyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md).
 
 Accepting the terms changes more than the workspaces you plan to use. Read these main changes before you accept:
 
@@ -128,7 +128,7 @@ Some cases need another step:
 
 - If the portal’s **Enterprise Frontier Safeguards** card shows **Apply**, go to [Apply for Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-apply.md).
 - If the card shows **View**, your company already applied. If the application’s page shows **Finish setup**, click it to reach the terms. Otherwise, see [Wait for the decision](manage-claude-enterprise-frontier-safeguards-apply.md#wait-for-the-decision).
-- If you can’t open the portal or none of these cases explains why you have no access, ask your Anthropic account team or [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+- If you can’t open the portal or none of these cases explains why you have no access, ask your Anthropic account team or [contact support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 ## 1. Add cloud resources
 

@@ -2,7 +2,7 @@
 title: "Measuring political bias in Claude \\ Anthropic"
 source_url: "https://www.anthropic.com/news/political-even-handedness"
 category: "19-Reference"
-fetched_at: "2026-12-19T06:27:27Z"
+fetched_at: "2026-12-20T06:23:20Z"
 tags: ["news-research"]
 ---
 

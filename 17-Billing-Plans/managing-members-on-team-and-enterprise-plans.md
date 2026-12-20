@@ -2,7 +2,7 @@
 title: "Manage members on Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13133750-managing-members-on-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-19T06:27:23Z"
+fetched_at: "2026-12-20T06:23:30Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -13,7 +13,7 @@ This guide covers how to add, remove, and manage the people on your Team or Ente
 
 **Permissions note:** Organization Admins can manage members in **[Organization settings \> Members](https://claude.ai/admin-settings/members)**, but only Owners and Primary Owners can access **[Organization settings \> Billing](https://claude.ai/admin-settings/billing)**. For more information, see our article about **[roles and permissions](../13-Enterprise-Admin/roles-and-permissions.md)**.
 
-For information on purchasing seats or adjusting your plan's seat allocation, see our guides for **[Team plans](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats)** and **[Enterprise plans](https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans)**.
+For information on purchasing seats or adjusting your plan's seat allocation, see our guides for **[Team plans](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats)** and **[Enterprise plans](purchasing-and-managing-seats-on-enterprise-plans.md)**.
 
 ------------------------------------------------------------------------
 
@@ -119,7 +119,7 @@ When a member is removed:
 
 - If you re-add the member later using the same email address, their account history will be maintained.
 
-Removing a member frees up their seat for reassignment, but does not automatically reduce your plan's total seat count. See our guides for **[Team plans](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats)** and **[Enterprise plans](https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans)** for information on reducing seats.
+Removing a member frees up their seat for reassignment, but does not automatically reduce your plan's total seat count. See our guides for **[Team plans](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats)** and **[Enterprise plans](purchasing-and-managing-seats-on-enterprise-plans.md)** for information on reducing seats.
 
 **Note:** If you're on a Team plan, the option to remove members from **[Organization settings \> Members](https://claude.ai/admin-settings/members)** will no longer be available after you cancel your plan. For more information, see **[Cancel your organization's Team plan subscription](https://support.claude.com/en/articles/9267323)**.
 

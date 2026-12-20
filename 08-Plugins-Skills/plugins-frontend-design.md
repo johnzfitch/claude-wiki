@@ -2,7 +2,7 @@
 title: "Frontend Design | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/frontend-design"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-19T06:26:09Z"
+fetched_at: "2026-12-20T06:22:31Z"
 tags: ["plugins"]
 ---
 

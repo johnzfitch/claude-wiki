@@ -2,8 +2,8 @@
 title: "Glossary - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/glossary"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:19:35Z"
-last_modified: "Thu, 17 Dec 2026 05:36:18 GMT"
+fetched_at: "2026-12-20T06:22:37Z"
+last_modified: "Sat, 19 Dec 2026 19:30:42 GMT"
 tags: ["claude-code"]
 ---
 
@@ -110,7 +110,7 @@ This glossary defines Claude Code terminology. Each entry links to the page wher
 
 ### [](#advisor)Advisor
 
-A second, typically stronger model that Claude consults at key moments in a task, such as before committing to an approach. To turn it on, choose a model with `/advisor`. The advisor is experimental. Learn more: [Escalate hard decisions with the advisor tool](advisor.md)
+A second, typically stronger model that Claude consults at key moments in a task, such as before committing to an approach. The advisor is deprecated and turns off starting in January 2027. Learn more: [Escalate hard decisions with the advisor tool](advisor.md)
 
 ### [](#agents-md)AGENTS.md
 

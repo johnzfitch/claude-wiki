@@ -2,37 +2,48 @@
 title: "Run one sandbox per session - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-per-session"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-13T06:21:21Z"
+fetched_at: "2026-12-20T06:23:17Z"
 tags: ["api", "sdk"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Environments](managed-agents-environments.md)
+4.  [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
+
 # Run one sandbox per session
-
-Copy page
-
-
 
 Give each session its own self-hosted sandbox with the Helm chart on Kubernetes, a spawn script, or the SDK poller.
 
-Copy page
+Feature  
+- [Prebuilt self-hosted workers](managed-agents-self-hosted-sandboxes-workers.md)
 
-
+Feature of  
+- [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
 
-[Prebuilt self-hosted workers](managed-agents-self-hosted-sandboxes-workers.md)
+Status  
+Beta
 
-- Feature of [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
-- [Status](managed-agents-self-hosted-sandboxes-workers.md#feature-availability) Beta
-- [Models](managed-agents-self-hosted-sandboxes-workers.md#feature-availability) 
-  - All models
-- [APIs](managed-agents-self-hosted-sandboxes-workers.md#feature-availability) 
-  - Managed Agents
-- [Cloud platforms](managed-agents-self-hosted-sandboxes-workers.md#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-- [Beta header](managed-agents-self-hosted-sandboxes-workers.md#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](managed-agents-self-hosted-sandboxes-workers.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+APIs  
+- Managed Agents
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)[Details](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)
 
 In the sandbox-per-session pattern, each session runs in a fresh sandbox, which can have its own filesystem, resource limits, and network controls. To compare it with the other patterns, see [Choose a deployment pattern](managed-agents-self-hosted-sandboxes-workers.md#choose-a-deployment-pattern).
 
@@ -99,7 +110,7 @@ Then, install the chart:
 ```python
 helm install cma \
   oci://us-docker.pkg.dev/anthropic-public-registry/sandboxes/charts/cma-sandboxes \
-  --version 0.1.1 \
+  --version 0.1.2 \
   --namespace cma \
   -f cma-values.yaml \
   --wait
@@ -143,7 +154,7 @@ A poller on the host claims work and calls your script once for each work item. 
 
     ``` shiki
     FROM your-base-image
-    ARG ANT_VERSION=2.19.0
+    ARG ANT_VERSION=2.22.0
     ARG TARGETARCH
     RUN ARCH=$([ "$TARGETARCH" = "arm64" ] && echo arm64 || echo amd64) && \
         curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${ANT_VERSION}/ant_${ANT_VERSION}_linux_${ARCH}.tar.gz" \
@@ -243,6 +254,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -317,6 +332,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -375,6 +394,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -394,3 +417,5 @@ session = client.beta.sessions.create(
 [Monitor and troubleshoot self-hosted workers](managed-agents-self-hosted-sandboxes-operations.md)
 
 Read queue depth, stop sessions and workers cleanly, and fix common failures.
+
+[PreviousDeploy workers](managed-agents-self-hosted-sandboxes-workers.md)[NextMemory stores in self-hosted sandboxes](managed-agents-self-hosted-sandboxes-memory.md)

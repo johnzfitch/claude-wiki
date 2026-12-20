@@ -2,7 +2,7 @@
 title: "Model router in unified Claude (beta) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18415222-model-router-in-unified-claude-beta"
 category: "20-Models"
-fetched_at: "2026-12-19T06:27:40Z"
+fetched_at: "2026-12-20T06:23:45Z"
 tags: ["billing", "models"]
 ---
 

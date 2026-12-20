@@ -2,8 +2,8 @@
 title: "Error reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/errors"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:32Z"
-last_modified: "Sat, 19 Dec 2026 04:41:00 GMT"
+fetched_at: "2026-12-20T06:23:12Z"
+last_modified: "Sat, 19 Dec 2026 19:29:10 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -409,7 +409,7 @@ The following table lists error messages and the section or step for each.
 | `You've hit your monthly spend limit` / `You've hit your individual spend limit` / `You've hit your org's monthly spend limit` / `You've hit your channel's monthly spend limit` / `You've hit your team's shared budget` / `You've hit your individual usage limit` | [Usage limits](#youve-hit-your-monthly-spend-limit) |
 | `Could not update your spend limit` / `Could not remove your spend limit` | [Usage limits](#could-not-update-your-spend-limit) |
 | `spend limit reached` / `spend limit unavailable` / `This request exceeds your group's budget` | [Usage limits](#spend-limit-reached) |
-| `Usage is paused for your organization` | [Contact support](https://support.claude.com/en/articles/9015913-how-to-get-support) |
+| `Usage is paused for your organization` | [Contact support](../15-Claude-AI-Features/how-to-get-support.md) |
 | `Not logged in · Please run /login` | [Authentication](#not-logged-in) |
 | `Couldn't save your login` | [Authentication](#couldnt-save-your-login) |
 | `Sign in again to take your previous account or API key off the config file.` | [Authentication](#sign-in-again-to-take-your-previous-account-or-api-key-off-the-config-file) |
@@ -610,6 +610,7 @@ The following table lists error messages and the section or step for each.
 | `Can't switch to the default model` | [Request errors](#cant-switch-to-the-default-model) |
 | `Model switch ... blocked by a PreModelSwitch hook` | [Request errors](#model-switch-was-blocked-by-a-premodelswitch-hook) |
 | `couldn't save it as your default` / `couldn't confirm it was saved as your default` | [Request errors](#couldnt-save-it-as-your-default) |
+| `Advisor is deprecated` / `Advisor turned off` / `The advisor is turned off` | [Advisor tool](advisor.md) |
 | `is less capable than the current main model` / `Advisor will not activate on the main model` / `cannot advise` | [Request errors](#advisor-is-less-capable-than-the-current-main-model) |
 | `Fast mode needs Vertex region global, us or eu` | [Use fast mode on Agent Platform](fast-mode.md#use-fast-mode-on-agent-platform) |
 | `thinking.type.enabled is not supported for this model` | [Request errors](#thinking-type-enabled-is-not-supported-for-this-model) |
@@ -1429,7 +1430,7 @@ Claude Code blocks further requests until the reset time shown in the message. T
 - In the Code tab of the [Desktop app](../16-Mobile-Desktop/desktop.md), the session-limit card offers an **Auto-continue when limits reset** checkbox. When it’s checked, the Desktop app retries the interrupted turn after the reset and shows the retry time on the card. To turn automatic continue off, uncheck the checkbox, and also [turn it off in the CLI](interactive-mode.md#turn-automatic-continue-off).
 - For the Opus or Sonnet limit, run `/model` and switch to a model outside that family to keep working. Each model has its own prompt cache, so the next request re-reads the whole conversation with no cache hits; see [Switching models](prompt-caching.md#switching-models)
 - Run `/usage` to see your plan limits and when they reset
-- Run `/usage-credits` to buy additional usage on Pro, Max, and Ultra, or to request it from your admin on Team and Enterprise. See [usage credits for paid plans](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) for how this is billed.
+- Run `/usage-credits` to buy additional usage on Pro, Max, and Ultra, or to request it from your admin on Team and Enterprise. See [usage credits for paid plans](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) for how this is billed.
 - To upgrade your plan for higher base limits, see [claude.com/pricing](../17-Billing-Plans/pricing.md)
 
 Before a window runs out, Claude Code can warn you that you’ve used most of it, with a message such as `You've used 85% of your session limit · resets 3:45pm`. To watch your remaining allowance, add the `rate_limits` fields to a [custom status line](statusline.md#rate-limit-usage), or in the Desktop app click the [usage ring](../16-Mobile-Desktop/desktop.md#check-usage).
@@ -1498,7 +1499,7 @@ The trailing sentence names where to check service health and varies by provider
 
 ### [](#youve-hit-your-monthly-spend-limit)You’ve hit your monthly spend limit
 
-Your plan’s included usage can’t cover this request, and the [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) that would otherwise pay for it have reached a spend limit. Your plan can’t cover a request when one of its usage windows has run out, or when only usage credits pay for the request. One example is a request to a model that [bills to usage credits](model-config.md#fable-and-usage-credits). The words before the `·` name the limit that blocked you, such as your org’s monthly spend limit, and the text after it says how to get that limit increased. In a cloud session or under [Remote Control](remote-control.md), that text gives no URL, and a message about your own `monthly spend limit` doesn’t say how to raise it. Other sessions show forms like these:
+Your plan’s included usage can’t cover this request, and the [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) that would otherwise pay for it have reached a spend limit. Your plan can’t cover a request when one of its usage windows has run out, or when only usage credits pay for the request. One example is a request to a model that [bills to usage credits](model-config.md#fable-and-usage-credits). The words before the `·` name the limit that blocked you, such as your org’s monthly spend limit, and the text after it says how to get that limit increased. In a cloud session or under [Remote Control](remote-control.md), that text gives no URL, and a message about your own `monthly spend limit` doesn’t say how to raise it. Other sessions show forms like these:
 
 ```python
 You've hit your monthly spend limit · raise it at https://claude.ai/settings/usage?from=cc_cli_limit_message
@@ -1569,7 +1570,7 @@ If a failure such as a dropped connection comes with no reason from the server, 
 
 - If the message includes a reason, choose a limit that satisfies it, such as a lower amount
 - If the message shows only the generic form, retry; the failure may be transient
-- If the change keeps failing, make it from your [claude.ai billing settings](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) in the browser instead
+- If the change keeps failing, make it from your [claude.ai billing settings](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) in the browser instead
 
 ## [](#authentication-errors)Authentication errors
 
@@ -2997,7 +2998,7 @@ Before v2.1.281, the overlong name stayed in the history and the API rejected ev
 
 ### [](#theres-an-issue-with-the-selected-model)There’s an issue with the selected model
 
-The configured model name was not recognized or your account lacks access to it. As of v2.1.160 the trailing hint, shown here in its interactive form, varies by surface.
+The configured model name was not recognized or your account lacks access to it. The trailing hint, shown here in its interactive form, varies by surface.
 
 ```python
 There's an issue with the selected model (claude-...). It may not exist or you may not have access to it. Run /model to pick a different model.
@@ -3206,7 +3207,7 @@ Note: Opus 4.8 is less capable than the current main model (Sonnet 5.5), so the 
 
 Other messages report the same condition:
 
-- In an interactive session, a notification reads `Advisor will not activate on the main model (advisor is less capable); subagents may still use it and may use more tokens · /advisor`.
+- In an interactive session, a notification reads `Advisor will not activate on the main model (advisor is less capable). Subagents may still use it and may use more tokens · /advisor`.
 - When you launch with the `--advisor` flag in [non-interactive mode](headless.md), and the run isn’t a [background session](../09-Agents-Patterns/agent-view.md), a warning goes to stderr and the run starts anyway. It reads `"<advisor>" cannot advise "<main model>" (the advisor must be at least as capable as the main model). The advisor will not be used for the main model.` An interactive session writes that warning only to the [debug log](#configuration-warnings).
 
 **What to do:**

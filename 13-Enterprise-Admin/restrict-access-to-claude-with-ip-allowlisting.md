@@ -2,7 +2,7 @@
 title: "Restrict access to Claude with IP allowlisting | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13200993-restrict-access-to-claude-with-ip-allowlisting"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-19T06:27:02Z"
+fetched_at: "2026-12-20T06:23:25Z"
 tags: ["enterprise"]
 ---
 

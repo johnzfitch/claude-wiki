@@ -2,14 +2,14 @@
 title: "Usage limit best practices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9797557-usage-limit-best-practices"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-19T06:27:52Z"
+fetched_at: "2026-12-20T06:23:37Z"
 tags: ["billing", "prompting", "search"]
 ---
 
 # Usage limit best practices
 
 
-To learn how usage limits work, see **[How do usage and length limits work?](../22-Safety-Policy/how-do-usage-and-length-limits-work-claude-help-center.md)**
+To learn how usage limits work, see **[How do usage and length limits work?](https://support.claude.com/en/articles/11647753)**
 
 The number of messages you can send will vary based on your Claude plan. For more information on your plan’s usage, refer to the following resources.
 
@@ -19,7 +19,7 @@ The number of messages you can send will vary based on your Claude plan. For mor
 
 - **[Max plan](what-is-the-max-plan.md#h_cfd2904008)**
 
-- **[Ultra plan](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan)**
+- **[Ultra plan](what-is-the-ultra-plan.md)**
 
 - **[Team plan](what-is-the-team-plan.md#h_b59203dff2)**
 
@@ -117,7 +117,7 @@ Projects offer significant caching benefits:
 
 - If you're using a Pro, Max, Ultra, Team, or seat-based Enterprise plan, you can navigate to **[Settings \> Usage](https://claude.ai/settings/usage)** to view progress bars showing how much of your five-hour session and weekly usage limits you’ve consumed.
 
-  - On the Ultra plan, verified accounts won’t see a five-hour session limit. **[Learn more](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan#h_ff4fcea367)**.
+  - On the Ultra plan, verified accounts won’t see a five-hour session limit. **[Learn more](what-is-the-ultra-plan.md#h_ff4fcea367)**.
 
 - The **Plan usage limits** section at the top shows your progress towards both your session limit and weekly limits.
 

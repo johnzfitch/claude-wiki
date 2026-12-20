@@ -48,7 +48,7 @@ In the [Verification Portal](https://portal.anthropic.com), you confirm which or
 
 - **PHI stays out of the whole organization.** A separate workspace isn’t enough, so run those workloads in an organization that doesn’t get EFS.
 - **The organization can’t turn on [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness).**
-- **Only [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) can remove the record.** Removing it can end the organization’s access to EFS and make its API requests fail.
+- **Only [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) can remove the record.** Removing it can end the organization’s access to EFS and make its API requests fail.
 
 ### If your company has or needs a BAA
 
@@ -121,7 +121,7 @@ Only eligible organizations can get Enterprise Frontier Safeguards. If Anthropic
 
 - EFS is for your organization’s internal use only, unless Anthropic approves your company to [offer EFS to your customers](manage-claude-enterprise-frontier-safeguards-platforms.md).
 - An organization with [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) turned on can’t get EFS.
-- You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team or [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) which programs your organizations use. You can combine it with the [Cyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md).
+- You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team or [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) which programs your organizations use. You can combine it with the [Cyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md).
 
 Accepting the terms changes more than the workspaces you plan to use. Read these main changes before you accept:
 
@@ -153,7 +153,7 @@ Before you accept the terms, the Verification Portal can ask you to confirm that
 - Use phishing-resistant multi-factor authentication.
 - Separate traffic with workspaces within 2 weeks. For [**Customer use**](#accept-the-terms-steps), separate it with [user profiles](manage-claude-user-profiles.md) too.
 
-To check what a requirement covers, ask your Anthropic account team or [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support) before you accept.
+To check what a requirement covers, ask your Anthropic account team or [contact support](../../15-Claude-AI-Features/how-to-get-support.md) before you accept.
 
 ### Accept the terms
 
@@ -164,7 +164,7 @@ The Verification Portal can ask how your company uses your organization and othe
 
 
 
-You can’t switch from **Customer use** back to **Internal use** yourself, and you can’t remove a record that an organization doesn’t process PHI. [Contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+You can’t switch from **Customer use** back to **Internal use** yourself, and you can’t remove a record that an organization doesn’t process PHI. [Contact support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 If one organization has both uses, choose **Customer use**. The portal can create or link a separate **Internal use** organization for you. Either way, it links the two organizations, and that link can’t be undone. Then, move internal traffic to the **Internal use** organization.
 
@@ -178,7 +178,7 @@ Some cases need another step:
 - If the card shows **View**, your company already applied, so see [Wait for the decision](manage-claude-enterprise-frontier-safeguards-apply.md#wait-for-the-decision) on that page.
 - If a linked organization doesn’t process PHI but has no access to EFS, click **Change** at the end of the portal’s **Enterprise Frontier Safeguards** page and answer the PHI question. If you don’t see **Change** or the question, ask your account team. If you have a BAA and Legacy ZDR, read [If your company has or needs a BAA](#baa) first.
 - Support handles some switches from **Internal use** to **Customer use**. Examples include organizations whose company accepted the terms and organizations with [Cyber Verification Program](https://support.claude.com/en/articles/14604842) access or any form of [zero data retention](manage-claude-api-and-data-retention.md).
-- If you can’t sign in to the portal or none of these cases explains why you have no access, ask your Anthropic account team or [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+- If you can’t sign in to the portal or none of these cases explains why you have no access, ask your Anthropic account team or [contact support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 ## 2. Add cloud resources
 

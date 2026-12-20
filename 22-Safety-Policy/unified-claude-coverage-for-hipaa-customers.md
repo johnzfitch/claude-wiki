@@ -2,7 +2,7 @@
 title: "Unified Claude Coverage for HIPAA customers | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-19T06:27:12Z"
+fetched_at: "2026-12-20T06:23:42Z"
 tags: ["claude-code", "rag", "safety"]
 ---
 
@@ -325,4 +325,4 @@ Claude Code (local mode) and Cowork (local mode) store session data on members' 
 
 ## Get help
 
-For questions about your BAA, the Implementation Guide, or the configuration, contact your Anthropic account team. If you don't have one, contact **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**. Don't include PHI in a support request.
+For questions about your BAA, the Implementation Guide, or the configuration, contact your Anthropic account team. If you don't have one, contact **[our support team](../15-Claude-AI-Features/how-to-get-support.md)**. Don't include PHI in a support request.

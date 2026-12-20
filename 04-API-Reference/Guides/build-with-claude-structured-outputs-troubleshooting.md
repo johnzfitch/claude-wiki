@@ -88,7 +88,7 @@ If a request hits the [complexity limits](build-with-claude-structured-outputs-s
 3.  **Simplify nested structures.** Deeply nested objects with optional fields compound the complexity. Flatten structures where possible.
 4.  **Split into multiple requests.** If you have many strict tools, consider splitting them across separate requests or subagents.
 
-For persistent issues with valid schemas, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support) with your schema definition.
+For persistent issues with valid schemas, [contact support](../../15-Claude-AI-Features/how-to-get-support.md) with your schema definition.
 
 ## Next steps
 

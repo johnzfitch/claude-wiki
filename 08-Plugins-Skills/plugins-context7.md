@@ -2,7 +2,7 @@
 title: "Context7 | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/context7"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-19T06:26:22Z"
+fetched_at: "2026-12-20T06:22:39Z"
 tags: ["plugins"]
 ---
 

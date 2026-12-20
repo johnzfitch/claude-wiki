@@ -157,7 +157,7 @@ The standalone site at [claude.ai/design](https://claude.ai/design) closed on De
 
 ### What can I bring in and where can I send my work?
 
-Import from your codebase, or DOCX, PPTX, and XLSX files. Export to PPTX, PDF, or HTML, hand off to Claude Code, or send to the apps you already use daily. Learn more about available destinations to send to in the [Help Center.](get-started-with-claude-design.md)
+Import from your codebase, or DOCX, PPTX, and XLSX files. Export to PPTX, PDF, or HTML, hand off to Claude Code, or send to the apps you already use daily. Learn more about available destinations to send to in the [Help Center.](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)
 
 ### Will it match my brand?
 
@@ -177,7 +177,7 @@ From your Claude Code session on desktop or from the terminal, ask Claude to tur
 
 ### How do I bring in my company's design system?
 
-The new, integrated Claude Design has a revamped Design Systems feature, which you can manage in Settings \> Design Systems. To bring an existing design system over, move it from the Artifacts page in Claude. [Learn how to move a design system](https://support.claude.com/en/articles/17440474). After the move, choose “Finish setting up” and Claude reorganizes the files so you can preview and edit them. This can’t be undone. Each design system becomes an artifact Claude can use in any conversation, including in Claude Code. You can create a design system using Claude Code, which works best for organizations with existing React design systems, or in any conversation with Claude, which works best for brand design systems with fonts, colors and brand guidelines. [Learn more](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design).
+The new, integrated Claude Design has a revamped Design Systems feature, which you can manage in Settings \> Design Systems. To bring an existing design system over, move it from the Artifacts page in Claude. [Learn how to move a design system](https://support.claude.com/en/articles/17440474). After the move, choose “Finish setting up” and Claude reorganizes the files so you can preview and edit them. This can’t be undone. Each design system becomes an artifact Claude can use in any conversation, including in Claude Code. You can create a design system using Claude Code, which works best for organizations with existing React design systems, or in any conversation with Claude, which works best for brand design systems with fonts, colors and brand guidelines. [Learn more](../21-Account-Support/set-up-your-design-system-in-claude-design.md).
 
 ### What’s included in my plan?
 
@@ -193,4 +193,4 @@ Claude Design, Claude Slides, Claude Docs, and Claude Data are on by default tod
 
 ### What are my usage limits?
 
-Artifacts, including work made with Claude Design, Claude Slides and Claude Docs, count toward your plan's usage limits, like the rest of your work with Claude. Larger requests, like a full deck or design, use more of your limit than a typical message. See the [Help Center](get-started-with-claude-design.md) for current details.
+Artifacts, including work made with Claude Design, Claude Slides and Claude Docs, count toward your plan's usage limits, like the rest of your work with Claude. Larger requests, like a full deck or design, use more of your limit than a typical message. See the [Help Center](https://support.claude.com/en/articles/14604416-get-started-with-claude-design) for current details.

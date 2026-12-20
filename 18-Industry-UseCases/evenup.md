@@ -2,13 +2,13 @@
 title: "EvenUp Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/evenup"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-19T06:27:39Z"
+fetched_at: "2026-12-20T06:23:32Z"
 tags: ["case-studies"]
 ---
 
 # EvenUp cuts document drafting from 15 hours to 15 minutes with Claude
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Legal

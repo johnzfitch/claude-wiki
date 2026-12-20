@@ -2,20 +2,18 @@
 title: "Microsoft Entra ID SSO setup | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917889-microsoft-entra-id-sso-setup"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-18T06:27:29Z"
+fetched_at: "2026-12-20T06:23:28Z"
 tags: ["enterprise"]
 ---
 
 # Microsoft Entra ID SSO setup
-
-August 4, 2026
 
 
 This guide walks you through configuring single sign-on (SSO) for Claude using Microsoft Entra ID (formerly Azure Active Directory) as your identity provider. It applies to Team plans, Enterprise plans, and Console organizations.
 
 ## Prerequisites
 
-- A Claude Team plan, Enterprise plan, or Console organization with a parent organization (see **[Important considerations before enabling SSO](https://support.claude.com/en/articles/10276682)** for Console parent org requirements)
+- A Claude Team plan, Enterprise plan, or Console organization with a parent organization (see **[Important considerations before enabling SSO](../21-Account-Support/important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md)** for Console parent org requirements)
 
 - Owner or Primary Owner role (Team and Enterprise) or Admin role (Console)
 
@@ -23,15 +21,15 @@ This guide walks you through configuring single sign-on (SSO) for Claude using M
 
 - Global Administrator or Application Administrator role in Entra
 
-- Your domain verified in Claude's Identity and access settings — see **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full setup path including domain verification
+- Your domain verified in your organization's settings — see **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full setup path including domain verification
 
 ## Where to find your configuration values
 
-The Entity ID, Reply URL (ACS URL), and SCIM credentials referenced below are provided in the WorkOS setup flow within your Identity and access settings — not by contacting Support.
+The Entity ID, Reply URL (ACS URL), and SCIM credentials referenced below are provided in the WorkOS setup flow within your organization's settings — not by contacting Support.
 
 - **Team and Enterprise plans:** go to **[claude.ai/admin-settings/identity](https://claude.ai/admin-settings/identity)**
 
-- **Console organizations:** go to **[platform.claude.com/settings/identity](https://platform.claude.com/settings/identity)**
+- **Console organizations:** go to **[platform.claude.com/settings/security](../04-API-Reference/Other/playground.md)**
 
 Start the SSO setup flow there and keep it open alongside the Entra Admin Center as you work through the steps below.
 
@@ -51,7 +49,7 @@ Start the SSO setup flow there and keep it open alongside the Entra Admin Center
 
 1.  In your new application, click **Single sign-on → SAML**.
 
-2.  In **Basic SAML Configuration**, enter: **Identifier (Entity ID)** from the WorkOS setup flow, **Reply URL (ACS URL)** from the WorkOS setup flow, and **Sign-on URL:** **[https://claude.ai/login](https://claude.ai/login)**.
+2.  In **Basic SAML Configuration**, enter: **Identifier (Entity ID)** from the WorkOS setup flow, **Reply URL (ACS URL)** from the WorkOS setup flow, and **Sign-on URL: [https://claude.ai/login](https://claude.ai/login)**.
 
 3.  In **Attributes & Claims**, ensure the email claim is set to send user.mail (or the same attribute you'll use for SCIM).
 
@@ -91,4 +89,4 @@ Start the SSO setup flow there and keep it open alongside the Entra Admin Center
 
 ## Need help?
 
-See **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full end-to-end flow including domain verification and choosing a provisioning approach. If you run into issues, contact **[our Support team](../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)** with your Entra tenant ID and a screenshot of your SAML configuration.
+See **[Set up single sign-on](https://support.claude.com/en/articles/13132885)** for the full end-to-end flow including domain verification and choosing a provisioning approach. If you run into issues, contact **[our Support team](https://support.claude.com/en/articles/9015913)** with your Entra tenant ID and a screenshot of your SAML configuration.

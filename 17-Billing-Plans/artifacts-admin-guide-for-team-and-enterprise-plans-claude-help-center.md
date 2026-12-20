@@ -2,7 +2,7 @@
 title: "Artifacts admin guide for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16994751"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-19T06:27:36Z"
+fetched_at: "2026-12-20T06:23:22Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -103,7 +103,7 @@ Keep these limits in mind:
 
 - We recommend read-only roles for connectors that people share.
 
-Learn more in **[Get started with Claude Data](https://support.claude.com/en/articles/17454700)**.
+Learn more in **[Get started with Claude Data](../22-Safety-Policy/get-started-with-claude-data-claude-help-center.md)**.
 
 ## Projects from standalone Claude Design
 
@@ -177,7 +177,7 @@ The address is checked when the invitation is sent. The address and the organiza
 
 Both of these must be true:
 
-- **Verified domain:** The person's email address is at a domain your parent organization has verified. The match is exact, so verifying example.com doesn't cover team.example.com. If your parent organization has no verified domain, nobody can be invited this way. Learn more about **[verifying a domain](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso#h_dba6dc0ec9)**.
+- **Verified domain:** The person's email address is at a domain your parent organization has verified. The match is exact, so verifying example.com doesn't cover team.example.com. If your parent organization has no verified domain, nobody can be invited this way. Learn more about **[verifying a domain](../21-Account-Support/set-up-single-sign-on-sso.md#h_dba6dc0ec9)**.
 
 - **Same parent organization:** The person is signed in, with the invited address, to another organization under your parent organization.
 
@@ -319,7 +319,7 @@ Set a key to `false` (macOS) or DWORD `0` (Windows). The keys apply to every acc
 
 - Setting any key marks the computer as managed. Among other changes, this hides the **Release channel** setting, and turns off some features, such as WSL sessions, unless you allow them.
 
-Learn more about **[Enterprise configuration for Claude Desktop](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)**.
+Learn more about **[Enterprise configuration for Claude Desktop](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**.
 
 ### Limits
 
@@ -329,7 +329,7 @@ Learn more about **[Enterprise configuration for Claude Desktop](../13-Enterpris
 
 - On Enterprise plans, there's no separate capability for apps. Users in custom roles without the Artifacts capability can't use them.
 
-- Opening an app and access checks are logged as artifact views in the **[Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)**. Installs, permission answers, what an app does on the computer, and changes to these three settings aren't logged.
+- Opening an app and access checks are logged as artifact views in the **[Compliance API](../13-Enterprise-Admin/access-the-compliance-api.md)**. Installs, permission answers, what an app does on the computer, and changes to these three settings aren't logged.
 
 - An app owned by another of a user's organizations can't get app permissions or full access until the user selects that organization and installs the app again. App permissions allowed earlier can stay until the app's next version.
 
@@ -375,7 +375,7 @@ On Enterprise plans, custom roles control who can create design systems. Turn **
 
 Design systems moved from standalone Claude Design can arrive already shared with everyone. If **Organization-wide sharing** is on, most published design systems that weren't private in the standalone version are shared with everyone in your organization. If your organization's default design system is one of them, it also becomes the default in **Artifacts**, unless you've already set one. A design system that moved while the setting was on stays shared after you turn the setting off. It stays shared until someone who manages it stops sharing it.
 
-Learn more about **[setting up your design system](../21-Account-Support/set-up-your-design-system-in-claude-design-claude-help-center.md)**.
+Learn more about **[setting up your design system](https://support.claude.com/en/articles/14604397)**.
 
 ------------------------------------------------------------------------
 

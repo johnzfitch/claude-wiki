@@ -2,13 +2,11 @@
 title: "Install and use Claude Duet for Mac | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18942477-install-and-use-claude-duet-for-mac"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:43Z"
+fetched_at: "2026-12-20T06:23:28Z"
 tags: ["claude-ai"]
 ---
 
 # Install and use Claude Duet for Mac
-
-Updated today
 
 
 **[Claude Duet](product-claude-duet.md)** for Mac gives Claude Duet its own window with the same account, chats, and tasks as on your phone and the web. This article explains how to install, sign in to, and update the app, and what it can use on your Mac.
@@ -23,7 +21,7 @@ Claude Duet for Mac is available on Pro, Max, Ultra, and Team plans, and on Ente
 
 - A supported plan. On Team and Enterprise plans, Claude Duet must be on for your organization.
 
-- A country where Claude Duet is available. Learn more about **[getting started with Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)**.
+- A country where Claude Duet is available. Learn more about **[getting started with Claude Duet](get-started-with-claude-duet.md)**.
 
 On other Macs, use Claude Duet at **[claude.ai/duet](https://claude.ai/duet)**.
 
@@ -157,7 +155,7 @@ Don't rely on Cowork monitoring for a record of Claude Duet chats. Turning off C
 
 Computer use and folders follow the computer use, folder, and organization limits in Claude Desktop's configuration profile, but not its tool policies. To apply other settings, deploy a second profile for the preference domain com.anthropic.aibo.macOS, with the same key names.
 
-Learn more about **[enterprise configuration for Claude Desktop](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)**.
+Learn more about **[enterprise configuration for Claude Desktop](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**.
 
 You can use the following keys:
 

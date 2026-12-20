@@ -2,7 +2,7 @@
 title: "Use Claude with Android apps | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11869629-using-claude-with-android-apps"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-19T06:26:54Z"
+fetched_at: "2026-12-20T06:23:00Z"
 tags: ["desktop"]
 ---
 

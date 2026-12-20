@@ -2,7 +2,7 @@
 title: "Use Claude for Education at your university | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11139144-use-claude-for-education-at-your-university"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:12Z"
+fetched_at: "2026-12-20T06:23:21Z"
 tags: ["claude-ai"]
 ---
 
@@ -135,7 +135,7 @@ All platforms synchronize your conversations, allowing you to start on one devic
 
 Review the following resources to help you get the most out of your usage with Claude:
 
-- **[Upload files to Claude](https://support.claude.com/en/articles/8241126)**
+- **[Upload files to Claude](upload-files-to-claude-claude-help-center.md)**
 
 - **[What are projects?](https://support.claude.com/en/articles/9517075)**
 
@@ -153,7 +153,7 @@ Review the following resources to help you get the most out of your usage with C
 
 - **[Use Google Workspace connectors](https://support.claude.com/en/articles/10166901)**
 
-- **[Understanding Claude's personalization features](use-claude-s-personalization-features-claude-help-center.md)**
+- **[Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728)**
 
 - **[Enable and use web search](https://support.claude.com/en/articles/10684626)**
 

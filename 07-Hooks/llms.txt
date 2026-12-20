@@ -7359,8 +7359,6 @@ Path: 07-Hooks/inference-hooks-overview.md
 
 # Inference hooks overview
 
-Updated today
-
 
 Inference hooks lets your compliance team inspect and enforce policy on every prompt, tool call response, and uploaded file text before it reaches Claude.
 

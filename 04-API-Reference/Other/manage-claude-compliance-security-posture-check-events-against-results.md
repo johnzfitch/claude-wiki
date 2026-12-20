@@ -2,21 +2,15 @@
 title: "Check stored Security posture events against current results - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/check-events-against-results"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-13T06:21:24Z"
+fetched_at: "2026-12-20T06:23:15Z"
 tags: ["api", "security"]
 ---
 
+2.  [Compliance API](manage-claude-compliance-api.md)
+
 # Check stored Security posture events against current results
 
-Copy page
-
-
-
 Once a day, compare the attestation activities your SIEM has stored with the endpoint’s current results and decide which mismatches need a person.
-
-Copy page
-
-
 
 
 
@@ -119,3 +113,5 @@ The daily check cannot find a missing activity for an attestation that the respo
 ## When an organization stops answering
 
 An organization that has returned a 200 and then returns a 404 on several runs in a row needs a person, once. Ask someone with access to the Security posture page whether the page was turned off for the organization (see [Security posture availability](manage-claude-compliance-security-posture-overview.md#availability)). If the page was not turned off, contact your Anthropic representative. The organization might have been deleted, or your access, Security posture, or the endpoint might have ended for the organization. Whatever the cause, resolve the organization’s placeholders and unresolved mismatches with no review, keep calling the organization, and reopen them if the organization returns a 200.
+
+[PreviousMap events to OCSF](manage-claude-compliance-security-posture-ocsf-mapping.md)[NextRefused saves](manage-claude-compliance-security-posture-refused-saves.md)

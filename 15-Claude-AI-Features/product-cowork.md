@@ -2,7 +2,8 @@
 title: "Claude Cowork | Claude by Anthropic"
 source_url: "https://www.claude.com/product/cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:26:17Z"
+fetched_at: "2026-12-20T06:23:03Z"
+last_modified: "Sun, 20 Dec 2026 06:12:58 GMT"
 tags: ["claude-ai", "plugins"]
 ---
 
@@ -200,7 +201,7 @@ Claude Cowork takes real actions on your files and in connected tools. Enterpris
 
 You choose the folders and tools. Claude is designed to work only within what you choose. Deleting anything needs your approval.
 
-[Learn more (opens in new tab)](use-cowork-safely.md)
+[Learn more (opens in new tab)](https://support.claude.com/en/articles/13364135-use-cowork-safely)
 
 ### Claude asks before acting
 
@@ -382,13 +383,13 @@ Getting started with Claude Cowork
 
 This article explains how to use Claude Cowork to bring Claude Code's agentic capabilities to Claude Desktop for knowledge work beyond coding.
 
-[Read more (opens in new tab)](https://support.claude.com/en/articles/13345190-getting-started-with-cowork)
+[Read more (opens in new tab)](getting-started-with-cowork.md)
 
 Getting started with Claude Cowork
 
 This article explains how to use Claude Cowork to bring Claude Code's agentic capabilities to Claude Desktop for knowledge work beyond coding.
 
-[Read more (opens in new tab)](https://support.claude.com/en/articles/13345190-getting-started-with-cowork)
+[Read more (opens in new tab)](getting-started-with-cowork.md)
 
 ## Get started with Claude Cowork
 

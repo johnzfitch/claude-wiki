@@ -2,7 +2,7 @@
 title: "Set up role-based permissions on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13930458-set-up-role-based-permissions-on-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-19T06:27:28Z"
+fetched_at: "2026-12-20T06:23:34Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -13,7 +13,7 @@ This guide walks you through setting up role-based permissions for your Enterpri
 
 Before you start, make sure you're familiar with:
 
-- **[Manage groups and group spend limits on Enterprise plans](https://support.claude.com/en/articles/13799932-manage-groups-and-group-spend-limits-on-enterprise-plans)** — how to create and manage groups
+- **[Manage groups and group spend limits on Enterprise plans](manage-groups-and-group-spend-limits-on-enterprise-plans.md)** — how to create and manage groups
 
 - **[Manage custom roles on Enterprise plans](manage-custom-roles-on-enterprise-plans.md)** — how custom roles and capabilities work
 
@@ -213,7 +213,7 @@ Verify connector permissions after you’ve migrated members to "Custom" roles (
 
 **Important:** If your organization uses Claude Code, enabling connector permissions also applies your organization-wide tool policy to Claude Code. This can only narrow tool access there, never widen it, and it affects all members. Review your organization-wide tool policy before enablement if Claude Code is widely deployed. Connector permissions and Claude Code Managed Settings compose by most-restrictive. See **[Claude Code settings](../02-Claude-Code-CLI/settings.md#settings-files)**.
 
-**Note:** Whether members can set "Always allow" on write-capable connector tools in Cowork is additionally controlled by the organization setting **Allow "Always allow" for connector tools**, which is off by default. Role grants can't override it. Learn more about the **[Cowork approval setting for write tools](use-claude-cowork-on-team-and-enterprise-plans.md#h_1bd1fa754d)**.
+**Note:** Whether members can set "Always allow" on write-capable connector tools in Cowork is additionally controlled by the organization setting **Allow "Always allow" for connector tools**, which is off by default. Role grants can't override it. Learn more about the **[Cowork approval setting for write tools](https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans#h_1bd1fa754d)**.
 
 ------------------------------------------------------------------------
 
@@ -255,7 +255,7 @@ Verify model access after you've migrated members to "Custom" roles. See **Step 
 
 4.  Add members to the appropriate groups.
 
-If you use SCIM directory sync, you can sync groups from your identity provider instead of creating them manually. For details on SCIM group sync, see **[Manage groups and group spend limits on Enterprise plans](https://support.claude.com/en/articles/13799932-manage-groups-and-group-spend-limits-on-enterprise-plans)**.
+If you use SCIM directory sync, you can sync groups from your identity provider instead of creating them manually. For details on SCIM group sync, see **[Manage groups and group spend limits on Enterprise plans](manage-groups-and-group-spend-limits-on-enterprise-plans.md)**.
 
 **Multiple organizations under the same parent organization:** Groups are managed at the parent organization level and propagate to all child organizations. You may see members from other organizations listed in a group—this doesn't mean they have access to your organization. Custom roles assigned to a group only grant capabilities to members who are part of your specific organization.
 
@@ -371,7 +371,7 @@ Note the following precedence rules:
 
 - Org-wide limits remain the hard ceiling.
 
-Membership changes take effect automatically—users inherit or lose limits as soon as their group membership changes. Group spend limits are available on usage-based Enterprise plans and on seat-based Enterprise plans with **[usage credits](https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans)** turned on.
+Membership changes take effect automatically—users inherit or lose limits as soon as their group membership changes. Group spend limits are available on usage-based Enterprise plans and on seat-based Enterprise plans with **[usage credits](manage-usage-credits-for-team-and-seat-based-enterprise-plans.md)** turned on.
 
 ------------------------------------------------------------------------
 
@@ -541,7 +541,7 @@ No. The organization-wide policy is the ceiling. A tool blocked there is blocked
 
 ### A member's role and the organization-wide policy are both set to "Always allow," but "Allow for all tasks" is grayed out in Cowork. Why?
 
-Cowork has a separate organization setting, **Allow "Always allow" for connector tools**, that gates write-capable connector tools. It's off by default. Until it's turned on, "Allow for all tasks" stays grayed out regardless of role grants and tool policies, and previously saved always-allow preferences aren't honored, except in scheduled tasks. Read-only tools are exempt only when the connector annotates them as read-only, which most custom connectors don't. For more information, see **[Connector tool approvals](use-claude-cowork-on-team-and-enterprise-plans.md#h_1bd1fa754d).**
+Cowork has a separate organization setting, **Allow "Always allow" for connector tools**, that gates write-capable connector tools. It's off by default. Until it's turned on, "Allow for all tasks" stays grayed out regardless of role grants and tool policies, and previously saved always-allow preferences aren't honored, except in scheduled tasks. Read-only tools are exempt only when the connector annotates them as read-only, which most custom connectors don't. For more information, see **[Connector tool approvals](https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans#h_1bd1fa754d).**
 
 ### Can a role grant a tool that the organization-wide policy sets to “Always ask”?
 

@@ -2,8 +2,8 @@
 title: "Claude Duet | Proactive AI agent for work"
 source_url: "https://www.claude.com/product/claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:28:35Z"
-last_modified: "Sat, 19 Dec 2026 06:21:30 GMT"
+fetched_at: "2026-12-20T06:24:32Z"
+last_modified: "Sun, 20 Dec 2026 06:21:38 GMT"
 tags: ["agents", "claude-ai"]
 ---
 
@@ -15,7 +15,7 @@ Claude Duet comes to you first and picks up tasks before you ask. Give it a bigg
 
 [Get the mobile app](https://www.claude.com/download)[Download for macOS](https://www.claude.com/download#desktop)
 
-Included with Pro, Max, Ultra, and Team plans. Enterprises can request private beta access. [See where it’s available (opens in new tab)](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)
+Included with Pro, Max, Ultra, and Team plans. Enterprises can request private beta access. [See where it’s available (opens in new tab)](get-started-with-claude-duet.md)
 
 1.  8:30 AM
 
@@ -164,7 +164,7 @@ Claude Duet is included with Pro, Max, Ultra, and Team plans. It uses your plan�
 
 ### Where is Claude Duet available?
 
-You can use Claude Duet on iOS, Android, desktop on Mac, and the web at claude.ai/duet. It’s available in more than 150 countries. Learn more in our [Help Center](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet).
+You can use Claude Duet on iOS, Android, desktop on Mac, and the web at claude.ai/duet. It’s available in more than 150 countries. Learn more in our [Help Center](get-started-with-claude-duet.md).
 
 ### What can Claude Duet see and do in my apps?
 

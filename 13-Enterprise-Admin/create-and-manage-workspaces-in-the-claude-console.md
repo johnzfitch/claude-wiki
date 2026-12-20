@@ -2,13 +2,11 @@
 title: "Create and manage Workspaces in the Claude Console | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-19T06:27:51Z"
+fetched_at: "2026-12-20T06:23:37Z"
 tags: ["api", "enterprise"]
 ---
 
 # Create and manage Workspaces in the Claude Console
-
-Updated today
 
 
 This guide will walk you through the process of creating, editing, and managing Workspaces in your Claude Console organization.

@@ -2,7 +2,7 @@
 title: "Coinbase Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/coinbase"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-19T06:27:37Z"
+fetched_at: "2026-12-20T06:23:29Z"
 tags: ["api", "case-studies", "security"]
 ---
 

@@ -2,7 +2,7 @@
 title: "I’m planning to launch a product using the Claude API. What steps should I take to ensure I’m not violating Anthropic’s Usage Policy? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8241216-i-m-planning-to-launch-a-product-using-the-claude-api-what-steps-should-i-take-to-ensure-i-m-not-violating-anthropic-s-usage-policy"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-19T06:27:19Z"
+fetched_at: "2026-12-20T06:23:31Z"
 tags: ["api", "billing"]
 ---
 
@@ -21,4 +21,4 @@ But we believe safety is a shared responsibility. Our features are not failsafe,
 
 - For sensitive information and decision making, have a qualified professional review content prior to dissemination to consumers.
 
-We encourage you to send us feedback or specific proposals to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#fb8e889e89889a9d9e8f82bb9a958f9389948b9298d5989496). For existing commercial partners, we’d recommend [joining our Discord server](https://discord.com/invite/6PPFFzqPDZ) and exchanging ideas with fellow developers as well.
+We encourage you to send us feedback or specific proposals to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#097c7a6c7b7a686f6c7d704968677d617b6679606a276a6664). For existing commercial partners, we’d recommend [joining our Discord server](https://discord.com/invite/6PPFFzqPDZ) and exchanging ideas with fellow developers as well.

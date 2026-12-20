@@ -2,7 +2,7 @@
 title: "Understanding your Team plan invoices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16607668-understanding-your-team-plan-invoices"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-19T06:27:35Z"
+fetched_at: "2026-12-20T06:23:20Z"
 tags: ["billing"]
 ---
 
@@ -53,7 +53,7 @@ To change the billing email address or add more recipients, contact our Support 
 
 **Applied balance.** An "Applied balance" line means a credit already on your organization's account was used to pay part or all of the invoice. It's not a new charge and not a discount on that invoice. Credits come from a credit note or an overpayment on an earlier invoice, and they're applied to your next invoices automatically.
 
-**Tax.** Tax is calculated from your organization's billing address. Learn more about **[your billing address and tax calculation](https://support.claude.com/en/articles/12997130)**. If your organization is tax-exempt, see **[Team plan billing FAQs](https://support.claude.com/en/articles/12997503)** for how to have tax removed.
+**Tax.** Tax is calculated from your organization's billing address. Learn more about **[your billing address and tax calculation](understanding-your-billing-address-and-tax-calculation-claude-help-center.md)**. If your organization is tax-exempt, see **[Team plan billing FAQs](https://support.claude.com/en/articles/12997503)** for how to have tax removed.
 
 **Amount due.** The invoice total minus any applied balance. This is what your organization's payment method was charged.
 
@@ -87,4 +87,4 @@ No. Issued invoices can't be changed. An owner can update your billing details i
 
 ### Where can I see our team’s monthly API credits?
 
-In the Claude Console. All credits appear under **[Settings \> Billing](../04-API-Reference/Other/playground.md)** in your linked Console organization, with their amount and expiry date. Usage is never charged to your Claude plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+In the Claude Console. All credits appear under **[Settings \> Billing](../04-API-Reference/Other/playground.md)** in your linked Console organization, with their amount and expiry date. Usage is never charged to your Claude plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.

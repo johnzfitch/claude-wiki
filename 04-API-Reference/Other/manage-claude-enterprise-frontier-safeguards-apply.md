@@ -62,7 +62,7 @@ The portal can accept an application from an organization that can’t use what 
 
 - EFS is for your organization’s internal use only, unless Anthropic approves your company to [offer EFS to your customers](manage-claude-enterprise-frontier-safeguards-platforms.md).
 - An organization with [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) turned on can’t get EFS.
-- You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team or [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) which programs your organizations use. You can combine it with the [Cyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md).
+- You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team or [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) which programs your organizations use. You can combine it with the [Cyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md).
 
 On Claude Platform, accepting the terms gives access to EFS only to organizations that [don’t process protected health information (PHI)](manage-claude-enterprise-frontier-safeguards-setup-console.md#phi). A Business Associate Agreement (BAA) with Anthropic doesn’t change that. With one, EFS is not currently available on Claude Models on Google Cloud (Google managed) or Amazon Bedrock.
 
@@ -99,7 +99,7 @@ Universities and public bodies, such as government agencies, give different deta
 
 A separate legal entity, or a government-owned or controlled lab, enterprise, or fund, still gives its registration details.
 
-If the portal asks your government agency for a business check, ask your account team or [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support) before you start it.
+If the portal asks your government agency for a business check, ask your account team or [contact support](../../15-Claude-AI-Features/how-to-get-support.md) before you start it.
 
 ## 3. Submit the application
 
@@ -146,11 +146,11 @@ Before you start, read [Plan your setup](manage-claude-enterprise-frontier-safeg
 - **How each organization is used:** Answer by real use, with the setup guide’s definitions of [internal use and customer use](manage-claude-enterprise-frontier-safeguards-setup-console.md#accept-the-terms-steps).
 - **Which organizations to link or create:** An organization can’t use EFS until it’s linked to your company in the portal. The portal creates a new organization only when you accept the terms.
 
-In the [Verification Portal](https://portal.anthropic.com), open **Enterprise Frontier Safeguards** under **Programs**. Click the setup button that it shows, such as **Finish setup**, and follow the prompts. They ask how each organization is used and whether it [processes PHI](manage-claude-enterprise-frontier-safeguards-setup-console.md#phi). If they don’t offer to link an organization that you need and don’t say why, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+In the [Verification Portal](https://portal.anthropic.com), open **Enterprise Frontier Safeguards** under **Programs**. Click the setup button that it shows, such as **Finish setup**, and follow the prompts. They ask how each organization is used and whether it [processes PHI](manage-claude-enterprise-frontier-safeguards-setup-console.md#phi). If they don’t offer to link an organization that you need and don’t say why, [contact support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 Stop at the terms and follow the section that fits what you decided.
 
-The portal doesn’t ask how your organization is used, so ask your account team or [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support) to set it to [internal use or customer use](manage-claude-enterprise-frontier-safeguards-setup-console.md#accept-the-terms-steps). Then, follow the section that fits what you need.
+The portal doesn’t ask how your organization is used, so ask your account team or [contact support](../../15-Claude-AI-Features/how-to-get-support.md) to set it to [internal use or customer use](manage-claude-enterprise-frontier-safeguards-setup-console.md#accept-the-terms-steps). Then, follow the section that fits what you need.
 
 ### Accept the EFS terms
 

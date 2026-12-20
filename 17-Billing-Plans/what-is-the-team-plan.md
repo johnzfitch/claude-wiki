@@ -2,7 +2,7 @@
 title: "What is the Team plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9266767-what-is-the-team-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-19T06:27:22Z"
+fetched_at: "2026-12-20T06:23:34Z"
 tags: ["billing"]
 ---
 
@@ -41,11 +41,11 @@ Users with Standard seats on the Team plan can access the following:
 
   - Search across Slack, Microsoft 365, and custom connectors
 
-  - For more details, see **[Use enterprise search](https://support.claude.com/en/articles/12489464)**
+  - For more details, see **[Use enterprise search](../13-Enterprise-Admin/use-enterprise-search-claude-help-center.md)**
 
 - **Connectors for your workplace tools:** Connect Claude to Google Drive, Gmail, Google Calendar, GitHub, Microsoft 365, and Slack to search and retrieve context from your existing documents, emails, calendars, and team communications—without manual uploads.
 
-- **Monthly API credits:** Claude Max, Ultra, and Team plans include monthly credits for the Claude API. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+- **Monthly API credits:** Claude Max, Ultra, and Team plans include monthly credits for the Claude API. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 - **Everything in Pro, including:**
 
@@ -53,7 +53,7 @@ Users with Standard seats on the Team plan can access the following:
 
   - Access to Claude Code to delegate coding tasks from concept to completion directly from your terminal.
 
-  - Access to **[Cowork](../15-Claude-AI-Features/get-started-with-cowork.md)**.
+  - Access to **[Cowork](https://support.claude.com/en/articles/13345190-get-started-with-cowork)**.
 
   - Access to projects, knowledge bases, and collaboration features.
 
@@ -93,7 +93,7 @@ Prices shown are for US customers and exclude applicable taxes. Pricing, currenc
 
 For more details on billing, see **[How is my Team plan bill calculated?](how-is-my-team-plan-bill-calculated.md)**
 
-Team plans support up to 150 seats. If your organization is on the Team plan and needs more than 150 seats, you can upgrade to the **[Enterprise plan](what-is-the-enterprise-plan.md)**. For more information, see **[Migrate your organization from Team to Enterprise](../13-Enterprise-Admin/migrate-your-organization-from-team-to-enterprise.md)**.
+Team plans support up to 150 seats. If your organization is on the Team plan and needs more than 150 seats, you can upgrade to the **[Enterprise plan](what-is-the-enterprise-plan.md)**. For more information, see **[Migrate your organization from Team to Enterprise](https://support.claude.com/en/articles/13779868-migrate-your-organization-from-team-to-enterprise)**.
 
 Price and plans are subject to change at Anthropic's discretion.
 
@@ -124,7 +124,7 @@ This means:
 
 - Other team members can continue to use the service even if one member has reached their seat's included limit.
 
-- Usage limits can't be transferred or shared between team members. Each seat is for one named individual. Learn more about **[who can use a seat](https://support.claude.com/en/articles/12004354-purchase-and-manage-seats-on-team-plans#h_b8a7d07129)**.
+- Usage limits can't be transferred or shared between team members. Each seat is for one named individual. Learn more about **[who can use a seat](purchase-and-manage-seats-on-team-plans.md#h_b8a7d07129)**.
 
 ### How do I increase my Team plan usage limits?
 

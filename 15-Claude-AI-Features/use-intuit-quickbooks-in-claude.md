@@ -2,7 +2,7 @@
 title: "Use Intuit QuickBooks in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18795823-use-intuit-quickbooks-in-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:43Z"
+fetched_at: "2026-12-20T06:23:08Z"
 tags: ["claude-ai"]
 ---
 
@@ -127,4 +127,4 @@ Compare them with what you see in QuickBooks. If the data is wrong there too, co
 
 - **Contact Intuit** about your Intuit sign-in, QuickBooks subscription, or data in QuickBooks. Visit **[QuickBooks support](https://quickbooks.intuit.com/learn-support/en-us)**.
 
-- **Contact us** about your Claude account, your Claude plan, or installing the plugin. Learn more about **[how to get support](how-to-get-support-claude-help-center.md)**.
+- **Contact us** about your Claude account, your Claude plan, or installing the plugin. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913)**.

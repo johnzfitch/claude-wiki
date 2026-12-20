@@ -2,7 +2,7 @@
 title: "How Anthropic teams use Claude Code | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/how-anthropic-teams-use-claude-code"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:07Z"
+fetched_at: "2026-12-20T06:22:30Z"
 tags: ["claude-code", "testing"]
 ---
 

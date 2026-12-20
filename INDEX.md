@@ -1,13 +1,13 @@
 # Claude Wiki Index
 
-4986 pages in 22 categories. See [TAGS.md](TAGS.md) for pages by topic and [WHATS-NEW.md](WHATS-NEW.md) for recent upstream changes.
+4987 pages in 22 categories. See [TAGS.md](TAGS.md) for pages by topic and [WHATS-NEW.md](WHATS-NEW.md) for recent upstream changes.
 
 | Category | Pages | Full text |
 |----------|------:|-----------|
 | [Getting Started](01-Getting-Started/INDEX.md) | 11 | [llms.txt](01-Getting-Started/llms.txt) |
 | [Claude Code CLI](02-Claude-Code-CLI/INDEX.md) | 175 | [llms.txt](02-Claude-Code-CLI/llms.txt) |
 | [IDE Integrations](03-IDE-Integrations/INDEX.md) | 5 | [llms.txt](03-IDE-Integrations/llms.txt) |
-| [API Reference](04-API-Reference/INDEX.md) | 2410 | [llms.txt](04-API-Reference/llms.txt) |
+| [API Reference](04-API-Reference/INDEX.md) | 2411 | [llms.txt](04-API-Reference/llms.txt) |
 | [Agent SDK](05-Agent-SDK/INDEX.md) | 35 | [llms.txt](05-Agent-SDK/llms.txt) |
 | [Model Context Protocol (MCP)](06-MCP-Tools/INDEX.md) | 337 | [llms.txt](06-MCP-Tools/llms.txt) |
 | [Hooks](07-Hooks/INDEX.md) | 10 | [llms.txt](07-Hooks/llms.txt) |
@@ -20,8 +20,8 @@
 | [Connectors](14-Connectors/INDEX.md) | 32 | [llms.txt](14-Connectors/llms.txt) |
 | [Claude.ai Features](15-Claude-AI-Features/INDEX.md) | 214 | [llms.txt](15-Claude-AI-Features/llms.txt) |
 | [Mobile & Desktop](16-Mobile-Desktop/INDEX.md) | 38 | [llms.txt](16-Mobile-Desktop/llms.txt) |
-| [Billing & Plans](17-Billing-Plans/INDEX.md) | 68 | [llms.txt](17-Billing-Plans/llms.txt) |
-| [Industry Use Cases](18-Industry-UseCases/INDEX.md) | 341 | [llms.txt](18-Industry-UseCases/llms.txt) |
+| [Billing & Plans](17-Billing-Plans/INDEX.md) | 69 | [llms.txt](17-Billing-Plans/llms.txt) |
+| [Industry Use Cases](18-Industry-UseCases/INDEX.md) | 340 | [llms.txt](18-Industry-UseCases/llms.txt) |
 | [News, Research & Reference](19-Reference/INDEX.md) | 840 | [llms.txt](19-Reference/llms.txt) |
 | [Models](20-Models/INDEX.md) | 94 | [llms.txt](20-Models/llms.txt) |
 | [Account & Support](21-Account-Support/INDEX.md) | 44 | [llms.txt](21-Account-Support/llms.txt) |

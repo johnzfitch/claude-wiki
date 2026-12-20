@@ -2,21 +2,15 @@
 title: "Security posture events reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/events-reference"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-13T06:21:48Z"
+fetched_at: "2026-12-20T06:23:13Z"
 tags: ["api", "security"]
 ---
 
+2.  [Compliance API](manage-claude-compliance-api.md)
+
 # Security posture events reference
 
-Copy page
-
-
-
 Look up the Activity Feed activities that record changes on the Security posture page: their fields and values, an example of each, and what the feed does not record.
-
-Copy page
-
-
 
 
 
@@ -97,3 +91,5 @@ Do not read the absence of an activity as a sign that nothing changed. For curre
 - Comments saved with an attestation, or any mark that one exists. Changing a comment takes a new save, which the feed records like any other save with the same value (see [`action` values](#action-values)).
 - Which kind of control an attestation is for: automatic, manual, or information-only.
 - Every change that could end an attestation: not all get a `lapsed` activity.
+
+[PreviousRefused saves](manage-claude-compliance-security-posture-refused-saves.md)[NextResults reference](manage-claude-compliance-security-posture-results-reference.md)

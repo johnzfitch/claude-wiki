@@ -2,8 +2,8 @@
 title: "Auto mode classifier request charges - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/auto-mode-classifier-billing"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-19T06:26:14Z"
-last_modified: "Sat, 19 Dec 2026 04:43:58 GMT"
+fetched_at: "2026-12-20T06:22:35Z"
+last_modified: "Sat, 19 Dec 2026 22:18:03 GMT"
 tags: ["billing", "claude-code", "prompting"]
 ---
 
@@ -70,7 +70,7 @@ Once your gateway does this, remove [`CLAUDE_CODE_AUTO_MODE_SERVER=0`](../02-Cla
 
 ### [](#when-the-fallback-ends)When Claude Code’s own classifier requests end
 
-From February 16, 2027, at 18:00 UTC, if you set `CLAUDE_CODE_AUTO_MODE_SERVER=0`, Claude Code v2.1.345 or later no longer sends its own classifier requests. Outside [cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md), Claude Code also ignores the `0` from that date and asks the server to check each action that needs a check. To avoid those checks for most actions, use [Manual or Accept edits mode](../02-Claude-Code-CLI/permission-modes.md#switch-permission-modes). On the Anthropic API, directly or through `ANTHROPIC_BASE_URL`, the server’s checks also stay on from February 16, 2027, if you set `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`. Behind a gateway, [approval prompts](#stop-approval-prompts-behind-a-gateway) or denials can already replace Claude Code’s own classifier requests, whatever `CLAUDE_CODE_AUTO_MODE_SERVER` is set to.
+From February 16, 2027, at 18:00 UTC, if you set `CLAUDE_CODE_AUTO_MODE_SERVER=0`, Claude Code v2.1.345 or later no longer sends its own classifier requests, on any provider. Outside [cloud sessions](../02-Claude-Code-CLI/claude-code-on-the-web.md), Claude Code also ignores the `0` from that date and asks the server to check each action that needs a check. To avoid those checks for most actions, use [Manual or Accept edits mode](../02-Claude-Code-CLI/permission-modes.md#switch-permission-modes). On the Anthropic API, directly or through `ANTHROPIC_BASE_URL`, the server’s checks also stay on from February 16, 2027, if you set `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`. Behind a gateway, [approval prompts](#stop-approval-prompts-behind-a-gateway) or denials can already replace Claude Code’s own classifier requests, whatever `CLAUDE_CODE_AUTO_MODE_SERVER` is set to.
 
 #### [](#keep-auto-modes-checks)Keep auto mode’s checks
 
@@ -86,6 +86,7 @@ From February 16, 2027, you approve actions that auto mode would check, or [Clau
 
 - Sessions with a non-Claude model, which Anthropic [doesn’t support](../13-Enterprise-Admin/llm-gateway.md)
 - Sessions behind a gateway that doesn’t forward [what the checks need](#make-the-session-eligible)
+- Sessions in a [region without the checks yet](#why-the-notice-appears)
 
 Actions that auto mode would check include shell commands that change something. Read-only actions and most file edits in your working directory still run without asking, apart from [protected paths](../02-Claude-Code-CLI/permission-modes.md#protected-paths). In sessions without the server’s checks, you see the same approval prompts or denials in [plan mode](../02-Claude-Code-CLI/permission-modes.md#analyze-before-you-edit-with-plan-mode) when it uses auto mode’s checks. To avoid them, you can [switch permission modes](../02-Claude-Code-CLI/permission-modes.md#switch-permission-modes). For `-p` and Agent SDK runs, you can use [`dontAsk` mode](../02-Claude-Code-CLI/permission-modes.md#allow-only-pre-approved-tools-with-dontask-mode) with allow rules.
 

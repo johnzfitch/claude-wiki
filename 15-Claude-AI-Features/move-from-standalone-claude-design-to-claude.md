@@ -2,7 +2,7 @@
 title: "Move from standalone Claude Design to Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:38Z"
+fetched_at: "2026-12-20T06:23:23Z"
 tags: ["claude-ai", "claude-code", "enterprise", "mcp"]
 ---
 
@@ -63,7 +63,7 @@ People who can edit it see "Finish setting up," which asks Claude to reorganize 
 
 **Important:** You can't undo "Finish setting up," and your own navigation or interactive pages may not come back as they were. To keep a copy, duplicate the design system first.
 
-Learn more about **[getting started with Claude Design](get-started-with-claude-design.md)**.
+Learn more about **[getting started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)**.
 
 ### If a design system can't move
 
@@ -357,4 +357,4 @@ Yes, if you own it. This can't be undone.
 
 ## Get help
 
-If something didn't move correctly, let us know. Please also let us know if your design system can't move. Learn more about **[how to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+If something didn't move correctly, let us know. Please also let us know if your design system can't move. Learn more about **[how to get support](how-to-get-support.md)**.

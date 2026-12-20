@@ -2,7 +2,7 @@
 title: "FutureHouse Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/futurehouse"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-19T06:27:27Z"
+fetched_at: "2026-12-20T06:23:56Z"
 tags: ["agents", "api", "case-studies"]
 ---
 

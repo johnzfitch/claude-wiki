@@ -2,7 +2,7 @@
 title: "What is a limit reset? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17007452-what-is-a-limit-reset"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:37Z"
+fetched_at: "2026-12-20T06:23:22Z"
 tags: ["claude-ai"]
 ---
 

@@ -2,8 +2,7 @@
 title: "Cogent Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cogent"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-19T06:28:03Z"
-last_modified: "Sat, 19 Dec 2026 06:19:41 GMT"
+fetched_at: "2026-12-20T06:23:49Z"
 tags: ["agents", "api", "case-studies"]
 ---
 

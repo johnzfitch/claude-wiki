@@ -2,13 +2,11 @@
 title: "Organize your tasks with projects in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:28Z"
+fetched_at: "2026-12-20T06:23:35Z"
 tags: ["claude-ai"]
 ---
 
 # Organize your tasks with projects in Claude Cowork
-
-Updated today
 
 
 Projects in Claude Cowork let you group related tasks into dedicated workspaces with their own files, context, instructions, and memory. Projects work the same way in Cowork and in Claude. New projects you create in Cowork are saved to your Claude account, so you can pick them up from your other devices. Claude Desktop also moves projects you created from a folder on your computer into your Claude account, and their folders and files stay on your computer. Learn more about **[local projects moved to your Claude account](#h_6a11f1ee1d)**.

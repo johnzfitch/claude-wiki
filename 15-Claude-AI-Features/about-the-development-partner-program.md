@@ -2,13 +2,11 @@
 title: "About the Development Partner Program | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11174108-about-the-development-partner-program"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:26:43Z"
+fetched_at: "2026-12-20T06:22:58Z"
 tags: ["claude-ai"]
 ---
 
 # About the Development Partner Program
-
-Updated today
 
 
 The Development Partner Program is an optional, transparent way for organizations to help shape the future of Claude while maintaining control over their data.

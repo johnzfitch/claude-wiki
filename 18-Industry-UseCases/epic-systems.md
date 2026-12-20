@@ -2,7 +2,7 @@
 title: "Epic Systems Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/epic-systems"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-19T06:28:06Z"
+fetched_at: "2026-12-20T06:23:52Z"
 tags: ["case-studies", "claude-code"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Configure your terminal for Claude Code - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/terminal-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:26Z"
-last_modified: "Thu, 17 Dec 2026 05:36:20 GMT"
+fetched_at: "2026-12-20T06:23:13Z"
+last_modified: "Sat, 19 Dec 2026 19:29:11 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -260,7 +260,7 @@ Set the input box border color and the accent shown while a permission mode or i
 | `bashBorder` | Input box border when entering a `!` shell command |
 | `ide` | IDE connection indicator |
 | `fastMode` | Fast mode indicator |
-| `effortUltra` | The `ultracode` tag on the input box border while [ultracode](model-config.md#adjust-effort-level) is on. Your override of this color takes effect on Claude Code v2.1.239 or later |
+| `effortUltra` | The `ultracode` tag on the input box border while [ultracode](model-config.md#adjust-effort-level) is on |
 
 #### [](#diff-rendering)Diff rendering
 

@@ -2,8 +2,7 @@
 title: "Claude web search now available globally on all plans | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/web-search"
 category: "19-Reference"
-fetched_at: "2026-12-19T06:27:55Z"
-last_modified: "Sat, 19 Dec 2026 06:24:05 GMT"
+fetched_at: "2026-12-20T06:23:41Z"
 tags: ["news-research", "search"]
 ---
 

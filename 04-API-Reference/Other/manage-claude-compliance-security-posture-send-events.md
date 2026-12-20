@@ -2,21 +2,15 @@
 title: "Send Security posture events to your SIEM - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/send-events"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-13T06:21:25Z"
+fetched_at: "2026-12-20T06:23:16Z"
 tags: ["api", "security"]
 ---
 
+2.  [Compliance API](manage-claude-compliance-api.md)
+
 # Send Security posture events to your SIEM
 
-Copy page
-
-
-
 Request the Security posture activities from the Compliance API Activity Feed, read one of them field by field, and keep your SIEM current with a scheduled read that catches late activities.
-
-Copy page
-
-
 
 
 
@@ -138,3 +132,5 @@ After someone attests to a control, run the loop until it stores the new activit
 ## Next steps
 
 To alert on the time you stored an activity, not on its `created_at`, see [Detect changes in Security posture](manage-claude-compliance-security-posture-detect-changes.md#before-you-write-a-rule). For the Open Cybersecurity Schema Framework (OCSF), see [Map Security posture events to OCSF](manage-claude-compliance-security-posture-ocsf-mapping.md). For current results, see [Security posture results reference](manage-claude-compliance-security-posture-results-reference.md).
+
+[PreviousRoles](manage-claude-compliance-security-posture-roles.md)[NextDetect changes](manage-claude-compliance-security-posture-detect-changes.md)

@@ -2,7 +2,7 @@
 title: "What happened to Dispatch in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13947068-what-happened-to-dispatch-in-claude-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:26:55Z"
+fetched_at: "2026-12-20T06:23:14Z"
 tags: ["claude-ai"]
 ---
 
@@ -53,7 +53,7 @@ To find them, open ~/Library/Application Support/Claude on macOS or ~/.config/Cl
 
 - Dispatch notifications stop.
 
-- Scheduled tasks you created in Dispatch that are still on your computer stop running when Dispatch turns off for your account. Tasks that already moved to the cloud keep running, so check your scheduled tasks before you set one up again. Learn more in **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
+- Scheduled tasks you created in Dispatch that are still on your computer stop running when Dispatch turns off for your account. Tasks that already moved to the cloud keep running, so check your scheduled tasks before you set one up again. Learn more in **[Schedule recurring tasks in Claude Cowork](schedule-recurring-tasks-in-claude-cowork-claude-help-center.md)**.
 
 - Dispatch no longer appears in Claude Desktop or on the web.
 

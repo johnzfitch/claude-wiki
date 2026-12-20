@@ -2,13 +2,11 @@
 title: "Claude Cowork and chat are one Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:36Z"
+fetched_at: "2026-12-20T06:23:02Z"
 tags: ["claude-ai"]
 ---
 
 # Claude Cowork and chat are one Claude
-
-Updated today
 
 
 We’re introducing a new way to use Claude that removes the distinction between Cowork and chat. In the new experience, Cowork and chat are merged into a single entry point so you don’t need to decide which option suits your task before getting started. Ask Claude for what you need, and it can decide which tool to use. Claude can answer a quick question, and it can also take on more complex work, like research, reports, spreadsheets, and presentations, and hand it back as finished files you can edit.
@@ -59,7 +57,7 @@ Apps you've connected to Claude (like Google Drive, Gmail, Microsoft 365, or Sla
 
 - **Browsing:** Claude can open sites, read pages, click, and fill in forms. It can use the browser built into Claude Desktop, your own Chrome browser through Claude in Chrome, or the cloud browser, which runs on Anthropic's servers and is rolling out gradually in beta on Pro, Max, and Ultra plans. Learn more about **[using the built-in browser](use-the-built-in-browser-in-claude-cowork.md)**, **[using the cloud browser](use-the-cloud-browser-in-claude.md)**, and **[using saved logins in Claude](https://support.claude.com/en/articles/19073289)**.
 
-- **Computer use:** On Pro, Max, and Ultra plans, Claude can use apps on your computer directly by clicking, typing, and navigating your screen. On Team and Enterprise plans, it's rolling out to organizations gradually in beta, and works once an owner turns it on. Learn more in **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542)**.
+- **Computer use:** On Pro, Max, and Ultra plans, Claude can use apps on your computer directly by clicking, typing, and navigating your screen. On Team and Enterprise plans, it's rolling out to organizations gradually in beta, and works once an owner turns it on. Learn more in **[Let Claude use your computer in Cowork](let-claude-use-your-computer-in-cowork-claude-help-center.md)**.
 
 Claude reaches your local files, the built-in browser, and computer use only while Claude Desktop is open. By default, Claude asks before permanently deleting files in folders you've connected. That protection doesn't cover computer use or the files a task keeps for itself, in the cloud or on your computer.
 
@@ -67,7 +65,7 @@ Claude reaches your local files, the built-in browser, and computer use only whi
 
 ### Schedule recurring work
 
-Ask Claude to run a task on a schedule, like a summary of your inbox every Monday morning. Scheduled tasks can run in the cloud, so they keep going when your computer is off. Learn more in **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
+Ask Claude to run a task on a schedule, like a summary of your inbox every Monday morning. Scheduled tasks can run in the cloud, so they keep going when your computer is off. Learn more in **[Schedule recurring tasks in Claude Cowork](schedule-recurring-tasks-in-claude-cowork-claude-help-center.md)**.
 
 *Try: "Every weekday at 8 AM, summarize new messages in my team's Slack channels."*
 
@@ -77,9 +75,9 @@ A task you start at your desk shows up in Claude Mobile too, so you can see how 
 
 ### Make Claude your own
 
-- **Skills:** Teach Claude how you like a task done, and it follows those steps whenever the task comes up. Learn more in **[Use skills in Claude](https://support.claude.com/en/articles/12512180)**.
+- **Skills:** Teach Claude how you like a task done, and it follows those steps whenever the task comes up. Learn more in **[Use skills in Claude](../02-Claude-Code-CLI/use-skills-in-claude-claude-help-center.md)**.
 
-- **Plugins:** Add plugins that bundle skills and connectors for your role. Learn more in **[Use plugins in Claude](use-plugins-in-claude-claude-help-center.md)**.
+- **Plugins:** Add plugins that bundle skills and connectors for your role. Learn more in **[Use plugins in Claude](https://support.claude.com/en/articles/13837440)**.
 
 ### Choose how much Claude checks with you
 
@@ -89,7 +87,7 @@ A permission setting in the message box controls how independently Claude works:
 
 - **Manual (default on Enterprise plans, except in the Cowork side panel in Chrome):** Claude asks before it takes actions, and you choose whether to allow each one.
 
-You can change the setting at any time, and you can stop or redirect Claude while it works. The setting applies to the whole conversation. For work with real consequences, like sending messages or changing important files, stay close and review what Claude does. Learn more in **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135)**.
+You can change the setting at any time, and you can stop or redirect Claude while it works. The setting applies to the whole conversation. For work with real consequences, like sending messages or changing important files, stay close and review what Claude does. Learn more in **[Use Claude Cowork safely](use-claude-cowork-safely-claude-help-center.md)**.
 
 You can also set a connector tool to "Always ask." Claude is built to ask before each use of that tool. Learn more in **[Have Claude always ask before using a connector tool](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_b24dec5b5a)**.
 

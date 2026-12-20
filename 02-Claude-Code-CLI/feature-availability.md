@@ -2,8 +2,8 @@
 title: "Feature availability - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/feature-availability"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:18Z"
-last_modified: "Sat, 19 Dec 2026 04:45:18 GMT"
+fetched_at: "2026-12-20T06:22:37Z"
+last_modified: "Sun, 20 Dec 2026 05:44:04 GMT"
 tags: ["claude-code"]
 ---
 
@@ -97,7 +97,7 @@ These features work in the local CLI but depend on a server-side capability that
 | [Web search](tools-reference.md#websearch-tool-behavior) | ✓ | ✓ | ✗ | ✓ | ✓ | See note ^([1](#fn1)) | ✓ |
 | [Fast mode](fast-mode.md) | ✓ ([Owner-enabled](fast-mode.md#enable-fast-mode-for-your-organization) on Team and Enterprise) | ✓ (Opus 5 needs provisioning) | ✗ | ✗ | ✓ ([With conditions](fast-mode.md#use-fast-mode-on-claude-models-on-google-cloud-anthropic-managed)) | ✓ ([Fable 5.2, with conditions](fast-mode.md#use-fast-mode-on-agent-platform)) | ✗ |
 | [Auto mode](auto-mode-config.md) | ✓ | ✓ | ✓ ^([2](#fn2)) | ✓ | ✓ | ✓ ^([2](#fn2)) | ✓ ^([2](#fn2)) |
-| [Advisor](advisor.md) | ✓ | ✓ | ✗ | ✓ (Claude Code v2.1.300 or later) | ✓ (Claude Code v2.1.300 or later) | ✗ | ✗ |
+| [Advisor](advisor.md) (deprecated): turns off starting in January 2027 | ✓ | ✓ | ✗ | ✓ (Claude Code v2.1.300 or later) | ✓ (Claude Code v2.1.300 or later) | ✗ | ✗ |
 | [Code Mode](code-mode.md) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) |
 | [Cross-session messaging](cross-session-messaging.md) | ✓ ^([5](#fn5)) | ✓ (same machine) ^([5](#fn5)) | ✓ (same machine) ^([5](#fn5)) | ✓ (same machine) ^([5](#fn5)) | ✓ (same machine) ^([5](#fn5)) | ✓ (same machine) ^([5](#fn5)) | ✓ (same machine) ^([5](#fn5)) |
 | [Channels](channels.md) | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ |

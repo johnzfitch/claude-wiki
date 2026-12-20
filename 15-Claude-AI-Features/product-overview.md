@@ -2,8 +2,8 @@
 title: "Claude | The AI assistant for work"
 source_url: "https://www.anthropic.com/product"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:58Z"
-last_modified: "Sat, 19 Dec 2026 06:16:35 GMT"
+fetched_at: "2026-12-20T06:23:59Z"
+last_modified: "Sun, 20 Dec 2026 06:14:17 GMT"
 tags: ["claude-ai"]
 ---
 
@@ -248,8 +248,8 @@ Learn more
 - [Quick answers or long tasks](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) — Ask something quick, or hand off a long, complex task that keeps working after you close your laptop.
 - [Parallel tasks](product-cowork.md) — Run several tasks with Claude at the same time.
 - Frontier intelligence — Access to Claude’s latest models for reasoning, coding, and writing.
-- [Scheduled tasks](schedule-recurring-tasks-in-claude-cowork.md) — Set up work Claude runs again on a schedule you choose.
-- [Voice](https://support.claude.com/en/articles/11101966-use-voice-mode) — Talk to Claude instead of typing.
+- [Scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork) — Set up work Claude runs again on a schedule you choose.
+- [Voice](use-voice-mode.md) — Talk to Claude instead of typing.
 - [Finished, editable work](create-and-edit-files-with-claude.md) — Get editable, polished files, ready for your review.
 - [Artifacts](what-are-artifacts-and-how-do-i-use-them.md) — Shareable, on-brand designs, slides, and documents. Edit yourself or tell Claude what to change.
 - [Interactive visuals](visual-responses-and-interactive-widgets.md) — Build charts, diagrams, and interactive visuals right in the conversation.
@@ -260,7 +260,7 @@ Learn more
 - [Connected apps](https://claude.com/marketplace/plugins) — Connect the apps you already use, including interactive MCP apps.
 - [Files and folders](https://academy.claude.com/use-cases/organize-files-by-whats-in-them) — Work with the files and folders already on your desktop.
 - [Browser use](https://claude.com/claude-in-chrome) — Browse and act on the web through Claude in Chrome and the built-in browser.
-- [Computer use](let-claude-use-your-computer-in-cowork.md) — See and use your screen (beta).
+- [Computer use](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork) — See and use your screen (beta).
 
 ### Make it yours
 

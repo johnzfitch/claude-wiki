@@ -2,7 +2,7 @@
 title: "Designated point of contact for users in the EU | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11595103-designated-point-of-contact-for-users-in-the-eu"
 category: "21-Account-Support"
-fetched_at: "2026-12-19T06:26:53Z"
+fetched_at: "2026-12-20T06:22:59Z"
 tags: ["account"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["account"]
 
 Users in the EU can open a support inquiry from this page via the chat tool, which serves as our single point of contact for EU users under the DSA.
 
-Follow these **[instructions](https://support.claude.com/en/articles/9015913-how-to-get-support)** to get support.
+Follow these **[instructions](../15-Claude-AI-Features/how-to-get-support.md)** to get support.
 
 ## European Union monthly active recipients
 

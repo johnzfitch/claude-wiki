@@ -2,7 +2,7 @@
 title: "My prompt isn’t giving me a helpful answer. | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer"
 category: "21-Account-Support"
-fetched_at: "2026-12-19T06:27:07Z"
+fetched_at: "2026-12-20T06:23:09Z"
 tags: ["account", "prompting"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Claude Design admin guide for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604406-claude-design-admin-guide-for-team-and-enterprise-plans"
 category: "21-Account-Support"
-fetched_at: "2026-12-19T06:27:07Z"
+fetched_at: "2026-12-20T06:23:36Z"
 tags: ["account", "enterprise"]
 ---
 
@@ -63,7 +63,7 @@ For best results, we recommend pulling in designers across both brand and produc
 
 2.  Gather brand assets, such as codebases, slide decks, or other design references.
 
-3.  Create the design system from a chat or from Claude Code. See **[Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)**.
+3.  Create the design system from a chat or from Claude Code. See **[Set up your design system in Claude Design](set-up-your-design-system-in-claude-design.md)**.
 
 4.  Validate that Claude generates designs consistent with your brand.
 
@@ -155,4 +155,4 @@ There are no strict limits, but we recommend the phased approach outlined above 
 
 ### Can we export or archive generated designs?
 
-Claude Design supports export to HTML bundles, PPTX, PDF, and Google Slides, hand-off to Claude Code, and sending designs to the partner tools listed in **[Get started with Claude Design](https://support.claude.com/en/articles/14604416)**.
+Claude Design supports export to HTML bundles, PPTX, PDF, and Google Slides, hand-off to Claude Code, and sending designs to the partner tools listed in **[Get started with Claude Design](../15-Claude-AI-Features/get-started-with-claude-design-claude-help-center.md)**.

@@ -2,13 +2,11 @@
 title: "Covered Models under a Business Associate Agreement (BAA) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15455031-covered-models-under-a-business-associate-agreement-baa"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:33Z"
+fetched_at: "2026-12-20T06:23:18Z"
 tags: ["claude-ai", "rag"]
 ---
 
 # Covered Models under a Business Associate Agreement (BAA)
-
-Updated today
 
 
 This article is for organizations that use Anthropic's HIPAA-ready services under a Business Associate Agreement (BAA). It explains which configurations are Eligible Services under the BAA and whether you can access Covered Models. **Your organization is responsible for ensuring its use of these services complies with applicable legal obligations.** Learn about **[Business Associate Agreements (BAA) for Commercial Customers](../13-Enterprise-Admin/business-associate-agreements-baa-for-commercial-customers.md)** and **[Covered Models](covered-models.md)**.
@@ -23,7 +21,7 @@ This article is for organizations that use Anthropic's HIPAA-ready services unde
 
 ## Covered Models and data retention
 
-**[Covered Models](covered-models.md#h_008eefd6e6)** require 30-day data retention on every platform where they're offered, as part of our safety work, and they can't be accessed from organizations or workspaces with zero data retention (ZDR) enabled, unless Anthropic has enabled ZDR for certain Covered Models for your organization or workspace. Learn about **[data retention practices for Covered Models](https://support.claude.com/en/articles/15425996)**.
+**[Covered Models](covered-models.md#h_008eefd6e6)** require 30-day data retention on every platform where they're offered, as part of our safety work, and they can't be accessed from organizations or workspaces with zero data retention (ZDR) enabled, unless Anthropic has enabled ZDR for certain Covered Models for your organization or workspace. Learn about **[data retention practices for Covered Models](../20-Models/data-retention-practices-for-covered-models-claude-help-center.md)**.
 
 **Important:** Enterprise Frontier Safeguards (EFS) is not a HIPAA-eligible service and is not covered under your Business Associate Agreement (BAA). Do not send protected health information (PHI) to an organization that uses EFS. If your BAA coverage relies on a Legacy Zero Data Retention (ZDR) arrangement, continue to use a Legacy ZDR organization for workloads that process PHI. Otherwise, use a separate organization with HIPAA readiness turned on.
 

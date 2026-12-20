@@ -2,7 +2,7 @@
 title: "Cyera Claude Cowork case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cyera-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-19T06:27:24Z"
+fetched_at: "2026-12-20T06:23:54Z"
 tags: ["agents", "case-studies", "claude-code"]
 ---
 

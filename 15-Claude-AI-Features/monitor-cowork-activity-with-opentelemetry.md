@@ -2,13 +2,11 @@
 title: "Monitor Claude Cowork activity with OpenTelemetry | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14477985-monitor-cowork-activity-with-opentelemetry"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:29Z"
+fetched_at: "2026-12-20T06:22:57Z"
 tags: ["api", "claude-ai", "security"]
 ---
 
 # Monitor Claude Cowork activity with OpenTelemetry
-
-Updated today
 
 
 This article explains how to use OpenTelemetry (OTel) to monitor Claude Cowork activity across your organization. With OTel, your security and operations teams can stream Cowork events into the observability tools you already use to track usage, investigate incidents, and analyze performance.

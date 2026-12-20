@@ -315,7 +315,7 @@ If you changed or archived the operator service account, every refresh of a work
 
 **Stop sending it:** Stop refreshing that customer. `invalid_grant` usually means one of these, and the response doesn’t say which, so check the first two before you link anyone again:
 
-- The customer’s organization is suspended. Don’t unlink the customer, and keep the refresh token: it works again after the suspension ends. To find out, ask [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or your Anthropic account team if you have one.
+- The customer’s organization is suspended. Don’t unlink the customer, and keep the refresh token: it works again after the suspension ends. To find out, ask [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or your Anthropic account team if you have one.
 - Every customer’s refresh got `invalid_grant` at the same time. Look for a cause on your side, such as an [archived workspace](manage-claude-oauth-apps-linked-billing-set-up-your-app.md#if-you-move-to-another-workspace).
 - The token expired or was already used, the connection ended, or its workspace was archived. [Link the customer again](manage-claude-oauth-apps-linked-billing-manage-customers.md#link-a-customer-again).
 

@@ -2,8 +2,8 @@
 title: "Scan your codebase for vulnerabilities - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-security"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:25:08Z"
-last_modified: "Thu, 10 Dec 2026 05:21:58 GMT"
+fetched_at: "2026-12-20T06:23:10Z"
+last_modified: "Sat, 19 Dec 2026 19:29:13 GMT"
 tags: ["claude-code", "git", "github", "security"]
 ---
 
@@ -283,13 +283,18 @@ The report is `CLAUDE-SECURITY-<timestamp>/CLAUDE-SECURITY-RESULTS.md`, in the f
 
 ## [](#scan-from-your-shell)Scan from your shell
 
-The `claude-security` command scans the folder that you run it in, and writes the [same report](#read-the-scan-results) there. The scan runs inside the [plugin’s sandbox](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/README.md#running-in-a-sandbox). It signs in with your Claude Code login or your provider’s environment variables. The sandbox runs only on Linux:
+The `claude-security` command scans the folder that you run it in, and writes the [scan report](#read-the-scan-results) there. The scan runs inside the [plugin’s sandbox](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/README.md#running-in-a-sandbox). The sandbox runs only on Linux:
 
 - **Linux**: you need kernel 5.19 or later on x86-64 or arm64, Python 3.10 or later, and a user other than root. On Ubuntu 24.04 or later, add `--sudo`, which sets up the sandbox with `sudo`. If your system doesn’t meet these requirements, [scan in a session](#scan-and-fix-your-codebase).
 - **Windows**: add `--no-sandbox`, or the command stops
 - **macOS and WSL 2**: the command isn’t supported, so [scan in a session](#scan-and-fix-your-codebase)
 
 The command doesn’t load your repository’s `.claude/` settings or hooks, so the deny rules there don’t apply. In the sandbox, your organization’s [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md#security-considerations) don’t apply either. If you add `--no-sandbox`, the scan runs in [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode) with your user’s access. See the plugin’s [trust model](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/SECURITY.md#trust-model).
+
+Check that the sandbox supports the way you sign in:
+
+- **Works in the sandbox**: your Claude Code login, your active `gcloud` account, or your provider’s access key, API key, or token from environment variables
+- **On Linux, [scan in a session](#scan-and-fix-your-codebase) instead**: other cloud provider sign-ins, such as an AWS profile, AWS SSO, `az login`, or Application Default Credentials
 
 The plugin includes the command. To add it to your `PATH`, enter `/claude-security:install-cli` in Claude Code and follow what it prints. For a scan in the sandbox, add `--provider` with the value for the provider that receives your code:
 
@@ -320,7 +325,18 @@ On a pull request, the plugin’s GitHub Actions job scans the change, posts a r
 
 Use the job only in a repository where you trust everyone who can push. Anyone who adds text or code to a pull request’s branch can steer the scan, have it run that code, and make it send model requests on the job’s credential. By default, the job fails for a pull request from a fork.In a public repository, the review, the job summary, or the job’s report artifact can disclose a live vulnerability. To keep findings private, [scan in your session](#scan-only-your-changes) instead.
 
-The job needs a GitHub-hosted Linux runner on GitHub.com, and [Anthropic API access](../04-API-Reference/Other/get-api-key.md) or a [third-party provider](third-party-integrations.md), because it can’t sign in with a paid plan. Follow the plugin’s [GitHub Actions guide](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/CI.md) to add the workflow and create a credential for this job alone. To move to version 0.13.0, put its commit after the `@` in each workflow: `d0d514288960e7a78e1a76e4a3ec694416458726`. With the guide’s sample workflow, a draft pull request from a branch of your repository passes with no scan until you mark it ready for review. A pull request from Dependabot passes with no scan too, so review its changes yourself.
+The job can’t sign in with a paid plan. To run it, you need:
+
+- A GitHub-hosted Linux runner on GitHub.com
+- [Anthropic API access](../04-API-Reference/Other/get-api-key.md) or a [third-party provider](third-party-integrations.md)
+
+To add the workflow and create a credential for this job alone, follow the plugin’s [GitHub Actions guide](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/CI.md). To run version 0.13.1, set this value on each `claude-security` step in your workflows:
+
+```python
+uses: anthropics/claude-plugins-official/plugins/claude-security@0fbfda5a91f4adc311daca25acc99132f40f0b6e
+```
+
+With the guide’s sample workflow, a draft pull request from a branch of your repository passes with no scan until you mark it ready for review. A pull request from Dependabot passes with no scan too, so review its changes yourself.
 
 ## [](#how-the-plugin-fits-with-other-security-tools)How the plugin fits with other security tools
 

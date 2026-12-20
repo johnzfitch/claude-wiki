@@ -2,7 +2,7 @@
 title: "Manage Anthropic email updates for your organization members | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18520573-manage-anthropic-email-updates-for-your-organization-members"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-19T06:27:42Z"
+fetched_at: "2026-12-20T06:23:07Z"
 tags: ["safety"]
 ---
 
@@ -75,4 +75,4 @@ If any organization they belong to as a member has this setting off, they stop r
 
 ### Can I stop product notifications too?
 
-Not with this setting. Product notifications are separate from Anthropic email updates. To ask about turning off some product notifications, contact **[our support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+Not with this setting. Product notifications are separate from Anthropic email updates. To ask about turning off some product notifications, contact **[our support team](../15-Claude-AI-Features/how-to-get-support.md)**.

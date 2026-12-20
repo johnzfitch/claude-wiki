@@ -63940,7 +63940,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -161183,7 +161183,7 @@ Our priority was to safely release Fable as soon as we could, even at the cost o
 
 ### A new data retention policy
 
-Finally, we’re making a change to the way we handle business customer data for Fable 5, Mythos 5, and future models with similar or higher capability levels. We will require 30-day retention for all traffic on Mythos-class models, on both first- and third-party surfaces. We won’t use this data to train new Claude models, or for any non-safety-related purpose, and we’ve instituted new privacy protections including logging all human access to the data and ensuring its deletion after 30 days in almost all cases (see [this post](https://support.claude.com/en/articles/15425996) for further details). The data will help us defend against complex and novel attacks (including new jailbreaks and attacks that operate across many requests) as well as help us identify and reduce false positives.
+Finally, we’re making a change to the way we handle business customer data for Fable 5, Mythos 5, and future models with similar or higher capability levels. We will require 30-day retention for all traffic on Mythos-class models, on both first- and third-party surfaces. We won’t use this data to train new Claude models, or for any non-safety-related purpose, and we’ve instituted new privacy protections including logging all human access to the data and ensuring its deletion after 30 days in almost all cases (see [this post](../20-Models/data-retention-practices-for-covered-models-claude-help-center.md) for further details). The data will help us defend against complex and novel attacks (including new jailbreaks and attacks that operate across many requests) as well as help us identify and reduce false positives.
 
 ## Claude Mythos 5 and the trusted access program
 
@@ -161202,7 +161202,7 @@ Pricing for both models is \$10 per million input tokens and \$50 per million ou
 We expect demand for Fable 5 to be very high, and difficult to predict. On the Claude API and consumption-based Enterprise plans, Fable 5 is fully available from today. For subscription plans, we’d rather give access sooner than later, so we’re rolling out more conservatively, in stages:
 
 - From today through June 22, Fable 5 is included on Pro, Max, Team, and seat-based Enterprise plans at no extra cost.
-- On June 23, we’ll remove Fable 5 from those plans. Using it after that will require [usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans). If capacity allows, we’ll extend the included window.
+- On June 23, we’ll remove Fable 5 from those plans. Using it after that will require [usage credits](../17-Billing-Plans/manage-usage-credits-for-paid-claude-plans.md). If capacity allows, we’ll extend the included window.
 - After this point—when sufficient capacity allows us to do so—we aim to restore Fable 5 as a standard part of subscription plans. We intend to do this as quickly as we can.
 
 Throughout this period, we’ll communicate any changes ahead of time so users know where things stand.
@@ -161713,7 +161713,7 @@ Last week, we released [Agent Skills:](skills.md) folders including instructions
 
 We’re developing a number of scientific skills for Claude, beginning with **`single-cell-rna-qc`** This skill performs quality control and filtering on single-cell RNA sequencing data, using [scverse](https://scverse.org/) best practices:
 
-In addition to the skills we’re creating, scientists can build their own. For more information and guidance, including setting up custom skills, see [here](../02-Claude-Code-CLI/using-skills-in-claude.md).
+In addition to the skills we’re creating, scientists can build their own. For more information and guidance, including setting up custom skills, see [here](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
 
 ## Using Claude for Life Sciences
 
@@ -190766,7 +190766,7 @@ Promoting memories into a new session (a form of *context injection*) must be do
 
 ### Dreaming can focus memory on a specific goal
 
-Dreaming can also shape how memory grows. An assistant like [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet), for example, often benefits from having memories that are organized around the person it’s helping, and dreaming can be tuned to build memory in service of a particular goal.
+Dreaming can also shape how memory grows. An assistant like [Claude Duet](../15-Claude-AI-Features/get-started-with-claude-duet.md), for example, often benefits from having memories that are organized around the person it’s helping, and dreaming can be tuned to build memory in service of a particular goal.
 
 The instructions that guide how memory grows differ by task and tell Claude what information actually matters. For example, one task in the LAB benchmark simulates a company acquisition and provides a set of contracts. The brief is graded on whether it correctly describes the contract terms.
 
@@ -231209,7 +231209,7 @@ ClaudeBot is our training crawler, and we treat rules that name it directly as m
 
 - **If your robots.txt file doesn’t mention ClaudeBot**, we follow the general setting described above.
 
-You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#c3a0afa2b6a7a6a1acb783a2adb7abb1acb3aaa0eda0acae)** from an email that includes the domain you’re asking about.
+You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f99a95988c9d9c9b968db998978d918b9689909ad79a9694)** from an email that includes the domain you’re asking about.
 
 You can be notified of substantial changes to this article by clicking here and completing the form:
 
@@ -233710,7 +233710,7 @@ We will use Anthropic Interviewer to ask you about your work, what changes you�
 
 We will analyze the insights from this study as part of our economic research, publish our findings, and use this to improve our models and services in ways that reflect what we’ve learned. The data we collect through this study will be processed according to our [Supplemental Privacy Policy](https://privacy.claude.com/en/articles/14139821-supplemental-anthropic-interviewer-privacy-policy). We may also include de-identified responses in published findings, from users who opt in. [Learn more.](https://privacy.claude.com/en/articles/12996960-how-does-anthropic-interviewer-collect-and-use-my-data)
 
-*If you have further questions, reach out via the message icon in the lower right corner of our [Help Center](https://support.claude.com/en/articles/9015913-how-to-get-support).*
+*If you have further questions, reach out via the message icon in the lower right corner of our [Help Center](../15-Claude-AI-Features/how-to-get-support.md).*
 
 ---
 
@@ -243385,7 +243385,7 @@ It’s relatively easy to control the spread of powerful chips, which can only b
 
 Labs guard their compute multipliers closely. Discovering them has required extensive work by skilled researchers, but models are becoming better at finding them, which could let many more developers build powerful models with less compute. A multiplier that once took humans over a year to find might now be found by a state-of-the-art AI model in hours.
 
-There would be three main risks if anyone with a Claude account could discover compute multipliers:
+There would be three main risks if compute multipliers were readily discoverable:
 
 - **Dangerous models could spread.** We try to stop people from using Claude to build bioweapons or commit cyberattacks, but those controls are of limited use if people can simply use Claude to make a powerful new model that doesn’t refuse those requests.
 - **Progress could outpace human control.** Each compute multiplier leads to more capable models, which can themselves help find more multipliers. If this loop continues, it could soon become possible for models to [build themselves without human intervention](https://www.anthropic.com/institute/recursive-self-improvement)—without humans understanding what is happening. My co-founder Dario Amodei has said that it would be “[dangerous and ill-advised](https://darioamodei.com/post/we-must-pace-the-frontier-part-2)” for any company to do this, and I agree. The more places this loop is running, the harder it will be to control.
@@ -251919,7 +251919,7 @@ Description
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -302970,7 +302970,7 @@ This research is just a start. We provide only a partial view into agentic activ
 
 ## Looking ahead
 
-We are in the early days of agent adoption, but autonomy is increasing and higher-stakes deployments are emerging, especially as products like [Cowork](https://support.claude.com/en/articles/13345190-getting-started-with-cowork) make agents more accessible. Below, we offer recommendations for model developers, product developers, and policymakers. Given that we have only just begun measuring agent behavior in the wild, we avoid making strong prescriptions and instead highlight areas for future work.
+We are in the early days of agent adoption, but autonomy is increasing and higher-stakes deployments are emerging, especially as products like [Cowork](../15-Claude-AI-Features/getting-started-with-cowork.md) make agents more accessible. Below, we offer recommendations for model developers, product developers, and policymakers. Given that we have only just begun measuring agent behavior in the wild, we avoid making strong prescriptions and instead highlight areas for future work.
 
 **Model and product developers should invest in post-deployment monitoring.** Post-deployment monitoring is essential for understanding how agents are actually used. Pre-deployment evaluations test what agents are capable of in controlled settings, but many of our findings cannot be observed through pre-deployment testing alone. Beyond understanding a model’s capabilities, we must also understand how people interact with agents in practice. The data we report here exists because we *chose* to build the infrastructure to collect it. But there’s more to do. We have no reliable way to link independent requests to our public API into coherent agent sessions, which limits what we can learn about agent behavior beyond first-party products like Claude Code. Developing these methods in a privacy-preserving way is an important area for cross-industry research and collaboration.
 
@@ -303560,7 +303560,7 @@ Memory introduces new safety considerations and we've designed the feature to be
 
 ### Getting started
 
-To see memory in action, enable the feature in Settings, and let Claude generate memory with your past chats at initial set-up. Ask Claude questions like “what were we working on last week?” to see what Claude remembers across your existing chats and connected tools. If you would like to bring your memory details over from a different AI tool or export your memory from Claude for backup or migration, you can [follow these instructions](https://support.anthropic.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude).
+To see memory in action, enable the feature in Settings, and let Claude generate memory with your past chats at initial set-up. Ask Claude questions like “what were we working on last week?” to see what Claude remembers across your existing chats and connected tools. If you would like to bring your memory details over from a different AI tool or export your memory from Claude for backup or migration, you can [follow these instructions](../15-Claude-AI-Features/importing-and-exporting-your-memory-from-claude.md).
 
 Great work builds over time. With memory, each conversation with Claude improves the next.
 
@@ -306355,7 +306355,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -311530,7 +311530,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -322998,7 +322998,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -326820,7 +326820,7 @@ Description
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -327464,7 +327464,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -328872,7 +328872,7 @@ See more
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -340608,7 +340608,7 @@ On Friday, June 12, the US government applied export controls to our newest mode
 
 **As of today, June 30, the export controls on Fable 5 and Mythos 5 [have been lifted](https://x.com/howardlutnick/status/2072100729603452965).**
 
-Fable 5 will be available starting tomorrow, Wednesday, July 1, to users globally on the Claude Platform, Claude.ai, Claude Code, and Claude Cowork. For Pro, Max, Team, and select Enterprise plans,^([^1]) Fable 5 will be included for up to 50% of weekly usage limits through July 7, after which it will be available via [usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans). We will re-enable access on AWS, Google Cloud, and Microsoft Foundry as quickly as possible.
+Fable 5 will be available starting tomorrow, Wednesday, July 1, to users globally on the Claude Platform, Claude.ai, Claude Code, and Claude Cowork. For Pro, Max, Team, and select Enterprise plans,^([^1]) Fable 5 will be included for up to 50% of weekly usage limits through July 7, after which it will be available via [usage credits](../17-Billing-Plans/manage-usage-credits-for-paid-claude-plans.md). We will re-enable access on AWS, Google Cloud, and Microsoft Foundry as quickly as possible.
 
 We have also restored access to Mythos 5 for a set of US organizations, following the US government’s approval on [June 26](https://x.com/AnthropicAI/status/2070665903440871779). We continue to coordinate with the government to [expand](expanding-project-glasswing.md) access to the broader set of domestic and international partners in the Glasswing program.
 
@@ -341220,6 +341220,16 @@ Team
 Get updates by RSS
 
 
+Dec 19, 2026
+
+Dec 19, 2026
+
+## [Also shipped this week: December 14–18](https://support.claude.com/changelog/also-shipped-december-14-2026)
+
+Developers can now use the keyboard to select text and open links in Claude Code's fullscreen mode and bring back older messages in VS Code, and admins can set up company sign-in for Claude Code through their LLM gateway.
+
+[Claude](https://support.claude.com/changelog?product=claude)
+
 Dec 18, 2026
 
 Dec 18, 2026
@@ -341307,6 +341317,16 @@ Dec 18, 2026
 Project tags is now generally available for eligible Claude Enterprise organizations, so you can tag projects, chats, and sessions with codes your organization already uses and see most of their spend by tag.
 
 [Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)
+
++5
+
+Dec 18, 2026
+
+## [Skills from MCP servers are now generally available](https://support.claude.com/changelog/skills-from-mcp-servers-are-generally-available)
+
+Skills that MCP servers deliver alongside their tools are now generally available, on by default for Pro, Max, and Ultra plans.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
 
 +5
 
@@ -341399,28 +341419,6 @@ Dec 17, 2026
 Organization Owners in Claude for Government can now see usage and estimated spend, and pull the same figures through the Analytics API, both in beta.
 
 [Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)
-
-Dec 17, 2026
-
-## [More voice and dictation languages](https://support.claude.com/changelog/more-voice-and-dictation-languages)
-
-Voice mode and dictation now work in more languages, in beta on all plans.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Voice](https://support.claude.com/changelog?feature=voice)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
-
-Dec 16, 2026
-
-Dec 16, 2026
-
-## [Sign in to plugins with your Claude account](https://support.claude.com/changelog/sign-in-with-claude-is-now-available)
-
-Now in beta: sign up for or sign in to supported plugins with your Claude account, so you have one less login to manage.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
 
 [View more](https://support.claude.com/changelog?page=2)
 
@@ -365739,7 +365737,7 @@ Description
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -369862,7 +369860,7 @@ Description
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
@@ -374839,7 +374837,7 @@ Skills extend Claude Code with your team's expertise and workflows. Install skil
 
 We're working toward simplified skill creation workflows and enterprise-wide deployment capabilities, making it easier for organizations to distribute skills across teams.
 
-Keep in mind, this feature gives Claude access to execute code. While powerful, it means being mindful about which skills you use—stick to trusted sources to keep your data safe. [Learn more](../02-Claude-Code-CLI/using-skills-in-claude.md#h_2746475e70).
+Keep in mind, this feature gives Claude access to execute code. While powerful, it means being mindful about which skills you use—stick to trusted sources to keep your data safe. [Learn more](https://support.claude.com/en/articles/12512180-using-skills-in-claude#h_2746475e70).
 
 ## Keep exploring
 

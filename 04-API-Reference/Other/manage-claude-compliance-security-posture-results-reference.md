@@ -2,21 +2,15 @@
 title: "Security posture results reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/results-reference"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-13T06:21:49Z"
+fetched_at: "2026-12-20T06:23:14Z"
 tags: ["api", "security"]
 ---
 
+2.  [Compliance API](manage-claude-compliance-api.md)
+
 # Security posture results reference
 
-Copy page
-
-
-
 Look up the Compliance API endpoint that returns an organization’s current Security posture results: the request, the response fields, what each status means, and the errors.
-
-Copy page
-
-
 
 
 
@@ -311,3 +305,5 @@ The endpoint evaluates every control when you call it, and `evaluated_at` is tha
 - If Anthropic rewords a current value, an accepted risk on it is not in effect.
 - A call stores no result and ends no attestation.
 - A request with either a key for the parent organization or a key for a single organization on Claude Enterprise records one `compliance_api_accessed` activity. It does so when the request passes the key, scope, and version checks without a query parameter, whether it succeeds or fails. The activity’s `url` names the organization read, and `organization_uuid` is `null` for a key for the parent organization.
+
+[PreviousEvents reference](manage-claude-compliance-security-posture-events-reference.md)[NextRetention and encryption](manage-claude-compliance-security-posture-attestation-retention.md)

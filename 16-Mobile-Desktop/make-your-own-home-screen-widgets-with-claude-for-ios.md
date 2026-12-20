@@ -2,13 +2,11 @@
 title: "Make your own Home Screen widgets with Claude for iOS | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-19T06:27:44Z"
+fetched_at: "2026-12-20T06:23:08Z"
 tags: ["desktop"]
 ---
 
 # Make your own Home Screen widgets with Claude for iOS
-
-Updated today
 
 
 You can ask Claude to make a widget in a chat, then add it to the Home Screen on your iPhone or iPad. This article explains how to make, change, and delete a widget, what it can access, and where its data is saved.
@@ -141,13 +139,13 @@ Open the Claude app at least once a week if the widget uses a connected app, Cla
 
 Making or changing a widget counts toward your plan's usage limits. So does each answer a widget gets from Claude. Each widget can ask Claude 30 times a day on each device. After that, it can say "Daily limit reached."
 
-Past your plan's limit, new widgets, changes, answers, and safety checks use your usage credits if they're on, even while the app is closed. If you turned on auto-reload, it can buy more credits. To stop this, delete the widget and check **Scheduled** for its task, or turn off usage credits in **Settings \> Usage**. Without credits, a widget that asks Claude says "Usage limit reached." Learn more about **[managing usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)**.
+Past your plan's limit, new widgets, changes, answers, and safety checks use your usage credits if they're on, even while the app is closed. If you turned on auto-reload, it can buy more credits. To stop this, delete the widget and check **Scheduled** for its task, or turn off usage credits in **Settings \> Usage**. Without credits, a widget that asks Claude says "Usage limit reached." Learn more about **[managing usage credits](../17-Billing-Plans/manage-usage-credits-for-paid-claude-plans.md)**.
 
 ## Widgets with a scheduled task
 
 For content such as a morning digest, Claude sets up a scheduled task. Each run counts toward your usage limits, and past them it uses usage credits if you have them on.
 
-The task may keep running if you remove the widget from the Home Screen, sign out, or delete the app. To stop it, ask Claude, delete the task under **Scheduled**, or delete the widget. Deleting the widget doesn't stop a task in a project or a task you made yourself. Learn more about **[scheduled tasks](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)**.
+The task may keep running if you remove the widget from the Home Screen, sign out, or delete the app. To stop it, ask Claude, delete the task under **Scheduled**, or delete the widget. Deleting the widget doesn't stop a task in a project or a task you made yourself. Learn more about **[scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)**.
 
 ## Report a widget
 

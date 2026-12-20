@@ -2,8 +2,8 @@
 title: "Claude Code in Slack - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/slack"
 category: "14-Connectors"
-fetched_at: "2026-12-19T06:26:25Z"
-last_modified: "Sat, 19 Dec 2026 04:47:49 GMT"
+fetched_at: "2026-12-20T06:22:38Z"
+last_modified: "Sat, 19 Dec 2026 22:21:53 GMT"
 tags: ["claude-code", "connectors", "slack"]
 ---
 

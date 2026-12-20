@@ -123,9 +123,9 @@ Ultrareview is a premium feature that bills against usage credits rather than yo
 
 | Plan | Included free runs | After free runs |
 |----|----|----|
-| Pro | 3 free runs | billed as [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) |
-| Max | 3 free runs | billed as [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) |
-| Ultra | 3 free runs | billed as [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) |
+| Pro | 3 free runs | billed as [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
+| Max | 3 free runs | billed as [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
+| Ultra | 3 free runs | billed as [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
 | Team and Enterprise | none | billed to your organization |
 
 - **Free runs**: the three Pro, Max, and Ultra runs are a one-time allotment per account and don’t refresh.

@@ -2,13 +2,13 @@
 title: "Audience Strategies Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/audience-strategies"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-19T06:27:33Z"
+fetched_at: "2026-12-20T06:23:25Z"
 tags: ["case-studies", "enterprise", "search"]
 ---
 
 # Audience Strategies expands the electronic music industry’s policy influence with Claude
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Entertainment

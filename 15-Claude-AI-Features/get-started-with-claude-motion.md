@@ -2,7 +2,7 @@
 title: "Get started with Claude Motion | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17454997-get-started-with-claude-motion"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:13Z"
+fetched_at: "2026-12-20T06:23:43Z"
 tags: ["claude-ai"]
 ---
 
@@ -109,7 +109,7 @@ To download an animation, click "Share," go to "Export," and choose MP4 or GIF. 
 
 ## Usage
 
-Claude Motion counts toward your plan's usage limits, like the rest of your work with Claude. Longer or more complex animations use more of your limit than a typical message. Learn more about **[how usage and length limits work](../22-Safety-Policy/how-do-usage-and-length-limits-work-claude-help-center.md)**.
+Claude Motion counts toward your plan's usage limits, like the rest of your work with Claude. Longer or more complex animations use more of your limit than a typical message. Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753)**.
 
 ## Turn on Claude Motion for your organization
 

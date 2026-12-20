@@ -2,7 +2,7 @@
 title: "Models overview - Claude Platform Docs"
 source_url: "https://support.claude.com/en/articles/8606395-how-large-is-the-claude-api-s-context-window"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-19T06:27:21Z"
+fetched_at: "2026-12-20T06:23:33Z"
 tags: ["api", "prompting"]
 ---
 

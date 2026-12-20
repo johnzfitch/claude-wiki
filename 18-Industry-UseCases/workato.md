@@ -2,7 +2,7 @@
 title: "Workato Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/workato"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-19T06:28:30Z"
+fetched_at: "2026-12-20T06:24:15Z"
 tags: ["agents", "api", "case-studies", "enterprise"]
 ---
 

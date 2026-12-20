@@ -2,7 +2,7 @@
 title: "Expanding our safeguards on AI research \\ Anthropic"
 source_url: "https://www.anthropic.com/news/expanding-safeguards-ai-research"
 category: "19-Reference"
-fetched_at: "2026-12-19T06:27:26Z"
+fetched_at: "2026-12-20T06:23:19Z"
 tags: ["news-research", "search"]
 ---
 
@@ -57,7 +57,7 @@ It’s relatively easy to control the spread of powerful chips, which can only b
 
 Labs guard their compute multipliers closely. Discovering them has required extensive work by skilled researchers, but models are becoming better at finding them, which could let many more developers build powerful models with less compute. A multiplier that once took humans over a year to find might now be found by a state-of-the-art AI model in hours.
 
-There would be three main risks if anyone with a Claude account could discover compute multipliers:
+There would be three main risks if compute multipliers were readily discoverable:
 
 - **Dangerous models could spread.** We try to stop people from using Claude to build bioweapons or commit cyberattacks, but those controls are of limited use if people can simply use Claude to make a powerful new model that doesn’t refuse those requests.
 - **Progress could outpace human control.** Each compute multiplier leads to more capable models, which can themselves help find more multipliers. If this loop continues, it could soon become possible for models to [build themselves without human intervention](https://www.anthropic.com/institute/recursive-self-improvement)—without humans understanding what is happening. My co-founder Dario Amodei has said that it would be “[dangerous and ill-advised](https://darioamodei.com/post/we-must-pace-the-frontier-part-2)” for any company to do this, and I agree. The more places this loop is running, the harder it will be to control.

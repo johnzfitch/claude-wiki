@@ -2,13 +2,11 @@
 title: "Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16635803-set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-19T06:27:35Z"
+fetched_at: "2026-12-20T06:23:40Z"
 tags: ["billing", "enterprise"]
 ---
 
 # Set up browser use in Claude Cowork for Team and Enterprise plans
-
-Updated today
 
 
 Claude can use the web in Claude Cowork in two ways: a browser built into the Claude Desktop app, or your users' own Chrome browser through the Claude in Chrome extension. This article explains the difference, how to enable each one for your organization, and what your users see when both are on.

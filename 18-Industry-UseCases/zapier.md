@@ -2,7 +2,7 @@
 title: "Zapier Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/zapier"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-19T06:28:33Z"
+fetched_at: "2026-12-20T06:24:30Z"
 tags: ["api", "case-studies", "enterprise"]
 ---
 

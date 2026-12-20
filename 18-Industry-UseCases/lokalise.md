@@ -2,7 +2,7 @@
 title: "Lokalise Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/lokalise"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-19T06:28:13Z"
+fetched_at: "2026-12-20T06:23:59Z"
 tags: ["api", "case-studies"]
 ---
 

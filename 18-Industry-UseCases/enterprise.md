@@ -2,7 +2,7 @@
 title: "Claude Enterprise | Enterprise AI software and solutions"
 source_url: "https://www.claude.com/solutions/enterprise"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-19T06:28:35Z"
+fetched_at: "2026-12-20T06:24:20Z"
 tags: ["case-studies", "enterprise"]
 ---
 

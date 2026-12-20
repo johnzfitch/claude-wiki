@@ -2,18 +2,16 @@
 title: "What are projects? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9517075-what-are-projects"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:50Z"
+fetched_at: "2026-12-20T06:23:36Z"
 tags: ["claude-ai", "enterprise", "rag"]
 ---
 
 # What are projects?
 
-Updated today
-
 
 **Note:** A new version of projects is now available in beta, rolling out in stages. We've started moving existing projects for some Pro, Max, and Ultra users to the new version. See **[The new version of projects (beta)](#h_e9fb2a161e)** below.
 
-Projects allow you to create self-contained workspaces with their own chat histories and knowledge bases. Within each project, you can upload documents, provide context, and have focused chats with Claude. Claude Duet can also work with your projects, and you can choose which ones it sees. It can't message classic projects. Learn more about **[using Claude Duet with your projects](get-started-with-claude-duet-claude-help-center.md#h_b19d961867)**.
+Projects allow you to create self-contained workspaces with their own chat histories and knowledge bases. Within each project, you can upload documents, provide context, and have focused chats with Claude. Claude Duet can also work with your projects, and you can choose which ones it sees. It can't message classic projects. Learn more about **[using Claude Duet with your projects](https://support.claude.com/en/articles/17631495#h_b19d961867)**.
 
 Projects are available to all users, including those with free Claude accounts. Free users can create a maximum of five projects.
 

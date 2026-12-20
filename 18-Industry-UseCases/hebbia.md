@@ -2,7 +2,7 @@
 title: "Hebbia Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/hebbia"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-19T06:28:12Z"
+fetched_at: "2026-12-20T06:24:12Z"
 tags: ["api", "case-studies"]
 ---
 

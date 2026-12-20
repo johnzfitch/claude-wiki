@@ -2,8 +2,8 @@
 title: "Claude Approvals classifiers - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals-classifiers"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:13Z"
-last_modified: "Sat, 19 Dec 2026 04:40:57 GMT"
+fetched_at: "2026-12-20T06:22:35Z"
+last_modified: "Sat, 19 Dec 2026 21:14:09 GMT"
 tags: ["claude-code"]
 ---
 
@@ -219,7 +219,7 @@ List an entry under `tools` to let a run do more:
 | `labels` | Add labels that the repository already has, and remove the ones it added | 8 labels. None whose name starts with `approvals:` or `claude-` |
 | `reviewers` | Add reviewers, and remove the ones it added | 8 reviewers |
 
-Approvals lets a run use its `tools` entries, including `comment` and `labels`, on [pull requests from forks and outside contributors](approvals-pull-requests.md#pull-requests-from-forks-and-outside-contributors), whose authors can write text that steers the run. In observe mode, a run keeps only `findings` and `code` from its `tools`. Approvals can list new findings in the comment that explains its verdict, in place of new review threads. That applies while your policy file, or every rule that names the classifier and matches a changed file, says [`mode: observe`](approvals-policy.md#rule-keys).
+The tools that you list also work on [pull requests from forks and outside contributors](approvals-pull-requests.md#pull-requests-from-forks-and-outside-contributors). A pull request’s author can write text that steers how a run uses those tools. In observe mode, a run keeps only `findings` and `code` from its `tools`. Approvals can list new findings in the comment that explains its verdict, in place of new review threads. That applies while your policy file, or every rule that names the classifier and matches a changed file, says [`mode: observe`](approvals-policy.md#rule-keys).
 
 #### [](#labels)`labels`
 

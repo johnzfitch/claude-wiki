@@ -2,8 +2,8 @@
 title: "Configure permissions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/permissions"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-17T06:20:05Z"
-last_modified: "Thu, 17 Dec 2026 05:36:21 GMT"
+fetched_at: "2026-12-20T06:22:34Z"
+last_modified: "Sat, 19 Dec 2026 19:30:50 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -69,7 +69,7 @@ Apply the active [permission mode](#permission-modes):
 
 - In `bypassPermissions` mode, Claude Code approves each call that reaches this step unless it’s one of the [actions no mode auto-approves](../02-Claude-Code-CLI/permission-modes.md#actions-no-mode-auto-approves). For which of those actions go to your `canUseTool` callback, see [Bypass permissions mode](#bypass-permissions-mode-bypasspermissions).
 - In `acceptEdits` mode, Claude Code approves the file operations listed under [Accept edits mode](#accept-edits-mode-acceptedits).
-- In `plan` mode, some calls reach your callback, and when auto mode is available, others go to its classifier instead. For more information, see [Plan mode](#plan-mode-plan).
+- In `plan` mode, some calls reach your callback, and others can go to auto mode’s classifier instead. For more information, see [Plan mode](#plan-mode-plan).
 - In `default` and `dontAsk` mode, the call goes on to the allow rules.
 - For `auto` mode, see [Auto mode](#auto-mode-auto).
 
@@ -312,14 +312,14 @@ Use with extreme caution. Claude has full system access in this mode. Only use i
 
 #### [](#plan-mode-plan)Plan mode (`plan`)
 
-Claude explores the codebase and produces a plan. During planning, edits made with Claude’s file tools outside [protected paths](../02-Claude-Code-CLI/permission-modes.md#protected-paths) reach your `canUseTool` callback, even when an allow rule matches or a `PreToolUse` hook returns `allow`. [`AskUserQuestion`](agent-sdk-user-input.md#handle-clarifying-questions) calls reach your callback too, even when an allow rule names the tool. When [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) is available, Claude Code sends these calls during planning to [auto mode’s classifier](../02-Claude-Code-CLI/permission-modes.md#analyze-before-you-edit-with-plan-mode) for review instead of to your callback, when no allow rule approves them:
+Claude explores the codebase and produces a plan. During planning, edits made with Claude’s file tools outside [protected paths](../02-Claude-Code-CLI/permission-modes.md#protected-paths) reach your `canUseTool` callback, even when an allow rule matches or a `PreToolUse` hook returns `allow`. [`AskUserQuestion`](agent-sdk-user-input.md#handle-clarifying-questions) calls reach your callback too, even when an allow rule names the tool. When [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) is available, Claude Code can send these calls during planning to [auto mode’s classifier](../02-Claude-Code-CLI/permission-modes.md#analyze-before-you-edit-with-plan-mode) for review instead of to your callback, when no allow rule approves them:
 
 - Shell commands
 - Web fetches
 - Web searches
 - Calls to MCP tools that their server marks read-only
 
-This review is on by default. To turn it off, set [`useAutoModeDuringPlan`](../02-Claude-Code-CLI/settings-reference.md#useautomodeduringplan) to `false` in the `settings` option you pass to `query()`, or in your user settings. While the review is off, web searches and calls to MCP tools marked read-only reach your callback. For shell commands and web fetches, the table shows whether each call reaches your callback:
+This review is on by default. To turn it off, set [`useAutoModeDuringPlan`](../02-Claude-Code-CLI/settings-reference.md#useautomodeduringplan) to `false` in the `settings` option you pass to `query()`, or in your user settings. From February 16, 2027, on Claude Code v2.1.348 or later, this review can also be off in [sessions such as those on a cloud provider](../02-Claude-Code-CLI/permission-modes.md#permission-prompts-in-plan-mode). While the review is off, web searches and calls to MCP tools marked read-only reach your callback. For shell commands and web fetches, the table shows whether each call reaches your callback:
 
 | Call during planning | Review on | Review off, or auto mode not available |
 |:---|:---|:---|
@@ -328,7 +328,7 @@ This review is on by default. To turn it off, set [`useAutoModeDuringPlan`](../0
 | A `WebFetch` call to a [preapproved documentation domain](../02-Claude-Code-CLI/tools-reference.md#webfetch-tool-behavior) | Runs without reaching your callback | Runs without reaching your callback |
 | Any other `WebFetch` call that no allow rule approves | Goes to the classifier, which approves or refuses it without your callback | Reaches your callback |
 
-For what happens after the classifier refuses several calls in a row, see [Repeated-block thresholds](../02-Claude-Code-CLI/permission-modes.md#repeated-block-thresholds).
+In [sessions that change on February 16, 2027](../02-Claude-Code-CLI/permission-modes.md#permission-prompts-in-plan-mode), if you enter plan mode from `dontAsk` mode, Claude Code can deny calls that would otherwise reach your callback. For what happens after the classifier refuses several calls in a row, see [Repeated-block thresholds](../02-Claude-Code-CLI/permission-modes.md#repeated-block-thresholds).
 
 In the TypeScript SDK, if you set `allowDangerouslySkipPermissions: true` alongside `permissionMode: 'plan'`, file edits still reach your `canUseTool` callback. To switch a session that starts in plan mode to `bypassPermissions` later with `setPermissionMode()`, you need `allowDangerouslySkipPermissions` set from the start.
 

@@ -2,21 +2,15 @@
 title: "Detect changes in Security posture - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/detect-changes"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-13T06:21:31Z"
+fetched_at: "2026-12-20T06:22:54Z"
 tags: ["api", "security"]
 ---
 
+2.  [Compliance API](manage-claude-compliance-api.md)
+
 # Detect changes in Security posture
 
-Copy page
-
-
-
 Start from sample detection rules for Security posture activities in your SIEM: accepted risks, controls attested as Failed, unexpected editors, bursts of changes, and attestations that end automatically.
-
-Copy page
-
-
 
 
 
@@ -121,3 +115,5 @@ New values can appear in any of these fields.
 To see [the allowlist rule](#someone-outside-an-allowlist-changed-an-attestation) fire, choose someone who can attest and who is not on your list. Have that person attest to a control that has no attestation and whose result no one relies on, then clear it. Until it is cleared, the attestation can change that control’s result. Both activities can take a while to reach the Activity Feed.
 
 If you store these activities as Open Cybersecurity Schema Framework (OCSF) events, [Map Security posture events to OCSF](manage-claude-compliance-security-posture-ocsf-mapping.md) maps their fields.
+
+[PreviousSend events to your SIEM](manage-claude-compliance-security-posture-send-events.md)[NextMap events to OCSF](manage-claude-compliance-security-posture-ocsf-mapping.md)

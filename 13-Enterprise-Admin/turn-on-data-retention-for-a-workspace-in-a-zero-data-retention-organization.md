@@ -2,13 +2,11 @@
 title: "Turn on data retention for a Workspace in a zero data retention organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16824617-turn-on-data-retention-for-a-workspace-in-a-zero-data-retention-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-19T06:27:36Z"
+fetched_at: "2026-12-20T06:23:21Z"
 tags: ["enterprise"]
 ---
 
 # Turn on data retention for a Workspace in a zero data retention organization
-
-Updated today
 
 
 This article shows you how to turn on 30-day data retention for a Workspace in your Claude Console organization when your organization uses zero data retention (ZDR).

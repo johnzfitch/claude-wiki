@@ -2,7 +2,7 @@
 title: "Claude Team plan for scientists | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16634237-claude-team-plan-for-scientists"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-19T06:27:11Z"
+fetched_at: "2026-12-20T06:23:33Z"
 tags: ["billing"]
 ---
 
@@ -29,7 +29,7 @@ This plan includes Claude Science. An Owner or Primary Owner needs to turn it on
 
 Premium seats add five times more usage and higher limits for long-running analyses.
 
-Claude Max, Ultra, and Team plans include monthly credits for the Claude API. On the Team plan for scientists, you’ll receive \$20 USD per Standard seat and \$100 USD per Premium seat. Credits for all seats are pooled into one monthly balance, capped at \$500. Learn more about **[monthly API credits for Max, Ultra, and Team plans](monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+Claude Max, Ultra, and Team plans include monthly credits for the Claude API. On the Team plan for scientists, you’ll receive \$20 USD per Standard seat and \$100 USD per Premium seat. Credits for all seats are pooled into one monthly balance, capped at \$500. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 ## What does it cost?
 

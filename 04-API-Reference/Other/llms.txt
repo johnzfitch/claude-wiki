@@ -910,8 +910,6 @@ Path: 04-API-Reference/Other/api-key-best-practices-keep-your-keys-safe-and-secu
 
 # API key best practices: keep your keys safe and secure
 
-Updated today
-
 
 API keys enable access to the Claude API, but they can pose significant security risks if not handled properly. Your API key is a digital key to your account. Much like a credit card number, if someone obtains and uses your API key, they incur charges on your behalf. This article outlines best practices for managing API keys to ensure they remain secure and prevent unauthorized access and charges to your Claude Console account.
 
@@ -15490,6 +15488,28 @@ If you are an alignment researcher and are interested in accessing the API for A
 
 ---
 
+## How can I get higher rate limits on the Claude API? | Claude Help Center
+
+Source: https://support.claude.com/en/articles/10366389-how-can-i-advance-my-claude-api-usage-to-tier-2
+Path: 04-API-Reference/Other/how-can-i-advance-my-claude-api-usage-to-tier-2.md
+
+# How can I get higher rate limits on the Claude API?
+
+October 30, 2026
+
+
+Usage tiers are assigned automatically. There's no deposit or purchase that moves you up, and you don't need to take any action.
+
+Claude Console organizations linked to a Team plan for monthly API credits move to at least the Build tier, so the full \$500 monthly credit fits under the organization’s spend limit. Claiming monthly API credits doesn’t otherwise change your usage tier. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
+
+If you need higher limits, you can request them in the Claude Console once you're using at least 50% of your current limits. You can view your tier and current limits in the **[Claude Console](usage-cache.md)**.
+
+For custom limits or committed capacity, **[contact our sales team](https://claude.com/contact-sales)**.
+
+Refer to **[our Claude Platform Docs](https://docs.claude.com/en/api/rate-limits)** to read more about rate limits and usage tiers.
+
+---
+
 ## How can I check connectivity to the Claude API? | Claude Help Center
 
 Source: https://support.claude.com/en/articles/13403291-how-can-i-check-connectivity-to-the-claude-api
@@ -15507,28 +15527,6 @@ You can programmatically verify your connection to the Claude API by following t
 2.  **Make a test request:** Use your API key to make a test request to the API. You can refer to our [Getting started documentation](../Endpoints/overview.md#examples) for an example.
 
 3.  **Verify request success:** Check if your test request is successful. This can include examining the response status code, response body, and any error messages.
-
----
-
-## How can I get higher rate limits on the Claude API? | Claude Help Center
-
-Source: https://support.claude.com/en/articles/10366389-how-can-i-get-higher-rate-limits-on-the-claude-api
-Path: 04-API-Reference/Other/how-can-i-get-higher-rate-limits-on-the-claude-api.md
-
-# How can I get higher rate limits on the Claude API?
-
-October 30, 2026
-
-
-Usage tiers are assigned automatically. There's no deposit or purchase that moves you up, and you don't need to take any action.
-
-Claude Console organizations linked to a Team plan for monthly API credits move to at least the Build tier, so the full \$500 monthly credit fits under the organization’s spend limit. Claiming monthly API credits doesn’t otherwise change your usage tier. Learn more about **[monthly API credits for Max, Ultra, and Team plans](../../17-Billing-Plans/monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
-
-If you need higher limits, you can request them in the Claude Console once you're using at least 50% of your current limits. You can view your tier and current limits in the **[Claude Console](usage-cache.md)**.
-
-For custom limits or committed capacity, **[contact our sales team](https://claude.com/contact-sales)**.
-
-Refer to **[our Claude Platform Docs](https://docs.claude.com/en/api/rate-limits)** to read more about rate limits and usage tiers.
 
 ---
 
@@ -15719,7 +15717,7 @@ October 30, 2026
 
 To use the Claude API and the playground, add usage credits to your organization's balance. You’ll need to fill out some additional information about your organization and use case. Then, you’ll enter your payment details and fund your account.
 
-Claude Max, Ultra, and Team plans include monthly credits for the Claude API. If you’re a Max or Ultra subscriber, or a Team plan owner, you can link this Console organization to your plan to claim them. No payment method is needed to claim or use the credits. Learn more about **[monthly API credits for Max, Ultra, and Team plans](../../17-Billing-Plans/monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
+Claude Max, Ultra, and Team plans include monthly credits for the Claude API. If you’re a Max or Ultra subscriber, or a Team plan owner, you can link this Console organization to your plan to claim them. No payment method is needed to claim or use the credits. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 Once you’ve purchased usage credits for your account, you’re ready to use the API in your commercial application. You can **[find more information on prepaid billing and credits here](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-api-usage)**.
 
@@ -15745,7 +15743,7 @@ This error usually indicates an issue on your end, potentially related to your f
 
 - Ensure you're not using a VPN when running the request.
 
-If you need to [contact our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support) for further assistance, you can do so by clicking on the message icon in the bottom right of our Help Center, or by clicking your initials in the lower left corner of your Claude Console account, then "Get help."
+If you need to [contact our Support team](../../15-Claude-AI-Features/how-to-get-support.md) for further assistance, you can do so by clicking on the message icon in the bottom right of our Help Center, or by clicking your initials in the lower left corner of your Claude Console account, then "Get help."
 
 ---
 
@@ -16952,7 +16950,7 @@ A key that you create in claude.ai is for your organization only. For a key that
 
 ## Keys under Centralized Management
 
-To create a key that works across all organizations under your parent organization, your parent organization must be enrolled in [Centralized Management](../../15-Claude-AI-Features/get-started-with-centralized-management.md) and include a Claude Enterprise organization. Otherwise, create a key in each organization. Existing keys from claude.ai or the Claude Console that work across all organizations keep that access.
+To create a key that works across all organizations under your parent organization, your parent organization must be enrolled in [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management) and include a Claude Enterprise organization. Otherwise, create a key in each organization. Existing keys from claude.ai or the Claude Console that work across all organizations keep that access.
 
 Create and delete these keys on the [API keys page of admin.claude.com](https://admin.claude.com/api-keys), under **Identity and access**. The role you need depends on the key’s scopes:
 
@@ -23884,7 +23882,7 @@ To record these activities for members on other domains, verify those domains.
 
 If your parent organization requires SSO, a newly verified domain requires it too, for the same products. Everyone with an email address on that domain, member or not, must then sign in with SSO. In that case, anyone who is not set up in your identity provider cannot sign in.
 
-To verify a domain, follow the **Verify your domain(s)** step in [Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso). Each subdomain counts separately: verifying `example.com` does not cover `eu.example.com`. Recording starts when you verify a domain, and the feed does not backfill earlier activity. The feed does not record these activities for members whose domain you cannot verify, such as `gmail.com`.
+To verify a domain, follow the **Verify your domain(s)** step in [Set up single sign-on (SSO)](../../21-Account-Support/set-up-single-sign-on-sso.md). Each subdomain counts separately: verifying `example.com` does not cover `eu.example.com`. Recording starts when you verify a domain, and the feed does not backfill earlier activity. The feed does not record these activities for members whose domain you cannot verify, such as `gmail.com`.
 
 ## Microsoft Purview sensitivity labels (MIP labels)
 
@@ -23973,7 +23971,7 @@ A Compliance Access Key with `read:compliance_user_data` can read every chat, fi
 
     Enabling the Compliance API starts activity recording and, for Claude Enterprise organizations, transcript capture for [local sessions](manage-claude-compliance-sessions.md#retrieve-local-sessions) (sessions on users’ machines). Where you enable it depends on how your organization is set up:
 
-    - **Claude Enterprise organizations:** The primary owner enables the Compliance API on the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**API** under **Organization settings**). If your parent organization is enrolled in [Centralized Management](../../15-Claude-AI-Features/get-started-with-centralized-management.md), a parent organization owner enables it on the [API keys page of admin.claude.com](https://admin.claude.com/api-keys) instead. Enablement occurs at the parent organization level and cascades to every linked organization, both claude.ai and Claude Console.
+    - **Claude Enterprise organizations:** The primary owner enables the Compliance API on the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**API** under **Organization settings**). If your parent organization is enrolled in [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management), a parent organization owner enables it on the [API keys page of admin.claude.com](https://admin.claude.com/api-keys) instead. Enablement occurs at the parent organization level and cascades to every linked organization, both claude.ai and Claude Console.
     - **Standalone Claude Console organizations:** An organization admin turns on the **Compliance API** toggle on the [Compliance](spending-cost.md) page (`platform.claude.com/data-controls/compliance`) in the Claude Console. The change takes effect immediately.
     - **Claude Console organizations linked to a parent organization, without EFS:** There is nothing to turn on in Claude Console. Ask whoever manages your parent organization to enable the Compliance API, or contact your account team.
     - **Claude Platform on AWS organizations:** With the Admin role, [open the Claude Console](../Guides/build-with-claude-claude-platform-on-aws.md#using-the-claude-console). Then, turn on the **Compliance API** toggle on the [Compliance](spending-cost.md) page. You can also call [Update Compliance Settings](../Endpoints/organization-compliance-settings-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. with AWS credentials. Either way, your IAM principal needs the `UpdateComplianceSettings` action on `Resource: "*"`.
@@ -25261,7 +25259,7 @@ API key has expired.
 **Fix:** Handle each message as follows:
 
 - For `API key is invalid.`, compare the value your client sends with the secret you stored when you created the key. The full secret is shown only once, so if your stored copy is wrong, create a new key.
-- For `API key has been deactivated.`, re-enable the key if it was only disabled. Re-enable a Compliance Access Key on the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**API** under **Organization settings**). Re-enable a Console Admin API key on the [Admin keys](spending-cost.md) page (`platform.claude.com/keys/admin-keys`) in the Claude Console. If your parent organization is enrolled in [Centralized Management](../../15-Claude-AI-Features/get-started-with-centralized-management.md), a parent organization owner re-enables a key that works across all organizations. The owner does this on the [API keys page of admin.claude.com](https://admin.claude.com/api-keys). A deleted key cannot be restored, so create a new key.
+- For `API key has been deactivated.`, re-enable the key if it was only disabled. Re-enable a Compliance Access Key on the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**API** under **Organization settings**). Re-enable a Console Admin API key on the [Admin keys](spending-cost.md) page (`platform.claude.com/keys/admin-keys`) in the Claude Console. If your parent organization is enrolled in [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management), a parent organization owner re-enables a key that works across all organizations. The owner does this on the [API keys page of admin.claude.com](https://admin.claude.com/api-keys). A deleted key cannot be restored, so create a new key.
 - For `API key has expired.`, create a new key.
 
 To switch your integration to a new key, see [Manage and rotate keys](manage-claude-compliance-api-access.md#manage-and-rotate-keys).
@@ -25878,7 +25876,7 @@ To enable the Compliance API, see [Set up the Compliance API](manage-claude-comp
 
 ### Who can enable the Compliance API?
 
-For Claude Enterprise, the primary owner enables it for every linked organization at once. Under [Centralized Management](../../15-Claude-AI-Features/get-started-with-centralized-management.md), a parent organization owner does. For an eligible standalone Claude Console organization, an organization admin enables it. For other organizations, including those with Enterprise Frontier Safeguards, see [Set up the Compliance API](manage-claude-compliance-api-access.md#set-up-the-compliance-api).
+For Claude Enterprise, the primary owner enables it for every linked organization at once. Under [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management), a parent organization owner does. For an eligible standalone Claude Console organization, an organization admin enables it. For other organizations, including those with Enterprise Frontier Safeguards, see [Set up the Compliance API](manage-claude-compliance-api-access.md#set-up-the-compliance-api).
 
 ### Can I turn the Compliance API off after enabling it in Claude Console?
 
@@ -26021,7 +26019,7 @@ To test every endpoint, set up a Claude Enterprise sandbox organization linked t
 
 1.  **Provision the Claude Enterprise organization.** Contact your Anthropic representative to set up a Claude Enterprise sandbox organization. On an existing Claude Enterprise organization, the primary owner can [enable the Compliance API directly in claude.ai](manage-claude-compliance-api-access.md#set-up-the-compliance-api).
 2.  **Create the Claude Console organization.** Create a Claude Console organization yourself at `platform.claude.com` using the same email address.
-3.  **Link the two organizations.** Sign in as the primary owner of the Claude Enterprise organization and go to the [Organization and access](https://claude.ai/admin-settings/organization) page under **Organization settings** in claude.ai. Use the **Merge organizations** section to link the two under a shared parent. The section appears only when your organization has a parent organization and a verified domain. To verify a domain, follow the **Verify your domain(s)** step in [Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso). The section is hidden if your organization is a hybrid deployment or your parent organization is enrolled in [Centralized Management](../../15-Claude-AI-Features/get-started-with-centralized-management.md).
+3.  **Link the two organizations.** Sign in as the primary owner of the Claude Enterprise organization and go to the [Organization and access](https://claude.ai/admin-settings/organization) page under **Organization settings** in claude.ai. Use the **Merge organizations** section to link the two under a shared parent. The section appears only when your organization has a parent organization and a verified domain. To verify a domain, follow the **Verify your domain(s)** step in [Set up single sign-on (SSO)](../../21-Account-Support/set-up-single-sign-on-sso.md). The section is hidden if your organization is a hybrid deployment or your parent organization is enrolled in [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management).
 
 Once linked, follow [Set up the Compliance API](manage-claude-compliance-api-access.md) to create keys and start querying. Test organizations use the same enablement process as production organizations.
 
@@ -26746,17 +26744,11 @@ An attestation made before those settings applied might have a hidden comment. C
 Source: https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/check-events-against-results
 Path: 04-API-Reference/Other/manage-claude-compliance-security-posture-check-events-against-results.md
 
+2.  [Compliance API](manage-claude-compliance-api.md)
+
 # Check stored Security posture events against current results
 
-Copy page
-
-
-
 Once a day, compare the attestation activities your SIEM has stored with the endpoint’s current results and decide which mismatches need a person.
-
-Copy page
-
-
 
 
 
@@ -26860,6 +26852,8 @@ The daily check cannot find a missing activity for an attestation that the respo
 
 An organization that has returned a 200 and then returns a 404 on several runs in a row needs a person, once. Ask someone with access to the Security posture page whether the page was turned off for the organization (see [Security posture availability](manage-claude-compliance-security-posture-overview.md#availability)). If the page was not turned off, contact your Anthropic representative. The organization might have been deleted, or your access, Security posture, or the endpoint might have ended for the organization. Whatever the cause, resolve the organization’s placeholders and unresolved mismatches with no review, keep calling the organization, and reopen them if the organization returns a 200.
 
+[PreviousMap events to OCSF](manage-claude-compliance-security-posture-ocsf-mapping.md)[NextRefused saves](manage-claude-compliance-security-posture-refused-saves.md)
+
 ---
 
 ## Detect changes in Security posture - Claude Platform Docs
@@ -26867,17 +26861,11 @@ An organization that has returned a 200 and then returns a 404 on several runs i
 Source: https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/detect-changes
 Path: 04-API-Reference/Other/manage-claude-compliance-security-posture-detect-changes.md
 
+2.  [Compliance API](manage-claude-compliance-api.md)
+
 # Detect changes in Security posture
 
-Copy page
-
-
-
 Start from sample detection rules for Security posture activities in your SIEM: accepted risks, controls attested as Failed, unexpected editors, bursts of changes, and attestations that end automatically.
-
-Copy page
-
-
 
 
 
@@ -26983,6 +26971,8 @@ To see [the allowlist rule](#someone-outside-an-allowlist-changed-an-attestation
 
 If you store these activities as Open Cybersecurity Schema Framework (OCSF) events, [Map Security posture events to OCSF](manage-claude-compliance-security-posture-ocsf-mapping.md) maps their fields.
 
+[PreviousSend events to your SIEM](manage-claude-compliance-security-posture-send-events.md)[NextMap events to OCSF](manage-claude-compliance-security-posture-ocsf-mapping.md)
+
 ---
 
 ## Security posture events reference - Claude Platform Docs
@@ -26990,17 +26980,11 @@ If you store these activities as Open Cybersecurity Schema Framework (OCSF) even
 Source: https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/events-reference
 Path: 04-API-Reference/Other/manage-claude-compliance-security-posture-events-reference.md
 
+2.  [Compliance API](manage-claude-compliance-api.md)
+
 # Security posture events reference
 
-Copy page
-
-
-
 Look up the Activity Feed activities that record changes on the Security posture page: their fields and values, an example of each, and what the feed does not record.
-
-Copy page
-
-
 
 
 
@@ -27081,6 +27065,8 @@ Do not read the absence of an activity as a sign that nothing changed. For curre
 - Comments saved with an attestation, or any mark that one exists. Changing a comment takes a new save, which the feed records like any other save with the same value (see [`action` values](#action-values)).
 - Which kind of control an attestation is for: automatic, manual, or information-only.
 - Every change that could end an attestation: not all get a `lapsed` activity.
+
+[PreviousRefused saves](manage-claude-compliance-security-posture-refused-saves.md)[NextResults reference](manage-claude-compliance-security-posture-results-reference.md)
 
 ---
 
@@ -27221,17 +27207,11 @@ An `attested` activity maps to an event like this one, with sample values:
 Source: https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/overview
 Path: 04-API-Reference/Other/manage-claude-compliance-security-posture-overview.md
 
+2.  [Compliance API](manage-claude-compliance-api.md)
+
 # Security posture in the Compliance API
 
-Copy page
-
-
-
 Understand what the Compliance API exposes about the Security posture page (Security Center) in claude.ai and where to start.
-
-Copy page
-
-
 
 
 
@@ -27253,9 +27233,11 @@ To work with current results from the endpoint, use these pages:
 - To verify stored events, see [Check stored Security posture events against current results](manage-claude-compliance-security-posture-check-events-against-results.md).
 - If the endpoint and the page disagree, see [How an attestation shows in the response](manage-claude-compliance-security-posture-results-reference.md#how-an-attestation-shows-in-the-response).
 
-To learn who can see the Security posture page, attest on it, or turn it off and on, see [Roles for the Security posture page](manage-claude-compliance-security-posture-roles.md).
+For help with the Security posture page itself, use these pages:
 
-If the Security posture page refuses to save an attestation because of its comment, see [Refused saves on the Security posture page](manage-claude-compliance-security-posture-refused-saves.md).
+- To learn who can see the Security posture page, attest on it, or turn it off and on, see [Roles for the Security posture page](manage-claude-compliance-security-posture-roles.md).
+- If the Security posture page refuses to save an attestation because of its comment, see [Refused saves on the Security posture page](manage-claude-compliance-security-posture-refused-saves.md).
+- To learn how long Anthropic stores attestations and how they are encrypted, see [Attestation retention and encryption](manage-claude-compliance-security-posture-attestation-retention.md).
 
 To understand the data, read on.
 
@@ -27281,7 +27263,7 @@ An attestation is a person’s recorded statement of how the organization stands
 - Accepted risk (`accepted_risk`): the control is not in place, and the organization accepts the risk.
 - Failed (`control_failed`): the control is not in place.
 
-Someone who can attest does so on the page. The API reads attestations and cannot make them. The page can ask a question when someone attests and sometimes requires an answer. It stores the answer with the attestation as its comment, up to 2,000 characters (see [What Anthropic stores when someone attests](#what-anthropic-stores-when-someone-attests)). An Activity Feed activity never includes the comment or shows that one exists. The endpoint returns no comments either.
+Someone who can attest does so on the page. The API reads attestations and cannot make them. The page can ask a question when someone attests and sometimes requires an answer. It stores the answer with the attestation as its comment, up to 2,000 characters (see [Attestation retention and encryption](manage-claude-compliance-security-posture-attestation-retention.md)). An Activity Feed activity never includes the comment or shows that one exists. The endpoint returns no comments either.
 
 To learn who can attest, see [Roles for the Security posture page](manage-claude-compliance-security-posture-roles.md).
 
@@ -27348,19 +27330,9 @@ These values are personal data; your copies outlive the person’s membership. B
 
 ## What Anthropic stores when someone attests
 
-Anthropic stores one attestation for each control, including the value, when it was made, any end date, and the account of the person who attested. Attesting again replaces it unless the save is refused (see [Refused saves on the Security posture page](manage-claude-compliance-security-posture-refused-saves.md)).
+Anthropic stores a control’s latest attestation and any comment saved with it. Anthropic stores attestations even if your organization uses customer-managed encryption keys, zero data retention for Claude Code, or a HIPAA-ready Enterprise plan. For retention, encryption, and limits on saving comments, see [Attestation retention and encryption](manage-claude-compliance-security-posture-attestation-retention.md).
 
-Anthropic keeps storing an attestation after its end date arrives or it [ends automatically](#what-ends-an-attestation), until someone clears it or Anthropic deletes it with the organization. If the account of the person who attested is deleted, Anthropic keeps storing the attestation, which no longer says who attested. Any Activity Feed activities that this person caused still name them. Clearing or replacing the attestation removes nothing from the Activity Feed (see [Who can see who attested](#who-can-see-who-attested)).
-
-[Customer-managed encryption keys (CMEK)](manage-claude-cmek.md), [zero data retention (ZDR) for Claude Code](../../02-Claude-Code-CLI/zero-data-retention.md), and a [HIPAA-ready Enterprise plan](../../17-Billing-Plans/hipaa-ready-enterprise-plans.md) do not change what Anthropic stores of an attestation’s control, value, dates, and account. None of the three shortens how long Anthropic stores them. CMEK does not encrypt these fields.
-
-An attestation’s comment is the answer to the question that the Security posture page can ask when someone attests. Anthropic stores an attestation’s comment until someone clears the attestation or Anthropic deletes the comment with the organization. Attesting again can replace or remove the comment. A custom conversation retention period does not shorten how long Anthropic stores the attestation or the comment. Activity Feed activities never include the comment (see [What the feed does not record](manage-claude-compliance-security-posture-events-reference.md#what-the-feed-does-not-record)).
-
-Some organizations cannot save a comment with an attestation because of their data-handling settings, such as CMEK or ZDR. For those organizations, the Security posture page shows no comment box and asks for no answer when someone attests.
-
-If an organization saved a comment before those settings applied to it, the comment stays stored with its attestation. The Security posture page does not show that comment, and saving that attestation again can be refused or can delete the comment without showing it. See [If your organization cannot see the comment](manage-claude-compliance-security-posture-refused-saves.md#if-your-organization-cannot-see-the-comment).
-
-While Security posture is not available to an organization, Anthropic keeps storing its attestations and comments. In that time, nobody can see or clear them on the Security posture page.
+[PreviousDesign your integration](manage-claude-compliance-integration-patterns.md)[NextRoles](manage-claude-compliance-security-posture-roles.md)
 
 ---
 
@@ -27473,17 +27445,11 @@ The Activity Feed records the clear. The activity does not indicate that the cle
 Source: https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/results-reference
 Path: 04-API-Reference/Other/manage-claude-compliance-security-posture-results-reference.md
 
+2.  [Compliance API](manage-claude-compliance-api.md)
+
 # Security posture results reference
 
-Copy page
-
-
-
 Look up the Compliance API endpoint that returns an organization’s current Security posture results: the request, the response fields, what each status means, and the errors.
-
-Copy page
-
-
 
 
 
@@ -27779,6 +27745,8 @@ The endpoint evaluates every control when you call it, and `evaluated_at` is tha
 - A call stores no result and ends no attestation.
 - A request with either a key for the parent organization or a key for a single organization on Claude Enterprise records one `compliance_api_accessed` activity. It does so when the request passes the key, scope, and version checks without a query parameter, whether it succeeds or fails. The activity’s `url` names the organization read, and `organization_uuid` is `null` for a key for the parent organization.
 
+[PreviousEvents reference](manage-claude-compliance-security-posture-events-reference.md)[NextRetention and encryption](manage-claude-compliance-security-posture-attestation-retention.md)
+
 ---
 
 ## Roles for the Security posture page - Claude Platform Docs
@@ -27871,17 +27839,11 @@ The page can refuse to save an attestation because of its comment. Role does not
 Source: https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/send-events
 Path: 04-API-Reference/Other/manage-claude-compliance-security-posture-send-events.md
 
+2.  [Compliance API](manage-claude-compliance-api.md)
+
 # Send Security posture events to your SIEM
 
-Copy page
-
-
-
 Request the Security posture activities from the Compliance API Activity Feed, read one of them field by field, and keep your SIEM current with a scheduled read that catches late activities.
-
-Copy page
-
-
 
 
 
@@ -28003,6 +27965,8 @@ After someone attests to a control, run the loop until it stores the new activit
 ## Next steps
 
 To alert on the time you stored an activity, not on its `created_at`, see [Detect changes in Security posture](manage-claude-compliance-security-posture-detect-changes.md#before-you-write-a-rule). For the Open Cybersecurity Schema Framework (OCSF), see [Map Security posture events to OCSF](manage-claude-compliance-security-posture-ocsf-mapping.md). For current results, see [Security posture results reference](manage-claude-compliance-security-posture-results-reference.md).
+
+[PreviousRoles](manage-claude-compliance-security-posture-roles.md)[NextDetect changes](manage-claude-compliance-security-posture-detect-changes.md)
 
 ---
 
@@ -29201,7 +29165,7 @@ Through the vendor, approval covers only your company’s internal use, and the 
 
 - EFS is for your organization’s internal use only, unless Anthropic approves your company to [offer EFS to your customers](manage-claude-enterprise-frontier-safeguards-platforms.md).
 - An organization with [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) turned on can’t get EFS.
-- You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team or [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) which programs your organizations use. You can combine it with the [Cyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md).
+- You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team or [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) which programs your organizations use. You can combine it with the [Cyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md).
 
 On Claude Platform, accepting the terms gives access to EFS only to organizations that [don’t process protected health information (PHI)](manage-claude-enterprise-frontier-safeguards-setup-console.md#phi). A Business Associate Agreement (BAA) with Anthropic doesn’t change that. With one, EFS is not currently available on Claude Models on Google Cloud (Google managed) or Amazon Bedrock.
 
@@ -29225,7 +29189,7 @@ Universities and public bodies, such as government agencies, give different deta
 
 A separate legal entity, or a government-owned or controlled lab, enterprise, or fund, still gives its registration details.
 
-If the portal asks your government agency for a business check, ask your account team or [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support) before you start it.
+If the portal asks your government agency for a business check, ask your account team or [contact support](../../15-Claude-AI-Features/how-to-get-support.md) before you start it.
 
 ## 3. Link your organization and apply
 
@@ -29340,7 +29304,7 @@ The portal can accept an application from an organization that can’t use what 
 
 - EFS is for your organization’s internal use only, unless Anthropic approves your company to [offer EFS to your customers](manage-claude-enterprise-frontier-safeguards-platforms.md).
 - An organization with [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) turned on can’t get EFS.
-- You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team or [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) which programs your organizations use. You can combine it with the [Cyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md).
+- You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team or [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) which programs your organizations use. You can combine it with the [Cyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md).
 
 On Claude Platform, accepting the terms gives access to EFS only to organizations that [don’t process protected health information (PHI)](manage-claude-enterprise-frontier-safeguards-setup-console.md#phi). A Business Associate Agreement (BAA) with Anthropic doesn’t change that. With one, EFS is not currently available on Claude Models on Google Cloud (Google managed) or Amazon Bedrock.
 
@@ -29377,7 +29341,7 @@ Universities and public bodies, such as government agencies, give different deta
 
 A separate legal entity, or a government-owned or controlled lab, enterprise, or fund, still gives its registration details.
 
-If the portal asks your government agency for a business check, ask your account team or [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support) before you start it.
+If the portal asks your government agency for a business check, ask your account team or [contact support](../../15-Claude-AI-Features/how-to-get-support.md) before you start it.
 
 ## 3. Submit the application
 
@@ -29424,11 +29388,11 @@ Before you start, read [Plan your setup](manage-claude-enterprise-frontier-safeg
 - **How each organization is used:** Answer by real use, with the setup guide’s definitions of [internal use and customer use](manage-claude-enterprise-frontier-safeguards-setup-console.md#accept-the-terms-steps).
 - **Which organizations to link or create:** An organization can’t use EFS until it’s linked to your company in the portal. The portal creates a new organization only when you accept the terms.
 
-In the [Verification Portal](https://portal.anthropic.com), open **Enterprise Frontier Safeguards** under **Programs**. Click the setup button that it shows, such as **Finish setup**, and follow the prompts. They ask how each organization is used and whether it [processes PHI](manage-claude-enterprise-frontier-safeguards-setup-console.md#phi). If they don’t offer to link an organization that you need and don’t say why, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+In the [Verification Portal](https://portal.anthropic.com), open **Enterprise Frontier Safeguards** under **Programs**. Click the setup button that it shows, such as **Finish setup**, and follow the prompts. They ask how each organization is used and whether it [processes PHI](manage-claude-enterprise-frontier-safeguards-setup-console.md#phi). If they don’t offer to link an organization that you need and don’t say why, [contact support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 Stop at the terms and follow the section that fits what you decided.
 
-The portal doesn’t ask how your organization is used, so ask your account team or [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support) to set it to [internal use or customer use](manage-claude-enterprise-frontier-safeguards-setup-console.md#accept-the-terms-steps). Then, follow the section that fits what you need.
+The portal doesn’t ask how your organization is used, so ask your account team or [contact support](../../15-Claude-AI-Features/how-to-get-support.md) to set it to [internal use or customer use](manage-claude-enterprise-frontier-safeguards-setup-console.md#accept-the-terms-steps). Then, follow the section that fits what you need.
 
 ### Accept the EFS terms
 
@@ -38718,7 +38682,7 @@ Only eligible organizations can get Enterprise Frontier Safeguards. If Anthropic
 
 - EFS is for your organization’s internal use only, unless Anthropic approves your company to [offer EFS to your customers](manage-claude-enterprise-frontier-safeguards-platforms.md).
 - An organization with [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) turned on can’t get EFS.
-- You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team or [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) which programs your organizations use. You can combine it with the [Cyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md).
+- You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team or [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) which programs your organizations use. You can combine it with the [Cyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md).
 
 Accepting the terms changes more than the workspaces you plan to use. Read these main changes before you accept:
 
@@ -38758,7 +38722,7 @@ Some cases need another step:
 
 - If the portal’s **Enterprise Frontier Safeguards** card shows **Apply**, go to [Apply for Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-apply.md).
 - If the card shows **View**, your company already applied. If the application’s page shows **Finish setup**, click it to reach the terms. Otherwise, see [Wait for the decision](manage-claude-enterprise-frontier-safeguards-apply.md#wait-for-the-decision).
-- If you can’t open the portal or none of these cases explains why you have no access, ask your Anthropic account team or [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+- If you can’t open the portal or none of these cases explains why you have no access, ask your Anthropic account team or [contact support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 ## 1. Add cloud resources
 
@@ -38969,7 +38933,7 @@ Only eligible organizations can get Enterprise Frontier Safeguards. If Anthropic
 
 - EFS is for your organization’s internal use only, unless Anthropic approves your company to [offer EFS to your customers](manage-claude-enterprise-frontier-safeguards-platforms.md).
 - An organization with [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) turned on can’t get EFS.
-- You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team or [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) which programs your organizations use. You can combine it with the [Cyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md).
+- You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team or [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) which programs your organizations use. You can combine it with the [Cyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md).
 
 Accepting the terms changes more than the workspaces you plan to use. Read these main changes before you accept:
 
@@ -39009,7 +38973,7 @@ Some cases need another step:
 
 - If the portal’s **Enterprise Frontier Safeguards** card shows **Apply**, go to [Apply for Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-apply.md).
 - If the card shows **View**, your company already applied. If the application’s page shows **Finish setup**, click it to reach the terms. Otherwise, see [Wait for the decision](manage-claude-enterprise-frontier-safeguards-apply.md#wait-for-the-decision).
-- If you can’t open the portal or none of these cases explains why you have no access, ask your Anthropic account team or [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+- If you can’t open the portal or none of these cases explains why you have no access, ask your Anthropic account team or [contact support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 ## 1. Add cloud resources
 
@@ -39190,7 +39154,7 @@ In the [Verification Portal](https://portal.anthropic.com), you confirm which or
 
 - **PHI stays out of the whole organization.** A separate workspace isn’t enough, so run those workloads in an organization that doesn’t get EFS.
 - **The organization can’t turn on [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness).**
-- **Only [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) can remove the record.** Removing it can end the organization’s access to EFS and make its API requests fail.
+- **Only [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) can remove the record.** Removing it can end the organization’s access to EFS and make its API requests fail.
 
 ### If your company has or needs a BAA
 
@@ -39263,7 +39227,7 @@ Only eligible organizations can get Enterprise Frontier Safeguards. If Anthropic
 
 - EFS is for your organization’s internal use only, unless Anthropic approves your company to [offer EFS to your customers](manage-claude-enterprise-frontier-safeguards-platforms.md).
 - An organization with [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) turned on can’t get EFS.
-- You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team or [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) which programs your organizations use. You can combine it with the [Cyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md).
+- You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team or [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) which programs your organizations use. You can combine it with the [Cyber Verification Program](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md).
 
 Accepting the terms changes more than the workspaces you plan to use. Read these main changes before you accept:
 
@@ -39295,7 +39259,7 @@ Before you accept the terms, the Verification Portal can ask you to confirm that
 - Use phishing-resistant multi-factor authentication.
 - Separate traffic with workspaces within 2 weeks. For [**Customer use**](#accept-the-terms-steps), separate it with [user profiles](manage-claude-user-profiles.md) too.
 
-To check what a requirement covers, ask your Anthropic account team or [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support) before you accept.
+To check what a requirement covers, ask your Anthropic account team or [contact support](../../15-Claude-AI-Features/how-to-get-support.md) before you accept.
 
 ### Accept the terms
 
@@ -39306,7 +39270,7 @@ The Verification Portal can ask how your company uses your organization and othe
 
 
 
-You can’t switch from **Customer use** back to **Internal use** yourself, and you can’t remove a record that an organization doesn’t process PHI. [Contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+You can’t switch from **Customer use** back to **Internal use** yourself, and you can’t remove a record that an organization doesn’t process PHI. [Contact support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 If one organization has both uses, choose **Customer use**. The portal can create or link a separate **Internal use** organization for you. Either way, it links the two organizations, and that link can’t be undone. Then, move internal traffic to the **Internal use** organization.
 
@@ -39320,7 +39284,7 @@ Some cases need another step:
 - If the card shows **View**, your company already applied, so see [Wait for the decision](manage-claude-enterprise-frontier-safeguards-apply.md#wait-for-the-decision) on that page.
 - If a linked organization doesn’t process PHI but has no access to EFS, click **Change** at the end of the portal’s **Enterprise Frontier Safeguards** page and answer the PHI question. If you don’t see **Change** or the question, ask your account team. If you have a BAA and Legacy ZDR, read [If your company has or needs a BAA](#baa) first.
 - Support handles some switches from **Internal use** to **Customer use**. Examples include organizations whose company accepted the terms and organizations with [Cyber Verification Program](https://support.claude.com/en/articles/14604842) access or any form of [zero data retention](manage-claude-api-and-data-retention.md).
-- If you can’t sign in to the portal or none of these cases explains why you have no access, ask your Anthropic account team or [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+- If you can’t sign in to the portal or none of these cases explains why you have no access, ask your Anthropic account team or [contact support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 ## 2. Add cloud resources
 
@@ -40988,7 +40952,7 @@ Linking can leave one more thing to do:
 
 You can remove the access that you granted in step 4 at any time. The account’s page in the portal says how, under **How to revoke**. The account stays linked. For an AWS account or a Google Cloud project, you can’t [refresh the linked account](manage-claude-linked-cloud-accounts.md#refresh-a-linked-account) until you grant the access again.
 
-To unlink an account or move it to another organization, contact your account team or [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+To unlink an account or move it to another organization, contact your account team or [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 ## More on linked cloud accounts
 
@@ -41039,7 +41003,7 @@ Open the account from the **Linked accounts** page, and go by its status:
 | **Waiting for verification** | Click **Continue verification**. The account isn’t linked yet. |
 | **Verification failed** | Click **Retry verification**. The account isn’t linked yet. |
 | **In progress** | Wait. The account is linked, and Anthropic is still sharing your existing user profiles with it. |
-| **Taking longer than expected** | The account is linked, but sharing your existing user profiles with it has stalled. If the status stays, contact your account team or [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support). |
+| **Taking longer than expected** | The account is linked, but sharing your existing user profiles with it has stalled. If the status stays, contact your account team or [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md). |
 
 Until verification succeeds, the attempt is saved only in your browser, so other admins see the account as not linked.
 
@@ -41051,7 +41015,7 @@ A domain-restricted sharing policy allows IAM grants only to your organization�
 
 ## The portal says “This account is already linked somewhere else”
 
-Check whether another of your organizations holds the link. To move the account, contact your account team or [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support). An account can be linked in only one place at a time, so trying again doesn’t help.
+Check whether another of your organizations holds the link. To move the account, contact your account team or [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md). An account can be linked in only one place at a time, so trying again doesn’t help.
 
 ## The portal verifies an Azure subscription but doesn’t link it
 
@@ -41065,7 +41029,7 @@ Leave the setup in Azure as it is, because access was verified. If your own cust
 
 ## The portal says “Account limit reached”
 
-Contact your account team or [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) to link more accounts. Your organization already has the most accounts that it can link on the cloud that you selected.
+Contact your account team or [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) to link more accounts. Your organization already has the most accounts that it can link on the cloud that you selected.
 
 ## The portal says “Admin access needed”
 
@@ -41073,7 +41037,7 @@ Check that you’re signed in to the organization that you want to link from. If
 
 ## The portal says “You have view-only access here”
 
-Ask an admin of all the organizations that are linked to yours in the portal to link the account, or contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support). The page has no **Link account** button for you. Don’t switch to another organization to get the button, because you can’t move the link afterward.
+Ask an admin of all the organizations that are linked to yours in the portal to link the account, or contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md). The page has no **Link account** button for you. Don’t switch to another organization to get the button, because you can’t move the link afterward.
 
 ## Refresh says “Couldn’t verify access”
 
@@ -41082,7 +41046,7 @@ When you [refresh a linked account](manage-claude-linked-cloud-accounts.md#refre
 1.  On the **Linked accounts** page, click **Link account** and enter the same account. For a Google Cloud project, enter the project ID, not the number that the page lists.
 2.  Run the setup that the portal shows, click **I’ve granted access**, and then click **Verify**.
 
-The access might have been removed, set up in a way that the portal no longer accepts, or never set up. The account stays linked in the meantime. If the portal says “Account limit reached” when you click **Next**, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) and say that the account is already linked.
+The access might have been removed, set up in a way that the portal no longer accepts, or never set up. The account stays linked in the meantime. If the portal says “Account limit reached” when you click **Next**, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) and say that the account is already linked.
 
 ## Refresh doesn’t link a Claude Platform organization
 
@@ -41091,11 +41055,11 @@ Go by the message:
 | Message | What to do |
 |:---|:---|
 | “No Claude Platform organization was found for this account” | If you created the organization recently, click **Refresh** again in a few minutes. |
-| “The Claude Platform organization on this account is already managed under another Verification Portal profile” | Sign in as an admin of that organization, or contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support). |
+| “The Claude Platform organization on this account is already managed under another Verification Portal profile” | Sign in as an admin of that organization, or contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md). |
 
 ## Get more help
 
-Contact your Anthropic account team or [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support). Include your organization’s name, the account’s ID, and the exact message that you got.
+Contact your Anthropic account team or [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md). Include your organization’s name, the account’s ID, and the exact message that you got.
 
 ## More on linked cloud accounts
 
@@ -41243,7 +41207,7 @@ On Foundry, [Legacy ZDR](manage-claude-api-and-data-retention.md#zero-data-reten
 - **Where it’s enabled:** On Foundry, Legacy ZDR is off unless Anthropic has enabled it for your Azure subscription. ZDR on a Claude Console organization or on another Azure subscription doesn’t carry over.
 - **What it covers:** Legacy ZDR covers the features that the [feature eligibility table](manage-claude-api-and-data-retention.md#feature-eligibility) marks as eligible. To check which of them Microsoft Foundry offers, see [Feature support on Claude in Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md#feature-support). For exclusions, see [What Legacy ZDR does not cover](manage-claude-api-and-data-retention.md#what-zdr-does-not-cover).
 - **[Self-hosted Claude Managed Agents](managed-agents-self-hosted.md):** If Legacy ZDR is enabled for the subscription that holds your Foundry resource, it covers your server’s model calls in the same way as other Foundry calls.
-- **Models that require 30-day retention:** [Covered Models](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements) require 30-day data retention and aren’t available under Legacy ZDR unless expressly authorized by Anthropic. To use these models on Foundry, follow the [Data retention practices for Covered Models](../../20-Models/data-retention-practices-for-covered-models.md) support article. Use the article instead of the Claude Console steps in the [Enable 30-day retention for a workspace](manage-claude-api-and-data-retention.md#enable-30-day-retention-for-a-workspace) section.
+- **Models that require 30-day retention:** [Covered Models](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements) require 30-day data retention and aren’t available under Legacy ZDR unless expressly authorized by Anthropic. To use these models on Foundry, follow the [Data retention practices for Covered Models](https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models) support article. Use the article instead of the Claude Console steps in the [Enable 30-day retention for a workspace](manage-claude-api-and-data-retention.md#enable-30-day-retention-for-a-workspace) section.
 
 ## HIPAA readiness
 
@@ -41360,7 +41324,7 @@ While Anthropic reviews the app, its status is **In review**. For the outcomes, 
 
 - **The domain still shows Not proven yet:** A DNS change can take up to 48 hours to take effect. You can close the dialog box and come back later. If you were publishing, click **Publish app** again. If you were changing a live app, make the same edit again, and the Console gives you the same record until it expires.
 - **Check says that the record has expired:** The DNS record works for 30 days from when the Console first shows it. After that, click **Get a new record** and add the new record. A domain that shows **Proven** stays proven.
-- **The dialog box shows a message in place of a record:** For example, the message can say that your organization already has 20 domain names. You can’t continue until that is resolved. If you need help, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+- **The dialog box shows a message in place of a record:** For example, the message can say that your organization already has 20 domain names. You can’t continue until that is resolved. If you need help, [contact support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 ### Domain rules
 
@@ -41382,7 +41346,7 @@ During the review and after a **Not approved** result, your test users keep thei
 
 ### If the app isn’t approved
 
-You can’t publish the app again yourself. To ask about the decision, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support). You can still [change the app](#change-an-app-that-isnt-live), but a change doesn’t start a new review.
+You can’t publish the app again yourself. To ask about the decision, [contact support](../../15-Claude-AI-Features/how-to-get-support.md). You can still [change the app](#change-an-app-that-isnt-live), but a change doesn’t start a new review.
 
 ## Change a live app
 
@@ -42210,7 +42174,7 @@ For most refusals, the revocation endpoint returns HTTP 400 and a JSON body with
 | `invalid_request` | A parameter is missing or invalid: none or more than one of `token`, `connection_id`, and `user_profile_id`, a malformed ID, or a credential in the URL query string |
 | `invalid_request` | The user profile has too many connections for one request. It might have ended some, so end the rest with each `connection_id`. |
 | `invalid_client` | `auth.claude.com` couldn’t authenticate your app. Check your client assertion against [Client assertion claims](#client-assertion-claims). Your app’s **Client authentication history** doesn’t record this endpoint. |
-| `unauthorized_client` | Your app isn’t set up for this request. Contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or your Anthropic account team if you have one. |
+| `unauthorized_client` | Your app isn’t set up for this request. Contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or your Anthropic account team if you have one. |
 
 Other refusals carry only a status, and their body might not be JSON. When such a body is JSON, its `error` is an object, not a string:
 
@@ -42575,7 +42539,7 @@ If you changed or archived the operator service account, every refresh of a work
 
 **Stop sending it:** Stop refreshing that customer. `invalid_grant` usually means one of these, and the response doesn’t say which, so check the first two before you link anyone again:
 
-- The customer’s organization is suspended. Don’t unlink the customer, and keep the refresh token: it works again after the suspension ends. To find out, ask [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or your Anthropic account team if you have one.
+- The customer’s organization is suspended. Don’t unlink the customer, and keep the refresh token: it works again after the suspension ends. To find out, ask [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or your Anthropic account team if you have one.
 - Every customer’s refresh got `invalid_grant` at the same time. Look for a cause on your side, such as an [archived workspace](manage-claude-oauth-apps-linked-billing-set-up-your-app.md#if-you-move-to-another-workspace).
 - The token expired or was already used, the connection ended, or its workspace was archived. [Link the customer again](manage-claude-oauth-apps-linked-billing-manage-customers.md#link-a-customer-again).
 
@@ -43014,7 +42978,7 @@ Check your app’s setup in the Claude Console, fix what’s missing, and exchan
 
 A saved change can take a few minutes to reach `auth.claude.com`, so if the exchange is refused again, wait and retry. If the code expires first, send the customer to approve again.
 
-If the Console says that the service account no longer exists, see [If you change the service account](manage-claude-oauth-apps-linked-billing-set-up-your-app.md#if-you-change-the-service-account). For any other cause, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or your Anthropic account team if you have one.
+If the Console says that the service account no longer exists, see [If you change the service account](manage-claude-oauth-apps-linked-billing-set-up-your-app.md#if-you-change-the-service-account). For any other cause, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or your Anthropic account team if you have one.
 
 ## While billing
 
@@ -43075,7 +43039,7 @@ Check these causes in order:
 4.  **The connection status reads `connected`, and the request is still refused.**
     - **A new connection:** A new connection usually works at once, but it can take about 10 seconds after the code exchange. If the connection is that new, wait until about 10 seconds have passed since the exchange and then send the request once more.
     - **An earlier connection’s access token:** A customer’s access token works only for the connection that issued it. After that connection ends, a request with its token can get this error or a [`401 authentication_error`](#authentication-error), even if the customer has linked again. Use the new connection’s access token.
-    - **Neither:** Send a refused request’s ID to [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or to your Anthropic account team if you have one.
+    - **Neither:** Send a refused request’s ID to [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or to your Anthropic account team if you have one.
 
 ### 403 `user_profile_not_billable`
 
@@ -43090,7 +43054,7 @@ Check these causes in order:
 3.  **The customer’s organization.** You can’t see its status from your side, so ask the customer how their organization pays for its Claude API usage.
     - **It isn’t eligible:** It must [pay Anthropic directly](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md#eligible-customers). Some organizations billed through a cloud marketplace can link, and then every request that you bill to them gets this error.
     - **It has no billing set up:** A new organization can link before it has billing set up. Until then, it gets this error, not the out-of-credit `402`. Ask the customer to buy credits on their [Billing page](spending-cost.md) and then send the request again. A purchase can take some time to apply, so if you still get this error or [`linked_organization_spend_limit_reached`](#linked-organization-spend-limit-reached), try again later.
-4.  **Something only Anthropic can see.** The customer shows as **Linked**, and your request is correct. Send a refused request’s ID to [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or to your Anthropic account team if you have one.
+4.  **Something only Anthropic can see.** The customer shows as **Linked**, and your request is correct. Send a refused request’s ID to [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or to your Anthropic account team if you have one.
 
 ### 403 `linked_billing_required`
 
@@ -44458,7 +44422,7 @@ After you change or archive the operator service account, `auth.claude.com` refu
 
 To recover, make sure that your back end authenticates as the new operator service account. The account must be a member of the app’s default workspace. Then, link again each customer whose tokens you use. Customers whom you bill only as the operator service account need nothing more.
 
-**If you archived it:** Nothing can bill as your app, and `auth.claude.com` refuses every code exchange, until the app has a new operator service account. The Console says that the service account no longer exists and displays a **Delete app** button, but you don’t need to delete the app. If the app’s default workspace is archived too, the Console can’t select a new service account: contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+**If you archived it:** Nothing can bill as your app, and `auth.claude.com` refuses every code exchange, until the app has a new operator service account. The Console says that the service account no longer exists and displays a **Delete app** button, but you don’t need to delete the app. If the app’s default workspace is archived too, the Console can’t select a new service account: contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 A person with the Admin or Billing role at each customer has to link again, so agree on a time with them first. Then:
 
@@ -44721,11 +44685,11 @@ When you change a live app, the Console asks you to prove a domain only if you c
 
 - **The domain still reads Not proven:** The DNS change hasn’t taken effect. Close the dialog box and come back later. If you were publishing, click **Publish app** again. If you were changing a live app, make the same edit again: the Console gives you the same record until it expires.
 - **Check says that the record has expired:** A record works for 30 days from when the Console first displays it. Click **Get a new record** and add the new record.
-- **The dialog box displays a message in place of a record:** The message might say, for example, that your organization already has 20 domain names. You can’t continue until that’s resolved. For help, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+- **The dialog box displays a message in place of a record:** The message might say, for example, that your organization already has 20 domain names. You can’t continue until that’s resolved. For help, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 ### If the app isn’t approved
 
-You can’t publish the app again yourself, and a change doesn’t start a new review. To ask for another review, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support). After a rejected change to a live app, the change stays in effect, and new connections stay limited to your test users.
+You can’t publish the app again yourself, and a change doesn’t start a new review. To ask for another review, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md). After a rejected change to a live app, the change stays in effect, and new connections stay limited to your test users.
 
 ### While a change is in review or not approved
 
@@ -49742,7 +49706,7 @@ The response holds the tags that are left.
 
 To see the totals, open the [spend by project or tag](https://claude.ai/admin-settings/usage/projects) page under **Organization settings** in claude.ai and group by your tag key. To get usage and cost by project tag from your own systems, see [Report usage and cost by project and project tag](manage-claude-usage-cost-analytics-api-projects-and-project-tags.md).
 
-The spend page’s totals include tags on chats and sessions. To include them in your own reports, see [Include chat and session tags in a report](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags).
+The spend page’s totals include tags on chats and sessions. To include them in your own reports, see [Include chat and session tags in a report](manage-claude-usage-cost-analytics-api-projects-and-project-tags-chat-and-session-tags.md).
 
 ## Considerations
 
@@ -51283,6 +51247,123 @@ Generated request and response schemas for the increase-request endpoints.
 [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md)
 
 Track token usage and costs for your organization.
+
+---
+
+## Include chat and session tags in a report - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags
+Path: 04-API-Reference/Other/manage-claude-usage-cost-analytics-api-projects-and-project-tags-chat-and-session-tags.md
+
+2.  [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md)
+3.  [Report by project and project tag](manage-claude-usage-cost-analytics-api-projects-and-project-tags.md)
+
+# Include chat and session tags in a report
+
+Report Claude Enterprise usage and cost by tag, such as a cost code, across projects, chats, and sessions.
+
+Chat and session tags label work outside claude.ai projects, in chats and in Claude Code and Cowork sessions. A [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) report can count that work along with your projects. These reports are in beta for eligible Claude Enterprise organizations.
+
+## When to use chat and session tags
+
+Use chat and session tags when you:
+
+- Charge costs back to departments or clients, and some of their work isn’t in a project
+- Want to find out who has usage that isn’t assigned to a department
+
+To count only project tags, use a [report by project tag](manage-claude-usage-cost-analytics-api-projects-and-project-tags.md).
+
+## How chat and session tags work
+
+A project has the tag `cost_code` set to `CC-4410` and costs \$200 USD. A chat outside it has the same tag and costs \$50 USD. With chat and session tags, the total for `CC-4410` is \$250 USD. A report by project tag shows \$200 USD and lists the rest with no value.
+
+Usage in a project counts toward the project’s value. Usage outside a project counts toward the value on its chat or session.
+
+## Before you begin
+
+You need the following:
+
+- **Access, a tag key, and an Analytics API key:** Complete the [prerequisites for a report by project tag](manage-claude-usage-cost-analytics-api-projects-and-project-tags.md#before-you-begin). Tagged projects are optional.
+- **A tag that members can add to chats and sessions:** On the [tags page](https://claude.ai/admin-settings/tags) in claude.ai, an owner sets the tag’s **Chats and sessions** setting to **Optional** or **Required**.
+
+Members can then [tag a chat or session](../../15-Claude-AI-Features/track-spend-by-cost-code-with-project-tags.md) that isn’t in a project.
+
+## Get a month’s cost by tag
+
+Group by `tags.claude_apps[cost_code]` to get December’s cost for each `cost_code` value across projects, chats, and sessions. Put your own tag key in place of `cost_code` wherever it appears. Keep `claude_apps` as written. Set `ANTHROPIC_API_KEY` to your Analytics API key.
+
+cURL
+
+CLI
+
+Python
+
+TypeScript
+
+C#
+
+Go
+
+Java
+
+PHP
+
+Ruby
+
+Rust
+
+LanguagePython
+
+Python
+
+
+
+```python
+client = anthropic.Anthropic()
+
+rows = client.beta.organization.analytics.cost.list(
+    starting_at="2026-12-01T00:00:00Z",
+    ending_at="2027-01-01T00:00:00Z",
+    group_by=["tags.claude_apps[cost_code]"],
+    limit=1000,
+)
+
+for row in rows:
+    tags = row.group.tags or {}
+    cost_code = tags.get("claude_apps", {}).get("cost_code")
+    print(f"{cost_code}: {row.cost.amount} cents")
+```
+
+The response has one row for each tag value that has usage or cost, plus one for usage with no value. A row’s `group` holds its value:
+
+```python
+{ "tags": { "claude_apps": { "cost_code": "CC-4410" } } }
+```
+
+
+
+Amounts are in cents. The guide to reports by project tag says [what amounts include and how to get every page](manage-claude-usage-cost-analytics-api-projects-and-project-tags.md#request-the-report).
+
+## Change what the report covers
+
+Start from the same request, and change it as follows:
+
+| To get | Change |
+|----|----|
+| The part of each value’s cost that comes from projects | Also group by `claude_project_id`. For each value, add up the rows that have a project ID. |
+| Who has usage with no tag value | Group by `actor` in place of the tag, and add a [`claude_apps` filter](manage-claude-usage-cost-analytics-api-projects-and-project-tags-rules-and-limits.md#chat-and-session-tags) with an empty value. In a URL, that’s `tags[claude_apps][cost_code][]=`. |
+
+Before you change the range or add another dimension, check the [limits on grouping by `tags.claude_apps`](manage-claude-usage-cost-analytics-api-projects-and-project-tags-rules-and-limits.md#limits-on-grouping-by-claude-apps).
+
+## Considerations
+
+The [considerations for a report by project tag](manage-claude-usage-cost-analytics-api-projects-and-project-tags.md#considerations) apply here too. Also plan for the following:
+
+- **Earlier usage:** Usage keeps its value if someone later changes the tag or moves the chat or session into or out of a project. [Some older usage](manage-claude-usage-cost-analytics-api-projects-and-project-tags-rules-and-limits.md#which-usage-can-change-projects) is an exception after a move.
+- **Cost with no value:** Some cost [has no tag value](manage-claude-usage-cost-analytics-api-projects-and-project-tags-troubleshooting.md#claude-apps-value-is-null), even for a member who tags all their work.
+- **Unknown values:** A value that [starts with `anthropic:unknown`](manage-claude-usage-cost-analytics-api-projects-and-project-tags-troubleshooting.md#a-tag-value-starts-with-anthropic-unknown) isn’t one of the tag’s values.
+
+[PreviousReport by project and project tag](manage-claude-usage-cost-analytics-api-projects-and-project-tags.md)[NextRules and limits for reports by project and project tag](manage-claude-usage-cost-analytics-api-projects-and-project-tags-rules-and-limits.md)
 
 ---
 
@@ -54169,7 +54250,7 @@ Let Claude Code add user profiles to your code
 
 You need the following:
 
-- **An organization for end-customer traffic:** You create user profiles in the organization that serves your end customers. To find out whether your own usage needs an organization of its own, ask your account team or, if you don’t have one, [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+- **An organization for end-customer traffic:** You create user profiles in the organization that serves your end customers. To find out whether your own usage needs an organization of its own, ask your account team or, if you don’t have one, [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 - **Credentials for that organization:** To create and manage user profiles, use a [workload identity federation](manage-claude-workload-identity-federation.md) or OAuth token with the `workspace:developer` scope, or a Developer API key. A workload identity federation token is a short-lived Anthropic token that you get in exchange for one from your own identity provider. The credential also needs [the developer role or higher](#which-role-a-credential-needs). A person needs it in the organization, because a workspace role isn’t enough. To send user profile IDs, any credential from that organization that can call the Messages API works. You don’t need an Admin API key.
 - **On a Microsoft Foundry deployment hosted on Anthropic, a linked organization:** The organization that holds your Foundry resource has to be linked to the one that holds your user profiles. Until then, your Foundry requests can’t carry those user profile IDs. See [If you use Microsoft Foundry](manage-claude-user-profiles-platforms.md#microsoft-foundry).
 
@@ -55010,7 +55091,7 @@ Whether you need user profiles depends on who the requests are for:
 
 An end customer’s approval for an Anthropic program, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842), belongs to them, not to your platform. For how it might apply through your platform, see [Send an end customer a link to the Verification Portal](manage-claude-user-profiles-verification-portal.md).
 
-If Anthropic hasn’t told you that your platform needs user profiles, or you aren’t sure about part of your product, ask your account team. If you don’t have one, ask [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+If Anthropic hasn’t told you that your platform needs user profiles, or you aren’t sure about part of your product, ask your account team. If you don’t have one, ask [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 End users are the people outside your company who use your product or service. If your end users cannot direct or prompt the model, ask your account team before you create any user profiles.
 
@@ -60693,27 +60774,31 @@ Path: 04-API-Reference/Other/managed-agents-amazon-bedrock.md
 
 # Claude Managed Agents for Amazon Bedrock
 
-Copy page
+Set up the SDK to call Claude Managed Agents on Amazon Bedrock, and see what differs from the other guides.
 
-
+[Claude Managed Agents](managed-agents-overview.md) is available in beta on Amazon Bedrock, where AWS operates and bills it. You send requests to Amazon Bedrock and sign them with your AWS credentials.
 
-Set up the SDK to call Claude Managed Agents on Amazon Bedrock, and see the default permission policies there.
+The other Claude Managed Agents guides describe the Claude API, so check [what differs on Amazon Bedrock](#what-differs-from-the-other-guides) before you follow them.
 
-Copy page
+The agent’s built-in tools, its [agent toolset](managed-agents-tools.md), run in a sandbox in your own AWS account or on your own machine. You [choose the sandbox for each session](#choose-the-sessions-sandbox).
 
-
+Claude Managed Agents on Amazon Bedrock works with these AWS services:
 
-[Claude Managed Agents](managed-agents-overview.md) is available in beta on Amazon Bedrock, where AWS operates and bills it. You send requests to Amazon Bedrock and sign them with your AWS credentials. The agent’s built-in tools run in your own AWS account or on your own machine.
+- **Amazon Bedrock AgentCore Runtime** runs the built-in tools in your AWS account and gives each session its own container.
+- **Amazon Bedrock AgentCore Gateway** gives agents their MCP tools. These tools include AWS’s Web Search Tool, which AWS describes on its [Add tools and skills](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-tools.html) page. The session’s IAM role and the gateway’s own authorization control access to the tools.
+- **Amazon EventBridge Scheduler** can start sessions on a schedule.
 
-Claude Managed Agents on Amazon Bedrock works with other AWS services. When the agent’s built-in tools run on Amazon Bedrock AgentCore Runtime in your AWS account, each session gets its own container. Agents reach MCP tools through Amazon Bedrock AgentCore Gateway, which controls access with the IAM roles you define. You can use Amazon EventBridge to run agents on a schedule. For integration details, see AWS’s documentation.
+## Before you begin
 
-## Set up your AWS account
-
-To set up your AWS account, create an agent, and run a session, see [AWS’s documentation for Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html). AWS’s documentation also lists where the API on Amazon Bedrock differs from the Anthropic-hosted service.
+Follow [AWS’s guide to Claude Managed Agents](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html), which has the integration details, to set up your AWS account, your IAM roles, and the sandbox.
 
 ## Set up the SDK
 
 The SDK calls Claude Managed Agents through a different client from the one in [Claude in Amazon Bedrock (`bedrock-mantle`)](../Guides/build-with-claude-claude-in-amazon-bedrock.md#making-your-first-request).
+
+That page’s bearer tokens and model IDs don’t work with Claude Managed Agents.
+
+Without an SDK, use the REST API reference that [AWS’s guide to Claude Managed Agents](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html) links to.
 
 1.  1
 
@@ -60723,9 +60808,13 @@ The SDK calls Claude Managed Agents through a different client from the one in [
 
 2.  2
 
-    ### Set your environment variables
+    ### Set your credentials and region
 
-    Set `AWS_REGION` to a [region where Claude Managed Agents is available](../Guides/build-with-claude-claude-in-amazon-bedrock.md#claude-managed-agents-regions). Unset `AWS_BEARER_TOKEN_BEDROCK` so that the client signs your requests with your AWS credentials.
+    Set up your environment as follows:
+
+    - Use an IAM role’s credentials to sign requests.
+    - Set `AWS_REGION` to a [region where Claude Managed Agents is available](../Guides/build-with-claude-claude-in-amazon-bedrock.md#claude-managed-agents-regions).
+    - Unset `AWS_BEARER_TOKEN_BEDROCK` so that the client signs your requests with your AWS credentials.
 
 3.  3
 
@@ -60742,9 +60831,11 @@ The SDK calls Claude Managed Agents through a different client from the one in [
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -60752,6 +60843,20 @@ The SDK calls Claude Managed Agents through a different client from the one in [
 
     client = AnthropicBedrock()
     ```
+
+### If the client can’t get your role’s credentials
+
+First, upgrade to the latest version of the SDK.
+
+If that doesn’t help, use AWS CLI version 2 to load the credentials from your AWS profile into your shell. Replace `my-profile` with your profile’s name:
+
+```python
+eval "$(aws configure export-credentials --profile my-profile --format env)"
+```
+
+
+
+In that shell, these credentials take priority over `AWS_PROFILE`. When they expire, run the command again and restart your program.
 
 ## Find agents, sessions, and memory stores
 
@@ -60763,20 +60868,126 @@ On Amazon Bedrock, the SDK supports three Claude Managed Agents resources. Use t
 | Sessions      | `client.beta.sessions`      |
 | Memory stores | `client.beta.memory_stores` |
 
-These resources also have their own parameter types, such as `BedrockAgentCreateParams` for creating an agent. That type requires `execution_identity`. For the values that `execution_identity` and `model` take, see [AWS’s documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html).
+These resources also have their own parameter types, such as `BedrockAgentCreateParams` for creating an agent. These types show the fields of each request.
+
+## Set the agent’s model and role
+
+When you create an agent, set its `model` to the [inference profile](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) ID of a Claude model, such as `us.anthropic.claude-sonnet-5-5` in a US region. The ID’s prefix, such as `us.`, `eu.`, or `global.`, determines where the model runs. For the IDs that each region offers, see AWS’s [Supported Regions and models for inference profiles](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html).
+
+Also set `execution_identity`, which Amazon Bedrock requires. It names the IAM role that the agent’s sessions run as, unless a session names another role. In a coordinator’s session, subagents run as the session’s role, not their own agent’s.
+
+The session’s role needs different permissions from the role that signs your requests. Claude Managed Agents has its own `bedrock:` IAM actions. [AWS’s guide to Claude Managed Agents](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html) lists the permissions for both roles.
+
+For the format of `execution_identity` and sample requests, see AWS’s [Run your first agent on Amazon Bedrock AgentCore Runtime](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-first-agent.html).
+
+## Choose the session’s sandbox
+
+When you create a session, set its `environment_id` to the Amazon Resource Name (ARN) of the sandbox where its tools run:
+
+- **In your AWS account:** Use the ARN of your AgentCore Runtime or one of its endpoints.
+- **On your own machine:** Use your Amazon Bedrock project’s [self-hosted environment ARN](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-self-hosted.html).
+
+## What differs from the other guides
+
+These are the main differences, by guide:
+
+| Guide | On Amazon Bedrock |
+|----|----|
+| [Define your agent](managed-agents-agent-setup.md) | A new agent needs an [inference profile ID and an IAM role](#set-the-agents-model-and-role). |
+| [Start a session](managed-agents-sessions.md) | There is no environments API. The environment ID is an [ARN that selects the sandbox](#choose-the-sessions-sandbox). |
+| [Tools](managed-agents-tools.md) | Web search and web fetch are not available. Naming either one in the agent toolset’s `configs`, even to turn it off, returns a 400 error. |
+| [MCP connector](managed-agents-mcp-connector.md) | MCP servers are AgentCore Gateways, named by ARN instead of by URL. A gateway holds its tools’ credentials and [sets the tool names](#use-the-gateways-tool-names). |
+| [Permission policies](managed-agents-permission-policies.md) | Toolsets have other [permission policy defaults](#permission-policy-defaults). A call can run without approval, and your client must [handle calls that wait](#handle-calls-that-wait). |
+| [Skills](managed-agents-skills.md) | There is no Skills API, and there are no prebuilt skills. Skills are folders in the sandbox or, with AgentCore Runtime, in Amazon S3. |
+| [Adding files](managed-agents-files.md) | There is no Files API. A new session names files and folders in the sandbox or, with AgentCore Runtime, in [Amazon S3 buckets](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-s3-folders-and-files.html). |
+| [Using agent memory](managed-agents-memory.md) | A store isn’t mounted as a directory. Add the memory toolset, `memory_toolset_20261030`, to the agent’s tools. Its [default permission policy](#permission-policy-defaults) runs calls, including deletes, without approval. |
+| [Multiagent orchestration](managed-agents-multiagent-orchestration.md) | Only the `coordinator` multiagent type is available, not `multiagent_20261001` or advisors. |
+
+These features are not available, so do the following instead:
+
+| Feature | Instead |
+|----|----|
+| [Inference geo setting](managed-agents-agent-setup.md#pin-the-inference-geo) | Choose the location with the [model ID’s prefix](#set-the-agents-model-and-role). |
+| [Scheduled deployments](managed-agents-scheduled-deployments.md) | Start sessions with Amazon EventBridge Scheduler. |
+| [Session budgets](managed-agents-budgets.md) | Track each session’s `usage` field in your application. |
+
+These features are also not available:
+
+- [Credential vaults](managed-agents-vaults.md)
+- [Dreams](managed-agents-dreams.md)
+- [Dynamic workflows](managed-agents-workflow-runs.md)
+- [Fast mode](../Guides/build-with-claude-fast-mode.md)
+- [GitHub repository resources](managed-agents-github.md)
+- [Session outcomes](managed-agents-define-outcomes.md)
+- [Webhook notifications](managed-agents-webhooks.md)
+
+For sample requests with gateways, skills, memory, and the `coordinator` type, see AWS’s [Add tools and skills](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-tools.html).
+
+For more on where the API on Amazon Bedrock differs from the Anthropic-hosted service, and what to use instead, see AWS’s [Claude Managed Agents preview availability and limitations](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-limitations.html).
 
 ## Permission policy defaults
 
-On Amazon Bedrock, the agent toolset and MCP toolsets get their own default [permission policy](managed-agents-permission-policies.md), the same for both. A toolset has no permission policy when its [`default_config` field](managed-agents-permission-policies.md#set-a-policy-for-a-toolset) names none or is left out.
+A toolset gets a default [permission policy](managed-agents-permission-policies.md) when you don’t set one in its [`default_config` field](managed-agents-permission-policies.md#set-a-policy-for-a-toolset):
 
-- An agent toolset or MCP toolset that a request sends with no permission policy gets [the `auto` policy](managed-agents-permission-policies.md#let-the-server-evaluate-each-call-with-auto), or `always_ask` where `auto` isn’t available.
-- In the response to the request that sends the toolset, its `default_config.permission_policy` shows which of the two policies it got.
-- A [`configs` entry](managed-agents-permission-policies.md#override-an-individual-tool-policy) that names no policy gets the policy that its toolset’s `default_config` holds when the toolset is saved.
-- When you read the agent back, the entry shows that policy. If you send those tools back and change only `default_config`, the entry keeps that policy. An entry sent again with no policy takes what `default_config` then holds.
-- Under `always_ask`, no call runs without your approval, and under `auto`, a call can wait for it or be denied. A client written for the Claude API, where the agent toolset’s calls don’t pause by default, should handle confirmation requests here: see [Respond to confirmation requests](managed-agents-permission-policies.md#respond-to-confirmation-requests).
-- Under `auto`, the calls of a tool that an MCP server adds later are evaluated like any others and can run without your approval. If a person must approve a toolset’s calls, set its `default_config.permission_policy` to `always_ask`. Set `always_ask` too on each `configs` entry that shows another policy when you read the agent back, because an entry’s own policy overrides its toolset’s.
-- Set a `permission_policy` on at least one custom tool. Otherwise, `agent.custom_tool_use` events have no [`evaluated_permission` field](managed-agents-permission-policies.md#see-how-each-call-was-evaluated).
-- For agents that you create in the Amazon Bedrock console, see [AWS’s documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html) for the values the console sets.
+| Toolset | Default policy | Effect |
+|----|----|----|
+| Agent toolset and MCP toolsets | [`auto`](managed-agents-permission-policies.md#let-the-server-evaluate-each-call-with-auto) | A call can run without your approval, wait for it, or be denied. |
+| Agent toolset and MCP toolsets, where `auto` isn’t available | `always_ask` | Each call waits for your approval. |
+| Memory toolset | `always_allow` | The agent writes and deletes memories without your approval. |
+
+Under `auto`, Claude Managed Agents can send extra model requests to evaluate a tool call. For how AWS charges for them, see the Charges section of [AWS’s guide to Claude Managed Agents](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html).
+
+An MCP toolset’s policy covers tools that its gateway adds later, so under `auto` they can run without your approval.
+
+To see which policy a toolset got, read its `default_config.permission_policy` in the response when you create or update the agent. The Amazon Bedrock console sets its own values, so read back the agents that you create there too.
+
+Set a `permission_policy` on at least one custom tool. Otherwise, `agent.custom_tool_use` events have no [`evaluated_permission` field](managed-agents-permission-policies.md#see-how-each-call-was-evaluated).
+
+### Handle calls that wait
+
+When a call waits, the session waits with no time limit until your client [responds to the confirmation request](managed-agents-permission-policies.md#respond-to-confirmation-requests) or interrupts the session. Send each confirmation in its own request.
+
+On AgentCore Runtime, a long wait can outlast the session’s container and the files in it.
+
+On the Claude API, the agent toolset’s calls don’t wait by default, so a client written for it might lack this handling.
+
+### Require approval
+
+If a person must approve a toolset’s calls, set `{"type": "always_ask"}` in two places: the toolset’s `default_config.permission_policy` and each [`configs` entry](managed-agents-permission-policies.md#override-an-individual-tool-policy) that names another policy. For a new agent, do this in the request that creates it. If a session overrides the agent’s tools, do this in the override too, because it replaces them.
+
+
+
+An update replaces the agent’s `tools`. In the first two steps, also send everything in it that you want to keep. If you leave out an entry that disables a tool, the tool can become enabled.
+
+To change an existing agent, follow these steps:
+
+1.  Read the agent, then update it with `{"type": "always_ask"}` on the toolset and on each entry that shows another policy.
+2.  Read the agent back. If an entry shows another policy, update the agent with `{"type": "always_ask"}` on that entry.
+3.  If a coordinator lists this agent, update the coordinator to name the new version. Until then, the change doesn’t reach the coordinator’s new sessions. In that update, do the following:
+    - Send its whole list of agents, because an update [replaces the agent list](managed-agents-agent-setup.md#update-semantics).
+    - Keep the `version` of each other entry, because an entry with no version moves to that agent’s latest version.
+4.  Check how you start new sessions. The update doesn’t reach those that name an older agent version or override the agent’s tools.
+5.  [Archive each existing session](managed-agents-session-operations.md#archiving-a-session) of this agent or of a coordinator that lists it, and start a new one. The update doesn’t reach existing sessions.
+
+An entry’s policy overrides its toolset’s. When you send a toolset, what you send determines each entry’s policy:
+
+- **An entry with no policy** is saved with the toolset’s policy from that request.
+- **An entry that you read and send back** keeps its policy, even if you change the toolset’s.
+- **An entry that you leave out** is dropped, so its tool follows the toolset’s settings, including whether it’s enabled.
+
+An entry for an MCP tool applies only if it has the [tool’s exact name](#use-the-gateways-tool-names).
+
+## Use the gateway’s tool names
+
+A target is what you put behind the gateway, such as an AWS Lambda function or your own MCP server. The gateway names a target’s tools `<target>___<tool>`, with three underscores. For example, the `search_tickets` tool on a target named `tickets` is `tickets___search_tickets`.
+
+
+
+In an MCP toolset’s `configs`, a name that matches no tool raises no error. A tool that you meant to disable can stay enabled. Under `auto` or `always_allow`, a call that you meant to hold for approval can run without it.
+
+In each entry, use the tool’s exact name from the [gateway’s tool list](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-using-mcp-list.html). Otherwise, the tool follows the toolset’s `default_config`, even though the entry shows when you read the agent back. Check the names again whenever the gateway’s targets or tools change.
+
+[PreviousAmazon Bedrock (runtime)](../Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md)[NextClaude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md)
 
 ---
 
@@ -79441,33 +79652,44 @@ Without a timeout on the MCP client, a hung call to a [wrapped MCP server](manag
 Source: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-per-session
 Path: 04-API-Reference/Other/managed-agents-self-hosted-sandboxes-per-session.md
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Environments](managed-agents-environments.md)
+4.  [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
+
 # Run one sandbox per session
-
-Copy page
-
-
 
 Give each session its own self-hosted sandbox with the Helm chart on Kubernetes, a spawn script, or the SDK poller.
 
-Copy page
+Feature  
+- [Prebuilt self-hosted workers](managed-agents-self-hosted-sandboxes-workers.md)
 
-
+Feature of  
+- [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
 
-[Prebuilt self-hosted workers](managed-agents-self-hosted-sandboxes-workers.md)
+Status  
+Beta
 
-- Feature of [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
-- [Status](managed-agents-self-hosted-sandboxes-workers.md#feature-availability) Beta
-- [Models](managed-agents-self-hosted-sandboxes-workers.md#feature-availability) 
-  - All models
-- [APIs](managed-agents-self-hosted-sandboxes-workers.md#feature-availability) 
-  - Managed Agents
-- [Cloud platforms](managed-agents-self-hosted-sandboxes-workers.md#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-- [Beta header](managed-agents-self-hosted-sandboxes-workers.md#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](managed-agents-self-hosted-sandboxes-workers.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+APIs  
+- Managed Agents
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)[Details](managed-agents-self-hosted-sandboxes-workers.md#feature-availability)
 
 In the sandbox-per-session pattern, each session runs in a fresh sandbox, which can have its own filesystem, resource limits, and network controls. To compare it with the other patterns, see [Choose a deployment pattern](managed-agents-self-hosted-sandboxes-workers.md#choose-a-deployment-pattern).
 
@@ -79534,7 +79756,7 @@ Then, install the chart:
 ```python
 helm install cma \
   oci://us-docker.pkg.dev/anthropic-public-registry/sandboxes/charts/cma-sandboxes \
-  --version 0.1.1 \
+  --version 0.1.2 \
   --namespace cma \
   -f cma-values.yaml \
   --wait
@@ -79578,7 +79800,7 @@ A poller on the host claims work and calls your script once for each work item. 
 
     ``` shiki
     FROM your-base-image
-    ARG ANT_VERSION=2.19.0
+    ARG ANT_VERSION=2.22.0
     ARG TARGETARCH
     RUN ARCH=$([ "$TARGETARCH" = "arm64" ] && echo arm64 || echo amd64) && \
         curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${ANT_VERSION}/ant_${ANT_VERSION}_linux_${ARCH}.tar.gz" \
@@ -79678,6 +79900,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -79752,6 +79978,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -79810,6 +80040,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -79829,6 +80063,8 @@ session = client.beta.sessions.create(
 [Monitor and troubleshoot self-hosted workers](managed-agents-self-hosted-sandboxes-operations.md)
 
 Read queue depth, stop sessions and workers cleanly, and fix common failures.
+
+[PreviousDeploy workers](managed-agents-self-hosted-sandboxes-workers.md)[NextMemory stores in self-hosted sandboxes](managed-agents-self-hosted-sandboxes-memory.md)
 
 ---
 
@@ -87325,7 +87561,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Popular plugins
 
-Show all 2161
+Show all 2181
 
 ### [Google Drive](https://www.claude.com/marketplace/plugins/google-drive)
 
@@ -87491,7 +87727,7 @@ Add Taskaid in Claude (opens in new tab)
 
 ## Plugins with skills
 
-Show all 681
+Show all 701
 
 ### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
 
@@ -87603,143 +87839,143 @@ Add Unity in Claude (opens in new tab)
 
 ## New plugins
 
-Show all 217
+Show all 228
 
-### [Senior Digital Skills Class](https://www.claude.com/marketplace/plugins/senior-digital-skills-class)
-
-Anthropic verified
-
-New
-
-Plan, fund, run and measure a hands-on digital-skills class for older adults: phone basics, QR menus, parking and transit apps, wallet passes, store app deals, video calls, photos and scam safety, with learner-safety boundaries, honest funding leads, a cost sheet and pre/post outcomes. By Lex from SigmaStudioz.
-
-
-Add Senior Digital Skills Class in Claude (opens in new tab)
-
-### [Delegating to Agents](https://www.claude.com/marketplace/plugins/delegating-to-agents)
+### [CoSens](https://www.claude.com/marketplace/plugins/cosens)
 
 Anthropic verified
 
 New
 
-Hand bounded work to another AI agent CLI or TUI (Codex, Cursor, Pi, Claude Code, Hermes) with a complete brief, an isolated workspace, watchable progress and results reported back up the chain. Adapted by Lex from SigmaStudioz from davidondrej/skills (MIT).
+CoSens Memory and RSI: recall and save durable context, upload documents, and reuse Recipes learned from completed work.
 
 
-Add Delegating to Agents in Claude (opens in new tab)
+Add CoSens in Claude (opens in new tab)
 
-### [ModelMancer](https://www.claude.com/marketplace/plugins/modelmancer)
-
-Anthropic verified
-
-New
-
-Picks the right Claude model and effort for every task and helper agent: best quality at the lowest cost, learning from your outcomes.
-
-
-Add ModelMancer in Claude (opens in new tab)
-
-### [Google Ads Optimizer - Automations.app](https://www.claude.com/marketplace/plugins/google-ads-optimizer-automations-app)
+### [ANJU Singapore Property Search](https://www.claude.com/marketplace/plugins/anju-singapore-property-search)
 
 Anthropic verified
 
 New
 
-Audit Google Ads campaigns, validate conversion tracking, and prioritize profitable improvements from exports or authorized read-only reports. Includes 10 instruction-only skills.
+Search, compare and check Singapore homes for sale and for rent on ANJU (anjuspace.com) from a conversation: HDB flats, condos, executive condos and landed houses. Teaches Claude to set ANJU's search filters from your request (plain-words search only when the filters can't express it), show how ANJU read it, and use ANJU's tools to compare homes, check HDB price history, what's nearby and commute times.
 
 
-Add Google Ads Optimizer - Automations.app in Claude (opens in new tab)
+Add ANJU Singapore Property Search in Claude (opens in new tab)
 
-### [Timebase Historian](https://www.claude.com/marketplace/plugins/timebase-historian)
-
-Anthropic verified
-
-New
-
-Timebase Historian is a time series historian for industrial manufacturing data management and DataOps, built for easy adoption, fast industrial data ingestion, and millisecond queries. Run it on-premises or in your own environment.
-
-
-Add Timebase Historian in Claude (opens in new tab)
-
-### [Timebase Atlas](https://www.claude.com/marketplace/plugins/timebase-atlas)
+### [AI School by MakeBox](https://www.claude.com/marketplace/plugins/ai-school-by-makebox)
 
 Anthropic verified
 
 New
 
-Timebase Atlas is the knowledge model for industrial manufacturing data - a DataOps modeling tool that turns tags, rows and topics from across your plant into a knowledge graph people and agents can actually reason over. Run it on-premises or in your own environment.
+AI School by MakeBox as an MCP App: a personal learning path and practical lessons on AI assistants, agents, Codex, coding agents, MCP and SaaS, with project scaffolding, reviewed answers and requests to a human teacher.
 
 
-Add Timebase Atlas in Claude (opens in new tab)
+Add AI School by MakeBox in Claude (opens in new tab)
 
-### [Delulus Director](https://www.claude.com/marketplace/plugins/delulus-director)
-
-Anthropic verified
-
-New
-
-Course guidance for students of the Delulus Productions filmmaking course: story, Script Draft, characters, directing, performance, editing and video prompts.
-
-
-Add Delulus Director in Claude (opens in new tab)
-
-### [TouchDesigner](https://www.claude.com/marketplace/plugins/touchdesigner)
+### [Email Template Design – Automations.app](https://www.claude.com/marketplace/plugins/email-template-design-automations-app)
 
 Anthropic verified
 
 New
 
-Build and refine TouchDesigner projects with Claude. TouchDesigner must be installed, with the tdmcp.tox component running in it. Claude gets full control of the project you allow: it writes and runs Python inside TouchDesigner on your computer, which can reach your files, the network and other programs.
+Build reusable, responsive HTML email templates for newsletters, launches, ecommerce, and transactional messages. Includes 13 template design, accessibility, QA, and export skills. No account is required to create or export HTML.
 
 
-Add TouchDesigner in Claude (opens in new tab)
+Add Email Template Design – Automations.app in Claude (opens in new tab)
 
-### [Convertfile](https://www.claude.com/marketplace/plugins/convertfile)
-
-Anthropic verified
-
-New
-
-Convert a picture, a sound or a text file, and learn how any conversion goes in the Convertfile app.
-
-
-Add Convertfile in Claude (opens in new tab)
-
-### [E2e](https://www.claude.com/marketplace/plugins/e2e)
+### [TikTok Ads Optimizer - Automations.app](https://www.claude.com/marketplace/plugins/tiktok-ads-optimizer-automations-app)
 
 Anthropic verified
 
 New
 
-Write, run and debug tests. Installs e2e@0.26.1 in Claude's plugin cache and starts its MCP server. Asks before saving a telemetry ID, installing other tools or writing config, skills, tests or reports.
+Audit TikTok Ads campaigns, diagnose Pixel and Events API, plan Spark Ads and creative tests, and review Smart+, budgets, targeting, and catalog performance. Includes 11 read-only agent skills.
 
 
-Add E2e in Claude (opens in new tab)
+Add TikTok Ads Optimizer - Automations.app in Claude (opens in new tab)
 
-### [Automation Anywhere Code](https://www.claude.com/marketplace/plugins/automation-anywhere-code)
-
-Anthropic verified
-
-New
-
-Build, run, test and maintain Automation Anywhere solutions from plain-language requests or a design document (PDD or SDD), working directly in your Control Room through its API: Processes (forms, approvals, decisions, AI agent steps) that call API Tasks and TaskBots for Windows/macOS, plus AI Skills, AI Agents, Document Automation and schedules. Every solution is built inside a Process so it can grow. Includes guided onboarding, a build playbook, and a self-improving learnings log.
-
-
-Add Automation Anywhere Code in Claude (opens in new tab)
-
-### [MakeBox for GoHighLevel](https://www.claude.com/marketplace/plugins/makebox-for-gohighlevel)
+### [Instagram Insights – Automations.app](https://www.claude.com/marketplace/plugins/instagram-insights-automations-app)
 
 Anthropic verified
 
 New
 
-Connect GoHighLevel CRM to Claude: work with contacts, conversations, SMS, appointments, pipelines and supported workflows through MakeBox MCP.
+Analyze Instagram Insights for professional accounts: Reels, Stories, carousels, reach, engagement, retention, and follower growth. Nine read-only skills for reporting and experiments from authorized exports or data already available in your host.
 
 
-Add MakeBox for GoHighLevel in Claude (opens in new tab)
+Add Instagram Insights – Automations.app in Claude (opens in new tab)
+
+### [Reddit Ads Optimizer – Automations.app](https://www.claude.com/marketplace/plugins/reddit-ads-optimizer-automations-app)
+
+Anthropic verified
+
+New
+
+Audit Reddit Ads, review community and keyword targeting, draft transparent Reddit ad creative, and diagnose Reddit Pixel, Conversions API, attribution, CPA, and budget pacing with nine read-only skills.
+
+
+Add Reddit Ads Optimizer – Automations.app in Claude (opens in new tab)
+
+### [LinkedIn Ads Optimizer – Automations.app](https://www.claude.com/marketplace/plugins/linkedin-ads-optimizer-automations-app)
+
+Anthropic verified
+
+New
+
+Audit LinkedIn Ads in Campaign Manager for B2B pipeline, Lead Gen Forms, targeting, creative, objectives, Insight Tag, Conversions API, attribution, budgets and experiments. Includes 12 evidence-first, read-only skills. No account writes, uploads or spend.
+
+
+Add LinkedIn Ads Optimizer – Automations.app in Claude (opens in new tab)
+
+### [Dx Winforms](https://www.claude.com/marketplace/plugins/dx-winforms)
+
+Anthropic verified
+
+New
+
+DevExpress WinForms skills: Data Grid, Tree List, Pivot Grid, Property Grid, Charts, Scheduler, AI Chat, Data Editors, Loading Indicators, Layout Management, Ribbon and Bars, Accordion, Tab Control, MVVM Framework.
+
+
+Add Dx Winforms in Claude (opens in new tab)
+
+### [Dx Reporting](https://www.claude.com/marketplace/plugins/dx-reporting)
+
+Anthropic verified
+
+New
+
+DevExpress XtraReports skills for .NET, ASP.NET Core, Blazor, WinForms, WPF, and Visual Studio designer code patterns: runtime report creation, web and desktop viewer/designer integration, safe \*.Designer.cs edits, report storage, customization, and export (PDF, XLSX, DOCX, and more).
+
+
+Add Dx Reporting in Claude (opens in new tab)
+
+### [Dx Xaf](https://www.claude.com/marketplace/plugins/dx-xaf)
+
+Anthropic verified
+
+New
+
+DevExpress XAF (eXpressApp Framework) skills: business model, business logic, controllers, views, editors, filtering, appearance, validation, security, reports, and performance for EF Core and XPO.
+
+
+Add Dx Xaf in Claude (opens in new tab)
+
+### [Video Editor AI](https://www.claude.com/marketplace/plugins/video-editor-ai)
+
+Anthropic verified
+
+New
+
+Clip editing studio: trim and edit a video from your MegaScenes library with cuts, transitions and effects, saved as a finished MP4. No generative media model in the initial renderer.
+
+
+Add Video Editor AI in Claude (opens in new tab)
 
 ## All plugins
 
-2161 plugins
+2181 plugins
 
 ### [Google Drive](https://www.claude.com/marketplace/plugins/google-drive)
 
@@ -89113,7 +89349,7 @@ When nothing on that organization’s account can pay for a request, the Claude 
 | [Message Batches](#if-you-use-message-batches) | No |
 | Claude Managed Agents | No |
 
-To ask for another endpoint, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+To ask for another endpoint, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 ## Whose terms and limits apply
 
@@ -89155,7 +89391,7 @@ An organization that is *limited to billing customers* must bill every model req
 - **Features that can’t bill a customer:** You can’t use anything that the [endpoint table](#which-endpoints-can-bill-a-customer) lists as unable to bill a customer.
 - **Testing:** While your app’s status is **Testing**, you can bill a user profile that is linked to the organization that owns the app. With any other status, those requests get `linked_billing_required`.
 
-To ask about the limit, contact [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support) or your Anthropic account team if you have one.
+To ask about the limit, contact [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md) or your Anthropic account team if you have one.
 
 ### If you use Message Batches
 
@@ -89301,7 +89537,7 @@ This keeps the account safe. You’ll need a government-issued photo ID. When yo
 
 This account needs an identity check before it can sign in. You can try again later or contact support.
 
-[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](../../15-Claude-AI-Features/how-to-get-support.md)
 
 Back to sign-in
 
@@ -89309,7 +89545,7 @@ Continue with GoogleContinue with AppleReloadView statusDismissorEmailEnter your
   
 It’s linked to another account or was used too recently. Sign up with a different email address.Your organization requires single sign-on (SSO), so you can’t sign in by email. Ask your admin to set up SSO for your email address.Incorrect code entered. Check that the code matches what you received in your other browser or device and try again.There was an error verifying your code. If the problem persists [contact support](https://support.anthropic.com/) for assistance.Popup was blocked. Allow popups for this site and try again.Access restricted by network policy. Contact IT Administrator.This email can’t be used  
   
-It’s linked to another account or was used too recently. Sign up with a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.One-tap sign-in failed. Please try another method.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.SSO is not configured for this email domain. Try a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Couldn’t send a code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. You can still try a recent code that you haven’t used, or wait and sign in again.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or sign in later.Couldn’t send a code because a limit on text message codes was reached. You can wait and sign in again, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can sign in later, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can wait a few minutes and send a new code, or try a recent code if you have one that you haven’t used.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or wait a few minutes and send a new code.Couldn’t send a code to your phone number right now. You can sign in again later, or [contact support](https://support.anthropic.com/) if it keeps happening.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.This browser or password manager can’t use passkeys or security keys here. You can update it or try another browser.This browser or password manager can’t use passkeys or security keys here. You can try another browser or select “Text me a code”.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.There was an error logging in. If you believe you received this message in error, please [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
+It’s linked to another account or was used too recently. Sign up with a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.One-tap sign-in failed. Please try another method.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.SSO is not configured for this email domain. Try a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Couldn’t send a code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. You can still try a recent code that you haven’t used, or wait and sign in again.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or sign in later.Couldn’t send a code because a limit on text message codes was reached. You can wait and sign in again, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can sign in later, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can wait a few minutes and send a new code, or try a recent code if you have one that you haven’t used.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or wait a few minutes and send a new code.Couldn’t send a code to your phone number right now. You can sign in again later, or [contact support](https://support.anthropic.com/) if it keeps happening.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.This browser or password manager can’t use passkeys or security keys here. You can update it or try another browser.This browser or password manager can’t use passkeys or security keys here. You can try another browser or select “Text me a code”.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](../../15-Claude-AI-Features/how-to-get-support.md).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.There was an error logging in. If you believe you received this message in error, please [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
 
 ---
 
@@ -89422,7 +89658,7 @@ This keeps the account safe. You’ll need a government-issued photo ID. When yo
 
 This account needs an identity check before it can sign in. You can try again later or contact support.
 
-[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](../../15-Claude-AI-Features/how-to-get-support.md)
 
 Back to sign-in
 
@@ -89430,7 +89666,7 @@ Continue with GoogleContinue with AppleReloadView statusDismissorEmailEnter your
   
 It’s linked to another account or was used too recently. Sign up with a different email address.Your organization requires single sign-on (SSO), so you can’t sign in by email. Ask your admin to set up SSO for your email address.That code didn’t match. Check it and try again.Couldn’t verify your code. Check it and try again. If this keeps happening, [contact support](https://support.anthropic.com/).Popup was blocked. Allow popups for this site and try again.Access restricted by network policy. Contact IT Administrator.This email can’t be used  
   
-It’s linked to another account or was used too recently. Sign up with a different email address.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).One-tap sign-in didn’t work. Choose another way to sign in.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).SSO is not configured for this email domain. Try a different email address.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Couldn’t send a code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. You can still try a recent code that you haven’t used, or wait and sign in again.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or sign in later.Couldn’t send a code because a limit on text message codes was reached. You can wait and sign in again, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can sign in later, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can wait a few minutes and send a new code, or try a recent code if you have one that you haven’t used.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or wait a few minutes and send a new code.Couldn’t send a code to your phone number right now. You can sign in again later, or [contact support](https://support.anthropic.com/) if it keeps happening.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.This browser or password manager can’t use passkeys or security keys here. You can update it or try another browser.This browser or password manager can’t use passkeys or security keys here. You can try another browser or select “Text me a code”.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.That passkey isn’t set up for signing in. Choose a different passkey or security key, or use your email or Google.That passkey or security key wasn’t accepted. Try a different one, or use your email or Google.You can’t sign in with only a passkey right now. Use your email or Google instead.This passkey can’t sign you in by itself anymore. Use your email or Google, then add a new passkey or security key in Settings → Account.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.Couldn’t sign you in. If you think this is a mistake, [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
+It’s linked to another account or was used too recently. Sign up with a different email address.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).One-tap sign-in didn’t work. Choose another way to sign in.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).SSO is not configured for this email domain. Try a different email address.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Couldn’t send a code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. You can still try a recent code that you haven’t used, or wait and sign in again.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or sign in later.Couldn’t send a code because a limit on text message codes was reached. You can wait and sign in again, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can sign in later, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can wait a few minutes and send a new code, or try a recent code if you have one that you haven’t used.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or wait a few minutes and send a new code.Couldn’t send a code to your phone number right now. You can sign in again later, or [contact support](https://support.anthropic.com/) if it keeps happening.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.This browser or password manager can’t use passkeys or security keys here. You can update it or try another browser.This browser or password manager can’t use passkeys or security keys here. You can try another browser or select “Text me a code”.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.That passkey isn’t set up for signing in. Choose a different passkey or security key, or use your email or Google.That passkey or security key wasn’t accepted. Try a different one, or use your email or Google.You can’t sign in with only a passkey right now. Use your email or Google instead.This passkey can’t sign you in by itself anymore. Use your email or Google, then add a new passkey or security key in Settings → Account.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](../../15-Claude-AI-Features/how-to-get-support.md).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.Couldn’t sign you in. If you think this is a mistake, [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
 
 ---
 
@@ -89785,7 +90021,7 @@ This keeps the account safe. You’ll need a government-issued photo ID. When yo
 
 This account needs an identity check before it can sign in. You can try again later or contact support.
 
-[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](../../15-Claude-AI-Features/how-to-get-support.md)
 
 Back to sign-in
 
@@ -89793,7 +90029,7 @@ Continue with GoogleContinue with AppleReloadView statusDismissorEmailEnter your
   
 It’s linked to another account or was used too recently. Sign up with a different email address.Your organization requires single sign-on (SSO), so you can’t sign in by email. Ask your admin to set up SSO for your email address.Incorrect code entered. Check that the code matches what you received in your other browser or device and try again.There was an error verifying your code. If the problem persists [contact support](https://support.anthropic.com/) for assistance.Popup was blocked. Allow popups for this site and try again.Access restricted by network policy. Contact IT Administrator.This email can’t be used  
   
-It’s linked to another account or was used too recently. Sign up with a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.One-tap sign-in failed. Please try another method.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.SSO is not configured for this email domain. Try a different email address.That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.There was an error logging in. If you believe you received this message in error, please [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
+It’s linked to another account or was used too recently. Sign up with a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.One-tap sign-in failed. Please try another method.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.SSO is not configured for this email domain. Try a different email address.That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](../../15-Claude-AI-Features/how-to-get-support.md).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.There was an error logging in. If you believe you received this message in error, please [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
 
 ---
 
@@ -89902,7 +90138,7 @@ This keeps the account safe. You’ll need a government-issued photo ID. When yo
 
 This account needs an identity check before it can sign in. You can try again later or contact support.
 
-[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](../../15-Claude-AI-Features/how-to-get-support.md)
 
 Back to sign-in
 
@@ -89910,7 +90146,7 @@ Continue with GoogleContinue with AppleReloadView statusDismissorEmailEnter your
   
 It’s linked to another account or was used too recently. Sign up with a different email address.Your organization requires single sign-on (SSO), so you can’t sign in by email. Ask your admin to set up SSO for your email address.That code didn’t match. Check it and try again.Couldn’t verify your code. Check it and try again. If this keeps happening, [contact support](https://support.anthropic.com/).Popup was blocked. Allow popups for this site and try again.Access restricted by network policy. Contact IT Administrator.This email can’t be used  
   
-It’s linked to another account or was used too recently. Sign up with a different email address.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).One-tap sign-in didn’t work. Choose another way to sign in.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).SSO is not configured for this email domain. Try a different email address.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Couldn’t send a code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. You can still try a recent code that you haven’t used, or wait and sign in again.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or sign in later.Couldn’t send a code because a limit on text message codes was reached. You can wait and sign in again, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can sign in later, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can wait a few minutes and send a new code, or try a recent code if you have one that you haven’t used.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or wait a few minutes and send a new code.Couldn’t send a code to your phone number right now. You can sign in again later, or [contact support](https://support.anthropic.com/) if it keeps happening.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.This browser or password manager can’t use passkeys or security keys here. You can update it or try another browser.This browser or password manager can’t use passkeys or security keys here. You can try another browser or select “Text me a code”.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.Couldn’t sign you in. If you think this is a mistake, [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
+It’s linked to another account or was used too recently. Sign up with a different email address.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).One-tap sign-in didn’t work. Choose another way to sign in.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).SSO is not configured for this email domain. Try a different email address.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Couldn’t send a code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. You can still try a recent code that you haven’t used, or wait and sign in again.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or sign in later.Couldn’t send a code because a limit on text message codes was reached. You can wait and sign in again, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can sign in later, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can wait a few minutes and send a new code, or try a recent code if you have one that you haven’t used.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or wait a few minutes and send a new code.Couldn’t send a code to your phone number right now. You can sign in again later, or [contact support](https://support.anthropic.com/) if it keeps happening.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.This browser or password manager can’t use passkeys or security keys here. You can update it or try another browser.This browser or password manager can’t use passkeys or security keys here. You can try another browser or select “Text me a code”.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](../../15-Claude-AI-Features/how-to-get-support.md).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.Couldn’t sign you in. If you think this is a mistake, [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
 
 ---
 
@@ -90023,7 +90259,7 @@ This keeps the account safe. You’ll need a government-issued photo ID. When yo
 
 This account needs an identity check before it can sign in. You can try again later or contact support.
 
-[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](../../15-Claude-AI-Features/how-to-get-support.md)
 
 Back to sign-in
 
@@ -90031,7 +90267,7 @@ Continue with GoogleContinue with AppleReloadView statusDismissorEmailEnter your
   
 It’s linked to another account or was used too recently. Sign up with a different email address.Your organization requires single sign-on (SSO), so you can’t sign in by email. Ask your admin to set up SSO for your email address.That code didn’t match. Check it and try again.Couldn’t verify your code. Check it and try again. If this keeps happening, [contact support](https://support.anthropic.com/).Popup was blocked. Allow popups for this site and try again.Access restricted by network policy. Contact IT Administrator.This email can’t be used  
   
-It’s linked to another account or was used too recently. Sign up with a different email address.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).One-tap sign-in didn’t work. Choose another way to sign in.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).SSO is not configured for this email domain. Try a different email address.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Couldn’t send a code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. You can still try a recent code that you haven’t used, or wait and sign in again.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or sign in later.Couldn’t send a code because a limit on text message codes was reached. You can wait and sign in again, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can sign in later, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can wait a few minutes and send a new code, or try a recent code if you have one that you haven’t used.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or wait a few minutes and send a new code.Couldn’t send a code to your phone number right now. You can sign in again later, or [contact support](https://support.anthropic.com/) if it keeps happening.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.This browser or password manager can’t use passkeys or security keys here. You can update it or try another browser.This browser or password manager can’t use passkeys or security keys here. You can try another browser or select “Text me a code”.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.That passkey isn’t set up for signing in. Choose a different passkey or security key, or use your email or Google.That passkey or security key wasn’t accepted. Try a different one, or use your email or Google.You can’t sign in with only a passkey right now. Use your email or Google instead.This passkey can’t sign you in by itself anymore. Use your email or Google, then add a new passkey or security key in Settings → Account.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.Couldn’t sign you in. If you think this is a mistake, [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
+It’s linked to another account or was used too recently. Sign up with a different email address.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).One-tap sign-in didn’t work. Choose another way to sign in.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).SSO is not configured for this email domain. Try a different email address.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Couldn’t send a code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. You can still try a recent code that you haven’t used, or wait and sign in again.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or sign in later.Couldn’t send a code because a limit on text message codes was reached. You can wait and sign in again, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can sign in later, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can wait a few minutes and send a new code, or try a recent code if you have one that you haven’t used.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or wait a few minutes and send a new code.Couldn’t send a code to your phone number right now. You can sign in again later, or [contact support](https://support.anthropic.com/) if it keeps happening.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.This browser or password manager can’t use passkeys or security keys here. You can update it or try another browser.This browser or password manager can’t use passkeys or security keys here. You can try another browser or select “Text me a code”.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.That passkey isn’t set up for signing in. Choose a different passkey or security key, or use your email or Google.That passkey or security key wasn’t accepted. Try a different one, or use your email or Google.You can’t sign in with only a passkey right now. Use your email or Google instead.This passkey can’t sign you in by itself anymore. Use your email or Google, then add a new passkey or security key in Settings → Account.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](../../15-Claude-AI-Features/how-to-get-support.md).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.Couldn’t sign you in. If you think this is a mistake, [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
 
 ---
 
@@ -90144,7 +90380,7 @@ This keeps the account safe. You’ll need a government-issued photo ID. When yo
 
 This account needs an identity check before it can sign in. You can try again later or contact support.
 
-[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](../../15-Claude-AI-Features/how-to-get-support.md)
 
 Back to sign-in
 
@@ -90152,7 +90388,7 @@ Continue with GoogleContinue with AppleReloadView statusDismissorEmailEnter your
   
 It’s linked to another account or was used too recently. Sign up with a different email address.Your organization requires single sign-on (SSO), so you can’t sign in by email. Ask your admin to set up SSO for your email address.That code didn’t match. Check it and try again.Couldn’t verify your code. Check it and try again. If this keeps happening, [contact support](https://support.anthropic.com/).Popup was blocked. Allow popups for this site and try again.Access restricted by network policy. Contact IT Administrator.This email can’t be used  
   
-It’s linked to another account or was used too recently. Sign up with a different email address.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).One-tap sign-in didn’t work. Choose another way to sign in.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).SSO is not configured for this email domain. Try a different email address.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Couldn’t send a code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. You can still try a recent code that you haven’t used, or wait and sign in again.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or sign in later.Couldn’t send a code because a limit on text message codes was reached. You can wait and sign in again, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can sign in later, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can wait a few minutes and send a new code, or try a recent code if you have one that you haven’t used.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or wait a few minutes and send a new code.Couldn’t send a code to your phone number right now. You can sign in again later, or [contact support](https://support.anthropic.com/) if it keeps happening.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.This browser or password manager can’t use passkeys or security keys here. You can update it or try another browser.This browser or password manager can’t use passkeys or security keys here. You can try another browser or select “Text me a code”.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.That passkey isn’t set up for signing in. Choose a different passkey or security key, or use your email or Google.That passkey or security key wasn’t accepted. Try a different one, or use your email or Google.You can’t sign in with only a passkey right now. Use your email or Google instead.This passkey can’t sign you in by itself anymore. Use your email or Google, then add a new passkey or security key in Settings → Account.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.Couldn’t sign you in. If you think this is a mistake, [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
+It’s linked to another account or was used too recently. Sign up with a different email address.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).One-tap sign-in didn’t work. Choose another way to sign in.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).SSO is not configured for this email domain. Try a different email address.Couldn’t sign you in. Try again. If this keeps happening, [contact support](https://support.anthropic.com/).That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Couldn’t send a code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. To try again, wait , then sign in.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. To try again, sign in later.Couldn’t send a new code because a limit on text message codes was reached. You can still try a recent code that you haven’t used, or wait and sign in again.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or sign in later.Couldn’t send a code because a limit on text message codes was reached. You can wait and sign in again, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can sign in later, or try a recent code if you have one that you haven’t used.Couldn’t send a code because a limit on text message codes was reached. It isn’t known when the limit ends. You can wait a few minutes and send a new code, or try a recent code if you have one that you haven’t used.Couldn’t send a new code because a limit on text message codes was reached. It isn’t known when the limit ends. You can still try a recent code that you haven’t used, or wait a few minutes and send a new code.Couldn’t send a code to your phone number right now. You can sign in again later, or [contact support](https://support.anthropic.com/) if it keeps happening.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.This browser or password manager can’t use passkeys or security keys here. You can update it or try another browser.This browser or password manager can’t use passkeys or security keys here. You can try another browser or select “Text me a code”.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.That passkey isn’t set up for signing in. Choose a different passkey or security key, or use your email or Google.That passkey or security key wasn’t accepted. Try a different one, or use your email or Google.You can’t sign in with only a passkey right now. Use your email or Google instead.This passkey can’t sign you in by itself anymore. Use your email or Google, then add a new passkey or security key in Settings → Account.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](../../15-Claude-AI-Features/how-to-get-support.md).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.Couldn’t sign you in. If you think this is a mistake, [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
 
 ---
 
@@ -90190,7 +90426,7 @@ Invoices are also available in the Console to users with the Admin or Billing ro
 
 4.  Click "Download" to save the invoice directly, or click "View" to open it in a new Stripe tab and download it from there.
 
-Expired credit grants also appear in **Invoice history**, even though they aren't charges. For help accessing older receipts and invoices that aren't available in the Console, **[contact our Support team](../../15-Claude-AI-Features/how-to-get-support-claude-help-center.md)**.
+Expired credit grants also appear in **Invoice history**, even though they aren't charges. For help accessing older receipts and invoices that aren't available in the Console, **[contact our Support team](https://support.claude.com/en/articles/9015913)**.
 
 ## Read your invoice
 
@@ -90317,7 +90553,7 @@ This keeps the account safe. You’ll need a government-issued photo ID. When yo
 
 This account needs an identity check before it can sign in. You can try again later or contact support.
 
-[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[Verify identity (opens in a new tab)](#) [Contact support (opens in a new tab)](../../15-Claude-AI-Features/how-to-get-support.md)
 
 Back to sign-in
 
@@ -90325,7 +90561,7 @@ Continue with GoogleContinue with AppleReloadView statusDismissorEmailEnter your
   
 It’s linked to another account or was used too recently. Sign up with a different email address.Your organization requires single sign-on (SSO), so you can’t sign in by email. Ask your admin to set up SSO for your email address.Incorrect code entered. Check that the code matches what you received in your other browser or device and try again.There was an error verifying your code. If the problem persists [contact support](https://support.anthropic.com/) for assistance.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.Access restricted by network policy. Contact IT Administrator.This email can’t be used  
   
-It’s linked to another account or was used too recently. Sign up with a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.One-tap sign-in failed. Please try another method.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.SSO is not configured for this email domain. Try a different email address.That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.There was an error logging in. If you believe you received this message in error, please [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
+It’s linked to another account or was used too recently. Sign up with a different email address.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.One-tap sign-in failed. Please try another method.Google didn’t open. Press Continue with Google again.This isn’t working right now. You can try again later.We are experiencing technical difficulties. Some functionality may be temporarily unavailable.Something on your network may be blocking part of Claude. You can check your VPN or proxy, or try a different network.That took too long. Please try again.Sign in with Apple isn’t available right now. Please try again later.Apple didn’t share an email address. In your Apple Account settings, remove Claude from Sign in with Apple, then try again.Access restricted by network policy. Contact IT Administrator.There was an error logging you in. If the problem persists [contact support](https://support.anthropic.com/) for assistance.SSO is not configured for this email domain. Try a different email address.That sign-in option isn’t available anymore. Continue with SSO to sign in.We couldn’t load your sign-in options. Try again, or ask your admin how to sign in.This sign-in expired. Start again to get a new code.That code didn’t match. Check it and try again.Too many attempts. Wait a few minutes before trying again.Too many sign-in attempts for this account. Wait up to an hour, then sign in again.Text message codes are temporarily unavailable. Try again in a few minutes.Email codes are temporarily unavailable. Try again in a minute.Something went wrong. Try again.Text message codes are off for this account. Start again at claude.ai in a web browser and use your passkey or security key.Your passkey or security key wasn’t used. Try again with one you added for signing in.Popup was blocked. Allow popups for this site and try again.That passkey or security key wasn’t accepted. Try again or use a different one.Passkey and security key sign-in is temporarily unavailable. Try again in a few minutes.This sign-in has ended. Start again.This account signs in with a passkey or security key. Sign in at claude.ai in an up-to-date web browser, using your email or Google.We couldn’t verify your browser. Try again, or [contact support](https://support.anthropic.com/) if it keeps happening.Couldn’t verify your browser. Try again.Couldn’t complete sign-in. You can try signing in from a different browser. For help, [contact support](../../15-Claude-AI-Features/how-to-get-support.md).Your IT administrator has blocked new account creation, and you aren’t a member of any organization. Contact your IT administrator for access.You aren’t a member of any organization under your email domain. Contact your IT administrator for access.Couldn’t start SSO. Try again, or sign in with your work email.Unfortunately, Claude is not available to new users right now. We’re working hard to expand our availability soon.There was an error logging in. If you believe you received this message in error, please [contact support](https://support.anthropic.com/).Unfortunately, Claude is only available in [certain regions](https://www.anthropic.com/supported-countries) right now. We’re working hard to expand to other regions soon.
 
 ---
 
@@ -90615,7 +90851,7 @@ Path: 04-API-Reference/Other/what-should-i-do-if-i-suspect-my-api-key-has-been-c
 
 If you suspect that your API key may be compromised, we recommend revoking the key immediately. You can do so by logging into your Claude Console account, going to the **API keys** page (platform.claude.com/settings/keys), clicking the menu (i.e. the three horizontal dots) next to the key in question, and selecting "Delete API key." If you don't see the key, check each of your Workspaces on the API keys page, and any other Console organizations you belong to.
 
-You can generate a new API key by clicking on the "Create key" button on the same page; make sure to save this key somewhere secure, such as a secrets management system and avoid keeping the key in version control. If the key was stored with a service that had a breach, also rotate any other secrets you stored there. If you continue to see any suspicious API activity or have other concerns, please **[contact our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support)**.
+You can generate a new API key by clicking on the "Create key" button on the same page; make sure to save this key somewhere secure, such as a secrets management system and avoid keeping the key in version control. If the key was stored with a service that had a breach, also rotate any other secrets you stored there. If you continue to see any suspicious API activity or have other concerns, please **[contact our Support team](../../15-Claude-AI-Features/how-to-get-support.md)**.
 
 ---
 
@@ -90683,7 +90919,7 @@ For our API users, we currently maintain three main resources:
 
 - Our community [Discord](https://anthropic.com/discord) where developers can share ideas and exchange tips.
 
-If you need to [contact our Support team](https://support.claude.com/en/articles/9015913-how-to-get-support), you can do so by clicking on the message icon in the bottom right of our Help Center, or by clicking your initials in the lower left corner of your Claude Console account, then "Get help."
+If you need to [contact our Support team](../../15-Claude-AI-Features/how-to-get-support.md), you can do so by clicking on the message icon in the bottom right of our Help Center, or by clicking your initials in the lower left corner of your Claude Console account, then "Get help."
 
 ---
 

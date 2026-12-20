@@ -2,7 +2,8 @@
 title: "bunq Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/bunq"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-19T06:28:01Z"
+fetched_at: "2026-12-20T06:23:47Z"
+last_modified: "Sun, 20 Dec 2026 06:14:34 GMT"
 tags: ["case-studies", "claude-code"]
 ---
 

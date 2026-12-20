@@ -2,7 +2,7 @@
 title: "Install Claude for iOS | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9266462-installing-claude-for-ios"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-19T06:27:49Z"
+fetched_at: "2026-12-20T06:23:13Z"
 tags: ["desktop"]
 ---
 

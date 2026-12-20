@@ -34,7 +34,7 @@ Claude has named kinds of artifacts for common work, like documents, presentatio
 | [Claude Design(opens in new tab)](https://support.claude.com/tutorials/using-claude-design-for-prototypes-and-ux) | A design or clickable prototype in your brand's colors and type |
 | [Claude Sheets(opens in new tab)](https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets) | A spreadsheet with formulas that you, your teammates, and Claude edit together, like a budget or a forecast |
 | [Claude Whiteboards(opens in new tab)](get-started-with-claude-whiteboards.md) | A shared board for mapping out ideas with your team and Claude, like planning a launch or running a retro |
-| [Claude Data(opens in new tab)](../22-Safety-Policy/get-started-with-claude-data.md) (paid plans) | A dashboard of charts and numbers from your data, for quick, exploratory questions |
+| [Claude Data(opens in new tab)](https://support.claude.com/en/articles/17454700-get-started-with-claude-data) (paid plans) | A dashboard of charts and numbers from your data, for quick, exploratory questions |
 | [Claude Motion(opens in new tab)](get-started-with-claude-motion.md) (Team and Enterprise) | An animated explainer, chart, or product walkthrough |
 | **Custom artifact** | An interactive page built for your request, like a tracker or an intake form, that can save what people enter |
 
@@ -106,7 +106,7 @@ Share your artifact with your team, and you can all view and edit the same one.
 
 - Click **Share** and add your teammates by email, or share it with everyone in your organization and send them the link.
 - On Team and Enterprise plans, sharing with everyone in your organization lets anyone there open the artifact, even people you didn't send the link to. Check what's in the artifact first, including saved entries. If only a few people should see it, share it with just those people.
-- On Team and Enterprise plans, an artifact shared with everyone in your organization may also show on [Explore(opens in new tab)](https://support.claude.com/en/articles/18944521-use-explore-to-find-and-make-your-own-artifacts) (in beta), a page on the web and in the desktop app where coworkers browse shared artifacts. To keep yours off that page, turn off **Show on Explore** in **Share**. Coworkers then need the link to find it.
+- On Team and Enterprise plans, an artifact shared with everyone in your organization may also show on [Explore(opens in new tab)](use-explore-to-find-and-make-your-own-artifacts.md) (in beta), a page on the web and in the desktop app where coworkers browse shared artifacts. To keep yours off that page, turn off **Show on Explore** in **Share**. Coworkers then need the link to find it.
 - People in your organization who can open the artifact can usually duplicate it too. Their copy includes the saved entries they could see when they made it, and they keep that copy if you stop sharing.
 - To let teammates in your organization add and change the shared entries alongside you, give them more access in **Share**. People you add can comment at first.
 - To see each other's changes as they happen, without reloading, ask Claude.
@@ -122,7 +122,7 @@ To learn more, see [Share artifacts(opens in new tab)](share-artifacts.md) in th
 
 ## Inspiration for your first custom artifact[](#inspiration-for-your-first-custom-artifact)
 
-The examples below combine saved entries, files, and Claude in different ways. If [Explore(opens in new tab)](https://support.claude.com/en/articles/18944521-use-explore-to-find-and-make-your-own-artifacts) is available in your region and organization, browse it for more ideas and make your own version of an artifact you like.
+The examples below combine saved entries, files, and Claude in different ways. If [Explore(opens in new tab)](use-explore-to-find-and-make-your-own-artifacts.md) is available in your region and organization, browse it for more ideas and make your own version of an artifact you like.
 
 **Reviewers and checkers:** Build a submission portal where Claude checks each draft against your voice and writing standards.
 

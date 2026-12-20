@@ -2,8 +2,8 @@
 title: "Manage SSH sessions for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop-ssh-admin"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-17T06:20:16Z"
-last_modified: "Thu, 17 Dec 2026 05:36:17 GMT"
+fetched_at: "2026-12-20T06:23:11Z"
+last_modified: "Sat, 19 Dec 2026 19:29:16 GMT"
 tags: ["claude-code", "desktop", "hooks"]
 ---
 
@@ -283,7 +283,7 @@ If they’re still listed, select **Sign out everywhere** in their row’s menu 
 
 Contact support
 
-If they’re still listed after the sync, [contact Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+If they’re still listed after the sync, [contact Anthropic support](../15-Claude-AI-Features/how-to-get-support.md).
 
 ### [](#plugins-and-skills-that-desktop-copies)Plugins, skills, and MCP server values that Claude Desktop copies
 
@@ -308,7 +308,7 @@ On a Windows remote machine, use Microsoft’s OpenSSH Server. The shell that th
 | Area | On a Windows remote machine |
 |----|----|
 | Sandbox | Claude Code runs on native Windows, where it runs commands [unsandboxed](../02-Claude-Code-CLI/sandboxing.md) |
-| Tasks while Desktop is disconnected | A task keeps running only if the SSH server lets a program outlive the connection that started it |
+| Tasks while Desktop is disconnected | A task keeps running with Microsoft’s OpenSSH Server 9.5, and with any other SSH server that lets a program outlive the connection that started it |
 | Leftover processes to check for | After a session ends, check the machine for programs that Claude Code started, because they can keep running. The helper in `~/.claude/remote/` doesn’t stop on its own. |
 
 ## [](#refuse-ssh-sessions-that-don’t-load-server-managed-settings)Refuse SSH sessions that don’t load server-managed settings

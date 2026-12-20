@@ -1534,7 +1534,7 @@ for await (const message of query({ prompt: "Summarize this project", options })
 }
 ```
 
-Cache writes with a 1-hour TTL are billed at a higher rate than 5-minute writes, so enabling this trades higher write cost for more cache reads. See [prompt caching pricing](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) for details. On a Claude subscription within your plan’s included usage, you get the 1-hour TTL on your own turns, and on some of the helper requests Claude Code makes beside them, without setting this variable, and Claude Code drops those turns to the 5-minute TTL once you’re drawing on [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md). `ENABLE_PROMPT_CACHING_1H` asks for the 1-hour TTL on every request in both buckets. To choose a TTL for each bucket separately, use these controls instead. Each takes `5m` or `1h` and takes precedence over `ENABLE_PROMPT_CACHING_1H`:
+Cache writes with a 1-hour TTL are billed at a higher rate than 5-minute writes, so enabling this trades higher write cost for more cache reads. See [prompt caching pricing](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) for details. On a Claude subscription within your plan’s included usage, you get the 1-hour TTL on your own turns, and on some of the helper requests Claude Code makes beside them, without setting this variable, and Claude Code drops those turns to the 5-minute TTL once you’re drawing on [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans). `ENABLE_PROMPT_CACHING_1H` asks for the 1-hour TTL on every request in both buckets. To choose a TTL for each bucket separately, use these controls instead. Each takes `5m` or `1h` and takes precedence over `ENABLE_PROMPT_CACHING_1H`:
 
 - Main conversation: the `CLAUDE_CODE_PROMPT_CACHE_TTL` [environment variable](../02-Claude-Code-CLI/env-vars.md), or the [`promptCacheTtl`](../02-Claude-Code-CLI/settings-reference.md#promptcachettl) setting
 - Everything else: the `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL` environment variable, or the [`subagentPromptCacheTtl`](../02-Claude-Code-CLI/settings-reference.md#subagentpromptcachettl) setting
@@ -6913,7 +6913,7 @@ Apply the active [permission mode](#permission-modes):
 
 - In `bypassPermissions` mode, Claude Code approves each call that reaches this step unless it’s one of the [actions no mode auto-approves](../02-Claude-Code-CLI/permission-modes.md#actions-no-mode-auto-approves). For which of those actions go to your `canUseTool` callback, see [Bypass permissions mode](#bypass-permissions-mode-bypasspermissions).
 - In `acceptEdits` mode, Claude Code approves the file operations listed under [Accept edits mode](#accept-edits-mode-acceptedits).
-- In `plan` mode, some calls reach your callback, and when auto mode is available, others go to its classifier instead. For more information, see [Plan mode](#plan-mode-plan).
+- In `plan` mode, some calls reach your callback, and others can go to auto mode’s classifier instead. For more information, see [Plan mode](#plan-mode-plan).
 - In `default` and `dontAsk` mode, the call goes on to the allow rules.
 - For `auto` mode, see [Auto mode](#auto-mode-auto).
 
@@ -7156,14 +7156,14 @@ Use with extreme caution. Claude has full system access in this mode. Only use i
 
 #### [](#plan-mode-plan)Plan mode (`plan`)
 
-Claude explores the codebase and produces a plan. During planning, edits made with Claude’s file tools outside [protected paths](../02-Claude-Code-CLI/permission-modes.md#protected-paths) reach your `canUseTool` callback, even when an allow rule matches or a `PreToolUse` hook returns `allow`. [`AskUserQuestion`](agent-sdk-user-input.md#handle-clarifying-questions) calls reach your callback too, even when an allow rule names the tool. When [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) is available, Claude Code sends these calls during planning to [auto mode’s classifier](../02-Claude-Code-CLI/permission-modes.md#analyze-before-you-edit-with-plan-mode) for review instead of to your callback, when no allow rule approves them:
+Claude explores the codebase and produces a plan. During planning, edits made with Claude’s file tools outside [protected paths](../02-Claude-Code-CLI/permission-modes.md#protected-paths) reach your `canUseTool` callback, even when an allow rule matches or a `PreToolUse` hook returns `allow`. [`AskUserQuestion`](agent-sdk-user-input.md#handle-clarifying-questions) calls reach your callback too, even when an allow rule names the tool. When [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) is available, Claude Code can send these calls during planning to [auto mode’s classifier](../02-Claude-Code-CLI/permission-modes.md#analyze-before-you-edit-with-plan-mode) for review instead of to your callback, when no allow rule approves them:
 
 - Shell commands
 - Web fetches
 - Web searches
 - Calls to MCP tools that their server marks read-only
 
-This review is on by default. To turn it off, set [`useAutoModeDuringPlan`](../02-Claude-Code-CLI/settings-reference.md#useautomodeduringplan) to `false` in the `settings` option you pass to `query()`, or in your user settings. While the review is off, web searches and calls to MCP tools marked read-only reach your callback. For shell commands and web fetches, the table shows whether each call reaches your callback:
+This review is on by default. To turn it off, set [`useAutoModeDuringPlan`](../02-Claude-Code-CLI/settings-reference.md#useautomodeduringplan) to `false` in the `settings` option you pass to `query()`, or in your user settings. From February 16, 2027, on Claude Code v2.1.348 or later, this review can also be off in [sessions such as those on a cloud provider](../02-Claude-Code-CLI/permission-modes.md#permission-prompts-in-plan-mode). While the review is off, web searches and calls to MCP tools marked read-only reach your callback. For shell commands and web fetches, the table shows whether each call reaches your callback:
 
 | Call during planning | Review on | Review off, or auto mode not available |
 |:---|:---|:---|
@@ -7172,7 +7172,7 @@ This review is on by default. To turn it off, set [`useAutoModeDuringPlan`](../0
 | A `WebFetch` call to a [preapproved documentation domain](../02-Claude-Code-CLI/tools-reference.md#webfetch-tool-behavior) | Runs without reaching your callback | Runs without reaching your callback |
 | Any other `WebFetch` call that no allow rule approves | Goes to the classifier, which approves or refuses it without your callback | Reaches your callback |
 
-For what happens after the classifier refuses several calls in a row, see [Repeated-block thresholds](../02-Claude-Code-CLI/permission-modes.md#repeated-block-thresholds).
+In [sessions that change on February 16, 2027](../02-Claude-Code-CLI/permission-modes.md#permission-prompts-in-plan-mode), if you enter plan mode from `dontAsk` mode, Claude Code can deny calls that would otherwise reach your callback. For what happens after the classifier refuses several calls in a row, see [Repeated-block thresholds](../02-Claude-Code-CLI/permission-modes.md#repeated-block-thresholds).
 
 In the TypeScript SDK, if you set `allowDangerouslySkipPermissions: true` alongside `permissionMode: 'plan'`, file edits still reach your `canUseTool` callback. To switch a session that starts in plan mode to `bypassPermissions` later with `setPermissionMode()`, you need `allowDangerouslySkipPermissions` set from the start.
 
@@ -17689,7 +17689,7 @@ The SDK bundles a native Claude Code binary for your platform as an optional dep
 
 ### [](#compile-to-a-single-executable)Compile to a single executable
 
-When you compile your application into a single-file executable with `bun build --compile`, the SDK cannot resolve the bundled CLI binary at runtime. `require.resolve` does not work inside the compiled executable’s `$bunfs` virtual filesystem, so the SDK throws `Native CLI binary for <platform>-<arch> not found`. To work around this, embed the platform binary as a file asset, extract it to a real path at startup with `extractFromBunfs()`, and pass that path to [`pathToClaudeCodeExecutable`](#options). The `extractFromBunfs()` helper requires `@anthropic-ai/claude-agent-sdk` v0.3.144 or later. The example below builds for macOS on Apple Silicon:
+When you compile your application into a single-file executable with `bun build --compile`, the SDK cannot resolve the bundled CLI binary at runtime. `require.resolve` does not work inside the compiled executable’s `$bunfs` virtual filesystem, so the SDK throws `Native CLI binary for <platform>-<arch> not found`. To work around this, embed the platform binary as a file asset, extract it to a real path at startup with `extractFromBunfs()`, and pass that path to [`pathToClaudeCodeExecutable`](#options). The example below builds for macOS on Apple Silicon:
 
 ```python
 import binPath from "@anthropic-ai/claude-agent-sdk-darwin-arm64/claude" with { type: "file" };
@@ -19203,7 +19203,7 @@ Under either value, a [mod’s own call](../08-Plugins-Skills/plugins-mods-admin
 In `auto`, `plan`, and `bypassPermissions` mode, a call to a tool marked [`always_ask`](#permission-policy-values) can be approved before it reaches your `canUseTool` callback.
 
 - **`auto`**: the auto mode [classifier](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) reviews the call and can allow it. To make Claude’s calls reach your callback in `auto` mode, set `destructiveHint: true` in the tool’s [annotations](#toolannotations)
-- **`plan`**: while [auto mode is available](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) to the session, calls to an `always_ask` tool annotated `readOnlyHint: true` go to the auto mode classifier, which can allow them. Calls to other `always_ask` tools reach your callback. To make a read-only tool’s calls reach your callback too, add `destructiveHint: true` to that tool’s annotations alongside `readOnlyHint: true`. Alternatively, set [`useAutoModeDuringPlan`](../02-Claude-Code-CLI/settings-reference.md#useautomodeduringplan) to `false`, which turns the classifier off during planning
+- **`plan`**: while [auto mode is available](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) and its [plan-mode review](agent-sdk-permissions.md#plan-mode-plan) is on, calls to an `always_ask` tool annotated `readOnlyHint: true` go to the auto mode classifier, which can allow them. Calls to other `always_ask` tools reach your callback. To make a read-only tool’s calls reach your callback too, add `destructiveHint: true` to that tool’s annotations alongside `readOnlyHint: true`
 - **`bypassPermissions`**: when the [`CLAUDE_CODE_REMOTE`](../02-Claude-Code-CLI/env-vars.md#variables) environment variable is `true`, as it is in a [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md), the call is approved without your callback, whatever the tool’s annotations. Anywhere else the call reaches your callback. To make it reach your callback in a cloud session too, run the session in `default` or `acceptEdits` mode instead
 
 Set `destructiveHint` to `true` explicitly in `auto` and `plan` mode. For `always_ask` calls, Claude Code reads an unset `destructiveHint` as `false`, although the default listed under [`ToolAnnotations`](#toolannotations) is `true`.
@@ -20046,7 +20046,7 @@ Each row of `limits` describes one usage meter:
 | `severity` | `string` | The server’s reading of the row for a meter’s color, such as `normal`, `warning`, or `critical` |
 | `is_active` | `boolean` | `true` on the row the server picks for a single-value indicator to show |
 
-Before Agent SDK v0.3.277, the type declared `severity` and `is_active` as optional and nullable, and a row could arrive without them. `extra_usage` is the [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) spend and cap for the billing period as the server reports them, present when the plan has usage credits. Amounts are in minor units of `currency`, cents for USD.
+Before Agent SDK v0.3.277, the type declared `severity` and `is_active` as optional and nullable, and a row could arrive without them. `extra_usage` is the [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) spend and cap for the billing period as the server reports them, present when the plan has usage credits. Amounts are in minor units of `currency`, cents for USD.
 
 - `monthly_limit` is `null` when this account has no spending cap of its own. On Team and Enterprise plans, don’t render `null` as unlimited.
 - `is_enabled` is `false` while usage credits can’t pay for requests.

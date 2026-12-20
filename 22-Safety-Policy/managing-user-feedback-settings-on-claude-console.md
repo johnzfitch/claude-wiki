@@ -2,13 +2,11 @@
 title: "Manage user feedback settings on Claude Console | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10504853-managing-user-feedback-settings-on-claude-console"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-19T06:27:11Z"
+fetched_at: "2026-12-20T06:23:17Z"
 tags: ["safety"]
 ---
 
 # Manage user feedback settings on Claude Console
-
-Updated today
 
 
 As an Admin of your Claude Console account, you can control whether users in your organization can send feedback to Anthropic from the Claude Console, and from Claude Code when it's used through your Console organization. This setting is on by default, and isn't available to every type of organization. It doesn't apply to Claude Code when it's used through a Team or Enterprise plan. Those organizations have their own feedback setting, **Product feedback and research**, in **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)**.

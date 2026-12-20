@@ -2,7 +2,7 @@
 title: "Cyera Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cyera"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-19T06:28:05Z"
+fetched_at: "2026-12-20T06:23:50Z"
 tags: ["agents", "case-studies", "enterprise"]
 ---
 

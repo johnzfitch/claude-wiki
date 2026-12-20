@@ -2,8 +2,8 @@
 title: "Claude Code on Google Cloud's Agent Platform - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/google-vertex-ai"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:27:18Z"
-last_modified: "Fri, 18 Dec 2026 06:05:24 GMT"
+fetched_at: "2026-12-20T06:22:46Z"
+last_modified: "Sat, 19 Dec 2026 19:41:45 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -44,12 +44,13 @@ Copy pageCopy page
 
 This page covers one of the two ways to use Claude through your Google Cloud project: Google Cloud’s Agent Platform, formerly Vertex AI, which Google manages.
 
-Use a different page in these cases:
+If you use Claude Models on Google Cloud (Anthropic managed), or you use Agent Platform in the **Code** tab of the Claude Desktop app, you need different setup steps:
 
 - **Claude Models on Google Cloud (Anthropic managed)**: follow [its Claude Code setup page](claude-models-on-google-cloud-anthropic-managed.md)
-- **Not sure which Google Cloud offering you use**: see [Which offering are you using?](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-overview.md#which-offering-are-you-using)
 - **Code tab, when your organization installed the Claude Desktop app**: ask your administrator to [configure the app for Agent Platform](https://claude.com/docs/third-party/claude-desktop/vertex)
 - **Code tab, when you install the Claude Desktop app yourself**: follow the [single-machine setup steps](https://claude.com/docs/third-party/claude-desktop/installation#single-machine-setup) and enter the [connection and model values for Agent Platform](https://claude.com/docs/third-party/claude-desktop/vertex#configure-the-app)
+
+To check which of the two Google Cloud offerings you use, see [Which offering are you using?](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-overview.md#which-offering-are-you-using)
 
 ## [](#prerequisites)Prerequisites
 

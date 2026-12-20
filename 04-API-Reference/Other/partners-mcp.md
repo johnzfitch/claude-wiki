@@ -2,7 +2,7 @@
 title: "Plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/mcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-19T06:28:02Z"
+fetched_at: "2026-12-20T06:23:54Z"
 tags: ["api", "plugins", "skills"]
 ---
 
@@ -175,7 +175,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Popular plugins
 
-Show all 2161
+Show all 2181
 
 ### [Google Drive](https://www.claude.com/marketplace/plugins/google-drive)
 
@@ -341,7 +341,7 @@ Add Taskaid in Claude (opens in new tab)
 
 ## Plugins with skills
 
-Show all 681
+Show all 701
 
 ### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
 
@@ -453,143 +453,143 @@ Add Unity in Claude (opens in new tab)
 
 ## New plugins
 
-Show all 217
+Show all 228
 
-### [Senior Digital Skills Class](https://www.claude.com/marketplace/plugins/senior-digital-skills-class)
-
-Anthropic verified
-
-New
-
-Plan, fund, run and measure a hands-on digital-skills class for older adults: phone basics, QR menus, parking and transit apps, wallet passes, store app deals, video calls, photos and scam safety, with learner-safety boundaries, honest funding leads, a cost sheet and pre/post outcomes. By Lex from SigmaStudioz.
-
-
-Add Senior Digital Skills Class in Claude (opens in new tab)
-
-### [Delegating to Agents](https://www.claude.com/marketplace/plugins/delegating-to-agents)
+### [CoSens](https://www.claude.com/marketplace/plugins/cosens)
 
 Anthropic verified
 
 New
 
-Hand bounded work to another AI agent CLI or TUI (Codex, Cursor, Pi, Claude Code, Hermes) with a complete brief, an isolated workspace, watchable progress and results reported back up the chain. Adapted by Lex from SigmaStudioz from davidondrej/skills (MIT).
+CoSens Memory and RSI: recall and save durable context, upload documents, and reuse Recipes learned from completed work.
 
 
-Add Delegating to Agents in Claude (opens in new tab)
+Add CoSens in Claude (opens in new tab)
 
-### [ModelMancer](https://www.claude.com/marketplace/plugins/modelmancer)
-
-Anthropic verified
-
-New
-
-Picks the right Claude model and effort for every task and helper agent: best quality at the lowest cost, learning from your outcomes.
-
-
-Add ModelMancer in Claude (opens in new tab)
-
-### [Google Ads Optimizer - Automations.app](https://www.claude.com/marketplace/plugins/google-ads-optimizer-automations-app)
+### [ANJU Singapore Property Search](https://www.claude.com/marketplace/plugins/anju-singapore-property-search)
 
 Anthropic verified
 
 New
 
-Audit Google Ads campaigns, validate conversion tracking, and prioritize profitable improvements from exports or authorized read-only reports. Includes 10 instruction-only skills.
+Search, compare and check Singapore homes for sale and for rent on ANJU (anjuspace.com) from a conversation: HDB flats, condos, executive condos and landed houses. Teaches Claude to set ANJU's search filters from your request (plain-words search only when the filters can't express it), show how ANJU read it, and use ANJU's tools to compare homes, check HDB price history, what's nearby and commute times.
 
 
-Add Google Ads Optimizer - Automations.app in Claude (opens in new tab)
+Add ANJU Singapore Property Search in Claude (opens in new tab)
 
-### [Timebase Historian](https://www.claude.com/marketplace/plugins/timebase-historian)
-
-Anthropic verified
-
-New
-
-Timebase Historian is a time series historian for industrial manufacturing data management and DataOps, built for easy adoption, fast industrial data ingestion, and millisecond queries. Run it on-premises or in your own environment.
-
-
-Add Timebase Historian in Claude (opens in new tab)
-
-### [Timebase Atlas](https://www.claude.com/marketplace/plugins/timebase-atlas)
+### [AI School by MakeBox](https://www.claude.com/marketplace/plugins/ai-school-by-makebox)
 
 Anthropic verified
 
 New
 
-Timebase Atlas is the knowledge model for industrial manufacturing data - a DataOps modeling tool that turns tags, rows and topics from across your plant into a knowledge graph people and agents can actually reason over. Run it on-premises or in your own environment.
+AI School by MakeBox as an MCP App: a personal learning path and practical lessons on AI assistants, agents, Codex, coding agents, MCP and SaaS, with project scaffolding, reviewed answers and requests to a human teacher.
 
 
-Add Timebase Atlas in Claude (opens in new tab)
+Add AI School by MakeBox in Claude (opens in new tab)
 
-### [Delulus Director](https://www.claude.com/marketplace/plugins/delulus-director)
-
-Anthropic verified
-
-New
-
-Course guidance for students of the Delulus Productions filmmaking course: story, Script Draft, characters, directing, performance, editing and video prompts.
-
-
-Add Delulus Director in Claude (opens in new tab)
-
-### [TouchDesigner](https://www.claude.com/marketplace/plugins/touchdesigner)
+### [Email Template Design – Automations.app](https://www.claude.com/marketplace/plugins/email-template-design-automations-app)
 
 Anthropic verified
 
 New
 
-Build and refine TouchDesigner projects with Claude. TouchDesigner must be installed, with the tdmcp.tox component running in it. Claude gets full control of the project you allow: it writes and runs Python inside TouchDesigner on your computer, which can reach your files, the network and other programs.
+Build reusable, responsive HTML email templates for newsletters, launches, ecommerce, and transactional messages. Includes 13 template design, accessibility, QA, and export skills. No account is required to create or export HTML.
 
 
-Add TouchDesigner in Claude (opens in new tab)
+Add Email Template Design – Automations.app in Claude (opens in new tab)
 
-### [Convertfile](https://www.claude.com/marketplace/plugins/convertfile)
-
-Anthropic verified
-
-New
-
-Convert a picture, a sound or a text file, and learn how any conversion goes in the Convertfile app.
-
-
-Add Convertfile in Claude (opens in new tab)
-
-### [E2e](https://www.claude.com/marketplace/plugins/e2e)
+### [TikTok Ads Optimizer - Automations.app](https://www.claude.com/marketplace/plugins/tiktok-ads-optimizer-automations-app)
 
 Anthropic verified
 
 New
 
-Write, run and debug tests. Installs e2e@0.26.1 in Claude's plugin cache and starts its MCP server. Asks before saving a telemetry ID, installing other tools or writing config, skills, tests or reports.
+Audit TikTok Ads campaigns, diagnose Pixel and Events API, plan Spark Ads and creative tests, and review Smart+, budgets, targeting, and catalog performance. Includes 11 read-only agent skills.
 
 
-Add E2e in Claude (opens in new tab)
+Add TikTok Ads Optimizer - Automations.app in Claude (opens in new tab)
 
-### [Automation Anywhere Code](https://www.claude.com/marketplace/plugins/automation-anywhere-code)
-
-Anthropic verified
-
-New
-
-Build, run, test and maintain Automation Anywhere solutions from plain-language requests or a design document (PDD or SDD), working directly in your Control Room through its API: Processes (forms, approvals, decisions, AI agent steps) that call API Tasks and TaskBots for Windows/macOS, plus AI Skills, AI Agents, Document Automation and schedules. Every solution is built inside a Process so it can grow. Includes guided onboarding, a build playbook, and a self-improving learnings log.
-
-
-Add Automation Anywhere Code in Claude (opens in new tab)
-
-### [MakeBox for GoHighLevel](https://www.claude.com/marketplace/plugins/makebox-for-gohighlevel)
+### [Instagram Insights – Automations.app](https://www.claude.com/marketplace/plugins/instagram-insights-automations-app)
 
 Anthropic verified
 
 New
 
-Connect GoHighLevel CRM to Claude: work with contacts, conversations, SMS, appointments, pipelines and supported workflows through MakeBox MCP.
+Analyze Instagram Insights for professional accounts: Reels, Stories, carousels, reach, engagement, retention, and follower growth. Nine read-only skills for reporting and experiments from authorized exports or data already available in your host.
 
 
-Add MakeBox for GoHighLevel in Claude (opens in new tab)
+Add Instagram Insights – Automations.app in Claude (opens in new tab)
+
+### [Reddit Ads Optimizer – Automations.app](https://www.claude.com/marketplace/plugins/reddit-ads-optimizer-automations-app)
+
+Anthropic verified
+
+New
+
+Audit Reddit Ads, review community and keyword targeting, draft transparent Reddit ad creative, and diagnose Reddit Pixel, Conversions API, attribution, CPA, and budget pacing with nine read-only skills.
+
+
+Add Reddit Ads Optimizer – Automations.app in Claude (opens in new tab)
+
+### [LinkedIn Ads Optimizer – Automations.app](https://www.claude.com/marketplace/plugins/linkedin-ads-optimizer-automations-app)
+
+Anthropic verified
+
+New
+
+Audit LinkedIn Ads in Campaign Manager for B2B pipeline, Lead Gen Forms, targeting, creative, objectives, Insight Tag, Conversions API, attribution, budgets and experiments. Includes 12 evidence-first, read-only skills. No account writes, uploads or spend.
+
+
+Add LinkedIn Ads Optimizer – Automations.app in Claude (opens in new tab)
+
+### [Dx Winforms](https://www.claude.com/marketplace/plugins/dx-winforms)
+
+Anthropic verified
+
+New
+
+DevExpress WinForms skills: Data Grid, Tree List, Pivot Grid, Property Grid, Charts, Scheduler, AI Chat, Data Editors, Loading Indicators, Layout Management, Ribbon and Bars, Accordion, Tab Control, MVVM Framework.
+
+
+Add Dx Winforms in Claude (opens in new tab)
+
+### [Dx Reporting](https://www.claude.com/marketplace/plugins/dx-reporting)
+
+Anthropic verified
+
+New
+
+DevExpress XtraReports skills for .NET, ASP.NET Core, Blazor, WinForms, WPF, and Visual Studio designer code patterns: runtime report creation, web and desktop viewer/designer integration, safe \*.Designer.cs edits, report storage, customization, and export (PDF, XLSX, DOCX, and more).
+
+
+Add Dx Reporting in Claude (opens in new tab)
+
+### [Dx Xaf](https://www.claude.com/marketplace/plugins/dx-xaf)
+
+Anthropic verified
+
+New
+
+DevExpress XAF (eXpressApp Framework) skills: business model, business logic, controllers, views, editors, filtering, appearance, validation, security, reports, and performance for EF Core and XPO.
+
+
+Add Dx Xaf in Claude (opens in new tab)
+
+### [Video Editor AI](https://www.claude.com/marketplace/plugins/video-editor-ai)
+
+Anthropic verified
+
+New
+
+Clip editing studio: trim and edit a video from your MegaScenes library with cuts, transitions and effects, saved as a finished MP4. No generative media model in the initial renderer.
+
+
+Add Video Editor AI in Claude (opens in new tab)
 
 ## All plugins
 
-2161 plugins
+2181 plugins
 
 ### [Google Drive](https://www.claude.com/marketplace/plugins/google-drive)
 

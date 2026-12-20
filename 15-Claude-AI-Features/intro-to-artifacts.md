@@ -74,7 +74,7 @@ Other people can't open an artifact until you share it. To share, click **Share*
 
 On Team and Enterprise plans, you can also share with everyone in your organization. Anyone there can then open the artifact, even people you didn't send the link to, so check what's in it first. If only a few people should see it, share it with just those people.
 
-An artifact shared with everyone may also show on [Explore(opens in new tab)](https://support.claude.com/en/articles/18944521-use-explore-to-find-and-make-your-own-artifacts) (in beta), a page on the web and in the desktop app where coworkers browse shared artifacts. To keep yours off that page, turn off **Show on Explore** in **Share**. Coworkers then need the link to find it.
+An artifact shared with everyone may also show on [Explore(opens in new tab)](use-explore-to-find-and-make-your-own-artifacts.md) (in beta), a page on the web and in the desktop app where coworkers browse shared artifacts. To keep yours off that page, turn off **Show on Explore** in **Share**. Coworkers then need the link to find it.
 
 Loading
 

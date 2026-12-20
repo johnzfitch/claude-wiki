@@ -2,7 +2,7 @@
 title: "Share artifacts | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9547008-share-artifacts"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:51Z"
+fetched_at: "2026-12-20T06:23:36Z"
 tags: ["claude-ai"]
 ---
 
@@ -157,7 +157,7 @@ People don't need a Claude account to get an invitation email. If someone didn't
 
 ### What people see when they open your artifact
 
-- **Viewers use their own access.** An **[artifact that pulls from connected apps](what-are-artifacts-and-how-do-i-use-them.md#h_1a161da210)** uses the viewer's connections, not yours. If a viewer can't access a data source, that part of the artifact shows an error instead of your data. The exception is a Claude Data dashboard shared with live sharing, which shows people in your organization results from your connection. Learn more in **[Get started with Claude Data](https://support.claude.com/en/articles/17454700)**[.](https://support.claude.com/en/articles/17454700)
+- **Viewers use their own access.** An **[artifact that pulls from connected apps](what-are-artifacts-and-how-do-i-use-them.md#h_1a161da210)** uses the viewer's connections, not yours. If a viewer can't access a data source, that part of the artifact shows an error instead of your data. The exception is a Claude Data dashboard shared with live sharing, which shows people in your organization results from your connection. Learn more in **[Get started with Claude Data](../22-Safety-Policy/get-started-with-claude-data-claude-help-center.md)**[.](../22-Safety-Policy/get-started-with-claude-data-claude-help-center.md)
 
 - **Stored information can be shared.** Some artifacts save information that everyone who opens them can see, like items in a shared tracker. Before you enter sensitive information, check whether the **[artifact uses shared storage](what-are-artifacts-and-how-do-i-use-them.md#h_135477d2e6)**.
 
@@ -185,7 +185,7 @@ Legacy artifacts aren't listed there. Only the creator can unshare a legacy arti
 
 ## Open an artifact you were invited to
 
-1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#0b656426796e7b67722668676a7e6f6e4b666a6267256a657f6379647b626825686466)). It shows the email address of the person who invited you and what access you'll have.
+1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5e3031732c3b2e3227733d323f2b3a3b1e333f3732703f302a362c312e373d703d3133)). It shows the email address of the person who invited you and what access you'll have.
 
 2.  Click "View invitation" and sign in to Claude in a web browser. If you're not sure which plan the artifact's owner has, ask the person who invited you.
 

@@ -2,7 +2,7 @@
 title: "Get started with Claude Sheets | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18324300"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:40Z"
+fetched_at: "2026-12-20T06:23:25Z"
 tags: ["claude-ai"]
 ---
 
@@ -133,7 +133,7 @@ Sheets start private to you. To share one, open it and click "Share." People you
 
 ## Usage
 
-Claude Sheets counts toward your plan’s usage limits, like the rest of your work with Claude. Learn more about **[how usage and length limits work](../22-Safety-Policy/how-do-usage-and-length-limits-work-claude-help-center.md)**.
+Claude Sheets counts toward your plan’s usage limits, like the rest of your work with Claude. Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753)**.
 
 ## Turn on Claude Sheets for your organization
 

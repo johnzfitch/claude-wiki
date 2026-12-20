@@ -2,13 +2,13 @@
 title: "Smartsheet Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/smartsheet"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-19T06:27:54Z"
+fetched_at: "2026-12-20T06:23:46Z"
 tags: ["api", "case-studies"]
 ---
 
 # Smartsheet builds conversational AI into work management with Claude
 
-[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+[Try Claude](https://claude.ai)
 
 Industry:  
 Software

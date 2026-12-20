@@ -2,8 +2,7 @@
 title: "CRED Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cred"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-19T06:28:04Z"
-last_modified: "Sat, 19 Dec 2026 06:24:36 GMT"
+fetched_at: "2026-12-20T06:23:50Z"
 tags: ["agents", "api", "case-studies"]
 ---
 

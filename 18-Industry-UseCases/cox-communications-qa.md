@@ -2,8 +2,7 @@
 title: "Cox Communications Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cox-communications-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-19T06:28:07Z"
-last_modified: "Sat, 19 Dec 2026 06:21:02 GMT"
+fetched_at: "2026-12-20T06:24:07Z"
 tags: ["case-studies", "claude-code", "rag"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Anthropic Connectors Directory FAQ | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11596036-anthropic-connectors-directory-faq"
 category: "14-Connectors"
-fetched_at: "2026-12-19T06:27:14Z"
+fetched_at: "2026-12-20T06:23:19Z"
 tags: ["connectors"]
 ---
 

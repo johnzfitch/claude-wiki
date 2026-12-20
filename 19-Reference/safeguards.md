@@ -2,7 +2,7 @@
 title: "Safeguards \\ Anthropic"
 source_url: "https://www.anthropic.com/news/safeguards"
 category: "19-Reference"
-fetched_at: "2026-12-19T06:27:27Z"
+fetched_at: "2026-12-20T06:23:20Z"
 tags: ["news-research"]
 ---
 
@@ -310,7 +310,7 @@ Description
 
 ### Support
 
-[How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support)
+[How to get support](../15-Claude-AI-Features/how-to-get-support.md)
 
 ### Media assets
 
